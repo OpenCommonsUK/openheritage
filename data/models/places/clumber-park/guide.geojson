@@ -113,7 +113,7 @@
     {
       "type": "Feature",
       "id": "stables",
-      "geometry": {"type": "Point", "coordinates": [-1.06353182, 53.26473597]},
+      "geometry": {"type": "Point", "coordinates": [-1.063475, 53.264686]},
       "properties": {
         "name": "Stable court and old parsonage",
         "group": "Buildings",
@@ -146,7 +146,7 @@
     {
       "type": "Feature",
       "id": "south-lodge",
-      "geometry": {"type": "Point", "coordinates": [-1.05953576, 53.24867691]},
+      "geometry": {"type": "Point", "coordinates": [-1.05956, 53.24867]},
       "properties": {
         "name": "South Lodge",
         "group": "Buildings",
