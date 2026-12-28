@@ -1,0 +1,220 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "grand-causeway",
+      "geometry": {"type": "Point", "coordinates": [-6.5116259, 55.24087231]},
+      "properties": {
+        "name": "Grand Causeway",
+        "group": "Landscape",
+        "description": "The largest of the three causeways, a tongue of rock about 200 m long that slopes down into the sea. About 60 million years ago a lake of lava some 90 m deep lay here. As it cooled it shrank and cracked into columns, most of them with six sides, and the sea has since worn them down into stepping stones.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
+          "description": {"basis": "recorded", "sources": ["earth-science-conservation-review", "wikipedia"], "note": "The length is measured from the laser survey"}
+        },
+        "label_height": 6,
+        "view": {"center": [-6.51155066, 55.24078154], "zoom": 17.3, "pitch": 68, "bearing": 150}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "middle-causeway",
+      "geometry": {"type": "Point", "coordinates": [-6.51164704, 55.2403065]},
+      "properties": {
+        "name": "Middle Causeway",
+        "group": "Landscape",
+        "description": "The second of the three causeways, about 90 m long. Its stones stand 4 to 7 m above the sea.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
+          "description": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]}
+        },
+        "label_height": 6,
+        "view": {"center": [-6.51172462, 55.24033441], "zoom": 18.2, "pitch": 66, "bearing": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "little-causeway",
+      "geometry": {"type": "Point", "coordinates": [-6.51224202, 55.23995435]},
+      "properties": {
+        "name": "Little Causeway",
+        "group": "Landscape",
+        "description": "The smallest and lowest of the three causeways, and the first that visitors reach by the path from the visitor centre.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
+          "description": {"basis": "measured", "sources": ["northern-ireland-coastal-survey", "openstreetmap"]}
+        },
+        "label_height": 6,
+        "view": {"center": [-6.51228817, 55.23998187], "zoom": 18.4, "pitch": 66, "bearing": 90}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "giants-gate",
+      "geometry": {"type": "Point", "coordinates": [-6.51080934, 55.23999977]},
+      "properties": {
+        "name": "Giant's Gate",
+        "group": "Landscape",
+        "osm": "n7924126352",
+        "description": "A gap between tall columns, where the path from the first bay passes through to the next one.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
+          "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+        },
+        "label_height": 8,
+        "view": {"center": [-6.51071638, 55.2399627], "zoom": 18.6, "pitch": 70, "bearing": 60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "giants-boot",
+      "geometry": {"type": "Point", "coordinates": [-6.50828111, 55.239906]},
+      "properties": {
+        "name": "Giant's Boot",
+        "group": "Landscape",
+        "osm": "n692182593",
+        "description": "A boulder on the shore of Port Noffer, worn into the shape of a huge boot. In the story it was lost by the giant Finn McCool.",
+        "how": "The boulder isn't drawn on its own yet, only as part of the shore in the laser survey.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "national-trust-pages"]}
+        },
+        "label_height": 3,
+        "view": {"center": [-6.5082801, 55.23993294], "zoom": 19, "pitch": 66, "bearing": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-organ",
+      "geometry": {"type": "Point", "coordinates": [-6.50382109, 55.2414238]},
+      "properties": {
+        "name": "The Organ",
+        "group": "Landscape",
+        "osm": "n6660648939",
+        "description": "Tall straight columns in the cliff above Port Noffer, side by side like the pipes of an organ.",
+        "how": "The height of the cliff is measured by laser. The lines of the columns are drawn all along the cliffs and are not a record of single columns.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "details": {"basis": "guess", "note": "Where each column stands"},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "earth-science-conservation-review"]}
+        },
+        "label_height": 22,
+        "view": {"center": [-6.50428995, 55.24150143], "zoom": 18, "pitch": 72, "bearing": 115}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "amphitheatre",
+      "geometry": {"type": "Point", "coordinates": [-6.50284047, 55.24450266]},
+      "properties": {
+        "name": "The Amphitheatre",
+        "group": "Landscape",
+        "osm": "n6660648943",
+        "description": "A curved bay below cliffs that rise to about 110 m above the sea. They show two or three rows of columns, one above another, each from a separate flow of lava. The red band below them is soil that formed on older lava in the long quiet time before.",
+        "how": "The shape and height of the cliffs are measured by laser. Their colours come from an aerial photo, and from a plain colour for the rock where the photo can't see it.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "description": {"basis": "recorded", "sources": ["earth-science-conservation-review"]}
+        },
+        "label_height": 30,
+        "view": {"center": [-6.50231764, 55.24376845], "zoom": 16.2, "pitch": 72, "bearing": 120}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "port-noffer",
+      "geometry": {"type": "Point", "coordinates": [-6.50942975, 55.24240892]},
+      "properties": {
+        "name": "Port Noffer",
+        "group": "Landscape",
+        "osm": "n13414446802",
+        "description": "The bay between the Grand Causeway and the Organ. Its name may come from the Irish for port of the giant.",
+        "how": "The shore and the sea bed that shows at low water are measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish"]}
+        },
+        "label_height": 6,
+        "view": {"center": [-6.5085289, 55.24168809], "zoom": 16.4, "pitch": 66, "bearing": 130}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "port-ganny",
+      "geometry": {"type": "Point", "coordinates": [-6.51501373, 55.23984435]},
+      "properties": {
+        "name": "Port Ganny",
+        "group": "Landscape",
+        "osm": "n6660648942",
+        "description": "The bay on the west side of the stones. Its name comes from the Irish for sand.",
+        "how": "The shore is measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish"]}
+        },
+        "label_height": 6,
+        "view": {"center": [-6.51459908, 55.23915643], "zoom": 16.6, "pitch": 66, "bearing": 150}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "portnaboe",
+      "geometry": {"type": "Point", "coordinates": [-6.51975125, 55.2367661]},
+      "properties": {
+        "name": "Portnaboe",
+        "group": "Landscape",
+        "osm": "n6660648941",
+        "description": "The first bay below the visitor centre. Its name is Irish for port of the cow.",
+        "how": "The shore is measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish", "openstreetmap"]}
+        },
+        "label_height": 6,
+        "view": {"center": [-6.51911018, 55.23624617], "zoom": 16.4, "pitch": 66, "bearing": 150}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "aird-snout",
+      "geometry": {"type": "Point", "coordinates": [-6.50993741, 55.23850658]},
+      "properties": {
+        "name": "Aird Snout",
+        "group": "Landscape",
+        "osm": "n6660648945",
+        "description": "The headland above the stones, about 90 m above the sea. Aird is from the Irish for a height.",
+        "how": "Measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
+          "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish"]}
+        },
+        "label_height": 6,
+        "view": {"center": [-6.51036876, 55.23874546], "zoom": 16.6, "pitch": 60, "bearing": 20}
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "giants-causeway",
+  "title": "Giant's Causeway",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines, names, roads, paths and walks, and what the columns are made of", "accessed": "2026-12-28"},
+    {
+      "name": "northern-ireland-coastal-survey",
+      "used_for": "Shape and colour of the ground, heights of the columns, and heights of trees and buildings",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "encyclopaedia-britannica-1860",
+      "title": "Encyclopaedia Britannica, 8th edition, volume 10, 1860: Giant's Causeway",
+      "path": "https://jimclifford.ca/early_encyclopedia_britannica/articles/1860/eb_8th_1860_008471.html",
+      "publisher": "Adam and Charles Black",
+      "used_for": "How wide the columns are",
+      "license": "LicenseRef-public-domain",
+      "accessed": "2026-12-28"
+    },
+    {"name": "northern-ireland-listed-buildings", "used_for": "Listing of the hotel, the school and The Nook", "accessed": "2026-12-28"},
+    {
+      "name": "wikipedia",
+      "title": "Wikipedia: Giant's Causeway",
+      "path": "https://en.wikipedia.org/wiki/Giant%27s_Causeway",
+      "used_for": "Facts about the stones and the named rocks",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "earth-science-conservation-review",
+      "title": "Giant's Causeway: site summary, by I. Enlander, M. Dempster and P. Doughty",
+      "path": "https://habitas.org/escr/summary.php?item=61",
+      "publisher": "National Museums NI",
+      "used_for": "How the rocks were made",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "rathlin-and-glens-irish",
+      "title": "Notes on the place-names of the Giant's Causeway",
+      "path": "https://rathlingaelic.blogspot.com/2012/07/notes-on-place-names-of-giants-causeway.html",
+      "publisher": "Rathlin and Glens Irish",
+      "used_for": "What the Irish names mean",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "lord-belmont",
+      "title": "The Causeway Hotel: Brief History",
+      "path": "https://lordbelmontinnorthernireland.blogspot.com/2014/05/the-causeway-hotel-brief-history.html",
+      "publisher": "Timothy Belmont",
+      "used_for": "History of the hotel",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "national-trust-pages",
+      "title": "History of the Giant's Causeway",
+      "path": "https://www.nationaltrust.org.uk/visit/northern-ireland/giants-causeway/history-of-giants-causeway",
+      "publisher": "National Trust",
+      "used_for": "The story of the Giant's Boot",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "geograph-hotel",
+      "title": "The Causeway Hotel, photo caption by David Dixon",
+      "path": "https://www.geograph.org.uk/photo/5571795",
+      "publisher": "Geograph Britain and Ireland",
+      "used_for": "A second date for the hotel",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "resources": [{"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"}]
+}
