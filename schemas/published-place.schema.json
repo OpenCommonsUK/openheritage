@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-place.schema.json",
   "title": "Published place",
-  "description": "One place at openheritage.uk/places/<slug>.json: its facts, and where to find everything else. Made by the build.",
+  "description": "One place at openheritage.uk/place/<slug>.json: its facts, and where to find everything else. Made by the build.",
   "type": "object",
   "properties": {
     "id": {

@@ -95,5 +95,5 @@ def test_the_list_links_only_to_places_on_the_map():
     made = json.loads(d.every_place({"clumber-park"}))
     assert problems(made, "published-features") == []
     linked = {f["id"]: f["properties"]["json_url"] for f in made["features"] if "json_url" in f["properties"]}
-    assert linked == {"clumber-park": "https://openheritage.uk/places/clumber-park.json"}
+    assert linked == {"clumber-park": "https://openheritage.uk/place/clumber-park.json"}
     assert len(made["features"]) > len(places())

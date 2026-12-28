@@ -85,12 +85,16 @@ def test_map_serves_the_site_and_the_place(folders):
         return urllib.request.urlopen(home + path).read().decode()
 
     try:
-        assert read("/places/a-place") == "the map"
+        assert read("/place/a-place") == "the map"
+        assert read("/place/a-place/chapel") == "the map"
+        assert read("/place/a-place/walk/the-lake") == "the map"
         with pytest.raises(urllib.error.HTTPError):
             read("/a-place")
         assert read("/places/a-place/landscape/plants.json") == '"landscape/plants.json"'
         with pytest.raises(urllib.error.HTTPError):
             read("/places/%2e%2e/%2e%2e/secret")
+        with pytest.raises(urllib.error.HTTPError):
+            read("/place/no-place")
     finally:
         serving.shutdown()
         serving.server_close()

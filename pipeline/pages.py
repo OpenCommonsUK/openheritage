@@ -1,0 +1,263 @@
+"""What search engines are told about a place, and about each thing in it that has an address of its own.
+
+It is schema.org's vocabulary, as JSON-LD. worker/index.js puts it in the page, with the name and description.
+"""
+
+import json
+from urllib.parse import quote
+
+from .downloads import LICENCE, SITE, about
+
+GROUP = {
+    "@type": "Organization",
+    "@id": "https://opencommons.uk/#organisation",
+    "name": "OpenCommons",
+    "url": "https://opencommons.uk/",
+}
+WEBSITE = {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "OpenHeritage", "url": f"{SITE}/", "publisher": GROUP}
+HERITAGE = "LandmarksOrHistoricalBuildings"
+MORE_EXACTLY = {"parkland": "Park", "church": "Church", "museum": "Museum"}  # a place's tags that schema.org has a type for
+FORMATS = {".geojson": "application/geo+json", ".json": "application/json", ".glb": "model/gltf-binary"}
+MOST_PHOTOS = 6
+
+
+def write_pages(path, place, page):
+    """`page` is what the map is given, from page.py."""
+    path.write_text(json.dumps(pages(place, page), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return path
+
+
+def pages(place, page):
+    facts = about(place)
+    whole = _whole(place, facts, page)
+    here = {key: whole[key] for key in ("@type", "@id", "name", "url")}
+    buildings = {b.id: b for b in place.buildings}
+    things, walks = {}, {walk["id"]: _walk(facts, here, walk) for walk in page["walks"]}
+    for entry in [*page["guide"], *page["others"]]:
+        things[entry["id"]] = _thing(facts, here, entry, buildings.get(entry["id"]), page["photos"])
+    whole["containsPlace"] = [{key: thing["about"][key] for key in ("@type", "@id", "name", "url")} for thing in things.values()]
+    data = _data(facts, whole)
+    graph = [_webpage(facts["url"], facts["name"], facts["description"], whole), whole, data, _model(facts, whole)]
+    return {
+        "place": {"name": facts["name"], "description": facts["description"], "schema_org": _graph(graph)},
+        "things": {name: _page(facts, thing) for name, thing in things.items()},
+        "walks": {name: _page(facts, walk) for name, walk in walks.items()},
+        "sources": _page(facts, _sources(facts, data)),
+    }
+
+
+def _page(facts, thing):
+    name, description, about = thing["name"], thing["description"], thing["about"]
+    page = _webpage(about["url"], f"{name}, {facts['name']}", description, about) | {"breadcrumb": _trail(facts, thing)}
+    return {"name": name, "description": description, "schema_org": _graph([page, about])}
+
+
+def _sources(facts, data):
+    description = (
+        f"Where the 3D model, data and photographs of {facts['name']} came from, who to credit and how you can use them."
+    )
+    name = "Sources, credits and licence"
+    return {"name": name, "description": description, "about": data | {"url": f"{facts['url']}/sources"}}
+
+
+def _whole(place, facts, page):
+    tags = facts.get("tags", [])
+    kinds = [] if "ruin" in tags else [MORE_EXACTLY[tag] for tag in tags if tag in MORE_EXACTLY]
+    links = [*facts.get("websites", []), _wikidata(facts), _wikipedia(facts), *_openstreetmap(facts), *_listing_links(facts)]
+    address = {"@type": "PostalAddress", "addressRegion": facts.get("council"), "addressCountry": "GB"}
+    shown = dict.fromkeys(photo for entry in page["guide"] for photo in entry["photos"][:1])  # the first of each thing
+    return _tidy(
+        {
+            "@type": [HERITAGE, *kinds],
+            "@id": f"{facts['url']}#place",
+            "name": facts["name"],
+            "description": facts["description"],
+            "url": facts["url"],
+            "geo": _point([facts["longitude"], facts["latitude"]]),
+            "address": _tidy(address),
+            "hasMap": facts["url"],
+            "sameAs": links,
+            "identifier": _identifiers(facts),
+            "additionalProperty": [_fact("Looked after by", name) for name in facts["operator"]],
+            "image": _images(facts, shown, page["photos"]),
+        }
+    )
+
+
+def _thing(facts, here, entry, building, photos):
+    tags = building.tags if building else {}
+    former = entry.get("former")
+    description = entry.get("description") or f"{entry['name']} at {facts['name']}, drawn in 3D."
+    if former:  # so that nobody reads about it in a search result and sets off to see it
+        description = f"{former['end'].capitalize()} in {former['ended']}. {description}"
+    url = f"{facts['url']}/{entry['id']}"
+    known = {**entry, **({"wikidata": tags["wikidata"]} if "wikidata" in tags else {})}
+    dates = [_fact("Built" if building else "Date", entry["date"])] if entry.get("date") else []
+    if former:
+        dates = [_fact(former["end"].capitalize(), former["ended"])]
+    thing = {
+        "@type": _kinds(known, tags, former),
+        "@id": f"{url}#place",
+        "name": f"Site of {entry['name']}" if former else entry["name"],
+        "description": description,
+        "url": url,
+        "geo": _point(entry["at"]),
+        "hasMap": url,
+        "containedInPlace": here,
+        "sameAs": [_wikidata(known), *_openstreetmap(known), *_listing_links(known)],
+        "identifier": _identifiers(known),
+        "additionalProperty": dates,
+        "image": _images(facts, entry.get("photos", []), photos),
+    }
+    return {"name": entry["name"], "description": description, "about": _tidy(thing)}
+
+
+def _kinds(entry, tags, former):
+    if former:
+        return ["Place"]
+    kinds = [HERITAGE] if tags or entry.get("listing") else ["Place"]
+    if tags.get("building") in ("church", "chapel"):
+        kinds.append("Church")
+    if "bridge" in tags:
+        kinds.append("Bridge")
+    return kinds
+
+
+def _walk(facts, here, walk):
+    description = f"A walk at {facts['name']}, drawn on a 3D map from the route in OpenStreetMap."
+    url = f"{facts['url']}/walk/{walk['id']}"
+    trip = {"@type": "TouristTrip", "@id": f"{url}#walk", "name": walk["name"], "description": description, "url": url}
+    return {
+        "name": walk["name"],
+        "description": description,
+        "about": trip | {"itinerary": here, "sameAs": _openstreetmap(walk)},
+    }
+
+
+def _webpage(url, name, description, thing):
+    return {
+        "@type": "WebPage",
+        "@id": url,
+        "url": url,
+        "name": f"{name} - OpenHeritage",
+        "description": description,
+        "inLanguage": "en-GB",
+        "isPartOf": WEBSITE,
+        "mainEntity": {"@id": thing["@id"]},
+    }
+
+
+def _trail(facts, thing):
+    steps = [(facts["name"], facts["url"]), (thing["name"], thing["about"]["url"])]
+    items = [{"@type": "ListItem", "position": i, "name": name, "item": url} for i, (name, url) in enumerate(steps, 1)]
+    return {"@type": "BreadcrumbList", "itemListElement": items}
+
+
+def _data(facts, whole):
+    files = [{"title": "Facts about the place, with links to the rest", "url": facts["json_url"]}, *facts["files"].values()]
+    return {
+        "@type": "Dataset",
+        "@id": f"{facts['url']}#data",
+        "name": f"{facts['name']}: buildings, gardens and plants",
+        "description": f"What stands at {facts['name']} and what has gone, with outlines, heights, dates, official list numbers "
+        "and OpenStreetMap ids, and how sure we are of each. It includes every tree and plant, and 3D models.",
+        "url": facts["url"],
+        "license": LICENCE["licence_url"],
+        "creditText": facts["attribution"],
+        "creator": GROUP,
+        "isAccessibleForFree": True,
+        "spatialCoverage": {"@id": whole["@id"]},
+        "distribution": [{"@type": "DataDownload", **_download(file)} for file in files],
+    }
+
+
+def _model(facts, whole):
+    return {
+        "@type": "3DModel",
+        "@id": f"{facts['url']}#model",
+        "name": f"{facts['name']} in 3D",
+        "about": {"@id": whole["@id"]},
+        "license": LICENCE["licence_url"],
+        "creditText": facts["attribution"],
+        "creator": GROUP,
+        "encoding": [{"@type": "MediaObject", **_download(f)} for name, f in facts["files"].items() if name.endswith(".glb")],
+    }
+
+
+def _download(file):
+    kind = next(kind for ending, kind in FORMATS.items() if file["url"].endswith(ending))
+    return {"name": file["title"], "contentUrl": file["url"], "encodingFormat": kind}
+
+
+def _images(facts, ids, photos):
+    """Our own copies of the photographs. Some are only linked to, so those have no width."""
+    found = [(name, photos[str(name)]) for name in ids if photos.get(str(name), {}).get("width")]
+    return [
+        _tidy(
+            {
+                "@type": "ImageObject",
+                "contentUrl": f"{facts['url']}/photos/{name}.webp",
+                "name": photo["title"],
+                "width": photo["width"],
+                "height": photo["height"],
+                "license": _licence(photo["license"]),
+                "acquireLicensePage": photo["url"],
+                "creditText": photo["by"] if photo["by"] != "Unknown" else None,
+            }
+        )
+        for name, photo in found[:MOST_PHOTOS]
+    ]
+
+
+def _licence(spdx):
+    if not spdx.startswith("CC-BY"):
+        return None
+    kind, version = spdx.removeprefix("CC-").rsplit("-", 1)
+    return f"https://creativecommons.org/licenses/{kind.lower()}/{version}/"
+
+
+def _point(at):
+    return {"@type": "GeoCoordinates", "latitude": round(at[1], 6), "longitude": round(at[0], 6)}
+
+
+def _fact(name, value):
+    return {"@type": "PropertyValue", "name": name, "value": value}
+
+
+def _identifiers(tags):
+    return [
+        {"@type": "PropertyValue", "propertyID": name, "value": number}
+        for name, number in (entry.split(" ", 1) for entry in tags.get("listing", []))
+    ]
+
+
+def _listing_links(tags):
+    """Only England's list has an address for each entry that never changes."""
+    start = "https://historicengland.org.uk/listing/the-list/list-entry/"
+    return [start + entry.removeprefix("NHLE ") for entry in tags.get("listing", []) if entry.startswith("NHLE ")]
+
+
+def _openstreetmap(tags):
+    kinds = {"w": "way", "r": "relation", "n": "node"}
+    return [f"https://www.openstreetmap.org/{kinds[i[0]]}/{i[1:]}" for i in tags.get("osm", "").split(";") if i]
+
+
+def _wikidata(tags):
+    return f"https://www.wikidata.org/entity/{tags['wikidata']}" if "wikidata" in tags else None
+
+
+def _wikipedia(tags):
+    if "wikipedia" not in tags:
+        return None
+    language, title = tags["wikipedia"].split(":", 1)
+    return f"https://{language}.wikipedia.org/wiki/{quote(title.replace(' ', '_'))}"
+
+
+def _tidy(value):
+    """Without what isn't known."""
+    lists = {key: [v for v in inner if v] if isinstance(inner, list) else inner for key, inner in value.items()}
+    return {key: inner for key, inner in lists.items() if inner not in (None, [], "")}
+
+
+def _graph(items):
+    return {"@context": "https://schema.org", "@graph": items}

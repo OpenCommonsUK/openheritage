@@ -1,5 +1,5 @@
 // Where things are: British National Grid metres (as surveyed) <-> flat web-mercator metres (as drawn) <-> longitude/latitude.
-export const PLACE = decodeURIComponent(location.pathname.split('/')[2]); // openheritage.uk/places/clumber-park
+export const PLACE = decodeURIComponent(location.pathname.split('/')[2]); // openheritage.uk/place/clumber-park
 // Set this to 'https://github.com/OpenCommonsUK/openheritage' when the repository is public, to show "Suggest a fix".
 export const REPOSITORY = null;
 // On openheritage.uk the built files come straight from R2 at files.openheritage.uk, which worker/index.js says in the page.

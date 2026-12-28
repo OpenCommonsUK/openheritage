@@ -132,6 +132,12 @@ h1 {
   margin-top: 10px;
   color: rgba(255, 255, 255, 0.9);
 }
+#websites {
+  margin-top: 10px;
+}
+#websites a {
+  color: #fff;
+}
 .go {
   display: flex;
   flex-wrap: wrap;
@@ -161,6 +167,14 @@ h1 {
 .go button:disabled {
   opacity: 0.55;
   cursor: default;
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+a.btn:hover {
+  color: #fff;
 }
 .btn {
   min-height: 44px;
@@ -220,6 +234,14 @@ h2 {
   padding: 6px 10px;
   text-align: left;
   border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.row:hover {
+  color: inherit;
+}
+.back:hover {
+  color: #fff;
 }
 .row:hover,
 .row[aria-pressed='true'] {
@@ -304,6 +326,7 @@ footer .btn {
   width: 100%;
   background: var(--color-header-bg);
   color: #fff;
+  text-decoration: none;
   font-weight: 600;
   position: sticky;
   top: 0;
@@ -323,15 +346,15 @@ footer .btn {
   display: grid;
   gap: 14px;
 }
-#detail h2 {
+#detail h1 {
   font-size: var(--text-2xl);
   line-height: 1.1;
   margin: 0;
 }
-#detail h2:focus {
+#detail h1:focus {
   outline: none;
 }
-#detail h3 {
+#detail h2 {
   font-size: var(--text-lg);
   margin-top: 6px;
 }
@@ -776,4 +799,32 @@ dd {
     animation: none !important;
     transition: none !important;
   }
+}
+/* A page of words, such as the sources. */
+.page {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.page main {
+  padding: 24px 22px 40px;
+  display: grid;
+  gap: 14px;
+  max-width: 1100px;
+}
+.page h2 {
+  margin-top: 18px;
+}
+.page .src {
+  max-width: 760px;
+}
+.page p {
+  max-width: 65ch;
+}
+.page .plist {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px 28px;
+}
+.page footer {
+  margin-top: 0;
 }

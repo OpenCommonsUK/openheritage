@@ -1,9 +1,12 @@
 // What is at this spot, and how to say it in words. Works from OpenStreetMap tags.
-import { lngLatToFlat } from './frame.js';
+import { flatToLngLat, lngLatToFlat } from './frame.js';
 let FE, TAGS, B;
 const byId = new Map(),
   listed = new Map();
 export const split = (ids) => (ids ? ids.split(';') : []);
+const own = (id, k) => k === id || k.startsWith(id + '/');
+export const drawn = (id) => !!B?.ids.some((k) => own(id, k)); // has a model
+export const mapped = (id) => byId.has(id);
 export function prepare(fe, tags, d, built) {
   FE = fe;
   TAGS = tags;
@@ -28,6 +31,21 @@ const inside = (p, r) => {
       c = !c;
   return c;
 };
+// Where something is, and how close to go to see all of it.
+export function view(id) {
+  const f = byId.get(id),
+    boxes = f
+      ? [[...lngLatToFlat(f.b[0], f.b[1]), 0, ...lngLatToFlat(f.b[2], f.b[3])]]
+      : B.box.filter((_, i) => own(id, B.ids[i])),
+    [w, s, e, n] = [0, 1, 3, 4].map((k) => (k < 3 ? Math.min : Math.max)(...boxes.map((b) => b[k]))),
+    size = Math.max(e - w, n - s, 15);
+  return {
+    center: flatToLngLat((w + e) / 2, (s + n) / 2),
+    zoom: Math.max(14, 19.2 - Math.log2(size / 15)),
+    pitch: 58,
+    bearing: 0,
+  };
+}
 export function hit(ll, tol) {
   // nearest point or line within tol metres, else the smallest area
   const kx = 111320 * Math.cos((ll[1] * Math.PI) / 180),

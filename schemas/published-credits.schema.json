@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-credits.schema.json",
   "title": "Published credits",
-  "description": "openheritage.uk/places/<slug>/credits.json: who to credit for a place. Made by the build.",
+  "description": "openheritage.uk/place/<slug>/credits.json: who to credit for a place. Made by the build.",
   "type": "object",
   "properties": {
     "url": {

@@ -1,3 +1,5 @@
+import { escaped, sources } from './sources.js';
+
 // Answers for openheritage.uk. Files in site/ are served without this, except for the front page.
 const FIRST = 'clumber-park'; // the front page shows this place until there is a map of them all
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
@@ -12,6 +14,7 @@ const DATA = {
   'buildings.glb': 'models',
   'former-buildings.glb': 'models',
 };
+const OSM = /^[nwr]\d+$/; // anything else on the map can be opened by its OpenStreetMap id
 const HOUR = 'public, max-age=3600';
 const LISTS = new Set(['/places.geojson', '/organisations.json']);
 
@@ -20,19 +23,21 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD')
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     const url = new URL(request.url);
-    if (url.pathname === '/') return moved(url, `/places/${FIRST}`, 302);
+    if (url.pathname === '/') return moved(url, `/place/${FIRST}`, 302);
     if (LISTS.has(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
-    const [, slug, rest] = url.pathname.match(/^\/places\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
+    // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
+    if (!env.FILES && url.pathname.startsWith('/places/')) return stored(request, env, url.pathname.slice(1));
+    const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
     if (!slug) return missing(url);
-    // The map gets these from files.openheritage.uk instead. This is for `npm run dev`, which has a bucket of its own.
-    if (KINDS.some((kind) => rest?.startsWith(`/${kind}/`)) || rest === '/latest.json')
-      return stored(request, env, url.pathname.slice(1));
     const latest = await read(env, `places/${slug}/latest.json`);
     if (!latest || !KINDS.every((kind) => latest[kind])) return missing(url);
-    if (!rest) return place(request, env, slug, latest);
-    if (rest === '/') return moved(url, `/places/${slug}`, 301);
+    if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
+    const photo = rest?.match(/^\/photos\/(\d+\.webp)$/)?.[1];
+    if (photo) return stored(request, env, `places/${slug}/${latest.photos}/${photo}`, HOUR);
+    if (!rest) return page(request, env, slug, latest);
     if (rest === '.json') return stored(request, env, `places/${slug}/${latest.models}/place.json`, HOUR);
     const name = rest.slice(1);
+    if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
     if (!Object.hasOwn(DATA, name)) return missing(url);
     return stored(request, env, `places/${slug}/${latest[DATA[name]]}/${name}`, HOUR);
   },
@@ -42,34 +47,55 @@ async function read(env, key) {
   return (await env.BUILDS.get(key))?.json();
 }
 
-// The map's page, with the place's name and description already in it for search engines and link previews.
-async function place(request, env, slug, latest) {
-  const { name, description } = await read(env, `places/${slug}/${latest.models}/page.json`);
-  const url = `https://openheritage.uk/places/${slug}`;
+// The map's page, with the name and description of the place, or of one thing or walk in it, already there for search engines and
+// link previews. The map opens whatever is in the address.
+async function page(request, env, slug, latest, id) {
+  const built = (name) => read(env, `places/${slug}/${latest.models}/${name}`);
+  // A place that was published before there was a pages.json only has its own page.
+  const {
+    place,
+    things,
+    walks,
+    sources: about,
+  } = (await built('pages.json')) || { place: await built('page.json'), things: {}, walks: {} };
+  const [of, key] = id?.startsWith('walk/') ? [walks, id.slice(5)] : [things, id];
+  const thing = id === 'sources' ? about : key && Object.hasOwn(of, key) ? of[key] : null;
+  if (id && !thing && !OSM.test(id)) return missing(new URL(request.url));
+  const { name, description, schema_org } = thing || place;
+  const home = `https://openheritage.uk/place/${slug}`,
+    url = thing ? `${home}/${id}` : home, // what is only known by its OpenStreetMap id counts as part of the place
+    title = thing ? `${name}, ${place.name}` : name;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
-  const [page, links] = await Promise.all([env.ASSETS.fetch(new Request(new URL('/', request.url))), bar()]);
+  const head =
+    `<link rel="canonical" href="${url}" />` +
+    `<link rel="alternate" type="application/json" href="${home}.json" />` +
+    meta('property', 'og:title', title) +
+    meta('property', 'og:description', description) +
+    meta('property', 'og:url', url) +
+    (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
+  const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
+  if (id === 'sources') {
+    const [page, links] = await Promise.all([built('page.json'), bar()]);
+    const words = `<title>${escaped(title)} - OpenHeritage</title>${meta('name', 'description', description)}`;
+    return new Response(sources({ name: place.name, home: `/place/${slug}`, head: words + head, bar: links, page }), { headers });
+  }
+  const [map, links] = await Promise.all([env.ASSETS.fetch(new Request(new URL('/', request.url))), bar()]);
   const answer = new HTMLRewriter()
     .on('html', { element: (e) => void (env.FILES && e.setAttribute('data-files', env.FILES)) })
-    .on('title', { element: (e) => void e.setInnerContent(`${name} in 3D · OpenHeritage`) })
+    .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
-    .on('h1', { element: (e) => void e.setInnerContent(name) })
-    .on('#lead', { element: (e) => void e.setInnerContent(description) })
+    .on('#name', { element: (e) => void e.setInnerContent(place.name) })
+    .on('#lead', { element: (e) => void e.setInnerContent(place.description) })
     .on('.skip-link', { element: (e) => void e.after(links, { html: true }) })
-    .on('head', {
-      element: (e) =>
-        void e.append(
-          `<link rel="canonical" href="${url}" />` +
-            `<link rel="alternate" type="application/json" href="${url}.json" />` +
-            meta('property', 'og:title', `${name} in 3D`) +
-            meta('property', 'og:description', description) +
-            meta('property', 'og:url', url),
-          { html: true },
-        ),
-    })
-    .transform(page);
-  const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
+    .on('head', { element: (e) => void e.append(head, { html: true }) });
+  if (thing) {
+    const words = `<div class="in"><h1>${escaped(name)}</h1><p>${escaped(description)}</p></div>`;
+    answer
+      .on('#home', { element: (e) => void e.setAttribute('hidden', '') })
+      .on('#detail', { element: (e) => void e.removeAttribute('hidden').setInnerContent(words, { html: true }) });
+  }
   if (env.FILES) headers.set('link', `<${env.FILES}>; rel=preconnect; crossorigin`);
-  return new Response(answer.body, { headers });
+  return new Response(answer.transform(map).body, { headers });
 }
 
 // The page works without the bar, so nothing waits long for it.
@@ -82,7 +108,8 @@ async function bar() {
   }
 }
 
-const escaped = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+// Nothing in the data can end the script early.
+const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 // A file that the pipeline published. It was stored with its own type, encoding and cache-control. The addresses that
 // people are given lead to a different version after each change, so those are kept for less time.
@@ -108,7 +135,7 @@ function missing(url) {
     `<!doctype html>
 <html lang="en-GB">
 <meta charset="utf-8" />
-<title>Page not found · OpenHeritage</title>
+<title>Page not found - OpenHeritage</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="stylesheet" href="/css/style.css" />
 <script async data-domain="openheritage.uk" data-status="404" src="https://fiveb.ar/js/tally.js"></script>

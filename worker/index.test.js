@@ -7,7 +7,13 @@ globalThis.HTMLRewriter = class {
   changes = [];
   on(selector, { element }) {
     const note = (...words) => this.changes.push([selector, ...words].join(' '));
-    element({ setInnerContent: note, setAttribute: note, append: (html) => note(html), after: (html) => note(html) });
+    const content = {
+      setInnerContent: (html) => note(html),
+      setAttribute: note,
+      append: (html) => note(html),
+      after: (html) => note(html),
+    };
+    element({ ...content, removeAttribute: (name) => (note('without', name), content) });
     return this;
   }
   transform = () => new Response(this.changes.join('\n'));
@@ -16,11 +22,16 @@ globalThis.HTMLRewriter = class {
 let bar = async () => new Response('<nav>the bar</nav>');
 globalThis.fetch = () => bar();
 
-const page = { name: 'A Place', description: 'Bricks & "mortar"' };
+const page = {
+  place: { name: 'A Place', description: 'Bricks & "mortar"', schema_org: { name: '</script>' } },
+  things: { 'the-barn': { name: 'The Barn', description: 'Oak & <thatch>', schema_org: { name: 'barn' } } },
+  sources: { name: 'Sources', description: 'Who made it', schema_org: { name: 'data' } },
+  walks: { 'the-lake': { name: 'The Lake', description: 'All the way round', schema_org: { name: 'walk' } } },
+};
 const all = { models: 'models/1', landscape: 'landscape/1', photos: 'photos/1' };
 function ask(path, files = {}, options = {}) {
   const env = {
-    FILES: 'https://files.openheritage.uk',
+    FILES: options.dev ? '' : 'https://files.openheritage.uk',
     ASSETS: { fetch: async (request) => new Response(`site ${new URL(request.url).pathname}`) },
     BUILDS: {
       get: async (key, { onlyIf } = {}) => {
@@ -41,43 +52,110 @@ function ask(path, files = {}, options = {}) {
 test('the front page goes to the first place and keeps the query', async () => {
   const answer = await ask('/?ref=a');
   assert.equal(answer.status, 302);
-  assert.equal(answer.headers.get('location'), '/places/clumber-park?ref=a');
+  assert.equal(answer.headers.get('location'), '/place/clumber-park?ref=a');
 });
 
 test('a place shows the map once everything is published', async () => {
-  const answer = await ask('/places/a-place', { 'places/a-place/latest.json': all, 'places/a-place/models/1/page.json': page });
+  const answer = await ask('/place/a-place', { 'places/a-place/latest.json': all, 'places/a-place/models/1/pages.json': page });
   const text = await answer.text();
-  assert.match(text, /^h1 A Place$/m);
+  assert.match(text, /^title A Place - OpenHeritage$/m);
+  assert.match(text, /^#name A Place$/m);
+  assert.match(text, /<script type="application\/ld\+json">{"name":"\\u003c\/script>"}<\/script>/);
   assert.match(text, /^html data-files https:\/\/files.openheritage.uk$/m);
   assert.match(text, /og:description" content="Bricks &#38; &#34;mortar&#34;"/);
-  assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/places\/a-place"/);
-  assert.equal((await ask('/places/a-place', { 'places/a-place/latest.json': { models: 'models/1' } })).status, 404);
-  assert.equal((await ask('/places/no-place')).status, 404);
+  assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place"/);
+  assert.equal((await ask('/place/a-place', { 'places/a-place/latest.json': { models: 'models/1' } })).status, 404);
+  assert.equal((await ask('/place/no-place')).status, 404);
 });
 
 test('a place still shows the map when the shared bar cannot be fetched', async () => {
-  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/page.json': page };
-  assert.match(await (await ask('/places/a-place', files)).text(), /the bar/);
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/pages.json': page };
+  assert.match(await (await ask('/place/a-place', files)).text(), /the bar/);
   for (bar of [async () => new Response('no', { status: 500 }), () => Promise.reject(new Error('no'))]) {
-    const answer = await ask('/places/a-place', files);
+    const answer = await ask('/place/a-place', files);
     assert.equal(answer.status, 200);
-    assert.match(await answer.text(), /^h1 A Place$/m);
+    assert.match(await answer.text(), /^#name A Place$/m);
   }
 });
 
-test('a slash at the end is dropped, because the page finds its files from its address', async () => {
-  const answer = await ask('/places/a-place/', { 'places/a-place/latest.json': all });
-  assert.equal(answer.status, 301);
-  assert.equal(answer.headers.get('location'), '/places/a-place');
+test('each thing in a place has a page of its own', async () => {
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/pages.json': page };
+  const text = await (await ask('/place/a-place/the-barn', files)).text();
+  assert.match(text, /^title The Barn, A Place - OpenHeritage$/m);
+  assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/the-barn"/);
+  assert.match(text, /href="https:\/\/openheritage.uk\/place\/a-place.json"/);
+  assert.match(text, /^#detail .*<h1>The Barn<\/h1><p>Oak &#38; &#60;thatch&#62;<\/p>/m);
+  assert.match(text, /ld\+json">{"name":"barn"}/);
+  for (const path of ['/place/a-place/no-barn', '/place/a-place/constructor']) assert.equal((await ask(path, files)).status, 404);
+  assert.equal((await ask('/place/a-place/the-barn/', files)).headers.get('location'), '/place/a-place/the-barn');
 });
 
-test('built files come from R2 with their own headers', async () => {
+test('walks have addresses of their own under walk/', async () => {
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/pages.json': page };
+  const text = await (await ask('/place/a-place/walk/the-lake', files)).text();
+  assert.match(text, /^title The Lake, A Place - OpenHeritage$/m);
+  assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/walk\/the-lake"/);
+  for (const path of ['walk', 'the-lake', 'walk/the-barn', 'walk/the-lake/more', 'walk/toString'])
+    assert.equal((await ask(`/place/a-place/${path}`, files)).status, 404);
+});
+
+test('the sources have a page of their own', async () => {
+  const sources = [
+    { used_for: 'Shapes <3', path: 'https://a.example/?b&c', title: 'A map', publisher: 'Them', license: 'ODbL-1.0' },
+  ];
+  const photos = {
+    7: { title: 'A barn', by: 'Unknown', url: 'https://b.example/', license: 'CC-BY-SA-2.0', width: 9 },
+    8: { title: 'Only linked to', by: 'Somebody', url: 'https://c.example/', license: 'CC0-1.0' },
+  };
+  const files = {
+    'places/a-place/latest.json': all,
+    'places/a-place/models/1/pages.json': page,
+    'places/a-place/models/1/page.json': { sources, photos },
+  };
+  bar = async () => new Response('<nav>the bar</nav>');
+  const text = await (await ask('/place/a-place/sources', files)).text();
+  assert.match(text, /<title>Sources, A Place - OpenHeritage<\/title>/);
+  assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/sources"/);
+  assert.match(text, /<nav>the bar<\/nav>/);
+  assert.match(text, /<b>Shapes &#60;3<\/b><a href="https:\/\/a.example\/\?b&#38;c">A map<\/a>/);
+  assert.match(text, /A barn<\/a>, photographer unknown, <a href="https:\/\/creativecommons.org\/licenses\/by-sa\/2.0\/">/);
+  assert.doesNotMatch(text, /Only linked to|undefined|\[object/);
+});
+
+test('an OpenStreetMap id shows the map, but counts as part of the place', async () => {
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/pages.json': page };
+  const answer = await ask('/place/a-place/w123', files);
+  assert.equal(answer.status, 200);
+  assert.match(await answer.text(), /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place"/);
+});
+
+test('a place that was published before there were pages still shows', async () => {
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/page.json': page.place };
+  assert.match(await (await ask('/place/a-place', { ...files })).text(), /^title A Place - OpenHeritage$/m);
+  assert.equal((await ask('/place/a-place/the-barn', files)).status, 404);
+});
+
+test('photographs have addresses that stay the same', async () => {
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/photos/1/7.webp': 'a photo' };
+  assert.equal(await (await ask('/place/a-place/photos/7.webp', files)).json(), 'a photo');
+  assert.equal((await ask('/place/a-place/photos/8.webp', files)).status, 404);
+});
+
+test('a slash at the end is dropped, because the page finds its files from its address', async () => {
+  const answer = await ask('/place/a-place/', { 'places/a-place/latest.json': all });
+  assert.equal(answer.status, 301);
+  assert.equal(answer.headers.get('location'), '/place/a-place');
+});
+
+test('without a files address, built files come from here with their own headers', async () => {
   const files = { 'places/a-place/latest.json': all };
-  const answer = await ask('/places/a-place/latest.json', files);
+  const dev = { dev: true };
+  const answer = await ask('/places/a-place/latest.json', files, dev);
   assert.deepEqual(await answer.json(), all);
   assert.equal(answer.headers.get('cache-control'), 'public, max-age=60');
-  assert.equal((await ask('/places/a-place/latest.json', files, { headers: { 'if-none-match': '"tag"' } })).status, 304);
-  assert.equal((await ask('/places/a-place/gone.json', files)).status, 404);
+  assert.equal((await ask('/places/a-place/latest.json', files, { ...dev, headers: { 'if-none-match': '"tag"' } })).status, 304);
+  assert.equal((await ask('/places/a-place/gone.json', files, dev)).status, 404);
+  assert.equal((await ask('/places/a-place/latest.json', files)).status, 404);
 });
 
 test('data files have addresses that stay the same', async () => {
@@ -92,9 +170,9 @@ test('data files have addresses that stay the same', async () => {
   for (const [path, body] of [
     ['/places.geojson', 'every place'],
     ['/organisations.json', 'every organisation'],
-    ['/places/a-place.json', 'the place'],
-    ['/places/a-place/buildings.geojson', 'buildings'],
-    ['/places/a-place/plants.geojson', 'plants'],
+    ['/place/a-place.json', 'the place'],
+    ['/place/a-place/buildings.geojson', 'buildings'],
+    ['/place/a-place/plants.geojson', 'plants'],
   ]) {
     const answer = await ask(path, files);
     assert.equal(await answer.json(), body);
@@ -104,8 +182,8 @@ test('data files have addresses that stay the same', async () => {
 });
 
 test('data that is not there says so in JSON', async () => {
-  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/page.json': page };
-  for (const path of ['/places/no-place.json', '/places/a-place/page.json', '/places/a-place/toString.json', '/other.json']) {
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/models/1/pages.json': page };
+  for (const path of ['/place/no-place.json', '/place/a-place/pages.json', '/place/a-place/toString.json', '/other.json']) {
     const answer = await ask(path, files);
     assert.equal(answer.status, 404);
     assert.deepEqual(await answer.json(), { error: 'Not found' });
@@ -119,5 +197,5 @@ test('only what is under places/ can be read', async () => {
 });
 
 test('nothing can be sent', async () => {
-  assert.equal((await ask('/places/a-place/latest.json', {}, { method: 'PUT', body: 'x' })).status, 405);
+  assert.equal((await ask('/place/a-place/latest.json', {}, { method: 'PUT', body: 'x' })).status, 405);
 });

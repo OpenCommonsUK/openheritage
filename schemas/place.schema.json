@@ -32,6 +32,20 @@
       "additionalProperties": false
     },
     "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the map opens. The whole area if left out."},
+    "walks": {
+      "type": "array",
+      "description": "Walks to show, in this order.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/slug", "description": "The end of its address, such as openheritage.uk/place/clumber-park/walk/history-walk, so don't change it. Each walk here needs a different one."},
+          "name": {"type": "string", "minLength": 1, "description": "A short name, without the name of the place."},
+          "osm": {"type": "string", "pattern": "^r[0-9]+$", "description": "The route's relation on OpenStreetMap."}
+        },
+        "required": ["id", "name", "osm"],
+        "additionalProperties": false
+      }
+    },
     "sentinel": {
       "type": "object",
       "description": "Satellite pictures for the seasons.",
