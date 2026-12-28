@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/places.schema.json",
+  "$id": "https://openheritage.uk/schema/places.schema.json",
   "title": "Places",
   "description": "Every heritage place, one line each, in order of id. This is the only home for general facts about a place.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],

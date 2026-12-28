@@ -1,10 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-place.schema.json",
+  "$id": "https://openheritage.uk/schema/published-place.schema.json",
   "title": "Published place",
   "description": "One place at openheritage.uk/place/<slug>.json: its facts, and where to find everything else. Made by the build.",
+  "allOf": [{"$ref": "published-common.schema.json#/$defs/place_facts"}],
   "type": "object",
   "properties": {
+    "$schema": {"$ref": "published-common.schema.json#/$defs/schema"},
     "id": {
       "$ref": "common.schema.json#/$defs/slug"
     },

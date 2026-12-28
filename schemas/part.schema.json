@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/part.schema.json",
+  "$id": "https://openheritage.uk/schema/part.schema.json",
   "title": "Shared part",
   "description": "A small thing used in many places, such as a bench. Its shape is in part.scad beside it.",
   "type": "object",

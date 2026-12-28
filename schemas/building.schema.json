@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/building.schema.json",
+  "$id": "https://openheritage.uk/schema/building.schema.json",
   "title": "Building",
   "description": "One standing building: a GeoJSON Feature, with a model beside its properties if it has a shape of its own. These files are in buildings/, with plain names such as chapel.geojson, and the building's ids elsewhere go inside.",
   "allOf": [{"$ref": "https://geojson.org/schema/Feature.json"}],

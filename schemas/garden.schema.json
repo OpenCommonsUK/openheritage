@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/garden.schema.json",
+  "$id": "https://openheritage.uk/schema/garden.schema.json",
   "title": "Garden",
   "description": "One garden, bed by bed. Walls and fences are in barriers.geojson, and its name and the words for visitors are in guide.geojson.",
   "allOf": [

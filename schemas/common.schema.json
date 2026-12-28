@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/common.schema.json",
+  "$id": "https://openheritage.uk/schema/common.schema.json",
   "title": "Shared definitions",
   "description": "Pieces used by the other schemas.",
   "$defs": {

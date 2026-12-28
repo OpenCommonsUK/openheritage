@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/barriers.schema.json",
+  "$id": "https://openheritage.uk/schema/barriers.schema.json",
   "title": "Walls and hedges",
   "description": "Walls, hedges and weirs as OpenStreetMap barrier lines.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],

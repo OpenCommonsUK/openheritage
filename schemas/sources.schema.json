@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/sources.schema.json",
+  "$id": "https://openheritage.uk/schema/sources.schema.json",
   "title": "Shared sources",
   "description": "Sources that many places use, in order of name. A place's datapackage.json gives the name, what it was used for and when it was read, and the rest comes from here.",
   "type": "object",

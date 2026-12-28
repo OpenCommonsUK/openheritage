@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/buildings.schema.json",
+  "$id": "https://openheritage.uk/schema/buildings.schema.json",
   "title": "Surveyed buildings",
   "description": "Building shapes measured by laser survey, one feature for each block or chimney, tagged with OpenStreetMap Simple 3D Buildings tags (https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings). Built by the survey scripts, so correct a building by giving it a file in buildings/ instead of editing this.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],

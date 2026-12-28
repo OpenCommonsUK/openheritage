@@ -6,7 +6,8 @@ Finished models are never kept in git. When a change is merged, [a workflow](../
 
 1. The workflow looks at what has changed since the last time it finished. A change to one place builds that place. A change to `data/models/shared/`, `schemas/` or `pipeline/` could show up anywhere, so it builds every place.
 2. Only files that came out different are sent. Every file keeps one address, such as `https://files.openheritage.uk/place/clumber-park/photo/thumbs.json`.
-3. `place/clumber-park/latest.json` gets a new version for that kind of file. The map reads it first, so visitors see the change within a minute or so.
+3. The [schemas](../schemas) are sent too, because every data file links to the one it follows.
+4. `place/clumber-park/latest.json` gets a new version for that kind of file. The map reads it first, so visitors see the change within a minute or so.
 
 Copies of files are kept in Cloudflare and in browsers for up to an hour. So that nobody gets some old files and some new ones, the map adds the version to the addresses it asks for, as in `thumbs.json?v=3b9eb46468804a59`. R2 takes no notice of it, but it means that a copy from before the change is never used. Anyone else can leave it off, and may get a file that is up to an hour old.
 

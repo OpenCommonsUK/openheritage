@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/model.schema.json",
+  "$id": "https://openheritage.uk/schema/model.schema.json",
   "title": "Model",
   "description": "A building's shape. Lengths are in metres. x and y run along the ground and z is height, all measured from the point in the file's geometry. Turns are in degrees, anticlockwise seen from above.",
   "type": "object",

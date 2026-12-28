@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/published-nation.schema.json",
+  "title": "Published nation",
+  "description": "openheritage.uk/nation/<id>.json: the places in one nation.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "published-common.schema.json#/$defs/schema"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many places there are."
+    },
+    "url": {
+      "$ref": "published-common.schema.json#/$defs/url"
+    },
+    "json_url": {
+      "$ref": "published-common.schema.json#/$defs/json_url",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "$ref": "published-common.schema.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "published-common.schema.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "published-common.schema.json#/$defs/attribution"
+    },
+    "places": {
+      "type": "array",
+      "items": {"$ref": "published-common.schema.json#/$defs/listed_place"},
+      "description": "The places, in order of name."
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "count",
+    "url",
+    "json_url",
+    "places",
+    "licence",
+    "licence_url",
+    "attribution"
+  ],
+  "additionalProperties": false
+}

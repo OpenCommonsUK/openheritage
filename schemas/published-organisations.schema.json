@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-organisations.schema.json",
+  "$id": "https://openheritage.uk/schema/published-organisations.schema.json",
   "title": "Published organisations",
   "description": "openheritage.uk/organisations.json: the bodies that look after places, and where each one works. Made by the build.",
   "type": "object",
   "properties": {
+    "$schema": {"$ref": "published-common.schema.json#/$defs/schema"},
     "url": {"type": "string", "pattern": "^https://openheritage\\.uk/", "description": "The address of this file."},
     "licence": {"type": "string", "description": "The licence of this file."},
     "licence_url": {"type": "string", "format": "uri", "description": "Where to read it."},

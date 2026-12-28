@@ -2,7 +2,7 @@
 import list from '../data/datapackage.json' with { type: 'json' };
 import shared from '../data/sources.json' with { type: 'json' };
 import { licence, SOFTWARE } from '../site/js/credits.js';
-import { SITE, about, breadcrumb, escaped, layout, link } from './layout.js';
+import { SITE, about, breadcrumb, escaped, layout, link, schema } from './layout.js';
 
 const terms = (id) => licence(id, (url, name) => ({ url, name })).map((t) => (t.url ? link(t.url, t.name) : escaped(t)));
 const table = (kind, columns, rows) =>
@@ -38,6 +38,7 @@ const LISTED = list.sources.map((one) => {
 });
 
 export const listSourcesData = ({ terms }) => ({
+  $schema: schema('sources'),
   url: `${SITE}/sources`,
   json_url: `${SITE}/sources.json`,
   ...terms,
