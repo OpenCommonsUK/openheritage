@@ -96,7 +96,7 @@ def test_two_files_cannot_claim_the_same_id(folder, ids):
     assert "is in another.geojson already. If they are the same building, keep one file" in problems(folder)
 
 
-@pytest.mark.parametrize("name", ["photos", "sources", "walk"])
+@pytest.mark.parametrize("name", ["landscape", "model", "photo", "sources", "walk"])
 def test_nothing_can_have_an_address_the_site_uses(folder, name):
     (folder / SUNDIAL).rename(folder / f"buildings/{name}.geojson")
     change(folder / f"buildings/{name}.geojson", lambda f: f.update(id=name))

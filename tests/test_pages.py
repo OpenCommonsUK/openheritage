@@ -55,7 +55,7 @@ def test_photographs_say_their_licence_and_who_took_them(made):
     chapel = made["things"]["chapel"]["schema_org"]["@graph"][1]
     assert chapel["@type"] == ["LandmarksOrHistoricalBuildings", "Church"]
     for image in chapel["image"]:
-        assert image["contentUrl"].startswith("https://openheritage.uk/place/clumber-park/photos/")
+        assert image["contentUrl"].startswith("https://openheritage.uk/place/clumber-park/photo/")
         assert image["acquireLicensePage"].startswith("https://")
     assert "https://creativecommons.org/licenses/by-sa/2.0/" in {image.get("license") for image in chapel["image"]}
     assert "null" not in json.dumps(made)

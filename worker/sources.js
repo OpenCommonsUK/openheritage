@@ -16,9 +16,9 @@ const source = (s) =>
 // site/js/sources.js puts the picture in the first cell.
 const photo = (id, p) => [`<span data-photo="${id}"></span>`, link(p.url, p.title), escaped(p.by), terms(p.license)];
 
-// `head` is put in the head, `bar` links the OpenCommons sites, `home` is the place's own address, and `photos` is the
-// folder of its photos.
-export const sources = ({ name, home, head, bar, page, photos }) => `<!doctype html>
+// `head` is put in the head, `bar` links the OpenCommons sites, `home` is the place's own address, and `small` is the
+// file that holds the small copies of its photos.
+export const sources = ({ name, home, head, bar, page, small }) => `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8" />
@@ -53,7 +53,7 @@ ${bar}
   </ul>
   <h2>Photos</h2>
   <p>Each photo keeps its own licence and is not part of the ODbL data.</p>
-  <div id="photos" data-from="${photos}">
+  <div id="photos" data-from="${small}">
   ${table(
     'photos',
     ['Photo', 'Title', 'By', 'Licence'],

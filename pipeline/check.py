@@ -14,7 +14,7 @@ from .scene import Scene
 from .shapes import Problem
 from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
-TAKEN = {"photos", "sources", "walk"}  # openheritage.uk/place/<slug>/ has something else at each of these
+TAKEN = {"landscape", "model", "photo", "sources", "walk"}  # openheritage.uk/place/<slug>/ has something else at each of these
 
 MOST_MEGABYTES = 10  # for one hand-made model
 MOST_TRIANGLES = 60_000  # for one building

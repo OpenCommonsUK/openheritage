@@ -47,7 +47,7 @@ function lockWebgl() {
 async function words() {
   await findLatest();
   const [page, walks, listed, thumbs] = await Promise.all(
-    ['page.json', 'landscape/walks.json', 'landscape/listed.json', 'photos/thumbs.json'].map(json),
+    ['page.json', 'landscape/walks.json', 'landscape/listed.json', 'photo/thumbs.json'].map(json),
   );
   const known = new Map(page.walks?.map((w) => [w.osm, w.id])); // the walks' own addresses
   D = { ...page, walks: walks.map((w) => ({ ...w, address: known.has(w.id) ? `walk/${known.get(w.id)}` : w.id })), listed };
@@ -608,7 +608,7 @@ function shots(ids) {
     bar = el('div', { className: 'shots' }),
     show = (p) => {
       f.replaceChildren(
-        el('img', { src: file(`photos/${p.id}.webp`), alt: p.title, width: p.width, height: p.height }),
+        el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height }),
         credit(p),
       );
       for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.i === String(p.id));

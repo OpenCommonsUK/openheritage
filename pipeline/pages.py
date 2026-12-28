@@ -196,7 +196,7 @@ def _images(facts, ids, photos):
         _tidy(
             {
                 "@type": "ImageObject",
-                "contentUrl": f"{facts['url']}/photos/{name}.webp",
+                "contentUrl": f"{facts['url']}/photo/{name}.webp",
                 "name": photo["title"],
                 "width": photo["width"],
                 "height": photo["height"],

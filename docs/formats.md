@@ -46,7 +46,7 @@ New fields that can be left out don't break anything, so they don't change the n
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `built.json` | Which triangles belong to which building, and what to say about each |
-| `latest.json` | Which folder holds each kind of file. On the public map they are in [folders named by version](publishing.md) |
+| `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each](publishing.md) |
 | `landscape/` | The ground, trees, water and paths. Made by scripts that aren't in this repository yet |
 | `photos/` | Small copies of the photographs, made the same way |
 

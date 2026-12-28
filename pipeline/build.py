@@ -15,9 +15,9 @@ from .scene import Scene
 BUILD = ROOT / "build"
 NEAR, FAR = 100, 25  # steps to the metre for features under and over 325 m from their middle
 HERE = {
-    "models": ".",
+    "model": ".",
     "landscape": "landscape",
-    "photos": "photos",
+    "photo": "photos",
 }  # where the map finds each kind. publish.py uses other folders
 FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
 

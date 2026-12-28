@@ -3,16 +3,16 @@ import { escaped, sources } from './sources.js';
 // Answers for openheritage.uk. Files in site/ are served without this, except for the front page.
 const FIRST = 'clumber-park'; // the front page shows this place until there is a map of them all
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
-const KINDS = ['models', 'landscape', 'photos']; // a place can be shown once all of these have been published
-// Data files for other people, and the folder of a version that each one is in. docs/data.md describes them.
+const KINDS = ['model', 'landscape', 'photo']; // a place can be shown once all of these have been published
+// Data files for other people, and the folder that each one is in. docs/data.md describes them.
 const DATA = {
-  'buildings.geojson': 'models',
-  'former-buildings.geojson': 'models',
-  'guide.geojson': 'models',
+  'buildings.geojson': 'model',
+  'former-buildings.geojson': 'model',
+  'guide.geojson': 'model',
   'plants.geojson': 'landscape',
-  'credits.json': 'models',
-  'buildings.glb': 'models',
-  'former-buildings.glb': 'models',
+  'credits.json': 'model',
+  'buildings.glb': 'model',
+  'former-buildings.glb': 'model',
 };
 const OSM = /^[nwr]\d+$/; // anything else on the map can be opened by its OpenStreetMap id
 const HOUR = 'public, max-age=3600';
@@ -25,23 +25,37 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/') return moved(url, `/place/${FIRST}`, 302);
     if (LISTS.has(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
-    // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
-    if (!env.FILES && url.pathname.startsWith('/places/')) return stored(request, env, url.pathname.slice(1));
     const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
     if (!slug) return missing(url);
-    const latest = await read(env, `places/${slug}/latest.json`);
-    if (!latest || !KINDS.every((kind) => latest[kind])) return missing(url);
+    const latest = await current(env, slug);
+    if (!latest) return missing(url);
     if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
-    const photo = rest?.match(/^\/photos\/(\d+\.webp)$/)?.[1];
-    if (photo) return stored(request, env, `places/${slug}/${latest.photos}/${photo}`, HOUR);
+    const photo = rest?.match(/^\/photo\/([a-z0-9-]+\.webp)$/)?.[1];
+    if (photo) return stored(request, env, `${latest.photo}/${photo}`, HOUR);
+    // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
+    if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
     if (!rest) return page(request, env, slug, latest);
-    if (rest === '.json') return stored(request, env, `places/${slug}/${latest.models}/place.json`, HOUR);
+    if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR);
     const name = rest.slice(1);
     if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
     if (!Object.hasOwn(DATA, name)) return missing(url);
-    return stored(request, env, `places/${slug}/${latest[DATA[name]]}/${name}`, HOUR);
+    return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR);
   },
 };
+
+// The folders that hold a place's files, and the version of each, or nothing if some haven't been sent.
+async function current(env, slug) {
+  const latest = await read(env, `place/${slug}/latest.json`);
+  if (KINDS.every((kind) => latest?.[kind])) {
+    const folders = KINDS.map((kind) => [kind, `place/${slug}/${latest[kind]}`]);
+    return { ...Object.fromEntries(folders), versions: latest.versions };
+  }
+  // Until Clumber Park has been sent to its new addresses. Remove this once it has.
+  const old = await read(env, `places/${slug}/latest.json`);
+  if (!old?.models || !old.landscape || !old.photos) return null;
+  const [model, landscape, photo] = [old.models, old.landscape, old.photos].map((folder) => `places/${slug}/${folder}`);
+  return { model, landscape, photo };
+}
 
 async function read(env, key) {
   return (await env.BUILDS.get(key))?.json();
@@ -50,7 +64,7 @@ async function read(env, key) {
 // The map's page, with the name and description of the place, or of one thing or walk in it, already there for search engines and
 // link previews. The map opens whatever is in the address.
 async function page(request, env, slug, latest, id) {
-  const built = (name) => read(env, `places/${slug}/${latest.models}/${name}`);
+  const built = (name) => read(env, `${latest.model}/${name}`);
   // A place that was published before there was a pages.json only has its own page.
   const {
     place,
@@ -77,14 +91,18 @@ async function page(request, env, slug, latest, id) {
   if (id === 'sources') {
     const [page, links] = await Promise.all([built('page.json'), bar()]);
     const words = `<title>${escaped(title)} - OpenHeritage</title>${meta('name', 'description', description)}`;
-    const photos = `${env.FILES || ''}/places/${slug}/${latest.photos}`;
-    return new Response(sources({ name: place.name, home: `/place/${slug}`, head: words + head, bar: links, page, photos }), {
+    const version = latest.versions?.photo;
+    // The same address that the map uses, so that a browser only gets it once.
+    const small = `${env.FILES || ''}/${latest.photo}/thumbs.json${version ? `?v=${version}` : ''}`;
+    return new Response(sources({ name: place.name, home: `/place/${slug}`, head: words + head, bar: links, page, small }), {
       headers,
     });
   }
   const [map, links] = await Promise.all([env.ASSETS.fetch(new Request(new URL('/', request.url))), bar()]);
+  const told = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
   const answer = new HTMLRewriter()
     .on('html', { element: (e) => void (env.FILES && e.setAttribute('data-files', env.FILES)) })
+    .on('html', { element: (e) => void e.setAttribute('data-latest', JSON.stringify(told)) })
     .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
     .on('#name', { element: (e) => void e.setInnerContent(place.name) })
@@ -114,8 +132,7 @@ async function bar() {
 // Nothing in the data can end the script early.
 const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
-// A file that the pipeline published. It was stored with its own type, encoding and cache-control. The addresses that
-// people are given lead to a different version after each change, so those are kept for less time.
+// A file that the pipeline published. It was stored with its own type, encoding and cache-control.
 async function stored(request, env, key, cache) {
   const object = await env.BUILDS.get(key, { onlyIf: request.headers });
   if (!object) return missing(new URL(request.url));

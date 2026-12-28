@@ -1,5 +1,6 @@
 """Publishing, with a dictionary in place of R2."""
 
+import hashlib
 import json
 import subprocess
 
@@ -17,7 +18,9 @@ class Pretend:
         self.files, self.order = {}, []
 
     def names(self, start):
-        return {name for name in self.files if name.startswith(start)}
+        return {
+            name: hashlib.md5(p.squeezed(name, body)).hexdigest() for name, body in self.files.items() if name.startswith(start)
+        }
 
     def read(self, name):
         return (json.loads(self.files[name]), str(hash(self.files[name]))) if name in self.files else (None, None)
@@ -49,24 +52,25 @@ def bucket(tmp_path, monkeypatch):
 
 
 def current(bucket):
-    return json.loads(bucket.files["places/a-place/latest.json"])
+    return json.loads(bucket.files["place/a-place/latest.json"])
 
 
 def test_the_map_is_pointed_at_a_build_only_once_it_is_all_there(bucket):
     p.publish(bucket, ["a-place"])
-    folder = current(bucket)["models"]
-    assert bucket.order == [f"places/a-place/{folder}/page.json", "places/a-place/latest.json", *LISTS]
+    assert bucket.order == ["place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
 
 
-def test_nothing_is_sent_twice_and_old_builds_stay(bucket):
+def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
     p.publish(bucket, ["a-place"])
     first, sent = current(bucket), len(bucket.order)
     p.publish(bucket, ["a-place"])
     assert bucket.order[sent:] == LISTS  # small, and they always have one name
     bucket.says = "two"
     p.publish(bucket, ["a-place"])
-    assert current(bucket) != first
-    assert f"places/a-place/{first['models']}/page.json" in bucket.files
+    assert bucket.order[-4:] == ["place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
+    assert bucket.files["place/a-place/model/page.json"] == b'"two"'
+    assert current(bucket)["model"] == first["model"] == "model"
+    assert current(bucket)["versions"] != first["versions"]
     bucket.says = "one"  # the change was undone in git
     p.publish(bucket, ["a-place"])
     assert current(bucket) == first
@@ -82,12 +86,12 @@ def test_models_and_landscape_leave_each_other_alone(bucket, tmp_path):
     p.publish_by_hand(bucket, "a-place")
     assert bucket.files["places.geojson"] == b'["a-place"]'  # only now is there enough to show
     before = current(bucket)
-    assert f"places/a-place/{before['landscape']}/plants.geojson" in bucket.files
-    assert set(before) == {"models", "landscape", "photos"}
+    assert "place/a-place/landscape/plants.geojson" in bucket.files
+    assert set(before["versions"]) == {"model", "landscape", "photo"}
     bucket.says = "two"
     p.publish(bucket, ["a-place"])
-    after = current(bucket)
-    assert (after["landscape"], after["photos"]) == (before["landscape"], before["photos"])
+    before["versions"].pop("model"), (after := current(bucket))["versions"].pop("model")
+    assert after == before
     assert not any("landscape" in name for name in p.models("a-place"))
 
 

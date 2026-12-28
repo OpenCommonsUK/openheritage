@@ -13,7 +13,7 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | `/place/clumber-park/plants.geojson` | Every tree and plant. It is large: 161,000 points for Clumber Park, 2 MB to download and 37 MB once opened |
 | `/place/clumber-park/credits.json` | Sources and photographs, with their licences |
 | `/place/clumber-park/buildings.glb`, `former-buildings.glb` | The 3D models, as glTF |
-| `/place/clumber-park/photos/13926973.webp` | One photograph, by its id in `credits.json` |
+| `/place/clumber-park/photo/13926973.webp` | One photograph, by its id in `credits.json` |
 
 Add `.json` to a place's page to get its data.
 
