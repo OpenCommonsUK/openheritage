@@ -2,7 +2,7 @@
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 import { PLACE, REPOSITORY, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
 import { elevFlat, elevGrid } from './terrain.js';
-import { startTiles, groundTile, hillTile } from './tiles.js';
+import { startTiles, prepareTiles, groundTile, hillTile, UNDER } from './tiles.js';
 import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { TOWNS } from './towns.js';
@@ -128,6 +128,7 @@ async function start() {
       version: 8,
       sources: {
         ground: { type: 'raster', tiles: [tiles()], tileSize: phone ? 1024 : 512, minzoom: phone ? 3 : 5, maxzoom: 19 },
+        under: { type: 'raster', tiles: [tiles()], tileSize: phone ? 1024 : 512, minzoom: UNDER, maxzoom: UNDER },
         hills: { type: 'raster-dem', tiles: ['hills://{z}/{x}/{y}'], tileSize: 256, maxzoom: 15, encoding: 'terrarium' },
         walk: { type: 'geojson', data: empty },
         sel: { type: 'geojson', data: empty },
@@ -135,6 +136,7 @@ async function start() {
       },
       layers: [
         { id: 'sea', type: 'background', paint: { 'background-color': '#102c3a' } },
+        { id: 'under', type: 'raster', source: 'under', paint: { 'raster-fade-duration': 0 } }, // seen until sharper ground is ready
         { id: 'ground', type: 'raster', source: 'ground', paint: { 'raster-fade-duration': 0 } },
         { id: 'former-fill', type: 'fill', source: 'former', paint: { 'fill-color': '#fff7e0', 'fill-opacity': 0.2 } },
         {
@@ -221,6 +223,7 @@ async function start() {
   prepare(FE, tags, D, W.built);
   far();
   $('load').hidden = true;
+  ready();
   pace();
   window.heritage = { map, W, S, go, open, view, D };
   if (S.past) {
@@ -237,6 +240,7 @@ async function start() {
   if (!S.moved) go(D.view, 6500);
   hint();
 }
+const ready = () => prepareTiles(D.extent, SEASONS[S.season].toLowerCase(), phone);
 const tiles = () => `ground://{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
 function pad() {
   return small.matches ? { left: 0, top: 0, right: 0, bottom: sheet() } : { left: 368, top: 0, right: 0, bottom: 0 };
@@ -1246,7 +1250,8 @@ function setSeason(i) {
   S.season = i;
   seasonMenu.show(i);
   if (!map) return;
-  map.getSource('ground').setTiles([tiles()]);
+  for (const source of ['ground', 'under']) map.getSource(source).setTiles([tiles()]);
+  ready();
   seasonFrom(from, i);
   if (still.matches) return seasonFade(1);
   const t0 = performance.now(),
