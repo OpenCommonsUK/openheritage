@@ -716,7 +716,7 @@ const osmLinks = (ids) =>
   );
 const listLinks = (entries) => many((entries || []).map((n) => (listing(n) ? link(listing(n), n) : n)));
 const ending = (p) => `${p.former.end[0].toUpperCase() + p.former.end.slice(1)} in ${p.former.ended}`;
-// Opens an issue on GitHub with the name already filled in. Left out while the repository is private.
+// Opens an issue on GitHub with the name already filled in. Left out if there is no REPOSITORY.
 const fix = (name) => {
   if (!REPOSITORY) return '';
   const about = new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name });

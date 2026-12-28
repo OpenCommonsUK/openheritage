@@ -53,7 +53,15 @@ done
 
 `npm test` tests the Worker.
 
-While this repository is private, the site doesn't link to it. To show the "Suggest a fix" links, set `REPOSITORY` in [site/js/frame.js](../site/js/frame.js).
+The "Suggest a fix" links go to the repository named by `REPOSITORY` in [site/js/frame.js](../site/js/frame.js).
+
+## Who can make something go live
+
+Everything that reaches `main` goes live, so only maintainers can put it there.
+
+- **`main` has two sets of rules**, in Settings, then Rules. One needs a pull request approved by someone who can write here, and lets repository admins past. The other stops everyone, admins too, from deleting `main` or rewriting its history.
+- **A pull request from a fork** is checked without any secret, after a maintainer lets the check run. Nothing it makes is published.
+- **Cloudflare** only builds `main`. Turning on its preview builds would run code from other branches with a Cloudflare key, so leave them off.
 
 ## Setting it up
 
@@ -61,7 +69,7 @@ The workflow needs a key that can write to the `openheritage-builds` bucket and 
 
 1. In Cloudflare, open [R2 API tokens](https://dash.cloudflare.com/?to=/:account/r2/api-tokens) and create an account token. Choose "Object Read & Write", and apply it to `openheritage-builds` only.
 2. On GitHub, open Settings, then Environments, and make one called `publish`. Limit its deployment branches to `main`.
-3. Add two secrets to that environment: `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`.
+3. Add two secrets to that environment: `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`. Don't add them to the repository's own secrets, because code on any branch here can read those.
 
 Pull requests never get the key. They are built by [the check](../.github/workflows/check.yml), which has no secrets. The key can be used by anything merged into `main`, so changes to `.github/`, `pipeline/` and the `requirements` files always need a person to read them first.
 
