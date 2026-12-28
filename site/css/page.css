@@ -529,3 +529,230 @@ footer {
 .footer-inner p {
   margin: 0;
 }
+/* The page about the data */
+.lede + p {
+  margin: 0;
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2.5rem;
+  margin: 1.75rem 0 2.5rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--color-border);
+}
+.ways h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.ways p {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--color-muted);
+}
+.ways ul,
+.with-contents aside ul,
+.reference .files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ways li {
+  padding: 0.2rem 0;
+}
+.with-contents {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: 3.5rem;
+}
+.with-contents aside {
+  order: 2;
+  font-size: var(--text-sm);
+}
+.with-contents aside nav {
+  position: sticky;
+  top: 1.25rem;
+}
+.with-contents aside ul {
+  margin-top: 0.4rem;
+  border-left: 1px solid var(--color-border);
+}
+.with-contents aside li {
+  padding: 0.2rem 0 0.2rem 0.8rem;
+}
+.with-contents aside a:not(:hover) {
+  text-decoration: none;
+}
+.reference h2 {
+  margin: 2.75rem 0 0.6rem;
+  scroll-margin-top: 1rem;
+}
+.reference h2:first-child {
+  margin-top: 0;
+}
+.reference p,
+.reference ul {
+  margin: 0 0 0.8rem;
+}
+.reference ul {
+  padding-left: 1.2rem;
+}
+.reference li {
+  margin: 0.35rem 0;
+}
+.reference code {
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.reference .facts {
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+}
+.reference .files {
+  margin-bottom: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.reference .files li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  margin: 0;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.files b {
+  font-weight: 500;
+}
+.files .size {
+  color: var(--color-muted);
+}
+.code {
+  position: relative;
+  margin: 0 0 1rem;
+}
+.code pre {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--color-panel-bg);
+  font-size: var(--text-sm);
+}
+.code pre code {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+.wrap pre {
+  padding-right: 4rem;
+  white-space: pre-wrap;
+}
+.wrap pre code {
+  overflow-wrap: anywhere;
+}
+.copy {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: var(--color-panel-bg);
+  color: var(--color-link);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.copy:hover {
+  text-decoration: underline;
+}
+.choose {
+  margin: 0 0 0.8rem;
+}
+.choose select {
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-link);
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  cursor: pointer;
+}
+.reference details {
+  margin: 0 0 1rem;
+}
+.reference summary {
+  color: var(--color-link);
+  cursor: pointer;
+}
+.reference td {
+  vertical-align: top;
+}
+.reference td:first-child code {
+  white-space: nowrap;
+}
+.fields td:last-child,
+.fields th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 1.25rem 0 1.75rem;
+    padding: 0;
+  }
+  .ways section {
+    padding: 0.9rem 0;
+  }
+  .ways section + section {
+    border-top: 1px solid var(--color-border);
+  }
+  .ways ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .ways li {
+    padding: 0.3rem 0;
+  }
+  .with-contents {
+    display: block;
+  }
+  .with-contents aside {
+    margin-bottom: 2rem;
+    font-size: inherit;
+  }
+  .with-contents aside nav {
+    position: static;
+  }
+  .with-contents aside ul {
+    columns: 2;
+    border: 0;
+  }
+  .with-contents aside li {
+    padding: 0.3rem 0;
+    break-inside: avoid;
+  }
+  .reference .files li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .where {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .reference .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+  .reference .facts dd {
+    margin-bottom: 0.6rem;
+  }
+  .reference th,
+  .reference td {
+    padding-inline: 0.4rem;
+  }
+  .choose select {
+    font-size: 16px; /* anything smaller makes an iPhone zoom in */
+  }
+  .code:not(.wrap):has(.copy:not([hidden])) pre {
+    padding-top: 2rem;
+  }
+}

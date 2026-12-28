@@ -257,6 +257,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
   const pages = (await Promise.all(index.map((path) => locs(path)))).flat();
   assert.deepEqual(pages.toSorted(), [
     '/',
+    '/data',
     '/nation/england',
     '/nation/northern-ireland',
     '/nation/wales',

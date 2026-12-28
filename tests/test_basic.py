@@ -129,6 +129,16 @@ def test_walls_get_their_height_and_say_when_it_is_assumed(survey):
     assert (hedge["height"], hedge["source:height"]) == (measure.USUAL["hedge"], "assumed")
 
 
+def test_a_wall_up_a_hillside_is_cut_into_level_steps():
+    slope = lambda x, y: (np.asarray(x) * 0.25, None)  # the ground rises 1 m in every 4 m east
+    line = np.array([(0.0, 0.0), (40.0, 0.0), (40.0, 30.0)])
+    stepped = measure._stepped(line, slope)
+    assert len(stepped) == 22 and stepped[1] == pytest.approx([2, 0])  # 20 steps up the hill, and one stretch along it
+    assert (stepped[[0, 20, 21]] == line).all()
+    steep = measure._stepped(np.array([(0.0, 0.0), (0.0, 0.0), (8.0, 0.0)]), lambda x, y: (np.asarray(x) * 3, None))
+    assert len(steep) == 6  # never shorter than 2 m, however steep
+
+
 def test_the_two_files_follow_their_schemas(survey, tmp_path):
     survey(house)
     corners = [(38, 28), (50, 28), (50, 52), (38, 52)]

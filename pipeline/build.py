@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 
-from .downloads import MEASURED, attribution, write_downloads
+from .downloads import MEASURED, SITE, attribution, write_downloads
 from .gltf import write_glb
 from .page import make_page, write_page
 from .pages import write_pages
@@ -46,8 +46,8 @@ def build(slug):
 
 
 def notice(place):
-    """The credits every copy of a model has to carry."""
-    return f"Open Database License 1.0. {attribution(place.package['sources'])}"
+    """The licence and credit that every copy of a model carries."""
+    return f"Open Database License 1.0. {attribution(f'{SITE}/place/{place.slug}/sources')}"
 
 
 def write_map_model(path, scene):
