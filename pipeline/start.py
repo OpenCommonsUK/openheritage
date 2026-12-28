@@ -88,7 +88,8 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
         tags, elements = _from_openstreetmap(place, osm_id)
     if osm_id in place.surveyed:
         zero, ground, model = _from_survey(place.surveyed[osm_id])
-        how, guessed, sources = "Shape and heights from the laser survey.", [], ["environment-agency-lidar", "openstreetmap"]
+        how, laser = ("Shape and heights from the laser survey.", _known("measured", "environment-agency-lidar"))
+        evidence = {"position": laser, "outline": laser, "heights": laser, "details": {"basis": "guess"}}
     else:
         if ground is None:
             raise Problem(
@@ -96,10 +97,12 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
             )
         if osm_id:
             zero, model = _from_outline(elements, tags)
-            how, guessed, sources = "Outline from OpenStreetMap. Heights are a guess.", ["Heights", "Roof"], ["openstreetmap"]
+            how, mapped = ("Outline from OpenStreetMap. Heights are a guess.", _known("recorded", "openstreetmap"))
+            evidence = {"position": mapped, "outline": mapped, "heights": {"basis": "guess"}, "details": {"basis": "guess"}}
         else:
             zero, model = to_grid(at[::-1]), _block()
-            how, guessed, sources = "A plain block to begin with.", ["Everything"], []  # the check asks for a source
+            how = "A plain block to begin with."
+            evidence = {name: {"basis": "guess"} for name in ("position", "outline", "heights", "details")}
     properties = {"name": tags.get("name", name.replace("-", " ").capitalize())}
     if osm_id:
         properties["osm"] = osm_id
@@ -108,7 +111,11 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     if "wikidata" in tags:
         properties["wikidata"] = tags["wikidata"]
     properties |= {tag: tags[tag] for tag in KEPT_TAGS if tag in tags}
-    properties |= {"ele": round(float(ground), 2), "how": how, "guessed": guessed, "sources": sources}
+    if "start_date" in properties:
+        evidence["start_date"] = _known("recorded", "openstreetmap")
+    if "architect" in properties:
+        evidence["architect"] = _known("recorded", "openstreetmap")
+    properties |= {"ele": round(float(ground), 2), "how": how, "evidence": evidence}
     feature = {
         "type": "Feature",
         "format": newest("building"),
@@ -121,6 +128,10 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     path.with_suffix(".scad").write_text(_as_openscad(properties["name"], model["parts"]), encoding="utf-8")
     _write(path, feature)
     return path
+
+
+def _known(basis, source):
+    return {"basis": basis, "sources": [source]}
 
 
 def _as_openscad(name, parts):
@@ -147,12 +158,12 @@ def _block_as_openscad(p):
         return [f'lean_to({corners}, {_number(low)}, {_number(high)}, {looks}, up = "{up}", base = {_number(base)});']
     if shape == "box":
         (*low, base), (*high, height) = p["from"], p["to"]
-        outline, material = [low, [high[0], low[1]], high, [low[0], high[1]]], p["material"]
+        outline, material = ([low, [high[0], low[1]], high, [low[0], high[1]]], p["material"])
     else:
         outline, (base, height), material = p["outline"], p["z"], p["material"]
     if p.get("top", material) == material and shape == "box":
         return [f'material("{material}") box({_numbers(p["from"])}, {_numbers(p["to"])});']
-    lines, top = [f"outline = [{', '.join(map(_numbers, outline))}];"], p.get("top") or material
+    lines, top = ([f"outline = [{', '.join(map(_numbers, outline))}];"], p.get("top") or material)
     for looks, low, high in ((material, base, height - SKIN), (top, height - SKIN, height)):
         lines.append(
             f'material("{looks}") translate([0, 0, {_number(low)}]) linear_extrude({_number(high - low)}) polygon(outline);'

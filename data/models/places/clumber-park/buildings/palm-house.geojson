@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "palm-house",
   "geometry": {"type": "Point", "coordinates": [-1.06469356, 53.26800303]},
   "properties": {
@@ -13,9 +13,23 @@
     "ele": 46.14,
     "description": "At 137.5 m (451 ft) this is the longest glasshouse the National Trust looks after. The palm house in the middle came first, in 1897. The ranges either side grow vines, figs, peaches and ornamental plants, and the whole building was restored in 2023.",
     "how": "Length, height and roof slope come from the laser scan and the OpenStreetMap outline. The palm house front, its glazing bars, lantern and steps are drawn from photographs. The plants inside are a guess.",
-    "guessed": ["The plants inside"],
-    "sources": ["environment-agency-lidar", "openstreetmap", "historic-england-list", "wikimedia-commons"],
-    "photos": [13602510, 13602509, 105228969, 13602511, 13602512, 73104869, 34076782, 109848051],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The plants inside are a guess"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"], "note": "The palm house dates from 1897"}
+    },
+    "photos": [
+      "commons-13602510",
+      "commons-13602509",
+      "commons-105228969",
+      "commons-13602511",
+      "commons-13602512",
+      "commons-73104869",
+      "commons-34076782",
+      "commons-109848051"
+    ],
     "view": {"center": [-1.0641019, 53.26818177], "zoom": 18.9, "pitch": 66, "bearing": -15},
     "ground_view": {"center": [-1.06335263, 53.26829904], "zoom": 20.1, "pitch": 81, "bearing": -115.5}
   },

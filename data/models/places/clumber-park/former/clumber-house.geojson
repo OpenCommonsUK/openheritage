@@ -1,22 +1,8 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "clumber-house",
-  "geometry": {
-    "type": "GeometryCollection",
-    "geometries": [
-      {"type": "Point", "coordinates": [-1.063021, 53.26344052]},
-      {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [-1.06338576, 53.26321416], [-1.0632193, 53.26328477], [-1.06300669, 53.26340895], [-1.06296981, 53.26338169], [-1.06266016, 53.26348712],
-            [-1.0630728, 53.26381397], [-1.06372365, 53.26353143], [-1.06338576, 53.26321416]
-          ]
-        ]
-      }
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-1.063021, 53.26344052]},
   "properties": {
     "name": "Clumber House",
     "group": "Buildings",
@@ -30,11 +16,38 @@
     "today": "There is no house to see here. What you can visit is the lawn where it stood and the duke's study, now part of the café.",
     "drawn_as_in": "1908",
     "how": "The house is drawn pale so it cannot be taken for a building that stands today. The laser scan still shows the edges of the south, east and west fronts in the grass, so the ground plan is partly real. The arcades, towers, roofs and terrace are drawn from photographs of 1908, with heights estimated. The north side is a guess.",
-    "guessed": ["The north side", "Every height"],
-    "sources": ["environment-agency-lidar", "wikimedia-commons", "wikipedia", "historic-england-list"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The edges of three fronts still show in the grass"},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The north side is a guess"},
+      "heights": {"basis": "guess", "note": "Every height"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "1768/1778", "sources": ["parks-and-gardens-uk"]}]},
+      "end_date": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
+    },
+    "events": [
+      {"date": "1814", "what": "altered", "note": "By Benjamin Dean Wyatt", "sources": ["parks-and-gardens-uk"]},
+      {"date": "1829~", "what": "extended", "note": "A library by Sir Robert Smirke", "sources": ["parks-and-gardens-uk"]},
+      {"date": "1879-03", "what": "burned", "sources": ["wikipedia"]},
+      {"date": "1880/1886", "what": "rebuilt", "note": "To plans by Charles Barry the younger", "sources": ["wikipedia"]},
+      {"date": "1912", "what": "burned", "note": "Less badly than before", "sources": ["wikipedia"]},
+      {"date": "1928", "what": "closed", "sources": ["wikipedia"]}
+    ],
     "photos": [
-      179557514, 179557518, 179557512, 179557533, 179557523, 179556936, 179556926, 179556935, 179556925, 179556928, 179556934, 562564, 32676813,
-      32858040
+      "commons-179557514",
+      "commons-179557518",
+      "commons-179557512",
+      "commons-179557533",
+      "commons-179557523",
+      "commons-179556936",
+      "commons-179556926",
+      "commons-179556935",
+      "commons-179556925",
+      "commons-179556928",
+      "commons-179556934",
+      "commons-562564",
+      "commons-32676813",
+      "commons-32858040"
     ],
     "view": {"center": [-1.0630787, 53.26354435], "zoom": 17.75, "pitch": 66, "bearing": -22},
     "ground_view": {"center": [-1.06308655, 53.26318485], "zoom": 19, "pitch": 79, "bearing": -10},

@@ -30,7 +30,7 @@ export default {
     const latest = await current(env, slug);
     if (!latest) return missing(url);
     if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
-    const photo = rest?.match(/^\/photo\/([a-z0-9-]+\.webp)$/)?.[1];
+    const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+\.webp)$/)?.[1];
     if (photo) return stored(request, env, `${latest.photo}/${photo}`, HOUR);
     // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
     if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));

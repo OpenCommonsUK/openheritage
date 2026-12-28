@@ -52,7 +52,7 @@ async function words() {
   const known = new Map(page.walks?.map((w) => [w.osm, w.id])); // the walks' own addresses
   D = { ...page, walks: walks.map((w) => ({ ...w, address: known.has(w.id) ? `walk/${known.get(w.id)}` : w.id })), listed };
   TH = thumbs;
-  for (const id in D.photos) D.photos[id].id = +id;
+  for (const id in D.photos) D.photos[id].id = id;
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
   for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
   $('name').textContent = D.name;
@@ -613,6 +613,7 @@ function table(rows) {
   for (const [k, v] of rows) if (v != null && v !== '') d.append(el('dt', { textContent: k }), el('dd', {}, v));
   return d;
 }
+const ORIGINS = { commons: 'Wikimedia Commons', geograph: 'Geograph', inaturalist: 'iNaturalist', own: 'where it was given' };
 function credit(p) {
   return el(
     'figcaption',
@@ -620,7 +621,7 @@ function credit(p) {
     p.title + (p.year ? `, ${p.year}` : '') + '. ' + (p.by === 'Unknown' ? 'Photographer unknown' : 'By ' + p.by) + ', ',
     ...licence(p.license, link),
     ', ',
-    link(p.url, p.species ? 'iNaturalist' : 'Wikimedia Commons'),
+    link(p.url, ORIGINS[p.id.split('-')[0]]),
     '.',
   );
 }
@@ -634,7 +635,7 @@ function shots(ids) {
         el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height }),
         credit(p),
       );
-      for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.i === String(p.id));
+      for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.i === p.id);
     };
   for (const p of P) {
     const i = pic(p.id);
@@ -750,13 +751,14 @@ function open(q, move = true, replace = false) {
       table([
         ['OpenStreetMap', osmLinks(p.osm)],
         ['Listing', listLinks(p.listing)],
+        ['Since then', p.events && el('div', {}, ...p.events.map((e) => el('div', { textContent: e })))],
         ...(W && (p.model || p.osm) ? describe(p.model || split(p.osm)[0]).rows.filter(([k]) => k !== 'Model') : []),
       ]),
       el(
         'details',
         {},
         el('summary', { textContent: 'How it was made' }),
-        el('p', { textContent: p.how }),
+        p.how ? el('p', { textContent: p.how }) : null,
         p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
       ),
       fix(p.name),
@@ -767,7 +769,7 @@ function open(q, move = true, replace = false) {
         el(
           'details',
           {},
-          el('summary', { textContent: 'More photos on Wikimedia Commons' }),
+          el('summary', { textContent: 'More photos elsewhere' }),
           el(
             'ul',
             { className: 'plist' },
@@ -1148,13 +1150,20 @@ function setSeason(i) {
   requestAnimationFrame(f);
 }
 // Former buildings: today's view shows only their plan on the ground. The past view shows a pale model, and says so for as long as it is on.
-const FORMER = () => D.guide.find((p) => p.former);
+const FORMER = () => D.guide.find((p) => p.former?.drawn_as_in);
 const within = (at, plan) => {
+  // Crossing any edge changes sides, so courtyards and separate wings need nothing more. A plan can also be just a point.
+  const rings = { Polygon: plan.coordinates, MultiPolygon: plan.coordinates.flat() }[plan.type] ?? [];
   let c = false;
-  const Q = plan.coordinates[0].map((q) => lngLatToFlat(...q));
-  for (let i = 0, j = Q.length - 1; i < Q.length; j = i++)
-    if (Q[i][1] > at[1] !== Q[j][1] > at[1] && at[0] < ((Q[j][0] - Q[i][0]) * (at[1] - Q[i][1])) / (Q[j][1] - Q[i][1]) + Q[i][0])
-      c = !c;
+  for (const ring of rings) {
+    const Q = ring.map((q) => lngLatToFlat(...q));
+    for (let i = 0, j = Q.length - 1; i < Q.length; j = i++)
+      if (
+        Q[i][1] > at[1] !== Q[j][1] > at[1] &&
+        at[0] < ((Q[j][0] - Q[i][0]) * (at[1] - Q[i][1])) / (Q[j][1] - Q[i][1]) + Q[i][0]
+      )
+        c = !c;
+  }
   return c;
 };
 function formerPlan() {

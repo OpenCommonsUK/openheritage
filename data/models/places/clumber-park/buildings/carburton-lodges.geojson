@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "carburton-lodges",
   "geometry": {"type": "Point", "coordinates": [-1.07887148, 53.25343417]},
   "properties": {
@@ -12,9 +12,14 @@
     "ele": 37.12,
     "description": "A matching pair of single-storey stone lodges with gate piers, where the avenue enters the park from the south-west.",
     "how": "Plan and heights from the laser scan. The blind arches, windows, niched gate piers and ball finials are drawn from photographs.",
-    "guessed": [],
-    "sources": ["environment-agency-lidar", "historic-england-list", "wikimedia-commons", "wikipedia"],
-    "photos": [12495052, 64670524, 13920173, 107801869, 13225901],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
+    },
+    "photos": ["commons-12495052", "commons-64670524", "commons-13920173", "commons-107801869", "commons-13225901"],
     "view": {"center": [-1.0788875, 53.25345587], "zoom": 19.5, "pitch": 60, "bearing": 62},
     "ground_view": {"center": [-1.0788875, 53.25345587], "zoom": 19.6, "pitch": 79, "bearing": 60}
   },

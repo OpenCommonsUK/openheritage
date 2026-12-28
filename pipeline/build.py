@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 
-from .downloads import attribution, write_downloads
+from .downloads import MEASURED, attribution, write_downloads
 from .gltf import write_glb
 from .page import make_page, write_page
 from .pages import write_pages
@@ -13,7 +13,7 @@ from .place import PLACES, ROOT, Place
 from .scene import Scene
 
 BUILD = ROOT / "build"
-NEAR, FAR = 100, 25  # steps to the metre for features under and over 325 m from their middle
+NEAR, FAR = (100, 25)  # steps to the metre for features under and over 325 m from their middle
 HERE = {
     "model": ".",
     "landscape": "landscape",
@@ -32,7 +32,9 @@ def build(slug):
     written = [write_page(folder / "page.json", page), write_pages(folder / "pages.json", place, page)]
     written.append(write_map_model(folder / "built.json", scene))
     written += write_downloads(folder, place)
-    extras = {b.id: {**{k: b.tags[k] for k in ("name", "how", "guessed")}, **b.ids} for b in place.buildings}
+    extras = {
+        b.id: {"name": b.tags["name"], "how": b.tags.get("how", MEASURED), "guessed": b.guessed, **b.ids} for b in place.buildings
+    }
     standing = [name for name in dict.fromkeys(scene.mesh.ids) if not name.startswith("former-")]
     former = [name for name in dict.fromkeys(scene.mesh.ids) if name.startswith("former-")]
     for file, wanted in (("buildings.glb", standing), ("former-buildings.glb", former)):

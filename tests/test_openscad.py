@@ -6,10 +6,13 @@ import shutil
 
 import numpy as np
 import pytest
+from shapely import polygons
 
 from pipeline import preview, scad, start
 from pipeline.check import Report, check_place
+from pipeline.geo import to_grid
 from pipeline.gltf import read_glb, write_glb
+from pipeline.outline import outline
 from pipeline.place import PLACES, Library, Place
 from pipeline.scene import Scene
 from pipeline.shape_guide import OPENSCAD
@@ -146,15 +149,17 @@ def folder(tmp_path):
     (copy / "buildings/hall.scad").write_text(
         HEAD + "".join(f'part("{name}") material("stone") box({box});\n' for name, box in boxes.items())
     )
-    properties = {"name": "Hall", "ele": 30, "how": "Measured.", "guessed": [], "sources": ["openstreetmap"]}
-    measured = {"outline": {"basis": "measured", "sources": ["environment-agency-lidar"]}}
+    properties = {"name": "Hall", "ele": 30, "how": "Measured."}
+    laser = {"basis": "measured", "sources": ["environment-agency-lidar"]}
+    properties["evidence"] = {name: laser for name in ("position", "outline", "heights", "details")}
+    measured = {"outline": laser}
     parts = [
         {"id": "hall", "name": "Hall", "evidence": measured},
         {"id": "wing", "name": "Wing", "start_date": "1700~", "end_date": "1820", "end": "demolished"},
         {"id": "cellar", "name": "Cellar", "where": "underground", "evidence": {"outline": {"basis": "guess"}}},
     ]
     geometry = {"type": "Point", "coordinates": [-1.06, 53.265]}
-    top = {"type": "Feature", "format": 1, "id": "hall", "geometry": geometry, "properties": properties}
+    top = {"type": "Feature", "format": 2, "id": "hall", "geometry": geometry, "properties": properties}
     (copy / "buildings/hall.geojson").write_text(json.dumps({**top, "model": {"file": "hall.scad", "parts": parts}}))
     return copy
 
@@ -241,3 +246,19 @@ def test_a_started_building_matches_its_survey(tmp_path):
 def test_previews_find_what_uses_a_material(folder):
     words = preview._words_of(Place(folder).buildings[0])
     assert {"stone", "hall", ".scad", "openheritage-1"} <= words
+
+
+def test_the_outline_is_the_shape_from_above(folder):
+    """A courtyard stays open, and a part that isn't there any more isn't in it."""
+    text = 'part("hall") material("brick") difference() { box([0, 0, 0], [20, 10, 3]); box([5, 3, -1], [15, 7, 4]); }'
+    (folder / "buildings/hall.scad").write_text(HEAD + text + 'part("shed") material("brick") box([30, 0, 0], [40, 10, 3]);')
+    path = folder / "buildings/hall.geojson"
+    feature = json.loads(path.read_text())
+    gone = {"id": "shed", "name": "Shed", "end_date": "1900", "end": "demolished"}
+    feature["model"]["parts"] = [{"id": "hall", "name": "Hall"}, gone]
+    path.write_text(json.dumps(feature))
+    place = Place(folder)
+    found = outline(place, next(b for b in place.buildings if b.id == "hall"))
+    assert found["type"] == "Polygon"
+    rings = [np.array(to_grid(np.array(ring))) for ring in found["coordinates"]]
+    assert [polygons(ring).area for ring in rings] == pytest.approx([200, 40], abs=4)

@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "normanton-gate",
   "geometry": {"type": "Point", "coordinates": [-1.02915105, 53.26485957]},
   "properties": {
@@ -12,9 +12,15 @@
     "ele": 51.61,
     "description": "Banded stone piers that are older than the park. They came from Shireoaks Hall in the early 20th century.",
     "how": "Position from its listing. The piers, niches and side walls are drawn from two photographs, so sizes are estimates.",
-    "guessed": ["Sizes"],
-    "sources": ["historic-england-list", "wikimedia-commons", "wikipedia"],
-    "photos": [9198496, 13378580],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "outline": {"basis": "guess", "note": "Sizes"},
+      "heights": {"basis": "guess", "note": "Heights"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
+    },
+    "events": [{"date": "19XX", "what": "moved", "note": "Brought here from Shireoaks Hall early in the century", "sources": ["wikipedia"]}],
+    "photos": ["commons-9198496", "commons-13378580"],
     "view": {"center": [-1.02915095, 53.26486407], "zoom": 20.2, "pitch": 66, "bearing": 85}
   },
   "model": {

@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "pleasure-ground-gateway",
   "geometry": {"type": "Point", "coordinates": [-1.05497434, 53.2679408]},
   "properties": {
@@ -11,9 +11,13 @@
     "ele": 37.28,
     "description": "A small arched gateway of heavily textured stone on the path into the pleasure ground, in the same style as the Drayton and Normanton gates.",
     "how": "Position from OpenStreetMap. The stonework is drawn from two photographs, and the height is an estimate.",
-    "guessed": ["Height"],
-    "sources": ["openstreetmap", "wikimedia-commons"],
-    "photos": [107805110, 13192311],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "Sizes"},
+      "heights": {"basis": "guess", "note": "Height"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-107805110", "commons-13192311"],
     "view": {"center": [-1.05497588, 53.26793902], "zoom": 20.4, "pitch": 77, "bearing": 72}
   },
   "model": {

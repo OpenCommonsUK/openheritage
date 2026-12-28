@@ -145,7 +145,10 @@ def run_preview(options):
     if options.changed:
         wanted = changed_buildings(options.changed)
     elif options.place in places():
-        wanted = [(options.place, name) for name in options.buildings or [b.id for b in Place(PLACES / options.place).buildings]]
+        wanted = [
+            (options.place, name)
+            for name in options.buildings or [b.id for b in Place(PLACES / options.place).buildings if b.model]
+        ]
     else:
         print(f"Say which place: {', '.join(places())}")
         return 2
@@ -157,6 +160,10 @@ def run_preview(options):
         building = next((b for b in place.buildings if name in (b.id, b.slug)), None)
         if building is None:
             print(f"✗ There is no {name} in {slug}. Its README.md lists the names")
+            failed += 1
+            continue
+        if not building.model:
+            print(f"✗ {name} has no shape to draw")
             failed += 1
             continue
         if missing := [part for part in options.parts or [] if part not in building.parts]:

@@ -49,6 +49,35 @@ def test_a_file_without_a_format_is_refused():
     assert "needs 'format'" in schema.problems(oak, "plant")[0][1]
 
 
+def test_a_building_from_the_first_format_says_how_each_thing_is_known():
+    old = {
+        "format": 1,
+        "geometry": {
+            "type": "GeometryCollection",
+            "geometries": [{"type": "Point", "coordinates": [-1, 53]}, {"type": "Polygon"}],
+        },
+        "properties": {
+            "start_date": "1889",
+            "sources": ["environment-agency-lidar", "wikipedia"],
+            "guessed": ["Height of the porch"],
+            "photos": [7],
+        },
+    }
+    new = upgraded(old, "former-building")
+    known = new["properties"]["evidence"]
+    assert new["geometry"]["type"] == "Point"
+    assert known["heights"] == {"basis": "measured", "sources": ["environment-agency-lidar"]}
+    assert known["details"] == {"basis": "guess", "note": "Height of the porch"}
+    assert known["start_date"] == {"basis": "recorded", "sources": ["wikipedia"]}
+    assert new["properties"]["photos"] == ["commons-7"]
+    assert not {"sources", "guessed"} & set(new["properties"])
+
+
+def test_photos_in_an_old_guide_say_where_they_are_from():
+    old = {"format": 1, "features": [{"properties": {"photos": [7]}}, {"properties": {}}]}
+    assert [f["properties"] for f in upgraded(old, "guide")["features"]] == [{"photos": ["commons-7"]}, {}]
+
+
 def test_a_datapackage_keeps_only_what_the_shared_sources_dont_say():
     shared = shared_sources()["openstreetmap"]
     old = {"format": 1, "sources": [{**shared, "used_for": "Names"}, {**shared, "title": "A part of it", "used_for": "Paths"}]}
