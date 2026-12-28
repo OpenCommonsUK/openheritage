@@ -40,13 +40,12 @@ data/organisations.json                who looks after them, in order of id
 data/sources.json                      sources that many places use, in order of name
 data/models/places/<slug>/
   README.md                            which file is which building (made)
-  place.json                           what the build needs to know
+  place.json                           what the build needs to know, and the order of the guide
   datapackage.json                     every source, its licence and its credit
   buildings/<name>.geojson             one building: the facts about it
   buildings/<name>.scad                its shape, in OpenSCAD
   former/<name>.geojson                one building that is no longer there
   guide.geojson                        gardens, avenues, lakes and views
-  tour.json                            the order of the guide, and a short tour
   buildings.geojson, barriers.geojson  shapes measured by laser (made)
   furniture.geojson                    benches, gates and signs
   photos.csv, wildlife.csv             photographs and their credits

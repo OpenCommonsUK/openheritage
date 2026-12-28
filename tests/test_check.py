@@ -23,6 +23,7 @@ def folder(tmp_path):
     (copy / "buildings").mkdir(parents=True)
     for name in ("place.json", "datapackage.json", "photos.csv", SUNDIAL):
         shutil.copy(PLACES / "clumber-park" / name, copy / name)
+    change(copy / "place.json", lambda settings: settings.pop("guide"))  # it lists everything else too
     return copy
 
 
@@ -256,3 +257,12 @@ def test_the_guide_says_how_it_knows(folder, edit, words):
     assert problems(folder) == ""
     change(folder / "guide.geojson", lambda value: edit(value["features"][0]["properties"]))
     assert words in problems(folder)
+
+
+def test_the_guide_has_an_order(folder):
+    change(folder / "place.json", lambda s: s.update(guide=["chapel"]))
+    found = problems(folder)
+    assert "guide is missing 'sundial'" in found and "'chapel' isn't in the guide" in found
+    change(folder / "place.json", lambda s: s.update(guide=["sundial"]))
+    (folder / "tour.json").write_text("{}")
+    assert "Move its 'order' to 'guide' in place.json" in problems(folder)

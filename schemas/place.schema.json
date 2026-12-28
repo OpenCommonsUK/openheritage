@@ -32,6 +32,12 @@
       "additionalProperties": false
     },
     "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the map opens. The whole area if left out."},
+    "guide": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "description": "An id from guide.geojson or the buildings. Former buildings start with former-."},
+      "uniqueItems": true,
+      "description": "Everything in the guide, in the order it is listed. In order of id if left out."
+    },
     "walks": {
       "type": "array",
       "description": "Walks to show, in this order.",

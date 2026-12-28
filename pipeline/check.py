@@ -505,12 +505,14 @@ def check_guide(place, report):
             return
         ids.add(feature["id"])
         check_facts(place, path, feature, False, f"feature {feature['id']}", report)
-    if not (place.folder / "tour.json").exists():
+    if (old := place.folder / "tour.json").exists():
+        report.problem(old, "isn't used, because the map has no tour. Move its 'order' to 'guide' in place.json, then delete it")
+    if "guide" not in place.settings:
         return
-    path = place.folder / "tour.json"
-    for name in sorted(ids - set(place.tour["order"])):
-        report.problem(path, f"order is missing {name!r}. Add it where it should be listed")
-    for name in [*place.tour["order"], *(stop["stop"] for stop in place.tour["stops"] if "stop" in stop)]:
+    path = place.folder / "place.json"
+    for name in sorted(ids - set(place.settings["guide"])):
+        report.problem(path, f"guide is missing {name!r}. Add it where it should be listed")
+    for name in place.settings["guide"]:
         if name not in ids:
             report.problem(path, f"{name!r} isn't in the guide or among the buildings with a 'group'. Remove it or fix the id")
 

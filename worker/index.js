@@ -80,7 +80,7 @@ async function page(request, env, slug, latest, id) {
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
   const head =
     `<link rel="canonical" href="${url}" />` +
-    `<link rel="alternate" type="application/json" href="${url}.json" />` +
+    `<link rel="alternate" type="application/json" href="${new URL(url).pathname}.json" title="JSON">` +
     meta('property', 'og:title', title) +
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +

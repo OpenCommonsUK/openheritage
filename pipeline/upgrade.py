@@ -26,7 +26,6 @@ from .tidy import text_of
 PLACE_FILES = {
     "place.json": "place",
     "datapackage.json": "datapackage",
-    "tour.json": "tour",
     "buildings.geojson": "buildings",
     "barriers.geojson": "barriers",
     "furniture.geojson": "furniture",

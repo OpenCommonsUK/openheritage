@@ -1,4 +1,4 @@
-"""Puts together what the map needs to know about a place: its guide, tour, photos and credits, and where it is."""
+"""Puts together what the map needs to know about a place: its guide, photos and credits, and where it is."""
 
 import json
 
@@ -36,7 +36,6 @@ def make_page(place, scene):
         "guide": _guide(place, scene),
         "others": _others(place),
         "walks": place.settings.get("walks", []),
-        "tour": place.tour["stops"] if (place.folder / "tour.json").exists() else [],
         "photos": photos,
         "sources": place.package["sources"],
         "plants": place.library.plants,
@@ -101,7 +100,7 @@ def _whole(place):
 
 
 def _guide(place, scene):
-    """Everything in the guide, in the order of the tour file."""
+    """Everything in the guide, in the order that place.json gives."""
     found = {}
     for feature in place.guide:
         tags = feature["properties"]
@@ -133,8 +132,7 @@ def _guide(place, scene):
                 "plan": outline(place, building),
             }
         found[building.id] = entry
-    order = place.tour["order"] if (place.folder / "tour.json").exists() else sorted(found)
-    return [found[name] for name in order]
+    return [found[name] for name in place.settings.get("guide", sorted(found))]
 
 
 def _middle(geometry):

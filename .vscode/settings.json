@@ -60,12 +60,6 @@
     },
     {
       "fileMatch": [
-        "data/models/places/*/tour.json"
-      ],
-      "url": "./schemas/tour.schema.json"
-    },
-    {
-      "fileMatch": [
         "data/datapackage.json",
         "data/models/places/*/datapackage.json"
       ],
