@@ -494,6 +494,14 @@ function slugOf(q) {
   if (q.walk) return D.walks.find((w) => w.id === q.walk).address;
   if (/^[nwr]\d+$/.test(q.id) || D.others?.some((b) => b.id === q.id)) return q.id;
 }
+// What we have our own facts about has them at the same address with .json after it. Other things on the map are only OpenStreetMap's.
+const dataLink = (path) =>
+  el(
+    'ul',
+    { className: 'data-links' },
+    el('li', {}, el('a', { className: 'format-json', href: `${path}.json`, textContent: 'JSON' })),
+  );
+const hasData = (slug) => !!slug && !/^[nwr]\d+$/.test(slug);
 // The opposite. An OpenStreetMap id can only be looked up once the model has loaded.
 function named(slug) {
   if (D.guide.some((p) => p.id === slug)) return { place: slug };
@@ -520,6 +528,7 @@ function visit(q, title, replace = false) {
     state = !q || slug ? null : q.photo ? { photo: q.photo } : q.id ? { id: q.id } : { plant: 1 };
   if (path + JSON.stringify(state) !== spot()) history[replace ? 'replaceState' : 'pushState'](state, '', path);
   at = spot();
+  document.querySelector('link[type="application/json"]')?.setAttribute('href', `${hasData(slug) ? path : HOME}.json`);
   document.title = `${title ? title + ', ' : ''}${D.name} - OpenHeritage`;
 }
 // Shows what the address says.
@@ -674,11 +683,7 @@ function lists() {
       {},
       el('h2', { textContent: 'Data' }),
       el('p', { textContent: 'Facts, plants, sources and 3D models, for your own maps and programs.' }),
-      el(
-        'ul',
-        { className: 'data-links' },
-        el('li', {}, el('a', { className: 'format-json', href: `${HOME}.json`, textContent: 'JSON' })),
-      ),
+      dataLink(HOME),
     ),
     el(
       'footer',
@@ -1062,6 +1067,8 @@ function open(q, move = true, replace = false) {
     mark({ geo: f.geo, built: f.built });
     if (move) go(viewOf(q.id));
   }
+  const slug = slugOf(q);
+  if (hasData(slug)) inn.append(dataLink(`${HOME}/${slug}`));
   kids.push(inn);
   box.replaceChildren(...kids);
   sayWhen();
