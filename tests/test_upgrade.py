@@ -75,7 +75,7 @@ def test_a_building_from_the_first_format_says_how_each_thing_is_known():
 
 def test_photos_in_an_old_guide_say_where_they_are_from():
     old = {"format": 1, "features": [{"properties": {"photos": [7]}}, {"properties": {}}]}
-    assert [f["properties"] for f in upgraded(old, "guide")["features"]] == [{"photos": ["commons-7"]}, {}]
+    assert [f["properties"].get("photos") for f in upgraded(old, "guide")["features"]] == [["commons-7"], None]
 
 
 def test_a_datapackage_keeps_only_what_the_shared_sources_dont_say():
@@ -97,3 +97,18 @@ def test_names_in_other_languages_are_gathered_next_to_the_name():
     chirk, iona = (feature["properties"] for feature in new["features"])
     assert list(chirk.items()) == [("name", "Chirk Castle"), ("other_names", {"cy": ["Castell y Waun"]}), ("country", "Wales")]
     assert iona == {"name": "Iona"}
+
+
+def test_an_old_guide_is_asked_how_it_knows():
+    facts = {"start_date": "1772", "sources": ["wikipedia"], "guessed": ["What grows in each bed"], "photos": [7]}
+    new = upgraded({"format": 1, "features": [{"properties": facts}]}, "guide")
+    assert new["format"] == newest("guide")
+    assert new["features"][0]["properties"] == {
+        "start_date": "1772",
+        "photos": ["commons-7"],
+        "evidence": {
+            "position": {"basis": "guess"},
+            "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+            "details": {"basis": "guess", "note": "What grows in each bed"},
+        },
+    }

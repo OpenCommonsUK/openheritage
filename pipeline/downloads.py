@@ -11,7 +11,7 @@ import numpy as np
 
 from .geo import to_lonlat
 from .outline import outline, surveyed
-from .place import DATA, organisations, place_list, read, read_package
+from .place import DATA, guesses, organisations, place_list, read, read_package, sources_in
 
 SITE = "https://openheritage.uk"
 LICENCE = {
@@ -48,7 +48,7 @@ def write_downloads(folder, place):
         (former if building.former else standing).append(_building(place, building))
     drawn = {osm for b in place.buildings for osm in b.osm}
     standing += [_surveyed(osm, parts) for osm, parts in place.surveyed.items() if osm not in drawn]
-    guide = [f | {"properties": _public(f["properties"])} for f in place.guide]
+    guide = [f | {"properties": _known(f, guesses(f["properties"]))} for f in place.guide]
     return [
         _write(folder / "place.json", about(place)),
         _write(folder / "buildings.geojson", collection(place, "buildings.geojson", standing)),
@@ -157,7 +157,7 @@ def attribution(sources):
 
 
 def _building(place, building):
-    properties = _public(building.tags) | {"guessed": building.guessed, "sources": building.sources}
+    properties = _known(building.feature, building.guessed)
     if building.parts:
         properties["parts"] = [*building.parts.values()]
     if building.model or any(osm in place.surveyed for osm in building.osm):
@@ -184,6 +184,11 @@ def _surveyed(osm, parts):
 def _kind(name, plant):
     names = {key: plant[key] for key in ("vernacularName", "scientificName") if plant.get(key)}
     return {"kind": name, **names}
+
+
+def _known(feature, guessed):
+    """The facts about something, with short lists of what is a guess and of every source."""
+    return _public(feature["properties"]) | {"guessed": guessed, "sources": list(dict.fromkeys(sources_in(feature)))}
 
 
 def _public(tags):

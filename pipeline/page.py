@@ -8,7 +8,7 @@ from shapely.geometry import shape
 from .dates import in_words
 from .geo import to_grid, to_lonlat
 from .outline import outline
-from .place import organisations
+from .place import guesses, organisations
 
 EARTH = 40075016.68557849  # metres round the equator on the web map
 SUN = {"azimuth": 180, "altitude": 45}
@@ -105,7 +105,7 @@ def _guide(place, scene):
     found = {}
     for feature in place.guide:
         tags = feature["properties"]
-        entry = _entry(feature["id"], tags)
+        entry = _entry(feature["id"], tags) | {"guessed": guesses(tags)}
         found[entry["id"]] = entry | {"at": feature["geometry"]["coordinates"], "height": tags.get("label_height", 3)}
     boxes = _boxes(scene)
     for building in place.buildings:
@@ -152,7 +152,7 @@ def _others(place):
 
 def _entry(name, tags):
     entry = {"id": name}
-    for kept in ("name", "group", "osm", "listing", "description", "how", "guessed", "view", "ground_view"):
+    for kept in ("name", "group", "osm", "listing", "description", "how", "view", "ground_view"):
         if kept in tags:
             entry[kept] = tags[kept]
     entry["photos"] = tags.get("photos", [])

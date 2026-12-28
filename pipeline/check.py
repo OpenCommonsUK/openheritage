@@ -26,6 +26,7 @@ from .place import (
     read_package,
     rows,
     shared_sources,
+    sources_in,
 )
 from .scene import Scene
 from .shapes import Problem
@@ -363,18 +364,7 @@ def check_ids(place, report):
 
 def check_building(place, building, report):
     path, tags, model = building.path, building.tags, building.model
-    sources = {source["name"] for source in place.package["sources"]}
-    check_evidence(path, tags, bool(model), report)
-    for name in building.sources:
-        if name not in sources:
-            report.problem(
-                path,
-                f"source {name!r} isn't in this place's datapackage.json. Add it there, or use: {', '.join(sorted(sources))}",
-            )
-    check_photos(place, path, tags, "", report)
-    for field in ("how", "description"):
-        if closed := CLOSED_SOURCES.search(tags.get(field, "")):
-            report.problem(path, _closed(closed[0]), field)
+    check_facts(place, path, building.feature, bool(model), "", report)
     ids = [part["id"] for part in model.get("parts", [])]
     for name in sorted({name for name in ids if ids.count(name) > 1}):
         report.problem(path, f"two parts have the id {name!r}. Change one")
@@ -405,7 +395,26 @@ def check_building(place, building, report):
         check_drawing(place, building, report)
 
 
-def check_evidence(path, tags, drawn, report):
+def check_facts(place, path, feature, drawn, where, report):
+    """What is said about a building or a thing in the guide: how it is known, its sources, its photos and its words."""
+    tags = feature["properties"]
+    inside = f"{where}, " if where else ""
+    check_evidence(path, tags, drawn, f"{inside}evidence", report)
+    sources = {source["name"] for source in place.package["sources"]}
+    for name in dict.fromkeys(sources_in(feature)):
+        if name not in sources:
+            report.problem(
+                path,
+                f"source {name!r} isn't in this place's datapackage.json. Add it there, or use: {', '.join(sorted(sources))}",
+                where,
+            )
+    check_photos(place, path, tags, where, report)
+    for field in ("how", "description"):
+        if closed := CLOSED_SOURCES.search(tags.get(field, "")):
+            report.problem(path, _closed(closed[0]), f"{inside}{field}")
+
+
+def check_evidence(path, tags, drawn, where, report):
     """Everything drawn, and every fact that sources often disagree about, has to say how it is known."""
     evidence = tags["evidence"]
     about = schema.load("common")["$defs"]["evidence"]["properties"]
@@ -414,12 +423,12 @@ def check_evidence(path, tags, drawn, report):
         if name not in evidence:
             hint = f"{about[name]['description']} " if name in about else ""
             report.problem(
-                path, f'needs to say how {name!r} is known. {hint}If nothing says so, its basis is "guess"', "evidence"
+                path, f'needs to say how {name!r} is known. {hint}If nothing says so, its basis is "guess"', where
             )
     for name in evidence:
         if name not in about and name not in tags:
             report.problem(
-                path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", "evidence"
+                path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", where
             )
 
 
@@ -492,7 +501,7 @@ def check_guide(place, report):
             report.problem(path, f"{feature['properties']['name']!r} needs an id")
             return
         ids.add(feature["id"])
-        check_photos(place, path, feature["properties"], f"feature {feature['id']}", report)
+        check_facts(place, path, feature, False, f"feature {feature['id']}", report)
     if not (place.folder / "tour.json").exists():
         return
     path = place.folder / "tour.json"
