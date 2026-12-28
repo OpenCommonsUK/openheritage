@@ -36,7 +36,7 @@
         "name": {"type": "string", "minLength": 1, "description": "What people call it, such as Nave."},
         "where": {
           "enum": ["outside", "inside", "underground"],
-          "description": "outside if it is left out. Only parts that are outside are on the map for now."
+          "description": "outside if it is left out. inside and underground are for rooms, caves and passages, which the map shows when a visitor chooses to see inside. Draw the space in the room, not its walls."
         },
         "start_date": {"$ref": "common.json#/$defs/date"},
         "end_date": {"$ref": "common.json#/$defs/date"},

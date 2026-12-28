@@ -6,7 +6,8 @@ The check covers the format, licences, sizes and ids. These need a person.
 2. **Is it honest?** `how` and `evidence` should match what the sources could really show. A neat model with no guesses and no survey deserves a question.
 3. **Are the sources real and open?** Open one or two of them.
 4. **Are the words fit to publish?** They should be in the contributor's own words, plain, and in British English.
-5. **Is it one place?** Shared materials, parts, schemas and code should come separately.
-6. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
+5. **Does it agree with the survey?** For a place with a laser survey, the pull request should say what `compare` found, and explain every ✗.
+6. **Is it one place?** Shared materials, parts, schemas and code should come separately.
+7. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
 
 Pull requests that change `data/models/shared/`, `schemas/`, `pipeline/`, `site/`, `worker/` or `.github/` affect everything, so look at the previews of several buildings and read the code. Never run code from a pull request before reading it. OpenSCAD files are the exception, as long as `pipeline` runs them: it keeps them [away from the computer](formats.md#why-shapes-are-in-openscad). Don't open a stranger's in the OpenSCAD app without reading it. Once merged, code in `.github/`, `pipeline/` and the `requirements` files can use [the key that publishes](publishing.md). Code in `site/` and `worker/` is live on openheritage.uk as soon as it is merged.

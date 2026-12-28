@@ -7,6 +7,8 @@ from .geo import compass
 from .gltf import read_glb
 from .mesh import Mesh
 
+INSIDE = "inside-"  # what the rooms of a building are called, before its id
+
 
 class Scene:
     def __init__(self, place):
@@ -54,20 +56,29 @@ class Scene:
         }
 
     def building(self, building, parts=None):
-        """Draw a building from its own files: the named parts, or those a visitor would see."""
-        mesh, model = self.mesh, building.model
-        wanted = building.shown if parts is None else parts
-        mesh.feature(f"{building.id}/details" if building.on_top else building.id)
-        mesh.frame(*self.grid.to_grid(building.anchor), building.tags["ele"], model.get("turn", 0))
-        if building.shape and building.shape.suffix == ".scad":
-            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted)
-            for face in drawn.faces(self.place.library):
-                mesh.face(*face)
-        else:
-            for face in read_glb(building.shape, self.place.library.materials, building.parts, wanted):
-                mesh.face(*face)
+        """Draw a building from its own files: the named parts, or those a visitor would see, with its rooms apart."""
+        every = [*building.parts]
+        wanted = building.shown if parts is None else [p for p in parts if p not in building.rooms]
+        self._draw(building, f"{building.id}/details" if building.on_top else building.id, wanted)
+        if rooms := [p for p in every if p in building.rooms and (parts is None or p in parts)]:
+            self._draw(building, INSIDE + building.id, rooms, turned_out=True)
+            self.info[INSIDE + building.id] = {"name": f"{building.tags['name']}, inside"}
         self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "name": building.tags["name"]}
         self.info[building.id] |= {"note": building.tags["how"], **building.ids}
+
+    def _draw(self, building, name, wanted, turned_out=False):
+        """A room is drawn as the space in it. Turned inside out, its walls face whoever is in it."""
+        mesh, model = self.mesh, building.model
+        mesh.feature(name)
+        mesh.frame(*self.grid.to_grid(building.anchor), building.tags["ele"], model.get("turn", 0))
+        if building.shape and building.shape.suffix == ".scad":
+            faces = scad.draw(building.shape, self.place.library, building.parts, wanted).faces(self.place.library)
+        else:
+            faces = read_glb(building.shape, self.place.library.materials, building.parts, wanted)
+        for points, material, uv in faces:
+            if turned_out:
+                points, uv = points[::-1], None if uv is None else uv[::-1]
+            mesh.face(points, material, uv)
 
     def barriers(self):
         """Runs that share an OpenStreetMap id, or a name, become one feature."""
