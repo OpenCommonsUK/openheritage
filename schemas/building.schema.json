@@ -2,15 +2,20 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/building.schema.json",
   "title": "Building",
-  "description": "One standing building with a model of its own: a GeoJSON Feature with a model beside its properties. These files are in buildings/, with plain names such as chapel.geojson, and the building's ids elsewhere go inside.",
+  "description": "One standing building: a GeoJSON Feature, with a model beside its properties if it has a shape of its own. These files are in buildings/, with plain names such as chapel.geojson, and the building's ids elsewhere go inside.",
   "allOf": [{"$ref": "https://geojson.org/schema/Feature.json"}],
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
     "type": {"const": "Feature"},
-    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
+    "format": {"const": 2, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "id": {"$ref": "common.schema.json#/$defs/slug", "description": "A plain name, the same as the file's."},
-    "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "The model's zero point."},
+    "geometry": {
+      "type": "object",
+      "description": "Where it is. With a shape file, this is the shape's zero point. Without one, it is the outline, or a point if nobody knows the outline.",
+      "properties": {"type": {"enum": ["Point", "Polygon", "MultiPolygon"]}},
+      "required": ["type", "coordinates"]
+    },
     "properties": {
       "type": "object",
       "properties": {
@@ -30,22 +35,28 @@
           "minLength": 1,
           "description": "How the model was worked out: what was measured, what was drawn from photographs, what is a guess."
         },
-        "guessed": {
-          "type": "array",
-          "items": {"type": "string", "minLength": 1, "description": "One thing."},
-          "description": "Every part that is a guess, so nobody takes it as fact. An empty list says nothing was."
-        },
-        "sources": {"$ref": "common.schema.json#/$defs/sources"},
+        "evidence": {"$ref": "common.schema.json#/$defs/evidence"},
+        "events": {"$ref": "common.schema.json#/$defs/events"},
         "photos": {"$ref": "common.schema.json#/$defs/photos"},
         "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the camera goes when someone picks it."},
         "ground_view": {"$ref": "common.schema.json#/$defs/view", "description": "A view from eye level."}
       },
-      "required": ["name", "ele", "how", "guessed", "sources"],
+      "required": ["name", "evidence"],
       "additionalProperties": {"type": ["string", "number", "boolean"]},
       "description": "Anything else is an OpenStreetMap tag, such as architect or historic."
     },
     "model": {"$ref": "model.schema.json"}
   },
-  "required": ["type", "format", "id", "geometry", "properties", "model"],
+  "if": {"required": ["model"]},
+  "then": {
+    "properties": {
+      "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "With a model, a Point: its zero point. The outline is worked out from the model."},
+      "properties": {
+        "properties": {"ele": {"$ref": "common.schema.json#/$defs/ele"}, "how": {"description": "How the model was worked out: what was measured, what was drawn from photographs, what is a guess."}},
+        "required": ["ele", "how"]
+      }
+    }
+  },
+  "required": ["type", "format", "id", "geometry", "properties"],
   "additionalProperties": false
 }

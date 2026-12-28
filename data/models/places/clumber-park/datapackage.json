@@ -33,7 +33,7 @@
     },
     {
       "name": "wikipedia",
-      "title": "Wikipedia: Clumber Park, Listed buildings in Clumber and Hardwick",
+      "title": "Wikipedia: Clumber Park, and Listed buildings in Clumber and Hardwick, in Carburton and in Elkesley",
       "path": "https://en.wikipedia.org/wiki/Listed_buildings_in_Clumber_and_Hardwick",
       "used_for": "Facts about the listed buildings, the park and the chapel",
       "accessed": "2026-12"
@@ -96,7 +96,12 @@
       "mediatype": "text/csv",
       "schema": {
         "fields": [
-          {"name": "id", "type": "integer", "description": "Page id on Wikimedia Commons", "constraints": {"required": true}},
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
           {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
           {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
           {"name": "year", "type": "integer", "description": "When it was taken or made"},
@@ -118,7 +123,12 @@
       "mediatype": "text/csv",
       "schema": {
         "fields": [
-          {"name": "photo", "type": "integer", "description": "Photo id on iNaturalist", "constraints": {"required": true}},
+          {
+            "name": "photo",
+            "type": "string",
+            "description": "Where it is from and its id there, such as inaturalist-356084160",
+            "constraints": {"required": true}
+          },
           {"name": "occurrenceID", "type": "string", "description": "The sighting (Darwin Core)", "constraints": {"required": true}},
           {"name": "vernacularName", "type": "string", "description": "English name (Darwin Core)", "constraints": {"required": true}},
           {"name": "scientificName", "type": "string", "description": "Scientific name (Darwin Core)", "constraints": {"required": true}},

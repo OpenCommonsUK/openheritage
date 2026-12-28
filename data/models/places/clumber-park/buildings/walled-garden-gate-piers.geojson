@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "walled-garden-gate-piers",
   "geometry": {"type": "Point", "coordinates": [-1.06307217, 53.26726513]},
   "properties": {
@@ -9,8 +9,12 @@
     "barrier": "gate",
     "ele": 41.75,
     "how": "Placed with the garden walls, which come from the laser scan. The shape is simplified.",
-    "guessed": ["Sizes"],
-    "sources": ["environment-agency-lidar", "openstreetmap", "wikimedia-commons"]
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "guess", "note": "Sizes"},
+      "heights": {"basis": "guess", "note": "Heights"},
+      "details": {"basis": "guess", "note": "A simple shape"}
+    }
   },
   "model": {
     "turn": 25.473,

@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "dukes-study",
   "geometry": {"type": "Point", "coordinates": [-1.0629895, 53.26390076]},
   "properties": {
@@ -8,13 +8,20 @@
     "group": "Buildings",
     "listing": ["NHLE 1156466"],
     "building": "yes",
-    "start_date": "[1879..]",
+    "start_date": "1879/1880",
+    "architect": "Charles Barry",
     "ele": 36.26,
     "description": "The one piece of Clumber House that still stands: a stone bow with tall windows that lit the duke's study, now part of the café.",
     "how": "Position and height from the laser scan. The windows and columns are drawn from a photograph taken across the lake.",
-    "guessed": [],
-    "sources": ["environment-agency-lidar", "historic-england-list", "wikimedia-commons"],
-    "photos": [109733291, 105702261],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Drawn from a photograph taken across the lake"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-109733291", "commons-105702261"],
     "view": {"center": [-1.06295053, 53.26392088], "zoom": 20, "pitch": 70, "bearing": -36}
   },
   "model": {

@@ -14,6 +14,7 @@ from pipeline import serve
 from pipeline.dates import in_words
 from pipeline.geo import to_lonlat
 from pipeline.page import EARTH, _mercator, _terms, frame
+from pipeline.place import PLACES, Place
 from pipeline.schema import SCHEMAS
 from pipeline.shapes import Problem
 
@@ -85,7 +86,7 @@ def folders(tmp_path, monkeypatch):
 def pack(path, *names):
     with zipfile.ZipFile(path, "w") as file:
         for name in names:
-            file.writestr(name, json.dumps(name))
+            file.writestr(name, json.dumps({}) if name.endswith("thumbs.json") else json.dumps(name))
     return path
 
 
@@ -106,7 +107,9 @@ def test_map_serves_the_site_and_the_place(folders):
     home = f"http://127.0.0.1:{serving.server_port}"
 
     def read(path):
-        return urllib.request.urlopen(home + path).read().decode()
+        answer = urllib.request.urlopen(home + path)
+        assert answer.url == home + path  # sent somewhere else, the page would show something else
+        return answer.read().decode()
 
     try:
         assert read("/place/a-place") == "the map"
@@ -122,3 +125,16 @@ def test_map_serves_the_site_and_the_place(folders):
     finally:
         serving.shutdown()
         serving.server_close()
+
+
+def test_photographs_with_old_names_get_their_new_ones(tmp_path):
+    place = Place(PLACES / "clumber-park")
+    new = next(iter(place.photos))
+    old = new.partition("-")[2]
+    for name in (f"{old}.webp", "another.webp"):
+        (tmp_path / name).write_text("a photo")
+    (tmp_path / "thumbs.json").write_text(json.dumps({old: "small"}))
+    for _ in range(2):  # doing it again changes nothing
+        serve.name_photos(tmp_path, place)
+    assert {path.name for path in tmp_path.glob("*.webp")} == {f"{new}.webp", "another.webp"}
+    assert json.loads((tmp_path / "thumbs.json").read_text()) == {new: "small"}

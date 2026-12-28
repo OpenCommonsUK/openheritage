@@ -32,7 +32,9 @@ export default {
     const latest = await read(env, `places/${slug}/latest.json`);
     if (!latest || !KINDS.every((kind) => latest[kind])) return missing(url);
     if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
-    const photo = rest?.match(/^\/photos\/(\d+\.webp)$/)?.[1];
+    const old = rest?.match(/^\/photos\/(\d+\.webp)$/)?.[1]; // from before photo ids said where they are from
+    if (old) return moved(url, `/place/${slug}/photos/commons-${old}`, 301);
+    const photo = rest?.match(/^\/photos\/([a-z]+-[A-Za-z0-9-]+\.webp)$/)?.[1];
     if (photo) return stored(request, env, `places/${slug}/${latest.photos}/${photo}`, HOUR);
     if (!rest) return page(request, env, slug, latest);
     if (rest === '.json') return stored(request, env, `places/${slug}/${latest.models}/place.json`, HOUR);

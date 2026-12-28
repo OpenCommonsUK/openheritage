@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "west-stables",
   "geometry": {"type": "Point", "coordinates": [-1.06335159, 53.26416045]},
   "properties": {
@@ -13,9 +13,14 @@
     "ele": 37.22,
     "description": "A 15-bay brick range with a carriage arch under a pediment and a square clock tower above the roof.",
     "how": "Height from the laser scan. The blue dials, quoins and open cupola are drawn from photographs.",
-    "guessed": [],
-    "sources": ["environment-agency-lidar", "openstreetmap", "historic-england-list", "wikimedia-commons"],
-    "photos": [14432762, 12929085, 13798932, 13602487, 120963588],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-14432762", "commons-12929085", "commons-13798932", "commons-13602487", "commons-120963588"],
     "view": {"center": [-1.06346968, 53.26417666], "zoom": 18.8, "pitch": 66, "bearing": -60}
   },
   "model": {

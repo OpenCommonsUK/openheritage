@@ -2,7 +2,17 @@
 
 import json
 
-from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Library, Place, places, read
+from .place import (
+    MODELS,
+    ORGANISATIONS,
+    PLACE_LIST,
+    PLACES,
+    SOURCES,
+    Library,
+    Place,
+    places,
+    read,
+)
 from .scad import LIBRARY, materials_file
 from .shape_guide import OPENSCAD_GUIDE, SHAPE_GUIDE, openscad_guide, shape_guide
 

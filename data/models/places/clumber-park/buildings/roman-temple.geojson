@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "roman-temple",
   "geometry": {"type": "Point", "coordinates": [-1.05969379, 53.26612455]},
   "properties": {
@@ -12,8 +12,13 @@
     "ele": 38.34,
     "description": "The second garden temple has two columns in front, round-headed windows at the ends and a coffered ceiling with a small dome.",
     "how": "Not yet drawn in OpenStreetMap, and no openly licensed photograph was found. The position comes from the listing, the form from its description, and the size is an estimate.",
-    "guessed": ["Every size"],
-    "sources": ["historic-england-list", "wikipedia"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "outline": {"basis": "guess", "note": "Every size"},
+      "heights": {"basis": "guess", "note": "Heights"},
+      "details": {"basis": "recorded", "sources": ["wikipedia"], "note": "The form comes from its description. No openly licensed photograph was found"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
     "view": {"center": [-1.05966302, 53.26616026], "zoom": 20.5, "pitch": 78, "bearing": -40}
   },
   "model": {

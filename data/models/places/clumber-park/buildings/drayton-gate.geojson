@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "drayton-gate",
   "geometry": {"type": "Point", "coordinates": [-1.02836254, 53.26326657]},
   "properties": {
@@ -12,9 +12,15 @@
     "ele": 44.53,
     "description": "Heavily textured stone piers with arched recesses, coats of arms and pediments, moved here in the 1820s.",
     "how": "Position from its listing. The piers, niches and side walls are drawn from two photographs, so sizes are estimates.",
-    "guessed": ["Sizes"],
-    "sources": ["historic-england-list", "wikimedia-commons", "wikipedia"],
-    "photos": [71477807, 117475555],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "outline": {"basis": "guess", "note": "Sizes"},
+      "heights": {"basis": "guess", "note": "Heights"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "17XX", "sources": ["parks-and-gardens-uk"]}]}
+    },
+    "events": [{"date": "182X", "what": "moved", "note": "Brought here from another site", "sources": ["wikipedia"]}],
+    "photos": ["commons-71477807", "commons-117475555"],
     "view": {"center": [-1.02836254, 53.26326657], "zoom": 20.1, "pitch": 70, "bearing": 75}
   },
   "model": {

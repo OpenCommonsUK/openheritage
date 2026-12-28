@@ -49,7 +49,7 @@ def preview(place, building, parts=None):
     page = {
         "name": tags["name"],
         "how": tags["how"],
-        "guessed": tags["guessed"],
+        "guessed": building.guessed,
         "show": main,
         "ground": tags["ele"],
         "bearing": tags.get("view", {}).get("bearing", 0),
@@ -69,7 +69,12 @@ def _draw_neighbours(place, building, scene):
         if osm not in building.osm and np.hypot(*(np.array(to_grid(corner)) - here)) < AROUND:
             scene.surveyed(osm)
     for other in place.buildings:
-        if other.slug != building.slug and not other.former and np.hypot(*(np.array(to_grid(other.anchor)) - here)) < AROUND:
+        if (
+            other.model
+            and other.slug != building.slug
+            and not other.former
+            and np.hypot(*(np.array(to_grid(other.anchor)) - here)) < AROUND
+        ):
             scene.building(other)
 
 

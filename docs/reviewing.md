@@ -3,7 +3,7 @@
 The check covers the format, licences, sizes and ids. These need a person.
 
 1. **Does it look like the building?** Open the preview from the check's artifacts and compare it with a photograph.
-2. **Is it honest?** `how` and `guessed` should match what the sources could really show. A neat model with an empty `guessed` list and no survey deserves a question.
+2. **Is it honest?** `how` and `evidence` should match what the sources could really show. A neat model with no guesses and no survey deserves a question.
 3. **Are the sources real and open?** Open one or two of them.
 4. **Are the words fit to publish?** They should be in the contributor's own words, plain, and in British English.
 5. **Is it one place?** Shared materials, parts, schemas and code should come separately.

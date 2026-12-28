@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "hardwick-war-memorial",
   "geometry": {"type": "Point", "coordinates": [-1.04555999, 53.2744]},
   "properties": {
@@ -12,8 +12,12 @@
     "wikidata": "Q26676894",
     "ele": 45.23,
     "how": "Position from OpenStreetMap. The shape is a plain cross on a plinth, not measured.",
-    "guessed": ["Shape and sizes"],
-    "sources": ["openstreetmap", "historic-england-list"]
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "Shape and sizes"},
+      "heights": {"basis": "guess", "note": "Height"},
+      "details": {"basis": "guess", "note": "A plain cross on a plinth"}
+    }
   },
   "model": {
     "turn": 30,

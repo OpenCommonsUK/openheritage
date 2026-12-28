@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "greek-temple",
   "geometry": {"type": "Point", "coordinates": [-1.05727804, 53.26409061]},
   "properties": {
@@ -14,9 +14,23 @@
     "ele": 37.97,
     "description": "A portico of six fluted Doric columns with a pediment, looking over the lake.",
     "how": "Position and roof height from the laser scan. The columns, steps, pediment and plain back wall are drawn from photographs.",
-    "guessed": [],
-    "sources": ["environment-agency-lidar", "openstreetmap", "historic-england-list", "wikimedia-commons", "wikipedia"],
-    "photos": [110789993, 13192551, 110790015, 107812816, 120965680, 12316692, 13603865, 109398290],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
+    },
+    "photos": [
+      "commons-110789993",
+      "commons-13192551",
+      "commons-110790015",
+      "commons-107812816",
+      "commons-120965680",
+      "commons-12316692",
+      "commons-13603865",
+      "commons-109398290"
+    ],
     "view": {"center": [-1.05727959, 53.26409193], "zoom": 20.8, "pitch": 79, "bearing": 5},
     "ground_view": {"center": [-1.05729774, 53.26394825], "zoom": 20.1, "pitch": 80, "bearing": 0}
   },

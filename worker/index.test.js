@@ -141,9 +141,9 @@ test('a place that was published before there were pages still shows', async () 
 });
 
 test('photographs have addresses that stay the same', async () => {
-  const files = { 'places/a-place/latest.json': all, 'places/a-place/photos/1/7.webp': 'a photo' };
-  assert.equal(await (await ask('/place/a-place/photos/7.webp', files)).json(), 'a photo');
-  assert.equal((await ask('/place/a-place/photos/8.webp', files)).status, 404);
+  const files = { 'places/a-place/latest.json': all, 'places/a-place/photos/1/commons-7.webp': 'a photo' };
+  assert.equal(await (await ask('/place/a-place/photos/commons-7.webp', files)).json(), 'a photo');
+  assert.equal((await ask('/place/a-place/photos/commons-8.webp', files)).status, 404);
 });
 
 test('a slash at the end is dropped, because the page finds its files from its address', async () => {

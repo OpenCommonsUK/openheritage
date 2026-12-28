@@ -38,9 +38,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "integer"
-          },
+          "id": {"$ref": "common.schema.json#/$defs/photo"},
           "title": {
             "type": "string"
           },
