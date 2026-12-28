@@ -24,7 +24,8 @@
             "description": "When it was read or downloaded, such as 2026-12-28, or 2026-12 if only the month is known."
           },
           "license": {"$ref": "common.schema.json#/$defs/spdx"},
-          "credit": {"type": "string", "minLength": 1, "description": "The credit its licence asks for."}
+          "credit": {"type": "string", "minLength": 1, "description": "The credit its licence asks for."},
+          "on_map": {"type": "string", "minLength": 1, "description": "The short name for the line along the bottom of the map. Only for a source that the picture of the ground is made from."}
         },
         "required": ["name", "used_for", "accessed"],
         "additionalProperties": false

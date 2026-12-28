@@ -2,9 +2,8 @@
   "type": "FeatureCollection",
   "format": 1,
   "id": "walled-garden",
-  "name": "Walled Kitchen Garden",
-  "osm": "w81192224",
-  "how": "Beds, paths and single trees are traced from the brightness of the laser survey. What grows in a bed is described by the National Trust or the press where it says so, and is otherwise a typical crop.",
+  "drawn_as_in": "[2017..2018]",
+  "how": "Beds, paths and single trees are traced from the brightness of the laser survey. What grows in a bed is what the National Trust says, where it says so, and is otherwise typical.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "typical"},
@@ -208,7 +207,7 @@
           {"plant": "echinops"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.84, "front": 65},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
       }
     },
     {
@@ -236,7 +235,7 @@
           {"plant": "echinops"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.84, "front": 245},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
       }
     },
     {
@@ -264,7 +263,7 @@
           {"plant": "echinops"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.84, "front": 65},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
       }
     },
     {
@@ -292,7 +291,7 @@
           {"plant": "echinops"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.84, "front": 245},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
       }
     },
     {
@@ -526,7 +525,7 @@
           {"plant": "kale", "share": 2}
         ],
         "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
       }
     },
     {
@@ -550,7 +549,7 @@
           {"plant": "kale", "share": 2}
         ],
         "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
       }
     },
     {
@@ -574,7 +573,7 @@
           {"plant": "kale", "share": 2}
         ],
         "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
       }
     },
     {
@@ -598,7 +597,7 @@
           {"plant": "kale", "share": 2}
         ],
         "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
-        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
       }
     },
     {
@@ -718,7 +717,7 @@
         "name": "Garden room beds",
         "plants": [{"plant": "rose"}],
         "layout": {"pattern": "rows", "spacing": 1.1, "row_spacing": 1.15},
-        "evidence": {"plants": {"basis": "typical"}}
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -733,7 +732,7 @@
         "name": "Garden room beds",
         "plants": [{"plant": "rose"}],
         "layout": {"pattern": "rows", "spacing": 1.1, "row_spacing": 1.15},
-        "evidence": {"plants": {"basis": "typical"}}
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -748,7 +747,7 @@
         "name": "Garden room beds",
         "plants": [{"plant": "rose"}],
         "layout": {"pattern": "rows", "spacing": 1.1, "row_spacing": 1.15},
-        "evidence": {"plants": {"basis": "typical"}}
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -769,7 +768,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "raspberry", "height": 1.6, "spread": 0.84}],
         "layout": {"spacing": 0.75},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -781,7 +780,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
         "layout": {"spacing": 0.8},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -793,7 +792,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
         "layout": {"spacing": 0.8},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -805,7 +804,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
         "layout": {"spacing": 0.8},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -817,7 +816,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
         "layout": {"spacing": 0.8},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -829,7 +828,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
         "layout": {"spacing": 0.5},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -841,7 +840,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
         "layout": {"spacing": 0.5},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -853,7 +852,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
         "layout": {"spacing": 0.5},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
@@ -865,7 +864,7 @@
         "name": "Soft fruit room",
         "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
         "layout": {"spacing": 0.5},
-        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
       }
     },
     {
