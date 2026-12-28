@@ -44,6 +44,15 @@ def organisations():
     return {organisation["id"]: organisation for organisation in read(ORGANISATIONS)["organisations"]}
 
 
+def guesses(known):
+    """What is only a guess, in words, from the `evidence` of a building, a part of one or a thing in the guide."""
+    return [
+        (evidence.get("note") or what.replace("_", " ").capitalize()).rstrip(".")
+        for what, evidence in known.get("evidence", {}).items()
+        if evidence["basis"] == "guess"
+    ]
+
+
 def sources_in(value):
     """Every source named anywhere in a file, however deep."""
     if isinstance(value, dict):
@@ -158,12 +167,8 @@ class Building:
     @property
     def guessed(self):
         """What a reader shouldn't rely on, in words."""
-        found = []
-        for before, known in (("", self.tags), *((f"{p['name']}: ", p) for p in self.parts.values())):
-            for what, evidence in known.get("evidence", {}).items():
-                if evidence["basis"] == "guess":
-                    found.append(before + (evidence.get("note") or what.replace("_", " ").capitalize()).rstrip("."))
-        return found
+        parts = [f"{part['name']}: {thing}" for part in self.parts.values() for thing in guesses(part)]
+        return guesses(self.tags) + parts
 
     @property
     def sources(self):
