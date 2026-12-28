@@ -46,6 +46,7 @@ The whole map runs on your computer too, with `python3 -m pipeline map clumber-p
 
 - **Code and schemas:** [MIT](LICENSE)
 - **Everything in data/:** [Open Database License 1.0](data/LICENSE.md). Use it for anything, credit OpenHeritage contributors and the sources, and share improvements to the data the same way.
+- **The organisations' icons** in [site/img/logos/](site/img/logos) are their own logos and aren't covered by either licence. See [docs/logos.md](docs/logos.md).
 - **Photographs** aren't kept here. Each one listed in a `photos.csv` has its own licence and credit.
 
 The way contributing works here is modelled on [OpenCities](https://github.com/william-wei-zhu/opencities).
