@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..geo import IRISH
 from ..shapes import Problem
-from . import heights, northern_ireland, rivers, scotland, wales
+from . import DOWNLOADS, heights, northern_ireland, openstreetmap, rivers, scotland, wales
 from .grids import grown
 from .web import AGENT, CUT_OFF, ask
 
@@ -74,8 +74,10 @@ def lonlat_box(grid, box):
 
 
 def _osm(job, _):
-    """Everything within 1.5 km of the place, and the whole of any walk or lake that reaches in."""
-    west, south, east, north = lonlat_box(job.grid, grown(job.extent, 1500))
+    """Everything within 1.5 km of the place, from our own copy if it has the place, or from a free server."""
+    west, south, east, north = around = lonlat_box(job.grid, grown(job.extent, 1500))
+    if found := openstreetmap.read(around, DOWNLOADS / "openstreetmap"):
+        return found
     box = f"({south},{west},{north},{east})"
     boundary = f"relation({job.settings['osm_relation']})" if "osm_relation" in job.settings else f"relation{box}[leisure=park]"
     query = (

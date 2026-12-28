@@ -42,6 +42,7 @@ KINDS = {
     ".glb": "model/gltf-binary",
     ".webp": "image/webp",
     ".png": "image/png",
+    ".pbf": "application/vnd.openstreetmap.data+protobuf",
 }
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 # Made by pipeline/landscape, because they need the laser survey. Beside each is its folder in build/<slug>/.
