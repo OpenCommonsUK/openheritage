@@ -1,0 +1,1301 @@
+// The map of one place, its lists, and what happens when something is tapped.
+import * as ml from '../lib/maplibre-gl.js';
+import { PLACE, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
+import { loadTerrain, demTile, elevFlat, elevGrid } from './terrain.js';
+import { loadGround, groundTile } from './ground.js';
+import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
+import { hit, prepare, describe, split } from './features.js';
+import { TOWNS } from './towns.js';
+import { licence, listing, SOFTWARE } from './credits.js';
+
+const $ = (id) => document.getElementById(id),
+  el = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null) continue;
+      k in n && k !== 'list' ? (n[k] = v) : n.setAttribute(k, v);
+    }
+    n.append(...kids.filter((k) => k != null));
+    return n;
+  };
+const small = matchMedia('(max-width:760px)'),
+  still = matchMedia('(prefers-reduced-motion:reduce)');
+const phone = small.matches || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
+const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 0, bearing: 0 },
+  SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
+const S = { season: 1, names: true, past: false, sel: null, walk: null, tour: 0, back: null };
+let D, map, W, opt, FE, TH;
+
+const step = (() => {
+  let n = 0;
+  const all = 7;
+  return (t) => {
+    n++;
+    $('loadbar').style.width = Math.min(100, 4 + (n / all) * 96) + '%';
+    $('loadtext').textContent = t;
+  };
+})();
+function lockWebgl() {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2');
+  } catch {
+    return false;
+  }
+}
+
+// Everything that can be read without the map.
+async function words() {
+  const [page, walks, listed, thumbs] = await Promise.all(
+    ['page.json', 'landscape/walks.json', 'landscape/listed.json', 'photos/thumbs.json'].map(json),
+  );
+  D = { ...page, walks, listed };
+  TH = thumbs;
+  for (const id in D.photos) D.photos[id].id = +id;
+  const grades = new Map(listed.map((l) => [l.listing, l.grade]));
+  for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
+  document.title = `${D.name} in 3D`;
+  $('name').textContent = D.name;
+  $('lead').textContent = `${D.description} Tap any building, path, wood or tree to find out what it is.`;
+  $('map').setAttribute('aria-label', `3D map of ${D.name}`);
+  $('tour').hidden = !D.tour.length;
+  lists();
+}
+
+async function start() {
+  if (!lockWebgl()) {
+    $('loadtext').textContent =
+      'This browser cannot draw 3D (WebGL 2 is switched off or missing), so only the lists below will work.';
+    await words();
+    return;
+  }
+  await words();
+  setFrame(D.frame);
+  whenSwitch();
+  await Promise.all([loadTerrain(D.extent), loadGround(D.extent)]);
+  step('Loading the map');
+  const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
+    blank = () => createImageBitmap(new ImageData(1, 1));
+  ml.addProtocol('ground', async (r) => {
+    const [z, x, y, s] = part(r.url);
+    return { data: (await groundTile(+z, +x, +y, s)) ?? (await blank()) };
+  });
+  ml.addProtocol('hills', async (r) => {
+    const [z, x, y] = part(r.url);
+    return { data: await demTile(+z, +x, +y) };
+  });
+  ml.setWorkerUrl(new URL('../lib/maplibre-gl-worker.js', import.meta.url).href);
+  const empty = { type: 'FeatureCollection', features: [] };
+  map = new ml.Map({
+    container: 'map',
+    attributionControl: false,
+    maxPitch: 84,
+    maxZoom: 21,
+    minZoom: 4,
+    maxBounds: [
+      [-16, 48.5],
+      [9, 61.8],
+    ],
+    fadeDuration: 0,
+    canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' },
+    pixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.6 : 2),
+    ...NATION,
+    padding: pad(),
+    style: {
+      version: 8,
+      sources: {
+        ground: { type: 'raster', tiles: [tiles()], tileSize: phone ? 1024 : 512, minzoom: phone ? 3 : 5, maxzoom: 19 },
+        hills: { type: 'raster-dem', tiles: ['hills://{z}/{x}/{y}'], tileSize: 256, maxzoom: 15, encoding: 'terrarium' },
+        walk: { type: 'geojson', data: empty },
+        sel: { type: 'geojson', data: empty },
+        former: { type: 'geojson', data: formerPlan() },
+      },
+      layers: [
+        { id: 'sea', type: 'background', paint: { 'background-color': '#102c3a' } },
+        { id: 'ground', type: 'raster', source: 'ground', paint: { 'raster-fade-duration': 0 } },
+        { id: 'former-fill', type: 'fill', source: 'former', paint: { 'fill-color': '#fff7e0', 'fill-opacity': 0.2 } },
+        {
+          id: 'former-line',
+          type: 'line',
+          source: 'former',
+          minzoom: 14,
+          layout: { 'line-join': 'round' },
+          paint: { 'line-color': '#fff7e0', 'line-width': 2.5, 'line-dasharray': [2.5, 1.8] },
+        }, // plan of what stood here
+        {
+          id: 'sel-fill',
+          type: 'fill',
+          source: 'sel',
+          filter: ['==', ['geometry-type'], 'Polygon'],
+          paint: { 'fill-color': '#d3e65c', 'fill-opacity': 0.22 },
+        },
+        {
+          id: 'sel-line',
+          type: 'line',
+          source: 'sel',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#d3e65c', 'line-width': 4 },
+        },
+        {
+          id: 'walk-case',
+          type: 'line',
+          source: 'walk',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#15402f', 'line-width': 9 },
+        },
+        {
+          id: 'walk',
+          type: 'line',
+          source: 'walk',
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#ffe14d', 'line-width': 5 },
+        },
+      ],
+      terrain: { source: 'hills', exaggeration: 1 },
+      sky: {
+        'sky-color': '#7fa9c9',
+        'horizon-color': '#cddce2',
+        'fog-color': '#c9d6dc',
+        'sky-horizon-blend': 0.6,
+        'horizon-fog-blend': 0.6,
+        'fog-ground-blend': 0.75,
+      },
+    },
+  });
+  map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
+  map.touchZoomRotate.enable();
+  map.keyboard.enable();
+  map.getCanvas().setAttribute('aria-label', 'Map. Arrow keys move, plus and minus zoom, Shift with arrow keys turns and tilts.');
+  window.addEventListener('resize', () => {
+    fit();
+    far();
+  });
+  labels();
+  map.on('render', place);
+  map.on('error', (e) => console.log('map:', e.error?.message || e));
+  map.on('click', tap);
+  map.on('dragstart', () => S.tour && stop(false));
+  map.getCanvas().addEventListener('webglcontextlost', () => {
+    $('load').hidden = false;
+    $('loadtext').textContent = 'The graphics card ran out of room. Reload the page to carry on.';
+  });
+  await new Promise((r) => map.once('load', r));
+  step('Planting the trees');
+  opt = phone
+    ? { shadow: 1024, texture: 256, leafSize: 128, near: 65, mid: 290, far: 1200, herb: 130 }
+    : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260 };
+  far();
+  map.addLayer(layer);
+  const [w, fe, tags] = await Promise.all([
+    loadScene(opt, D, () => step('Putting up the buildings')),
+    json('landscape/features.json'),
+    json('landscape/buildings.json'),
+  ]);
+  W = w;
+  FE = fe;
+  prepare(FE, tags, D, W.built);
+  far();
+  $('load').hidden = true;
+  for (const b of document.querySelectorAll('[data-wait]')) b.disabled = false;
+  pace();
+  window.heritage = { map, W, S, go, open, view, D };
+  if (!S.sel && !S.moved) go(D.view, 6500);
+}
+const tiles = () => `ground://{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
+function pad() {
+  return small.matches ? { left: 0, top: 0, right: 0, bottom: sheet() } : { left: 368, top: 0, right: 0, bottom: 0 };
+}
+function sheet() {
+  return small.matches ? Math.min($('panel').offsetHeight, innerHeight * 0.46) : 0;
+}
+function fit() {
+  document.documentElement.style.setProperty('--sheet', $('panel').offsetHeight + 'px');
+  map?.setPadding(pad());
+}
+function far() {
+  if (!opt) return;
+  const H = innerHeight;
+  opt.far = (phone ? 420 + H * 0.95 : 420 + H * 1.68) * (opt.cut || 1);
+  if (W) {
+    W.plants.mat.uniforms.uFar.value = opt.far;
+    map.triggerRepaint();
+  }
+}
+// Move the camera to a view, a little further out on smaller screens.
+function go(v, ms = 3200) {
+  const back = small.matches ? 0.75 : innerWidth < 1000 ? 0.35 : 0,
+    to = { ...v, zoom: v.zoom - back, padding: pad() };
+  if (still.matches) map.jumpTo(to);
+  else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
+}
+// steady the frame rate on slower machines by drawing a little less
+function pace() {
+  let t0 = 0,
+    a = [],
+    lvl = 0;
+  map.on('render', () => {
+    const t = performance.now();
+    if (map.isMoving() && t - t0 < 400) a.push(t - t0);
+    t0 = t;
+    if (a.length < 45) return;
+    a.sort((x, y) => x - y);
+    const m = a[22];
+    a = [];
+    if (m < 42 || lvl >= 4) return;
+    lvl++;
+    if (lvl === 1) map.setPixelRatio(Math.max(1, map.getPixelRatio() * 0.66));
+    else if (lvl === 2) {
+      opt.near *= 0.5;
+      opt.mid *= 0.5;
+      opt.herb *= 0.6;
+    } else if (lvl === 3) {
+      opt.cut = 0.7;
+      far();
+    } else map.setPixelRatio(0.75);
+  });
+}
+
+// ---------- names on the map
+const L = [];
+function labels() {
+  const box = el('div', { className: 'labels' });
+  map.getCanvasContainer().append(box);
+  const add = (n, o) => {
+    box.append(n);
+    L.push({ n, w: 0, ...o });
+  };
+  add(
+    el('button', {
+      className: 'lab here',
+      type: 'button',
+      textContent: D.name,
+      onclick: (e) => {
+        e.stopPropagation();
+        go(D.view, 6000);
+      },
+    }),
+    { ll: D.location, z0: 0, z1: 12.4, p: 0 },
+  );
+  for (const [t, x, y, k] of TOWNS)
+    add(el('span', { className: 'lab town', textContent: t }), {
+      ll: [x, y],
+      z0: [0, 0, 5.4, 6.9, 8.6][k],
+      z1: [0, 7.5, 9, 11, 13.2][k],
+      p: 10 + k,
+    });
+  const first = [...new Set(D.tour.map((t) => t.stop))].filter(Boolean); // what the tour visits is named first
+  for (const p of D.guide) {
+    const i = first.indexOf(p.id);
+    add(
+      el(
+        'button',
+        {
+          className: 'lab' + (p.former ? ' former' : ''),
+          type: 'button',
+          tabIndex: -1,
+          onclick: (e) => {
+            e.stopPropagation();
+            open({ place: p.id });
+          },
+        },
+        ...(p.former ? [el('i', { textContent: 'Site of ' }), p.name, el('small', { textContent: ending(p) })] : [p.name]),
+      ),
+      { place: p, uv: lngLatToFlat(...p.at), z0: i >= 0 && i < 7 ? 12.4 : 14.4, z1: 30, p: i < 0 ? 40 : 20 + i },
+    );
+  }
+  L.sort((a, b) => a.p - b.p);
+  document.fonts?.ready.then(() => {
+    for (const l of L) l.w = 0;
+    place();
+  });
+}
+function place() {
+  const z = map.getZoom(),
+    used = [],
+    w = innerWidth,
+    h = innerHeight,
+    x0 = small.matches ? 0 : 368,
+    y1 = h - (small.matches ? $('panel').offsetHeight : 0),
+    eye = view.eye;
+  for (const l of L) {
+    let s = null;
+    const sel = l.place && S.sel === 'p:' + l.place.id;
+    if ((S.names || l.p < 20 || sel) && z >= l.z0 && z < l.z1 && !(l.place?.former && !S.past && z < 15)) {
+      if (l.ll) {
+        const q = map.project(l.ll);
+        s = [q.x, q.y];
+      } else {
+        const g = elevFlat(l.uv[0], l.uv[1]);
+        s = screenOf(l.uv[0], l.uv[1], g + (l.place.former && !S.past ? 1.5 : l.place.height + 2));
+        if (
+          s &&
+          Math.hypot(eye[0] - l.uv[0], eye[1] - l.uv[1], eye[2] - g) >
+            Math.min(l.p < 27 ? 9000 : 2200, 500 + 9 * Math.max(0, eye[2] - g))
+        )
+          s = null;
+      }
+    }
+    let on = !!s && s[0] > x0 - 40 && s[0] < w + 40 && s[1] > (S.past ? 104 : 10) && s[1] < y1 + 10;
+    if (on) {
+      if (!l.w) {
+        l.w = l.n.offsetWidth;
+        l.h = l.n.offsetHeight;
+      }
+      const b = [s[0] - l.w / 2 - 3, s[1] - l.h, s[0] + l.w / 2 + 3, s[1]];
+      on = !used.some((u) => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]);
+      if (on) {
+        used.push(b);
+        l.n.style.transform = `translate(${(s[0] - l.w / 2).toFixed(1)}px,${(s[1] - l.h).toFixed(1)}px)`;
+      }
+    }
+    if (on !== l.on) {
+      l.on = on;
+      l.n.classList.toggle('on', on);
+    }
+    if (l.place) l.n.classList.toggle('sel', sel);
+  }
+}
+
+// ---------- the front page of the panel
+const pic = (id, cls) => {
+  const p = D.photos[id];
+  return p?.width ? el('img', { src: TH[id], alt: '', width: 200, height: 150 }) : null;
+};
+function row(img, name, sub, act, o = {}) {
+  return el(
+    'li',
+    {},
+    el(
+      'button',
+      { className: 'row', type: 'button', onclick: act, ...o },
+      img,
+      el('span', {}, el('b', { textContent: name }), el('small', { textContent: sub })),
+    ),
+  );
+}
+function lists() {
+  const box = $('lists');
+  box.replaceChildren();
+  const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no', textContent: '3D' });
+  for (const [g, t] of [
+    ['Gardens', 'Gardens'],
+    ['Buildings', 'Buildings and gates'],
+    ['Landscape', 'Landscape'],
+    ['Former', 'Former buildings'],
+  ])
+    box.append(
+      el(
+        'section',
+        {},
+        el('h2', { textContent: t }),
+        el(
+          'ul',
+          {},
+          ...D.guide
+            .filter((p) => p.group === g)
+            .map((p) =>
+              row(
+                first(p),
+                p.name,
+                p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '),
+                () => open({ place: p.id }),
+              ),
+            ),
+        ),
+      ),
+    );
+  box.append(
+    el(
+      'section',
+      {},
+      el('h2', { textContent: 'Walks' }),
+      el(
+        'ul',
+        {},
+        ...D.walks.map((w) =>
+          row(el('span', { className: 'no', textContent: w.km + ' km' }), w.name, 'Route from OpenStreetMap', () =>
+            open({ walk: w.id }),
+          ),
+        ),
+      ),
+    ),
+  );
+  const order = [...new Set(D.guide.flatMap((p) => p.photos))],
+    rank = (i) => {
+      const n = order.indexOf(i);
+      return n < 0 ? 1e6 : n;
+    },
+    ph = Object.values(D.photos)
+      .filter((p) => p.width)
+      .sort((a, b) => rank(a.id) - rank(b.id)),
+    tile = (p) => {
+      const i = pic(p.id);
+      i.alt = p.title;
+      i.loading = 'lazy';
+      return el('button', { type: 'button', title: p.title, onclick: () => open({ photo: p.id }) }, i);
+    };
+  const group = (t, all, note, n = 24) => {
+    if (!all.length) return;
+    const g = el('div', { className: 'grid' }, ...all.slice(0, n).map(tile)),
+      s = el('section', {}, el('h2', { textContent: t }), note ? el('p', { className: 'note', textContent: note }) : '', g);
+    if (all.length > n)
+      s.append(
+        el(
+          'div',
+          { className: 'acts' },
+          el('button', {
+            type: 'button',
+            className: 'btn two',
+            textContent: `Show all ${all.length}`,
+            onclick: (e) => {
+              g.append(...all.slice(n).map(tile));
+              e.target.parentNode.remove();
+              g.children[n].focus();
+            },
+          }),
+        ),
+      );
+    box.append(s);
+  };
+  group(
+    'Photos',
+    ph.filter((p) => !p.species),
+  );
+  group(
+    'Wildlife seen here',
+    ph.filter((p) => p.species),
+    'Photographed here by visitors and recorded on iNaturalist.',
+  );
+  box.append(
+    el(
+      'div',
+      { className: 'foot' },
+      el('p', {
+        textContent:
+          'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
+      }),
+      el(
+        'p',
+        {},
+        el('button', {
+          type: 'button',
+          className: 'btn',
+          textContent: 'Sources, credits and licence',
+          onclick: () => open({ credits: 1 }),
+        }),
+      ),
+    ),
+  );
+}
+const link = (href, t) => el('a', { href, target: '_blank', rel: 'noopener', textContent: t });
+const many = (links) => (links.length ? el('span', {}, ...links.flatMap((l, i) => (i ? [', ', l] : [l]))) : null);
+const osmLinks = (ids) =>
+  many(
+    split(ids)
+      .filter((id) => /^[wrn]\d+$/.test(id))
+      .map((id) => link(`https://www.openstreetmap.org/${{ w: 'way', r: 'relation', n: 'node' }[id[0]]}/${id.slice(1)}`, id)),
+  );
+const listLinks = (entries) => many((entries || []).map((n) => (listing(n) ? link(listing(n), n) : n)));
+const ending = (p) => `${p.former.end[0].toUpperCase() + p.former.end.slice(1)} in ${p.former.ended}`;
+// Opens an issue on GitHub with the name already filled in.
+const fix = (name) =>
+  el(
+    'p',
+    { className: 'fix' },
+    link(
+      'https://github.com/OpenCommonsUK/openheritage/issues/new?' +
+        new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name }),
+      'Suggest a fix',
+    ),
+  );
+function table(rows) {
+  const d = el('dl');
+  for (const [k, v] of rows) if (v != null && v !== '') d.append(el('dt', { textContent: k }), el('dd', {}, v));
+  return d;
+}
+function credit(p) {
+  return el(
+    'figcaption',
+    {},
+    p.title + (p.year ? `, ${p.year}` : '') + '. ' + (p.by === 'Unknown' ? 'Photographer unknown' : 'By ' + p.by) + ', ',
+    ...licence(p.license, link),
+    ', ',
+    link(p.url, p.species ? 'iNaturalist' : 'Wikimedia Commons'),
+    '.',
+  );
+}
+function shots(ids) {
+  const P = ids.map((i) => D.photos[i]).filter((p) => p?.width);
+  if (!P.length) return [];
+  const f = el('figure'),
+    bar = el('div', { className: 'shots' }),
+    show = (p) => {
+      f.replaceChildren(
+        el('img', { src: file(`photos/${p.id}.webp`), alt: p.title, width: p.width, height: p.height }),
+        credit(p),
+      );
+      for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.i === String(p.id));
+    };
+  for (const p of P) {
+    const i = pic(p.id);
+    i.alt = p.title;
+    const b = el('button', { type: 'button', onclick: () => show(p) }, i);
+    b.dataset.i = p.id;
+    bar.append(b);
+  }
+  show(P[0]);
+  return P.length > 1 ? [f, bar] : [f];
+}
+
+// ---------- opening something
+function mark(q) {
+  // outline on the ground and tint on the model
+  const s = map?.getSource('sel');
+  if (!s) return;
+  s.setData(q?.geo ? { type: 'Feature', properties: {}, geometry: q.geo } : { type: 'FeatureCollection', features: [] });
+  W?.built.highlight(q?.built || null);
+  map.triggerRepaint();
+}
+function walk(w) {
+  const s = map?.getSource('walk');
+  S.walk = w?.id || null;
+  if (s)
+    s.setData(
+      w
+        ? {
+            type: 'Feature',
+            properties: {},
+            geometry: {
+              type: 'MultiLineString',
+              coordinates: w.parts.map((p) => {
+                const o = [];
+                for (let i = 0; i < p.length; i += 2) o.push(gridToLngLat(p[i], p[i + 1]));
+                return o;
+              }),
+            },
+          }
+        : { type: 'FeatureCollection', features: [] },
+    );
+}
+function close() {
+  if (S.pastHere) showPast(false);
+  S.sel = null;
+  $('detail').hidden = true;
+  $('home').hidden = false;
+  $('scroll').scrollTop = S.top || 0;
+  mark(null);
+  if (S.walk) walk(null);
+  place();
+}
+function open(q, move = true) {
+  if (S.tour && !q.tour) stop();
+  S.moved = true;
+  if ($('detail').hidden) S.top = $('scroll').scrollTop;
+  const box = $('detail'),
+    inn = el('div', { className: 'in' }),
+    kids = [el('button', { className: 'back', type: 'button', textContent: `Back to ${D.name}`, onclick: close })];
+  let title;
+  if (S.walk && !q.walk) walk(null);
+  const head = (t, s) => {
+      title = t;
+      inn.append(el('h2', { textContent: t, tabIndex: -1 }), ...(s ? [el('p', { className: 'sub', textContent: s })] : []));
+    },
+    para = (t) => t && inn.append(el('p', { textContent: t }));
+  if (q.place) {
+    const p = D.guide.find((x) => x.id === q.place);
+    S.sel = 'p:' + p.id;
+    kids.push(...shots(p.photos));
+    head(p.name, [p.date, !p.former && p.grade && 'Listed Grade ' + p.grade].filter(Boolean).join('. '));
+    if (p.former) inn.append(formerNote(p));
+    para(p.description);
+    inn.append(
+      el(
+        'div',
+        { className: 'acts' },
+        p.former ? whenButton(p) : '',
+        el('button', {
+          type: 'button',
+          className: p.former ? 'btn two' : 'btn',
+          textContent: p.former ? 'Fly to the site' : 'Fly there',
+          onclick: () => go(p.view),
+        }),
+        p.ground_view
+          ? el('button', {
+              type: 'button',
+              className: 'btn two',
+              textContent: 'Stand here',
+              onclick: () => go(p.ground_view, 2600),
+            })
+          : '',
+      ),
+    );
+    inn.append(
+      el('h3', { textContent: 'How it was made' }),
+      el('p', { textContent: p.how }),
+      p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : '',
+      table([
+        ['OpenStreetMap', osmLinks(p.osm)],
+        ['Listing', listLinks(p.listing)],
+        ...(W && (p.model || p.osm) ? describe(p.model || split(p.osm)[0]).rows.filter(([k]) => k !== 'Model') : []),
+      ]),
+      fix(p.name),
+    );
+    const more = p.photos.filter((i) => D.photos[i] && !D.photos[i].width);
+    if (more.length)
+      inn.append(
+        el(
+          'details',
+          {},
+          el('summary', { textContent: 'More photos on Wikimedia Commons' }),
+          el(
+            'ul',
+            { className: 'plist' },
+            ...more.map((i) => el('li', {}, link(D.photos[i].url, D.photos[i].title), ', by ' + D.photos[i].by)),
+          ),
+        ),
+      );
+    if (p.former && !S.past) {
+      showPast(true);
+      S.pastHere = true;
+    }
+    mark(null);
+    if (move) go(p.view);
+  } else if (q.walk) {
+    const w = D.walks.find((x) => x.id === q.walk);
+    S.sel = 'w:' + w.id;
+    head(w.name, w.km + ' km, about ' + time(w.km));
+    walk(w);
+    mark(null);
+    const line = w.parts[0],
+      n = line.length / 2;
+    para(
+      'The yellow line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground before you rely on it.',
+    );
+    inn.append(
+      profile(line),
+      el(
+        'div',
+        { className: 'acts' },
+        el('button', { type: 'button', className: 'btn', textContent: 'Fly along it', onclick: () => follow(line) }),
+      ),
+      table([
+        ['OpenStreetMap', osmLinks(w.id)],
+        ['Full name', w.full],
+      ]),
+    );
+    if (move && map) {
+      let a = [1e9, 1e9, -1e9, -1e9];
+      for (const p of w.parts)
+        for (let i = 0; i < p.length; i += 2) {
+          a = [Math.min(a[0], p[i]), Math.min(a[1], p[i + 1]), Math.max(a[2], p[i]), Math.max(a[3], p[i + 1])];
+        }
+      const cam = map.cameraForBounds([gridToLngLat(a[0], a[1]), gridToLngLat(a[2], a[3])], { padding: 30 });
+      go({
+        center: gridToLngLat((a[0] + a[2]) / 2, (a[1] + a[3]) / 2),
+        zoom: Math.min(15.4, cam.zoom + (small.matches ? 0.7 : 0)),
+        pitch: 48,
+        bearing: 0,
+      });
+    }
+  } else if (q.photo) {
+    const p = D.photos[q.photo];
+    S.sel = 'f:' + p.id;
+    kids.push(...shots([p.id]));
+    head(
+      p.title,
+      p.species
+        ? p.species +
+            ', seen here in ' +
+            [
+              'January',
+              'February',
+              'March',
+              'April',
+              'May',
+              'June',
+              'July',
+              'August',
+              'September',
+              'October',
+              'November',
+              'December',
+            ][p.month - 1] +
+            ' ' +
+            p.year
+        : p.year
+          ? 'Taken in ' + p.year
+          : '',
+    );
+    mark(null);
+    if (p.at && map)
+      inn.append(
+        el(
+          'div',
+          { className: 'acts' },
+          el('button', {
+            type: 'button',
+            className: 'btn',
+            textContent: 'Go to where it was taken',
+            onclick: () => go({ center: p.at, zoom: 18, pitch: 68, bearing: map.getBearing() }),
+          }),
+        ),
+      );
+    const at = D.guide.filter((x) => x.photos.includes(p.id));
+    if (at.length)
+      inn.append(
+        el('h3', { textContent: 'Shows' }),
+        el(
+          'div',
+          { className: 'acts' },
+          ...at.map((x) =>
+            el('button', { type: 'button', className: 'btn two', textContent: x.name, onclick: () => open({ place: x.id }) }),
+          ),
+        ),
+      );
+  } else if (q.credits) {
+    S.sel = 'credits';
+    mark(null);
+    credits(head, inn);
+  } else if (q.plant) {
+    const p = q.plant,
+      t = p.type;
+    S.sel = 't';
+    head(t.vernacularName, t.scientificName || '');
+    inn.append(
+      table([
+        ['Height', p.height.toFixed(p.height < 3 ? 1 : 0) + ' m'],
+        ['Spread', p.spread.toFixed(p.spread < 3 ? 1 : 0) + ' m'],
+      ]),
+      el('h3', { textContent: 'How sure is this?' }),
+    );
+    para(
+      [
+        'The kind of tree is recorded in OpenStreetMap for this tree or row. Its size is measured by laser.',
+        'Forestry England records this kind as the main one in this block of wood. The tree itself, its place and its height are measured by laser.',
+        'The laser measured this tree, but nobody has recorded its kind. The woodland survey only says whether the wood is broadleaved or conifer.',
+        'The garden is known to grow this, but the exact spot is a guess.',
+        'A guess: typical planting for a bed like this one.',
+      ][p.basis],
+    );
+    mark({ geo: ring(p.at, p.spread / 2 + 0.4) });
+    inn.append(
+      el(
+        'div',
+        { className: 'acts' },
+        el('button', {
+          type: 'button',
+          className: 'btn',
+          textContent: 'Go closer',
+          onclick: () => {
+            const g = flatToLngLat(p.at[0], p.at[1]);
+            map.flyTo({ center: g, zoom: 19, pitch: 70, padding: pad(), duration: still.matches ? 0 : 2000 });
+          },
+        }),
+      ),
+    );
+  } else {
+    const f = describe(q.id);
+    S.sel = q.id;
+    kids.push(...shots(f.photos || []));
+    head(f.title, f.kind);
+    para(f.text);
+    inn.append(table([['OpenStreetMap', osmLinks(f.osm)], ['Listing', listLinks(f.listing)], ...f.rows]), fix(f.title));
+    if (f.tags.length) inn.append(el('details', {}, el('summary', { textContent: 'All OpenStreetMap tags' }), table(f.tags)));
+    mark({ geo: f.geo, built: f.built });
+  }
+  kids.push(inn);
+  box.replaceChildren(...kids);
+  sayWhen();
+  box.hidden = false;
+  $('home').hidden = true;
+  $('scroll').scrollTop = 0;
+  if (small.matches && $('panel').classList.contains('down')) sheetTo('');
+  if (map) place();
+  if (q.key !== false) inn.querySelector('h2')?.focus({ preventScroll: true });
+}
+const time = (km) => {
+  const m = Math.round((km / 4.5) * 12) * 5;
+  return m < 60 ? m + ' minutes on foot' : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''} on foot`;
+};
+const ring = (c, r) => ({
+  type: 'Polygon',
+  coordinates: [
+    Array.from({ length: 33 }, (_, i) => {
+      const g = flatToLngLat(c[0] + Math.cos((i / 16) * Math.PI) * r, c[1] + Math.sin((i / 16) * Math.PI) * r);
+      return [g[0], g[1]];
+    }),
+  ],
+});
+function profile(line) {
+  // ground height along the walk
+  if (!W) return '';
+  const N = 160,
+    d = [0];
+  for (let i = 2; i < line.length; i += 2) d.push(d[d.length - 1] + Math.hypot(line[i] - line[i - 2], line[i + 1] - line[i - 1]));
+  const T = d[d.length - 1],
+    h = [];
+  let k = 0;
+  for (let i = 0; i <= N; i++) {
+    const s = (T * i) / N;
+    while (k < d.length - 2 && d[k + 1] < s) k++;
+    const f = (s - d[k]) / Math.max(0.01, d[k + 1] - d[k]);
+    h.push(
+      elevGrid(line[k * 2] + (line[k * 2 + 2] - line[k * 2]) * f, line[k * 2 + 1] + (line[k * 2 + 3] - line[k * 2 + 1]) * f),
+    );
+  }
+  const lo = Math.min(...h),
+    hi = Math.max(...h),
+    up = h.reduce((a, v, i) => a + (i && v > h[i - 1] ? v - h[i - 1] : 0), 0),
+    y = (v) => 62 - ((v - lo) / Math.max(12, hi - lo)) * 52,
+    ns = 'http://www.w3.org/2000/svg',
+    s = document.createElementNS(ns, 'svg'),
+    p = document.createElementNS(ns, 'path');
+  s.setAttribute('viewBox', '0 0 320 64');
+  s.setAttribute('preserveAspectRatio', 'none');
+  s.style.cssText = 'width:100%;height:64px;display:block';
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', `Ground between ${lo.toFixed(0)} and ${hi.toFixed(0)} metres above sea level`);
+  p.setAttribute('d', 'M0 64' + h.map((v, i) => `L${i * 2} ${y(v).toFixed(1)}`).join('') + 'L320 64Z');
+  p.setAttribute('fill', 'var(--link)');
+  s.append(p);
+  return el(
+    'div',
+    {},
+    s,
+    el('p', {
+      className: 'sub',
+      textContent: `Between ${lo.toFixed(0)} and ${hi.toFixed(0)} m above sea level, about ${Math.round(up / 5) * 5} m of climbing.`,
+    }),
+  );
+}
+function credits(head, box) {
+  head('Sources, credits and licence');
+  box.append(
+    el(
+      'p',
+      {},
+      'The model, ground picture and data are released under the ',
+      link('https://opendatacommons.org/licenses/odbl/1-0/', 'Open Database Licence (ODbL)'),
+      '. If you use them, credit OpenStreetMap contributors and the sources below. No copyrighted map or photo was traced.',
+    ),
+  );
+  box.append(
+    el(
+      'div',
+      {},
+      ...D.sources.map((s) =>
+        el(
+          'div',
+          { className: 'src' },
+          el('b', { textContent: s.used_for }),
+          link(s.path, s.title),
+          el('span', {}, s.publisher + '. ', ...licence(s.license, link), '.'),
+          s.credit ? el('span', { textContent: s.credit }) : null,
+        ),
+      ),
+    ),
+  );
+  box.append(
+    el('h3', { textContent: 'Photos' }),
+    el('p', {
+      textContent:
+        'Each photo keeps its own licence and is not part of the ODbL data. They are shown smaller than the originals.',
+    }),
+    el(
+      'ul',
+      { className: 'plist' },
+      ...Object.values(D.photos)
+        .filter((p) => p.width)
+        .map((p) =>
+          el(
+            'li',
+            {},
+            link(p.url, p.title),
+            p.by === 'Unknown' ? ', photographer unknown, ' : ', ' + p.by + ', ',
+            ...licence(p.license, link),
+          ),
+        ),
+    ),
+  );
+  box.append(
+    el('h3', { textContent: 'Software' }),
+    el('ul', { className: 'plist' }, ...SOFTWARE.map(([name, url, terms]) => el('li', {}, link(url, name), ', ' + terms))),
+    el('h3', { textContent: 'Looked at and left out' }),
+    el('ul', { className: 'plist' }, ...D.considered.map((s) => el('li', { textContent: `${s.title}: ${s.reason}` }))),
+  );
+}
+
+// ---------- tapping the map
+function tap(e) {
+  if (!W || map.getZoom() < 12.4) return;
+  const ray = rayAt(e.point.x, e.point.y),
+    g = groundHit(ray),
+    max = g ? g.t + 1 : 1e4,
+    b = W.built.pick(ray.o, ray.d, max),
+    p = W.plants.visible && map.getZoom() > 13.5 ? W.plants.pick(ray.o, ray.d, b ? b.t : max) : null;
+  if (p && p.t < opt.far) return open({ plant: p, key: false }, false);
+  if (b) {
+    const id = b.id.split('/')[0],
+      pl = D.guide.find((x) => x.model === id) || D.guide.find((x) => x.group !== 'Gardens' && split(x.osm).includes(id)); // a garden's wall isn't the garden
+    return pl ? open({ place: pl.id, key: false }, false) : open({ id, key: false }, false);
+  }
+  if (!g) return;
+  const site = D.guide.find((q) => q.former && within(g.at, q.former.plan));
+  if (site) return open({ place: site.id, key: false }, false);
+  const px = (g.t / innerHeight) * 1.5,
+    f = hit(flatToLngLat(g.at[0], g.at[1]), Math.max(2.5, px * 9));
+  if (!f) return;
+  const pl = D.guide.find((x) => split(x.osm).includes(f));
+  pl ? open({ place: pl.id, key: false }, false) : open({ id: f, key: false }, false);
+}
+
+// ---------- flying
+let timer;
+const later = (f, ms) => {
+  clearTimeout(timer);
+  timer = setTimeout(f, ms);
+};
+function stop(halt = true) {
+  S.tour = 0;
+  clearTimeout(timer);
+  if (halt) map.stop();
+  $('caption').hidden = true;
+  if (S.tourPast) {
+    showPast(false);
+    S.tourPast = false;
+  }
+  $('tour').textContent = 'Take the tour';
+  mark(null);
+  S.sel = null;
+  place();
+}
+function tour() {
+  if (S.tour) return stop();
+  if (!$('detail').hidden) close();
+  S.moved = true;
+  if (small.matches) sheetTo('down');
+  const id = (S.tour = Date.now());
+  $('tour').textContent = 'Stop the tour';
+  let i = 0;
+  const next = () => {
+    if (S.tour !== id) return;
+    const t = D.tour[i++];
+    if (!t) return stop();
+    if (t.former && !S.past) {
+      showPast(true);
+      S.tourPast = true;
+    } else if (!t.former && S.tourPast) {
+      showPast(false);
+      S.tourPast = false;
+    }
+    $('captext').textContent = t.text;
+    $('caption').hidden = false;
+    S.sel = t.stop ? 'p:' + t.stop : null;
+    const ms = i === 1 ? 3500 : 6000;
+    go(t.view, ms);
+    later(
+      () => {
+        if (S.tour !== id) return;
+        if (!still.matches) map.easeTo({ bearing: map.getBearing() + 32, duration: 8500, easing: (t) => t, essential: true });
+        later(next, still.matches ? 7000 : 8600);
+      },
+      still.matches ? 0 : ms + 60,
+    );
+  };
+  next();
+}
+function follow(line) {
+  stop();
+  if (small.matches) sheetTo('down');
+  const id = (S.tour = Date.now()),
+    pts = [[line[0], line[1], 0]];
+  for (let i = 2; i < line.length; i += 2) {
+    const q = pts[pts.length - 1],
+      d = Math.hypot(line[i] - q[0], line[i + 1] - q[1]);
+    if (d > 0.5) pts.push([line[i], line[i + 1], q[2] + d]);
+  }
+  const T = pts[pts.length - 1][2],
+    at = (s) => {
+      let a = 0,
+        b = pts.length - 1;
+      while (b - a > 1) {
+        const m = (a + b) >> 1;
+        pts[m][2] <= s ? (a = m) : (b = m);
+      }
+      const p = pts[a],
+        q = pts[b],
+        f = Math.max(0, Math.min(1, (s - p[2]) / Math.max(0.01, q[2] - p[2])));
+      return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+    };
+  const dir = (s) => {
+    const a = at(Math.max(0, s - 45)),
+      b = at(Math.min(T, s + 75));
+    return (Math.atan2(b[0] - a[0], b[1] - a[1]) * 180) / Math.PI;
+  };
+  let br = dir(0),
+    s = 0,
+    t0 = 0,
+    smooth = at(0);
+  $('caption').hidden = false;
+  $('captext').textContent = 'Following the walk';
+  go({ center: gridToLngLat(...at(0)), zoom: 18, pitch: 68, bearing: br }, 2600);
+  const run = (t) => {
+    if (S.tour !== id) return;
+    const dt = Math.min(0.1, t0 ? (t - t0) / 1000 : 0);
+    t0 = t;
+    s += dt * 26;
+    if (s >= T) return stop();
+    const want = dir(s);
+    br += (((want - br + 540) % 360) - 180) * Math.min(1, dt * 0.9);
+    const p = at(s);
+    smooth = [smooth[0] + (p[0] - smooth[0]) * Math.min(1, dt * 2.2), smooth[1] + (p[1] - smooth[1]) * Math.min(1, dt * 2.2)];
+    map.jumpTo({ center: gridToLngLat(smooth[0], smooth[1]), zoom: small.matches ? 17.3 : 18, pitch: 68, bearing: br });
+    $('captext').textContent = `${(s / 1000).toFixed(1)} of ${(T / 1000).toFixed(1)} km`;
+    requestAnimationFrame(run);
+  };
+  if (still.matches) {
+    $('captext').textContent = 'Start of the walk';
+    return;
+  }
+  later(() => requestAnimationFrame(run), 2700);
+}
+
+// ---------- seasons and switches
+function setSeason(i) {
+  if (i === S.season) return;
+  const from = S.season;
+  S.season = i;
+  for (const b of $('seasons').children) {
+    const on = +b.dataset.i === i;
+    b.setAttribute('aria-checked', on);
+    b.tabIndex = on ? 0 : -1;
+  }
+  if (!map) return;
+  map.getSource('ground').setTiles([tiles()]);
+  seasonFrom(from, i);
+  if (still.matches) return seasonFade(1);
+  const t0 = performance.now(),
+    f = (t) => {
+      if (S.season !== i) return;
+      const k = Math.min(1, (t - t0) / 1600);
+      seasonFade(k);
+      if (k < 1) requestAnimationFrame(f);
+    };
+  requestAnimationFrame(f);
+}
+// Former buildings: today's view shows only their plan on the ground. The past view shows a pale model, and says so for as long as it is on.
+const FORMER = () => D.guide.find((p) => p.former);
+const within = (at, plan) => {
+  let c = false;
+  const Q = plan.coordinates[0].map((q) => lngLatToFlat(...q));
+  for (let i = 0, j = Q.length - 1; i < Q.length; j = i++)
+    if (Q[i][1] > at[1] !== Q[j][1] > at[1] && at[0] < ((Q[j][0] - Q[i][0]) * (at[1] - Q[i][1])) / (Q[j][1] - Q[i][1]) + Q[i][0])
+      c = !c;
+  return c;
+};
+function formerPlan() {
+  return {
+    type: 'FeatureCollection',
+    features: D.guide
+      .filter((p) => p.former)
+      .map((p) => ({ type: 'Feature', properties: { id: p.id }, geometry: p.former.plan })),
+  };
+}
+function formerNote(p) {
+  const left = D.guide.find((q) => p.former.still_here.includes(q.id));
+  return el(
+    'div',
+    { className: 'formerbox' },
+    el('p', {}, el('b', { textContent: 'Former building. ' }), `${ending(p)}. ${p.former.today}`),
+    left
+      ? el('button', {
+          type: 'button',
+          textContent: 'See what is left',
+          onclick: () => {
+            showPast(false);
+            open({ place: left.id });
+          },
+        })
+      : '',
+  );
+}
+function whenButton(p) {
+  return el('button', { type: 'button', className: 'btn when', textContent: '', onclick: () => showPast(!S.past) });
+}
+function showPast(on) {
+  S.past = on;
+  S.pastHere = false;
+  const p = FORMER();
+  for (const b of $('when').children) {
+    const v = (b.dataset.past === '1') === on;
+    b.setAttribute('aria-checked', v);
+    b.tabIndex = v ? 0 : -1;
+  }
+  sayWhen();
+  $('past').hidden = !on;
+  if (on)
+    $('pasttext').replaceChildren(
+      el('b', { textContent: `${p.former.drawn_as_in} view. ` }),
+      `${p.name} is not there now. `,
+      el('span', { className: 'far', textContent: 'Everything else is as it is today.' }),
+    );
+  if (W) {
+    W.built.former.visible = on;
+    map.setLayoutProperty('former-fill', 'visibility', on ? 'none' : 'visible');
+    for (const l of L)
+      if (l.place?.former) {
+        l.n.classList.toggle('past', on);
+        l.w = 0;
+      }
+    map.triggerRepaint();
+  }
+}
+function sayWhen() {
+  for (const b of document.querySelectorAll('.btn.when'))
+    b.textContent = S.past ? 'Show today' : `Show it in ${FORMER().former.drawn_as_in}`;
+}
+SEASONS.forEach((t, i) => {
+  const b = el('button', {
+    type: 'button',
+    role: 'radio',
+    textContent: t,
+    tabIndex: i === 1 ? 0 : -1,
+    onclick: () => setSeason(i),
+    onkeydown: (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) {
+        e.preventDefault();
+        const k = (i + d + 4) % 4;
+        setSeason(k);
+        $('seasons').children[k].focus();
+      }
+    },
+  });
+  b.setAttribute('role', 'radio');
+  b.setAttribute('aria-checked', i === 1);
+  b.dataset.i = i;
+  $('seasons').append(b);
+});
+for (const [id, t, on, f] of [
+  [
+    't-names',
+    'Names',
+    true,
+    (v) => {
+      S.names = v;
+      map && place();
+    },
+  ],
+  [
+    't-trees',
+    'Plants',
+    true,
+    (v) => {
+      if (W) {
+        W.plants.visible = v;
+        map.triggerRepaint();
+      }
+    },
+  ],
+]) {
+  const b = el('button', {
+    id,
+    type: 'button',
+    textContent: t,
+    onclick: () => {
+      const v = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', v);
+      f(v);
+    },
+  });
+  b.setAttribute('aria-pressed', on);
+  $('toggles').append(b);
+}
+function whenSwitch() {
+  const p = FORMER();
+  if (!p) return $('when').remove();
+  [
+    ['Today', false],
+    [p.former.drawn_as_in, true],
+  ].forEach(([t, past]) => {
+    const pick = () => {
+        showPast(past);
+        if (past) open({ place: p.id });
+        S.pastHere = false;
+      },
+      b = el('button', {
+        type: 'button',
+        textContent: t,
+        tabIndex: past ? -1 : 0,
+        onclick: pick,
+        onkeydown: (e) => {
+          if (/^Arrow/.test(e.key)) {
+            e.preventDefault();
+            const o = b.nextSibling || b.previousSibling;
+            o.click();
+            o.focus();
+          }
+        },
+      });
+    b.setAttribute('role', 'radio');
+    b.setAttribute('aria-checked', !past);
+    b.dataset.past = past ? '1' : '';
+    $('when').append(b);
+  });
+}
+$('pastback').onclick = () => showPast(false);
+for (const id of ['tour', 'nation']) {
+  $(id).dataset.wait = '';
+  $(id).disabled = true;
+}
+$('tour').onclick = tour;
+$('stop').onclick = () => stop();
+$('credits').onclick = () => open({ credits: 1 });
+$('nation').onclick = () => {
+  S.moved = true;
+  if (S.tour) stop();
+  if (small.matches) sheetTo('down');
+  still.matches
+    ? map.jumpTo({ ...NATION, padding: pad() })
+    : map.flyTo({ ...NATION, padding: pad(), duration: 5000, essential: true });
+};
+function sheetTo(c) {
+  $('panel').className = c;
+  $('grip').setAttribute('aria-expanded', c === 'up');
+  setTimeout(fit, 270);
+}
+$('grip').onclick = () => {
+  const c = $('panel').className;
+  sheetTo(c === 'down' ? '' : c === '' ? 'up' : '');
+};
+{
+  let y0 = null;
+  $('grip').addEventListener('pointerdown', (e) => {
+    y0 = e.clientY;
+    $('grip').setPointerCapture(e.pointerId);
+  });
+  $('grip').addEventListener('pointerup', (e) => {
+    const d = e.clientY - y0;
+    if (Math.abs(d) > 24) {
+      const c = $('panel').className;
+      sheetTo(d < 0 ? (c === 'down' ? '' : 'up') : c === 'up' ? '' : 'down');
+      const kill = (v) => {
+        v.stopImmediatePropagation();
+      };
+      $('grip').addEventListener('click', kill, { capture: true, once: true });
+      setTimeout(() => $('grip').removeEventListener('click', kill, true), 60);
+    }
+  });
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (S.tour) stop();
+  else if (!$('detail').hidden) close();
+});
+fit();
+start().catch((e) => {
+  console.error(e);
+  $('load').hidden = false;
+  $('loadtext').textContent = PLACE
+    ? 'Something did not load, so the 3D map cannot be shown. Reload the page to try again.'
+    : 'No place was chosen. Add one to the end of the address, such as ?place=clumber-park';
+});

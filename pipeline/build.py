@@ -6,6 +6,7 @@ import json
 import numpy as np
 
 from .gltf import write_glb
+from .page import write_page
 from .place import PLACES, ROOT, Place
 from .scene import Scene
 
@@ -20,7 +21,7 @@ def build(slug):
     scene = Scene(place).everything()
     folder = BUILD / slug
     folder.mkdir(parents=True, exist_ok=True)
-    written = [write_map_model(folder / "built.json", scene)]
+    written = [write_page(folder / "page.json", place, scene), write_map_model(folder / "built.json", scene)]
     extras = {b.id: {**{k: b.tags[k] for k in ("name", "how", "guessed")}, **b.ids} for b in place.buildings}
     standing = [name for name in dict.fromkeys(scene.mesh.ids) if not name.startswith("former-")]
     former = [name for name in dict.fromkeys(scene.mesh.ids) if name.startswith("former-")]

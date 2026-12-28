@@ -26,6 +26,18 @@ Every file follows a published standard where there is one that fits. Each also 
 - **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
 - **File names** are plain names, not ids, because ids change when a building is redrawn and many buildings don't have one.
 
+## What a build makes
+
+`python3 -m pipeline build <place>` fills `build/<place>/` with what the map reads. Nothing in it is kept in git.
+
+| File | What it holds |
+| --- | --- |
+| `page.json` | The guide, tour, photographs, credits and position, with dates written in words |
+| `buildings.glb`, `former-buildings.glb` | The models, as glTF |
+| `built.json` | Which triangles belong to which building, and what to say about each |
+| `landscape/` | The ground, trees, water and paths. Made by scripts that aren't in this repository yet |
+| `photos/` | Small copies of the photographs, made the same way |
+
 ## Why models have a format of their own
 
 Simple 3D Buildings describes a building as blocks with roofs, and we use it for ordinary buildings. It can't describe a traceried window, a buttress or a spire. glTF can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. `model` sits between the two: it says "a pointed window, 1.2 m wide, with a stone surround", which people and agents can both edit. The build turns it into glTF, so anyone can use the result in other tools.

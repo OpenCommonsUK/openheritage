@@ -11,6 +11,7 @@ HELP = """commands:
   tidy      put files in the house style and rewrite the pages made from them
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
+  map       show a place on the map, on this computer
 """
 
 
@@ -45,8 +46,22 @@ def main():
     build = commands.add_parser("build", help="build a place's downloads into build/")
     build.add_argument("places", nargs="*", help="slugs. All of them if left out")
 
+    show = commands.add_parser("map", help="show a place on the map, on this computer")
+    show.add_argument("place", help="a slug, such as clumber-park")
+    show.add_argument(
+        "--landscape", metavar="FILE", help="a .zip of its ground, trees and photographs. Only needed the first time"
+    )
+    show.add_argument("--port", type=int, default=8000)
+
     options = parser.parse_args()
-    commands = {"start": run_start, "check": run_check, "tidy": run_tidy, "preview": run_preview, "build": run_build}
+    commands = {
+        "start": run_start,
+        "check": run_check,
+        "tidy": run_tidy,
+        "preview": run_preview,
+        "build": run_build,
+        "map": run_map,
+    }
     return commands[options.command](options)
 
 
@@ -135,6 +150,26 @@ def run_build(options):
     for slug in options.places or places():
         for path in build(slug):
             print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)")
+    return 0
+
+
+def run_map(options):
+    from .serve import server
+    from .shapes import Problem
+
+    if options.place not in places():
+        print(f"There is no folder for {options.place} in data/models/places")
+        return 2
+    try:
+        serving = server(options.place, options.port, options.landscape)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    print(f"Open http://localhost:{options.port}/?place={options.place} and press Ctrl and C here to stop")
+    try:
+        serving.serve_forever()
+    except KeyboardInterrupt:
+        serving.server_close()
     return 0
 
 

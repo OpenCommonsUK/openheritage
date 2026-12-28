@@ -5,6 +5,7 @@
   "core": [461800, 373600, 464200, 375900],
   "osm_relation": 10322429,
   "sun": {"azimuth": 218, "altitude": 40},
+  "view": {"center": [-1.0621739, 53.26515528], "zoom": 15.1, "pitch": 60, "bearing": -20},
   "sentinel": {
     "spring": "S2C_30UXE_20260525_0_L2A",
     "summer": "S2C_30UXE_20260624_0_L2A",

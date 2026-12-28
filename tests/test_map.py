@@ -1,0 +1,93 @@
+"""What the map is given: dates in words, and a page that agrees with the place's own files."""
+
+import json
+import threading
+import urllib.error
+import urllib.request
+import zipfile
+
+import numpy as np
+import pytest
+
+from pipeline import serve
+from pipeline.dates import in_words
+from pipeline.geo import to_lonlat
+from pipeline.page import EARTH, _mercator, _terms, frame
+from pipeline.shapes import Problem
+
+
+@pytest.mark.parametrize(
+    "date, words",
+    [
+        ("1889", "1889"),
+        ("1765~", "About 1765"),
+        ("1886/1889", "1886 to 1889"),
+        ("186X~", "About the 1860s"),
+        ("17XX", "18th century"),
+        ("17XX/18XX", "18th to 19th century"),
+        ("1774/..", "From 1774"),
+        ("[1879..]", "1879 or later"),
+        ("[..1879]", "1879 or earlier"),
+        ("1938-03-02", "2 March 1938"),
+    ],
+)
+def test_dates_read_as_words(date, words):
+    assert in_words(date) == words
+
+
+def test_frame_puts_the_grid_on_the_web_map():
+    origin, extent = [462500, 374500], [460000, 372000, 465000, 377000]
+    made = frame(origin, extent)
+    points = np.array([[460000, 372000], [462500, 374500], [464321, 376543]], float)
+    x, y = _mercator(np.array(to_lonlat(points))).T
+    flat = np.stack([(x - made["mx"]) / made["scale"], (made["my"] - y) / made["scale"]], -1)
+    guess = _terms(points - origin) @ np.array([made["fu"], made["fv"]]).T
+    assert np.abs(guess - flat).max() < 0.01  # metres
+    assert made["scale"] == pytest.approx(1 / (EARTH * np.cos(np.radians(to_lonlat(origin)[1]))))
+
+
+@pytest.fixture
+def folders(tmp_path, monkeypatch):
+    """A site and a build of our own, with nothing built."""
+    monkeypatch.setattr(serve, "BUILD", tmp_path / "build")
+    monkeypatch.setattr(serve, "SITE", tmp_path / "site")
+    monkeypatch.setattr(serve, "build", lambda slug: None)
+    (tmp_path / "site").mkdir()
+    (tmp_path / "site/index.html").write_text("the map")
+    (tmp_path / "secret").write_text("no")
+    return tmp_path
+
+
+def pack(path, *names):
+    with zipfile.ZipFile(path, "w") as file:
+        for name in names:
+            file.writestr(name, json.dumps(name))
+    return path
+
+
+def test_map_says_what_is_missing(folders):
+    with pytest.raises(Problem, match="no landscape or photos folder.*--landscape"):
+        serve.server("a-place", 0)
+
+
+def test_landscape_holds_nothing_else(folders):
+    with pytest.raises(Problem, match="has built.json in it"):
+        serve.server("a-place", 0, pack(folders / "a.zip", "landscape/plants.json", "built.json"))
+
+
+def test_map_serves_the_site_and_the_place(folders):
+    serving = serve.server("a-place", 0, pack(folders / "a.zip", "landscape/plants.json", "photos/thumbs.json"))
+    threading.Thread(target=serving.serve_forever, daemon=True).start()
+    home = f"http://127.0.0.1:{serving.server_port}"
+
+    def read(path):
+        return urllib.request.urlopen(home + path).read().decode()
+
+    try:
+        assert read("/?place=a-place") == "the map"
+        assert read("/places/a-place/landscape/plants.json") == '"landscape/plants.json"'
+        with pytest.raises(urllib.error.HTTPError):
+            read("/places/%2e%2e/%2e%2e/secret")
+    finally:
+        serving.shutdown()
+        serving.server_close()

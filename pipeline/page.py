@@ -1,0 +1,164 @@
+"""Puts together what the map needs to know about a place: its guide, tour, photos and credits, and where it is."""
+
+import json
+
+import numpy as np
+
+from .dates import in_words
+from .geo import to_grid, to_lonlat
+
+EARTH = 40075016.68557849  # metres round the equator on the web map
+SUN = {"azimuth": 180, "altitude": 45}
+
+
+def write_page(path, place, scene):
+    facts = place.facts["properties"]
+    photos = _photos(place)
+    page = {
+        "name": facts["name"],
+        "description": facts.get("description", ""),
+        "location": place.facts["geometry"]["coordinates"],
+        "extent": place.settings["extent"],
+        "frame": frame(place.settings["origin"], place.settings["extent"]),
+        "sun": place.settings.get("sun", SUN),
+        "view": place.settings.get("view") or _whole(place),
+        "guide": _guide(place, scene),
+        "tour": place.tour["stops"] if (place.folder / "tour.json").exists() else [],
+        "photos": photos,
+        "sources": place.package["sources"],
+        "considered": place.package.get("considered", []),
+        "plants": place.library.plants,
+    }
+    path.write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return path
+
+
+def frame(origin, extent):
+    """How to get from metres on the build's grid to metres on the web map at the origin, and back.
+
+    The two are turned and stretched against each other by a tiny amount that changes across a place. Four
+    second-order polynomials describe it to about a millimetre, which spares the map a projection library.
+    """
+    longitude, latitude = to_lonlat(origin)
+    middle_x, middle_y = _mercator(np.array([longitude, latitude]))
+    scale = 1 / (EARTH * np.cos(np.radians(latitude)))
+    west, south, east, north = extent
+    across, up = np.meshgrid(np.linspace(west, east, 13), np.linspace(south, north, 13))
+    grid = np.stack([across.ravel(), up.ravel()], -1)
+    x, y = _mercator(np.array(to_lonlat(grid))).T
+    flat = np.stack([(x - middle_x) / scale, (middle_y - y) / scale], -1)
+    local = grid - origin
+    to_flat, back = (np.linalg.lstsq(_terms(a), b, rcond=None)[0] for a, b in ((local, flat), (flat, local)))
+    return {
+        "origin": origin,
+        "mx": float(middle_x),
+        "my": float(middle_y),
+        "scale": float(scale),
+        "fu": to_flat[:, 0].tolist(),
+        "fv": to_flat[:, 1].tolist(),
+        "bx": back[:, 0].tolist(),
+        "by": back[:, 1].tolist(),
+    }
+
+
+def _terms(points):
+    a, b = points.T
+    return np.stack([a, b, a * a, a * b, b * b], -1)
+
+
+def _mercator(points):
+    """Longitude and latitude to web map positions from 0 to 1."""
+    longitude, latitude = points[..., 0], np.radians(points[..., 1])
+    return np.stack([(longitude + 180) / 360, (1 - np.log(np.tan(np.pi / 4 + latitude / 2)) / np.pi) / 2], -1)
+
+
+def _whole(place):
+    """A view of the whole area, for a place that doesn't say where to open."""
+    west, south, east, north = place.settings["extent"]
+    zoom = np.log2(EARTH / max(east - west, north - south)) - 0.5
+    return {
+        "center": to_lonlat([(west + east) / 2, (south + north) / 2]),
+        "zoom": round(float(zoom), 1),
+        "pitch": 50,
+        "bearing": 0,
+    }
+
+
+def _guide(place, scene):
+    """Everything in the guide, in the order of the tour file."""
+    found = {}
+    for feature in place.guide:
+        tags = feature["properties"]
+        entry = _entry(feature["id"], tags)
+        found[entry["id"]] = entry | {"at": feature["geometry"]["coordinates"], "height": tags.get("label_height", 3)}
+    boxes = _boxes(scene)
+    for building in place.buildings:
+        tags = building.tags
+        if "group" not in tags:
+            continue
+        low, high = boxes[building.id]
+        entry = _entry(building.id, tags)
+        entry |= {
+            "at": to_lonlat((low[:2] + high[:2]) / 2),
+            "height": round(float(high[2] - tags["ele"]), 1),
+            "model": building.id,
+        }
+        if building.former:
+            entry["group"] = "Former"
+            entry["former"] = {
+                "end": tags["end"],
+                "ended": in_words(tags["end_date"]),
+                "today": tags["today"],
+                "drawn_as_in": tags["drawn_as_in"],
+                "still_here": tags.get("still_here", []),
+                "plan": building.feature["geometry"]["geometries"][1],
+            }
+        found[building.id] = entry
+    order = place.tour["order"] if (place.folder / "tour.json").exists() else sorted(found)
+    return [found[name] for name in order]
+
+
+def _entry(name, tags):
+    entry = {"id": name}
+    for kept in ("name", "group", "osm", "listing", "description", "how", "guessed", "view", "ground_view"):
+        if kept in tags:
+            entry[kept] = tags[kept]
+    entry["photos"] = tags.get("photos", [])
+    if start := tags.get("start_date"):
+        end = tags.get("end_date")
+        entry["date"] = in_words(f"{start}/{end}" if end and "/" not in start + end else start)
+    return entry
+
+
+def _boxes(scene):
+    """The lowest and highest corner of each building, with its surveyed shape if it has one."""
+    points, _, _, features = scene.mesh.arrays()
+    boxes = {}
+    for i, name in enumerate(scene.mesh.ids):
+        mine = points[features == i].reshape(-1, 3)
+        if len(mine):
+            low, high = mine.min(0) + [*scene.origin, 0], mine.max(0) + [*scene.origin, 0]
+            before = boxes.get(name.split("/")[0], (low, high))
+            boxes[name.split("/")[0]] = np.minimum(low, before[0]), np.maximum(high, before[1])
+    return boxes
+
+
+def _photos(place):
+    """Photographs and wildlife in one list, by id, under the same field names."""
+    found = {}
+    for row in place.photos.values():
+        found[row["id"]] = _photo(row, title=row["title"], by=row["creator"], url=row["source"], at=("longitude", "latitude"))
+    for row in place.wildlife:
+        photo = _photo(row, title=row["vernacularName"], by=row["recordedBy"], url=row["occurrenceID"], at=None)
+        found[row["photo"]] = photo | {"species": row["scientificName"], "month": int(row["month"])}
+        if float(row["coordinateUncertaintyInMeters"] or 0) <= 100:
+            found[row["photo"]]["at"] = [float(row["decimalLongitude"]), float(row["decimalLatitude"])]
+    return found
+
+
+def _photo(row, title, by, url, at):
+    photo = {"title": title, "by": by, "url": url, "license": row["license"]}
+    photo |= {field: int(row[field]) for field in ("year", "width", "height") if row[field]}
+    if at and row[at[0]]:
+        photo["at"] = [float(row[field]) for field in at]
+    return photo
