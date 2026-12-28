@@ -102,7 +102,7 @@ figure {
 }
 .site-title a:hover {
   color: inherit;
-  text-decoration: underline;
+  text-decoration: none;
 }
 .site-title span {
   opacity: 0.7;
