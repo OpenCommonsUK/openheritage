@@ -19,7 +19,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `country` | Makes the picture of the whole country. Every place shares it |
 | `laser` | Turns the survey into heights, and the brightness of the ground |
 | `trees` | Finds each tree, measures it and gives it a kind |
-| `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with light and shadow |
+| `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with roads, paths and railways, light and shadow |
 | `tiles` | Cuts the ground into tiles for the map |
 | `rocks` | Finds the height and colour of every stone, and of the cliffs, where a place has rocks |
 | `features` | Writes the plants, water, paths, walks and listings |
