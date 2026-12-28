@@ -7,6 +7,8 @@ from dataclasses import dataclass, field
 from functools import cache, cached_property
 from pathlib import Path
 
+from .dates import in_words
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MODELS = DATA / "models"
@@ -14,6 +16,7 @@ PLACES = MODELS / "places"
 SHARED = MODELS / "shared"
 PLACE_LIST = DATA / "places.geojson"
 ORGANISATIONS = DATA / "organisations.json"
+SOURCES = DATA / "sources.json"
 
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 OTHER_ID = re.compile(r"[nwr]\d+|q\d+|(nhle|lb|sm|cadw)-?\d+")  # what people might name a file after instead
@@ -39,6 +42,27 @@ def place_list():
 def organisations():
     """Every body that looks after places, by slug."""
     return {organisation["id"]: organisation for organisation in read(ORGANISATIONS)["organisations"]}
+
+
+@cache
+def shared_sources():
+    """The sources that many places use, by name."""
+    return {source["name"]: source for source in read(SOURCES)["sources"]}
+
+
+def full_source(source):
+    """A source from a datapackage.json, with whatever it leaves out filled in from data/sources.json."""
+    whole = {**shared_sources().get(source["name"], {}), **source}
+    if "credit" in whole and "credit" not in source:
+        year, month = source["accessed"][:4], in_words(source["accessed"][:7])
+        whole["credit"] = whole["credit"].format(year=year, month=month)
+    return whole
+
+
+def read_package(path):
+    """A datapackage.json, with its sources in full."""
+    package = read(path)
+    return {**package, "sources": [full_source(source) for source in package["sources"]]}
 
 
 def features(path):
@@ -130,7 +154,7 @@ class Place:
 
     @cached_property
     def package(self):
-        return read(self.folder / "datapackage.json")
+        return read_package(self.folder / "datapackage.json")
 
     @cached_property
     def settings(self):

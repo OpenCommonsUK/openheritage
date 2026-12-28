@@ -2,7 +2,7 @@
 
 import json
 
-from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, Place, places, read
+from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Place, places, read
 from .shape_guide import SHAPE_GUIDE, shape_guide
 
 WIDTH = 150
@@ -61,6 +61,7 @@ def data_files():
         PLACE_LIST,
         ORGANISATIONS,
         PLACE_LIST.parent / "datapackage.json",
+        SOURCES,
         *sorted(p for kind in kinds for p in MODELS.rglob(kind)),
     ]
 

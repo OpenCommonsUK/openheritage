@@ -11,6 +11,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
 | `barriers.geojson`, `furniture.geojson` | GeoJSON and OpenStreetMap tags | [barriers](../schemas/barriers.schema.json), [furniture](../schemas/furniture.schema.json) |
 | `guide.geojson` | GeoJSON | [guide](../schemas/guide.schema.json) |
+| `data/sources.json` | Our own, with the same fields as a source in a Data Package | [sources](../schemas/sources.schema.json) |
 | `datapackage.json` | [Data Package 2.0](https://datapackage.org) | [datapackage](../schemas/datapackage.schema.json) |
 | `photos.csv`, `wildlife.csv` | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
 | `material.gltf`, `*.glb` | [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | [material](../schemas/material.schema.json) |
@@ -21,10 +22,12 @@ Every file follows a published standard where there is one that fits. Each also 
 
 - **Positions** are longitude then latitude (WGS 84), with up to eight decimal places.
 - **Heights** in `ele` are metres above sea level. Everything else is metres above that.
-- **Dates** use the [Extended Date/Time Format](https://www.loc.gov/standards/datetime/): `1889`, `1886/1889`, `1765~` for about 1765, `18XX` for some time in the 1800s.
+- **Dates** use the [Extended Date/Time Format](https://www.loc.gov/standards/datetime/): `1889`, `1886/1889`, `1765~` for about 1765, `18XX` for some time in the 1800s, `[1100..1150]` for some time between the two, `0122` for AD 122 and `-2500~` for about 2500 BC. The format has a year 0, so an exact year BC is one less: 55 BC is `-0054`.
 - **Licences** are [SPDX](https://spdx.org/licenses/) ids. `LicenseRef-per-photo` means that each photo has its own, and `facts-only` means that a source was read but nothing was copied.
 - **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`.
-- **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
+- **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`, `Cadw PGW(Gm)78(CAE)` for a Welsh park or garden, and for Northern Ireland `NISMR ANT001:002` for a monument or `DfC HB26/50/001` for a listed building. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
+- **Names** are in English, or in the only language a place is known by. Others go beside it with OpenStreetMap's tags, such as `name:cy` for Welsh and `name:gd` for Scottish Gaelic.
+- **`part_of`** is the id of the bigger place in the list that a place stands inside. **`old_ids`** are ids that a place used to have.
 - **File names** are plain names, not ids, because ids change when a building is redrawn and many buildings don't have one.
 
 ## When a format changes

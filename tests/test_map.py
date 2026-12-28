@@ -8,11 +8,13 @@ import zipfile
 
 import numpy as np
 import pytest
+from jsonschema import Draft202012Validator
 
 from pipeline import serve
 from pipeline.dates import in_words
 from pipeline.geo import to_lonlat
 from pipeline.page import EARTH, _mercator, _terms, frame
+from pipeline.schema import SCHEMAS
 from pipeline.shapes import Problem
 
 
@@ -29,10 +31,32 @@ from pipeline.shapes import Problem
         ("[1879..]", "1879 or later"),
         ("[..1879]", "1879 or earlier"),
         ("1938-03-02", "2 March 1938"),
+        ("[1100..1150]", "Between 1100 and 1150"),
+        ("../1538", "Until 1538"),
+        ("0122~", "About AD 122"),
+        ("01XX", "2nd century"),
+        ("-0054", "55 BC"),
+        ("-2500~", "About 2500 BC"),
+        ("-3000~/-2000~", "About 3000 to about 2000 BC"),
+        ("-02XX/01XX", "3rd century BC to 2nd century"),
+        ("-03XX/-01XX", "4th to 2nd century BC"),
+        ("-2XXX", "3rd millennium BC"),
+        ("1XXX", "2nd millennium"),
     ],
 )
 def test_dates_read_as_words(date, words):
     assert in_words(date) == words
+    assert _date_problems(date) == []
+
+
+@pytest.mark.parametrize("date", ["1889ish", "122", "2500 BC", "XXXX", "..1879", "[1879]", "18XX-", "-54"])
+def test_dates_in_other_forms_are_refused(date):
+    assert _date_problems(date)
+
+
+def _date_problems(date):
+    rule = json.loads((SCHEMAS / "common.schema.json").read_text())["$defs"]["date"]
+    return list(Draft202012Validator(rule).iter_errors(date))
 
 
 def test_frame_puts_the_grid_on_the_web_map():

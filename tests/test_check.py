@@ -5,8 +5,8 @@ import shutil
 
 import pytest
 
-from pipeline.check import Report, check_place
-from pipeline.place import PLACES
+from pipeline.check import Report, check_place, check_place_links
+from pipeline.place import PLACES, full_source
 from pipeline.tidy import tidy_text, data_files
 
 SUNDIAL = "buildings/sundial.geojson"
@@ -121,3 +121,69 @@ def test_photo_table_columns(folder):
 def test_tidy_leaves_tidy_files_alone():
     path = next(p for p in data_files() if p.name == "clumber-house.geojson")
     assert tidy_text(path) == path.read_text()
+
+
+def place(name, **facts):
+    return {"id": name, "properties": facts}
+
+
+@pytest.mark.parametrize(
+    "features, words",
+    [
+        ([place("lighthouse", part_of="lundi"), place("lundy")], "is part of 'lundi', which isn't in the list"),
+        ([place("a", part_of="a")], "is part of itself"),
+        ([place("a", part_of="b"), place("b", part_of="a")], "is part of itself"),
+        ([place("a", old_ids=["b"]), place("b")], "a place has that id now"),
+        ([place("a", old_ids=["c"]), place("b", old_ids=["c"])], "so did a"),
+    ],
+)
+def test_links_between_places_are_checked(features, words):
+    report = Report()
+    check_place_links(features, {feature["id"] for feature in features}, report)
+    assert words in "\n".join(report.problems)
+
+
+def test_good_links_between_places_pass():
+    report = Report()
+    features = [place("lighthouse", part_of="lundy"), place("lundy", old_ids=["lundy-island"])]
+    check_place_links(features, {"lighthouse", "lundy"}, report)
+    assert report.problems == []
+
+
+@pytest.mark.parametrize(
+    "entry, good",
+    [
+        ("DfC HB26/50/001", True),
+        ("DfC HB01/09/006 B", True),
+        ("DfC HB13/17/001AA", True),
+        ("NISMR ANT001:002", True),
+        ("Cadw PGW(Gm)78(CAE)", True),
+        ("Cadw PGW(C)15(WRE)", True),
+        ("HB26/50/001", False),
+        ("DfC HB26/50/1", False),
+    ],
+)
+def test_list_numbers_from_every_nation(folder, entry, good):
+    change(folder / SUNDIAL, lambda value: value["properties"].update(listing=[entry]))
+    assert ("listing" in problems(folder)) != good
+
+
+def test_a_source_that_isnt_shared_has_to_say_what_it_is(folder):
+    source = {"name": "historic-england", "used_for": "Dates", "accessed": "2026-12-28"}
+    change(folder / "datapackage.json", lambda p: p["sources"].append(source))
+    found = problems(folder)
+    assert "needs 'title' and 'license', because it isn't in data/sources.json" in found
+    assert "historic-england-list" in found
+
+
+def test_a_source_has_to_say_when_it_was_read(folder):
+    change(folder / "datapackage.json", lambda p: p["sources"][0].pop("accessed"))
+    assert "accessed" in problems(folder)
+
+
+def test_a_shared_source_is_filled_in():
+    whole = full_source({"name": "historic-england-list", "used_for": "Dates", "accessed": "2027-03-09"})
+    assert whole["license"] == "OGL-UK-3.0"
+    assert whole["credit"].startswith("© Historic England 2027.")
+    assert "was obtained in March 2027." in whole["credit"]
+    assert full_source({**whole, "credit": "Mine"})["credit"] == "Mine"

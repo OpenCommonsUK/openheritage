@@ -5,7 +5,7 @@ import json
 import pytest
 
 from pipeline import schema, upgrade
-from pipeline.place import DATA, SHARED, read
+from pipeline.place import DATA, SHARED, read, shared_sources
 from pipeline.upgrade import every_file, format_of, newest, out_of_date, upgraded
 
 
@@ -47,3 +47,14 @@ def test_a_file_without_a_format_is_refused():
     del oak["format"]
     assert out_of_date(oak, "plant") is None
     assert "needs 'format'" in schema.problems(oak, "plant")[0][1]
+
+
+def test_a_datapackage_keeps_only_what_the_shared_sources_dont_say():
+    shared = shared_sources()["openstreetmap"]
+    old = {"format": 1, "sources": [{**shared, "used_for": "Names"}, {**shared, "title": "A part of it", "used_for": "Paths"}]}
+    new = upgraded(old, "datapackage")
+    assert new["format"] == 2
+    assert new["sources"] == [
+        {"name": "openstreetmap", "used_for": "Names"},
+        {"name": "openstreetmap", "title": "A part of it", "used_for": "Paths"},
+    ]

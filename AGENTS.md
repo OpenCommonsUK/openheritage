@@ -35,6 +35,7 @@ python3 -m pipeline                 # lists the commands
 ```
 data/places.geojson                    every place, one line each, in order of id
 data/organisations.json                who looks after them, in order of id
+data/sources.json                      sources that many places use, in order of name
 data/models/places/<slug>/
   README.md                            which file is which building (made)
   place.json                           what the build needs to know
@@ -52,7 +53,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 - **`<slug>`** is the place's `id` in `data/places.geojson`.
 - **`<name>`** is a plain name in lower case with hyphens, such as `chapel` or `apleyhead-lodge`. It only has to be different from the others in the same place. If a building has no name, say what it is, such as `estate-workshops` or `estate-cottage-1`.
-- **The name is also the end of its address**, such as `openheritage.uk/place/clumber-park/chapel`, and so are the ids in `guide.geojson`. Walks are listed in `place.json`, and their addresses end in `walk/` and their id. Don't change one that is already published, or links to it will break. A building in `former/` has `former-` in front.
+- **The name is also the end of its address**, such as `openheritage.uk/place/clumber-park/chapel`, and so are the ids in `guide.geojson`. Walks are listed in `place.json`, and their addresses end in `walk/` and their id. Don't change one that is already published, or links to it will break. If a place's own id has to change, keep the old one in `old_ids`. A building in `former/` has `former-` in front.
 - **Ids go inside the file**, never in its name: `osm` for OpenStreetMap (`w135475998` for way 135475998, `r…` for a relation and `n…` for a node), `listing` for the official lists and `wikidata`. Give the ones that exist and leave out the rest. No two files in a place can have the same id.
 - The best example is [the chapel](data/models/places/clumber-park/buildings/chapel.geojson). The [sundial](data/models/places/clumber-park/buildings/sundial.geojson) is the shortest.
 
@@ -60,9 +61,9 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 ## Correct a fact
 
-1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line.
+1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, with others beside it, such as `name:cy` for Welsh. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
-3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`.
+3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`. If it is in `data/sources.json`, give only its `name`, what it was `used_for` and when you `accessed` it. If not, give its `title`, `license` and the rest too.
 4. Run `tidy`, then `check`.
 
 ## Add or improve a building
@@ -143,7 +144,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 
 1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
 2. Run `python3 -m pipeline start <slug>`.
-3. Add the sources you use to `datapackage.json`.
+3. Add the sources you use to `datapackage.json`, with the date you `accessed` each one. The date can't be worked out later.
 4. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
 5. If you learnt something that would help the next person, write it in a `LESSONS.md` in the place's folder.
 

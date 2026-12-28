@@ -1,6 +1,14 @@
 # Sources
 
-Anything used here has to have a licence that lets anyone use it for anything, change it and share it. Add every source to the place's `datapackage.json`, with its licence and the credit it asks for.
+Anything used here has to have a licence that lets anyone use it for anything, change it and share it. Add every source to the place's `datapackage.json`, with its licence, the credit it asks for and the date you read it, in `accessed`.
+
+Sources that many places use are in [data/sources.json](../data/sources.json) already, with their licence and credit. For one of those, this is enough:
+
+```json
+{"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"}
+```
+
+Anything else you give replaces what is there, such as a `path` to the exact page. When a second place needs a source, move it to `data/sources.json`.
 
 ## Good open sources
 

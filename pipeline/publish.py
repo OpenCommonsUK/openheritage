@@ -43,7 +43,8 @@ KINDS = {
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 # Made on somebody's computer, because they need the laser survey. Beside each is its folder in build/<slug>/.
 BY_HAND = {"landscape": "landscape", "photo": "photos"}
-EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/", "data/organisations.json")  # a change here can change any place
+# A change to any of these can change any place
+EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/", "data/organisations.json", "data/sources.json")
 
 
 class Bucket:
