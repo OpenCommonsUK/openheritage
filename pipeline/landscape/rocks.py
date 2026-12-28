@@ -7,7 +7,6 @@ has been shaken a little. The map draws the sides, halfway between each middle a
 The idea is from OpenCities, whose Giant's Causeway is drawn this way too: https://github.com/william-wei-zhu/opencities
 """
 
-import base64
 import hashlib
 import json
 
@@ -18,8 +17,8 @@ from shapely.geometry import shape
 from shapely.ops import unary_union
 
 from ..geo import IRISH
-from . import northern_ireland
-from .grids import sample
+from . import cliffs, northern_ireland
+from .grids import base64_of, sample
 
 CELL = 16  # metres along the squares that the map draws stones in
 SHAKE = 0.52  # how far a stone can be from its place in the grid, as a part of a stone's width
@@ -28,27 +27,31 @@ REACH = 1.5  # metres. A stone that no laser point hit is as high as the others 
 
 
 def run(job):
-    path = job.out / "rocks.json"
-    if not job.place.rocks:
+    cliffs.write(job)
+    path, outlines = job.out / "rocks.json", shapes(job.place)
+    if not outlines:
         path.unlink(missing_ok=True)
-        print("  no rocks here")
+        print("  no columns here")
         return
-    outlines = shapes(job.place)
     stones = [middles(outlines, width) for width in sorted({width for _, width in outlines})]
     x, y, rock = (np.concatenate(each) for each in zip(*stones))
     height = heights(np.c_[x, y], *_points(job))
     known = ~np.isnan(height)
     x, y, rock, height = x[known], y[known], rock[known], height[known]
     content = packed(job.origin, x, y, height, rock, _colours(job, x, y))
-    content["rocks"] = [{"id": each["id"], "width": each["properties"]["width"]} for each in job.place.rocks]
+    content["rocks"] = [{"id": each["id"], "width": each["properties"]["width"]} for each in columns(job.place)]
     path.write_text(json.dumps(content, separators=(",", ":")), encoding="utf-8")
-    for number, each in enumerate(job.place.rocks):
+    for number, each in enumerate(columns(job.place)):
         print(f"  {each['id']}: {(rock == number).sum():,} stones")
 
 
+def columns(place):
+    return [rock for rock in place.rocks if rock["properties"]["kind"] == "columns"]
+
+
 def shapes(place):
-    """The outline of each rock on the grid, with how wide its columns are."""
-    return [(transform(shape(rock["geometry"]), place.grid.to_grid), rock["properties"]["width"]) for rock in place.rocks]
+    """The outline of each rock made of columns on the grid, with how wide they are."""
+    return [(transform(shape(rock["geometry"]), place.grid.to_grid), rock["properties"]["width"]) for rock in columns(place)]
 
 
 def middles(outlines, width):
@@ -114,17 +117,12 @@ def packed(origin, x, y, height, rock, colours):
         "cols": columns,
         "west": float(west),
         "south": float(south),
-        "at": _packed(at[order] * 1000, "<u2"),
-        "height": _packed(height[order] * 100, "<i2"),
-        "colour": _packed(colours[order], "u1"),
-        "rock": _packed(rock[order], "u1"),
+        "at": base64_of(at[order] * 1000, "<u2"),
+        "height": base64_of(height[order] * 100, "<i2"),
+        "colour": base64_of(colours[order], "u1"),
+        "rock": base64_of(rock[order], "u1"),
         "squares": np.c_[squares, first, count].tolist(),
     }
-
-
-def _packed(numbers, kind):
-    limit = np.iinfo(kind)
-    return base64.b64encode(np.ascontiguousarray(np.round(numbers).clip(limit.min, limit.max).astype(kind)).tobytes()).decode()
 
 
 def _points(job):

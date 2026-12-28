@@ -15,7 +15,7 @@ from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 
-from . import COUNTRY, country, gardens, rocks
+from . import COUNTRY, cliffs, country, gardens, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour
 from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
@@ -268,8 +268,12 @@ def _heights(job):
     if "water" in job.settings:  # a lake bed, so that the water doesn't lie level with its own surface
         lake = burn([Osm(job.downloads / "osm.json", job.grid).area(job.settings["water"])], job.extent, 2) > 0
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
-    if job.place.rocks:
-        ground = _under_rocks(ground, burn([outline for outline, _ in rocks.shapes(job.place)], job.extent, 2) > 0)
+    if columns := rocks.shapes(job.place):
+        ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
+    if cliffs.of(job.place):
+        ground = np.where(
+            cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground
+        )
     _save_heights(job.out / "ground.png", ground)
     heights = np.load(COUNTRY / "country.npz")["heights"]
     box = grown(job.extent, AROUND)

@@ -6,6 +6,7 @@ import { U, GLSL } from './light.js';
 import { loadBuilt, castShadows } from './built.js';
 import { loadPlants } from './plants.js';
 import { loadRocks } from './rocks.js';
+import { loadCliffs } from './cliffs.js';
 import { loadWater } from './water.js';
 export const scene = new THREE.Scene(),
   camera = new THREE.Camera();
@@ -15,6 +16,7 @@ let renderer,
   built,
   plants,
   rocks,
+  cliffs,
   last = '',
   shadowSize = 2048,
   rehearsed; // called after everything has been drawn once
@@ -29,7 +31,11 @@ export async function loadScene(opt, place, step) {
   built = await loadBuilt(opt.texture);
   scene.add(built.group);
   step();
-  if (place.rocks) {
+  if (place.rocks?.includes('cliff')) {
+    cliffs = await loadCliffs();
+    scene.add(cliffs.group);
+  }
+  if (place.rocks?.includes('columns')) {
     rocks = await loadRocks(opt);
     scene.add(rocks.group);
   }
@@ -97,6 +103,7 @@ export const layer = {
         });
       plants.group.visible = plants.visible;
       if (plants.visible) plants.update(P, view.eye);
+      cliffs?.update(P);
       if (rocks?.update(P, view.eye)) {
         last = ''; // there is more to make
         map.triggerRepaint();

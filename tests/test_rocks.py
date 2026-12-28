@@ -1,8 +1,9 @@
-"""Rocks that are drawn stone by stone: where the stones are, how high they are, and mistakes in rocks.geojson."""
+"""Rocks and cliffs: where the stones are, how high they are, what is bare rock, and mistakes in rocks.geojson."""
 
 import base64
 import json
 import shutil
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -11,9 +12,9 @@ from shapely import transform
 from shapely.geometry import box, mapping
 
 from pipeline.check import Report, check_place
-from pipeline.landscape import rocks
+from pipeline.landscape import cliffs, rocks
 from pipeline.landscape.tiles import UNDER_ROCKS, _under_rocks
-from pipeline.place import PLACES, Place
+from pipeline.place import PLACES, ROOT, Place
 
 HERE = [462500, 374500]  # in the middle of Clumber Park
 
@@ -76,6 +77,50 @@ def test_the_ground_is_kept_below_the_stones():
 
 
 @pytest.fixture
+def cliff():
+    """A cliff 40 m high along the middle of a place, with an outline round the western half of it."""
+    grid = SimpleNamespace(to_grid=lambda at: at)
+    outline = mapping(box(1000, 2000, 1100, 2200))
+    place = SimpleNamespace(grid=grid, rocks=[{"geometry": outline, "properties": {"kind": "cliff", "rock": "chalk"}}])
+    ground = np.repeat(np.interp(np.arange(200), [90, 110], [60, 20])[:, None], 200, 1).astype("f4")
+    return SimpleNamespace(place=place, ground=ground, box=[1000, 2000, 1200, 2200])
+
+
+def test_only_steep_ground_in_the_outline_is_bare_rock(cliff):
+    bare = cliffs.bare(cliff.place, cliff.ground, cliff.box, 1)
+    assert bare[100, 50] > 0.9, "the face"
+    assert bare[80, 50] < 0.01 and bare[120, 50] < 0.01, "the ground above and below"
+    assert bare[100, 150] < 0.01, "the same face, outside the outline"
+    grass = np.zeros((3, 200, 200), "f4") + np.array([0.2, 0.5, 0.2], "f4")[:, None, None]
+    painted = cliffs.paint(cliff.place, grass, cliff.ground, cliff.box, 1)
+    assert painted[0, 100, 50] > 0.7 and painted[0, 100, 150] == pytest.approx(0.2)
+
+
+def test_every_rock_has_a_colour():
+    schema = json.loads((ROOT / "schemas/rocks.schema.json").read_text())
+    rock = schema["properties"]["features"]["items"]["properties"]["properties"]["properties"]["rock"]
+    assert set(rock["enum"]) == set(cliffs.COLOURS)
+
+
+def test_the_map_can_put_a_cliff_back(cliff):
+    job = SimpleNamespace(extent=cliff.box, origin=[1100, 2100])
+    bare = cliffs.bare(cliff.place, cliff.ground, cliff.box, 1)
+    found = cliffs.heights(cliff.box, cliff.ground, bare)
+    x, y, height, _, north, _, drawn = found
+    packed = cliffs.packed(job, *found, np.zeros((3, 200, 200), "u1"))
+    at = np.frombuffer(base64.b64decode(packed["at"]), "u1").reshape(-1, 2)
+    high = packed["low"] + np.frombuffer(base64.b64decode(packed["height"]), "<u2") / 100
+    back = np.full(drawn.shape, np.nan)
+    for left, up, first, count in packed["squares"]:
+        column, row = at[first : first + count].T.astype(int)
+        assert column.max() <= packed["square"] and row.max() <= packed["square"]
+        back[row - up, column + left] = high[first : first + count]
+    assert (~np.isnan(back) == drawn).all() and np.abs(back - height)[drawn].max() < 0.01
+    assert (x[0, 0], y[0, 0]) == (packed["west"] + 1100, packed["north"] + 2100)
+    assert north[100, 50] < -1, "it faces south"
+
+
+@pytest.fixture
 def folder(tmp_path):
     """Clumber Park with a good rock in it, which it doesn't have."""
     folder = tmp_path / "clumber-park"
@@ -131,6 +176,7 @@ def test_good_rocks_pass(folder):
         (lambda f: f["features"][0]["properties"].update(kind="boulders"), "columns"),
         (lambda f: f["features"][0]["properties"].update(width=0.01), "0.2"),
         (lambda f: f["features"][0]["properties"].pop("width"), "needs 'width'"),
+        (lambda f: f["features"][0]["properties"].update(kind="cliff"), "take out its 'width'"),
         (lambda f: f["evidence"].update(colour={"basis": "guess"}), "colour"),
     ],
 )

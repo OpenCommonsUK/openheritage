@@ -21,7 +21,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `trees` | Finds each tree, measures it and gives it a kind |
 | `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with light and shadow |
 | `tiles` | Cuts the ground into tiles for the map |
-| `rocks` | Finds the height and colour of every stone, where a place has rocks |
+| `rocks` | Finds the height and colour of every stone, and of the cliffs, where a place has rocks |
 | `features` | Writes the plants, water, paths, walks and listings |
 | `photos` | Downloads the photographs and makes small copies |
 
@@ -90,12 +90,17 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
 - **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
 
-## Draw rocks stone by stone
+## Draw rocks and cliffs
 
-The map draws the ground from a height every 2 metres, which is too coarse for a place like the Giant's Causeway. Put the edge of such a rock in `rocks.geojson`, and the map draws each stone. The [schema](../schemas/rocks.schema.json) describes each field.
+The map draws the ground from a height every 2 metres, which is too coarse for a place like the Giant's Causeway. Put the edge of such a rock in `rocks.geojson`, and the map draws it more finely. The [schema](../schemas/rocks.schema.json) describes each field. There are two kinds:
 
-- **Trace the edge from open data**, such as the survey's aerial photograph. It has to be in the place's `core`.
-- **`width`** is how far it is across a column, on average. It decides how many there are.
+| `kind` | What is drawn |
+| --- | --- |
+| `columns` | Every stone of a pavement or bank of columns. `width` is how far it is across one, on average, and decides how many there are |
+| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre |
+
+- **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
+- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get theirs from the photograph.
 - **The height of each stone is measured**, from the laser points on it. On the coast of Northern Ireland that is about three points for each. Elsewhere it is from the ground every half metre, which makes for smoother steps.
-- **The sides are made up.** No open survey is sharp enough to show where one column ends and the next begins. Say so in `how`.
-- **Boulders and cliffs** can't be drawn this way yet. A single rock that people come to see can have a shape of its own in `buildings/`, tagged `natural=stone`.
+- **The sides of columns and the cracks in cliffs are made up.** No open survey is sharp enough to show them. Say so in `how`.
+- **A single rock that people come to see** can have a shape of its own in `buildings/`, tagged `natural=stone`.

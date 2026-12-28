@@ -20,14 +20,15 @@ float h3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y
 float n3(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); vec2 e=vec2(0.,1.);
   return mix(mix(mix(h3(i),h3(i+e.yxx),f.x),mix(h3(i+e.xyx),h3(i+e.yyx),f.x),f.y),mix(mix(h3(i+e.xxy),h3(i+e.yxy),f.x),mix(h3(i+e.xyy),h3(i+e.yyy),f.x),f.y),f.z); }
 void main(){
-  vec3 n=normalize(vN); float side=vK.x, dist=distance(uEye,vP), ao=vC.a; vec3 c=vC.rgb;
+  float dist=distance(uEye,vP), far=.85*smoothstep(90.,420.,dist); // from afar, stones smaller than a pixel would glitter
+  vec3 n=normalize(mix(normalize(vN),vec3(0.,0.,1.),far)); float side=vK.x*(1.-far), ao=mix(vC.a,.66,far); vec3 c=mix(vC.rgb,vec3(dot(vC.rgb,vec3(.333)))*vec3(1.02,1.,.95),far*.5);
   float fine=smoothstep(60.,12.,dist), a=n3(vP*3.1), b=mix(.5,n3(vP*23.),fine), d=mix(.5,n3(vP*80.),smoothstep(22.,5.,dist));
   c=mix(c,vec3(dot(c,vec3(.3,.55,.15))),.3);
   c*=.80+.22*a+.24*(b-.5)+.20*(d-.5)+.10;
   c=mix(c,c*vec3(.78,.76,.75),side);                                              // a fresh face is darker than a worn top
   float pale=smoothstep(.62,.80,n3(vP*9.+7.))*fine*(1.-side); c=mix(c,vec3(.70,.70,.64)*(.55+.6*dot(c,vec3(.333))),pale*.42);  // lichen
   float q=fract(vP.z/JOINT_M+vK.y), w=fwidth(vP.z/JOINT_M)+.03, crack=1.-smoothstep(0.,w,min(q,1.-q)); c*=1.-.55*crack*side*smoothstep(1.2,.3,w);
-  float l=max(dot(n,uSun),0.), s=.5+.5*n.z; vec3 L=uSunCol*l*.86*shade()*(.55+.45*ao)+uSky*(.46+.34*s)*ao+uSunCol*.10*(.5+.5*dot(n,normalize(vec3(-uSun.xy,.4))))*ao;  // the last is light thrown back by the ground
+  float l=max(dot(n,uSun),0.), s=.5+.5*n.z; vec3 L=uSunCol*l*.86*mix(shade(),.8,far)*(.55+.45*ao)+uSky*(.46+.34*s)*ao+uSunCol*.10*(.5+.5*dot(n,normalize(vec3(-uSun.xy,.4))))*ao;  // the last is light thrown back by the ground
   o=vec4(haze(c*L*1.12,vP),1.);
 }`;
 

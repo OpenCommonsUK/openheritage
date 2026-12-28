@@ -10,7 +10,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box as rectangle
 
-from . import gardens
+from . import cliffs, gardens
 from .grids import as_bytes, burn, colour, filled, noise, sample
 from .osm import Osm
 
@@ -55,6 +55,8 @@ def run(job):
             photo, shown = _photo(path, size, painted, survey["ground"])
             shown = shown * (1 - wood)  # it shows the tops of trees, not what is under them
             painted = painted * (1 - shown) + photo * shown
+        if cliffs.of(job.place):
+            painted = cliffs.paint(job.place, painted, survey["ground"], box, size)
         if name == "core" and job.place.rocks:
             np.save(job.work / "core-plain.npy", as_bytes(painted))  # the rocks step gives each stone its colour from this
         crowns = smooth_canopy(survey["canopy"])

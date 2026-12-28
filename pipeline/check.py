@@ -396,15 +396,20 @@ def check_rocks(place, report):
     ids = [rock["id"] for rock in place.rocks]
     for name in sorted({name for name in ids if ids.count(name) > 1}):
         report.problem(path, f"two rocks have the id {name!r}. Change one")
+    whole_place = box(*place.settings["extent"])
     core = box(*place.settings.get("core", place.settings["extent"]))
     for rock in place.rocks:
         where, tags = f"feature {rock['id']}", rock["properties"]
-        for name in ("outline", "heights", "rock", "width"):
+        columns = tags["kind"] == "columns"
+        for name in ("outline", "heights", "rock", *["width"] * columns):
             if name not in whole["evidence"] | tags.get("evidence", {}):
                 report.problem(path, f"needs to say how {name!r} is known, here or in the evidence for all the rocks", where)
         found = _drawable(path, rock, report)
-        if found is not None and not core.contains(transform(found, place.grid.to_grid)):
-            report.problem(path, "is outside the place's 'core'. Longitude comes before latitude", where)
+        if "width" in tags and not columns:
+            report.problem(path, "is a cliff, so take out its 'width'. That is for columns", where)
+        inside, name = (core, "core") if columns else (whole_place, "extent")
+        if found is not None and not inside.contains(transform(found, place.grid.to_grid)):
+            report.problem(path, f"is outside the place's {name!r}. Longitude comes before latitude", where)
 
 
 def _drawable(path, thing, report):
