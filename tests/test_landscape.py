@@ -280,6 +280,19 @@ def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
     assert shape(*river).area == pytest.approx(1000 * 200, rel=0.01)
 
 
+def test_lochs_around_a_place_are_told_from_the_edge_of_the_scene():
+    pytest.importorskip("rasterio")
+    from pipeline.landscape.tiles import lakes
+
+    colours = np.full((3, 300, 300), 600, "f4")
+    colours[:, 100:120, :200] = 1  # a loch
+    colours[:, 105:110, 50:60] = 0  # so dark that it is nothing at all
+    colours[:, 240:] = 0  # beyond the scene
+    found = lakes(colours)
+    assert found[110, 20] > 0.9 and found[107, 55] > 0.9
+    assert found[60, 60] == 0 and found[236:].max() == 0
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 
