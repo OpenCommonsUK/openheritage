@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "sundial",
   "geometry": {"type": "Point", "coordinates": [-1.06274001, 53.26429228]},
   "properties": {

@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "pleasure-ground-gateway",
   "geometry": {"type": "Point", "coordinates": [-1.05497434, 53.2679408]},
   "properties": {

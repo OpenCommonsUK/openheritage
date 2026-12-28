@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "drayton-gate",
   "geometry": {"type": "Point", "coordinates": [-1.02836254, 53.26326657]},
   "properties": {

@@ -1,5 +1,6 @@
 {
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 1,
   "name": "uk-heritage-places",
   "title": "UK heritage places",
   "description": "Every place looked after by the main heritage bodies of the United Kingdom, one line each.",

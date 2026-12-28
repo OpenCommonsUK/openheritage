@@ -6,6 +6,7 @@
   "allOf": [{"$ref": "https://datapackage.org/profiles/2.0/datapackage.json"}],
   "type": "object",
   "properties": {
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "licenses": {"type": "array", "minItems": 1},
     "sources": {
       "type": "array",
@@ -40,5 +41,5 @@
       "description": "Sources that were looked at and left out, so nobody has to check them again."
     }
   },
-  "required": ["name", "title", "licenses", "sources", "resources"]
+  "required": ["format", "name", "title", "licenses", "sources", "resources"]
 }

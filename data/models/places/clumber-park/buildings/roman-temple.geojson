@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "roman-temple",
   "geometry": {"type": "Point", "coordinates": [-1.05969379, 53.26612455]},
   "properties": {

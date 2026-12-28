@@ -7,6 +7,7 @@
   "type": "object",
   "properties": {
     "type": {"const": "FeatureCollection"},
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "features": {
       "type": "array",
       "items": {
@@ -49,6 +50,6 @@
       }
     }
   },
-  "required": ["type", "features"],
+  "required": ["type", "format", "features"],
   "additionalProperties": false
 }

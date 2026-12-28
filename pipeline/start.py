@@ -10,6 +10,7 @@ from .geo import to_grid, to_lonlat
 from .place import OTHER_ID, PLACES, SLUG, place_list
 from .shapes import Problem
 from .tidy import as_text
+from .upgrade import newest
 
 KEPT_TAGS = ("building", "historic", "architect", "start_date", "amenity", "man_made", "barrier")
 WALLS = {
@@ -45,9 +46,15 @@ def start_place(slug):
     if facts["properties"]["country"] not in ("England", "Scotland", "Wales"):
         raise Problem("The build only knows the British National Grid, so it can't make places outside Great Britain yet")
     x, y = (int(round(v, -2)) for v in to_grid(facts["geometry"]["coordinates"]))
-    settings = {"crs": "EPSG:27700", "origin": [x, y], "extent": [x - AREA, y - AREA, x + AREA, y + AREA]}
+    settings = {
+        "format": newest("place"),
+        "crs": "EPSG:27700",
+        "origin": [x, y],
+        "extent": [x - AREA, y - AREA, x + AREA, y + AREA],
+    }
     package = {
         "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+        "format": newest("datapackage"),
         "name": slug,
         "title": facts["properties"]["name"],
         "licenses": [
@@ -106,6 +113,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     properties |= {"ele": round(float(ground), 2), "how": how, "guessed": guessed, "sources": sources}
     feature = {
         "type": "Feature",
+        "format": newest("building"),
         "id": name,
         "geometry": {"type": "Point", "coordinates": to_lonlat(zero)},
         "properties": properties,

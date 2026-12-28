@@ -1,5 +1,5 @@
 {
-  "asset": {"version": "2.0"},
+  "asset": {"version": "2.0", "extras": {"format": 1}},
   "materials": [
     {
       "name": "red-sandstone",

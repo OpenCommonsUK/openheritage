@@ -41,12 +41,17 @@ def _wrapped(values, width):
 def place_list_as_text(collection):
     """One place on each line, in order of id."""
     ordered = sorted(collection["features"], key=lambda f: f["id"])
+    top = json.dumps({key: value for key, value in collection.items() if key != "features"}, ensure_ascii=False)
     lines = ",\n".join(json.dumps(f, ensure_ascii=False) for f in ordered)
-    return '{"type": "FeatureCollection", "features": [\n' + lines + "\n]}\n"
+    return top[:-1] + ', "features": [\n' + lines + "\n]}\n"
 
 
 def tidy_text(path):
-    value = read(path)
+    return text_of(path, read(path))
+
+
+def text_of(path, value):
+    """How these contents are written in this file."""
     return place_list_as_text(value) if path == PLACE_LIST else as_text(value) + "\n"
 
 

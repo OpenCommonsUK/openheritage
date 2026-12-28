@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "palm-house",
   "geometry": {"type": "Point", "coordinates": [-1.06469356, 53.26800303]},
   "properties": {

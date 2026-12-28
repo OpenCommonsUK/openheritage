@@ -6,6 +6,7 @@
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "crs": {
       "enum": ["EPSG:27700"],
       "description": "The metre grid it is built on: the British National Grid. Northern Ireland and the Channel Islands need their own, which the build does not have yet."
@@ -44,6 +45,6 @@
       "additionalProperties": false
     }
   },
-  "required": ["crs", "origin", "extent"],
+  "required": ["format", "crs", "origin", "extent"],
   "additionalProperties": false
 }

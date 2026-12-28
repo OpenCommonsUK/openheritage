@@ -12,21 +12,13 @@ from .gltf import read_glb
 from .place import DATA, OTHER_ID, PLACE_LIST, PLACES, ROOT, SHARED, SLUG, Library, Place, place_list, places, rows
 from .scene import Scene
 from .shapes import Problem
+from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
 MOST_MEGABYTES = 10  # for one hand-made model
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
 MOST_UP = 180  # metres above its ground
 
-PLACE_FILES = {
-    "place.json": "place",
-    "datapackage.json": "datapackage",
-    "tour.json": "tour",
-    "buildings.geojson": "buildings",
-    "barriers.geojson": "barriers",
-    "furniture.geojson": "furniture",
-    "guide.geojson": "guide",
-}
 OTHER_FILES = {"README.md", "LESSONS.md", "photos.csv", "wildlife.csv"}
 
 OPEN_LICENCES = re.compile(
@@ -80,6 +72,9 @@ def load(path, name, report):
     except json.JSONDecodeError as error:
         report.problem(path, f"isn't valid JSON at line {error.lineno}, column {error.colno}: {error.msg}")
         return None
+    if old := out_of_date(value, name):
+        report.problem(path, old)
+        return None
     found = schema.problems(value, name)
     for where, what in found:
         report.problem(path, what, where)
@@ -132,11 +127,7 @@ def _closed(name):
 
 def check_shared(report):
     painted = set(re.findall(r"^  ([a-z]+): \[", (ROOT / "site/js/paint.js").read_text(encoding="utf-8"), re.MULTILINE))
-    for kind, file, name in (
-        ("plants", "plant.json", "plant"),
-        ("materials", "material.gltf", "material"),
-        ("parts", "part.json", "part"),
-    ):
+    for kind, (file, name) in SHARED_FILES.items():
         for folder in sorted((SHARED / kind).iterdir()):
             path = folder / file
             if not path.exists():

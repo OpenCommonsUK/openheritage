@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "carburton-lodges",
   "geometry": {"type": "Point", "coordinates": [-1.07887148, 53.25343417]},
   "properties": {
