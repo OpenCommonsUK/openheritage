@@ -130,7 +130,7 @@ def test_a_building_needs_no_shape(folder):
     assert _building(place, place.buildings[0])["geometry"]["type"] == "Polygon"
 
 
-@pytest.mark.parametrize("name", ["photos", "sources", "walk"])
+@pytest.mark.parametrize("name", ["landscape", "model", "photo", "sources", "walk"])
 def test_nothing_can_have_an_address_the_site_uses(folder, name):
     (folder / SUNDIAL).rename(folder / f"buildings/{name}.geojson")
     change(folder / f"buildings/{name}.geojson", lambda f: f.update(id=name))

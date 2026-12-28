@@ -3,17 +3,19 @@ export const PLACE = decodeURIComponent(location.pathname.split('/')[2]); // ope
 // Set this to 'https://github.com/OpenCommonsUK/openheritage' when the repository is public, to show "Suggest a fix".
 export const REPOSITORY = null;
 // On openheritage.uk the built files come straight from R2 at files.openheritage.uk, which worker/index.js says in the page.
-const FILES = document.documentElement.dataset.files || location.origin;
-const HOME = new URL(`/places/${encodeURIComponent(PLACE)}/`, FILES);
-let latest; // the folder that holds the current version of each kind of file
+const { files, latest: told } = document.documentElement.dataset;
+const HOME = new URL(`/place/${encodeURIComponent(PLACE)}/`, files || location.origin);
+let latest = told && JSON.parse(told); // the folder that holds each kind of file, and its version, which is also in the page
 export async function findLatest() {
+  if (latest) return;
   const r = await fetch(new URL('latest.json', HOME));
   if (!r.ok) throw new Error(`latest.json ${r.status}`);
   latest = await r.json();
 }
 export function file(name) {
-  const [, kind, rest] = name.match(/^(landscape|photos)\/(.+)/) || [, 'models', name];
-  return new URL(`${latest[kind]}/${rest}`, HOME).href;
+  const [, kind, rest] = name.match(/^(landscape|photo)\/(.+)/) || [, 'model', name];
+  const version = latest.versions?.[kind]; // so that files kept from before a change are never mixed with newer ones
+  return new URL(`${latest[kind]}/${rest}${version ? `?v=${version}` : ''}`, HOME).href;
 }
 export async function json(name) {
   const r = await fetch(file(name));

@@ -5,14 +5,18 @@ Finished models are never kept in git. When a change is merged, [a workflow](../
 ## What happens after a merge
 
 1. The workflow looks at what has changed since the last time it finished. A change to one place builds that place. A change to `data/models/shared/`, `schemas/` or `pipeline/` could show up anywhere, so it builds every place.
-2. Each build goes in a folder named after its contents, such as `places/clumber-park/models/fe892a9f568d3c59/`. If nothing came out different, the folder is already there and nothing is sent.
-3. `places/clumber-park/latest.json` is changed to point at the new folder. The map reads that file first, so visitors see the new version within a minute or so (the data files take up to an hour), and anyone already looking at the old one isn't interrupted.
+2. Only files that came out different are sent. Every file keeps one address, such as `https://files.openheritage.uk/place/clumber-park/photo/thumbs.json`.
+3. `place/clumber-park/latest.json` gets a new version for that kind of file. The map reads it first, so visitors see the change within a minute or so.
+
+Copies of files are kept in Cloudflare and in browsers for up to an hour. So that nobody gets some old files and some new ones, the map adds the version to the addresses it asks for, as in `thumbs.json?v=3b9eb46468804a59`. R2 takes no notice of it, but it means that a copy from before the change is never used. Anyone else can leave it off, and may get a file that is up to an hour old.
+
+A map that somebody already has open could still mix the two until they reload it, because it fetches more of the ground as they move around.
 
 If a run fails, the next one picks up everything it missed. To publish again without a merge, open the workflow on GitHub and press "Run workflow".
 
 ## Undo a change
 
-Revert the pull request. The old build has the same name as before and is still there, so the map only has to be pointed back at it. Old builds are kept until somebody deletes them.
+Revert the pull request. The place is built again as it was before, and sent. To undo a change to the ground, trees or photographs, send the older ones again. Files that are no longer made stay where they are until somebody deletes them.
 
 ## The ground, trees and photographs
 
@@ -21,15 +25,15 @@ These come from laser surveys that are too big for the workflow, and they rarely
 1. attaches them to the [landscapes release](../../../releases/tag/landscapes) as `<place>.zip`, holding a `landscape` and a `photos` folder
 2. opens the [Publish workflow](../../../actions/workflows/publish.yml), presses "Run workflow" and types the place's name
 
-They have version folders of their own, so publishing models never touches them. A place appears on the map once its models, landscape and photographs have all been sent.
+They have folders and versions of their own, so publishing models never touches them. A place appears on the map once its models, landscape and photographs have all been sent.
 
 ## The site
 
 [openheritage.uk](https://openheritage.uk) is a Cloudflare Worker. Cloudflare deploys it from `main` after each merge.
 
 - **Files in `site/`** are served as they are.
-- **[worker/index.js](../worker/index.js)** answers for everything else: each place's page, with its name and description filled in, and the [data files](data.md), whose addresses stay the same while the version behind them changes.
-- **files.openheritage.uk** is the `openheritage-builds` bucket itself. The map loads its big files from there, and they are kept in Cloudflare's cache for a year because a changed file always has a new name.
+- **[worker/index.js](../worker/index.js)** answers for everything else: each place's page, with its name and description filled in, and the [data files](data.md).
+- **files.openheritage.uk** is the `openheritage-builds` bucket itself. The map loads its big files from there, and Cloudflare keeps copies for an hour.
 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. `npm test` tests the Worker.
 

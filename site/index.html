@@ -20,24 +20,25 @@
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
+    <header>
+      <div class="header-inner">
+        <p class="site-title">
+          <a href="/">Open<span>Heritage</span></a>
+        </p>
+      </div>
+    </header>
     <div id="stage">
       <div id="map" role="region" aria-label="3D map"></div>
       <section id="panel" aria-label="About this place">
         <button id="grip" type="button" aria-expanded="false" aria-controls="main-content"><span>More</span></button>
         <main id="main-content" tabindex="-1">
           <div id="home">
-            <header>
-              <p class="site-title">
-                <a href="/">Open<span>Heritage</span></a>
-              </p>
+            <div class="about">
               <h1 id="name">OpenHeritage</h1>
+              <p id="names" hidden></p>
               <p class="lead" id="lead"></p>
               <p id="websites" hidden></p>
-              <div class="go">
-                <button id="tour" type="button" class="main">Take the tour</button
-                ><button id="nation" type="button">See it on the national map</button>
-              </div>
-            </header>
+            </div>
             <div id="load" role="status">
               <div class="bar"><i id="loadbar"></i></div>
               <p id="loadtext">Loading the ground</p>
@@ -47,6 +48,9 @@
           <article id="detail" hidden></article>
         </main>
       </section>
+      <button id="tour" type="button" class="btn" hidden>
+        <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1v10l8-5z" /></svg>Take the tour
+      </button>
       <div id="tools" role="group" aria-label="What to show">
         <div id="seasons" role="radiogroup" aria-label="Season"></div>
         <div id="when" role="radiogroup" aria-label="Time shown"></div>

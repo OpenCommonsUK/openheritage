@@ -7,7 +7,7 @@ const watch = new IntersectionObserver(async (seen) => {
   const rows = seen.filter((s) => s.isIntersecting).map((s) => s.target);
   if (!rows.length) return;
   for (const row of rows) watch.unobserve(row);
-  small ||= fetch(`${table.dataset.from}/thumbs.json`).then((answer) => (answer.ok ? answer.json() : {}));
+  small ||= fetch(table.dataset.from).then((answer) => (answer.ok ? answer.json() : {}));
   const photos = await small.catch(() => ({}));
   for (const row of rows) {
     const src = photos[row.dataset.photo];
