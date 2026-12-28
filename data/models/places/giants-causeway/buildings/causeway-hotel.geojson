@@ -12,12 +12,16 @@
     "ele": 46.4,
     "start_date": "1836~",
     "description": "Elizabeth Henry leased the land above the stones in 1836 and began to build a hotel for the visitors who came to see them. The company that ran the electric tramway from Portrush took it over in the 1880s, and the National Trust has owned it since 2001.",
-    "how": "The shape and height of every roof are from the laser survey, and agree with it to about 10 cm in most places. The hotel was built in stages, but which part is the oldest isn't known here.",
+    "how": "The shape and height of every roof are from the laser survey, and agree with it to about 10 cm in most places. The windows, doors, sign and black paint of the south and east fronts are placed from two photographs, to about 0.3 m. The other sides are left plain, because we found no open photograph of them. The hotel was built in stages, but which part is the oldest isn't known here.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
       "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
       "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
-      "details": {"basis": "guess", "note": "Windows and doors aren't drawn yet"},
+      "details": {
+        "basis": "guess",
+        "note": "The sides that are plain, the ground-floor windows left of the porch, and the bay's windows on the west. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
       "start_date": {"basis": "recorded", "sources": ["lord-belmont"], "others": [{"value": "1841", "sources": ["geograph-hotel"]}]},
       "description": {"basis": "recorded", "sources": ["lord-belmont"]},
       "listing": {"basis": "recorded", "sources": ["northern-ireland-listed-buildings"]}
@@ -25,7 +29,9 @@
     "events": [
       {"date": "188X", "what": "other", "note": "Taken over by the Giant's Causeway Tramway", "sources": ["lord-belmont"]},
       {"date": "2001", "what": "other", "note": "Bought by the National Trust", "sources": ["lord-belmont"]}
-    ]
+    ],
+    "view": {"center": [-6.51764043, 55.23348785], "zoom": 18.2, "pitch": 68, "bearing": -38},
+    "photos": ["commons-25163442", "commons-9325918"]
   },
   "model": {"file": "causeway-hotel.scad", "turn": -20}
 }

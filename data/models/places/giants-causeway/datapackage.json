@@ -72,7 +72,70 @@
       "used_for": "A second date for the hotel",
       "license": "facts-only",
       "accessed": "2026-12-28"
+    },
+    {"name": "northern-ireland-heights", "used_for": "Shape of the ground away from the coast", "accessed": "2026-12-28"},
+    {
+      "name": "sentinel-2",
+      "title": "Sentinel-2 L2A, scenes of 29 April 2026, 13 July 2025, 1 October 2024 and 20 January 2023",
+      "used_for": "Ground colour away from the coast, and how it changes over the year",
+      "credit": "Contains modified Copernicus Sentinel data 2023 to 2026",
+      "accessed": "2026-12-28"
+    },
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {
+      "name": "wikimedia-commons",
+      "path": "https://commons.wikimedia.org/wiki/Category:Giant%27s_Causeway",
+      "used_for": "Photos of the places in the guide, and the shapes and details of buildings",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "causeway-coastal-route",
+      "title": "Causeway School",
+      "path": "https://www.causewaycoastalroute.com/causeway-school",
+      "publisher": "Causeway Coastal Route",
+      "used_for": "History of the two schools",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "dezeen",
+      "title": "Giant's Causeway Visitors' Centre by Heneghan Peng Architects",
+      "path": "https://www.dezeen.com/2012/10/18/giants-causeway-visitors-centre-by-heneghan-peng-architects/",
+      "publisher": "Dezeen",
+      "used_for": "Architect, date and idea of the visitor centre",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
     }
   ],
-  "resources": [{"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"}]
+  "resources": [
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    },
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"}
+  ]
 }

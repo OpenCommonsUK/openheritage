@@ -15,6 +15,23 @@
   "sun": {"azimuth": 280, "altitude": 28},
   "osm_relation": 15917627,
   "sea": -0.3,
+  "guide": [
+    "grand-causeway",
+    "middle-causeway",
+    "little-causeway",
+    "giants-gate",
+    "giants-boot",
+    "the-organ",
+    "amphitheatre",
+    "aird-snout",
+    "portnaboe",
+    "port-ganny",
+    "port-noffer",
+    "visitor-centre",
+    "causeway-hotel",
+    "causeway-school",
+    "the-nook"
+  ],
   "walks": [
     {"id": "blue-trail", "name": "Blue Trail", "osm": "r9749721"},
     {"id": "red-trail", "name": "Red Trail", "osm": "r9749722"},

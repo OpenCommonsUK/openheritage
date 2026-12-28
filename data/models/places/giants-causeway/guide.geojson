@@ -18,6 +18,24 @@
           "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
           "description": {"basis": "recorded", "sources": ["earth-science-conservation-review", "wikipedia"], "note": "The length is measured from the laser survey"}
         },
+        "photos": [
+          "commons-197614684",
+          "commons-113065519",
+          "commons-12996907",
+          "commons-125349462",
+          "commons-144486028",
+          "commons-14221449",
+          "commons-150328992",
+          "commons-29317497",
+          "commons-41789470",
+          "commons-168055985",
+          "commons-1785355",
+          "commons-22213220",
+          "commons-132210145",
+          "commons-153675115",
+          "commons-11161191",
+          "commons-24252377"
+        ],
         "label_height": 6,
         "view": {"center": [-6.51155066, 55.24078154], "zoom": 17.3, "pitch": 68, "bearing": 150}
       }
@@ -38,6 +56,7 @@
           "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
           "description": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]}
         },
+        "photos": ["commons-113065549", "commons-122553652", "commons-58627614", "commons-154019293"],
         "label_height": 6,
         "view": {"center": [-6.51172462, 55.24033441], "zoom": 18.2, "pitch": 66, "bearing": 110}
       }
@@ -58,6 +77,7 @@
           "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
           "description": {"basis": "measured", "sources": ["northern-ireland-coastal-survey", "openstreetmap"]}
         },
+        "photos": ["commons-14227772"],
         "label_height": 6,
         "view": {"center": [-6.51228817, 55.23998187], "zoom": 18.4, "pitch": 66, "bearing": 90}
       }
@@ -79,6 +99,7 @@
           "details": {"basis": "guess", "sources": ["encyclopaedia-britannica-1860"], "note": "Where each stone stands"},
           "description": {"basis": "recorded", "sources": ["openstreetmap"]}
         },
+        "photos": ["commons-158275101", "commons-12996911", "commons-12996791", "commons-12995405"],
         "label_height": 8,
         "view": {"center": [-6.51071638, 55.2399627], "zoom": 18.6, "pitch": 70, "bearing": 60}
       }
@@ -97,6 +118,7 @@
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["wikipedia", "national-trust-pages"]}
         },
+        "photos": ["commons-168057526", "commons-122417040", "commons-168797901", "commons-9280643"],
         "label_height": 3,
         "view": {"center": [-6.5082801, 55.23993294], "zoom": 19, "pitch": 66, "bearing": 200}
       }
@@ -117,6 +139,15 @@
           "details": {"basis": "guess", "note": "Where each column stands"},
           "description": {"basis": "recorded", "sources": ["wikipedia", "earth-science-conservation-review"]}
         },
+        "photos": [
+          "commons-113065669",
+          "commons-122415818",
+          "commons-114897239",
+          "commons-168954237",
+          "commons-13002082",
+          "commons-12990663",
+          "commons-9137318"
+        ],
         "label_height": 22,
         "view": {"center": [-6.50428995, 55.24150143], "zoom": 18, "pitch": 72, "bearing": 115}
       }
@@ -136,6 +167,18 @@
           "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "description": {"basis": "recorded", "sources": ["earth-science-conservation-review"]}
         },
+        "photos": [
+          "commons-197614683",
+          "commons-197614679",
+          "commons-13001779",
+          "commons-13001781",
+          "commons-14343151",
+          "commons-143468584",
+          "commons-64341138",
+          "commons-9274780",
+          "commons-12997854",
+          "commons-12990436"
+        ],
         "label_height": 30,
         "view": {"center": [-6.50231764, 55.24376845], "zoom": 16.2, "pitch": 72, "bearing": 120}
       }
@@ -155,6 +198,7 @@
           "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish"]}
         },
+        "photos": ["commons-139197876", "commons-130259182", "commons-139199756"],
         "label_height": 6,
         "view": {"center": [-6.5085289, 55.24168809], "zoom": 16.4, "pitch": 66, "bearing": 130}
       }
@@ -174,6 +218,7 @@
           "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish"]}
         },
+        "photos": ["commons-109494112", "commons-122437909", "commons-122424229"],
         "label_height": 6,
         "view": {"center": [-6.51459908, 55.23915643], "zoom": 16.6, "pitch": 66, "bearing": 150}
       }
@@ -193,6 +238,7 @@
           "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish", "openstreetmap"]}
         },
+        "photos": ["commons-163951911", "commons-156690688", "commons-13495265", "commons-113065387", "commons-140997849", "commons-170000243"],
         "label_height": 6,
         "view": {"center": [-6.51911018, 55.23624617], "zoom": 16.4, "pitch": 66, "bearing": 150}
       }
@@ -212,6 +258,7 @@
           "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "description": {"basis": "recorded", "sources": ["rathlin-and-glens-irish"]}
         },
+        "photos": ["commons-135765022", "commons-12993142", "commons-9264851"],
         "label_height": 6,
         "view": {"center": [-6.51036876, 55.23874546], "zoom": 16.6, "pitch": 60, "bearing": 20}
       }

@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-nook",
+  "geometry": {"type": "Point", "coordinates": [-6.51610621, 55.23267761]},
+  "properties": {
+    "name": "The Nook",
+    "group": "Buildings",
+    "osm": "w298768190",
+    "listing": ["DfC HB05/08/012"],
+    "building": "pub",
+    "start_date": "1850~",
+    "ele": 43.2,
+    "description": "The school here before 1915, now a pub. Robert Quigg, who won the Victoria Cross on the Somme in 1916, was a pupil from 1893 to 1898, as a blue plaque on its wall says.",
+    "how": "The outline is from OpenStreetMap and the ground from the national survey's heights. The schoolroom, porch and windows are worked out from photographs, taking the door to be 2.4 m high. Nothing shows the back, so it is plain.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "northern-ireland-heights"],
+        "note": "Worked out from a photograph, with the door taken to be 2.4 m high"
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The ranges at the back. The west and south sides are from photographs"},
+      "start_date": {"basis": "recorded", "sources": ["causeway-coastal-route"], "note": "It says the middle of the 19th century"},
+      "description": {"basis": "recorded", "sources": ["causeway-coastal-route", "wikimedia-commons"]},
+      "listing": {"basis": "recorded", "sources": ["northern-ireland-listed-buildings"]}
+    },
+    "events": [{"date": "1915", "what": "other", "note": "The new school opened up the hill, and this one closed", "sources": ["causeway-coastal-route"]}],
+    "view": {"center": [-6.51616352, 55.23261631], "zoom": 19.2, "pitch": 66, "bearing": 125},
+    "photos": ["commons-125338855", "commons-75235176"]
+  },
+  "model": {"file": "the-nook.scad", "turn": 3.8}
+}
