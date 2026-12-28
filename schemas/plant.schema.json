@@ -23,14 +23,7 @@
       "description": "Its botanical name. Leave it out if the plant stands for an unrecorded kind."
     },
     "group": {
-      "enum": [
-        "flower",
-        "fruit",
-        "herb",
-        "tree",
-        "vegetable",
-        "wild"
-      ],
+      "enum": ["flower", "fruit", "herb", "tree", "vegetable", "wild"],
       "description": "What sort of plant it is."
     },
     "form": {
@@ -66,20 +59,7 @@
       "description": "Metres high when it is grown in a garden and looked after. Needed for plants in a garden file, unless that says how high they are."
     },
     "leaf": {
-      "enum": [
-        "broad",
-        "fine",
-        "tuft",
-        "spray",
-        "twig",
-        "bark",
-        "blossom",
-        "big",
-        "daisy",
-        "spire",
-        "blade",
-        "veg"
-      ],
+      "enum": ["broad", "fine", "tuft", "spray", "twig", "bark", "blossom", "big", "daisy", "spire", "blade", "veg"],
       "description": "The kind of foliage."
     },
     "colours": {
@@ -130,12 +110,7 @@
           "description": "Leaf colour in winter, or null when it is bare or below ground."
         }
       },
-      "required": [
-        "spring",
-        "summer",
-        "autumn",
-        "winter"
-      ],
+      "required": ["spring", "summer", "autumn", "winter"],
       "additionalProperties": false
     },
     "bark": {
@@ -150,11 +125,7 @@
           "$ref": "common.schema.json#/$defs/colour"
         },
         "season": {
-          "enum": [
-            "spring",
-            "summer",
-            "autumn"
-          ],
+          "enum": ["spring", "summer", "autumn"],
           "description": "When it flowers."
         },
         "amount": {
@@ -164,22 +135,10 @@
           "description": "How much of the plant is covered, from 0 to 1."
         }
       },
-      "required": [
-        "colour",
-        "season",
-        "amount"
-      ],
+      "required": ["colour", "season", "amount"],
       "additionalProperties": false
     }
   },
-  "required": [
-    "format",
-    "vernacularName",
-    "group",
-    "form",
-    "leaf",
-    "colours",
-    "bark"
-  ],
+  "required": ["format", "vernacularName", "group", "form", "leaf", "colours", "bark"],
   "additionalProperties": false
 }

@@ -58,15 +58,7 @@
             "type": "object",
             "properties": {
               "kind": {
-                "enum": [
-                  "outline",
-                  "lawn",
-                  "path",
-                  "bed",
-                  "row",
-                  "orchard",
-                  "plants"
-                ],
+                "enum": ["outline", "lawn", "path", "bed", "row", "orchard", "plants"],
                 "description": "outline: the edge of the garden. lawn: mown grass. path: anything people walk on. bed: dug ground. row: one line of plants. orchard: trees in grass, where the laser survey finds each one. plants: single plants, each at a point."
               },
               "name": {
@@ -78,16 +70,7 @@
                 "$ref": "common.schema.json#/$defs/osm"
               },
               "surface": {
-                "enum": [
-                  "gravel",
-                  "paving_stones",
-                  "brick",
-                  "sett",
-                  "asphalt",
-                  "earth",
-                  "woodchips",
-                  "wood"
-                ],
+                "enum": ["gravel", "paving_stones", "brick", "sett", "asphalt", "earth", "woodchips", "wood"],
                 "description": "What a path is made of, in OpenStreetMap's words."
               },
               "plants": {
@@ -122,9 +105,7 @@
                       "description": "Metres across. If left out, each plant just touches the next."
                     }
                   },
-                  "required": [
-                    "plant"
-                  ],
+                  "required": ["plant"],
                   "additionalProperties": false
                 }
               },
@@ -133,10 +114,7 @@
                 "description": "How the plants are set out.",
                 "properties": {
                   "pattern": {
-                    "enum": [
-                      "rows",
-                      "drifts"
-                    ],
+                    "enum": ["rows", "drifts"],
                     "description": "For a bed. rows: straight rows, with one kind in each. drifts: groups that run into each other."
                   },
                   "spacing": {
@@ -160,9 +138,7 @@
                     "description": "For drifts: the side people look from, in degrees clockwise from north. Low plants go at the front and tall ones at the back."
                   }
                 },
-                "required": [
-                  "spacing"
-                ],
+                "required": ["spacing"],
                 "additionalProperties": false
               },
               "evidence": {
@@ -170,49 +146,33 @@
                 "description": "How this is known, where it isn't the same as the evidence for the whole garden."
               }
             },
-            "required": [
-              "kind"
-            ],
+            "required": ["kind"],
             "additionalProperties": false,
             "allOf": [
               {
                 "if": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "row",
-                        "orchard",
-                        "plants"
-                      ]
+                      "enum": ["row", "orchard", "plants"]
                     }
                   },
-                  "required": [
-                    "kind"
-                  ]
+                  "required": ["kind"]
                 },
                 "then": {
-                  "required": [
-                    "plants"
-                  ]
+                  "required": ["plants"]
                 }
               },
               {
                 "if": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "row"
-                      ]
+                      "enum": ["row"]
                     }
                   },
-                  "required": [
-                    "kind"
-                  ]
+                  "required": ["kind"]
                 },
                 "then": {
-                  "required": [
-                    "layout"
-                  ]
+                  "required": ["layout"]
                 }
               },
               {
@@ -222,37 +182,25 @@
                       "const": "bed"
                     }
                   },
-                  "required": [
-                    "kind",
-                    "plants"
-                  ]
+                  "required": ["kind", "plants"]
                 },
                 "then": {
-                  "required": [
-                    "layout"
-                  ],
+                  "required": ["layout"],
                   "properties": {
                     "layout": {
-                      "required": [
-                        "pattern"
-                      ]
+                      "required": ["pattern"]
                     }
                   }
                 }
               },
               {
                 "if": {
-                  "required": [
-                    "layout"
-                  ]
+                  "required": ["layout"]
                 },
                 "then": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "bed",
-                        "row"
-                      ],
+                      "enum": ["bed", "row"],
                       "description": "Only these can have 'layout'."
                     }
                   }
@@ -260,16 +208,12 @@
               },
               {
                 "if": {
-                  "required": [
-                    "surface"
-                  ]
+                  "required": ["surface"]
                 },
                 "then": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "path"
-                      ],
+                      "enum": ["path"],
                       "description": "Only these can have 'surface'."
                     }
                   }
@@ -277,19 +221,12 @@
               },
               {
                 "if": {
-                  "required": [
-                    "plants"
-                  ]
+                  "required": ["plants"]
                 },
                 "then": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "bed",
-                        "row",
-                        "orchard",
-                        "plants"
-                      ],
+                      "enum": ["bed", "row", "orchard", "plants"],
                       "description": "Only these can have 'plants'."
                     }
                   }
@@ -298,12 +235,7 @@
             ]
           }
         },
-        "required": [
-          "type",
-          "id",
-          "geometry",
-          "properties"
-        ],
+        "required": ["type", "id", "geometry", "properties"],
         "additionalProperties": false,
         "allOf": [
           {
@@ -312,23 +244,13 @@
                 "properties": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "outline",
-                        "lawn",
-                        "path",
-                        "bed",
-                        "orchard"
-                      ]
+                      "enum": ["outline", "lawn", "path", "bed", "orchard"]
                     }
                   },
-                  "required": [
-                    "kind"
-                  ]
+                  "required": ["kind"]
                 }
               },
-              "required": [
-                "properties"
-              ]
+              "required": ["properties"]
             },
             "then": {
               "properties": {
@@ -336,14 +258,10 @@
                   "type": "object",
                   "properties": {
                     "type": {
-                      "enum": [
-                        "Polygon"
-                      ]
+                      "enum": ["Polygon"]
                     }
                   },
-                  "required": [
-                    "type"
-                  ],
+                  "required": ["type"],
                   "description": "An area, as a GeoJSON Polygon."
                 }
               }
@@ -355,19 +273,13 @@
                 "properties": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "row"
-                      ]
+                      "enum": ["row"]
                     }
                   },
-                  "required": [
-                    "kind"
-                  ]
+                  "required": ["kind"]
                 }
               },
-              "required": [
-                "properties"
-              ]
+              "required": ["properties"]
             },
             "then": {
               "properties": {
@@ -375,14 +287,10 @@
                   "type": "object",
                   "properties": {
                     "type": {
-                      "enum": [
-                        "LineString"
-                      ]
+                      "enum": ["LineString"]
                     }
                   },
-                  "required": [
-                    "type"
-                  ],
+                  "required": ["type"],
                   "description": "The line the plants stand along. Fruit that is trained flat faces to the left of it."
                 }
               }
@@ -394,19 +302,13 @@
                 "properties": {
                   "properties": {
                     "kind": {
-                      "enum": [
-                        "plants"
-                      ]
+                      "enum": ["plants"]
                     }
                   },
-                  "required": [
-                    "kind"
-                  ]
+                  "required": ["kind"]
                 }
               },
-              "required": [
-                "properties"
-              ]
+              "required": ["properties"]
             },
             "then": {
               "properties": {
@@ -414,15 +316,10 @@
                   "type": "object",
                   "properties": {
                     "type": {
-                      "enum": [
-                        "Point",
-                        "MultiPoint"
-                      ]
+                      "enum": ["Point", "MultiPoint"]
                     }
                   },
-                  "required": [
-                    "type"
-                  ],
+                  "required": ["type"],
                   "description": "Where each plant stands."
                 }
               }
@@ -432,14 +329,6 @@
       }
     }
   },
-  "required": [
-    "type",
-    "format",
-    "id",
-    "name",
-    "how",
-    "evidence",
-    "features"
-  ],
+  "required": ["type", "format", "id", "name", "how", "evidence", "features"],
   "additionalProperties": false
 }

@@ -102,7 +102,8 @@ def test_old_downloads_are_not_used_for_a_new_area(ran):
 def test_mistakes_in_a_garden(tmp_path, edit, words):
     folder = tmp_path / "clumber-park"
     (folder / "gardens").mkdir(parents=True)
-    (folder / "place.json").write_text((GARDEN.parent.parent / "place.json").read_text())
+    for name in ("place.json", "datapackage.json"):
+        (folder / name).write_text((GARDEN.parent.parent / name).read_text())
     garden = json.loads(GARDEN.read_text())
     edit(garden)
     (folder / "gardens/walled-garden.geojson").write_text(json.dumps(garden))
