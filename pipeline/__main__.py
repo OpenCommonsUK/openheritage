@@ -16,6 +16,7 @@ HELP = """commands:
   build     build a place's downloads into build/
   compare   compare a place's drawn buildings with the laser survey, from above
   review    make a page that helps somebody review a change: survey, pictures beside photographs, and guesses
+  beside    set what people come to see beside its photographs, as it is on the map
   cover     take the picture of a place that the front page shows, from the map
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
@@ -96,6 +97,10 @@ def main():
     )
     show.add_argument("--port", type=int, default=8000)
 
+    beside = commands.add_parser("beside", help="set what people come to see beside its photographs, as it is on the map")
+    beside.add_argument("place", help="a slug, such as clumber-park")
+    beside.add_argument("things", nargs="*", help="names in its guide, such as chapel. All of them if left out")
+
     cover = commands.add_parser("cover", help="take the picture of a place that the front page shows")
     cover.add_argument("place", help="a slug, such as clumber-park")
     cover.add_argument("thing", nargs="?", help="something in its guide to look at, such as chapel. The whole place if left out")
@@ -140,6 +145,7 @@ def main():
         "review": run_review,
         "photos": run_photos,
         "map": run_map,
+        "beside": run_beside,
         "cover": run_cover,
         "publish": run_publish,
         "waiting": run_waiting,
@@ -362,6 +368,22 @@ def run_photos(options):
             f"They are put in build/{options.place}/photos. Take out any that don't show the place with --without and their ids"
         )
     return 0
+
+
+def run_beside(options):
+    from .beside import beside
+    from .shapes import Problem
+
+    try:
+        pages, missing = beside(options.place, options.things)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    for page in pages:
+        print(page.relative_to(ROOT))
+    for line in missing:
+        print(f"✗ {line}")
+    return 1 if missing else 0
 
 
 def run_cover(options):
