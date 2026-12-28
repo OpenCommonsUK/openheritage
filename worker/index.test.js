@@ -79,7 +79,7 @@ const listed = {
         ['a-trust', 'b-trust'],
         { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'], period: 'Medieval' },
       ],
-      ['c-place', 'Abbey Mill', 'Northern Ireland', ['b-trust'], { description: 'Near Bryn', council: 'Tyrone' }],
+      ['c-place', 'Abbey Mill', 'Northern Ireland', ['b-trust'], { description: 'Near Bryn', council: 'Tyrone', websites: ['https://b.example/visit/mill', 'https://c.example/mill'] }],
     ].map(([id, name, country, organisations, more]) => ({
       id,
       geometry: { coordinates: [-3, 53] },
@@ -199,6 +199,16 @@ test('a place without a model has a page that says so', async () => {
   assert.equal((await ask('/place/b-place/barn', listed)).status, 404);
   const renamed = { ...listed, 'renamed.json': { 'old-place': 'b-place' } };
   assert.equal((await ask('/place/old-place', renamed)).headers.get('location'), '/place/b-place');
+});
+
+test('a place links to its pages on official websites, with the icon of the organisation whose site it is', async () => {
+  const text = await (await ask('/place/c-place', listed)).text();
+  assert.match(
+    text,
+    /<dt>Official website<\/dt><dd><img class="site-icon" src="\/img\/logos\/b-trust.svg"[^>]*><a href="https:\/\/b.example\/visit\/mill">b.example<\/a><br \/><a href="https:\/\/c.example\/mill">c.example<\/a><\/dd>/,
+  );
+  assert.match(text, /"sameAs":\["https:\/\/b.example\/visit\/mill"/);
+  assert.doesNotMatch(await (await ask('/place/b-place', listed)).text(), /Official website/);
 });
 
 test('the map of every place has its menus filled in, and there is a small picture of it', async () => {
