@@ -137,17 +137,15 @@ h1 {
 }
 #websites a {
   color: #fff;
+  white-space: nowrap;
 }
-/* The icons are drawn for a white background. */
+/* The icons have no background. Their own colours are hard to see on the blue, so they are white like the words. */
 .site-icon {
-  box-sizing: content-box;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   margin-right: 6px;
-  padding: 2px;
-  border-radius: 3px;
-  background: #fff;
-  vertical-align: -4px;
+  vertical-align: -3px;
+  filter: brightness(0) invert(1);
 }
 .go {
   display: flex;
