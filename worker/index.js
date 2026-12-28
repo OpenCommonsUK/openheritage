@@ -27,9 +27,10 @@ const DATA = {
 };
 const OSM = /^[nwr]\d+$/; // anything else on the map can be opened by its OpenStreetMap id
 const HOUR = 'public, max-age=3600';
+const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /data /contribute /sources /sources.json'.split(' '),
+  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /sources /sources.json'.split(' '),
 );
 const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
@@ -131,9 +132,13 @@ async function listed(env, url) {
     return found ? json(found) : missing(url);
   }
   const links = await bar();
-  if (path === '/') return words(pages.home(all, links, await pictured(env, url, all.places)));
+  if (path === '/') {
+    const picked = pick(all.places.filter((p) => p.modelled));
+    return words(pages.home(all, links, picked, await pictured(env, url, picked)));
+  }
   if (path === '/search') return words(pages.results(all, links, url));
   if (path === '/places') return words(pages.map(all, links, url));
+  if (path === '/places/3d') return words(pages.inThreeD(all, links, url));
   if (path === '/contribute') return words(contribute(all, links, url));
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(all, links));
@@ -164,9 +169,15 @@ async function sitemap(env, url) {
 
 // The places with a model that also have a picture of it for the front page, in site/img/places/.
 async function pictured(env, url, places) {
-  const modelled = places.filter((p) => p.modelled).map((p) => p.id);
-  const there = await Promise.all(modelled.map((id) => inSite(env, url, `/img/places/${id}.webp`)));
-  return new Set(modelled.filter((_, i) => there[i]));
+  const ids = places.map((p) => p.id);
+  const there = await Promise.all(ids.map((id) => inSite(env, url, `/img/places/${id}.webp`)));
+  return new Set(ids.filter((_, i) => there[i]));
+}
+
+// A few places at random, in a random order. The front page is kept for five minutes, so that is how often they change.
+function pick(places) {
+  const left = [...places];
+  return Array.from({ length: Math.min(PICKED, left.length) }, () => left.splice(Math.floor(Math.random() * left.length), 1)[0]);
 }
 
 const inSite = async (env, url, path) => (await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'HEAD' }))).ok;
