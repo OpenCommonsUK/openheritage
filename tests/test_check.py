@@ -271,5 +271,4 @@ def test_the_guide_has_an_order(folder):
     found = problems(folder)
     assert "guide is missing 'sundial'" in found and "'chapel' isn't in the guide" in found
     change(folder / "place.json", lambda s: s.update(guide=["sundial"]))
-    (folder / "tour.json").write_text("{}")
-    assert "Move its 'order' to 'guide' in place.json" in problems(folder)
+    assert problems(folder) == ""

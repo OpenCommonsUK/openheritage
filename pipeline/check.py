@@ -505,8 +505,6 @@ def check_guide(place, report):
             return
         ids.add(feature["id"])
         check_facts(place, path, feature, False, f"feature {feature['id']}", report)
-    if (old := place.folder / "tour.json").exists():
-        report.problem(old, "isn't used, because the map has no tour. Move its 'order' to 'guide' in place.json, then delete it")
     if "guide" not in place.settings:
         return
     path = place.folder / "place.json"
