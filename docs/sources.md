@@ -27,6 +27,7 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | [Wikimedia Commons](https://commons.wikimedia.org) | Photographs | Everywhere | Each photo has its own |
 | [Geograph](https://www.geograph.org.uk) | Photographs. Don't download in bulk | Great Britain | CC-BY-SA-2.0 |
 | [Wikidata](https://www.wikidata.org) | Ids and facts | Everywhere | CC0-1.0 |
+| [Openverse](https://openverse.org) | Nothing. It lists the same photographs as Wikimedia Commons, and asks AI agents to keep out | | |
 | Your own photographs and measurements | Everything | Where you have been | Yours to give |
 
 ## Old surveys
