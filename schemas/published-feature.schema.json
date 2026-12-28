@@ -59,8 +59,8 @@
     },
     "attribution": {
       "type": "string",
-      "pattern": "^OpenHeritage contributors",
-      "description": "What to write beside anything made from this file."
+      "pattern": "^(© )?OpenHeritage contributors",
+      "description": "What to write beside anything made from this file. The page it links to has every source and its credit."
     },
     "id": {
       "$ref": "repository/common.json#/$defs/slug",

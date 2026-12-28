@@ -14,7 +14,9 @@ export async function lists(env) {
   const objects = await Promise.all(FILES.map((key) => env.BUILDS.get(key)));
   if (objects.some((object) => !object)) return null;
   const tags = objects.map((object) => object.httpEtag).join();
+  const published = objects[0].uploaded; // when the list was last sent, whether or not it had changed
   if (kept?.tags === tags) {
+    kept.published = published;
     kept.until = Date.now() + MINUTE;
     await Promise.all(objects.map((object) => object.body?.cancel?.()));
     return kept;
@@ -28,6 +30,7 @@ export async function lists(env) {
   const { licence, licence_url, attribution } = found;
   return (kept = {
     tags,
+    published,
     until: Date.now() + MINUTE,
     places,
     byId: new Map(places.map((p) => [p.id, p])),

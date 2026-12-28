@@ -43,8 +43,8 @@
                 "description": "Who looks after it, as ids from data/organisations.json."
               },
               "country": {"enum": ["England", "Scotland", "Wales", "Northern Ireland", "Alderney", "Jersey"], "description": "Where it is."},
-              "council": {"type": "string", "minLength": 1, "description": "Council area."},
-              "description": {"type": "string", "minLength": 1, "description": "One sentence in your own words."},
+              "council": {"type": "string", "minLength": 1, "description": "The council area that it is in."},
+              "description": {"type": "string", "minLength": 1, "description": "One sentence about it. Write it in your own words."},
               "tags": {
                 "type": "array",
                 "items": {
@@ -111,7 +111,7 @@
               "listing": {"$ref": "common.json#/$defs/listing"},
               "wikidata": {"$ref": "common.json#/$defs/wikidata"},
               "osm": {"$ref": "common.json#/$defs/osm"},
-              "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "The article, tagged as in OpenStreetMap, such as en:Clumber Park."},
+              "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "Its Wikipedia article, tagged as in OpenStreetMap, such as en:Clumber Park."},
               "part_of": {
                 "$ref": "common.json#/$defs/slug",
                 "description": "The id of the bigger place in this list that it stands inside, such as lundy for its lighthouse. Leave it out if it is only nearby."

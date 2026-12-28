@@ -1,4 +1,5 @@
-// Asks the site's Worker for some addresses, for test_schemas.py. It is given {files, paths} and prints what each one answers.
+// Asks the site's Worker for some addresses, for site_answers.py. It is given {files, paths} and prints what each one answers.
+import { existsSync, readFileSync } from 'node:fs';
 import { text } from 'node:stream/consumers';
 import worker from '../worker/index.js';
 
@@ -12,9 +13,22 @@ const get = async (key) =>
         writeHttpMetadata: (headers) => headers.set('content-type', 'application/json'),
       }
     : null;
+const head = async (key) => (key in files ? { size: 1_500_000 } : null);
+// The files in site/, which Cloudflare serves
+const ASSETS = {
+  fetch: async ({ url }) => {
+    const file = new URL(`../site${new URL(url).pathname}`, import.meta.url);
+    const there = !url.endsWith('/') && existsSync(file);
+    return new Response(there ? readFileSync(file) : null, { status: there ? 200 : 404 });
+  },
+};
 const answers = {};
 for (const path of paths) {
-  const answer = await worker.fetch(new Request(`https://openheritage.uk${path}`), { BUILDS: { get } });
-  answers[path] = { status: answer.status, link: answer.headers.get('link'), body: await answer.json() };
+  const answer = await worker.fetch(new Request(`https://openheritage.uk${path}`), { ASSETS, BUILDS: { get, head } });
+  answers[path] = {
+    status: answer.status,
+    link: answer.headers.get('link'),
+    body: path.match(/json(\?|$)/) ? await answer.json() : await answer.text(),
+  };
 }
 console.log(JSON.stringify(answers));

@@ -25,7 +25,7 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [worker/](worker) | The part of [openheritage.uk](https://openheritage.uk) that runs on Cloudflare |
 | [docs/](docs) | [Shapes](docs/openscad.md), [file formats](docs/formats.md), [sources](docs/sources.md), [landscape](docs/landscape.md) and [reviewing](docs/reviewing.md) |
 
-To use the data in a map or program of your own, read [docs/data.md](docs/data.md).
+To use the data in a map or program of your own, read [openheritage.uk/data](https://openheritage.uk/data).
 
 Finished models are built from these files after every merge and are never kept here. [docs/publishing.md](docs/publishing.md) says how.
 
@@ -46,7 +46,7 @@ The whole map runs on your computer too, with `python3 -m pipeline map clumber-p
 ## Licences
 
 - **Code and schemas:** [MIT](LICENSE)
-- **Everything in data/:** [Open Database License 1.0](data/LICENSE.md). Use it for anything, credit OpenHeritage contributors and the sources, and share improvements to the data the same way.
+- **Everything in data/:** [Open Database License 1.0](data/LICENSE.md). Use it for anything, credit OpenHeritage contributors with a link to [the sources](https://openheritage.uk/sources), and share improvements to the data the same way.
 - **The organisations' icons** in [site/img/logos/](site/img/logos) are their own logos and aren't covered by either licence. See [docs/logos.md](docs/logos.md).
 - **Photographs** aren't kept here. Each one listed in a `photos.csv` has its own licence and credit.
 
