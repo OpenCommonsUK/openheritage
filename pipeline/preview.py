@@ -12,7 +12,6 @@ from pathlib import Path
 import numpy as np
 
 from .build import BUILD, notice
-from .geo import to_grid
 from .gltf import write_glb
 from .place import PLACES, ROOT, Place, places
 from .scene import Scene
@@ -62,18 +61,18 @@ def preview(place, building, parts=None):
 
 
 def _draw_neighbours(place, building, scene):
-    here = np.array(to_grid(building.anchor))
+    here = np.array(place.grid.to_grid(building.anchor))
     for osm, parts in place.surveyed.items():
         corner = parts[0]["geometry"]["coordinates"]
         corner = corner if parts[0]["geometry"]["type"] == "Point" else corner[0][0]
-        if osm not in building.osm and np.hypot(*(np.array(to_grid(corner)) - here)) < AROUND:
+        if osm not in building.osm and np.hypot(*(np.array(place.grid.to_grid(corner)) - here)) < AROUND:
             scene.surveyed(osm)
     for other in place.buildings:
         if (
             other.model
             and other.slug != building.slug
             and not other.former
-            and np.hypot(*(np.array(to_grid(other.anchor)) - here)) < AROUND
+            and np.hypot(*(np.array(place.grid.to_grid(other.anchor)) - here)) < AROUND
         ):
             scene.building(other)
 

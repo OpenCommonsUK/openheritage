@@ -10,7 +10,6 @@ from shapely import polygons
 
 from pipeline import preview, scad, start
 from pipeline.check import Report, check_place
-from pipeline.geo import to_grid
 from pipeline.gltf import read_glb, write_glb
 from pipeline.outline import outline
 from pipeline.place import PLACES, Library, Place
@@ -237,7 +236,7 @@ def test_a_glb_can_have_parts_too(folder, tmp_path):
 def test_a_started_building_matches_its_survey(tmp_path):
     place = Place(PLACES / "clumber-park")
     osm = "w135444349"  # it has gables, hips, lean-tos, flat roofs and chimneys
-    zero, ground, model = start._from_survey(place.surveyed[osm])
+    zero, ground, model = start._from_survey(place.surveyed[osm], place.grid)
     points = drawn(tmp_path, start._as_openscad("Workshops", model["parts"])).points.reshape(-1, 3)
     scene = Scene(place)
     scene.surveyed(osm)
@@ -263,7 +262,7 @@ def test_the_outline_is_the_shape_from_above(folder):
     place = Place(folder)
     found = outline(place, next(b for b in place.buildings if b.id == "hall"))
     assert found["type"] == "Polygon"
-    rings = [np.array(to_grid(np.array(ring))) for ring in found["coordinates"]]
+    rings = [np.array(place.grid.to_grid(np.array(ring))) for ring in found["coordinates"]]
     assert [polygons(ring).area for ring in rings] == pytest.approx([200, 40], abs=4)
 
 

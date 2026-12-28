@@ -1,4 +1,4 @@
-"""Pictures and heights as arrays on the British National Grid. Row 0 is the north edge.
+"""Pictures and heights as arrays on a national grid. Row 0 is the north edge.
 
 A box is always (west, south, east, north) in metres, and `size` is how many metres one cell covers.
 """
@@ -10,7 +10,6 @@ from rasterio.merge import merge
 from rasterio.transform import from_origin
 from scipy import ndimage
 
-GRID = "EPSG:27700"
 EMPTY = -9999
 
 

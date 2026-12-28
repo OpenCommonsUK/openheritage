@@ -19,7 +19,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `country` | Makes the picture of the whole country. Every place shares it |
 | `laser` | Turns the survey into heights, and the brightness of the ground |
 | `trees` | Finds each tree, measures it and gives it a kind |
-| `ground` | Paints the ground, with light and shadow |
+| `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with light and shadow |
 | `tiles` | Cuts the ground into tiles for the map |
 | `features` | Writes the plants, water, paths, walks and listings |
 | `photos` | Downloads the photographs and makes small copies |
@@ -36,15 +36,19 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 
 These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
 
-- **`extent`** is the whole area, as west, south, east and north on the British National Grid. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
-- **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do.
+- **`extent`** is the whole area, as west, south, east and north on the place's grid, which `crs` names. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
+- **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do. On the coast of Northern Ireland it is `{"survey": 2021}`.
 - **`sentinel`** names a satellite picture for each season. Search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** is the OpenStreetMap id of the lake, if there is one.
 - **`walks`** are routes that are on OpenStreetMap, each with an id for its address.
 - **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
 
-`fetch` gets laser surveys, listings and woods for England only. For Wales or Scotland, download the survey by hand and put its GeoTIFFs in the folders that [fetch.py](../pipeline/landscape/fetch.py) lists. No place outside England has been made yet, so expect to have to change something.
+## Outside England
+
+- **The coast of Northern Ireland** was surveyed from the air in 2021, with a laser and a camera, from the low tide line to about 200 metres inland. `fetch` gets both, with the national survey's heights every 10 metres for the ground behind, and the listed buildings. The shadows of cliffs and clouds are taken out of the photograph, because the map casts its own. [northern_ireland.py](../pipeline/landscape/northern_ireland.py) says how.
+- **The rest of Northern Ireland** has only the heights every 10 metres. That is too coarse to find trees or measure a building, and nothing here uses it alone yet.
+- **Wales and Scotland** have laser surveys, but `fetch` can't get them yet. Download the survey by hand and put its GeoTIFFs in the folders that [fetch.py](../pipeline/landscape/fetch.py) lists. No place there has been made yet, so expect to have to change something.
 
 ## How trees get their kind
 

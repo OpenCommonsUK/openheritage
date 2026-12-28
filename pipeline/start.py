@@ -8,7 +8,7 @@ import numpy as np
 from shapely.geometry import Polygon
 
 from . import osm, survey_shapes
-from .geo import to_grid, to_lonlat
+from .geo import grid_of
 from .place import OTHER_ID, PLACES, SLUG, place_list
 from .shapes import Problem
 from .tidy import as_text
@@ -41,12 +41,14 @@ def start_place(slug):
     if folder.exists():
         raise Problem(f"{folder} is there already")
     facts = place_list()[slug]
-    if facts["properties"]["country"] not in ("England", "Scotland", "Wales"):
-        raise Problem("The build only knows the British National Grid, so it can't make places outside Great Britain yet")
-    x, y = (int(round(v, -2)) for v in to_grid(facts["geometry"]["coordinates"]))
+    country = facts["properties"]["country"]
+    grid = grid_of(country)
+    if not grid:
+        raise Problem(f"The build has no grid for {country} yet. The ones it knows are in pipeline/geo.py")
+    x, y = (int(round(v, -2)) for v in grid.to_grid(facts["geometry"]["coordinates"]))
     settings = {
         "format": newest("place"),
-        "crs": "EPSG:27700",
+        "crs": grid.crs,
         "origin": [x, y],
         "extent": [x - AREA, y - AREA, x + AREA, y + AREA],
     }
@@ -87,7 +89,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     if osm_id:
         tags, elements = _from_openstreetmap(place, osm_id)
     if osm_id in place.surveyed:
-        zero, ground, model = _from_survey(place.surveyed[osm_id])
+        zero, ground, model = _from_survey(place.surveyed[osm_id], place.grid)
         how, laser = ("Shape and heights from the laser survey.", _known("measured", "environment-agency-lidar"))
         evidence = {"position": laser, "outline": laser, "heights": laser, "details": {"basis": "guess"}}
     else:
@@ -96,11 +98,11 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
                 "There is no measured shape for it, so say how high its ground is: --ele 36.5, in metres above sea level"
             )
         if osm_id:
-            zero, model = _from_outline(elements, tags)
+            zero, model = _from_outline(elements, tags, place.grid)
             how, mapped = ("Outline from OpenStreetMap. Heights are a guess.", _known("recorded", "openstreetmap"))
             evidence = {"position": mapped, "outline": mapped, "heights": {"basis": "guess"}, "details": {"basis": "guess"}}
         else:
-            zero, model = to_grid(at[::-1]), _block()
+            zero, model = place.grid.to_grid(at[::-1]), _block()
             how = "A plain block to begin with."
             evidence = {name: {"basis": "guess"} for name in ("position", "outline", "heights", "details")}
     properties = {"name": tags.get("name", name.replace("-", " ").capitalize())}
@@ -120,7 +122,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
         "type": "Feature",
         "format": newest("building"),
         "id": name,
-        "geometry": {"type": "Point", "coordinates": to_lonlat(zero)},
+        "geometry": {"type": "Point", "coordinates": place.grid.to_lonlat(zero)},
         "properties": properties,
         "model": {"file": f"{name}.scad", "turn": model["turn"]},
     }
@@ -198,8 +200,8 @@ def _block():
     return {"turn": 0, "parts": [block]}
 
 
-def _from_survey(features):
-    x, y, turn, parts = survey_shapes.building(features)
+def _from_survey(features, grid):
+    x, y, turn, parts = survey_shapes.building(features, grid)
     ground = features[0]["properties"]["ele"]
     for part in parts:  # surveyed heights are above the sea, and a building file's are above its own ground
         if "z" in part:
@@ -209,12 +211,12 @@ def _from_survey(features):
     return (x, y), ground, {"turn": round(float(turn), 2), "parts": parts}
 
 
-def _from_outline(elements, tags):
+def _from_outline(elements, tags, grid):
     nodes = {e["id"]: (e["lon"], e["lat"]) for e in elements if e["type"] == "node"}
     ways = [e["nodes"] for e in elements if e["type"] == "way"]
-    rings = [to_grid([nodes[n] for n in way]) for way in ways if way[0] == way[-1] and len(way) > 3]
+    rings = [grid.to_grid([nodes[n] for n in way]) for way in ways if way[0] == way[-1] and len(way) > 3]
     if not rings:
-        return to_grid(next(iter(nodes.values()))), _block()
+        return grid.to_grid(next(iter(nodes.values()))), _block()
     outline = Polygon(max(rings, key=lambda ring: Polygon(ring).area))
     corners = np.array(outline.minimum_rotated_rectangle.exterior.coords)
     sides = np.diff(corners, axis=0)

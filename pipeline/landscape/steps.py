@@ -43,7 +43,14 @@ STEPS = {
         "download the laser survey, OpenStreetMap, listings and woods",
         settings=("extent", "laser"),
         downloads=True,
-        keeps=("{place}/osm.json", "{place}/listed.json", "{place}/stands.json", "{place}/woods.json", "{place}/laser/*/*"),
+        keeps=(
+            "{place}/osm.json",
+            "{place}/listed.json",
+            "{place}/stands.json",
+            "{place}/woods.json",
+            "{place}/laser/*/*",
+            "{place}/aerial/*",
+        ),
     ),
     "satellite": Step(
         "download the satellite pictures for the seasons",

@@ -1,4 +1,4 @@
-// Where things are: British National Grid metres (as surveyed) <-> flat web-mercator metres (as drawn) <-> longitude/latitude.
+// Where things are: metres on a national grid (as surveyed) <-> flat web-mercator metres (as drawn) <-> longitude/latitude.
 // This has no page to look at, because tile-worker.js uses it too.
 export const F = {};
 export function setFrame(f) {

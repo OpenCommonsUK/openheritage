@@ -3,7 +3,7 @@
 import numpy as np
 
 from . import scad, shapes, survey_shapes
-from .geo import compass, to_grid
+from .geo import compass
 from .gltf import read_glb
 from .mesh import Mesh
 
@@ -12,7 +12,7 @@ class Scene:
     def __init__(self, place):
         self.place = place
         self.materials = list(place.library.materials)
-        self.origin = place.settings["origin"]
+        self.origin, self.grid = place.settings["origin"], place.grid
         self.mesh = Mesh(self.origin, self.materials)
         self.info = {}  # how each model was made, shown on the map
         self.names = {
@@ -33,7 +33,7 @@ class Scene:
 
     def surveyed(self, osm):
         features = self.place.surveyed[osm]
-        x, y, turn, parts = survey_shapes.building(features)
+        x, y, turn, parts = survey_shapes.building(features, self.grid)
         name = self.names.get(osm, osm)
         self.mesh.feature(name)
         self.mesh.frame(x, y, 0, turn)
@@ -58,7 +58,7 @@ class Scene:
         mesh, model = self.mesh, building.model
         wanted = building.shown if parts is None else parts
         mesh.feature(f"{building.id}/details" if building.on_top else building.id)
-        mesh.frame(*to_grid(building.anchor), building.tags["ele"], model.get("turn", 0))
+        mesh.frame(*self.grid.to_grid(building.anchor), building.tags["ele"], model.get("turn", 0))
         if building.shape and building.shape.suffix == ".scad":
             drawn = scad.draw(building.shape, self.place.library, building.parts, wanted)
             for face in drawn.faces(self.place.library):
@@ -82,7 +82,7 @@ class Scene:
                 self.info[name] = {"name": called}
             self.mesh.frame(*self.origin, 0, 0)
             for feature in found:
-                shapes.draw(self.mesh, survey_shapes.barrier(feature, self.origin))
+                shapes.draw(self.mesh, survey_shapes.barrier(feature, self.origin, self.grid))
 
     def furniture(self):
         library, drawn = self.place.library, {}
@@ -90,7 +90,7 @@ class Scene:
             tags = feature["properties"]
             self.mesh.feature(tags["osm"])
             front = compass(tags["direction"])  # a part's front faces -y
-            self.mesh.frame(*to_grid(feature["geometry"]["coordinates"]), tags["ele"], front + 90)
+            self.mesh.frame(*self.grid.to_grid(feature["geometry"]["coordinates"]), tags["ele"], front + 90)
             part = survey_shapes.furniture_part(tags)
             if part not in drawn:
                 drawn[part] = scad.draw_part(part, library).faces(library)

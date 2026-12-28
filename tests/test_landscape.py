@@ -141,7 +141,8 @@ def garden():
     pytest.importorskip("rasterio")
     from pipeline.landscape.gardens import Garden
 
-    garden = Garden(GARDEN, Place(PLACES / "clumber-park").library)
+    place = Place(PLACES / "clumber-park")
+    garden = Garden(GARDEN, place.library, place.grid)
     garden.features = [f for f in garden.features if f["properties"]["kind"] != "orchard"]
     return garden
 
@@ -188,17 +189,20 @@ def test_grass_under_a_bare_tree_does_not_make_it_evergreen():
 
 def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
     pytest.importorskip("scipy")
-    from pipeline.geo import to_lonlat
+    from pipeline.geo import BRITISH
     from pipeline.landscape import ground
     from pipeline.landscape.osm import Osm
 
     box = (462000, 374000, 462400, 374400)
-    ends = to_lonlat([(462200, 374010), (462200, 374390)])  # drawn 5 m west of the dark strip below
+    ends = BRITISH.to_lonlat([(462200, 374010), (462200, 374390)])  # drawn 5 m west of the dark strip below
     nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(ends)]
     path = tmp_path / "osm.json"
     path.write_text(json.dumps({"elements": [*nodes, {"type": "way", "id": 1, "nodes": [0, 1], "tags": {"highway": "tertiary"}}]}))
+    osm = Osm(path, BRITISH)
+    unknown = np.full((400, 400), np.nan)  # not every survey has the brightness
+    assert ground.straightened(osm, unknown, box) == {}
     brightness = np.full((400, 400), 250.0)
-    assert ground.straightened(Osm(path), brightness, box) == {}
+    assert ground.straightened(osm, brightness, box) == {}
     brightness[:, 202:208] = 100
-    moved = ground.straightened(Osm(path), brightness, box)["w1"]
+    moved = ground.straightened(osm, brightness, box)["w1"]
     assert np.abs(moved[:, 0] - 462205).max() < 0.8

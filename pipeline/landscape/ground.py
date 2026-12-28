@@ -5,6 +5,7 @@ OpenStreetMap knows about, lit by the sun. Two pictures are made, one of the gro
 import math
 
 import numpy as np
+import rasterio
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box as rectangle
@@ -33,13 +34,15 @@ WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
 LITTER, MOSS = "#5d5236", "#56642f"
 ROADS = [road for road, width in WIDTHS.items() if width >= 5]
 ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
+FADE = 12  # metres over which a photograph runs into the painted ground
+DRY = 2  # metres above the sea, and so above the waves
 SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.90], [0.52, 0.58, 0.68]))
 
 
 def run(job):
     """Writes ground, above and wood pictures for the whole place and its core, and one of each garden."""
     osm, seasons, trees = (
-        Osm(job.downloads / "osm.json"),
+        Osm(job.downloads / "osm.json", job.grid),
         np.load(job.downloads / "satellite.npz"),
         np.load(job.work / "trees.npz"),
     )
@@ -48,6 +51,10 @@ def run(job):
     for name, box, size, laser in (("whole", job.extent, 1, "laser.npz"), ("core", job.core, 0.5, "laser-core.npz")):
         survey = dict(np.load(job.work / laser))
         painted, wood, water = _painted(job, osm, surfaces, satellite, survey, box, size)
+        if (path := job.downloads / "aerial" / f"{name}.tif").exists():
+            photo, shown = _photo(path, size, painted, survey["ground"])
+            shown = shown * (1 - wood)  # it shows the tops of trees, not what is under them
+            painted = painted * (1 - shown) + photo * shown
         crowns = smooth_canopy(survey["canopy"])
         lit = _lit(painted, survey, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
@@ -57,6 +64,21 @@ def run(job):
     for garden in gardens.of(job.place):
         picture, shown = garden.paint(job, lit, survey["brightness"])
         np.savez(job.work / f"garden-{garden.name}.npz", picture=as_bytes(picture), shown=as_bytes(shown))
+
+
+def _photo(path, size, painted, ground):
+    """A photograph taken from the air, and how much of each cell to take from it, up to its edges.
+
+    Its colours are of one day, so as a whole they are matched to the painted ground, which is of a whole year.
+    """
+    with rasterio.open(path) as file:
+        layers = file.read()
+    covered = ndimage.binary_closing(np.pad(layers[3] > 0, 4), iterations=2)[4:-4, 4:-4]  # closes the seams in it
+    shown = (ndimage.distance_transform_edt(covered) * size / FADE).clip(0, 1) * ndimage.grey_closing(layers[3], 5) / 255
+    photo, dry = layers[:3].astype("f4") / 255, (shown == 1) & (ground > DRY)
+    if dry.any():
+        photo *= (np.median(painted[:, dry], 1) / np.median(photo[:, dry], 1))[:, None, None]
+    return photo, shown.astype("f4")
 
 
 def natural_colour(bands):
@@ -111,8 +133,10 @@ def _painted(job, osm, surfaces, satellite, survey, box, size):
 
 def _against_surroundings(survey, size):
     """The laser's brightness, compared with the open ground within about 14 m. Each flight is only compared with itself."""
+    result = np.ones(survey["brightness"].shape, "f4")
+    if np.isnan(survey["brightness"]).all():  # not every survey has it
+        return result
     brightness, open_ground = filled(survey["brightness"], 1.5), survey["canopy"] < 1.2
-    result = np.ones(brightness.shape, "f4")
     for number in np.unique(survey["flight"]):
         mine = survey["flight"] == number
         usable = mine & open_ground
@@ -131,6 +155,8 @@ def straightened(osm, brightness, box):
     People often draw a road a few metres from where it is, which puts it through the trees beside it. Tarmac is dark to
     the laser, so each piece of road is moved sideways to the darkest strip nearby, if there is a clear one.
     """
+    if np.isnan(brightness).all():  # not every survey has it
+        return {}
     brightness = ndimage.gaussian_filter(filled(brightness, 1.5), 1)
     aside = np.arange(-ASTRAY, ASTRAY + 0.5, 0.5)
     found = {}
@@ -219,7 +245,9 @@ def _shadow(surface, ground, size, azimuth, altitude):
     """How much of each cell is in shadow, found by stepping towards the sun."""
     step, rows, columns = max(size, 0.5), *ground.shape
     shadow = np.zeros(ground.shape, "f4")
-    for i in range(1, int(36 / math.tan(altitude) / step)):  # nothing here is more than 36 m tall
+    cliffs = ndimage.maximum_filter(ground[::4, ::4], round(100 / size / 4)) - ground[::4, ::4]
+    tallest = max(36, float(cliffs.max()))  # no tree is taller than 36 m
+    for i in range(1, int(tallest / math.tan(altitude) / step)):
         right, down = (round(v * i * step / size) for v in (math.sin(azimuth), -math.cos(azimuth)))
         here = np.s_[max(0, -down) : rows - max(0, down), max(0, -right) : columns - max(0, right)]
         there = np.s_[max(0, down) : rows - max(0, -down), max(0, right) : columns - max(0, -right)]

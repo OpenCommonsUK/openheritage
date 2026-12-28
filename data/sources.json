@@ -76,6 +76,23 @@
       "credit": "© Forestry Commission copyright. Contains Ordnance Survey data © Crown copyright and database right {year}."
     },
     {
+      "name": "northern-ireland-coastal-survey",
+      "title": "2021 NI 3D Coastal Survey, laser point cloud and aerial photograph",
+      "path": "https://www.arcgis.com/home/item.html?id=a8cc7cc1603443139e41b9c6ef5b67f1",
+      "publisher": "Department of Agriculture, Environment and Rural Affairs, flown by Bluesky",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Department of Agriculture, Environment and Rural Affairs and Bluesky data. Contains public sector information licensed under the Open Government Licence v3.0",
+      "on_map": "DAERA"
+    },
+    {
+      "name": "northern-ireland-heights",
+      "title": "OSNI Open Data, 10M DTM, sheets 1 to 50",
+      "path": "https://admin.opendatani.gov.uk/dataset/osni-open-data-10m-dtm-sheets-1-50",
+      "publisher": "Land & Property Services, Ordnance Survey of Northern Ireland",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Land & Property Services data, © Crown copyright and database right. Licensed under the Open Government Licence v3.0"
+    },
+    {
       "name": "northern-ireland-listed-buildings",
       "title": "Listed Buildings Northern Ireland",
       "path": "https://admin.opendatani.gov.uk/dataset/listed-buildings-northern-ireland",

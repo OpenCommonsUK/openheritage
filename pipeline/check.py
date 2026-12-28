@@ -10,7 +10,6 @@ from shapely.geometry import box, shape
 from shapely.validation import explain_validity
 
 from . import scad, schema, tidy
-from .geo import to_grid
 from .gltf import read_glb
 from .place import (
     DATA,
@@ -397,7 +396,7 @@ def check_garden_shapes(place, path, things, report):
         elif not (found := shape(thing["geometry"])).is_valid:
             report.problem(path, f"crosses or touches itself ({explain_validity(found)})", where)
         else:
-            shapes[thing["id"]] = transform(found, to_grid)
+            shapes[thing["id"]] = transform(found, place.grid.to_grid)
     edge = shapes.pop(edges[0]["id"], None)
     if edge is None:
         return
@@ -535,7 +534,7 @@ def check_drawing(place, building, report):
         report.problem(
             building.path, f"takes {len(points):,} triangles. The most is {MOST_TRIANGLES:,}. Use fewer sides, or less detail"
         )
-    x, y = to_grid(building.anchor)
+    x, y = place.grid.to_grid(building.anchor)
     west, south, east, north = place.settings["extent"]
     if not (west <= x <= east and south <= y <= north):
         report.problem(building.path, "is outside this place's area. Check that geometry has longitude first, then latitude")
