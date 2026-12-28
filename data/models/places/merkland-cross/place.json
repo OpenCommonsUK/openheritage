@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [325000, 572100],
+  "extent": [324800, 571900, 325200, 572300],
+  "core": [324800, 571900, 325200, 572300],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-3.174757, 55.037875], "zoom": 19.6, "pitch": 64, "bearing": 40},
+  "sentinel": {
+    "spring": "S2A_30UVG_20260430_2_L2A",
+    "summer": "S2B_30UVG_20260625_0_L2A",
+    "autumn": "S2A_30UVG_20261109_2_L2A",
+    "winter": "S2B_30UVG_20260103_0_L2A"
+  },
+  "photos": {"left_out": ["commons-156498974"]},
+  "guide": ["cross"]
+}
