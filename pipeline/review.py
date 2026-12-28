@@ -513,7 +513,7 @@ def _building_page(report, each):
     for shot in each.shots:
         if shot.away is None:
             continue
-        seen = f"The model from the same spot, {shot.away:.0f} m to the {shot.side}, without trees or hills"
+        seen = f"The model from about the same spot, {shot.away:.0f} m to the {shot.side}, without trees or hills"
         yield f'<div class="pair">{_photo(shot)}<figure><img src="{shot.model}" alt=""><figcaption>{seen}</figcaption></figure></div>'
     if loose := [shot for shot in each.shots if shot.away is None]:
         yield "<p>Nobody has said where these were taken, so find the side that each one shows in the pictures below.</p>"
