@@ -1,5 +1,6 @@
 import { BUILT } from '../build/site-version.js';
 import { csv } from './csv.js';
+import { contribute } from './contribute.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { RELOAD, siteFile, versioned } from './files.js';
@@ -27,6 +28,9 @@ const DATA = {
 const OSM = /^[nwr]\d+$/; // anything else on the map can be opened by its OpenStreetMap id
 const HOUR = 'public, max-age=3600';
 const MINUTES = 'public, max-age=300'; // pages made from the lists
+const PAGES = new Set(
+  '/ /search /search.json /places /places.svg /places.csv /data /contribute /sources /sources.json'.split(' '),
+);
 const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
 const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
@@ -106,13 +110,7 @@ async function listed(env, url) {
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
-  if (
-    !kind &&
-    !['/', '/search', '/search.json', '/places', '/places.svg', '/places.csv', '/data', '/sources', '/sources.json'].includes(
-      path,
-    )
-  )
-    return missing(url);
+  if (!kind && !PAGES.has(path)) return missing(url);
   const all = await lists(env);
   if (!all) return missing(url);
   if (path === '/places.svg')
@@ -136,6 +134,7 @@ async function listed(env, url) {
   if (path === '/') return words(pages.home(all, links, await pictured(env, url, all.places)));
   if (path === '/search') return words(pages.results(all, links, url));
   if (path === '/places') return words(pages.map(all, links, url));
+  if (path === '/contribute') return words(contribute(all, links, url));
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(all, links));
   const page = pages.group(all, links, url, kind, id);
