@@ -117,9 +117,9 @@ def test_map_serves_the_site_and_the_place(folders):
         assert read("/place/a-place/walk/the-lake") == "the map"
         with pytest.raises(urllib.error.HTTPError):
             read("/a-place")
-        assert read("/places/a-place/landscape/plants.json") == '"landscape/plants.json"'
+        assert read("/place/a-place/landscape/plants.json") == '"landscape/plants.json"'
         with pytest.raises(urllib.error.HTTPError):
-            read("/places/%2e%2e/%2e%2e/secret")
+            read("/place/%2e%2e/%2e%2e/secret")
         with pytest.raises(urllib.error.HTTPError):
             read("/place/no-place")
     finally:

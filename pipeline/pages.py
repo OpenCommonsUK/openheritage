@@ -39,7 +39,12 @@ def pages(place, page):
     data = _data(facts, whole)
     graph = [_webpage(facts["url"], facts["name"], facts["description"], whole), whole, data, _model(facts, whole)]
     return {
-        "place": {"name": facts["name"], "description": facts["description"], "schema_org": _graph(graph)},
+        "place": {
+            "name": facts["name"],
+            "other_names": facts.get("other_names", {}),
+            "description": facts["description"],
+            "schema_org": _graph(graph),
+        },
         "things": {name: _page(facts, thing) for name, thing in things.items()},
         "walks": {name: _page(facts, walk) for name, walk in walks.items()},
         "sources": _page(facts, _sources(facts, data)),
@@ -71,6 +76,11 @@ def _whole(place, facts, page):
             "@type": [HERITAGE, *kinds],
             "@id": f"{facts['url']}#place",
             "name": facts["name"],
+            "alternateName": [
+                {"@language": language, "@value": name}
+                for language, names in facts.get("other_names", {}).items()
+                for name in names
+            ],
             "description": facts["description"],
             "url": facts["url"],
             "geo": _point([facts["longitude"], facts["latitude"]]),
@@ -196,7 +206,7 @@ def _images(facts, ids, photos):
         _tidy(
             {
                 "@type": "ImageObject",
-                "contentUrl": f"{facts['url']}/photos/{name}.webp",
+                "contentUrl": f"{facts['url']}/photo/{name}.webp",
                 "name": photo["title"],
                 "width": photo["width"],
                 "height": photo["height"],

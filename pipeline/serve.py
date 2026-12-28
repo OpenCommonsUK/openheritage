@@ -15,12 +15,10 @@ PACK = ("landscape", "photos")  # what the buildings stand in: too big for git, 
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
-    """The site, with each place at /place/, and the files the map reads at /places/."""
+    """The site, with each place and the files that the map reads for it at /place/."""
 
     def translate_path(self, path):
         parts = [p for p in unquote(urlsplit(path).path).split("/") if p not in ("", ".", "..")]
-        if parts[:1] == ["places"]:
-            return str(BUILD.joinpath(*parts[1:]))
         if parts[:1] != ["place"]:
             return str(SITE.joinpath(*parts))
         if len(parts) == 2 and parts[1].endswith(".json"):

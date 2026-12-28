@@ -115,7 +115,7 @@ def test_mistakes_are_explained(tmp_path, text, words):
 def test_a_file_cannot_read_this_computer(tmp_path, text):
     secret = tmp_path / "secret.scad"
     secret.write_text("cube(1);")
-    with pytest.raises(Problem, match="[Cc]an't open|couldn't be opened|Unsupported file format"):
+    with pytest.raises(Problem, match="[Cc]an't (open|find)|couldn't be opened|Unsupported file format"):
         drawn(tmp_path, 'material("stone") ' + text.format(secret))
 
 
@@ -262,3 +262,16 @@ def test_the_outline_is_the_shape_from_above(folder):
     assert found["type"] == "Polygon"
     rings = [np.array(to_grid(np.array(ring))) for ring in found["coordinates"]]
     assert [polygons(ring).area for ring in rings] == pytest.approx([200, 40], abs=4)
+
+
+# OpenSCAD 2025.03.25 painted all of this wall with one of the two.
+def test_two_materials_in_one_flat_wall_keep_their_pattern(tmp_path):
+    cross = "for (a = [0, 90]) rotate(a) square([4, 1], center = true);"
+    wall = f"box([-3, 0, -3], [3, 1, 3]); translate([0, 2, 0]) rotate([90, 0, 0]) linear_extrude(3) {cross}"
+    shapes = drawn(tmp_path, f'material("stone") difference() {{ {wall} }} material("brick") intersection() {{ {wall} }}')
+    a, b, c = shapes.points[:, 0], shapes.points[:, 1], shapes.points[:, 2]
+    size = np.linalg.norm(np.cross(b - a, c - a), axis=1) / 2
+    front = np.abs(shapes.points[:, :, 1]).max(1) < 1e-6
+    of = np.array(shapes.materials)
+    assert size[front & (of == "brick")].sum() == pytest.approx(7)
+    assert size[front & (of == "stone")].sum() == pytest.approx(29)

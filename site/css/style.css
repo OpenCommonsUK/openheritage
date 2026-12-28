@@ -39,8 +39,6 @@ summary:focus-visible,
   border-radius: 2px;
 }
 header :focus-visible,
-.back:focus-visible,
-#grip:focus-visible,
 #tools button:focus-visible,
 #caption button:focus-visible,
 #attrib :focus-visible,
@@ -92,21 +90,14 @@ figure {
 #grip {
   display: none;
 }
-header {
-  background: var(--color-header-bg);
-  color: var(--color-header-text);
-  padding: 18px 22px 22px;
-}
+/* The blue band is the family's, and only holds the site's name. */
 .site-title {
-  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
-  margin-bottom: 18px;
 }
-.site-title a {
-  color: #fff;
-  text-decoration: none;
+.about {
+  padding: 20px 22px 0;
 }
 .site-title span {
   opacity: 0.7;
@@ -130,13 +121,21 @@ h1 {
 }
 .lead {
   margin-top: 10px;
-  color: rgba(255, 255, 255, 0.9);
+}
+/* A place's names in other languages, each on a line of its own. */
+#names {
+  margin-top: 4px;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+#names span {
+  display: block;
 }
 #websites {
   margin-top: 10px;
 }
 #websites a {
-  color: #fff;
   white-space: nowrap;
 }
 .site-icon {
@@ -145,29 +144,6 @@ h1 {
   margin-right: 6px;
   vertical-align: -3px;
 }
-/* Most of the organisations' own colours are hard to see on the blue. */
-header .site-icon {
-  filter: brightness(0) invert(1);
-}
-.go {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-.go button {
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 6px;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5);
-  color: #fff;
-  font-weight: 600;
-}
-.go .main {
-  background: #fff;
-  color: var(--color-link);
-  box-shadow: none;
-}
 .btn {
   background: var(--color-link);
   color: #fff;
@@ -175,7 +151,7 @@ header .site-icon {
 .btn:hover {
   background: var(--color-link-hover);
 }
-.go button:disabled {
+.btn:disabled {
   opacity: 0.55;
   cursor: default;
 }
@@ -250,9 +226,6 @@ h2 {
 }
 .row:hover {
   color: inherit;
-}
-.back:hover {
-  color: #fff;
 }
 .row:hover,
 .row[aria-pressed='true'] {
@@ -335,8 +308,8 @@ footer .btn {
   min-height: 48px;
   padding: 0 22px;
   width: 100%;
-  background: var(--color-header-bg);
-  color: #fff;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
   text-decoration: none;
   font-weight: 600;
   position: sticky;
@@ -347,7 +320,7 @@ footer .btn {
   content: '';
   width: 9px;
   height: 9px;
-  border: solid #fff;
+  border: solid;
   border-width: 0 0 2.5px 2.5px;
   transform: rotate(45deg);
   margin-right: 10px;
@@ -463,6 +436,23 @@ dd {
   gap: 8px;
   padding: 0;
   list-style: none;
+}
+#tour {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--w) + 12px);
+  top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 10px var(--shade);
+}
+#tour svg {
+  width: 12px;
+}
+/* The words of the tour have a button that stops it. */
+#stage:has(#caption:not([hidden])) #tour {
+  display: none;
 }
 #tools {
   position: absolute;
@@ -613,7 +603,7 @@ dd {
 #past {
   position: absolute;
   z-index: 2;
-  left: calc(var(--w) + 24px);
+  left: calc(var(--w) + 170px);
   right: 80px;
   top: 12px;
   width: fit-content;
@@ -654,6 +644,23 @@ dd {
 .lab.here {
   font-size: var(--text-lg);
 }
+.lab.pin {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 0;
+  pointer-events: none;
+}
+.lab.pin::after {
+  display: none;
+}
+.lab.pin svg {
+  width: 30px;
+  fill: var(--color-header-bg);
+  stroke: #fff;
+  stroke-width: 2;
+  filter: drop-shadow(0 1px 3px #000);
+}
 .lab.sel {
   color: #fff3a8;
 }
@@ -675,6 +682,12 @@ dd {
   filter: invert(1) brightness(1.6);
 }
 @media (max-width: 1120px) {
+  #past {
+    left: calc(var(--w) + 24px);
+  }
+  #stage:has(#past:not([hidden])) #tour {
+    display: none;
+  }
   #caption {
     bottom: 156px;
   }
@@ -702,27 +715,27 @@ dd {
     place-items: center;
     height: 30px;
     flex: none;
-    background: var(--color-header-bg);
   }
   #grip span {
     width: 44px;
     height: 5px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.7);
+    background: #8a8a8a;
     font-size: 0;
   }
-  header {
-    padding: 4px 18px 18px;
+  .header-inner {
+    min-height: 3rem;
+    padding-block: 0.5rem;
   }
-  .site-title {
-    margin-bottom: 8px;
-    font-size: 1.1rem;
+  .about {
+    padding: 2px 18px 0;
+  }
+  #tour {
+    left: 8px;
+    top: calc(max(8px, env(safe-area-inset-top)) + 60px);
   }
   h1 {
     font-size: 1.75rem;
-  }
-  .go {
-    margin-top: 14px;
   }
   .back {
     padding: 0 18px;
@@ -774,6 +787,7 @@ dd {
   }
   #panel.up ~ #tools > div,
   #panel.up ~ #attrib,
+  #panel.up ~ #tour,
   #panel.up ~ #caption {
     display: none;
   }

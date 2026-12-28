@@ -1,16 +1,17 @@
 """Builds the places that changed and puts them on Cloudflare R2, where the map reads them.
 
-Every build goes in a folder named after its contents, so nothing that a visitor has open ever changes. `latest.json`
-says which folder is current, and it is written last. To go back to an older build, undo the change in git: the same
-files make the same folder name, so the map only has to be pointed back at it.
+Every file keeps one address, and only files that have changed are sent. Copies are kept for up to an hour, so after a change
+some of a place's files could be old and some new. To stop them being mixed, `latest.json` holds a version for each kind of
+file, and the map adds it to the addresses it asks for, as in `photo/thumbs.json?v=3b9eb46468804a59`. R2 takes no notice of
+that, but a new version is never answered with an old copy. `latest.json` is written last.
 
-    places/<slug>/latest.json                which folder of each kind to read
-    places/<slug>/models/<version>/          what `build` makes
-    places/<slug>/landscape/<version>/       the ground, trees and water
-    places/<slug>/photos/<version>/          the photographs
-    places.geojson                           the list of every place
-    organisations.json                       who looks after them
-    published.json                           the commit that was last published
+    place/<slug>/latest.json      which folder each kind is in, and its version
+    place/<slug>/model/           what `build` makes
+    place/<slug>/landscape/       the ground, trees and water
+    place/<slug>/photo/           the photographs
+    places.geojson                the list of every place
+    organisations.json            who looks after them
+    published.json                the commit that was last published
 """
 
 import gzip
@@ -30,7 +31,7 @@ BUCKET = "openheritage-builds"
 LAST = "published.json"
 NEW = "new"
 
-FOREVER = "public, max-age=31536000, immutable"
+HOUR = "public, max-age=3600"
 BRIEFLY = "public, max-age=60"
 KINDS = {
     ".json": "application/json",
@@ -40,7 +41,8 @@ KINDS = {
     ".png": "image/png",
 }
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
-BY_HAND = ("landscape", "photos")  # made on somebody's computer, because they need the laser survey
+# Made on somebody's computer, because they need the laser survey. Beside each is its folder in build/<slug>/.
+BY_HAND = {"landscape": "landscape", "photo": "photos"}
 # A change to any of these can change any place
 EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/", "data/organisations.json", "data/sources.json")
 
@@ -63,9 +65,9 @@ class Bucket:
         )
 
     def names(self, start):
-        """Every name that begins this way."""
+        """Every name that begins this way, with its tag, which R2 makes from what is in the file."""
         pages = self.client.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix=start)
-        return {item["Key"] for page in pages for item in page.get("Contents", [])}
+        return {item["Key"]: item["ETag"].strip('"') for page in pages for item in page.get("Contents", [])}
 
     def read(self, name):
         """A JSON file and its tag, or two Nones if it isn't there."""
@@ -78,10 +80,16 @@ class Bucket:
     def write(self, name, body, cache, tag=None):
         """`tag` refuses to write over a file that has changed since it was read, or over any file if it is NEW."""
         kind = KINDS[os.path.splitext(name)[1]]
+        body = squeezed(name, body)
         extra = {} if tag is None else {"IfNoneMatch": "*"} if tag == NEW else {"IfMatch": tag}
         if name.endswith(SQUEEZED):
-            body, extra["ContentEncoding"] = gzip.compress(body, mtime=0), "gzip"
+            extra["ContentEncoding"] = "gzip"
         self.client.put_object(Bucket=BUCKET, Key=name, Body=body, ContentType=kind, CacheControl=cache, **extra)
+
+
+def squeezed(name, body):
+    """A file as it is stored. The same contents always come out the same."""
+    return gzip.compress(body, mtime=0) if name.endswith(SQUEEZED) else body
 
 
 def publish(bucket, slugs=None):
@@ -93,7 +101,7 @@ def publish(bucket, slugs=None):
     current = {}
     for slug in slugs:
         build(slug)
-        current[slug] = send(bucket, slug, "models", models(slug))
+        current[slug] = send(bucket, slug, "model", models(slug))
     send_list(bucket)
     if chosen:  # only now, so that a run that failed halfway is made up for by the next one
         bucket.write(LAST, _json({"commit": commit}), "no-store")
@@ -102,27 +110,29 @@ def publish(bucket, slugs=None):
 
 def publish_by_hand(bucket, slug):
     """Send the landscape and photographs, which GitHub can't make."""
-    for kind in BY_HAND:
-        if not (BUILD / slug / kind).is_dir():
-            raise Problem(f"build/{slug}/ has no {kind} folder, so there is nothing to send")
+    for folder in BY_HAND.values():
+        if not (BUILD / slug / folder).is_dir():
+            raise Problem(f"build/{slug}/ has no {folder} folder, so there is nothing to send")
     write_plants(BUILD / slug / "landscape", Place(PLACES / slug))
-    for kind in BY_HAND:
-        latest = send(bucket, slug, kind, files(BUILD / slug / kind))
+    for kind, folder in BY_HAND.items():
+        latest = send(bucket, slug, kind, files(BUILD / slug / folder))
     send_list(bucket)
     return latest
 
 
 def send_list(bucket):
     """Send the lists of places and organisations, with links to the places that have everything the map needs."""
-    latest = {slug: bucket.read(f"places/{slug}/latest.json")[0] or {} for slug in places()}
-    shown = {slug for slug, kinds in latest.items() if {"models", *BY_HAND} <= set(kinds)}
+    latest = {slug: bucket.read(f"place/{slug}/latest.json")[0] or {} for slug in places()}
+    shown = {slug for slug, kinds in latest.items() if {"model", *BY_HAND} <= set(kinds)}
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
 
 
 def models(slug):
     """What `build` made, without the folders that are sent by hand."""
-    return {name: path for name, path in files(BUILD / slug).items() if name.split("/")[0] not in (*BY_HAND, "latest.json")}
+    return {
+        name: path for name, path in files(BUILD / slug).items() if name.split("/")[0] not in (*BY_HAND.values(), "latest.json")
+    }
 
 
 def files(folder):
@@ -130,29 +140,25 @@ def files(folder):
 
 
 def send(bucket, slug, kind, found):
-    """Send one folder if it isn't there yet, then point the map at it."""
-    folder = f"{kind}/{version(found)}"
-    place = f"places/{slug}"
-    there = bucket.names(f"{place}/{folder}/")
-    missing = {f"{place}/{folder}/{name}": path for name, path in found.items() if f"{place}/{folder}/{name}" not in there}
+    """Send the files in one folder that are new or different, then tell the map there is a new version."""
+    place = f"place/{slug}"
+    there = bucket.names(f"{place}/{kind}/")
+    tags = {name: hashlib.md5(squeezed(name, path.read_bytes())).hexdigest() for name, path in found.items()}
+    wanted = [name for name, tag in tags.items() if there.get(f"{place}/{kind}/{name}") != tag]
     with ThreadPoolExecutor(16) as pool:
-        list(pool.map(lambda item: bucket.write(item[0], item[1].read_bytes(), FOREVER), missing.items()))
-    latest, tag = bucket.read(f"{place}/latest.json")
-    latest = latest or {}
-    if latest.get(kind) != folder:
-        latest[kind] = folder
+        list(pool.map(lambda name: bucket.write(f"{place}/{kind}/{name}", found[name].read_bytes(), HOUR), wanted))
+    before, tag = bucket.read(f"{place}/latest.json")
+    before = before or {}
+    latest = {**before, kind: kind, "versions": {**before.get("versions", {}), kind: version(tags)}}
+    if latest != before:
         bucket.write(f"{place}/latest.json", _json(latest), BRIEFLY, tag or NEW)
-    print(f"{slug}: {folder}, {len(missing)} of {len(found)} files sent")
+    print(f"{slug}: {kind} {latest['versions'][kind]}, {len(wanted)} of {len(found)} files sent")
     return latest
 
 
-def version(found):
+def version(tags):
     """A short name that is different whenever anything in the folder is."""
-    total = hashlib.sha256()
-    for name, path in found.items():
-        how = "gzip\0" if name.endswith(SQUEEZED) else ""
-        total.update(f"{name}\0{how}{hashlib.sha256(path.read_bytes()).hexdigest()}\n".encode())
-    return total.hexdigest()[:16]
+    return hashlib.sha256("".join(f"{name}\0{tag}\n" for name, tag in tags.items()).encode()).hexdigest()[:16]
 
 
 def changed_places(since):

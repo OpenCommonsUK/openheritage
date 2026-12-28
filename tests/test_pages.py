@@ -56,7 +56,7 @@ def test_photographs_say_their_licence_and_who_took_them(made):
     chapel = made["things"]["chapel"]["schema_org"]["@graph"][1]
     assert chapel["@type"] == ["LandmarksOrHistoricalBuildings", "Church"]
     for image in chapel["image"]:
-        assert image["contentUrl"].startswith("https://openheritage.uk/place/clumber-park/photos/")
+        assert image["contentUrl"].startswith("https://openheritage.uk/place/clumber-park/photo/")
         assert image["acquireLicensePage"].startswith("https://")
     assert "https://creativecommons.org/licenses/by-sa/2.0/" in {image.get("license") for image in chapel["image"]}
     assert "null" not in json.dumps(made)
@@ -75,3 +75,13 @@ def test_the_map_is_told_who_looks_after_a_place():
     place = Place(PLACES / "clumber-park")
     trust = {"id": "national-trust", "name": "National Trust", "website": "https://www.nationaltrust.org.uk/"}
     assert make_page(place, Scene(place).everything())["organisations"] == [trust]
+
+
+def test_names_in_other_languages_say_which_language_they_are_in():
+    place = Place(PLACES / "clumber-park")
+    place.facts["properties"]["other_names"] = {"cy": ["Castell y Waun"], "ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}
+    page = make_page(place, Scene(place).everything())
+    found = pages(place, page)["place"]
+    assert page["other_names"] == found["other_names"] == place.facts["properties"]["other_names"]
+    names = found["schema_org"]["@graph"][1]["alternateName"]
+    assert names[0] == {"@language": "cy", "@value": "Castell y Waun"} and len(names) == 3

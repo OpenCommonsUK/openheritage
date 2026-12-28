@@ -25,11 +25,11 @@ from .place import ROOT, SHARED
 from .schema import nearest
 from .shapes import Problem
 
-VERSION = "2025.03.25"
-ADDRESS = "https://files.openscad.org/playground/OpenSCAD-2025.03.25.wasm24456-WebAssembly-web.zip"
+VERSION = "2026.12.27"
+ADDRESS = "https://files.openscad.org/snapshots/OpenSCAD-2026.12.27-WebAssembly-web.zip"
 FILES = {  # what the address holds, and the SHA-256 of each file
-    "openscad.js": "904a47f29e63afb597bedef747da3b457d8ea17cc793c462c6c8b444e918a62e",
-    "openscad.wasm": "f72ce246c02c0e501990837102be383326b153fd761774ebfacce5c80c5ecf26",
+    "openscad.js": "ac38350e05912ceefb0d67b47374780bb8509ac8c00ba20dd0d8c4846662f3e1",
+    "openscad.wasm": "2ebd4c165582155bbf33e3ec9e90a7368ba2c9fbe5603b44d2d9007de51ed313",
 }
 TOOLS = ROOT / "build" / "tools"
 DRAWN = ROOT / "build" / "shapes"  # what has been drawn already, so that it isn't drawn twice
@@ -45,6 +45,7 @@ BUILDING = "/_building.scad"  # what the building's own file is called in there,
 MARK = 77  # the blue of every colour that is ours
 UNPAINTED = (157, 203, 81)  # what OpenSCAD gives the sides of a hole when nothing else does
 
+EMPTY = "top level object is empty"  # what OpenSCAD says when there is nothing to draw
 IN_FILE = re.compile(r",? in file ([^,]*), line (\d+)")
 
 
@@ -70,7 +71,7 @@ def draw(path, library, parts=(), wanted=None):
     if found := _problems(says):
         raise Problem("; ".join(_with_hints(found, names)))
     _check_parts(says, parts)
-    if mesh is None and any("top level object is empty" in line for line in says):
+    if mesh is None and any(EMPTY in line for line in says):
         if wanted is None:
             raise Problem("draws nothing")
         return Shapes(np.empty((0, 3, 3)), [], [])
@@ -223,7 +224,7 @@ def _problems(says):
     """What OpenSCAD complained about, in plain words with line numbers in the building's own file."""
     found = []
     for i, line in enumerate(says):
-        if not line.startswith(("ERROR", "WARNING", "DEPRECATED")):
+        if not line.startswith(("ERROR", "WARNING", "DEPRECATED")) or EMPTY in line:
             continue
         kind, _, words = line.partition(": ")
         number = _line(line)
