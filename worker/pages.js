@@ -91,6 +91,11 @@ export function home(all, bar, pictures) {
     <span>See all ${many(places.length)} on the map</span>
   </a>
   <p class="key muted"><span><i class="dot modelled-dot"></i>3D model</span><span><i class="dot"></i>No model yet</span></p>
+  <div class="stats-panel invite">
+    <h2>Add a place</h2>
+    <p>Most places have no 3D model yet. You can make one with an AI agent, or correct what is here.</p>
+    <p><a href="/contribute">How to contribute</a></p>
+  </div>
 </aside>
 </div>`;
   const head =
@@ -255,7 +260,7 @@ export function facts(all, bar, place) {
 <h1>${escaped(place.name)}</h1>
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
-<p>This place doesn't have a 3D model yet. <a href="/places?place=${place.id}">See it on the map</a></p>
+<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map</a></p>
 <dl class="facts">
   ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
 </dl>

@@ -6,7 +6,7 @@ import listSchema from '../schemas/places.schema.json' with { type: 'json' };
 import published from '../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { otherNames } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
+import { SITE, about, block, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
 const GIT = 'https://github.com/OpenCommonsUK/openheritage';
@@ -17,8 +17,6 @@ export const NEEDS = `place/${EXAMPLE}/model/thing/chapel.json`; // what this pa
 const count = (n) => n.toLocaleString('en-GB');
 const code = (path) => `<a href="${escaped(path)}"><code>${escaped(path)}</code></a>`;
 const long = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const block = (text, copy) =>
-  `<div class="code${copy === 'wrap' ? ' wrap' : ''}">${copy ? '<button type="button" class="copy" hidden>Copy</button>' : ''}<pre tabindex="0"><code>${escaped(text)}</code></pre></div>`;
 // JSON with short lists on one line, as a person would write it.
 const pretty = (value) =>
   JSON.stringify(value, null, 2).replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, inside) => `[${inside.replace(/\s*\n\s*/g, ' ')}]`);
@@ -237,8 +235,7 @@ ${table(
 )}</details>
 
 ${heading('mistake')}
-<p><a href="${GIT}/issues/new/choose">Tell us on GitHub</a>. You need an account there, but you don't need to know how any of this works.</p>
-<p>To make a change yourself, see <a href="${GIT}">the repository</a>.</p>`;
+<p>${link('/contribute#correct', 'Contribute')} says how to tell us, how to correct it yourself, and what you can do without a GitHub account.</p>`;
 
   const main = `${breadcrumb([])}
 <h1>${title}</h1>

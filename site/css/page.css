@@ -286,6 +286,19 @@ h1 .site-icon {
   background: #d9480f;
   vertical-align: -1px;
 }
+/* The box under the small map */
+.index-layout .invite {
+  margin-top: 1.25rem;
+}
+.index-layout .invite h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-lg);
+}
+.invite p {
+  margin: 0.4rem 0 0;
+}
 /* Lists of places */
 .places li {
   display: grid;
@@ -408,6 +421,21 @@ h1 .site-icon {
 .facts dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+/* How to contribute */
+.contribute {
+  max-width: 46rem;
+}
+.contribute .search {
+  margin-bottom: 1rem;
+}
+.contribute h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: var(--text-lg);
+}
+.contribute ol {
+  margin: 0 0 0.8rem;
+  padding-left: 1.4rem;
 }
 /* The map of every place fills the window. */
 .full {
