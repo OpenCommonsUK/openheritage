@@ -360,7 +360,7 @@ def check_planting(place, report):
         if line["plant"] not in known:
             report.problem(place.folder / "place.json", _missing(line["plant"], known, "plants"), "planting")
     for path in sorted((place.folder / "gardens").glob("*.geojson")):
-        garden, things = read(path), features(path)
+        garden, things = json.loads(path.read_text(encoding="utf-8")), features(path)
         check_facts(
             place,
             path,
