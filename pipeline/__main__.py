@@ -12,6 +12,7 @@ HELP = """commands:
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
   map       show a place on the map, on this computer
+  publish   send finished places to the public map. GitHub does this after each merge
 """
 
 
@@ -53,6 +54,10 @@ def main():
     )
     show.add_argument("--port", type=int, default=8000)
 
+    publish = commands.add_parser("publish", help="send finished places to the public map")
+    publish.add_argument("places", nargs="*", help="slugs. Everything that changed since the last time if left out")
+    publish.add_argument("--landscape", action="store_true", help="send the ground, trees and photographs instead of the models")
+
     options = parser.parse_args()
     commands = {
         "start": run_start,
@@ -61,6 +66,7 @@ def main():
         "preview": run_preview,
         "build": run_build,
         "map": run_map,
+        "publish": run_publish,
     }
     return commands[options.command](options)
 
@@ -170,6 +176,26 @@ def run_map(options):
         serving.serve_forever()
     except KeyboardInterrupt:
         serving.server_close()
+    return 0
+
+
+def run_publish(options):
+    from .publish import Bucket, publish, publish_by_hand
+    from .shapes import Problem
+
+    if unknown := [slug for slug in options.places if slug not in places()]:
+        print(f"There is no folder for {', '.join(unknown)} in data/models/places")
+        return 2
+    try:
+        bucket = Bucket()
+        if options.landscape:
+            for slug in options.places or places():
+                publish_by_hand(bucket, slug)
+        elif not publish(bucket, options.places or None):
+            print("No places have changed")
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
     return 0
 
 

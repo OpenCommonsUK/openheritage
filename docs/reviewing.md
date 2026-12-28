@@ -9,4 +9,4 @@ The check covers the format, licences, sizes and ids. These need a person.
 5. **Is it one place?** Shared materials, parts, schemas and code should come separately.
 6. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
 
-Pull requests that change `data/models/shared/`, `schemas/`, `pipeline/`, `site/` or `.github/` affect everything, so look at the previews of several buildings and read the code. Never run code from a pull request before reading it.
+Pull requests that change `data/models/shared/`, `schemas/`, `pipeline/`, `site/` or `.github/` affect everything, so look at the previews of several buildings and read the code. Never run code from a pull request before reading it. Once merged, code in `.github/`, `pipeline/` and the `requirements` files can use [the key that publishes](publishing.md).

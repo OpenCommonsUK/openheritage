@@ -22,7 +22,7 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [site/](site) | The map, and the page that previews a model |
 | [docs/](docs) | [Shapes](docs/shapes.md), [file formats](docs/formats.md), [sources](docs/sources.md) and [reviewing](docs/reviewing.md) |
 
-Finished models are built from these files and are never kept here.
+Finished models are built from these files after every merge and are never kept here. [docs/publishing.md](docs/publishing.md) says how.
 
 ## Try it
 

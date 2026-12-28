@@ -12,6 +12,11 @@ from .scene import Scene
 
 BUILD = ROOT / "build"
 NEAR, FAR = 100, 25  # steps to the metre for features under and over 325 m from their middle
+HERE = {
+    "models": ".",
+    "landscape": "landscape",
+    "photos": "photos",
+}  # where the map finds each kind. publish.py uses other folders
 FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
 
 
@@ -29,6 +34,7 @@ def build(slug):
         if wanted:
             write_glb(folder / file, scene, wanted, extras, notice(place))
             written.append(folder / file)
+    (folder / "latest.json").write_text(json.dumps(HERE), encoding="utf-8")
     return written
 
 
