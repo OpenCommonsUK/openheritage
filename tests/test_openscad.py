@@ -145,6 +145,9 @@ def folder(tmp_path):
     (copy / "buildings").mkdir(parents=True)
     for name in ("place.json", "datapackage.json", "photos.csv"):
         shutil.copy(PLACES / "clumber-park" / name, copy / name)
+    settings = json.loads((copy / "place.json").read_text())
+    settings.pop("guide")  # it lists everything else too
+    (copy / "place.json").write_text(json.dumps(settings))
     boxes = {"hall": "[0, 0, -0.5], [8, 5, 4]", "wing": "[8, 0, -0.5], [12, 5, 4]", "cellar": "[1, 1, -4], [7, 4, -1]"}
     (copy / "buildings/hall.scad").write_text(
         HEAD + "".join(f'part("{name}") material("stone") box({box});\n' for name, box in boxes.items())

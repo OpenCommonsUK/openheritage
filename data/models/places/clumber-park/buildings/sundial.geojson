@@ -23,18 +23,5 @@
     "photos": ["commons-12929083", "commons-12935425"],
     "view": {"center": [-1.06274741, 53.26429683], "zoom": 20.8, "pitch": 70, "bearing": 0}
   },
-  "model": {
-    "turn": 0,
-    "sections": [
-      {
-        "name": "Sundial",
-        "parts": [
-          {"shape": "turned", "at": [0, 0, -0.3], "profile": [[1, 0], [1, 0.5]], "sides": 16, "material": "ashlar", "cap": "ashlar"},
-          {"shape": "turned", "at": [0, 0, 0.2], "profile": [[0.7, 0], [0.7, 0.2]], "sides": 16, "material": "ashlar", "cap": "ashlar"},
-          {"shape": "box", "from": [-0.22, -0.22, 0.4], "to": [0.22, 0.22, 1.5], "material": "ashlar"},
-          {"shape": "turned", "at": [0, 0, 1.5], "profile": [[0.42, 0], [0.42, 0.15]], "sides": 8, "material": "ashlar", "cap": "iron"}
-        ]
-      }
-    ]
-  }
+  "model": {"file": "sundial.scad"}
 }

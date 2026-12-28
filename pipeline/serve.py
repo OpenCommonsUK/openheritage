@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from .build import BUILD, build
+from .downloads import write_walks
 from .place import PLACES, ROOT, Place
 from .shapes import Problem
 
@@ -29,6 +30,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             and (BUILD / parts[1] / "latest.json").is_file()
         ):
             return str(SITE / "index.html")  # a place shows the map, and so does each thing in it, as on openheritage.uk
+        # These two are where the site keeps the data for one thing or walk
+        thing, walk = BUILD.joinpath(parts[1], "thing", parts[-1]), BUILD.joinpath(parts[1], "landscape", *parts[2:])
+        if parts[-1].endswith(".json") and (len(parts) == 3 and thing.is_file() or parts[2:3] == ["walk"]):
+            return str(thing if len(parts) == 3 else walk)
         return str(BUILD.joinpath(*parts[1:]))
 
     def end_headers(self):
@@ -74,4 +79,5 @@ def server(slug, port, pack=None):
             f"Give a file that holds them with --landscape, or make them with: python3 -m pipeline landscape {slug}"
         )
     build(slug)
+    write_walks(BUILD / slug / "landscape", Place(PLACES / slug))
     return http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)

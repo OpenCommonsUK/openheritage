@@ -33,7 +33,14 @@ from .scene import Scene
 from .shapes import Problem
 from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
-TAKEN = {"landscape", "model", "photo", "sources", "walk"}  # openheritage.uk/place/<slug>/ has something else at each of these
+TAKEN = {
+    "credits",
+    "landscape",
+    "model",
+    "photo",
+    "sources",
+    "walk",
+}  # openheritage.uk/place/<slug>/ has something else at each of these
 
 MOST_MEGABYTES = {".glb": 10, ".scad": 0.3}  # for one building's shape
 MOST_TRIANGLES = 60_000  # for one building
@@ -546,12 +553,12 @@ def check_guide(place, report):
             return
         ids.add(feature["id"])
         check_facts(place, path, feature, False, f"feature {feature['id']}", report)
-    if not (place.folder / "tour.json").exists():
+    if "guide" not in place.settings:
         return
-    path = place.folder / "tour.json"
-    for name in sorted(ids - set(place.tour["order"])):
-        report.problem(path, f"order is missing {name!r}. Add it where it should be listed")
-    for name in [*place.tour["order"], *(stop["stop"] for stop in place.tour["stops"] if "stop" in stop)]:
+    path = place.folder / "place.json"
+    for name in sorted(ids - set(place.settings["guide"])):
+        report.problem(path, f"guide is missing {name!r}. Add it where it should be listed")
+    for name in place.settings["guide"]:
         if name not in ids:
             report.problem(path, f"{name!r} isn't in the guide or among the buildings with a 'group'. Remove it or fix the id")
 

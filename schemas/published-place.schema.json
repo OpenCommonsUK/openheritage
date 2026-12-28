@@ -27,6 +27,54 @@
       "pattern": "^https://openheritage\\.uk/",
       "description": "The address of this file."
     },
+    "things": {
+      "type": "array",
+      "description": "Every building, garden and other thing here that has a page of its own.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://openheritage\\.uk/",
+            "description": "The page on the map."
+          },
+          "json_url": {
+            "type": "string",
+            "pattern": "^https://openheritage\\.uk/",
+            "description": "The address of its data."
+          }
+        },
+        "required": ["name", "url", "json_url"],
+        "additionalProperties": false
+      }
+    },
+    "walks": {
+      "type": "array",
+      "description": "The walks, which have pages too.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://openheritage\\.uk/",
+            "description": "The page on the map."
+          },
+          "json_url": {
+            "type": "string",
+            "pattern": "^https://openheritage\\.uk/",
+            "description": "The address of its data."
+          }
+        },
+        "required": ["name", "url", "json_url"],
+        "additionalProperties": false
+      }
+    },
     "files": {
       "type": "object",
       "description": "The other files about this place, by name.",
@@ -61,6 +109,19 @@
       "description": "What to write beside anything made from this file."
     }
   },
-  "required": ["id", "name", "latitude", "longitude", "url", "json_url", "files", "licence", "licence_url", "attribution"],
+  "required": [
+    "id",
+    "name",
+    "latitude",
+    "longitude",
+    "url",
+    "json_url",
+    "things",
+    "walks",
+    "files",
+    "licence",
+    "licence_url",
+    "attribution"
+  ],
   "additionalProperties": true
 }

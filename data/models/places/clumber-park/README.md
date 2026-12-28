@@ -55,4 +55,4 @@ Every bed, path and plant in these gardens has been drawn by hand.
 
 - Walled Kitchen Garden ([walled-garden](gardens/walled-garden.geojson))
 
-Another 83 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 82 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

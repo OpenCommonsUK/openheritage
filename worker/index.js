@@ -38,8 +38,12 @@ export default {
     if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR);
     const name = rest.slice(1);
     if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
-    if (!Object.hasOwn(DATA, name)) return missing(url);
-    return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR);
+    if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR);
+    // Every page has its data at the same address with .json after it.
+    if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR);
+    if (/^walk\/[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.landscape}/${name}`, HOUR);
+    if (/^[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.model}/thing/${name}`, HOUR);
+    return missing(url);
   },
 };
 
@@ -76,7 +80,7 @@ async function page(request, env, slug, latest, id) {
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
   const head =
     `<link rel="canonical" href="${url}" />` +
-    `<link rel="alternate" type="application/json" href="${home}.json" />` +
+    `<link rel="alternate" type="application/json" href="${new URL(url).pathname}.json" title="JSON">` +
     meta('property', 'og:title', title) +
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +

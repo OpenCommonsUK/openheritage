@@ -1,6 +1,6 @@
 # File formats
 
-Every file follows a published standard where there is one that fits. Each also has a [JSON Schema](../schemas), which is what the check uses. VS Code picks the schemas up by itself.
+Every file follows a published standard where there is one that fits. Each also has a [JSON Schema](../schemas), which is what the check uses.
 
 | File | Follows | Schema |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | `photos.csv`, `wildlife.csv` | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
 | `material.gltf`, `*.glb` | [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | [material](../schemas/material.schema.json) |
 | `plant.json` | Our own, with Darwin Core names | [plant](../schemas/plant.schema.json) |
-| `place.json`, `tour.json`, `part.json` | Our own | [place](../schemas/place.schema.json), [tour](../schemas/tour.schema.json), [part](../schemas/part.schema.json) |
+| `place.json`, `part.json` | Our own | [place](../schemas/place.schema.json), [part](../schemas/part.schema.json) |
 
 ## Inside the files
 
@@ -51,7 +51,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 
 | File | What it holds |
 | --- | --- |
-| `page.json` | The guide, tour, photographs, credits and position, with dates written in words |
+| `page.json` | The guide, photographs, credits and position, with dates written in words |
 | `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `worker/index.js` puts in it |
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |

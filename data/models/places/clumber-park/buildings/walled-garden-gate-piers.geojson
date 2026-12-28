@@ -16,28 +16,5 @@
       "details": {"basis": "guess", "note": "A simple shape"}
     }
   },
-  "model": {
-    "turn": 25.473,
-    "on_top_of_survey": true,
-    "sections": [
-      {
-        "name": "Piers",
-        "copies": [{"at": [0, 0, 0]}, {"at": [5.4, 0, 0.03]}],
-        "parts": [
-          {"shape": "box", "from": [-0.45, -0.45, -1], "to": [0.45, 0.45, 3.6], "material": "brick", "top": "ashlar"},
-          {"shape": "box", "from": [-0.55, -0.55, 3.6], "to": [0.55, 0.55, 3.8], "material": "ashlar"},
-          {"shape": "dome", "at": [0, 0, 3.8], "radius": 0.48, "height": 0.45, "sides": 10, "material": "ashlar", "rings": 3}
-        ]
-      },
-      {
-        "name": "Piers",
-        "copies": [{"at": [0, 67.9, 2.323]}, {"at": [5.2, 67.9, 2.18]}],
-        "parts": [
-          {"shape": "box", "from": [-0.45, -0.45, -1], "to": [0.45, 0.45, 3.5], "material": "brick", "top": "ashlar"},
-          {"shape": "box", "from": [-0.55, -0.55, 3.5], "to": [0.55, 0.55, 3.7], "material": "ashlar"},
-          {"shape": "dome", "at": [0, 0, 3.7], "radius": 0.48, "height": 0.45, "sides": 10, "material": "ashlar", "rings": 3}
-        ]
-      }
-    ]
-  }
+  "model": {"file": "walled-garden-gate-piers.scad", "turn": 25.473, "on_top_of_survey": true}
 }

@@ -64,6 +64,7 @@ test('a place shows the map once everything is published', async () => {
   assert.match(text, /^html data-files https:\/\/files.openheritage.uk$/m);
   assert.match(text, /og:description" content="Bricks &#38; &#34;mortar&#34;"/);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place"/);
+  assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place.json" title="JSON">'));
   assert.equal((await ask('/place/a-place', { 'place/a-place/latest.json': { model: 'model' } })).status, 404);
   assert.equal((await ask('/place/no-place')).status, 404);
 });
@@ -83,7 +84,7 @@ test('each thing in a place has a page of its own', async () => {
   const text = await (await ask('/place/a-place/the-barn', files)).text();
   assert.match(text, /^title The Barn, A Place - OpenHeritage$/m);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/the-barn"/);
-  assert.match(text, /href="https:\/\/openheritage.uk\/place\/a-place.json"/);
+  assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place/the-barn.json" title="JSON">'));
   assert.match(text, /^#detail .*<h1>The Barn<\/h1><p>Oak &#38; &#60;thatch&#62;<\/p>/m);
   assert.match(text, /ld\+json">{"name":"barn"}/);
   for (const path of ['/place/a-place/no-barn', '/place/a-place/constructor']) assert.equal((await ask(path, files)).status, 404);
@@ -95,6 +96,9 @@ test('walks have addresses of their own under walk/', async () => {
   const text = await (await ask('/place/a-place/walk/the-lake', files)).text();
   assert.match(text, /^title The Lake, A Place - OpenHeritage$/m);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/walk\/the-lake"/);
+  assert.ok(
+    text.includes('<link rel="alternate" type="application/json" href="/place/a-place/walk/the-lake.json" title="JSON">'),
+  );
   for (const path of ['walk', 'the-lake', 'walk/the-barn', 'walk/the-lake/more', 'walk/toString'])
     assert.equal((await ask(`/place/a-place/${path}`, files)).status, 404);
 });
@@ -116,6 +120,7 @@ test('the sources have a page of their own', async () => {
   const text = await (await ask('/place/a-place/sources', files)).text();
   assert.match(text, /<title>Sources, A Place - OpenHeritage<\/title>/);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/sources"/);
+  assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place/sources.json" title="JSON">'));
   assert.match(text, /logos of those organisations.* are not part of the ODbL data/);
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<a href="\/place\/a-place">A Place<\/a>/);
@@ -191,6 +196,9 @@ test('data files have addresses that stay the same', async () => {
     'place/a-place/model/place.json': 'the place',
     'place/a-place/model/buildings.geojson': 'buildings',
     'place/a-place/landscape/plants.geojson': 'plants',
+    'place/a-place/model/credits.json': 'credits',
+    'place/a-place/model/thing/the-barn.json': 'the barn',
+    'place/a-place/landscape/walk/the-lake.json': 'the walk',
   };
   for (const [path, body] of [
     ['/places.geojson', 'every place'],
@@ -198,6 +206,10 @@ test('data files have addresses that stay the same', async () => {
     ['/place/a-place.json', 'the place'],
     ['/place/a-place/buildings.geojson', 'buildings'],
     ['/place/a-place/plants.geojson', 'plants'],
+    ['/place/a-place/credits.json', 'credits'],
+    ['/place/a-place/sources.json', 'credits'],
+    ['/place/a-place/the-barn.json', 'the barn'],
+    ['/place/a-place/walk/the-lake.json', 'the walk'],
   ]) {
     const answer = await ask(path, files);
     assert.equal(await answer.json(), body);
@@ -208,7 +220,13 @@ test('data files have addresses that stay the same', async () => {
 
 test('data that is not there says so in JSON', async () => {
   const files = { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
-  for (const path of ['/place/no-place.json', '/place/a-place/pages.json', '/place/a-place/toString.json', '/other.json']) {
+  for (const path of [
+    '/place/no-place.json',
+    '/place/a-place/pages.json',
+    '/place/a-place/toString.json',
+    '/place/a-place/walk/no.json',
+    '/other.json',
+  ]) {
     const answer = await ask(path, files);
     assert.equal(answer.status, 404);
     assert.deepEqual(await answer.json(), { error: 'Not found' });

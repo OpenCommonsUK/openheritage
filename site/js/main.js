@@ -23,7 +23,7 @@ const small = matchMedia('(max-width:760px)'),
 const phone = small.matches || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
 const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 0, bearing: 0 },
   SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
-const S = { season: 1, names: true, past: false, sel: null, walk: null, tour: 0, open: null };
+const S = { season: 1, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
 let D, map, W, opt, FE, TH;
 
 const step = (() => {
@@ -69,7 +69,6 @@ async function words() {
     $('websites').replaceChildren(official.length > 1 ? 'Official websites: ' : 'Official website: ', many(official));
   $('websites').hidden = !official.length;
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
-  $('tour').hidden = !D.tour.length;
   lists();
   if (location.pathname !== HOME) $('detail').before($('load')); // the loading bar is in the part that is hidden
   follows(false);
@@ -186,7 +185,7 @@ async function start() {
   map.on('render', place);
   map.on('error', (e) => console.log('map:', e.error?.message || e));
   map.on('click', tap);
-  map.on('dragstart', () => S.tour && stop(false));
+  map.on('dragstart', () => S.walking && stop(false));
   map.getCanvas().addEventListener('webglcontextlost', () => {
     $('load').hidden = false;
     $('loadtext').textContent = 'The graphics card ran out of room. Reload the page to carry on.';
@@ -208,7 +207,6 @@ async function start() {
   prepare(FE, tags, D, W.built);
   far();
   $('load').hidden = true;
-  for (const b of document.querySelectorAll('[data-wait]')) b.disabled = false;
   pace();
   window.heritage = { map, W, S, go, open, view, D };
   if (S.past) {
@@ -315,9 +313,9 @@ function labels() {
       z1: [0, 7.5, 9, 11, 13.2][k],
       p: 10 + k,
     });
-  const first = [...new Set(D.tour.map((t) => t.stop))].filter(Boolean); // what the tour visits is named first
+  // Where there isn't room for every name, what people take the most photographs of is named first.
+  const known = [...D.guide].sort((a, b) => b.photos.length - a.photos.length);
   for (const p of D.guide) {
-    const i = first.indexOf(p.id);
     add(
       el(
         'button',
@@ -332,7 +330,7 @@ function labels() {
         },
         ...(p.former ? [el('i', { textContent: 'Site of ' }), p.name, el('small', { textContent: ending(p) })] : [p.name]),
       ),
-      { place: p, uv: lngLatToFlat(...p.at), z0: 12.4, z1: 30, p: i < 0 ? 40 : 20 + i },
+      { place: p, uv: lngLatToFlat(...p.at), z0: 12.4, z1: 30, p: 20 + known.indexOf(p) },
     );
   }
   L.sort((a, b) => a.p - b.p);
@@ -343,12 +341,12 @@ function labels() {
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
-  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, !!S.tour].join();
+  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
     const { left, top } = $('stage').getBoundingClientRect();
-    controls.boxes = [$('tour'), $('past'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
+    controls.boxes = [$('past'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
       .map((n) => n.getBoundingClientRect())
       .filter((r) => r.width)
       .map((r) => [r.left - left, r.top - top, r.right - left, r.bottom - top]);
@@ -739,7 +737,7 @@ function close(replace = false) {
 }
 // `replace` keeps the browser's history as it is, for when it was the address that asked for this.
 function open(q, move = true, replace = false) {
-  if (S.tour && !q.tour) stop();
+  if (S.walking) stop();
   S.moved = true;
   S.open = q;
   S.early = !map;
@@ -803,7 +801,7 @@ function open(q, move = true, replace = false) {
       el(
         'details',
         {},
-        el('summary', { textContent: 'How it was made' }),
+        el('summary', { textContent: 'How we made this model' }),
         p.how ? el('p', { textContent: p.how }) : null,
         p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
       ),
@@ -1069,57 +1067,18 @@ const later = (f, ms) => {
   timer = setTimeout(f, ms);
 };
 function stop(halt = true) {
-  S.tour = 0;
+  S.walking = 0;
   clearTimeout(timer);
   if (halt) map.stop();
   $('caption').hidden = true;
-  if (S.tourPast) {
-    showPast(false);
-    S.tourPast = false;
-  }
   mark(null);
   S.sel = null;
   place();
 }
-function tour() {
-  if (S.tour) stop();
-  if (!$('detail').hidden) close();
-  S.moved = true;
-  if (small.matches) sheetTo('down');
-  const id = (S.tour = Date.now());
-  let i = 0;
-  const next = () => {
-    if (S.tour !== id) return;
-    const t = D.tour[i++];
-    if (!t) return stop();
-    if (t.former && !S.past) {
-      showPast(true);
-      S.tourPast = true;
-    } else if (!t.former && S.tourPast) {
-      showPast(false);
-      S.tourPast = false;
-    }
-    $('captext').textContent = t.text;
-    $('caption').hidden = false;
-    if (i === 1) $('stop').focus({ preventScroll: true }); // the button that was pressed is hidden during the tour
-    S.sel = t.stop ? 'p:' + t.stop : null;
-    const ms = i === 1 ? 3500 : 6000;
-    go(t.view, ms);
-    later(
-      () => {
-        if (S.tour !== id) return;
-        if (!still.matches) map.easeTo({ bearing: map.getBearing() + 32, duration: 8500, easing: (t) => t, essential: true });
-        later(next, still.matches ? 7000 : 8600);
-      },
-      still.matches ? 0 : ms + 60,
-    );
-  };
-  next();
-}
 function follow(line) {
   stop();
   if (small.matches) sheetTo('down');
-  const id = (S.tour = Date.now()),
+  const id = (S.walking = Date.now()),
     pts = [[line[0], line[1], 0]];
   for (let i = 2; i < line.length; i += 2) {
     const q = pts[pts.length - 1],
@@ -1152,7 +1111,7 @@ function follow(line) {
   $('captext').textContent = 'Following the walk';
   go({ center: gridToLngLat(...at(0)), zoom: 18, pitch: 68, bearing: br }, 2600);
   const run = (t) => {
-    if (S.tour !== id) return;
+    if (S.walking !== id) return;
     const dt = Math.min(0.1, t0 ? (t - t0) / 1000 : 0);
     t0 = t;
     s += dt * 26;
@@ -1363,9 +1322,6 @@ function whenSwitch() {
   });
 }
 $('pastback').onclick = () => showPast(false);
-$('tour').dataset.wait = '';
-$('tour').disabled = true;
-$('tour').onclick = tour;
 $('stop').onclick = () => stop();
 $('credits').href = `${HOME}/sources`;
 function sheetTo(c) {
@@ -1398,7 +1354,7 @@ $('grip').onclick = () => {
 }
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (S.tour) stop();
+  if (S.walking) stop();
   else if (!$('detail').hidden) close();
 });
 fit();

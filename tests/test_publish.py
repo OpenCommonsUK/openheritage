@@ -47,6 +47,7 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "build", build)
     monkeypatch.setattr(p, "places", lambda: ["a-place"])
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
+    monkeypatch.setattr(p, "write_walks", lambda folder, place: None)
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
     return bucket
 
@@ -139,7 +140,7 @@ def places_list(**names):
 def test_only_places_that_changed_are_built(repository):
     start = repository("data/places.geojson", places_list(a_place="A", b_place="B"))
     assert p.changed_places(start) == []
-    repository("data/models/places/a-place/tour.json", "{}")
+    repository("data/models/places/a-place/place.json", "{}")
     assert p.changed_places(start) == ["a-place"]
     middle = repository("README.md", "words")
     assert p.changed_places(middle) == []
