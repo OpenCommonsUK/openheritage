@@ -136,9 +136,14 @@ def patched(ground, national, size):
     away, nearest = ndimage.distance_transform_edt(~known, return_indices=True)
     away *= size
     gap = ~known & (ndimage.maximum_filter(away, 2 * round(SMALL / size) + 1) > SMALL)
-    beside = ndimage.uniform_filter(ground[tuple(nearest)], round(JOIN / 2 / size))  # out at sea the map has nothing either
-    filling = np.where(np.isnan(national), beside, run_into(ground, national, away, nearest, size))
-    return np.where(gap, filling, ground).astype("f4")
+    found = np.where(gap, run_into(ground, national, away, nearest, size), ground)
+    sea = gap & np.isnan(found)  # out at sea the map has nothing either
+    if sea.any():
+        # The nearest land, from whichever of the two has it. The survey alone can be a strip up a valley, far from the shore
+        # and high above it, and the sea then stood as a wall along the coast.
+        shore = found[tuple(ndimage.distance_transform_edt(np.isnan(found), return_indices=True)[1])]
+        found = np.where(sea, ndimage.uniform_filter(shore, round(JOIN / 2 / size)), found)
+    return found.astype("f4")
 
 
 def run_into(ground, national, away, nearest, size):
