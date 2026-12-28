@@ -1,0 +1,41 @@
+// The same lists as pages.js, for programs. docs/data.md describes them.
+import { PAGE, inNation, lookedAfterBy, search } from './list.js';
+import { SITE } from './layout.js';
+
+const addresses = (path) => ({ url: SITE + path, json_url: `${SITE}${path}.json` });
+
+// A place with the same fields as in a place's own file. One without a model has nothing in it that has a page.
+const plain = ({ at: [longitude, latitude], modelled, words, id, url, json_url, ...facts }) => ({
+  id,
+  ...facts,
+  latitude,
+  longitude,
+  ...addresses(`/place/${id}`),
+});
+const short = (place) => ({ ...plain(place), has_model: place.modelled });
+
+export const facts = ({ terms }, place) => ({ ...plain(place), things: [], walks: [], files: {}, ...terms });
+
+export function group({ places, nations, organisations, terms }, kind, id) {
+  const it = (kind === 'nation' ? nations : organisations).find((g) => g.id === id);
+  if (!it) return null;
+  const inside = places.filter(kind === 'nation' ? inNation(id) : lookedAfterBy(id));
+  return { ...it, count: inside.length, ...addresses(`/${kind}/${id}`), ...terms, places: inside.map(short) };
+}
+
+export function results(all, url) {
+  const query = (url.searchParams.get('q') || '').trim().slice(0, 200),
+    page = Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1);
+  const found = search(all, query);
+  const next = found.length > page * PAGE ? `${SITE}/search.json?${new URLSearchParams({ q: query, page: page + 1 })}` : null;
+  return {
+    query,
+    count: found.length,
+    count_capped: false,
+    page,
+    next,
+    error: null,
+    results: found.slice((page - 1) * PAGE, page * PAGE).map(short),
+    ...all.terms,
+  };
+}

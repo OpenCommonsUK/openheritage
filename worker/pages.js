@@ -1,0 +1,269 @@
+// The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
+import { listing } from '../site/js/credits.js';
+import { PAGE, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
+import { SITE, breadcrumb, escaped, inScript, layout, link, searchBox } from './layout.js';
+
+const count = (n) => n.toLocaleString('en-GB');
+const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
+const nationOf = (place) => `/nation/${slugOf(place.country)}`;
+const placeUrl = (place) => `/place/${place.id}`;
+const placeLink = (place) =>
+  `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
+const icon = (id) => `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" />`; // docs/logos.md
+const BADGE = '<span class="badge">3D model</span>';
+const UK = ['england', 'scotland', 'wales', 'northern-ireland'];
+
+const inOthers = (place) =>
+  otherNames(place)
+    .map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`)
+    .join(', ');
+
+// `without` is what the whole page is about, so it isn't said again for each place.
+const row = (place, without) => {
+  const names = inOthers(place);
+  const where = [place.council, without !== 'nation' && place.country].filter(Boolean).join(', ');
+  return `<li>
+  <div><b>${placeLink(place)}</b>${place.modelled ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}<p>${escaped(place.description)}</p></div>
+  <p class="muted"><span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>
+</li>`;
+};
+const rows = (places, without) => `<ul class="places">\n${places.map((place) => row(place, without)).join('\n')}\n</ul>`;
+
+// The part of a list that is on this page, and links to the pages on either side.
+function paged(places, url, without) {
+  const pages = Math.max(1, Math.ceil(places.length / PAGE)),
+    page = Math.min(pages, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
+  const to = (n, rel, words) => {
+    const query = new URLSearchParams(url.searchParams);
+    n > 1 ? query.set('page', n) : query.delete('page');
+    return n < 1 || n > pages
+      ? ''
+      : `<a rel="${rel}" href="${escaped(url.pathname + (query.size ? `?${query}` : ''))}">${words}</a>`;
+  };
+  const turn =
+    pages > 1
+      ? `<nav class="pagination" aria-label="Pages"><span>${to(page - 1, 'prev', '← Previous')}</span><span class="muted">Page ${page} of ${pages}</span><span>${to(page + 1, 'next', 'Next →')}</span></nav>`
+      : '';
+  return rows(places.slice((page - 1) * PAGE, page * PAGE), without) + turn;
+}
+
+const credit = ({ terms }) =>
+  `<p>The list of places is under the ${link(terms.licence_url, terms.licence)}. ${escaped(terms.attribution)}</p>
+      <p>The icons are the logos of the organisations and belong to them. They aren't part of the data. The coast on the small map is from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>`;
+
+const about = (path, title, description, data) =>
+  `<link rel="canonical" href="${SITE}${path}" />
+<link rel="alternate" type="application/json" href="${data}" title="JSON" />
+<meta property="og:title" content="${escaped(title)}" />
+<meta property="og:description" content="${escaped(description)}" />
+<meta property="og:url" content="${SITE}${path}" />`;
+const jsonLd = (value) =>
+  `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
+const data = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
+
+// `pictures` are the ids of places that have a picture of their model, in site/img/places/.
+export function home(all, bar, pictures) {
+  const { places, nations, organisations } = all;
+  const description = `Heritage places across the UK in 3D. Search ${count(places.length)} castles, houses, gardens, churches and stretches of coast.`;
+  const modelled = places.filter((p) => p.modelled);
+  const shown = nations.filter((n) => UK.includes(n.id)),
+    others = nations.filter((n) => !UK.includes(n.id));
+  const main = `<div class="index-layout">
+<div>
+  <p class="lede">The UK's castles, historic houses, gardens and coast, being modelled in 3D one place at a time.</p>
+  ${searchBox('Search places')}
+  <h2>Nations</h2>
+  <ul class="nations">
+    ${shown.map((n) => `<li><a href="/nation/${n.id}">${escaped(n.name)}</a><span class="muted">${many(n.places)}</span></li>`).join('\n    ')}
+  </ul>
+  ${others.length ? `<p class="muted">Also ${others.map((n) => link(`/nation/${n.id}`, n.name)).join(' and ')}.</p>` : ''}
+  <h2>Organisations</h2>
+  <ul class="organisations">
+    ${organisations.map((o) => `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${count(o.places)}</span></li>`).join('\n    ')}
+  </ul>
+  <h2>Places in 3D</h2>
+  <ul class="modelled">
+    ${modelled
+      .map(
+        (p) => `<li>
+      ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" /></a>` : ''}
+      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p></div>
+    </li>`,
+      )
+      .join('\n    ')}
+  </ul>
+</div>
+<aside class="stats-column">
+  <a class="small-map" href="/places">
+    <img src="/places.svg" alt="Map of the UK with a dot for every place" width="362" height="700" />
+    <span>See all ${many(places.length)} on the map</span>
+  </a>
+  <p class="key muted"><span><i class="dot modelled-dot"></i>3D model</span><span><i class="dot"></i>No model yet</span></p>
+</aside>
+</div>`;
+  const head =
+    about('/', 'OpenHeritage', description, '/places.geojson') +
+    jsonLd({
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      name: 'OpenHeritage',
+      url: `${SITE}/`,
+      description,
+      inLanguage: 'en-GB',
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://opencommons.uk/#organisation',
+        name: 'OpenCommons',
+        url: 'https://opencommons.uk/',
+      },
+    });
+  return layout({ title: 'OpenHeritage', description, head, bar, main, credit: credit(all), home: true });
+}
+
+export function results(all, bar, url) {
+  const query = (url.searchParams.get('q') || '').trim().slice(0, 200);
+  const found = search(all, query);
+  const said = found.length ? `${many(found.length)} found` : 'No places match. Try fewer words, or part of a name.';
+  const main = `${breadcrumb([])}
+<h1>Search</h1>
+${searchBox('Search places', query)}
+${query ? `<p class="muted">${said}</p>` : ''}
+${found.length ? paged(found, url) : ''}`;
+  const head = `<meta name="robots" content="noindex" />
+<link rel="alternate" type="application/json" href="/search.json?${escaped(new URLSearchParams({ q: query }))}" title="JSON" />`;
+  const title = query ? `${query} - Search - OpenHeritage` : 'Search - OpenHeritage';
+  const description = 'Search heritage places across the UK.';
+  return layout({
+    title,
+    description,
+    head,
+    bar,
+    main,
+    credit: credit(all),
+    ownSearch: true,
+    results: query ? found.length : null,
+  });
+}
+
+// A nation or an organisation, whichever `kind` says, with the places in it. They can be narrowed down by the other one.
+export function group(all, bar, url, kind, id) {
+  const [groups, others, other] =
+    kind === 'nation' ? [all.nations, all.organisations, 'organisation'] : [all.organisations, all.nations, 'nation'];
+  const it = groups.find((g) => g.id === id);
+  if (!it) return null;
+  const tests = { nation: inNation, organisation: lookedAfterBy };
+  const every = all.places.filter(tests[kind](id));
+  const parts = others
+    .map((o) => ({ ...o, places: every.filter(tests[other](o.id)) }))
+    .filter((o) => o.places.length)
+    .sort((a, b) => b.places.length - a.places.length);
+  const part = parts.find((o) => o.id === url.searchParams.get(other)); // anything else in the address is taken no notice of
+  const path = `/${kind}/${id}`;
+  const choice = (href, name, n, on) =>
+    `<a href="${href}"${on ? ' aria-current="true"' : ''}>${escaped(name)} <span>${count(n)}</span></a>`;
+  const choices = [
+    choice(path, 'All', every.length, !part),
+    ...parts.map((o) => choice(`${path}?${other}=${o.id}`, o.name, o.places.length, o === part)),
+  ];
+  const description =
+    kind === 'nation'
+      ? `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`
+      : `${many(every.length)} looked after by ${it.name}, with what each one is and where.`;
+  const elsewhere = [
+    it.website && `<a href="${escaped(it.website)}">${escaped(new URL(it.website).hostname.replace(/^www\./, ''))}</a>`,
+    ...(it.records || []).map((at) => link(at, at.includes('opencompanies') ? 'OpenCompanies' : 'OpenCharities')),
+  ].filter(Boolean);
+  const seen = new URLSearchParams({ [kind]: id, ...(part && { [other]: part.id }) });
+  const main = `${breadcrumb([])}
+<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
+${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
+<p>${many((part?.places || every).length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
+${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
+${paged(part?.places || every, url, part ? 'both' : kind)}
+${data(`${path}.json`)}`;
+  return layout({
+    title: `${it.name} - OpenHeritage`,
+    description,
+    head: about(path, it.name, description, `${path}.json`),
+    bar,
+    main,
+    credit: credit(all),
+  });
+}
+
+const osmLink = (id) =>
+  link(`https://www.openstreetmap.org/${{ w: 'way', r: 'relation', n: 'node' }[id[0]]}/${id.slice(1)}`, 'OpenStreetMap');
+const wikipediaLink = (page) => {
+  const [, lang, title] = page.match(/^([a-z-]+):(.+)$/) || [null, 'en', page];
+  return link(`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`, 'Wikipedia');
+};
+
+// A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
+export function facts(all, bar, place) {
+  const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
+  const names = otherNames(place);
+  const whole = all.byId.get(place.part_of);
+  const said = [
+    ['Looked after by', organisations.map((o) => `${icon(o.id)}${link(`/organisation/${o.id}`, o.name)}`).join('<br />')],
+    ['Where', [place.council && escaped(place.council), link(nationOf(place), place.country)].filter(Boolean).join(', ')],
+    ['Part of', whole && placeLink(whole)],
+    ['Period', place.period && escaped(place.period)],
+    ['Kind', place.tags && escaped(place.tags.join(', ').replace(/^./, (c) => c.toUpperCase()))],
+    ['Listing', (place.listing || []).map((n) => (listing(n) ? link(listing(n), n) : escaped(n))).join(', ')],
+    [
+      'Read more',
+      [
+        ...(place.websites || []).map((at) => link(at, new URL(at).hostname.replace(/^www\./, ''))),
+        place.wikipedia && wikipediaLink(place.wikipedia),
+        place.wikidata && link(`https://www.wikidata.org/wiki/${place.wikidata}`, 'Wikidata'),
+        place.osm && osmLink(place.osm),
+      ]
+        .filter(Boolean)
+        .join(', '),
+    ],
+  ].filter(([, value]) => value);
+  const path = placeUrl(place);
+  const main = `${breadcrumb([[nationOf(place), place.country]])}
+<h1>${escaped(place.name)}</h1>
+${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
+<p class="lede">${escaped(place.description)}</p>
+<p>This place doesn't have a 3D model yet. <a href="/places?place=${place.id}">See it on the map</a></p>
+<dl class="facts">
+  ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
+</dl>
+${data(`${path}.json`)}`;
+  const [longitude, latitude] = place.at;
+  const head =
+    about(path, place.name, place.description, `${path}.json`) +
+    jsonLd({
+      '@type': 'LandmarksOrHistoricalBuildings',
+      '@id': `${SITE}${path}#place`,
+      name: place.name,
+      ...(names.length && { alternateName: names.map(([lang, name]) => ({ '@language': lang, '@value': name })) }),
+      description: place.description,
+      url: SITE + path,
+      geo: { '@type': 'GeoCoordinates', latitude, longitude },
+    });
+  return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main, credit: credit(all) });
+}
+
+export function map(all, bar, url) {
+  const menu = (name, every, groups) => {
+    const chosen = url.searchParams.get(name);
+    const options = groups.map((g) => `<option value="${g.id}"${g.id === chosen ? ' selected' : ''}>${escaped(g.name)}</option>`);
+    return `<select name="${name}" aria-label="${every.replace('All ', '').replace(/^./, (c) => c.toUpperCase())}" autocomplete="off"><option value="">${every}</option>${options.join('')}</select>`;
+  };
+  const description = `A map of ${many(all.places.length)} across the UK, showing which have a 3D model.`;
+  const main = `<h1 class="visually-hidden">Map of places</h1>
+<div id="map" role="region" aria-label="Map of places"></div>
+<form id="filters">
+  <div>${menu('nation', 'All nations', all.nations)}${menu('organisation', 'All organisations', all.organisations)}</div>
+  <p class="key"><span id="shown" role="status">${many(all.places.length)}</span><span><i class="dot modelled-dot"></i>3D model</span><span><i class="dot"></i>No model yet</span></p>
+</form>
+<noscript><p>The map needs JavaScript. The <a href="/">front page</a> has the same places as lists.</p></noscript>`;
+  const head = `${about('/places', 'Map of places', description, '/places.geojson')}
+<link rel="stylesheet" href="https://opencommons.uk/shared/maplibre-gl.css?v=6.21.0" />
+<link rel="preload" href="/places.geojson" as="fetch" crossorigin />
+<script type="module" src="/js/places.js"></script>`;
+  return layout({ title: 'Map of places - OpenHeritage', description, head, bar, main, full: true });
+}

@@ -1,7 +1,11 @@
-import { escaped, sources } from './sources.js';
+import * as data from './data.js';
+import { escaped, inScript } from './layout.js';
+import { lists } from './list.js';
+import * as pages from './pages.js';
+import { smallMap } from './small-map.js';
+import { sources } from './sources.js';
 
-// Answers for openheritage.uk. Files in site/ are served without this, except for the front page.
-const FIRST = 'clumber-park'; // the front page shows this place until there is a map of them all
+// Answers for openheritage.uk. Files in site/ are served without this, except for site/index.html, which is the 3D map.
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
 const KINDS = ['model', 'landscape', 'photo']; // a place can be shown once all of these have been published
 // Data files for other people, and the folder that each one is in. docs/data.md describes them.
@@ -16,6 +20,7 @@ const DATA = {
 };
 const OSM = /^[nwr]\d+$/; // anything else on the map can be opened by its OpenStreetMap id
 const HOUR = 'public, max-age=3600';
+const MINUTES = 'public, max-age=300'; // pages made from the lists
 const LISTS = new Set(['/places.geojson', '/organisations.json']);
 
 export default {
@@ -23,15 +28,18 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD')
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     const url = new URL(request.url);
-    if (url.pathname === '/') return moved(url, `/place/${FIRST}`, 302);
     if (LISTS.has(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
     const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
-    if (!slug) return missing(url);
+    if (!slug) return listed(env, url);
     const latest = await current(env, slug);
     if (!latest) {
+      const all = await lists(env);
       const now = (await read(env, 'renamed.json'))?.[slug];
-      const there = now && (await current(env, now));
-      return there ? moved(url, `/place/${now}${rest || ''}`, 301) : missing(url);
+      if (all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
+      if (rest === '/') return moved(url, `/place/${slug}`, 301);
+      const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
+      if (!place || (rest && rest !== '.json')) return missing(url);
+      return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place));
     }
     if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
     const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+\.webp)$/)?.[1];
@@ -50,6 +58,43 @@ export default {
     return missing(url);
   },
 };
+
+// The front page, and everything else that is made from the lists of places and organisations.
+async function listed(env, url) {
+  const path = url.pathname;
+  if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
+  const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
+  if (!kind && !['/', '/search', '/search.json', '/places', '/places.svg'].includes(path)) return missing(url);
+  const all = await lists(env);
+  if (!all) return missing(url);
+  if (path === '/places.svg')
+    return new Response(smallMap(all.places), { headers: { 'content-type': 'image/svg+xml', 'cache-control': MINUTES } });
+  if (path === '/search.json') return json(data.results(all, url));
+  if (ending) {
+    const found = data.group(all, kind, id);
+    return found ? json(found) : missing(url);
+  }
+  const links = await bar();
+  if (path === '/') return words(pages.home(all, links, await pictured(env, url, all.places)));
+  if (path === '/search') return words(pages.results(all, links, url));
+  if (path === '/places') return words(pages.map(all, links, url));
+  const page = pages.group(all, links, url, kind, id);
+  return page ? words(page) : missing(url);
+}
+
+// The places with a model that also have a picture of it for the front page, in site/img/places/.
+async function pictured(env, url, places) {
+  const modelled = places.filter((p) => p.modelled).map((p) => p.id);
+  const there = await Promise.all(
+    modelled.map(
+      async (id) => (await env.ASSETS.fetch(new Request(new URL(`/img/places/${id}.webp`, url), { method: 'HEAD' }))).ok,
+    ),
+  );
+  return new Set(modelled.filter((_, i) => there[i]));
+}
+
+const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
+const json = (value) => Response.json(value, { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
 
 // The folders that hold a place's files, and the version of each, or nothing if some haven't been sent.
 async function current(env, slug) {
@@ -92,13 +137,24 @@ async function page(request, env, slug, latest, id) {
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
   if (id === 'sources') {
     const [page, links] = await Promise.all([built('page.json'), bar()]);
-    const words = `<title>${escaped(title)} - OpenHeritage</title>${meta('name', 'description', description)}`;
     const version = latest.versions?.photo;
     // The same address that the map uses, so that a browser only gets it once.
     const small = `${env.FILES || ''}/${latest.photo}/thumbs.json${version ? `?v=${version}` : ''}`;
-    return new Response(sources({ name: place.name, home: `/place/${slug}`, head: words + head, bar: links, page, small }), {
-      headers,
-    });
+    return new Response(
+      sources({
+        name: place.name,
+        home: `/place/${slug}`,
+        title: `${title} - OpenHeritage`,
+        description,
+        head,
+        bar: links,
+        page,
+        small,
+      }),
+      {
+        headers,
+      },
+    );
   }
   const others = Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   const [map, links] = await Promise.all([env.ASSETS.fetch(new Request(new URL('/', request.url))), bar()]);
@@ -136,9 +192,6 @@ async function bar() {
   }
 }
 
-// Nothing in the data can end the script early.
-const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
-
 // A file that the pipeline published. It was stored with its own type, encoding and cache-control.
 async function stored(request, env, key, cache) {
   const object = await env.BUILDS.get(key, { onlyIf: request.headers });
@@ -168,7 +221,7 @@ function missing(url) {
 <script async data-domain="openheritage.uk" data-status="404" src="https://fiveb.ar/js/tally.js"></script>
 <main style="padding: 24px">
   <h1>Page not found</h1>
-  <p>There is nothing at this address. <a href="/">Go to the map</a></p>
+  <p>There is nothing at this address. <a href="/">Go to the front page</a></p>
 </main>
 </html>
 `,

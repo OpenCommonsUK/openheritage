@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './index.js';
+import { forget } from './list.js';
 
 // Node has no HTMLRewriter, so this one only lists what would be changed. `npm run dev` shows the real thing.
 globalThis.HTMLRewriter = class {
@@ -32,7 +33,9 @@ const all = { model: 'model', landscape: 'landscape', photo: 'photo', versions: 
 function ask(path, files = {}, options = {}) {
   const env = {
     FILES: options.dev ? '' : 'https://files.openheritage.uk',
-    ASSETS: { fetch: async (request) => new Response(`site ${new URL(request.url).pathname}`) },
+    ASSETS: {
+      fetch: async (request) => new Response(request.method === 'HEAD' ? null : `site ${new URL(request.url).pathname}`),
+    },
     BUILDS: {
       get: async (key, { onlyIf } = {}) => {
         if (!(key in files)) return null;
@@ -49,10 +52,126 @@ function ask(path, files = {}, options = {}) {
   return worker.fetch(new Request(`https://openheritage.uk${path}`, options), env);
 }
 
-test('the front page goes to the first place and keeps the query', async () => {
-  const answer = await ask('/?ref=a');
-  assert.equal(answer.status, 302);
-  assert.equal(answer.headers.get('location'), '/place/clumber-park?ref=a');
+const listed = {
+  'places.geojson': {
+    licence: 'ODbL',
+    licence_url: 'https://odbl.example/',
+    attribution: 'Us & them',
+    features: [
+      ['a-place', "Saint Mary's <Abbey>", 'England', ['a-trust'], { json_url: 'https://openheritage.uk/place/a-place.json' }],
+      [
+        'b-place',
+        'Bryn Castle',
+        'Wales',
+        ['a-trust', 'b-trust'],
+        { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'] },
+      ],
+      ['c-place', 'Abbey Mill', 'Northern Ireland', ['b-trust'], { description: 'Near Bryn', council: 'Tyrone' }],
+    ].map(([id, name, country, organisations, more]) => ({
+      id,
+      geometry: { coordinates: [-3, 53] },
+      properties: { name, country, organisations, operator: organisations, description: 'Old', ...more },
+    })),
+  },
+  'organisations.json': {
+    organisations: [
+      { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/' },
+      { id: 'b-trust', name: 'B Trust', places: 2, website: 'https://b.example/' },
+    ],
+  },
+};
+test.beforeEach(forget);
+
+test('the front page has a search and lists the nations, organisations and places with a model', async () => {
+  const text = await (await ask('/', listed)).text();
+  assert.match(text, /<nav>the bar<\/nav>/);
+  assert.match(text, /<form action="\/search"/);
+  assert.match(text, /<a href="\/nation\/northern-ireland">Northern Ireland<\/a><span class="muted">1 place</);
+  assert.match(text, /<a href="\/organisation\/a-trust">A Trust<\/a>/);
+  assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
+  assert.doesNotMatch(text, /\/place\/b-place/);
+  assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
+  assert.match(text, /Us &#38; them/);
+  forget();
+  assert.equal((await ask('/')).status, 404); // nothing has been published
+});
+
+test('a search finds names in any language, however they are typed, and puts the best first', async () => {
+  const ids = async (q) => (await (await ask(`/search.json?q=${encodeURIComponent(q)}`, listed)).json()).results.map((p) => p.id);
+  assert.deepEqual(await ids('st marys abbey'), ['a-place']);
+  assert.deepEqual(await ids('CASTELL bryn'), ['b-place']);
+  assert.deepEqual(await ids('bryn'), ['b-place', 'c-place']); // the second only says so in its description
+  assert.deepEqual(await ids('abbey'), ['c-place', 'a-place']);
+  assert.deepEqual(await ids('b-trust tyrone'), ['c-place']);
+  assert.deepEqual(await ids('nhle 12'), ['b-place']);
+  assert.deepEqual(await ids('rook'), []);
+  assert.deepEqual(await ids(' & '), []);
+  assert.match(await (await ask('/search?q=%22%3Cbx%3E', listed)).text(), /value="&#34;&#60;bx&#62;"[^]*No places match/);
+});
+
+test('each nation and organisation lists its places, and can be narrowed down by the other', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  const wales = await text('/nation/wales');
+  assert.match(wales, /<h1>Wales<\/h1>/);
+  assert.match(wales, /\/place\/b-place/);
+  assert.doesNotMatch(wales, /\/place\/a-place/);
+  assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
+  const both = await text('/organisation/a-trust?nation=wales');
+  assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
+  assert.doesNotMatch(both, /\/place\/a-place/);
+  const json = await (await ask('/organisation/b-trust.json', listed)).json();
+  assert.deepEqual(
+    [json.count, json.places.map((p) => [p.id, p.has_model])],
+    [
+      2,
+      [
+        ['c-place', false],
+        ['b-place', false],
+      ].sort((a, b) => (a[0] < b[0] ? 1 : -1)),
+    ],
+  );
+  for (const path of ['/nation/france', '/organisation/nobody', '/nation/france.json', '/nation', '/elsewhere'])
+    assert.equal((await ask(path, listed)).status, 404);
+  assert.equal((await ask('/nation/wales/?page=2', listed)).headers.get('location'), '/nation/wales?page=2');
+});
+
+test('long lists are in pages', async () => {
+  const [, , last] = listed['places.geojson'].features;
+  const features = Array.from({ length: 101 }, (_, i) => ({
+    ...last,
+    id: `place-${i}`,
+    properties: { ...last.properties, name: `Mill ${i}` },
+  }));
+  const files = { ...listed, 'places.geojson': { ...listed['places.geojson'], features } };
+  const first = await (await ask('/search?q=mill', files)).text();
+  assert.match(first, /rel="next" href="\/search\?q=mill&#38;page=2"/);
+  assert.doesNotMatch(first, /rel="prev"|\/place\/place-100"/);
+  assert.match(await (await ask('/search?q=mill&page=2', files)).text(), /rel="prev" href="\/search\?q=mill"[^]*/);
+  assert.equal(
+    (await (await ask('/search.json?q=mill', files)).json()).next,
+    'https://openheritage.uk/search.json?q=mill&page=2',
+  );
+});
+
+test('a place without a model has a page that says so', async () => {
+  const text = await (await ask('/place/b-place', listed)).text();
+  assert.match(text, /<h1>Bryn Castle<\/h1>[^]*lang="cy">Castell y Brŷn<[^]*doesn't have a 3D model yet/);
+  const json = await (await ask('/place/b-place.json', listed)).json();
+  assert.equal(json.url, 'https://openheritage.uk/place/b-place');
+  assert.deepEqual([json.latitude, json.things, json.files], [53, [], {}]);
+  assert.ok(!('at' in json || 'words' in json || 'modelled' in json));
+  assert.equal((await ask('/place/b-place/barn', listed)).status, 404);
+  const renamed = { ...listed, 'renamed.json': { 'old-place': 'b-place' } };
+  assert.equal((await ask('/place/old-place', renamed)).headers.get('location'), '/place/b-place');
+});
+
+test('the map of every place has its menus filled in, and there is a small picture of it', async () => {
+  const text = await (await ask('/places?nation=wales', listed)).text();
+  assert.match(text, /<option value="wales" selected>Wales<\/option>/);
+  assert.match(text, /3 places/);
+  const picture = await ask('/places.svg', listed);
+  assert.equal(picture.headers.get('content-type'), 'image/svg+xml');
+  assert.match(await picture.text(), /^<svg[^]*<\/svg>\n$/);
 });
 
 test('a place shows the map once everything is published', async () => {
@@ -70,13 +189,13 @@ test('a place shows the map once everything is published', async () => {
 });
 
 test('a place that has a new id is found by its old one', async () => {
-  const files = { 'renamed.json': { 'old-place': 'a-place', 'old-barn': 'a-barn' }, 'place/a-place/latest.json': all };
+  const files = { ...listed, 'renamed.json': { 'old-place': 'a-place', 'old-barn': 'a-barn' }, 'place/a-place/latest.json': all };
   for (const rest of ['', '.json', '/the-barn', '/walk/the-lake.json']) {
     const answer = await ask(`/place/old-place${rest}?ref=a`, files);
     assert.equal(answer.status, 301);
     assert.equal(answer.headers.get('location'), `/place/a-place${rest}?ref=a`);
   }
-  assert.equal((await ask('/place/old-barn', files)).status, 404); // the new one isn't on the map yet
+  assert.equal((await ask('/place/old-barn', files)).status, 404); // the new one isn't in the list
   assert.equal((await ask('/place/constructor', files)).status, 404);
 });
 

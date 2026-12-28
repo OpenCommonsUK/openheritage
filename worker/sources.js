@@ -1,8 +1,7 @@
 // The page that says where everything about a place came from, at /place/<slug>/sources.
 import { licence, SOFTWARE } from '../site/js/credits.js';
+import { breadcrumb, escaped, layout, link } from './layout.js';
 
-export const escaped = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</a>`;
 const terms = (id) => licence(id, (url, name) => ({ url, name })).map((t) => (t.url ? link(t.url, t.name) : escaped(t)));
 const table = (kind, columns, rows) =>
   `<div class="table-wrap"><table class="${kind}"><thead><tr>${columns.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>` +
@@ -18,33 +17,17 @@ const photo = (id, p) => [`<span data-photo="${id}"></span>`, link(p.url, p.titl
 
 // `head` is put in the head, `bar` links the OpenCommons sites, `home` is the place's own address, and `small` is the
 // file that holds the small copies of its photos.
-export const sources = ({ name, home, head, bar, page, small }) => `<!doctype html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="stylesheet" href="https://opencommons.uk/shared/opencommons.css" />
-<link rel="stylesheet" href="/css/page.css" />
-<script async data-domain="openheritage.uk" src="https://fiveb.ar/js/tally.js"></script>
-<script type="module" src="/js/sources.js"></script>
-${head}
-</head>
-<body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-${bar}
-<header>
-  <div class="header-inner">
-    <p class="site-title"><a href="/">Open<span>Heritage</span></a></p>
-  </div>
-</header>
-<main id="main-content" tabindex="-1">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/">OpenHeritage</a></li>
-      <li><a href="${home}">${escaped(name)}</a></li>
-    </ol>
-  </nav>
+export const sources = ({ name, home, title, description, head, bar, page, small }) =>
+  layout({
+    title,
+    description,
+    head: '<script type="module" src="/js/sources.js"></script>\n' + head,
+    bar,
+    main: main({ name, home, page, small }),
+  });
+
+const main = ({ name, home, page, small }) => `
+  ${breadcrumb([[home, name]])}
   <h1>Sources, credits and licence</h1>
   <p>The model, ground picture and data are released under the ${terms('ODbL-1.0')}. If you use them, credit OpenStreetMap contributors and the sources below. No copyrighted map or photo was traced.</p>
   <p>The icons beside links to official websites are the logos of those organisations. They belong to them and are not part of the ODbL data.</p>
@@ -68,14 +51,4 @@ ${bar}
     'software',
     ['Name', 'Used for', 'Licence'],
     SOFTWARE.map(([title, url, use, words]) => [link(url, title), escaped(use), escaped(words)]),
-  )}
-</main>
-<footer>
-  <div class="footer-inner">
-    <p><a href="https://opencommons.uk/privacy">Privacy</a></p>
-    <p>👋 <a href="https://jasoncartwright.com/">Jason Cartwright</a>. Cookieless analytics by <a href="https://fiveb.ar/?ref=openheritage.uk">fivebar</a></p>
-  </div>
-</footer>
-</body>
-</html>
-`;
+  )}`;
