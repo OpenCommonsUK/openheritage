@@ -1,12 +1,13 @@
 """Shows a place on the map, on this computer."""
 
 import http.server
+import json
 import zipfile
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from .build import BUILD, build
-from .place import ROOT
+from .place import PLACES, ROOT, Place
 from .shapes import Problem
 
 SITE = ROOT / "site"
@@ -50,6 +51,19 @@ def unpack(slug, pack):
             file.extractall(folder)
     except (OSError, zipfile.BadZipFile) as error:
         raise Problem(f"{pack} can't be opened: {error}") from error
+    name_photos(folder / "photos", Place(PLACES / slug))
+
+
+def name_photos(folder, place):
+    """Give photographs from before their ids said where they are from, such as 7.webp, the names they have now."""
+    ids = {name.partition("-")[2]: name for name in [*place.photos, *(row["photo"] for row in place.wildlife)]}
+    for path in folder.glob("*.webp"):
+        if path.stem in ids:
+            path.replace(path.with_stem(ids[path.stem]))
+    thumbs = folder / "thumbs.json"
+    if thumbs.exists():
+        small = json.loads(thumbs.read_text(encoding="utf-8"))
+        thumbs.write_text(json.dumps({ids.get(name, name): picture for name, picture in small.items()}), encoding="utf-8")
 
 
 def server(slug, port, pack=None):

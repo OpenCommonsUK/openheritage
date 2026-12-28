@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "apleyhead-lodge",
   "geometry": {"type": "Point", "coordinates": [-1.03402169, 53.28906344]},
   "properties": {
@@ -13,9 +13,14 @@
     "ele": 58.63,
     "description": "The grandest way in, listed Grade I: a stone gateway with a lodge on each side, at the far end of Lime Tree Avenue. The listing gives Stephen Wright as its architect.",
     "how": "Plan and heights come from the laser scan. The arch, columns, niches, balustrade and curved walls are drawn from photographs.",
-    "guessed": [],
-    "sources": ["environment-agency-lidar", "openstreetmap", "historic-england-list", "wikimedia-commons", "wikipedia"],
-    "photos": [116252856, 9144920, 13141883, 9198469, 13213797],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "179X~", "sources": ["parks-and-gardens-uk"]}]}
+    },
+    "photos": ["commons-116252856", "commons-9144920", "commons-13141883", "commons-9198469", "commons-13213797"],
     "view": {"center": [-1.03399512, 53.2890823], "zoom": 19, "pitch": 66, "bearing": 72}
   },
   "model": {

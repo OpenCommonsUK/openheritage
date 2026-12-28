@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "chapel",
   "geometry": {"type": "Point", "coordinates": [-1.06186775, 53.26475735]},
   "properties": {
@@ -15,11 +15,43 @@
     "ele": 36.61,
     "description": "G. F. Bodley built this chapel for the seventh Duke of Newcastle in white stone and red Runcorn sandstone, on the scale of a small cathedral. Four crocketed pinnacles and flying buttresses carry an open octagon, and the spire rises from it to 53 m (175 ft).",
     "how": "Modelled by hand. The spire, tower, ridges and plan are measured from the laser scan, which found the tip at 53.7 m. The red and cream stonework, windows, buttresses and lantern are drawn from photographs. Carving is simplified.",
-    "guessed": [],
-    "sources": ["environment-agency-lidar", "openstreetmap", "historic-england-list", "wikimedia-commons", "wikipedia"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Carving is simplified"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]},
+      "architect": {
+        "basis": "recorded",
+        "sources": ["wikipedia"],
+        "others": [{"value": "George Frederick Bodley and Thomas Garner", "sources": ["parks-and-gardens-uk"]}]
+      }
+    },
     "photos": [
-      13926973, 109848330, 109848350, 13378575, 109848360, 35184201, 102019361, 109848314, 104601246, 109733316, 110295693, 12328889, 14403841,
-      13378456, 12929081, 109832799, 109398077, 64950485, 36929766, 9151854, 18218443, 8665387, 12282134, 9150598
+      "commons-13926973",
+      "commons-109848330",
+      "commons-109848350",
+      "commons-13378575",
+      "commons-109848360",
+      "commons-35184201",
+      "commons-102019361",
+      "commons-109848314",
+      "commons-104601246",
+      "commons-109733316",
+      "commons-110295693",
+      "commons-12328889",
+      "commons-14403841",
+      "commons-13378456",
+      "commons-12929081",
+      "commons-109832799",
+      "commons-109398077",
+      "commons-64950485",
+      "commons-36929766",
+      "commons-9151854",
+      "commons-18218443",
+      "commons-8665387",
+      "commons-12282134",
+      "commons-9150598"
     ],
     "view": {"center": [-1.06186618, 53.26482925], "zoom": 17.9, "pitch": 70, "bearing": -28},
     "ground_view": {"center": [-1.0620068, 53.26456967], "zoom": 19.4, "pitch": 80, "bearing": -15}

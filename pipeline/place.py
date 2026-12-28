@@ -41,6 +41,17 @@ def organisations():
     return {organisation["id"]: organisation for organisation in read(ORGANISATIONS)["organisations"]}
 
 
+def sources_in(value):
+    """Every source named anywhere in a file, however deep."""
+    if isinstance(value, dict):
+        yield from value.get("sources", [])
+        for inner in value.values():
+            yield from sources_in(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from sources_in(inner)
+
+
 def features(path):
     """The features in a GeoJSON file, or none if the place doesn't have that file."""
     return read(path)["features"] if path.exists() else []
@@ -91,7 +102,8 @@ class Building:
 
     @property
     def model(self):
-        return self.feature["model"]
+        """How its shape is drawn, or an empty dictionary if it has none."""
+        return self.feature.get("model", {})
 
     @property
     def shape(self):
@@ -113,9 +125,26 @@ class Building:
 
     @property
     def anchor(self):
-        """Longitude and latitude of the model's own zero point."""
-        geometry = self.feature["geometry"]
-        return geometry["geometries"][0]["coordinates"] if "geometries" in geometry else geometry["coordinates"]
+        """Longitude and latitude of the model's own zero point, or of the first corner of its outline."""
+        at = self.feature["geometry"]["coordinates"]
+        while isinstance(at[0], list):
+            at = at[0]
+        return at
+
+    @property
+    def guessed(self):
+        """What a reader shouldn't rely on, in words."""
+        found = []
+        for before, known in (("", self.tags), *((f"{p['name']}: ", p) for p in self.parts.values())):
+            for what, evidence in known.get("evidence", {}).items():
+                if evidence["basis"] == "guess":
+                    found.append(before + (evidence.get("note") or what.replace("_", " ").capitalize()).rstrip("."))
+        return found
+
+    @property
+    def sources(self):
+        """Every source that something in the file came from."""
+        return list(dict.fromkeys(sources_in(self.feature)))
 
     @property
     def id(self):
@@ -166,8 +195,13 @@ class Place:
 
     @cached_property
     def replaced(self):
-        """OpenStreetMap ids whose surveyed shape gives way to a building file."""
-        return {osm for b in self.buildings if not b.former and not b.on_top for osm in b.osm}
+        """OpenStreetMap ids whose surveyed shape gives way to a building's own."""
+        return {osm for b in self.buildings if b.model and not b.former and not b.on_top for osm in b.osm}
+
+    @cached_property
+    def outlines(self):
+        """What outline.py has worked out so far, by building."""
+        return {}
 
     @cached_property
     def measured(self):
@@ -198,7 +232,7 @@ class Place:
     def photos(self):
         """Photos by id."""
         path = self.folder / "photos.csv"
-        return {int(row["id"]): row for row in rows(path)} if path.exists() else {}
+        return {row["id"]: row for row in rows(path)} if path.exists() else {}
 
     @cached_property
     def wildlife(self):

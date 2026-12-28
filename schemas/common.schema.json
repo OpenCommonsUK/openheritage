@@ -121,9 +121,40 @@
     },
     "photos": {
       "type": "array",
-      "items": {"type": "integer", "minimum": 1},
+      "items": {"$ref": "#/$defs/photo"},
       "uniqueItems": true,
       "description": "Photos of it: ids from this place's photos.csv."
+    },
+    "translated_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Its name in another language, tagged as in OpenStreetMap, such as name:cy for Welsh or name:gd for Scottish Gaelic."
+    },
+    "photo": {
+      "type": "string",
+      "pattern": "^(commons|geograph|inaturalist|own)-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$",
+      "description": "Where a photo is from and its id there, such as commons-13926973 for a page on Wikimedia Commons. One that a contributor took and gave us is own- and a name, such as own-chapel-door."
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {"$ref": "#/$defs/date"},
+          "what": {
+            "enum": ["extended", "altered", "rebuilt", "restored", "moved", "damaged", "burned", "ruined", "closed", "reopened", "other"],
+            "description": "What happened. If it is other, say what in note."
+          },
+          "note": {"type": "string", "minLength": 1, "description": "More about it in a few words, such as where it was moved from."},
+          "sources": {"$ref": "#/$defs/sources"}
+        },
+        "required": ["date", "what", "sources"],
+        "additionalProperties": false,
+        "if": {"properties": {"what": {"const": "other"}}, "required": ["what"]},
+        "then": {"required": ["note"]}
+      },
+      "minItems": 1,
+      "description": "What has happened to it since it was built, oldest first."
     },
     "group": {"enum": ["Buildings", "Gardens", "Landscape"], "description": "Which list of the guide it goes in."},
     "colour": {"type": "string", "pattern": "^#[0-9a-f]{6}$", "description": "A colour such as #6d8b3c."},

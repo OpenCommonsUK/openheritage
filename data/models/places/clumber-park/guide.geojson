@@ -1,6 +1,6 @@
 {
   "type": "FeatureCollection",
-  "format": 1,
+  "format": 2,
   "features": [
     {
       "type": "Feature",
@@ -14,7 +14,7 @@
         "start_date": "1772",
         "description": "Four acres inside high brick walls, laid out in 1772. The long double borders run the full length of the garden, about 120 m, with fruit, vegetables, roses and herbs in the squares on either side. It holds two national collections: more than 130 kinds of rhubarb and more than 70 of apple.",
         "how": "Paths, beds, inner walls and a hundred single fruit trees are traced from the laser scan, which shows them clearly. What grows in each bed is a guess guided by published descriptions of the garden, so treat the flowers as typical planting and not a record.",
-        "photos": [36469932, 105228990, 13602508, 13602513, 14040621, 12930885],
+        "photos": ["commons-36469932", "commons-105228990", "commons-13602508", "commons-13602513", "commons-14040621", "commons-12930885"],
         "label_height": 4,
         "view": {"center": [-1.06352705, 53.2677278], "zoom": 17.75, "pitch": 62, "bearing": -35},
         "ground_view": {"center": [-1.06356711, 53.26795284], "zoom": 20.1, "pitch": 82, "bearing": -35}
@@ -29,7 +29,7 @@
         "group": "Gardens",
         "description": "A walk of cedars and yews leading to the south gates of the walled garden. About 140,000 spring bulbs are planted along it.",
         "how": "Tree positions, heights and spreads are measured by laser. The bulbs are not drawn.",
-        "photos": [13810268, 13601265, 13920245],
+        "photos": ["commons-13810268", "commons-13601265", "commons-13920245"],
         "label_height": 24,
         "view": {"center": [-1.06229432, 53.26650459], "zoom": 17.6, "pitch": 68, "bearing": -20},
         "ground_view": {"center": [-1.06251721, 53.26659623], "zoom": 20.1, "pitch": 82, "bearing": -25.9}
@@ -45,7 +45,15 @@
         "start_date": "17XX/18XX",
         "description": "Lawns and winding paths under old cedars, pines and oaks along the north bank of the lake, with the two garden temples to walk to. Its 19th-century planting is credited to William Eden Nesfield.",
         "how": "Every tree here is one the laser found, at its measured height.",
-        "photos": [13810266, 13810267, 115135806, 179557511, 179556931, 179556933, 13367326],
+        "photos": [
+          "commons-13810266",
+          "commons-13810267",
+          "commons-115135806",
+          "commons-179557511",
+          "commons-179556931",
+          "commons-179556933",
+          "commons-13367326"
+        ],
         "label_height": 20,
         "view": {"center": [-1.05873203, 53.26485849], "zoom": 17.1, "pitch": 66, "bearing": 60}
       }
@@ -61,7 +69,7 @@
         "start_date": "186X~",
         "description": "A lakeside terrace with a landing stage, steps and two pairs of carved garden benches, one pair ending in winged lions. A brick dock lies just beyond.",
         "how": "Shown as ground and paths only. The benches here are not modelled.",
-        "photos": [117254870, 51109718],
+        "photos": ["commons-117254870", "commons-51109718"],
         "label_height": 4,
         "view": {"center": [-1.05614807, 53.26645611], "zoom": 18.2, "pitch": 66, "bearing": 10}
       }
@@ -78,7 +86,7 @@
         "start_date": "17XX",
         "description": "Four brick ranges around a courtyard, 16 bays by 18, that once housed the duke's horses and now hold the visitor centre, shop and café. The former vicarage stands at one corner.",
         "how": "Outline from OpenStreetMap and roofs fitted to the laser scan. The carriage arch, niches and dormers are drawn from photographs, and windows repeat at the listed spacing.",
-        "photos": [120963588, 12929085, 14403840, 13798932, 13799102],
+        "photos": ["commons-120963588", "commons-12929085", "commons-14403840", "commons-13798932", "commons-13799102"],
         "label_height": 12,
         "view": {"center": [-1.06360976, 53.26462721], "zoom": 18.0, "pitch": 60, "bearing": -25},
         "ground_view": {"center": [-1.06324921, 53.26466034], "zoom": 20.6, "pitch": 79, "bearing": 40}
@@ -95,7 +103,7 @@
         "listing": ["NHLE 1370106"],
         "description": "The lodge on the southern edge of the park. Cars cannot leave this way.",
         "how": "Outline from OpenStreetMap, roof fitted to the laser scan. Windows and doors are typical, not surveyed.",
-        "photos": [112542196],
+        "photos": ["commons-112542196"],
         "label_height": 8,
         "view": {"center": [-1.05953717, 53.24865746], "zoom": 18.3, "pitch": 64, "bearing": 0}
       }
@@ -111,7 +119,7 @@
         "start_date": "18XX",
         "description": "The estate's model village. Most of its brick terraces are listed, as are the farm, the pigeoncote, the old choir school and the war memorial.",
         "how": "Outlines from OpenStreetMap, roofs fitted to the laser scan. Windows, doors and chimneys are typical of their age, not surveyed.",
-        "photos": [107804718, 13096545, 13213814],
+        "photos": ["commons-107804718", "commons-13096545", "commons-13213814"],
         "label_height": 12,
         "view": {"center": [-1.04520658, 53.27302096], "zoom": 16.7, "pitch": 60, "bearing": 30}
       }
@@ -126,7 +134,7 @@
         "start_date": "1840",
         "description": "Double rows of common lime for about two miles, 1,296 trees in all when planted. It is said to be the longest avenue of its kind in Europe.",
         "how": "The trees come one by one from the laser scan, inside the rows that OpenStreetMap records as lime.",
-        "photos": [184660469, 13398325, 106916406, 112542162],
+        "photos": ["commons-184660469", "commons-13398325", "commons-106916406", "commons-112542162"],
         "label_height": 22,
         "view": {"center": [-1.06938425, 53.27833582], "zoom": 16.7, "pitch": 72, "bearing": 62},
         "ground_view": {"center": [-1.07320177, 53.27019267], "zoom": 19.6, "pitch": 80, "bearing": 24.1}
@@ -142,8 +150,26 @@
         "description": "Broadleaved woods, pine plantations, rough grassland and heath cover much of the park.",
         "how": "Tree positions and heights are measured by laser. The kinds come from Forestry England and OpenStreetMap where they are recorded, and are guessed elsewhere.",
         "photos": [
-          114947237, 107804847, 13810271, 13467343, 107815269, 112552205, 13920483, 13920482, 13213813, 13744973, 114947292, 109731947, 109767695,
-          13799101, 14403843, 9201603, 14357310, 110609530, 12538141, 86794667
+          "commons-114947237",
+          "commons-107804847",
+          "commons-13810271",
+          "commons-13467343",
+          "commons-107815269",
+          "commons-112552205",
+          "commons-13920483",
+          "commons-13920482",
+          "commons-13213813",
+          "commons-13744973",
+          "commons-114947292",
+          "commons-109731947",
+          "commons-109767695",
+          "commons-13799101",
+          "commons-14403843",
+          "commons-9201603",
+          "commons-14357310",
+          "commons-110609530",
+          "commons-12538141",
+          "commons-86794667"
         ],
         "label_height": 24,
         "view": {"center": [-1.05539533, 53.28020346], "zoom": 17, "pitch": 68, "bearing": 20}
@@ -161,9 +187,40 @@
         "description": "The River Poulter was dammed from 1774 to make this long serpentine lake of 87 acres. Coal mining under the park later made the ground sink, and the lake had to be partly rebuilt in the 1980s and again in 2004.",
         "how": "Shoreline from OpenStreetMap, water level from the laser scan (32.7 m above sea level). The depth is not known here.",
         "photos": [
-          14403841, 109024202, 105690681, 12929082, 105702261, 9198491, 12409086, 104516329, 109022580, 110608245, 110608403, 114841741, 52948394,
-          14405526, 107809657, 116252892, 114945066, 114841715, 13213802, 9198486, 107804439, 116252887, 12318471, 105701411, 114945053, 13190375,
-          13193201, 13193202, 13189824, 13189895, 110314308, 112744244, 13799100, 179557522
+          "commons-14403841",
+          "commons-109024202",
+          "commons-105690681",
+          "commons-12929082",
+          "commons-105702261",
+          "commons-9198491",
+          "commons-12409086",
+          "commons-104516329",
+          "commons-109022580",
+          "commons-110608245",
+          "commons-110608403",
+          "commons-114841741",
+          "commons-52948394",
+          "commons-14405526",
+          "commons-107809657",
+          "commons-116252892",
+          "commons-114945066",
+          "commons-114841715",
+          "commons-13213802",
+          "commons-9198486",
+          "commons-107804439",
+          "commons-116252887",
+          "commons-12318471",
+          "commons-105701411",
+          "commons-114945053",
+          "commons-13190375",
+          "commons-13193201",
+          "commons-13193202",
+          "commons-13189824",
+          "commons-13189895",
+          "commons-110314308",
+          "commons-112744244",
+          "commons-13799100",
+          "commons-179557522"
         ],
         "label_height": 3,
         "view": {"center": [-1.05850525, 53.26153073], "zoom": 15.6, "pitch": 64, "bearing": 35},
@@ -182,7 +239,7 @@
         "start_date": "1763~/..",
         "description": "A stone weir near the bridge, listed Grade II*, drops water between the two parts of the lake.",
         "how": "Steps of the weir simplified.",
-        "photos": [109848463, 107809847, 13378585],
+        "photos": ["commons-109848463", "commons-107809847", "commons-13378585"],
         "label_height": 4,
         "view": {"center": [-1.06912004, 53.25873754], "zoom": 18.6, "pitch": 66, "bearing": -30}
       }
@@ -196,7 +253,7 @@
         "group": "Landscape",
         "description": "The lake ends at a broad weir, where the River Poulter carries on east out of the park.",
         "how": "Position worked out from photographs taken there and the end of the lake in OpenStreetMap. The weir itself and the falling water are not drawn.",
-        "photos": [107804482, 52949458],
+        "photos": ["commons-107804482", "commons-52949458"],
         "label_height": 3,
         "view": {"center": [-1.04347, 53.27020244], "zoom": 18, "pitch": 64, "bearing": 60}
       }

@@ -27,6 +27,7 @@ OPEN_LICENCES = re.compile(
     r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"
     r"|LicenseRef-(public-domain|Copernicus|per-photo)|facts-only"
 )
+NEED_EVIDENCE = ("start_date", "end_date", "architect")
 CLOSED_SOURCES = re.compile(
     r"google|street ?view|bing (maps|aerial)|apple (maps|look)|mapbox|esri|digimap|mastermap|what3words", re.IGNORECASE
 )
@@ -265,7 +266,7 @@ def check_building_files(folder, report):
                 report.problem(path, f"has the id {value['id']!r}. Make it {path.stem!r}, the same as the file's name")
             if value is None:  # there is enough to put right already
                 named |= {path.with_suffix(suffix) for suffix in MOST_MEGABYTES}
-            elif "file" in value["model"]:
+            elif "file" in value.get("model", {}):
                 named.add(path.parent / value["model"]["file"])
         for path in sorted((folder / kind).glob("*")):
             if path.suffix in MOST_MEGABYTES and path not in named:
@@ -289,7 +290,7 @@ def check_ids(place, report):
     for building in place.buildings:
         if building.id in guide:
             report.problem(building.path, f"{building.id!r} is the id of something in guide.geojson too. Rename one of them")
-        for name in [*building.osm, *building.tags.get("listing", []), building.tags.get("wikidata")]:
+        for name in [*building.osm, building.tags.get("wikidata")]:  # one list entry can cover several buildings
             if name and claimed.setdefault(name, building) is not building:
                 report.problem(
                     building.path,
@@ -301,7 +302,8 @@ def check_ids(place, report):
 def check_building(place, building, report):
     path, tags, model = building.path, building.tags, building.model
     sources = {source["name"] for source in place.package["sources"]}
-    for name in dict.fromkeys([*tags["sources"], *_sources_in(model.get("parts", []))]):
+    check_evidence(path, tags, bool(model), report)
+    for name in building.sources:
         if name not in sources:
             report.problem(
                 path,
@@ -330,6 +332,8 @@ def check_building(place, building, report):
         report.problem(path, "on_top_of_survey needs an 'osm' id that is in buildings.geojson or barriers.geojson. Remove it")
         return
 
+    if not model:
+        return
     before = len(report.problems)
     for section in model.get("sections", []):
         check_parts(path, section["parts"], place.library, report, f'section "{section["name"]}", ')
@@ -339,15 +343,22 @@ def check_building(place, building, report):
         check_drawing(place, building, report)
 
 
-def _sources_in(value):
-    """Every source named anywhere in a part's evidence."""
-    if isinstance(value, dict):
-        yield from value.get("sources", [])
-        for inner in value.values():
-            yield from _sources_in(inner)
-    elif isinstance(value, list):
-        for inner in value:
-            yield from _sources_in(inner)
+def check_evidence(path, tags, drawn, report):
+    """Everything drawn, and every fact that sources often disagree about, has to say how it is known."""
+    evidence = tags["evidence"]
+    about = schema.load("common")["$defs"]["evidence"]["properties"]
+    needed = [*about] if drawn else ["position"]
+    for name in [*needed, *(tag for tag in NEED_EVIDENCE if tag in tags)]:
+        if name not in evidence:
+            hint = f"{about[name]['description']} " if name in about else ""
+            report.problem(
+                path, f'needs to say how {name!r} is known. {hint}If nothing says so, its basis is "guess"', "evidence"
+            )
+    for name in evidence:
+        if name not in about and name not in tags:
+            report.problem(
+                path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", "evidence"
+            )
 
 
 def check_shape(place, building, report):

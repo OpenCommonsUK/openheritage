@@ -8,10 +8,9 @@ import base64
 import json
 
 import numpy as np
-from shapely import set_precision, unary_union
-from shapely.geometry import mapping, shape
 
 from .geo import to_lonlat
+from .outline import outline, surveyed
 from .place import DATA, organisations, place_list, places, read
 
 SITE = "https://openheritage.uk"
@@ -30,7 +29,7 @@ FILES = {
 }
 ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")
 NOT_IN_THE_DATA = ("facts-only", "LicenseRef-per-photo")  # sources that were only read, and photographs, which have their own
-SIX = 1e-6  # of a degree, about 10 cm, which is closer than the laser measures
+MEASURED = "The shape comes from an outline on OpenStreetMap and a laser survey."
 
 # How sure we are of a plant, by its number in landscape/plants.json
 KNOWN = (
@@ -47,7 +46,7 @@ def write_downloads(folder, place):
     standing, former = [], []
     for building in place.buildings:
         (former if building.former else standing).append(_building(place, building))
-    drawn = {osm for b in place.buildings if b.on_top for osm in b.osm}
+    drawn = {osm for b in place.buildings for osm in b.osm}
     standing += [_surveyed(osm, parts) for osm, parts in place.surveyed.items() if osm not in drawn]
     guide = [f | {"properties": _public(f["properties"])} for f in place.guide]
     return [
@@ -140,7 +139,7 @@ def about(place):
 def credits(place):
     """The sources, and the photographs that buildings give the ids of."""
     photos = [
-        {"id": int(row["id"]), "title": row["title"], "creator": row["creator"], "license": row["license"], "url": row["source"]}
+        {"id": row["id"], "title": row["title"], "creator": row["creator"], "license": row["license"], "url": row["source"]}
         for row in place.photos.values()
     ]
     return {"url": _address(place, "credits.json"), **_licence(place), "sources": place.package["sources"], "photos": photos}
@@ -158,12 +157,12 @@ def attribution(sources):
 
 
 def _building(place, building):
-    outline = _outline([part for osm in building.osm for part in place.measured.get(osm, [])])
-    geometry = building.feature["geometry"]
-    if building.former:
-        outline = geometry["geometries"][1]
-    properties = _public(building.tags) | {"model": building.id}
-    return {"type": "Feature", "id": building.slug, "geometry": outline or geometry, "properties": properties}
+    properties = _public(building.tags) | {"guessed": building.guessed, "sources": building.sources}
+    if building.parts:
+        properties["parts"] = [*building.parts.values()]
+    if building.model or any(osm in place.surveyed for osm in building.osm):
+        properties |= {"how": building.tags.get("how", MEASURED), "model": building.id}
+    return {"type": "Feature", "id": building.slug, "geometry": outline(place, building), "properties": properties}
 
 
 def _surveyed(osm, parts):
@@ -173,22 +172,13 @@ def _surveyed(osm, parts):
     facts = {"osm": osm, "ele": ground, "height": round(max(t["ele"] + t["height"] for t in blocks) - ground, 1)}
     for tag in ("building:material", "roof:material", "roof:shape"):
         facts[tag] = ";".join(dict.fromkeys(tags[tag] for tags in blocks))
-    how = "The shape comes from an outline on OpenStreetMap and a laser survey."
     guessed = ["Height"] if any(tags.get("source:height") == "assumed" for tags in blocks) else []
     return {
         "type": "Feature",
         "id": osm,
-        "geometry": _outline(parts),
-        "properties": facts | {"how": how, "guessed": guessed, "model": osm},
+        "geometry": surveyed(parts),
+        "properties": facts | {"how": MEASURED, "guessed": guessed, "model": osm},
     }
-
-
-def _outline(parts):
-    """One outline round the blocks of a building."""
-    blocks = [shape(f["geometry"]) for f in parts if f["geometry"]["type"] == "Polygon"]
-    if not blocks:
-        return None
-    return json.loads(json.dumps(mapping(set_precision(unary_union(blocks), SIX).normalize())))
 
 
 def _kind(name, plant):

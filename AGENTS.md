@@ -4,7 +4,7 @@ How to change this repository so that the change can be merged. People can follo
 
 ## Rules
 
-1. **Never invent facts.** If a size, date or detail has no source, either leave it out or put it in `guessed`. An honest guess is welcome, and a hidden one is not.
+1. **Never invent facts.** If a size, date or detail has no source, either leave it out or say that it is a guess, in `evidence`. An honest guess is welcome, and a hidden one is not.
 2. **Open sources only.** Never use Google Maps, Google Earth, Street View, Bing, Apple Maps, Ordnance Survey MasterMap or anything else that is closed, not even to check a measurement. See [docs/sources.md](docs/sources.md).
 3. **One place in each pull request.** Changes to `data/models/shared/`, `schemas/` or `pipeline/` go in a pull request of their own, because they affect every place.
 4. **Don't edit made files.** `docs/openscad.md`, `docs/shapes.md`, `materials.scad` and each place's `README.md` are written by `python3 -m pipeline tidy`. `buildings.geojson` and `barriers.geojson` come from laser surveys. To correct a building in them, give it a file of its own.
@@ -56,7 +56,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 - **`<slug>`** is the place's `id` in `data/places.geojson`.
 - **`<name>`** is a plain name in lower case with hyphens, such as `chapel` or `apleyhead-lodge`. It only has to be different from the others in the same place. If a building has no name, say what it is, such as `estate-workshops` or `estate-cottage-1`.
 - **The name is also the end of its address**, such as `openheritage.uk/place/clumber-park/chapel`, and so are the ids in `guide.geojson`. Walks are listed in `place.json`, and their addresses end in `walk/` and their id. Don't change one that is already published, or links to it will break. A building in `former/` has `former-` in front.
-- **Ids go inside the file**, never in its name: `osm` for OpenStreetMap (`w135475998` for way 135475998, `r…` for a relation and `n…` for a node), `listing` for the official lists and `wikidata`. Give the ones that exist and leave out the rest. No two files in a place can have the same id.
+- **Ids go inside the file**, never in its name: `osm` for OpenStreetMap (`w135475998` for way 135475998, `r…` for a relation and `n…` for a node), `listing` for the official lists and `wikidata`. Give the ones that exist and leave out the rest. No two files in a place can have the same `osm` or `wikidata` id, but one `listing` entry can cover several buildings.
 - [docs/openscad.md](docs/openscad.md) has a short example to begin from.
 - **Clumber Park's buildings are still in the old way**, with their shapes written as `sections` inside the `.geojson` file. They are being moved to OpenSCAD, so don't copy them.
 
@@ -66,7 +66,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
-3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`.
+3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there. Then name it in the building's `evidence`, beside the fact.
 4. Run `tidy`, then `check`.
 
 ## Add or improve a building
@@ -89,14 +89,16 @@ For a building that isn't on OpenStreetMap, give its latitude and longitude inst
 python3 -m pipeline start clumber-park ice-house --at 53.2650 -1.0600 --ele 36
 ```
 
-Then check `name`, and add `listing` and `wikidata` if it has them. A plain block has no `sources` yet, so add yours, or the check will ask for them.
+Then check `name`, and add `listing` and `wikidata` if it has them. Everything about a plain block is marked as a guess, so change its `evidence` as you find things out.
+
+A building doesn't need a shape. If you only know facts about it, delete the `.scad` file and take `model`, `ele` and `how` out of the building file. Then `geometry` can be a point, or its outline as a `Polygon`. With a shape, `geometry` is always the shape's zero point, and the outline on the map comes from the shape.
 
 ### 3. Gather evidence
 
 Find photographs with an open licence, the official list entry and any open survey. Work out the shape from them:
 
 - **Lengths** come from the outline on OpenStreetMap or the laser survey.
-- **Heights** come from the laser survey. Without one, count brick courses or storeys in a photograph, and put the height in `guessed`.
+- **Heights** come from the laser survey. Without one, count brick courses or storeys in a photograph, and mark `heights` as a guess.
 - **Details** such as windows, doors and mouldings come from photographs.
 
 Check what each photograph really shows. Titles are often wrong.
@@ -136,9 +138,31 @@ For something carved or scanned, such as a statue, build it in Blender and save 
 
 ### 5. Say how you know
 
-- `how`: what was measured, what was drawn from photographs and what is a guess.
-- `guessed`: a list of everything a reader shouldn't rely on. Use `[]` only if nothing was guessed.
-- `sources`: names from the place's `datapackage.json`.
+`how` says in a sentence or two how the model was worked out. `evidence` says it for each thing, so that a program can read it too:
+
+```json
+"evidence": {
+  "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+  "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+  "heights": {"basis": "guess", "note": "Height of the chimneys"},
+  "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+  "start_date": {
+    "basis": "recorded",
+    "sources": ["wikipedia"],
+    "others": [{"value": "179X~", "sources": ["parks-and-gardens-uk"]}]
+  }
+}
+```
+
+- `basis` is `measured`, `recorded` (somebody wrote it down), `photographs`, `typical` (usual for buildings like it) or `guess`.
+- `sources` are names from the place's `datapackage.json`. Only `typical` and `guess` can do without.
+- `others` holds the answers of sources that disagree. Keep them, and use the best one as the fact.
+- A building with a shape needs `position`, `outline`, `heights` and `details`. `start_date`, `end_date` and `architect` need evidence wherever they are given. Any other fact can have it too.
+- If only some of a thing is a guess, call it a guess and say which part in `note`.
+
+What happened to a building after it was built goes in `events`, oldest first, such as `{"date": "1912", "what": "burned", "sources": ["wikipedia"]}`. The schema lists the words for `what`.
+
+Photo ids in `photos` say where each photo is from, such as `commons-13926973` for a page on Wikimedia Commons. List the photo in `photos.csv` first.
 
 ### 6. Check it
 
@@ -154,10 +178,10 @@ Open the picture in `build/preview/`. It shows the front, the back, a corner and
 
 Put it in `former/`, with a plain name such as `clumber-house.geojson`. Copy [Clumber House](data/models/places/clumber-park/former/clumber-house.geojson) to begin. It is a building file with more to say:
 
-- `geometry` holds the zero point and then the ground plan.
 - `end` and `end_date` say what happened to it and when.
 - `today` says what a visitor finds there now. Write it so that nobody travels to see a building that has gone.
-- `drawn_as_in` is the year the model shows.
+- `drawn_as_in` is the year the model shows, if it has one.
+- `events` say what happened to it before the end.
 
 Don't add buildings that are gone to OpenStreetMap, which only maps what is there.
 

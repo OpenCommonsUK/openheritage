@@ -4,7 +4,7 @@ Every data file has a `format` number, and its schema says which number it shoul
 a way that would break old ones:
 
 1. Change the schema, and add one to its `format`.
-2. Add a function to UPGRADES that turns the old contents into the new.
+2. Add a function here that turns the old contents into the new, with @_upgrades and the kinds of file it is for.
 3. Run `python3 -m pipeline upgrade`, which rewrites every file here. Anyone with files of their own can run it too.
 
 Adding a field that can be left out doesn't break anything, so it needs none of this.
@@ -26,9 +26,70 @@ PLACE_FILES = {
 SHARED_FILES = {"plants": ("plant.json", "plant"), "materials": ("material.gltf", "material"), "parts": ("part.json", "part")}
 
 # For each kind of file, the format to upgrade from and the function that does it. A function is given the whole file
-# and returns it in the next format. A building's model counts as part of its file. For example:
-# UPGRADES = {"building": {1: building_1_to_2}, "former-building": {1: building_1_to_2}}
+# and returns it in the next format. A building's model counts as part of its file.
 UPGRADES = {}
+
+
+def _upgrades(*kinds):
+    """Adds a function as the next step for these kinds of file. The first one goes from format 1 to 2."""
+
+    def add(function):
+        for kind in kinds:
+            steps = UPGRADES.setdefault(kind, {})
+            steps[len(steps) + 1] = function
+        return function
+
+    return add
+
+
+# Which sources usually say what, for files from before evidence was kept for each thing
+USUAL_SOURCES = {
+    "position": ("environment-agency-lidar", "openstreetmap", "historic-england-list"),
+    "outline": ("environment-agency-lidar", "openstreetmap"),
+    "heights": ("environment-agency-lidar",),
+    "details": ("wikimedia-commons",),
+    "start_date": ("historic-england-list", "wikipedia"),
+    "end_date": ("wikipedia",),
+    "architect": ("historic-england-list", "wikipedia"),
+}
+BASIS = {"environment-agency-lidar": "measured", "wikimedia-commons": "photographs"}
+
+
+@_upgrades("building", "former-building")
+def evidence_for_each_thing(value):
+    """`evidence` in place of `sources` and `guessed`, a point in place of a point with a plan, and photo ids with an origin.
+
+    The old files had one list of sources for everything, so this can only say which of them usually says what. Read
+    `how` and look again at the sources, then put right what is wrong.
+    """
+    tags = dict(value["properties"])
+    sources, guessed = tags.pop("sources"), tags.pop("guessed")
+    evidence = {}
+    for thing, usual in USUAL_SOURCES.items():
+        if thing in tags or thing in ("position", "outline", "heights", "details"):
+            found = next((name for name in usual if name in sources), None)
+            evidence[thing] = {"basis": BASIS.get(found, "recorded"), "sources": [found]} if found else {"basis": "guess"}
+    if guessed:
+        evidence["details"] = {"basis": "guess", "note": ". ".join(guessed)}
+    return _photos_with_origin({**value, "geometry": _first(value["geometry"]), "properties": tags | {"evidence": evidence}})
+
+
+def _first(geometry):
+    return geometry["geometries"][0] if "geometries" in geometry else geometry
+
+
+@_upgrades("guide")
+def photos_in_the_guide(value):
+    """Photo ids that say where the photo is from."""
+    return {**value, "features": [_photos_with_origin(feature) for feature in value["features"]]}
+
+
+def _photos_with_origin(feature):
+    """Every photo in the first format was from Wikimedia Commons."""
+    tags = feature["properties"]
+    if "photos" not in tags:
+        return feature
+    return {**feature, "properties": tags | {"photos": [f"commons-{number}" for number in tags["photos"]]}}
 
 
 def newest(kind):

@@ -13,7 +13,7 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | `/place/clumber-park/plants.geojson` | Every tree and plant. It is large: 161,000 points for Clumber Park, 2 MB to download and 37 MB once opened |
 | `/place/clumber-park/credits.json` | Sources and photographs, with their licences |
 | `/place/clumber-park/buildings.glb`, `former-buildings.glb` | The 3D models, as glTF |
-| `/place/clumber-park/photos/13926973.webp` | One photograph, by its id in `credits.json` |
+| `/place/clumber-park/photos/commons-13926973.webp` | One photograph, by its id in `credits.json` |
 
 Add `.json` to a place's page to get its data.
 
@@ -24,14 +24,16 @@ Every page describes itself in [schema.org](https://schema.org) terms, as JSON-L
 ## What to expect
 
 - **Positions** are longitude then latitude. Heights are in metres, and `ele` is metres above sea level.
-- **Outlines** come from OpenStreetMap or the laser survey. A building without one is a point.
+- **Outlines** of buildings with a model are the model seen from above. The rest come from OpenStreetMap or the laser survey. A building without one is a point.
 - **`osm`, `listing` and `wikidata`** are its ids elsewhere, written as in [formats.md](formats.md).
 - **`organisations`** says who looks after a place, as ids from `/organisations.json`. `operator` is the same as names.
 - **`websites`** are a place's pages on official websites, the main one for visitors first. Most places don't have theirs yet.
 - **`model`** is the name of the building's node in the `.glb` file.
-- **`guessed`** lists what shouldn't be relied on, and `how` says where the rest comes from.
+- **`evidence`** says how each thing about a building is known: `measured`, `recorded`, `photographs`, `typical` or `guess`, and from which sources in `credits.json`. `others` holds different answers from other sources.
+- **`guessed`** lists what shouldn't be relied on. It is a summary of `evidence`, and `how` says the same in a sentence or two.
+- **`events`** are what happened to a building after it was built, oldest first.
 - **`known`**, on plants, says how sure we are. The top of the file explains each value. Only "recorded" means that somebody noted that tree or row.
-- **`photos`** are ids from `credits.json`. The photographs have their own licences and aren't part of the data.
+- **`photos`** are ids from `credits.json`. They begin with where the photo is from, such as `commons` for Wikimedia Commons. The photographs have their own licences and aren't part of the data.
 
 The shapes that a model is made from are left out, because their format may still change. They are in each building's file in this repository.
 

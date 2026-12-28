@@ -3,9 +3,11 @@
 import json
 
 import numpy as np
+from shapely.geometry import shape
 
 from .dates import in_words
 from .geo import to_grid, to_lonlat
+from .outline import outline
 
 EARTH = 40075016.68557849  # metres round the equator on the web map
 SUN = {"azimuth": 180, "altitude": 45}
@@ -101,26 +103,33 @@ def _guide(place, scene):
         tags = building.tags
         if "group" not in tags:
             continue
-        low, high = boxes[building.id]
-        entry = _entry(building.id, tags)
-        entry |= {
-            "at": to_lonlat((low[:2] + high[:2]) / 2),
-            "height": round(float(high[2] - tags["ele"]), 1),
-            "model": building.id,
-        }
+        entry = _entry(building.id, tags) | {"guessed": building.guessed}
+        if building.id in boxes:
+            low, high = boxes[building.id]
+            ground = tags.get("ele", low[2])
+            entry |= {"height": round(float(high[2] - ground), 1), "model": building.id}
+        else:
+            low = high = to_grid(_middle(building.feature["geometry"]))
+            entry["height"] = 3
+        entry["at"] = to_lonlat((low[:2] + high[:2]) / 2)
+        entry.setdefault("view", {"center": entry["at"], "zoom": 18, "pitch": 55, "bearing": 0})
         if building.former:
             entry["group"] = "Former"
             entry["former"] = {
                 "end": tags["end"],
                 "ended": in_words(tags["end_date"]),
                 "today": tags["today"],
-                "drawn_as_in": tags["drawn_as_in"],
+                "drawn_as_in": tags.get("drawn_as_in"),
                 "still_here": tags.get("still_here", []),
-                "plan": building.feature["geometry"]["geometries"][1],
+                "plan": outline(place, building),
             }
         found[building.id] = entry
     order = place.tour["order"] if (place.folder / "tour.json").exists() else sorted(found)
     return [found[name] for name in order]
+
+
+def _middle(geometry):
+    return shape(geometry).representative_point().coords[0]
 
 
 def _others(place):
@@ -141,7 +150,16 @@ def _entry(name, tags):
     if start := tags.get("start_date"):
         end = tags.get("end_date")
         entry["date"] = in_words(f"{start}/{end}" if end and "/" not in start + end else start)
+    if "events" in tags:
+        entry["events"] = [_event(event) for event in tags["events"]]
     return entry
+
+
+def _event(event):
+    """Something that happened, in words, such as "1820s: Moved. Brought here from another site"."""
+    words = [] if event["what"] == "other" else [event["what"].capitalize()]
+    words += [event["note"]] if "note" in event else []
+    return f"{in_words(event['date'])}: {'. '.join(words)}"
 
 
 def _boxes(scene):
@@ -151,9 +169,9 @@ def _boxes(scene):
     for i, name in enumerate(scene.mesh.ids):
         mine = points[features == i].reshape(-1, 3)
         if len(mine):
-            low, high = mine.min(0) + [*scene.origin, 0], mine.max(0) + [*scene.origin, 0]
+            low, high = (mine.min(0) + [*scene.origin, 0], mine.max(0) + [*scene.origin, 0])
             before = boxes.get(name.split("/")[0], (low, high))
-            boxes[name.split("/")[0]] = np.minimum(low, before[0]), np.maximum(high, before[1])
+            boxes[name.split("/")[0]] = (np.minimum(low, before[0]), np.maximum(high, before[1]))
     return boxes
 
 

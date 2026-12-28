@@ -15,13 +15,18 @@ class Scene:
         self.origin = place.settings["origin"]
         self.mesh = Mesh(self.origin, self.materials)
         self.info = {}  # how each model was made, shown on the map
-        self.names = {osm: b.id for b in place.buildings if b.on_top for osm in b.osm}  # surveyed shapes with a file of details
+        self.names = {
+            osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.osm
+        }  # surveyed shapes with a file
 
     def everything(self):
         for osm in self.place.surveyed:
             self.surveyed(osm)
         for building in self.place.buildings:
-            self.building(building)
+            if building.model:
+                self.building(building)
+            elif building.id in self.info:  # it was measured, and has a file of facts
+                self.info[building.id] |= {"name": building.tags["name"], **building.ids}
         self.barriers()
         self.furniture()
         return self

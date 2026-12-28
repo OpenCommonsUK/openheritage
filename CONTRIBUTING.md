@@ -23,7 +23,7 @@ A model is a text file that describes a building as walls, roofs, windows and ot
 
 ## What we ask
 
-1. **Say what you know and what you guessed.** Every model has a `how` and a `guessed` list. A guess is fine if it says so.
+1. **Say what you know and what you guessed.** Every building file has `evidence`, which says how each thing is known. A guess is fine if it says so.
 2. **Use open sources only.** Never trace, measure or copy from Google Maps, Google Earth, Street View, Bing, Apple Maps or any other closed source. [docs/sources.md](docs/sources.md) lists good open ones.
 3. **Write descriptions in your own words**, in British English.
 4. **Send your own work.** By opening a pull request, you agree that your changes to `data/` are released under the [Open Database License](data/LICENSE.md) and your changes to code under the [MIT licence](LICENSE), and you confirm that you have the right to do that.

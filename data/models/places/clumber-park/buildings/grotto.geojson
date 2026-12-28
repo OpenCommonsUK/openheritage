@@ -1,6 +1,6 @@
 {
   "type": "Feature",
-  "format": 1,
+  "format": 2,
   "id": "grotto",
   "geometry": {"type": "Point", "coordinates": [-1.06975074, 53.2588224]},
   "properties": {
@@ -13,9 +13,14 @@
     "ele": 32.9,
     "description": "A small stone garden building with open arches on three sides, close to the cascade at the head of the lower lake.",
     "how": "Outline from OpenStreetMap. The rough rock piers, open arches and ivy are drawn from photographs, and the height is an estimate.",
-    "guessed": ["Height"],
-    "sources": ["openstreetmap", "historic-england-list", "wikimedia-commons", "wikipedia"],
-    "photos": [13192616, 13192617, 109848432],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Height"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "1763/1767", "sources": ["parks-and-gardens-uk"]}]}
+    },
+    "photos": ["commons-13192616", "commons-13192617", "commons-109848432"],
     "view": {"center": [-1.06974779, 53.25882334], "zoom": 20.8, "pitch": 75, "bearing": 40}
   },
   "model": {

@@ -6,7 +6,10 @@ import shutil
 import pytest
 
 from pipeline.check import Report, check_place
-from pipeline.place import PLACES
+from pipeline.downloads import _building
+from pipeline.page import make_page
+from pipeline.place import PLACES, Place
+from pipeline.scene import Scene
 from pipeline.tidy import tidy_text, data_files
 
 SUNDIAL = "buildings/sundial.geojson"
@@ -55,9 +58,21 @@ def test_a_good_place_passes(folder):
         (lambda f: f["properties"].update({"ref:GB:nhle": "1370437"}), 'write it as "listing": ["NHLE 1370437"]'),
         (lambda f: f["properties"].update(listing=["1370437"]), "One entry, such as NHLE 1001079"),
         (lambda f: f["properties"].update(osm="135475998"), "Its OpenStreetMap id, such as w135475998"),
-        (lambda f: f["properties"].update(sources=["a-book"]), "source 'a-book' isn't in this place's datapackage.json"),
+        (
+            lambda f: f["properties"]["evidence"]["details"].update(sources=["a-book"]),
+            "source 'a-book' isn't in this place's datapackage.json",
+        ),
         (lambda f: f["properties"].update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
-        (lambda f: f["properties"].update(photos=[1]), "photo 1 isn't in this place's photos.csv"),
+        (lambda f: f["properties"].update(photos=["own-1"]), "photo own-1 isn't in this place's photos.csv"),
+        (lambda f: f["properties"].update(photos=["13926973"]), "such as commons-13926973 for a page on Wikimedia Commons"),
+        (lambda f: f["properties"]["evidence"].pop("heights"), "needs to say how 'heights' is known"),
+        (lambda f: f["properties"]["evidence"].pop("start_date"), "needs to say how 'start_date' is known"),
+        (lambda f: f["properties"]["evidence"].update(hieghts={"basis": "guess"}), "The nearest are: heights"),
+        (lambda f: f["properties"].update(events=[{"date": "1820", "what": "other", "sources": ["wikipedia"]}]), "needs 'note'"),
+        (
+            lambda f: f["geometry"].update(type="Polygon", coordinates=[[[-1, 53], [-1, 54], [0, 53], [-1, 53]]]),
+            "should be 'Point'",
+        ),
         (lambda f: f["properties"].update(start_date="about 1765"), "Extended Date/Time Format"),
         (lambda f: f.update(id="dial"), "Make it 'sundial', the same as the file's name"),
         (lambda f: f["geometry"].update(coordinates=[53.26, -1.06]), "Longitude comes first, then latitude"),
@@ -88,12 +103,30 @@ def test_buildings_have_plain_names(folder, name):
     assert "give it a plain name" in problems(folder)
 
 
-@pytest.mark.parametrize("ids", [{"osm": "w1;w2"}, {"listing": ["NHLE 1370437"]}, {"wikidata": "Q1"}])
+@pytest.mark.parametrize("ids", [{"osm": "w1;w2"}, {"wikidata": "Q1"}])
 def test_two_files_cannot_claim_the_same_id(folder, ids):
     change(folder / SUNDIAL, lambda f: f["properties"].update(ids))
     shutil.copy(folder / SUNDIAL, folder / "buildings/another.geojson")
     change(folder / "buildings/another.geojson", lambda f: f.update(id="another"))
     assert "is in another.geojson already. If they are the same building, keep one file" in problems(folder)
+
+
+def test_one_list_entry_can_cover_two_buildings(folder):
+    shutil.copy(folder / SUNDIAL, folder / "buildings/another.geojson")
+    change(folder / "buildings/another.geojson", lambda f: f.update(id="another"))
+    assert problems(folder) == ""
+
+
+def test_a_building_needs_no_shape(folder):
+    outline = [[[-1.06, 53.265], [-1.0598, 53.265], [-1.0598, 53.2651], [-1.06, 53.265]]]
+    change(folder / SUNDIAL, lambda f: f.pop("model"))
+    change(folder / SUNDIAL, lambda f: f["geometry"].update(type="Polygon", coordinates=outline))
+    change(folder / SUNDIAL, lambda f: [f["properties"].pop(name) for name in ("ele", "how")])
+    assert problems(folder) == ""
+    place = Place(folder)
+    page = make_page(place, Scene(place).everything())
+    assert "model" not in page["guide"][0] and page["guide"][0]["view"]
+    assert _building(place, place.buildings[0])["geometry"]["type"] == "Polygon"
 
 
 @pytest.mark.parametrize("name", ["photos", "sources", "walk"])
