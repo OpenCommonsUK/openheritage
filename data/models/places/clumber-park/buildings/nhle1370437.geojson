@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "id": "nhle1370437",
+  "geometry": {"type": "Point", "coordinates": [-1.06274001, 53.26429228]},
+  "properties": {
+    "name": "Sundial",
+    "group": "Gardens",
+    "amenity": "clock",
+    "display": "sundial",
+    "ref:GB:nhle": "1370437",
+    "ele": 36.86,
+    "description": "A bronze sundial on a stone pedestal and steps, on the lawn south of the old vicarage with the chapel behind.",
+    "how": "Position from its listing. The shape is drawn from photographs, and sizes are estimates.",
+    "guessed": ["Sizes"],
+    "sources": ["historic-england-list", "wikimedia-commons", "environment-agency-lidar"],
+    "photos": [12929083, 12935425],
+    "view": {"center": [-1.06274741, 53.26429683], "zoom": 20.8, "pitch": 70, "bearing": 0}
+  },
+  "model": {
+    "turn": 0,
+    "sections": [
+      {
+        "name": "Sundial",
+        "parts": [
+          {"shape": "turned", "at": [0, 0, -0.3], "profile": [[1, 0], [1, 0.5]], "sides": 16, "material": "ashlar", "cap": "ashlar"},
+          {"shape": "turned", "at": [0, 0, 0.2], "profile": [[0.7, 0], [0.7, 0.2]], "sides": 16, "material": "ashlar", "cap": "ashlar"},
+          {"shape": "box", "from": [-0.22, -0.22, 0.4], "to": [0.22, 0.22, 1.5], "material": "ashlar"},
+          {"shape": "turned", "at": [0, 0, 1.5], "profile": [[0.42, 0], [0.42, 0.15]], "sides": 8, "material": "ashlar", "cap": "iron"}
+        ]
+      }
+    ]
+  }
+}

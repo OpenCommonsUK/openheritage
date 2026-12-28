@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Rudbeckia",
+  "scientificName": "Rudbeckia fulgida",
+  "group": "flower",
+  "form": "daisy",
+  "leaf": "daisy",
+  "colours": {"spring": "#7a9a50", "summer": "#5f7f3e", "autumn": "#7f7c44", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#e0a92e", "season": "summer", "amount": 0.8}
+}

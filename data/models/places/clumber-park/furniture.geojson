@@ -1,0 +1,595 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04057609, 53.2745737]},
+      "properties": {"osm": "n1487620856", "barrier": "gate", "ele": 42.5, "direction": 55.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04958939, 53.2701442]},
+      "properties": {"osm": "n2997385487", "amenity": "bench", "ele": 34.97, "direction": 127.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05164399, 53.2726528]},
+      "properties": {"osm": "n2997385512", "amenity": "bench", "ele": 33.89, "direction": 41.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04443949, 53.2731014]},
+      "properties": {"osm": "n2997385513", "barrier": "gate", "ele": 41.38, "direction": 55.1}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04629739, 53.2717353]},
+      "properties": {"osm": "n2997385516", "amenity": "bench", "ele": 33.71, "direction": 29.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04858889, 53.273057]},
+      "properties": {"osm": "n2997385518", "amenity": "bench", "ele": 33.95, "direction": 224.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.03014029, 53.2650135]},
+      "properties": {"osm": "n2997506754", "barrier": "gate", "ele": 50.93, "direction": 41.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04525759, 53.2737658]},
+      "properties": {"osm": "n9382951519", "amenity": "post_box", "ele": 43.75, "direction": 293.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04527239, 53.2737442]},
+      "properties": {"osm": "n9382951520", "amenity": "post_box", "ele": 43.68, "direction": 293.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05477599, 53.2682339]},
+      "properties": {"osm": "n9480289572", "tourism": "information", "information": "board", "ele": 37.24, "direction": 119.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05442669, 53.2697242]},
+      "properties": {"osm": "n12848660278", "amenity": "bench", "ele": 44.67, "direction": 265.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04541919, 53.2688903]},
+      "properties": {"osm": "n12851122293", "amenity": "bench", "ele": 34.67, "direction": 331.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04362069, 53.2700589]},
+      "properties": {"osm": "n12851122294", "amenity": "bench", "ele": 34.63, "direction": 274.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04386339, 53.2694401]},
+      "properties": {"osm": "n12851122298", "amenity": "bench", "ele": 34.15, "direction": 296.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05672119, 53.2777892]},
+      "properties": {"osm": "n12851122299", "barrier": "gate", "ele": 36.93, "direction": 351.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05343139, 53.2753746]},
+      "properties": {"osm": "n12851122601", "amenity": "bench", "ele": 33.68, "direction": 320.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04183549, 53.2830553]},
+      "properties": {"osm": "n12851122602", "amenity": "bench", "ele": 48.79, "direction": 326.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04535869, 53.2712427]},
+      "properties": {"osm": "n12851122604", "amenity": "bench", "ele": 34.77, "direction": 211.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05034729, 53.2721351]},
+      "properties": {"osm": "n12851122605", "amenity": "bench", "ele": 33.84, "direction": 219.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04821449, 53.2707186]},
+      "properties": {"osm": "n12851122606", "amenity": "bench", "ele": 35.5, "direction": 309.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.03963529, 53.2701841]},
+      "properties": {"osm": "n12851122609", "amenity": "bench", "ele": 29.45, "direction": 252.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04457889, 53.2690195]},
+      "properties": {"osm": "n12851122611", "amenity": "bench", "ele": 32.72, "direction": 332.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.03066579, 53.2652991]},
+      "properties": {"osm": "n12872988995", "barrier": "gate", "ele": 51.72, "direction": 41.1}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.03873779, 53.2687465]},
+      "properties": {"osm": "n12872988997", "barrier": "gate", "ele": 33.79, "direction": 12.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04724679, 53.2685294]},
+      "properties": {"osm": "n12873063041", "amenity": "bench", "ele": 34.57, "direction": 155.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04752549, 53.2683049]},
+      "properties": {"osm": "n12873063048", "amenity": "bench", "ele": 34.43, "direction": 115.1}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04588369, 53.2686694]},
+      "properties": {"osm": "n12873063050", "amenity": "bench", "ele": 34.19, "direction": 311.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05930649, 53.2488721]},
+      "properties": {"osm": "n286468805", "barrier": "gate", "ele": 60.73, "direction": 160.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06760409, 53.2592129]},
+      "properties": {"osm": "n367537089", "tourism": "information", "information": "board", "ele": 33.68, "direction": 318.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.09290699, 53.248762]},
+      "properties": {"osm": "n950307569", "amenity": "post_box", "ele": 38.06, "direction": 58.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.08562069, 53.2529605]},
+      "properties": {"osm": "n950307984", "barrier": "gate", "ele": 38.86, "direction": 197.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07447689, 53.268455]},
+      "properties": {"osm": "n1460505106", "barrier": "gate", "ele": 45.39, "direction": 69.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06420599, 53.2641074]},
+      "properties": {"osm": "n1487929873", "barrier": "gate", "ele": 38.3, "direction": 138.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05497459, 53.2679408]},
+      "properties": {"osm": "n1488469950", "barrier": "gate", "ele": 37.28, "direction": 190.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06221869, 53.2655203]},
+      "properties": {"osm": "n2454562571", "barrier": "gate", "ele": 39.35, "direction": 327.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06336639, 53.2641665]},
+      "properties": {"osm": "n2454832106", "barrier": "gate", "ele": 37.22, "direction": 55.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06390379, 53.2461371]},
+      "properties": {"osm": "n2720159191", "amenity": "bench", "ele": 65.84, "direction": 130.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.08908039, 53.2440259]},
+      "properties": {"osm": "n2720197421", "barrier": "gate", "ele": 55.08, "direction": 247.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05876739, 53.2473819]},
+      "properties": {"osm": "n2721081169", "barrier": "gate", "ele": 60.73, "direction": 213.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05867349, 53.2492442]},
+      "properties": {"osm": "n2721088215", "tourism": "information", "information": "board", "ele": 62.23, "direction": 234.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05963069, 53.2647683]},
+      "properties": {"osm": "n2997418127", "amenity": "bench", "ele": 33.53, "direction": 134.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05603649, 53.2667064]},
+      "properties": {"osm": "n2997418130", "amenity": "bench", "ele": 34.42, "direction": 155.1}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05557639, 53.2668252]},
+      "properties": {"osm": "n2997418131", "amenity": "bench", "ele": 34.33, "direction": 154.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05668919, 53.2665701]},
+      "properties": {"osm": "n2997419934", "amenity": "bench", "ele": 34.94, "direction": 157.1}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05722969, 53.2664405]},
+      "properties": {"osm": "n2997419935", "amenity": "bench", "ele": 35.69, "direction": 159.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05714689, 53.2663999]},
+      "properties": {"osm": "n2997419936", "amenity": "bench", "ele": 34.81, "direction": 339.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06306389, 53.263384]},
+      "properties": {"osm": "n2997419940", "amenity": "bench", "ele": 36.11, "direction": 144.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06349409, 53.2631895]},
+      "properties": {"osm": "n2997419941", "amenity": "bench", "ele": 35.71, "direction": 144.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05995259, 53.2646213]},
+      "properties": {"osm": "n2997419944", "amenity": "bench", "ele": 33.57, "direction": 134.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06989969, 53.2686379]},
+      "properties": {"osm": "n2997419946", "barrier": "gate", "ele": 52.27, "direction": 64.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06913549, 53.267083]},
+      "properties": {"osm": "n6990645312", "amenity": "post_box", "ele": 49.15, "direction": 50.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.09313249, 53.2492569]},
+      "properties": {"osm": "n8187174749", "barrier": "gate", "ele": 40.25, "direction": 251.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05632139, 53.2673184]},
+      "properties": {"osm": "n12848660275", "amenity": "bench", "ele": 37.24, "direction": 152.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05716829, 53.2670779]},
+      "properties": {"osm": "n12848660276", "amenity": "bench", "ele": 37.84, "direction": 157.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05929009, 53.2662655]},
+      "properties": {"osm": "n12848660277", "amenity": "bench", "ele": 38.04, "direction": 140.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06586929, 53.2676736]},
+      "properties": {"osm": "n12848660279", "amenity": "bench", "ele": 47.38, "direction": 60.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05966579, 53.2660904]},
+      "properties": {"osm": "n12848660280", "amenity": "bench", "ele": 38.35, "direction": 158.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05831309, 53.2668277]},
+      "properties": {"osm": "n12848660281", "amenity": "bench", "ele": 38.62, "direction": 163.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06564339, 53.267298]},
+      "properties": {"osm": "n12848660282", "amenity": "bench", "ele": 46.16, "direction": 65.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07099249, 53.2630148]},
+      "properties": {"osm": "n12848911394", "amenity": "bench", "ele": 36.45, "direction": 307.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06623909, 53.261754]},
+      "properties": {"osm": "n12848911395", "amenity": "bench", "ele": 37.06, "direction": 322.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06568599, 53.2622543]},
+      "properties": {"osm": "n12848911396", "amenity": "bench", "ele": 36.45, "direction": 132.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07434449, 53.263463]},
+      "properties": {"osm": "n12848911398", "amenity": "bench", "ele": 41.99, "direction": 76.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05941759, 53.2669577]},
+      "properties": {"osm": "n12850642951", "amenity": "bench", "ele": 39.94, "direction": 149.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05792469, 53.2674049]},
+      "properties": {"osm": "n12850642953", "amenity": "bench", "ele": 38.99, "direction": 167.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06364409, 53.2651134]},
+      "properties": {"osm": "n12850642954", "amenity": "bench", "ele": 40.41, "direction": 153.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06324909, 53.2652105]},
+      "properties": {"osm": "n12850642955", "amenity": "bench", "ele": 39.87, "direction": 149.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05708249, 53.2675194]},
+      "properties": {"osm": "n12850642956", "amenity": "bench", "ele": 38.43, "direction": 166.1}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06275099, 53.2632604]},
+      "properties": {"osm": "n12850642957", "amenity": "bench", "ele": 34.69, "direction": 145.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06302809, 53.2631473]},
+      "properties": {"osm": "n12850642958", "amenity": "bench", "ele": 34.74, "direction": 144.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07442019, 53.2577192]},
+      "properties": {"osm": "n12853189733", "amenity": "bench", "ele": 40.2, "direction": 305.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06789519, 53.2590252]},
+      "properties": {"osm": "n12873063023", "amenity": "bench", "ele": 33.94, "direction": 318.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06812989, 53.2588897]},
+      "properties": {"osm": "n12873063026", "leisure": "picnic_table", "ele": 33.94, "direction": 315.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06806709, 53.258923]},
+      "properties": {"osm": "n12873063027", "leisure": "picnic_table", "ele": 33.98, "direction": 315.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06514679, 53.2610423]},
+      "properties": {"osm": "n12873063028", "amenity": "bench", "ele": 34.19, "direction": 142.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05650259, 53.2614024]},
+      "properties": {"osm": "n12873063029", "amenity": "bench", "ele": 36.89, "direction": 152.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05899659, 53.2631571]},
+      "properties": {"osm": "n12873063030", "amenity": "bench", "ele": 35.58, "direction": 337.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06767929, 53.2590585]},
+      "properties": {"osm": "n12873063031", "amenity": "bench", "ele": 34.51, "direction": 318.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06084559, 53.2606795]},
+      "properties": {"osm": "n12873063033", "amenity": "bench", "ele": 37.22, "direction": 165.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06800449, 53.2589558]},
+      "properties": {"osm": "n12873063034", "leisure": "picnic_table", "ele": 33.98, "direction": 315.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06156689, 53.2604554]},
+      "properties": {"osm": "n12873063035", "amenity": "bench", "ele": 38.17, "direction": 309.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06782909, 53.2590615]},
+      "properties": {"osm": "n12873063036", "amenity": "bench", "ele": 34, "direction": 318.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06055899, 53.2623913]},
+      "properties": {"osm": "n12873063037", "amenity": "bench", "ele": 34.01, "direction": 102.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06322979, 53.2618905]},
+      "properties": {"osm": "n12873063038", "amenity": "bench", "ele": 34.19, "direction": 154.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06235509, 53.2620933]},
+      "properties": {"osm": "n12873063039", "amenity": "bench", "ele": 34.15, "direction": 158.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05719879, 53.2641751]},
+      "properties": {"osm": "n12873063040", "amenity": "bench", "ele": 37.78, "direction": 302.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05862259, 53.263284]},
+      "properties": {"osm": "n12873063043", "amenity": "bench", "ele": 35.54, "direction": 323.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06245909, 53.2620673]},
+      "properties": {"osm": "n12873063044", "amenity": "bench", "ele": 34.1, "direction": 158.5}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06174309, 53.2621374]},
+      "properties": {"osm": "n12873063045", "amenity": "bench", "ele": 34.64, "direction": 347.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05764379, 53.2640377]},
+      "properties": {"osm": "n12873063046", "amenity": "bench", "ele": 35.42, "direction": 135.1}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05517019, 53.2633415]},
+      "properties": {"osm": "n12883291427", "barrier": "gate", "ele": 40.52, "direction": 354.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.08301839, 53.2773517]},
+      "properties": {"osm": "n175882918", "tourism": "information", "information": "guidepost", "ele": 57.15, "direction": 48.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05790479, 53.2895513]},
+      "properties": {"osm": "n317463817", "barrier": "gate", "ele": 58.19, "direction": 165.9}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07171479, 53.2697486]},
+      "properties": {"osm": "n2453587954", "barrier": "gate", "ele": 53.88, "direction": 135.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06485629, 53.2685178]},
+      "properties": {"osm": "n2455830973", "barrier": "gate", "ele": 48.58, "direction": 240.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06200099, 53.2693143]},
+      "properties": {"osm": "n2455830981", "barrier": "gate", "ele": 47.46, "direction": 155.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.08295279, 53.2774148]},
+      "properties": {"osm": "n2997455605", "amenity": "bench", "ele": 57.09, "direction": 228.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06301039, 53.2792508]},
+      "properties": {"osm": "n2997485063", "barrier": "gate", "ele": 39.5, "direction": 24.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.08982019, 53.2823361]},
+      "properties": {"osm": "n2997485073", "barrier": "gate", "ele": 50.99, "direction": 286.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06421659, 53.2685235]},
+      "properties": {"osm": "n6992108366", "barrier": "gate", "ele": 47.65, "direction": 240.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06567939, 53.2720581]},
+      "properties": {"osm": "n12348634977", "barrier": "gate", "ele": 52.27, "direction": 316.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05807929, 53.2779394]},
+      "properties": {"osm": "n12851122300", "amenity": "bench", "ele": 36.77, "direction": 211.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.06232719, 53.2791276]},
+      "properties": {"osm": "n12851122603", "barrier": "gate", "ele": 39.15, "direction": 21.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07767379, 53.2689885]},
+      "properties": {"osm": "n12853189735", "amenity": "bench", "ele": 43.57, "direction": 52.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.08507979, 53.2765942]},
+      "properties": {"osm": "n12853189738", "amenity": "bench", "ele": 62.45, "direction": 145.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07589509, 53.2726414]},
+      "properties": {"osm": "n12853189747", "amenity": "bench", "ele": 51.62, "direction": 233.2}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07637179, 53.2680572]},
+      "properties": {"osm": "n12853189748", "amenity": "bench", "ele": 42.8, "direction": 191.6}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.07046949, 53.2697166]},
+      "properties": {"osm": "n13132741470", "barrier": "gate", "ele": 53.82, "direction": 139.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05800849, 53.2896058]},
+      "properties": {"osm": "n13180555009", "tourism": "information", "information": "guidepost", "ele": 58.28, "direction": 319.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.02891039, 53.2604088]},
+      "properties": {"osm": "n2721218531", "barrier": "gate", "ele": 39.52, "direction": 169.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05496459, 53.266948]},
+      "properties": {"osm": "n2997418128", "amenity": "bench", "ele": 34.23, "direction": 154.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05497799, 53.2669632]},
+      "properties": {"osm": "n2997418132", "amenity": "bench", "ele": 34.41, "direction": 154.3}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.02924029, 53.2648872]},
+      "properties": {"osm": "n2997506750", "barrier": "gate", "ele": 51.58, "direction": 275.8}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.03039199, 53.2652005]},
+      "properties": {"osm": "n12872988996", "amenity": "bench", "ele": 50.92, "direction": 221.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05047149, 53.2661726]},
+      "properties": {"osm": "n12873063025", "amenity": "bench", "ele": 34.13, "direction": 339.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.04893649, 53.2673089]},
+      "properties": {"osm": "n12873063047", "amenity": "bench", "ele": 36.29, "direction": 113.7}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.02961509, 53.2632439]},
+      "properties": {"osm": "n12873063049", "barrier": "gate", "ele": 46.61, "direction": 87.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [-1.05338569, 53.265586]},
+      "properties": {"osm": "n12873063051", "amenity": "bench", "ele": 33.38, "direction": 336.3}
+    }
+  ]
+}

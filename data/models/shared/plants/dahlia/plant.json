@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Dahlia",
+  "scientificName": "Dahlia",
+  "group": "flower",
+  "form": "daisy",
+  "leaf": "daisy",
+  "colours": {"spring": null, "summer": "#4f7038", "autumn": "#5b6a38", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#c23a4e", "season": "summer", "amount": 0.7}
+}

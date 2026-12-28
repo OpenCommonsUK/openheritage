@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "cream-paint",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.82, 0.7818, 0.673, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Cream painted wood or plaster", "paint": "cream", "metres_per_repeat": [2, 2]}
+    }
+  ]
+}

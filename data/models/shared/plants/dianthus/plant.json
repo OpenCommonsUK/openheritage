@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Pink",
+  "scientificName": "Dianthus",
+  "group": "flower",
+  "form": "mat",
+  "leaf": "blade",
+  "colours": {"spring": "#9bb09a", "summer": "#92a792", "autumn": "#8fa18d", "winter": "#8a9a88"},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#dd86ac", "season": "summer", "amount": 0.4}
+}

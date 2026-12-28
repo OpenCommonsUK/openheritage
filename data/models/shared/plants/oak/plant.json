@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Oak",
+  "scientificName": "Quercus robur / petraea",
+  "group": "tree",
+  "form": "spreading",
+  "leaf": "broad",
+  "colours": {"spring": "#93994b", "summer": "#577031", "autumn": "#a87836", "winter": null},
+  "bark": "#645748"
+}

@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Red oak",
+  "scientificName": "Quercus rubra",
+  "group": "tree",
+  "form": "round",
+  "leaf": "broad",
+  "colours": {"spring": "#a3a552", "summer": "#5d7536", "autumn": "#b0502c", "winter": null},
+  "bark": "#6d6457"
+}

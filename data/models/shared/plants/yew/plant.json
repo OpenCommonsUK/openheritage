@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Yew",
+  "scientificName": "Taxus baccata",
+  "group": "tree",
+  "form": "yew",
+  "leaf": "spray",
+  "colours": {"spring": "#3d5531", "summer": "#33492a", "autumn": "#314628", "winter": "#2f4327"},
+  "bark": "#6e4a3a"
+}

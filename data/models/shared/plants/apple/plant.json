@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Apple",
+  "scientificName": "Malus domestica",
+  "group": "fruit",
+  "form": "goblet",
+  "leaf": "broad",
+  "colours": {"spring": "#8fae55", "summer": "#6b8740", "autumn": "#b39a42", "winter": null},
+  "bark": "#6f6152",
+  "flower": {"colour": "#f7e4e6", "season": "spring", "amount": 0.62}
+}

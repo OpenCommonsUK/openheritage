@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Sycamore",
+  "scientificName": "Acer pseudoplatanus",
+  "group": "tree",
+  "form": "round",
+  "leaf": "broad",
+  "colours": {"spring": "#87a247", "summer": "#546e32", "autumn": "#a98f3f", "winter": null},
+  "bark": "#7d7365"
+}

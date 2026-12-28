@@ -1,0 +1,8 @@
+{
+  "vernacularName": "Evergreen tree, kind not recorded",
+  "group": "tree",
+  "form": "pine",
+  "leaf": "tuft",
+  "colours": {"spring": "#48633a", "summer": "#435e38", "autumn": "#435c38", "winter": "#3e5636"},
+  "bark": "#7a5a44"
+}

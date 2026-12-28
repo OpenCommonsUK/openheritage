@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Hardy geranium",
+  "scientificName": "Geranium",
+  "group": "flower",
+  "form": "mound",
+  "leaf": "daisy",
+  "colours": {"spring": "#7a9a50", "summer": "#66883f", "autumn": "#a36a3c", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#7f73c0", "season": "summer", "amount": 0.42}
+}

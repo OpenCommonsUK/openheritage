@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "tracery-window",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0987, 0.1166, 0.145, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Large church window with stone tracery. Stretched once over the opening", "paint": "tracery"}
+    }
+  ]
+}

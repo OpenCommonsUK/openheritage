@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Wall-trained fruit",
+  "scientificName": "Prunus, Pyrus, Malus",
+  "group": "fruit",
+  "form": "fan",
+  "leaf": "broad",
+  "colours": {"spring": "#8fae55", "summer": "#648238", "autumn": "#b48f3c", "winter": null},
+  "bark": "#6a5648",
+  "flower": {"colour": "#f2d3da", "season": "spring", "amount": 0.5}
+}

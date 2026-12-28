@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Delphinium",
+  "scientificName": "Delphinium elatum",
+  "group": "flower",
+  "form": "spike",
+  "leaf": "spire",
+  "colours": {"spring": "#6f9250", "summer": "#5b7d44", "autumn": "#8a8450", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#5a63b8", "season": "summer", "amount": 1}
+}

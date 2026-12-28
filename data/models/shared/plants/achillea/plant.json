@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Yarrow",
+  "scientificName": "Achillea",
+  "group": "flower",
+  "form": "daisy",
+  "leaf": "daisy",
+  "colours": {"spring": "#8aa06a", "summer": "#7a915a", "autumn": "#8f8656", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#dcb63c", "season": "summer", "amount": 0.75}
+}

@@ -1,0 +1,334 @@
+{
+  "type": "Feature",
+  "id": "nhle1156026",
+  "geometry": {"type": "Point", "coordinates": [-1.02915105, 53.26485957]},
+  "properties": {
+    "name": "Normanton Gate",
+    "group": "Buildings",
+    "barrier": "gate",
+    "ref:GB:nhle": "1156026",
+    "start_date": "1700~",
+    "ele": 51.61,
+    "description": "Banded stone piers that are older than the park. They came from Shireoaks Hall in the early 20th century.",
+    "how": "Position from its listing. The piers, niches and side walls are drawn from two photographs, so sizes are estimates.",
+    "guessed": ["Sizes"],
+    "sources": ["historic-england-list", "wikimedia-commons", "wikipedia"],
+    "photos": [9198496, 13378580],
+    "view": {"center": [-1.02915095, 53.26486407], "zoom": 20.2, "pitch": 66, "bearing": 85}
+  },
+  "model": {
+    "turn": 85,
+    "sections": [
+      {
+        "name": "Piers",
+        "parts": [
+          {"shape": "box", "from": [-5, -0.95, -1], "to": [-3.1, 0.95, 0.28], "material": "ashlar"},
+          {"shape": "box", "from": [-4.9, -0.85, 0.28], "to": [-3.2, 0.85, 3.62], "material": "stone"},
+          {
+            "shape": "wall",
+            "from": [-4.9, -0.87],
+            "to": [-3.2, -0.87],
+            "z": [0.28, 3.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 0.85, "width": 0.86, "sill": 1.42, "spring": 2.72, "steps": 12},
+                "depth": 0.34,
+                "back": "ashlar",
+                "reveal": "ashlar",
+                "ring": {"width": 0.16, "material": "ashlar", "proud": 0.05, "above": 1.42},
+                "sill": {"material": "ashlar", "proud": 0.1}
+              }
+            ]
+          },
+          {
+            "shape": "box",
+            "from": [0, 0, 0.42],
+            "to": [0.84, 0.09, 1.05],
+            "material": "rock-faced-stone",
+            "places": [[-4.47, -0.94, 0], [-4.47, 0.85, 0]]
+          },
+          {
+            "shape": "wall",
+            "from": [-3.2, 0.87],
+            "to": [-4.9, 0.87],
+            "z": [0.28, 3.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 0.85, "width": 0.86, "sill": 1.42, "spring": 2.72, "steps": 12},
+                "depth": 0.34,
+                "back": "ashlar",
+                "reveal": "ashlar",
+                "ring": {"width": 0.16, "material": "ashlar", "proud": 0.05, "above": 1.42},
+                "sill": {"material": "ashlar", "proud": 0.1}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pier corner stones",
+        "parts": [
+          {
+            "shape": "box",
+            "from": [0, 0, 0],
+            "to": [0.35, 0.07, 0.28],
+            "material": "ashlar",
+            "places": [
+              [-4.95, -0.92, 0.3], [-3.5, -0.92, 0.3], [-4.95, -0.92, 0.96], [-3.5, -0.92, 0.96], [-4.95, -0.92, 1.62], [-3.5, -0.92, 1.62],
+              [-4.95, -0.92, 2.28], [-3.5, -0.92, 2.28], [-4.95, -0.92, 2.94], [-3.5, -0.92, 2.94], [-4.95, 0.85, 0.3], [-3.5, 0.85, 0.3],
+              [-4.95, 0.85, 0.96], [-3.5, 0.85, 0.96], [-4.95, 0.85, 1.62], [-3.5, 0.85, 1.62], [-4.95, 0.85, 2.28], [-3.5, 0.85, 2.28],
+              [-4.95, 0.85, 2.94], [-3.5, 0.85, 2.94]
+            ]
+          },
+          {
+            "shape": "box",
+            "from": [0, 0, 0],
+            "to": [0.47, 0.07, 0.28],
+            "material": "ashlar",
+            "places": [
+              [-4.95, -0.92, 0.63], [-3.62, -0.92, 0.63], [-4.95, -0.92, 1.29], [-3.62, -0.92, 1.29], [-4.95, -0.92, 1.95], [-3.62, -0.92, 1.95],
+              [-4.95, -0.92, 2.61], [-3.62, -0.92, 2.61], [-4.95, -0.92, 3.27], [-3.62, -0.92, 3.27], [-4.95, 0.85, 0.63], [-3.62, 0.85, 0.63],
+              [-4.95, 0.85, 1.29], [-3.62, 0.85, 1.29], [-4.95, 0.85, 1.95], [-3.62, 0.85, 1.95], [-4.95, 0.85, 2.61], [-3.62, 0.85, 2.61],
+              [-4.95, 0.85, 3.27], [-3.62, 0.85, 3.27]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pier capitals",
+        "parts": [
+          {
+            "shape": "box",
+            "from": [0, 0, 3.78],
+            "to": [1.24, 0.06, 4.28],
+            "material": "rock-faced-stone",
+            "places": [[-4.67, -0.91, 0], [-4.67, 0.85, 0]]
+          }
+        ]
+      },
+      {
+        "name": "Pier mouldings",
+        "parts": [
+          {"shape": "box", "from": [-5.02, -0.97, 1.12], "to": [-3.08, 0.97, 1.32], "material": "ashlar"},
+          {"shape": "box", "from": [-5.04, -0.99, 3.56], "to": [-3.06, 0.99, 3.76], "material": "ashlar"},
+          {"shape": "box", "from": [-5.02, -0.97, 4.36], "to": [-3.08, 0.97, 4.48], "material": "ashlar"},
+          {"shape": "box", "from": [-5.16, -1.11, 4.48], "to": [-2.94, 1.11, 4.62], "material": "ashlar"}
+        ]
+      },
+      {
+        "name": "Pier tops",
+        "parts": [
+          {"shape": "box", "from": [-4.9, -0.85, 3.7], "to": [-3.2, 0.85, 4.4], "material": "stone"},
+          {
+            "shape": "mesh",
+            "material": "ashlar",
+            "points": [
+              [-5.16, -1.11, 4.62], [-2.94, -1.11, 4.62], [-4.05, -1.11, 5.24], [-4.05, 1.11, 5.24], [-2.94, 1.11, 4.62], [-5.16, 1.11, 4.62],
+              [-2.86, -1.19, 4.62], [-2.86, 1.19, 4.62], [-4.05, 1.19, 5.32], [-4.05, -1.19, 5.32], [-5.24, 1.19, 4.62], [-5.24, -1.19, 4.62]
+            ],
+            "faces": [[0, 1, 2], [3, 4, 5], [6, 7, 8, 9], [10, 11, 9, 8]]
+          }
+        ]
+      },
+      {
+        "name": "Flanking walls",
+        "parts": [
+          {
+            "shape": "wall",
+            "from": [-9.5, -0.32],
+            "to": [-4.9, -0.32],
+            "z": [-1, 2.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 2.3, "width": 2.9, "sill": 0.28, "spring": 0.95, "steps": 18},
+                "depth": 0.16,
+                "back": "steetley-stone",
+                "ring": {"width": 0.42, "material": "ashlar", "proud": 0.06, "above": 0.95}
+              }
+            ]
+          },
+          {
+            "shape": "wall",
+            "from": [-4.9, 0.32],
+            "to": [-9.5, 0.32],
+            "z": [-1, 2.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 2.3, "width": 2.9, "sill": 0.28, "spring": 0.95, "steps": 18},
+                "depth": 0.16,
+                "back": "steetley-stone",
+                "ring": {"width": 0.42, "material": "ashlar", "proud": 0.06, "above": 0.95}
+              }
+            ]
+          },
+          {"shape": "box", "from": [-9.5, -0.44, 2.62], "to": [-4.9, 0.44, 2.84], "material": "ashlar"},
+          {"shape": "box", "from": [-9.5, -0.4, -1], "to": [-4.9, 0.4, 0.28], "material": "ashlar"},
+          {"shape": "box", "from": [-9.86, -0.5, -1], "to": [-9.14, 0.5, 2.9], "material": "stone"},
+          {"shape": "box", "from": [-9.96, -0.6, 2.9], "to": [-9.04, 0.6, 3.12], "material": "ashlar"}
+        ]
+      },
+      {
+        "name": "Piers",
+        "at": [0, 0, 0.047],
+        "parts": [
+          {"shape": "box", "from": [3.1, -0.95, -1], "to": [5, 0.95, 0.28], "material": "ashlar"},
+          {"shape": "box", "from": [3.2, -0.85, 0.28], "to": [4.9, 0.85, 3.62], "material": "stone"},
+          {
+            "shape": "wall",
+            "from": [3.2, -0.87],
+            "to": [4.9, -0.87],
+            "z": [0.28, 3.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 0.85, "width": 0.86, "sill": 1.42, "spring": 2.72, "steps": 12},
+                "depth": 0.34,
+                "back": "ashlar",
+                "reveal": "ashlar",
+                "ring": {"width": 0.16, "material": "ashlar", "proud": 0.05, "above": 1.42},
+                "sill": {"material": "ashlar", "proud": 0.1}
+              }
+            ]
+          },
+          {
+            "shape": "box",
+            "from": [0, 0, 0.42],
+            "to": [0.84, 0.09, 1.05],
+            "material": "rock-faced-stone",
+            "places": [[3.63, -0.94, 0], [3.63, 0.85, 0]]
+          },
+          {
+            "shape": "wall",
+            "from": [4.9, 0.87],
+            "to": [3.2, 0.87],
+            "z": [0.28, 3.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 0.85, "width": 0.86, "sill": 1.42, "spring": 2.72, "steps": 12},
+                "depth": 0.34,
+                "back": "ashlar",
+                "reveal": "ashlar",
+                "ring": {"width": 0.16, "material": "ashlar", "proud": 0.05, "above": 1.42},
+                "sill": {"material": "ashlar", "proud": 0.1}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pier corner stones",
+        "at": [0, 0, 0.047],
+        "parts": [
+          {
+            "shape": "box",
+            "from": [0, 0, 0],
+            "to": [0.35, 0.07, 0.28],
+            "material": "ashlar",
+            "places": [
+              [3.15, -0.92, 0.3], [4.6, -0.92, 0.3], [3.15, -0.92, 0.96], [4.6, -0.92, 0.96], [3.15, -0.92, 1.62], [4.6, -0.92, 1.62],
+              [3.15, -0.92, 2.28], [4.6, -0.92, 2.28], [3.15, -0.92, 2.94], [4.6, -0.92, 2.94], [3.15, 0.85, 0.3], [4.6, 0.85, 0.3],
+              [3.15, 0.85, 0.96], [4.6, 0.85, 0.96], [3.15, 0.85, 1.62], [4.6, 0.85, 1.62], [3.15, 0.85, 2.28], [4.6, 0.85, 2.28], [3.15, 0.85, 2.94],
+              [4.6, 0.85, 2.94]
+            ]
+          },
+          {
+            "shape": "box",
+            "from": [0, 0, 0],
+            "to": [0.47, 0.07, 0.28],
+            "material": "ashlar",
+            "places": [
+              [3.15, -0.92, 0.63], [4.48, -0.92, 0.63], [3.15, -0.92, 1.29], [4.48, -0.92, 1.29], [3.15, -0.92, 1.95], [4.48, -0.92, 1.95],
+              [3.15, -0.92, 2.61], [4.48, -0.92, 2.61], [3.15, -0.92, 3.27], [4.48, -0.92, 3.27], [3.15, 0.85, 0.63], [4.48, 0.85, 0.63],
+              [3.15, 0.85, 1.29], [4.48, 0.85, 1.29], [3.15, 0.85, 1.95], [4.48, 0.85, 1.95], [3.15, 0.85, 2.61], [4.48, 0.85, 2.61],
+              [3.15, 0.85, 3.27], [4.48, 0.85, 3.27]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Pier capitals",
+        "at": [0, 0, 0.047],
+        "parts": [
+          {
+            "shape": "box",
+            "from": [0, 0, 3.78],
+            "to": [1.24, 0.06, 4.28],
+            "material": "rock-faced-stone",
+            "places": [[3.43, -0.91, 0], [3.43, 0.85, 0]]
+          }
+        ]
+      },
+      {
+        "name": "Pier mouldings",
+        "at": [0, 0, 0.047],
+        "parts": [
+          {"shape": "box", "from": [3.08, -0.97, 1.12], "to": [5.02, 0.97, 1.32], "material": "ashlar"},
+          {"shape": "box", "from": [3.06, -0.99, 3.56], "to": [5.04, 0.99, 3.76], "material": "ashlar"},
+          {"shape": "box", "from": [3.08, -0.97, 4.36], "to": [5.02, 0.97, 4.48], "material": "ashlar"},
+          {"shape": "box", "from": [2.94, -1.11, 4.48], "to": [5.16, 1.11, 4.62], "material": "ashlar"}
+        ]
+      },
+      {
+        "name": "Pier tops",
+        "at": [0, 0, 0.047],
+        "parts": [
+          {"shape": "box", "from": [3.2, -0.85, 3.7], "to": [4.9, 0.85, 4.4], "material": "stone"},
+          {
+            "shape": "mesh",
+            "material": "ashlar",
+            "points": [
+              [2.94, -1.11, 4.62], [5.16, -1.11, 4.62], [4.05, -1.11, 5.24], [4.05, 1.11, 5.24], [5.16, 1.11, 4.62], [2.94, 1.11, 4.62],
+              [5.24, -1.19, 4.62], [5.24, 1.19, 4.62], [4.05, 1.19, 5.32], [4.05, -1.19, 5.32], [2.86, 1.19, 4.62], [2.86, -1.19, 4.62]
+            ],
+            "faces": [[0, 1, 2], [3, 4, 5], [6, 7, 8, 9], [10, 11, 9, 8]]
+          }
+        ]
+      },
+      {
+        "name": "Flanking walls",
+        "at": [0, 0, 0.047],
+        "parts": [
+          {
+            "shape": "wall",
+            "from": [4.9, -0.32],
+            "to": [9.5, -0.32],
+            "z": [-1, 2.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 2.3, "width": 2.9, "sill": 0.28, "spring": 0.95, "steps": 18},
+                "depth": 0.16,
+                "back": "steetley-stone",
+                "ring": {"width": 0.42, "material": "ashlar", "proud": 0.06, "above": 0.95}
+              }
+            ]
+          },
+          {
+            "shape": "wall",
+            "from": [9.5, 0.32],
+            "to": [4.9, 0.32],
+            "z": [-1, 2.62],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 2.3, "width": 2.9, "sill": 0.28, "spring": 0.95, "steps": 18},
+                "depth": 0.16,
+                "back": "steetley-stone",
+                "ring": {"width": 0.42, "material": "ashlar", "proud": 0.06, "above": 0.95}
+              }
+            ]
+          },
+          {"shape": "box", "from": [4.9, -0.44, 2.62], "to": [9.5, 0.44, 2.84], "material": "ashlar"},
+          {"shape": "box", "from": [4.9, -0.4, -1], "to": [9.5, 0.4, 0.28], "material": "ashlar"},
+          {"shape": "box", "from": [9.14, -0.5, -1], "to": [9.86, 0.5, 2.9], "material": "stone"},
+          {"shape": "box", "from": [9.04, -0.6, 2.9], "to": [9.96, 0.6, 3.12], "material": "ashlar"}
+        ]
+      }
+    ]
+  }
+}

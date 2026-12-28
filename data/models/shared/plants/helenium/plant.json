@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Helenium",
+  "scientificName": "Helenium autumnale",
+  "group": "flower",
+  "form": "daisy",
+  "leaf": "daisy",
+  "colours": {"spring": "#7a9a50", "summer": "#66863f", "autumn": "#8b8048", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#c9642a", "season": "summer", "amount": 0.8}
+}

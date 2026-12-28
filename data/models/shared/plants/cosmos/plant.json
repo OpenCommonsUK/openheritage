@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Cosmos",
+  "scientificName": "Cosmos bipinnatus",
+  "group": "flower",
+  "form": "daisy",
+  "leaf": "daisy",
+  "colours": {"spring": null, "summer": "#7f9c58", "autumn": "#87884e", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#e8a8c8", "season": "summer", "amount": 0.7}
+}

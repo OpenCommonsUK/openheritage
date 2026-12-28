@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Globe thistle",
+  "scientificName": "Echinops",
+  "group": "flower",
+  "form": "spike",
+  "leaf": "daisy",
+  "colours": {"spring": "#8a9f74", "summer": "#7e9368", "autumn": "#908a62", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#6b86b8", "season": "summer", "amount": 0.7}
+}

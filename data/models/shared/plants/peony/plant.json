@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Peony",
+  "scientificName": "Paeonia",
+  "group": "flower",
+  "form": "mound",
+  "leaf": "broad",
+  "colours": {"spring": "#7d8a4a", "summer": "#56783a", "autumn": "#9a5a3c", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#d9829c", "season": "spring", "amount": 0.2}
+}

@@ -1,0 +1,252 @@
+{
+  "type": "Feature",
+  "id": "nhle1045733",
+  "geometry": {"type": "Point", "coordinates": [-1.07887148, 53.25343417]},
+  "properties": {
+    "name": "Carburton Lodges",
+    "group": "Buildings",
+    "building": "gatehouse",
+    "ref:GB:nhle": "1045733",
+    "start_date": "1789",
+    "ele": 37.12,
+    "description": "A matching pair of single-storey stone lodges with gate piers, where the avenue enters the park from the south-west.",
+    "how": "Plan and heights from the laser scan. The blind arches, windows, niched gate piers and ball finials are drawn from photographs.",
+    "guessed": [],
+    "sources": ["environment-agency-lidar", "historic-england-list", "wikimedia-commons", "wikipedia"],
+    "photos": [12495052, 64670524, 13920173, 107801869, 13225901],
+    "view": {"center": [-1.0788875, 53.25345587], "zoom": 19.5, "pitch": 60, "bearing": 62},
+    "ground_view": {"center": [-1.0788875, 53.25345587], "zoom": 19.6, "pitch": 79, "bearing": 60}
+  },
+  "model": {
+    "turn": -60.6,
+    "sections": [
+      {
+        "name": "Lodges",
+        "parts": [
+          {
+            "shape": "wall",
+            "from": [-9.8, -3.4],
+            "to": [-3.8, -3.4],
+            "outline": [[0, -1], [6, -1], [6, 3], [3, 4.95], [0, 3]],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 3, "width": 3.2, "sill": 0.35, "spring": 1.72, "steps": 14},
+                "depth": 0.16,
+                "ring": {"width": 0.3, "material": "ashlar", "proud": 0.035, "above": 1.72}
+              }
+            ]
+          },
+          {
+            "shape": "wall",
+            "from": [-8.4, -3.24],
+            "to": [-5.2, -3.24],
+            "z": [0.35, 3.35],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "flat", "centre": 1.6, "width": 1.12, "sill": 0.95, "spring": 2.5},
+                "depth": 0.12,
+                "back": "sash-window",
+                "ring": {"width": 0.12, "material": "ashlar", "proud": 0.02},
+                "sill": {"material": "ashlar", "proud": 0.09}
+              }
+            ]
+          },
+          {"shape": "box", "from": [-9.85, -3.46, -1], "to": [-3.75, -3.4, 0.3], "material": "ashlar"},
+          {"shape": "wall", "from": [-3.8, 3.6], "to": [-9.8, 3.6], "z": [-1, 3], "material": "stone"},
+          {"shape": "gable-end", "from": [-3.8, 3.6], "to": [-9.8, 3.6], "outline": [[0, 3], [6, 3], [3, 4.95]], "material": "stone"},
+          {"shape": "wall", "from": [-9.8, 3.6], "to": [-9.8, -3.4], "z": [-1, 3], "material": "stone"},
+          {"shape": "wall", "from": [-3.8, -3.4], "to": [-3.8, 3.6], "z": [-1, 3], "material": "stone", "windows": "stone", "bay": 7, "storey": 3},
+          {
+            "shape": "mesh",
+            "material": "slate",
+            "points": [[-10.1, -3.64, 2.97], [-6.8, -3.64, 5.1], [-6.8, 3.8, 5.1], [-10.1, 3.8, 2.97]],
+            "faces": [[0, 1, 2, 3]]
+          },
+          {
+            "shape": "mesh",
+            "material": "ashlar",
+            "points": [[-10.1, -3.64, 2.8], [-6.8, -3.64, 4.93], [-6.8, -3.64, 5.1], [-10.1, -3.64, 2.97], [-10.1, -3.4, 2.8], [-6.8, -3.4, 4.93]],
+            "faces": [[0, 1, 2, 3], [4, 5, 1, 0]]
+          },
+          {
+            "shape": "mesh",
+            "material": "slate",
+            "points": [[-3.5, 3.8, 2.97], [-6.8, 3.8, 5.1], [-6.8, -3.64, 5.1], [-3.5, -3.64, 2.97]],
+            "faces": [[0, 1, 2, 3]]
+          },
+          {
+            "shape": "mesh",
+            "material": "ashlar",
+            "points": [[-3.5, -3.64, 2.97], [-6.8, -3.64, 5.1], [-6.8, -3.64, 4.93], [-3.5, -3.64, 2.8], [-6.8, -3.4, 4.93], [-3.5, -3.4, 2.8]],
+            "faces": [[0, 1, 2, 3], [3, 2, 4, 5]]
+          },
+          {"shape": "chimney", "at": [-9.55, -0.6], "z": [2.4, 5.35], "size": [0.96, 0.84]}
+        ]
+      },
+      {
+        "name": "Side rooms",
+        "parts": [
+          {"shape": "wall", "from": [-13.8, -2.5], "to": [-9.8, -2.5], "outline": [[0, -1], [4, -1], [4, 2.75], [0, 1.35]], "material": "stone"},
+          {"shape": "wall", "from": [-9.8, 3.4], "to": [-13.8, 3.4], "outline": [[0, -1], [4, -1], [4, 1.35], [0, 2.75]], "material": "stone"},
+          {"shape": "wall", "from": [-13.8, 3.4], "to": [-13.8, -2.5], "z": [-1, 1.35], "material": "stone"},
+          {
+            "shape": "mesh",
+            "material": "slate",
+            "points": [[-14, -2.65, 1.38], [-9.8, -2.65, 2.85], [-9.8, 3.5, 2.85], [-14, 3.5, 1.38]],
+            "faces": [[0, 1, 2, 3]]
+          }
+        ]
+      },
+      {
+        "name": "Gate piers",
+        "parts": [
+          {"shape": "box", "from": [-3.43, -3.15, -1], "to": [-1.87, -1.85, 0.45], "material": "ashlar"},
+          {
+            "shape": "wall",
+            "from": [-3.33, -3.07],
+            "to": [-1.97, -3.07],
+            "z": [0.45, 3.35],
+            "material": "ashlar",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 0.68, "width": 0.72, "sill": 0.95, "spring": 2.25, "steps": 10},
+                "depth": 0.22,
+                "back": "weathered-stone",
+                "sill": {"material": "ashlar", "proud": 0.07}
+              }
+            ]
+          },
+          {"shape": "wall", "from": [-1.97, -3.07], "to": [-1.97, -1.93], "z": [0.45, 3.35], "material": "ashlar"},
+          {"shape": "wall", "from": [-3.33, -1.93], "to": [-3.33, -3.07], "z": [0.45, 3.35], "material": "ashlar"},
+          {"shape": "wall", "from": [-1.97, -1.93], "to": [-3.33, -1.93], "z": [0.45, 3.35], "material": "ashlar"},
+          {"shape": "box", "from": [-3.51, -3.25, 3.35], "to": [-1.79, -1.75, 3.55], "material": "ashlar"},
+          {"shape": "box", "from": [-3.11, -2.96, 3.55], "to": [-2.19, -2.04, 4.25], "material": "ashlar"},
+          {"shape": "box", "from": [-3.21, -3.06, 4.25], "to": [-2.09, -1.94, 4.38], "material": "ashlar"},
+          {"shape": "turned", "at": [-2.65, -2.5, 4.38], "profile": [[0.2, 0], [0.16, 0.14]], "sides": 12, "material": "ashlar"},
+          {"shape": "dome", "at": [-2.65, -2.5, 4.78], "radius": 0.3, "height": 0.26, "sides": 12, "material": "ashlar", "rings": 4},
+          {"shape": "turned", "at": [-2.65, -2.5, 4.52], "profile": [[0.16, 0], [0.3, 0.26]], "sides": 12, "material": "ashlar"}
+        ]
+      },
+      {"name": "Linking walls", "parts": [{"shape": "box", "from": [-3.8, -2.7, -1], "to": [-3.33, -2.3, 2.5], "material": "stone", "top": "ashlar"}]},
+      {
+        "name": "Lodges",
+        "at": [0, 0, 0.277],
+        "parts": [
+          {
+            "shape": "wall",
+            "from": [4.8, -3.4],
+            "to": [10.8, -3.4],
+            "outline": [[0, -1], [6, -1], [6, 3], [3, 4.95], [0, 3]],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 3, "width": 3.2, "sill": 0.35, "spring": 1.72, "steps": 14},
+                "depth": 0.16,
+                "ring": {"width": 0.3, "material": "ashlar", "proud": 0.035, "above": 1.72}
+              }
+            ]
+          },
+          {
+            "shape": "wall",
+            "from": [6.2, -3.24],
+            "to": [9.4, -3.24],
+            "z": [0.35, 3.35],
+            "material": "stone",
+            "openings": [
+              {
+                "arch": {"kind": "flat", "centre": 1.6, "width": 1.12, "sill": 0.95, "spring": 2.5},
+                "depth": 0.12,
+                "back": "sash-window",
+                "ring": {"width": 0.12, "material": "ashlar", "proud": 0.02},
+                "sill": {"material": "ashlar", "proud": 0.09}
+              }
+            ]
+          },
+          {"shape": "box", "from": [4.75, -3.46, -1], "to": [10.85, -3.4, 0.3], "material": "ashlar"},
+          {"shape": "wall", "from": [10.8, 3.6], "to": [4.8, 3.6], "z": [-1, 3], "material": "stone"},
+          {"shape": "gable-end", "from": [10.8, 3.6], "to": [4.8, 3.6], "outline": [[0, 3], [6, 3], [3, 4.95]], "material": "stone"},
+          {"shape": "wall", "from": [4.8, 3.6], "to": [4.8, -3.4], "z": [-1, 3], "material": "stone", "windows": "stone", "bay": 7, "storey": 3},
+          {"shape": "wall", "from": [10.8, -3.4], "to": [10.8, 3.6], "z": [-1, 3], "material": "stone"},
+          {
+            "shape": "mesh",
+            "material": "slate",
+            "points": [[4.5, -3.64, 2.97], [7.8, -3.64, 5.1], [7.8, 3.8, 5.1], [4.5, 3.8, 2.97]],
+            "faces": [[0, 1, 2, 3]]
+          },
+          {
+            "shape": "mesh",
+            "material": "ashlar",
+            "points": [[4.5, -3.64, 2.8], [7.8, -3.64, 4.93], [7.8, -3.64, 5.1], [4.5, -3.64, 2.97], [4.5, -3.4, 2.8], [7.8, -3.4, 4.93]],
+            "faces": [[0, 1, 2, 3], [4, 5, 1, 0]]
+          },
+          {
+            "shape": "mesh",
+            "material": "slate",
+            "points": [[11.1, 3.8, 2.97], [7.8, 3.8, 5.1], [7.8, -3.64, 5.1], [11.1, -3.64, 2.97]],
+            "faces": [[0, 1, 2, 3]]
+          },
+          {
+            "shape": "mesh",
+            "material": "ashlar",
+            "points": [[11.1, -3.64, 2.97], [7.8, -3.64, 5.1], [7.8, -3.64, 4.93], [11.1, -3.64, 2.8], [7.8, -3.4, 4.93], [11.1, -3.4, 2.8]],
+            "faces": [[0, 1, 2, 3], [3, 2, 4, 5]]
+          },
+          {"shape": "chimney", "at": [10.55, -0.6], "z": [2.4, 5.35], "size": [0.96, 0.84]}
+        ]
+      },
+      {
+        "name": "Side rooms",
+        "at": [0, 0, 0.277],
+        "parts": [
+          {"shape": "wall", "from": [10.8, -2.5], "to": [14.8, -2.5], "outline": [[0, -1], [4, -1], [4, 1.35], [0, 2.75]], "material": "stone"},
+          {"shape": "wall", "from": [14.8, 3.4], "to": [10.8, 3.4], "outline": [[0, -1], [4, -1], [4, 2.75], [0, 1.35]], "material": "stone"},
+          {"shape": "wall", "from": [14.8, -2.5], "to": [14.8, 3.4], "z": [-1, 1.35], "material": "stone"},
+          {
+            "shape": "mesh",
+            "material": "slate",
+            "points": [[10.8, -2.65, 2.85], [15, -2.65, 1.38], [15, 3.5, 1.38], [10.8, 3.5, 2.85]],
+            "faces": [[0, 1, 2, 3]]
+          }
+        ]
+      },
+      {
+        "name": "Gate piers",
+        "at": [0, 0, 0.277],
+        "parts": [
+          {"shape": "box", "from": [2.87, -3.15, -1], "to": [4.43, -1.85, 0.45], "material": "ashlar"},
+          {
+            "shape": "wall",
+            "from": [2.97, -3.07],
+            "to": [4.33, -3.07],
+            "z": [0.45, 3.35],
+            "material": "ashlar",
+            "openings": [
+              {
+                "arch": {"kind": "round", "centre": 0.68, "width": 0.72, "sill": 0.95, "spring": 2.25, "steps": 10},
+                "depth": 0.22,
+                "back": "weathered-stone",
+                "sill": {"material": "ashlar", "proud": 0.07}
+              }
+            ]
+          },
+          {"shape": "wall", "from": [4.33, -3.07], "to": [4.33, -1.93], "z": [0.45, 3.35], "material": "ashlar"},
+          {"shape": "wall", "from": [2.97, -1.93], "to": [2.97, -3.07], "z": [0.45, 3.35], "material": "ashlar"},
+          {"shape": "wall", "from": [4.33, -1.93], "to": [2.97, -1.93], "z": [0.45, 3.35], "material": "ashlar"},
+          {"shape": "box", "from": [2.79, -3.25, 3.35], "to": [4.51, -1.75, 3.55], "material": "ashlar"},
+          {"shape": "box", "from": [3.19, -2.96, 3.55], "to": [4.11, -2.04, 4.25], "material": "ashlar"},
+          {"shape": "box", "from": [3.09, -3.06, 4.25], "to": [4.21, -1.94, 4.38], "material": "ashlar"},
+          {"shape": "turned", "at": [3.65, -2.5, 4.38], "profile": [[0.2, 0], [0.16, 0.14]], "sides": 12, "material": "ashlar"},
+          {"shape": "dome", "at": [3.65, -2.5, 4.78], "radius": 0.3, "height": 0.26, "sides": 12, "material": "ashlar", "rings": 4},
+          {"shape": "turned", "at": [3.65, -2.5, 4.52], "profile": [[0.16, 0], [0.3, 0.26]], "sides": 12, "material": "ashlar"}
+        ]
+      },
+      {
+        "name": "Linking walls",
+        "at": [0, 0, 0.277],
+        "parts": [{"shape": "box", "from": [4.33, -2.7, -1], "to": [4.8, -2.3, 2.5], "material": "stone", "top": "ashlar"}]
+      }
+    ]
+  }
+}

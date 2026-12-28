@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Scots pine",
+  "scientificName": "Pinus sylvestris",
+  "group": "tree",
+  "form": "pine",
+  "leaf": "tuft",
+  "colours": {"spring": "#5b7350", "summer": "#56704c", "autumn": "#546c4a", "winter": "#506848"},
+  "bark": "#b0704a"
+}

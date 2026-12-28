@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Corsican pine",
+  "scientificName": "Pinus nigra subsp. laricio",
+  "group": "tree",
+  "form": "pine",
+  "leaf": "tuft",
+  "colours": {"spring": "#465f3c", "summer": "#415a39", "autumn": "#405838", "winter": "#3c5335"},
+  "bark": "#6e6256"
+}

@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Evergreen shrub, kind not recorded (much of it rhododendron)",
+  "group": "tree",
+  "form": "shrub",
+  "leaf": "broad",
+  "colours": {"spring": "#4f6a36", "summer": "#476132", "autumn": "#456030", "winter": "#41592e"},
+  "bark": "#5f4e40",
+  "flower": {"colour": "#b06a9c", "season": "spring", "amount": 0.16}
+}

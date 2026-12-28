@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "thatch",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2084, 0.1636, 0.1011, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Straw thatch", "paint": "thatch", "metres_per_repeat": [3, 3]}
+    }
+  ]
+}

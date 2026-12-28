@@ -1,0 +1,8 @@
+{
+  "vernacularName": "Shrub, kind not recorded",
+  "group": "tree",
+  "form": "shrub",
+  "leaf": "broad",
+  "colours": {"spring": "#8aa050", "summer": "#64803c", "autumn": "#a58a42", "winter": null},
+  "bark": "#6a5a48"
+}

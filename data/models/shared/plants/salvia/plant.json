@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Salvia",
+  "scientificName": "Salvia",
+  "group": "flower",
+  "form": "spike",
+  "leaf": "spire",
+  "colours": {"spring": "#7d9860", "summer": "#6a8650", "autumn": "#8a8454", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#6748a0", "season": "summer", "amount": 0.9}
+}

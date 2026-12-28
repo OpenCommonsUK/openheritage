@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Canna",
+  "scientificName": "Canna indica",
+  "group": "flower",
+  "form": "upright",
+  "leaf": "veg",
+  "colours": {"spring": null, "summer": "#5f7c3e", "autumn": "#7e743c", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#e2622c", "season": "summer", "amount": 0.3}
+}

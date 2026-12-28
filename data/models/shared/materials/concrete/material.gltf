@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "concrete",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4479, 0.4259, 0.3736, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Plain concrete", "paint": "concrete", "metres_per_repeat": [4, 4]}
+    }
+  ]
+}

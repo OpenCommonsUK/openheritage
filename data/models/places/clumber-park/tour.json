@@ -1,0 +1,89 @@
+{
+  "order": [
+    "walled-garden",
+    "w135476274",
+    "cedar-avenue",
+    "pleasure-ground",
+    "n1488469950",
+    "lincoln-terrace",
+    "nhle1370437",
+    "w135475998",
+    "stables",
+    "w135475996",
+    "nhle1156466",
+    "w66333003",
+    "w237719311",
+    "nhle1156484",
+    "w237726256",
+    "w388583774",
+    "nhle1267083",
+    "nhle1045733",
+    "nhle1156026",
+    "nhle1045058",
+    "south-lodge",
+    "hardwick",
+    "former-clumber-house",
+    "lime-avenue",
+    "woods",
+    "lake",
+    "cascade",
+    "weir"
+  ],
+  "stops": [
+    {
+      "text": "Clumber Park, Nottinghamshire: 3,800 acres of wood, heath and water around a house that is no longer there.",
+      "view": {"center": [-1.06145389, 53.26380125], "zoom": 14.3, "pitch": 58, "bearing": -20}
+    },
+    {
+      "stop": "w135475998",
+      "text": "The chapel, finished in 1889. The laser found the tip of its spire at 53.7 m.",
+      "view": {"center": [-1.06186618, 53.26482925], "zoom": 17.5, "pitch": 70, "bearing": -30}
+    },
+    {
+      "stop": "former-clumber-house",
+      "text": "Clumber House stood here until 1938. The laser still picks out the edges of its walls in the grass.",
+      "view": {"center": [-1.0630787, 53.26354435], "zoom": 17.5, "pitch": 66, "bearing": -20},
+      "former": true
+    },
+    {
+      "stop": "stables",
+      "text": "The stable court is the heart of the park today.",
+      "view": {"center": [-1.06323501, 53.26462427], "zoom": 17.6, "pitch": 60, "bearing": 15}
+    },
+    {
+      "stop": "walled-garden",
+      "text": "The walled garden, four acres. A hundred single fruit trees could be picked out in the scan.",
+      "view": {"center": [-1.06352705, 53.2677278], "zoom": 17.5, "pitch": 60, "bearing": -35}
+    },
+    {
+      "stop": "w135476274",
+      "text": "The long glasshouse, 137.5 m from end to end.",
+      "view": {"center": [-1.06410327, 53.26811886], "zoom": 18.9, "pitch": 68, "bearing": -10}
+    },
+    {
+      "stop": "w237719311",
+      "text": "The Greek temple, on the lake side of the pleasure ground.",
+      "view": {"center": [-1.05728983, 53.26430775], "zoom": 17.8, "pitch": 72, "bearing": 40}
+    },
+    {
+      "stop": "lake",
+      "text": "The lake, 87 acres, made by damming the River Poulter.",
+      "view": {"center": [-1.05546388, 53.26348428], "zoom": 16.2, "pitch": 72, "bearing": 55}
+    },
+    {
+      "stop": "w66333003",
+      "text": "Clumber Bridge, from the 1760s.",
+      "view": {"center": [-1.07047406, 53.25782222], "zoom": 17.9, "pitch": 72, "bearing": 42}
+    },
+    {
+      "stop": "lime-avenue",
+      "text": "Lime Tree Avenue, about two miles of limes planted in 1840.",
+      "view": {"center": [-1.06938425, 53.27833582], "zoom": 16.7, "pitch": 72, "bearing": 62}
+    },
+    {
+      "stop": "nhle1267083",
+      "text": "The avenue ends at Apleyhead Lodge, the grandest way in: a stone arch between two curved lodges.",
+      "view": {"center": [-1.03399512, 53.2890823], "zoom": 19, "pitch": 66, "bearing": 72}
+    }
+  ]
+}

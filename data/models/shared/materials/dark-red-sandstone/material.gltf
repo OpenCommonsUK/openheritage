@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "dark-red-sandstone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1604, 0.0658, 0.0415, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Darker, weathered red sandstone", "paint": "darkred", "metres_per_repeat": [2.4, 2.4]}
+    }
+  ]
+}

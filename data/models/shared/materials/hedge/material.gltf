@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "hedge",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0415, 0.0824, 0.0179, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Clipped hedge", "paint": "hedge", "metres_per_repeat": [1.6, 1.6]}
+    }
+  ]
+}

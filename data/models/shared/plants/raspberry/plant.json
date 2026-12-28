@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Raspberry canes",
+  "scientificName": "Rubus idaeus",
+  "group": "fruit",
+  "form": "climber",
+  "leaf": "broad",
+  "colours": {"spring": "#93b45c", "summer": "#6d8c44", "autumn": "#a6924a", "winter": null},
+  "bark": "#94694a",
+  "flower": {"colour": "#b2293e", "season": "summer", "amount": 0.12}
+}

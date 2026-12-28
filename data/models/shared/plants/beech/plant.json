@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Beech",
+  "scientificName": "Fagus sylvatica",
+  "group": "tree",
+  "form": "round",
+  "leaf": "broad",
+  "colours": {"spring": "#a3ba50", "summer": "#5f7c34", "autumn": "#c07c34", "winter": null},
+  "bark": "#8b877c"
+}

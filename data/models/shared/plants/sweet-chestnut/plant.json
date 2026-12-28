@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Sweet chestnut",
+  "scientificName": "Castanea sativa",
+  "group": "tree",
+  "form": "round",
+  "leaf": "broad",
+  "colours": {"spring": "#92a84c", "summer": "#6c883c", "autumn": "#c39a3c", "winter": null},
+  "bark": "#6b5c4a",
+  "flower": {"colour": "#e6e0a8", "season": "summer", "amount": 0.1}
+}

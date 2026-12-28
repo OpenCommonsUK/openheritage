@@ -1,0 +1,8 @@
+{
+  "name": "Notice board",
+  "description": "A wooden board on a post.",
+  "parts": [
+    {"shape": "box", "from": [-0.06, -0.05, -0.1], "to": [0.06, 0.05, 1.9], "material": "timber"},
+    {"shape": "box", "from": [-0.65, -0.04, 0.8], "to": [0.65, 0.04, 1.7], "material": "timber"}
+  ]
+}

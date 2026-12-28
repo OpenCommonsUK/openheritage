@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Douglas fir / grand fir",
+  "scientificName": "Pseudotsuga menziesii",
+  "group": "tree",
+  "form": "spruce",
+  "leaf": "spray",
+  "colours": {"spring": "#4a6a40", "summer": "#3e5b36", "autumn": "#3d5935", "winter": "#395332"},
+  "bark": "#6a5848"
+}

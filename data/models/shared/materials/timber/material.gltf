@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "timber",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2195, 0.139, 0.0697, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Weathered timber boards", "paint": "timber", "metres_per_repeat": [2, 2]}
+    }
+  ]
+}

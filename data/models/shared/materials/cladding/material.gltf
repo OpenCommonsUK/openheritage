@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "cladding",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3787, 0.4045, 0.4151, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Grey metal cladding", "paint": "clad", "metres_per_repeat": [6, 6]}
+    }
+  ]
+}

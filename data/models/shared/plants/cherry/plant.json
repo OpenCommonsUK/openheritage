@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Wild cherry",
+  "scientificName": "Prunus avium",
+  "group": "tree",
+  "form": "round",
+  "leaf": "broad",
+  "colours": {"spring": "#93a853", "summer": "#648038", "autumn": "#c4602f", "winter": null},
+  "bark": "#6b4b40",
+  "flower": {"colour": "#fbf6f0", "season": "spring", "amount": 0.75}
+}

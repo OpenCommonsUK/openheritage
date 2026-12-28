@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Climbing beans",
+  "scientificName": "Phaseolus coccineus",
+  "group": "vegetable",
+  "form": "climber",
+  "leaf": "broad",
+  "colours": {"spring": null, "summer": "#6d9143", "autumn": "#99913f", "winter": null},
+  "bark": "#8d7a5a",
+  "flower": {"colour": "#cf4232", "season": "summer", "amount": 0.1}
+}

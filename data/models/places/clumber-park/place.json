@@ -1,0 +1,14 @@
+{
+  "crs": "EPSG:27700",
+  "origin": [462400, 374400],
+  "extent": [460600, 372200, 466200, 378200],
+  "core": [461800, 373600, 464200, 375900],
+  "osm_relation": 10322429,
+  "sun": {"azimuth": 218, "altitude": 40},
+  "sentinel": {
+    "spring": "S2C_30UXE_20260525_0_L2A",
+    "summer": "S2C_30UXE_20260624_0_L2A",
+    "autumn": "S2A_30UXE_20221013_1_L2A",
+    "winter": "S2C_30UXE_20260214_0_L2A"
+  }
+}

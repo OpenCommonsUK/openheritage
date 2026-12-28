@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Aster",
+  "scientificName": "Symphyotrichum",
+  "group": "flower",
+  "form": "daisy",
+  "leaf": "daisy",
+  "colours": {"spring": "#7a9a50", "summer": "#668645", "autumn": "#768048", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#8f7cc6", "season": "autumn", "amount": 0.8}
+}
