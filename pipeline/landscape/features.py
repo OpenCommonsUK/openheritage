@@ -292,9 +292,10 @@ def _title(name):
 
 
 def _water(job, osm, ground):
-    """The lake as a flat sheet of triangles, at the height that the laser found it."""
+    """The lake as a flat sheet of triangles, at the height that the laser found it, and how high the sea is."""
+    sea = {"sea": job.settings["sea"]} if "sea" in job.settings else {}
     if "water" not in job.settings:
-        return {"level": 0, "v": [], "i": []}
+        return {"level": 0, "v": [], "i": [], **sea}
     lake = osm.area(job.settings["water"])
     level = float(np.median(ground[burn([lake.buffer(-5)], job.extent, 1) > 0]))
     points, triangles, count = [], [], 0
@@ -304,4 +305,4 @@ def _water(job, osm, ground):
         triangles += (earcut.triangulate_float64(flat, np.cumsum([len(r) for r in rings]).astype("u4")) + count).tolist()
         points.append(flat)
         count += len(flat)
-    return {"level": round(level, 2), "v": np.round(np.vstack(points) - job.origin, 1).ravel().tolist(), "i": triangles}
+    return {"level": round(level, 2), "v": np.round(np.vstack(points) - job.origin, 1).ravel().tolist(), "i": triangles, **sea}

@@ -53,6 +53,10 @@
       "pattern": "^[wr][1-9][0-9]*$",
       "description": "The OpenStreetMap id of the lake to draw as still water."
     },
+    "sea": {
+      "type": "number",
+      "description": "How high to draw the sea, in metres from the same zero as the laser survey. Use the height that the survey found it at, so that the shore is where the aerial photograph has it. Leave it out inland."
+    },
     "planting": {
       "type": "array",
       "description": "Trees whose kind is known, such as the limes of an avenue. Later lines win over earlier ones.",

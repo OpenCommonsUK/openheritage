@@ -42,6 +42,7 @@ These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-par
 - **`sentinel`** names a satellite picture for each season. Search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** is the OpenStreetMap id of the lake, if there is one.
+- **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide.
 - **`walks`** are routes that are on OpenStreetMap, each with an id for its address.
 - **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
 

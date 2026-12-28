@@ -43,6 +43,13 @@ export function elevGrid(x, y) {
   const t = e / 150;
   return w + (h - w) * t;
 }
+// How far the ground in the place is below a height, as a picture of 0 to 255 for 0 to `deepest` metres.
+export function depthsBelow(level, deepest = 3) {
+  const data = new Uint8Array(est.a.length);
+  for (let i = 0; i < data.length; i++) data[i] = Math.min(Math.max((level + 50 - est.a[i] / 10) / deepest, 0), 1) * 255;
+  const at = (x, y) => [(x - ext[0]) / (ext[2] - ext[0]), (ext[3] - y) / (ext[3] - ext[1])]; // where local grid metres are in it
+  return { data, width: est.w, height: est.h, at, deepest };
+}
 export const elevFlat = (u, v) => elevGrid(...toGrid(u, v));
 export function elevMerc(mx, my) {
   const u = (mx - F.mx) / F.scale,

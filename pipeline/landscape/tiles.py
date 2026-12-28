@@ -22,6 +22,7 @@ from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
 from .osm import Osm
 from .satellite import AROUND, FAR, SEASONS
 
+SEABED = 0.02, 3  # how steeply the ground around a place is taken to fall away under the sea, and the most it falls in metres
 UNDER_ROCKS = 0.5  # metres that the ground is kept below the lowest stones
 UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
 ROOFS = {"greenhouse": "#a9bcbc", "industrial": "#9a9d9e", "warehouse": "#a3a6a8", "farm_auxiliary": "#8f9293"}
@@ -283,9 +284,17 @@ def _heights(job):
             dst_crs=job.grid.crs,
             resampling=Resampling.bilinear,
         )
+    if "sea" in job.settings:
+        around = _under_sea(around, 100, job.settings["sea"])
     _save_heights(job.out / "ground-around.png", around)
     rows, columns = heights.shape
     _save_heights(job.out / "ground-nation.png", heights.reshape(rows // 8, 8, columns // 8, 8).mean((1, 3)))
+
+
+def _under_sea(ground, size, level):
+    """The ground with a bed under the sea, which is flat and about 0 in heights measured from space. The bed is a guess."""
+    sea = ground < max(level, 0) + 0.2
+    return np.where(sea, level - np.minimum(ndimage.distance_transform_edt(sea) * size * SEABED[0], SEABED[1]), ground)
 
 
 def _under_rocks(ground, rock):

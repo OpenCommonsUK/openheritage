@@ -6,6 +6,7 @@ import { U, GLSL } from './light.js';
 import { loadBuilt, castShadows } from './built.js';
 import { loadPlants } from './plants.js';
 import { loadRocks } from './rocks.js';
+import { loadWater } from './water.js';
 export const scene = new THREE.Scene(),
   camera = new THREE.Camera();
 export const view = { eye: [0, 0, 1e5], M: new THREE.Matrix4(), I: new THREE.Matrix4(), w: 1, h: 1, ready: false };
@@ -22,37 +23,7 @@ export async function loadScene(opt, place, step) {
   const az = (place.sun.azimuth * Math.PI) / 180,
     al = (place.sun.altitude * Math.PI) / 180;
   U.uSun.value.set(Math.sin(az) * Math.cos(al), Math.cos(az) * Math.cos(al), Math.sin(al)).normalize();
-  const lake = await json('landscape/water.json'),
-    g = new THREE.BufferGeometry(),
-    p = new Float32Array((lake.v.length / 2) * 3);
-  for (let i = 0; i < lake.v.length / 2; i++) {
-    const [u, v] = toFlat(lake.v[i * 2], lake.v[i * 2 + 1]);
-    p[i * 3] = u;
-    p[i * 3 + 1] = v;
-    p[i * 3 + 2] = lake.level;
-  }
-  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  g.setIndex(lake.i);
-  const water = new THREE.Mesh(
-    g,
-    new THREE.ShaderMaterial({
-      glslVersion: THREE.GLSL3,
-      transparent: true,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-      uniforms: { ...U },
-      vertexShader: 'out vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `precision highp float; in vec3 vP; out vec4 o; ${GLSL}
-      float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
-      float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
-      float w(vec2 p){ return n(p*vec2(.55,.8))*.5+n(p*vec2(1.7,1.3)+7.)*.3+n(p*.06)*1.2; }
-      void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.0035); vec2 e=vec2(.25,0.); float a=w(vP.xy); vec3 N=normalize(vec3((a-w(vP.xy+e))*k/.25*1.2,(a-w(vP.xy+e.yx))*k/.25*1.2,1.));
-        float f=.03+.97*pow(1.-max(dot(N,v),0.),5.); vec3 r=reflect(-v,N); vec3 sky=mix(vec3(.74,.82,.87),vec3(.38,.55,.72),clamp(r.z*1.3,0.,1.)); float s=pow(max(dot(r,uSun),0.),240.)*1.6+pow(max(dot(r,uSun),0.),24.)*.10;
-        vec3 deep=vec3(.085,.135,.125)+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93); }`,
-    }),
-  );
-  water.frustumCulled = false;
-  water.renderOrder = 4;
+  const water = await loadWater();
   scene.add(water);
   step();
   built = await loadBuilt(opt.texture);
