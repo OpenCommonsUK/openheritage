@@ -36,7 +36,7 @@ SAME_SPOT = 10  # metres
 
 QLEVER = "https://qlever.dev/api/wikimedia-commons"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
-AGENT = "openheritage-photos/1.0"
+AGENT = "openheritage-photos/1.0 (https://openheritage.uk)"  # Wikimedia is stricter with a program that gives no contact
 CUT_OFF = (urllib.error.URLError, TimeoutError, ConnectionError)
 LONGEST_WAIT = 300  # seconds
 
