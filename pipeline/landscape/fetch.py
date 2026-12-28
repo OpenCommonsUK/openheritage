@@ -1,8 +1,8 @@
 """Downloads what a landscape is made from. No account or key is needed for any of it.
 
-The laser survey, listings and Forestry England woods cover England only. For a place elsewhere, get the survey by hand
-and put its GeoTIFFs in the folders named in `LASER`, under build/downloads/<place>/laser/. This step leaves a folder alone
-if somebody else's files are in it.
+The laser survey, listings and Forestry England woods here cover England only. northern_ireland.py has what there is for
+the coast of Northern Ireland. For a place elsewhere, get the survey by hand and put its GeoTIFFs in the folders named in
+`LASER`, under build/downloads/<place>/laser/. This step leaves a folder alone if somebody else's files are in it.
 """
 
 import http.client
@@ -16,7 +16,9 @@ import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
+from ..geo import IRISH
 from ..shapes import Problem
+from . import northern_ireland
 from .grids import grown
 
 AGENT = {"User-Agent": "openheritage-landscape/1.0"}
@@ -52,7 +54,11 @@ def run(job):
         found = get(job, name)
         path.write_text(json.dumps(found), encoding="utf-8")
         print(f"  {name}: {len(found.get('elements') or found.get('features') or [])} things")
-    _laser(job)
+    if job.grid is IRISH:
+        northern_ireland.fetch_laser(job)
+        northern_ireland.fetch_photo(job)
+    else:
+        _laser(job)
 
 
 def ask(address, data=None, kind="application/json", tries=4):
@@ -121,11 +127,12 @@ def _layer(address, job):
 
 
 def _listed(job, _):
-    return _layer(LISTED, job)
+    return northern_ireland.listed(job) if job.grid is IRISH else _layer(LISTED, job)
 
 
 def _woods(job, name):
-    return _layer(WOODS[name], job)
+    """What is planted. These two lists stop at the Irish Sea."""
+    return {"type": "FeatureCollection", "features": []} if job.grid is IRISH else _layer(WOODS[name], job)
 
 
 def _laser(job):

@@ -262,7 +262,11 @@ def _listed(job, osm):
     for feature in json.loads(path.read_text(encoding="utf-8"))["features"]:
         about, at = feature["properties"], feature["geometry"]["coordinates"]
         x, y = at if feature["geometry"]["type"] == "Point" else at[0]
-        entry = {"listing": f"NHLE {about['ListEntry']}", "name": _title(about["Name"]), "grade": about["Grade"]}
+        entry = {
+            "listing": about.get("listing") or f"NHLE {about['ListEntry']}",
+            "name": _title(about["Name"]),
+            "grade": about["Grade"],
+        }
         if entry["listing"] not in ours:
             if boundary is not None and not contains_xy(boundary, x, y):
                 continue

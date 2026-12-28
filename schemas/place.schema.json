@@ -34,7 +34,7 @@
     "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the map opens. The whole area if left out."},
     "laser": {
       "type": "object",
-      "description": "Which years of the Environment Agency's laser survey to use. docs/landscape.md says how to choose. Leave it out where the survey is put in place by hand.",
+      "description": "Which years of the laser survey to use: the Environment Agency's in England, or 2021 for the coast of Northern Ireland. docs/landscape.md says how to choose. Leave it out where the survey is put in place by hand.",
       "properties": {
         "survey": {"type": "integer", "description": "The 1 m heights that cover the whole place."},
         "fine": {"type": "integer", "description": "The half-metre heights for the core. The 1 m ones are used if left out."},
