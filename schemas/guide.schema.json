@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/guide.schema.json",
+  "$id": "https://openheritage.uk/schema/guide.schema.json",
   "title": "Guide",
   "description": "Things to see that are not single buildings: gardens, avenues, lakes and views.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],

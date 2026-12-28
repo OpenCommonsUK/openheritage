@@ -12,6 +12,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     places.geojson                the list of every place
     organisations.json            who looks after them
     renamed.json                  the ids that places used to have, and what they are now
+    schema/<name>.schema.json     what each file can hold, which every published JSON file links to
     published.json                the commit that was last published
 """
 
@@ -25,6 +26,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .build import BUILD, build
 from .downloads import every_organisation, every_place, renamed, write_plants, write_walks
 from .place import DATA, PLACES, ROOT, Place, places
+from .schema import SCHEMAS
 from .shapes import Problem
 
 ENDPOINT = "https://211195b9bf606f797a6d2dbc0bf41791.r2.cloudflarestorage.com"
@@ -40,6 +42,7 @@ KINDS = {
     ".glb": "model/gltf-binary",
     ".webp": "image/webp",
     ".png": "image/png",
+    ".pbf": "application/vnd.openstreetmap.data+protobuf",
 }
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 # Made by pipeline/landscape, because they need the laser survey. Beside each is its folder in build/<slug>/.
@@ -100,6 +103,7 @@ def publish(bucket, slugs=None):
         last, _ = bucket.read(LAST)
         slugs = changed_places((last or {}).get("commit"))
     current = {}
+    send_schemas(bucket)
     for slug in slugs:
         build(slug)
         current[slug] = send(bucket, slug, "model", models(slug))
@@ -114,6 +118,7 @@ def publish_by_hand(bucket, slug):
     for folder in BY_HAND.values():
         if not (BUILD / slug / folder).is_dir():
             raise Problem(f"build/{slug}/ has no {folder} folder, so there is nothing to send")
+    send_schemas(bucket)
     place = Place(PLACES / slug)
     write_plants(BUILD / slug / "landscape", place)
     write_walks(BUILD / slug / "landscape", place)
@@ -121,6 +126,12 @@ def publish_by_hand(bucket, slug):
         latest = send(bucket, slug, kind, files(BUILD / slug / folder))
     send_list(bucket)
     return latest
+
+
+def send_schemas(bucket):
+    """Send the schemas first, so that nothing links to one that isn't there."""
+    for path in sorted(SCHEMAS.glob("*.schema.json")):
+        bucket.write(f"schema/{path.name}", path.read_bytes(), HOUR)
 
 
 def send_list(bucket):

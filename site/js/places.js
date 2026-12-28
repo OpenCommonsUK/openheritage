@@ -26,6 +26,7 @@ const map = new ml.Map({
   ],
   fitBoundsOptions: { padding: small ? { top: 90, bottom: 60, left: 8, right: 8 } : 24 },
   maxPitch: 0,
+  clickTolerance: 8, // pixels. With the usual 3, a click that slips a little is taken as a drag and nothing opens
   dragRotate: false,
   attributionControl: { compact: false, customAttribution: 'Places: <a href="/sources">credits and licence</a>' },
 });

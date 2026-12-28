@@ -1,10 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-credits.schema.json",
+  "$id": "https://openheritage.uk/schema/published-credits.schema.json",
   "title": "Published credits",
   "description": "openheritage.uk/place/<slug>/credits.json: who to credit for a place. Made by the build.",
   "type": "object",
   "properties": {
+    "$schema": {"$ref": "published-common.schema.json#/$defs/schema"},
     "url": {
       "type": "string",
       "pattern": "^https://openheritage\\.uk/",

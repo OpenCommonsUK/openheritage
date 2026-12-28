@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/published-sources.schema.json",
+  "title": "Published sources",
+  "description": "openheritage.uk/sources.json: where the lists of places and organisations came from. The sources of one place are in its credits.json.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "published-common.schema.json#/$defs/schema"
+    },
+    "url": {
+      "$ref": "published-common.schema.json#/$defs/url"
+    },
+    "json_url": {
+      "$ref": "published-common.schema.json#/$defs/json_url",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "$ref": "published-common.schema.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "published-common.schema.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "published-common.schema.json#/$defs/attribution"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"$ref": "sources.schema.json#/properties/sources/items/properties/name"},
+          "title": {"$ref": "sources.schema.json#/properties/sources/items/properties/title"},
+          "path": {"$ref": "sources.schema.json#/properties/sources/items/properties/path"},
+          "publisher": {"$ref": "sources.schema.json#/properties/sources/items/properties/publisher"},
+          "license": {"$ref": "sources.schema.json#/properties/sources/items/properties/license"},
+          "credit": {"type": "string", "description": "The credit its licence asks for."},
+          "used_for": {"type": "string", "description": "What came from it."},
+          "accessed": {"type": "string", "description": "When it was read, as a year and month or a full date."}
+        },
+        "required": ["name", "title", "license"]
+      }
+    }
+  },
+  "required": [
+    "url",
+    "json_url",
+    "sources",
+    "licence",
+    "licence_url",
+    "attribution"
+  ],
+  "additionalProperties": false
+}

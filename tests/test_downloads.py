@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 
 from pipeline import downloads as d
+from pipeline import schema
 from pipeline.place import PLACES, Place, places, read
 from pipeline.schema import problems
 
@@ -28,6 +29,7 @@ def test_every_file_follows_its_schema(files):
             name, "feature" if name.startswith("thing/") else "features"
         )
         assert problems(value, f"published-{kind}") == [], name
+        assert next(iter(value)) == "$schema" and value["$schema"] == schema.load(f"published-{kind}")["$id"]
 
 
 def test_a_place_links_to_files_that_exist(files):
@@ -126,7 +128,7 @@ def test_a_place_names_who_looks_after_it(files):
 
 def test_the_list_links_only_to_places_on_the_map():
     made = json.loads(d.every_place({"clumber-park"}))
-    assert problems(made, "published-features") == []
+    assert problems(made, "published-places") == []
     linked = {f["id"]: f["properties"]["json_url"] for f in made["features"] if "json_url" in f["properties"]}
     assert linked == {"clumber-park": "https://openheritage.uk/place/clumber-park.json"}
     assert len(made["features"]) > len(places())

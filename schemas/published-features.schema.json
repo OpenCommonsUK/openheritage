@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-features.schema.json",
+  "$id": "https://openheritage.uk/schema/published-features.schema.json",
   "title": "Published features",
-  "description": "A GeoJSON file at openheritage.uk: every place, or the buildings, guide or plants of one place. Made by the build.",
+  "description": "A GeoJSON file at openheritage.uk: the buildings, guide or plants of one place. Made by the build.",
   "allOf": [
     {
       "$ref": "https://geojson.org/schema/FeatureCollection.json"
@@ -10,6 +10,7 @@
   ],
   "type": "object",
   "properties": {
+    "$schema": {"$ref": "published-common.schema.json#/$defs/schema"},
     "type": {
       "const": "FeatureCollection"
     },
@@ -40,7 +41,22 @@
       }
     },
     "features": {
-      "type": "array"
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "properties": {
+            "allOf": [{"$ref": "published-common.schema.json#/$defs/feature_facts"}],
+            "properties": {
+              "kind": {"type": "string", "description": "For plants: which one it is, in our own list."},
+              "vernacularName": {"type": "string", "description": "For plants: its English name."},
+              "scientificName": {"type": "string", "description": "For plants: its scientific name."},
+              "spread": {"type": "number", "description": "For plants: how wide it is, in metres."},
+              "known": {"type": "string", "description": "For plants: how sure we are. The top of the file explains each value."}
+            }
+          }
+        }
+      }
     }
   },
   "required": ["type", "url", "licence", "licence_url", "attribution", "features"],

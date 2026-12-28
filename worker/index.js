@@ -1,5 +1,5 @@
 import * as data from './data.js';
-import { escaped, inScript, position } from './layout.js';
+import { escaped, inScript, position, schema } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
@@ -22,14 +22,17 @@ const DATA = {
 const OSM = /^[nwr]\d+$/; // anything else on the map can be opened by its OpenStreetMap id
 const HOUR = 'public, max-age=3600';
 const MINUTES = 'public, max-age=300'; // pages made from the lists
-const LISTS = new Set(['/places.geojson', '/organisations.json']);
+const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations' }; // and the schema of each
+// Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
+const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
 
 export default {
   async fetch(request, env) {
     if (request.method !== 'GET' && request.method !== 'HEAD')
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     const url = new URL(request.url);
-    if (LISTS.has(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
+    if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
+    if (/^\/schema\/[a-z-]+\.schema\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
     const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
     if (!slug) return listed(env, url);
     const latest = await current(env, slug);
@@ -48,14 +51,14 @@ export default {
     // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
     if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
     if (!rest) return page(request, env, slug, latest);
-    if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR);
+    if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
     const name = rest.slice(1);
     if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
-    if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR);
+    if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
     // Every page has its data at the same address with .json after it.
-    if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR);
-    if (/^walk\/[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.landscape}/${name}`, HOUR);
-    if (/^[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.model}/thing/${name}`, HOUR);
+    if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR, 'credits');
+    if (/^walk\/[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.landscape}/${name}`, HOUR, 'feature');
+    if (/^[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.model}/thing/${name}`, HOUR, 'feature');
     return missing(url);
   },
 };
@@ -112,7 +115,11 @@ async function pictured(env, url, places) {
 const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
 const xml = (text) =>
   new Response(text, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': MINUTES } });
-const json = (value) => Response.json(value, { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
+const json = (value) =>
+  Response.json(value, {
+    headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*', link: describedBy(value.$schema) },
+  });
+const schemaOf = (name) => (name.endsWith('.geojson') ? 'features' : name === 'credits.json' ? 'credits' : null);
 
 // The folders that hold a place's files, and the version of each, or nothing if some haven't been sent.
 async function current(env, slug) {
@@ -213,13 +220,14 @@ async function bar() {
 }
 
 // A file that the pipeline published. It was stored with its own type, encoding and cache-control.
-async function stored(request, env, key, cache) {
+async function stored(request, env, key, cache, follows) {
   const object = await env.BUILDS.get(key, { onlyIf: request.headers });
   if (!object) return missing(new URL(request.url));
   const headers = new Headers({ etag: object.httpEtag });
   object.writeHttpMetadata(headers);
   headers.set('access-control-allow-origin', '*');
   if (cache) headers.set('cache-control', cache);
+  if (follows) headers.set('link', describedBy(schema(follows)));
   if (!object.body) return new Response(null, { status: 304, headers });
   return new Response(object.body, { headers, encodeBody: headers.has('content-encoding') ? 'manual' : 'automatic' });
 }

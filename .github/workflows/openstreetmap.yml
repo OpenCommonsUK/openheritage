@@ -1,0 +1,66 @@
+name: OpenStreetMap
+
+# Makes our own copy of the OpenStreetMap data around every place. Run it every few months, or after adding places.
+
+on:
+  workflow_dispatch:
+  pull_request: # makes the copy to see that it works, but doesn't send it
+    paths:
+      - .github/workflows/openstreetmap.yml
+      - pipeline/landscape/openstreetmap.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openstreetmap-${{ github.ref }}
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - run: pip install -r requirements-landscape.txt
+      - run: python3 -m pipeline.landscape.openstreetmap squares
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openstreetmap
+          path: squares
+          retention-days: 1
+          compression-level: 0 # they are squeezed already
+          if-no-files-found: error
+
+  send:
+    needs: cut
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: publish # holds the key to R2, and only lets main use it
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-landscape.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: openstreetmap
+          path: squares
+      - name: Send the squares to R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline.landscape.openstreetmap squares --send

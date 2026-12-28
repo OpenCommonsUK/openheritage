@@ -1,12 +1,13 @@
 """Laser surveys outside England: finding them, putting them together, and doing without one."""
 
+import json
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from pipeline.geo import BRITISH, IRISH
-from pipeline.landscape import heights, laser, rivers, scotland, web
+from pipeline.landscape import heights, laser, openstreetmap, rivers, scotland, web
 from pipeline.landscape.heights import Survey, write_tif
 
 BOX = (325000, 572000, 325200, 572100)
@@ -197,3 +198,53 @@ def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_pa
     found = np.load(tmp_path / "laser.npz")
     assert found["brightness"][50, [20, 180]].tolist() == [300, 900]
     assert found["through"][50, 100] == pytest.approx(1)
+
+
+SQUARES = {
+    "nodes": [(1, 0.5, 0.5, {}), (2, 1.5, 0.5, {}), (3, 1.6, 0.5, {"natural": "tree"}), (4, 1.7, 0.5, {}), (5, 0.6, 0.6, {})],
+    "ways": [(1, [1, 2], {"highway": "path"}), (2, [2, 4], {})],
+    "relations": [(1, [("w", 1, "")], {"type": "route"}), (2, [("w", 2, "")], {})],
+}
+
+
+def write_squares(path):
+    osmium = pytest.importorskip("osmium")
+    with osmium.SimpleWriter(path) as writer:
+        for number, lon, lat, tags in SQUARES["nodes"]:
+            writer.add_node(osmium.osm.mutable.Node(id=number, location=(lon, lat), tags=tags))
+        for number, nodes, tags in SQUARES["ways"]:
+            writer.add_way(osmium.osm.mutable.Way(id=number, nodes=nodes, tags=tags))
+        for number, members, tags in SQUARES["relations"]:
+            writer.add_relation(osmium.osm.mutable.Relation(id=number, members=members, tags=tags))
+
+
+def test_a_way_that_leaves_the_box_is_read_whole(tmp_path):
+    write_squares(tmp_path / "a.osm.pbf")
+    found = openstreetmap.elements([tmp_path / "a.osm.pbf"] * 2, (0, 0, 1, 1))  # squares overlap, so things come twice
+    assert sorted((each["type"], each["id"]) for each in found) == [
+        ("node", 1),
+        ("node", 2),
+        ("node", 5),
+        ("relation", 1),
+        ("way", 1),
+    ]
+    assert next(each for each in found if each["type"] == "relation")["members"] == [{"type": "way", "ref": 1, "role": ""}]
+
+
+def test_the_copy_of_openstreetmap_is_used_only_where_it_covers_the_place(tmp_path, monkeypatch):
+    box = (-3.2, 55.02, -3.1, 55.05)
+    names = [openstreetmap.name_of(openstreetmap.DEPTH, *each) for each in openstreetmap.squares(box)]
+    listed = [names]
+    monkeypatch.setattr(openstreetmap, "ask", lambda address, tries: json.dumps({"date": "2026-12-27", "squares": listed[0]}))
+    monkeypatch.setattr(openstreetmap, "save", lambda address, path: write_squares(path))
+    assert openstreetmap.read(box, tmp_path) == {"date": "2026-12-27", "elements": []}
+    listed[0] = []
+    assert openstreetmap.read(box, tmp_path) is None
+
+
+def test_squares_meet_and_every_place_is_in_one():
+    column, row = openstreetmap.squares((-3.2, 55.0, -3.2, 55.0))[0]
+    west, south, east, north = openstreetmap.box_of(openstreetmap.DEPTH, column, row)
+    assert west <= -3.2 < east and south <= 55.0 < north
+    last = 2**openstreetmap.DEPTH
+    assert all(0 <= column < last and 0 <= row < last for column, row in openstreetmap.wanted())

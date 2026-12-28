@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/plant.schema.json",
+  "$id": "https://openheritage.uk/schema/plant.schema.json",
   "title": "Plant",
   "description": "One kind of plant. Names use Darwin Core terms.",
   "type": "object",

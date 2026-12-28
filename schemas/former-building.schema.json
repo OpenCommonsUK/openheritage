@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/former-building.schema.json",
+  "$id": "https://openheritage.uk/schema/former-building.schema.json",
   "title": "Former building",
   "description": "A building that is no longer there: a building file that also says what happened and what a visitor finds now. These files are in former/, with plain names such as clumber-house.geojson.",
   "allOf": [{"$ref": "https://geojson.org/schema/Feature.json"}],

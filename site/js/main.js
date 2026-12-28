@@ -118,6 +118,7 @@ async function start() {
       [-16, 48.5],
       [9, 61.8],
     ],
+    clickTolerance: 8, // as in places.js, so that a click that slips a little isn't taken as a drag
     fadeDuration: 0,
     canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' },
     pixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.6 : 2),

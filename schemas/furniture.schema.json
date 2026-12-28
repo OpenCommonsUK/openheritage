@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/furniture.schema.json",
+  "$id": "https://openheritage.uk/schema/furniture.schema.json",
   "title": "Benches, gates and signs",
   "description": "Small things from OpenStreetMap, each drawn with a shared part.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],

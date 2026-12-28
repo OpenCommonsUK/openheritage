@@ -8,6 +8,7 @@ import pytest
 
 from pipeline import publish as p
 
+SCHEMAS = [f"schema/{path.name}" for path in sorted(p.SCHEMAS.glob("*.schema.json"))]
 LISTS = ["places.geojson", "organisations.json", "renamed.json"]
 
 
@@ -58,14 +59,14 @@ def current(bucket):
 
 def test_the_map_is_pointed_at_a_build_only_once_it_is_all_there(bucket):
     p.publish(bucket, ["a-place"])
-    assert bucket.order == ["place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
+    assert bucket.order == [*SCHEMAS, "place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
 
 
 def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
     p.publish(bucket, ["a-place"])
     first, sent = current(bucket), len(bucket.order)
     p.publish(bucket, ["a-place"])
-    assert bucket.order[sent:] == LISTS  # small, and they always have one name
+    assert bucket.order[sent:] == [*SCHEMAS, *LISTS]  # small, and they always have one name
     bucket.says = "two"
     p.publish(bucket, ["a-place"])
     assert bucket.order[-5:] == ["place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
