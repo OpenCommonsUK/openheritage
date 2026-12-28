@@ -5,8 +5,9 @@ import shutil
 
 import pytest
 
+from pipeline import schema
 from pipeline.check import Report, check_place, check_place_links
-from pipeline.place import PLACES, full_source
+from pipeline.place import PLACES, full_source, place_list
 from pipeline.tidy import tidy_text, data_files
 
 SUNDIAL = "buildings/sundial.geojson"
@@ -187,3 +188,20 @@ def test_a_shared_source_is_filled_in():
     assert whole["credit"].startswith("© Historic England 2027.")
     assert "was obtained in March 2027." in whole["credit"]
     assert full_source({**whole, "credit": "Mine"})["credit"] == "Mine"
+
+
+@pytest.mark.parametrize(
+    "names, good",
+    [
+        ({"ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}, True),
+        ({"ga": "Clochán an Aifir"}, False),
+        ({"irish": ["Clochán an Aifir"]}, False),
+        ({"ga": []}, False),
+        ({}, False),
+    ],
+)
+def test_a_place_can_have_names_in_other_languages(names, good):
+    causeway = place_list()["giants-causeway"]
+    facts = {**causeway["properties"], "other_names": names}
+    value = {"type": "FeatureCollection", "format": 2, "features": [{**causeway, "properties": facts}]}
+    assert (schema.problems(value, "places") == []) == good

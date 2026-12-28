@@ -61,7 +61,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 ## Correct a fact
 
-1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, with others beside it, such as `name:cy` for Welsh. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
+1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, and its names in other languages go in `other_names`, such as `{"cy": ["Castell y Waun"]}`. Add one only if a source gives it, and never translate a name yourself. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
 3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`. If it is in `data/sources.json`, give only its `name`, what it was `used_for` and when you `accessed` it. If not, give its `title`, `license` and the rest too.
 4. Run `tidy`, then `check`.
