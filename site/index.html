@@ -49,9 +49,14 @@
         </main>
       </section>
       <div id="tools" role="group" aria-label="What to show">
-        <div id="seasons" role="radiogroup" aria-label="Season"></div>
-        <div id="when" role="radiogroup" aria-label="Time shown"></div>
-        <div id="toggles"></div>
+        <div id="toggles">
+          <label><input id="t-names" type="checkbox" checked autocomplete="off" />Names</label>
+          <label><input id="t-trees" type="checkbox" checked autocomplete="off" />Plants</label>
+        </div>
+        <div id="menus">
+          <div id="seasons" class="menu"></div>
+          <div id="when" class="menu" hidden></div>
+        </div>
       </div>
       <div id="past" role="status" hidden>
         <p id="pasttext"></p>

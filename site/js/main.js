@@ -349,7 +349,7 @@ function labels() {
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
-  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past].join();
+  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, S.season].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
@@ -1161,11 +1161,7 @@ function setSeason(i) {
   if (i === S.season) return;
   const from = S.season;
   S.season = i;
-  for (const b of $('seasons').children) {
-    const on = +b.dataset.i === i;
-    b.setAttribute('aria-checked', on);
-    b.tabIndex = on ? 0 : -1;
-  }
+  seasonMenu.show(i);
   if (!map) return;
   map.getSource('ground').setTiles([tiles()]);
   seasonFrom(from, i);
@@ -1229,11 +1225,8 @@ function showPast(on) {
   S.past = on;
   S.pastHere = false;
   const p = FORMER();
-  for (const b of $('when').children) {
-    const v = (b.dataset.past === '1') === on;
-    b.setAttribute('aria-checked', v);
-    b.tabIndex = v ? 0 : -1;
-  }
+  whenMenu?.show(on ? 1 : 0);
+  $('when').classList.toggle('past', on);
   sayWhen();
   $('past').hidden = !on;
   if (on)
@@ -1257,93 +1250,111 @@ function sayWhen() {
   for (const b of document.querySelectorAll('.btn.when'))
     b.textContent = S.past ? 'Show today' : `Show it in ${FORMER().former.drawn_as_in}`;
 }
-SEASONS.forEach((t, i) => {
-  const b = el('button', {
-    type: 'button',
-    role: 'radio',
-    textContent: t,
-    tabIndex: i === 1 ? 0 : -1,
-    onclick: () => setSeason(i),
-    onkeydown: (e) => {
-      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (d) {
-        e.preventDefault();
-        const k = (i + d + 4) % 4;
-        setSeason(k);
-        $('seasons').children[k].focus();
-      }
-    },
+// A small menu that says what is chosen, and opens a list to choose from. show() changes what it says is chosen.
+function menu(box, name, choices, pick) {
+  const says = el('span'),
+    button = el('button', { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, says),
+    list = el('div', { role: 'menu', 'aria-label': name, hidden: true });
+  button.insertAdjacentHTML('beforeend', ARROW);
+  const items = choices.map(({ text, icon = '' }, i) => {
+    const b = el('button', { type: 'button', role: 'menuitemradio', tabIndex: -1, innerHTML: icon });
+    b.append(el('span', { textContent: text }));
+    b.insertAdjacentHTML('beforeend', TICK);
+    b.onclick = () => {
+      shut();
+      button.focus();
+      pick(i);
+    };
+    return b;
   });
-  b.setAttribute('role', 'radio');
-  b.setAttribute('aria-checked', i === 1);
-  b.dataset.i = i;
-  $('seasons').append(b);
-});
-for (const [id, t, on, f] of [
-  [
-    't-names',
-    'Names',
-    true,
-    (v) => {
-      S.names = v;
-      map && place();
-    },
-  ],
-  [
-    't-trees',
-    'Plants',
-    true,
-    (v) => {
-      if (W) {
-        W.plants.visible = v;
-        map.triggerRepaint();
-      }
-    },
-  ],
-]) {
-  const b = el('button', {
-    id,
-    type: 'button',
-    textContent: t,
-    onclick: () => {
-      const v = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', v);
-      f(v);
-    },
+  list.append(...items);
+  box.append(button, list);
+  const shut = () => {
+    list.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+  };
+  const show = (i) => {
+    says.textContent = choices[i].text;
+    button.setAttribute('aria-label', `${name}: ${choices[i].text}`);
+    items.forEach((b, k) => b.setAttribute('aria-checked', k === i));
+  };
+  const unfold = () => {
+    list.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    items.find((b) => b.getAttribute('aria-checked') === 'true').focus({ focusVisible: false });
+  };
+  button.onclick = () => (list.hidden ? unfold() : shut());
+  box.addEventListener('keydown', (e) => {
+    if (list.hidden) {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      return unfold();
+    }
+    if (e.key === 'Escape') {
+      e.stopPropagation(); // it closes the menu, and not the panel as well
+      shut();
+      return button.focus();
+    }
+    const at = items.indexOf(document.activeElement),
+      to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: -1 }[e.key];
+    if (to == null) return;
+    e.preventDefault();
+    items.at(to % items.length).focus();
   });
-  b.setAttribute('aria-pressed', on);
-  $('toggles').append(b);
+  box.addEventListener('focusout', (e) => e.relatedTarget && !box.contains(e.relatedTarget) && shut());
+  // A tap on the map while the list is open only closes it.
+  let closing = false;
+  document.addEventListener('pointerdown', (e) => {
+    closing = !list.hidden && !box.contains(e.target);
+    if (closing) shut();
+  });
+  $('map').addEventListener(
+    'click',
+    (e) => {
+      if (closing) e.stopPropagation();
+      closing = false;
+    },
+    true,
+  );
+  show(0);
+  return { show };
 }
+const drawing = (d, size, width) =>
+  `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ARROW = drawing('<path d="m6 9 6 6 6-6"/>', 14, 2.4),
+  TICK = drawing('<path d="m5 12.5 4.5 4.5L19 7.5"/>', 15, 2.6),
+  // A flower, the sun, a leaf and a snowflake.
+  SEASON_ICONS = [
+    '<circle cx="12" cy="6.2" r="3.6"/><circle cx="17.5" cy="10.2" r="3.6"/><circle cx="15.4" cy="16.7" r="3.6"/><circle cx="8.6" cy="16.7" r="3.6"/><circle cx="6.5" cy="10.2" r="3.6"/><circle cx="12" cy="12" r="1.6"/>',
+    '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/>',
+    '<path d="M5 19C4 10 9 4 20 4c0 11-6 16-13 14.5M5 21c0-5 4-9 9-11"/>',
+    '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
+  ].map((d) => drawing(d, 17, 1.8));
+const seasonMenu = menu(
+  $('seasons'),
+  'Season',
+  SEASONS.map((text, i) => ({ text, icon: SEASON_ICONS[i] })),
+  setSeason,
+);
+seasonMenu.show(S.season);
+$('t-names').onchange = (e) => {
+  S.names = e.target.checked;
+  if (map) place();
+};
+$('t-trees').onchange = (e) => {
+  if (!W) return;
+  W.plants.visible = e.target.checked;
+  map.triggerRepaint();
+};
+let whenMenu; // only where there is a former building to show
 function whenSwitch() {
   const p = FORMER();
-  if (!p) return $('when').remove();
-  [
-    ['Today', false],
-    [p.former.drawn_as_in, true],
-  ].forEach(([t, past]) => {
-    const pick = () => {
-        showPast(past);
-        if (past) open({ place: p.id });
-        S.pastHere = false;
-      },
-      b = el('button', {
-        type: 'button',
-        textContent: t,
-        tabIndex: past ? -1 : 0,
-        onclick: pick,
-        onkeydown: (e) => {
-          if (/^Arrow/.test(e.key)) {
-            e.preventDefault();
-            const o = b.nextSibling || b.previousSibling;
-            o.click();
-            o.focus();
-          }
-        },
-      });
-    b.setAttribute('role', 'radio');
-    b.setAttribute('aria-checked', !past);
-    b.dataset.past = past ? '1' : '';
-    $('when').append(b);
+  if (!p) return;
+  $('when').hidden = false;
+  whenMenu = menu($('when'), 'Time shown', [{ text: 'Today' }, { text: p.former.drawn_as_in }], (i) => {
+    showPast(i === 1);
+    if (i) open({ place: p.id });
+    S.pastHere = false;
   });
 }
 $('pastback').onclick = () => showPast(false);
