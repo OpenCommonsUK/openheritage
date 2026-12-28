@@ -5,6 +5,7 @@ MATERIALS = [
   ["bare-rock", [0.561, 0.549, 0.518]],
   ["brick", [0.649, 0.339, 0.229]],
   ["brick-lintel", [0.704, 0.343, 0.217]],
+  ["brown-clay-tile", [0.49, 0.412, 0.345]],
   ["cladding", [0.649, 0.669, 0.676]],
   ["clay-pot", [0.758, 0.482, 0.318]],
   ["clay-tile", [0.609, 0.351, 0.242]],
@@ -37,6 +38,7 @@ MATERIALS = [
   ["tracery-window", [0.347, 0.376, 0.417]],
   ["weathered-stone", [0.766, 0.727, 0.625]],
   ["white-paint", [0.928, 0.912, 0.866]],
+  ["white-water", [0.816, 0.851, 0.843]],
 ];
 PARTS = [];  // the build lists the building's parts here, and in DRAW those it wants
 DRAW = [];

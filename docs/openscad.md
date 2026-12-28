@@ -186,6 +186,7 @@ A square bar between two points in the air, each [x, y, z].
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
+| `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `cladding` | Grey metal cladding |
 | `clay-pot` | Clay chimney pot |
 | `clay-tile` | Red clay roof tiles |
@@ -218,6 +219,7 @@ A square bar between two points in the air, each [x, y, z].
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |
+| `white-water` | Water falling over a weir or a waterfall |
 
 ## Shared parts
 

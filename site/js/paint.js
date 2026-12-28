@@ -284,6 +284,26 @@ const P = {
       g.globalAlpha = 1;
     },
   ],
+  whitewater: [
+    3,
+    3,
+    (g, n) => {
+      g.fillStyle = '#a9b4b2';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 3400; i++) {
+        const x = rnd() * n,
+          y = rnd() * n;
+        g.strokeStyle = ['#ffffff', '#f1f5f4', '#dfe7e6', '#7f8d8b', '#c6d0ce'][(rnd() * 5) | 0];
+        g.globalAlpha = 0.35 + rnd() * 0.4;
+        g.lineWidth = 1 + rnd() * 3;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + (rnd() - 0.5) * 7, y + 6 + rnd() * 24);
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+    },
+  ],
   chequer: [
     1.9,
     1.9,
@@ -338,6 +358,7 @@ const P = {
   ],
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
+  browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
   lead: [
     3,
     3,

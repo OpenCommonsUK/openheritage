@@ -1,4 +1,4 @@
-// The lake and the sea: still water that reflects the sky, with haze over it.
+// Lakes, rivers and the sea: still water that reflects the sky, with haze over it.
 import * as THREE from '../lib/three.js';
 import { toFlat, toGrid, json } from './frame.js';
 import { depthsBelow } from './terrain.js';
@@ -48,10 +48,11 @@ function sheet(geometry, defines, uniforms) {
   return mesh;
 }
 
-function lake({ v, i, level }) {
+// Older landscapes have one `level` for all their water, and newer ones have the height of every point in `z`.
+function lake({ v, z, i, level }) {
   const g = new THREE.BufferGeometry(),
     p = new Float32Array((v.length / 2) * 3);
-  for (let k = 0; k < v.length / 2; k++) p.set([...toFlat(v[k * 2], v[k * 2 + 1]), level], k * 3);
+  for (let k = 0; k < v.length / 2; k++) p.set([...toFlat(v[k * 2], v[k * 2 + 1]), z ? z[k] : level], k * 3);
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   g.setIndex(i);
   return sheet(g, {}, {});

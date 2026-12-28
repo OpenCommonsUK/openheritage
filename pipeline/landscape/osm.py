@@ -5,6 +5,7 @@ from functools import cache
 
 import numpy as np
 from shapely.geometry import LineString, Polygon
+from shapely.geometry import box as rectangle
 from shapely.ops import polygonize, unary_union
 
 
@@ -69,6 +70,12 @@ class Osm:
             if "building" in self.tags[name]:
                 found[name] = self.area(name)
         return {name: shape for name, shape in found.items() if not shape.is_empty}
+
+    def drawn_water(self, settings, box):
+        """The lakes and rivers that a place's settings name, each cut off at the edge of the box."""
+        names = settings.get("water", [])
+        shapes = [self.area(name).intersection(rectangle(*box)) for name in ([names] if isinstance(names, str) else names)]
+        return [shape for shape in shapes if not shape.is_empty]
 
     def water(self):
         """Lakes, ponds and rivers. A river that is only mapped as a line is drawn 4.4 m wide."""

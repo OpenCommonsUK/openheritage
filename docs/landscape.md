@@ -42,7 +42,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 - **`sentinel`** names a satellite picture for each season. `basic` takes the clearest recent one. To choose for yourself, search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
 - **`materials`** is what most of the buildings are made of, where OpenStreetMap doesn't say.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
-- **`water`** is the OpenStreetMap id of the lake, if there is one.
+- **`water`** lists the OpenStreetMap ids of the lakes, ponds and rivers to draw. Each has to be mapped as an area, so a stream that is only a line can't be one. The laser survey says how high the water is, and a weir on OpenStreetMap parts what is above it from what is below.
 - **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide.
 - **`walks`** are routes that are on OpenStreetMap, each with an id for its address.
 - **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.

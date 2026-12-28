@@ -7,9 +7,11 @@ import re
 import mapbox_earcut as earcut
 import numpy as np
 from scipy import ndimage
+from scipy.spatial import cKDTree
 from shapely import contains_xy
 from shapely.geometry import LineString, Point, mapping
-from shapely.ops import transform
+from shapely.geometry import box as rectangle
+from shapely.ops import transform, unary_union
 
 from . import gardens
 from .grids import burn, grown
@@ -19,6 +21,13 @@ from .trees import footprints
 NEARBY = 250  # metres around the place that can still be clicked
 CLOSE = 14  # metres from a listing's point to the building that it is taken to be about
 JOIN = 25  # metres between pieces of a walk that are drawn as one line
+WEIR = 0.8  # half the width of a weir, in metres, as in pipeline/survey_shapes.py
+WEIR_ENDS = 4  # metres
+SQUARE = 15  # metres along the pieces of a river
+AROUND = 18  # metres round a point that its water level is taken from
+LEVEL = 0.25  # metres that the water in a lake seems to differ by in the survey
+POND = 3000  # square metres. Smaller water than this is flat
+SLIVER = 0.5  # square metres
 CELL = 64  # metres along the squares that the map draws plants in
 # The shapes that site/js/plants.js can draw. Those before `mound` are trees and shrubs, and have a trunk.
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
@@ -69,8 +78,8 @@ def _plants(job, osm, canopy):
         if planted := garden.planting(core, job.core):
             kind, u, v, height, spread, known, turn = (np.array(column) for column in zip(*planted))
             groups.append((kind, *garden.grid(u, v).T, height, spread, known, turn))
-    if "water" in job.settings:
-        groups.append(_reeds(job, osm, canopy))
+    if water := osm.drawn_water(job.settings, job.extent):
+        groups.append(_reeds(job, osm, canopy, water))
     names, x, y, height, spread, known, turn = (np.concatenate(column) for column in zip(*groups))
 
     kinds = [name for name in library if name in set(names.tolist())]
@@ -114,9 +123,9 @@ def _packed(numbers, kind):
     return base64.b64encode(np.ascontiguousarray(np.round(numbers).clip(0, limit).astype(kind)).tobytes()).decode()
 
 
-def _reeds(job, osm, canopy):
+def _reeds(job, osm, canopy, water):
     """Clumps of reeds along the water's edge, wherever the laser shows something low growing there."""
-    lake = burn([osm.area(job.settings["water"])], job.extent, 1) > 0
+    lake = burn(water, job.extent, 1) > 0
     out = ndimage.distance_transform_edt(lake) - ndimage.distance_transform_edt(~lake)
     bridges = [LineString(osm.line(way)).buffer(9) for way in osm.ways if "bridge" in osm.tags[way]]
     solid = ndimage.binary_dilation(footprints(job), iterations=2) | (burn(bridges, job.extent, 1) > 0)
@@ -292,17 +301,69 @@ def _title(name):
 
 
 def _water(job, osm, ground):
-    """The lake as a flat sheet of triangles, at the height that the laser found it, and how high the sea is."""
+    """Lakes and rivers as sheets of triangles, at the heights that the laser found them, and how high the sea is.
+
+    A weir cuts the water in two, and each side has its own height. A lake is flat. A river falls along its length, so it is
+    cut into small pieces and every corner has the height of the water around it.
+    """
     sea = {"sea": job.settings["sea"]} if "sea" in job.settings else {}
-    if "water" not in job.settings:
+    water = osm.drawn_water(job.settings, job.extent) if "water" in job.settings else []
+    if not water:
         return {"level": 0, "v": [], "i": [], **sea}
-    lake = osm.area(job.settings["water"])
-    level = float(np.median(ground[burn([lake.buffer(-5)], job.extent, 1) > 0]))
-    points, triangles, count = [], [], 0
-    for part in getattr(lake, "geoms", [lake]):
-        rings = [np.array(ring.coords)[:-1] for ring in (part.exterior, *part.interiors)]
-        flat = np.vstack(rings)
-        triangles += (earcut.triangulate_float64(flat, np.cumsum([len(r) for r in rings]).astype("u4")) + count).tolist()
-        points.append(flat)
-        count += len(flat)
-    return {"level": round(level, 2), "v": np.round(np.vstack(points) - job.origin, 1).ravel().tolist(), "i": triangles, **sea}
+    weirs = [LineString(osm.line(way)) for way in osm.ways if osm.tags[way].get("waterway") == "weir"]
+    across = unary_union([_longer(weir, WEIR_ENDS).buffer(WEIR) for weir in weirs])
+    points, levels, triangles, count = [], [], [], 0
+    for pool in (pool for shape in water for pool in _polygons(shape.difference(across))):
+        height = _Surface(pool, job.extent, ground)
+        for piece in [pool] if height.flat else _squares(pool):
+            rings = [np.array(ring.coords)[:-1] for ring in (piece.exterior, *piece.interiors)]
+            flat = np.vstack(rings)
+            triangles += (earcut.triangulate_float64(flat, np.cumsum([len(r) for r in rings]).astype("u4")) + count).tolist()
+            points.append(flat)
+            levels.append(height(flat))
+            count += len(flat)
+    heights = np.concatenate(levels)
+    return {
+        "level": round(float(np.median(heights)), 2),
+        "v": np.round(np.vstack(points) - job.origin, 1).ravel().tolist(),
+        "z": np.round(heights, 2).tolist(),
+        "i": triangles,
+        **sea,
+    }
+
+
+def _polygons(shape):
+    return [part for part in getattr(shape, "geoms", [shape]) if part.geom_type == "Polygon" and part.area > SLIVER]
+
+
+def _squares(pool):
+    west, south, east, north = pool.bounds
+    across, up = np.arange(west // SQUARE, east // SQUARE + 1) * SQUARE, np.arange(south // SQUARE, north // SQUARE + 1) * SQUARE
+    squares = [rectangle(x, y, x + SQUARE, y + SQUARE) for x in across for y in up]
+    return [part for square in squares if square.intersects(pool) for part in _polygons(square.intersection(pool))]
+
+
+def _longer(line, by):
+    """A line with both ends moved out, because a weir is often mapped a little short of the bank."""
+    ends = np.array(line.coords)
+    out = [ends[0] - ends[1], ends[-1] - ends[-2]]
+    return LineString([ends[0] + by * out[0] / np.hypot(*out[0]), *ends[1:-1], ends[-1] + by * out[1] / np.hypot(*out[1])])
+
+
+class _Surface:
+    """How high one stretch of water is. The bank is often inside its outline, so it goes by the lower part of what is there."""
+
+    def __init__(self, pool, box, ground):
+        found = burn([pool], box, 1) > 0
+        row, column = np.nonzero(found if found.any() else burn([pool.buffer(1)], box, 1) > 0)
+        self.heights = ground[row, column]
+        self.near = cKDTree(np.c_[box[0] + column + 0.5, box[3] - row - 0.5])
+        low, self.middle, high = np.percentile(self.heights, [10, 40, 70])
+        self.flat = high - low < LEVEL or pool.area < POND
+
+    def __call__(self, points):
+        if self.flat:
+            return np.full(len(points), self.middle)
+        _, nearest = self.near.query(points, k=1)
+        groups = self.near.query_ball_point(points, AROUND)
+        return np.array([np.percentile(self.heights[g or [n]], 25) for g, n in zip(groups, nearest)])

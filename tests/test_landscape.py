@@ -244,3 +244,43 @@ def test_the_map_is_told_how_high_the_sea_is():
 
     assert _water(SimpleNamespace(settings={"sea": -0.3}), None, None) == {"level": 0, "v": [], "i": [], "sea": -0.3}
     assert "sea" not in _water(SimpleNamespace(settings={}), None, None)
+
+
+def _river(tmp_path):
+    """A pond 100 m long whose far half is 1 m lower, below a weir, then a river that falls 4 m in 200 m."""
+    from types import SimpleNamespace
+
+    from pipeline.landscape.osm import Osm
+
+    corners = {1: (0, 40), 2: (100, 40), 3: (100, 60), 4: (0, 60), 5: (50, 42), 6: (50, 58), 7: (300, 40), 8: (300, 60)}
+    ways = [([1, 2, 3, 4, 1], {"natural": "water"}), ([5, 6], {"waterway": "weir"}), ([2, 7, 8, 3, 2], {"natural": "water"})]
+    path = tmp_path / "osm.json"
+    nodes = [{"type": "node", "id": n, "lon": x, "lat": y} for n, (x, y) in corners.items()]
+    path.write_text(
+        json.dumps({"elements": nodes + [{"type": "way", "id": i, "nodes": n, "tags": t} for i, (n, t) in enumerate(ways, 1)]})
+    )
+    grid = SimpleNamespace(to_grid=lambda points: np.array(points, float))
+    x = np.arange(320) + 0.5
+    ground = np.tile(np.select([x < 50, x < 100], [10, 9], 9 - (x - 100) / 50), (100, 1))
+    job = SimpleNamespace(settings={"water": ["w1", "w3"]}, extent=(0, 0, 320, 100), origin=np.zeros(2))
+    return job, Osm(path, grid), ground
+
+
+def test_a_weir_parts_the_water_and_a_river_falls(tmp_path):
+    from pipeline.landscape.features import _water
+
+    drawn = _water(*_river(tmp_path))
+    x, z = np.array(drawn["v"])[::2], np.array(drawn["z"])
+    assert len(x) == len(z) and max(drawn["i"]) == len(x) - 1
+    count = 8  # the corners of the two halves of the pond, which are flat
+    assert set(z[:count][x[:count] < 50]) == {10} and set(z[:count][x[:count] > 50]) == {9}
+    along, height = x[count:], z[count:]
+    assert np.ptp(height) > 3.3
+    assert np.abs(height - (9 - (along - 100) / 50)).max() < 0.4
+
+
+def test_water_can_be_one_id_or_a_list(tmp_path):
+    job, osm, _ = _river(tmp_path)
+    assert [round(shape.area) for shape in osm.drawn_water({"water": "w1"}, job.extent)] == [2000]
+    assert [round(shape.area) for shape in osm.drawn_water({"water": ["w1", "w3"]}, (0, 0, 150, 100))] == [2000, 1000]
+    assert osm.drawn_water({}, job.extent) == []
