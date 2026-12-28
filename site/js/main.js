@@ -283,8 +283,22 @@ function compass() {
   button.title = 'Face north, or turn back';
   button.setAttribute('aria-label', button.title);
 }
-// Says how to turn the map, which nothing on the screen shows, until somebody does it or closes this.
+// Says how to turn the map, which nothing on the screen shows, on the first few visits or until somebody does it or closes this.
+// How often it has been shown is the only thing kept in the browser, and opencommons.uk/privacy says so.
 function hint() {
+  const ENOUGH = 3,
+    kept = 'times-shown-how-to-turn';
+  let times = 0;
+  const keep = (n) => {
+    times = n;
+    try {
+      localStorage.setItem(kept, n);
+    } catch {} // some browsers don't allow it, and then it is shown every time
+  };
+  try {
+    times = +localStorage.getItem(kept) || 0;
+  } catch {}
+  if (times >= ENOUGH) return;
   const key = (textContent) => el('kbd', { textContent }),
     mac = /mac/i.test(navigator.userAgentData?.platform || navigator.platform),
     words = matchMedia('(pointer: coarse)').matches
@@ -299,7 +313,9 @@ function hint() {
   let done = false;
   const box = $('hint'),
     end = () => {
+      if (done) return;
       done = box.hidden = true;
+      keep(ENOUGH);
       map.triggerRepaint();
     },
     turned = (e) => {
@@ -308,6 +324,7 @@ function hint() {
     show = () => {
       if (done) return;
       box.hidden = false;
+      keep(times + 1);
       map.triggerRepaint();
     };
   $('hinttext').replaceChildren(...words);
