@@ -706,13 +706,15 @@ function credit(p) {
 }
 const whole = (p) => el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height });
 // The photo as large as it fits, over the page. The browser closes it with Escape and gives the focus back.
-function enlarge(p) {
+function enlarge(p, pointed) {
   const img = whole(p);
   img.style.setProperty('--width', p.width + 'px');
   img.style.setProperty('--shape', p.width / p.height);
   $('photo').replaceChildren(img, credit(p));
+  $('large').classList.toggle('pointed', pointed); // a click by keyboard has no detail
   $('large').showModal();
 }
+$('large').onkeydown = () => $('large').classList.remove('pointed');
 $('large').onclick = (e) => {
   if (e.target === $('large') || e.target.closest('.close')) $('large').close(); // the dialog itself is only hit outside the photo
 };
@@ -724,7 +726,7 @@ function shots(ids) {
     show = (p) => {
       const open = el(
         'button',
-        { type: 'button', className: 'larger', title: 'Show larger', onclick: () => enlarge(p) },
+        { type: 'button', className: 'larger', title: 'Show larger', onclick: (e) => enlarge(p, e.detail > 0) },
         whole(p),
       );
       f.replaceChildren(open, credit(p));
