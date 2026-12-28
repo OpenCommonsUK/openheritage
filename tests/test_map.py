@@ -77,6 +77,7 @@ def folders(tmp_path, monkeypatch):
     monkeypatch.setattr(serve, "BUILD", tmp_path / "build")
     monkeypatch.setattr(serve, "SITE", tmp_path / "site")
     monkeypatch.setattr(serve, "build", lambda slug: None)
+    monkeypatch.setattr(serve, "write_walks", lambda folder, place: None)
     (tmp_path / "site").mkdir()
     (tmp_path / "site/index.html").write_text("the map")
     (tmp_path / "secret").write_text("no")
@@ -102,7 +103,11 @@ def test_landscape_holds_nothing_else(folders):
 
 def test_map_serves_the_site_and_the_place(folders):
     serving = serve.server("a-place", 0, pack(folders / "a.zip", "landscape/plants.json", "photos/thumbs.json"))
-    (folders / "build/a-place/latest.json").write_text("{}")  # what the real build leaves
+    built = {"latest.json": "{}", "thing/chapel.json": "the chapel", "landscape/walk/the-lake.json": "the walk"}
+    for name, words in built.items():  # what the real build leaves
+        path = folders / "build/a-place" / name
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(words)
     threading.Thread(target=serving.serve_forever, daemon=True).start()
     home = f"http://127.0.0.1:{serving.server_port}"
 
@@ -115,6 +120,8 @@ def test_map_serves_the_site_and_the_place(folders):
         assert read("/place/a-place") == "the map"
         assert read("/place/a-place/chapel") == "the map"
         assert read("/place/a-place/walk/the-lake") == "the map"
+        assert read("/place/a-place/chapel.json") == "the chapel"
+        assert read("/place/a-place/walk/the-lake.json") == "the walk"
         with pytest.raises(urllib.error.HTTPError):
             read("/a-place")
         assert read("/place/a-place/landscape/plants.json") == '"landscape/plants.json"'

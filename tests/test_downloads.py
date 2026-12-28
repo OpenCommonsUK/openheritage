@@ -20,19 +20,53 @@ def place():
 @pytest.fixture(scope="module")
 def files(place, tmp_path_factory):
     folder = tmp_path_factory.mktemp("built")
-    return {path.name: read(path) for path in d.write_downloads(folder, place)}
+    return {path.relative_to(folder).as_posix(): read(path) for path in d.write_downloads(folder, place)}
 
 
 def test_every_file_follows_its_schema(files):
     for name, value in files.items():
-        kind = {"place.json": "place", "credits.json": "credits"}.get(name, "features")
+        kind = {"place.json": "place", "credits.json": "credits"}.get(
+            name, "feature" if name.startswith("thing/") else "features"
+        )
         assert problems(value, f"published-{kind}") == [], name
 
 
 def test_a_place_links_to_files_that_exist(files):
     named = set(files["place.json"]["files"])
-    assert set(files) - {"place.json"} <= named
+    assert {name for name in files if "/" not in name} - {"place.json"} <= named
     assert named - set(files) == {"plants.geojson", "buildings.glb", "former-buildings.glb"}  # made elsewhere
+
+
+def test_each_page_has_its_own_data(place, files):
+    listed = {thing["json_url"].rpartition("/")[2]: thing for thing in files["place.json"]["things"]}
+    assert {f"thing/{name}" for name in listed} == {name for name in files if name.startswith("thing/")}
+    assert {"chapel.json", "former-clumber-house.json", "lake.json"} <= set(listed)
+    whole = {}
+    for name in ("buildings.geojson", "former-buildings.geojson", "guide.geojson"):
+        whole |= {f["properties"]["url"]: f for f in files[name]["features"] if "url" in f["properties"]}
+    for name, thing in listed.items():
+        alone, among = files[f"thing/{name}"], whole[thing["url"]]
+        links = {key: alone[key] for key in ("url", "json_url")}
+        assert links == {key: thing[key] for key in links}
+        assert (alone["id"], alone["geometry"]) == (among["id"], among["geometry"])
+        assert alone["properties"] | links == among["properties"]
+        assert [s["name"] for s in alone["sources"]] and {s["name"] for s in alone["sources"]} == set(
+            among["properties"]["sources"]
+        )
+        assert [photo["id"] for photo in alone["photos"]] == among["properties"].get("photos", [])
+
+
+def test_walks_come_out_where_they_were_drawn(place, tmp_path):
+    parkrun = next(walk for walk in place.settings["walks"] if walk["id"] == "parkrun")
+    line = [0, 0, 100, 50, 100, 80]
+    (tmp_path / "walks.json").write_text(json.dumps([{"id": parkrun["osm"], "full": "The run", "km": 2.9, "parts": [line]}]))
+    (path,) = d.write_walks(tmp_path, place)
+    made = read(path)
+    assert path.relative_to(tmp_path).as_posix() == "walk/parkrun.json"
+    assert problems(made, "published-feature") == []
+    assert made["url"] == "https://openheritage.uk/place/clumber-park/walk/parkrun"
+    assert made["geometry"]["coordinates"][0][0] == pytest.approx(to_lonlat(place.settings["origin"]), abs=1e-6)
+    assert (made["properties"]["distance"], made["properties"]["mapped_distance"], made["properties"]["laps"]) == (5, 2.9, 2)
 
 
 def test_no_building_is_listed_twice_or_left_out(place, files):

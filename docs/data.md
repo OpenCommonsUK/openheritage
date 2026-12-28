@@ -13,9 +13,13 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | `/place/clumber-park/plants.geojson` | Every tree and plant. It is large: 161,000 points for Clumber Park, 2 MB to download and 37 MB once opened |
 | `/place/clumber-park/credits.json` | Sources and photographs, with their licences |
 | `/place/clumber-park/buildings.glb`, `former-buildings.glb` | The 3D models, as glTF |
+| `/place/clumber-park/chapel.json` | One building, garden or lake |
+| `/place/clumber-park/walk/history-walk.json` | One walk, with its line |
 | `/place/clumber-park/photo/commons-13926973.webp` | One photograph, by its id in `credits.json` |
 
-Add `.json` to a place's page to get its data.
+Add `.json` to the address of any page to get its data. `/place/clumber-park.json` lists every page in the place.
+
+The data for one building, garden or walk is a GeoJSON feature, the same one as in the bigger files. It also has its `place`, its licence, and the `sources` and `photos` it names in full, so it can be used by itself.
 
 Each building and garden has a page too, such as `/place/clumber-park/chapel`. The last part is its `id` in the files above, with `former-` in front if it is no longer there. Walks are at addresses such as `/place/clumber-park/walk/history-walk`, and `/place/clumber-park/sources` says where everything came from. Anything else on the map can be linked to by its OpenStreetMap id, such as `/place/clumber-park/w135444349`.
 
@@ -30,6 +34,8 @@ Every page describes itself in [schema.org](https://schema.org) terms, as JSON-L
 - **`other_names`** holds a place's names in other languages, as a list for each with the usual one first: `cy` Welsh, `ga` Irish, `gd` Scottish Gaelic and `kw` Cornish. Most places have none.
 - **`part_of`** is the id of the bigger place that a place stands inside. **`old_ids`** are ids it used to have, for matching data you downloaded earlier.
 - **`websites`** are a place's pages on official websites, the main one for visitors first. Most places don't have theirs yet.
+- **`url` and `json_url`** are the page and the data of anything that has a page of its own. Ordinary buildings don't.
+- **`distance`**, on walks, is how far you walk in kilometres. `mapped_distance` is the length of the line, which is shorter if you go round more than once. The line has gaps where OpenStreetMap does.
 - **`model`** is the name of the building's node in the `.glb` file.
 - **`evidence`** says how each thing about a building, garden or lake is known: `measured`, `recorded`, `photographs`, `typical` or `guess`, and from which sources in `credits.json`. `others` holds different answers from other sources.
 - **`guessed`** lists what shouldn't be relied on. It is a summary of `evidence`, and `how` says the same in a sentence or two.
@@ -39,7 +45,7 @@ Every page describes itself in [schema.org](https://schema.org) terms, as JSON-L
 
 The shapes that a model is made from are left out. They are in the [OpenSCAD](openscad.md) file beside each building's file in this repository.
 
-New fields may be added, but existing ones keep their names and meaning. The JSON Schemas are [published-place](../schemas/published-place.schema.json), [published-organisations](../schemas/published-organisations.schema.json), [published-features](../schemas/published-features.schema.json) and [published-credits](../schemas/published-credits.schema.json).
+New fields may be added, but existing ones keep their names and meaning. The JSON Schemas are [published-place](../schemas/published-place.schema.json), [published-organisations](../schemas/published-organisations.schema.json), [published-features](../schemas/published-features.schema.json), [published-feature](../schemas/published-feature.schema.json) and [published-credits](../schemas/published-credits.schema.json).
 
 ## Licence
 

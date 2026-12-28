@@ -22,7 +22,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 from .build import BUILD, build
-from .downloads import every_organisation, every_place, write_plants
+from .downloads import every_organisation, every_place, write_plants, write_walks
 from .place import DATA, PLACES, ROOT, Place, places
 from .shapes import Problem
 
@@ -113,7 +113,9 @@ def publish_by_hand(bucket, slug):
     for folder in BY_HAND.values():
         if not (BUILD / slug / folder).is_dir():
             raise Problem(f"build/{slug}/ has no {folder} folder, so there is nothing to send")
-    write_plants(BUILD / slug / "landscape", Place(PLACES / slug))
+    place = Place(PLACES / slug)
+    write_plants(BUILD / slug / "landscape", place)
+    write_walks(BUILD / slug / "landscape", place)
     for kind, folder in BY_HAND.items():
         latest = send(bucket, slug, kind, files(BUILD / slug / folder))
     send_list(bucket)

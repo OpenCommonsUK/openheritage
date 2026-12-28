@@ -465,23 +465,6 @@ dd {
   padding: 0;
   list-style: none;
 }
-#tour {
-  position: absolute;
-  z-index: 2;
-  left: calc(var(--w) + 12px);
-  top: 12px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 2px 10px var(--shade);
-}
-#tour svg {
-  width: 12px;
-}
-/* The words of the tour have a button that stops it. */
-#stage:has(#caption:not([hidden])) #tour {
-  display: none;
-}
 #tools {
   position: absolute;
   z-index: 2;
@@ -742,9 +725,6 @@ dd {
   #past {
     left: calc(var(--w) + 24px);
   }
-  #stage:has(#past:not([hidden])) #tour {
-    display: none;
-  }
   #caption {
     bottom: 156px;
   }
@@ -786,10 +766,6 @@ dd {
   }
   .about {
     padding: 2px 18px 0;
-  }
-  #tour {
-    left: 8px;
-    top: calc(max(8px, env(safe-area-inset-top)) + 60px);
   }
   h1 {
     font-size: 1.75rem;
@@ -844,7 +820,6 @@ dd {
   }
   #panel.up ~ #tools > div,
   #panel.up ~ #attrib,
-  #panel.up ~ #tour,
   #panel.up ~ #caption {
     display: none;
   }

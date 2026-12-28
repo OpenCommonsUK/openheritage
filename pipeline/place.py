@@ -173,7 +173,7 @@ class Building:
 
     @property
     def id(self):
-        """The name the map and the tour know this building by."""
+        """The name the map and the guide know this building by."""
         return f"former-{self.slug}" if self.former else self.slug
 
     @property
@@ -248,10 +248,6 @@ class Place:
     @cached_property
     def furniture(self):
         return features(self.folder / "furniture.geojson")
-
-    @cached_property
-    def tour(self):
-        return read(self.folder / "tour.json")
 
     @cached_property
     def photos(self):
