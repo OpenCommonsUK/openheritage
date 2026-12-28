@@ -29,7 +29,7 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The colour is only near. The real stone is a browner red, under grey and yellow lichen"
+        "note": "The colours are matched to photographs. Where each patch of lichen and each worn hollow lies is made up"
       },
       "start_date": {"basis": "recorded", "sources": ["hes-statement"], "note": "From the style of its carving"},
       "description": {
@@ -51,9 +51,9 @@
         "id": "base",
         "name": "Base",
         "description": "A modern stone block that holds the cross.",
-        "evidence": {"outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Its edges are rougher than drawn"}}
+        "evidence": {"outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Where its edges are chipped is made up"}}
       },
-      {"id": "mound", "name": "Mound", "evidence": {"heights": {"basis": "measured", "sources": ["scottish-lidar"]}}},
+      {"id": "mound", "name": "Mound", "evidence": {"heights": {"basis": "measured", "sources": ["scottish-lidar"], "note": "The rough grass is as photographs show it, but where each tuft stands is made up"}}},
       {
         "id": "railing",
         "name": "Railing",
