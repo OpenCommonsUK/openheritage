@@ -70,6 +70,7 @@ function build() {
 
 const { mine, around } = build();
 const box = new THREE.Box3().setFromObject(mine);
+box.min.y = Math.max(box.min.y, page.ground); // footings are out of sight
 const size = box.getSize(new THREE.Vector3());
 const reach = Math.max(size.length() / 2, 2);
 const middle = box.getCenter(new THREE.Vector3());
@@ -125,7 +126,7 @@ function fit(bearing, pitch) {
   const toCamera = camera.quaternion.clone().invert();
   let distance = 0;
   for (const x of [box.min.x, box.max.x]) {
-    for (const y of [Math.max(box.min.y, page.ground), box.max.y]) {
+    for (const y of [box.min.y, box.max.y]) {
       for (const z of [box.min.z, box.max.z]) {
         const corner = new THREE.Vector3(x, y, z).sub(middle).applyQuaternion(toCamera);
         distance = Math.max(distance, corner.z + Math.abs(corner.x) / across, corner.z + Math.abs(corner.y) / up);
@@ -154,6 +155,7 @@ function drawPictures() {
     renderer.setViewport(...corner);
     renderer.setScissor(...corner);
     look(bearing, pitch, fit(bearing, pitch));
+    around.visible = i !== 1; // whatever it backs on to would hide it from behind
     renderer.render(scene, camera);
   });
 }
