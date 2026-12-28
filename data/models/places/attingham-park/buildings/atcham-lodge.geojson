@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "atcham-lodge",
+  "geometry": {"type": "Point", "coordinates": [-2.67918868, 52.67994305]},
+  "properties": {
+    "name": "Atcham Gateway",
+    "osm": "w48310841",
+    "building": "yes",
+    "ele": 47.5,
+    "how": "Shape and heights from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1176543", "NHLE 1055122", "NHLE 1055123"],
+    "start_date": "1807",
+    "description": "John Nash's grand way into the park from Atcham, a tall stone arch between two lodges.",
+    "photos": ["commons-196865112"],
+    "view": {"center": [-2.67918701, 52.67994962], "zoom": 18.6, "pitch": 72, "bearing": 14}
+  },
+  "model": {"file": "atcham-lodge.scad", "turn": -13.73}
+}

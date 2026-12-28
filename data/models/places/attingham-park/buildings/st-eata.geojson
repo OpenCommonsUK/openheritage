@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-eata",
+  "geometry": {"type": "Point", "coordinates": [-2.68043691, 52.67852206]},
+  "properties": {
+    "name": "St Eata's Church",
+    "osm": "w356857172",
+    "wikidata": "Q7592987",
+    "building": "church",
+    "amenity": "place_of_worship",
+    "ele": 48.0,
+    "how": "Shape and heights from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1176664"],
+    "start_date": "11XX",
+    "description": "The parish church stands beside the Severn. Its builders used stone from the Roman town of Wroxeter, down the river, in the nave. The tower is from about 1300, and has a band of carved quatrefoils near the top.",
+    "photos": ["commons-134472744", "commons-153160645", "commons-132813792"],
+    "view": {"center": [-2.6803931, 52.67855827], "zoom": 18.4, "pitch": 68, "bearing": 20}
+  },
+  "model": {"file": "st-eata.scad", "turn": -13.94}
+}

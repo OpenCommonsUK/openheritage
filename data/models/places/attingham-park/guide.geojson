@@ -1,0 +1,215 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "mansion-park",
+      "geometry": {"type": "Point", "coordinates": [-2.66621232, 52.68367329]},
+      "properties": {
+        "name": "Parkland",
+        "group": "Gardens",
+        "listing": ["NHLE 1001114"],
+        "start_date": "1769",
+        "description": "Humphry Repton came in 1797, and his Red Book for Attingham shows the park as it was and as it might be. He let the River Tern be seen from the house, so that the lawn seems to run down to the water among great trees. Thomas Leggett had laid out the first park for the old house in 1769 to 1774.",
+        "how": "The ground and the trees are measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
+        },
+        "photos": ["commons-196865160"],
+        "label_height": 4,
+        "view": {"center": [-2.66621232, 52.68367329], "zoom": 16.6, "pitch": 66, "bearing": 338}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "walled-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.67302866, 52.68923543]},
+      "properties": {
+        "name": "Walled Garden",
+        "group": "Gardens",
+        "osm": "w52502168",
+        "listing": ["NHLE 1366932"],
+        "start_date": "1783/1785~",
+        "description": "The kitchen garden was walled in brick when the house was built, and still grows food for the cafe. Paths cross at a round dipping pool, where gardeners filled their cans. After the war it was a football pitch and a plantation of Christmas trees, and it has been brought back since 2008.",
+        "how": "Beds, paths, grass and trained fruit are traced from the laser survey, which shows them clearly. What grows in each bed is a guess, so treat it as typical planting and not a record.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "details": {"basis": "guess", "note": "What grows in each bed"},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+          "description": {"basis": "recorded", "sources": ["shropshire-live", "countryfile"]}
+        },
+        "photos": ["commons-196865177", "commons-126801318", "commons-196865172", "commons-144455886"],
+        "label_height": 4,
+        "view": {"center": [-2.67302866, 52.68923543], "zoom": 17.6, "pitch": 62, "bearing": 346}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard",
+      "geometry": {"type": "Point", "coordinates": [-2.67274068, 52.68974951]},
+      "properties": {
+        "name": "Orchard",
+        "group": "Gardens",
+        "osm": "w48502016",
+        "description": "About 160 apple trees of 37 kinds, for cooking and for eating, stand in the grass on the north side of the walled garden. The cafe uses the fruit.",
+        "how": "Where each tree stands is from OpenStreetMap, and its height from the laser survey.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["national-trust-pages"]}
+        },
+        "photos": [],
+        "label_height": 4,
+        "view": {"center": [-2.67274068, 52.68974951], "zoom": 17.8, "pitch": 62, "bearing": 346}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cedars",
+      "geometry": {"type": "Point", "coordinates": [-2.66640845, 52.68586573]},
+      "properties": {
+        "name": "Cedars of Lebanon",
+        "group": "Gardens",
+        "osm": "w52502460",
+        "description": "A group of tall cedars beside the River Tern, on the Mile Walk north of the mansion.",
+        "how": "Heights and spreads are measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+        },
+        "photos": ["commons-196865156"],
+        "label_height": 20,
+        "view": {"center": [-2.66640845, 52.68586573], "zoom": 18, "pitch": 66, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "acacia-avenue",
+      "geometry": {"type": "Point", "coordinates": [-2.67286703, 52.68834634]},
+      "properties": {
+        "name": "Acacia Avenue",
+        "group": "Gardens",
+        "osm": "w56699695",
+        "description": "A line of trees on the walk to the walled garden.",
+        "how": "Heights and spreads are measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+        },
+        "photos": [],
+        "label_height": 12,
+        "view": {"center": [-2.67286703, 52.68834634], "zoom": 18, "pitch": 64, "bearing": 300}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "deer-park",
+      "geometry": {"type": "Point", "coordinates": [-2.65865414, 52.68374267]},
+      "properties": {
+        "name": "Deer Park",
+        "group": "Landscape",
+        "osm": "w53357797",
+        "description": "About 180 fallow deer live in the park on the far side of the River Tern, among oaks that were old when the house was built. The park is a Site of Special Scientific Interest for the insects that live in its ancient trees.",
+        "how": "The ground and the trees are measured by laser. The deer are not drawn.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "national-trust-pages"]}
+        },
+        "photos": ["commons-126839538"],
+        "label_height": 6,
+        "view": {"center": [-2.65865414, 52.68374267], "zoom": 16.5, "pitch": 64, "bearing": 30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "repton-oak",
+      "geometry": {"type": "Point", "coordinates": [-2.65939925, 52.68606693]},
+      "properties": {
+        "name": "Repton Oak",
+        "group": "Landscape",
+        "osm": "n14395910073",
+        "description": "An oak of about 650 years, which was already ancient when Humphry Repton planned the park.",
+        "how": "Its height and spread are measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["national-trust-pages"]}
+        },
+        "photos": [],
+        "label_height": 14,
+        "view": {"center": [-2.65939925, 52.68606693], "zoom": 19, "pitch": 66, "bearing": 290}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ha-ha",
+      "geometry": {"type": "Point", "coordinates": [-2.66777119, 52.68404207]},
+      "properties": {
+        "name": "Ha-ha",
+        "group": "Gardens",
+        "listing": ["NHLE 1176834"],
+        "start_date": "1798~",
+        "description": "A sunk wall that keeps the cattle off the lawn without a fence to spoil the view. From the house, the grass seems to go on without a break.",
+        "how": "The step in the ground is measured by laser.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "photos": ["commons-163120135"],
+        "label_height": 2,
+        "view": {"center": [-2.66777119, 52.68404207], "zoom": 18.2, "pitch": 70, "bearing": 350}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ice-house",
+      "geometry": {"type": "Point", "coordinates": [-2.66521003, 52.68488358]},
+      "properties": {
+        "name": "Ice House",
+        "group": "Gardens",
+        "listing": ["NHLE 1055095"],
+        "description": "A brick chamber under a mound beside the river, where ice cut in winter kept into the summer.",
+        "how": "The mound is measured by laser. The chamber is not drawn.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "photos": ["commons-106082441"],
+        "label_height": 4,
+        "view": {"center": [-2.66521003, 52.68488358], "zoom": 19, "pitch": 66, "bearing": 60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-tern",
+      "geometry": {"type": "Point", "coordinates": [-2.66392174, 52.68480094]},
+      "properties": {
+        "name": "River Tern",
+        "group": "Landscape",
+        "osm": "r3671728",
+        "wikidata": "Q3321333",
+        "description": "The river runs through the middle of the park, over a weir below the mansion, and joins the Severn just south of the main road.",
+        "how": "The banks and the levels of the water are measured by laser.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+        },
+        "photos": ["commons-163542504"],
+        "label_height": 3,
+        "view": {"center": [-2.66392174, 52.68480094], "zoom": 17, "pitch": 66, "bearing": 20}
+      }
+    }
+  ]
+}

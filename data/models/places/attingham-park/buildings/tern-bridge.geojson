@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tern-bridge",
+  "geometry": {"type": "Point", "coordinates": [-2.66334088, 52.67966919]},
+  "properties": {
+    "name": "Tern Bridge",
+    "how": "Its size and heights are measured by laser.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 42.4,
+    "osm": "w32726071",
+    "bridge": "yes",
+    "group": "Buildings",
+    "listing": ["NHLE 1055124"],
+    "wikidata": "Q17540024",
+    "start_date": "1777/1780",
+    "description": "William Hayward's bridge took the main road to Holyhead over the River Tern on a single wide arch. A face is carved on the keystone, and pairs of half columns frame a niche at each end. It was widened in 1932.",
+    "photos": ["commons-105345119", "commons-163352802"],
+    "view": {"center": [-2.66334064, 52.67965301], "zoom": 18.4, "pitch": 72, "bearing": 350}
+  },
+  "model": {"file": "tern-bridge.scad", "turn": -9.9}
+}
