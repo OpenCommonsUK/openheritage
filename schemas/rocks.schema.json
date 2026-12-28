@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/rocks.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/rocks.json",
   "title": "Rocks",
   "description": "Rocks that the map draws more finely than the ground, from a survey: columns stone by stone, and cliffs. A single rock with a shape of its own goes in buildings/, and names and the words for visitors go in guide.geojson.",
   "allOf": [
@@ -18,7 +18,7 @@
       "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."
     },
     "drawn_as_in": {
-      "$ref": "common.schema.json#/$defs/date",
+      "$ref": "common.json#/$defs/date",
       "description": "When the rocks were as they are drawn here, in EDTF, such as 2021. It is usually the year of the survey."
     },
     "how": {
@@ -40,7 +40,7 @@
             "const": "Feature"
           },
           "id": {
-            "$ref": "common.schema.json#/$defs/slug",
+            "$ref": "common.json#/$defs/slug",
             "description": "A plain name that nothing else here has, such as middle-causeway. If the rock is in guide.geojson, it has the same id there."
           },
           "geometry": {
@@ -102,7 +102,7 @@
     "evidence": {
       "allOf": [
         {
-          "$ref": "common.schema.json#/$defs/evidence"
+          "$ref": "common.json#/$defs/evidence"
         },
         {
           "propertyNames": {

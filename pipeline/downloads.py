@@ -45,7 +45,7 @@ KNOWN = (
 
 def schema_link(name):
     """The first field of every file: where to find the JSON Schema that it follows. publish.py puts them there."""
-    return {"$schema": f"{SITE}/schema/published-{name}.schema.json"}
+    return {"$schema": f"{SITE}/schema/{name}.json"}
 
 
 def write_downloads(folder, place):

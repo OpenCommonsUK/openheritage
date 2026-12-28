@@ -12,7 +12,8 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     places.geojson                the list of every place
     organisations.json            who looks after them
     renamed.json                  the ids that places used to have, and what they are now
-    schema/<name>.schema.json     what each file can hold, which every published JSON file links to
+    schema/<name>.json            what each published file can hold, which it links to
+    schema/repository/<name>.json what the files in git can hold, which the others use
     published.json                the commit that was last published
 """
 
@@ -24,7 +25,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 from .build import BUILD, build
-from .downloads import every_organisation, every_place, renamed, write_plants, write_walks
+from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
 from .place import DATA, PLACES, ROOT, Place, places
 from .schema import SCHEMAS
 from .shapes import Problem
@@ -129,9 +130,10 @@ def publish_by_hand(bucket, slug):
 
 
 def send_schemas(bucket):
-    """Send the schemas first, so that nothing links to one that isn't there."""
+    """Send the schemas first, so that nothing links to one that isn't there. Each goes to the address in its `$id`."""
     for path in sorted(SCHEMAS.glob("*.schema.json")):
-        bucket.write(f"schema/{path.name}", path.read_bytes(), HOUR)
+        body = path.read_bytes()
+        bucket.write(json.loads(body)["$id"].removeprefix(f"{SITE}/"), body, HOUR)
 
 
 def send_list(bucket):

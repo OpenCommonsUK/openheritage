@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/garden.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/garden.json",
   "title": "Garden",
   "description": "One garden, bed by bed. Walls and fences are in barriers.geojson, and its name and the words for visitors are in guide.geojson.",
   "allOf": [
@@ -18,11 +18,11 @@
       "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."
     },
     "id": {
-      "$ref": "common.schema.json#/$defs/slug",
+      "$ref": "common.json#/$defs/slug",
       "description": "The garden's id in guide.geojson, which has its name, its OpenStreetMap ids and the words for visitors. The file has the same name."
     },
     "drawn_as_in": {
-      "$ref": "common.schema.json#/$defs/date",
+      "$ref": "common.json#/$defs/date",
       "description": "When the garden was as it is drawn here, in EDTF, such as 2024 or [2017..2018] (some time between them). Beds change from year to year, and this is hard to work out later."
     },
     "how": {
@@ -33,7 +33,7 @@
     "evidence": {
       "allOf": [
         {
-          "$ref": "common.schema.json#/$defs/evidence"
+          "$ref": "common.json#/$defs/evidence"
         },
         {
           "propertyNames": {
@@ -54,7 +54,7 @@
             "const": "Feature"
           },
           "id": {
-            "$ref": "common.schema.json#/$defs/slug",
+            "$ref": "common.json#/$defs/slug",
             "description": "A plain name that nothing else in this garden has, such as peach-wall-north-1. It also decides how its plants fall, so changing it moves them a little."
           },
           "geometry": {
@@ -73,7 +73,7 @@
                 "description": "What the garden calls it, such as Peach wall. Leave it out if it has no name."
               },
               "osm": {
-                "$ref": "common.schema.json#/$defs/osm"
+                "$ref": "common.json#/$defs/osm"
               },
               "surface": {
                 "enum": ["gravel", "paving_stones", "brick", "sett", "asphalt", "earth", "woodchips", "wood"],
@@ -87,7 +87,7 @@
                   "type": "object",
                   "properties": {
                     "plant": {
-                      "$ref": "common.schema.json#/$defs/slug",
+                      "$ref": "common.json#/$defs/slug",
                       "description": "A folder in data/models/shared/plants."
                     },
                     "cultivar": {
@@ -140,7 +140,7 @@
                     "description": "Which way rows run, in degrees clockwise from north. Along the longest side if left out."
                   },
                   "front": {
-                    "$ref": "common.schema.json#/$defs/direction",
+                    "$ref": "common.json#/$defs/direction",
                     "description": "For drifts: the side people look from, in degrees clockwise from north. Low plants go at the front and tall ones at the back."
                   }
                 },
@@ -150,7 +150,7 @@
               "evidence": {
                 "allOf": [
                   {
-                    "$ref": "common.schema.json#/$defs/evidence"
+                    "$ref": "common.json#/$defs/evidence"
                   },
                   {
                     "propertyNames": {

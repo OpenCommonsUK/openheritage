@@ -32,7 +32,7 @@ export default {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     const url = new URL(request.url);
     if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
-    if (/^\/schema\/[a-z-]+\.schema\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
+    if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
     const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
     if (!slug) return listed(env, url);
     const latest = await current(env, slug);

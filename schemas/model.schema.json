@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/model.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/model.json",
   "title": "Model",
   "description": "A building's shape. Lengths are in metres. x and y run along the ground and z is height, all measured from the point in the file's geometry. Turns are in degrees, anticlockwise seen from above.",
   "type": "object",
@@ -32,20 +32,20 @@
       "type": "object",
       "description": "One part of the building, such as a nave or a porch.",
       "properties": {
-        "id": {"$ref": "common.schema.json#/$defs/slug", "description": "The name that the shape file uses, such as nave."},
+        "id": {"$ref": "common.json#/$defs/slug", "description": "The name that the shape file uses, such as nave."},
         "name": {"type": "string", "minLength": 1, "description": "What people call it, such as Nave."},
         "where": {
           "enum": ["outside", "inside", "underground"],
           "description": "outside if it is left out. Only parts that are outside are on the map for now."
         },
-        "start_date": {"$ref": "common.schema.json#/$defs/date"},
-        "end_date": {"$ref": "common.schema.json#/$defs/date"},
-        "end": {"$ref": "common.schema.json#/$defs/end"},
+        "start_date": {"$ref": "common.json#/$defs/date"},
+        "end_date": {"$ref": "common.json#/$defs/date"},
+        "end": {"$ref": "common.json#/$defs/end"},
         "description": {"type": "string", "minLength": 1, "description": "A sentence or two for visitors, in your own words."},
-        "osm": {"$ref": "common.schema.json#/$defs/osm_ids"},
-        "listing": {"$ref": "common.schema.json#/$defs/listing"},
-        "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
-        "evidence": {"$ref": "common.schema.json#/$defs/evidence"}
+        "osm": {"$ref": "common.json#/$defs/osm_ids"},
+        "listing": {"$ref": "common.json#/$defs/listing"},
+        "wikidata": {"$ref": "common.json#/$defs/wikidata"},
+        "evidence": {"$ref": "common.json#/$defs/evidence"}
       },
       "required": ["id", "name"],
       "dependentRequired": {"end": ["end_date"]},

@@ -19,7 +19,7 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | `/place/clumber-park/buildings.glb`, `former-buildings.glb` | The 3D models, as glTF |
 | `/place/clumber-park/chapel.json` | One building, garden or lake |
 | `/place/clumber-park/walk/history-walk.json` | One walk, with its line |
-| `/schema/published-place.schema.json` | What one kind of file can hold, as a [JSON Schema](https://json-schema.org) |
+| `/schema/place.json` | What one kind of file can hold, as a [JSON Schema](https://json-schema.org) |
 | `/place/clumber-park/photo/commons-13926973.webp` | One photograph, by its id in `credits.json` |
 
 Add `.json` to the address of any page to get its data. `/place/clumber-park.json` lists every page in the place. `/sitemap.xml` has the addresses of every page on the site.
@@ -58,25 +58,25 @@ New fields may be added, but existing ones keep their names and meaning.
 
 Every JSON and GeoJSON file links to the [JSON Schema](https://json-schema.org) that it follows, which says what each field holds. The link is in two places:
 
-- **`$schema`**, the first field in the file: `"$schema": "https://openheritage.uk/schema/published-place.schema.json"`
-- **the `Link` header**, for programs that look there: `Link: <https://openheritage.uk/schema/published-place.schema.json>; rel="describedby"`
+- **`$schema`**, the first field in the file: `"$schema": "https://openheritage.uk/schema/place.json"`
+- **the `Link` header**, for programs that look there: `Link: <https://openheritage.uk/schema/place.json>; rel="describedby"`
 
 The photographs and `.glb` models don't have one.
 
 | Schema | Files that follow it |
 | --- | --- |
-| [published-places](../schemas/published-places.schema.json) | `/places.geojson` |
-| [published-organisations](../schemas/published-organisations.schema.json) | `/organisations.json` |
-| [published-sources](../schemas/published-sources.schema.json) | `/sources.json` |
-| [published-nation](../schemas/published-nation.schema.json) | `/nation/wales.json` |
-| [published-organisation](../schemas/published-organisation.schema.json) | `/organisation/cadw.json` |
-| [published-search](../schemas/published-search.schema.json) | `/search.json` |
-| [published-place](../schemas/published-place.schema.json) | `/place/clumber-park.json` |
-| [published-features](../schemas/published-features.schema.json) | A place's `buildings`, `former-buildings`, `guide` and `plants` |
-| [published-feature](../schemas/published-feature.schema.json) | One building, garden, lake or walk |
-| [published-credits](../schemas/published-credits.schema.json) | A place's `credits.json` |
+| [`/schema/places.json`](../schemas/published-places.schema.json) | `/places.geojson` |
+| [`/schema/organisations.json`](../schemas/published-organisations.schema.json) | `/organisations.json` |
+| [`/schema/sources.json`](../schemas/published-sources.schema.json) | `/sources.json` |
+| [`/schema/nation.json`](../schemas/published-nation.schema.json) | `/nation/wales.json` |
+| [`/schema/organisation.json`](../schemas/published-organisation.schema.json) | `/organisation/cadw.json` |
+| [`/schema/search.json`](../schemas/published-search.schema.json) | `/search.json` |
+| [`/schema/place.json`](../schemas/published-place.schema.json) | `/place/clumber-park.json` |
+| [`/schema/features.json`](../schemas/published-features.schema.json) | A place's `buildings`, `former-buildings`, `guide` and `plants` |
+| [`/schema/feature.json`](../schemas/published-feature.schema.json) | One building, garden, lake or walk |
+| [`/schema/credits.json`](../schemas/published-credits.schema.json) | A place's `credits.json` |
 
-They are at `openheritage.uk/schema/`, under the same names as in [schemas/](../schemas). They use a few of the others there too, which describe the files in this repository.
+In this repository they are the files in [schemas/](../schemas) that begin with `published-`. The others there describe the files in the repository, which are not quite the same as what is published. They are at addresses such as `/schema/repository/building.json`, because the published ones use parts of them. In `schemas/`, a `$ref` is relative to these addresses and not to the names of the files.
 
 ## Licence
 

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/furniture.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/furniture.json",
   "title": "Benches, gates and signs",
   "description": "Small things from OpenStreetMap, each drawn with a shared part.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
@@ -14,14 +14,14 @@
         "type": "object",
         "properties": {
           "type": {"const": "Feature"},
-          "id": {"$ref": "common.schema.json#/$defs/slug"},
-          "geometry": {"$ref": "common.schema.json#/$defs/point"},
+          "id": {"$ref": "common.json#/$defs/slug"},
+          "geometry": {"$ref": "common.json#/$defs/point"},
           "properties": {
             "type": "object",
             "properties": {
-              "osm": {"$ref": "common.schema.json#/$defs/osm"},
-              "ele": {"$ref": "common.schema.json#/$defs/ele"},
-              "direction": {"$ref": "common.schema.json#/$defs/direction", "description": "Which way it faces, in degrees clockwise from north."},
+              "osm": {"$ref": "common.json#/$defs/osm"},
+              "ele": {"$ref": "common.json#/$defs/ele"},
+              "direction": {"$ref": "common.json#/$defs/direction", "description": "Which way it faces, in degrees clockwise from north."},
               "barrier": {"enum": ["gate"], "description": "OpenStreetMap tag."},
               "amenity": {"enum": ["bench", "post_box"], "description": "OpenStreetMap tag."},
               "leisure": {"enum": ["picnic_table"], "description": "OpenStreetMap tag."},

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/organisations.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/organisations.json",
   "title": "Organisations",
   "description": "The bodies that look after the places in data/places.geojson, in order of id. Where each one works is worked out from that list, so it isn't repeated here.",
   "type": "object",
@@ -12,14 +12,14 @@
       "items": {
         "type": "object",
         "properties": {
-          "id": {"$ref": "common.schema.json#/$defs/slug", "description": "Its slug, which places use to say who looks after them."},
+          "id": {"$ref": "common.json#/$defs/slug", "description": "Its slug, which places use to say who looks after them."},
           "name": {"type": "string", "minLength": 1, "description": "The name it is usually known by."},
           "type": {
             "enum": ["charity", "public-body", "government"],
             "description": "government is a government department or part of one. public-body is set up or owned by a government but run separately, and may be a charity too. charity is any other registered charity."
           },
           "website": {"type": "string", "pattern": "^https://", "description": "Its home page."},
-          "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
+          "wikidata": {"$ref": "common.json#/$defs/wikidata"},
           "org_ids": {
             "type": "array",
             "items": {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/place.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/place.json",
   "title": "Place settings",
   "description": "What the build needs to know about a place. Its name, location and other general facts are in data/places.geojson.",
   "type": "object",
@@ -31,7 +31,7 @@
       "required": ["azimuth", "altitude"],
       "additionalProperties": false
     },
-    "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the map opens. The whole area if left out."},
+    "view": {"$ref": "common.json#/$defs/view", "description": "Where the map opens. The whole area if left out."},
     "laser": {
       "type": "object",
       "description": "Which years of the laser survey to use: the Environment Agency's in England, or 2021 for the coast of Northern Ireland. docs/landscape.md says how to choose. Leave it out in Scotland, Wales and the rest of Northern Ireland, where the best survey is found by itself, and where the survey is put in place by hand.",
@@ -121,7 +121,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "id": {"$ref": "common.schema.json#/$defs/slug", "description": "The end of its address, such as openheritage.uk/place/clumber-park/walk/history-walk, so don't change it. Each walk here needs a different one."},
+          "id": {"$ref": "common.json#/$defs/slug", "description": "The end of its address, such as openheritage.uk/place/clumber-park/walk/history-walk, so don't change it. Each walk here needs a different one."},
           "name": {"type": "string", "minLength": 1, "description": "A short name, without the name of the place."},
           "osm": {"type": "string", "pattern": "^r[0-9]+$", "description": "The route's relation on OpenStreetMap."},
           "laps": {"type": "integer", "minimum": 2, "description": "How many times to go round, if it is more than once."},

@@ -1,7 +1,7 @@
 // What every page of words on the site shares. The 3D map of a place has a page of its own, site/index.html.
 export const SITE = 'https://openheritage.uk';
 // The JSON Schema that a kind of data follows. They are in schemas/, and the pipeline publishes them.
-export const schema = (name) => `${SITE}/schema/published-${name}.schema.json`;
+export const schema = (name) => `${SITE}/schema/${name}.json`;
 export const escaped = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 export const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</a>`;
 export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // nothing in the data can end the script early

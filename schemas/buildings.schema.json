@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/buildings.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/buildings.json",
   "title": "Surveyed buildings",
   "description": "Building shapes measured by laser survey, one feature for each block or chimney, tagged with OpenStreetMap Simple 3D Buildings tags (https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings). Built by the survey scripts, so correct a building by giving it a file in buildings/ instead of editing this.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
@@ -14,20 +14,20 @@
         "type": "object",
         "properties": {
           "type": {"const": "Feature"},
-          "id": {"$ref": "common.schema.json#/$defs/slug"},
+          "id": {"$ref": "common.json#/$defs/slug"},
           "geometry": {"type": "object", "properties": {"type": {"enum": ["Point", "Polygon"]}}, "required": ["type", "coordinates"]},
           "properties": {
             "type": "object",
             "properties": {
-              "osm": {"$ref": "common.schema.json#/$defs/osm"},
+              "osm": {"$ref": "common.json#/$defs/osm"},
               "building:part": {"enum": ["yes", "chimney"], "description": "A block of the building, or a chimney."},
-              "ele": {"$ref": "common.schema.json#/$defs/ele"},
+              "ele": {"$ref": "common.json#/$defs/ele"},
               "height": {"type": "number", "exclusiveMinimum": 0, "description": "Height of the top above ele, in metres."},
               "min_height": {"type": "number", "description": "Height of the bottom above ele, in metres."},
               "roof:shape": {"enum": ["flat", "gabled", "hipped", "skillion"], "description": "Its roof."},
               "roof:height": {"type": "number", "minimum": 0, "description": "Height from the eaves to the ridge."},
               "roof:orientation": {"enum": ["along", "across"], "description": "across when the ridge runs the short way."},
-              "roof:direction": {"$ref": "common.schema.json#/$defs/direction", "description": "Which way a skillion roof slopes down."},
+              "roof:direction": {"$ref": "common.json#/$defs/direction", "description": "Which way a skillion roof slopes down."},
               "building:material": {"enum": ["brick", "stone", "plaster", "wood", "metal", "concrete"], "description": "Its walls."},
               "roof:material": {"enum": ["slate", "roof_tiles", "metal", "lead", "glass", "thatch"], "description": "Its roof."},
               "windows": {"enum": ["yes"], "description": "yes adds rows of windows."},

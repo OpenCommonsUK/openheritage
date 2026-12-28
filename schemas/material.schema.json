@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/material.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/material.json",
   "title": "Material",
   "description": "A glTF 2.0 file holding a single material.",
   "type": "object",
@@ -27,7 +27,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "name": {"$ref": "common.schema.json#/$defs/slug", "description": "The same as its folder's name."},
+          "name": {"$ref": "common.json#/$defs/slug", "description": "The same as its folder's name."},
           "pbrMetallicRoughness": {
             "type": "object",
             "description": "Standard glTF colour and shine.",

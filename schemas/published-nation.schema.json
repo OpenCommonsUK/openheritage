@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/published-nation.schema.json",
+  "$id": "https://openheritage.uk/schema/nation.json",
   "title": "Published nation",
   "description": "openheritage.uk/nation/<id>.json: the places in one nation.",
   "type": "object",
   "properties": {
     "$schema": {
-      "$ref": "published-common.schema.json#/$defs/schema"
+      "$ref": "common.json#/$defs/schema"
     },
     "id": {
-      "$ref": "common.schema.json#/$defs/slug"
+      "$ref": "repository/common.json#/$defs/slug"
     },
     "name": {
       "type": "string"
@@ -20,24 +20,24 @@
       "description": "How many places there are."
     },
     "url": {
-      "$ref": "published-common.schema.json#/$defs/url"
+      "$ref": "common.json#/$defs/url"
     },
     "json_url": {
-      "$ref": "published-common.schema.json#/$defs/json_url",
+      "$ref": "common.json#/$defs/json_url",
       "description": "The address of this file."
     },
     "licence": {
-      "$ref": "published-common.schema.json#/$defs/licence"
+      "$ref": "common.json#/$defs/licence"
     },
     "licence_url": {
-      "$ref": "published-common.schema.json#/$defs/licence_url"
+      "$ref": "common.json#/$defs/licence_url"
     },
     "attribution": {
-      "$ref": "published-common.schema.json#/$defs/attribution"
+      "$ref": "common.json#/$defs/attribution"
     },
     "places": {
       "type": "array",
-      "items": {"$ref": "published-common.schema.json#/$defs/listed_place"},
+      "items": {"$ref": "common.json#/$defs/listed_place"},
       "description": "The places, in order of name."
     }
   },
