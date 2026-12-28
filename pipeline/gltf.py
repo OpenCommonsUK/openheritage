@@ -131,7 +131,7 @@ def _accessor(document, binary, index):
 
 def write_glb(path, scene, names, extras=None, notice=""):
     """Write the named features of a scene. `extras` maps a name to facts stored on its node."""
-    points, uvs, materials, features = scene.mesh.arrays()
+    points, uvs, materials, _ = scene.mesh.arrays()
     binary, views, accessors, meshes, nodes = bytearray(), [], [], [], []
 
     def add(values, bounds=False):
@@ -145,9 +145,12 @@ def write_glb(path, scene, names, extras=None, notice=""):
         accessors.append(accessor)
         return len(accessors) - 1
 
+    triangles = {}
+    for name, found in zip(scene.mesh.ids, scene.mesh.by_feature()):
+        triangles.setdefault(name, []).append(found)
     for name in names:
-        mine = np.isin(features, [i for i, k in enumerate(scene.mesh.ids) if k == name])
-        if not mine.any():
+        mine = np.sort(np.concatenate(triangles[name]))
+        if not len(mine):
             continue
         corners = points[mine]
         flat = corners.reshape(-1, 3)

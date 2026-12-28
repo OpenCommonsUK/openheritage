@@ -8,13 +8,11 @@ import pytest
 from pipeline.page import make_page
 from pipeline.pages import pages
 from pipeline.place import PLACES, ROOT, Place, organisations
-from pipeline.scene import Scene
 
 
 @pytest.fixture(scope="module")
-def made():
-    place = Place(PLACES / "clumber-park")
-    return pages(place, make_page(place, Scene(place).everything()))
+def made(clumber):
+    return pages(clumber[0], make_page(*clumber))
 
 
 def test_everything_with_a_name_has_an_address(made):
@@ -71,16 +69,16 @@ def test_every_organisation_has_a_square_icon():
         assert "<script" not in icon and "<image" not in icon, name
 
 
-def test_the_map_is_told_who_looks_after_a_place():
-    place = Place(PLACES / "clumber-park")
+def test_the_map_is_told_who_looks_after_a_place(clumber):
     trust = {"id": "national-trust", "name": "National Trust", "website": "https://www.nationaltrust.org.uk/"}
-    assert make_page(place, Scene(place).everything())["organisations"] == [trust]
+    assert make_page(*clumber)["organisations"] == [trust]
 
 
-def test_names_in_other_languages_say_which_language_they_are_in():
-    place = Place(PLACES / "clumber-park")
-    place.facts["properties"]["other_names"] = {"cy": ["Castell y Waun"], "ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}
-    page = make_page(place, Scene(place).everything())
+def test_names_in_other_languages_say_which_language_they_are_in(clumber, monkeypatch):
+    place, scene = clumber
+    names = {"cy": ["Castell y Waun"], "ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}
+    monkeypatch.setitem(place.facts["properties"], "other_names", names)
+    page = make_page(place, scene)
     found = pages(place, page)["place"]
     assert page["other_names"] == found["other_names"] == place.facts["properties"]["other_names"]
     names = found["schema_org"]["@graph"][1]["alternateName"]

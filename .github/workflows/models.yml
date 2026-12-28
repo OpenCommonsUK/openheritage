@@ -1,0 +1,103 @@
+name: Models
+
+# Part of the Publish workflow: builds and sends the models and data files that are out of date. When there are many, as
+# after a change to the shared code, they are shared out between up to ten computers.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: publish # holds the key to R2, and only lets main use it
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+      shares: ${{ steps.send.outputs.shares }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # as it is now, because this can wait so long that something newer was merged
+          persist-credentials: false
+      - id: commit
+        run: echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7 # draws the OpenSCAD files
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - run: pip install -r requirements-publish.txt
+      - name: Build what is out of date and send it, or share it out
+        id: send
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline publish --share "$GITHUB_OUTPUT"
+
+  share:
+    needs: send
+    if: needs.send.outputs.shares
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: publish
+    strategy:
+      fail-fast: false # the other places are still worth having
+      matrix:
+        places: ${{ fromJSON(needs.send.outputs.shares) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.send.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - run: pip install -r requirements-publish.txt
+      - name: Build these places and send them
+        env:
+          PLACES: ${{ join(matrix.places, ' ') }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline publish $PLACES --part
+
+  lists:
+    needs: [send, share]
+    if: needs.send.outputs.shares && !cancelled() # some places can have been sent even if others failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: publish
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.send.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-publish.txt
+      - name: Send the lists of places
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline publish --lists
