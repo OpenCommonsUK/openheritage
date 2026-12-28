@@ -514,11 +514,12 @@ function place() {
 
 // ---------- addresses: /place/clumber-park/chapel opens the chapel, and Back closes it again
 const HOME = `/place/${encodeURIComponent(PLACE)}`;
+const UNNAMED = /^([nwr]\d+|os-\d+-\d+)$/; // an id on OpenStreetMap, or our own for an outline from Ordnance Survey
 // What something is called in the address, or nothing if it doesn't have one of its own.
 function slugOf(q) {
   if (q.place) return q.place;
   if (q.walk) return D.walks.find((w) => w.id === q.walk).address;
-  if (/^[nwr]\d+$/.test(q.id) || D.others?.some((b) => b.id === q.id)) return q.id;
+  if (UNNAMED.test(q.id) || D.others?.some((b) => b.id === q.id)) return q.id;
 }
 // What we have our own facts about has them at the same address with .json after it. Other things on the map are only OpenStreetMap's.
 const dataLink = (path) =>
@@ -527,7 +528,7 @@ const dataLink = (path) =>
     { className: 'data-links' },
     el('li', {}, el('a', { className: 'format-json', href: `${path}.json`, textContent: 'JSON' })),
   );
-const hasData = (slug) => !!slug && !/^[nwr]\d+$/.test(slug);
+const hasData = (slug) => !!slug && !UNNAMED.test(slug);
 // The opposite. An OpenStreetMap id can only be looked up once the model has loaded.
 function named(slug) {
   if (D.guide.some((p) => p.id === slug)) return { place: slug };

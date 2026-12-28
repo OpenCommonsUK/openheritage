@@ -101,6 +101,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     if path.exists():
         raise Problem(f"{path} is there already")
     tags, elements = {}, []
+    unmapped = osm_id and osm_id.startswith("os-")
     if osm_id:
         tags, elements = _from_openstreetmap(place, osm_id)
     if surveyed := osm_id not in place.replaced and place.survey_of(osm_id):
@@ -108,6 +109,8 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
         how, laser = ("Shape and heights from the laser survey.", _known("measured", _survey_of(place)))
         evidence = {"position": laser, "outline": laser, "heights": laser, "details": {"basis": "guess"}}
     else:
+        if unmapped:
+            raise Problem(f"{osm_id} isn't in buildings.geojson")
         if ground is None:
             raise Problem(
                 "There is no measured shape for it, so say how high its ground is: --ele 36.5, in metres above sea level"
@@ -122,7 +125,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
             evidence = {name: {"basis": "guess"} for name in ("position", "outline", "heights", "details")}
     properties = {"name": tags.get("name", name.replace("-", " ").capitalize())}
     if osm_id:
-        properties["osm"] = osm_id
+        properties["openmap_local" if unmapped else "osm"] = osm_id
     if entries := osm.listing(tags):
         properties["listing"] = entries
     if "wikidata" in tags:
@@ -203,12 +206,14 @@ def _numbers(values):
 
 def _from_openstreetmap(place, osm_id):
     """The tags of an object, and everything it is made of."""
+    if taken := next((b for b in place.buildings if osm_id in b.outlines), None):
+        raise Problem(f"{osm_id} is {taken.tags['name']}, which has a file already: {taken.path}")
+    if osm_id.startswith("os-"):
+        return {}, []
     if not re.fullmatch(r"[nwr][1-9]\d*", osm_id):
         raise Problem(
             f"{osm_id} isn't an OpenStreetMap id. They look like w135475998: n, w or r for node, way or relation, then the number"
         )
-    if taken := next((b for b in place.buildings if osm_id in b.osm), None):
-        raise Problem(f"{osm_id} is {taken.tags['name']}, which has a file already: {taken.path}")
     elements = osm.elements(osm_id)
     if elements is None:
         raise Problem(f"{osm_id} isn't on OpenStreetMap")

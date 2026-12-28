@@ -1,8 +1,8 @@
 """Measures ordinary buildings, walls and hedges from the laser survey, for buildings.geojson and barriers.geojson.
 
 Each outline on OpenStreetMap is slid until it sits on the building that the survey saw, and is split into rectangles. The
-simple roof that fits the heights best goes on each one. That is good enough for a street or a farm. A building that people
-come to see needs a file of its own.
+simple roof that fits the heights best goes on each one. Where OpenStreetMap has nothing, the outline is from Ordnance
+Survey's open map. That is good enough for a street or a farm. A building that people come to see needs a file of its own.
 """
 
 import json
@@ -18,7 +18,9 @@ from shapely import STRtree, affinity, contains_xy
 from shapely.geometry import box as rectangle
 from shapely.ops import unary_union
 
+from ..place import outline_id
 from ..shapes import Problem
+from . import openmap
 from .grids import filled, mosaic, sample
 from .laser import COARSE, FINE, in_the_core
 from .osm import Osm
@@ -26,6 +28,7 @@ from .osm import Osm
 SMALLEST = 6  # square metres of a building worth drawing
 EDGE = 5  # metres from the edge of the place where buildings are left out, because they may be cut off
 TALLEST = 60  # metres. Anything higher is a mistake in the survey, or a landmark
+TOWER = 2  # times as high as it is wide. A small outline that seems higher has a tree over it
 LOWEST = 1.5  # metres from the ground to the eaves
 SLID = 3  # metres that an outline can be out by
 JOINED = 0.5  # metres between two buildings that touch
@@ -106,8 +109,9 @@ def run(job):
     inside = rectangle(*job.extent).buffer(-EDGE)
     wanted, standing = [], osm.buildings()
     everything, parts = STRtree([*standing.values()]), _parts(osm, standing)
-    for name, shape in sorted(standing.items()):
-        tags = osm.tags[name]
+    unmapped = _unmapped(job, everything) if heights.measured else {}
+    for name, shape in sorted((standing | unmapped).items()):
+        tags = osm.tags.get(name, {"building": "yes"})
         if tags["building"] in NOT_BUILT or tags.get("ruins") == "yes" or not inside.contains(shape):
             continue
         pieces = getattr(shape, "geoms", [shape])
@@ -120,8 +124,9 @@ def run(job):
                 wanted.append((name, piece, tags, {part: (area, osm.tags[part]) for part, area in mine.items()}))
     with ProcessPoolExecutor(mp_context=get_context("spawn"), initializer=_keep, initargs=(heights, usual)) as pool:
         measured = list(pool.map(_one, wanted, chunksize=8))
+    measured = [blocks for (name, shape, *_), blocks in zip(wanted, measured) if name not in unmapped or _seen(shape, blocks)]
     buildings = [_feature(job.grid, name, *block) for blocks in measured for name, *block in blocks]
-    solid = unary_union([*standing.values()]).buffer(BESIDE)
+    solid = unary_union([*standing.values(), *unmapped.values()]).buffer(BESIDE)
     shapely.prepare(solid)
     barriers = [
         _line(job.grid, name, line, tags)
@@ -135,8 +140,22 @@ def run(job):
             path.write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": features}), encoding="utf-8")
         else:
             path.unlink(missing_ok=True)
-    assumed = {f["properties"]["osm"] for f in buildings if f["properties"].get("source:height") == "assumed"}
-    return len({f["properties"]["osm"] for f in buildings}), len(barriers), len(assumed)
+    assumed = {outline_id(f["properties"]) for f in buildings if f["properties"].get("source:height") == "assumed"}
+    return len({outline_id(f["properties"]) for f in buildings}), len(barriers), len(assumed)
+
+
+def _unmapped(job, mapped):
+    """Ordnance Survey's outlines where nothing at all is drawn on OpenStreetMap, which is the better map where it has both."""
+    return {name: shape for name, shape in openmap.buildings(job).items() if not len(mapped.query(shape, "intersects"))}
+
+
+def _seen(outline, blocks):
+    """Whether the survey saw any of a building. An outline that nobody has checked isn't drawn on trust.
+
+    A shed that comes out as a tower is under a tree.
+    """
+    tallest = max(tags["height"] for *_, tags in blocks)
+    return tallest < TOWER * math.sqrt(outline.area) and any("source:height" not in tags for *_, tags in blocks)
 
 
 _shared = {}
@@ -572,7 +591,8 @@ def _feature(grid, name, where, tags):
         geometry = {"type": "Point", "coordinates": _rounded(grid, [where])[0]}
     else:
         geometry = {"type": "Polygon", "coordinates": [_rounded(grid, where)]}
-    return {"type": "Feature", "geometry": geometry, "properties": {"osm": name, **tags}}
+    kind = "openmap_local" if name.startswith("os-") else "osm"
+    return {"type": "Feature", "geometry": geometry, "properties": {kind: name, **tags}}
 
 
 def _line(grid, name, line, tags):

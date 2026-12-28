@@ -197,6 +197,7 @@ A square bar between two points in the air, each [x, y, z].
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `basalt` | Sawn basalt, dark grey |
+| `black-iron` | Black painted iron, for railings |
 | `blue-paint` | Light blue painted iron |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
@@ -213,6 +214,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-timber` | Dark stained timber |
 | `door` | Dark green panelled door. Stretched once over the opening |
+| `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
@@ -220,14 +222,17 @@ A square bar between two points in the air, each [x, y, z].
 | `iron` | Painted iron |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
+| `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
 | `paving` | Stone paving |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |
+| `rough-turf` | Dark, matted grass, for the ground under tufts of long grass |
 | `sash-window` | White sash window. Stretched once over the opening |
 | `shadow` | Near black, for the inside of dark openings |
+| `short-grass` | Grass that is grazed or mown, for a mound in a field |
 | `slate` | Grey roof slates |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
 | `steetley-stone` | Cream limestone blocks |
@@ -235,6 +240,7 @@ A square bar between two points in the air, each [x, y, z].
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
+| `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |

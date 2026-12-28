@@ -8,7 +8,7 @@ import json
 from datetime import date
 from math import log2
 
-from .place import PLACES, Place, place_list
+from .place import PLACES, Place, features, place_list
 from .shapes import Problem
 from .start import start_place
 
@@ -109,6 +109,8 @@ def credit(job):
     ):
         if (_read(folder / file) or {}).get("features"):
             used[name] = why
+    if any("openmap_local" in each["properties"] for each in features(job.place.folder / "buildings.geojson")):
+        used["os-openmap-local"] = "Outlines of buildings that aren't on OpenStreetMap"
     path = job.place.folder / "datapackage.json"
     package = json.loads(path.read_text(encoding="utf-8"))
     there = {source["name"] for source in package["sources"]}

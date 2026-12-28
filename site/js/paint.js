@@ -129,6 +129,31 @@ function rock(g, n, base, patches, marks) {
   }
   speckle(g, n, 0, 0.14);
 }
+// A tuft of long grass, seen from the side. Its blades fan out from the bottom, and `dry` of them are bent over.
+function tuft(g, n, colours, dry) {
+  g.clearRect(0, 0, n, n);
+  g.lineCap = 'round';
+  for (let i = 0; i < 190; i++) {
+    const back = i < 70, // the ones behind are darker
+      lean = (rnd() - 0.5) * 1.9,
+      x = n * (0.5 + (rnd() - 0.5) * 0.5 + lean * 0.06),
+      long = n * (0.5 + rnd() * 0.5) * (1 - 0.22 * Math.abs(lean)),
+      over = rnd() < dry ? 0.5 + rnd() * 0.5 : rnd() * 0.35, // how far its end hangs
+      side = Math.sign(lean) || 1,
+      to = [x + lean * long * 0.62 + side * over * n * 0.13, n - long * (1 - over * 0.4)],
+      by = [x + lean * long * 0.22, n - long * 0.72];
+    g.strokeStyle = shade(colours[(rnd() * colours.length) | 0], (back ? 0.62 : 0.9) + rnd() * 0.25);
+    for (let k = 0; k < 3; k++) {
+      g.lineWidth = [7, 4.5, 2.5][k];
+      const t = [0.45, 0.75, 1][k], // it gets thinner towards its end
+        p = (a, b, c) => (1 - t) * (1 - t) * a + 2 * t * (1 - t) * b + t * t * c;
+      g.beginPath();
+      g.moveTo(x, n);
+      g.quadraticCurveTo(x + (by[0] - x) * t, n + (by[1] - n) * t, p(x, by[0], to[0]), p(n, by[1], to[1]));
+      g.stroke();
+    }
+  }
+}
 function sash(g, x, y, w, h, frame, cols, rows, sill) {
   g.fillStyle = 'rgba(0,0,0,.35)';
   g.fillRect(x - 3, y - 3, w + 6, h + 5);
@@ -288,14 +313,17 @@ const P = {
       ]),
   ],
   carvedred: [
-    2.4,
-    2.4,
+    1.4,
+    1.4,
     (g, n) =>
-      rock(g, n, '#8a5846', [
-        ['#70463a', 80, 0.07, 0.35],
-        ['#a06d57', 70, 0.06, 0.35],
-        ['#5e4a41', 60, 0.02, 0.4],
-        ['#b3ad9c', 40, 0.014, 0.5], // lichen
+      rock(g, n, '#7f6d4f', [
+        ['#86523f', 45, 0.08, 0.3], // where the red stone shows
+        ['#5e6239', 130, 0.06, 0.3], // moss
+        ['#92835f', 90, 0.05, 0.3],
+        ['#959b80', 420, 0.02, 0.24], // grey lichen, and orange
+        ['#a8842f', 170, 0.02, 0.26],
+        ['#b0b59c', 1300, 0.006, 0.36],
+        ['#3d382b', 3000, 0.0035, 0.42], // pits
       ]),
   ],
   vermic: [
@@ -636,6 +664,64 @@ const P = {
         g.fillRect(rnd() * n, rnd() * n, i % 2 ? 2 : long, i % 2 ? long : 2);
       }
     },
+  ],
+  shortgrass: [
+    4,
+    4,
+    (g, n) => {
+      g.fillStyle = '#6d7e4b';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 14000; i++) {
+        g.fillStyle = shade(rnd() < 0.3 ? '#868c59' : '#677a48', 0.86 + rnd() * 0.28);
+        const long = 2 + rnd() * 3;
+        g.fillRect(rnd() * n, rnd() * n, i % 2 ? 2 : long, i % 2 ? long : 2);
+      }
+    },
+  ],
+  longgrass: [
+    'bay',
+    0,
+    (g, n) => tuft(g, n, ['#5d7536', '#6f8840', '#83994f', '#4c622b', '#94a35f'], 0.12),
+  ],
+  drygrass: ['bay', 0, (g, n) => tuft(g, n, ['#a5a05f', '#b9ad78', '#8f8c50', '#7b8545', '#c9bf8e'], 0.7)],
+  roughturf: [
+    1.5,
+    1.5,
+    (g, n) => {
+      g.fillStyle = '#4b5b29';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 9000; i++) {
+        const x = rnd() * n,
+          y = rnd() * n,
+          a = rnd() * 6.3,
+          l = 8 + rnd() * 16;
+        g.strokeStyle = shade(['#5f7238', '#6f8142', '#48562a', '#8b8a50'][(rnd() * 4) | 0], 0.8 + rnd() * 0.35);
+        g.lineWidth = 1 + rnd() * 1.6;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+        g.stroke();
+      }
+    },
+  ],
+  blackiron: [
+    1,
+    1,
+    (g, n) => {
+      g.fillStyle = '#232627';
+      g.fillRect(0, 0, n, n);
+    },
+  ],
+  weathered: [
+    1.6,
+    1.6,
+    (g, n) =>
+      rock(g, n, '#c2ab8c', [
+        ['#a9866a', 80, 0.06, 0.35],
+        ['#d3bb9b', 70, 0.05, 0.4],
+        ['#7a6c54', 600, 0.005, 0.45],
+        ['#80814e', 110, 0.03, 0.4], // moss
+      ]),
   ],
   louvre: [
     'bay',

@@ -15,6 +15,7 @@ from .scene import Scene
 from .shapes import Problem
 
 BUILD = ROOT / "build"
+CLOSE, SMALL = 2000, 16  # steps to the metre for things under 16 m from their middle, where a centimetre would spoil a carving
 NEAR, FAR = (100, 25)  # steps to the metre for features under and over 325 m from their middle
 HERE = {"model": ".", "landscape": "landscape", "photo": "photos"}  # where the map finds each kind. publish.py uses other folders
 FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
@@ -70,8 +71,9 @@ def write_map_model(path, scene):
             continue
         corners = points[mine].reshape(-1, 3)
         middle = np.round((corners.min(0) + corners.max(0)) / 2, 2)
-        steps = NEAR if np.abs(corners - middle).max() < 325 else FAR
-        fine = FINE if np.abs(uvs[mine]).max() < 160 else COARSE
+        far, wide = np.abs(corners - middle).max(), np.abs(uvs[mine]).max()
+        steps = CLOSE if far < SMALL else NEAR if far < 325 else FAR
+        fine = CLOSE if wide < SMALL else FINE if wide < 160 else COARSE
         small_points[mine] = np.round((points[mine] - middle) * steps)
         small_uvs[mine] = np.round(uvs[mine] * fine)
         frames.append([*middle.tolist(), steps, fine])

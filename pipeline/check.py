@@ -488,7 +488,7 @@ def check_ids(place, report):
     for building in place.buildings:
         if building.id in guide:
             report.problem(building.path, f"{building.id!r} is the id of something in guide.geojson too. Rename one of them")
-        for name in [*building.osm, building.tags.get("wikidata")]:  # one list entry can cover several buildings
+        for name in [*building.outlines, building.tags.get("wikidata")]:  # one list entry can cover several buildings
             if name and claimed.setdefault(name, building) is not building:
                 report.problem(
                     building.path,
@@ -520,8 +520,11 @@ def check_building(place, building, report):
         for name in tags.get("still_here", []):
             if name not in standing:
                 report.problem(path, f"still_here {name!r} isn't a standing building here")
+    for name in tags.get("openmap_local", "").split(";"):
+        if name and not place.survey_of(name):
+            report.problem(path, f"{name} isn't in buildings.geojson. If basic has run again, look for its new id there")
     walls = {f["properties"].get("osm") for f in place.barriers}
-    if building.on_top and not any(osm in walls or place.survey_of(osm) for osm in building.osm):
+    if building.on_top and not any(osm in walls or place.survey_of(osm) for osm in building.outlines):
         report.problem(path, "on_top_of_survey needs an 'osm' id that is in buildings.geojson or barriers.geojson. Remove it")
         return
 
