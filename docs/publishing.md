@@ -66,7 +66,7 @@ The "Suggest a fix" links go to the repository named by `REPOSITORY` in [site/js
 
 Everything that reaches `main` goes live, so only maintainers can put it there.
 
-- **`main` has two sets of rules**, in Settings, then Rules. One needs a pull request approved by someone who can write here, and lets repository admins past. The other stops everyone, admins too, from deleting `main` or rewriting its history.
+- **`main` has two sets of rules**, in Settings, then Rules. One needs a pull request, which only someone who can write here can merge, and lets repository admins past. It asks for no approval, because GitHub doesn't let people approve their own pull requests. If more people are given write access, set its required approvals to 1. The other stops everyone, admins too, from deleting `main` or rewriting its history.
 - **A pull request from a fork** is checked without any secret, after a maintainer lets the check run. Nothing it makes is published.
 - **Cloudflare** only builds `main`. Turning on its preview builds would run code from other branches with a Cloudflare key, so leave them off.
 
