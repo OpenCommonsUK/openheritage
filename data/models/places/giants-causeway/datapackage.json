@@ -16,7 +16,16 @@
       "title": "Encyclopaedia Britannica, 8th edition, volume 10, 1860: Giant's Causeway",
       "path": "https://jimclifford.ca/early_encyclopedia_britannica/articles/1860/eb_8th_1860_008471.html",
       "publisher": "Adam and Charles Black",
-      "used_for": "How wide the columns are",
+      "used_for": "How wide the columns are, and how far apart the joints across them are",
+      "license": "LicenseRef-public-domain",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "sosman-1916",
+      "title": "Types of Prismatic Structure in Igneous Rocks, by Robert B. Sosman, Journal of Geology 24, 1916, table I",
+      "path": "https://archive.org/details/jstor-30079357",
+      "publisher": "University of Chicago Press",
+      "used_for": "How many sides the columns have, as counted by J. P. O’Reilly in 1879",
       "license": "LicenseRef-public-domain",
       "accessed": "2026-12-28"
     },

@@ -411,8 +411,10 @@ def check_rocks(place, report):
             if name not in whole["evidence"] | tags.get("evidence", {}):
                 report.problem(path, f"needs to say how {name!r} is known, here or in the evidence for all the rocks", where)
         found = _drawable(path, rock, report)
-        if "width" in tags and not columns:
-            report.problem(path, "is a cliff, so take out its 'width'. That is for columns", where)
+        if "width" in tags and not columns and tags["rock"] != "basalt":
+            report.problem(
+                path, f"is a cliff of {tags['rock']}, so take out its 'width'. Only basalt is drawn with columns", where
+            )
         inside, name = (core, "core") if columns else (whole_place, "extent")
         if found is not None and not inside.contains(transform(found, place.grid.to_grid)):
             report.problem(path, f"is outside the place's {name!r}. Longitude comes before latitude", where)

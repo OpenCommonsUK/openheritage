@@ -5,9 +5,11 @@ import struct
 
 import numpy as np
 import pytest
+from shapely.geometry import box
 
 from pipeline.geo import IRISH
 from pipeline.landscape import northern_ireland as ni
+from pipeline.landscape.grids import burn
 from pipeline.landscape.ground import _photo
 from pipeline.landscape.heights import write_tif
 
@@ -120,6 +122,32 @@ def test_heights_join_the_national_survey_and_the_sea():
     assert ground[180] == pytest.approx(10)
     assert ground[30] < -1 and ground[0] < ground[30]  # the sea bed falls away
     assert heights.top[4, 70] == 20 and np.isnan(heights.top[4, 80])  # a plant counts, but a point of no kind doesn't
+
+
+def test_a_roof_is_not_the_ground():
+    heights = ni.Heights([0, 0, 60, 60], 1)
+    x, y = (each.ravel() for each in np.meshgrid(np.arange(60) + 0.5, np.arange(60) + 0.5))
+    roof = box(20, 20, 46, 46)
+    on_it = (abs(x - 33) < 13) & (abs(y - 33) < 13)
+    heights.add(np.stack([x, y], -1), np.where(on_it, 18.0, 12.0), np.full(len(x), ni.GROUND))
+
+    def national(box, size):
+        return np.full((60, 60), 12.0)
+
+    assert heights.ground(national, 0)[30, 30] == 18
+    ground = heights.ground(national, 0, burn([roof], heights.box, 1) > 0)
+    assert np.nanmax(ground) == pytest.approx(12)
+
+
+def test_a_large_building_has_no_hill_in_it():
+    hill = np.repeat(np.arange(60, dtype="f4")[:, None], 60, 1)  # it rises to the south
+    large, small = box(10, 10, 40, 50), box(45, 10, 55, 20)
+    ground = ni.dug_out(hill, [large, small, box(200, 200, 260, 260)], [0, 0, 60, 60], 1)
+    assert ground[45, 25] == ground[30, 25] < 25, "as low as it is beside the lower walls"
+    assert (ground <= hill).all(), "and no higher than it was"
+    assert (
+        (ground[:, 41:] == hill[:, 41:]).all() and (ground[51:] == hill[51:]).all() and (ground[:9] == hill[:9]).all()
+    ), "nothing changes outside it"
 
 
 def test_the_national_survey_is_read_from_its_sheets(monkeypatch, on_the_web, zipped):

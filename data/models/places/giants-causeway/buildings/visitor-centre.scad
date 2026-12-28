@@ -2,10 +2,9 @@ use <openheritage-1.scad>
 
 // A fold in the land: grass runs up onto the roof, and dark stone columns stand under its two open edges.
 // Zero is the ground at the south corner, the tallest. The west front runs along y from there, and falls to the level of
-// the ground near the hotel. The outline is from OpenStreetMap. The laser survey has the roof north of SEEN, and the
-// heights of the two fronts are measured from a photograph, to about half a metre.
+// the ground near the hotel. The outline is from OpenStreetMap. The laser survey has the north of the roof, and the heights
+// of the two fronts are measured from a photograph, to about half a metre.
 OUTLINE = [[0, 0], [61.8, 37.9], [70.9, 42.4], [73.3, 54.5], [63.3, 64.5], [58.2, 71.4], [55.9, 89.7], [47.8, 104.3], [0, 80]];
-SEEN = [[71.9, 43.1], [56.3, 52.9], [42.8, 56.4], [30.8, 59.8], [17.3, 64.7], [3.9, 71], [0, 73]];
 EAST_FRONT = [61.8, 37.9];
 WEST_TOP = [4.2, 2.6];   // the top of the columns at the south corner, and at the far end
 EAST_TOP = [4.25, 7.1];
@@ -32,8 +31,11 @@ GRASS = [
 // The columns of the east front, measured from the photograph for the first 35 m. All the others repeat them.
 WIDTHS = [1.11, 1.18, 0.58, 1.14, 1.02, 1.06, 0.91, 1.26, 1.22, 0.68, 0.39, 1.04, 0.45, 1.34, 1.12, 0.81, 0.55, 0.66, 1.65, 0.53, 1.36, 1.28, 0.74, 0.7,
   1.31, 1.47, 0.68, 1.04, 2, 1.34, 0.99, 1.43, 2.1];
-PROUD = [0.5, 0.1, 0.4, 0, 0.55, 0.2, 0.45, 0.05, 0.35, 0.6, 0.15];
-BASALT = "shadow";       // polished, and close to black
+PROUD = [0.55, 0.1, 0.45, 0, 0.7, 0.2, 0.5, 0.05, 0.4, 0.75, 0.15];
+TALLER = [0, 0.12, -0.05, 0.08, -0.12, 0.04, 0.15];
+SEATS = [[-5.1, -8.2], [2.3, -5.1], [-4.7, -1]];
+// Steel posts beside the road.
+POSTS = [[-3.8, 79], [-6.3, 73.9], [-6.9, 66.9], [-7.2, 60.5], [-7, 29.6], [-7.8, 18.7], [-11.5, -10], [-8.2, -11.8], [-5.4, -10.5], [15.5, 3.8], [34.8, 16.7]];
 
 // Everything under the grass, from `low` to `under` below its top.
 module below_grass(low, under) {
@@ -58,8 +60,8 @@ module columns(length, top, base, gap = [0, 0], shift = 0) {
   many = len(WIDTHS);
   start = [for (i = 0, x = 0; x < length; x = x + WIDTHS[(i + shift) % many], i = i + 1) x];
   level = function(ends, x) ends[0] + (ends[1] - ends[0]) * min(1, x / length);
-  material(BASALT) for (i = [0 : len(start) - 1]) let (x = start[i], end = min(length, x + WIDTHS[(i + shift) % many]))
-    if (end < gap[0] || x > gap[1]) box([x + 0.03, -PROUD[i % len(PROUD)], level(base, x)], [end - 0.03, 0.7, level(top, (x + end) / 2)]);
+  material("basalt") for (i = [0 : len(start) - 1]) let (x = start[i], end = min(length, x + WIDTHS[(i + shift) % many]))
+    if (end < gap[0] || x > gap[1]) box([x + 0.03, -PROUD[i % len(PROUD)], level(base, x)], [end - 0.03, 0.7, level(top, (x + end) / 2) + TALLER[i % len(TALLER)]]);
 }
 
 // A steel railing with a post every metre, `inside` the edge.
@@ -77,10 +79,20 @@ module skylight(from, to) {
   material("glass") hull() for (p = [from, to]) translate([p[0], p[1], p[2]]) cylinder(d = 1.25, h = 0.22, $fn = 4);
 }
 
-// The roof that the survey didn't reach. The rest is the ground of the map.
 material("grass") intersection() {
   below_grass(undef, 0);
-  translate([0, 0, -2]) linear_extrude(12) polygon(concat([[0, 0], EAST_FRONT], SEEN));
+  translate([0, 0, -2]) linear_extrude(12) polygon(OUTLINE);
+}
+// On the north the grass runs on down the hill.
+material("grass") intersection() {
+  below_grass(-1, 0.02);
+  translate([0, 0, -1]) linear_extrude(12) intersection() {
+    difference() {
+      polygon(OUTLINE);
+      offset(delta = -1.2) polygon(OUTLINE);
+    }
+    polygon([[62.6, 64.6], [66, 66], [66, 110], [-2, 110], [-2, 80.6], [4, 78], [46, 98], [52, 88], [54, 70]]);
+  }
 }
 // Dark rooms, seen between the columns.
 material("iron") intersection() {
@@ -93,7 +105,7 @@ stand([0, 80], [0, 0]) {
   railing(80, [WEST_TOP[1], WEST_TOP[0]]);
   // The way in.
   material("glass") box([80 - DOOR - 1.7, -0.02, -0.5], [80 - DOOR + 1.7, 0.1, 2.6]);
-  material(BASALT) box([80 - DOOR - 1.8, -0.3, 2.6], [80 - DOOR + 1.8, 0.5, 3.4]);
+  material("basalt") box([80 - DOOR - 1.8, -0.3, 2.6], [80 - DOOR + 1.8, 0.5, 3.4]);
 }
 stand([0, 0], EAST_FRONT) {
   columns(norm(EAST_FRONT), EAST_TOP, [-0.8, 3]);
@@ -103,8 +115,16 @@ stand([0, 0], EAST_FRONT) {
 stand([73.3, 54.5], [63.3, 64.5]) {
   columns(14.1, [7.2, 7.1], [1, 1], gap = [2.4, 5.6], shift = 3);
   material("glass") box([2.3, -0.02, 1], [5.7, 0.1, 4]);
-  material(BASALT) box([2.2, -0.3, 4], [5.8, 0.5, 7.1]);
+  material("basalt") box([2.2, -0.3, 4], [5.8, 0.5, 7.1]);
 }
+
+// Blocks to sit on, and the two low walls that carry the name of the place.
+for (at = SEATS) material("basalt") translate(at) rotate(12) box([-1.7, -0.45, -0.6], [1.7, 0.45, 0.5]);
+stand([8.5, 1.6], [15.5, 5.6]) material("basalt") box([0, 0, -1], [8, 0.4, 0.75]);
+stand([13, 2.9], [20, 6.9]) material("basalt") box([0, 0, -1], [9, 0.4, 0.95]);
+// The ground beside the road rises to the north by about a metre in 80.
+material("cladding") for (i = [0 : len(POSTS) - 2]) let (a = POSTS[i], b = POSTS[i + 1], many = max(1, round(norm(b - a) / 1.6)))
+  for (k = [0 : many - 1]) let (p = a + (b - a) * k / many) translate([p[0], p[1], p[1] / 80]) box([-0.05, -0.1, -1], [0.05, 0.1, 0.95]);
 
 skylight([49.8, 68.8, 6.74], [63.8, 49.1, 7.55]);
 skylight([32.6, 62, 6.28], [49.8, 39.2, 6.75]);
