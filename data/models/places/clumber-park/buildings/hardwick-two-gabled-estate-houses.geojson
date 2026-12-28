@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hardwick-two-gabled-estate-houses",
+  "geometry": {"type": "Point", "coordinates": [-1.04528605, 53.27290735]},
+  "properties": {
+    "name": "Estate houses with two gables, Hardwick",
+    "group": "Buildings",
+    "osm": "w135450731",
+    "building": "residential",
+    "ele": 41.9,
+    "description": "Brick estate houses with a gable at each end of the front and a covered way in between.",
+    "how": "Walls and roofs come from the laser survey. The front is drawn from a photograph taken from across the green, so its small details are approximate. The sides and the back are a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The sides and the back", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-107804718"],
+    "view": {"center": [-1.04528605, 53.27290735], "zoom": 19, "pitch": 64, "bearing": -34}
+  },
+  "model": {"file": "hardwick-two-gabled-estate-houses.scad", "turn": 34.4}
+}
