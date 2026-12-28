@@ -53,7 +53,7 @@ ${bar}
   ${page.sources.map(source).join('\n  ')}
   </ul>
   <h2>Photos</h2>
-  <p>Each photo keeps its own licence and is not part of the ODbL data. They are shown smaller than the originals.</p>
+  <p>Each photo keeps its own licence and is not part of the ODbL data.</p>
   <div id="photos" data-from="${photos}">
   ${table(
     'photos',
