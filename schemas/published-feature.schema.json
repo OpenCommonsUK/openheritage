@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-feature.schema.json",
+  "title": "Published feature",
+  "description": "One building, garden, walk or other thing at the address of its page with .json after it. It is the same feature as in the place's GeoJSON files, with what is needed to use it by itself. Made by the build.",
+  "allOf": [
+    {
+      "$ref": "https://geojson.org/schema/Feature.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "Feature"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/",
+      "description": "The page on the map."
+    },
+    "json_url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/",
+      "description": "The address of its data."
+    },
+    "place": {
+      "type": "object",
+      "description": "The place it is in.",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://openheritage\\.uk/",
+          "description": "The page on the map."
+        },
+        "json_url": {
+          "type": "string",
+          "pattern": "^https://openheritage\\.uk/",
+          "description": "The address of its data."
+        }
+      },
+      "required": ["id", "name", "url", "json_url"],
+      "additionalProperties": false
+    },
+    "licence": {
+      "type": "string",
+      "description": "The licence of this file."
+    },
+    "licence_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where to read it."
+    },
+    "attribution": {
+      "type": "string",
+      "pattern": "^OpenHeritage contributors",
+      "description": "What to write beside anything made from this file."
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "Its id in the place's GeoJSON files."
+    },
+    "geometry": {
+      "type": "object"
+    },
+    "properties": {
+      "type": "object",
+      "description": "What is known about it. docs/data.md explains the fields.",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "guessed", "sources"]
+    },
+    "sources": {
+      "type": "array",
+      "description": "The sources that its properties name, in full.",
+      "items": {
+        "type": "object",
+        "required": ["name", "title", "license"]
+      }
+    },
+    "photos": {
+      "type": "array",
+      "description": "The photographs that its properties name. Each has its own licence.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/photo"
+          },
+          "title": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "license": {
+            "$ref": "common.schema.json#/$defs/spdx"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "title", "creator", "license", "url"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "url",
+    "json_url",
+    "place",
+    "licence",
+    "licence_url",
+    "attribution",
+    "id",
+    "geometry",
+    "properties",
+    "sources",
+    "photos"
+  ],
+  "additionalProperties": false
+}

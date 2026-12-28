@@ -47,6 +47,7 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "build", build)
     monkeypatch.setattr(p, "places", lambda: ["a-place"])
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
+    monkeypatch.setattr(p, "write_walks", lambda folder, place: None)
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
     return bucket
 

@@ -6,6 +6,7 @@ drawn with are left out: those are in the .glb files, or in git for anyone who w
 
 import base64
 import json
+import shutil
 
 import numpy as np
 
@@ -29,6 +30,8 @@ FILES = {
 }
 ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")
 NOT_IN_THE_DATA = ("facts-only", "LicenseRef-per-photo")  # sources that were only read, and photographs, which have their own
+ROUTE = "The line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground."
+MAPPED = {"outline": {"basis": "recorded", "sources": ["openstreetmap"]}}
 MEASURED = "The shape comes from an outline on OpenStreetMap and a laser survey."
 
 # How sure we are of a plant, by its number in landscape/plants.json
@@ -42,20 +45,74 @@ KNOWN = (
 
 
 def write_downloads(folder, place):
-    """Write a place's data files, except its plants, and return their paths."""
-    standing, former = [], []
+    """Write a place's data files, except its plants and walks, and return their paths."""
+    standing, former, things = [], [], {}
     for building in place.buildings:
-        (former if building.former else standing).append(_building(place, building))
+        things[building.id] = feature = _with_links(place, building.id, _building(place, building))
+        (former if building.former else standing).append(feature)
     drawn = {osm for b in place.buildings for osm in b.osm}
     standing += [_surveyed(osm, parts) for osm, parts in place.surveyed.items() if osm not in drawn]
-    guide = [f | {"properties": _known(f, guesses(f["properties"]))} for f in place.guide]
+    guide = [_with_links(place, f["id"], f | {"properties": _known(f, guesses(f["properties"]))}) for f in place.guide]
+    things |= {feature["id"]: feature for feature in guide}
     return [
         _write(folder / "place.json", about(place)),
         _write(folder / "buildings.geojson", collection(place, "buildings.geojson", standing)),
         _write(folder / "former-buildings.geojson", collection(place, "former-buildings.geojson", former)),
         _write(folder / "guide.geojson", collection(place, "guide.geojson", guide)),
         _write(folder / "credits.json", credits(place)),
+        *_write_each(folder / "thing", place, things),
     ]
+
+
+def write_walks(folder, place):
+    """Write each walk by itself. The lines to follow are made with the landscape, and what we say about them is in place.json."""
+    if not (wanted := place.settings.get("walks")):
+        return []
+    routes = {route["id"]: route for route in read(folder / "walks.json")}
+    walks = {}
+    for walk in wanted:
+        if route := routes.get(walk["osm"]):
+            lines = [np.reshape(part, (-1, 2)) + place.settings["origin"] for part in route["parts"]]
+            facts = {key: walk[key] for key in ("name", "osm", "laps") if key in walk}
+            facts |= {"full_name": route["full"], "distance": walk.get("distance", route["km"]), "mapped_distance": route["km"]}
+            walks[walk["id"]] = _with_links(
+                place,
+                f"walk/{walk['id']}",
+                {
+                    "type": "Feature",
+                    "id": walk["id"],
+                    "geometry": {
+                        "type": "MultiLineString",
+                        "coordinates": [np.round(to_lonlat(line), 6).tolist() for line in lines],
+                    },
+                    "properties": facts | {"how": ROUTE, "evidence": MAPPED, "guessed": [], "sources": ["openstreetmap"]},
+                },
+            )
+    return _write_each(folder / "walk", place, walks)
+
+
+def _write_each(folder, place, features):
+    """Write each of these as a file by itself, with everything needed to use it without the others."""
+    shutil.rmtree(folder, ignore_errors=True)  # so that nothing is left under a name that has changed
+    folder.mkdir()
+    return [_write(folder / f"{name}.json", alone(place, feature)) for name, feature in features.items()]
+
+
+def alone(place, feature):
+    """A feature as it is in the file it came from, with its place, its licence and the sources and photographs it names."""
+    tags = feature["properties"]
+    return {
+        "type": "Feature",
+        "url": tags["url"],
+        "json_url": tags["json_url"],
+        "place": {"id": place.slug, "name": place.facts["properties"]["name"], **_links(place.slug)},
+        **_licence(place),
+        "id": feature["id"],
+        "geometry": feature["geometry"],
+        "properties": {key: value for key, value in tags.items() if key not in ("url", "json_url")},
+        "sources": [source for source in place.package["sources"] if source["name"] in tags["sources"]],
+        "photos": _photos(place, tags.get("photos", [])),
+    }
 
 
 def write_plants(folder, place):
@@ -131,6 +188,10 @@ def about(place):
         "latitude": latitude,
         "longitude": longitude,
         **_links(place.slug),
+        "things": _list(
+            place, {f["id"]: f["properties"]["name"] for f in place.guide} | {b.id: b.tags["name"] for b in place.buildings}
+        ),
+        "walks": _list(place, {f"walk/{w['id']}": w["name"] for w in place.settings.get("walks", [])}),
         "files": {name: {"title": title, "url": _address(place, name)} for name, title in FILES.items() if _has(place, name)},
         **_licence(place),
     }
@@ -138,11 +199,24 @@ def about(place):
 
 def credits(place):
     """The sources, and the photographs that buildings give the ids of."""
-    photos = [
+    return {
+        "url": _address(place, "credits.json"),
+        **_licence(place),
+        "sources": place.package["sources"],
+        "photos": _photos(place, place.photos),
+    }
+
+
+def _list(place, names):
+    """Things that have pages of their own, by the end of their address."""
+    return [{"name": name, **_links(f"{place.slug}/{address}")} for address, name in sorted(names.items())]
+
+
+def _photos(place, ids):
+    return [
         {"id": row["id"], "title": row["title"], "creator": row["creator"], "license": row["license"], "url": row["source"]}
-        for row in place.photos.values()
+        for row in (place.photos[name] for name in ids)
     ]
-    return {"url": _address(place, "credits.json"), **_licence(place), "sources": place.package["sources"], "photos": photos}
 
 
 def collection(place, name, features, **extra):
@@ -201,6 +275,11 @@ def _has(place, name):
 
 def _links(slug):
     return {"url": f"{SITE}/place/{slug}", "json_url": f"{SITE}/place/{slug}.json"}
+
+
+def _with_links(place, address, feature):
+    """A feature that has a page of its own, with the addresses of that and of its data."""
+    return feature | {"properties": feature["properties"] | _links(f"{place.slug}/{address}")}
 
 
 def _licence(place):
