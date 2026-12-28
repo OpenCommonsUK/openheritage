@@ -727,7 +727,7 @@ function open(q, move = true, replace = false) {
       table([
         ['OpenStreetMap', osmLinks(p.osm)],
         ['Listing', listLinks(p.listing)],
-        ['Since then', p.events?.join('. ')],
+        ['Since then', p.events && el('div', {}, ...p.events.map((e) => el('div', { textContent: e })))],
         ...(W && (p.model || p.osm) ? describe(p.model || split(p.osm)[0]).rows.filter(([k]) => k !== 'Model') : []),
       ]),
       el(

@@ -30,7 +30,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             and (len(parts) in (2, 3) or parts[2:3] == ["walk"])
             and (BUILD / parts[1] / "latest.json").is_file()
         ):
-            return str(SITE)  # a place's own address shows the map, and so does each thing in it, as on openheritage.uk
+            return str(SITE / "index.html")  # a place shows the map, and so does each thing in it, as on openheritage.uk
         return str(BUILD.joinpath(*parts[1:]))
 
     def end_headers(self):

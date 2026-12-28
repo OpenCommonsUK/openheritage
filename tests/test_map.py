@@ -107,7 +107,9 @@ def test_map_serves_the_site_and_the_place(folders):
     home = f"http://127.0.0.1:{serving.server_port}"
 
     def read(path):
-        return urllib.request.urlopen(home + path).read().decode()
+        answer = urllib.request.urlopen(home + path)
+        assert answer.url == home + path  # sent somewhere else, the page would show something else
+        return answer.read().decode()
 
     try:
         assert read("/place/a-place") == "the map"
