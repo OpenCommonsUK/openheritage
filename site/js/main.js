@@ -465,7 +465,10 @@ function follows(focus) {
   if (slug && !W && lockWebgl()) return; // it may be known once the model has loaded
   close(true);
 }
-addEventListener('popstate', () => D && spot() !== at && follows(true)); // it also happens when the skip link is used
+addEventListener('popstate', () => {
+  $('large').close();
+  if (D && spot() !== at) follows(true); // it also happens when the skip link is used
+});
 // The sources are a page of their own, which opens in a new window so that the map stays as it is.
 function sourcesLink() {
   const a = $('credits').cloneNode(true);
@@ -669,16 +672,30 @@ function credit(p) {
     '.',
   );
 }
+const whole = (p) => el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height });
+// The photo as large as it fits, over the page. The browser closes it with Escape and gives the focus back.
+function enlarge(p) {
+  const img = whole(p);
+  img.style.setProperty('--width', p.width + 'px');
+  img.style.setProperty('--shape', p.width / p.height);
+  $('photo').replaceChildren(img, credit(p));
+  $('large').showModal();
+}
+$('large').onclick = (e) => {
+  if (e.target === $('large') || e.target.closest('.close')) $('large').close(); // the dialog itself is only hit outside the photo
+};
 function shots(ids) {
   const P = ids.map((i) => D.photos[i]).filter((p) => p?.width);
   if (!P.length) return [];
   const f = el('figure'),
     bar = el('div', { className: 'shots' }),
     show = (p) => {
-      f.replaceChildren(
-        el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height }),
-        credit(p),
+      const open = el(
+        'button',
+        { type: 'button', className: 'larger', title: 'Show larger', onclick: () => enlarge(p) },
+        whole(p),
       );
+      f.replaceChildren(open, credit(p));
       for (const b of bar.children) b.setAttribute('aria-pressed', b.dataset.i === p.id);
     };
   for (const p of P) {
@@ -1353,7 +1370,7 @@ $('grip').onclick = () => {
   });
 }
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || $('large').open) return;
   if (S.walking) stop();
   else if (!$('detail').hidden) close();
 });

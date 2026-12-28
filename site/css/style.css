@@ -379,6 +379,56 @@ figure img {
   display: block;
   background: var(--color-panel-bg);
 }
+.larger {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.larger:focus-visible {
+  outline-offset: -3px;
+}
+#large {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#large::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+#large > div {
+  position: relative;
+  background: var(--color-bg);
+  border-radius: 8px;
+  overflow: hidden;
+}
+/* As large as leaves room for the credit, and no larger than the picture is. */
+#large img {
+  width: min(var(--width), 100vw - 24px, (100dvh - 130px) * var(--shape));
+}
+#large figcaption {
+  width: 0;
+  min-width: 100%;
+  padding: 10px 16px 14px;
+}
+#large .close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--color-link);
+  color: #fff;
+}
+#large .close:hover {
+  background: var(--color-link-hover);
+}
+#large svg {
+  width: 20px;
+}
 figcaption {
   font-size: var(--text-sm);
   line-height: 1.4;
@@ -389,7 +439,8 @@ figcaption {
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding: 10px 22px 0;
+  scroll-padding: 22px;
+  padding: 10px 22px 6px; /* a scrolling box cuts off the outline of the chosen one without room below */
 }
 .shots button {
   flex: 0 0 72px;
