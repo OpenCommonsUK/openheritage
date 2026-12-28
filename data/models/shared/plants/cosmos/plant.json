@@ -4,6 +4,7 @@
   "scientificName": "Cosmos bipinnatus",
   "group": "flower",
   "form": "daisy",
+  "height": 1.1,
   "leaf": "daisy",
   "colours": {"spring": null, "summer": "#7f9c58", "autumn": "#87884e", "winter": null},
   "bark": "#6a5a48",

@@ -4,6 +4,7 @@
   "scientificName": "Dahlia",
   "group": "flower",
   "form": "daisy",
+  "height": 1.1,
   "leaf": "daisy",
   "colours": {"spring": null, "summer": "#4f7038", "autumn": "#5b6a38", "winter": null},
   "bark": "#6a5a48",

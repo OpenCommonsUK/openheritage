@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from pipeline.check import Report, check_garden_files, check_plants
+from pipeline.check import Report, check_garden_files, check_planting
 from pipeline.landscape import steps
 from pipeline.place import PLACES, Place
 from pipeline.shapes import Problem
@@ -88,11 +88,14 @@ def test_old_downloads_are_not_used_for_a_new_area(ran):
 @pytest.mark.parametrize(
     "edit, words",
     [
-        (lambda f: f["features"][0]["properties"].update(kind="edge"), "'edge' isn't one of the choices"),
+        (lambda f: _first(f, "outline").update(kind="edge"), "'edge' isn't one of the choices"),
         (lambda f: f["features"].pop(0), "needs one feature of the kind 'outline'"),
-        (lambda f: _first(f, "row").pop("spacing"), "needs 'spacing': Metres from one plant to the next"),
-        (lambda f: _first(f, "row").update(plant="triffid"), "'triffid' isn't in data/models/shared/plants"),
-        (lambda f: _first(f, "bed", planting="herbaceous").pop("front"), "needs 'front'"),
+        (lambda f: _first(f, "row")["layout"].pop("spacing"), "needs 'spacing': Metres from one plant to the next"),
+        (lambda f: _first(f, "row")["plants"][0].update(plant="triffid"), "'triffid' isn't in data/models/shared/plants"),
+        (lambda f: _first(f, "orchard")["plants"][0].pop("height"), "needs a 'height' for apple"),
+        (lambda f: _first(f, "row").pop("evidence"), "needs to say how 'plants' is known"),
+        (lambda f: f["features"][1].update(id="outline"), "two features have the id 'outline'"),
+        (lambda f: f.update(id="kitchen-garden"), "Make it 'walled-garden'"),
         (lambda f: f.pop("how"), "needs 'how'"),
     ],
 )
@@ -105,36 +108,49 @@ def test_mistakes_in_a_garden(tmp_path, edit, words):
     (folder / "gardens/walled-garden.geojson").write_text(json.dumps(garden))
     report = Report()
     check_garden_files(folder, report)
-    check_plants(Place(folder), report)
+    if not report.problems:
+        check_planting(Place(folder), report)
     assert words in "\n".join(report.problems)
 
 
-def _first(garden, kind, **tags):
-    properties = (feature["properties"] for feature in garden["features"])
-    return next(p for p in properties if p["kind"] == kind and tags.items() <= p.items())
+def _first(garden, kind):
+    return next(f["properties"] for f in garden["features"] if f["properties"]["kind"] == kind)
 
 
-def test_every_kind_of_planting_is_known_to_both():
-    pytest.importorskip("rasterio")
-    from pipeline import schema
-    from pipeline.landscape.gardens import PLANTINGS
-
-    fields = schema.load("garden")["$defs"]["bed"]["properties"]["properties"]["properties"]
-    assert fields["planting"]["enum"] == list(PLANTINGS)
-
-
-def test_plants_stand_in_their_beds():
+@pytest.fixture
+def garden():
+    """The walled garden without its orchards, which need the laser survey."""
     pytest.importorskip("rasterio")
     from pipeline.landscape.gardens import Garden
 
-    garden = Garden(GARDEN)
-    garden.features = [f for f in garden.features if f["properties"]["kind"] != "orchard"]  # these need the laser survey
+    garden = Garden(GARDEN, Place(PLACES / "clumber-park").library)
+    garden.features = [f for f in garden.features if f["properties"]["kind"] != "orchard"]
+    return garden
+
+
+def test_plants_stand_in_their_beds(garden):
     plants = garden.planting(None, None)
     left, top, right, bottom = garden.box(garden.of_kind("outline")[0])
     places = np.array([plant[1:3] for plant in plants])
     assert len(plants) > 1000
     assert (places > (left - 1, top - 1)).all() and (places < (right + 1, bottom + 1)).all()
     assert garden.planting(None, None) == plants, "it has to come out the same every time"
+
+
+def test_changing_one_bed_leaves_the_others(garden):
+    before = garden.planting(None, None)
+    border = next(f for f in garden.features if f["id"] == "double-herbaceous-border-1")
+    garden.features = [f for f in garden.features if f is not border]
+    after = garden.planting(None, None)
+    assert len(after) < len(before) and set(after) < set(before)
+
+
+def test_low_plants_are_at_the_front(garden):
+    """The border faces the path to its right, so that is the front."""
+    garden.features = [f for f in garden.features if f["id"] == "double-herbaceous-border-1"]
+    across, height = np.array([(plant[1], plant[3]) for plant in garden.planting(None, None)]).T
+    middle = np.median(across)
+    assert height[across > middle].mean() < 0.75 * height[across < middle].mean()
 
 
 def test_the_garden_format_is_upgraded_too():

@@ -4,6 +4,7 @@
   "scientificName": "Miscanthus / Calamagrostis",
   "group": "flower",
   "form": "grass",
+  "height": 1.4,
   "leaf": "blade",
   "colours": {"spring": "#8fa85c", "summer": "#93a35a", "autumn": "#c4a564", "winter": "#c6ae7a"},
   "bark": "#6a5a48"

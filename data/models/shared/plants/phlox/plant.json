@@ -4,6 +4,7 @@
   "scientificName": "Phlox paniculata",
   "group": "flower",
   "form": "daisy",
+  "height": 1.0,
   "leaf": "daisy",
   "colours": {"spring": "#7a9a50", "summer": "#5f8042", "autumn": "#8b8048", "winter": null},
   "bark": "#6a5a48",

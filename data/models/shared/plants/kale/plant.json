@@ -4,6 +4,7 @@
   "scientificName": "Brassica oleracea",
   "group": "vegetable",
   "form": "rosette",
+  "height": 0.8,
   "leaf": "veg",
   "colours": {"spring": null, "summer": "#5f7f66", "autumn": "#5a785f", "winter": "#557059"},
   "bark": "#6a5a48"

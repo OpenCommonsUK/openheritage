@@ -1,11 +1,14 @@
 """Gardens that are laid out by hand, from the files in a place's gardens/ folder: their ground, and every plant in them."""
 
 import math
+import zlib
 from functools import cached_property
 
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
+from scipy.spatial import KDTree
+from shapely import contains_xy
 from shapely.geometry import Polygon
 
 from ..geo import to_grid
@@ -14,47 +17,32 @@ from .grids import colour, noise, sample
 
 FINE = 8  # cells to the metre
 AROUND = 6  # metres painted outside the outline
+DRIFT = 5  # plants in a group
 DESCRIBED, GUESSED = 3, 4  # how sure we are, as in pipeline/downloads.py
-SURFACES = {"path": "#b9a988", "bed": "#4f3d2c", "lawn": "#6f8450"}
-TRAINED = {"espalier", "cordon", "raspberry"}  # grown flat along a wall or wires, so they face the way the row runs
-# Metres high when full grown. The library says what a plant looks like, and this says how big a gardener lets it get.
-HEIGHTS = {
-    "achillea": 0.8, "aster": 0.85, "beans": 2.0, "beetroot": 0.35, "cabbage": 0.45, "canna": 1.3, "chard": 0.55, "cosmos": 1.1,
-    "currant": 1.1, "dahlia": 1.1, "delphinium": 1.7, "dianthus": 0.3, "echinops": 1.3, "geranium": 0.48, "grass": 1.4,
-    "helenium": 1.1, "kale": 0.8, "lavender": 0.5, "leek": 0.6, "lettuce": 0.25, "pelargonium": 0.4, "peony": 0.8, "phlox": 1.0,
-    "potato": 0.55, "rhubarb": 0.78, "rose": 1.05, "rudbeckia": 0.85, "sage": 0.5, "salvia": 0.68, "sedum": 0.48, "squash": 0.45,
+SURFACES = {
+    "lawn": "#6f8450", "bed": "#4f3d2c", "gravel": "#b9a988", "paving_stones": "#a8a294", "brick": "#8f5f4a", "sett": "#7d7a74",
+    "asphalt": "#6c6a66", "earth": "#7a6248", "woodchips": "#8b6f4e", "wood": "#8a7355",
 }  # fmt: skip
-BORDER = ("delphinium", "helenium", "phlox", "geranium", "achillea", "salvia", "aster", "rudbeckia", "grass", "peony", "sedum",
-          "echinops")  # fmt: skip
-VEGETABLES = ("leek", "cabbage", "lettuce", "beetroot", "beans", "chard", "potato", "kale")
-# Beds planted in a pattern: which plants, and metres between them along the bed and across it.
-PATTERNS = {
-    "rhubarb": (("rhubarb",), 1.5, 1.35),
-    "roses": (("rose",), 1.15, 1.1),
-    "herbs": (("lavender", "sage", "geranium", "dianthus", "salvia"), 0.75, 0.75),
-    "cut-flowers": (("dahlia", "cosmos", "dahlia", "rudbeckia"), 0.75, 0.75),
-    "mixed-border": (("geranium", "sedum", "phlox", "aster", "grass", "currant"), 1.0, 1.0),
-    "bedding": (("pelargonium", "canna", "pelargonium"), 0.5, 0.5),
-    "squash": (("squash",), 1.5, 1.5),
-}
-PLANTINGS = ("herbaceous", "vegetables", *PATTERNS)
+TRAINED = {"espalier", "cordon", "raspberry"}  # grown flat along a wall or wires, so they face the way the row runs
 
 
 def of(place):
-    return [Garden(path) for path in sorted((place.folder / "gardens").glob("*.geojson"))]
+    return [Garden(path, place.library) for path in sorted((place.folder / "gardens").glob("*.geojson"))]
 
 
 class Garden:
-    """One garden, in metres of its own: `u` runs along it, `turn` degrees anticlockwise from east, and `v` runs to the right of that."""
+    """One garden, in metres of its own: `u` runs along the side that is nearest to east, and `v` runs to the right of that."""
 
-    def __init__(self, path):
+    def __init__(self, path, library):
         self.name = path.stem
         self.file = read(path)
         self.features = features(path)
-        angle = math.radians(self.file["turn"])
-        self.along = np.array([math.cos(angle), math.sin(angle)])
+        self.library = library
+        edge = Polygon(to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0]))
+        x, y = _side(edge)
+        self.along = np.array(max(((x, y), (-x, -y), (y, -x), (-y, x))))
         self.across = np.array([self.along[1], -self.along[0]])
-        self.zero = np.array(to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0][0]))
+        self.zero = np.array(edge.exterior.coords[0])
 
     def of_kind(self, *kinds):
         return [f for f in self.features if f["properties"]["kind"] in kinds]
@@ -128,9 +116,12 @@ class Garden:
         picture = picture * (1 - inside) + grass * inside
         stripes = np.sign(np.sin(self.cells()[1] * np.pi / 0.9))
         picture *= 1 + 0.022 * stripes * self.mask([self.corners(f) for f in self.of_kind("lawn")], 0.1)
-        for kind, rough, lift, middle in (("path", 0.035, 0.08, 0.5), ("bed", 0.1, 0.35, 0.35)):
-            here = self.mask([self.corners(f) for f in self.of_kind(kind)], 0.06)
-            texture = colour(SURFACES[kind]) * (1 + rough * (grain + 0.8 * small + 0.8 * large)) * (1 + lift * (laser - middle))
+        laid = [(name, 0.035, 0.08, 0.5, f) for f in self.of_kind("path") for name in [f["properties"].get("surface", "gravel")]]
+        dug = [("bed", 0.1, 0.35, 0.35, f) for f in self.of_kind("bed")]
+        for look in dict.fromkeys(item[:4] for item in laid + dug):
+            name, rough, lift, middle = look
+            here = self.mask([self.corners(item[4]) for item in laid + dug if item[:4] == look], 0.06)
+            texture = colour(SURFACES[name]) * (1 + rough * (grain + 0.8 * small + 0.8 * large)) * (1 + lift * (laser - middle))
             picture = picture * (1 - here) + texture * here
             picture *= 1 - here * (1 - here)  # a dark line along the edge
         picture *= 1 - 0.42 * self.mask(self._shadows(job), 0.15) * inside
@@ -153,36 +144,51 @@ class Garden:
 
     def planting(self, brightness, box):
         """Every plant: kind, u, v, height, spread (from the middle to the edge), how sure we are, and the way it faces."""
-        random = np.random.default_rng(1772)
         found = []
         trees = self._dark_spots(brightness, box) if self.of_kind("orchard") else None
         for feature in self.features:
             tags = feature["properties"]
-            sure = DESCRIBED if tags.get("known") == "described" else GUESSED
-            if tags["kind"] == "row":
-                plants = self._row(feature, random)
-            elif tags["kind"] == "orchard":
-                plants = self._orchard(feature, trees, random)
-            elif tags["kind"] == "bed" and "planting" in tags:
-                bed = {"herbaceous": self._border, "vegetables": self._vegetables}.get(tags["planting"], self._pattern)
-                plants = bed(self.box(feature), tags, random)
-            else:
+            if "plants" not in tags:
                 continue
-            found += [(*plant[:5], sure, plant[5] if len(plant) > 5 else random.uniform(0, math.tau)) for plant in plants]
+            # A thing's id decides how its plants fall, so changing one bed leaves the others as they were.
+            random = np.random.default_rng(zlib.crc32(f"{self.name}/{feature['id']}".encode()))
+            if tags["kind"] == "bed":
+                plants = getattr(self, "_" + tags["layout"]["pattern"])(feature, random)
+            else:
+                plants = {"row": self._row, "orchard": self._orchard, "plants": self._singles}[tags["kind"]](
+                    feature, trees, random
+                )
+            basis = (self.file["evidence"] | tags.get("evidence", {}))["plants"]["basis"]
+            sure = GUESSED if basis in ("typical", "guess") else DESCRIBED
+            for line, u, v, facing in plants:
+                height = line.get("height") or self.library.plants[line["plant"]]["height"]
+                spread = line.get("spread") or tags["layout"]["spacing"] * 1.04
+                if line["plant"] not in TRAINED:
+                    height, spread = height * random.uniform(0.85, 1.15), spread * random.uniform(0.88, 1.12)
+                    facing = random.uniform(0, math.tau)
+                found.append((line["plant"], u, v, height, spread / 2, sure, facing))
         return found
 
-    def _row(self, feature, random):
+    def _row(self, feature, _, random):
         """Plants evenly spaced along a line, with half a space at each end."""
         tags = feature["properties"]
-        angle = math.radians(self.file["turn"])
+        turn = math.atan2(self.along[1], self.along[0])
+        lines = [line for line in tags["plants"] for _ in range(line.get("share", 1))]
         points = self.corners(feature)
+        number = 0
         for start, end in zip(points, points[1:]):
-            count = max(1, int(np.hypot(*(end - start)) / tags["spacing"] + 0.01))
-            runs = angle - math.atan2(end[1] - start[1], end[0] - start[0])
+            count = max(1, int(np.hypot(*(end - start)) / tags["layout"]["spacing"] + 0.01))
+            facing = turn - math.atan2(end[1] - start[1], end[0] - start[0])
             for i in range(count):
-                u, v = start + (end - start) * (i + 0.5) / count
-                facing = runs if tags["plant"] in TRAINED else random.uniform(0, math.tau)
-                yield tags["plant"], u, v, tags["height"], tags["spread"] / 2, facing
+                yield lines[number % len(lines)], *(start + (end - start) * (i + 0.5) / count), facing
+                number += 1
+
+    def _singles(self, feature, _, random):
+        points = feature["geometry"]["coordinates"]
+        points = self.local(to_grid([points] if feature["geometry"]["type"] == "Point" else points))
+        lines = [line for line in feature["properties"]["plants"] for _ in range(line.get("share", 1))]
+        for number, (u, v) in enumerate(points):
+            yield lines[number % len(lines)], u, v, 0
 
     def _dark_spots(self, brightness, box):
         """Where single trees stand: they show as dark spots in the brightness of mown grass."""
@@ -194,47 +200,62 @@ class Garden:
 
     def _orchard(self, feature, trees, random):
         u, v = trees
-        left, top, right, bottom = self.box(feature)
-        mine = (u > left) & (u < right) & (v > top) & (v < bottom)
+        lines = [line for line in feature["properties"]["plants"] for _ in range(line.get("share", 1))]
+        for point in np.stack(trees, -1)[contains_xy(Polygon(self.corners(feature)), u, v)]:
+            yield lines[int(random.integers(len(lines)))], *point, 0
+
+    def _places(self, feature, along, across):
+        """Points `along` apart in rows that are `across` apart, inside a bed of any shape: the row each is in, `u` and `v`."""
+        bed = Polygon(self.corners(feature))
+        way = _side(bed)
+        if (bearing := feature["properties"]["layout"].get("bearing")) is not None:
+            east, north = math.sin(math.radians(bearing)), math.cos(math.radians(bearing))
+            way = np.array([[east, north] @ self.along, [east, north] @ self.across])
+        side = np.array([way[1], -way[0]])
+        corners = np.array(bed.exterior.coords)
+        (low, near), (high, far) = (edge(corners @ np.stack([way, side], -1), 0) for edge in (np.min, np.max))
+        rows, count = max(1, round((far - near) / across)), max(1, round((high - low) / along))
+        row, number = (n.ravel() for n in np.mgrid[0:rows, 0:count])
+        ahead, aside = low + (number + 0.5) * (high - low) / count, near + (row + 0.5) * (far - near) / rows
+        points = np.multiply.outer(ahead, way) + np.multiply.outer(aside, side)
+        inside = contains_xy(bed, *points.T)
+        return row[inside], points[inside]
+
+    def _rows(self, feature, random):
+        """Straight rows, with one kind in each."""
         tags = feature["properties"]
-        for u, v in zip(u[mine], v[mine]):
-            yield tags["plant"], u, v, random.uniform(*tags["height"]), random.uniform(*tags["spread"]) / 2
+        spacing = tags["layout"]["spacing"]
+        lines = [line for line in tags["plants"] for _ in range(line.get("share", 1))]
+        first = int(random.integers(len(lines)))
+        for row, point in zip(*self._places(feature, spacing, tags["layout"].get("row_spacing", spacing))):
+            yield lines[(first + row) % len(lines)], *(point + random.normal(0, 0.05 * spacing, 2)), 0
 
-    def _border(self, box, tags, random):
-        """Drifts of flowers, low at the front and tall at the back."""
-        left, top, right, bottom = box
-        drift = None
-        for v in np.arange(top + 0.5, bottom - 0.3, 0.82):
-            for back in np.arange(0.45, right - left - 0.3, 0.85):
-                if random.random() < 0.55 or drift is None:
-                    drift = str(random.choice([k for k in BORDER if 1.2 <= back < 2.8 or (HEIGHTS[k] < 0.75) == (back < 1.2)]))
-                u = right - back if tags["front"] == "east" else left + back
-                height = HEIGHTS[drift] * random.uniform(0.85, 1.15)
-                yield drift, u + random.normal(0, 0.12), v + random.normal(0, 0.12), height, random.uniform(0.38, 0.55)
+    def _drifts(self, feature, random):
+        """Groups that run into each other. If the bed has a front, low plants are there and tall ones are at the back."""
+        tags = feature["properties"]
+        layout, spacing = tags["layout"], tags["layout"]["spacing"]
+        _, points = self._places(feature, spacing, layout.get("row_spacing", spacing))
+        points = points + random.normal(0, 0.12 * spacing, points.shape)
+        lines = [line for line in tags["plants"] for _ in range(line.get("share", 1))]
+        middles = points[random.permutation(len(points))[: max(1, round(len(points) / DRIFT))]]
+        if "front" in layout:
+            front = math.radians(layout["front"])
+            front = np.array([math.sin(front), math.cos(front)])
+            forward = points @ np.array([front @ self.along, front @ self.across])
+            depth = (forward.max() - middles @ np.array([front @ self.along, front @ self.across])) / max(np.ptp(forward), 0.1)
+            lines.sort(key=lambda line: line.get("height") or self.library.plants[line["plant"]]["height"])
+            place = depth.clip(0, 1) * (len(lines) - 1) + random.normal(0, 0.12 * len(lines), len(middles))
+            chosen = place.round().astype(int).clip(0, len(lines) - 1)
+        else:
+            chosen = np.resize(random.permutation(len(lines)), len(middles))
+        _, nearest = KDTree(middles).query(points)
+        for point, drift in zip(points, nearest):
+            yield lines[chosen[drift]], *point, 0
 
-    def _vegetables(self, box, _, random):
-        """Two rows of one crop, then two of the next. Beans take one row, because they are tall."""
-        left, top, right, bottom = box
-        u, crop = left + 0.5, int(random.integers(len(VEGETABLES)))
-        while u < right - 0.3:
-            plant = VEGETABLES[crop % len(VEGETABLES)]
-            close = plant == "lettuce"
-            for _ in range(1 if plant == "beans" else 2):
-                if u > right - 0.3:
-                    break
-                for v in np.arange(top + 0.4, bottom - 0.2, 0.45 if close else 0.62):
-                    height = HEIGHTS[plant] * random.uniform(0.8, 1.15)
-                    yield plant, u + random.normal(0, 0.03), v + random.normal(0, 0.05), height, 0.2 if close else 0.3
-                u += 0.72
-            crop, u = crop + 1, u + 0.15
 
-    def _pattern(self, box, tags, random):
-        """Plants on a grid, with the kinds drifting into each other."""
-        left, top, right, bottom = box
-        kinds, along, across = PATTERNS[tags["planting"]]
-        for u in np.arange(left + along / 2, right - along / 4, along):
-            for v in np.arange(top + across / 2, bottom - across / 4, across):
-                drift = (math.sin(u * 0.45) + math.cos(v * 0.9 + u * 0.13) + 2) * 1.6 + random.uniform(0, 0.9)
-                plant = kinds[int(drift) % len(kinds)]
-                height = HEIGHTS[plant] * random.uniform(0.82, 1.2)
-                yield plant, u + random.normal(0, 0.08), v + random.normal(0, 0.08), height, min(along, across) * 0.52
+def _side(shape):
+    """The way the longest side of a shape runs, as a step of one metre."""
+    corners = np.array(shape.minimum_rotated_rectangle.exterior.coords)[:3]
+    sides = np.diff(corners, axis=0)
+    longest = sides[np.argmax(np.hypot(*sides.T))]
+    return longest / np.hypot(*longest)

@@ -24,7 +24,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `features` | Writes the plants, water, paths, walks and listings |
 | `photos` | Downloads the photographs and makes small copies |
 
-TIMINGS
+Clumber Park takes about 11 minutes on a computer with four processors, and up to 7 GB of memory. About 3 of the 11 are for downloading 2.7 GB, and the finished files are 58 MB. Photographs take longer the first time, because Wikimedia limits how fast they can be fetched.
 
 **Run it again after any change.** Downloads are kept, and a step is only done again if something it reads has changed: the place's files, the code or an earlier step. To do one step whatever has changed, add its name, such as `landscape clumber-park trees`.
 
@@ -65,11 +65,16 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 | `kind` | What it is |
 | --- | --- |
 | `outline` | The edge of the garden. There has to be one |
-| `lawn`, `path` | Mown grass, or a path |
-| `bed` | Dug ground. `planting` fills it, for example with `herbs` or `roses` |
-| `row` | A line of one plant, such as espaliers on a wall |
+| `lawn`, `path` | Mown grass, or a path and what it is made of |
+| `bed` | Dug ground, with what grows in it |
+| `row` | A line of plants, such as espaliers on a wall |
 | `orchard` | Trees in grass. The laser survey says where each one is |
+| `plants` | Single plants, each at a point |
 
-- `turn` is the way the beds run. Beds are planted as rectangles that line up with it.
-- Trace layouts from open data only. The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
-- Put `"known": "described"` only if a source says what grows there. Everything else is `"guessed"`.
+- **`plants`** lists what grows there. The names are the folders in [data/models/shared/plants](../data/models/shared/plants). `share` says how much of each there is.
+- **`layout`** says how a bed is planted: in `rows`, or in `drifts` that run into each other. `spacing` is in metres.
+- **`front`** is the side of a border that people look from. Low plants go there, and tall ones at the back.
+- **Trained fruit** faces to the left of its row as you walk along it. So with a wall on your right, it stands against the wall and faces out.
+- **Ids** decide how the plants fall, so changing one bed leaves the rest as they were.
+- **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
+- **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.

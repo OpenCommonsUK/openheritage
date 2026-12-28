@@ -4,6 +4,7 @@
   "scientificName": "Pelargonium",
   "group": "flower",
   "form": "mound",
+  "height": 0.4,
   "leaf": "daisy",
   "colours": {"spring": null, "summer": "#6b8c46", "autumn": "#76853f", "winter": null},
   "bark": "#6a5a48",

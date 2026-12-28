@@ -2,215 +2,444 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/garden.schema.json",
   "title": "Garden",
-  "description": "A garden laid out by hand: its beds, paths and lawns, and what grows in them.",
-  "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
+  "description": "One garden, bed by bed. Walls and fences are in barriers.geojson, benches in furniture.geojson, and the words for visitors in guide.geojson.",
+  "allOf": [
+    {
+      "$ref": "https://geojson.org/schema/FeatureCollection.json"
+    }
+  ],
   "type": "object",
   "properties": {
-    "type": {"const": "FeatureCollection"},
+    "type": {
+      "const": "FeatureCollection"
+    },
     "format": {
       "const": 1,
       "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."
     },
-    "name": {"type": "string", "minLength": 1, "description": "Its usual name."},
-    "osm": {"$ref": "common.schema.json#/$defs/osm"},
-    "turn": {
-      "type": "number",
-      "minimum": -180,
-      "maximum": 180,
-      "description": "Which way its beds run, in degrees anticlockwise from east. Beds are planted in rows along and across this."
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "The same as the file's name, and as the garden's id in guide.geojson if it is there."
     },
-    "how": {"type": "string", "minLength": 1, "description": "How the layout was worked out, and who says what grows there."},
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Its usual name."
+    },
+    "osm": {
+      "$ref": "common.schema.json#/$defs/osm"
+    },
+    "how": {
+      "type": "string",
+      "minLength": 1,
+      "description": "How the layout was worked out, and who says what grows there."
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidence",
+      "description": "How things here are known, unless a feature says something else: outline, surface, layout, heights and plants."
+    },
     "features": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "properties": {
-          "type": {"const": "Feature"},
-          "geometry": {"type": "object"},
+          "type": {
+            "const": "Feature"
+          },
+          "id": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "A plain name that nothing else in this garden has, such as peach-wall-north-1. It also decides how its plants fall, so changing it moves them a little."
+          },
+          "geometry": {
+            "type": "object"
+          },
           "properties": {
             "type": "object",
-            "properties": {"kind": {"enum": ["outline", "path", "lawn", "bed", "row", "orchard"], "description": "What this part is."}},
-            "required": ["kind"]
+            "properties": {
+              "kind": {
+                "enum": [
+                  "outline",
+                  "lawn",
+                  "path",
+                  "bed",
+                  "row",
+                  "orchard",
+                  "plants"
+                ],
+                "description": "outline: the edge of the garden. lawn: mown grass. path: anything people walk on. bed: dug ground. row: one line of plants. orchard: trees in grass, where the laser survey finds each one. plants: single plants, each at a point."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What the garden calls it, such as Peach wall. Leave it out if it has no name."
+              },
+              "osm": {
+                "$ref": "common.schema.json#/$defs/osm"
+              },
+              "surface": {
+                "enum": [
+                  "gravel",
+                  "paving_stones",
+                  "brick",
+                  "sett",
+                  "asphalt",
+                  "earth",
+                  "woodchips",
+                  "wood"
+                ],
+                "description": "What a path is made of, in OpenStreetMap's words."
+              },
+              "plants": {
+                "type": "array",
+                "minItems": 1,
+                "description": "What grows there. In rows, they come in this order.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "plant": {
+                      "$ref": "common.schema.json#/$defs/slug",
+                      "description": "A folder in data/models/shared/plants."
+                    },
+                    "cultivar": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "The variety, if a source names it, such as Bramley's Seedling."
+                    },
+                    "share": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "How much of it there is beside the others: 2 is twice as much as 1. In rows, it is how many rows come together. 1 if left out."
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Metres high, if it isn't the plant's usual height."
+                    },
+                    "spread": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "Metres across. If left out, each plant just touches the next."
+                    }
+                  },
+                  "required": [
+                    "plant"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "layout": {
+                "type": "object",
+                "description": "How the plants are set out.",
+                "properties": {
+                  "pattern": {
+                    "enum": [
+                      "rows",
+                      "drifts"
+                    ],
+                    "description": "For a bed. rows: straight rows, with one kind in each. drifts: groups that run into each other."
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Metres from one plant to the next."
+                  },
+                  "row_spacing": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Metres from one row to the next. The same as spacing if left out."
+                  },
+                  "bearing": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMaximum": 180,
+                    "description": "Which way rows run, in degrees clockwise from north. Along the longest side if left out."
+                  },
+                  "front": {
+                    "$ref": "common.schema.json#/$defs/direction",
+                    "description": "For drifts: the side people look from, in degrees clockwise from north. Low plants go at the front and tall ones at the back."
+                  }
+                },
+                "required": [
+                  "spacing"
+                ],
+                "additionalProperties": false
+              },
+              "evidence": {
+                "$ref": "common.schema.json#/$defs/evidence",
+                "description": "How this is known, where it isn't the same as the evidence for the whole garden."
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "row",
+                        "orchard",
+                        "plants"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "plants"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "row"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "layout"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "bed"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "plants"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "layout"
+                  ],
+                  "properties": {
+                    "layout": {
+                      "required": [
+                        "pattern"
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "layout"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "bed",
+                        "row"
+                      ],
+                      "description": "Only these can have 'layout'."
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "surface"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "path"
+                      ],
+                      "description": "Only these can have 'surface'."
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "plants"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "bed",
+                        "row",
+                        "orchard",
+                        "plants"
+                      ],
+                      "description": "Only these can have 'plants'."
+                    }
+                  }
+                }
+              }
+            ]
           }
         },
-        "required": ["type", "geometry", "properties"],
+        "required": [
+          "type",
+          "id",
+          "geometry",
+          "properties"
+        ],
         "additionalProperties": false,
         "allOf": [
           {
-            "if": {"properties": {"properties": {"properties": {"kind": {"const": "outline"}}, "required": ["kind"]}}, "required": ["properties"]},
-            "then": {"$ref": "#/$defs/outline"}
+            "if": {
+              "properties": {
+                "properties": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "outline",
+                        "lawn",
+                        "path",
+                        "bed",
+                        "orchard"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              "required": [
+                "properties"
+              ]
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "Polygon"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "description": "An area, as a GeoJSON Polygon."
+                }
+              }
+            }
           },
           {
-            "if": {"properties": {"properties": {"properties": {"kind": {"const": "path"}}, "required": ["kind"]}}, "required": ["properties"]},
-            "then": {"$ref": "#/$defs/path"}
+            "if": {
+              "properties": {
+                "properties": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "row"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              "required": [
+                "properties"
+              ]
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "LineString"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "description": "The line the plants stand along. Fruit that is trained flat faces to the left of it."
+                }
+              }
+            }
           },
           {
-            "if": {"properties": {"properties": {"properties": {"kind": {"const": "lawn"}}, "required": ["kind"]}}, "required": ["properties"]},
-            "then": {"$ref": "#/$defs/lawn"}
-          },
-          {
-            "if": {"properties": {"properties": {"properties": {"kind": {"const": "bed"}}, "required": ["kind"]}}, "required": ["properties"]},
-            "then": {"$ref": "#/$defs/bed"}
-          },
-          {
-            "if": {"properties": {"properties": {"properties": {"kind": {"const": "row"}}, "required": ["kind"]}}, "required": ["properties"]},
-            "then": {"$ref": "#/$defs/row"}
-          },
-          {
-            "if": {"properties": {"properties": {"properties": {"kind": {"const": "orchard"}}, "required": ["kind"]}}, "required": ["properties"]},
-            "then": {"$ref": "#/$defs/orchard"}
+            "if": {
+              "properties": {
+                "properties": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "plants"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              "required": [
+                "properties"
+              ]
+            },
+            "then": {
+              "properties": {
+                "geometry": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "Point",
+                        "MultiPoint"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "description": "Where each plant stands."
+                }
+              }
+            }
           }
         ]
       }
     }
   },
-  "required": ["type", "format", "name", "turn", "how", "features"],
-  "additionalProperties": false,
-  "$defs": {
-    "outline": {
-      "description": "The edge of the garden. Every garden has one.",
-      "properties": {
-        "geometry": {
-          "type": "object",
-          "properties": {"type": {"const": "Polygon"}},
-          "required": ["type", "coordinates"],
-          "description": "The area, as a GeoJSON Polygon."
-        },
-        "properties": {"type": "object", "properties": {"kind": {"const": "outline"}}, "required": ["kind"], "additionalProperties": false}
-      }
-    },
-    "path": {
-      "description": "A path of gravel or earth.",
-      "properties": {
-        "geometry": {
-          "type": "object",
-          "properties": {"type": {"const": "Polygon"}},
-          "required": ["type", "coordinates"],
-          "description": "The area, as a GeoJSON Polygon."
-        },
-        "properties": {
-          "type": "object",
-          "properties": {"kind": {"const": "path"}, "name": {"type": "string", "minLength": 1, "description": "What people call this part."}},
-          "required": ["kind"],
-          "additionalProperties": false
-        }
-      }
-    },
-    "lawn": {
-      "description": "Mown grass.",
-      "properties": {
-        "geometry": {
-          "type": "object",
-          "properties": {"type": {"const": "Polygon"}},
-          "required": ["type", "coordinates"],
-          "description": "The area, as a GeoJSON Polygon."
-        },
-        "properties": {
-          "type": "object",
-          "properties": {"kind": {"const": "lawn"}, "name": {"type": "string", "minLength": 1, "description": "What people call this part."}},
-          "required": ["kind"],
-          "additionalProperties": false
-        }
-      }
-    },
-    "bed": {
-      "description": "Dug ground, and what is planted in it.",
-      "properties": {
-        "geometry": {
-          "type": "object",
-          "properties": {"type": {"const": "Polygon"}},
-          "required": ["type", "coordinates"],
-          "description": "The area, as a GeoJSON Polygon."
-        },
-        "properties": {
-          "type": "object",
-          "properties": {
-            "kind": {"const": "bed"},
-            "name": {"type": "string", "minLength": 1, "description": "What people call this part."},
-            "planting": {
-              "enum": ["herbaceous", "vegetables", "rhubarb", "roses", "herbs", "cut-flowers", "mixed-border", "bedding", "squash"],
-              "description": "How it is planted. Leave it out for bare earth, or where rows are drawn on top."
-            },
-            "known": {
-              "enum": ["described", "guessed"],
-              "description": "described if a source in `how` says what grows there, guessed if it is only a likely choice."
-            },
-            "front": {"enum": ["east", "west"], "description": "Which side of a herbaceous border the low plants are on, before the garden is turned."}
-          },
-          "required": ["kind"],
-          "additionalProperties": false,
-          "dependentRequired": {"planting": ["known"]},
-          "allOf": [{"if": {"properties": {"planting": {"const": "herbaceous"}}, "required": ["planting"]}, "then": {"required": ["front"]}}]
-        }
-      }
-    },
-    "row": {
-      "description": "One kind of plant, evenly spaced along a line.",
-      "properties": {
-        "geometry": {
-          "type": "object",
-          "properties": {"type": {"const": "LineString"}},
-          "required": ["type", "coordinates"],
-          "description": "The line the plants stand along, as a GeoJSON LineString."
-        },
-        "properties": {
-          "type": "object",
-          "properties": {
-            "kind": {"const": "row"},
-            "name": {"type": "string", "minLength": 1, "description": "What people call this part."},
-            "plant": {"$ref": "common.schema.json#/$defs/slug", "description": "A folder in data/models/shared/plants."},
-            "spacing": {"type": "number", "exclusiveMinimum": 0, "description": "Metres from one plant to the next."},
-            "height": {"type": "number", "exclusiveMinimum": 0, "description": "Metres high."},
-            "spread": {"type": "number", "exclusiveMinimum": 0, "description": "Metres across."},
-            "known": {
-              "enum": ["described", "guessed"],
-              "description": "described if a source in `how` says what grows there, guessed if it is only a likely choice."
-            }
-          },
-          "required": ["kind", "plant", "spacing", "height", "spread", "known"],
-          "additionalProperties": false
-        }
-      }
-    },
-    "orchard": {
-      "description": "Trees in grass. Each one is put where the laser survey shows it.",
-      "properties": {
-        "geometry": {
-          "type": "object",
-          "properties": {"type": {"const": "Polygon"}},
-          "required": ["type", "coordinates"],
-          "description": "The area, as a GeoJSON Polygon."
-        },
-        "properties": {
-          "type": "object",
-          "properties": {
-            "kind": {"const": "orchard"},
-            "name": {"type": "string", "minLength": 1, "description": "What people call this part."},
-            "plant": {"$ref": "common.schema.json#/$defs/slug", "description": "A folder in data/models/shared/plants."},
-            "height": {
-              "type": "array",
-              "items": {"type": "number", "exclusiveMinimum": 0},
-              "minItems": 2,
-              "maxItems": 2,
-              "description": "The lowest and highest, in metres."
-            },
-            "spread": {
-              "type": "array",
-              "items": {"type": "number", "exclusiveMinimum": 0},
-              "minItems": 2,
-              "maxItems": 2,
-              "description": "The narrowest and widest, in metres."
-            },
-            "known": {
-              "enum": ["described", "guessed"],
-              "description": "described if a source in `how` says what grows there, guessed if it is only a likely choice."
-            }
-          },
-          "required": ["kind", "plant", "height", "spread", "known"],
-          "additionalProperties": false
-        }
-      }
-    }
-  }
+  "required": [
+    "type",
+    "format",
+    "id",
+    "name",
+    "how",
+    "evidence",
+    "features"
+  ],
+  "additionalProperties": false
 }

@@ -4,6 +4,7 @@
   "scientificName": "Delphinium elatum",
   "group": "flower",
   "form": "spike",
+  "height": 1.7,
   "leaf": "spire",
   "colours": {"spring": "#6f9250", "summer": "#5b7d44", "autumn": "#8a8450", "winter": null},
   "bark": "#6a5a48",

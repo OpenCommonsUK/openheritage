@@ -4,6 +4,7 @@
   "scientificName": "Lavandula angustifolia",
   "group": "herb",
   "form": "mound",
+  "height": 0.5,
   "leaf": "spire",
   "colours": {"spring": "#8f9e80", "summer": "#8c9a7c", "autumn": "#8b9478", "winter": "#878f78"},
   "bark": "#6a5a48",

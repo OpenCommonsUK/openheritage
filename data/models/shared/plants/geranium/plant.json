@@ -4,6 +4,7 @@
   "scientificName": "Geranium",
   "group": "flower",
   "form": "mound",
+  "height": 0.48,
   "leaf": "daisy",
   "colours": {"spring": "#7a9a50", "summer": "#66883f", "autumn": "#a36a3c", "winter": null},
   "bark": "#6a5a48",

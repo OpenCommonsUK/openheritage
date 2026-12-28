@@ -309,7 +309,7 @@ def check_place(folder, report):
     for building in place.buildings:
         check_building(place, building, report)
     check_guide(place, report)
-    check_plants(place, report)
+    check_planting(place, report)
 
 
 def check_building_files(folder, report):
@@ -349,24 +349,43 @@ def check_garden_files(folder, report):
             report.problem(path, "give it a plain name in lower case with hyphens, such as walled-garden.geojson")
             continue
         value = load(path, "garden", report)
-        if value:
-            count = sum(feature["properties"]["kind"] == "outline" for feature in value["features"])
-            if count != 1:
-                report.problem(path, f"needs one feature of the kind 'outline', for its edge. It has {count}")
-            if closed := CLOSED_SOURCES.search(value["how"]):
-                report.problem(path, _closed(closed[0]), "how")
+        if value and value["id"] != path.stem:
+            report.problem(path, f"has the id {value['id']!r}. Make it {path.stem!r}, the same as the file's name")
 
 
-def check_plants(place, report):
-    """Every plant that is asked for has to be in the shared library."""
-    asked = [(place.folder / "place.json", "planting", line["plant"]) for line in place.settings.get("planting", [])]
+def check_planting(place, report):
+    """Every plant that is asked for has to be in the shared library, and every garden has to say how it is known."""
+    known = place.library.plants
+    for line in place.settings.get("planting", []):
+        if line["plant"] not in known:
+            report.problem(place.folder / "place.json", _missing(line["plant"], known, "plants"), "planting")
     for path in sorted((place.folder / "gardens").glob("*.geojson")):
-        for number, feature in enumerate(features(path), 1):
-            if plant := feature["properties"].get("plant"):
-                asked.append((path, f"feature {number}", plant))
-    for path, where, plant in asked:
-        if plant not in place.library.plants:
-            report.problem(path, _missing(plant, place.library.plants, "plants"), where)
+        garden, things = read(path), features(path)
+        check_facts(
+            place,
+            path,
+            garden | {"properties": {"evidence": {"position": {"basis": "guess"}}, "how": garden["how"]}},
+            False,
+            "",
+            report,
+        )
+        ids = [thing["id"] for thing in things]
+        for name in sorted({name for name in ids if ids.count(name) > 1}):
+            report.problem(path, f"two features have the id {name!r}. Change one")
+        if (count := sum(thing["properties"]["kind"] == "outline" for thing in things)) != 1:
+            report.problem(path, f"needs one feature of the kind 'outline', for its edge. It has {count}")
+        for thing in things:
+            tags, where = thing["properties"], f"feature {thing['id']}"
+            for name in ("outline", *(name for name in ("plants", "surface") if name in tags)):
+                if name not in garden["evidence"] | tags.get("evidence", {}):
+                    report.problem(
+                        path, f"needs to say how {name!r} is known, here or in the evidence for the whole garden", where
+                    )
+            for line in tags.get("plants", []):
+                if line["plant"] not in known:
+                    report.problem(path, _missing(line["plant"], known, "plants"), where)
+                elif "height" not in line and "height" not in known[line["plant"]]:
+                    report.problem(path, f"needs a 'height' for {line['plant']}, because its plant.json doesn't have one", where)
 
 
 def check_ids(place, report):
@@ -451,14 +470,10 @@ def check_evidence(path, tags, drawn, where, report):
     for name in [*needed, *(tag for tag in NEED_EVIDENCE if tag in tags)]:
         if name not in evidence:
             hint = f"{about[name]['description']} " if name in about else ""
-            report.problem(
-                path, f'needs to say how {name!r} is known. {hint}If nothing says so, its basis is "guess"', where
-            )
+            report.problem(path, f'needs to say how {name!r} is known. {hint}If nothing says so, its basis is "guess"', where)
     for name in evidence:
         if name not in about and name not in tags:
-            report.problem(
-                path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", where
-            )
+            report.problem(path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", where)
 
 
 def check_shape(place, building, report):

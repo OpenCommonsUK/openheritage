@@ -4,6 +4,7 @@
   "scientificName": "Rudbeckia fulgida",
   "group": "flower",
   "form": "daisy",
+  "height": 0.85,
   "leaf": "daisy",
   "colours": {"spring": "#7a9a50", "summer": "#5f7f3e", "autumn": "#7f7c44", "winter": null},
   "bark": "#6a5a48",
