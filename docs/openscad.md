@@ -215,6 +215,7 @@ A square bar between two points in the air, each [x, y, z].
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |
+| `rough-turf` | Dark, matted grass, for the ground under tufts of long grass |
 | `sash-window` | White sash window. Stretched once over the opening |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |

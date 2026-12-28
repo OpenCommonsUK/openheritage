@@ -282,16 +282,17 @@ const P = {
       ]),
   ],
   carvedred: [
-    1.6,
-    1.6,
+    1.4,
+    1.4,
     (g, n) =>
-      rock(g, n, '#80704f', [
-        ['#7d5444', 45, 0.1, 0.4], // where the red stone shows
-        ['#958061', 80, 0.06, 0.35],
-        ['#66683f', 90, 0.06, 0.35], // moss
-        ['#4a4334', 420, 0.008, 0.55], // pits
-        ['#a9aa94', 260, 0.011, 0.55], // grey lichen, and yellow
-        ['#a98f3f', 80, 0.018, 0.45],
+      rock(g, n, '#7f6d4f', [
+        ['#86523f', 45, 0.08, 0.3], // where the red stone shows
+        ['#5e6239', 130, 0.06, 0.3], // moss
+        ['#92835f', 90, 0.05, 0.3],
+        ['#959b80', 420, 0.02, 0.24], // grey lichen, and orange
+        ['#a8842f', 170, 0.02, 0.26],
+        ['#b0b59c', 1300, 0.006, 0.36],
+        ['#3d382b', 3000, 0.0035, 0.42], // pits
       ]),
   ],
   vermic: [
@@ -651,6 +652,26 @@ const P = {
     (g, n) => tuft(g, n, ['#5d7536', '#6f8840', '#83994f', '#4c622b', '#94a35f'], 0.12),
   ],
   drygrass: ['bay', 0, (g, n) => tuft(g, n, ['#a5a05f', '#b9ad78', '#8f8c50', '#7b8545', '#c9bf8e'], 0.7)],
+  roughturf: [
+    1.5,
+    1.5,
+    (g, n) => {
+      g.fillStyle = '#4b5b29';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 9000; i++) {
+        const x = rnd() * n,
+          y = rnd() * n,
+          a = rnd() * 6.3,
+          l = 8 + rnd() * 16;
+        g.strokeStyle = shade(['#5f7238', '#6f8142', '#48562a', '#8b8a50'][(rnd() * 4) | 0], 0.8 + rnd() * 0.35);
+        g.lineWidth = 1 + rnd() * 1.6;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+        g.stroke();
+      }
+    },
+  ],
   blackiron: [
     1,
     1,
@@ -663,11 +684,11 @@ const P = {
     1.6,
     1.6,
     (g, n) =>
-      rock(g, n, '#bfa383', [
+      rock(g, n, '#c2ab8c', [
         ['#a9866a', 80, 0.06, 0.35],
         ['#d3bb9b', 70, 0.05, 0.4],
-        ['#7a6c54', 260, 0.008, 0.45],
-        ['#8d8c5a', 60, 0.025, 0.4], // moss
+        ['#7a6c54', 600, 0.005, 0.45],
+        ['#80814e', 110, 0.03, 0.4], // moss
       ]),
   ],
   louvre: [

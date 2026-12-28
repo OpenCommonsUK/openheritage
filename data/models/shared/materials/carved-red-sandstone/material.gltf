@@ -7,7 +7,7 @@
       "extras": {
         "description": "Red sandstone, worn and without joints, for something carved from one block",
         "paint": "carvedred",
-        "metres_per_repeat": [1.6, 1.6]
+        "metres_per_repeat": [1.4, 1.4]
       }
     }
   ]
