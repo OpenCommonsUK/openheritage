@@ -1,57 +1,47 @@
 import numpy as np
 import pytest
 
-from pipeline import schema, shapes, start
+from pipeline import scad, shapes, start
 from pipeline.gltf import read_glb, write_glb
 from pipeline.mesh import Mesh
 from pipeline.place import PLACES, Library, Place
 from pipeline.scene import Scene
+from pipeline.survey_shapes import FURNITURE
 
-WALL = {"from": [0, 0], "to": [6, 0]}
 BLOCK = {"from": [0, 0], "to": [6, 4], "z": [0, 3, 5], "walls": "brick", "roof": "slate"}
-ARCH = {"kind": "round", "centre": 3, "width": 1, "sill": 1, "spring": 2}
-EXAMPLES = {
-    "box": {"from": [0, 0, 0], "to": [6, 4, 3], "material": "brick", "windows": "brick"},
-    "prism": {"outline": [[0, 0], [4, 0], [0, 4]], "z": [0, 3], "material": "stone", "top": None},
-    "house": {**BLOCK, "hip": 2},
-    "shed": {**BLOCK, "slope": "y"},
-    "wall": {**WALL, "z": [0, 4], "material": "stone", "openings": [{"arch": ARCH, "back": "door"}]},
-    "gable-end": {**WALL, "outline": [[0, 3], [6, 3], [3, 5]], "material": "stone"},
-    "cone": {"at": [0, 0], "radius": [1, 0], "z": [0, 3], "sides": 8, "material": "lead"},
-    "turned": {"at": [0, 0, 0], "profile": [[0.2, 0], [0.4, 0.5], [0, 1]], "sides": 8, "material": "ashlar"},
-    "dome": {"at": [0, 0, 0], "radius": 2, "height": 2, "sides": 12, "material": "lead"},
-    "chimney": {"at": [0, 0], "z": [4, 8]},
-    "band": {**WALL, "z": [2, 2.2], "proud": 0.1, "material": "ashlar"},
-    "buttress": {"at": [0, 0], "facing": 90, "height": 8, "width": 0.8, "depth": 1, "material": "stone"},
-    "pinnacle": {"at": [0, 0, 8], "width": 0.5, "height": 3, "material": "stone"},
-    "bar": {"from": [0, 0, 1], "to": [2, 0, 1], "width": 0.1, "material": "iron"},
-    "moulding": {**WALL, "centre": 3, "spring": 2, "inner": [1, 1], "outer": [1.2, 1.2], "proud": 0.1, "material": "ashlar"},
-    "hedge": {"pieces": [[0, 0, 4, 0, 0, 1.5]]},
-    "boundary": {"pieces": [[0, 0, 4, 0, 0, 2]], "thickness": 0.3, "material": "brick", "coping": "ashlar"},
-    "mesh": {"points": [[0, 0, 0], [1, 0, 0], [0, 1, 0]], "faces": [[0, 1, 2]], "material": "lead"},
-    "shared": {"part": "bench", "at": [0, 0, 0]},
-}
+MEASURED = [
+    {"shape": "box", "from": [0, 0, 0], "to": [6, 4, 3], "material": "brick", "top": "lead", "windows": "brick"},
+    {"shape": "prism", "outline": [[0, 0], [4, 0], [0, 4]], "z": [0, 3], "material": "stone", "top": "lead"},
+    {"shape": "house", **BLOCK, "ridge": "x", "hip": 2},
+    {"shape": "house", **BLOCK, "ridge": "y", "windows": "framed"},
+    {"shape": "shed", **BLOCK, "slope": "y"},
+    {"shape": "chimney", "at": [0, 0], "z": [4, 8]},
+    {"shape": "hedge", "pieces": [[0, 0, 4, 0, 0, 1.5]]},
+    {"shape": "boundary", "pieces": [[0, 0, 4, 0, 0, 2]], "thickness": 0.3, "material": "brick", "footing": 0, "coping": "ashlar"},
+]
 
 
-@pytest.mark.parametrize("name", schema.load("model")["$defs"]["part"]["properties"]["shape"]["enum"])
-def test_every_shape_in_the_schema_can_be_drawn(name):
-    part = {"shape": name, **EXAMPLES[name], "places": [[0, 0, 0], [20, 0, 0]]}
-    model = {"sections": [{"name": "Test", "parts": [part]}]}
-    assert schema.problems(model, "model") == []
-    library = Library()
-    mesh = Mesh([0, 0], list(library.materials))
+@pytest.mark.parametrize("part", MEASURED, ids=lambda part: part["shape"])
+def test_every_measured_shape_can_be_drawn(part):
+    mesh = Mesh([0, 0], list(Library().materials))
     mesh.feature("test")
-    shapes.draw(mesh, [part], library.parts)
+    shapes.draw(mesh, part)
     points = mesh.arrays()[0]
-    assert len(points) and len(points) % 2 == 0 and np.isfinite(points).all()
+    assert len(points) and np.isfinite(points).all()
 
 
 def test_a_wall_faces_right():
     mesh = Mesh([0, 0], ["brick"])
     mesh.feature("test")
-    shapes.draw(mesh, [{"shape": "wall", **WALL, "z": [0, 3], "material": "brick"}], {})
+    mesh.wall([0, 0], [6, 0], 0, 3, "brick")
     a, b, c = mesh.arrays()[0][0]
     assert np.cross(b - a, c - a)[1] < 0
+
+
+@pytest.mark.parametrize("name", sorted(set(FURNITURE.values())))
+def test_every_piece_of_furniture_can_be_drawn(name):
+    points = scad.draw_part(name, Library()).points
+    assert len(points) and -0.3 < points[..., 2].min() < 0  # it stands a little way into the ground
 
 
 def test_glb_comes_back_the_same(tmp_path):

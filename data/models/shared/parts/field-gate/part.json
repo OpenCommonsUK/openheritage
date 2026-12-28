@@ -1,15 +1,1 @@
-{
-  "format": 1,
-  "name": "Field gate",
-  "description": "A five-bar style wooden gate between two posts, 3.4 m apart.",
-  "parts": [
-    {"shape": "box", "from": [0, 0, -0.2], "to": [0.2, 0.2, 1.35], "material": "timber", "places": [[-1.8, -0.1, 0], [1.6, -0.1, 0]]},
-    {
-      "shape": "box",
-      "from": [0, 0, 0],
-      "to": [3.2, 0.06, 0.09],
-      "material": "timber",
-      "places": [[-1.6, -0.03, 0.2], [-1.6, -0.03, 0.45], [-1.6, -0.03, 0.7], [-1.6, -0.03, 1]]
-    }
-  ]
-}
+{"format": 1, "name": "Field gate", "description": "A five-bar style wooden gate between two posts, 3.4 m apart."}

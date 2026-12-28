@@ -51,9 +51,9 @@ def problems(value, name):
 
 
 def where(value, path):
-    """A readable address, such as: section "Nave", part 3 (wall), opening 2, width."""
-    names = {"features": "feature", "sections": "section", "parts": "part", "openings": "opening", "stops": "stop"}
-    names |= {"sources": "source", "materials": "material", "copies": "copy"}
+    """A readable address, such as: feature 3, evidence, heights."""
+    names = {"features": "feature", "parts": "part", "stops": "stop"}
+    names |= {"sources": "source", "materials": "material"}
     steps, kind = [], None
     for step in path:
         value = value[step]
@@ -73,8 +73,6 @@ def where(value, path):
 
 def _label(value):
     if not isinstance(value, dict):
-        return None
-    if "shape" in value:
         return None
     properties = value.get("properties") or {}
     return value.get("id") or properties.get("osm") or (f'"{value["name"]}"' if "name" in value else None)

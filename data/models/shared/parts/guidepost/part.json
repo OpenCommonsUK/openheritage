@@ -1,9 +1,1 @@
-{
-  "format": 1,
-  "name": "Guidepost",
-  "description": "A wooden post with a sign.",
-  "parts": [
-    {"shape": "box", "from": [-0.06, -0.05, -0.1], "to": [0.06, 0.05, 1.9], "material": "timber"},
-    {"shape": "box", "from": [0, -0.03, 1.5], "to": [0.8, 0.03, 1.7], "material": "timber"}
-  ]
-}
+{"format": 1, "name": "Guidepost", "description": "A wooden post with a sign."}

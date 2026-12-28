@@ -1,4 +1,4 @@
-"""Turns surveyed features, tagged the OpenStreetMap way, into the shapes in schemas/model.schema.json."""
+"""Turns surveyed features, tagged the OpenStreetMap way, into the simple shapes that shapes.py draws."""
 
 import numpy as np
 

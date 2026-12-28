@@ -1,9 +1,1 @@
-{
-  "format": 1,
-  "name": "Post box",
-  "description": "A red pillar box.",
-  "parts": [
-    {"shape": "turned", "at": [0, 0, -0.1], "profile": [[0.22, 0], [0.22, 1.5]], "sides": 10, "material": "red-sandstone"},
-    {"shape": "dome", "at": [0, 0, 1.4], "radius": 0.25, "height": 0.14, "sides": 10, "material": "red-sandstone", "rings": 2}
-  ]
-}
+{"format": 1, "name": "Post box", "description": "A red pillar box."}
