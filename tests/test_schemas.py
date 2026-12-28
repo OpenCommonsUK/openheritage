@@ -3,6 +3,7 @@
 import json
 import re
 import subprocess
+from urllib.parse import urljoin
 
 import pytest
 
@@ -37,6 +38,11 @@ FOLLOWS = {
 }
 
 
+def address(path):
+    """Where a schema is on the site."""
+    return read(path)["$id"].removeprefix("https://openheritage.uk")
+
+
 @pytest.fixture(scope="module")
 def answers(tmp_path_factory):
     """Every address above, answered by the real Worker from what the pipeline really publishes."""
@@ -48,8 +54,8 @@ def answers(tmp_path_factory):
     files[f"{HERE}/latest.json"] = {kind: kind for kind in ("model", "landscape", "photo")}
     files["places.geojson"] = json.loads(d.every_place({"clumber-park"}))
     files["organisations.json"] = json.loads(d.every_organisation())
-    files |= {f"schema/{path.name}": read(path) for path in SCHEMAS.glob("*.schema.json")}
-    schemas = [f"/schema/{path.name}" for path in SCHEMAS.glob("*.schema.json")]
+    schemas = {address(path): read(path) for path in SCHEMAS.glob("*.schema.json")}
+    files |= {name.removeprefix("/"): value for name, value in schemas.items()}
     asked = json.dumps({"files": files, "paths": [*FOLLOWS, *schemas]})
     command = ["node", str(ROOT / "tests" / "answers.mjs")]
     return json.loads(subprocess.run(command, input=asked, capture_output=True, text=True, check=True, encoding="utf-8").stdout)
@@ -58,10 +64,10 @@ def answers(tmp_path_factory):
 @pytest.mark.parametrize("path", FOLLOWS)
 def test_every_answer_follows_the_schema_it_links_to(answers, path):
     answer, name = answers[path], f"published-{FOLLOWS[path]}"
-    address = f"https://openheritage.uk/schema/{name}.schema.json"
+    schema = f"https://openheritage.uk/schema/{FOLLOWS[path]}.json"
     assert answer["status"] == 200
-    assert next(iter(answer["body"])) == "$schema" and answer["body"]["$schema"] == address
-    assert answer["link"] == f'<{address}>; rel="describedby"; type="application/schema+json"'
+    assert next(iter(answer["body"])) == "$schema" and answer["body"]["$schema"] == schema
+    assert answer["link"] == f'<{schema}>; rel="describedby"; type="application/schema+json"'
     assert problems(answer["body"], name) == []
 
 
@@ -72,11 +78,15 @@ def test_the_answers_are_not_empty(answers):
 
 
 def test_every_schema_is_at_the_address_it_gives_as_its_own(answers):
+    served = {f"https://openheritage.uk{path}" for path in answers if path.startswith("/schema/")}
+    assert len(served) == len(list(SCHEMAS.glob("*.schema.json")))  # no two have the same address
     for path in SCHEMAS.glob("*.schema.json"):
-        answer = answers[f"/schema/{path.name}"]
-        assert answer["status"] == 200 and answer["body"]["$id"] == f"https://openheritage.uk/schema/{path.name}"
+        answer, name = answers[address(path)], path.name.removesuffix(".schema.json")
+        place = name.removeprefix("published-") if name.startswith("published-") else f"repository/{name}"
+        assert answer["status"] == 200 and answer["body"]["$id"] == f"https://openheritage.uk/schema/{place}.json"
         for ref in re.findall(r'"\$ref": "([^#"]+)', path.read_text(encoding="utf-8")):
-            assert ref.startswith(("https://geojson.org/", "https://datapackage.org/")) or (SCHEMAS / ref).is_file(), ref
+            whole = urljoin(answer["body"]["$id"], ref)
+            assert whole in served or whole.startswith(("https://geojson.org/", "https://datapackage.org/")), ref
 
 
 def test_every_fact_about_a_place_is_in_the_published_schema():

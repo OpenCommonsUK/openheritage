@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/published-feature.schema.json",
+  "$id": "https://openheritage.uk/schema/feature.json",
   "title": "Published feature",
   "description": "One building, garden, walk or other thing at the address of its page with .json after it. It is the same feature as in the place's GeoJSON files, with what is needed to use it by itself. Made by the build.",
   "allOf": [
@@ -10,7 +10,7 @@
   ],
   "type": "object",
   "properties": {
-    "$schema": {"$ref": "published-common.schema.json#/$defs/schema"},
+    "$schema": {"$ref": "common.json#/$defs/schema"},
     "type": {
       "const": "Feature"
     },
@@ -29,7 +29,7 @@
       "description": "The place it is in.",
       "properties": {
         "id": {
-          "$ref": "common.schema.json#/$defs/slug"
+          "$ref": "repository/common.json#/$defs/slug"
         },
         "name": {
           "type": "string"
@@ -63,14 +63,14 @@
       "description": "What to write beside anything made from this file."
     },
     "id": {
-      "$ref": "common.schema.json#/$defs/slug",
+      "$ref": "repository/common.json#/$defs/slug",
       "description": "Its id in the place's GeoJSON files."
     },
     "geometry": {
       "type": "object"
     },
     "properties": {
-      "allOf": [{"$ref": "published-common.schema.json#/$defs/feature_facts"}],
+      "allOf": [{"$ref": "common.json#/$defs/feature_facts"}],
       "description": "What is known about it.",
       "required": ["name", "guessed", "sources"]
     },
@@ -89,7 +89,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "$ref": "common.schema.json#/$defs/photo"
+            "$ref": "repository/common.json#/$defs/photo"
           },
           "title": {
             "type": "string"
@@ -98,7 +98,7 @@
             "type": "string"
           },
           "license": {
-            "$ref": "common.schema.json#/$defs/spdx"
+            "$ref": "repository/common.json#/$defs/spdx"
           },
           "url": {
             "type": "string"

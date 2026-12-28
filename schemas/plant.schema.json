@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/plant.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/plant.json",
   "title": "Plant",
   "description": "One kind of plant. Names use Darwin Core terms.",
   "type": "object",
@@ -68,7 +68,7 @@
         "spring": {
           "oneOf": [
             {
-              "$ref": "common.schema.json#/$defs/colour"
+              "$ref": "common.json#/$defs/colour"
             },
             {
               "type": "null"
@@ -79,7 +79,7 @@
         "summer": {
           "oneOf": [
             {
-              "$ref": "common.schema.json#/$defs/colour"
+              "$ref": "common.json#/$defs/colour"
             },
             {
               "type": "null"
@@ -90,7 +90,7 @@
         "autumn": {
           "oneOf": [
             {
-              "$ref": "common.schema.json#/$defs/colour"
+              "$ref": "common.json#/$defs/colour"
             },
             {
               "type": "null"
@@ -101,7 +101,7 @@
         "winter": {
           "oneOf": [
             {
-              "$ref": "common.schema.json#/$defs/colour"
+              "$ref": "common.json#/$defs/colour"
             },
             {
               "type": "null"
@@ -114,7 +114,7 @@
       "additionalProperties": false
     },
     "bark": {
-      "$ref": "common.schema.json#/$defs/colour",
+      "$ref": "common.json#/$defs/colour",
       "description": "Colour of its trunk or stems."
     },
     "flower": {
@@ -122,7 +122,7 @@
       "description": "Its flowers or fruit, if they show.",
       "properties": {
         "colour": {
-          "$ref": "common.schema.json#/$defs/colour"
+          "$ref": "common.json#/$defs/colour"
         },
         "season": {
           "enum": ["spring", "summer", "autumn"],

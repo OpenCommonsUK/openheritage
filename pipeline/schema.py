@@ -132,7 +132,7 @@ def _describe(schema):
     if "$ref" in schema and "#/$defs/" in schema["$ref"]:
         file, name = schema["$ref"].split("#/$defs/")
         if file:
-            return load(file.removesuffix(".schema.json"))["$defs"][name].get("description", "")
+            return load(file.removesuffix(".json"))["$defs"][name].get("description", "")
     return ""
 
 

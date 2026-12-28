@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/published-features.schema.json",
+  "$id": "https://openheritage.uk/schema/features.json",
   "title": "Published features",
   "description": "A GeoJSON file at openheritage.uk: the buildings, guide or plants of one place. Made by the build.",
   "allOf": [
@@ -10,7 +10,7 @@
   ],
   "type": "object",
   "properties": {
-    "$schema": {"$ref": "published-common.schema.json#/$defs/schema"},
+    "$schema": {"$ref": "common.json#/$defs/schema"},
     "type": {
       "const": "FeatureCollection"
     },
@@ -46,7 +46,7 @@
         "type": "object",
         "properties": {
           "properties": {
-            "allOf": [{"$ref": "published-common.schema.json#/$defs/feature_facts"}],
+            "allOf": [{"$ref": "common.json#/$defs/feature_facts"}],
             "properties": {
               "kind": {"type": "string", "description": "For plants: which one it is, in our own list."},
               "vernacularName": {"type": "string", "description": "For plants: its English name."},

@@ -1,36 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/published-organisation.schema.json",
+  "$id": "https://openheritage.uk/schema/organisation.json",
   "title": "Published organisation",
   "description": "openheritage.uk/organisation/<id>.json: one of the bodies that look after places, and the places it looks after.",
   "type": "object",
   "properties": {
     "$schema": {
-      "$ref": "published-common.schema.json#/$defs/schema"
+      "$ref": "common.json#/$defs/schema"
     },
     "id": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/id"
+      "$ref": "organisations.json#/properties/organisations/items/properties/id"
     },
     "name": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/name"
+      "$ref": "organisations.json#/properties/organisations/items/properties/name"
     },
     "type": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/type"
+      "$ref": "organisations.json#/properties/organisations/items/properties/type"
     },
     "website": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/website"
+      "$ref": "organisations.json#/properties/organisations/items/properties/website"
     },
     "wikidata": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/wikidata"
+      "$ref": "organisations.json#/properties/organisations/items/properties/wikidata"
     },
     "org_ids": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/org_ids"
+      "$ref": "organisations.json#/properties/organisations/items/properties/org_ids"
     },
     "countries": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/countries"
+      "$ref": "organisations.json#/properties/organisations/items/properties/countries"
     },
     "records": {
-      "$ref": "published-organisations.schema.json#/properties/organisations/items/properties/records"
+      "$ref": "organisations.json#/properties/organisations/items/properties/records"
     },
     "count": {
       "type": "integer",
@@ -38,24 +38,24 @@
       "description": "How many places there are."
     },
     "url": {
-      "$ref": "published-common.schema.json#/$defs/url"
+      "$ref": "common.json#/$defs/url"
     },
     "json_url": {
-      "$ref": "published-common.schema.json#/$defs/json_url",
+      "$ref": "common.json#/$defs/json_url",
       "description": "The address of this file."
     },
     "licence": {
-      "$ref": "published-common.schema.json#/$defs/licence"
+      "$ref": "common.json#/$defs/licence"
     },
     "licence_url": {
-      "$ref": "published-common.schema.json#/$defs/licence_url"
+      "$ref": "common.json#/$defs/licence_url"
     },
     "attribution": {
-      "$ref": "published-common.schema.json#/$defs/attribution"
+      "$ref": "common.json#/$defs/attribution"
     },
     "places": {
       "type": "array",
-      "items": {"$ref": "published-common.schema.json#/$defs/listed_place"},
+      "items": {"$ref": "common.json#/$defs/listed_place"},
       "description": "The places, in order of name."
     }
   },

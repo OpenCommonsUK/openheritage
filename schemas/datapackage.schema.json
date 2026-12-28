@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/datapackage.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/datapackage.json",
   "title": "Sources and credits",
   "description": "A Frictionless Data Package (https://datapackage.org) that names every source, its licence and the credit it needs.",
   "allOf": [{"$ref": "https://datapackage.org/profiles/2.0/datapackage.json"}],
@@ -13,7 +13,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "name": {"$ref": "common.schema.json#/$defs/slug", "description": "A short name that other files use to point here. If it is in data/sources.json, only name, used_for and accessed are needed, and anything else given here replaces what is there."},
+          "name": {"$ref": "common.json#/$defs/slug", "description": "A short name that other files use to point here. If it is in data/sources.json, only name, used_for and accessed are needed, and anything else given here replaces what is there."},
           "title": {"type": "string", "minLength": 1, "description": "Its full name."},
           "path": {"type": "string", "pattern": "^https://", "description": "Where to find it, or its licence."},
           "publisher": {"type": "string", "minLength": 1, "description": "Who made it."},
@@ -23,7 +23,7 @@
             "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$",
             "description": "When it was read or downloaded, such as 2026-12-28, or 2026-12 if only the month is known."
           },
-          "license": {"$ref": "common.schema.json#/$defs/spdx"},
+          "license": {"$ref": "common.json#/$defs/spdx"},
           "credit": {"type": "string", "minLength": 1, "description": "The credit its licence asks for."},
           "on_map": {"type": "string", "minLength": 1, "description": "The short name for the line along the bottom of the map. Only for a source that the picture of the ground is made from."}
         },

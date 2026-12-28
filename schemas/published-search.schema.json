@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/published-search.schema.json",
+  "$id": "https://openheritage.uk/schema/search.json",
   "title": "Published search",
   "description": "openheritage.uk/search.json?q=<words>: the places that a search finds, 100 at a time.",
   "type": "object",
   "properties": {
     "$schema": {
-      "$ref": "published-common.schema.json#/$defs/schema"
+      "$ref": "common.json#/$defs/schema"
     },
     "query": {
       "type": "string",
@@ -38,17 +38,17 @@
     "results": {
       "type": "array",
       "maxItems": 100,
-      "items": {"$ref": "published-common.schema.json#/$defs/listed_place"},
+      "items": {"$ref": "common.json#/$defs/listed_place"},
       "description": "The places on this page, the best match first."
     },
     "licence": {
-      "$ref": "published-common.schema.json#/$defs/licence"
+      "$ref": "common.json#/$defs/licence"
     },
     "licence_url": {
-      "$ref": "published-common.schema.json#/$defs/licence_url"
+      "$ref": "common.json#/$defs/licence_url"
     },
     "attribution": {
-      "$ref": "published-common.schema.json#/$defs/attribution"
+      "$ref": "common.json#/$defs/attribution"
     }
   },
   "required": [

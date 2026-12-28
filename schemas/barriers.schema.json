@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/barriers.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/barriers.json",
   "title": "Walls and hedges",
   "description": "Walls, hedges and weirs as OpenStreetMap barrier lines.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
@@ -14,12 +14,12 @@
         "type": "object",
         "properties": {
           "type": {"const": "Feature"},
-          "id": {"$ref": "common.schema.json#/$defs/slug"},
+          "id": {"$ref": "common.json#/$defs/slug"},
           "geometry": {"type": "object", "properties": {"type": {"enum": ["LineString"]}}, "required": ["type", "coordinates"]},
           "properties": {
             "type": "object",
             "properties": {
-              "osm": {"$ref": "common.schema.json#/$defs/osm"},
+              "osm": {"$ref": "common.json#/$defs/osm"},
               "name": {
                 "type": "string",
                 "minLength": 1,
@@ -35,8 +35,8 @@
               "source:height": {"enum": ["survey", "assumed"], "description": "assumed when the survey could not measure it."},
               "ele": {
                 "oneOf": [
-                  {"$ref": "common.schema.json#/$defs/ele"},
-                  {"type": "array", "items": {"$ref": "common.schema.json#/$defs/ele"}, "description": "One for each straight stretch."}
+                  {"$ref": "common.json#/$defs/ele"},
+                  {"type": "array", "items": {"$ref": "common.json#/$defs/ele"}, "description": "One for each straight stretch."}
                 ],
                 "description": "Ground height, one for all or one for each stretch."
               }

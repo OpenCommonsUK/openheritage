@@ -8,7 +8,7 @@ import pytest
 
 from pipeline import publish as p
 
-SCHEMAS = [f"schema/{path.name}" for path in sorted(p.SCHEMAS.glob("*.schema.json"))]
+SCHEMAS = [json.loads(path.read_text())["$id"].split("/", 3)[3] for path in sorted(p.SCHEMAS.glob("*.schema.json"))]
 LISTS = ["places.geojson", "organisations.json", "renamed.json"]
 
 

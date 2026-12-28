@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/places.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/places.json",
   "title": "Places",
   "description": "Every heritage place, one line each, in order of id. This is the only home for general facts about a place.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
@@ -15,10 +15,10 @@
         "properties": {
           "type": {"const": "Feature"},
           "id": {
-            "$ref": "common.schema.json#/$defs/slug",
+            "$ref": "common.json#/$defs/slug",
             "description": "Its slug, used in web addresses and as its folder name. If it has to change, keep the old one in old_ids."
           },
-          "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "The place to send visitors to, or its middle."},
+          "geometry": {"$ref": "common.json#/$defs/point", "description": "The place to send visitors to, or its middle."},
           "properties": {
             "type": "object",
             "properties": {
@@ -37,7 +37,7 @@
               },
               "organisations": {
                 "type": "array",
-                "items": {"$ref": "common.schema.json#/$defs/slug", "description": "An id from data/organisations.json, such as national-trust."},
+                "items": {"$ref": "common.json#/$defs/slug", "description": "An id from data/organisations.json, such as national-trust."},
                 "minItems": 1,
                 "uniqueItems": true,
                 "description": "Who looks after it, as ids from data/organisations.json."
@@ -108,17 +108,17 @@
                 "uniqueItems": true,
                 "description": "Its own pages on the official websites of whoever runs it, the main one for visitors first. Leave out anything after a question mark."
               },
-              "listing": {"$ref": "common.schema.json#/$defs/listing"},
-              "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
-              "osm": {"$ref": "common.schema.json#/$defs/osm"},
+              "listing": {"$ref": "common.json#/$defs/listing"},
+              "wikidata": {"$ref": "common.json#/$defs/wikidata"},
+              "osm": {"$ref": "common.json#/$defs/osm"},
               "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "The article, tagged as in OpenStreetMap, such as en:Clumber Park."},
               "part_of": {
-                "$ref": "common.schema.json#/$defs/slug",
+                "$ref": "common.json#/$defs/slug",
                 "description": "The id of the bigger place in this list that it stands inside, such as lundy for its lighthouse. Leave it out if it is only nearby."
               },
               "old_ids": {
                 "type": "array",
-                "items": {"$ref": "common.schema.json#/$defs/slug"},
+                "items": {"$ref": "common.json#/$defs/slug"},
                 "minItems": 1,
                 "uniqueItems": true,
                 "description": "Ids it used to have, so that old links can be sent to the new one."

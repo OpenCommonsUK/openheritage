@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openheritage.uk/schema/sources.schema.json",
+  "$id": "https://openheritage.uk/schema/repository/sources.json",
   "title": "Shared sources",
   "description": "Sources that many places use, in order of name. A place's datapackage.json gives the name, what it was used for and when it was read, and the rest comes from here.",
   "type": "object",
@@ -11,11 +11,11 @@
       "items": {
         "type": "object",
         "properties": {
-          "name": {"$ref": "common.schema.json#/$defs/slug", "description": "The short name that other files use. It never changes, because every place points to it."},
+          "name": {"$ref": "common.json#/$defs/slug", "description": "The short name that other files use. It never changes, because every place points to it."},
           "title": {"type": "string", "minLength": 1, "description": "Its full name."},
           "path": {"type": "string", "pattern": "^https://", "description": "Where to find it."},
           "publisher": {"type": "string", "minLength": 1, "description": "Who made it."},
-          "license": {"$ref": "common.schema.json#/$defs/spdx"},
+          "license": {"$ref": "common.json#/$defs/spdx"},
           "credit": {
             "type": "string",
             "pattern": "^([^{}]|\\{(year|month)\\})+$",
