@@ -58,13 +58,19 @@ const listed = {
     licence_url: 'https://odbl.example/',
     attribution: 'Us & them',
     features: [
-      ['a-place', "Saint Mary's <Abbey>", 'England', ['a-trust'], { json_url: 'https://openheritage.uk/place/a-place.json' }],
+      [
+        'a-place',
+        "Saint Mary's <Abbey>",
+        'England',
+        ['a-trust'],
+        { json_url: 'https://openheritage.uk/place/a-place.json', period: 'Georgian' },
+      ],
       [
         'b-place',
         'Bryn Castle',
         'Wales',
         ['a-trust', 'b-trust'],
-        { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'] },
+        { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'], period: 'Medieval' },
       ],
       ['c-place', 'Abbey Mill', 'Northern Ireland', ['b-trust'], { description: 'Near Bryn', council: 'Tyrone' }],
     ].map(([id, name, country, organisations, more]) => ({
@@ -145,10 +151,16 @@ test('the places of a nation or an organisation can be sorted, and the choice is
   assert.equal(await order('/organisation/a-trust?sort=3d'), 'ab');
   assert.equal(await order('/organisation/a-trust?sort=constructor'), 'ba');
   const sorted = await text('/organisation/a-trust?sort=area');
-  assert.match(sorted, /<a href="\/organisation\/a-trust\?sort=area" aria-current="true">Area<\/a>/);
+  assert.match(sorted, /<option value="area" selected>Area<\/option>/);
   assert.match(sorted, /<a href="\/organisation\/a-trust\?nation=wales&#38;sort=area">Wales/);
   assert.match(sorted, /rel="canonical" href="https:\/\/openheritage.uk\/organisation\/a-trust"/);
   assert.doesNotMatch(await text('/organisation/b-trust'), /3D models first/); // it has none
+  assert.equal(await order('/organisation/a-trust?sort=oldest'), 'ba'); // Medieval, then Georgian
+  assert.equal(await order('/organisation/a-trust?sort=newest'), 'ab');
+  assert.equal(await order('/organisation/b-trust?sort=oldest'), 'bc'); // the one with no period is last both ways
+  assert.equal(await order('/organisation/b-trust?sort=newest'), 'bc');
+  assert.match(await text('/organisation/b-trust?sort=newest'), /<span>Medieval<\/span>[^]*<span>Undated<\/span>/);
+  assert.match(await text('/organisation/a-trust?nation=wales'), /1 place in Wales/);
 });
 
 test('long lists are in pages', async () => {
