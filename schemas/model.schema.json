@@ -51,7 +51,6 @@
       },
       "required": ["id", "name"],
       "dependentRequired": {"end": ["end_date"]},
-      "patternProperties": {"^name:[a-z]{2,3}$": {"$ref": "common.schema.json#/$defs/translated_name"}},
       "additionalProperties": false
     },
     "xy": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Two numbers, in metres."},

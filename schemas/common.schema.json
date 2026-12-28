@@ -125,11 +125,6 @@
       "uniqueItems": true,
       "description": "Photos of it: ids from this place's photos.csv."
     },
-    "translated_name": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Its name in another language, tagged as in OpenStreetMap, such as name:cy for Welsh or name:gd for Scottish Gaelic."
-    },
     "photo": {
       "type": "string",
       "pattern": "^(commons|geograph|inaturalist|own)-[A-Za-z0-9]+(-[A-Za-z0-9]+)*$",

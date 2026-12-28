@@ -117,13 +117,6 @@ def test_one_list_entry_can_cover_two_buildings(folder):
     assert problems(folder) == ""
 
 
-def test_a_building_can_have_names_in_other_languages(folder):
-    change(folder / SUNDIAL, lambda f: f["properties"].update({"name:cy": "Deial haul"}))
-    assert problems(folder) == ""
-    change(folder / SUNDIAL, lambda f: f["properties"].update({"name:cy": 7}))
-    assert "name:cy" in problems(folder)
-
-
 def test_a_building_needs_no_shape(folder):
     outline = [[[-1.06, 53.265], [-1.0598, 53.265], [-1.0598, 53.2651], [-1.06, 53.265]]]
     change(folder / SUNDIAL, lambda f: f.pop("model"))

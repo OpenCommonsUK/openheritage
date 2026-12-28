@@ -53,7 +53,6 @@
         }
       },
       "required": ["name", "evidence", "end", "end_date", "today"],
-      "patternProperties": {"^name:[a-z]{2,3}$": {"$ref": "common.schema.json#/$defs/translated_name"}},
       "additionalProperties": {"type": ["string", "number", "boolean"]},
       "description": "Anything else is an OpenStreetMap tag, such as architect or historic."
     },
