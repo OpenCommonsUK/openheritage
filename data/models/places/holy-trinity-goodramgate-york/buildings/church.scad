@@ -7,10 +7,10 @@ use <openheritage-1.scad>
 // windows and buttresses stand along the walls was worked out from the Royal Commission's survey of 1981. Everything else
 // is from photographs.
 
-STONE = "weathered-stone";
-TRIM = "steetley-stone";   // renewed windows, copings and pinnacles
+STONE = "steetley-stone";  // cream magnesian limestone
+TRIM = "ashlar";           // renewed windows, copings and pinnacles
 BRICK = "brick";
-TILE = "clay-tile";
+TILE = "brown-clay-tile";
 BASE = -0.6;
 TILES = 0.14;              // how thick the roofs are
 
@@ -28,7 +28,7 @@ N_ROOF = [3.5, 5.7, 4.9, 6.55, 7.0, 5.2];
 CHANCEL_FROM = 4.6;        // where the ridge drops by 0.3 m
 
 TOWER = [[-10.1, -2.6], [-4.0, 3.5]];
-TOWER_STRINGS = [5.6, 9.8, 14.1];
+TOWER_STRINGS = [5.6, 9.9, 13.8];
 TOWER_CRENEL = 14.95;
 TOWER_TOP = 15.6;
 TOWER_ROOF = [14.4, 16.75];  // eaves and ridge of the little roof behind the parapet
@@ -61,8 +61,11 @@ module window(n, wide, high, head = "flat", rise = undef, above = 0, cusp = 0.35
         // a light can't rise past the curve of the window's own head
         light = high - above - 0.1 - (head == "flat" ? 0 : rise * pow(abs(x) / (wide / 2), 2) * 0.85);
         translate([x, 0]) arch("pointed", one - bar, light, cusp);
-        if (above > 0 && head == "flat") translate([x, high - above * 0.52]) circle(d = min(above * 0.85, one * 0.6), $fn = 8);
-        if (above > 0 && head == "flat" && i < n - 1) translate([x + one / 2, high - above * 0.72]) circle(d = min(above * 0.95, one * 0.55), $fn = 8);
+        // a net of tracery: a pointed oval over each mullion, and half of one at each side
+        if (above > 0 && head == "flat") for (s = [-0.5, 0.5]) intersection() {
+          translate([x + s * one, high - above * 0.55]) polygon([for (t = [0 : 45 : 315]) [cos(t) * one * 0.36, sin(t) * above * (t % 180 == 90 ? 0.62 : 0.5)]]);
+          translate([-wide / 2 + 0.05, 0]) square([wide - 0.1, high - 0.06]);
+        }
         if (above > 0 && head != "flat" && i < n - 1) translate([x + one / 2, light + 0.02]) scale([0.8, 1.2]) circle(d = one * 0.55, $fn = 8);
       }
     }
@@ -71,6 +74,16 @@ module window(n, wide, high, head = "flat", rise = undef, above = 0, cusp = 0.35
 }
 
 // ------------------------------------------------------------------ Walls and roofs
+
+// A square pinnacle that ends in a small gable on each side, with a pierced panel under it.
+module gablet(wide, high) difference() {
+  material(TRIM) {
+    box([-wide / 2, -wide / 2, 0], [wide / 2, wide / 2, high - wide * 0.8]);
+    for (turn = [0, 90]) rotate(turn) translate([0, wide * 0.58, 0]) rotate([90, 0, 0]) linear_extrude(wide * 1.16)
+      polygon([[-wide * 0.58, high - wide * 0.85], [wide * 0.58, high - wide * 0.85], [0, high]]);
+  }
+  material("shadow") for (turn = [0 : 90 : 270]) rotate(turn) translate([0, -wide * 0.6, high - wide * 0.72]) rotate([-90, 0, 0]) cylinder(d = wide * 0.45, h = wide * 0.2, $fn = 8);
+}
 
 // The outline of one gable under its tiles, down to `low`.
 module gable(r, low = BASE) polygon([[r[0], low], [r[4], low], [r[4], r[5] - TILES], [r[2], r[3] - TILES], [r[0], r[1] - TILES]]);
@@ -116,12 +129,18 @@ module body() {
   }
 }
 
-module buttresses() material(STONE) {
+module buttresses() {
+  translate([W + 0.2, SOUTH + 0.12, 5.5]) gablet(0.72, 2);
+  material(STONE) {
+  // The corner by the porch, which has a tall pinnacle
+  box([W - 0.25, SOUTH - 0.3, BASE], [W + 0.75, SOUTH + 0.5, 4.2]);
+  box([W - 0.15, SOUTH - 0.2, 4.1], [W + 0.55, SOUTH + 0.45, 5.6]);
   on_south(SOUTH) for (x = [7.55, 11.05]) translate([x, 0, 0]) buttress(0.6, [[0.75, 1.6], [0.45, 3.3]], base = BASE);
   on_east(E) {
     translate([-6.55, 0, 0]) buttress(0.6, [[0.6, 1.6], [0.35, 3.3]], base = BASE);
     translate([-1.6, 0, 0]) buttress(0.9, [[0.2, 2.6]], base = BASE);
     translate([3, 0, 0]) buttress(0.6, [[0.65, 2.2], [0.4, 4.4]], base = BASE);
+  }
   }
 }
 
@@ -140,11 +159,11 @@ module tower() {
     material(STONE) difference() {
       box([low[0], low[1], BASE], [high[0], high[1], TOWER_TOP]);
       box([low[0] + 0.45, low[1] + 0.45, TOWER_STRINGS[2]], [high[0] - 0.45, high[1] - 0.45, 30]);
-      sides() for (x = [-1.35, 0, 1.35]) translate([x, 0, 0]) box([-0.38, -1, TOWER_CRENEL], [0.38, 0.6, 30]);
+      sides() for (i = [-1.5 : 1.5]) translate([i * 1.27, 0, 0]) box([-0.3, -1, TOWER_CRENEL], [0.3, 0.6, 30]);
     }
     on_west(low[0]) translate([-0.1, 0, 1.6]) window(5, 3.2, 4, "pointed", rise = 1.7, above = 0.5, cusp = 0.35);
     // The bell openings are blocked, with a slit of glass in each light.
-    sides() translate([0, 0, 10.6]) belfry();
+    sides() translate([0, 0, 10.05]) belfry();
   }
   material(TRIM) for (z = TOWER_STRINGS) difference() {
     box([low[0] - 0.1, low[1] - 0.1, z - 0.09], [high[0] + 0.1, high[1] + 0.1, z + 0.09]);
@@ -156,14 +175,14 @@ module tower() {
 }
 
 module belfry() {
-  opening("pointed", 1.7, 2.6, depth = 0.3, fill = STONE, sides = TRIM, ring = TRIM, ring_width = 0.15, proud = 0.04, rise = 1.2);
+  opening("pointed", 1.6, 2.95, depth = 0.3, fill = BRICK, sides = TRIM, ring = TRIM, ring_width = 0.15, proud = 0.02, rise = 1.2);
   if (!$hole) {
     material(TRIM) slab(0.3, -0.1) difference() {
-      arch("pointed", 1.7, 2.6, 1.2);
-      for (x = [-0.42, 0.42]) translate([x, 0]) arch("pointed", 0.72, 1.75, 0.5);
-      translate([0, 1.75]) circle(d = 0.5, $fn = 8);
+      arch("pointed", 1.6, 2.95, 1.2);
+      for (x = [-0.38, 0.38]) translate([x, 0]) arch("pointed", 0.66, 2.05, 0.5);
+      translate([0, 2.32]) scale([0.8, 1.1]) circle(d = 0.55, $fn = 8);
     }
-    material("shadow") slab(0.32, -0.27) for (x = [-0.42, 0.42]) translate([x - 0.09, 0.35]) square([0.18, 0.9]);
+    material("shadow") slab(0.32, -0.27) for (x = [-0.38, 0.38]) translate([x - 0.09, 1.1]) square([0.18, 0.55]);
   }
 }
 
@@ -177,23 +196,25 @@ module st_james() {
   }
   material(TRIM) for (z = [JAMES_STRING, JAMES_TOP]) box([low[0] - 0.08, low[1] - 0.08, z - 0.07], [high[0] + 0.08, high[1], z + 0.07]);
   material("lead") box([low[0] + 0.3, low[1] + 0.3, JAMES_TOP], [high[0] - 0.3, high[1] + 0.2, JAMES_TOP + 0.09]);
-  // Buttresses with gabled pinnacles, and the south-west one that is a chimney
+  // Buttresses with gabled pinnacles
   for (x = [0.28, 4.2]) {
     material(STONE) on_south(low[1]) translate([x, 0, 0]) buttress(0.55, [[0.75, 1.7], [0.5, 3.8]], base = BASE);
-    material(TRIM) translate([x, low[1] + 0.1, JAMES_TOP - 0.3]) pinnacle(0.42, 1.2);
+    translate([x, low[1] - 0.05, 3.7]) gablet(0.5, 2.3);
   }
-  material(STONE) box([low[0] - 0.1, low[1] - 0.25, BASE], [low[0] + 0.7, low[1] + 0.5, 5.5]);
-  material(TRIM) translate([low[0] + 0.3, low[1] + 0.12, 5.45]) pinnacle(0.6, 0.6);
 }
 
 module porch() {
   mid = (PORCH[0][0] + PORCH[1][0]) / 2;
   openings() {
     house(PORCH[0], PORCH[1], PORCH_EAVES, PORCH_RIDGE, walls = "ashlar", roof = TILE, along = "y", overhang = 0.12, base = BASE);
-    on_south(PORCH[0][1]) translate([mid, 0, 0]) opening("pointed", 1.5, 2.5, depth = 2.6, fill = "dark-timber", sides = "ashlar", ring = "ashlar", ring_width = 0.18, rise = 1.1);
+    on_south(PORCH[0][1]) translate([mid, 0, 0]) opening("pointed", 1.55, 2.6, depth = 2.6, fill = "shadow", sides = "ashlar", ring = "ashlar", ring_width = 0.18, rise = 1.2);
   }
-  material("ashlar") on_south(PORCH[0][1]) translate([mid, 0, 0]) slab(0.3, 0.05)
-    polygon([for (s = [-1, 1], p = s < 0 ? [[1.65, 2.35], [0, 4.1]] : [[0, 4.3], [1.65, 2.6]]) [s * p[0] * (s < 0 ? 1 : 1), p[1]]]);
+  // A thin coping along the gable, and what is left of its cross
+  material("weathered-stone") on_south(PORCH[0][1]) translate([mid, 0, 0]) {
+    slab(0.25, 0.08) polygon([[-1.7, 2.3], [0, 4.05], [1.7, 2.3], [1.7, 2.45], [0, 4.2], [-1.7, 2.45]]);
+    box([-0.07, -0.08, 4.1], [0.07, 0.1, 4.45]);
+    box([-0.17, -0.06, 4.22], [0.17, 0.08, 4.33]);
+  }
 }
 
 module vestry() {
