@@ -55,7 +55,7 @@
     {"id": "northern-heath-and-woods", "name": "Northern Heath and Woods", "osm": "r19066333"}
   ],
   "laser": {"survey": 2022, "fine": 2013, "flights": [2017, 2018]},
-  "water": "r3097441",
+  "water": ["r3097441", "r4026822", "w66509032", "w66103034", "w66103043", "w66388170", "w66388175", "w66333009", "w66098707"],
   "planting": [
     {
       "osm": [
