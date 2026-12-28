@@ -6,6 +6,7 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | --- | --- |
 | `/places.geojson` | Every place in the United Kingdom's list. Places that have a 3D model have a `json_url` |
 | `/organisations.json` | The bodies that look after them, with their charity and company numbers |
+| `/sources.json` | Where the two lists above came from, with licences and credits |
 | `/nation/wales.json` | The places in one nation |
 | `/organisation/cadw.json` | One organisation, and the places it looks after |
 | `/search.json?q=castle` | The places that a search finds, 100 at a time. `next` is the address of the next 100 |

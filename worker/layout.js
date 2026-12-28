@@ -5,6 +5,14 @@ export const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</
 export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // nothing in the data can end the script early
 export const FAVICON = '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />';
 
+// Where a page is, and where its data is.
+export const about = (path, title, description, data) =>
+  `<link rel="canonical" href="${SITE}${path}" />
+<link rel="alternate" type="application/json" href="${data}" title="JSON" />
+<meta property="og:title" content="${escaped(title)}" />
+<meta property="og:description" content="${escaped(description)}" />
+<meta property="og:url" content="${SITE}${path}" />`;
+
 export const breadcrumb = (trail) =>
   `<nav class="breadcrumb" aria-label="Breadcrumb">
     <ol>
@@ -29,9 +37,9 @@ export const searchBox = (label, value = '') =>
   </form>`;
 
 // `head` goes in the head and `bar` links the OpenCommons sites. A page with a big search box of its own leaves out the one at
-// the top. `credit` is what has to be said about the data. A `full` page fills the window and has no footer. `results` is how
+// the top. A `full` page fills the window and has no footer. `results` is how
 // many places a search found, which fivebar counts.
-export const layout = ({ title, description, head = '', bar, main, credit = '', home, ownSearch = home, full, results }) => {
+export const layout = ({ title, description, head = '', bar, main, home, ownSearch = home, full, results }) => {
   const mark = 'Open<span>Heritage</span>';
   return `<!doctype html>
 <html lang="en-GB">
@@ -69,9 +77,9 @@ ${
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
       <a href="/places">Map</a>
+      <a href="/sources">Sources</a>
       <a href="https://opencommons.uk/privacy">Privacy</a>
     </nav>
-    ${credit && `<div id="credits">${credit}</div>`}
     <p>👋 <a href="https://jasoncartwright.com/">Jason Cartwright</a><br />Cookieless analytics by <a href="https://fiveb.ar/?ref=openheritage.uk">fivebar</a></p>
   </div>
 </footer>`

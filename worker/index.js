@@ -3,7 +3,7 @@ import { escaped, inScript } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
 import { smallMap } from './small-map.js';
-import { sources } from './sources.js';
+import { listSources, listSourcesData, sources } from './sources.js';
 
 // Answers for openheritage.uk. Files in site/ are served without this, except for site/index.html, which is the 3D map.
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
@@ -64,12 +64,14 @@ async function listed(env, url) {
   const path = url.pathname;
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
-  if (!kind && !['/', '/search', '/search.json', '/places', '/places.svg'].includes(path)) return missing(url);
+  if (!kind && !['/', '/search', '/search.json', '/places', '/places.svg', '/sources', '/sources.json'].includes(path))
+    return missing(url);
   const all = await lists(env);
   if (!all) return missing(url);
   if (path === '/places.svg')
     return new Response(smallMap(all.places), { headers: { 'content-type': 'image/svg+xml', 'cache-control': MINUTES } });
   if (path === '/search.json') return json(data.results(all, url));
+  if (path === '/sources.json') return json(listSourcesData(all));
   if (ending) {
     const found = data.group(all, kind, id);
     return found ? json(found) : missing(url);
@@ -78,6 +80,7 @@ async function listed(env, url) {
   if (path === '/') return words(pages.home(all, links, await pictured(env, url, all.places)));
   if (path === '/search') return words(pages.results(all, links, url));
   if (path === '/places') return words(pages.map(all, links, url));
+  if (path === '/sources') return words(listSources(all, links));
   const page = pages.group(all, links, url, kind, id);
   return page ? words(page) : missing(url);
 }

@@ -91,7 +91,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
   assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
-  assert.match(text, /Us &#38; them/);
+  assert.match(text, /<footer>[^]*href="\/sources"/);
   forget();
   assert.equal((await ask('/')).status, 404); // nothing has been published
 });
@@ -172,6 +172,16 @@ test('the map of every place has its menus filled in, and there is a small pictu
   const picture = await ask('/places.svg', listed);
   assert.equal(picture.headers.get('content-type'), 'image/svg+xml');
   assert.match(await picture.text(), /^<svg[^]*<\/svg>\n$/);
+});
+
+test('the sources of the list have a page, which every page links to', async () => {
+  const text = await (await ask('/sources', listed)).text();
+  assert.match(text, /National Heritage List for England<\/a>/);
+  assert.match(text, /© Historic England 2026\. .* obtained in December 2026\./);
+  assert.match(text, /<a href="\/place\/a-place\/sources">/);
+  assert.doesNotMatch(text, /undefined|\[object|{year}|{month}/);
+  const json = await (await ask('/sources.json', listed)).json();
+  assert.ok(json.sources.length > 5 && json.attribution);
 });
 
 test('a place shows the map once everything is published', async () => {

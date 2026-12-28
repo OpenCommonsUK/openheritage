@@ -1,7 +1,7 @@
 // The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
 import { listing } from '../site/js/credits.js';
 import { PAGE, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
-import { SITE, breadcrumb, escaped, inScript, layout, link, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, inScript, layout, link, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -47,16 +47,6 @@ function paged(places, url, without) {
   return rows(places.slice((page - 1) * PAGE, page * PAGE), without) + turn;
 }
 
-const credit = ({ terms }) =>
-  `<p>The list of places is under the ${link(terms.licence_url, terms.licence)}. ${escaped(terms.attribution)}</p>
-      <p>The icons are the logos of the organisations and belong to them. They aren't part of the data. The coast on the small map is from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>`;
-
-const about = (path, title, description, data) =>
-  `<link rel="canonical" href="${SITE}${path}" />
-<link rel="alternate" type="application/json" href="${data}" title="JSON" />
-<meta property="og:title" content="${escaped(title)}" />
-<meta property="og:description" content="${escaped(description)}" />
-<meta property="og:url" content="${SITE}${path}" />`;
 const jsonLd = (value) =>
   `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
 const data = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
@@ -117,7 +107,7 @@ export function home(all, bar, pictures) {
         url: 'https://opencommons.uk/',
       },
     });
-  return layout({ title: 'OpenHeritage', description, head, bar, main, credit: credit(all), home: true });
+  return layout({ title: 'OpenHeritage', description, head, bar, main, home: true });
 }
 
 export function results(all, bar, url) {
@@ -139,7 +129,6 @@ ${found.length ? paged(found, url) : ''}`;
     head,
     bar,
     main,
-    credit: credit(all),
     ownSearch: true,
     results: query ? found.length : null,
   });
@@ -187,7 +176,6 @@ ${data(`${path}.json`)}`;
     head: about(path, it.name, description, `${path}.json`),
     bar,
     main,
-    credit: credit(all),
   });
 }
 
@@ -244,7 +232,7 @@ ${data(`${path}.json`)}`;
       url: SITE + path,
       geo: { '@type': 'GeoCoordinates', latitude, longitude },
     });
-  return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main, credit: credit(all) });
+  return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main });
 }
 
 export function map(all, bar, url) {

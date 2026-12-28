@@ -27,7 +27,7 @@ const map = new ml.Map({
   fitBoundsOptions: { padding: small ? { top: 90, bottom: 60, left: 8, right: 8 } : 24 },
   maxPitch: 0,
   dragRotate: false,
-  attributionControl: { compact: false, customAttribution: 'Places: <a href="/#credits">credits and licence</a>' },
+  attributionControl: { compact: false, customAttribution: 'Places: <a href="/sources">credits and licence</a>' },
 });
 map.touchZoomRotate.disableRotation();
 map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
