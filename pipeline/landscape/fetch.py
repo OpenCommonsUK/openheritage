@@ -42,6 +42,7 @@ LASER = (
     ("fine-ground", "lidar_tiles_dtm", "fine", "0.5"),
     ("fine-surface", "lidar_tiles_dsm", "fine", "0.5"),
 )
+HEIGHTS = [each for each in LASER if each[2] in ("survey", "fine")]  # enough to compare a building with
 
 
 def run(job):
@@ -53,20 +54,27 @@ def run(job):
         found = get(job, name)
         path.write_text(json.dumps(found), encoding="utf-8")
         print(f"  {name}: {len(found.get('elements') or found.get('features') or [])} things")
-    unmeasured = None
-    if job.country == "Scotland":
-        unmeasured = heights.fetch(job, scotland.surveys, heights.britain, fine=True)
-    elif job.country == "Wales":
-        unmeasured = heights.fetch(job, wales.surveys, heights.britain, fine=False)
-    elif job.grid is not IRISH:
-        _laser(job)
-    elif "laser" in job.settings:
-        northern_ireland.fetch_laser(job)
+    unmeasured = survey(job)
+    if job.grid is IRISH and "laser" in job.settings:
         northern_ireland.fetch_photo(job)
-    else:
-        unmeasured = heights.fetch(job, rivers.surveys, northern_ireland.national, fine=False)
     if unmeasured is not None:
         canopy.fetch(job, unmeasured)
+
+
+def survey(job, points=True):
+    """Gets the best laser survey for the place, and the points it was made from unless only the heights are wanted.
+
+    Returns where on the 1 m grid no survey measured what stands on the ground, or None if that isn't known.
+    """
+    if job.country == "Scotland":
+        return heights.fetch(job, scotland.surveys, heights.britain, fine=True, points=points)
+    if job.country == "Wales":
+        return heights.fetch(job, wales.surveys, heights.britain, fine=False, points=points)
+    if job.grid is not IRISH:
+        return _laser(job, points)
+    if "laser" in job.settings:
+        return northern_ireland.fetch_laser(job)
+    return heights.fetch(job, rivers.surveys, northern_ireland.national, fine=False, points=points)
 
 
 def lonlat_box(grid, box):
@@ -145,10 +153,10 @@ def _woods(job, name):
     return {"type": "FeatureCollection", "features": []} if job.grid is IRISH else _layer(WOODS[name], job)
 
 
-def _laser(job):
+def _laser(job, points=True):
     years = job.settings.get("laser", {})
     wanted = []
-    for folder, product, which, fineness in LASER:
+    for folder, product, which, fineness in LASER if points else HEIGHTS:
         for year in years[which] if which == "flights" and which in years else [years.get(which)]:
             path = job.downloads / "laser" / folder.format(year=year)
             if year and all(OURS.match(file.name) for file in path.glob("*")):
