@@ -243,7 +243,7 @@ def _building(place, building):
     properties = _known(building.feature, building.guessed)
     if building.parts:
         properties["parts"] = [*building.parts.values()]
-    if building.model or any(osm in place.surveyed for osm in building.osm):
+    if building.model or any(map(place.survey_of, building.osm)):
         properties |= {"how": building.tags.get("how", MEASURED), "model": building.id}
     return {"type": "Feature", "id": building.slug, "geometry": outline(place, building), "properties": properties}
 

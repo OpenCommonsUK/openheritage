@@ -6,8 +6,8 @@ from .geo import compass
 from .mesh import FOOTING
 
 # OpenStreetMap's words for materials, and ours
-WALLS = {"brick": "brick", "stone": "stone", "plaster": "render", "wood": "timber", "metal": "cladding"}
-ROOFS = {"slate": "slate", "roof_tiles": "clay-tile", "metal": "cladding", "lead": "lead", "thatch": "thatch"}
+WALLS = {"brick": "brick", "stone": "stone", "plaster": "render", "wood": "timber", "metal": "cladding", "concrete": "concrete"}
+ROOFS = {"slate": "slate", "roof_tiles": "clay-tile", "metal": "cladding", "lead": "lead", "thatch": "thatch", "glass": "glass"}
 BARRIERS = {"brick": "brick", "stone": "ashlar"}
 WEIR = "weathered-stone"
 

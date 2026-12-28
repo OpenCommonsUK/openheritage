@@ -32,9 +32,10 @@ from shapely import contains_xy
 
 from ..geo import IRISH
 from ..shapes import Problem
-from .grids import EMPTY, as_bytes, cells, filled, shape_of
+from .grids import EMPTY, as_bytes, burn, cells, filled, shape_of
 from .heights import coarse, run_into, write_tif
 from .mercator import EDGE, tiles_over
+from .osm import Osm
 from .web import FarZip
 
 YEAR = 2021  # when the coast was flown
@@ -55,6 +56,7 @@ GROUND, NOISE, WATER, PAVING = 2, (7, 18), 9, 11  # kinds, numbered as in LAS fi
 STANDING = (3, 4, 5, 6)  # low, middling and tall plants, and buildings
 RADIUS = 6378137.0  # of the web map's round earth, in metres
 TRIES = 5
+LARGE = 400  # square metres of floor that a building has before a hillside is dug out of it
 AGENT = {"User-Agent": "openheritage-landscape/1.0"}
 
 NAME_ENDS = re.compile(r"\s*\n.*", re.S)  # an address begins with the building's name, on a line of its own
@@ -82,8 +84,11 @@ def fetch_laser(job):
         core.add(at, piece.height, piece.kind)
     print(f"  the coast in {YEAR}: {int(whole.count.sum()):,} points on the ground, with the sea at {whole.sea_level:.1f} m")
     inland = national(job)
+    outlines = list(Osm(job.downloads / "osm.json", job.grid).buildings().values())
+    roofs = [outline.buffer(1) for outline in outlines]
     for kind, heights in (("", whole), ("fine-", core)):
-        ground = heights.ground(inland, whole.sea_level)
+        ground = heights.ground(inland, whole.sea_level, burn(roofs, heights.box, heights.size) > 0)
+        ground = dug_out(ground, outlines, heights.box, heights.size)
         for name, grid in (("ground", ground), ("surface", np.fmax(ground, heights.top))):
             path = folder / f"{kind}{name}" / f"coast-{YEAR}.tif"
             write_tif(path, IRISH.crs, heights.box, heights.size, np.nan_to_num(grid, nan=EMPTY)[None])
@@ -174,6 +179,30 @@ def _photo_tile(tile):
         return None
 
 
+def dug_out(ground, outlines, box, size):
+    """The ground with no hillside left inside a large building, which has a level floor.
+
+    The visitor centre's roof slopes like the hill that was there before it, so the old hill would come through the grass.
+    """
+    ground = ground.copy()
+    for outline in outlines:
+        inside = outline.buffer(-2)
+        if inside.area < LARGE:
+            continue
+        west, south, east, north = outline.buffer(3 + size).bounds
+        top, left = max(0, int((box[3] - north) / size)), max(0, int((west - box[0]) / size))
+        part = ground[top : max(0, int((box[3] - south) / size)), left : max(0, int((east - box[0]) / size))]
+        if not part.size:
+            continue
+        rows, columns = part.shape
+        here = box[0] + left * size, box[3] - (top + rows) * size, box[0] + (left + columns) * size, box[3] - top * size
+        beside = burn([outline.buffer(3).difference(outline.buffer(1))], here, size) > 0
+        if beside.any():
+            within = burn([inside], here, size) > 0
+            part[within] = np.minimum(part[within], np.percentile(part[beside], 25))
+    return ground
+
+
 class Heights:
     """Survey points gathered into a grid: the average height of the ground, and the top of whatever stands on it."""
 
@@ -202,9 +231,12 @@ class Heights:
         wet = np.concatenate(self.wet)
         return float(np.median(wet)) if len(wet) else 0.0
 
-    def ground(self, inland, sea_level):
-        """The ground everywhere: measured on the coast, from the national survey inland, and a guess under the sea."""
-        known = self.count > 0
+    def ground(self, inland, sea_level, roofs=False):
+        """The ground everywhere: measured on the coast, from the national survey inland, and a guess under the sea.
+
+        Points on `roofs` are left out. The survey took the grass roof of the visitor centre for the ground.
+        """
+        known = (self.count > 0) & ~np.asarray(roofs)
         found = np.where(known, self.total / np.maximum(self.count, 1), np.nan)
         national = inland(self.box, self.size)
         away, nearest = ndimage.distance_transform_edt(~known, return_indices=True)

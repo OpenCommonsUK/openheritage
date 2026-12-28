@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
-from scipy.spatial import cKDTree
+from scipy.spatial import Voronoi, cKDTree
 from shapely import transform
 from shapely.geometry import box, mapping
 
@@ -24,6 +24,27 @@ def test_stones_are_as_wide_as_they_should_be():
     each = 30 * 20 / len(x)
     assert each == pytest.approx(0.5**2 * 0.75**0.5, rel=0.03), "the area of a hexagon that is half a metre across"
     assert (x.min(), y.min()) > (100, 200) and (x.max(), y.max()) < (130, 220) and not rock.any()
+
+
+def test_stones_have_as_many_sides_as_real_ones():
+    x, y, _ = rocks.middles([(box(0, 0, 60, 60), 0.45)], 0.45)
+    drawn = Voronoi(np.c_[x, y])
+    ends = drawn.vertices[np.array(drawn.ridge_vertices)]
+    long = np.hypot(*(ends[:, 0] - ends[:, 1]).T) > 0.012  # the map leaves out shorter sides than this
+    sides = np.bincount(drawn.ridge_points[long].ravel(), minlength=len(x))
+    sides = sides[(x > 2) & (x < 58) & (y > 2) & (y < 58)]
+    for number, counted in {4: 3.5, 5: 24.8, 6: 50.5, 7: 19.2, 8: 2.0}.items():  # Sosman 1916, table I
+        assert 100 * (sides == number).mean() == pytest.approx(counted, abs=2.5), f"stones with {number} sides"
+
+
+def test_a_stone_shares_most_of_its_colour(tmp_path):
+    x, y, _ = rocks.middles([(box(2, 2, 18, 18), 0.5)], 0.5)
+    picture = np.full((3, 40, 40), 100, "u1")
+    picture[:, 20, 20] = 250  # somebody in a white coat
+    np.save(tmp_path / "core-plain.npy", picture)
+    colours = rocks._colours(SimpleNamespace(work=tmp_path, core=[0, 0, 20, 20]), x, y)
+    assert colours.shape == (len(x), 3)
+    assert 100 < colours.max() < 145 and np.median(colours) == pytest.approx(100, abs=1)
 
 
 def test_changing_an_outline_leaves_the_other_stones():
@@ -101,7 +122,9 @@ def test_a_band_of_another_rock_goes_before_the_cliff_that_it_is_in(cliff):
     cliff.place.rocks.insert(0, band)
     whose = cliffs.whose(cliff.place, cliff.box, 1)
     assert (whose[100, 20], whose[100, 80], whose[100, 150]) == (0, 1, -1)
-    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, [20, 80, 150]].tolist() == [1, 0, 0], "only basalt has columns"
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, [20, 80, 150]].tolist() == [0.5, 0, 0], "only basalt has columns"
+    band["properties"]["width"] = 0.5
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, 20] == 1, "and here it is nothing else"
     painted = cliffs.paint(cliff.place, np.full((3, 200, 200), 0.5, "f4"), cliff.ground, cliff.box, 1)
     assert painted[0, 100, 20] < 0.4 and painted[0, 100, 80] > 0.7
 
@@ -117,7 +140,9 @@ def test_the_map_can_put_a_cliff_back(cliff):
     bare = cliffs.bare(cliff.place, cliff.ground, cliff.box, 1)
     found = cliffs.heights(cliff.box, cliff.ground, bare)
     x, y, height, _, north, _, drawn = found
-    packed = cliffs.packed(job, *found, cliffs.columnar(cliff.place, cliff.box, 1), np.zeros((3, 200, 200), "u1"))
+    stone, earth = np.full((3, 200, 200), 90, "u1"), np.full((3, 200, 200), 30, "u1")
+    packed = cliffs.packed(job, *found, cliffs.columnar(cliff.place, cliff.box, 1), stone, earth)
+    assert set(base64.b64decode(packed["colour"])) == {90} and set(base64.b64decode(packed["earth"])) == {30}
     at = np.frombuffer(base64.b64decode(packed["at"]), "u1").reshape(-1, 2)
     high = packed["low"] + np.frombuffer(base64.b64decode(packed["height"]), "<u2") / 100
     back = np.full(drawn.shape, np.nan)
@@ -186,7 +211,7 @@ def test_good_rocks_pass(folder):
         (lambda f: f["features"][0]["properties"].update(kind="boulders"), "columns"),
         (lambda f: f["features"][0]["properties"].update(width=0.01), "0.2"),
         (lambda f: f["features"][0]["properties"].pop("width"), "needs 'width'"),
-        (lambda f: f["features"][0]["properties"].update(kind="cliff"), "take out its 'width'"),
+        (lambda f: f["features"][0]["properties"].update(kind="cliff", rock="chalk"), "take out its 'width'"),
         (lambda f: f["evidence"].update(colour={"basis": "guess"}), "colour"),
     ],
 )

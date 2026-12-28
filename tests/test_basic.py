@@ -112,6 +112,29 @@ def test_a_flat_building_keeps_its_own_outline(survey):
     assert tags["height"] == pytest.approx(6, abs=0.1)
 
 
+def test_the_houses_of_a_street_are_measured_one_by_one(survey):
+    """Two houses that are 5 m and 9 m high share one outline, with 10 m beside them that nobody has drawn a part for."""
+    top = lambda x, y: np.where(abs(y - 40) < 6, np.where((x > 20) & (x < 32), 5, np.where((x > 32) & (x < 54), 9, 0)), 0)
+    parts = {
+        "w2": (outline(20, 34, 32, 46), {"building:part": "yes", "roof:shape": "flat"}),
+        "w3": (outline(32, 34, 44, 46), {"building:part": "yes"}),
+    }
+    found = measure.in_parts("w1", outline(20, 34, 54, 46), {"building": "yes"}, parts, survey(top), {})
+    seen = {name: (tags["height"], tags.get("part_of")) for name, _, tags in found if tags["building:part"] == "yes"}
+    assert seen == {
+        "w2": (pytest.approx(5, abs=0.3), "w1"),
+        "w3": (pytest.approx(9, abs=0.3), "w1"),
+        "w1": (pytest.approx(9, abs=0.3), None),
+    }
+
+
+def test_two_storeys_with_the_same_outline_are_one_part():
+    whole, tower = outline(20, 34, 54, 46), outline(20, 34, 28, 42)
+    areas = {"w2": whole, "w3": whole, "w4": tower}
+    osm = SimpleNamespace(parts=lambda: areas, tags=dict.fromkeys(areas, {"building:part": "yes"}))
+    assert measure._parts(osm, {"w1": whole}) == {"w1": {"w2": whole, "w4": tower}}
+
+
 def test_a_courtyard_is_not_filled_in():
     shape = box(0, 0, 40, 40).difference(box(10, 10, 30, 30))
     covered = sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in measure._rectangles(shape))
@@ -127,6 +150,29 @@ def test_walls_get_their_height_and_say_when_it_is_assumed(survey):
     assert (wall["height"], wall["material"]) == (pytest.approx(2.5, abs=0.2), "brick")
     ((_, hedge),) = measure._barrier(line - (0, 20), {"barrier": "hedge"}, heights)
     assert (hedge["height"], hedge["source:height"]) == (measure.USUAL["hedge"], "assumed")
+
+
+def test_a_tree_or_a_house_beside_a_wall_does_not_make_it_higher(survey):
+    line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 90, BOX[1] + 40.0)])
+    wall = lambda x, y: np.where(abs(y - 40) < 1, 2, 0)
+    beside = lambda x, y: np.where((x > 30) & (y > 36) & (y < 52), 12, wall(x, y))  # over three quarters of it
+    ((_, found),) = measure._barrier(line, {"barrier": "wall"}, survey(beside))
+    assert found["height"] == pytest.approx(2, abs=0.2) and "source:height" not in found
+    ((_, hidden),) = measure._barrier(line + (25, 0), {"barrier": "wall"}, survey(beside))
+    assert (hidden["height"], hidden["source:height"]) == (measure.USUAL["wall"], "assumed")
+
+
+def test_a_finer_survey_that_is_empty_here_is_not_used(survey, tmp_path):
+    survey(house)
+    size = measure.FINE
+    x = np.arange(200) * size + size / 2
+    for kind, height in (("ground", GROUND), ("surface", GROUND + 3)):
+        grid = np.where(x < 20, height, -9999) * np.ones((160, 1))  # only the west has anything in it
+        write_tif(tmp_path / "laser" / f"fine-{kind}" / "a.tif", BRITISH.crs, BOX, size, grid.astype("f4")[None])
+    fine = measure.Heights(SimpleNamespace(downloads=tmp_path, extent=BOX, core=BOX)).levels[0]
+    ground, surface = measure._read(fine[:2], BOX, size, np.array([BOX[0] + 10, BOX[0] + 45]), np.array([BOX[1] + 40] * 2))
+    assert ground == pytest.approx([GROUND, GROUND], abs=0.1)
+    assert surface == pytest.approx([GROUND + 3, GROUND + 8], abs=0.3)
 
 
 def test_a_wall_up_a_hillside_is_cut_into_level_steps():

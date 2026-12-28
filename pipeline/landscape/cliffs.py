@@ -28,15 +28,22 @@ COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they
 
 
 def of(place):
-    """The outline of each cliff on the grid, with its rock."""
+    """The outline of each cliff on the grid, with its rock, and how much of it splits into columns, from 0 to 1."""
     cliffs = [rock["properties"] | {"shape": rock["geometry"]} for rock in place.rocks if rock["properties"]["kind"] == "cliff"]
-    return [(transform(shape(cliff["shape"]), place.grid.to_grid), cliff["rock"]) for cliff in cliffs]
+    return [
+        (
+            transform(shape(cliff["shape"]), place.grid.to_grid),
+            cliff["rock"],
+            1 if "width" in cliff else 0.5 * (cliff["rock"] in COLUMNS),
+        )
+        for cliff in cliffs
+    ]
 
 
 def whose(place, box, size):
     """Which cliff each cell belongs to, by its place in the list, or -1. Where two overlap, it is the first of them."""
     found = np.full(shape_of(box, size), -1, "i2")
-    for i, (outline, _) in enumerate(of(place)):
+    for i, (outline, *_) in enumerate(of(place)):
         found[(found < 0) & (burn([outline], box, size) > 0)] = i
     return found
 
@@ -46,19 +53,25 @@ def bare(place, ground, box, size):
     down, right = np.gradient(ndimage.gaussian_filter(ground, 0.8 / size), size)
     slope = np.degrees(np.arctan(np.hypot(down, right)))
     steep = ((slope - STEEP[0]) / (STEEP[1] - STEEP[0])).clip(0, 1)
-    inside = burn([outline for outline, _ in of(place)], box, size) > 0
+    inside = burn([outline for outline, *_ in of(place)], box, size) > 0
     return ndimage.gaussian_filter(np.where(inside, steep, 0).astype("f4"), 0.5 / size)
 
 
-def paint(place, picture, ground, box, size):
-    """The ground with bare rock on its cliffs. A photograph from above hardly shows them, so their colour is a usual one."""
-    rock, which = bare(place, ground, box, size), whose(place, box, size)
-    light = picture.mean(0)
+def stone(place, picture, box, size):
+    """What the picture would be if it were all bare rock. One taken from above hardly shows cliffs, so their colour is a usual one."""
+    which, light = whose(place, box, size), picture.mean(0)
     light = (light / np.maximum(ndimage.gaussian_filter(light, 8 / size), 1e-3)).clip(0.6, 1.5)  # what the photograph does show
-    for i, (_, kind) in enumerate(of(place)):
-        shown = 0.85 * rock * (which == i)
-        picture = picture * (1 - shown) + colour(COLOURS[kind]) * light * shown
-    return picture
+    rock = picture.copy()
+    for i, (_, kind, _) in enumerate(of(place)):
+        near = ndimage.binary_dilation(which == i, iterations=round(FRINGE / size)) & ((which < 0) | (which == i))
+        rock = np.where(near, colour(COLOURS[kind]) * light, rock)
+    return rock
+
+
+def paint(place, picture, ground, box, size):
+    """The ground with bare rock on its cliffs."""
+    shown = 0.85 * bare(place, ground, box, size)
+    return picture * (1 - shown) + stone(place, picture, box, size) * shown
 
 
 def write(job):
@@ -68,15 +81,15 @@ def write(job):
         return
     ground = np.load(job.work / "laser.npz")["ground"]
     rock = bare(job.place, ground, job.extent, SIZE)
-    picture = np.load(job.work / "whole-ground.npy", mmap_mode="r")
-    content = packed(job, *heights(job.extent, ground, rock), columnar(job.place, job.extent, SIZE), picture)
+    lit = np.load(job.work / "cliffs.npz")
+    content = packed(job, *heights(job.extent, ground, rock), columnar(job.place, job.extent, SIZE), lit["stone"], lit["earth"])
     path.write_text(json.dumps(content, separators=(",", ":")), encoding="utf-8")
     print(f"  cliffs: {content['n']:,} heights")
 
 
 def columnar(place, box, size):
-    """1 where the rock splits into columns, and 0 where it doesn't."""
-    splits = np.array([kind in COLUMNS for _, kind in of(place)] + [False], "f4")  # the last one is for -1, outside them all
+    """How much of the rock in each cell splits into columns, from 0 to 1."""
+    splits = np.array([split for *_, split in of(place)] + [0], "f4")  # the last one is for -1, outside them all
     return splits[whose(place, box, size)]
 
 
@@ -91,10 +104,10 @@ def heights(box, ground, rock):
     return x, y, height, -right, down, rock, drawn
 
 
-def packed(job, x, y, height, east, north, rock, drawn, columns, picture):
+def packed(job, x, y, height, east, north, rock, drawn, columns, stone, earth):
     """The heights as whole numbers, in squares. The ones along an edge are in both of the squares that it is between."""
     low, long = float(np.floor(height[drawn].min())), np.sqrt(east**2 + north**2 + 1)
-    lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "rock", "columns")}, []
+    lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "earth", "rock", "columns")}, []
     first = 0
     for top in range(0, drawn.shape[0], SQUARE):
         for left in range(0, drawn.shape[1], SQUARE):
@@ -105,12 +118,13 @@ def packed(job, x, y, height, east, north, rock, drawn, columns, picture):
             lists["at"].append(np.c_[column, row])
             lists["height"].append((height[part][here] - low) * 100)
             lists["lean"].append(np.c_[(east / long)[part][here], (north / long)[part][here]] * 127)
-            lists["colour"].append(sample(picture, job.extent, SIZE, x[part][here], y[part][here]).T)
+            for name, picture in (("colour", stone), ("earth", earth)):
+                lists[name].append(sample(picture, job.extent, SIZE, x[part][here], y[part][here]).T)
             lists["rock"].append(rock[part][here] * 255)
             lists["columns"].append(sample([columns], job.extent, SIZE, x[part][here], y[part][here])[0] * 255)
             squares.append([left, -top, first, len(row)])
             first += len(row)
-    kinds = {"at": "u1", "height": "<u2", "lean": "i1", "colour": "u1", "rock": "u1", "columns": "u1"}
+    kinds = {"at": "u1", "height": "<u2", "lean": "i1", "colour": "u1", "earth": "u1", "rock": "u1", "columns": "u1"}
     return {
         "n": first,
         "size": SIZE,
