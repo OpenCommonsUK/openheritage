@@ -22,7 +22,7 @@ export function listing(entry) {
   return { NHLE: 'https://historicengland.org.uk/listing/the-list/list-entry/' + number }[list];
 }
 export const SOFTWARE = [
-  ['MapLibre GL JS 6.21.0', 'https://maplibre.org/', 'BSD 3-Clause'],
-  ['three.js r187', 'https://threejs.org/', 'MIT'],
-  ['Inter typeface', 'https://rsms.me/inter/', 'SIL Open Font License 1.1'],
+  ['MapLibre GL JS 6.21.0', 'https://maplibre.org/', 'The map', 'BSD 3-Clause'],
+  ['three.js r187', 'https://threejs.org/', 'Buildings, trees and plants in 3D', 'MIT'],
+  ['Inter typeface', 'https://rsms.me/inter/', 'Text', 'SIL Open Font License 1.1'],
 ];

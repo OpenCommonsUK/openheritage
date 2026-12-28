@@ -77,7 +77,10 @@ async function page(request, env, slug, latest, id) {
   if (id === 'sources') {
     const [page, links] = await Promise.all([built('page.json'), bar()]);
     const words = `<title>${escaped(title)} - OpenHeritage</title>${meta('name', 'description', description)}`;
-    return new Response(sources({ name: place.name, home: `/place/${slug}`, head: words + head, bar: links, page }), { headers });
+    const small = `${env.FILES || ''}/places/${slug}/${latest.photos}/small`;
+    return new Response(sources({ name: place.name, home: `/place/${slug}`, head: words + head, bar: links, page, small }), {
+      headers,
+    });
   }
   const [map, links] = await Promise.all([env.ASSETS.fetch(new Request(new URL('/', request.url))), bar()]);
   const answer = new HTMLRewriter()
