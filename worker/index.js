@@ -2,6 +2,7 @@ import * as data from './data.js';
 import { escaped, inScript } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
+import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
 import { smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
 
@@ -63,6 +64,7 @@ export default {
 async function listed(env, url) {
   const path = url.pathname;
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
+  if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
   if (!kind && !['/', '/search', '/search.json', '/places', '/places.svg', '/sources', '/sources.json'].includes(path))
     return missing(url);
@@ -85,6 +87,17 @@ async function listed(env, url) {
   return page ? words(page) : missing(url);
 }
 
+async function sitemap(env, url) {
+  const all = await lists(env);
+  if (!all) return missing(url);
+  if (url.pathname === '/sitemap.xml') return xml(sitemapIndex(all));
+  if (url.pathname === '/sitemap-pages.xml') return xml(pagesSitemap(all));
+  const id = url.pathname.match(/^\/sitemap-place-(.+)\.xml$/)?.[1];
+  if (!all.byId.get(id)?.modelled) return missing(url);
+  const latest = await current(env, id);
+  return xml(placeSitemap(id, latest && (await read(env, `${latest.model}/pages.json`))));
+}
+
 // The places with a model that also have a picture of it for the front page, in site/img/places/.
 async function pictured(env, url, places) {
   const modelled = places.filter((p) => p.modelled).map((p) => p.id);
@@ -97,6 +110,8 @@ async function pictured(env, url, places) {
 }
 
 const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
+const xml = (text) =>
+  new Response(text, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': MINUTES } });
 const json = (value) => Response.json(value, { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
 
 // The folders that hold a place's files, and the version of each, or nothing if some haven't been sent.
