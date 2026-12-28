@@ -205,7 +205,7 @@ def _has(place, name):
 
 
 def _links(slug):
-    return {"url": f"{SITE}/places/{slug}", "json_url": f"{SITE}/places/{slug}.json"}
+    return {"url": f"{SITE}/place/{slug}", "json_url": f"{SITE}/place/{slug}.json"}
 
 
 def _licence(place):
@@ -213,7 +213,7 @@ def _licence(place):
 
 
 def _address(place, name):
-    return f"{SITE}/places/{place.slug}/{name}"
+    return f"{SITE}/place/{place.slug}/{name}"
 
 
 def _write(path, value):

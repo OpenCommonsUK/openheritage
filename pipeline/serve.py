@@ -14,20 +14,23 @@ PACK = ("landscape", "photos")  # what the buildings stand in: too big for git, 
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
-    """The site, with the built places under /places/."""
+    """The site, with each place at /place/, and the files the map reads at /places/."""
 
     def translate_path(self, path):
         parts = [p for p in unquote(urlsplit(path).path).split("/") if p not in ("", ".", "..")]
-        root = SITE
-        if parts[:1] != ["places"]:
-            return str(root.joinpath(*parts))
-        if len(parts) == 2 and (BUILD / parts[1] / "latest.json").is_file():
-            parts = []  # a place's own address shows the map, as worker/index.js does on openheritage.uk
-        elif len(parts) == 2 and parts[1].endswith(".json"):
-            root, parts = BUILD, [parts[1].removesuffix(".json"), "place.json"]
-        else:
-            root, parts = BUILD, parts[1:]
-        return str(root.joinpath(*parts))
+        if parts[:1] == ["places"]:
+            return str(BUILD.joinpath(*parts[1:]))
+        if parts[:1] != ["place"]:
+            return str(SITE.joinpath(*parts))
+        if len(parts) == 2 and parts[1].endswith(".json"):
+            return str(BUILD / parts[1].removesuffix(".json") / "place.json")
+        if (
+            "." not in parts[-1]
+            and (len(parts) in (2, 3) or parts[2:3] == ["walk"])
+            and (BUILD / parts[1] / "latest.json").is_file()
+        ):
+            return str(SITE)  # a place's own address shows the map, and so does each thing in it, as on openheritage.uk
+        return str(BUILD.joinpath(*parts[1:]))
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")  # so a reload shows the latest build

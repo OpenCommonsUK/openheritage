@@ -96,6 +96,18 @@ def test_two_files_cannot_claim_the_same_id(folder, ids):
     assert "is in another.geojson already. If they are the same building, keep one file" in problems(folder)
 
 
+@pytest.mark.parametrize("name", ["photos", "sources", "walk"])
+def test_nothing_can_have_an_address_the_site_uses(folder, name):
+    (folder / SUNDIAL).rename(folder / f"buildings/{name}.geojson")
+    change(folder / f"buildings/{name}.geojson", lambda f: f.update(id=name))
+    assert f"nothing can have the id {name!r}" in problems(folder)
+
+
+def test_two_walks_cannot_have_the_same_address(folder):
+    change(folder / "place.json", lambda s: s["walks"][0].update(id=s["walks"][1]["id"]))
+    assert "two walks have the id 'walk-for-all-seasons'" in problems(folder)
+
+
 def test_places_have_to_be_in_the_list(folder):
     assert "isn't in data/places.geojson" in problems(folder.rename(folder.parent / "atlantis"))
 

@@ -187,7 +187,7 @@ def run_map(options):
     except Problem as problem:
         print(f"✗ {problem}")
         return 1
-    print(f"Open http://localhost:{options.port}/places/{options.place} and press Ctrl and C here to stop")
+    print(f"Open http://localhost:{options.port}/place/{options.place} and press Ctrl and C here to stop")
     try:
         serving.serve_forever()
     except KeyboardInterrupt:

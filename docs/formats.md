@@ -42,6 +42,7 @@ New fields that can be left out don't break anything, so they don't change the n
 | File | What it holds |
 | --- | --- |
 | `page.json` | The guide, tour, photographs, credits and position, with dates written in words |
+| `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `worker/index.js` puts in it |
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `built.json` | Which triangles belong to which building, and what to say about each |

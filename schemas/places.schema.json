@@ -89,6 +89,13 @@
                 "enum": ["Prehistoric", "Roman", "Early medieval", "Medieval", "Tudor and Stuart", "Georgian", "Victorian", "20th century"],
                 "description": "When its main feature dates from."
               },
+              "websites": {
+                "type": "array",
+                "items": {"type": "string", "pattern": "^https?://[^ ]+$"},
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "Its own pages on the official websites of whoever runs it, the main one for visitors first. Leave out anything after a question mark."
+              },
               "listing": {"$ref": "common.schema.json#/$defs/listing"},
               "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
               "osm": {"$ref": "common.schema.json#/$defs/osm"},

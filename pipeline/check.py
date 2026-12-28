@@ -14,6 +14,8 @@ from .scene import Scene
 from .shapes import Problem
 from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
+TAKEN = {"photos", "sources", "walk"}  # openheritage.uk/place/<slug>/ has something else at each of these
+
 MOST_MEGABYTES = 10  # for one hand-made model
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
@@ -263,8 +265,14 @@ def check_building_files(folder, report):
 
 
 def check_ids(place, report):
-    """One file for each building: no two can claim the same id, in this place's guide or anywhere else."""
+    """One file for each building, and one address on openheritage.uk for each thing: no two can claim the same id."""
     guide = {feature.get("id") for feature in place.guide}
+    names = guide | {building.id for building in place.buildings}
+    walks = [walk["id"] for walk in place.settings.get("walks", [])]
+    for name in sorted({name for name in walks if walks.count(name) > 1}):
+        report.problem(place.folder / "place.json", f"two walks have the id {name!r}. Change one")
+    for name in sorted(names & TAKEN):
+        report.problem(place.folder, f"nothing can have the id {name!r}, because the site uses that address for something else")
     claimed = {}
     for building in place.buildings:
         if building.id in guide:

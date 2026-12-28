@@ -12,5 +12,16 @@
     "summer": "S2C_30UXE_20260624_0_L2A",
     "autumn": "S2A_30UXE_20221013_1_L2A",
     "winter": "S2C_30UXE_20260214_0_L2A"
-  }
+  },
+  "walks": [
+    {"id": "history-walk", "name": "History Walk", "osm": "r9978550"},
+    {"id": "walk-for-all-seasons", "name": "Walk for All Seasons", "osm": "r19065994"},
+    {"id": "parkrun", "name": "Parkrun", "osm": "r19065732"},
+    {"id": "lakeside-walk", "name": "Lakeside Walk", "osm": "r19066107"},
+    {"id": "waymarked-walk", "name": "Waymarked Walk", "osm": "r19065955"},
+    {"id": "second-world-war-walk", "name": "Second World War Walk", "osm": "r19066415"},
+    {"id": "curiosities-long-walk", "name": "Curiosities Long Walk", "osm": "r19063597"},
+    {"id": "bluebell-woods-walk", "name": "Bluebell Woods Walk", "osm": "r19066397"},
+    {"id": "northern-heath-and-woods", "name": "Northern Heath and Woods", "osm": "r19066333"}
+  ]
 }

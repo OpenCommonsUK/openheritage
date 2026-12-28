@@ -7,7 +7,8 @@ import numpy as np
 
 from .downloads import attribution, write_downloads
 from .gltf import write_glb
-from .page import write_page
+from .page import make_page, write_page
+from .pages import write_pages
 from .place import PLACES, ROOT, Place
 from .scene import Scene
 
@@ -27,7 +28,9 @@ def build(slug):
     scene = Scene(place).everything()
     folder = BUILD / slug
     folder.mkdir(parents=True, exist_ok=True)
-    written = [write_page(folder / "page.json", place, scene), write_map_model(folder / "built.json", scene)]
+    page = make_page(place, scene)
+    written = [write_page(folder / "page.json", page), write_pages(folder / "pages.json", place, page)]
+    written.append(write_map_model(folder / "built.json", scene))
     written += write_downloads(folder, place)
     extras = {b.id: {**{k: b.tags[k] for k in ("name", "how", "guessed")}, **b.ids} for b in place.buildings}
     standing = [name for name in dict.fromkeys(scene.mesh.ids) if not name.startswith("former-")]

@@ -6,15 +6,20 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | --- | --- |
 | `/places.geojson` | Every place in the United Kingdom's list. Places that are on the map have a `json_url` |
 | `/organisations.json` | The bodies that look after them, with their charity and company numbers |
-| `/places/clumber-park.json` | One place, with links to all of its files |
-| `/places/clumber-park/buildings.geojson` | Buildings that stand today |
-| `/places/clumber-park/former-buildings.geojson` | Buildings that are no longer there, with what happened to them and what a visitor finds now |
-| `/places/clumber-park/guide.geojson` | Gardens, avenues, lakes and views |
-| `/places/clumber-park/plants.geojson` | Every tree and plant. It is large: 161,000 points for Clumber Park, 2 MB to download and 37 MB once opened |
-| `/places/clumber-park/credits.json` | Sources and photographs, with their licences |
-| `/places/clumber-park/buildings.glb`, `former-buildings.glb` | The 3D models, as glTF |
+| `/place/clumber-park.json` | One place, with links to all of its files |
+| `/place/clumber-park/buildings.geojson` | Buildings that stand today |
+| `/place/clumber-park/former-buildings.geojson` | Buildings that are no longer there, with what happened to them and what a visitor finds now |
+| `/place/clumber-park/guide.geojson` | Gardens, avenues, lakes and views |
+| `/place/clumber-park/plants.geojson` | Every tree and plant. It is large: 161,000 points for Clumber Park, 2 MB to download and 37 MB once opened |
+| `/place/clumber-park/credits.json` | Sources and photographs, with their licences |
+| `/place/clumber-park/buildings.glb`, `former-buildings.glb` | The 3D models, as glTF |
+| `/place/clumber-park/photos/13926973.webp` | One photograph, by its id in `credits.json` |
 
 Add `.json` to a place's page to get its data.
+
+Each building and garden has a page too, such as `/place/clumber-park/chapel`. The last part is its `id` in the files above, with `former-` in front if it is no longer there. Walks are at addresses such as `/place/clumber-park/walk/history-walk`, and `/place/clumber-park/sources` says where everything came from. Anything else on the map can be linked to by its OpenStreetMap id, such as `/place/clumber-park/w135444349`.
+
+Every page describes itself in [schema.org](https://schema.org) terms, as JSON-LD, for search engines and other programs.
 
 ## What to expect
 
@@ -22,6 +27,7 @@ Add `.json` to a place's page to get its data.
 - **Outlines** come from OpenStreetMap or the laser survey. A building without one is a point.
 - **`osm`, `listing` and `wikidata`** are its ids elsewhere, written as in [formats.md](formats.md).
 - **`organisations`** says who looks after a place, as ids from `/organisations.json`. `operator` is the same as names.
+- **`websites`** are a place's pages on official websites, the main one for visitors first. Most places don't have theirs yet.
 - **`model`** is the name of the building's node in the `.glb` file.
 - **`guessed`** lists what shouldn't be relied on, and `how` says where the rest comes from.
 - **`known`**, on plants, says how sure we are. The top of the file explains each value. Only "recorded" means that somebody noted that tree or row.

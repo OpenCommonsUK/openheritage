@@ -11,26 +11,31 @@ EARTH = 40075016.68557849  # metres round the equator on the web map
 SUN = {"azimuth": 180, "altitude": 45}
 
 
-def write_page(path, place, scene):
+def write_page(path, page):
+    path.write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return path
+
+
+def make_page(place, scene):
     facts = place.facts["properties"]
     photos = _photos(place)
-    page = {
+    return {
         "name": facts["name"],
         "description": facts.get("description", ""),
+        "websites": facts.get("websites", []),
         "location": place.facts["geometry"]["coordinates"],
         "extent": place.settings["extent"],
         "frame": frame(place.settings["origin"], place.settings["extent"]),
         "sun": place.settings.get("sun", SUN),
         "view": place.settings.get("view") or _whole(place),
         "guide": _guide(place, scene),
+        "others": _others(place),
+        "walks": place.settings.get("walks", []),
         "tour": place.tour["stops"] if (place.folder / "tour.json").exists() else [],
         "photos": photos,
         "sources": place.package["sources"],
-        "considered": place.package.get("considered", []),
         "plants": place.library.plants,
     }
-    path.write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return path
 
 
 def frame(origin, extent):
@@ -116,6 +121,15 @@ def _guide(place, scene):
         found[building.id] = entry
     order = place.tour["order"] if (place.folder / "tour.json").exists() else sorted(found)
     return [found[name] for name in order]
+
+
+def _others(place):
+    """Buildings that have a file, and so an address, but aren't in the guide."""
+    return [
+        {"id": b.id, "name": b.tags["name"], "at": b.anchor} | b.ids | {"photos": b.tags.get("photos", [])}
+        for b in place.buildings
+        if "group" not in b.tags
+    ]
 
 
 def _entry(name, tags):

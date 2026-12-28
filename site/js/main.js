@@ -4,9 +4,9 @@ import { PLACE, REPOSITORY, findLatest, setFrame, flatToLngLat, gridToLngLat, ln
 import { loadTerrain, demTile, elevFlat, elevGrid } from './terrain.js';
 import { loadGround, groundTile } from './ground.js';
 import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
-import { hit, prepare, describe, split } from './features.js';
+import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { TOWNS } from './towns.js';
-import { licence, listing, SOFTWARE } from './credits.js';
+import { licence, listing } from './credits.js';
 
 const $ = (id) => document.getElementById(id),
   el = (tag, props = {}, ...kids) => {
@@ -23,8 +23,9 @@ const small = matchMedia('(max-width:760px)'),
 const phone = small.matches || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
 const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 0, bearing: 0 },
   SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
-const S = { season: 1, names: true, past: false, sel: null, walk: null, tour: 0, back: null };
+const S = { season: 1, names: true, past: false, sel: null, walk: null, tour: 0, open: null };
 let D, map, W, opt, FE, TH;
+let kept = history.state?.view ? history.state : null; // how the map looked when somebody left for the sources page
 
 const step = (() => {
   let n = 0;
@@ -49,17 +50,23 @@ async function words() {
   const [page, walks, listed, thumbs] = await Promise.all(
     ['page.json', 'landscape/walks.json', 'landscape/listed.json', 'photos/thumbs.json'].map(json),
   );
-  D = { ...page, walks, listed };
+  const known = new Map(page.walks?.map((w) => [w.osm, w.id])); // the walks' own addresses
+  D = { ...page, walks: walks.map((w) => ({ ...w, address: known.has(w.id) ? `walk/${known.get(w.id)}` : w.id })), listed };
   TH = thumbs;
   for (const id in D.photos) D.photos[id].id = +id;
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
   for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
-  document.title = `${D.name} in 3D`;
   $('name').textContent = D.name;
   $('lead').textContent = `${D.description} Tap any building, path, wood or tree to find out what it is.`;
+  const official = (D.websites || []).map((u) => link(u, new URL(u).hostname.replace(/^www\./, '')));
+  if (official.length)
+    $('websites').replaceChildren(official.length > 1 ? 'Official websites: ' : 'Official website: ', many(official));
+  $('websites').hidden = !official.length;
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
   $('tour').hidden = !D.tour.length;
   lists();
+  if (location.pathname !== HOME) $('detail').before($('load')); // the loading bar is in the part that is hidden
+  follows(false);
 }
 
 async function start() {
@@ -72,6 +79,10 @@ async function start() {
   await words();
   setFrame(D.frame);
   whenSwitch();
+  if (kept) {
+    S.moved = true;
+    setSeason(kept.season);
+  }
   await Promise.all([loadTerrain(D.extent), loadGround(D.extent)]);
   step('Loading the map');
   const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
@@ -98,7 +109,7 @@ async function start() {
     fadeDuration: 0,
     canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' },
     pixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.6 : 2),
-    ...NATION,
+    ...(kept?.view || NATION),
     padding: pad(),
     style: {
       version: 8,
@@ -198,7 +209,24 @@ async function start() {
   for (const b of document.querySelectorAll('[data-wait]')) b.disabled = false;
   pace();
   window.heritage = { map, W, S, go, open, view, D };
-  if (!S.sel && !S.moved) go(D.view, 6500);
+  if (S.past) {
+    const here = S.pastHere;
+    showPast(true);
+    S.pastHere = here;
+  }
+  if (S.open) {
+    // again, now that there is a model to describe and somewhere to fly to
+    const top = $('main-content').scrollTop;
+    open({ ...S.open, key: false }, S.early && !kept, null);
+    $('main-content').scrollTop = top;
+  } else follows(false);
+  seasonFrom(S.season, S.season);
+  if (kept) {
+    if (S.past !== kept.past) showPast(kept.past);
+    map.jumpTo({ ...kept.view, padding: pad() });
+    kept = null;
+  }
+  if (!S.moved) go(D.view, 6500);
 }
 const tiles = () => `ground://{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
 function pad() {
@@ -222,6 +250,7 @@ function far() {
 }
 // Move the camera to a view, a little further out on smaller screens.
 function go(v, ms = 3200) {
+  if (!map) return;
   const back = small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0,
     to = { ...v, zoom: v.zoom - back, padding: pad() };
   if (still.matches) map.jumpTo(to);
@@ -355,18 +384,86 @@ function place() {
   }
 }
 
+// ---------- addresses: /place/clumber-park/chapel opens the chapel, and Back closes it again
+const HOME = `/place/${encodeURIComponent(PLACE)}`;
+// What something is called in the address, or nothing if it doesn't have one of its own.
+function slugOf(q) {
+  if (q.place) return q.place;
+  if (q.walk) return D.walks.find((w) => w.id === q.walk).address;
+  if (/^[nwr]\d+$/.test(q.id) || D.others?.some((b) => b.id === q.id)) return q.id;
+}
+// The opposite. An OpenStreetMap id can only be looked up once the model has loaded.
+function named(slug) {
+  if (D.guide.some((p) => p.id === slug)) return { place: slug };
+  const w = D.walks.find((x) => x.address === slug || x.id === slug);
+  if (w) return { walk: w.id };
+  if (!W) return null;
+  return drawn(slug) ? building(slug) : mapped(slug) || D.guide.some((p) => split(p.osm).includes(slug)) ? ground(slug) : null;
+}
+// A tapped building or thing on the ground belongs to the guide if it is in it.
+const building = (id) => {
+  const p = D.guide.find((x) => x.model === id) || D.guide.find((x) => x.group !== 'Gardens' && split(x.osm).includes(id)); // a garden's wall isn't the garden
+  return p ? { place: p.id } : { id };
+};
+const ground = (id) => {
+  const p = D.guide.find((x) => split(x.osm).includes(id));
+  return p ? { place: p.id } : { id };
+};
+const spot = () => location.pathname + JSON.stringify(history.state);
+let at;
+function visit(q, title, replace = false) {
+  const slug = q && slugOf(q),
+    path = slug ? `${HOME}/${slug}` : HOME,
+    // what has no address is remembered with the visit instead, so that Back and Forward still work
+    state = !q || slug ? null : q.photo ? { photo: q.photo } : q.id ? { id: q.id } : { plant: 1 };
+  if (path + JSON.stringify(state) !== spot()) history[replace ? 'replaceState' : 'pushState'](state, '', path);
+  at = spot();
+  document.title = `${title ? title + ', ' : ''}${D.name} - OpenHeritage`;
+}
+// Shows what the address says.
+function follows(focus) {
+  const slug = decodeURIComponent(location.pathname.slice(HOME.length + 1)),
+    s = history.state,
+    q = slug ? named(slug) : s?.photo || (s?.id && W) ? s : null;
+  at = spot();
+  if (q) return open({ ...q, key: focus }, !kept, true);
+  if (slug && !W && lockWebgl()) return; // it may be known once the model has loaded
+  close(true);
+}
+addEventListener('popstate', () => D && spot() !== at && follows(true)); // it also happens when the skip link is used
+// The sources are a page of their own. Coming back from it finds the map as it was, even if it has to load again.
+const toSources = {
+  href: `${HOME}/sources`,
+  onclick: () => {
+    if (!W) return;
+    const { lng, lat } = map.getCenter(),
+      view = { center: [lng, lat], zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+    history.replaceState({ ...history.state, view, season: S.season, past: S.past }, '');
+    at = spot();
+  },
+};
+// A link that opens something here, and still works in a new tab.
+const to = (q) => ({
+  href: `${HOME}/${slugOf(q)}`,
+  onclick: (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    open(q);
+  },
+});
+
 // ---------- the front page of the panel
 const pic = (id, cls) => {
   const p = D.photos[id];
   return p?.width ? el('img', { src: TH[id], alt: '', width: 200, height: 150 }) : null;
 };
-function row(img, name, sub, act, o = {}) {
+function row(img, name, sub, q) {
   return el(
     'li',
     {},
     el(
-      'button',
-      { className: 'row', type: 'button', onclick: act, ...o },
+      'a',
+      { className: 'row', ...to(q) },
       img,
       el('span', {}, el('b', { textContent: name }), el('small', { textContent: sub })),
     ),
@@ -393,12 +490,9 @@ function lists() {
           ...D.guide
             .filter((p) => p.group === g)
             .map((p) =>
-              row(
-                first(p),
-                p.name,
-                p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '),
-                () => open({ place: p.id }),
-              ),
+              row(first(p), p.name, p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '), {
+                place: p.id,
+              }),
             ),
         ),
       ),
@@ -412,9 +506,7 @@ function lists() {
         'ul',
         {},
         ...D.walks.map((w) =>
-          row(el('span', { className: 'no', textContent: w.km + ' km' }), w.name, 'Route from OpenStreetMap', () =>
-            open({ walk: w.id }),
-          ),
+          row(el('span', { className: 'no', textContent: w.km + ' km' }), w.name, 'Route from OpenStreetMap', { walk: w.id }),
         ),
       ),
     ),
@@ -474,7 +566,7 @@ function lists() {
       el(
         'ul',
         { className: 'data-links' },
-        el('li', {}, el('a', { className: 'format-json', href: `/places/${PLACE}.json`, textContent: 'JSON' })),
+        el('li', {}, el('a', { className: 'format-json', href: `${HOME}.json`, textContent: 'JSON' })),
       ),
     ),
     el(
@@ -484,17 +576,8 @@ function lists() {
         textContent:
           'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
       }),
-      el(
-        'p',
-        {},
-        el('button', {
-          type: 'button',
-          className: 'btn',
-          textContent: 'Sources, credits and licence',
-          onclick: () => open({ credits: 1 }),
-        }),
-      ),
-      el('p', {}, link('https://opencommons.uk/privacy#openheritage', 'Privacy')),
+      el('p', {}, el('a', { className: 'btn', textContent: 'Sources, credits and licence', ...toSources })),
+      el('p', {}, link('https://opencommons.uk/privacy', 'Privacy')),
       el('p', {}, '👋 ', link('https://jasoncartwright.com/', 'Jason Cartwright')),
       el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),
     ),
@@ -585,28 +668,44 @@ function walk(w) {
         : { type: 'FeatureCollection', features: [] },
     );
 }
-function close() {
+function close(replace = false) {
   if (S.pastHere) showPast(false);
-  S.sel = null;
+  S.sel = S.open = null;
+  $('lists').before($('load'));
   $('detail').hidden = true;
   $('home').hidden = false;
   $('main-content').scrollTop = S.top || 0;
   mark(null);
   if (S.walk) walk(null);
-  place();
+  if (map) place();
+  visit(null, '', replace);
 }
-function open(q, move = true) {
+// `replace` keeps the browser's history as it is, for when it was the address that asked for this.
+function open(q, move = true, replace = false) {
   if (S.tour && !q.tour) stop();
   S.moved = true;
+  S.open = q;
+  S.early = !map;
   if ($('detail').hidden) S.top = $('main-content').scrollTop;
   const box = $('detail'),
     inn = el('div', { className: 'in' }),
-    kids = [el('button', { className: 'back', type: 'button', textContent: `Back to ${D.name}`, onclick: close })];
+    kids = [
+      el('a', {
+        className: 'back',
+        href: HOME,
+        textContent: `Back to ${D.name}`,
+        onclick: (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          close();
+        },
+      }),
+    ];
   let title;
   if (S.walk && !q.walk) walk(null);
   const head = (t, s) => {
       title = t;
-      inn.append(el('h2', { textContent: t, tabIndex: -1 }), ...(s ? [el('p', { className: 'sub', textContent: s })] : []));
+      inn.append(el('h1', { textContent: t, tabIndex: -1 }), ...(s ? [el('p', { className: 'sub', textContent: s })] : []));
     },
     para = (t) => t && inn.append(el('p', { textContent: t }));
   if (q.place) {
@@ -638,14 +737,18 @@ function open(q, move = true) {
       ),
     );
     inn.append(
-      el('h3', { textContent: 'How it was made' }),
-      el('p', { textContent: p.how }),
-      p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : '',
       table([
         ['OpenStreetMap', osmLinks(p.osm)],
         ['Listing', listLinks(p.listing)],
         ...(W && (p.model || p.osm) ? describe(p.model || split(p.osm)[0]).rows.filter(([k]) => k !== 'Model') : []),
       ]),
+      el(
+        'details',
+        {},
+        el('summary', { textContent: 'How it was made' }),
+        el('p', { textContent: p.how }),
+        p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
+      ),
       fix(p.name),
     );
     const more = p.photos.filter((i) => D.photos[i] && !D.photos[i].width);
@@ -751,7 +854,7 @@ function open(q, move = true) {
     const at = D.guide.filter((x) => x.photos.includes(p.id));
     if (at.length)
       inn.append(
-        el('h3', { textContent: 'Shows' }),
+        el('h2', { textContent: 'Shows' }),
         el(
           'div',
           { className: 'acts' },
@@ -760,10 +863,6 @@ function open(q, move = true) {
           ),
         ),
       );
-  } else if (q.credits) {
-    S.sel = 'credits';
-    mark(null);
-    credits(head, inn);
   } else if (q.plant) {
     const p = q.plant,
       t = p.type;
@@ -774,7 +873,7 @@ function open(q, move = true) {
         ['Height', p.height.toFixed(p.height < 3 ? 1 : 0) + ' m'],
         ['Spread', p.spread.toFixed(p.spread < 3 ? 1 : 0) + ' m'],
       ]),
-      el('h3', { textContent: 'How sure is this?' }),
+      el('h2', { textContent: 'How sure is this?' }),
     );
     para(
       [
@@ -810,16 +909,19 @@ function open(q, move = true) {
     inn.append(table([['OpenStreetMap', osmLinks(f.osm)], ['Listing', listLinks(f.listing)], ...f.rows]), fix(f.title));
     if (f.tags.length) inn.append(el('details', {}, el('summary', { textContent: 'All OpenStreetMap tags' }), table(f.tags)));
     mark({ geo: f.geo, built: f.built });
+    if (move) go(viewOf(q.id));
   }
   kids.push(inn);
   box.replaceChildren(...kids);
   sayWhen();
+  box.before($('load'));
   box.hidden = false;
   $('home').hidden = true;
   $('main-content').scrollTop = 0;
   if (small.matches && $('panel').classList.contains('down')) sheetTo('');
   if (map) place();
-  if (q.key !== false) inn.querySelector('h2')?.focus({ preventScroll: true });
+  if (replace !== null) visit(q, title, replace);
+  if (q.key !== false) inn.querySelector('h1')?.focus({ preventScroll: true });
 }
 const time = (km) => {
   const m = Math.round((km / 4.5) * 12) * 5;
@@ -876,62 +978,6 @@ function profile(line) {
     }),
   );
 }
-function credits(head, box) {
-  head('Sources, credits and licence');
-  box.append(
-    el(
-      'p',
-      {},
-      'The model, ground picture and data are released under the ',
-      link('https://opendatacommons.org/licenses/odbl/1-0/', 'Open Database Licence (ODbL)'),
-      '. If you use them, credit OpenStreetMap contributors and the sources below. No copyrighted map or photo was traced.',
-    ),
-  );
-  box.append(
-    el(
-      'div',
-      {},
-      ...D.sources.map((s) =>
-        el(
-          'div',
-          { className: 'src' },
-          el('b', { textContent: s.used_for }),
-          link(s.path, s.title),
-          el('span', {}, s.publisher + '. ', ...licence(s.license, link), '.'),
-          s.credit ? el('span', { textContent: s.credit }) : null,
-        ),
-      ),
-    ),
-  );
-  box.append(
-    el('h3', { textContent: 'Photos' }),
-    el('p', {
-      textContent:
-        'Each photo keeps its own licence and is not part of the ODbL data. They are shown smaller than the originals.',
-    }),
-    el(
-      'ul',
-      { className: 'plist' },
-      ...Object.values(D.photos)
-        .filter((p) => p.width)
-        .map((p) =>
-          el(
-            'li',
-            {},
-            link(p.url, p.title),
-            p.by === 'Unknown' ? ', photographer unknown, ' : ', ' + p.by + ', ',
-            ...licence(p.license, link),
-          ),
-        ),
-    ),
-  );
-  box.append(
-    el('h3', { textContent: 'Software' }),
-    el('ul', { className: 'plist' }, ...SOFTWARE.map(([name, url, terms]) => el('li', {}, link(url, name), ', ' + terms))),
-    el('h3', { textContent: 'Looked at and left out' }),
-    el('ul', { className: 'plist' }, ...D.considered.map((s) => el('li', { textContent: `${s.title}: ${s.reason}` }))),
-  );
-}
 
 // ---------- tapping the map
 function tap(e) {
@@ -943,18 +989,14 @@ function tap(e) {
     p = W.plants.visible && map.getZoom() > 13.5 ? W.plants.pick(ray.o, ray.d, b ? b.t : max) : null;
   if (p && p.t < opt.far) return open({ plant: p, key: false }, false);
   if (b) {
-    const id = b.id.split('/')[0],
-      pl = D.guide.find((x) => x.model === id) || D.guide.find((x) => x.group !== 'Gardens' && split(x.osm).includes(id)); // a garden's wall isn't the garden
-    return pl ? open({ place: pl.id, key: false }, false) : open({ id, key: false }, false);
+    return open({ ...building(b.id.split('/')[0]), key: false }, false);
   }
   if (!g) return;
   const site = D.guide.find((q) => q.former && within(g.at, q.former.plan));
   if (site) return open({ place: site.id, key: false }, false);
   const px = (g.t / $('stage').clientHeight) * 1.5,
     f = hit(flatToLngLat(g.at[0], g.at[1]), Math.max(2.5, px * 9));
-  if (!f) return;
-  const pl = D.guide.find((x) => split(x.osm).includes(f));
-  pl ? open({ place: pl.id, key: false }, false) : open({ id: f, key: false }, false);
+  if (f) open({ ...ground(f), key: false }, false);
 }
 
 // ---------- flying
@@ -1258,7 +1300,7 @@ for (const id of ['tour', 'nation']) {
 }
 $('tour').onclick = tour;
 $('stop').onclick = () => stop();
-$('credits').onclick = () => open({ credits: 1 });
+Object.assign($('credits'), toSources);
 $('nation').onclick = () => {
   S.moved = true;
   if (S.tour) stop();
