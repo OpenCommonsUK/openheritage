@@ -10,7 +10,6 @@ import numpy as np
 from shapely import polygons, set_precision, transform, union_all
 from shapely.geometry import mapping, shape
 
-from .geo import to_lonlat
 from .scene import Scene
 
 SIX = 1e-6  # of a degree, about 10 cm, which is closer than the laser measures
@@ -54,7 +53,7 @@ def _from_above(place, building):
     whole = union_all([piece for piece in pieces if piece.area > GRID])
     if whole.is_empty:
         return None
-    return _as_geojson(transform(whole, lambda points: np.array(to_lonlat(points + scene.origin))))
+    return _as_geojson(transform(whole, lambda points: np.array(place.grid.to_lonlat(points + scene.origin))))
 
 
 def _large(holes):

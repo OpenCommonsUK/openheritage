@@ -124,7 +124,8 @@ def garden():
     pytest.importorskip("rasterio")
     from pipeline.landscape.gardens import Garden
 
-    garden = Garden(GARDEN, Place(PLACES / "clumber-park").library)
+    place = Place(PLACES / "clumber-park")
+    garden = Garden(GARDEN, place.library, place.grid)
     garden.features = [f for f in garden.features if f["properties"]["kind"] != "orchard"]
     return garden
 

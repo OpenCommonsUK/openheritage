@@ -36,7 +36,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 
 These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
 
-- **`extent`** is the whole area, as west, south, east and north on the British National Grid. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
+- **`extent`** is the whole area, as west, south, east and north on the place's grid, which `crs` names. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
 - **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do.
 - **`sentinel`** names a satellite picture for each season. Search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.

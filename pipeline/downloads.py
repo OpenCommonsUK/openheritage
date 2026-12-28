@@ -10,7 +10,6 @@ import shutil
 
 import numpy as np
 
-from .geo import to_lonlat
 from .outline import outline, surveyed
 from .place import DATA, guesses, organisations, place_list, read, read_package, sources_in
 
@@ -83,7 +82,7 @@ def write_walks(folder, place):
                     "id": walk["id"],
                     "geometry": {
                         "type": "MultiLineString",
-                        "coordinates": [np.round(to_lonlat(line), 6).tolist() for line in lines],
+                        "coordinates": [np.round(place.grid.to_lonlat(line), 6).tolist() for line in lines],
                     },
                     "properties": facts | {"how": ROUTE, "evidence": MAPPED, "guessed": [], "sources": ["openstreetmap"]},
                 },
@@ -120,7 +119,7 @@ def write_plants(folder, place):
     packed = read(folder / "plants.json")
     column = {name: np.frombuffer(base64.b64decode(packed[name]), kind) for name, kind in _PACKED.items()}
     corner = np.add(place.settings["origin"], (packed["west"], packed["south"]))
-    at = np.round(to_lonlat(np.stack([column["x"], column["y"]], -1) / 10 + corner), 6).tolist()
+    at = np.round(place.grid.to_lonlat(np.stack([column["x"], column["y"]], -1) / 10 + corner), 6).tolist()
     kinds = [_kind(name, place.library.plants[name]) for name in packed["kinds"]]
     features = [
         {

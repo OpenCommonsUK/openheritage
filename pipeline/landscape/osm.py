@@ -7,13 +7,12 @@ import numpy as np
 from shapely.geometry import LineString, Polygon
 from shapely.ops import polygonize, unary_union
 
-from ..geo import to_grid
-
 
 class Osm:
     """`nodes`, `ways` and `relations` hold the elements, and `tags` the tags of all three."""
 
-    def __init__(self, path):
+    def __init__(self, path, grid):
+        self.grid = grid
         elements = json.loads(path.read_text(encoding="utf-8"))["elements"]
         kind = {"node": "n", "way": "w", "relation": "r"}
         by_id = {f"{kind[e['type']]}{e['id']}": e for e in elements}
@@ -34,11 +33,11 @@ class Osm:
         return [self.nodes[n] for n in self.ways[way]]
 
     def point(self, node):
-        return to_grid(self.nodes[node])
+        return self.grid.to_grid(self.nodes[node])
 
     def _line(self, way):
         """A way as eastings and northings."""
-        return to_grid(self.lonlat(way))
+        return self.grid.to_grid(self.lonlat(way))
 
     def closed(self, way):
         return way in self.ways and len(self.ways[way]) > 3 and self.ways[way][0] == self.ways[way][-1]

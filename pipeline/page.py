@@ -6,7 +6,6 @@ import numpy as np
 from shapely.geometry import shape
 
 from .dates import in_words
-from .geo import to_grid, to_lonlat
 from .outline import outline
 from .place import guesses, organisations
 
@@ -30,7 +29,7 @@ def make_page(place, scene):
         "organisations": _organisations(facts),
         "location": place.facts["geometry"]["coordinates"],
         "extent": place.settings["extent"],
-        "frame": frame(place.settings["origin"], place.settings["extent"]),
+        "frame": frame(place.grid, place.settings["origin"], place.settings["extent"]),
         "sun": place.settings.get("sun", SUN),
         "view": place.settings.get("view") or _whole(place),
         "guide": _guide(place, scene),
@@ -48,19 +47,19 @@ def _organisations(facts):
     return [{key: known[slug][key] for key in ("id", "name", "website")} for slug in facts["organisations"]]
 
 
-def frame(origin, extent):
+def frame(national, origin, extent):
     """How to get from metres on the build's grid to metres on the web map at the origin, and back.
 
     The two are turned and stretched against each other by a tiny amount that changes across a place. Four
     second-order polynomials describe it to about a millimetre, which spares the map a projection library.
     """
-    longitude, latitude = to_lonlat(origin)
+    longitude, latitude = national.to_lonlat(origin)
     middle_x, middle_y = _mercator(np.array([longitude, latitude]))
     scale = 1 / (EARTH * np.cos(np.radians(latitude)))
     west, south, east, north = extent
     across, up = np.meshgrid(np.linspace(west, east, 13), np.linspace(south, north, 13))
     grid = np.stack([across.ravel(), up.ravel()], -1)
-    x, y = _mercator(np.array(to_lonlat(grid))).T
+    x, y = _mercator(np.array(national.to_lonlat(grid))).T
     flat = np.stack([(x - middle_x) / scale, (middle_y - y) / scale], -1)
     local = grid - origin
     to_flat, back = (np.linalg.lstsq(_terms(a), b, rcond=None)[0] for a, b in ((local, flat), (flat, local)))
@@ -92,7 +91,7 @@ def _whole(place):
     west, south, east, north = place.settings["extent"]
     zoom = np.log2(EARTH / max(east - west, north - south)) - 0.5
     return {
-        "center": to_lonlat([(west + east) / 2, (south + north) / 2]),
+        "center": place.grid.to_lonlat([(west + east) / 2, (south + north) / 2]),
         "zoom": round(float(zoom), 1),
         "pitch": 50,
         "bearing": 0,
@@ -117,9 +116,9 @@ def _guide(place, scene):
             ground = tags.get("ele", low[2])
             entry |= {"height": round(float(high[2] - ground), 1), "model": building.id}
         else:
-            low = high = to_grid(_middle(building.feature["geometry"]))
+            low = high = place.grid.to_grid(_middle(building.feature["geometry"]))
             entry["height"] = 3
-        entry["at"] = to_lonlat((low[:2] + high[:2]) / 2)
+        entry["at"] = place.grid.to_lonlat((low[:2] + high[:2]) / 2)
         entry.setdefault("view", {"center": entry["at"], "zoom": 18, "pitch": 55, "bearing": 0})
         if building.former:
             entry["group"] = "Former"

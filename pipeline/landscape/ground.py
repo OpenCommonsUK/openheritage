@@ -37,7 +37,7 @@ SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.9
 def run(job):
     """Writes ground, above and wood pictures for the whole place and its core, and one of each garden."""
     osm, seasons, trees = (
-        Osm(job.downloads / "osm.json"),
+        Osm(job.downloads / "osm.json", job.grid),
         np.load(job.downloads / "satellite.npz"),
         np.load(job.work / "trees.npz"),
     )

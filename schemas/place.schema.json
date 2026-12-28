@@ -8,8 +8,8 @@
     "$schema": {"type": "string"},
     "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "crs": {
-      "enum": ["EPSG:27700"],
-      "description": "The metre grid it is built on: the British National Grid. Northern Ireland and the Channel Islands need their own, which the build does not have yet."
+      "enum": ["EPSG:27700", "EPSG:2157"],
+      "description": "The metre grid it is built on: the British National Grid (EPSG:27700) in Great Britain, or Irish Transverse Mercator (EPSG:2157) in Northern Ireland. The Channel Islands need their own, which the build does not have yet."
     },
     "origin": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "The zero point of the build on that grid."},
     "extent": {
