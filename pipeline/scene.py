@@ -7,6 +7,7 @@ from .geo import compass
 from .gltf import read_glb
 from .mesh import Mesh
 
+TOWN = 500  # with more measured buildings than this, those outside the core are drawn plainly, or phones couldn't load them
 INSIDE = "inside-"  # what the rooms of a building are called, before its id
 
 
@@ -40,8 +41,10 @@ class Scene:
         self.mesh.feature(name)
         self.mesh.frame(x, y, 0, turn)
         self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
+        west, south, east, north = self.place.settings["core"]
+        self.mesh.plain = len(self.place.surveyed) > TOWN and not (west <= x <= east and south <= y <= north)
         shapes.draw_joined(self.mesh, parts)
-        self.mesh.door = False
+        self.mesh.door = self.mesh.plain = False
         blocks = [f["properties"] for f in features if f["properties"]["building:part"] == "yes"]
         self.info[name] = {
             "how": "laser",
