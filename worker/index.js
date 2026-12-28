@@ -2,7 +2,7 @@ import { BUILT } from '../build/site-version.js';
 import { csv } from './csv.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
-import { RELOAD, keepFiles, siteFile, versioned } from './files.js';
+import { RELOAD, siteFile, versioned } from './files.js';
 import { SITE, escaped, inScript, picture, position, schema } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
@@ -43,7 +43,6 @@ const SAFETY = {
 export default {
   async fetch(request, env) {
     const answer = await respond(request, env);
-    if (answer.headers.get('content-type')?.startsWith('text/html')) await keepFiles(env);
     for (const [name, value] of Object.entries(SAFETY)) answer.headers.set(name, value);
     return answer;
   },
