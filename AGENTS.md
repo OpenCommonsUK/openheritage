@@ -101,6 +101,7 @@ Find photographs with an open licence, the official list entry and any open surv
 - **Lengths** come from the outline on OpenStreetMap or the laser survey.
 - **Heights** come from the laser survey. Without one, count brick courses or storeys in a photograph, and mark `heights` as a guess.
 - **Details** such as windows, doors and mouldings come from photographs.
+- **Colours** of something that has gone can't be read from black and white photographs, because a red and a cream can come out as the same grey. Look for, in this order: a piece that survives, a written description, then a painting or a print from the time. Colours on old postcards and prints were usually added by hand, so call them a guess, and never use a program that colours photographs. Say how you know in `evidence`, beside `building:colour` and `roof:colour`.
 
 Check what each photograph really shows. Titles are often wrong.
 
@@ -159,7 +160,7 @@ For something carved or scanned, such as a statue, build it in Blender and save 
 - `sources` are names from the place's `datapackage.json`. Only `typical` and `guess` can do without.
 - `others` holds the answers of sources that disagree. Keep them, and use the best one as the fact.
 - A building with a shape needs `position`, `outline`, `heights` and `details`. `start_date`, `end_date` and `architect` need evidence wherever they are given. Any other fact can have it too.
-- Things in `guide.geojson` have `evidence` as well. They need `position`, and `start_date` if it is given.
+- Things in `guide.geojson` have `evidence` as well. They need `position`, and `start_date` if it is given. Give their `osm` ids whenever they are mapped, because `check --online` uses them to see that the marker is on the thing itself. Put a lake's marker well inside the water.
 - If only some of a thing is a guess, call it a guess and say which part in `note`.
 
 What happened to a building after it was built goes in `events`, oldest first, such as `{"date": "1912", "what": "burned", "sources": ["wikipedia"]}`. The schema lists the words for `what`.

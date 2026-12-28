@@ -17,6 +17,7 @@ CORNICE = 10.4;
 PARAPET = 11.35;
 IMPOST = 3.45;                 // where the arches begin to curve
 ARCH = 1.55;                   // their radius
+MIDDLE_BAYS = 7;               // arches and upper windows between the wings: three on each side of the crest
 TOWER = 2.4;                   // half its width
 TOWER_TOP = 15.6;
 
@@ -128,34 +129,34 @@ module middle() {
   to = [EAST[0], 14];
   openings() {
     material("weathered-stone") block(from, to, -0.6, CORNICE - 0.2);
-    bays(from, [to[0], from[1]], 5) { lower_window(); upper_window(); }
+    bays(from, [to[0], from[1]], MIDDLE_BAYS) { lower_window(); upper_window(); }
   }
   dressing(from, to, high = CORNICE - 0.2);
   roof(from, to, 2.6);
   open_arches();
 }
 
-// Five open arches between the wings, on pairs of columns, with a carved crest in the middle.
+// The open arches between the wings, on pairs of columns, with a carved crest over the one in the middle.
 module open_arches() {
   length = EAST[0] - WEST[1];
-  bay = length / 5;
-  radius = 1.4;
+  bay = length / MIDDLE_BAYS;
+  radius = 1.05;
   translate([WEST[1], FRONT + 1.9, 0]) {
     material("ashlar") {
       slab(0.5) difference() {
-        translate([0, 3.1]) square([length, 2.3]);
-        for (i = [0 : 4]) translate([bay * (i + 0.5), 3.1]) circle(radius, $fn = 32);
+        translate([0, IMPOST]) square([length, 5.4 - IMPOST]);
+        for (i = [0 : MIDDLE_BAYS - 1]) translate([bay * (i + 0.5), IMPOST]) circle(radius, $fn = 24);
       }
-      for (i = [0 : 4]) translate([bay * (i + 0.5), 0, 3.1]) slab(0.05, 0.08) difference() {
-        circle(radius + 0.22, $fn = 32);
-        circle(radius, $fn = 32);
+      for (i = [0 : MIDDLE_BAYS - 1]) translate([bay * (i + 0.5), 0, IMPOST]) slab(0.05, 0.08) difference() {
+        circle(radius + 0.18, $fn = 24);
+        circle(radius, $fn = 24);
         translate([-3, -6]) square(6);
       }
-      for (i = [0 : 5]) translate([min(max(bay * i, 0.25), length - 0.25), 0.25, 0]) {
-        for (dx = i == 0 || i == 5 ? [0] : [-0.24, 0.24]) translate([dx, 0, 0]) {
-          box([-0.22, -0.24, -0.6], [0.22, 0.24, 0.5]);
-          translate([0, 0, 0.49]) turned([[0.21, 0], [0.17, 0.1], [0.14, 2.15], [0.2, 2.3]], sides = 8);
-          box([-0.24, -0.3, 2.78], [0.24, 0.3, 3.12]);
+      for (i = [0 : MIDDLE_BAYS]) translate([min(max(bay * i, 0.25), length - 0.25), 0.25, 0]) {
+        for (dx = i == 0 || i == MIDDLE_BAYS ? [0] : [-0.2, 0.2]) translate([dx, 0, 0]) {
+          box([-0.19, -0.24, -0.6], [0.19, 0.24, 0.5]);
+          translate([0, 0, 0.49]) turned([[0.18, 0], [0.15, 0.1], [0.13, 2.5], [0.18, 2.65]], sides = 8);
+          box([-0.2, -0.3, 3.13], [0.2, 0.3, IMPOST + 0.02]);
         }
       }
       box([0, -0.2, 5.39], [length, 0.6, 5.6]);
@@ -236,17 +237,21 @@ module north_side() {
   }
 }
 
+// Red brick, as in a print of about 1900 that was coloured by hand. Photographs of 1908 can't settle it, because the red
+// sandstone spire of the chapel comes out pale grey in them, much like the cream stone of the house.
 module chimneys() {
   // Where each stands, and how high it goes.
   for (c = [[-30, 0, 13.2], [-21.8, -1.7, 14.6], [-12, 3, 14.2], [-7, 6, 14.8], [2.4, 1, 14.4], [10.5, -2, 13.8], [8, 9, 14.2], [16, 6, 14.2], [16, 14, 14], [16.5, 23, 14]])
     translate([c[0], c[1], CORNICE - 1]) {
       height = c[2] - CORNICE + 1;
-      material("weathered-stone") box([-0.8, -0.5, 0], [0.8, 0.5, height]);
-      material("ashlar") for (band = [[0.12, height - 0.75, height - 0.6], [0.16, height - 0.2, height]])
+      material("brick") for (band = [[0, 0, height], [0.12, height - 0.75, height - 0.6], [0.16, height - 0.2, height]])
         box([-0.8 - band[0], -0.5 - band[0], band[1]], [0.8 + band[0], 0.5 + band[0], band[2]]);
       material("clay-pot") for (x = [-0.5, 0, 0.5]) translate([x, 0, height - 0.05]) cylinder(d1 = 0.3, d2 = 0.24, h = 0.5, $fn = 8);
     }
-  // A little open turret on the roof, behind the arches.
+}
+
+// A little open turret on the roof, behind the arches.
+module turret() {
   translate([-1.5, 10, CORNICE]) {
     material("ashlar") {
       box([-0.8, -0.8, 0], [0.8, 0.8, 2.6]);
@@ -276,10 +281,13 @@ module terrace() {
   material("ashlar") for (i = [0 : 6]) box([steps - 2.3, y - 0.3 - 0.36 * (i + 1), -1.6], [steps + 2.3, y + 0.2, -0.17 * i]);
 }
 
-west_wing();
-middle();
-east_wing();
-east_range();
-north_side();
-chimneys();
-terrace();
+part("house") {
+  west_wing();
+  middle();
+  east_wing();
+  east_range();
+  north_side();
+  turret();
+  terrace();
+}
+part("chimneys") chimneys();
