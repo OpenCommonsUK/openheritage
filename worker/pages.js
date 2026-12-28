@@ -1,6 +1,6 @@
 // The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
 import { listing } from '../site/js/credits.js';
-import { PAGE, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
+import { PAGE, byName, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, layout, link, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -134,6 +134,14 @@ ${found.length ? paged(found, url) : ''}`;
   });
 }
 
+// The ways to sort the places of a nation or an organisation. They are in order of name already, and stay so within each area.
+// There is no sort by age, because one in six places has no period.
+const SORTS = {
+  name: ['Name', (places) => places],
+  area: ['Area', (places) => [...places].sort((a, b) => byName(a.council || a.country, b.council || b.country))],
+  '3d': ['3D models first', (places) => [...places].sort((a, b) => b.modelled - a.modelled)],
+};
+
 // A nation or an organisation, whichever `kind` says, with the places in it. They can be narrowed down by the other one.
 export function group(all, bar, url, kind, id) {
   const [groups, others, other] =
@@ -148,11 +156,19 @@ export function group(all, bar, url, kind, id) {
     .sort((a, b) => b.places.length - a.places.length);
   const part = parts.find((o) => o.id === url.searchParams.get(other)); // anything else in the address is taken no notice of
   const path = `/${kind}/${id}`;
+  const showing = part?.places || every;
+  const sorts = Object.keys(SORTS).filter((key) => key !== '3d' || showing.some((p) => p.modelled));
+  const asked = url.searchParams.get('sort');
+  const sort = sorts.includes(asked) ? asked : 'name';
+  const to = (part, sort) => {
+    const query = new URLSearchParams({ ...(part && { [other]: part.id }), ...(sort !== 'name' && { sort }) });
+    return escaped(path + (query.size ? `?${query}` : ''));
+  };
   const choice = (href, name, n, on) =>
     `<a href="${href}"${on ? ' aria-current="true"' : ''}>${escaped(name)} <span>${count(n)}</span></a>`;
   const choices = [
-    choice(path, 'All', every.length, !part),
-    ...parts.map((o) => choice(`${path}?${other}=${o.id}`, o.name, o.places.length, o === part)),
+    choice(to(null, sort), 'All', every.length, !part),
+    ...parts.map((o) => choice(to(o, sort), o.name, o.places.length, o === part)),
   ];
   const description =
     kind === 'nation'
@@ -166,9 +182,10 @@ export function group(all, bar, url, kind, id) {
   const main = `${breadcrumb([])}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
-<p>${many((part?.places || every).length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
+<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
 ${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
-${paged(part?.places || every, url, part ? 'both' : kind)}
+${showing.length > 1 ? `<nav class="sort" aria-label="Sort"><span class="muted">Sort by</span>${sorts.map((key) => `<a href="${to(part, key)}"${key === sort ? ' aria-current="true"' : ''}>${SORTS[key][0]}</a>`).join('')}</nav>` : ''}
+${paged(SORTS[sort][1](showing), url, part ? 'both' : kind)}
 ${data(`${path}.json`)}`;
   return layout({
     title: `${it.name} - OpenHeritage`,

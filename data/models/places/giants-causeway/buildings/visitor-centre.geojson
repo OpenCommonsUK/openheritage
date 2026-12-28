@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-centre",
+  "geometry": {"type": "Point", "coordinates": [-6.51648177, 55.232852]},
+  "properties": {
+    "name": "Giant's Causeway Visitor Centre",
+    "group": "Buildings",
+    "osm": "w298761019",
+    "building": "museum",
+    "architect": "Heneghan Peng Architects",
+    "start_date": "2012",
+    "ele": 44.4,
+    "description": "The visitor centre is a fold in the land. Its roof is a field that runs down to the ground on the side by the hotel, and its open edges stand on columns of basalt. The centre before it was built in 1986 and burned down in 2000.",
+    "how": "The north of the roof is measured by laser, and is part of the ground on this map. The rest is drawn between that and the two fronts, whose heights are worked out from a photograph to about half a metre. The columns are measured from it for the first 35 m of the east front, and repeat after that. The ground beside the west front is only known every 10 metres, so it stands higher here than it does in life.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["northern-ireland-coastal-survey", "wikimedia-commons"],
+        "note": "The south of the roof. The north is measured by laser, and the two fronts are from a photograph"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Most of the columns, the ways in and out, and the east end of the southern skylight. The rest is from a photograph"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "dezeen"]},
+      "architect": {"basis": "recorded", "sources": ["dezeen"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "dezeen"]}
+    },
+    "view": {"center": [-6.51667945, 55.23311677], "zoom": 17.9, "pitch": 66, "bearing": -22},
+    "photos": ["commons-25163442", "commons-125348332"]
+  },
+  "model": {"file": "visitor-centre.scad", "turn": 44.7}
+}

@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "causeway-school",
+  "geometry": {"type": "Point", "coordinates": [-6.51402804, 55.23330195]},
+  "properties": {
+    "name": "Causeway School",
+    "group": "Buildings",
+    "osm": "w298758638",
+    "listing": ["DfC HB05/08/013"],
+    "building": "school",
+    "architect": "Clough Williams-Ellis",
+    "start_date": "1915",
+    "ele": 52.4,
+    "description": "The Macnaghten family built this school in memory of Lord Macnaghten of Runkerry, to a design by Clough Williams-Ellis, who later built the village of Portmeirion in Wales. It closed as a school in 1962, and was a museum afterwards.",
+    "how": "The outline is from OpenStreetMap and the ground from the national survey's heights. The gable, the turret and the windows are scaled from one photograph taken from the car park, so heights could be a metre out. Nothing shows the other sides, so they are plain. The windows have blue frames, which aren't drawn.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons", "northern-ireland-heights"], "note": "Scaled from the width of the gable in one photograph"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back, the sides and the lower ranges. The front is from a photograph"},
+      "start_date": {"basis": "recorded", "sources": ["causeway-coastal-route"]},
+      "architect": {"basis": "recorded", "sources": ["causeway-coastal-route"]},
+      "description": {"basis": "recorded", "sources": ["causeway-coastal-route", "wikimedia-commons"]},
+      "listing": {"basis": "recorded", "sources": ["northern-ireland-listed-buildings"]}
+    },
+    "events": [{"date": "1962", "what": "other", "note": "Closed as a school", "sources": ["causeway-coastal-route"]}],
+    "view": {"center": [-6.5141553, 55.23334663], "zoom": 18.6, "pitch": 66, "bearing": 58},
+    "photos": ["commons-118014955", "commons-161118108"]
+  },
+  "model": {"file": "causeway-school.scad", "turn": 26.5}
+}

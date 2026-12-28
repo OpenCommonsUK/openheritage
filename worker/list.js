@@ -2,7 +2,7 @@
 export const PAGE = 100; // places in one page of a list
 const MINUTE = 60_000;
 const FILES = ['places.geojson', 'organisations.json'];
-const byName = new Intl.Collator('en', { numeric: true }).compare;
+export const byName = new Intl.Collator('en', { numeric: true }).compare;
 let kept; // reading the lists takes a while, so they are kept between requests, and once a minute we ask if they have changed
 
 export const forget = () => (kept = null); // for the tests

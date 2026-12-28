@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "crs": "EPSG:2157",
+  "origin": [694700, 944600],
+  "extent": [693200, 943200, 696200, 946200],
+  "core": [694100, 943700, 695600, 945300],
+  "view": {"center": [-6.508101, 55.240515], "zoom": 15.9, "pitch": 66, "bearing": 128},
+  "laser": {"survey": 2021},
+  "sentinel": {
+    "spring": "S2B_29UPB_20260429_0_L2A",
+    "summer": "S2B_29UPB_20250713_0_L2A",
+    "autumn": "S2A_29UPB_20241001_0_L2A",
+    "winter": "S2A_29UPB_20230120_0_L2A"
+  },
+  "sun": {"azimuth": 280, "altitude": 28},
+  "osm_relation": 15917627,
+  "sea": -0.3,
+  "guide": [
+    "grand-causeway",
+    "middle-causeway",
+    "little-causeway",
+    "giants-gate",
+    "giants-boot",
+    "the-organ",
+    "amphitheatre",
+    "aird-snout",
+    "portnaboe",
+    "port-ganny",
+    "port-noffer",
+    "visitor-centre",
+    "causeway-hotel",
+    "causeway-school",
+    "the-nook"
+  ],
+  "walks": [
+    {"id": "blue-trail", "name": "Blue Trail", "osm": "r9749721"},
+    {"id": "red-trail", "name": "Red Trail", "osm": "r9749722"},
+    {"id": "green-trail", "name": "Green Trail", "osm": "r9749720"},
+    {"id": "yellow-trail", "name": "Yellow Trail", "osm": "r19670457"}
+  ]
+}

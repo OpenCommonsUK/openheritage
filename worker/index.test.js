@@ -135,6 +135,22 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.equal((await ask('/nation/wales/?page=2', listed)).headers.get('location'), '/nation/wales?page=2');
 });
 
+test('the places of a nation or an organisation can be sorted, and the choice is in the address', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  const order = async (path) => [...(await text(path)).matchAll(/<b><a href="\/place\/([a-c])/g)].map(([, id]) => id).join('');
+  assert.equal(await order('/organisation/b-trust'), 'cb');
+  assert.equal(await order('/organisation/b-trust?sort=area'), 'cb'); // Tyrone, then Wales, which stands in for its area
+  assert.equal(await order('/organisation/a-trust'), 'ba');
+  assert.equal(await order('/organisation/a-trust?sort=area'), 'ab');
+  assert.equal(await order('/organisation/a-trust?sort=3d'), 'ab');
+  assert.equal(await order('/organisation/a-trust?sort=constructor'), 'ba');
+  const sorted = await text('/organisation/a-trust?sort=area');
+  assert.match(sorted, /<a href="\/organisation\/a-trust\?sort=area" aria-current="true">Area<\/a>/);
+  assert.match(sorted, /<a href="\/organisation\/a-trust\?nation=wales&#38;sort=area">Wales/);
+  assert.match(sorted, /rel="canonical" href="https:\/\/openheritage.uk\/organisation\/a-trust"/);
+  assert.doesNotMatch(await text('/organisation/b-trust'), /3D models first/); // it has none
+});
+
 test('long lists are in pages', async () => {
   const [, , last] = listed['places.geojson'].features;
   const features = Array.from({ length: 101 }, (_, i) => ({
@@ -182,6 +198,47 @@ test('the sources of the list have a page, which every page links to', async () 
   assert.doesNotMatch(text, /undefined|\[object|{year}|{month}/);
   const json = await (await ask('/sources.json', listed)).json();
   assert.ok(json.sources.length > 5 && json.attribution);
+});
+
+test('the sitemaps list every page once, at the address it says is its own', async () => {
+  const files = {
+    ...listed,
+    'place/a-place/latest.json': all,
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': { sources: [], photos: {} },
+  };
+  const locs = async (path, from = files) => {
+    const answer = await ask(path, from);
+    assert.equal(answer.headers.get('content-type'), 'application/xml; charset=utf-8');
+    return [...(await answer.text()).matchAll(/<loc>https:\/\/openheritage\.uk(.*?)<\/loc>/g)].map(([, at]) => at);
+  };
+  const index = await locs('/sitemap.xml');
+  assert.deepEqual(index, ['/sitemap-pages.xml', '/sitemap-place-a-place.xml']);
+  const pages = (await Promise.all(index.map((path) => locs(path)))).flat();
+  assert.deepEqual(pages.toSorted(), [
+    '/',
+    '/nation/england',
+    '/nation/northern-ireland',
+    '/nation/wales',
+    '/organisation/a-trust',
+    '/organisation/b-trust',
+    '/place/a-place',
+    '/place/a-place/sources',
+    '/place/a-place/the-barn',
+    '/place/a-place/walk/the-lake',
+    '/place/b-place',
+    '/place/c-place',
+    '/places',
+    '/sources',
+  ]);
+  for (const path of pages) {
+    const answer = await ask(path, files);
+    assert.equal(answer.status, 200, path);
+    assert.ok((await answer.text()).includes(`<link rel="canonical" href="https://openheritage.uk${path}"`), path);
+  }
+  assert.deepEqual(await locs('/sitemap-place-a-place.xml', listed), ['/place/a-place']); // its files haven't been sent yet
+  for (const path of ['/sitemap-place-b-place.xml', '/sitemap-place-x.xml', '/sitemap-x.xml'])
+    assert.equal((await ask(path, files)).status, 404, path);
 });
 
 test('a place shows the map once everything is published', async () => {

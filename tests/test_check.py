@@ -105,6 +105,14 @@ def test_two_files_cannot_claim_the_same_id(folder, ids):
     assert "is in another.geojson already. If they are the same building, keep one file" in problems(folder)
 
 
+def test_a_building_is_not_furniture_too(folder):
+    change(folder / SUNDIAL, lambda f: f["properties"].update(osm="n1"))
+    tags = {"osm": "n1", "barrier": "gate", "ele": 37, "direction": 0}
+    gate = {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-1.06, 53.26]}, "properties": tags}
+    (folder / "furniture.geojson").write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": [gate]}))
+    assert "n1 is in sundial.geojson already, so it would be drawn twice" in problems(folder)
+
+
 def test_one_list_entry_can_cover_two_buildings(folder):
     shutil.copy(folder / SUNDIAL, folder / "buildings/another.geojson")
     change(folder / "buildings/another.geojson", lambda f: f.update(id="another"))
