@@ -51,6 +51,7 @@ ${bar}
   </nav>
   <h1>Sources, credits and licence</h1>
   <p>The model, ground picture and data are released under the ${terms('ODbL-1.0')}. If you use them, credit OpenStreetMap contributors and the sources below. No copyrighted map or photo was traced.</p>
+  <p>The logos of the organisations that look after places belong to them and are not part of the ODbL data. Showing one does not mean that the organisation supports this site.</p>
   <h2>Sources</h2>
   <ul class="sources">
   ${page.sources.map(source).join('\n  ')}

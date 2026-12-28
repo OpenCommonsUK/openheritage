@@ -6,6 +6,7 @@ import numpy as np
 
 from .dates import in_words
 from .geo import to_grid, to_lonlat
+from .place import organisations
 
 EARTH = 40075016.68557849  # metres round the equator on the web map
 SUN = {"azimuth": 180, "altitude": 45}
@@ -23,6 +24,7 @@ def make_page(place, scene):
         "name": facts["name"],
         "description": facts.get("description", ""),
         "websites": facts.get("websites", []),
+        "organisations": _organisations(facts),
         "location": place.facts["geometry"]["coordinates"],
         "extent": place.settings["extent"],
         "frame": frame(place.settings["origin"], place.settings["extent"]),
@@ -36,6 +38,12 @@ def make_page(place, scene):
         "sources": place.package["sources"],
         "plants": place.library.plants,
     }
+
+
+def _organisations(facts):
+    """Who looks after it. The map shows each one's logo, from site/logos/<id>.svg."""
+    known = organisations()
+    return [{key: known[slug][key] for key in ("id", "name", "website")} for slug in facts["organisations"]]
 
 
 def frame(origin, extent):

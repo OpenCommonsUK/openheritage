@@ -6,7 +6,7 @@ import pytest
 
 from pipeline.page import make_page
 from pipeline.pages import pages
-from pipeline.place import PLACES, Place
+from pipeline.place import PLACES, ROOT, Place, organisations
 from pipeline.scene import Scene
 
 
@@ -59,3 +59,17 @@ def test_photographs_say_their_licence_and_who_took_them(made):
         assert image["acquireLicensePage"].startswith("https://")
     assert "https://creativecommons.org/licenses/by-sa/2.0/" in {image.get("license") for image in chapel["image"]}
     assert "null" not in json.dumps(made)
+
+
+def test_every_organisation_has_a_logo_the_map_can_show():
+    logos = {path.stem: path.read_text(encoding="utf-8") for path in (ROOT / "site" / "logos").glob("*.svg")}
+    assert set(logos) == set(organisations())
+    for name, logo in logos.items():
+        assert all(f' {size}="' in logo.split(">")[0] for size in ("width", "height", "viewBox")), name
+        assert "<script" not in logo and "<image" not in logo, name
+
+
+def test_the_map_is_told_who_looks_after_a_place():
+    place = Place(PLACES / "clumber-park")
+    trust = {"id": "national-trust", "name": "National Trust", "website": "https://www.nationaltrust.org.uk/"}
+    assert make_page(place, Scene(place).everything())["organisations"] == [trust]

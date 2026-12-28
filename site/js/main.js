@@ -61,6 +61,8 @@ async function words() {
   if (official.length)
     $('websites').replaceChildren(official.length > 1 ? 'Official websites: ' : 'Official website: ', many(official));
   $('websites').hidden = !official.length;
+  // A place that was published before there were logos doesn't say who looks after it here.
+  $('organisations').replaceChildren(...(D.organisations || []).map(lookedAfterBy));
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
   $('tour').hidden = !D.tour.length;
   lists();
@@ -571,6 +573,14 @@ function lists() {
 }
 const link = (href, t) => el('a', { href, target: '_blank', rel: 'noopener', textContent: t });
 const many = (links) => (links.length ? el('span', {}, ...links.flatMap((l, i) => (i ? [', ', l] : [l]))) : null);
+// The logos belong to the organisations. docs/logos.md says what they can be used for.
+const lookedAfterBy = ({ id, name, website }) => {
+  const logo = el('img', { src: `/logos/${id}.svg`, alt: '' }),
+    to = link(website, `Looked after by ${name}`);
+  logo.onerror = () => logo.remove();
+  to.append(logo);
+  return to;
+};
 const osmLinks = (ids) =>
   many(
     split(ids)
