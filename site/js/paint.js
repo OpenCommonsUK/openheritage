@@ -358,6 +358,7 @@ const P = {
   ],
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
+  browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
   lead: [
     3,
     3,
