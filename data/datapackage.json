@@ -46,8 +46,8 @@
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0",
       "accessed": "2026-12"
     },
-    {"name": "openstreetmap", "used_for": "Locations, OpenStreetMap ids and names in other languages", "accessed": "2026-12"},
-    {"name": "wikidata", "used_for": "Locations, ids and facts", "accessed": "2026-12"},
+    {"name": "openstreetmap", "used_for": "Locations, OpenStreetMap ids, names in other languages and some website addresses", "accessed": "2026-12"},
+    {"name": "wikidata", "used_for": "Locations, ids, facts and some website addresses", "accessed": "2026-12"},
     {
       "name": "wikipedia-and-dbpedia",
       "title": "Wikipedia and DBpedia",
@@ -63,6 +63,13 @@
       "used_for": "Checking the list of churches only",
       "license": "facts-only",
       "accessed": "2026-12"
+    },
+    {
+      "name": "sitemaps-of-the-organisations",
+      "title": "Sitemaps of the National Trust, English Heritage, Historic Environment Scotland, Cadw, the Friends of Friendless Churches and the Department for Communities",
+      "used_for": "Addresses of places' official web pages. Nothing else was taken from them",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
     },
     {
       "name": "charity-and-company-registers",

@@ -181,7 +181,7 @@ export function group(all, bar, url, kind, id) {
       ? `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`
       : `${many(every.length)} looked after by ${it.name}, with what each one is and where.`;
   const elsewhere = [
-    it.website && `<a href="${escaped(it.website)}">${escaped(new URL(it.website).hostname.replace(/^www\./, ''))}</a>`,
+    it.website && `<a href="${escaped(it.website)}">${escaped(host(it.website))}</a>`,
     ...(it.records || []).map((at) => link(at, at.includes('opencompanies') ? 'OpenCompanies' : 'OpenCharities')),
   ].filter(Boolean);
   const seen = new URLSearchParams({ [kind]: id, ...(part && { [other]: part.id }) });
@@ -218,6 +218,13 @@ const wikipediaLink = (page) => {
   return link(`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`, 'Wikipedia');
 };
 
+const host = (url) => new URL(url).hostname.replace(/^www\./, '');
+// A place's page on an official website, with the icon of the organisation whose site it is. site/js/main.js does the same on the map.
+const website = (url, organisations) => {
+  const whose = organisations.find((o) => host(o.website) === host(url));
+  return `${whose ? icon(whose.id) : ''}${link(url, host(url))}`;
+};
+
 // A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
 export function facts(all, bar, place) {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
@@ -230,10 +237,10 @@ export function facts(all, bar, place) {
     ['Period', place.period && escaped(place.period)],
     ['Kind', place.tags && escaped(place.tags.join(', ').replace(/^./, (c) => c.toUpperCase()))],
     ['Listing', (place.listing || []).map((n) => (listing(n) ? link(listing(n), n) : escaped(n))).join(', ')],
+    ['Official website', (place.websites || []).map((at) => website(at, organisations)).join('<br />')],
     [
       'Read more',
       [
-        ...(place.websites || []).map((at) => link(at, new URL(at).hostname.replace(/^www\./, ''))),
         place.wikipedia && wikipediaLink(place.wikipedia),
         place.wikidata && link(`https://www.wikidata.org/wiki/${place.wikidata}`, 'Wikidata'),
         place.osm && osmLink(place.osm),
@@ -264,6 +271,7 @@ ${data(`${path}.json`)}`;
       ...(names.length && { alternateName: names.map(([lang, name]) => ({ '@language': lang, '@value': name })) }),
       description: place.description,
       url: SITE + path,
+      ...(place.websites && { sameAs: place.websites }),
       geo: { '@type': 'GeoCoordinates', ...geo },
     });
   return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main });
