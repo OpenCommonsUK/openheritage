@@ -28,6 +28,10 @@ ${picture()}`;
 export const position = ({ latitude, longitude }) =>
   `<meta name="geo.position" content="${latitude}; ${longitude}" /><meta name="ICBM" content="${latitude}, ${longitude}" />`;
 
+// Words to be copied, with a button for it that site/js/data.js brings to life. `copy` can be 'wrap', for words and not code.
+export const block = (text, copy) =>
+  `<div class="code${copy === 'wrap' ? ' wrap' : ''}">${copy ? '<button type="button" class="copy" hidden>Copy</button>' : ''}<pre tabindex="0"><code>${escaped(text)}</code></pre></div>`;
+
 export const breadcrumb = (trail) =>
   `<nav class="breadcrumb" aria-label="Breadcrumb">
     <ol>
@@ -94,6 +98,7 @@ ${
       <a href="/">Home</a>
       <a href="/places">Map</a>
       <a href="/data">Data</a>
+      <a href="/contribute">Contribute</a>
       <a href="/sources">Sources</a>
       <a href="https://opencommons.uk/privacy">Privacy</a>
     </nav>
