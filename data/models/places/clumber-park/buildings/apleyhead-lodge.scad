@@ -2,8 +2,8 @@ use <openheritage-1.scad>
 
 // An arch over the road, an open row of columns on each side, and curved walls that hide two lodges. The road runs along y.
 // Plan and heights are from the laser survey, and the fronts are drawn from photographs. Back and front are the same.
-// Each lodge is two curved ranges, one room deep, with a roof that slopes down away from the road. Nobody has
-// photographed them from behind, so the walls there are plain.
+// Each lodge is two curved ranges, one room deep, with a roof that slopes down away from the road. We
+// found no open photograph from behind, so the walls there are plain.
 MIDDLE = [-0.5, -0.5];       // the laser survey puts the arch here
 STRETCH = 1.05;              // from the heights in the photographs to those the laser measured
 ARCH_HALF = 3.3;             // half the width of the block with the arch in it

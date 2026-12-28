@@ -14,12 +14,16 @@
     "start_date": "1886/1889",
     "ele": 36.61,
     "description": "G. F. Bodley built this chapel for the seventh Duke of Newcastle in white stone and red Runcorn sandstone, on the scale of a small cathedral. Four crocketed pinnacles and flying buttresses carry an open octagon, and the spire rises from it to 53 m (175 ft).",
-    "how": "Modelled by hand. The spire, tower, ridges and plan are measured from the laser scan, which found the tip at 53.7 m. The red and cream stonework, windows, buttresses and lantern are drawn from photographs. Carving is simplified.",
+    "how": "The plan, ridges, eaves, buttresses, tower and spire are measured from the laser survey, which found the tip at 53.7 m. Windows, doors, mouldings, bands of cream and red stone, statues, parapets and the lantern are drawn from photographs of the south and west sides. Carving is simplified.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Carving is simplified"},
+      "details": {
+        "basis": "guess",
+        "note": "The windows and details of the north side, the east window, the patterns of the tracery, the figures in the niches and the depths of recesses. Heights and widths of windows are right to about 0.3 m. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
       "start_date": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]},
       "architect": {
         "basis": "recorded",

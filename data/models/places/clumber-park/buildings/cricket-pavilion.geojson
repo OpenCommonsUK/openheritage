@@ -10,12 +10,12 @@
     "building": "pavilion",
     "ele": 47.55,
     "description": "A thatched pavilion beside the cricket pitch, with walls of split branches laid in a chequered pattern of light and dark squares.",
-    "how": "Plan and roof heights from the laser scan. The thatch, chequered walls and porch are drawn from photographs.",
+    "how": "Plan and roof heights come from the laser survey, which also shows a gable at the back. The thatch, chequered walls and porch are drawn from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+      "details": {"basis": "guess", "note": "The windows and the gable wall at the back. The rest is from photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-110772815", "commons-13213811", "commons-9199623"],
     "view": {"center": [-1.06775719, 53.26695192], "zoom": 20, "pitch": 68, "bearing": 50}

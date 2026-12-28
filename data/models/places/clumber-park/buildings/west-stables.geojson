@@ -12,12 +12,16 @@
     "start_date": "17XX",
     "ele": 37.22,
     "description": "A 15-bay brick range with a carriage arch under a pediment and a square clock tower above the roof.",
-    "how": "Height from the laser scan. The blue dials, quoins and open cupola are drawn from photographs.",
+    "how": "Plan and heights come from the laser survey. The front, the carriage arch, the blue dials and the open cupola are drawn from photographs. The dormers behind are where the laser shows them, and the other windows there are a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "note": "The windows at the back and sides, and the walls of the low buildings behind. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "photos": ["commons-14432762", "commons-12929085", "commons-13798932", "commons-13602487", "commons-120963588"],
