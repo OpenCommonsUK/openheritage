@@ -231,49 +231,24 @@ def check_shared(report):
                     report.problem(path, f"paint {paint!r} isn't in site/js/paint.js. Leave it out for a plain colour")
     if not report.problems:
         library = Library()
-        for name, parts in library.parts.items():
-            check_parts(SHARED / "parts" / name / "part.json", parts, library, report)
+        for path in sorted((SHARED / "parts").glob("*/part.json")):
+            check_part(path.with_name("part.scad"), library, report)
+
+
+def check_part(path, library, report):
+    """See that a shared part can be drawn, by the name that a building would use."""
+    if not path.exists():
+        report.problem(path, "isn't there. It holds the part's shape")
+        return
+    try:
+        scad.draw_part(path.parent.name, library)
+    except Problem as problem:
+        report.problem(path, str(problem))
 
 
 def check_slug(folder, report):
     if not SLUG.fullmatch(folder.name):
         report.problem(folder, "folder names use lower-case letters, numbers and single hyphens")
-
-
-def check_parts(path, parts, library, report, before=""):
-    """What the schema can't say: that names exist, and that shapes make sense."""
-    for i, part in enumerate(parts):
-        where = f"{before}part {i + 1} ({part['shape']})"
-        for name in _materials_in(part):
-            if name not in library.materials:
-                report.problem(path, _missing(name, library.materials, "materials"), where)
-        if part["shape"] == "shared" and part["part"] not in library.parts:
-            report.problem(path, _missing(part["part"], library.parts, "parts"), where)
-        if part["shape"] in ("wall", "gable-end", "band", "moulding", "bar") and part["from"] == part["to"]:
-            report.problem(path, "starts and ends at the same point", where)
-        if part["shape"] in ("box", "house", "shed") and any(a >= b for a, b in zip(part["from"], part["to"])):
-            report.problem(path, "'to' must be larger than 'from' in every direction", where)
-        if part["shape"] == "mesh":
-            if max(i for face in part["faces"] for i in face) >= len(part["points"]):
-                report.problem(path, f"has a face with a point number over {len(part['points']) - 1}, the last one", where)
-            if "uv" in part and [len(f) for f in part["uv"]] != [len(f) for f in part["faces"]]:
-                report.problem(path, "'uv' needs one pair for every corner of every face", where)
-
-
-def _materials_in(value):
-    if isinstance(value, dict):
-        for key, inner in value.items():
-            if key in ("material", "top", "walls", "roof", "cap", "coping", "back", "reveal") and isinstance(inner, str):
-                yield inner
-            elif isinstance(inner, (dict, list)):
-                yield from _materials_in(inner)
-    elif isinstance(value, list):
-        for inner in value:
-            yield from _materials_in(inner)
-
-
-def _missing(name, known, kind):
-    return f"{name!r} isn't in data/models/shared/{kind}. {schema.nearest(name, known)}"
 
 
 # A place
@@ -386,12 +361,7 @@ def check_building(place, building, report):
 
     if not model:
         return
-    before = len(report.problems)
-    for section in model.get("sections", []):
-        check_parts(path, section["parts"], place.library, report, f'section "{section["name"]}", ')
-    if building.shape and not check_shape(place, building, report):
-        return
-    if len(report.problems) == before:
+    if check_shape(place, building, report):
         check_drawing(place, building, report)
 
 

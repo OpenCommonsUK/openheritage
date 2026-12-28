@@ -197,4 +197,10 @@ Begin the file with `use <name.scad>`, and the module has its name with `_` for 
 
 | Name | What it is |
 | --- | --- |
+| `bench` | A plain wooden park bench, about 1.6 m long. Its front faces -y. |
+| `field-gate` | A five-bar style wooden gate between two posts, 3.4 m apart. |
+| `guidepost` | A wooden post with a sign. |
+| `notice-board` | A wooden board on a post. |
+| `picnic-table` | A wooden table with a bench along each side. |
+| `post-box` | A red pillar box. |
 | `stone-urn` | A stone urn about 1 m high, for terraces and parapets. |

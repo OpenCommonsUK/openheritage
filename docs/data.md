@@ -37,7 +37,7 @@ Every page describes itself in [schema.org](https://schema.org) terms, as JSON-L
 - **`known`**, on plants, says how sure we are. The top of the file explains each value. Only "recorded" means that somebody noted that tree or row.
 - **`photos`** are ids from `credits.json`. They begin with where the photo is from, such as `commons` for Wikimedia Commons. The photographs have their own licences and aren't part of the data.
 
-The shapes that a model is made from are left out, because their format may still change. They are in each building's file in this repository.
+The shapes that a model is made from are left out. They are in the [OpenSCAD](openscad.md) file beside each building's file in this repository.
 
 New fields may be added, but existing ones keep their names and meaning. The JSON Schemas are [published-place](../schemas/published-place.schema.json), [published-organisations](../schemas/published-organisations.schema.json), [published-features](../schemas/published-features.schema.json) and [published-credits](../schemas/published-credits.schema.json).
 

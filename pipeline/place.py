@@ -104,10 +104,6 @@ class Library:
         return {name: file["materials"][0] for name, file in self._each("materials", "material.gltf").items()}
 
     @cached_property
-    def parts(self):
-        return {name: file["parts"] for name, file in self._each("parts", "part.json").items()}
-
-    @cached_property
     def plants(self):
         return self._each("plants", "plant.json")
 

@@ -38,7 +38,7 @@ class Scene:
         self.mesh.feature(name)
         self.mesh.frame(x, y, 0, turn)
         self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
-        shapes.draw_joined(self.mesh, parts, self.place.library.parts)
+        shapes.draw_joined(self.mesh, parts)
         self.mesh.door = False
         blocks = [f["properties"] for f in features if f["properties"]["building:part"] == "yes"]
         self.info[name] = {
@@ -63,13 +63,9 @@ class Scene:
             drawn = scad.draw(building.shape, self.place.library, building.parts, wanted)
             for face in drawn.faces(self.place.library):
                 mesh.face(*face)
-        elif building.shape:
+        else:
             for face in read_glb(building.shape, self.place.library.materials, building.parts, wanted):
                 mesh.face(*face)
-        for section in model.get("sections", []):
-            for copy in section.get("copies", [section]):
-                with mesh.shifted(copy.get("at", (0, 0, 0)), copy.get("turn", 0)):
-                    shapes.draw(mesh, section["parts"], self.place.library.parts)
         self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "name": building.tags["name"]}
         self.info[building.id] |= {"note": building.tags["how"], **building.ids}
 
@@ -85,15 +81,21 @@ class Scene:
             if called := found[0]["properties"].get("name"):
                 self.info[name] = {"name": called}
             self.mesh.frame(*self.origin, 0, 0)
-            shapes.draw(self.mesh, [survey_shapes.barrier(f, self.origin) for f in found], {})
+            for feature in found:
+                shapes.draw(self.mesh, survey_shapes.barrier(feature, self.origin))
 
     def furniture(self):
+        library, drawn = self.place.library, {}
         for feature in self.place.furniture:
             tags = feature["properties"]
             self.mesh.feature(tags["osm"])
             front = compass(tags["direction"])  # a part's front faces -y
             self.mesh.frame(*to_grid(feature["geometry"]["coordinates"]), tags["ele"], front + 90)
-            shapes.draw(self.mesh, self.place.library.parts[survey_shapes.furniture_part(tags)], self.place.library.parts)
+            part = survey_shapes.furniture_part(tags)
+            if part not in drawn:
+                drawn[part] = scad.draw_part(part, library).faces(library)
+            for face in drawn[part]:
+                self.mesh.face(*face)
 
     def triangles(self, name):
         """How many triangles one feature takes."""
