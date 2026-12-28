@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "hardwick-war-memorial",
   "geometry": {"type": "Point", "coordinates": [-1.04555999, 53.2744]},
   "properties": {

@@ -7,6 +7,7 @@
   "type": "object",
   "properties": {
     "type": {"const": "FeatureCollection"},
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "features": {
       "type": "array",
       "items": {
@@ -22,26 +23,12 @@
             "type": "object",
             "properties": {
               "name": {"type": "string", "minLength": 1, "description": "Its usual name."},
-              "operator": {
+              "organisations": {
                 "type": "array",
-                "items": {
-                  "enum": [
-                    "National Trust",
-                    "English Heritage",
-                    "Churches Conservation Trust",
-                    "Historic Environment Scotland",
-                    "Department for Communities",
-                    "Landmark Trust",
-                    "Cadw",
-                    "National Trust for Scotland",
-                    "Friends of Friendless Churches",
-                    "Historic Royal Palaces"
-                  ],
-                  "description": "A heritage body."
-                },
+                "items": {"$ref": "common.schema.json#/$defs/slug", "description": "An id from data/organisations.json, such as national-trust."},
                 "minItems": 1,
                 "uniqueItems": true,
-                "description": "Who looks after it."
+                "description": "Who looks after it, as ids from data/organisations.json."
               },
               "country": {"enum": ["England", "Scotland", "Wales", "Northern Ireland", "Alderney", "Jersey"], "description": "Where it is."},
               "council": {"type": "string", "minLength": 1, "description": "Council area."},
@@ -123,7 +110,7 @@
                 "description": "Where the position came from."
               }
             },
-            "required": ["name", "operator", "country"],
+            "required": ["name", "organisations", "country"],
             "additionalProperties": false
           }
         },
@@ -132,6 +119,6 @@
       }
     }
   },
-  "required": ["type", "features"],
+  "required": ["type", "format", "features"],
   "additionalProperties": false
 }

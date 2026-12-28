@@ -6,6 +6,7 @@
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "order": {
       "type": "array",
       "items": {"type": "string", "minLength": 1, "description": "An id from the guide or the buildings. Former buildings start with former-."},
@@ -28,6 +29,6 @@
       "description": "The tour, stop by stop."
     }
   },
-  "required": ["order", "stops"],
+  "required": ["format", "order", "stops"],
   "additionalProperties": false
 }

@@ -5,6 +5,7 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | Address | What it holds |
 | --- | --- |
 | `/places.geojson` | Every place in the United Kingdom's list. Places that are on the map have a `json_url` |
+| `/organisations.json` | The bodies that look after them, with their charity and company numbers |
 | `/places/clumber-park.json` | One place, with links to all of its files |
 | `/places/clumber-park/buildings.geojson` | Buildings that stand today |
 | `/places/clumber-park/former-buildings.geojson` | Buildings that are no longer there, with what happened to them and what a visitor finds now |
@@ -20,6 +21,7 @@ Add `.json` to a place's page to get its data.
 - **Positions** are longitude then latitude. Heights are in metres, and `ele` is metres above sea level.
 - **Outlines** come from OpenStreetMap or the laser survey. A building without one is a point.
 - **`osm`, `listing` and `wikidata`** are its ids elsewhere, written as in [formats.md](formats.md).
+- **`organisations`** says who looks after a place, as ids from `/organisations.json`. `operator` is the same as names.
 - **`model`** is the name of the building's node in the `.glb` file.
 - **`guessed`** lists what shouldn't be relied on, and `how` says where the rest comes from.
 - **`known`**, on plants, says how sure we are. The top of the file explains each value. Only "recorded" means that somebody noted that tree or row.
@@ -27,7 +29,7 @@ Add `.json` to a place's page to get its data.
 
 The shapes that a model is made from are left out, because their format may still change. They are in each building's file in this repository.
 
-New fields may be added, but existing ones keep their names and meaning. The JSON Schemas are [published-place](../schemas/published-place.schema.json), [published-features](../schemas/published-features.schema.json) and [published-credits](../schemas/published-credits.schema.json).
+New fields may be added, but existing ones keep their names and meaning. The JSON Schemas are [published-place](../schemas/published-place.schema.json), [published-organisations](../schemas/published-organisations.schema.json), [published-features](../schemas/published-features.schema.json) and [published-credits](../schemas/published-credits.schema.json).
 
 ## Licence
 

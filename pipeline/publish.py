@@ -9,6 +9,7 @@ files make the same folder name, so the map only has to be pointed back at it.
     places/<slug>/landscape/<version>/       the ground, trees and water
     places/<slug>/photos/<version>/          the photographs
     places.geojson                           the list of every place
+    organisations.json                       who looks after them
     published.json                           the commit that was last published
 """
 
@@ -20,7 +21,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 from .build import BUILD, build
-from .downloads import every_place, write_plants
+from .downloads import every_organisation, every_place, write_plants
 from .place import DATA, PLACES, ROOT, Place, places
 from .shapes import Problem
 
@@ -40,7 +41,7 @@ KINDS = {
 }
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 BY_HAND = ("landscape", "photos")  # made on somebody's computer, because they need the laser survey
-EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/")  # a change here can change any place
+EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/", "data/organisations.json")  # a change here can change any place
 
 
 class Bucket:
@@ -111,10 +112,11 @@ def publish_by_hand(bucket, slug):
 
 
 def send_list(bucket):
-    """Send the list of every place, with links to the ones that have everything the map needs."""
+    """Send the lists of places and organisations, with links to the places that have everything the map needs."""
     latest = {slug: bucket.read(f"places/{slug}/latest.json")[0] or {} for slug in places()}
     shown = {slug for slug, kinds in latest.items() if {"models", *BY_HAND} <= set(kinds)}
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
+    bucket.write("organisations.json", every_organisation(), BRIEFLY)
 
 
 def models(slug):

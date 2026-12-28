@@ -1,0 +1,49 @@
+"""Old files are noticed, and brought up to date one format at a time."""
+
+import json
+
+import pytest
+
+from pipeline import schema, upgrade
+from pipeline.place import DATA, SHARED, read
+from pipeline.upgrade import every_file, format_of, newest, out_of_date, upgraded
+
+
+def test_every_data_file_is_covered():
+    """A file nobody upgrades would be left behind."""
+    found = {path for kind in ("*.json", "*.geojson", "*.gltf") for path in DATA.rglob(kind)}
+    assert found == {path for path, _ in every_file()}
+
+
+def test_every_file_is_in_the_newest_format():
+    assert [path for path, kind in every_file() if format_of(read(path), kind) != newest(kind)] == []
+
+
+def test_every_older_format_can_be_upgraded():
+    for kind in {kind for _, kind in every_file()}:
+        assert sorted(upgrade.UPGRADES.get(kind, {})) == list(range(1, newest(kind)))
+
+
+@pytest.mark.parametrize("kind, file", [("plant", "plants/oak/plant.json"), ("material", "materials/brick/material.gltf")])
+def test_goes_through_each_format_in_turn(kind, file):
+    steps = {kind: {1: lambda value: {**value, "seen": [1]}, 2: lambda value: {**value, "seen": [*value["seen"], 2]}}}
+    new = upgraded(read(SHARED / file), kind, steps)
+    assert new["seen"] == [1, 2]
+    assert format_of(new, kind) == 3
+
+
+def test_says_what_to_do_about_another_format(monkeypatch):
+    oak = read(SHARED / "plants/oak/plant.json")
+    assert out_of_date(oak, "plant") is None
+    assert "Get the latest version" in out_of_date({**oak, "format": 2}, "plant")
+    rules = json.loads(json.dumps(schema.load("plant")))
+    rules["properties"]["format"]["const"] = 2
+    monkeypatch.setattr(schema, "load", lambda name: rules)
+    assert out_of_date(oak, "plant") == "is in format 1, and the newest is 2. Run: python3 -m pipeline upgrade"
+
+
+def test_a_file_without_a_format_is_refused():
+    oak = read(SHARED / "plants/oak/plant.json")
+    del oak["format"]
+    assert out_of_date(oak, "plant") is None
+    assert "needs 'format'" in schema.problems(oak, "plant")[0][1]

@@ -74,6 +74,23 @@ def test_plants_come_out_where_they_were_packed(place, tmp_path):
     assert {"recorded", "guessed"} <= set(made["known"])
 
 
+def test_organisations_say_where_they_work():
+    made = json.loads(d.every_organisation())
+    assert problems(made, "published-organisations") == []
+    found = {o["id"]: o for o in made["organisations"]}
+    assert found["cadw"]["countries"] == ["Wales"] and found["cadw"]["records"] == []
+    assert found["english-heritage"]["records"] == [
+        "https://opencharities.uk/ew/1140351",
+        "https://opencompanies.uk/company/07447221",
+    ]
+    assert sum(o["places"] for o in found.values()) >= len(json.loads(d.every_place(set()))["features"])
+
+
+def test_a_place_names_who_looks_after_it(files):
+    assert files["place.json"]["organisations"] == ["national-trust"]
+    assert files["place.json"]["operator"] == ["National Trust"]
+
+
 def test_the_list_links_only_to_places_on_the_map():
     made = json.loads(d.every_place({"clumber-park"}))
     assert problems(made, "published-features") == []

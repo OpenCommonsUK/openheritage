@@ -8,6 +8,7 @@
   "properties": {
     "$schema": {"type": "string"},
     "type": {"const": "Feature"},
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "id": {"$ref": "common.schema.json#/$defs/slug", "description": "A plain name, the same as the file's."},
     "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "The model's zero point."},
     "properties": {
@@ -45,6 +46,6 @@
     },
     "model": {"$ref": "model.schema.json"}
   },
-  "required": ["type", "id", "geometry", "properties", "model"],
+  "required": ["type", "format", "id", "geometry", "properties", "model"],
   "additionalProperties": false
 }

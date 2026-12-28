@@ -9,6 +9,7 @@ HELP = """commands:
   start     begin a new building or a new place
   check     find mistakes and say how to fix them
   tidy      put files in the house style and rewrite the pages made from them
+  upgrade   bring old files up to date after a format has changed
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
   map       show a place on the map, on this computer
@@ -39,6 +40,8 @@ def main():
 
     commands.add_parser("tidy", help="put files in the house style and rewrite the pages made from them")
 
+    commands.add_parser("upgrade", help="bring old files up to date after a format has changed")
+
     preview = commands.add_parser("preview", help="make a 3D page and a picture of a building")
     preview.add_argument("place", nargs="?", help="a slug, such as clumber-park")
     preview.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
@@ -65,6 +68,7 @@ def main():
         "start": run_start,
         "check": run_check,
         "tidy": run_tidy,
+        "upgrade": run_upgrade,
         "preview": run_preview,
         "build": run_build,
         "map": run_map,
@@ -118,6 +122,16 @@ def run_tidy(options):
     for path in changed:
         print(f"tidied {path}")
     print(f"{len(changed)} changed" if changed else "Everything was tidy already")
+    return 0
+
+
+def run_upgrade(options):
+    from .upgrade import upgrade
+
+    changed = upgrade()
+    for path in changed:
+        print(f"upgraded {path}")
+    print(f"{len(changed)} changed. Now run: python3 -m pipeline check" if changed else "Every file is up to date already")
     return 0
 
 

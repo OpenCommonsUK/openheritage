@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/organisations.schema.json",
+  "title": "Organisations",
+  "description": "The bodies that look after the places in data/places.geojson, in order of id. Where each one works is worked out from that list, so it isn't repeated here.",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
+    "organisations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/slug", "description": "Its slug, which places use to say who looks after them."},
+          "name": {"type": "string", "minLength": 1, "description": "The name it is usually known by."},
+          "type": {
+            "enum": ["charity", "public-body", "government"],
+            "description": "government is a government department or part of one. public-body is set up or owned by a government but run separately, and may be a charity too. charity is any other registered charity."
+          },
+          "website": {"type": "string", "pattern": "^https://", "description": "Its home page."},
+          "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
+          "org_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^GB-(CHC-[0-9]{6,7}|SC-SC[0-9]{6}|NIC-[0-9]{6}|COH-([0-9]{8}|[A-Z]{2}[0-9]{6}))$",
+              "description": "An org-id.guide id: GB-CHC- and a charity number for England and Wales, GB-SC- for Scotland, GB-NIC- for Northern Ireland, or GB-COH- and a company number."
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Its entries in the charity and company registers, as org-id.guide ids. Leave it out if it has none."
+          }
+        },
+        "required": ["id", "name", "type", "website"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["format", "organisations"],
+  "additionalProperties": false
+}

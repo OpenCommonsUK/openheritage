@@ -1,5 +1,6 @@
 {
   "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 1,
   "name": "uk-heritage-places",
   "title": "UK heritage places",
   "description": "Every place looked after by the main heritage bodies of the United Kingdom, one line each.",
@@ -90,7 +91,23 @@
       "title": "Friends of Friendless Churches annual accounts 2025-26",
       "used_for": "Checking the list of churches only",
       "license": "facts-only"
+    },
+    {
+      "name": "charity-and-company-registers",
+      "title": "Charity Commission, OSCR and Companies House registers, read on OpenCharities and OpenCompanies",
+      "used_for": "Charity and company numbers in organisations.json",
+      "license": "facts-only",
+      "path": "https://opencharities.uk"
     }
   ],
-  "resources": [{"name": "places", "path": "places.geojson", "title": "The list", "format": "geojson", "mediatype": "application/geo+json"}]
+  "resources": [
+    {"name": "places", "path": "places.geojson", "title": "The list", "format": "geojson", "mediatype": "application/geo+json"},
+    {
+      "name": "organisations",
+      "path": "organisations.json",
+      "title": "The bodies that look after them",
+      "format": "json",
+      "mediatype": "application/json"
+    }
+  ]
 }

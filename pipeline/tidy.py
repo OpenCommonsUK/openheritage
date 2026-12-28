@@ -2,7 +2,7 @@
 
 import json
 
-from .place import MODELS, PLACE_LIST, PLACES, Place, places, read
+from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, Place, places, read
 from .shape_guide import SHAPE_GUIDE, shape_guide
 
 WIDTH = 150
@@ -41,18 +41,28 @@ def _wrapped(values, width):
 def place_list_as_text(collection):
     """One place on each line, in order of id."""
     ordered = sorted(collection["features"], key=lambda f: f["id"])
+    top = json.dumps({key: value for key, value in collection.items() if key != "features"}, ensure_ascii=False)
     lines = ",\n".join(json.dumps(f, ensure_ascii=False) for f in ordered)
-    return '{"type": "FeatureCollection", "features": [\n' + lines + "\n]}\n"
+    return top[:-1] + ', "features": [\n' + lines + "\n]}\n"
 
 
 def tidy_text(path):
-    value = read(path)
+    return text_of(path, read(path))
+
+
+def text_of(path, value):
+    """How these contents are written in this file."""
     return place_list_as_text(value) if path == PLACE_LIST else as_text(value) + "\n"
 
 
 def data_files():
     kinds = ("*.json", "*.geojson", "*.gltf")
-    return [PLACE_LIST, PLACE_LIST.parent / "datapackage.json", *sorted(p for kind in kinds for p in MODELS.rglob(kind))]
+    return [
+        PLACE_LIST,
+        ORGANISATIONS,
+        PLACE_LIST.parent / "datapackage.json",
+        *sorted(p for kind in kinds for p in MODELS.rglob(kind)),
+    ]
 
 
 def place_index(place):

@@ -8,8 +8,18 @@
     "asset": {
       "type": "object",
       "description": "Says that this is glTF 2.0.",
-      "properties": {"version": {"const": "2.0"}},
-      "required": ["version"],
+      "properties": {
+        "version": {"const": "2.0"},
+        "extras": {
+          "type": "object",
+          "properties": {
+            "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."}
+          },
+          "required": ["format"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["version", "extras"],
       "additionalProperties": false
     },
     "materials": {

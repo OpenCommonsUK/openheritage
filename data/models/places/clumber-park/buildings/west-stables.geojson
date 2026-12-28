@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "west-stables",
   "geometry": {"type": "Point", "coordinates": [-1.06335159, 53.26416045]},
   "properties": {

@@ -6,6 +6,7 @@
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "vernacularName": {"type": "string", "minLength": 1, "description": "Its usual English name."},
     "scientificName": {"type": "string", "minLength": 1, "description": "Its botanical name. Leave it out if the plant stands for an unrecorded kind."},
     "group": {"enum": ["flower", "fruit", "herb", "tree", "vegetable", "wild"], "description": "What sort of plant it is."},
@@ -76,6 +77,6 @@
       "additionalProperties": false
     }
   },
-  "required": ["vernacularName", "group", "form", "leaf", "colours", "bark"],
+  "required": ["format", "vernacularName", "group", "form", "leaf", "colours", "bark"],
   "additionalProperties": false
 }

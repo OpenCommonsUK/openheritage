@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "chapel",
   "geometry": {"type": "Point", "coordinates": [-1.06186775, 53.26475735]},
   "properties": {

@@ -9,24 +9,16 @@ import numpy as np
 from . import schema, tidy
 from .geo import to_grid
 from .gltf import read_glb
-from .place import DATA, OTHER_ID, PLACE_LIST, PLACES, ROOT, SHARED, SLUG, Library, Place, place_list, places, rows
+from .place import DATA, ORGANISATIONS, OTHER_ID, PLACE_LIST, PLACES, ROOT, SHARED, SLUG, Library, Place, place_list, places, rows
 from .scene import Scene
 from .shapes import Problem
+from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
 MOST_MEGABYTES = 10  # for one hand-made model
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
 MOST_UP = 180  # metres above its ground
 
-PLACE_FILES = {
-    "place.json": "place",
-    "datapackage.json": "datapackage",
-    "tour.json": "tour",
-    "buildings.geojson": "buildings",
-    "barriers.geojson": "barriers",
-    "furniture.geojson": "furniture",
-    "guide.geojson": "guide",
-}
 OTHER_FILES = {"README.md", "LESSONS.md", "photos.csv", "wildlife.csv"}
 
 OPEN_LICENCES = re.compile(
@@ -80,6 +72,9 @@ def load(path, name, report):
     except json.JSONDecodeError as error:
         report.problem(path, f"isn't valid JSON at line {error.lineno}, column {error.colno}: {error.msg}")
         return None
+    if old := out_of_date(value, name):
+        report.problem(path, old)
+        return None
     found = schema.problems(value, name)
     for where, what in found:
         report.problem(path, what, where)
@@ -90,6 +85,7 @@ def load(path, name, report):
 
 
 def check_place_list(report):
+    known = check_organisations(report)
     value = load(PLACE_LIST, "places", report)
     package = load(DATA / "datapackage.json", "datapackage", report)
     if value:
@@ -98,8 +94,28 @@ def check_place_list(report):
             if feature["id"] in seen:
                 report.problem(PLACE_LIST, "is in the list twice. Each place needs its own id", feature["id"])
             seen.add(feature["id"])
+            for slug in feature["properties"]["organisations"]:
+                if known and slug not in known:
+                    report.problem(
+                        PLACE_LIST, f"{slug!r} isn't in data/organisations.json. {schema.nearest(slug, known)}", feature["id"]
+                    )
     if package:
         check_sources(DATA / "datapackage.json", package, report)
+
+
+def check_organisations(report):
+    """The ids of the bodies that look after places."""
+    value = load(ORGANISATIONS, "organisations", report)
+    seen, claimed = set(), {}
+    for organisation in value["organisations"] if value else []:
+        name = organisation["id"]
+        if name in seen:
+            report.problem(ORGANISATIONS, "is in the list twice", name)
+        seen.add(name)
+        for entry in [*organisation.get("org_ids", []), organisation.get("wikidata")]:
+            if entry and claimed.setdefault(entry, name) != name:
+                report.problem(ORGANISATIONS, f"{entry} belongs to {claimed[entry]} already", name)
+    return seen
 
 
 def check_sources(path, package, report):
@@ -132,11 +148,7 @@ def _closed(name):
 
 def check_shared(report):
     painted = set(re.findall(r"^  ([a-z]+): \[", (ROOT / "site/js/paint.js").read_text(encoding="utf-8"), re.MULTILINE))
-    for kind, file, name in (
-        ("plants", "plant.json", "plant"),
-        ("materials", "material.gltf", "material"),
-        ("parts", "part.json", "part"),
-    ):
+    for kind, (file, name) in SHARED_FILES.items():
         for folder in sorted((SHARED / kind).iterdir()):
             path = folder / file
             if not path.exists():

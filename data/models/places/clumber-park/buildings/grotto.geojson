@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "grotto",
   "geometry": {"type": "Point", "coordinates": [-1.06975074, 53.2588224]},
   "properties": {

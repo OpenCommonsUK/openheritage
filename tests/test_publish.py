@@ -7,6 +7,8 @@ import pytest
 
 from pipeline import publish as p
 
+LISTS = ["places.geojson", "organisations.json"]
+
 
 class Pretend:
     """Keeps what it is sent, and the order it came in."""
@@ -53,14 +55,14 @@ def current(bucket):
 def test_the_map_is_pointed_at_a_build_only_once_it_is_all_there(bucket):
     p.publish(bucket, ["a-place"])
     folder = current(bucket)["models"]
-    assert bucket.order == [f"places/a-place/{folder}/page.json", "places/a-place/latest.json", "places.geojson"]
+    assert bucket.order == [f"places/a-place/{folder}/page.json", "places/a-place/latest.json", *LISTS]
 
 
 def test_nothing_is_sent_twice_and_old_builds_stay(bucket):
     p.publish(bucket, ["a-place"])
     first, sent = current(bucket), len(bucket.order)
     p.publish(bucket, ["a-place"])
-    assert bucket.order[sent:] == ["places.geojson"]  # small, and always has one name
+    assert bucket.order[sent:] == LISTS  # small, and they always have one name
     bucket.says = "two"
     p.publish(bucket, ["a-place"])
     assert current(bucket) != first

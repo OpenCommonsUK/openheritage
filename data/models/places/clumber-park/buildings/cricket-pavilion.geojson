@@ -1,5 +1,6 @@
 {
   "type": "Feature",
+  "format": 1,
   "id": "cricket-pavilion",
   "geometry": {"type": "Point", "coordinates": [-1.06776309, 53.26695646]},
   "properties": {
