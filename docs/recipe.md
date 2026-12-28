@@ -88,6 +88,7 @@ Every one of these has to be true:
 - [ ] Somebody who didn't draw it, such as a fresh agent, was given only the photographs and pictures of the model, and what they found is corrected or explained.
 - [ ] Nothing is called `measured` that no survey covers.
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
+- [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`.
 - [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
 - [ ] A visitor couldn't be misled. What has gone is in `former/`, and what is closed or on private land says so.

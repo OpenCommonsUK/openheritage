@@ -274,6 +274,11 @@ def test_a_place_with_a_model_links_to_its_official_website(folder, monkeypatch)
     assert "clumber-park: needs 'websites'" in problems(folder)
 
 
+def test_a_place_with_a_model_has_a_picture_for_the_front_page(folder, monkeypatch, tmp_path):
+    monkeypatch.setattr("pipeline.check.PICTURES", tmp_path)
+    assert "clumber-park.webp: is missing" in problems(folder)
+
+
 def test_a_height_that_is_not_a_number_is_refused(folder):
     block = {"osm": "w1", "building:part": "yes", "ele": float("nan"), "height": 5}
     ring = [[-1.06, 53.26], [-1.05, 53.26], [-1.05, 53.27], [-1.06, 53.26]]

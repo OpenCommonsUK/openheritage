@@ -11,6 +11,7 @@ from .dates import in_words
 from .geo import GRIDS
 
 ROOT = Path(__file__).resolve().parent.parent
+PICTURES = ROOT / "site" / "img" / "places"  # what the front page shows
 DATA = ROOT / "data"
 MODELS = DATA / "models"
 PLACES = MODELS / "places"
