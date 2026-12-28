@@ -1,4 +1,4 @@
-"""The plain data files, which other people's programs rely on staying the way docs/data.md says."""
+"""The plain data files, which other people's programs rely on staying the way openheritage.uk/data says."""
 
 import base64
 import json

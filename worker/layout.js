@@ -7,11 +7,10 @@ export const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</
 export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // nothing in the data can end the script early
 export const FAVICON = '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />';
 
-// Where a page is, and where its data is.
+// Where a page is, and where its data is, if it has any.
 export const about = (path, title, description, data) =>
   `<link rel="canonical" href="${SITE}${path}" />
-<link rel="alternate" type="application/json" href="${data}" title="JSON" />
-<meta property="og:title" content="${escaped(title)}" />
+${data ? `<link rel="alternate" type="application/json" href="${data}" title="JSON" />\n` : ''}<meta property="og:title" content="${escaped(title)}" />
 <meta property="og:description" content="${escaped(description)}" />
 <meta property="og:url" content="${SITE}${path}" />`;
 
@@ -29,7 +28,7 @@ export const breadcrumb = (trail) =>
 
 // Gets the next page ready when a link to it is pointed at. Not the 3D maps, which are too big to load on a guess.
 const everything = { href_matches: '/*' },
-  files = { href_matches: ['/*.json', '/*.geojson'] },
+  files = { href_matches: ['/*.json', '/*.json\\?*', '/*.geojson', '/*.csv', '/*.glb'] },
   marked = { selector_matches: '[target=_blank], [data-no-prefetch]' };
 const rule = { where: { and: [everything, { not: files }, { not: marked }] } };
 const AHEAD = inScript({
@@ -84,6 +83,7 @@ ${
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
       <a href="/places">Map</a>
+      <a href="/data">Data</a>
       <a href="/sources">Sources</a>
       <a href="https://opencommons.uk/privacy">Privacy</a>
     </nav>

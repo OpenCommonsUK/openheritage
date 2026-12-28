@@ -1,0 +1,36 @@
+"""Asks the site's real Worker for addresses, with what the pipeline really publishes behind it."""
+
+import json
+import subprocess
+
+from pipeline import downloads as d
+from pipeline.place import PLACES, ROOT, Place, read
+from pipeline.schema import SCHEMAS
+
+HERE = "place/clumber-park"
+WALK = {"id": "r1", "full": "The run", "km": 2.9, "parts": [[0, 0, 100, 50, 100, 80]]}
+
+
+def address(path):
+    """Where a schema is on the site."""
+    return read(path)["$id"].removeprefix("https://openheritage.uk")
+
+
+def publish_into(folder):
+    """What the pipeline really publishes, with Clumber Park as the only place that has a model."""
+    place = Place(PLACES / "clumber-park")
+    files = {f"{HERE}/model/{path.relative_to(folder).as_posix()}": read(path) for path in d.write_downloads(folder, place)}
+    walks = [WALK | {"id": walk["osm"]} for walk in place.settings["walks"]]
+    (folder / "walks.json").write_text(json.dumps(walks))
+    files |= {f"{HERE}/landscape/walk/{path.name}": read(path) for path in d.write_walks(folder, place)}
+    files[f"{HERE}/latest.json"] = {kind: kind for kind in ("model", "landscape", "photo")}
+    files["places.geojson"] = json.loads(d.every_place({"clumber-park"}))
+    files["organisations.json"] = json.loads(d.every_organisation())
+    return files | {address(path).removeprefix("/"): read(path) for path in SCHEMAS.glob("*.schema.json")}
+
+
+def ask(files, paths):
+    """What the real Worker answers at each of these addresses."""
+    command = ["node", str(ROOT / "tests" / "answers.mjs")]
+    asked = json.dumps({"files": files, "paths": [*paths]})
+    return json.loads(subprocess.run(command, input=asked, capture_output=True, text=True, check=True, encoding="utf-8").stdout)

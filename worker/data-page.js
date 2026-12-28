@@ -1,0 +1,291 @@
+// /data: how to use the data. It is the only description of the published files, so docs/data.md points here.
+// Counts and examples come from what is published, and the meaning of each field from the schemas, so they stay right by themselves.
+// tests/test_data_page.py asks for every address on it, and checks what it says about Clumber Park.
+import common from '../schemas/common.schema.json' with { type: 'json' };
+import listSchema from '../schemas/places.schema.json' with { type: 'json' };
+import published from '../schemas/published-common.schema.json' with { type: 'json' };
+import { otherNames } from './list.js';
+import { SITE, about, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
+import { LAST_READ } from './sources.js';
+
+const GIT = 'https://github.com/OpenCommonsUK/openheritage';
+const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
+const EXAMPLE = 'clumber-park'; // the place that the examples are from
+export const NEEDS = `place/${EXAMPLE}/model/thing/chapel.json`; // what this page reads besides the lists
+
+const count = (n) => n.toLocaleString('en-GB');
+const code = (path) => `<a href="${escaped(path)}"><code>${escaped(path)}</code></a>`;
+const long = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const block = (text, copy) =>
+  `<div class="code${copy === 'wrap' ? ' wrap' : ''}">${copy ? '<button type="button" class="copy" hidden>Copy</button>' : ''}<pre tabindex="0"><code>${escaped(text)}</code></pre></div>`;
+// JSON with short lists on one line, as a person would write it.
+const pretty = (value) =>
+  JSON.stringify(value, null, 2).replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, inside) => `[${inside.replace(/\s*\n\s*/g, ' ')}]`);
+const files = (rows) =>
+  `<ul class="files">\n${rows.map(([what, path, size]) => `<li><b>${what}</b><span class="where">${code(path)}</span>${size ? `<span class="size">${size}</span>` : ''}</li>`).join('\n')}\n</ul>`;
+const table = (kind, columns, rows) =>
+  `<div class="table-wrap"><table class="${kind}"><thead><tr>${columns.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>\n${rows.map((cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n</tbody></table></div>`;
+
+// What each field of the list holds: the first sentence of its description. The rest is advice for people who add places.
+const FIELDS = {
+  ...listSchema.properties.features.items.properties.properties.properties,
+  operator: published.$defs.place_facts.properties.operator,
+};
+const meaning = ({ description, $ref }) =>
+  (description || common.$defs[$ref.split('/').pop()].description)
+    .split(/(?<=\.) (?=[A-Z])/)[0]
+    .replace('data/organisations.json', '/organisations.json');
+
+const SCHEMAS = {
+  places: '/places.geojson',
+  organisations: '/organisations.json',
+  nation: '/nation/wales.json',
+  organisation: '/organisation/cadw.json',
+  search: '/search.json?q=castle',
+  place: `/place/${EXAMPLE}.json`,
+  features: `/place/${EXAMPLE}/buildings.geojson`,
+  feature: `/place/${EXAMPLE}/chapel.json`,
+  credits: `/place/${EXAMPLE}/credits.json`,
+  sources: '/sources.json',
+};
+const SECTIONS = {
+  list: 'The list of places',
+  place: 'One place',
+  building: 'One building, garden or walk',
+  models: '3D models',
+  code: 'Code to start from',
+  sure: 'How sure we are',
+  missing: 'What is missing',
+  current: 'How current it is',
+  credit: 'Using and crediting it',
+  schemas: 'Schemas and changes',
+  mistake: 'Report a mistake',
+};
+const heading = (id) => `<h2 id="${id}">${SECTIONS[id]}</h2>`;
+
+const JAVASCRIPT = `const answer = await fetch('${SITE}/organisation/cadw.json');
+const { places } = await answer.json();
+const castles = places.filter((place) => place.tags?.includes('castle'));`;
+const PYTHON = `import geopandas
+
+places = geopandas.read_file("${SITE}/places.geojson")
+wales = places[places.country == "Wales"]
+wales.plot()`;
+
+// The place whose files are listed: the one that was asked for, or the usual example.
+export const chosen = ({ places, byId }, url) =>
+  [url.searchParams.get('place'), EXAMPLE].map((id) => byId.get(id)).find((p) => p?.modelled) || places.find((p) => p.modelled);
+
+// `inside` is the chosen place's own file and `sizes` are how many bytes of its files there are to download, by name.
+// `chapel` is the file of one building. Any of them can be missing.
+export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
+  const { places, nations, organisations, published: at } = all;
+  const modelled = places.filter((p) => p.modelled);
+  const without = (field) => count(places.filter((p) => !p[field]).length);
+  const holds = (field) => places.filter((p) => p[field] !== undefined).length;
+  const big = (name) => (sizes[name] >= 1e6 ? `${(sizes[name] / 1e6).toFixed(1)} MB` : '');
+  const title = 'Data';
+  const description = `Download the list of ${count(places.length)} UK heritage places, their buildings and gardens, and 3D models. Free to use, with no key.`;
+
+  const one = places.find((p) => otherNames(p).length && p.listing && p.wikidata) || places[0];
+  const { at: coordinates, modelled: _, words: __, id, ...properties } = one;
+  const example = { type: 'Feature', id, geometry: { type: 'Point', coordinates }, properties };
+  const facts = chapel?.properties;
+  const part = facts && {
+    id: chapel.id,
+    properties: {
+      name: facts.name,
+      listing: facts.listing,
+      architect: facts.architect,
+      start_date: facts.start_date,
+      evidence: { heights: facts.evidence?.heights, start_date: facts.evidence?.start_date },
+      model: facts.model,
+    },
+  };
+
+  const chooser = `<form class="choose" action="/data#place">
+<label for="which">Show the files for</label>
+<select id="which" name="place" autocomplete="off">${modelled.map((p) => `<option value="${p.id}"${p === place ? ' selected' : ''}>${escaped(p.name)}</option>`).join('')}</select>
+<noscript><button type="submit">Show</button></noscript>
+</form>`;
+
+  const reference = `${heading('list')}
+<p>One line for each place. Open the spreadsheet in Excel, Numbers or Google Sheets, or the map file in QGIS.</p>
+${files([
+  ['Every place, as a spreadsheet', '/places.csv'],
+  ['Every place, for maps', '/places.geojson'],
+  ['Who looks after them', '/organisations.json'],
+])}
+<p>If you only want some of them:</p>
+<dl class="facts">
+<dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
+<dt>An organisation</dt><dd>${organisations.map((o) => link(`/organisation/${o.id}.json`, o.name)).join(', ')}</dd>
+<dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
+</dl>
+<p>This is one place from the map file:</p>
+${block(pretty(example))}
+<details><summary>All ${Object.keys(FIELDS).length} fields, and how many of the ${count(places.length)} places have each</summary>
+${table(
+  'fields',
+  ['Field', 'What it holds', 'Places'],
+  Object.entries(FIELDS)
+    .map(([name, field]) => [name, field, holds(name)])
+    .sort((a, b) => b[2] - a[2])
+    .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
+)}
+<p>In the spreadsheet, a cell with several answers has semicolons between them.</p></details>
+
+${heading('place')}
+<p>Add <code>.json</code> to the address of a place, building, garden, walk, nation or organisation to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
+${
+  place
+    ? `<p>A place with a 3D model has more files.</p>
+${chooser}
+${files([
+  ['The place, and links to everything in it', `/place/${place.id}.json`],
+  ...Object.entries(inside?.files || {}).map(([name, { title }]) => [escaped(title), `/place/${place.id}/${name}`, big(name)]),
+])}
+<p class="muted small">Sizes are given for big downloads. Plants are many times bigger once opened.</p>`
+    : ''
+}
+
+${heading('building')}
+<p>Each building, garden and walk has a page and a file of its own, with its sources and photo credits included.</p>
+${files([
+  ['A building', `/place/${EXAMPLE}/chapel.json`],
+  ['A building that has gone', `/place/${EXAMPLE}/former-clumber-house.json`],
+  ['A garden', `/place/${EXAMPLE}/walled-garden.json`],
+  ['A walk', `/place/${EXAMPLE}/walk/history-walk.json`],
+])}
+${part ? `<p>Part of what the chapel's file says:</p>\n${block(pretty(part))}` : ''}
+<ul>
+<li><b>Positions</b> are longitude, then latitude. Heights are in metres, and <code>ele</code> is metres above sea level.</li>
+<li><b>Dates</b> are in the <a href="https://www.loc.gov/standards/datetime/">Extended Date/Time Format</a>, such as <code>1886/1889</code>, or <code>1765~</code> for about 1765.</li>
+<li><b>Outlines</b> of buildings with a model are the model seen from above. The rest come from OpenStreetMap or a laser survey.</li>
+<li><b>Walks</b> give the <code>distance</code> you walk in kilometres. <code>mapped_distance</code> is the length of the line, which can be shorter.</li>
+<li><b>Anything not explained in the schema</b> is an <a href="https://wiki.openstreetmap.org/wiki/Map_features">OpenStreetMap tag</a>.</li>
+</ul>
+
+${heading('models')}
+<p>Models are glTF 2.0 files (<code>.glb</code>), which open in Blender and most other 3D programs. Each file has all the buildings of one place.</p>
+<ul>
+<li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
+<li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in <code>buildings.geojson</code>.</li>
+<li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
+</ul>
+<p>The ground isn't in these files yet. The map draws it from files of its own, which can change without notice.</p>
+
+${heading('code')}
+<p>Castles looked after by Cadw, in JavaScript. It works from any website:</p>
+${block(JAVASCRIPT, true)}
+<p>A map of every place in Wales, in Python:</p>
+${block(PYTHON, true)}
+
+${heading('sure')}
+<p>Every named building and garden says how each thing about it is known, in <code>evidence</code>:</p>
+${table(
+  'basis',
+  ['Word', 'What it means', 'For example'],
+  [
+    ['measured', 'By a survey', `The height of ${link(`/place/${EXAMPLE}/chapel`, 'Clumber chapel')}`],
+    ['recorded', 'A list, a book or a map says so', 'When the chapel was built'],
+    [
+      'photographs',
+      'Worked out from pictures',
+      `The colour of ${link(`/place/${EXAMPLE}/former-clumber-house`, 'Clumber House')}`,
+    ],
+    ['typical', 'Usual for its kind and date', `The windows of ${link(`/place/${EXAMPLE}/south-lodge`, 'South Lodge')}`],
+    ['guess', 'Nothing says so', 'The height of Clumber House, which is no longer there'],
+  ].map(([word, ...rest]) => [`<code>${word}</code>`, ...rest]),
+)}
+<p>Where sources disagree, <code>others</code> has the other answers. <code>guessed</code> is a short list of what not to rely on.</p>
+<p>Trees and plants say it in <code>known</code>, and the top of their file explains each answer. Most trees are where a survey found them, but few have a kind that anyone recorded.</p>
+
+${heading('missing')}
+<ul>
+<li><b>3D models:</b> only ${count(modelled.length)} of ${count(places.length)} places have one.</li>
+<li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Most private houses and council sites aren't in it.</li>
+<li><b>Age:</b> ${without('period')} places don't have a <code>period</code>, mostly coast and countryside. The rest are broad, and not all have been checked.</li>
+<li><b>Position:</b> ${count(holds('location_accuracy'))} are marked as approximate.</li>
+<li><b>Official list numbers:</b> ${without('listing')} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
+<li><b>Opening times and prices</b> aren't included. Check the place's own website.</li>
+</ul>
+
+${heading('current')}
+<p>${at ? `The files were last published on ${long(at)}. ` : ''}The sources of the list were last read in ${LAST_READ}. There is no set date for reading them again.</p>
+<p>A correction is published soon after it is accepted, and downloads can be up to an hour behind. To see every change, or get an earlier version, look at <a href="${GIT}/commits/main/data/places.geojson">the list on GitHub</a>.</p>
+
+${heading('credit')}
+<p>The data is under the ${link(ODBL, 'Open Database License')}. You can use it for anything if you credit it. If you publish an improved version of the data, use the same licence.</p>
+<p>Put this where people can see it, with the link:</p>
+${block(all.terms.attribution, 'wrap')}
+<p>In a paper or report, add the date you downloaded it:</p>
+${block(`OpenHeritage contributors${at ? ` (${at.getUTCFullYear()})` : ''}. UK heritage places [data set]. OpenCommons. ${SITE}/data`, 'wrap')}
+<p>If you use the files of one place, link to that place's sources instead, such as ${code(`/place/${EXAMPLE}/sources`)}. Every file has the right words in <code>attribution</code>.</p>
+<p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>. The organisations' logos belong to them.</p>
+<p>${link('/sources', 'Sources')} says where the data came from.</p>
+
+${heading('schemas')}
+<p>Every JSON file links to a <a href="https://json-schema.org">JSON Schema</a> that says what each of its fields can hold. The link is in <code>$schema</code> at the top of the file, and in the <code>Link</code> header.</p>
+<p>New fields may be added, but existing ones keep their names and meaning. If a place's id changes, its old address goes on to the new one.</p>
+<details><summary>All ${Object.keys(SCHEMAS).length} schemas</summary>
+${table(
+  'schemas',
+  ['Schema', 'A file that follows it'],
+  Object.entries(SCHEMAS).map(([name, path]) => [link(new URL(schema(name)).pathname, name), code(path)]),
+)}</details>
+
+${heading('mistake')}
+<p><a href="${GIT}/issues/new/choose">Tell us on GitHub</a>. You need an account there, but you don't need to know how any of this works.</p>
+<p>To make a change yourself, see <a href="${GIT}">the repository</a>.</p>`;
+
+  const main = `${breadcrumb([])}
+<h1>${title}</h1>
+<p class="lede">The data on this site is free to download and use, including commercially. There is no key and nothing to sign up for.</p>
+<p class="muted">${count(places.length)} places, ${count(modelled.length)} of them with a 3D model so far.${at ? ` Published ${long(at)}.` : ''}</p>
+<div class="ways">
+<section><h2>Get the list</h2>
+<p>Every place, with where it is, how old it is and who looks after it.</p>
+<ul><li><a href="/places.csv">Spreadsheet (CSV)</a></li><li><a href="/places.geojson">Map file (GeoJSON)</a></li><li><a href="#list">What is in it</a></li></ul></section>
+<section><h2>Check how we know</h2>
+<p>What was measured, what was written down and what is a guess.</p>
+<ul><li><a href="#sure">How sure we are</a></li><li><a href="#missing">What is missing</a></li><li><a href="#credit">How to credit it</a></li></ul></section>
+<section><h2>Build something</h2>
+<p>JSON, GeoJSON and 3D models, at addresses that don't change.</p>
+<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li></ul></section>
+</div>
+<div class="with-contents">
+<aside><nav aria-labelledby="contents"><b id="contents">On this page</b><ul>
+${Object.entries(SECTIONS)
+  .map(([id, words]) => `<li><a href="#${id}">${words}</a></li>`)
+  .join('\n')}
+</ul></nav></aside>
+<div class="reference">
+${reference}
+</div>
+</div>
+<script type="module" src="/js/data.js"></script>`;
+
+  const download = (path, encodingFormat) => ({ '@type': 'DataDownload', contentUrl: SITE + path, encodingFormat });
+  const dataset = {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    '@id': `${SITE}/data#places`,
+    name: 'UK heritage places',
+    description: `${count(places.length)} heritage places in the UK, with where each one is, how old it is, who looks after it and its official list numbers.`,
+    url: `${SITE}/data`,
+    license: ODBL,
+    creditText: all.terms.attribution,
+    isAccessibleForFree: true,
+    ...(at && { dateModified: at.toISOString().slice(0, 10) }),
+    creator: {
+      '@type': 'Organization',
+      '@id': 'https://opencommons.uk/#organisation',
+      name: 'OpenCommons',
+      url: 'https://opencommons.uk/',
+    },
+    distribution: [download('/places.csv', 'text/csv'), download('/places.geojson', 'application/geo+json')],
+  };
+  const head = `${about('/data', title, description)}\n<script type="application/ld+json">${inScript(dataset)}</script>`;
+  return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
+}
