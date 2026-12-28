@@ -321,7 +321,7 @@ def _write(place, listed):
     (place.folder / "photos.csv").write_text(file.getvalue(), encoding="utf-8", newline="")
 
 
-def _get(address, fields, kind="application/json", tries=6):
+def _get(address, fields, kind="application/json", tries=12):
     """The answer to a question. Waits as long as a busy site asks us to."""
     data = urllib.parse.urlencode(fields).encode()
     for left in reversed(range(tries)):
@@ -333,7 +333,7 @@ def _get(address, fields, kind="application/json", tries=6):
             asked = error.headers.get("Retry-After", "")
             wait = max(int(asked), 5) if asked.isdigit() else 30
             if error.code not in (429, 500, 502, 503) or not left or wait > LONGEST_WAIT:
-                raise Problem(f"{urllib.parse.urlsplit(address).netloc} answered {error.code}. Try again later") from error
+                raise Problem(f"{urllib.parse.urlsplit(address).netloc} answered {error.code}. Run this again later to carry on") from error
             time.sleep(wait + 1)
         except CUT_OFF as error:
             if not left:
