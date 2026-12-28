@@ -575,6 +575,7 @@ test('the page about contributing gives an agent one link, and the place that wa
   assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Read ${guide} and`));
   assert.match(await prompt('/contribute?place=a-place'), /^Improve the 3D model of/);
   assert.match(await prompt('/contribute?place=bryn+castle'), /^Add Bryn Castle \(b-place\)/); // by its name
+  assert.match(await text('/contribute'), /js\/suggest\.js/);
   assert.match(await text('/contribute?place=nowhere-at-all'), /No places match/);
   assert.doesNotMatch(await text('/contribute?place=%3Cscript%3Ealert(1)'), /<script>alert/);
   assert.match(await text('/'), /href="\/contribute">How to contribute/);

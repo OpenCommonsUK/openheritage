@@ -86,6 +86,7 @@ ${place || !asked ? `<p>Copy this and paste it into your agent:</p>\n${block(pro
 <li><b>Correct the map.</b> Outlines, paths and trees come from ${link('https://www.openstreetmap.org', 'OpenStreetMap')}. You can leave a note there without an account.</li>
 </ul>
 </div>
-<script type="module" src="${versioned('/js/data.js')}"></script>`;
+<script type="module" src="${versioned('/js/data.js')}"></script>
+<script type="module" src="${versioned('/js/suggest.js')}"></script>`;
   return layout({ title: `${title} - OpenHeritage`, description, head: about('/contribute', title, description), bar, main });
 }

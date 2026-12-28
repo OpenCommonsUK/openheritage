@@ -427,7 +427,34 @@ h1 .site-icon {
   max-width: 46rem;
 }
 .contribute .search {
+  position: relative;
   margin-bottom: 1rem;
+}
+#suggestions {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  inset-inline: 0;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+}
+#suggestions li {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+#suggestions li:hover,
+#suggestions [aria-selected='true'] {
+  background: var(--color-accent-bg);
+}
+#suggestions span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
 }
 .contribute h3 {
   margin: 1.5rem 0 0.4rem;
