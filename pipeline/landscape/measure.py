@@ -165,7 +165,10 @@ def _parts(osm, standing):
             continue
         for at in tree.query(area, "intersects"):
             if _mostly_in(area, standing[names[at]]):
-                found.setdefault(names[at], {})[part] = area
+                mine = found.setdefault(names[at], {})
+                # Two storeys can be two parts with the same outline. From above they are one, but a tower on a nave isn't
+                if not any(_mostly_in(area, other) and _mostly_in(other, area) for other in mine.values()):
+                    mine[part] = area
                 break
     return found
 

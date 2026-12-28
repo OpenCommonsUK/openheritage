@@ -128,6 +128,13 @@ def test_the_houses_of_a_street_are_measured_one_by_one(survey):
     }
 
 
+def test_two_storeys_with_the_same_outline_are_one_part():
+    whole, tower = outline(20, 34, 54, 46), outline(20, 34, 28, 42)
+    areas = {"w2": whole, "w3": whole, "w4": tower}
+    osm = SimpleNamespace(parts=lambda: areas, tags=dict.fromkeys(areas, {"building:part": "yes"}))
+    assert measure._parts(osm, {"w1": whole}) == {"w1": {"w2": whole, "w4": tower}}
+
+
 def test_a_courtyard_is_not_filled_in():
     shape = box(0, 0, 40, 40).difference(box(10, 10, 30, 30))
     covered = sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in measure._rectangles(shape))
