@@ -1,8 +1,8 @@
 // The map of one place, its lists, and what happens when something is tapped.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 import { PLACE, REPOSITORY, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
-import { loadTerrain, demTile, elevFlat, elevGrid } from './terrain.js';
-import { loadGround, groundTile } from './ground.js';
+import { elevFlat, elevGrid } from './terrain.js';
+import { startTiles, groundTile, hillTile } from './tiles.js';
 import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { TOWNS } from './towns.js';
@@ -49,8 +49,12 @@ async function words() {
   const [page, walks, listed, thumbs] = await Promise.all(
     ['page.json', 'landscape/walks.json', 'landscape/listed.json', 'photo/thumbs.json'].map(json),
   );
-  const known = new Map(page.walks?.map((w) => [w.osm, w.id])); // the walks' own addresses
-  D = { ...page, walks: walks.map((w) => ({ ...w, address: known.has(w.id) ? `walk/${known.get(w.id)}` : w.id })), listed };
+  const known = new Map(page.walks?.map((w) => [w.osm, w])); // what we say about the walks, such as their own addresses
+  D = {
+    ...page,
+    walks: walks.map((w) => ({ ...known.get(w.id), ...w, address: known.has(w.id) ? `walk/${known.get(w.id).id}` : w.id })),
+    listed,
+  };
   TH = thumbs;
   for (const id in D.photos) D.photos[id].id = id;
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
@@ -81,17 +85,17 @@ async function start() {
   await words();
   setFrame(D.frame);
   whenSwitch();
-  await Promise.all([loadTerrain(D.extent), loadGround(D.extent)]);
+  await startTiles(D.extent, phone);
   step('Loading the map');
   const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
     blank = () => createImageBitmap(new ImageData(1, 1));
-  ml.addProtocol('ground', async (r) => {
+  ml.addProtocol('ground', async (r, { signal }) => {
     const [z, x, y, s] = part(r.url);
-    return { data: (await groundTile(+z, +x, +y, s)) ?? (await blank()) };
+    return { data: (await groundTile(+z, +x, +y, s, signal)) ?? (await blank()) };
   });
-  ml.addProtocol('hills', async (r) => {
+  ml.addProtocol('hills', async (r, { signal }) => {
     const [z, x, y] = part(r.url);
-    return { data: await demTile(+z, +x, +y) };
+    return { data: await hillTile(+z, +x, +y, signal) };
   });
   const empty = { type: 'FeatureCollection', features: [] };
   map = new ml.Map({
@@ -277,6 +281,8 @@ function pace() {
 
 // ---------- names on the map
 const L = [];
+// Where a name can go to keep clear of the others: how many pixels up, and how far along the name its line is.
+const SPOTS = [0, 24, 48, 72, 96].flatMap((up) => [0.5, 0.12, 0.88].map((along) => [up, along]));
 const pin = { z0: 0, z1: 30, p: 0, uv: null }; // where a photograph was taken
 function labels() {
   const box = el('div', { className: 'labels' });
@@ -326,7 +332,7 @@ function labels() {
         },
         ...(p.former ? [el('i', { textContent: 'Site of ' }), p.name, el('small', { textContent: ending(p) })] : [p.name]),
       ),
-      { place: p, uv: lngLatToFlat(...p.at), z0: i >= 0 && i < 7 ? 12.4 : 14.4, z1: 30, p: i < 0 ? 40 : 20 + i },
+      { place: p, uv: lngLatToFlat(...p.at), z0: 12.4, z1: 30, p: i < 0 ? 40 : 20 + i },
     );
   }
   L.sort((a, b) => a.p - b.p);
@@ -335,9 +341,23 @@ function labels() {
     place();
   });
 }
+// The parts of the map that buttons cover. They are only measured again when something could have moved.
+function controls() {
+  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, !!S.tour].join();
+  if (controls.key !== key || controls.until > performance.now()) {
+    if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
+    controls.key = key;
+    const { left, top } = $('stage').getBoundingClientRect();
+    controls.boxes = [$('tour'), $('past'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
+      .map((n) => n.getBoundingClientRect())
+      .filter((r) => r.width)
+      .map((r) => [r.left - left, r.top - top, r.right - left, r.bottom - top]);
+  }
+  return [...controls.boxes];
+}
 function place() {
   const z = map.getZoom(),
-    used = [],
+    used = controls(),
     w = $('stage').clientWidth,
     h = $('stage').clientHeight,
     x0 = small.matches ? 0 : 368,
@@ -346,7 +366,7 @@ function place() {
   for (const l of L) {
     let s = null;
     const sel = l.place && S.sel === 'p:' + l.place.id;
-    if ((S.names || l.p < 20 || sel) && z >= l.z0 && z < l.z1 && !(l.place?.former && !S.past && z < 15)) {
+    if ((S.names || l.p < 20 || sel) && z >= l.z0 && z < l.z1 && !(l.place?.former && !S.past && z < 14)) {
       if (l.ll) {
         const q = map.project(l.ll);
         s = [q.x, q.y];
@@ -357,8 +377,7 @@ function place() {
         s = screenOf(l.uv[0], l.uv[1], g + (l.place.former && !S.past ? 1.5 : l.place.height + 2));
         if (
           s &&
-          Math.hypot(eye[0] - l.uv[0], eye[1] - l.uv[1], eye[2] - g) >
-            Math.min(l.p < 27 ? 9000 : 2200, 500 + 9 * Math.max(0, eye[2] - g))
+          Math.hypot(eye[0] - l.uv[0], eye[1] - l.uv[1], eye[2] - g) > 500 + 40 * Math.max(0, eye[2] - g) // from the ground, far names would only pile up on the horizon
         )
           s = null;
       }
@@ -369,11 +388,29 @@ function place() {
         l.w = l.n.offsetWidth;
         l.h = l.n.offsetHeight;
       }
-      const b = [s[0] - l.w / 2 - 3, s[1] - l.h, s[0] + l.w / 2 + 3, s[1]];
-      on = !used.some((u) => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]);
+      // The words, and the line from them down to the spot.
+      const boxes = ([up, along], gap = 0) => [
+          [s[0] - l.w * along - gap, s[1] - l.h - up + 5 - gap, s[0] + l.w * (1 - along) + gap, s[1] - up - 13 + gap],
+          [s[0] - 2, s[1] - up, s[0] + 2, s[1]],
+        ],
+        inside = (b) => b[0][0] > x0 && b[0][2] < w && b[0][1] > 0,
+        free = (b) => !used.some((u) => b.some((c) => c[0] < u[2] && c[2] > u[0] && c[1] < u[3] && c[3] > u[1]));
+      // A name that has moved stays there until there is plenty of room in the usual spot, so that it doesn't jump about.
+      let spot =
+        l.on && l.spot && !free(boxes(SPOTS[0], 8)) && free(boxes(l.spot))
+          ? l.spot
+          : (l.place ? SPOTS : SPOTS.slice(0, 1)).find((n) => (inside(boxes(n)) || !l.place) && free(boxes(n)));
+      if (!spot && sel) spot = SPOTS[0];
+      on = !!spot;
       if (on) {
-        used.push(b);
-        l.n.style.transform = `translate(${(s[0] - l.w / 2).toFixed(1)}px,${(s[1] - l.h).toFixed(1)}px)`;
+        const [up, along] = spot;
+        used.push(...boxes(spot));
+        l.n.style.transform = `translate(${(s[0] - l.w * along).toFixed(1)}px,${(s[1] - l.h - up).toFixed(1)}px)`;
+        if (spot !== l.spot) {
+          l.spot = spot;
+          l.n.style.setProperty('--up', `${up}px`);
+          l.n.style.setProperty('--along', `${along * 100}%`);
+        }
       }
     }
     if (on !== l.on) {
@@ -466,6 +503,20 @@ function row(img, name, sub, q) {
     ),
   );
 }
+const howFar = (w) => `${w.distance || w.km} km${w.laps ? `, ${w.laps} laps` : ''}`;
+// A small drawing of a walk from above, with north at the top.
+function routeShape(w) {
+  const [x, y] = [0, 1].map((k) => w.parts.flatMap((p) => p.filter((_, i) => i % 2 === k))),
+    [left, right, low, high] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)],
+    scale = Math.min(52 / (right - left), 36 / (high - low)),
+    at = (px, py) =>
+      `${(32 + (px - (left + right) / 2) * scale).toFixed(1)} ${(24 - (py - (low + high) / 2) * scale).toFixed(1)}`,
+    lines = w.parts.map((p) => 'M' + Array.from({ length: p.length / 2 }, (_, i) => at(p[2 * i], p[2 * i + 1])).join('L'));
+  return el('span', {
+    className: 'route',
+    innerHTML: `<svg viewBox="0 0 64 48" aria-hidden="true"><path d="${lines.join('')}"/></svg>`,
+  });
+}
 function lists() {
   const box = $('lists');
   box.replaceChildren();
@@ -499,13 +550,8 @@ function lists() {
       'section',
       {},
       el('h2', { textContent: 'Walks' }),
-      el(
-        'ul',
-        {},
-        ...D.walks.map((w) =>
-          row(el('span', { className: 'no', textContent: w.km + ' km' }), w.name, 'Route from OpenStreetMap', { walk: w.id }),
-        ),
-      ),
+      el('p', { className: 'under', textContent: 'Routes from OpenStreetMap' }),
+      el('ul', {}, ...D.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id }))),
     ),
   );
   const order = [...new Set(D.guide.flatMap((p) => p.photos))],
@@ -757,7 +803,7 @@ function open(q, move = true, replace = false) {
       el(
         'details',
         {},
-        el('summary', { textContent: 'How it was made' }),
+        el('summary', { textContent: 'How we made this model' }),
         p.how ? el('p', { textContent: p.how }) : null,
         p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
       ),
@@ -786,13 +832,13 @@ function open(q, move = true, replace = false) {
   } else if (q.walk) {
     const w = D.walks.find((x) => x.id === q.walk);
     S.sel = 'w:' + w.id;
-    head(w.name, w.km + ' km, about ' + time(w.km));
+    head(w.name, howFar(w) + (w.laps ? '' : ', about ' + time(w.km)));
     walk(w);
     mark(null);
     const line = w.parts[0],
       n = line.length / 2;
     para(
-      'The yellow line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground before you rely on it.',
+      'The line on the map follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground before you rely on it.',
     );
     inn.append(
       profile(line),
@@ -983,7 +1029,7 @@ function profile(line) {
   s.setAttribute('role', 'img');
   s.setAttribute('aria-label', `Ground between ${lo.toFixed(0)} and ${hi.toFixed(0)} metres above sea level`);
   p.setAttribute('d', 'M0 64' + h.map((v, i) => `L${i * 2} ${y(v).toFixed(1)}`).join('') + 'L320 64Z');
-  p.setAttribute('fill', 'var(--link)');
+  p.setAttribute('fill', 'var(--color-link)');
   s.append(p);
   return el(
     'div',

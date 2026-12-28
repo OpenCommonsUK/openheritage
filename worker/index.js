@@ -46,15 +46,9 @@ export default {
 // The folders that hold a place's files, and the version of each, or nothing if some haven't been sent.
 async function current(env, slug) {
   const latest = await read(env, `place/${slug}/latest.json`);
-  if (KINDS.every((kind) => latest?.[kind])) {
-    const folders = KINDS.map((kind) => [kind, `place/${slug}/${latest[kind]}`]);
-    return { ...Object.fromEntries(folders), versions: latest.versions };
-  }
-  // Until Clumber Park has been sent to its new addresses. Remove this once it has.
-  const old = await read(env, `places/${slug}/latest.json`);
-  if (!old?.models || !old.landscape || !old.photos) return null;
-  const [model, landscape, photo] = [old.models, old.landscape, old.photos].map((folder) => `places/${slug}/${folder}`);
-  return { model, landscape, photo };
+  if (!KINDS.every((kind) => latest?.[kind])) return null;
+  const folders = KINDS.map((kind) => [kind, `place/${slug}/${latest[kind]}`]);
+  return { ...Object.fromEntries(folders), versions: latest.versions };
 }
 
 async function read(env, key) {

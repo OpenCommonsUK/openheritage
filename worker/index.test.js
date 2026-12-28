@@ -174,16 +174,13 @@ test('without a files address, built files come from here with their own headers
   assert.equal((await ask('/place/a-place/model/built.json', files)).status, 404);
 });
 
-test('the page says where the map can find its files, and where they were before they had one address', async () => {
+test('the page says where the map can find its files', async () => {
   const files = { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
   const found = async () => JSON.parse((await (await ask('/place/a-place', files)).text()).match(/^html data-latest (.+)$/m)[1]);
   const [model, landscape, photo] = ['model', 'landscape', 'photo'].map((kind) => `/place/a-place/${kind}`);
   assert.deepEqual(await found(), { model, landscape, photo, versions: all.versions });
   files['place/a-place/latest.json'] = { model: 'model' };
   assert.equal((await ask('/place/a-place', files)).status, 404);
-  files['places/a-place/latest.json'] = { models: 'models/1', landscape: 'landscape/2', photos: 'photos/3' };
-  files['places/a-place/models/1/pages.json'] = page;
-  assert.equal((await found()).photo, '/places/a-place/photos/3');
 });
 
 test('data files have addresses that stay the same', async () => {

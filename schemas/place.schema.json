@@ -40,7 +40,9 @@
         "properties": {
           "id": {"$ref": "common.schema.json#/$defs/slug", "description": "The end of its address, such as openheritage.uk/place/clumber-park/walk/history-walk, so don't change it. Each walk here needs a different one."},
           "name": {"type": "string", "minLength": 1, "description": "A short name, without the name of the place."},
-          "osm": {"type": "string", "pattern": "^r[0-9]+$", "description": "The route's relation on OpenStreetMap."}
+          "osm": {"type": "string", "pattern": "^r[0-9]+$", "description": "The route's relation on OpenStreetMap."},
+          "laps": {"type": "integer", "minimum": 2, "description": "How many times to go round, if it is more than once."},
+          "distance": {"type": "number", "exclusiveMinimum": 0, "description": "The whole distance in kilometres, from a source. Only needed if it isn't the length of the route on OpenStreetMap, for example because of laps."}
         },
         "required": ["id", "name", "osm"],
         "additionalProperties": false
