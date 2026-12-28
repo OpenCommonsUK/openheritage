@@ -68,7 +68,7 @@
     {
       "type": "Feature",
       "id": "mourne-wall",
-      "geometry": {"type": "Point", "coordinates": [-5.9325137, 54.1830011]},
+      "geometry": {"type": "Point", "coordinates": [-5.9328, 54.182613]},
       "properties": {
         "name": "Mourne Wall",
         "group": "Landscape",
@@ -121,7 +121,7 @@
     {
       "type": "Feature",
       "id": "the-saddle",
-      "geometry": {"type": "Point", "coordinates": [-5.9335, 54.1832]},
+      "geometry": {"type": "Point", "coordinates": [-5.932514, 54.183001]},
       "properties": {
         "name": "The Saddle",
         "group": "Landscape",
@@ -143,13 +143,13 @@
             "note": "Its name is from the titles of photographs taken there, and its height from the model"
           }
         },
-        "view": {"center": [-5.9335, 54.1832], "zoom": 15.0, "pitch": 66, "bearing": 215}
+        "view": {"center": [-5.932514, 54.183001], "zoom": 15.0, "pitch": 66, "bearing": 215}
       }
     },
     {
       "type": "Feature",
       "id": "glen-river",
-      "geometry": {"type": "Point", "coordinates": [-5.9165, 54.1915]},
+      "geometry": {"type": "Point", "coordinates": [-5.91859, 54.193497]},
       "properties": {
         "name": "Glen River",
         "group": "Landscape",
@@ -168,7 +168,7 @@
           },
           "description": {"basis": "recorded", "sources": ["wikipedia"]}
         },
-        "view": {"center": [-5.9165, 54.1915], "zoom": 14.6, "pitch": 66, "bearing": 215}
+        "view": {"center": [-5.91859, 54.193497], "zoom": 14.6, "pitch": 66, "bearing": 215}
       }
     },
     {
@@ -241,7 +241,7 @@
     {
       "type": "Feature",
       "id": "brandy-pad",
-      "geometry": {"type": "Point", "coordinates": [-5.93, 54.179]},
+      "geometry": {"type": "Point", "coordinates": [-5.932934, 54.179051]},
       "properties": {
         "name": "Brandy Pad",
         "group": "Landscape",
@@ -263,7 +263,7 @@
             "note": "The smuggling is from the description of the National Trust's walk on OpenStreetMap. The Castles are named in the titles of photographs"
           }
         },
-        "view": {"center": [-5.93, 54.179], "zoom": 14.6, "pitch": 66, "bearing": 300}
+        "view": {"center": [-5.932934, 54.179051], "zoom": 14.6, "pitch": 66, "bearing": 300}
       }
     },
     {
@@ -293,7 +293,7 @@
     {
       "type": "Feature",
       "id": "coast-path",
-      "geometry": {"type": "Point", "coordinates": [-5.8735, 54.17]},
+      "geometry": {"type": "Point", "coordinates": [-5.872904, 54.169926]},
       "properties": {
         "name": "Mourne Coast Path",
         "group": "Landscape",
@@ -315,7 +315,7 @@
             "note": "Its length is from the description of the National Trust's walk on OpenStreetMap"
           }
         },
-        "view": {"center": [-5.8735, 54.17], "zoom": 15.8, "pitch": 64, "bearing": 250}
+        "view": {"center": [-5.872904, 54.169926], "zoom": 15.8, "pitch": 64, "bearing": 250}
       }
     }
   ]
