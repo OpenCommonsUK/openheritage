@@ -235,6 +235,51 @@ def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
     assert np.abs(moved[:, 0] - 462205).max() < 0.8
 
 
+def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.geo import BRITISH
+    from pipeline.landscape import ground
+    from pipeline.landscape.osm import Osm
+
+    ends = BRITISH.to_lonlat([(190000 + 100 * i, 780000) for i in range(5)])
+    nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(ends)]
+    tags = [{"railway": "rail"}, {"railway": "rail", "bridge": "viaduct"}, {"railway": "rail", "tunnel": "yes"}]
+    tags += [{"railway": "abandoned"}]
+    ways = [{"type": "way", "id": i + 1, "nodes": [i, i + 1], "tags": each} for i, each in enumerate(tags)]
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [*nodes, *ways]}))
+    [track] = ground._surfaces(Osm(path, BRITISH), {})["ballast"]
+    west, south, east, north = track.bounds
+    assert east < 190103 and 3 < north - south < 5
+
+
+def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
+    from shapely.geometry import box
+
+    from pipeline.geo import BRITISH
+    from pipeline.landscape.osm import Osm
+
+    def shape(*banks, whole=False):
+        """The loch's shape inside the download, from the banks that came with it. Its far end, way 99, didn't."""
+        nodes, ways = [], []
+        for bank in banks:
+            ids = [len(nodes) + i for i in range(len(bank))]
+            nodes += [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in zip(ids, BRITISH.to_lonlat(bank))]
+            ways.append({"type": "way", "id": len(ways) + 1, "nodes": ids})
+        members = [{"type": "way", "ref": way["id"], "role": "outer"} for way in ways]
+        members += [] if whole else [{"type": "way", "ref": 99, "role": "outer"}]
+        loch = {"type": "relation", "id": 1, "members": members, "tags": {"natural": "water"}}
+        path = tmp_path / "osm.json"
+        path.write_text(json.dumps({"elements": [*nodes, *ways, loch]}))
+        return Osm(path, BRITISH).area("r1").intersection(box(190000, 780000, 191000, 781000))
+
+    head = [(189000, 780400), (190600, 780400), (190600, 780600), (189100, 780600)]
+    assert shape(head).area == pytest.approx(600 * 200, rel=0.01)
+    assert shape(head, whole=True).is_empty, "a mistake in the map isn't hidden"
+    river = [(189000, 780400), (192000, 780400)], [(189100, 780600), (192100, 780600)]
+    assert shape(*river).area == pytest.approx(1000 * 200, rel=0.01)
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 

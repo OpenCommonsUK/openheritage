@@ -211,6 +211,14 @@ def _choices(tiles, product):
     return f"There is: {', '.join(years)}" if years else "There is none for any year"
 
 
+def _full(path):
+    """Whether a zip came whole. One that was cut short has no index at its end, and the server sometimes sends an empty one."""
+    if not zipfile.is_zipfile(path):
+        return False
+    with zipfile.ZipFile(path) as file:
+        return bool(file.namelist())
+
+
 def _tile(path, tile):
     """One survey tile, unpacked into its folder. Point clouds stay zipped until they are read."""
     name = f"{tile['tile']['id']}-{tile['year']['id']}"
@@ -223,7 +231,7 @@ def _tile(path, tile):
         try:
             with urllib.request.urlopen(request, timeout=300) as answer, open(part, "wb") as file:
                 shutil.copyfileobj(answer, file, 1 << 20)
-            if zipfile.is_zipfile(part):  # a download that was cut short has no index at its end
+            if _full(part):
                 break
         except CUT_OFF:
             pass

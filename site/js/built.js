@@ -23,11 +23,12 @@ void main(){
   vec4 t=texture(uMap,vec3(vUv,vMat)); if(t.a<.4) discard;
   vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(uEye-vP); float dist=distance(uEye,vP), isG=step(abs(vMat-GLASS),.5), l=dot(t.rgb,vec3(.333));
   bool pane=(abs(vMat-SASH)<.5||abs(vMat-LEADED)<.5||abs(vMat-TRACERY)<.5)&&l<.40;
-  if(dist<90.&&isG<.5&&!pane){                                 // joints and courses catch the light
+  if(dist<90.&&isG<.5&&!pane&&abs(vMat-LONG)>.5&&abs(vMat-DRY)>.5){                                 // joints and courses catch the light
     vec3 dx=dFdx(vP),dy=dFdy(vP); float hx=dFdx(l),hy=dFdy(l); vec3 r1=cross(dy,n),r2=cross(n,dx); float det=dot(dx,r1); vec3 g=sign(det)*(hx*r1+hy*r2); float k=.030*smoothstep(.05,.012,(length(dx)+length(dy))*.5); vec3 m=abs(det)*n-g*k; if(dot(m,m)>1e-12) n=normalize(mix(n,normalize(m),.8));
   }
   float d=max(dot(n,uSun),0.); float s=.5+.5*n.z, sh=shade();
-  vec3 c=pow(t.rgb,vec3(1.05));
+  bool tuft=abs(vMat-LONG)<.5||abs(vMat-DRY)<.5; if(tuft) sh=.35+.65*sh;
+  vec3 c=pow(t.rgb,vec3(1.05)); if(tuft) c*=mix(.5,1.12,smoothstep(0.,.7,vUv.y));   // dark down among the stems
   if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
   if(abs(vMat-GRASS)<.5){ float w=n1(vP.xy*.09)*.5+n1(vP.xy*.4+7.)*.3+n1(vP.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
   vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s)+uSunCol*.24*l*l*(1.-abs(n.z)); c*=L; float a=1.;
@@ -184,6 +185,54 @@ function around(points) {
     ring = [...side(sorted), ...side(sorted.toReversed())];
   return (x, y) => ring.every((p, i) => cross(p, ring[(i + 1) % ring.length], [x, y]) >= 0);
 }
+// Worn stone has no flat faces, so its light runs smoothly over every edge but a sharp one. Long grass is lit from above,
+// or half of every tuft would be black.
+const WORN = ['carved', 'carvedred', 'weathered'],
+  BLADES = ['longgrass', 'drygrass'],
+  SHARP = Math.cos((50 * Math.PI) / 180);
+function soften(mats, mat, pos, nor, n) {
+  const worn = new Set(WORN.map((k) => mats.indexOf(k))),
+    blades = new Set(BLADES.map((k) => mats.indexOf(k))),
+    corners = new Map(); // every face at each point, to the nearest half millimetre
+  const key = (i) => `${Math.round(pos[i] * 2000)},${Math.round(pos[i + 1] * 2000)},${Math.round(pos[i + 2] * 2000)}`;
+  for (let t = 0; t < n; t++)
+    if (blades.has(mat[t]))
+      for (let i = t * 9; i < t * 9 + 9; i += 3) {
+        const x = nor[i] * 0.45,
+          y = nor[i + 1] * 0.45,
+          l = Math.hypot(x, y, 0.9);
+        nor.set([x / l, y / l, 0.9 / l], i);
+      }
+    else if (worn.has(mat[t]))
+      for (let i = t * 9; i < t * 9 + 9; i += 3) {
+        const k = key(i),
+          at = corners.get(k);
+        if (at) at.push(t);
+        else corners.set(k, [t]);
+      }
+  const flat = nor.slice(),
+    size = (t) => {
+      const [a, b, c, d, e, f] = [3, 4, 5, 6, 7, 8].map((k) => pos[t * 9 + k] - pos[t * 9 + (k % 3)]);
+      return Math.hypot(b * f - c * e, c * d - a * f, a * e - b * d);
+    };
+  for (let t = 0; t < n; t++) {
+    if (!worn.has(mat[t])) continue;
+    const [x, y, z] = flat.subarray(t * 9, t * 9 + 3);
+    for (let i = t * 9; i < t * 9 + 9; i += 3) {
+      const sum = [0, 0, 0];
+      for (const o of corners.get(key(i))) {
+        const [u, v, w] = flat.subarray(o * 9, o * 9 + 3);
+        if (x * u + y * v + z * w < SHARP) continue;
+        const k = size(o);
+        sum[0] += u * k;
+        sum[1] += v * k;
+        sum[2] += w * k;
+      }
+      const l = Math.hypot(...sum);
+      if (l > 0) nor.set([sum[0] / l, sum[1] / l, sum[2] / l], i);
+    }
+  }
+}
 export async function loadBuilt(size) {
   const J = await json('built.json'),
     pi = unpack(J.pos, Int16Array),
@@ -218,6 +267,7 @@ export async function loadBuilt(size) {
     b.cross(c).normalize();
     for (let k = 0; k < 3; k++) b.toArray(nor, t * 9 + k * 3);
   }
+  soften(J.mats, mat, pos, nor, n);
   const glass = J.mats.indexOf('glass'),
     inside = new Set(J.ids.map((k, i) => (k.startsWith('inside-') ? i : -1))),
     former = new Set(J.ids.map((k, i) => (k.startsWith('former-') ? i : -1))),
@@ -286,6 +336,8 @@ export async function loadBuilt(size) {
         fragmentShader: FS.replace('GLASS', glass + '.')
           .replace('SASH', J.mats.indexOf('sash') + '.')
           .replace('GRASS', J.mats.indexOf('grass') + '.')
+          .replaceAll('LONG', J.mats.indexOf('longgrass') + '.')
+          .replaceAll('DRY', J.mats.indexOf('drygrass') + '.')
           .replace('LEADED', J.mats.indexOf('leaded') + '.')
           .replace('TRACERY', J.mats.indexOf('tracery') + '.'),
         side: o.side ?? THREE.FrontSide,

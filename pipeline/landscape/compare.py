@@ -78,7 +78,7 @@ def run(job, names=()):
 
 def building(place, wanted, heights):
     scene = Scene(place)
-    for osm in wanted.osm if wanted.on_top else ():
+    for osm in wanted.outlines if wanted.on_top else ():
         if osm in place.surveyed:
             scene.surveyed(osm)
     scene.building(wanted, wanted.shown)
