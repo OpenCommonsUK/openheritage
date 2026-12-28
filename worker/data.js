@@ -1,4 +1,4 @@
-// The same lists as pages.js, for programs. docs/data.md describes them.
+// The same lists as pages.js, for programs. The page at /data describes them.
 import { PAGE, inNation, lookedAfterBy, search } from './list.js';
 import { SITE, schema } from './layout.js';
 

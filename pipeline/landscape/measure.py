@@ -6,6 +6,7 @@ come to see needs a file of its own.
 """
 
 import json
+import math
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from itertools import pairwise, product
@@ -56,6 +57,8 @@ BARRIERS = {"wall": "wall", "city_wall": "wall", "castle_wall": "wall", "retaini
 USUAL = {"wall": 1.4, "retaining_wall": 1.2, "hedge": 1.6}  # metres high, where the survey can't tell
 THICK = {"wall": 0.4, "retaining_wall": 0.4}
 BRICKS = ("brick", "bricks")
+STEP = 0.5  # metres that the ground rises or falls along one level stretch of a wall or hedge
+SHORTEST = 2  # metres. No stretch is cut shorter than this
 
 
 class Heights:
@@ -434,6 +437,7 @@ def _barrier(line, tags, heights):
     """A wall or hedge with the height of each straight stretch."""
     kind = BARRIERS[tags["barrier"]]
     read = heights.around(rectangle(*line.min(0), *line.max(0)).buffer(2))
+    line = _stepped(line, read)
     ground, tall = [], []
     for start, end in pairwise(line):
         length = float(np.hypot(*(end - start)))
@@ -457,8 +461,23 @@ def _barrier(line, tags, heights):
         found["source:height"] = "assumed"
     if kind != "hedge":
         found["material"] = "brick" if tags.get("material") in BRICKS else "stone"
-        found["width"] = _number(tags.get("width")) or THICK[kind]
+        found["width"] = _number(tags.get("width")) or _number(tags.get("est_width")) or THICK[kind]
     return [(line, found)]
+
+
+def _stepped(line, read):
+    """The line with its long stretches cut wherever the ground has risen or fallen by a step.
+
+    Each stretch is drawn level, so one that climbs a hillside would be buried at one end and in the air at the other.
+    """
+    points = [line[0]]
+    for start, end in pairwise(line):
+        length = float(np.hypot(*(end - start)))
+        levels = read(*np.array([start, end]).T)[0]
+        rise = abs(float(levels[1] - levels[0])) if np.isfinite(levels).all() else 0
+        pieces = max(1, min(int(length // SHORTEST), math.ceil(rise / STEP)))
+        points += list(start + (end - start) * np.linspace(0, 1, pieces + 1)[1:, None])
+    return np.array(points)
 
 
 # The two files

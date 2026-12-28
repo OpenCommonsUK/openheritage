@@ -90,7 +90,7 @@ Laser finds a tree and its height, but not what it is. In order, a tree's kind c
 
 To see whether a tree keeps its leaves, the pipeline looks at how green the place is in the winter satellite picture and at how much of the laser got through to the ground. The surveys are flown in winter, so nearly all of the light passes a bare tree and about half passes a pine. Green alone isn't enough, because the grass under a bare tree is green too. The first two in the list are also ignored where this says that they can't be right, such as a birch in full leaf in January.
 
-Each tree keeps a note of which of these it was. [data.md](data.md) says where to find it.
+Each tree keeps a note of which of these it was. It is `known` in the published `plants.geojson`, and the top of that file explains each answer.
 
 ## Lay out a garden
 

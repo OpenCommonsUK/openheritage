@@ -6,6 +6,7 @@ import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
+from site_answers import publish_into
 
 
 @pytest.fixture
@@ -54,3 +55,9 @@ def on_the_web(monkeypatch):
     yield put
     server.shutdown()
     server.server_close()
+
+
+@pytest.fixture(scope="session")
+def published(tmp_path_factory):
+    """Every file that is published, by its name. Clumber Park is drawn for this, which takes a minute, so it is done once."""
+    return publish_into(tmp_path_factory.mktemp("published"))

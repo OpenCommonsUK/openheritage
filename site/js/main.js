@@ -699,6 +699,7 @@ function lists() {
       el('h2', { textContent: 'Data' }),
       el('p', { textContent: 'Facts, plants, sources and 3D models, for your own maps and programs.' }),
       dataLink(HOME),
+      el('p', {}, link('/data', 'How to use the data')),
     ),
     el(
       'footer',
