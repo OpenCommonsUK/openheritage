@@ -1,0 +1,248 @@
+// Buildings, walls, bridge, benches: one mesh, every face knows which feature it belongs to.
+import * as THREE from '../lib/three.js';
+import { toFlat, unpack, json } from './frame.js';
+import { surfaces } from './paint.js';
+import { U, GLSL } from './light.js';
+export let built;
+const VS = `
+in vec2 aUv; in float aMat; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec3 aN; out vec3 vS;
+uniform float uLift; uniform mat4 uShM;
+void main(){ vP=position; vUv=aUv; vMat=aMat; vN=aN; vS=(uShM*vec4(position+aN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
+const FS = `precision highp float; precision highp sampler2DArray;
+${GLSL}
+uniform sampler2DArray uMap; uniform highp sampler2DShadow uSh; uniform float uAlpha,uPast,uHot,uShOn; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; in vec3 vS; out vec4 o;
+float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
+float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }
+void main(){
+  vec4 t=texture(uMap,vec3(vUv,vMat)); if(t.a<.4) discard;
+  vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(uEye-vP); float dist=distance(uEye,vP), isG=step(abs(vMat-GLASS),.5), l=dot(t.rgb,vec3(.333));
+  bool pane=(abs(vMat-SASH)<.5||abs(vMat-LEADED)<.5||abs(vMat-TRACERY)<.5)&&l<.40;
+  if(dist<90.&&isG<.5&&!pane){                                 // joints and courses catch the light
+    vec3 dx=dFdx(vP),dy=dFdy(vP); float hx=dFdx(l),hy=dFdy(l); vec3 r1=cross(dy,n),r2=cross(n,dx); float det=dot(dx,r1); vec3 g=sign(det)*(hx*r1+hy*r2); float k=.030*smoothstep(.05,.012,(length(dx)+length(dy))*.5); vec3 m=abs(det)*n-g*k; if(dot(m,m)>1e-12) n=normalize(mix(n,normalize(m),.8));
+  }
+  float d=max(dot(n,uSun),0.); float s=.5+.5*n.z, sh=shade();
+  vec3 c=pow(t.rgb,vec3(1.05));
+  if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
+  vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s); c*=L; float a=uAlpha;
+  if(pane){ vec3 r=reflect(-v,n); float f=.10+.75*pow(1.-max(dot(n,v),0.),4.); vec3 sky=mix(vec3(.42,.47,.42),vec3(.70,.80,.90),smoothstep(-.05,.35,r.z)); c=mix(c*.8,sky,f)+pow(max(dot(r,uSun),0.),90.)*.7*sh; }
+  if(isG>.5){ float f=pow(1.-abs(dot(n,v)),3.); vec3 r=reflect(-v,n); float sp=pow(max(dot(r,uSun),0.),60.); float bar=smoothstep(.775,.9,l); c=mix(mix(vec3(.60,.70,.74),vec3(.86,.92,.95),f)*(.55+.5*d),c*1.1,bar)+sp*.8; a=mix(.46+.45*f,1.,bar); }
+  if(uPast>.5){ float g=dot(c,vec3(.3,.55,.15)); c=mix(vec3(.34,.36,.40),vec3(1.,.975,.90),smoothstep(.04,.62,g)); a=uAlpha*(.80+.20*pow(1.-abs(dot(n,v)),2.)); }
+  if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30);
+  o=vec4(haze(c,vP),a);
+}`;
+const SH = { uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShOn: { value: 0 } };
+let shadow = null;
+// One sun shadow picture of the buildings round the middle of the view, drawn again only when the view has moved on.
+export function castShadows(renderer, at, size, H) {
+  if (H > 1500) {
+    SH.uShOn.value = 0;
+    return;
+  }
+  const R = 170;
+  if (!shadow) {
+    const rt = new THREE.WebGLRenderTarget(size, size, { depthBuffer: true, stencilBuffer: false });
+    rt.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType);
+    rt.depthTexture.compareFunction = THREE.LessEqualCompare;
+    rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.LinearFilter;
+    const cam = new THREE.OrthographicCamera(-R, R, R, -R, 1, 700),
+      sc = new THREE.Scene(),
+      mat = new THREE.ShaderMaterial({
+        glslVersion: THREE.GLSL3,
+        side: THREE.DoubleSide,
+        vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+        fragmentShader: 'precision highp float; out vec4 o; void main(){ o=vec4(1.); }',
+      });
+    for (const g of [built.solid]) {
+      const m = new THREE.Mesh(g.geometry, mat);
+      m.frustumCulled = false;
+      sc.add(m);
+    }
+    shadow = { rt, cam, sc, at: null };
+  }
+  SH.uShOn.value = 1;
+  if (shadow.at && Math.hypot(at[0] - shadow.at[0], at[1] - shadow.at[1]) < 45) return;
+  const s = U.uSun.value,
+    c = shadow.cam;
+  c.up.set(0, 0, 1);
+  c.position.set(at[0] + s.x * 350, at[1] + s.y * 350, at[2] + s.z * 350);
+  c.lookAt(at[0], at[1], at[2]);
+  c.updateMatrixWorld(true);
+  c.updateProjectionMatrix();
+  const old = renderer.getRenderTarget(),
+    gl = renderer.getContext(),
+    dr = gl.getParameter(gl.DEPTH_RANGE);
+  gl.depthRange(0, 1);
+  gl.clearDepth(1);
+  renderer.setRenderTarget(shadow.rt);
+  renderer.clear(true, true, false);
+  renderer.render(shadow.sc, c);
+  renderer.setRenderTarget(old);
+  gl.depthRange(dr[0], dr[1]);
+  SH.uSh.value = shadow.rt.depthTexture;
+  SH.uShM.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
+  shadow.at = at;
+}
+export async function loadBuilt(size) {
+  const J = await json('built.json'),
+    pi = unpack(J.pos, Int16Array),
+    uv = unpack(J.uv, Int16Array),
+    org = J.org,
+    mat = unpack(J.mat, Uint8Array),
+    fid = unpack(J.fid, Uint16Array),
+    n = J.n;
+  const S = surfaces(J.mats, size),
+    pos = new Float32Array(n * 9),
+    U2 = new Float32Array(n * 6),
+    nor = new Float32Array(n * 9),
+    mm = new Float32Array(n * 3);
+  for (let i = 0; i < n * 3; i++) {
+    const q = org[fid[(i / 3) | 0]],
+      [a, b] = toFlat(q[0] + pi[i * 3] / q[3], q[1] + pi[i * 3 + 1] / q[3]);
+    pos[i * 3] = a;
+    pos[i * 3 + 1] = b;
+    pos[i * 3 + 2] = q[2] + pi[i * 3 + 2] / q[3];
+    const s = S.scale[mat[(i / 3) | 0]];
+    U2[i * 2] = (uv[i * 2] / q[4]) * s[0];
+    U2[i * 2 + 1] = (uv[i * 2 + 1] / q[4]) * s[1];
+    mm[i] = mat[(i / 3) | 0];
+  }
+  const a = new THREE.Vector3(),
+    b = new THREE.Vector3(),
+    c = new THREE.Vector3();
+  for (let t = 0; t < n; t++) {
+    a.fromArray(pos, t * 9);
+    b.fromArray(pos, t * 9 + 3).sub(a);
+    c.fromArray(pos, t * 9 + 6).sub(a);
+    b.cross(c).normalize();
+    for (let k = 0; k < 3; k++) b.toArray(nor, t * 9 + k * 3);
+  }
+  const glass = J.mats.indexOf('glass'),
+    former = new Set(J.ids.map((k, i) => (k.startsWith('former-') ? i : -1))),
+    idx = { solid: [], glass: [], former: [] };
+  for (let t = 0; t < n; t++)
+    (former.has(fid[t]) ? idx.former : mat[t] === glass ? idx.glass : idx.solid).push(t * 3, t * 3 + 1, t * 3 + 2);
+  const attr = {
+    position: new THREE.BufferAttribute(pos, 3),
+    aUv: new THREE.BufferAttribute(U2, 2),
+    aN: new THREE.BufferAttribute(nor, 3),
+    aMat: new THREE.BufferAttribute(mm, 1),
+  };
+  const group = new THREE.Group(),
+    mk = (ix, o, name) => {
+      const g = new THREE.BufferGeometry();
+      for (const k in attr) g.setAttribute(k, attr[k]);
+      g.setIndex(ix);
+      const m = new THREE.ShaderMaterial({
+        glslVersion: THREE.GLSL3,
+        vertexShader: VS,
+        fragmentShader: FS.replace('GLASS', glass + '.')
+          .replace('SASH', J.mats.indexOf('sash') + '.')
+          .replace('LEADED', J.mats.indexOf('leaded') + '.')
+          .replace('TRACERY', J.mats.indexOf('tracery') + '.'),
+        side: o.side ?? THREE.FrontSide,
+        transparent: !!o.t,
+        depthWrite: !o.t || !!o.w,
+        uniforms: {
+          ...U,
+          ...SH,
+          uMap: { value: S.map },
+          uAlpha: { value: o.a ?? 1 },
+          uPast: { value: o.g ? 1 : 0 },
+          uHot: { value: 0 },
+          uLift: { value: o.l ?? 0 },
+        },
+      });
+      const M = new THREE.Mesh(g, m);
+      M.frustumCulled = false;
+      M.name = name;
+      M.renderOrder = o.r ?? 1;
+      group.add(M);
+      return M;
+    };
+  const solid = mk(idx.solid, {}, 'solid'),
+    gl = mk(idx.glass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'glass'),
+    gh = mk(idx.former, { t: 1, w: 1, a: 0.8, g: 1, r: 7 }, 'former'),
+    hot = mk([], { l: 0.00002, r: 3 }, 'hot');
+  hot.material.uniforms.uHot.value = 1;
+  gh.visible = false;
+  const box = J.ids.map(() => [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]);
+  for (let t = 0; t < n; t++) {
+    const q = box[fid[t]];
+    for (let k = 0; k < 9; k++) {
+      const v = pos[t * 9 + k],
+        m = k % 3;
+      if (v < q[m]) q[m] = v;
+      if (v > q[m + 3]) q[m + 3] = v;
+    }
+  }
+  built = {
+    group,
+    ids: J.ids,
+    info: J.info,
+    box,
+    pos,
+    fid,
+    former: gh,
+    solid,
+    n,
+    highlight(id) {
+      const s = [];
+      if (id)
+        for (let t = 0; t < n; t++) {
+          const k = J.ids[fid[t]];
+          if (k === id || k.startsWith(id + '/')) s.push(t * 3, t * 3 + 1, t * 3 + 2);
+        }
+      hot.geometry.setIndex(s);
+    },
+    pick(o, d, max) {
+      // nearest face along a ray
+      let best = max,
+        hit = -1;
+      const p = pos;
+      for (let f = 0; f < J.ids.length; f++) {
+        if (former.has(f) && !gh.visible) continue;
+        const q = box[f];
+        let lo = 0,
+          hi = best;
+        for (let k = 0; k < 3; k++) {
+          const i = 1 / d[k],
+            a1 = (q[k] - 0.3 - o[k]) * i,
+            b1 = (q[k + 3] + 0.3 - o[k]) * i;
+          lo = Math.max(lo, Math.min(a1, b1));
+          hi = Math.min(hi, Math.max(a1, b1));
+        }
+        if (lo > hi) continue;
+        for (let t = first[f]; t < last[f]; t++) {
+          if (fid[t] !== f) continue;
+          const i = t * 9,
+            e1 = [p[i + 3] - p[i], p[i + 4] - p[i + 1], p[i + 5] - p[i + 2]],
+            e2 = [p[i + 6] - p[i], p[i + 7] - p[i + 1], p[i + 8] - p[i + 2]],
+            h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
+            A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
+          if (Math.abs(A) < 1e-9) continue;
+          const s = [o[0] - p[i], o[1] - p[i + 1], o[2] - p[i + 2]],
+            u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / A;
+          if (u < 0 || u > 1) continue;
+          const Q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]],
+            v = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / A;
+          if (v < 0 || u + v > 1) continue;
+          const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
+          if (T > 0.5 && T < best) {
+            best = T;
+            hit = f;
+          }
+        }
+      }
+      return hit < 0 ? null : { id: J.ids[hit], t: best };
+    },
+  };
+  const first = J.ids.map(() => n),
+    last = J.ids.map(() => 0);
+  for (let t = 0; t < n; t++) {
+    const f = fid[t];
+    if (t < first[f]) first[f] = t;
+    if (t + 1 > last[f]) last[f] = t + 1;
+  }
+  return built;
+}

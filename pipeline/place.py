@@ -171,6 +171,11 @@ class Place:
         return {int(row["id"]): row for row in rows(path)} if path.exists() else {}
 
     @cached_property
+    def wildlife(self):
+        path = self.folder / "wildlife.csv"
+        return rows(path) if path.exists() else []
+
+    @cached_property
     def guide(self):
         return features(self.folder / "guide.geojson")
 

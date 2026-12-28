@@ -19,7 +19,7 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [data/models/shared/](data/models/shared) | Materials, plants and small parts that every place can use |
 | [schemas/](schemas) | A JSON Schema for every kind of file |
 | [pipeline/](pipeline) | The Python that checks the files and turns them into 3D |
-| [site/](site) | How things look on screen, and the page that previews a model |
+| [site/](site) | The map, and the page that previews a model |
 | [docs/](docs) | [Shapes](docs/shapes.md), [file formats](docs/formats.md), [sources](docs/sources.md) and [reviewing](docs/reviewing.md) |
 
 Finished models are built from these files and are never kept here.
@@ -35,6 +35,8 @@ python3 -m pipeline preview clumber-park chapel
 ```
 
 The last command makes a page you can open to turn the chapel round, and a picture of it from four sides.
+
+The whole map runs on your computer too, with `python3 -m pipeline map clumber-park`. It also needs a file with the ground, trees and photographs, which isn't published yet, so you can't run it from a fresh copy for now. You don't need it to make or improve a model.
 
 ## Licences
 

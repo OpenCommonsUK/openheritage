@@ -30,6 +30,7 @@
       "required": ["azimuth", "altitude"],
       "additionalProperties": false
     },
+    "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the map opens. The whole area if left out."},
     "sentinel": {
       "type": "object",
       "description": "Satellite pictures for the seasons.",

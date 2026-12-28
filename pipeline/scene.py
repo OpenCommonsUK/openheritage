@@ -59,7 +59,8 @@ class Scene:
             for copy in section.get("copies", [section]):
                 with mesh.shifted(copy.get("at", (0, 0, 0)), copy.get("turn", 0)):
                     shapes.draw(mesh, section["parts"], self.place.library.parts)
-        self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "note": building.tags["how"], **building.ids}
+        self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "name": building.tags["name"]}
+        self.info[building.id] |= {"note": building.tags["how"], **building.ids}
 
     def barriers(self):
         """Runs that share an OpenStreetMap id, or a name, become one feature."""
@@ -70,6 +71,8 @@ class Scene:
             runs.setdefault(name, []).append(feature)
         for name, found in runs.items():
             self.mesh.feature(name)
+            if called := found[0]["properties"].get("name"):
+                self.info[name] = {"name": called}
             self.mesh.frame(*self.origin, 0, 0)
             shapes.draw(self.mesh, [survey_shapes.barrier(f, self.origin) for f in found], {})
 

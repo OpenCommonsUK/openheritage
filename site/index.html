@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <title>OpenHeritage</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <link rel="stylesheet" href="lib/maplibre-gl.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="map" aria-label="3D map"></div>
+    <section id="panel" aria-label="About this place">
+      <button id="grip" type="button" aria-expanded="false" aria-controls="scroll"><span>More</span></button>
+      <div id="scroll">
+        <div id="home">
+          <header>
+            <h1 id="name">OpenHeritage</h1>
+            <p class="lead" id="lead"></p>
+            <div class="go">
+              <button id="tour" type="button" class="main">Take the tour</button
+              ><button id="nation" type="button">See it on the national map</button>
+            </div>
+          </header>
+          <div id="load" role="status">
+            <div class="bar"><i id="loadbar"></i></div>
+            <p id="loadtext">Loading the ground</p>
+          </div>
+          <div id="lists"></div>
+        </div>
+        <article id="detail" hidden></article>
+      </div>
+    </section>
+    <div id="tools" role="group" aria-label="What to show">
+      <div id="seasons" role="radiogroup" aria-label="Season"></div>
+      <div id="when" role="radiogroup" aria-label="Time shown"></div>
+      <div id="toggles"></div>
+    </div>
+    <div id="past" role="status" hidden>
+      <p id="pasttext"></p>
+      <button id="pastback" type="button">Back to today</button>
+    </div>
+    <div id="caption" hidden>
+      <p id="captext" aria-live="polite"></p>
+      <button id="stop" type="button">Stop</button>
+    </div>
+    <p id="attrib">
+      © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a
+      ><span class="far">, Environment Agency, Copernicus</span>. <button id="credits" type="button">All credits</button>
+    </p>
+    <noscript><p style="padding: 24px">This map needs JavaScript and WebGL.</p></noscript>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
