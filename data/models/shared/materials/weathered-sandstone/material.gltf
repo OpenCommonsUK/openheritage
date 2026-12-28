@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "weathered-sandstone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4969, 0.3515, 0.2195, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Pinkish brown sandstone, worn and without joints", "paint": "weathered", "metres_per_repeat": [1.6, 1.6]}
+    }
+  ]
+}

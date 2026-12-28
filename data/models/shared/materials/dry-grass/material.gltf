@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "dry-grass",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3968, 0.3325, 0.1384, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "A tuft of last year's grass, dry and bent over. Stretched once over the shape", "paint": "drygrass"}
+    }
+  ]
+}
