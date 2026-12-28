@@ -23,5 +23,5 @@
     "photos": ["commons-14432762", "commons-12929085", "commons-13798932", "commons-13602487", "commons-120963588"],
     "view": {"center": [-1.06346968, 53.26417666], "zoom": 18.8, "pitch": 66, "bearing": -60}
   },
-  "model": {"file": "west-stables.scad", "turn": -56.5, "on_top_of_survey": true}
+  "model": {"file": "west-stables.scad", "turn": -55}
 }

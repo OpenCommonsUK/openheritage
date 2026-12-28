@@ -6,9 +6,9 @@ FROM = [-0.9, -7.4];
 TO = [5, 3.9];
 PORCH = [-3.6, -4, 0.3];   // its front, and its two sides
 FLOOR = 0.3;               // the brick base
-EAVES = 2.5;
+EAVES = 2.9;
 RIDGE = 6.2;
-PORCH_RIDGE = 5.5;
+PORCH_RIDGE = 5.75;     // and of the gable at the back
 THATCH = 0.38;             // thickness
 
 module sash() opening("flat", 0.95, 1.2, depth = 0.1, fill = "sash-window", ring = "cream-paint", ring_width = 0.1, proud = 0.03, sill = "cream-paint");
@@ -21,8 +21,8 @@ module thatch(long, wide, ridge, overhang = 0.45) {
   drop = EAVES - overhang * slope * 0.9;
   rotate(90) translate([0, -long, 0]) {
     material("thatch") {
-      slab(long) for (side = [-1, 1]) polygon([for (p = [[0, ridge], [0, ridge + THATCH], [half * 0.5, ridge - slope * half * 0.5 + THATCH * 0.92],
-        [half, EAVES + THATCH * 0.8], [half + overhang * 0.8, EAVES - overhang * slope * 0.72 + THATCH * 0.55], [edge, drop]]) [side * p[0], p[1]]]);
+      slab(long) for (side = [-1, 1]) polygon([for (p = [[0, ridge], [0, ridge + THATCH], [half * 0.4, ridge - slope * half * 0.4 + THATCH * 1.7],
+        [half, EAVES + THATCH * 1.6], [half + overhang * 0.8, EAVES - overhang * slope * 0.72 + THATCH * 1.1], [edge, drop]]) [side * p[0], p[1]]]);
       // The strip along the ridge has a scalloped edge.
       for (side = [-1, 1], i = [0 : floor(long / 0.6) - 1]) translate([0, (i + 0.5) * long / floor(long / 0.6), ridge + THATCH + 0.02])
         rotate([0, side * atan(slope), 0]) translate([side * 0.22, 0, 0]) {
@@ -37,7 +37,6 @@ module thatch(long, wide, ridge, overhang = 0.45) {
 
 module main_building() {
   size = TO - FROM;
-  module frame(low) translate([(FROM[0] + TO[0]) / 2, FROM[1], 0]) slab(size[1]) children();
   material("brick") box([FROM[0], FROM[1], -0.8], [TO[0], TO[1], FLOOR]);
   openings() {
     material("split-branches") translate([(FROM[0] + TO[0]) / 2, FROM[1], 0]) slab(size[1])
@@ -77,5 +76,15 @@ module porch() {
   translate([PORCH[0] - 0.4, (PORCH[1] + PORCH[2]) / 2, 0]) thatch(5.4, wide, PORCH_RIDGE, overhang = 0.4);
 }
 
+// The gable at the back, opposite the porch. The laser survey shows its roof, and its wall is a guess.
+module back_gable() {
+  middle = (PORCH[1] + PORCH[2]) / 2;
+  wide = PORCH[2] - PORCH[1];
+  material("split-branches") stand([TO[0], PORCH[1]], [TO[0], PORCH[2]]) slab(0.1)
+    polygon([[0, EAVES - 0.1], [wide, EAVES - 0.1], [wide, EAVES], [wide / 2, PORCH_RIDGE], [0, EAVES]]);
+  translate([2.1, middle, 0]) thatch(TO[0] + 0.4 - 2.1, wide, PORCH_RIDGE, overhang = 0.4);
+}
+
 main_building();
 porch();
+back_gable();

@@ -269,7 +269,7 @@ module terrace() {
       box([piece[0], y - 0.2, 0.86], [piece[1], y + 0.2, 1.04]);
       for (i = [0 : piers]) translate([piece[0] + length * i / piers, y, 0]) box([-0.45, -0.45, -1.2], [0.45, 0.45, 1.15]);
       for (i = [0 : piers - 1]) let (x0 = piece[0] + length * i / piers + 0.45, room = length / piers - 0.9, n = floor(room / 0.32))
-        for (j = [0 : n - 1]) translate([x0 + room * (j + 0.5) / n, y, 0.1]) turned([[0.07, 0], [0.12, 0.25], [0.05, 0.62], [0.08, 0.78]], sides = 5);
+        for (j = [0 : n - 1]) translate([x0 + room * (j + 0.5) / n, y, 0.1]) turned([[0.07, 0], [0.12, 0.25], [0.05, 0.62], [0.08, 0.78]], sides = 4);
     }
     for (i = [0 : piers]) translate([piece[0] + length * i / piers, y, 1.14]) scale(1.15) stone_urn();
   }

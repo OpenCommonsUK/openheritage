@@ -23,5 +23,5 @@
     "photos": ["commons-116252856", "commons-9144920", "commons-13141883", "commons-9198469", "commons-13213797"],
     "view": {"center": [-1.03399512, 53.2890823], "zoom": 19, "pitch": 66, "bearing": 72}
   },
-  "model": {"file": "apleyhead-lodge.scad", "turn": 107.5}
+  "model": {"file": "apleyhead-lodge.scad", "turn": 107}
 }

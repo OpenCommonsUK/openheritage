@@ -2,6 +2,10 @@ use <openheritage-1.scad>
 
 // An arch over the road, an open row of columns on each side, and curved walls that hide two lodges. The road runs along y.
 // Plan and heights are from the laser survey, and the fronts are drawn from photographs. Back and front are the same.
+// Each lodge is two curved ranges, one room deep, with a roof that slopes down away from the road. Nobody has
+// photographed them from behind, so the walls there are plain.
+MIDDLE = [-0.5, -0.5];       // the laser survey puts the arch here
+STRETCH = 1.05;              // from the heights in the photographs to those the laser measured
 ARCH_HALF = 3.3;             // half the width of the block with the arch in it
 ARCH_THICK = 1.5;
 ARCH_RADIUS = 1.72;
@@ -10,9 +14,11 @@ ARCH_TOP = 6.25;             // under the cornice
 COLUMNS_END = 7.2;           // from the middle to the far end of the columns
 BEAM = [3.02, 3.72];         // the beam over the columns
 WALLS = 3.45;                // height of the curved walls
-CURVE = [[8.4, 0.35], [10.4, 0.72], [12.3, 1.65], [13.9, 2.95], [15.3, 4.6], [16.6, 6.5], [17.6, 8.4]];  // front face of the curved wall
-FAR = 23.8;                  // from the middle to the outer end of each lodge
-LODGE = concat([for (p = CURVE) [p[0], -p[1]]], [[FAR, -CURVE[6][1]], [FAR, CURVE[6][1]]], [for (i = [6 : -1 : 0]) CURVE[i]]);
+CURVE = [[8.4, 0.35], [10.6, 0.62], [12.8, 1.4], [14.6, 2.75], [16, 4.5], [16.9, 6.9], [17.2, 9.9]];  // front face of the curved wall
+FAR = 23.6;                  // from the middle to the outer end of each lodge
+BEHIND = [[20.2, 0.5], [20.2, 1], [20.4, 2.4], [21, 4.4], [22.3, 7.2], [FAR, 9.9]];       // backs of the two ranges at one side of the road
+BEHIND_NARROW = [[20.2, 0.5], [19.8, 1.2], [18.6, 2.8], [18.8, 4.6], [20.2, 7.4], [FAR, 9.9]];  // and of the two at the other
+ROOF = [3.5, 2.75];          // heights at the wall and at the back
 
 module both_ends() { children(); mirror([1, 0, 0]) children(); }
 module both_faces(thick) for (turn = [0, 180]) rotate(turn) translate([0, -thick / 2, 0]) children();
@@ -105,35 +111,42 @@ module on_curve(i) stand([CURVE[i][0], -CURVE[i][1]], [CURVE[i + 1][0], -CURVE[i
   translate([norm(CURVE[i + 1] - CURVE[i]) / 2, 0, 0]) children();
 
 module niche() opening("round", 0.7, 1.5, depth = 0.28, fill = "steetley-stone", sill = "ashlar");
-module on_end_wall(front) mirror([0, front ? 0 : 1, 0]) translate([(CURVE[6][0] + FAR) / 2, -CURVE[6][1], 0]) children();
+module on_end_wall() translate([(CURVE[6][0] + FAR) / 2, -CURVE[6][1], 0]) children();
 
-module lodge() {
-  middle = (CURVE[6][0] + FAR) / 2;
+// A slice of a range between two pairs of points, up to a sloping top.
+module slice(near, far, bottoms, thick) hull() for (end = [0, 1], p = [near, far][end], z = [bottoms[end], ROOF[end] + thick])
+  translate([p[0], -p[1], z]) cube(0.01);
+module slices(behind) {
+  children(0);
+  for (i = [1 : 5]) slice([CURVE[i], CURVE[i + 1]], [behind[i - 1], behind[i]], [-1, -1], 0);
+  slice([[10.6, 0], CURVE[1]], [[20.2, 0], behind[0]], [-1, -1], 0);
+}
+module wall_line(out, thick) difference() {
+  offset(delta = out) polygon(concat([for (p = CURVE) [p[0], -p[1]]], [[FAR, -CURVE[6][1]], [FAR, 0], [8.4, 0]]));
+  offset(delta = -thick) polygon(concat([for (p = CURVE) [p[0], -p[1]]], [[FAR + 9, -CURVE[6][1]], [FAR + 9, 9], [8.4, 9]]));
+  translate([8, -0.1]) square([30, 1]);
+}
+
+// One curved range, towards minus y.
+module range(behind) {
   openings() {
-    material("stone") translate([0, 0, -1]) linear_extrude(WALLS + 1) polygon(LODGE);
-    for (front = [0, 1]) mirror([0, front, 0]) {
-      on_curve(1) translate([0, 0, 1]) niche();
-      on_curve(4) translate([0, 0, 1]) niche();
-      on_curve(2) opening("flat", 0.95, 2.1, depth = 0.22, fill = "door", ring = "ashlar", ring_width = 0.16);
-    }
-    for (front = [true, false]) on_end_wall(front) translate([0, 0, 0.3]) opening("round", 3, 2.5, depth = 0.14, sides = "steetley-stone", ring = "ashlar", ring_width = 0.24, $fn = 24);
-    for (along = [2.5, 6.4, 10.4, 14.3]) stand([FAR, -CURVE[6][1]], [FAR, CURVE[6][1]]) translate([along, 0, 1])
-      opening("flat", 1, 1.5, depth = 0.14, fill = "sash-window", ring = "ashlar", ring_width = 0.14, proud = 0.04, sill = "ashlar");
+    material("stone") slices(behind) translate([0, 0, -1]) linear_extrude(WALLS + 1) wall_line(0, 0.45);
+    on_curve(1) translate([0, 0, 1]) niche();
+    on_curve(4) translate([0, 0, 1]) niche();
+    on_curve(2) opening("flat", 0.95, 2.1, depth = 0.22, fill = "door", ring = "ashlar", ring_width = 0.16);
+    on_end_wall() translate([0, 0, 0.3]) opening("round", 3, 2.5, depth = 0.14, sides = "steetley-stone", ring = "ashlar", ring_width = 0.24, $fn = 24);
+  }
+  material("slate") {
+    for (i = [1 : 5]) slice([CURVE[i], CURVE[i + 1]], [behind[i - 1], behind[i]], ROOF - [0.1, 0.1], 0.1);
+    slice([[10.6, 0], CURVE[1]], [[20.2, 0], behind[0]], ROOF - [0.1, 0.1], 0.1);
   }
   material("ashlar") {
-    translate([0, 0, -1]) linear_extrude(1.28) offset(delta = 0.08) polygon(LODGE);
-    difference() {  // bands under the top, and a coping round the edge
-      union() {
-        translate([0, 0, WALLS - 0.42]) linear_extrude(0.12) offset(delta = 0.06) polygon(LODGE);
-        translate([0, 0, WALLS - 0.02]) linear_extrude(0.22) offset(delta = 0.22) polygon(LODGE);
-      }
-      translate([0, 0, WALLS - 1]) linear_extrude(2) offset(delta = -0.25) polygon(LODGE);
-    }
-    // The round panel inside each big arch.
-    for (front = [true, false]) on_end_wall(front) translate([0, 0.14, 1.55]) slab(0.05, 0.1) circle(0.62, $fn = 24);
-    // Rough corners, and a balustrade above, on the end walls.
-    for (front = [true, false]) on_end_wall(front) {
-      for (side = [-1, 1], i = [0 : 5]) translate([side * 2.72, 0, 0.35 + 0.44 * i]) box([-0.4, -0.06, 0], [0.4, 0.05, 0.38]);
+    translate([0, 0, -1]) linear_extrude(1.28) wall_line(0.08, 0.3);
+    translate([0, 0, WALLS - 0.42]) linear_extrude(0.12) wall_line(0.06, 0.3);
+    translate([0, 0, WALLS - 0.02]) linear_extrude(0.22) wall_line(0.22, 0.5);
+    on_end_wall() {
+      translate([0, 0.14, 1.55]) slab(0.05, 0.1) circle(0.62, $fn = 24);  // the round panel inside the big arch
+      for (side = [-1, 1], i = [0 : 5]) translate([side * 2.8, 0, 0.35 + 0.44 * i]) box([-0.4, -0.06, 0], [0.4, 0.05, 0.38]);  // rough corners
       translate([0, 0.1, WALLS + 0.19]) {
         for (x = [-2.75, 0, 2.75]) box([x - 0.3, -0.25, 0], [x + 0.3, 0.25, 1]);
         box([-3, -0.18, 0], [3, 0.18, 0.15]);
@@ -142,13 +155,16 @@ module lodge() {
       }
     }
   }
-  material("lead") translate([0, 0, WALLS - 0.05]) linear_extrude(0.12) offset(delta = -0.2) polygon(LODGE);
-  for (y = [-4.8, 4.8]) house([18.4, y - 2.6], [23.3, y + 2.6], WALLS + 0.3, WALLS + 1.25, "stone", "slate", hip = 2, overhang = 0.05, base = WALLS);
-  for (y = [-3.2, 3.2]) translate([21, y, WALLS]) chimney([1.5, 1], 2.1, stone = "stone");
+  translate([18.5, -8, 2.8]) chimney([0.9, 0.7], 1.6, stone = "stone");
 }
 
-arch_over_road();
-both_ends() {
-  columns();
-  lodge();
+translate(MIDDLE) scale([1, 1, STRETCH]) {
+  arch_over_road();
+  both_ends() {
+    columns();
+    range(BEHIND_NARROW);
+    mirror([0, 1, 0]) range(BEHIND);
+  }
 }
+// A low range behind one of the lodges, with a small yard between.
+lean_to([20, -9.6], [22.7, -2], 2.6, 3.3, "stone", "slate", up = "x", base = -1);

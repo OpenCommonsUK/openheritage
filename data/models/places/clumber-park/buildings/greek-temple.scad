@@ -4,12 +4,12 @@ use <openheritage-1.scad>
 WIDE = 6.7;
 DEEP = 3;
 STEP = 0.32;            // the floor
-BEAM = 2.86;            // the top of the columns
-EAVES = 3.66;
-RIDGE = 4.85;
+BEAM = 2.53;            // the top of the columns
+EAVES = 3.33;
+RIDGE = 4.45;
 COLUMN = 0.2;           // radius at the foot
 FRONT = [-3.1, -2.24, -0.86, 0.86, 2.24, 3.1];  // the middle gap is wider
-FRIEZE = [3.14, 3.42];
+FRIEZE = [2.81, 3.09];
 
 module across(out, low, high, back = undef)
   box([-WIDE / 2 - out, -DEEP / 2 - out, low], [WIDE / 2 + out, DEEP / 2 + (is_undef(back) ? out : back), high]);
@@ -33,11 +33,11 @@ material("steetley-stone") {
     box([-WIDE / 2 + 0.35, -DEEP, STEP], [WIDE / 2 - 0.35, DEEP / 2 - 0.35, BEAM]);
     box([-WIDE, -DEEP, STEP], [WIDE, -DEEP / 2 + 1.15, BEAM]);
   }
-  across(0, BEAM, 3.1);
-  across(0.03, 3.09, FRIEZE[0]);
+  across(0, BEAM, 2.77);
+  across(0.03, 2.76, FRIEZE[0]);
   across(-0.01, FRIEZE[0] - 0.01, FRIEZE[1]);
-  across(0.1, FRIEZE[1] - 0.01, 3.5);
-  across(0.34, 3.49, EAVES, back = 0.2);
+  across(0.1, FRIEZE[1] - 0.01, 3.17);
+  across(0.34, 3.16, EAVES, back = 0.2);
   // The wall inside the pediment, set back behind its frame.
   translate([0, -DEEP / 2 - 0.06, 0]) slab(DEEP + 0.2) polygon([[-3.4, EAVES - 0.01], [3.4, EAVES - 0.01], [0, RIDGE - 0.17]]);
 }
@@ -47,7 +47,7 @@ material("cream-paint") {
   // Blocks along the frieze, and under the edge of the roof above them.
   for (i = [0 : 13]) translate([(WIDE - 0.24) * (i / 13 - 0.5), -DEEP / 2, 0]) {
     box([-0.1, -0.035, FRIEZE[0]], [0.1, 0.02, FRIEZE[1]]);
-    box([-0.12, -0.3, 3.46], [0.12, -0.08, 3.5]);
+    box([-0.12, -0.3, 3.13], [0.12, -0.08, 3.17]);
   }
   for (side = [-1, 1], i = [0 : 6]) translate([side * WIDE / 2, (DEEP - 0.24) * (i / 6 - 0.5), 0])
     box([-0.035, -0.1, FRIEZE[0]], [0.035, 0.1, FRIEZE[1]]);
