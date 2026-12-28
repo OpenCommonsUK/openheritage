@@ -17,6 +17,7 @@ CORNICE = 10.4;
 PARAPET = 11.35;
 IMPOST = 3.45;                 // where the arches begin to curve
 ARCH = 1.55;                   // their radius
+MIDDLE_BAYS = 7;               // arches and upper windows between the wings: three on each side of the crest
 TOWER = 2.4;                   // half its width
 TOWER_TOP = 15.6;
 
@@ -128,34 +129,34 @@ module middle() {
   to = [EAST[0], 14];
   openings() {
     material("weathered-stone") block(from, to, -0.6, CORNICE - 0.2);
-    bays(from, [to[0], from[1]], 5) { lower_window(); upper_window(); }
+    bays(from, [to[0], from[1]], MIDDLE_BAYS) { lower_window(); upper_window(); }
   }
   dressing(from, to, high = CORNICE - 0.2);
   roof(from, to, 2.6);
   open_arches();
 }
 
-// Five open arches between the wings, on pairs of columns, with a carved crest in the middle.
+// The open arches between the wings, on pairs of columns, with a carved crest over the one in the middle.
 module open_arches() {
   length = EAST[0] - WEST[1];
-  bay = length / 5;
-  radius = 1.4;
+  bay = length / MIDDLE_BAYS;
+  radius = 1.05;
   translate([WEST[1], FRONT + 1.9, 0]) {
     material("ashlar") {
       slab(0.5) difference() {
-        translate([0, 3.1]) square([length, 2.3]);
-        for (i = [0 : 4]) translate([bay * (i + 0.5), 3.1]) circle(radius, $fn = 32);
+        translate([0, IMPOST]) square([length, 5.4 - IMPOST]);
+        for (i = [0 : MIDDLE_BAYS - 1]) translate([bay * (i + 0.5), IMPOST]) circle(radius, $fn = 24);
       }
-      for (i = [0 : 4]) translate([bay * (i + 0.5), 0, 3.1]) slab(0.05, 0.08) difference() {
-        circle(radius + 0.22, $fn = 32);
-        circle(radius, $fn = 32);
+      for (i = [0 : MIDDLE_BAYS - 1]) translate([bay * (i + 0.5), 0, IMPOST]) slab(0.05, 0.08) difference() {
+        circle(radius + 0.18, $fn = 24);
+        circle(radius, $fn = 24);
         translate([-3, -6]) square(6);
       }
-      for (i = [0 : 5]) translate([min(max(bay * i, 0.25), length - 0.25), 0.25, 0]) {
-        for (dx = i == 0 || i == 5 ? [0] : [-0.24, 0.24]) translate([dx, 0, 0]) {
-          box([-0.22, -0.24, -0.6], [0.22, 0.24, 0.5]);
-          translate([0, 0, 0.49]) turned([[0.21, 0], [0.17, 0.1], [0.14, 2.15], [0.2, 2.3]], sides = 8);
-          box([-0.24, -0.3, 2.78], [0.24, 0.3, 3.12]);
+      for (i = [0 : MIDDLE_BAYS]) translate([min(max(bay * i, 0.25), length - 0.25), 0.25, 0]) {
+        for (dx = i == 0 || i == MIDDLE_BAYS ? [0] : [-0.2, 0.2]) translate([dx, 0, 0]) {
+          box([-0.19, -0.24, -0.6], [0.19, 0.24, 0.5]);
+          translate([0, 0, 0.49]) turned([[0.18, 0], [0.15, 0.1], [0.13, 2.5], [0.18, 2.65]], sides = 8);
+          box([-0.2, -0.3, 3.13], [0.2, 0.3, IMPOST + 0.02]);
         }
       }
       box([0, -0.2, 5.39], [length, 0.6, 5.6]);
