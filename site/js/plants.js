@@ -13,7 +13,7 @@ class Shape {
     this.uv = [];
     this.k = [];
     this.ix = [];
-  } // k: kind (0 bark, 1 leaf, 2 solid crown), shade, random
+  } // k: kind (0 bark, 1 leaf, 2 solid crown, 3 flower, 4 bark, 5 twigs and 6 a whole tree, only when bare), shade, random
   quad(c, x, y, n, kind, ao, q = rnd()) {
     const b = this.p.length / 3;
     for (const [i, j] of [
@@ -29,8 +29,7 @@ class Shape {
     }
     this.ix.push(b, b + 1, b + 2, b, b + 2, b + 3);
   }
-  tube(pts, r0, r1, sides, asp) {
-    // asp: height units per crown-radius unit, keeps trunks round
+  tube(pts, r0, r1, sides, kind = 0) {
     const b = this.p.length / 3,
       m = pts.length;
     pts.forEach((c, i) => {
@@ -40,7 +39,7 @@ class Shape {
         this.p.push(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r, c.z);
         this.n.push(Math.cos(a), Math.sin(a), 0);
         this.uv.push((s / sides) * 2, i * 0.8);
-        this.k.push(0, 0.55 + (0.45 * i) / (m - 1), 0.5);
+        this.k.push(kind, 0.55 + (0.45 * i) / (m - 1), 0.5);
       }
     });
     for (let i = 0; i < m - 1; i++)
@@ -77,7 +76,7 @@ const CROWN = {
   ],
   lime: () => [
     [0, 0, 0.6, 0.66, 0.34],
-    ...ring(5, 0.5, 0.36, 0.46, 0.22),
+    ...ring(5, 0.5, 0.47, 0.46, 0.2),
     ...ring(4, 0.32, 0.72, 0.44, 0.2, 0.5),
     [0, 0, 0.88, 0.3, 0.12],
   ],
@@ -119,6 +118,96 @@ const ASP = {
   spruce: 4.4,
   cedar: 1.8,
 };
+// How each form stands in winter: the height of the lowest limb, how far up the trunk goes, how many limbs it has,
+// how steeply they rise (0 flat, 1 upright), and the picture of a whole tree used from further away.
+const BARE = {
+  round: { first: 0.24, leader: 0.6, limbs: 11, rise: 0.55, far: 'bare-round' },
+  spreading: { first: 0.2, leader: 0.5, limbs: 11, rise: 0.4, far: 'bare-round' },
+  birch: { first: 0.26, leader: 0.88, limbs: 13, rise: 0.6, far: 'bare-tall' },
+  lime: { first: 0.27, leader: 0.9, limbs: 17, rise: 0.72, far: 'bare-tall', burr: true },
+  goblet: { first: 0.3, leader: 0.42, limbs: 7, rise: 0.5, far: 'bare-round' },
+  shrub: { first: 0, leader: 0.06, limbs: 9, rise: 0.7, far: 'bare-shrub' },
+  spruce: { first: 0.12, leader: 0.94, limbs: 24, rise: 0.12, far: 'bare-tall' },
+};
+// The branches of a tree without its leaves. `wide` says how far the crown reaches at a height, from 0 to 1.
+function bare(S, form, lod, wide, trunk) {
+  const { first, leader, limbs, rise, burr } = BARE[form],
+    asp = ASP[form] || 2.5;
+  if (lod) {
+    // two or three upright pictures of the tree, crossing at the trunk
+    const m = lod === 1 ? 3 : 2,
+      turn = rnd() * 3;
+    for (let i = 0; i < m; i++) {
+      const a = turn + (i / m) * Math.PI;
+      S.quad(V(0, 0, 0.5), V(Math.cos(a), Math.sin(a), 0), V(0, 0, 0.5), V(0, 0, 1), 6, 0.9);
+    }
+    return;
+  }
+  // worked out with heights in crown radii, so that angles are true, and squashed at the end
+  const down = (p) => V(p.x, p.y, p.z / asp),
+    spray = (p, d, size, q) => {
+      const y = d.clone().normalize(),
+        x = V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5)
+          .cross(y)
+          .normalize(),
+        n = V(y.x * 0.6, y.y * 0.6, 0.7).normalize(),
+        c = p.clone().addScaledVector(y, size * 0.46);
+      S.quad(
+        down(c),
+        down(x.multiplyScalar(size * 0.42)),
+        down(y.clone().multiplyScalar(size * 0.5)),
+        n,
+        5,
+        0.6 + 0.4 * (p.z / asp),
+        q,
+      );
+    },
+    branch = (from, dir, length, r, depth) => {
+      const lift = V(0, 0, length * (0.08 + rnd() * 0.16)),
+        mid = from
+          .clone()
+          .addScaledVector(dir, length * 0.5)
+          .add(V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.8).multiplyScalar(length * 0.14)),
+        end = from.clone().addScaledVector(dir, length).add(lift),
+        on = end.clone().sub(mid).normalize();
+      S.tube([down(from), down(mid), down(end)], r, r * 0.35, depth ? 3 : 4, 4);
+      if (depth === 2) return spray(end.lerp(mid, 0.4), on, length * 1.5);
+      spray(end.clone().lerp(mid, 0.15), on, Math.max(0.3, length * 0.62));
+      const more = depth ? 1 : 3;
+      for (let i = 0; i < more; i++) {
+        const t = depth ? 0.6 : 0.3 + i * 0.27,
+          p = t < 0.5 ? from.clone().lerp(mid, t * 2) : mid.clone().lerp(end, t * 2 - 1),
+          d = dir
+            .clone()
+            .add(V(rnd() - 0.5, rnd() - 0.5, rnd() * 0.7 - 0.2).multiplyScalar(1.5))
+            .normalize();
+        branch(p, d, length * (0.55 - t * 0.2), r * 0.45, depth + 1);
+      }
+    };
+  for (let i = 0; i < limbs; i++) {
+    const t = (i + rnd() * 0.5) / limbs,
+      a = i * 2.4 + rnd() * 0.5,
+      z = first + (leader - first) * t,
+      up = Math.min(0.96, rise + (0.96 - rise) * t * t + (rnd() - 0.5) * 0.12),
+      flat = Math.sqrt(1 - up * up),
+      reach = wide(Math.min(0.97, z + 0.1)) * 0.86,
+      length = Math.min(reach / Math.max(flat, 0.3), ((0.98 - z) * asp) / Math.max(up, 0.2)) * (0.8 + rnd() * 0.2);
+    branch(
+      V(0, 0, z * asp),
+      V(Math.cos(a) * flat, Math.sin(a) * flat, up),
+      length,
+      Math.max(0.014, trunk * (leader > 0.8 ? 0.27 : 0.42) * (1 - t * 0.6)),
+      0,
+    );
+  }
+  // Common lime grows a thick burr of shoots where its limbs begin.
+  if (burr)
+    for (let i = 0; i < 26; i++) {
+      const a = i * 2.4,
+        d = V(Math.cos(a), Math.sin(a), 0.5 + rnd());
+      spray(V(d.x * trunk * 0.7, d.y * trunk * 0.7, (first - 0.05 + rnd() * 0.13) * asp), d, 0.3 + rnd() * 0.14, 1.5);
+    }
+}
 function tree(form, lod) {
   const S = new Shape(),
     asp = ASP[form] || 2.5;
@@ -172,13 +261,24 @@ function tree(form, lod) {
             ],
         6,
       );
+    if (!flat) bare(S, form, lod, (z) => (1 - z) * 0.95 + 0.06, r0);
     return S;
   }
   const B = CROWN[form](),
     low = Math.min(...B.map((b) => b[2] - b[4])),
-    woody = form !== 'shrub' && form !== 'yew';
+    woody = form !== 'shrub' && form !== 'yew',
+    wide = (z) =>
+      Math.max(
+        0.12,
+        ...B.map((b) => {
+          const t = (z - b[2]) / b[4];
+          return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
+        }),
+      ),
+    girth = { goblet: 0.09, birch: 0.055, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
+  if (BARE[form]) bare(S, form, lod, wide, girth);
   if (lod < 2 && woody) {
-    const r = { goblet: 0.09, birch: 0.055, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1 }[form],
+    const r = girth,
       bend = (rnd() - 0.5) * 0.08,
       top = V(bend, bend * 0.6, low + 0.22);
     S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, low * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * 0.22, lod ? 4 : 7);
@@ -194,16 +294,7 @@ function tree(form, lod) {
       }
   }
   if (lod === 2) {
-    const pr = [low + 0.01, low + (1 - low) * 0.32, low + (1 - low) * 0.68, 0.97].map((z) => [
-      z,
-      Math.max(
-        0.12,
-        ...B.map((b) => {
-          const t = (z - b[2]) / b[4];
-          return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
-        }),
-      ),
-    ]);
+    const pr = [low + 0.01, low + (1 - low) * 0.32, low + (1 - low) * 0.68, 0.97].map((z) => [z, wide(z)]);
     pr[3][1] *= 0.55;
     if (woody && form === 'pine') S.tube([V(0, 0, -0.03), V(0, 0, low + 0.1)], 0.06, 0.05, 3);
     solid(S, pr, 6);
@@ -400,8 +491,10 @@ vec4 pal(float t,float r){ return texelFetch(uPal,ivec2(int(t+.5),int(r+.5)),0);
 void main(){
   float ty=i1.z, q=i1.w, kd=aK.x; float s=(uMix>q*.85+.07)?uS1:uS0;                       // plants change season one by one
   float c=cos(i0.w), sn=sin(i0.w); vec3 p=position; vec4 leaf=pal(ty,s), fl=pal(ty,4.+s), bark=pal(ty,8.), meta=pal(ty,9.);
-  float cell=meta.r*255., woody=meta.g; float rr=fract(aK.z*7.31+q*3.7); vec3 col; vSolid=0.;
-  if(kd<.5){ cell=5.; col=bark.rgb; if(woody<.5&&leaf.a<.5) p*=.02; }
+  float cell=meta.r*255., woody=meta.g; bool naked=meta.a<.99&&leaf.a<.5; float rr=fract(aK.z*7.31+q*3.7); vec3 col; vSolid=0.;
+  if(kd>3.5){ col=kd<4.5?bark.rgb:mix(bark.rgb,vec3(.31,.245,.19),kd<5.5?.6:.78)*.95; cell=kd<4.5?5.:kd<5.5?12.:meta.a*255.; if(aK.z>1.) col=vec3(.31,.205,.15); if(!naked) p*=0.; }
+  else if(naked&&kd>.5) p*=0.;
+  else if(kd<.5){ cell=5.; col=bark.rgb; if(woody<.5&&leaf.a<.5) p*=.02; }
   else { bool flower=(kd>2.5? rr<fl.a : (kd<1.5&&woody>.5&&rr<fl.a*.75));
     if(leaf.a<.5){ if(woody>.5){ cell=4.; col=mix(bark.rgb*1.05,vec3(.45,.375,.33),.7); if(kd>1.5&&kd<2.5) cell=4.; } else { col=vec3(.42,.35,.25); p.z*=.12; p.xy*=.5; } }
     else { col=leaf.rgb; if(woody>.5&&s>1.5&&s<2.5){ vec4 su=pal(ty,1.); float w=fract(q*5.31); col=mix(col,su.rgb,w>.62?.62:w*.35); col=mix(col,vec3(.50,.28,.15),fract(q*9.7)*.35*step(.3,distance(su.rgb,leaf.rgb))); } if(flower){ col=fl.rgb; cell=meta.b*255.; } else if(kd>2.5) p=mix(p,vec3(p.xy,p.z*.8),1.); }
@@ -409,17 +502,34 @@ void main(){
   col*=mix(vec3(.84,.88,.80),vec3(1.14,1.10,1.12),fract(q*13.7))*(.92+.16*fract(aK.z*5.1));
   vec3 w=vec3((p.x*c-p.y*sn)*i1.x,(p.x*sn+p.y*c)*i1.x,p.z*i1.y)+i0.xyz; vec3 n=normalize(vec3(aN.x*c-aN.y*sn,aN.x*sn+aN.y*c,aN.z));
   float d=dot(n,uSun), wrap=max(0.,(d+.42)/1.42); vec3 v=normalize(uEye-w); float back=pow(max(0.,dot(-v,uSun)),3.)*.28*(kd>.5?1.:0.);
-  vC=col*(uSunCol*(wrap*.92+back)*(.35+.65*aK.y)+uSky*(.34+.40*aK.y)*(.72+.28*n.z)); vUv=aUv; vCell=cell; vP=w; vSoft=kd;
+  vC=col*(uSunCol*(wrap*.92+back)*(.35+.65*aK.y)+uSky*(.34+.40*aK.y)*(.72+.28*n.z)); vUv=aUv; vCell=cell; vP=w; vSoft=kd>3.5?(kd<4.5?0.:kd):kd;
   float dist=distance(w,uEye); if(dist>uFar*(.86+.14*q)||(woody>.5&&distance(i0.xyz+vec3(0.,0.,i1.y*.6),uEye)<i1.x*1.1+i1.y*.32)) w=vec3(0.,0.,-9e3);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(w,1.);
 }`;
 const FS = `precision highp float; precision highp sampler2DArray; uniform sampler2DArray uLeaf; in vec2 vUv; in vec3 vC,vP; flat in float vCell; in float vSoft,vSolid; out vec4 o;
 ${GLSL}
 void main(){ vec4 t=texture(uLeaf,vec3(vUv,vCell)); float l=dot(t.rgb,vec3(.333));
-  if(vSolid>.5){ l=mix(.55,l,t.a); t.a=1.; } else if(vSoft>.5){ vec2 g=fwidth(vUv)*256.; float m=max(0.,log2(max(g.x,g.y))); t.a*=1.+m*(abs(vCell-4.)<.5?.10:.32); l/=max(.35,min(1.,t.a)); l=min(l,.95); }
-  if(t.a<.42) discard; o=vec4(haze(vC*(.42+l*.86),vP),1.); }`;
+  if(vSolid>.5){ l=mix(.55,l,t.a); t.a=1.; } else if(vSoft>.5&&vSoft<4.5){ vec2 g=fwidth(vUv)*256.; float m=max(0.,log2(max(g.x,g.y))); t.a*=1.+m*(abs(vCell-4.)<.5?.10:.32); l/=max(.35,min(1.,t.a)); l=min(l,.95); }
+  float a=1.; if(vSoft>4.5){ a=t.a*(vSoft>5.5?1.3:1.); if(a<.1) discard; l=.32+l/max(a,.3)*.3; } else if(t.a<.42) discard; o=vec4(haze(vC*(.42+l*.86),vP),a); }`;
 // Textures in the order paint.js draws them, and seasons in the order the page lists them.
-const LEAVES = ['broad', 'fine', 'tuft', 'spray', 'twig', 'bark', 'blossom', 'big', 'daisy', 'spire', 'blade', 'veg'],
+const LEAVES = [
+    'broad',
+    'fine',
+    'tuft',
+    'spray',
+    'twig',
+    'bark',
+    'blossom',
+    'big',
+    'daisy',
+    'spire',
+    'blade',
+    'veg',
+    'twigs',
+    'bare-tall',
+    'bare-round',
+    'bare-shrub',
+  ],
   SEASONS = ['spring', 'summer', 'autumn', 'winter'],
   LEAF = Object.fromEntries(LEAVES.map((name, i) => [name, i])),
   BARK = '#6a5a48';
@@ -469,7 +579,7 @@ export async function loadPlants(opt, library) {
         : t.leaf === 'daisy'
           ? LEAF.daisy
           : LEAF.blossom;
-    pal[m + 3] = 255;
+    pal[m + 3] = BARE[t.form] ? LEAF[BARE[t.form].far] : 255; // which picture of a bare tree, if it has one
   });
   const PT = new THREE.DataTexture(pal, NT, 10);
   PT.needsUpdate = true;
@@ -495,6 +605,7 @@ export async function loadPlants(opt, library) {
     vertexShader: VS,
     fragmentShader: FS,
     side: THREE.DoubleSide,
+    alphaToCoverage: true, // so that thin twigs fade with distance instead of breaking up
     uniforms: { ...U, uPal: { value: PT }, uLeaf: { value: leaves(opt.leafSize) }, uFar: { value: opt.far } },
   });
   const group = new THREE.Group(),

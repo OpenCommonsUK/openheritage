@@ -52,7 +52,9 @@ Laser finds a tree and its height, but not what it is. In order, a tree's kind c
 
 1. a `planting` line, or a tree mapped on OpenStreetMap
 2. what Forestry England says is planted there
-3. whether it keeps its leaves in the winter picture, which only says conifer or broadleaved
+3. whether it keeps its leaves in winter, which only says conifer or broadleaved
+
+To see whether a tree keeps its leaves, the pipeline looks at how green the place is in the winter satellite picture and at how much of the laser got through to the ground. The surveys are flown in winter, so nearly all of the light passes a bare tree and about half passes a pine. Green alone isn't enough, because the grass under a bare tree is green too. The first two in the list are also ignored where this says that they can't be right, such as a birch in full leaf in January.
 
 Each tree keeps a note of which of these it was. [data.md](data.md) says where to find it.
 

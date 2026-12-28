@@ -10,7 +10,7 @@ from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box as rectangle
 
 from . import gardens
-from .grids import as_bytes, burn, colour, filled, noise
+from .grids import as_bytes, burn, colour, filled, noise, sample
 from .osm import Osm
 
 WIDTHS = {
@@ -31,6 +31,8 @@ MEANING = {
 USUAL = {"cycleway": "gravel", "footway": "gravel", "track": "gravel", "path": "dirt", "bridleway": "dirt", "steps": "dirt"}
 WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
 LITTER, MOSS = "#5d5236", "#56642f"
+ROADS = [road for road, width in WIDTHS.items() if width >= 5]
+ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
 SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.90], [0.52, 0.58, 0.68]))
 
 
@@ -42,9 +44,10 @@ def run(job):
         np.load(job.work / "trees.npz"),
     )
     satellite = seasons["spring"] * 0.5 + seasons["summer"] * 0.5
+    surfaces = _surfaces(osm, straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent))
     for name, box, size, laser in (("whole", job.extent, 1, "laser.npz"), ("core", job.core, 0.5, "laser-core.npz")):
         survey = dict(np.load(job.work / laser))
-        painted, wood, water = _painted(job, osm, satellite, survey, box, size)
+        painted, wood, water = _painted(job, osm, surfaces, satellite, survey, box, size)
         crowns = smooth_canopy(survey["canopy"])
         lit = _lit(painted, survey, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
@@ -66,7 +69,7 @@ def smooth_canopy(canopy):
     return ndimage.gaussian_filter(ndimage.grey_closing(canopy.clip(0, 42), size=(3, 3)), 0.8)
 
 
-def _painted(job, osm, satellite, survey, box, size):
+def _painted(job, osm, surfaces, satellite, survey, box, size):
     """The ground without any light on it, with how wooded and how wet each cell is."""
     canopy = survey["canopy"]
     shape, extent = canopy.shape, job.extent
@@ -95,7 +98,7 @@ def _painted(job, osm, satellite, survey, box, size):
     picture *= 1 + 0.03 * small + 0.018 * noise(shape, 0.7 / size, 5)
 
     here = rectangle(*box)
-    for surface, shapes in _surfaces(osm).items():
+    for surface, shapes in surfaces.items():
         drawn = burn([s for s in shapes if s.intersects(here)], box, size).astype("f4")
         drawn = ndimage.gaussian_filter(drawn, 0.45 / size) * (0.55 if surface == "dirt" else 0.86)
         picture = picture * (1 - drawn) + colour(SURFACES[surface]) * (1 + 0.05 * small) * drawn
@@ -122,8 +125,44 @@ def _against_surroundings(survey, size):
     return ndimage.gaussian_filter(result, 0.35 / size)
 
 
-def _surfaces(osm):
-    """Roads, paths and car parks as shapes, by what they are made of."""
+def straightened(osm, brightness, box):
+    """Tarmac roads as points on the grid, by id, moved to where the laser sees them.
+
+    People often draw a road a few metres from where it is, which puts it through the trees beside it. Tarmac is dark to
+    the laser, so each piece of road is moved sideways to the darkest strip nearby, if there is a clear one.
+    """
+    brightness = ndimage.gaussian_filter(filled(brightness, 1.5), 1)
+    aside = np.arange(-ASTRAY, ASTRAY + 0.5, 0.5)
+    found = {}
+    for way in osm.ways:
+        tags, line = osm.tags[way], LineString(osm.line(way))
+        if tags.get("highway") not in ROADS or tags.get("bridge") or line.length < 30:
+            continue
+        if tags.get("surface", "asphalt") not in MEANING["asphalt"]:
+            continue
+        along = np.linspace(0, line.length, max(2, round(line.length / 2)))
+        points = np.array([line.interpolate(d).coords[0] for d in along])
+        ahead = np.gradient(ndimage.gaussian_filter1d(points, 3, axis=0, mode="nearest"), axis=0)
+        across = np.stack([-ahead[:, 1], ahead[:, 0]], -1) / np.hypot(*ahead.T)[:, None]
+        spots = points[:, None] + across[:, None] * aside[None, :, None]
+        inside = (spots > box[:2]).all((1, 2)) & (spots < box[2:]).all((1, 2))
+        if inside.sum() < 15:
+            continue
+        seen = sample([brightness], box, 1, spots[..., 0].ravel(), spots[..., 1].ravel()).reshape(spots.shape[:2])
+        seen = ndimage.gaussian_filter(seen, (10, 2.5), mode="nearest")  # about 40 m of road, and as wide as it is
+        usual, darkest = np.median(seen, 1), seen.min(1)
+        clear = inside & (darkest < usual * 0.85)
+        if clear.mean() < 0.3:
+            continue
+        # The strip nearest the drawn line wins if two are as dark, and gaps are filled from either side.
+        shift = aside[(seen + usual[:, None] * 0.01 * abs(aside)).argmin(1)]
+        shift = np.interp(along, along[clear], ndimage.median_filter(shift, 21, mode="nearest")[clear])
+        found[way] = points + across * ndimage.gaussian_filter1d(shift, 8, mode="nearest")[:, None]
+    return found
+
+
+def _surfaces(osm, moved):
+    """Roads, paths and car parks as shapes, by what they are made of. `moved` has better lines for some roads."""
     found = {surface: [] for surface in SURFACES}
     for way in osm.ways:
         tags = osm.tags[way]
@@ -135,8 +174,21 @@ def _surfaces(osm):
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":
             surface = next((name for name, words in MEANING.items() if tags.get("surface") in words), USUAL.get(road, "asphalt"))
             if surface in found:
-                found[surface].append(LineString(osm.line(way)).buffer(_width(tags) / 2, cap_style="round"))
+                line = moved.get(way, osm.line(way))
+                # A lane that met the road where it was drawn is taken on to where it is.
+                ends = [line] + [[drawn, now] for drawn, now in _joints(osm, way, moved) if way not in moved]
+                found[surface] += [LineString(part).buffer(_width(tags) / 2, cap_style="round") for part in ends]
     return found
+
+
+def _joints(osm, way, moved):
+    """Where a way joins a road that has been moved: the point on the drawn road, and the nearest on the moved one."""
+    for end, point in ((osm.ways[way][0], osm.line(way)[0]), (osm.ways[way][-1], osm.line(way)[-1])):
+        for road, line in moved.items():
+            if end in osm.ways[road]:
+                nearest = line[np.hypot(*(line - point).T).argmin()]
+                if (nearest != point).any():
+                    yield point, nearest
 
 
 def _width(tags):

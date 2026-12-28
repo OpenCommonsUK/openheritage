@@ -198,23 +198,24 @@
     {
       "type": "Feature",
       "id": "lime-avenue",
-      "geometry": {"type": "Point", "coordinates": [-1.07165298, 53.27745459]},
+      "geometry": {"type": "Point", "coordinates": [-1.06944, 53.27351]},
       "properties": {
         "name": "Lime Tree Avenue",
         "group": "Landscape",
+        "osm": "w1101729497;w1382758148;w26143085;w26143087;w26143088;w28761360;w28761363;w28761366;w81527433;w81527436;w226254223;w1382584285;w1382762436;w1526383931;w1382758150;w1382764798",
         "start_date": "1840",
         "description": "Double rows of common lime for about two miles, 1,296 trees in all when planted. It is said to be the longest avenue of its kind in Europe.",
-        "how": "The trees come one by one from the laser scan, inside the rows that OpenStreetMap records as lime.",
+        "how": "Every tree here is one the laser found, at its measured height. Those within 24 m of the road are drawn as limes.",
         "evidence": {
-          "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "184X", "sources": ["parks-and-gardens-uk"]}]},
           "description": {"basis": "recorded", "sources": ["wikipedia"]}
         },
         "photos": ["commons-184660469", "commons-13398325", "commons-106916406", "commons-112542162"],
         "label_height": 22,
-        "view": {"center": [-1.06938425, 53.27833582], "zoom": 16.7, "pitch": 72, "bearing": 62},
-        "ground_view": {"center": [-1.07320177, 53.27019267], "zoom": 19.6, "pitch": 80, "bearing": 24.1}
+        "view": {"center": [-1.06944, 53.27351], "zoom": 17.2, "pitch": 68, "bearing": 20},
+        "ground_view": {"center": [-1.06944, 53.27351], "zoom": 19.6, "pitch": 80, "bearing": 27}
       }
     },
     {

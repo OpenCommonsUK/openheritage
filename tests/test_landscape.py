@@ -156,3 +156,32 @@ def test_low_plants_are_at_the_front(garden):
 
 def test_the_garden_format_is_upgraded_too():
     assert newest("garden") == json.loads(GARDEN.read_text())["format"]
+
+
+def test_grass_under_a_bare_tree_does_not_make_it_evergreen():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import trees
+
+    outside, conifer, broadleaved = 0, 1, 2
+    greenness = np.array([0.85, 0.85, 0.75, 0.70, 0.88])
+    through = np.array([1.00, 0.50, 0.98, 0.55, np.nan])
+    wood = np.array([outside, outside, broadleaved, conifer, outside])
+    assert trees.keeps(greenness, through, wood).tolist() == [False, True, False, True, True]
+
+
+def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.geo import to_lonlat
+    from pipeline.landscape import ground
+    from pipeline.landscape.osm import Osm
+
+    box = (462000, 374000, 462400, 374400)
+    ends = to_lonlat([(462200, 374010), (462200, 374390)])  # drawn 5 m west of the dark strip below
+    nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(ends)]
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [*nodes, {"type": "way", "id": 1, "nodes": [0, 1], "tags": {"highway": "tertiary"}}]}))
+    brightness = np.full((400, 400), 250.0)
+    assert ground.straightened(Osm(path), brightness, box) == {}
+    brightness[:, 202:208] = 100
+    moved = ground.straightened(Osm(path), brightness, box)["w1"]
+    assert np.abs(moved[:, 0] - 462205).max() < 0.8
