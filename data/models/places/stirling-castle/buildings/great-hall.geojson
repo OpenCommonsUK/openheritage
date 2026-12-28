@@ -1,0 +1,54 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-hall",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94777945,
+      56.12404758
+    ]
+  },
+  "properties": {
+    "name": "Great Hall",
+    "group": "Castle",
+    "osm": "w68955265;w748875675;w748875667;w125181033",
+    "building": "castle",
+    "wikidata": "Q17572172",
+    "start_date": "1503",
+    "ele": 98.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "great-hall.scad",
+    "turn": 11.82
+  }
+}

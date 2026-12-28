@@ -1,0 +1,54 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chapel-royal",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94825379,
+      56.12420186
+    ]
+  },
+  "properties": {
+    "name": "Chapel Royal",
+    "group": "Castle",
+    "osm": "w68955287",
+    "building": "chapel",
+    "wikidata": "Q17572176",
+    "start_date": "1594",
+    "ele": 100.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "chapel-royal.scad",
+    "turn": 9.45
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "kings-old-building",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94861536,
+      56.12403439
+    ]
+  },
+  "properties": {
+    "name": "King's Old Building",
+    "group": "Castle",
+    "osm": "w68955260;w125181036",
+    "building": "castle",
+    "wikidata": "Q17572187",
+    "start_date": "1496",
+    "ele": 100.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "kings-old-building.scad",
+    "turn": -64.7
+  }
+}
