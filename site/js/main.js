@@ -430,7 +430,7 @@ function labels() {
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
-  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, S.season, $('hint').hidden].join();
+  const key = [innerWidth, $('stage').clientHeight, $('panel').className, $('tools').className, S.past, S.season, $('hint').hidden].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
@@ -1413,10 +1413,15 @@ function menu(box, name, choices, pick) {
     items.at(to % items.length).focus();
   });
   box.addEventListener('focusout', (e) => e.relatedTarget && !box.contains(e.relatedTarget) && shut());
-  // A tap on the map while the list is open only closes it.
+  shutOutside(box, () => !list.hidden, shut);
+  show(0);
+  return { show };
+}
+// A tap on the map while something is open only closes it.
+function shutOutside(box, isOpen, shut) {
   let closing = false;
   document.addEventListener('pointerdown', (e) => {
-    closing = !list.hidden && !box.contains(e.target);
+    closing = isOpen() && !box.contains(e.target);
     if (closing) shut();
   });
   $('map').addEventListener(
@@ -1427,8 +1432,6 @@ function menu(box, name, choices, pick) {
     },
     true,
   );
-  show(0);
-  return { show };
 }
 const drawing = (d, size, width) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1457,6 +1460,26 @@ $('t-trees').onchange = (e) => {
   W.plants.visible = e.target.checked;
   map.triggerRepaint();
 };
+// On a phone the seasons and switches are behind one button.
+{
+  const box = $('tools'),
+    button = $('options'),
+    isOpen = () => box.classList.contains('open'),
+    show = (on) => {
+      box.classList.toggle('open', on);
+      button.setAttribute('aria-expanded', on);
+      if (map) place(); // names keep clear of what is open
+    };
+  button.insertAdjacentHTML('beforeend', ARROW);
+  button.onclick = () => show(!isOpen());
+  shutOutside(box, isOpen, () => show(false));
+  box.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    e.stopPropagation();
+    show(false);
+    button.focus();
+  });
+}
 let whenMenu; // only where there is a former building to show
 function whenSwitch() {
   const p = FORMER();
