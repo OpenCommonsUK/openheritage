@@ -800,31 +800,11 @@ dd {
     transition: none !important;
   }
 }
-/* A page of words, such as the sources. */
-.page {
-  display: block;
-  height: auto;
-  overflow: visible;
-}
-.page main {
-  padding: 24px 22px 40px;
-  display: grid;
-  gap: 14px;
-  max-width: 1100px;
-}
-.page h2 {
-  margin-top: 18px;
-}
-.page .src {
-  max-width: 760px;
-}
-.page p {
-  max-width: 65ch;
-}
-.page .plist {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 10px 28px;
-}
-.page footer {
-  margin-top: 0;
+/* The arrow on a link that opens a new window. */
+.new-window {
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.3em;
+  vertical-align: -0.05em;
+  flex: none;
 }
