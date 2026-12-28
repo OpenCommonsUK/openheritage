@@ -11,6 +11,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/photo/           the photographs
     places.geojson                the list of every place
     organisations.json            who looks after them
+    renamed.json                  the ids that places used to have, and what they are now
     published.json                the commit that was last published
 """
 
@@ -22,7 +23,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 from .build import BUILD, build
-from .downloads import every_organisation, every_place, write_plants, write_walks
+from .downloads import every_organisation, every_place, renamed, write_plants, write_walks
 from .place import DATA, PLACES, ROOT, Place, places
 from .shapes import Problem
 
@@ -128,6 +129,7 @@ def send_list(bucket):
     shown = {slug for slug, kinds in latest.items() if {"model", *BY_HAND} <= set(kinds)}
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
+    bucket.write("renamed.json", renamed(), BRIEFLY)
 
 
 def models(slug):

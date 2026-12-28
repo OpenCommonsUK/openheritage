@@ -69,6 +69,17 @@ test('a place shows the map once everything is published', async () => {
   assert.equal((await ask('/place/no-place')).status, 404);
 });
 
+test('a place that has a new id is found by its old one', async () => {
+  const files = { 'renamed.json': { 'old-place': 'a-place', 'old-barn': 'a-barn' }, 'place/a-place/latest.json': all };
+  for (const rest of ['', '.json', '/the-barn', '/walk/the-lake.json']) {
+    const answer = await ask(`/place/old-place${rest}?ref=a`, files);
+    assert.equal(answer.status, 301);
+    assert.equal(answer.headers.get('location'), `/place/a-place${rest}?ref=a`);
+  }
+  assert.equal((await ask('/place/old-barn', files)).status, 404); // the new one isn't on the map yet
+  assert.equal((await ask('/place/constructor', files)).status, 404);
+});
+
 test('a place still shows the map when the shared bar cannot be fetched', async () => {
   const files = { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
   assert.match(await (await ask('/place/a-place', files)).text(), /the bar/);
