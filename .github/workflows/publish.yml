@@ -12,22 +12,33 @@ on:
   workflow_dispatch:
     inputs:
       landscape:
-        description: Make this place's ground, trees and photographs too. Takes about 15 minutes. For example, clumber-park
+        description: Make the ground, trees and photographs of these places too, with spaces between. For example, clumber-park conwy-castle
 
 permissions:
   contents: read
 
-# One at a time and in order, so that nothing older is sent last. They all wait their turn: without `queue: max`, a merge would
-# cancel a landscape that is still waiting. Other branches never send anything, so they don't wait for main.
-concurrency:
-  group: publish-${{ github.ref }}
-  queue: max
-
 jobs:
-  landscape:
+  places:
     if: inputs.landscape
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      places: ${{ steps.split.outputs.places }}
+    steps:
+      - id: split
+        env:
+          PLACES: ${{ inputs.landscape }}
+        run: jq -cn --arg places "$PLACES" '$places | [scan("[a-z0-9-]+")] | unique | "places=\(.)"' -r >> "$GITHUB_OUTPUT"
+
+  landscape: # one job for each place, side by side
+    needs: places
+    runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      fail-fast: false # the other places are still worth having
+      max-parallel: 15 # GitHub gives us 20 at once, and merges need some
+      matrix:
+        place: ${{ fromJSON(needs.places.outputs.places || '[]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -51,26 +62,31 @@ jobs:
       - run: pip install -r requirements-landscape.txt
       - name: Make the ground, trees and photographs
         env:
-          PLACE: ${{ inputs.landscape }}
+          PLACE: ${{ matrix.place }}
         run: python3 -m pipeline landscape "$PLACE"
       - uses: actions/upload-artifact@v7
         with:
-          name: landscape
+          name: landscape-${{ matrix.place }}
           path: |
-            build/${{ inputs.landscape }}/landscape
-            build/${{ inputs.landscape }}/photos
+            build/${{ matrix.place }}/landscape
+            build/${{ matrix.place }}/photos
           retention-days: 1
           if-no-files-found: error
 
   publish:
     needs: landscape
-    if: github.ref == 'refs/heads/main' && !cancelled() && needs.landscape.result != 'failure'
+    if: github.ref == 'refs/heads/main' && !cancelled()
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # Only sending is one at a time. Without `queue: max`, a merge would cancel one that is still waiting.
+    concurrency:
+      group: publish
+      queue: max
     environment: publish # holds the key to R2, and only lets main use it
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main # as it is now, because a landscape can take so long that something newer was sent meanwhile
           fetch-depth: 0 # to see what has changed since the last time
           persist-credentials: false
       - uses: actions/setup-python@v7
@@ -91,15 +107,24 @@ jobs:
       - uses: actions/download-artifact@v8
         if: inputs.landscape
         with:
-          name: landscape
-          path: build/${{ inputs.landscape }}
+          pattern: landscape-*
+          path: landscapes
       - name: Send the ground, trees and photographs to R2
         if: inputs.landscape
         env:
-          PLACE: ${{ inputs.landscape }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: python3 -m pipeline publish "$PLACE" --landscape
+        run: |
+          failed=0
+          for folder in landscapes/landscape-*; do
+            [ -d "$folder" ] || continue # none of them could be made
+            place="${folder#landscapes/landscape-}"
+            mkdir -p "build/$place"
+            mv "$folder"/* "build/$place/"
+            mkdir -p "build/$place/photos" # a place with no photographs has nothing to upload
+            python3 -m pipeline publish "$place" --landscape || failed=1
+          done
+          exit $failed
       - name: Build what changed and send it to R2
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
