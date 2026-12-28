@@ -200,8 +200,13 @@ async function start() {
   far();
   map.addLayer(layer);
   const scones = D.organisations?.some((o) => o.id === 'national-trust');
+  let baked = 0; // when the scones have been in for long enough to read about. The map doesn't wait for them.
   const [w, fe, tags] = await Promise.all([
-    loadScene(opt, D, (done) => step(done !== 'water' && scones ? 'Baking the scones' : 'Putting up the buildings')),
+    loadScene(opt, D, (done) => {
+      if (done === 'water' || !scones) return step('Putting up the buildings');
+      baked ||= performance.now() + 2500;
+      step('Baking the scones');
+    }),
     json('landscape/features.json'),
     json('landscape/buildings.json'),
   ]);
@@ -209,7 +214,7 @@ async function start() {
   FE = fe;
   prepare(FE, tags, D, W.built);
   far();
-  $('load').hidden = true;
+  setTimeout(() => ($('load').hidden = true), Math.max(0, baked - performance.now()));
   pace();
   window.heritage = { map, W, S, go, open, view, D };
   if (S.past) {
