@@ -1,16 +1,14 @@
 """Downloads what a landscape is made from. No account or key is needed for any of it.
 
-The laser survey, listings and Forestry England woods here cover England only. northern_ireland.py has what there is for
-the coast of Northern Ireland. For a place elsewhere, get the survey by hand and put its GeoTIFFs in the folders named in
-`LASER`, under build/downloads/<place>/laser/. This step leaves a folder alone if somebody else's files are in it.
+The laser survey here is England's. scotland.py, wales.py, northern_ireland.py and rivers.py find the others, and
+heights.py puts them together. To use a survey of your own, put its GeoTIFFs in the folders named in `LASER`, under
+build/downloads/<place>/laser/. This step leaves a folder alone if somebody else's files are in it.
 """
 
-import http.client
 import json
 import re
 import shutil
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -18,14 +16,14 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..geo import IRISH
 from ..shapes import Problem
-from . import northern_ireland
+from . import heights, northern_ireland, rivers, scotland, wales
 from .grids import grown
+from .web import AGENT, CUT_OFF, ask
 
-AGENT = {"User-Agent": "openheritage-landscape/1.0"}
 OURS = re.compile(r"[A-Z]{2}\d{4}-\d{4}[-.]")  # how the tiles saved here are named
-CUT_OFF = (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError)
 OVERPASS = ("overpass-api.de", "overpass.private.coffee", "overpass.kumi.systems")
 SURVEY = "https://environment.data.gov.uk/tiles/collections/survey/search"
+LISTED_IN_SCOTLAND = "https://inspire.hes.scot/arcgis/rest/services/HES/HES_Designations/MapServer/0"
 LISTED = "https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/0"
 FORESTRY = "https://services2.arcgis.com/mHXjwgl3OARRqqD4/arcgis/rest/services/"
 WOODS = {
@@ -54,24 +52,17 @@ def run(job):
         found = get(job, name)
         path.write_text(json.dumps(found), encoding="utf-8")
         print(f"  {name}: {len(found.get('elements') or found.get('features') or [])} things")
-    if job.grid is IRISH:
+    if job.country == "Scotland":
+        heights.fetch(job, scotland.surveys, heights.britain, fine=True)
+    elif job.country == "Wales":
+        heights.fetch(job, wales.surveys, heights.britain, fine=False)
+    elif job.grid is not IRISH:
+        _laser(job)
+    elif "laser" in job.settings:
         northern_ireland.fetch_laser(job)
         northern_ireland.fetch_photo(job)
     else:
-        _laser(job)
-
-
-def ask(address, data=None, kind="application/json", tries=4):
-    """What an address answers, trying again after a pause if it fails."""
-    request = urllib.request.Request(address, data=data, headers={**AGENT, "Content-Type": kind})
-    for left in reversed(range(tries)):
-        try:
-            with urllib.request.urlopen(request, timeout=180) as answer:
-                return answer.read()
-        except CUT_OFF:
-            if not left:
-                raise
-            time.sleep(10 * (tries - left))
+        heights.fetch(job, rivers.surveys, northern_ireland.national, fine=False)
 
 
 def lonlat_box(grid, box):
@@ -115,8 +106,9 @@ def _layer(address, job):
             "spatialRel": "esriSpatialRelIntersects",
             "outFields": "*",
             "f": "geojson",
-            "resultOffset": len(found),
         }
+        if found:  # Scotland's service refuses to be asked for later pages, but has never needed to be
+            query["resultOffset"] = len(found)
         page = json.loads(ask(f"{address}/query?{urllib.parse.urlencode(query)}"))
         if "features" not in page:
             raise Problem(f"{address} answered: {page.get('error', page)}")
@@ -127,7 +119,19 @@ def _layer(address, job):
 
 
 def _listed(job, _):
-    return northern_ireland.listed(job) if job.grid is IRISH else _layer(LISTED, job)
+    """The listed buildings in the place. The other lists are given the names that England's has for the same facts."""
+    if job.grid is IRISH:
+        return northern_ireland.listed(job)
+    if job.country == "Scotland":
+        found, (list_, number, name, grade) = _layer(LISTED_IN_SCOTLAND, job), ("HES", "DES_REF", "DES_TITLE", "CATEGORY")
+    elif job.country == "Wales":
+        found, (list_, number, name, grade) = wales.listed(job), ("Cadw", "RecordNumber", "Name", "Grade")
+    else:
+        return _layer(LISTED, job)
+    for feature in found["features"]:
+        about = feature["properties"]
+        feature["properties"] = {"listing": f"{list_} {about[number]}", "Name": about[name], "Grade": about[grade]}
+    return found
 
 
 def _woods(job, name):

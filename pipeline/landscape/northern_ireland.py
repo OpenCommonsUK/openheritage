@@ -18,7 +18,6 @@ import struct
 import time
 import urllib.error
 import urllib.request
-import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
@@ -34,14 +33,20 @@ from shapely import contains_xy
 from ..geo import IRISH
 from ..shapes import Problem
 from .grids import EMPTY, as_bytes, cells, filled, shape_of
+from .heights import coarse, run_into, write_tif
 from .mercator import EDGE, tiles_over
+from .web import FarZip
 
 YEAR = 2021  # when the coast was flown
 SERVICES = "https://tiles-eu1.arcgis.com/kswen6BYexuc1SUk/arcgis/rest/services"
 SURVEY = f"{SERVICES}/3D_Coastal_Survey_Full_NI_LAS/SceneServer/layers/0"
 PHOTO = f"{SERVICES}/Lot1_Ortho_NI/MapServer/tile"
 OPEN_DATA = "https://admin.opendatani.gov.uk"
-SHEETS = f"{OPEN_DATA}/dataset/bea57cd0-c9aa-45cd-b048-3b6d60b04fbe/resource/2974c9cb-0027-4ee4-9095-02c50b6b73a7/download/osni_10m_dtm_sheets_1-50.zip"
+SHEETS = "https://opendatani.blob.core.windows.net/lpsopendata/10M-DTM-Sheets{}.zip"
+# The kilometres north between which each zip of sheets has any, on the Irish Grid. The last has the ones left over.
+ROWS = {"1-50": (405, 454), "51-100": (378, 412), "101-150": (367, 387), "151-200": (348, 368), "201-250": (328, 355)}
+ROWS["251-293"] = (309, 445)
+WIDE = 10_000  # metres. No sheet is wider or taller than this
 LISTED = f"{OPEN_DATA}/api/3/action/package_show?id=e5354413-a97c-4f1b-92e5-cebf0ca824b5"
 PIXELS = 256  # along the side of a tile of the photograph
 OLD_GRID = "EPSG:29902"  # the Irish Grid, which older maps and lists use
@@ -60,7 +65,6 @@ EXPOSURE = 1.55
 SHORE = 0.3  # metres. The ground above this is dry
 OFFSHORE = 15, 60  # metres from dry ground between which the photograph gives way to the satellite's sea
 FOLDERS = {"whole": "ground", "core": "fine-ground"}
-JOIN = 40  # metres over which the coastal survey's heights run into the national survey's
 SEABED = 0.05, 3  # how steeply the ground is taken to fall away under the sea, and the most it falls in metres
 
 
@@ -69,21 +73,20 @@ def fetch_laser(job):
     folder = job.downloads / "laser"
     if (folder / "ground" / f"coast-{YEAR}.tif").exists():
         return
-    if job.settings.get("laser", {}).get("survey") != YEAR:
-        raise Problem(f"The only laser survey for Northern Ireland here is of the coast in {YEAR}. Put that in place.json")
+    if job.settings["laser"]["survey"] != YEAR:
+        raise Problem(f"The coast was surveyed in {YEAR}. Put that in place.json, or leave `laser` out for a place inland")
     whole, core = Heights(job.extent, 1), Heights(job.core, 0.5)
     for piece in _pieces(_around(job.extent), _get):
         at = IRISH.to_grid(piece.lonlat)
         whole.add(at, piece.height, piece.kind)
         core.add(at, piece.height, piece.kind)
     print(f"  the coast in {YEAR}: {int(whole.count.sum()):,} points on the ground, with the sea at {whole.sea_level:.1f} m")
-    inland = _national(job.extent)
+    inland = national(job)
     for kind, heights in (("", whole), ("fine-", core)):
         ground = heights.ground(inland, whole.sea_level)
         for name, grid in (("ground", ground), ("surface", np.fmax(ground, heights.top))):
-            _write(
-                folder / f"{kind}{name}" / f"coast-{YEAR}.tif", heights.box, heights.size, np.nan_to_num(grid, nan=EMPTY)[None]
-            )
+            path = folder / f"{kind}{name}" / f"coast-{YEAR}.tif"
+            write_tif(path, IRISH.crs, heights.box, heights.size, np.nan_to_num(grid, nan=EMPTY)[None])
 
 
 def listed(job):
@@ -139,7 +142,7 @@ def fetch_photo(job):
         found[:3] = _sunlit(found[:3], land & (found[3] > 250), size)
         away = ndimage.distance_transform_edt(~land) * size
         found[3] = (found[3] * (1 - (away - OFFSHORE[0]) / (OFFSHORE[1] - OFFSHORE[0])).clip(0, 1)).astype("uint8")
-        _write(path, box, size, found)
+        write_tif(path, IRISH.crs, box, size, found)
         print(f"  the aerial photograph covers {(found[3] > 127).mean():.0%} of the {name}")
 
 
@@ -210,21 +213,8 @@ class Heights:
         depth = np.minimum(ndimage.distance_transform_edt(sea) * self.size * SEABED[0], SEABED[1])
         found[sea] = (sea_level - ndimage.gaussian_filter(depth, 10 / self.size))[sea]
         land = ~known & ~sea & (away > 3)  # smaller gaps are left for the next step, which fills them from what is around
-        step = np.nan_to_num(found - national)[tuple(nearest)]
-        step = ndimage.uniform_filter(step, round(JOIN / 2 / self.size)) * (1 - away / JOIN).clip(0, 1)
-        found[land] = (national + step)[land]
+        found[land] = run_into(found, national, away, nearest, self.size)[land]
         return found.astype("f4")
-
-
-def _write(path, box, size, layers):
-    """Saves layers of a grid as a GeoTIFF."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    count, rows, columns = layers.shape
-    form = {"driver": "GTiff", "width": columns, "height": rows, "count": count, "dtype": layers.dtype, "compress": "deflate"}
-    if layers.dtype != "uint8":
-        form["nodata"] = EMPTY
-    with rasterio.open(path, "w", crs=IRISH.crs, transform=from_origin(box[0], box[3], size, size), **form) as file:
-        file.write(layers)
 
 
 def _around(box):
@@ -233,37 +223,22 @@ def _around(box):
     return *at.min(0), *at.max(0)
 
 
-def _national(extent):
+def national(job):
     """The national survey around a place, as a function that gives its heights for a box and a size of cell."""
     old = Transformer.from_crs(IRISH.crs, OLD_GRID, always_xy=True)
-    west, south, east, north = extent
-    x, y = old.transform([west, east, west, east], [south, south, north, north])
-    low, high = np.floor(np.array([min(x), min(y)]) / 10) - 5, np.ceil(np.array([max(x), max(y)]) / 10) + 5
-    grid = np.full((high - low).astype(int)[::-1], np.nan)
-    with zipfile.ZipFile(io.BytesIO(_open(SHEETS))) as sheets:
-        for name in sheets.namelist():
-            text = sheets.read(name)
-            ends = np.array(
-                [line.split()[:2] for line in (text[:200].split(b"\n")[0], text[-200:].strip().split(b"\n")[-1])], float
-            )
-            if (ends.min(0) / 10 > high).any() or (ends.max(0) / 10 < low).any():
-                continue
-            east_of, north_of, height = np.array(text.split(), float).reshape(-1, 3).T
-            column, row = (east_of // 10 - low[0]).astype(int), (north_of // 10 - low[1]).astype(int)
-            inside = (column >= 0) & (row >= 0) & (column < grid.shape[1]) & (row < grid.shape[0])
-            grid[row[inside], column[inside]] = height[inside]
-    smooth = filled(grid)
-
-    def heights(box, size):
-        rows, columns = shape_of(box, size)
-        x, y = np.meshgrid(box[0] + (np.arange(columns) + 0.5) * size, box[3] - (np.arange(rows) + 0.5) * size)
-        x, y = old.transform(x, y)
-        at = [y / 10 - low[1] - 0.5, x / 10 - low[0] - 0.5]
-        found = ndimage.map_coordinates(smooth, at, order=3, prefilter=False, mode="nearest")  # straight lines look like steps
-        found[np.isnan(ndimage.map_coordinates(grid, at, order=1, cval=np.nan))] = np.nan
-        return found
-
-    return heights
+    west, south, east, north = old.transform_bounds(*job.extent)
+    pieces = []
+    for numbers, (start, end) in ROWS.items():
+        if north < start * 1000 or south > end * 1000:
+            continue
+        sheets = FarZip(SHEETS.format(numbers))
+        with ThreadPoolExecutor(12) as pool:
+            starts = dict(zip(sheets, pool.map(sheets.start, sheets)))
+        for name, text in starts.items():
+            x, y = (float(number) for number in text.split()[:2])  # somewhere in the sheet, so allow for the whole of one
+            if west - WIDE < x < east + WIDE and south - WIDE < y < north + WIDE:
+                pieces.append(np.array(sheets.read(name).split(), float).reshape(-1, 3).T)
+    return coarse(pieces, 10, job.extent, old.transform)
 
 
 @dataclass

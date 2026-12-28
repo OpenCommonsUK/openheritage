@@ -23,6 +23,13 @@ WALLS = {
     "render": "render",
     "wood": "timber",
 }
+LASER = (  # in data/sources.json
+    "environment-agency-lidar",
+    "northern-ireland-coastal-survey",
+    "northern-ireland-river-surveys",
+    "scottish-lidar",
+    "welsh-lidar",
+)
 STOREY, FOOTING = 3.0, 0.5  # metres
 SKIN = 0.1  # metres of roof on a flat-topped block
 AREA = 1500  # metres from a new place's middle to the edge of its area
@@ -90,7 +97,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
         tags, elements = _from_openstreetmap(place, osm_id)
     if osm_id in place.surveyed:
         zero, ground, model = _from_survey(place.surveyed[osm_id], place.grid)
-        how, laser = ("Shape and heights from the laser survey.", _known("measured", "environment-agency-lidar"))
+        how, laser = ("Shape and heights from the laser survey.", _known("measured", _survey_of(place)))
         evidence = {"position": laser, "outline": laser, "heights": laser, "details": {"basis": "guess"}}
     else:
         if ground is None:
@@ -130,6 +137,11 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     path.with_suffix(".scad").write_text(_as_openscad(properties["name"], model["parts"]), encoding="utf-8")
     _write(path, feature)
     return path
+
+
+def _survey_of(place):
+    """The laser survey that the place's datapackage.json names."""
+    return next((source["name"] for source in place.package["sources"] if source["name"] in LASER), LASER[0])
 
 
 def _known(basis, source):

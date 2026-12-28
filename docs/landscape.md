@@ -38,7 +38,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
 
 - **`extent`** is the whole area, as west, south, east and north on the place's grid, which `crs` names. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
-- **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do. On the coast of Northern Ireland it is `{"survey": 2021}`.
+- **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do. On the coast of Northern Ireland it is `{"survey": 2021}`. Leave it out in Scotland, Wales and the rest of Northern Ireland, where `fetch` finds the best survey by itself.
 - **`sentinel`** names a satellite picture for each season. Search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** is the OpenStreetMap id of the lake, if there is one.
@@ -49,8 +49,21 @@ These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-par
 ## Outside England
 
 - **The coast of Northern Ireland** was surveyed from the air in 2021, with a laser and a camera, from the low tide line to about 200 metres inland. `fetch` gets both, with the national survey's heights every 10 metres for the ground behind, and the listed buildings. The shadows of cliffs and clouds are taken out of the photograph, because the map casts its own. [northern_ireland.py](../pipeline/landscape/northern_ireland.py) says how.
-- **The rest of Northern Ireland** has only the heights every 10 metres. That is too coarse to find trees or measure a building, and nothing here uses it alone yet.
-- **Wales and Scotland** have laser surveys, but `fetch` can't get them yet. Download the survey by hand and put its GeoTIFFs in the folders that [fetch.py](../pipeline/landscape/fetch.py) lists. No place there has been made yet, so expect to have to change something.
+- **The rest of Northern Ireland** has laser surveys along its rivers, flown between 2004 and 2014. `fetch` gets those, and the national heights every 10 metres for the rest. [rivers.py](../pipeline/landscape/rivers.py) lists them.
+- **Scotland** has many surveys, and none covers it all. `fetch` takes the best that isn't empty at the place, and fills its gaps from the next. [scotland.py](../pipeline/landscape/scotland.py) lists them in order.
+- **Wales** has one survey of the whole country, every metre.
+
+`fetch` says how much of the place each survey covers and the credit its owner asks for. In `datapackage.json`, name the source and give that `credit`:
+
+```json
+{"name": "scottish-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "credit": "Crown copyright Scottish Government", "accessed": "2026-12-28"}
+```
+
+### Where there is no laser survey
+
+`fetch` uses a map of heights instead: Ordnance Survey's every 50 metres in Great Britain, or Land & Property Services' every 10 metres in Northern Ireland. It says how much of the core has no survey. The ground there is smooth, so banks, ditches and terraces don't show. No tree or building can be measured, so draw those from photographs, and mark their heights as a guess.
+
+A survey of the ground alone, or one without its points, is still worth having. Without the points there is no brightness, so the ground is painted from the satellite picture and OpenStreetMap only.
 
 ## How trees get their kind
 
