@@ -40,6 +40,9 @@ def bucket(tmp_path, monkeypatch):
         (tmp_path / slug / "latest.json").write_text("{}")
 
     monkeypatch.setattr(p, "build", build)
+    monkeypatch.setattr(p, "places", lambda: ["a-place"])
+    monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
+    monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
     return bucket
 
 
@@ -50,14 +53,14 @@ def current(bucket):
 def test_the_map_is_pointed_at_a_build_only_once_it_is_all_there(bucket):
     p.publish(bucket, ["a-place"])
     folder = current(bucket)["models"]
-    assert bucket.order == [f"places/a-place/{folder}/page.json", "places/a-place/latest.json"]
+    assert bucket.order == [f"places/a-place/{folder}/page.json", "places/a-place/latest.json", "places.geojson"]
 
 
 def test_nothing_is_sent_twice_and_old_builds_stay(bucket):
     p.publish(bucket, ["a-place"])
     first, sent = current(bucket), len(bucket.order)
     p.publish(bucket, ["a-place"])
-    assert len(bucket.order) == sent
+    assert bucket.order[sent:] == ["places.geojson"]  # small, and always has one name
     bucket.says = "two"
     p.publish(bucket, ["a-place"])
     assert current(bucket) != first
@@ -73,8 +76,11 @@ def test_models_and_landscape_leave_each_other_alone(bucket, tmp_path):
         path = tmp_path / "a-place" / name
         path.parent.mkdir()
         path.write_text("[]")
+    assert bucket.files["places.geojson"] == b"[]"
     p.publish_by_hand(bucket, "a-place")
+    assert bucket.files["places.geojson"] == b'["a-place"]'  # only now is there enough to show
     before = current(bucket)
+    assert f"places/a-place/{before['landscape']}/plants.geojson" in bucket.files
     assert set(before) == {"models", "landscape", "photos"}
     bucket.says = "two"
     p.publish(bucket, ["a-place"])

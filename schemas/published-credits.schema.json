@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-credits.schema.json",
+  "title": "Published credits",
+  "description": "openheritage.uk/places/<slug>/credits.json: who to credit for a place. Made by the build.",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "type": "string",
+      "description": "The licence of this file."
+    },
+    "licence_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where to read it."
+    },
+    "attribution": {
+      "type": "string",
+      "pattern": "^OpenHeritage contributors",
+      "description": "What to write beside anything made from this file."
+    },
+    "sources": {
+      "type": "array",
+      "description": "As in the place's datapackage.json.",
+      "items": {
+        "type": "object",
+        "required": ["name", "title", "license"]
+      }
+    },
+    "photos": {
+      "type": "array",
+      "description": "The photographs that buildings give the ids of. Each has its own licence.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "license": {
+            "$ref": "common.schema.json#/$defs/spdx"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "title", "creator", "license", "url"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["url", "licence", "licence_url", "attribution", "sources", "photos"],
+  "additionalProperties": false
+}

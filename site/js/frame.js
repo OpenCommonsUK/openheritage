@@ -1,6 +1,10 @@
 // Where things are: British National Grid metres (as surveyed) <-> flat web-mercator metres (as drawn) <-> longitude/latitude.
-export const PLACE = new URLSearchParams(location.search).get('place');
-const HOME = new URL(`../places/${encodeURIComponent(PLACE)}/`, import.meta.url);
+export const PLACE = decodeURIComponent(location.pathname.split('/')[2]); // openheritage.uk/places/clumber-park
+// Set this to 'https://github.com/OpenCommonsUK/openheritage' when the repository is public, to show "Suggest a fix".
+export const REPOSITORY = null;
+// On openheritage.uk the built files come straight from R2 at files.openheritage.uk, which worker/index.js says in the page.
+const FILES = document.documentElement.dataset.files || location.origin;
+const HOME = new URL(`/places/${encodeURIComponent(PLACE)}/`, FILES);
 let latest; // the folder that holds the current version of each kind of file
 export async function findLatest() {
   const r = await fetch(new URL('latest.json', HOME));

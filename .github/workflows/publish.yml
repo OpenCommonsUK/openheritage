@@ -10,6 +10,9 @@ on:
       - requirements*.txt
       - .github/workflows/publish.yml
   workflow_dispatch:
+    inputs:
+      landscape:
+        description: Send this place's ground, trees and photographs instead, from the landscapes release. For example, clumber-park
 
 permissions:
   contents: read
@@ -39,7 +42,18 @@ jobs:
       - run: pip install -r requirements-publish.txt
       - name: Check the files
         run: python3 -m pipeline check
+      - name: Send the ground, trees and photographs to R2
+        if: inputs.landscape
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLACE: ${{ inputs.landscape }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          gh release download landscapes --pattern "$PLACE.zip" --dir build
+          python3 -m pipeline publish "$PLACE" --landscape "build/$PLACE.zip"
       - name: Build what changed and send it to R2
+        if: ${{ !inputs.landscape }}
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}

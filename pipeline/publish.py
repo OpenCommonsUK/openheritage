@@ -8,9 +8,11 @@ files make the same folder name, so the map only has to be pointed back at it.
     places/<slug>/models/<version>/          what `build` makes
     places/<slug>/landscape/<version>/       the ground, trees and water
     places/<slug>/photos/<version>/          the photographs
+    places.geojson                           the list of every place
     published.json                           the commit that was last published
 """
 
+import gzip
 import hashlib
 import json
 import os
@@ -18,7 +20,8 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 from .build import BUILD, build
-from .place import DATA, PLACES, ROOT, places
+from .downloads import every_place, write_plants
+from .place import DATA, PLACES, ROOT, Place, places
 from .shapes import Problem
 
 ENDPOINT = "https://211195b9bf606f797a6d2dbc0bf41791.r2.cloudflarestorage.com"
@@ -30,10 +33,12 @@ FOREVER = "public, max-age=31536000, immutable"
 BRIEFLY = "public, max-age=60"
 KINDS = {
     ".json": "application/json",
+    ".geojson": "application/geo+json",
     ".glb": "model/gltf-binary",
     ".webp": "image/webp",
     ".png": "image/png",
 }
+SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 BY_HAND = ("landscape", "photos")  # made on somebody's computer, because they need the laser survey
 EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/")  # a change here can change any place
 
@@ -71,8 +76,10 @@ class Bucket:
     def write(self, name, body, cache, tag=None):
         """`tag` refuses to write over a file that has changed since it was read, or over any file if it is NEW."""
         kind = KINDS[os.path.splitext(name)[1]]
-        only_if = {} if tag is None else {"IfNoneMatch": "*"} if tag == NEW else {"IfMatch": tag}
-        self.client.put_object(Bucket=BUCKET, Key=name, Body=body, ContentType=kind, CacheControl=cache, **only_if)
+        extra = {} if tag is None else {"IfNoneMatch": "*"} if tag == NEW else {"IfMatch": tag}
+        if name.endswith(SQUEEZED):
+            body, extra["ContentEncoding"] = gzip.compress(body, mtime=0), "gzip"
+        self.client.put_object(Bucket=BUCKET, Key=name, Body=body, ContentType=kind, CacheControl=cache, **extra)
 
 
 def publish(bucket, slugs=None):
@@ -85,6 +92,7 @@ def publish(bucket, slugs=None):
     for slug in slugs:
         build(slug)
         current[slug] = send(bucket, slug, "models", models(slug))
+    send_list(bucket)
     if chosen:  # only now, so that a run that failed halfway is made up for by the next one
         bucket.write(LAST, _json({"commit": commit}), "no-store")
     return current
@@ -93,11 +101,20 @@ def publish(bucket, slugs=None):
 def publish_by_hand(bucket, slug):
     """Send the landscape and photographs, which GitHub can't make."""
     for kind in BY_HAND:
-        folder = BUILD / slug / kind
-        if not folder.is_dir():
+        if not (BUILD / slug / kind).is_dir():
             raise Problem(f"build/{slug}/ has no {kind} folder, so there is nothing to send")
-        latest = send(bucket, slug, kind, files(folder))
+    write_plants(BUILD / slug / "landscape", Place(PLACES / slug))
+    for kind in BY_HAND:
+        latest = send(bucket, slug, kind, files(BUILD / slug / kind))
+    send_list(bucket)
     return latest
+
+
+def send_list(bucket):
+    """Send the list of every place, with links to the ones that have everything the map needs."""
+    latest = {slug: bucket.read(f"places/{slug}/latest.json")[0] or {} for slug in places()}
+    shown = {slug for slug, kinds in latest.items() if {"models", *BY_HAND} <= set(kinds)}
+    bucket.write("places.geojson", every_place(shown), BRIEFLY)
 
 
 def models(slug):
@@ -130,7 +147,8 @@ def version(found):
     """A short name that is different whenever anything in the folder is."""
     total = hashlib.sha256()
     for name, path in found.items():
-        total.update(f"{name}\0{hashlib.sha256(path.read_bytes()).hexdigest()}\n".encode())
+        how = "gzip\0" if name.endswith(SQUEEZED) else ""
+        total.update(f"{name}\0{how}{hashlib.sha256(path.read_bytes()).hexdigest()}\n".encode())
     return total.hexdigest()[:16]
 
 

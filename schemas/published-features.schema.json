@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-features.schema.json",
+  "title": "Published features",
+  "description": "A GeoJSON file at openheritage.uk: every place, or the buildings, guide or plants of one place. Made by the build.",
+  "allOf": [
+    {
+      "$ref": "https://geojson.org/schema/FeatureCollection.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "type": "string",
+      "description": "The licence of this file."
+    },
+    "licence_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where to read it."
+    },
+    "attribution": {
+      "type": "string",
+      "pattern": "^OpenHeritage contributors",
+      "description": "What to write beside anything made from this file."
+    },
+    "known": {
+      "type": "object",
+      "description": "For plants: what each value of known means.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "features": {
+      "type": "array"
+    }
+  },
+  "required": ["type", "url", "licence", "licence_url", "attribution", "features"],
+  "additionalProperties": false
+}

@@ -77,6 +77,7 @@ def test_landscape_holds_nothing_else(folders):
 
 def test_map_serves_the_site_and_the_place(folders):
     serving = serve.server("a-place", 0, pack(folders / "a.zip", "landscape/plants.json", "photos/thumbs.json"))
+    (folders / "build/a-place/latest.json").write_text("{}")  # what the real build leaves
     threading.Thread(target=serving.serve_forever, daemon=True).start()
     home = f"http://127.0.0.1:{serving.server_port}"
 
@@ -84,7 +85,9 @@ def test_map_serves_the_site_and_the_place(folders):
         return urllib.request.urlopen(home + path).read().decode()
 
     try:
-        assert read("/?place=a-place") == "the map"
+        assert read("/places/a-place") == "the map"
+        with pytest.raises(urllib.error.HTTPError):
+            read("/a-place")
         assert read("/places/a-place/landscape/plants.json") == '"landscape/plants.json"'
         with pytest.raises(urllib.error.HTTPError):
             read("/places/%2e%2e/%2e%2e/secret")

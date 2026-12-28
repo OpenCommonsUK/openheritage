@@ -56,7 +56,9 @@ def main():
 
     publish = commands.add_parser("publish", help="send finished places to the public map")
     publish.add_argument("places", nargs="*", help="slugs. Everything that changed since the last time if left out")
-    publish.add_argument("--landscape", action="store_true", help="send the ground, trees and photographs instead of the models")
+    publish.add_argument(
+        "--landscape", metavar="FILE", help="a .zip of one place's ground, trees and photographs, to send instead of its models"
+    )
 
     options = parser.parse_args()
     commands = {
@@ -171,7 +173,7 @@ def run_map(options):
     except Problem as problem:
         print(f"✗ {problem}")
         return 1
-    print(f"Open http://localhost:{options.port}/?place={options.place} and press Ctrl and C here to stop")
+    print(f"Open http://localhost:{options.port}/places/{options.place} and press Ctrl and C here to stop")
     try:
         serving.serve_forever()
     except KeyboardInterrupt:
@@ -181,16 +183,20 @@ def run_map(options):
 
 def run_publish(options):
     from .publish import Bucket, publish, publish_by_hand
+    from .serve import unpack
     from .shapes import Problem
 
     if unknown := [slug for slug in options.places if slug not in places()]:
         print(f"There is no folder for {', '.join(unknown)} in data/models/places")
         return 2
+    if options.landscape and len(options.places) != 1:
+        print("Say which place the landscape is for")
+        return 2
     try:
         bucket = Bucket()
         if options.landscape:
-            for slug in options.places or places():
-                publish_by_hand(bucket, slug)
+            unpack(options.places[0], options.landscape)
+            publish_by_hand(bucket, options.places[0])
         elif not publish(bucket, options.places or None):
             print("No places have changed")
     except Problem as problem:
