@@ -9,7 +9,7 @@
       "properties": {
         "name": "Walled kitchen garden",
         "group": "Gardens",
-        "osm": "w135476277",
+        "osm": "w135476277;w81192224",
         "listing": ["NHLE 1232350"],
         "start_date": "1772",
         "description": "Four acres inside high brick walls, laid out in 1772. The long double borders run the full length of the garden, about 120 m, with fruit, vegetables, roses and herbs in the squares on either side. It holds two national collections: more than 130 kinds of rhubarb and more than 70 of apple.",
@@ -34,6 +34,7 @@
       "properties": {
         "name": "Cedar Avenue",
         "group": "Gardens",
+        "osm": "w259614880",
         "description": "A walk of cedars and yews leading to the south gates of the walled garden. About 140,000 spring bulbs are planted along it.",
         "how": "Tree positions, heights and spreads are measured by laser. The bulbs are not drawn.",
         "evidence": {
@@ -50,15 +51,20 @@
     {
       "type": "Feature",
       "id": "pleasure-ground",
-      "geometry": {"type": "Point", "coordinates": [-1.05872809, 53.26503824]},
+      "geometry": {"type": "Point", "coordinates": [-1.059611, 53.265522]},
       "properties": {
         "name": "Pleasure ground",
         "group": "Gardens",
+        "osm": "r17921325",
         "start_date": "[..1869]",
         "description": "Lawns and winding paths under old cedars, pines and oaks along the north bank of the lake, with the two garden temples to walk to. Its 19th-century planting is credited to William Eden Nesfield.",
         "how": "Every tree here is one the laser found, at its measured height.",
         "evidence": {
-          "position": {"basis": "recorded", "sources": ["parks-and-gardens-uk"], "note": "Its edges aren't mapped, so the point is about the middle"},
+          "position": {
+            "basis": "recorded",
+            "sources": ["openstreetmap", "parks-and-gardens-uk"],
+            "note": "The point is about the middle of the ground as it is mapped"
+          },
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "start_date": {
             "basis": "recorded",
@@ -168,6 +174,7 @@
       "properties": {
         "name": "Hardwick village",
         "group": "Buildings",
+        "osm": "n4337317844",
         "start_date": "1854~",
         "description": "The estate's model village. Most of its brick terraces are listed, as are the farm, the pigeoncote, the old choir school and the war memorial.",
         "how": "Outlines from OpenStreetMap, roofs fitted to the laser scan. Windows, doors and chimneys are typical of their age, not surveyed.",
@@ -253,7 +260,7 @@
     {
       "type": "Feature",
       "id": "lake",
-      "geometry": {"type": "Point", "coordinates": [-1.05396292, 53.26356228]},
+      "geometry": {"type": "Point", "coordinates": [-1.058349, 53.264531]},
       "properties": {
         "name": "Clumber Lake",
         "group": "Landscape",
@@ -321,7 +328,7 @@
       "properties": {
         "name": "Cascade",
         "group": "Landscape",
-        "osm": "w237603645",
+        "osm": "w237603645;w237603646",
         "listing": ["NHLE 1156520"],
         "start_date": "1763~/1765~",
         "description": "A stone weir near the bridge, listed Grade II*, drops water between the two parts of the lake.",
@@ -348,6 +355,7 @@
       "properties": {
         "name": "Lake weir",
         "group": "Landscape",
+        "osm": "n2455970967",
         "description": "The lake ends at a broad weir, where the River Poulter carries on east out of the park.",
         "how": "Position worked out from photographs taken there and the end of the lake in OpenStreetMap. The weir itself and the falling water are not drawn.",
         "evidence": {"position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}},
