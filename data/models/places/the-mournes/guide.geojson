@@ -1,0 +1,322 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "slieve-donard",
+      "geometry": {"type": "Point", "coordinates": [-5.920961, 54.1802215]},
+      "properties": {
+        "name": "Slieve Donard",
+        "group": "Landscape",
+        "osm": "n332372503",
+        "wikidata": "Q550163",
+        "label_height": 12,
+        "photos": ["commons-135624087", "commons-158083369", "commons-128069229"],
+        "description": "The highest mountain in Northern Ireland, 850 m above the sea and only 3 km from it. It is named after Saint Donard, who is said to have made the summit his hermitage in the fifth century, and people climbed it on a pilgrimage each July until the 1830s. In 1826 the Royal Engineers camped on top for four months to map Ireland.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. The summit here comes out about 3 m lower than the real one.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "recorded", "sources": ["northern-ireland-heights"], "note": "The top is 846.6 m in the model. Sources give 849 to 852 m"},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-5.9205, 54.1815], "zoom": 14.2, "pitch": 68, "bearing": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "great-cairn",
+      "geometry": {"type": "Point", "coordinates": [-5.920812, 54.1802825]},
+      "properties": {
+        "name": "The Great Cairn",
+        "group": "Landscape",
+        "osm": "n1886210687",
+        "start_date": "-3299/-2999",
+        "label_height": 4,
+        "photos": ["commons-107656326", "commons-125767290", "commons-121633734"],
+        "description": "The remains of a burial cairn on the very top of Slieve Donard, about 1 m high and some 40 m across. It seems to have been a passage tomb of 3300 to 3000 BC, the highest known in Britain and Ireland. The surveyors of 1826 and the builders of the wall both took stones from it, and walkers still add to it.",
+        "how": "It isn't drawn. A heap of stones 1 m high is too small for heights every 10 metres to show.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-5.920812, 54.1802825], "zoom": 17.2, "pitch": 62, "bearing": 215}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lesser-cairn",
+      "geometry": {"type": "Point", "coordinates": [-5.9183474, 54.1820214]},
+      "properties": {
+        "name": "The Lesser Cairn",
+        "group": "Landscape",
+        "osm": "n1886210689",
+        "start_date": "-2299/-1949",
+        "label_height": 6,
+        "photos": ["commons-107656115", "commons-125722466"],
+        "description": "A second cairn 210 m north-east of the summit, looking down on Newcastle. It is about 4.5 m high and 17 m across, and seems to be a burial cairn of the Early Bronze Age, 2300 to 1950 BC. Saint Donard is said to have used it as an oratory.",
+        "how": "It isn't drawn, because nothing open has measured it.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-5.9183474, 54.1820214], "zoom": 16.8, "pitch": 62, "bearing": 215}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mourne-wall",
+      "geometry": {"type": "Point", "coordinates": [-5.9328, 54.182613]},
+      "properties": {
+        "name": "Mourne Wall",
+        "group": "Landscape",
+        "osm": "w325984148;w326306325;w328262744;w1390689533",
+        "wikidata": "Q1543119",
+        "start_date": "1904/1922",
+        "label_height": 6,
+        "photos": ["commons-128904442", "commons-128920587", "commons-105140083", "commons-107664389"],
+        "description": "A dry stone wall of granite, about 1.5 m high and nearly a metre thick, that runs for 31 km over fifteen mountains. The Belfast water commissioners had it built between 1904 and 1922 to keep cattle and sheep out of the land that drains into the Silent Valley reservoir. Stonemasons worked on it from March to October each year. Here it comes down Slieve Commedagh, crosses the saddle and climbs Slieve Donard to the tower on top.",
+        "how": "Its line is from OpenStreetMap, and its height and width are what sources give for the whole wall.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"], "note": "1.5 m, the usual height of the whole wall, and not measured here"},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-5.93, 54.1825], "zoom": 15.2, "pitch": 66, "bearing": 100}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "slieve-commedagh",
+      "geometry": {"type": "Point", "coordinates": [-5.9385756, 54.1888532]},
+      "properties": {
+        "name": "Slieve Commedagh",
+        "group": "Landscape",
+        "osm": "n332372550",
+        "wikidata": "Q3778889",
+        "label_height": 12,
+        "photos": ["commons-128921827", "commons-195005732", "commons-14599326", "commons-150451850"],
+        "description": "The second highest of the Mournes at 767 m, across the saddle from Slieve Donard. The Mourne Wall crosses its shoulder, where a second stone tower stands. Its north side falls into the Pot of Pulgarve, a hollow that ice scooped out.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. The tower on its shoulder is a plain block from its outline on OpenStreetMap, with a height that is usual and not measured.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "recorded",
+            "sources": ["northern-ireland-heights"],
+            "note": "The ground is from heights every 10 m, so nothing smaller than a house shows"
+          },
+          "description": {
+            "basis": "recorded",
+            "sources": ["wikipedia", "wikimedia-commons"],
+            "note": "The Pot of Pulgarve is named in the titles of photographs taken there"
+          }
+        },
+        "view": {"center": [-5.9375, 54.188], "zoom": 14.4, "pitch": 66, "bearing": 300}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-saddle",
+      "geometry": {"type": "Point", "coordinates": [-5.932514, 54.183001]},
+      "properties": {
+        "name": "The Saddle",
+        "group": "Landscape",
+        "osm": "n10834347417",
+        "label_height": 8,
+        "photos": ["commons-128066316", "commons-128069664"],
+        "description": "The pass between Slieve Donard and Slieve Commedagh, at about 580 m. The path up the Glen River meets the Mourne Wall here, and most walkers turn left along the wall for the last steep pull to the top of Donard. The Brandy Pad comes up to it from the other side.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "recorded",
+            "sources": ["northern-ireland-heights"],
+            "note": "The ground is from heights every 10 m, so nothing smaller than a house shows"
+          },
+          "description": {
+            "basis": "recorded",
+            "sources": ["openstreetmap", "wikimedia-commons"],
+            "note": "Its name is from the titles of photographs taken there, and its height from the model"
+          }
+        },
+        "view": {"center": [-5.932514, 54.183001], "zoom": 15.0, "pitch": 66, "bearing": 215}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "glen-river",
+      "geometry": {"type": "Point", "coordinates": [-5.91859, 54.193497]},
+      "properties": {
+        "name": "Glen River",
+        "group": "Landscape",
+        "osm": "w178242587;w1525831085",
+        "wikidata": "Q5567998",
+        "label_height": 8,
+        "photos": ["commons-121633821", "commons-121633807", "commons-131930765"],
+        "description": "A short, fast river that falls 460 m in 3 km, from the foot of the two mountains to the sea at Newcastle. It runs over granite at first and dark shale lower down, in small waterfalls and deep pools. The path beside it is the usual way up Slieve Donard.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. A laser survey of 2010 covers a strip along its lower part, so the ground is sharper there. The river itself is from OpenStreetMap.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "measured",
+            "sources": ["northern-ireland-river-surveys", "northern-ireland-heights"],
+            "note": "Measured along the lower river, and from heights every 10 m above it"
+          },
+          "description": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-5.91859, 54.193497], "zoom": 14.6, "pitch": 66, "bearing": 215}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ice-house",
+      "geometry": {"type": "Point", "coordinates": [-5.910382, 54.19665]},
+      "properties": {
+        "name": "Ice house",
+        "group": "Buildings",
+        "osm": "w315898614",
+        "start_date": "183X",
+        "label_height": 5,
+        "photos": ["commons-121633849", "commons-125754500", "commons-102737571"],
+        "description": "A domed ice house beside the Glen River where it leaves the forest. The third Earl Annesley built it in the 1830s for Donard Lodge, his house below. In winter, ice was gathered from the river and the Black Stairs waterfall and packed inside, to keep fish and game through the year.",
+        "how": "It is a plain block from its outline on OpenStreetMap, with a height that is usual and not measured. Its dome isn't drawn yet.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "guess", "note": "A usual height. No laser survey measured it"},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "It says the 1830s"}
+        },
+        "view": {"center": [-5.910382, 54.19665], "zoom": 17.6, "pitch": 64, "bearing": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "donard-forest",
+      "geometry": {"type": "Point", "coordinates": [-5.904, 54.1975]},
+      "properties": {
+        "name": "Donard Forest",
+        "group": "Landscape",
+        "osm": "r17552055",
+        "label_height": 25,
+        "photos": ["commons-128788646", "commons-102720574", "commons-139945126"],
+        "description": "The wood that covers the lower slopes above Newcastle, on both sides of the Glen River. It was the pleasure ground of Donard Lodge, which the third Earl Annesley built about 1830. Scots and Corsican pines were planted in the early 20th century.",
+        "how": "Where trees stand is from satellite pictures and OpenStreetMap. No laser survey measured them, so their heights are estimates from Meta and the World Resources Institute's canopy height map, good to a few metres for the wood and not for any one tree.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "heights": {"basis": "guess", "sources": ["global-canopy-height"], "note": "Tree heights are estimated from satellite pictures"}
+        },
+        "view": {"center": [-5.904, 54.1975], "zoom": 14.8, "pitch": 64, "bearing": 215}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "donard-park",
+      "geometry": {"type": "Point", "coordinates": [-5.897878, 54.205273]},
+      "properties": {
+        "name": "Donard Park",
+        "group": "Landscape",
+        "osm": "w78132990",
+        "wikidata": "Q5295385",
+        "label_height": 10,
+        "description": "The public park at the foot of the mountain, where the walk up Slieve Donard begins. It belonged to the Annesley family before it was given to the town. Soldiers of the Royal Irish Rifles trained here before the Somme, and men of the United States 5th Infantry Division camped here from October 1943 to prepare for D-Day.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. Buildings are blocks from their outlines on OpenStreetMap.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "recorded",
+            "sources": ["northern-ireland-heights"],
+            "note": "The ground is from heights every 10 m, so nothing smaller than a house shows"
+          },
+          "description": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-5.897878, 54.205273], "zoom": 16.0, "pitch": 62, "bearing": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "brandy-pad",
+      "geometry": {"type": "Point", "coordinates": [-5.932934, 54.179051]},
+      "properties": {
+        "name": "Brandy Pad",
+        "group": "Landscape",
+        "osm": "w60000829",
+        "label_height": 8,
+        "photos": ["commons-125787046", "commons-107936549", "commons-105143491"],
+        "description": "An old smugglers' path across the mountains. Brandy, tea, coffee, sugar, silk and spices were landed on the coast from the Isle of Man, which was outside the reach of customs, and carried inland this way. It climbs from Bloody Bridge to the Mourne Wall below the saddle and goes on west under the crags called the Castles.",
+        "how": "Its line is from OpenStreetMap.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "recorded",
+            "sources": ["northern-ireland-heights"],
+            "note": "The ground is from heights every 10 m, so nothing smaller than a house shows"
+          },
+          "description": {
+            "basis": "recorded",
+            "sources": ["openstreetmap", "wikimedia-commons"],
+            "note": "The smuggling is from the description of the National Trust's walk on OpenStreetMap. The Castles are named in the titles of photographs"
+          }
+        },
+        "view": {"center": [-5.932934, 54.179051], "zoom": 14.6, "pitch": 66, "bearing": 300}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bloody-bridge",
+      "geometry": {"type": "Point", "coordinates": [-5.875547, 54.173137]},
+      "properties": {
+        "name": "Bloody Bridge",
+        "group": "Landscape",
+        "osm": "w1395740943;n11457804962",
+        "label_height": 8,
+        "photos": ["commons-130826942", "commons-131795807", "commons-121633261"],
+        "description": "Where the Bloody Bridge River reaches the sea, 4 km south of Newcastle. The National Trust's path up the river starts at the car park here and becomes the Brandy Pad, the quiet way up Slieve Donard. An old stone bridge stands just upstream of the road. A stone head by Ralf Sander, the Smuggler's Head, looks out from the car park.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. A laser survey of 2010 covers a strip along the river, so the ground is sharper there.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["northern-ireland-river-surveys", "northern-ireland-heights"]},
+          "description": {
+            "basis": "recorded",
+            "sources": ["openstreetmap", "wikimedia-commons"],
+            "note": "The old bridge and the path are from the titles of photographs. The sculpture is from OpenStreetMap"
+          }
+        },
+        "view": {"center": [-5.876, 54.1733], "zoom": 16.2, "pitch": 64, "bearing": 290}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coast-path",
+      "geometry": {"type": "Point", "coordinates": [-5.872904, 54.169926]},
+      "properties": {
+        "name": "Mourne Coast Path",
+        "group": "Landscape",
+        "osm": "r20050012",
+        "label_height": 8,
+        "photos": ["commons-131793754", "commons-106086916"],
+        "description": "A rough path of about 1.6 km along the low cliffs south of Bloody Bridge, where the mountain comes straight down to the Irish Sea. It is the only stretch of this shore that is easy to reach on foot.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. The cliffs are lower than heights every 10 metres can show well.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "recorded",
+            "sources": ["northern-ireland-heights"],
+            "note": "The ground is from heights every 10 m, so nothing smaller than a house shows"
+          },
+          "description": {
+            "basis": "recorded",
+            "sources": ["openstreetmap", "wikimedia-commons"],
+            "note": "Its length is from the description of the National Trust's walk on OpenStreetMap"
+          }
+        },
+        "view": {"center": [-5.872904, 54.169926], "zoom": 15.8, "pitch": 64, "bearing": 250}
+      }
+    }
+  ]
+}

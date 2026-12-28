@@ -9,8 +9,8 @@
     "osm": "w388583774",
     "building": "pavilion",
     "ele": 47.55,
-    "description": "A thatched pavilion beside the cricket pitch, with walls of split branches laid in a chequered pattern of light and dark squares.",
-    "how": "Plan and roof heights come from the laser survey, which also shows a gable at the back. The thatch, chequered walls and porch are drawn from photographs.",
+    "description": "A thatched pavilion beside the cricket pitch, with a dark timber front, and ends of split branches laid in a chequered pattern of light and dark squares.",
+    "how": "Plan and roof heights come from the laser survey, which also shows a gable at the back. The thatch, chequered ends, dark front and porch are drawn from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
