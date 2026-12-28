@@ -195,9 +195,11 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
   const main = `${breadcrumb([])}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
+<div class="count">
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
-${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
 ${showing.length > 1 ? sortForm : ''}
+</div>
+${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
 ${paged([...showing].sort(SORTS[sort][1]), url, part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${data(`${path}.json`)}`;
   return layout({
