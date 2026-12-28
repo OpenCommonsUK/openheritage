@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from . import shapes, survey_shapes
+from . import scad, shapes, survey_shapes
 from .geo import compass, to_grid
 from .gltf import read_glb
 from .mesh import Mesh
@@ -48,12 +48,18 @@ class Scene:
             ],
         }
 
-    def building(self, building):
+    def building(self, building, parts=None):
+        """Draw a building from its own files: the named parts, or those a visitor would see."""
         mesh, model = self.mesh, building.model
+        wanted = building.shown if parts is None else parts
         mesh.feature(f"{building.id}/details" if building.on_top else building.id)
         mesh.frame(*to_grid(building.anchor), building.tags["ele"], model.get("turn", 0))
-        if "file" in model:
-            for face in read_glb(building.path.parent / model["file"], self.place.library.materials):
+        if building.shape and building.shape.suffix == ".scad":
+            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted)
+            for face in drawn.faces(self.place.library):
+                mesh.face(*face)
+        elif building.shape:
+            for face in read_glb(building.shape, self.place.library.materials, building.parts, wanted):
                 mesh.face(*face)
         for section in model.get("sections", []):
             for copy in section.get("copies", [section]):

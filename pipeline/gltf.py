@@ -41,8 +41,11 @@ def open_glb(path):
     return document, binary
 
 
-def read_glb(path, materials):
-    """Every triangle of a hand-made model as (corners, material, texture positions), ready for Mesh.face."""
+def read_glb(path, materials, parts=(), wanted=None):
+    """The triangles of a hand-made model as (corners, material, texture positions), ready for Mesh.face.
+
+    `parts` are the names its objects can have, and `wanted` those to read, or None for them all.
+    """
     document, binary = open_glb(path)
     if document.get("extensionsRequired"):
         raise Problem(f"needs {', '.join(document['extensionsRequired'])}. Export it again without compression")
@@ -55,14 +58,20 @@ def read_glb(path, materials):
     found = []
     scene = document["scenes"][document.get("scene", 0)]
     for node in scene.get("nodes", []):
-        _walk(document, binary, node, np.eye(4), names, materials, found)
+        _walk(document, binary, node, np.eye(4), names, materials, found, parts, None)
     if not found:
         raise Problem("has no triangles in it")
-    return found
+    if missing := [part for part in parts if part not in {part for part, _ in found}]:
+        raise Problem(f"has no object called {missing[0]!r}, which the building file lists. Rename it in Blender")
+    if parts and any(part is None for part, _ in found):
+        raise Problem("has objects that aren't in a part. When the building file lists parts, name every object after one")
+    return [face for part, face in found if wanted is None or part in wanted]
 
 
-def _walk(document, binary, index, above, names, materials, found):
+def _walk(document, binary, index, above, names, materials, found, parts, part):
     node = document["nodes"][index]
+    name = node.get("name", "").split(".")[0]
+    part = part or (name if name in parts else None)
     matrix = above @ _matrix(node)
     for primitive in document["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
         if primitive.get("mode", TRIANGLES) != TRIANGLES:
@@ -83,9 +92,9 @@ def _walk(document, binary, index, above, names, materials, found):
             if "TEXCOORD_0" in primitive["attributes"]:
                 uv = _accessor(document, binary, primitive["attributes"]["TEXCOORD_0"]).astype(float) * [1, -1] + [0, 1]
         for triangle in order.reshape(-1, 3):
-            found.append((points[triangle], name, None if uv is None else uv[triangle]))
+            found.append((part, (points[triangle], name, None if uv is None else uv[triangle])))
     for child in node.get("children", []):
-        _walk(document, binary, child, matrix, names, materials, found)
+        _walk(document, binary, child, matrix, names, materials, found, parts, part)
 
 
 def _matrix(node):

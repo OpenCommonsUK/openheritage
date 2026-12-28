@@ -1,0 +1,243 @@
+"""Draws OpenSCAD files, good and bad. A file is a program that anyone can send, so what it can't do matters most."""
+
+import json
+import re
+import shutil
+
+import numpy as np
+import pytest
+
+from pipeline import preview, scad, start
+from pipeline.check import Report, check_place
+from pipeline.gltf import read_glb, write_glb
+from pipeline.place import PLACES, Library, Place
+from pipeline.scene import Scene
+from pipeline.shape_guide import OPENSCAD
+from pipeline.shapes import Problem
+
+HEAD = "use <openheritage-1.scad>\n"
+LIBRARY = Library()
+SHAPES = {
+    "box": 'material("brick") box([0, 0, 0], [6, 4, 3]);',
+    "house": 'house([0, 0], [6, 4], 3, 5, "brick", "slate"); house([9, 0], [15, 4], 3, 5, "brick", "slate", along = "y", hip = 1);',
+    "lean_to": 'lean_to([0, 0], [6, 4], 3, 5, "brick", "slate", up = "-x");',
+    "chimney": "chimney([0.9, 0.7], 2);",
+    "stand": 'material("stone") stand([0, 0], [6, 0]) slab(0.4) square([6, 3]);',
+    "slab": 'material("stone") slab(0.4, 0.1) square([6, 3]);',
+    "arch": 'material("stone") for (i = [0 : 3]) translate([i * 3, 0, 0]) slab(1) arch(["flat", "round", "pointed", "segmental"][i], 2, 4);',
+    "openings": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 1]) opening("round", 1, 2, fill = "door", ring = "ashlar", sill = "ashlar"); }',
+    "opening": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 0]) opening("pointed", 2, 3, depth = 2, sides = "ashlar"); }',
+    "buttress": 'material("stone") buttress(0.8, [[1, 3], [0.5, 6]]);',
+    "turned": 'material("ashlar") turned([[0.2, 0], [0.4, 0.5], [0, 1]]);',
+    "dome": 'material("lead") dome(2, 2);',
+    "pinnacle": 'material("stone") pinnacle(0.5, 3);',
+    "bar": 'material("iron") bar([0, 0, 1], [2, 1, 3], 0.1);',
+    "part": 'part("nave") material("stone") cube(1);',
+    "material": 'material("stone") cube(1);',
+}
+
+
+def drawn(tmp_path, text, parts=(), wanted=None):
+    path = tmp_path / "hall.scad"
+    path.write_text(HEAD + text)
+    return scad.draw(path, LIBRARY, parts, wanted)
+
+
+def test_every_module_in_the_library_is_tried():
+    source = (scad.LIBRARY / "openheritage-1.scad").read_text()
+    assert set(re.findall(r"^module (\w+)", source, re.MULTILINE)) == set(SHAPES)
+
+
+@pytest.mark.parametrize("name", SHAPES)
+def test_every_module_draws_something_solid(tmp_path, name):
+    points = drawn(tmp_path, SHAPES[name], ["nave"] if name == "part" else ()).points
+    a, b, c = points[:, 0], points[:, 1], points[:, 2]
+    assert np.isfinite(points).all()
+    assert np.einsum("ij,ij->i", a, np.cross(b, c)).sum() / 6 > 0  # its faces are the right way out
+    edges = {}
+    for triangle in points.round(4).tolist():
+        for p, q in zip(triangle, triangle[1:] + triangle[:1]):
+            edges[tuple(p), tuple(q)] = edges.get((tuple(p), tuple(q)), 0) + 1
+    assert all(edges.get((q, p), 0) == count for (p, q), count in edges.items())  # and there are no gaps between them
+
+
+def test_the_example_in_the_guide_works(tmp_path):
+    example = re.search(r"```openscad\n(.*?)```", OPENSCAD, re.DOTALL)[1]
+    shapes = drawn(tmp_path, example.removeprefix(HEAD), ["lodge"])
+    assert {"brick", "slate", "sash-window", "door", "ashlar", "clay-pot"} == set(shapes.materials)
+
+
+def test_a_window_picture_fits_its_window(tmp_path):
+    text = 'material("sash-window") for (x = [0, 5]) translate([x, 0, 1]) slab(0.1) arch("round", 1, 2);'
+    shapes = drawn(tmp_path, text)
+    front = [(p, uv) for p, _, uv in shapes.faces(LIBRARY) if np.allclose(p[:, 1], 0)]
+    corners = {tuple(np.round(point, 2)): tuple(np.round(uv, 2)) for p, uvs in front for point, uv in zip(p, uvs)}
+    for x in (0, 5):
+        assert corners[x - 0.5, 0, 1] == (0, 0)
+        assert corners[x + 0.5, 0, 1] == (1, 0)
+        assert corners[x, 0, 3] == (0.5, 1)
+
+
+def test_draws_only_the_parts_that_are_wanted(tmp_path):
+    text = 'part("nave") material("stone") cube(1); part("crypt") material("shadow") translate([0, 0, -3]) cube(1);'
+    assert set(drawn(tmp_path, text, ["nave", "crypt"]).parts) == {"nave", "crypt"}
+    only = drawn(tmp_path, text, ["nave", "crypt"], ["nave"])
+    assert set(only.parts) == {"nave"} and set(only.materials) == {"stone"}
+
+
+@pytest.mark.parametrize(
+    "text, words",
+    [
+        ('material("ashler") cube(1);', 'line 2: there is no material called "ashler". The nearest are: ashlar'),
+        ('material("stone")\n  cube(wide);', 'line 3: Ignoring unknown variable "wide"'),
+        ('material("stone") cub(1);', "line 2: Ignoring unknown module 'cub'"),
+        ('material("stone") cube(1', "isn't valid OpenSCAD"),
+        ("cube(1);", "has faces with no material"),
+        ('difference() { material("stone") cube(2); cube(1); }', "anything taken away with difference() too"),
+        ('color("red") cube(1);', "uses color(). Use material() instead"),
+        ('material("stone") material("brick") cube(1);', "Put them side by side"),
+        ('part("nave") material("stone") cube(1);', "has a part called 'nave', which isn't among the 'parts'"),
+        ('material("stone") box([1, 1, 1], [0, 0, 0]);', "the second corner must be larger"),
+        ('material("stone") slab(1) arch("ogee", 1, 2);', '"ogee" isn\'t a kind of arch'),
+        ('material("stone") arch("round", 2, 0.5);', "has no room for its curve"),
+        ("", "draws nothing"),
+    ],
+)
+def test_mistakes_are_explained(tmp_path, text, words):
+    with pytest.raises(Problem, match=re.escape(words)):
+        drawn(tmp_path, text)
+
+
+@pytest.mark.parametrize("text", ['surface("{}");', 'import("{}");', "include <{}>\ncube(1);", "use <{}>\ncube(1);"])
+def test_a_file_cannot_read_this_computer(tmp_path, text):
+    secret = tmp_path / "secret.scad"
+    secret.write_text("cube(1);")
+    with pytest.raises(Problem, match="[Cc]an't open|couldn't be opened|Unsupported file format"):
+        drawn(tmp_path, 'material("stone") ' + text.format(secret))
+
+
+def test_a_file_cannot_run_for_ever(tmp_path, monkeypatch):
+    monkeypatch.setattr(scad, "LONGEST", 3)
+    with pytest.raises(Problem, match="takes more than 3 seconds"):
+        drawn(tmp_path, 'function f(n) = n < 2 ? n : f(n - 1) + f(n - 2); material("stone") cube(f(60));')
+
+
+def test_a_different_openscad_is_refused(tmp_path, monkeypatch):
+    folder = tmp_path / f"openscad-{scad.VERSION}"
+    folder.mkdir()
+    for name in ("openscad.mjs", "openscad.wasm"):
+        (folder / name).write_text("something else")
+    monkeypatch.setattr(scad, "TOOLS", tmp_path)
+    with pytest.raises(Problem, match="isn't the version that we use"):
+        scad.openscad.__wrapped__()
+
+
+# In a place
+
+
+@pytest.fixture
+def folder(tmp_path):
+    """Clumber Park with only a hall in it, which has a cellar and a wing that has gone."""
+    copy = tmp_path / "clumber-park"
+    (copy / "buildings").mkdir(parents=True)
+    for name in ("place.json", "datapackage.json", "photos.csv"):
+        shutil.copy(PLACES / "clumber-park" / name, copy / name)
+    boxes = {"hall": "[0, 0, -0.5], [8, 5, 4]", "wing": "[8, 0, -0.5], [12, 5, 4]", "cellar": "[1, 1, -4], [7, 4, -1]"}
+    (copy / "buildings/hall.scad").write_text(
+        HEAD + "".join(f'part("{name}") material("stone") box({box});\n' for name, box in boxes.items())
+    )
+    properties = {"name": "Hall", "ele": 30, "how": "Measured.", "guessed": [], "sources": ["openstreetmap"]}
+    measured = {"outline": {"basis": "measured", "sources": ["environment-agency-lidar"]}}
+    parts = [
+        {"id": "hall", "name": "Hall", "evidence": measured},
+        {"id": "wing", "name": "Wing", "start_date": "1700~", "end_date": "1820", "end": "demolished"},
+        {"id": "cellar", "name": "Cellar", "where": "underground", "evidence": {"outline": {"basis": "guess"}}},
+    ]
+    geometry = {"type": "Point", "coordinates": [-1.06, 53.265]}
+    top = {"type": "Feature", "format": 1, "id": "hall", "geometry": geometry, "properties": properties}
+    (copy / "buildings/hall.geojson").write_text(json.dumps({**top, "model": {"file": "hall.scad", "parts": parts}}))
+    return copy
+
+
+def problems(folder):
+    report = Report()
+    check_place(folder, report)
+    return "\n".join(report.problems)
+
+
+def width(place, parts=None):
+    scene = Scene(place)
+    scene.building(place.buildings[0], parts)
+    points = scene.mesh.arrays()[0].reshape(-1, 3)
+    return np.ptp(points[:, 0]).round(2), points[:, 2].min().round(2)
+
+
+def test_only_what_a_visitor_would_see_is_drawn(folder):
+    assert problems(folder) == ""
+    place = Place(folder)
+    assert width(place) == (8, 29.5)
+    assert width(place, ["hall", "wing"]) == (12, 29.5)
+    assert width(place, ["cellar"]) == (6, 26)
+    assert len(scad.draw(place.buildings[0].shape, LIBRARY, place.buildings[0].parts, []).points) == 0
+
+
+@pytest.mark.parametrize(
+    "edit, words",
+    [
+        (lambda parts: parts.pop(), "has a part called 'cellar', which isn't among the 'parts' in the building file"),
+        (lambda parts: parts.append({"id": "loft", "name": "Loft"}), 'has no part("loft"), which the building file lists'),
+        (lambda parts: parts.append(parts[0]), "two parts have the id 'hall'"),
+        (lambda parts: parts[0].pop("name"), "part hall: needs 'name'"),
+        (lambda parts: parts[0].update(evidence={"heights": {"basis": "measured"}}), "heights: needs 'sources'"),
+        (lambda parts: parts[0].update(evidence={"heights": {"basis": "seen"}}), "'seen' isn't one of the choices"),
+        (lambda parts: parts[0]["evidence"]["outline"].update(sources=["a-book"]), "source 'a-book' isn't in this place's"),
+        (lambda parts: parts[1].update(description="From Google Earth"), "mentions 'Google', which is copyright"),
+    ],
+)
+def test_mistakes_in_parts(folder, edit, words):
+    path = folder / "buildings/hall.geojson"
+    feature = json.loads(path.read_text())
+    edit(feature["model"]["parts"])
+    path.write_text(json.dumps(feature))
+    assert words in problems(folder)
+
+
+def test_a_shape_that_nothing_uses_is_noticed(folder):
+    (folder / "buildings/hall.scad").rename(folder / "buildings/barn.scad")
+    found = problems(folder)
+    assert "barn.scad: isn't used" in found
+    (folder / "buildings/barn.scad").unlink()
+    assert "hall.scad: is named in the building file but isn't there" in problems(folder)
+
+
+def test_a_glb_can_have_parts_too(folder, tmp_path):
+    place = Place(folder)
+    scene = Scene(place)
+    for part in ("hall", "cellar"):
+        scene.building(place.buildings[0], [part])
+        scene.mesh.ids[-1] = part
+    write_glb(tmp_path / "hall.glb", scene, ["hall", "cellar"])
+    materials = place.library.materials
+    whole = read_glb(tmp_path / "hall.glb", materials, ["hall", "cellar"])
+    assert len(read_glb(tmp_path / "hall.glb", materials, ["hall", "cellar"], ["hall"])) == len(whole) / 2
+    with pytest.raises(Problem, match="no object called 'wing'"):
+        read_glb(tmp_path / "hall.glb", materials, ["hall", "cellar", "wing"])
+    with pytest.raises(Problem, match="aren't in a part"):
+        read_glb(tmp_path / "hall.glb", materials, ["hall"])
+
+
+def test_a_started_building_matches_its_survey(tmp_path):
+    place = Place(PLACES / "clumber-park")
+    osm = "w135444349"  # it has gables, hips, lean-tos, flat roofs and chimneys
+    zero, ground, model = start._from_survey(place.surveyed[osm])
+    points = drawn(tmp_path, start._as_openscad("Workshops", model["parts"])).points.reshape(-1, 3)
+    scene = Scene(place)
+    scene.surveyed(osm)
+    measured = scene.mesh.arrays()[0][..., 2] - ground
+    assert points[:, 2].max() == pytest.approx(measured.max(), abs=0.1)
+    assert points[:, 2].min() == pytest.approx(measured.min(), abs=0.1)
+
+
+def test_previews_find_what_uses_a_material(folder):
+    words = preview._words_of(Place(folder).buildings[0])
+    assert {"stone", "hall", ".scad", "openheritage-1"} <= words

@@ -2,8 +2,9 @@
 
 import json
 
-from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Place, places, read
-from .shape_guide import SHAPE_GUIDE, shape_guide
+from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Library, Place, places, read
+from .scad import LIBRARY, materials_file
+from .shape_guide import OPENSCAD_GUIDE, SHAPE_GUIDE, openscad_guide, shape_guide
 
 WIDTH = 150
 
@@ -105,6 +106,8 @@ def wanted():
     files = {path: tidy_text(path) for path in data_files()}
     files |= {PLACES / slug / "README.md": place_index(Place(PLACES / slug)) for slug in places()}
     files[SHAPE_GUIDE] = shape_guide()
+    files[OPENSCAD_GUIDE] = openscad_guide()
+    files[LIBRARY / "materials.scad"] = materials_file(Library().materials)
     return files
 
 

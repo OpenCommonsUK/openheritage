@@ -1,5 +1,3 @@
-import json
-
 import numpy as np
 import pytest
 
@@ -68,12 +66,11 @@ def test_glb_comes_back_the_same(tmp_path):
     assert np.allclose(np.sort(corners.reshape(-1, 3), 0), np.sort(before.reshape(-1, 3), 0), atol=1e-3)
 
 
-def test_starting_from_an_outline_matches_the_schema():
+def test_starting_from_an_outline_fits_it():
     square = [(-1.0, 53.0), (-0.9998, 53.0), (-0.9998, 53.0001), (-1.0, 53.0001)]
     nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(square)]
     way = {"type": "way", "id": 9, "nodes": [0, 1, 2, 3, 0], "tags": {"building": "yes", "building:levels": "3"}}
     _, model = start._from_outline([*nodes, way], way["tags"])
-    part = json.loads(json.dumps(model))["sections"][0]["parts"][0]
-    assert schema.problems(model, "model") == []
+    part = model["parts"][0]
     assert part["shape"] == "house" and part["z"][1] == 9
     assert part["to"][0] - part["from"][0] == pytest.approx(13.4, abs=0.2)

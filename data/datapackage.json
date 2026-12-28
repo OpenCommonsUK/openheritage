@@ -22,7 +22,7 @@
       "used_for": "Historic Environment Scotland list, locations and list numbers in Scotland",
       "accessed": "2026-12"
     },
-    {"name": "cadw-list", "used_for": "Cadw list, locations and list numbers in Wales", "accessed": "2026-12"},
+    {"name": "cadw-list", "used_for": "Cadw list, locations and list numbers in Wales, and Welsh names", "accessed": "2026-12"},
     {
       "name": "northern-ireland-sites-and-monuments-record",
       "used_for": "Northern Ireland state care list, locations and record numbers",
@@ -46,12 +46,12 @@
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0",
       "accessed": "2026-12"
     },
-    {"name": "openstreetmap", "used_for": "Locations and OpenStreetMap ids", "accessed": "2026-12"},
+    {"name": "openstreetmap", "used_for": "Locations, OpenStreetMap ids and names in other languages", "accessed": "2026-12"},
     {"name": "wikidata", "used_for": "Locations, ids and facts", "accessed": "2026-12"},
     {
       "name": "wikipedia-and-dbpedia",
       "title": "Wikipedia and DBpedia",
-      "used_for": "Lists of places for English Heritage, the Churches Conservation Trust, Friends of Friendless Churches, Landmark Trust, National Trust for Scotland and Historic Royal Palaces, and facts for descriptions. No text was copied",
+      "used_for": "Lists of places for English Heritage, the Churches Conservation Trust, Friends of Friendless Churches, Landmark Trust, National Trust for Scotland and Historic Royal Palaces, names in other languages, and facts for descriptions. No text was copied",
       "license": "CC-BY-SA-4.0",
       "path": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Wikipedia contributors",

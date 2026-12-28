@@ -45,6 +45,9 @@ def main():
     preview = commands.add_parser("preview", help="make a 3D page and a picture of a building")
     preview.add_argument("place", nargs="?", help="a slug, such as clumber-park")
     preview.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
+    preview.add_argument(
+        "--parts", nargs="+", metavar="PART", help="draw only these named parts, such as one inside or one that has gone"
+    )
     preview.add_argument("--changed", metavar="REVISION", help="every building changed since a git revision, such as origin/main")
 
     build = commands.add_parser("build", help="build a place's downloads into build/")
@@ -137,6 +140,7 @@ def run_upgrade(options):
 
 def run_preview(options):
     from .preview import changed_buildings, find_browser, picture, preview
+    from .shapes import Problem
 
     if options.changed:
         wanted = changed_buildings(options.changed)
@@ -155,7 +159,16 @@ def run_preview(options):
             print(f"✗ There is no {name} in {slug}. Its README.md lists the names")
             failed += 1
             continue
-        page = preview(place, building)
+        if missing := [part for part in options.parts or [] if part not in building.parts]:
+            print(f"✗ {name} has no part called {missing[0]}. It has: {', '.join(building.parts) or 'none'}")
+            failed += 1
+            continue
+        try:
+            page = preview(place, building, options.parts)
+        except Problem as problem:
+            print(f"✗ {building.shape or building.path}: {problem}")
+            failed += 1
+            continue
         print(f"{building.tags['name']}: {page}")
         if browser:
             print(f"  picture: {picture(page, browser)}")

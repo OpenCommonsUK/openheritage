@@ -58,3 +58,13 @@ def test_a_datapackage_keeps_only_what_the_shared_sources_dont_say():
         {"name": "openstreetmap", "used_for": "Names"},
         {"name": "openstreetmap", "title": "A part of it", "used_for": "Paths"},
     ]
+
+
+def test_names_in_other_languages_are_gathered_next_to_the_name():
+    facts = {"name": "Chirk Castle", "country": "Wales", "name:cy": "Castell y Waun"}
+    old = {"format": 1, "features": [{"id": "chirk-castle", "properties": facts}, {"id": "iona", "properties": {"name": "Iona"}}]}
+    new = upgraded(old, "places")
+    assert new["format"] == 2
+    chirk, iona = (feature["properties"] for feature in new["features"])
+    assert list(chirk.items()) == [("name", "Chirk Castle"), ("other_names", {"cy": ["Castell y Waun"]}), ("country", "Wales")]
+    assert iona == {"name": "Iona"}
