@@ -26,6 +26,7 @@ SURVEY = "https://environment.data.gov.uk/tiles/collections/survey/search"
 LISTED_IN_SCOTLAND = "https://inspire.hes.scot/arcgis/rest/services/HES/HES_Designations/MapServer/0"
 LISTED = "https://services-eu1.arcgis.com/ZOdPfBS3aqqDYPUQ/arcgis/rest/services/National_Heritage_List_for_England_NHLE_v02_VIEW/FeatureServer/0"
 FORESTRY = "https://services2.arcgis.com/mHXjwgl3OARRqqD4/arcgis/rest/services/"
+OLDEST_FINE = 2010  # half-metre heights from before this are less use than newer ones every metre
 WOODS = {
     "stands.json": FORESTRY + "Forestry_England_Subcompartments/FeatureServer/0",
     "woods.json": FORESTRY + "National_Forest_Inventory_GB_2025/FeatureServer/0",
@@ -150,10 +151,7 @@ def _laser(job):
     if not wanted:
         print("  place.json doesn't name a laser survey, or it was put here by hand")
         return
-    west, south, east, north = job.extent
-    ring = job.grid.to_lonlat([(west, south), (east, south), (east, north), (west, north), (west, south)])
-    area = json.dumps({"type": "Polygon", "coordinates": [ring]}).encode()
-    tiles = json.loads(ask(SURVEY, area, "application/geo+json"))["results"]
+    tiles = _tiles(job.grid, job.extent)
     jobs = []
     for path, product, year, fineness in wanted:
         found = [t for t in tiles if (t["product"]["id"], t["year"]["id"], t["resolution"]["id"]) == (product, year, fineness)]
@@ -162,6 +160,37 @@ def _laser(job):
         jobs += [(path, tile) for tile in found]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda job: _tile(*job), jobs))
+
+
+def _tiles(grid, extent):
+    """Every file that the Environment Agency has for an area."""
+    west, south, east, north = extent
+    ring = grid.to_lonlat([(west, south), (east, south), (east, north), (west, north), (west, south)])
+    area = json.dumps({"type": "Polygon", "coordinates": [ring]}).encode()
+    return json.loads(ask(SURVEY, area, "application/geo+json"))["results"]
+
+
+def best_years(grid, extent, core):
+    """What to put under `laser` in place.json: the newest years that have every file for the place."""
+    years = {}
+    for which, area in (("survey", extent), ("flights", extent), ("fine", core)):
+        tiles = _tiles(grid, area)
+        sets = []
+        for _, product, of, fineness in LASER:
+            if of == which:
+                found = {}
+                for tile in tiles:
+                    if (tile["product"]["id"], tile["resolution"]["id"]) == (product, fineness):
+                        found.setdefault(int(tile["year"]["id"]), set()).add(tile["tile"]["id"])
+                most = max(map(len, found.values()), default=0)
+                sets.append({year for year, names in found.items() if which == "flights" or len(names) == most})
+        years[which] = sorted(set.intersection(*sets), reverse=True)
+    if not years["survey"]:
+        raise Problem("The Environment Agency has no laser survey of the whole place")
+    chosen = {"survey": years["survey"][0]}
+    if years["fine"] and years["fine"][0] >= OLDEST_FINE:
+        chosen["fine"] = years["fine"][0]
+    return chosen | ({"flights": years["flights"]} if years["flights"] else {})
 
 
 def _choices(tiles, product):

@@ -1,0 +1,481 @@
+"""Measures ordinary buildings, walls and hedges from the laser survey, for buildings.geojson and barriers.geojson.
+
+Each outline on OpenStreetMap is slid until it sits on the building that the survey saw, and is split into rectangles. The
+simple roof that fits the heights best goes on each one. That is good enough for a street or a farm. A building that people
+come to see needs a file of its own.
+"""
+
+import json
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+from itertools import pairwise, product
+from multiprocessing import get_context
+
+import numpy as np
+from shapely import affinity, contains_xy
+from shapely.geometry import box as rectangle
+
+from ..shapes import Problem
+from .grids import filled, mosaic, sample
+from .laser import COARSE, FINE
+from .osm import Osm
+
+SMALLEST = 6  # square metres of a building worth drawing
+EDGE = 5  # metres from the edge of the place where buildings are left out, because they may be cut off
+TALLEST = 60  # metres. Anything higher is a mistake in the survey, or a landmark
+LOWEST = 1.5  # metres from the ground to the eaves
+SLID = 3  # metres that an outline can be out by
+WALLS = {
+    "brick": "brick",
+    "stone": "stone",
+    "sandstone": "stone",
+    "limestone": "stone",
+    "granite": "stone",
+    "flint": "stone",
+    "plaster": "plaster",
+    "render": "plaster",
+    "wood": "wood",
+    "timber_framing": "plaster",
+    "metal": "metal",
+    "concrete": "concrete",
+}
+ROOFS = {
+    "slate": "slate",
+    "roof_tiles": "roof_tiles",
+    "tile": "roof_tiles",
+    "metal": "metal",
+    "lead": "lead",
+    "glass": "glass",
+    "thatch": "thatch",
+}
+SHEDS = ("shed", "garage", "garages", "hut", "cabin", "carport", "boathouse", "stable")
+FACTORIES = ("industrial", "warehouse", "farm_auxiliary", "barn", "hangar", "retail", "supermarket")
+WORSHIP = ("church", "chapel", "cathedral", "religious", "temple", "mosque", "synagogue")  # bellcotes, but rarely chimneys
+NOT_BUILT = ("no", "ruins", "roof", "tent", "construction", "demolished", "collapsed")
+BARRIERS = {"wall": "wall", "city_wall": "wall", "castle_wall": "wall", "retaining_wall": "retaining_wall", "hedge": "hedge"}
+USUAL = {"wall": 1.4, "retaining_wall": 1.2, "hedge": 1.6}  # metres high, where the survey can't tell
+THICK = {"wall": 0.4, "retaining_wall": 0.4}
+BRICKS = ("brick", "bricks")
+
+
+class Heights:
+    """The ground and what stands on it: every half metre in the core if the survey is that fine, and every metre elsewhere."""
+
+    def __init__(self, job):
+        folder = job.downloads / "laser"
+        self.levels = []
+        for kind, area, size, inside in (("fine-", job.core, FINE, 8), ("", job.extent, COARSE, 0)):
+            if any((folder / f"{kind}ground").glob("*.tif")):
+                ground, surface = (
+                    filled(mosaic(list((folder / f"{kind}{each}").glob("*.tif")), area, size)) for each in ("ground", "surface")
+                )
+                self.levels.append((ground, surface, area, size, rectangle(*area).buffer(-inside)))
+        if not self.levels:
+            raise Problem(f"There are no heights in {folder}. Run the fetch step first")
+        ground, surface = self.levels[-1][:2]
+        self.measured = bool((surface - ground > LOWEST).any())  # a map of the ground alone has nothing standing on it
+
+    def around(self, shape):
+        """A function that reads the ground and the surface at some points, from the finest heights that cover a shape."""
+        ground, surface, area, size, _ = next((level for level in self.levels if level[4].covers(shape)), self.levels[-1])
+        return partial(_read, (ground, surface), area, size)
+
+
+def _read(layers, area, size, x, y):
+    return sample(layers, area, size, np.asarray(x, float), np.asarray(y, float))
+
+
+def run(job):
+    """Writes the two files into the place's folder. Returns how many buildings and barriers there are, and how many of the
+    buildings the survey couldn't measure."""
+    osm, heights = Osm(job.downloads / "osm.json", job.grid), Heights(job)
+    usual = job.settings.get("materials", {})
+    inside = rectangle(*job.extent).buffer(-EDGE)
+    wanted = []
+    for name, shape in sorted(osm.buildings().items()):
+        tags = osm.tags[name]
+        if tags["building"] in NOT_BUILT or tags.get("ruins") == "yes" or not inside.contains(shape):
+            continue
+        for piece in getattr(shape, "geoms", [shape]):
+            if piece.area >= SMALLEST:
+                wanted.append((name, piece, tags))
+    with ProcessPoolExecutor(mp_context=get_context("spawn"), initializer=_keep, initargs=(heights, usual)) as pool:
+        measured = list(pool.map(_one, wanted, chunksize=8))
+    buildings = [_feature(job.grid, name, *block) for (name, *_), blocks in zip(wanted, measured) for block in blocks]
+    barriers = [
+        _line(job.grid, name, line, tags)
+        for name in sorted(osm.ways)
+        if osm.tags[name].get("barrier") in BARRIERS and inside.contains(osm.shape(name))
+        for line, tags in _barrier(osm.line(name), osm.tags[name], heights)
+    ]
+    for file, features in (("buildings.geojson", buildings), ("barriers.geojson", barriers)):
+        path = job.place.folder / file
+        if features:
+            path.write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": features}), encoding="utf-8")
+        else:
+            path.unlink(missing_ok=True)
+    assumed = {f["properties"]["osm"] for f in buildings if f["properties"].get("source:height") == "assumed"}
+    return len({name for name, *_ in wanted}), len(barriers), len(assumed)
+
+
+_shared = {}
+
+
+def _keep(heights, usual):
+    _shared.update(heights=heights, usual=usual)
+
+
+def _one(wanted):
+    _, outline, tags = wanted
+    return building(outline, tags, _shared["heights"], _shared["usual"])
+
+
+# Buildings
+
+
+def building(outline, tags, heights, usual):
+    """The blocks and chimneys of one building, as (corners or a point, tags)."""
+    read = heights.around(outline.buffer(SLID + 2))
+    if heights.measured:
+        outline = _slid(outline, read)
+    turn = _direction(outline)
+    centre = outline.centroid.coords[0]
+    flat = affinity.rotate(affinity.translate(outline, -centre[0], -centre[1]), -turn, origin=(0, 0))
+    back = partial(_placed, centre, np.radians(turn))
+    walls, roof = _materials(outline, tags, usual)
+    lived_in = outline.area > 38 and tags["building"] not in (*SHEDS, *FACTORIES)
+    looks = {"building:material": walls} | ({"windows": "yes"} if lived_in else {})
+    blocks, chimneys = [], []
+    for corners in _rectangles(flat):
+        block = _roof(corners, back, read) if heights.measured else None
+        if block is None:
+            block = _assumed(corners, back, read, tags, outline.area)
+        elif lived_in and tags["building"] not in WORSHIP and tags.get("amenity") != "place_of_worship" and _house_sized(corners):
+            chimneys += _chimneys(block, back)
+        blocks.append((corners, block))
+    _match(blocks)
+    if not flat.interiors and (whole := _one_flat(flat, [block for _, block in blocks])):
+        ring = np.array(flat.exterior.coords)
+        return [(back(ring), {**_tags(whole, None), **looks, "roof:material": "metal" if roof == "metal" else "lead"})]
+    found = []
+    for number, (corners, block) in enumerate(blocks):
+        x0, y0, x1, y1 = corners
+        ring = back(np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]))
+        top = "lead" if block["shape"] == "flat" and roof != "metal" else roof
+        door = {"door": "yes"} if lived_in and outline.area < 450 and number == 0 else {}
+        found.append((ring, {**_tags(block, turn), **looks, "roof:material": top, **door}))
+    return found + chimneys
+
+
+def _house_sized(corners):
+    """Whether something sticking out of a block's roof could be a chimney, and not a vent on a barn or a lift on a shop."""
+    long, wide = corners[2] - corners[0], corners[3] - corners[1]
+    return min(long, wide) > 3 and long * wide < 350
+
+
+def _placed(centre, turn, points):
+    """Points in a building's own frame, put back on the grid."""
+    points = np.atleast_2d(points)
+    along, across = np.array([np.cos(turn), np.sin(turn)]), np.array([-np.sin(turn), np.cos(turn)])
+    return points[:, :1] * along + points[:, 1:2] * across + centre
+
+
+def _points_in(shape, step):
+    west, south, east, north = shape.bounds
+    x, y = np.meshgrid(np.arange(west + step / 2, east, step), np.arange(south + step / 2, north, step))
+    mine = contains_xy(shape, x, y)
+    return x[mine], y[mine]
+
+
+def _slid(outline, read):
+    """The outline moved to where it has the most building in it, and the least just outside."""
+    step = 0.7 if outline.area < 1500 else 2
+    x, y = _points_in(outline, step)
+    around_x, around_y = _points_in(outline.buffer(1.8).difference(outline.buffer(0.6)), step)
+    if len(x) < 6 or not len(around_x):
+        return outline
+
+    def built(x, y):
+        ground, surface = read(x, y)
+        return np.tanh((surface - ground - 1.6) / 0.8).mean()
+
+    def score(by):
+        return built(x + by[0], y + by[1]) - 0.8 * built(around_x + by[0], around_y + by[1]) - 0.04 * np.hypot(*by)
+
+    ways = np.arange(-SLID, SLID + 0.1, 0.5)
+    return affinity.translate(outline, *max(product(ways, ways), key=score))
+
+
+def _direction(outline):
+    """The way that most of the walls run, in degrees from east, from 0 to 90."""
+    sides = np.diff(np.array(outline.exterior.coords), axis=0)
+    length, angle = np.hypot(*sides.T), np.degrees(np.arctan2(sides[:, 1], sides[:, 0])) % 90
+    off = (angle[:, None] - angle[None] + 45) % 90 - 45  # how far each side is from each direction
+    near = abs(off) < 6
+    best = int((near * length[:, None]).sum(0).argmax())
+    return float(angle[best] + np.average(off[near[:, best], best], weights=length[near[:, best]]))
+
+
+def _rectangles(flat, narrowest=2.2, most=9):
+    """An outline split into rectangles square to its walls, the largest first. They can overlap where wings cross."""
+    size = 0.25 if flat.area < 300 else 0.5 if flat.area < 1200 else 1.0
+    west, south, east, north = flat.bounds
+    columns, rows = int(np.ceil((east - west) / size)), int(np.ceil((north - south) / size))
+    x, y = np.meshgrid(west + (np.arange(columns) + 0.5) * size, south + (np.arange(rows) + 0.5) * size)
+    inside = contains_xy(flat.buffer(0.05), x, y)
+    left, found = inside.copy(), []
+    while left.sum() > 0.05 * inside.sum() and len(found) < most:
+        best = _largest(inside, left, narrowest / size)
+        if best is None:
+            break
+        bottom, top, first, last = best
+        left[bottom:top, first:last] = False
+        found.append((west + first * size, south + bottom * size, west + last * size, south + top * size))
+    return found or [flat.bounds]
+
+
+def _largest(inside, left, narrowest):
+    """The rectangle within `inside` that covers the most of what is `left`, as rows and columns."""
+    rows, columns = inside.shape
+    covered = np.pad(left.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    best, score = None, narrowest**2 / 2
+    height = np.zeros(columns, int)
+    for row in range(rows):
+        height = np.where(inside[row], height + 1, 0)
+        open_ = []  # (first column, height) of the rectangles that could still grow
+        for column in range(columns + 1):
+            here, first = (height[column] if column < columns else 0), column
+            while open_ and open_[-1][1] >= here:
+                first, tall = open_.pop()
+                area = tall * (column - first)
+                if area > score and min(tall, column - first) >= narrowest:
+                    low, high = row - tall + 1, row + 1
+                    new = covered[high, column] - covered[low, column] - covered[high, first] + covered[low, first]
+                    worth = new - 0.15 * (area - new)
+                    if worth > score:
+                        best, score = (low, high, first, column), worth
+            open_.append((first, here))
+    return best
+
+
+def _roof(corners, back, read):
+    """The simple roof that is nearest to the heights over a rectangle, or None if they don't show a building there."""
+    x0, y0, x1, y1 = corners
+    x, y = (each.ravel() for each in np.meshgrid(np.arange(x0 + 0.4, x1 - 0.2, 0.5), np.arange(y0 + 0.4, y1 - 0.2, 0.5)))
+    if len(x) < 5:
+        return None
+    ground, surface = read(*back(np.stack([x, y], -1)).T)
+    level, built = float(np.median(ground)), surface - ground > 1.2
+    if built.mean() < 0.45:
+        return None
+    long, wide = x1 - x0, y1 - y0
+    from_side, from_end = (wide / 2 - abs(y - (y0 + y1) / 2)), (long / 2 - abs(x - (x0 + x1) / 2))
+    hip = np.minimum(from_side, from_end) / (min(long, wide) / 2)
+    # How far up the roof each point is, from 0 at the eaves to 1 at the ridge, and what the shape has to beat a simpler one by
+    shapes = {
+        ("flat", None): (None, 0),
+        ("gabled", "x"): (from_side / (wide / 2), 0.07 if wide > long * 1.6 else 0.02),
+        ("gabled", "y"): (from_end / (long / 2), 0.07 if long > wide * 1.6 else 0.02),
+        ("hipped", None): (hip, 0.03),
+        ("skillion", "x"): ((x - x0) / long, 0.06),
+        ("skillion", "y"): ((y - y0) / wide, 0.06),
+    }
+    best = None
+    for (shape, along), (up, handicap) in shapes.items():
+        eaves, rise = _fitted(up, surface, built)
+        if (shape in ("gabled", "hipped") and rise < 0.35) or (shape == "skillion" and abs(rise) < 0.4):
+            continue
+        off = surface - eaves - (0 if up is None else rise * up)
+        score = np.minimum(abs(off), 1.2).mean() + handicap
+        if best is None or score < best[0]:
+            best = (score, shape, along, eaves, rise, off)
+    _, shape, along, eaves, rise, off = best
+    if not LOWEST <= min(eaves, eaves + rise) - level or max(eaves, eaves + rise) - level > TALLEST:
+        return None
+    return {
+        "shape": shape,
+        "along": along,
+        "wide": long >= wide,
+        "ground": level,
+        "eaves": eaves,
+        "rise": rise,
+        "over": (x, y, off, surface),
+    }
+
+
+def _fitted(up, surface, built):
+    """The height of the eaves and the rise to the ridge that fit most of the points, whatever a tree or chimney does."""
+    kept, eaves, rise = built, 0.0, 0.0
+    for _ in range(6):
+        if up is None:
+            eaves = float(surface[kept].mean())
+        else:
+            (eaves, rise), *_ = np.linalg.lstsq(np.stack([np.ones(kept.sum()), up[kept]], -1), surface[kept], rcond=None)
+        off = surface - eaves - (0 if up is None else rise * up)
+        kept_next = built & (abs(off) < max(0.35, 3 * np.median(abs(off[kept])))) & (off < 0.9)
+        if kept_next.sum() < 5:
+            break
+        kept = kept_next
+    return float(eaves), float(rise)
+
+
+def _assumed(corners, back, read, tags, area):
+    """A roof for a building that the survey didn't see, as high as its tags say, or as is usual for its kind."""
+    x0, y0, x1, y1 = corners
+    ground = float(np.median(read(*back([((x0 + x1) / 2, (y0 + y1) / 2)]).T)[0]))
+    total, storeys = _number(tags.get("height")), _number(tags.get("building:levels"))
+    short = min(x1 - x0, y1 - y0)
+    big = tags["building"] in FACTORIES or area > 700
+    rise = 0 if big or tags.get("roof:shape") == "flat" else min(3, short * 0.32)
+    if total:
+        rise = min(rise, total / 2)
+        eaves = total - rise
+    elif storeys:
+        eaves = max(storeys * 3, 2.4)
+    else:
+        eaves = 2.4 if area < 60 or tags["building"] in SHEDS else 6 if big else 4.8
+    return {
+        "shape": "gabled" if rise else "flat",
+        "along": "x" if x1 - x0 >= y1 - y0 else "y",
+        "wide": x1 - x0 >= y1 - y0,
+        "ground": ground,
+        "eaves": ground + eaves,
+        "rise": rise,
+        "assumed": True,
+    }
+
+
+def _match(blocks):
+    """A small wing that the survey missed gets the heights of the lowest wing that it saw."""
+    size = lambda corners: (corners[2] - corners[0]) * (corners[3] - corners[1])
+    if seen := [(corners, block) for corners, block in blocks if "assumed" not in block]:
+        lowest = min((block for _, block in seen), key=lambda block: block["eaves"] + max(block["rise"], 0))
+        for corners, block in blocks:
+            if "assumed" in block and size(corners) < sum(size(each) for each, _ in seen):
+                block["eaves"], block["rise"] = lowest["eaves"], min(block["rise"], abs(lowest["rise"]))
+                block["shape"] = "gabled" if block["rise"] else "flat"
+
+
+def _number(text):
+    try:
+        return float(str(text).removesuffix("m").strip())
+    except ValueError:
+        return None
+
+
+def _one_flat(flat, blocks):
+    """One block for the whole of a building whose roofs are all flat and as high as each other, so its shape isn't squared."""
+    if len(blocks) < 2 or any(block["shape"] != "flat" for block in blocks):
+        return None
+    tops = [block["eaves"] for block in blocks]
+    if max(tops) - min(tops) > 1:
+        return None
+    return {**blocks[0], "eaves": float(np.mean(tops)), "ground": min(block["ground"] for block in blocks)}
+
+
+def _tags(block, turn):
+    """What OpenStreetMap's Simple 3D Buildings would call a block."""
+    low, high = sorted((block["eaves"], block["eaves"] + block["rise"]))
+    tags = {
+        "building:part": "yes",
+        "ele": round(block["ground"], 2),
+        "height": round(high - block["ground"], 2),
+        "roof:shape": block["shape"],
+    }
+    if block["shape"] != "flat":
+        tags["roof:height"] = round(high - low, 2)
+    if block["shape"] == "gabled" and (block["along"] == "x") != block["wide"]:
+        tags["roof:orientation"] = "across"
+    if block["shape"] == "skillion":  # it falls away from its high side
+        falls = turn + (0 if block["along"] == "x" else 90) + (180 if block["rise"] > 0 else 0)
+        tags["roof:direction"] = round((90 - falls) % 360, 1)
+    if block.get("assumed"):
+        tags["source:height"] = "assumed"
+    return tags
+
+
+def _chimneys(block, back):
+    """Small things that stand 0.7 to 3.4 metres out of a roof."""
+    x, y, off, surface = block["over"]
+    proud = np.flatnonzero((off > 0.7) & (off < 3.4))
+    low, high = sorted((block["eaves"], block["eaves"] + block["rise"]))
+    found, used = [], set()
+    for tallest in proud[np.argsort(-off[proud])]:
+        if tallest in used or len(found) == 4:
+            continue
+        away = np.hypot(x - x[tallest], y - y[tallest])
+        near = proud[away[proud] < 1.3]
+        used |= set(near)
+        if len(near) > 9 or off[away < 1.8].max() > off[tallest] + 1:  # too big, or the edge of a tree or a higher roof
+            continue
+        at = np.average(np.stack([x[near], y[near]], -1), axis=0, weights=off[near])
+        tags = {
+            "building:part": "chimney",
+            "ele": round(block["ground"], 2),
+            "min_height": round(low - 0.5 - block["ground"], 2),
+            "height": round(max(float(surface[tallest]), high + 0.75) - block["ground"], 2),
+        }
+        found.append((back(at)[0], tags))
+    return found
+
+
+def _materials(outline, tags, usual):
+    """What the walls and roof are made of: from OpenStreetMap, or what is usual at the place."""
+    big = tags["building"] in FACTORIES and outline.area > 250
+    walls = "metal" if big else "wood" if outline.area < 25 else usual.get("walls", "brick")
+    roof = "metal" if big else usual.get("roof", "slate")
+    return WALLS.get(tags.get("building:material"), walls), ROOFS.get(tags.get("roof:material"), roof)
+
+
+# Walls and hedges
+
+
+def _barrier(line, tags, heights):
+    """A wall or hedge with the height of each straight stretch."""
+    kind = BARRIERS[tags["barrier"]]
+    read = heights.around(rectangle(*line.min(0), *line.max(0)).buffer(2))
+    ground, tall = [], []
+    for start, end in pairwise(line):
+        length = float(np.hypot(*(end - start)))
+        if length < 0.05:
+            continue
+        along = (end - start) / length
+        middle = start + along * np.linspace(0, length, max(3, round(length)) + 2)[1:-1, None]
+        aside = np.array([-along[1], along[0]]) * np.arange(-1, 1.1, 0.5)[:, None, None]
+        levels, tops = read(*(middle + aside).reshape(-1, 2).T)
+        ground.append(float(np.median(levels)))
+        # A tree over a wall hides it, so the lower part of the stretch counts
+        tall.append(float(np.quantile((tops - levels).reshape(len(aside), -1).max(0), 0.3)))
+    if not ground:
+        return []
+    line = np.array([line[0], *(end for start, end in pairwise(line) if np.hypot(*(end - start)) >= 0.05)])
+    given = _number(tags.get("height"))
+    seen = [height for height in tall if 0.6 < height < (4 if kind == "hedge" else 15)]
+    usual = given or (float(np.median(seen)) if heights.measured and len(seen) * 2 >= len(tall) else USUAL[kind])
+    found = {"barrier": kind, "height": round(usual, 2), "ele": [round(each, 2) for each in ground]}
+    if not given and not seen:
+        found["source:height"] = "assumed"
+    if kind != "hedge":
+        found["material"] = "brick" if tags.get("material") in BRICKS else "stone"
+        found["width"] = _number(tags.get("width")) or THICK[kind]
+    return [(line, found)]
+
+
+# The two files
+
+
+def _feature(grid, name, where, tags):
+    if where.ndim == 1:
+        geometry = {"type": "Point", "coordinates": _rounded(grid, [where])[0]}
+    else:
+        geometry = {"type": "Polygon", "coordinates": [_rounded(grid, where)]}
+    return {"type": "Feature", "geometry": geometry, "properties": {"osm": name, **tags}}
+
+
+def _line(grid, name, line, tags):
+    geometry = {"type": "LineString", "coordinates": _rounded(grid, line)}
+    return {"type": "Feature", "geometry": geometry, "properties": {"osm": name, **tags}}
+
+
+def _rounded(grid, points):
+    return np.round(grid.to_lonlat(points), 8).tolist()
