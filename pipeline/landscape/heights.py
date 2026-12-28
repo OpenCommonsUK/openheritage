@@ -5,6 +5,7 @@ empty at a place, so what counts is the heights that are in it.
 """
 
 import io
+import json
 import re
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -81,7 +82,7 @@ def fetch(job, find_surveys, find_national, fine):
 def _write(job, folder, surveys, national, kind, box, size):
     """The heights of one area from every survey. Returns the surveys that they came from."""
     found = np.full((2, *shape_of(box, size)), np.nan, "f4")
-    used = []
+    used, told = [], []
     for survey in surveys:
         gaps = np.isnan(found[0])
         if not gaps.any():
@@ -92,11 +93,14 @@ def _write(job, folder, surveys, national, kind, box, size):
             found = np.where(gaps, new, found)
             if not kind:
                 tops = "" if survey.has_tops else ", of the ground but not of what stands on it"
+                told.append({"name": survey.name, "share": round(float(share), 3), "credit": survey.credit})
                 print(f"  {survey.name} covers {share:.0%} of the place{tops}. Credit: {survey.credit}", flush=True)
         if share > WORTH:
             used.append(survey)
     if not kind:
         _say_what_is_missing(job, found[0])
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "surveys.json").write_text(json.dumps(told), encoding="utf-8")  # basic.py credits them
     ground = patched(found[0], national()(box, size), size) if np.isnan(found[0]).any() else found[0]
     surface = np.where(np.isnan(found[1]), ground, np.fmax(found[1], ground))
     for name, grid in (("ground", ground), ("surface", surface)):

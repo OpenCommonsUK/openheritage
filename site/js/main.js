@@ -598,38 +598,31 @@ function lists() {
   const box = $('lists');
   box.replaceChildren();
   const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no', textContent: '3D' });
+  const section = (title, rows, under) => {
+    if (!rows.length) return; // a small place has only one or two of these
+    const note = under ? el('p', { className: 'under', textContent: under }) : '';
+    box.append(el('section', {}, el('h2', { textContent: title }), note, el('ul', {}, ...rows)));
+  };
   for (const [g, t] of [
     ['Gardens', 'Gardens'],
     ['Buildings', 'Buildings and gates'],
     ['Landscape', 'Landscape'],
     ['Former', 'Former buildings'],
   ])
-    box.append(
-      el(
-        'section',
-        {},
-        el('h2', { textContent: t }),
-        el(
-          'ul',
-          {},
-          ...D.guide
-            .filter((p) => p.group === g)
-            .map((p) =>
-              row(first(p), p.name, p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '), {
-                place: p.id,
-              }),
-            ),
+    section(
+      t,
+      D.guide
+        .filter((p) => p.group === g)
+        .map((p) =>
+          row(first(p), p.name, p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '), {
+            place: p.id,
+          }),
         ),
-      ),
     );
-  box.append(
-    el(
-      'section',
-      {},
-      el('h2', { textContent: 'Walks' }),
-      el('p', { className: 'under', textContent: 'Routes from OpenStreetMap' }),
-      el('ul', {}, ...D.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id }))),
-    ),
+  section(
+    'Walks',
+    D.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id })),
+    'Routes from OpenStreetMap',
   );
   const order = [...new Set(D.guide.flatMap((p) => p.photos))],
     rank = (i) => {

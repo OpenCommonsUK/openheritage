@@ -35,11 +35,12 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 
 ## What a place needs
 
-These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
+`python3 -m pipeline basic <place>` fills in most of these, and leaves alone any that are there already. They go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
 
 - **`extent`** is the whole area, as west, south, east and north on the place's grid, which `crs` names. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
 - **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do. On the coast of Northern Ireland it is `{"survey": 2021}`. Leave it out in Scotland, Wales and the rest of Northern Ireland, where `fetch` finds the best survey by itself.
-- **`sentinel`** names a satellite picture for each season. Search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
+- **`sentinel`** names a satellite picture for each season. `basic` takes the clearest recent one. To choose for yourself, search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
+- **`materials`** is what most of the buildings are made of, where OpenStreetMap doesn't say.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** is the OpenStreetMap id of the lake, if there is one.
 - **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide.
@@ -64,6 +65,16 @@ These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-par
 `fetch` uses a map of heights instead: Ordnance Survey's every 50 metres in Great Britain, or Land & Property Services' every 10 metres in Northern Ireland. It says how much of the core has no survey. The ground there is smooth, so banks, ditches and terraces don't show. No tree or building can be measured, so draw those from photographs, and mark their heights as a guess.
 
 A survey of the ground alone, or one without its points, is still worth having. Without the points there is no brightness, so the ground is painted from the satellite picture and OpenStreetMap only.
+
+## How ordinary buildings are measured
+
+`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Walls and hedges get their height in the same way. [measure.py](../pipeline/landscape/measure.py) says how.
+
+- At Clumber Park, nine in ten come out within 30 cm of the heights that were measured and looked at there.
+- Where the survey shows nothing, the height comes from the `height` or `building:levels` on OpenStreetMap, or is what is usual for that kind of building. Those say `"source:height": "assumed"`.
+- Ruins are left out, because a roof would be wrong. So is anything that isn't on OpenStreetMap.
+- Towers, domes and anything else with an unusual roof come out as plain blocks. Give them a file of their own.
+- Run it again when OpenStreetMap or `materials` changes. It writes both files from the beginning.
 
 ## How trees get their kind
 

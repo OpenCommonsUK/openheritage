@@ -32,7 +32,8 @@ LASER = (  # in data/sources.json
 )
 STOREY, FOOTING = 3.0, 0.5  # metres
 SKIN = 0.1  # metres of roof on a flat-topped block
-AREA = 1500  # metres from a new place's middle to the edge of its area
+ACROSS = 3000  # metres from one side of a new place's area to the other
+LEAST_CORE = 400  # metres across the part drawn in most detail
 
 OPENSTREETMAP = {
     "name": "openstreetmap",
@@ -40,8 +41,8 @@ OPENSTREETMAP = {
 }
 
 
-def start_place(slug):
-    """The two files every place needs."""
+def start_place(slug, across=None):
+    """The two files every place needs. `across` is how wide its area is, in metres."""
     if slug not in place_list():
         raise Problem(f"{slug} isn't in data/places.geojson. Use the id from that list, or add the place there first")
     folder = PLACES / slug
@@ -57,8 +58,10 @@ def start_place(slug):
         "format": newest("place"),
         "crs": grid.crs,
         "origin": [x, y],
-        "extent": [x - AREA, y - AREA, x + AREA, y + AREA],
+        "extent": _square(x, y, across or ACROSS),
     }
+    if across:
+        settings["core"] = _square(x, y, min(across, max(LEAST_CORE, across / 2)))
     package = {
         "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
         "format": newest("datapackage"),
@@ -76,6 +79,11 @@ def start_place(slug):
     _write(folder / "place.json", settings)
     _write(folder / "datapackage.json", package)
     return folder
+
+
+def _square(x, y, across):
+    half = max(1, round(across / 200)) * 100  # to whole hundreds of metres
+    return [x - half, y - half, x + half, y + half]
 
 
 def start_building(place, name, osm_id=None, at=None, ground=None):
