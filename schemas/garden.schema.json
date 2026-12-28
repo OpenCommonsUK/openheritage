@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/garden.schema.json",
   "title": "Garden",
-  "description": "One garden, bed by bed. Walls and fences are in barriers.geojson, benches in furniture.geojson, and the words for visitors in guide.geojson.",
+  "description": "One garden, bed by bed. Walls and fences are in barriers.geojson, and its name and the words for visitors are in guide.geojson.",
   "allOf": [
     {
       "$ref": "https://geojson.org/schema/FeatureCollection.json"
@@ -19,15 +19,11 @@
     },
     "id": {
       "$ref": "common.schema.json#/$defs/slug",
-      "description": "The same as the file's name, and as the garden's id in guide.geojson if it is there."
+      "description": "The garden's id in guide.geojson, which has its name, its OpenStreetMap ids and the words for visitors. The file has the same name."
     },
-    "name": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Its usual name."
-    },
-    "osm": {
-      "$ref": "common.schema.json#/$defs/osm"
+    "drawn_as_in": {
+      "$ref": "common.schema.json#/$defs/date",
+      "description": "When the garden was as it is drawn here, in EDTF, such as 2024 or [2017..2018] (some time between them). Beds change from year to year, and this is hard to work out later."
     },
     "how": {
       "type": "string",
@@ -35,7 +31,17 @@
       "description": "How the layout was worked out, and who says what grows there."
     },
     "evidence": {
-      "$ref": "common.schema.json#/$defs/evidence",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/evidence"
+        },
+        {
+          "propertyNames": {
+            "enum": ["outline", "surface", "layout", "heights", "plants"],
+            "description": "What the evidence is for: outline, surface, layout, heights or plants."
+          }
+        }
+      ],
       "description": "How things here are known, unless a feature says something else: outline, surface, layout, heights and plants."
     },
     "features": {
@@ -142,7 +148,17 @@
                 "additionalProperties": false
               },
               "evidence": {
-                "$ref": "common.schema.json#/$defs/evidence",
+                "allOf": [
+                  {
+                    "$ref": "common.schema.json#/$defs/evidence"
+                  },
+                  {
+                    "propertyNames": {
+                      "enum": ["outline", "surface", "layout", "heights", "plants"],
+                      "description": "What the evidence is for: outline, surface, layout, heights or plants."
+                    }
+                  }
+                ],
                 "description": "How this is known, where it isn't the same as the evidence for the whole garden."
               }
             },
@@ -329,6 +345,6 @@
       }
     }
   },
-  "required": ["type", "format", "id", "name", "how", "evidence", "features"],
+  "required": ["type", "format", "id", "how", "evidence", "features"],
   "additionalProperties": false
 }

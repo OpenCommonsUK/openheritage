@@ -95,7 +95,8 @@ def place_index(place):
         lines += [f"- {f['properties']['name']} (`{f['id']}`)" for f in place.guide] + [""]
     if gardens := sorted((place.folder / "gardens").glob("*.geojson")):
         lines += ["## Laid out in detail", "", "Every bed, path and plant in these gardens has been drawn by hand.", ""]
-        lines += [f"- {read(path)['name']} ([{path.stem}](gardens/{path.name}))" for path in gardens] + [""]
+        names = {feature["id"]: feature["properties"]["name"] for feature in place.guide}
+        lines += [f"- {names.get(path.stem, path.stem)} ([{path.stem}](gardens/{path.name}))" for path in gardens] + [""]
     if place.surveyed:
         count = len(place.surveyed)
         lines += [f"Another {count} buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).", ""]

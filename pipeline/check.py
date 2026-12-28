@@ -5,6 +5,9 @@ import re
 from datetime import date
 
 import numpy as np
+from shapely import transform
+from shapely.geometry import box, shape
+from shapely.validation import explain_validity
 
 from . import scad, schema, tidy
 from .geo import to_grid
@@ -45,6 +48,7 @@ TAKEN = {
 MOST_MEGABYTES = {".glb": 10, ".scad": 0.3}  # for one building's shape
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
+OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
 
 OTHER_FILES = {"README.md", "LESSONS.md", "photos.csv", "wildlife.csv"}
@@ -335,6 +339,10 @@ def check_garden_files(folder, report):
             report.problem(path, f"has the id {value['id']!r}. Make it {path.stem!r}, the same as the file's name")
 
 
+def _missing(name, known, kind):
+    return f"{name!r} isn't in data/models/shared/{kind}. {schema.nearest(name, known)}"
+
+
 def check_planting(place, report):
     """Every plant that is asked for has to be in the shared library, and every garden has to say how it is known."""
     known = place.library.plants
@@ -342,32 +350,66 @@ def check_planting(place, report):
         if line["plant"] not in known:
             report.problem(place.folder / "place.json", _missing(line["plant"], known, "plants"), "planting")
     for path in sorted((place.folder / "gardens").glob("*.geojson")):
-        garden, things = json.loads(path.read_text(encoding="utf-8")), features(path)
-        check_facts(
-            place,
-            path,
-            garden | {"properties": {"evidence": {"position": {"basis": "guess"}}, "how": garden["how"]}},
-            False,
-            "",
-            report,
-        )
-        ids = [thing["id"] for thing in things]
-        for name in sorted({name for name in ids if ids.count(name) > 1}):
-            report.problem(path, f"two features have the id {name!r}. Change one")
-        if (count := sum(thing["properties"]["kind"] == "outline" for thing in things)) != 1:
-            report.problem(path, f"needs one feature of the kind 'outline', for its edge. It has {count}")
-        for thing in things:
-            tags, where = thing["properties"], f"feature {thing['id']}"
-            for name in ("outline", *(name for name in ("plants", "surface") if name in tags)):
-                if name not in garden["evidence"] | tags.get("evidence", {}):
-                    report.problem(
-                        path, f"needs to say how {name!r} is known, here or in the evidence for the whole garden", where
-                    )
-            for line in tags.get("plants", []):
-                if line["plant"] not in known:
-                    report.problem(path, _missing(line["plant"], known, "plants"), where)
-                elif "height" not in line and "height" not in known[line["plant"]]:
-                    report.problem(path, f"needs a 'height' for {line['plant']}, because its plant.json doesn't have one", where)
+        check_garden(place, path, report)
+
+
+# What a garden has to say how it knows, and which of its fields that is about
+GARDEN_EVIDENCE = {"surface": "surface", "layout": "layout", "plants": "plants", "heights": "plants"}
+
+
+def check_garden(place, path, report):
+    """Its evidence and plants. The schema has seen to the rest."""
+    garden, things = json.loads(path.read_text(encoding="utf-8")), features(path)
+    known, sources = place.library.plants, {source["name"] for source in place.package["sources"]}
+    if path.stem not in {thing["id"] for thing in place.guide}:
+        report.problem(path, f"needs an entry in guide.geojson with the id {path.stem!r}, for its name and what visitors read")
+    for name in sorted({*sources_in(garden)} - sources):
+        report.problem(path, f"source {name!r} isn't in this place's datapackage.json. {schema.nearest(name, sources)}")
+    if closed := CLOSED_SOURCES.search(json.dumps(garden)):
+        report.problem(path, _closed(closed[0]))
+    ids = [thing["id"] for thing in things]
+    for name in sorted({name for name in ids if ids.count(name) > 1}):
+        report.problem(path, f"two features have the id {name!r}. Change one")
+    for thing in things:
+        tags, where = thing["properties"], f"feature {thing['id']}"
+        for name in ("outline", *(name for name, field in GARDEN_EVIDENCE.items() if field in tags)):
+            if name not in garden["evidence"] | tags.get("evidence", {}):
+                report.problem(path, f"needs to say how {name!r} is known, here or in the evidence for the whole garden", where)
+        for line in tags.get("plants", []):
+            if line["plant"] not in known:
+                report.problem(path, _missing(line["plant"], known, "plants"), where)
+            elif "height" not in line and "height" not in known[line["plant"]]:
+                report.problem(path, f"needs a 'height' for {line['plant']}, because its plant.json doesn't have one", where)
+    check_garden_shapes(place, path, things, report)
+
+
+def check_garden_shapes(place, path, things, report):
+    """Every shape has to be one that can be drawn, and inside the garden, which has to be inside the place."""
+    edges = [thing for thing in things if thing["properties"]["kind"] == "outline"]
+    if len(edges) != 1:
+        report.problem(path, f"needs one feature of the kind 'outline', for its edge. It has {len(edges)}")
+        return
+    shapes = {}
+    for thing in things:
+        where = f"feature {thing['id']}"
+        if thing["geometry"]["type"] == "Polygon" and len(thing["geometry"]["coordinates"]) > 1:
+            report.problem(path, "has a hole in it. Split it into two shapes that go round the hole", where)
+        elif not (found := shape(thing["geometry"])).is_valid:
+            report.problem(path, f"crosses or touches itself ({explain_validity(found)})", where)
+        else:
+            shapes[thing["id"]] = transform(found, to_grid)
+    edge = shapes.pop(edges[0]["id"], None)
+    if edge is None:
+        return
+    if not box(*place.settings["extent"]).contains(edge):
+        report.problem(path, "is outside the place's 'extent'. Longitude comes before latitude", f"feature {edges[0]['id']}")
+        return
+    room = edge.buffer(OUTSIDE)
+    for name, found in shapes.items():
+        if not room.contains(found):
+            report.problem(
+                path, f"is more than {OUTSIDE} m outside the garden's outline. Longitude comes before latitude", f"feature {name}"
+            )
 
 
 def check_ids(place, report):

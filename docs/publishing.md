@@ -16,14 +16,19 @@ If a run fails, the next one picks up everything it missed. To publish again wit
 
 ## Undo a change
 
-Revert the pull request. The place is built again as it was before, and sent. To undo a change to the ground, trees or photographs, send the older ones again. Files that are no longer made stay where they are until somebody deletes them.
+Revert the pull request. The place is built again as it was before, and sent. To undo a change to the ground, trees or photographs, make them again too, as below. Files that are no longer made stay where they are until somebody deletes them.
 
 ## The ground, trees and photographs
 
-These come from laser surveys that are too big for the workflow, and they rarely change. Somebody makes them on their own computer, then:
+These come from laser surveys and satellite pictures, take much longer to make and rarely change, so a merge doesn't make them again. After merging a change to a garden, a walk, a place's settings or `pipeline/landscape/`, open the [Publish workflow](../../../actions/workflows/publish.yml), press "Run workflow" and type the place's name. It downloads the source data, makes everything from the start and sends it, then deletes the downloads. Nobody has to upload anything.
 
-1. attaches them to the [landscapes release](../../../releases/tag/landscapes) as `<place>.zip`, holding a `landscape` and a `photos` folder
-2. opens the [Publish workflow](../../../actions/workflows/publish.yml), presses "Run workflow" and types the place's name
+The same can be done on any computer with the key to the bucket, set as in [Setting it up](#setting-it-up):
+
+```sh
+pip install -r requirements-landscape.txt
+python3 -m pipeline landscape clumber-park
+python3 -m pipeline publish clumber-park --landscape
+```
 
 They have folders and versions of their own, so publishing models never touches them. A place appears on the map once its models, landscape and photographs have all been sent.
 

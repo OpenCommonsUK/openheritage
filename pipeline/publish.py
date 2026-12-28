@@ -109,7 +109,7 @@ def publish(bucket, slugs=None):
 
 
 def publish_by_hand(bucket, slug):
-    """Send the landscape and photographs, that are in build/. GitHub can't make these."""
+    """Send the landscape and photographs that are in build/. Only a run that is asked for makes these, not every merge."""
     for folder in BY_HAND.values():
         if not (BUILD / slug / folder).is_dir():
             raise Problem(f"build/{slug}/ has no {folder} folder, so there is nothing to send")

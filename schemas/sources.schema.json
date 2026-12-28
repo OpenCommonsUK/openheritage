@@ -20,7 +20,8 @@
             "type": "string",
             "pattern": "^([^{}]|\\{(year|month)\\})+$",
             "description": "The credit its licence asks for. {year} and {month} become the year, and the month and year, in which the place read it."
-          }
+          },
+          "on_map": {"type": "string", "minLength": 1, "description": "The short name for the line along the bottom of the map. Only for a source that the picture of the ground is made from."}
         },
         "required": ["name", "title", "path", "publisher", "license"],
         "additionalProperties": false

@@ -96,13 +96,26 @@ def test_old_downloads_are_not_used_for_a_new_area(ran):
         (lambda f: _first(f, "row").pop("evidence"), "needs to say how 'plants' is known"),
         (lambda f: f["features"][1].update(id="outline"), "two features have the id 'outline'"),
         (lambda f: f.update(id="kitchen-garden"), "Make it 'walled-garden'"),
+        (lambda f: f["features"][1]["geometry"]["coordinates"].append(_ring(f, 1)), "has a hole in it"),
+        (lambda f: _ring(f, 1).insert(2, _ring(f, 1).pop(1)), "crosses or touches itself"),
+        (lambda f: [point.reverse() for point in _ring(f, 0)], "is outside the place's 'extent'"),
+        (lambda f: [point.reverse() for point in _ring(f, 1)], "outside the garden's outline"),
+        (lambda f: [point.__setitem__(0, point[0] - 0.01) for point in _ring(f, 1)], "outside the garden's outline"),
+        (lambda f: _first(f, "row")["evidence"].update(plant={"basis": "guess"}), "'plant' isn't one of the choices"),
+        (lambda f: f["evidence"].pop("layout"), "needs to say how 'layout' is known"),
+        (lambda f: f["evidence"].pop("heights"), "needs to say how 'heights' is known"),
+        (lambda f: _first(f, "row")["evidence"]["plants"].update(note="Seen on Google Maps"), "Google"),
+        (
+            lambda f: _first(f, "row")["evidence"]["plants"].update(sources=["a-book"]),
+            "'a-book' isn't in this place's datapackage.json",
+        ),
         (lambda f: f.pop("how"), "needs 'how'"),
     ],
 )
 def test_mistakes_in_a_garden(tmp_path, edit, words):
     folder = tmp_path / "clumber-park"
     (folder / "gardens").mkdir(parents=True)
-    for name in ("place.json", "datapackage.json"):
+    for name in ("place.json", "datapackage.json", "guide.geojson"):
         (folder / name).write_text((GARDEN.parent.parent / name).read_text())
     garden = json.loads(GARDEN.read_text())
     edit(garden)
@@ -112,6 +125,10 @@ def test_mistakes_in_a_garden(tmp_path, edit, words):
     if not report.problems:
         check_planting(Place(folder), report)
     assert words in "\n".join(report.problems)
+
+
+def _ring(garden, number):
+    return garden["features"][number]["geometry"]["coordinates"][0]
 
 
 def _first(garden, kind):

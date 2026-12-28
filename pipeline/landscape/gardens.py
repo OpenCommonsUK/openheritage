@@ -10,6 +10,7 @@ from scipy import ndimage
 from scipy.spatial import KDTree
 from shapely import contains_xy
 from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
 from ..geo import to_grid
 from ..place import features, read
@@ -27,14 +28,17 @@ TRAINED = {"espalier", "cordon", "raspberry"}  # grown flat along a wall or wire
 
 
 def of(place):
-    return [Garden(path, place.library) for path in sorted((place.folder / "gardens").glob("*.geojson"))]
+    mapped = {thing["id"]: thing["properties"].get("osm", "") for thing in place.guide}
+    paths = sorted((place.folder / "gardens").glob("*.geojson"))
+    return [Garden(path, place.library, mapped.get(path.stem, "")) for path in paths]
 
 
 class Garden:
     """One garden, in metres of its own: `u` runs along the side that is nearest to east, and `v` runs to the right of that."""
 
-    def __init__(self, path, library):
+    def __init__(self, path, library, mapped=""):
         self.name = path.stem
+        self.mapped = [name for name in mapped.split(";") if name]  # its OpenStreetMap ids
         self.file = read(path)
         self.features = features(path)
         self.library = library
@@ -50,7 +54,7 @@ class Garden:
     def outline(self, osm):
         """Its edge on the grid. Wherever OpenStreetMap says it reaches is part of it too."""
         found = Polygon(to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0]))
-        return found.union(osm.area(self.file["osm"])) if "osm" in self.file else found
+        return unary_union([found, *(osm.area(name) for name in self.mapped if name[0] != "n")])
 
     def local(self, points):
         away = np.asarray(points, float) - self.zero

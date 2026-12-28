@@ -34,7 +34,7 @@ def run(job):
     print(f"  {len(sizes) - len(wanted)} of {len(sizes)} photographs are already here")
     wanted = [name for name in wanted if not _save(job, name, sizes[name], _published(job, name))]
     for name in [name for name in wanted if name in animals]:
-        if _save(job, name, sizes[name], _first(INATURALIST.format(name, ending) for ending in ("jpg", "jpeg", "png"))):
+        if _save(job, name, sizes[name], _first(INATURALIST.format(_number(name), ending) for ending in ("jpg", "jpeg", "png"))):
             wanted.remove(name)
     for name, address in _on_commons([name for name in wanted if name not in animals]):
         if _save(job, name, sizes[name], _get(address)):
@@ -47,6 +47,11 @@ def run(job):
             path.unlink()
     small = {name: _thumbnail(_path(job, name)) for name in sizes}
     (job.photos / "thumbs.json").write_text(json.dumps(small), encoding="utf-8")
+
+
+def _number(name):
+    """What the site a photograph is from calls it: 13926973 for commons-13926973."""
+    return name.rpartition("-")[2]
 
 
 def _path(job, name):
@@ -81,7 +86,7 @@ def _thumbnail(path):
 
 
 def _published(job, name):
-    return _get(f"{SITE}/place/{job.place.slug}/photos/{name}.webp")
+    return _get(f"{SITE}/place/{job.place.slug}/photo/{name}.webp")
 
 
 def _first(addresses):
@@ -89,12 +94,12 @@ def _first(addresses):
 
 
 def _on_commons(names):
-    """The address of a copy of each picture that is about the right size, from the number of its page."""
+    """The address of a copy of each picture that is about the right size."""
     for start in range(0, len(names), 50):
         some = names[start : start + 50]
         query = {
             "action": "query",
-            "pageids": "|".join(some),
+            "pageids": "|".join(map(_number, some)),
             "prop": "imageinfo",
             "iiprop": "url",
             "iiurlwidth": LARGEST,
@@ -102,7 +107,7 @@ def _on_commons(names):
         }
         pages = json.loads(_get(f"{COMMONS}?{urllib.parse.urlencode(query)}") or "{}").get("query", {}).get("pages", {})
         for name in some:
-            if about := pages.get(name, {}).get("imageinfo"):
+            if about := pages.get(_number(name), {}).get("imageinfo"):
                 yield name, about[0].get("thumburl", about[0]["url"])
 
 
