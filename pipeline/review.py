@@ -361,12 +361,9 @@ def _add_photographs(place, seen, until):
             data = photos._published(job, name)
             path.write_bytes(data) if data else left.append(name)
     try:
-        for name, address in photos._on_commons(left) if left else ():
-            if time.monotonic() > until:
-                break
-            if data := photos._get(address, tries=2, longest=60):
-                (folder / f"{name}.webp").write_bytes(data)
-            time.sleep(photos.GAP)
+        rows = {name: place.photos[name] for name in left}
+        for name, data in photos.from_commons(rows, patience=until - time.monotonic(), longest=60) if rows else ():
+            (folder / f"{name}.webp").write_bytes(data)
     except (OSError, ValueError) as error:
         print(f"  Wikimedia Commons didn't answer: {error}", flush=True)
     for shot in (shot for each in seen for shot in each.shots):

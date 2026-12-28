@@ -6,6 +6,7 @@ import pytest
 
 from pipeline import photos
 from pipeline.check import Report, check_tables
+from pipeline.landscape import photos as copies
 from pipeline.place import PLACES, Place, place_list, read
 from pipeline.shapes import Problem
 
@@ -157,3 +158,35 @@ def test_titles(name, title):
 )
 def test_licences(name, licence):
     assert photos.spdx(name) == licence
+
+
+def test_a_picture_is_looked_for_where_wikimedia_keeps_it():
+    row = {"source": "https://commons.wikimedia.org/wiki/File:Giant's_Causeway_From_Above_01.jpg", "width": 960, "height": 540}
+    thumb, whole = copies._addresses(row)
+    assert whole == f"{copies.PICTURES}/a/a8/Giant%27s_Causeway_From_Above_01.jpg"
+    assert (
+        thumb == f"{copies.PICTURES}/thumb/a/a8/Giant%27s_Causeway_From_Above_01.jpg/960px-Giant%27s_Causeway_From_Above_01.jpg"
+    )
+    assert copies._addresses(row | {"width": 640, "height": 480}) == [whole]  # it was never larger than that
+    assert copies._addresses(row | {"source": "https://commons.wikimedia.org/wiki/File:Plan.tif"}) == []
+
+
+def test_a_picture_that_is_refused_is_asked_for_again_after_the_others(monkeypatch):
+    refusals, asked, slept = {"B.jpg": [20, None]}, [], []
+
+    def answer(address):
+        name = address.rpartition("/")[2]
+        asked.append(name)
+        if refusals.get(name):
+            raise copies._Busy(refusals[name].pop(0))
+        return None if name == "960px-C.jpg" else name.encode()
+
+    monkeypatch.setattr(copies, "_once", answer)
+    monkeypatch.setattr(copies.time, "sleep", slept.append)
+    row = lambda name, size: {"source": f"https://commons.wikimedia.org/wiki/File:{name}", "width": size, "height": 600}
+    rows = {"b": row("B.jpg", 800), "c": row("C.jpg", 960), "a": row("A.jpg", 800)}
+    assert dict(copies.from_commons(rows)) == {"b": b"B.jpg", "c": b"C.jpg", "a": b"A.jpg"}
+    assert asked == ["B.jpg", "960px-C.jpg", "C.jpg", "A.jpg", "B.jpg", "B.jpg"]
+    assert slept[0] == 21 and copies.REFUSED_GAP in slept
+    refusals["B.jpg"] = [copies.LONGEST_WAIT + 1]
+    assert dict(copies.from_commons({"b": rows["b"]})) == {}  # left for another day

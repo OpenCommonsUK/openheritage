@@ -1,0 +1,161 @@
+"""What a change makes out of date. Each change is made to a copy of this repository, by the real commands."""
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+from pipeline import changed
+from pipeline.place import PLACES, ROOT
+
+PRINT = """
+import json
+from pipeline import changed
+from pipeline.place import places
+kinds = ("model", "landscape", "photo", "checked")
+found = {f"{slug} {kind}": getattr(changed, kind)(slug) for slug in places() for kind in kinds}
+print(json.dumps(found | {f"tools {kind}": changed.tools(kind) for kind in ("landscape", "photo")}))
+"""
+CLUMBER, CAUSEWAY = ("data/models/places/clumber-park", "data/models/places/giants-causeway")
+SHARED = "data/models/shared"
+
+
+@pytest.fixture(scope="module")
+def copy(tmp_path_factory):
+    folder = tmp_path_factory.mktemp("copy")
+    for name in ("data", "pipeline", "schemas"):
+        shutil.copytree(ROOT / name, folder / name, ignore=shutil.ignore_patterns("__pycache__"))
+    for name in ("requirements.txt", "requirements-publish.txt", "requirements-landscape.txt", "site/js/paint.js"):
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / name, folder / name)
+    (folder / ".gitignore").write_text("__pycache__\n")
+    git(folder, "init", "-q")
+    git(folder, "add", "-A")
+    git(folder, "commit", "-qm", "before")
+    return folder
+
+
+def git(folder, *words):
+    who = ["-c", "user.name=A", "-c", "user.email=a@example.org", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", *who, *words], cwd=folder, check=True, capture_output=True)
+
+
+def run(folder, *words):
+    return subprocess.run([sys.executable, *words], cwd=folder, check=True, capture_output=True, text=True).stdout
+
+
+@pytest.fixture(scope="module")
+def before(copy):
+    return json.loads(run(copy, "-c", PRINT))
+
+
+@pytest.fixture
+def different(copy, before):
+    """A function that changes a file, or adds one, and says which fingerprints come out different. Then it is put back."""
+
+    def change(name, old, new):
+        path = copy / name
+        text = path.read_text() if path.exists() else ""
+        assert old in text
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(text.replace(old, new, 1) if old else text + new)
+        after = json.loads(run(copy, "-c", PRINT))
+        return {name for name in after if after[name] != before[name]}
+
+    yield change
+    git(copy, "checkout", "-q", ".")
+    git(copy, "clean", "-fdq")
+
+
+def every(*kinds):
+    return {f"{path.name} {kind}" for path in PLACES.iterdir() if path.is_dir() for kind in kinds}
+
+
+def only(slug, *kinds):
+    return {f"{slug} {kind}" for kind in (*kinds, "checked")}
+
+
+@pytest.mark.parametrize(
+    "name, old, new, expected",
+    [
+        # Words are only with the models, and a shape is in the ground too, because no tree can stand in it
+        (f"{CLUMBER}/buildings/chapel.geojson", '"name": "', '"name": "New ', only("clumber-park", "model")),
+        (f"{CLUMBER}/buildings/chapel.scad", "", "\n// taller", only("clumber-park", "model", "landscape")),
+        (f"{CLUMBER}/former/clumber-house.scad", "", "\n// taller", only("clumber-park", "model")),
+        (f"{CLUMBER}/gardens/walled-garden.geojson", "", " ", only("clumber-park", "model", "landscape")),
+        (f"{CAUSEWAY}/rocks.geojson", "", " ", only("giants-causeway", "model", "landscape")),
+        (f"{CAUSEWAY}/place.json", '"sea": ', '"sea": 5, "was": ', only("giants-causeway", "model", "landscape")),
+        (f"{CAUSEWAY}/place.json", '"zoom": ', '"zoom": 1', only("giants-causeway", "model")),
+        (f"{CAUSEWAY}/photos.csv", ",960,", ",961,", only("giants-causeway", "model", "photo")),
+        (f"{CAUSEWAY}/README.md", "", "words", only("giants-causeway")),
+        # A place's line in the list
+        ("data/places.geojson", '"name": "Clumber Park"', '"name": "Clumber"', only("clumber-park", "model", "landscape")),
+        ("data/places.geojson", '"name": "Chirk Castle"', '"name": "Chirk"', set()),
+        # Shared things reach the places that use them, and a new one reaches none
+        (f"{SHARED}/materials/new-stone/material.gltf", "", "{}", set()),
+        (f"{SHARED}/materials/steetley-stone/material.gltf", "", " ", only("clumber-park", "model")),
+        (f"{SHARED}/parts/stone-urn/part.scad", "", " ", only("clumber-park", "model")),
+        (f"{SHARED}/materials/brick/material.gltf", "", " ", every("model", "checked")),
+        (f"{SHARED}/shapes/openheritage-1.scad", "", " ", every("model", "checked")),
+        (f"{SHARED}/plants/oak/plant.json", "", " ", every("model", "checked") | {"tools landscape"}),
+        # Code
+        ("pipeline/gltf.py", "", "\n", every("model", "checked")),
+        ("pipeline/scad.mjs", "", "\n", every("model", "checked")),
+        ("pipeline/check.py", "", "\n", every("checked")),
+        ("schemas/building.schema.json", "", " ", every("checked")),
+        ("pipeline/landscape/ground.py", "", "\n", {"tools landscape"}),
+        ("pipeline/landscape/photos.py", "", "\n", {"tools photo"}),
+        ("pipeline/preview.py", "", "\n", set()),
+    ],
+)
+def test_a_change_reaches_what_it_should_and_nothing_else(different, name, old, new, expected):
+    assert different(name, old, new) == expected
+
+
+def test_a_build_reads_nothing_that_its_fingerprint_leaves_out():
+    """Python tells us about every file that is opened during a real build."""
+    watch = """
+import sys
+names = set()
+sys.addaudithook(lambda event, about: event == "open" and isinstance(about[0], str) and names.add(about[0]))
+from pipeline.build import build
+build("giants-causeway")
+print("\\n".join(names))
+"""
+    opened = set()
+    for name in run(ROOT, "-c", watch).splitlines():
+        name = re.sub(r"__pycache__/(\w+)\.cpython.*", r"\1.py", str(ROOT / name))
+        if name.startswith(f"{ROOT}/") and not name.startswith((f"{ROOT}/build/", f"{ROOT}/.git/")):
+            opened.add(ROOT / name)
+    counted = {*changed.code("build.py"), *changed.shared("giants-causeway"), *(PLACES / "giants-causeway").rglob("*")}
+    lists = {ROOT / "data" / name for name in ("places.geojson", "organisations.json", "sources.json")}  # only its own lines
+    unused = {path for path in opened if path.parent.parent.name in ("materials", "parts")}  # the whole library is read first
+    assert (PLACES / "giants-causeway/place.json") in opened and ROOT / "pipeline/mesh.py" in opened
+    assert opened - counted - lists - unused - {ROOT / "data/models/shared/shapes/materials.scad"} == set()
+
+
+def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
+    (copy / CAUSEWAY / "README.md").write_text("words")
+    (copy / SHARED / "materials/steetley-stone/material.gltf").write_text("{}")
+    git(copy, "commit", "-qam", "after")
+    try:
+        run(copy, "-m", "pipeline", "changed", "HEAD^1", "--outputs", str(tmp_path / "out"))
+    finally:
+        git(copy, "reset", "-q", "--hard", "HEAD^1")
+    said = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().splitlines())
+    assert json.loads(said["shares"]) == [
+        {"places": "giants-causeway", "online": True},
+        {"places": "clumber-park", "online": False},
+    ]
+    assert said["landscape"] == ""
+
+
+def test_work_is_shared_out_evenly(monkeypatch):
+    monkeypatch.setattr(changed, "seconds", {"a": 100, "b": 90, "c": 30, "d": 20}.get)
+    assert changed.shares([]) == []
+    assert changed.shares(["c", "d"]) == [["c", "d"]]
+    assert changed.shares(["a", "b", "c", "d"]) == [["a"], ["b"], ["c", "d"]]
+    assert len(changed.shares(["a", "b", "c", "d"], most=1)) == 1

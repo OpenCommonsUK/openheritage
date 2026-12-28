@@ -81,17 +81,19 @@ class Report:
             found.append(line)
 
 
-def check(slugs=None):
-    """Check the shared files and these places, or every place."""
+def check(slugs=None, shared=True):
+    """Check the shared files and these places, or every place. `shared` can leave out the shared files."""
     report = Report()
-    check_shared_sources(report)
-    check_place_list(report)
-    check_shared(report)
+    slugs = places() if slugs is None else slugs
+    if shared:
+        check_shared_sources(report)
+        check_place_list(report)
+        check_shared(report)
     if not report.problems:  # a place can't be drawn while a shared file is broken
-        for slug in slugs or places():
+        for slug in slugs:
             check_place(PLACES / slug, report)
     if not report.problems:
-        check_tidy(report, slugs)
+        check_tidy(report, slugs, shared)
     return report
 
 
@@ -673,10 +675,10 @@ def _cell(value, field):
     return ""
 
 
-def check_tidy(report, slugs):
-    for path, text in tidy.wanted().items():
-        inside = path.relative_to(PLACES).parts[0] if path.is_relative_to(PLACES) else None
-        if inside and slugs and inside not in slugs:
-            continue
+def check_tidy(report, slugs, shared):
+    files = tidy.wanted_shared() if shared else {}
+    for slug in slugs:
+        files |= tidy.wanted_in(slug)
+    for path, text in files.items():
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             report.problem(path, "isn't tidy. Run: python3 -m pipeline tidy")

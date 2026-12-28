@@ -5,7 +5,7 @@ some of a place's files could be old and some new. To stop them being mixed, `la
 file, and the map adds it to the addresses it asks for, as in `photo/thumbs.json?v=3b9eb46468804a59`. R2 takes no notice of
 that, but a new version is never answered with an old copy. `latest.json` is written last.
 
-    place/<slug>/latest.json      which folder each kind is in, and its version
+    place/<slug>/latest.json      which folder each kind is in, its version, and what it was made from
     place/<slug>/model/           what `build` makes
     place/<slug>/landscape/       the ground, trees and water
     place/<slug>/photo/           the photographs
@@ -14,25 +14,31 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
-    published.json                the commit that was last published
+
+What each kind was `made` from is a fingerprint from changed.py. It is written with the version, in one go, so a place is out
+of date until the moment that all of it has been sent. Whatever goes wrong before that, the next run does it again.
 """
 
 import gzip
 import hashlib
 import json
 import os
-import subprocess
+import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+from . import changed
 from .build import BUILD, build
+from .check import check
 from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
-from .place import DATA, PLACES, ROOT, Place, places
+from .place import PLACES, Place, places
 from .schema import SCHEMAS
 from .shapes import Problem
 
 ENDPOINT = "https://211195b9bf606f797a6d2dbc0bf41791.r2.cloudflarestorage.com"
 BUCKET = "openheritage-builds"
-LAST = "published.json"
+FILES = "https://files.openheritage.uk"
 NEW = "new"
 
 HOUR = "public, max-age=3600"
@@ -47,9 +53,11 @@ KINDS = {
 }
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 # Made by pipeline/landscape, because they need the laser survey. Beside each is its folder in build/<slug>/.
-BY_HAND = {"landscape": "landscape", "photo": "photos"}
-# A change to any of these can change any place
-EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/", "data/organisations.json", "data/sources.json")
+SLOW = {"landscape": "landscape", "photo": "photos"}
+MADE = "made.json"  # in build/<slug>/: what the last landscape and photographs were made from
+MOST_PLACES = 250  # landscapes in one run. GitHub allows 256
+PATIENCE = 240  # seconds for a new version to reach the public addresses. Copies of latest.json are kept for 60
+AGENT = {"User-Agent": "openheritage-publish/1.0"}  # Cloudflare turns away Python's own name
 
 
 class Bucket:
@@ -97,36 +105,106 @@ def squeezed(name, body):
     return gzip.compress(body, mtime=0) if name.endswith(SQUEEZED) else body
 
 
-def publish(bucket, slugs=None):
-    """Build and send these places, or every place that changed since the last time. Returns what is now current."""
-    commit = _git("rev-parse", "HEAD")
-    if chosen := slugs is None:
-        last, _ = bucket.read(LAST)
-        slugs = changed_places((last or {}).get("commit"))
-    current = {}
+class Public:
+    """What is published, read from the public addresses, which needs no key."""
+
+    def read(self, name):
+        try:  # an address that nobody has asked for before is never answered with a copy
+            return json.loads(_get(f"{FILES}/{name}?at={time.time_ns()}")), None
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return None, None
+            raise
+
+
+# What is out of date
+
+
+def waiting(source, slugs=None):
+    """What has to be made again, going by what each place on the public map was made from. Any of these can be empty:
+
+    landscapes  the kinds of slow file that each place needs, by place
+    models      places that only need their models and data files
+    old         places whose landscape or photographs were made by code that has changed since
+    """
+    slugs = places() if slugs is None else slugs
+    latest = _latest(source, slugs)
+    landscapes, models, old = {}, [], []
+    for slug, about in latest.items():
+        made = about.get("made", {})
+        if kinds := [kind for kind, written in changed.WRITTEN.items() if made.get(kind, {}).get("from") != written(slug)]:
+            landscapes[slug] = kinds
+        elif made.get("model", {}).get("from") != changed.model(slug):
+            models.append(slug)
+        if any(kind in made and made[kind]["tools"] != changed.tools(kind) for kind in SLOW):
+            old.append(slug)
+    return {"landscapes": landscapes, "models": models, "old": old}
+
+
+def _latest(source, slugs):
+    with ThreadPoolExecutor(16) as pool:
+        return dict(zip(slugs, pool.map(lambda slug: source.read(f"place/{slug}/latest.json")[0] or {}, slugs)))
+
+
+# Sending
+
+
+def publish(bucket, slugs):
+    """Check, build and send the models and data files of these places. One that fails doesn't stop the others."""
+    return _each(bucket, slugs, lambda slug: _models(bucket, slug, {}, {}))
+
+
+def publish_slow(bucket, slug):
+    """Send the landscape and photographs that are in build/ together with the models, so that they appear at the same time.
+
+    Returns what is now current, or None if something newer is on its way.
+    """
+    path = BUILD / slug / MADE
+    made = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    kinds = [kind for kind, folder in SLOW.items() if any((BUILD / slug / folder).glob("*"))]
+    if not kinds:
+        raise Problem(f"build/{slug}/ has no landscape or photographs, so there is nothing to send")
+    if behind := [kind for kind in kinds if kind in made and made[kind]["from"] != changed.WRITTEN[kind](slug)]:
+        print(f"{slug}: its files have changed since its {' and '.join(behind)} was made. The run for that change sends it")
+        return None
+
+    def send_it(slug):
+        found = {kind: files(BUILD / slug / SLOW[kind]) for kind in kinds}
+        if "landscape" in kinds:
+            place = Place(PLACES / slug)
+            write_plants(BUILD / slug / "landscape", place)
+            write_walks(BUILD / slug / "landscape", place)
+            found["landscape"] = files(BUILD / slug / "landscape")
+        return _models(bucket, slug, found, made)
+
+    return _each(bucket, [slug], send_it)[slug]
+
+
+def _models(bucket, slug, found, made):
+    """Build a place's models, and send them with whatever else was found."""
+    made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug)}}
+    build(slug)
+    return send(bucket, slug, {**found, "model": models(slug)}, made)
+
+
+def _each(bucket, slugs, do):
+    """Do something with each place that passes the check. Returns what is current for each, or says which went wrong."""
+    if wrong := check([]).problems:
+        raise Problem("Nothing was published. " + "; ".join(wrong))
     send_schemas(bucket)
+    current, failed = {}, {}
     for slug in slugs:
-        build(slug)
-        current[slug] = send(bucket, slug, "model", models(slug))
-    send_list(bucket)
-    if chosen:  # only now, so that a run that failed halfway is made up for by the next one
-        bucket.write(LAST, _json({"commit": commit}), "no-store")
+        try:
+            if wrong := check([slug], shared=False).problems:
+                raise Problem("; ".join(wrong))
+            current[slug] = do(slug)
+        except Exception as error:  # whatever it is, the other places still have to be sent
+            failed[slug] = f"{slug} wasn't published. {error if isinstance(error, Problem) else repr(error)}"
+            print(failed[slug], flush=True)
+    failed |= served(current)
+    if failed:
+        raise Problem("\n".join(failed.values()))
     return current
-
-
-def publish_by_hand(bucket, slug):
-    """Send the landscape and photographs that are in build/. Only a run that is asked for makes these, not every merge."""
-    for folder in BY_HAND.values():
-        if not (BUILD / slug / folder).is_dir():
-            raise Problem(f"build/{slug}/ has no {folder} folder, so there is nothing to send")
-    send_schemas(bucket)
-    place = Place(PLACES / slug)
-    write_plants(BUILD / slug / "landscape", place)
-    write_walks(BUILD / slug / "landscape", place)
-    for kind, folder in BY_HAND.items():
-        latest = send(bucket, slug, kind, files(BUILD / slug / folder))
-    send_list(bucket)
-    return latest
 
 
 def send_schemas(bucket):
@@ -138,70 +216,90 @@ def send_schemas(bucket):
 
 def send_list(bucket):
     """Send the lists of places and organisations, with links to the places that have everything the map needs."""
-    latest = {slug: bucket.read(f"place/{slug}/latest.json")[0] or {} for slug in places()}
-    shown = {slug for slug, kinds in latest.items() if {"model", *BY_HAND} <= set(kinds)}
+    latest = _latest(bucket, places())
+    shown = {slug for slug, kinds in latest.items() if {"model", *SLOW} <= set(kinds)}
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
 
 
 def models(slug):
-    """What `build` made, without the folders that are sent by hand."""
-    return {
-        name: path for name, path in files(BUILD / slug).items() if name.split("/")[0] not in (*BY_HAND.values(), "latest.json")
-    }
+    """What `build` made, without the slow files and what is only for this computer."""
+    ours = (*SLOW.values(), "latest.json", MADE)
+    return {name: path for name, path in files(BUILD / slug).items() if name.split("/")[0] not in ours}
 
 
 def files(folder):
     return {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob("*")) if path.is_file()}
 
 
-def send(bucket, slug, kind, found):
-    """Send the files in one folder that are new or different, then tell the map there is a new version."""
+def send(bucket, slug, found, made):
+    """Send the files of each kind that are new or different, then tell the map, once, that there are new versions."""
     place = f"place/{slug}"
-    there = bucket.names(f"{place}/{kind}/")
-    tags = {name: hashlib.md5(squeezed(name, path.read_bytes())).hexdigest() for name, path in found.items()}
-    wanted = [name for name, tag in tags.items() if there.get(f"{place}/{kind}/{name}") != tag]
-    with ThreadPoolExecutor(16) as pool:
-        list(pool.map(lambda name: bucket.write(f"{place}/{kind}/{name}", found[name].read_bytes(), HOUR), wanted))
+    versions = {}
+    for kind, theirs in found.items():
+        if not theirs:
+            raise Problem(f"There are no {kind} files to send")
+        there = bucket.names(f"{place}/{kind}/")
+        tags = {name: hashlib.md5(squeezed(name, path.read_bytes())).hexdigest() for name, path in theirs.items()}
+        wanted = [name for name, tag in tags.items() if there.get(f"{place}/{kind}/{name}") != tag]
+        with ThreadPoolExecutor(16) as pool:
+            list(pool.map(lambda name: bucket.write(f"{place}/{kind}/{name}", theirs[name].read_bytes(), HOUR), wanted))
+        versions[kind] = version(tags)
+        print(f"{slug}: {kind} {versions[kind]}, {len(wanted)} of {len(theirs)} files sent", flush=True)
     before, tag = bucket.read(f"{place}/latest.json")
     before = before or {}
-    latest = {**before, kind: kind, "versions": {**before.get("versions", {}), kind: version(tags)}}
+    latest = {**before, **{kind: kind for kind in found}, "versions": {**before.get("versions", {}), **versions}}
+    # A kind that doesn't say what it was made from is out of date, so it is made again by the next run
+    latest["made"] = {kind: about for kind, about in {**before.get("made", {}), **made}.items() if about}
     if latest != before:
         bucket.write(f"{place}/latest.json", _json(latest), BRIEFLY, tag or NEW)
-    print(f"{slug}: {kind} {latest['versions'][kind]}, {len(wanted)} of {len(found)} files sent")
     return latest
+
+
+# Looking at what visitors get
+
+
+def served(current):
+    """See that the public map really has these versions. Returns what is wrong, by place."""
+    end = time.monotonic() + PATIENCE
+    with ThreadPoolExecutor(8) as pool:
+        found = pool.map(lambda each: _arrives(*each, end), current.items())
+        return {slug: wrong for slug, wrong in zip(current, found) if wrong}
+
+
+def _arrives(slug, latest, end):
+    """Ask for a place until it is the version that was sent. Copies of the old one can be kept for a minute."""
+    while wrong := _wrong(slug, latest):
+        if time.monotonic() > end:
+            return f"{slug} was sent, but visitors don't get it: {wrong}"
+        time.sleep(10)
+
+
+def _wrong(slug, latest):
+    """What is wrong with what a visitor gets now, or None."""
+    try:
+        if json.loads(_get(f"{FILES}/place/{slug}/latest.json")).get("versions") != latest["versions"]:
+            return "latest.json is an older one"
+        for kind, name in {"model": "page.json", "landscape": "features.json", "photo": "thumbs.json"}.items():
+            if kind in latest:
+                json.loads(_get(f"{FILES}/place/{slug}/{kind}/{name}?v={latest['versions'][kind]}"))
+        if {"model", *SLOW} <= set(latest):  # until then it has no page with a map
+            page = _get(f"{SITE}/place/{slug}").decode()
+            if missing := [kind for kind, name in latest["versions"].items() if name not in page]:
+                return f"its page has an older {' and '.join(missing)}"
+    except (OSError, ValueError) as error:
+        return repr(error)
+
+
+def _get(address):
+    with urllib.request.urlopen(urllib.request.Request(address, headers=AGENT), timeout=60) as answer:
+        return answer.read()
 
 
 def version(tags):
     """A short name that is different whenever anything in the folder is."""
     return hashlib.sha256("".join(f"{name}\0{tag}\n" for name, tag in tags.items()).encode()).hexdigest()[:16]
-
-
-def changed_places(since):
-    """Places to build again after the changes since a commit. All of them if that commit can't be found."""
-    everywhere = places()
-    if not since or subprocess.run(["git", "cat-file", "-e", f"{since}^{{commit}}"], cwd=ROOT, capture_output=True).returncode:
-        return everywhere
-    changed = _git("diff", "--name-only", since, "HEAD").splitlines()
-    if any(path.startswith(EVERYWHERE) or path == "requirements.txt" for path in changed):
-        return everywhere
-    start = PLACES.relative_to(ROOT).as_posix() + "/"
-    slugs = {path.removeprefix(start).split("/")[0] for path in changed if path.startswith(start)}
-    listed = (DATA / "places.geojson").relative_to(ROOT).as_posix()
-    if listed in changed:
-        slugs |= _relisted(_git("show", f"{since}:{listed}"), (ROOT / listed).read_text(encoding="utf-8"))
-    return [slug for slug in everywhere if slug in slugs]
-
-
-def _relisted(before, after):
-    """Places whose line in the list is new or different."""
-    before, after = ({f["id"]: f for f in json.loads(text)["features"]} for text in (before, after))
-    return {slug for slug, feature in after.items() if before.get(slug) != feature}
-
-
-def _git(*words):
-    return subprocess.run(["git", *words], cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
 
 
 def _json(value):

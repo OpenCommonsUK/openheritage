@@ -188,6 +188,8 @@ A square bar between two points in the air, each [x, y, z].
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
+| `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
+| `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
 | `cladding` | Grey metal cladding |
 | `clay-pot` | Clay chimney pot |
 | `clay-tile` | Red clay roof tiles |

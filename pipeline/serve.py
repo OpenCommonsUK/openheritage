@@ -73,6 +73,10 @@ def server(slug, port, pack=None):
     """Build a place, and return a server that shows it."""
     if pack:
         unpack(slug, pack)
+    thumbs = BUILD / slug / "photos" / "thumbs.json"
+    if (BUILD / slug / "landscape").is_dir() and not thumbs.exists():  # its photographs can come later
+        thumbs.parent.mkdir(exist_ok=True)
+        thumbs.write_text("{}", encoding="utf-8")
     if missing := [name for name in PACK if not (BUILD / slug / name).is_dir()]:
         raise Problem(
             f"The map needs the ground, trees and photographs of {slug}, and build/{slug}/ has no {' or '.join(missing)} folder. "

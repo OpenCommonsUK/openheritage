@@ -14,6 +14,7 @@ from importlib import import_module
 from importlib.util import find_spec
 from pathlib import Path
 
+from .. import changed
 from ..place import PLACES, SHARED
 from ..shapes import Problem
 from . import BUILD, DOWNLOADS, Job
@@ -109,6 +110,7 @@ def run(slug, wanted=()):
         raise Problem(f"{' and '.join(missing)} can't be found. Run: pip install -r requirements-landscape.txt")
     job = Job(slug)
     notes = Notes(job)
+    made = _made(slug, wanted)
     for name in STEPS:
         if wanted and name not in wanted:
             continue
@@ -127,6 +129,21 @@ def run(slug, wanted=()):
         seconds = time.time() - started
         notes.remember(name, started, seconds, memory)
         print(f"  took {seconds:.0f} s and up to {memory:.1f} GB of memory", flush=True)
+    _say_made(slug, made)
+
+
+def _made(slug, wanted):
+    """What this run is made from, for publish.py. Doing only some steps of a landscape can't say, but photographs are one step."""
+    kinds = ("photo",) if tuple(wanted) == ("photos",) else () if wanted else ("landscape", "photo")
+    _say_made(slug, {kind: None for kind in kinds or ("landscape",)})  # until it has finished
+    return {kind: {"from": changed.WRITTEN[kind](slug), "tools": changed.tools(kind)} for kind in kinds}
+
+
+def _say_made(slug, made):
+    path = BUILD / slug / "made.json"
+    before = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({kind: about for kind, about in {**before, **made}.items() if about}), encoding="utf-8")
 
 
 def _apart(name, slug):

@@ -2,11 +2,14 @@
 
 import hashlib
 import json
-import subprocess
+import urllib.error
+from types import SimpleNamespace
 
 import pytest
 
+from pipeline import changed
 from pipeline import publish as p
+from pipeline.shapes import Problem
 
 SCHEMAS = [json.loads(path.read_text())["$id"].split("/", 3)[3] for path in sorted(p.SCHEMAS.glob("*.schema.json"))]
 LISTS = ["places.geojson", "organisations.json", "renamed.json"]
@@ -33,124 +36,230 @@ class Pretend:
         self.order.append(name)
 
 
+KINDS = ("model", "landscape", "photo")
+
+
 @pytest.fixture
 def bucket(tmp_path, monkeypatch):
-    """A made-up place, whose build says whatever `bucket.says` is."""
+    """Two made-up places. `bucket.now` says what the files of a place say now, and a build says the same as its model."""
     bucket = Pretend()
-    bucket.says = "one"
+    bucket.now = {(slug, kind): "one" for slug in PLACES for kind in KINDS}
+    bucket.wrong = {}
     monkeypatch.setattr(p, "BUILD", tmp_path)
 
     def build(slug):
         (tmp_path / slug).mkdir(exist_ok=True)
-        (tmp_path / slug / "page.json").write_text(json.dumps(bucket.says))
+        (tmp_path / slug / "page.json").write_text(json.dumps(bucket.now[slug, "model"]))
         (tmp_path / slug / "latest.json").write_text("{}")
 
+    def check(slugs, shared=True):
+        return SimpleNamespace(problems=[bucket.wrong[slug] for slug in slugs if slug in bucket.wrong])
+
     monkeypatch.setattr(p, "build", build)
-    monkeypatch.setattr(p, "places", lambda: ["a-place"])
+    monkeypatch.setattr(p, "check", check)
+    monkeypatch.setattr(p, "places", lambda: PLACES)
+    monkeypatch.setattr(p, "Place", lambda folder: None)
+    monkeypatch.setattr(p, "served", lambda current: {})
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
     monkeypatch.setattr(p, "write_walks", lambda folder, place: None)
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
+    monkeypatch.setattr(changed, "model", lambda slug: bucket.now[slug, "model"])
+    monkeypatch.setattr(changed, "tools", lambda kind: bucket.now.get(("tools", kind), "one"))
+    written = {kind: lambda slug, kind=kind: bucket.now[slug, kind] for kind in ("landscape", "photo")}
+    monkeypatch.setattr(changed, "WRITTEN", written)
+
+    def make(slug, *kinds):
+        """What the landscape workflow leaves in build/."""
+        made = {kind: {"from": bucket.now[slug, kind], "tools": changed.tools(kind)} for kind in kinds}
+        for kind in kinds:
+            path = tmp_path / slug / {"landscape": "landscape/plants.json", "photo": "photos/thumbs.json"}[kind]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(bucket.now[slug, kind]))
+        (tmp_path / slug / "made.json").write_text(json.dumps(made))
+
+    bucket.make = make
     return bucket
 
 
-def current(bucket):
-    return json.loads(bucket.files["place/a-place/latest.json"])
+PLACES = ["a-place", "b-place"]
+SLOW = ["landscape", "photo"]
 
 
-def test_the_map_is_pointed_at_a_build_only_once_it_is_all_there(bucket):
-    p.publish(bucket, ["a-place"])
-    assert bucket.order == [*SCHEMAS, "place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
+def current(bucket, slug="a-place"):
+    return json.loads(bucket.files[f"place/{slug}/latest.json"])
+
+
+def everything(bucket):
+    for slug in PLACES:
+        bucket.make(slug, *SLOW)
+        p.publish_slow(bucket, slug)
+
+
+def test_the_map_is_pointed_at_a_place_only_once_it_is_all_there(bucket):
+    bucket.make("a-place", *SLOW)
+    p.publish_slow(bucket, "a-place")
+    assert bucket.order[-1] == "place/a-place/latest.json"
+    assert bucket.order.count("place/a-place/latest.json") == 1
+    assert set(current(bucket)["versions"]) == set(current(bucket)["made"]) == set(KINDS)
+    p.send_list(bucket)
+    assert bucket.files["places.geojson"] == b'["a-place"]'
+    assert bucket.order[-3:] == LISTS
 
 
 def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
     p.publish(bucket, ["a-place"])
     first, sent = current(bucket), len(bucket.order)
     p.publish(bucket, ["a-place"])
-    assert bucket.order[sent:] == [*SCHEMAS, *LISTS]  # small, and they always have one name
-    bucket.says = "two"
+    assert bucket.order[sent:] == SCHEMAS  # small, and they always have one name
+    bucket.now["a-place", "model"] = "two"
     p.publish(bucket, ["a-place"])
-    assert bucket.order[-5:] == ["place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
+    assert bucket.order[-2:] == ["place/a-place/model/page.json", "place/a-place/latest.json"]
     assert bucket.files["place/a-place/model/page.json"] == b'"two"'
     assert current(bucket)["model"] == first["model"] == "model"
     assert current(bucket)["versions"] != first["versions"]
-    bucket.says = "one"  # the change was undone in git
+    bucket.now["a-place", "model"] = "one"  # the change was undone in git
     p.publish(bucket, ["a-place"])
     assert current(bucket) == first
 
 
-def test_models_and_landscape_leave_each_other_alone(bucket, tmp_path):
-    p.publish(bucket, ["a-place"])
-    for name in ("landscape/plants.json", "photos/thumbs.json"):
-        path = tmp_path / "a-place" / name
-        path.parent.mkdir()
-        path.write_text("[]")
-    assert bucket.files["places.geojson"] == b"[]"
-    p.publish_by_hand(bucket, "a-place")
-    assert bucket.files["places.geojson"] == b'["a-place"]'  # only now is there enough to show
+def test_models_leave_the_landscape_alone(bucket):
+    everything(bucket)
     before = current(bucket)
-    assert "place/a-place/landscape/plants.geojson" in bucket.files
-    assert set(before["versions"]) == {"model", "landscape", "photo"}
-    bucket.says = "two"
+    bucket.now["a-place", "model"] = "two"
     p.publish(bucket, ["a-place"])
-    before["versions"].pop("model"), (after := current(bucket))["versions"].pop("model")
-    assert after == before
-    assert not any("landscape" in name for name in p.models("a-place"))
+    after = current(bucket)
+    for kind in SLOW:
+        assert after["versions"][kind] == before["versions"][kind] and after["made"][kind] == before["made"][kind]
+    assert after["versions"]["model"] != before["versions"]["model"]
+    assert set(p.models("a-place")) == {"page.json"}
 
 
-def test_a_run_that_fails_is_made_up_for_by_the_next(bucket, monkeypatch):
-    monkeypatch.setattr(p, "changed_places", lambda since: ["a-place"])
-    monkeypatch.setattr(bucket, "names", lambda start: 1 / 0)
-    with pytest.raises(ZeroDivisionError):
-        p.publish(bucket)
-    assert p.LAST not in bucket.files
-    monkeypatch.undo()
+def test_only_what_is_out_of_date_is_waiting(bucket):
+    nothing = {"landscapes": {}, "models": [], "old": []}
+    assert p.waiting(bucket) == {**nothing, "landscapes": {"a-place": SLOW, "b-place": SLOW}}
+    everything(bucket)
+    assert p.waiting(bucket) == nothing
+    bucket.now["a-place", "model"] = "two"
+    assert p.waiting(bucket) == {**nothing, "models": ["a-place"]}
+    bucket.now["a-place", "photo"] = "two"  # its models wait for them, and go with them
+    assert p.waiting(bucket) == {**nothing, "landscapes": {"a-place": ["photo"]}}
+    bucket.make("a-place", "photo")
+    (p.BUILD / "a-place/landscape/plants.json").unlink()
+    (p.BUILD / "a-place/landscape/plants.geojson").unlink()
+    p.publish_slow(bucket, "a-place")
+    assert p.waiting(bucket) == nothing
+    assert "landscape" in current(bucket)["versions"]
+
+
+def test_newer_code_only_says_which_landscapes_are_old(bucket):
+    everything(bucket)
+    bucket.now["tools", "landscape"] = "two"
+    assert p.waiting(bucket) == {"landscapes": {}, "models": [], "old": PLACES}
+
+
+def test_one_place_that_fails_does_not_stop_the_others_and_is_made_up_for(bucket):
+    everything(bucket)
+    before = current(bucket)
+    for slug in PLACES:
+        bucket.now[slug, "model"] = "two"
+    bucket.wrong["a-place"] = "the roof is upside down"
+    with pytest.raises(Problem, match="a-place wasn't published. the roof is upside down"):
+        p.publish(bucket, PLACES)
+    assert current(bucket) == before
+    assert p.waiting(bucket)["models"] == ["a-place"]
+    bucket.wrong.clear()
+    p.publish(bucket, p.waiting(bucket)["models"])
+    assert p.waiting(bucket)["models"] == []
+
+
+def test_a_run_that_is_cut_off_leaves_the_place_waiting(bucket, monkeypatch):
+    everything(bucket)
+    before = current(bucket)
+    bucket.now["a-place", "landscape"] = "two"
+    bucket.make("a-place", *SLOW)
+    write = bucket.write
+
+    def cut_off(name, *rest):
+        if name.startswith("place/a-place/model"):
+            raise ConnectionError("cut off")
+        write(name, *rest)
+
+    bucket.now["a-place", "model"] = "two"
+    monkeypatch.setattr(bucket, "write", cut_off)
+    with pytest.raises(Problem, match="cut off"):
+        p.publish_slow(bucket, "a-place")
+    assert current(bucket) == before
+    assert p.waiting(bucket)["landscapes"] == {"a-place": ["landscape"]}
+
+
+def test_a_landscape_that_something_newer_has_overtaken_is_not_sent(bucket):
+    everything(bucket)
+    bucket.now["a-place", "landscape"] = "two"
+    bucket.make("a-place", *SLOW)
+    bucket.now["a-place", "landscape"] = "one"  # it was undone while the landscape was being made
+    sent = len(bucket.order)
+    assert p.publish_slow(bucket, "a-place") is None
+    assert len(bucket.order) == sent
+
+
+def test_nothing_to_send_is_a_failure(bucket):
+    with pytest.raises(Problem, match="nothing to send"):
+        p.publish_slow(bucket, "a-place")
+
+
+def test_a_landscape_that_does_not_say_what_it_is_from_is_made_again(bucket):
+    bucket.make("a-place", *SLOW)
+    (p.BUILD / "a-place/made.json").unlink()
+    p.publish_slow(bucket, "a-place")
+    assert p.waiting(bucket, ["a-place"])["landscapes"] == {"a-place": SLOW}
 
 
 @pytest.fixture
-def repository(tmp_path, monkeypatch):
-    """A repository with two places, and a way to change it."""
-    folder = tmp_path / "data/models/places"
-    for slug in ("a-place", "b-place"):
-        (folder / slug).mkdir(parents=True)
+def visited(monkeypatch):
+    """What visitors get, by address without its version. Time goes by without waiting."""
+    pages, clock = {}, [0.0]
 
-    def git(*words):
-        who = ["-c", "user.name=A", "-c", "user.email=a@example.org", "-c", "commit.gpgsign=false"]
-        return subprocess.run(["git", *who, *words], cwd=tmp_path, check=True, capture_output=True, text=True).stdout.strip()
+    def get(address):
+        name = address.split("?")[0]
+        if name not in pages:
+            raise urllib.error.HTTPError(address, 404, "Not Found", None, None)
+        return pages[name]
 
-    def change(name, text):
-        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / name).write_text(text)
-        git("add", "-A")
-        git("commit", "-qm", "change")
-        return git("rev-parse", "HEAD")
+    monkeypatch.setattr(p, "_get", get)
+    monkeypatch.setattr(p.time, "monotonic", lambda: clock[0])
 
-    git("init", "-q")
-    monkeypatch.setattr(p, "ROOT", tmp_path)
-    monkeypatch.setattr(p, "DATA", tmp_path / "data")
-    monkeypatch.setattr(p, "PLACES", folder)
-    monkeypatch.setattr(p, "places", lambda: ["a-place", "b-place"])
-    return change
+    def sleep(seconds):
+        clock[0] += seconds
+        if clock[0] >= 60 and "later" in pages:
+            pages.update(pages.pop("later"))
+
+    monkeypatch.setattr(p.time, "sleep", sleep)
+    return pages
 
 
-def places_list(**names):
-    return json.dumps(
-        {"features": [{"id": slug.replace("_", "-"), "properties": {"name": name}} for slug, name in names.items()]}
-    )
+def test_what_visitors_get_is_looked_at(visited):
+    latest = {**{kind: kind for kind in KINDS}, "versions": {"model": "m2", "landscape": "l1", "photo": "p1"}}
+    here = f"{p.FILES}/place/a-place"
+    for name in ("model/page.json", "landscape/features.json", "photo/thumbs.json"):
+        visited[f"{here}/{name}"] = b"{}"
+    visited[f"{here}/latest.json"] = b'{"versions": {"model": "m1"}}'
+    visited[f"{p.SITE}/place/a-place"] = b"m1 l1 p1"
+    assert "latest.json is an older one" in p.served({"a-place": latest})["a-place"]
+    visited[f"{here}/latest.json"] = json.dumps(latest).encode()
+    assert "its page has an older model" in p.served({"a-place": latest})["a-place"]
+    visited[f"{p.SITE}/place/a-place"] = b"m2 l1 p1"
+    assert p.served({"a-place": latest}) == {}
+    del visited[f"{here}/photo/thumbs.json"]
+    assert "404" in p.served({"a-place": latest})["a-place"]
 
 
-def test_only_places_that_changed_are_built(repository):
-    start = repository("data/places.geojson", places_list(a_place="A", b_place="B"))
-    assert p.changed_places(start) == []
-    repository("data/models/places/a-place/place.json", "{}")
-    assert p.changed_places(start) == ["a-place"]
-    middle = repository("README.md", "words")
-    assert p.changed_places(middle) == []
-    repository("data/places.geojson", places_list(a_place="A", b_place="New name", c_place="No models yet"))
-    assert p.changed_places(middle) == ["b-place"]
+def test_an_old_copy_is_given_time_to_go(visited):
+    latest = {"model": "model", "versions": {"model": "m2"}}
+    here = f"{p.FILES}/place/a-place"
+    visited |= {f"{here}/latest.json": b"{}", f"{here}/model/page.json": b"{}"}
+    visited["later"] = {f"{here}/latest.json": json.dumps(latest).encode()}
+    assert p.served({"a-place": latest}) == {}
 
 
-def test_a_shared_change_or_a_lost_commit_builds_everything(repository):
-    start = repository("README.md", "words")
-    assert p.changed_places(None) == p.changed_places("0" * 40) == ["a-place", "b-place"]
-    repository("data/models/shared/materials/brick/material.gltf", "{}")
-    assert p.changed_places(start) == ["a-place", "b-place"]
+def test_a_place_that_was_never_published_is_waiting(visited):
+    assert p.Public().read("place/a-place/latest.json") == (None, None)
