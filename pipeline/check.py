@@ -15,6 +15,7 @@ from .place import (
     DATA,
     ORGANISATIONS,
     OTHER_ID,
+    PICTURES,
     PLACE_LIST,
     PLACES,
     ROOT,
@@ -307,6 +308,8 @@ def check_place(folder, report):
             "needs 'websites', now that it has a model: its page for visitors on the website of whoever runs it",
             place.slug,
         )
+    if not (picture := PICTURES / f"{place.slug}.webp").exists():
+        report.problem(picture, f"is missing. The front page shows it. Make it with: python3 -m pipeline cover {place.slug}")
     check_sources(folder / "datapackage.json", place.package, report)
     check_tables(place, report)
     check_ids(place, report)
