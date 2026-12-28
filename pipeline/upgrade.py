@@ -11,7 +11,7 @@ Adding a field that can be left out doesn't break anything, so it needs none of 
 """
 
 from . import schema
-from .place import DATA, PLACE_LIST, PLACES, SHARED, read
+from .place import DATA, ORGANISATIONS, PLACE_LIST, PLACES, SHARED, read
 from .tidy import text_of
 
 PLACE_FILES = {
@@ -78,6 +78,7 @@ def upgraded(value, kind, steps=None):
 def every_file():
     """Each data file and its kind. CSV files have none, because `datapackage.json` describes their columns."""
     yield PLACE_LIST, "places"
+    yield ORGANISATIONS, "organisations"
     yield DATA / "datapackage.json", "datapackage"
     for folder, (name, kind) in SHARED_FILES.items():
         yield from ((path, kind) for path in sorted((SHARED / folder).glob(f"*/{name}")))

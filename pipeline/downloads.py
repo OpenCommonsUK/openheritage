@@ -12,7 +12,7 @@ from shapely import set_precision, unary_union
 from shapely.geometry import mapping, shape
 
 from .geo import to_lonlat
-from .place import DATA, place_list, places, read
+from .place import DATA, organisations, place_list, places, read
 
 SITE = "https://openheritage.uk"
 LICENCE = {
@@ -92,10 +92,35 @@ def every_place(shown):
     features = []
     for slug, feature in place_list().items():
         links = _links(slug) if slug in shown else {}
-        features.append(feature | {"properties": feature["properties"] | links})
+        features.append(feature | {"properties": _with_names(feature["properties"]) | links})
     sources = read(DATA / "datapackage.json")["sources"]
     top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(sources)}
     return _dump({**top, "features": features})
+
+
+def every_organisation():
+    """The bodies that look after places, with how many places and where."""
+    found = []
+    for slug, organisation in organisations().items():
+        theirs = [f["properties"]["country"] for f in place_list().values() if slug in f["properties"]["organisations"]]
+        records = [_record(entry) for entry in organisation.get("org_ids", [])]
+        found.append({**organisation, "places": len(theirs), "countries": sorted(set(theirs)), "records": records})
+    sources = read(DATA / "datapackage.json")["sources"]
+    top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(sources)}
+    return _dump({**top, "organisations": found})
+
+
+def _record(entry):
+    """Where to read more about a charity or company, from its org-id.guide id."""
+    _, register, number = entry.split("-", 2)
+    if register == "COH":
+        return f"https://opencompanies.uk/company/{number}"
+    return f"https://opencharities.uk/{ {'CHC': 'ew', 'SC': 'sc', 'NIC': 'ni'}[register]}/{number}"
+
+
+def _with_names(facts):
+    """A place's facts, with the names of who looks after it as well as their ids, so it can be read by itself."""
+    return facts | {"operator": [organisations()[slug]["name"] for slug in facts["organisations"]]}
 
 
 def about(place):
@@ -103,7 +128,7 @@ def about(place):
     longitude, latitude = place.facts["geometry"]["coordinates"]
     return {
         "id": place.slug,
-        **place.facts["properties"],
+        **_with_names(place.facts["properties"]),
         "latitude": latitude,
         "longitude": longitude,
         **_links(place.slug),

@@ -9,7 +9,7 @@ import numpy as np
 from . import schema, tidy
 from .geo import to_grid
 from .gltf import read_glb
-from .place import DATA, OTHER_ID, PLACE_LIST, PLACES, ROOT, SHARED, SLUG, Library, Place, place_list, places, rows
+from .place import DATA, ORGANISATIONS, OTHER_ID, PLACE_LIST, PLACES, ROOT, SHARED, SLUG, Library, Place, place_list, places, rows
 from .scene import Scene
 from .shapes import Problem
 from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
@@ -85,6 +85,7 @@ def load(path, name, report):
 
 
 def check_place_list(report):
+    known = check_organisations(report)
     value = load(PLACE_LIST, "places", report)
     package = load(DATA / "datapackage.json", "datapackage", report)
     if value:
@@ -93,8 +94,28 @@ def check_place_list(report):
             if feature["id"] in seen:
                 report.problem(PLACE_LIST, "is in the list twice. Each place needs its own id", feature["id"])
             seen.add(feature["id"])
+            for slug in feature["properties"]["organisations"]:
+                if known and slug not in known:
+                    report.problem(
+                        PLACE_LIST, f"{slug!r} isn't in data/organisations.json. {schema.nearest(slug, known)}", feature["id"]
+                    )
     if package:
         check_sources(DATA / "datapackage.json", package, report)
+
+
+def check_organisations(report):
+    """The ids of the bodies that look after places."""
+    value = load(ORGANISATIONS, "organisations", report)
+    seen, claimed = set(), {}
+    for organisation in value["organisations"] if value else []:
+        name = organisation["id"]
+        if name in seen:
+            report.problem(ORGANISATIONS, "is in the list twice", name)
+        seen.add(name)
+        for entry in [*organisation.get("org_ids", []), organisation.get("wikidata")]:
+            if entry and claimed.setdefault(entry, name) != name:
+                report.problem(ORGANISATIONS, f"{entry} belongs to {claimed[entry]} already", name)
+    return seen
 
 
 def check_sources(path, package, report):

@@ -2,7 +2,7 @@
 
 import json
 
-from .place import MODELS, PLACE_LIST, PLACES, Place, places, read
+from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, Place, places, read
 from .shape_guide import SHAPE_GUIDE, shape_guide
 
 WIDTH = 150
@@ -57,7 +57,12 @@ def text_of(path, value):
 
 def data_files():
     kinds = ("*.json", "*.geojson", "*.gltf")
-    return [PLACE_LIST, PLACE_LIST.parent / "datapackage.json", *sorted(p for kind in kinds for p in MODELS.rglob(kind))]
+    return [
+        PLACE_LIST,
+        ORGANISATIONS,
+        PLACE_LIST.parent / "datapackage.json",
+        *sorted(p for kind in kinds for p in MODELS.rglob(kind)),
+    ]
 
 
 def place_index(place):

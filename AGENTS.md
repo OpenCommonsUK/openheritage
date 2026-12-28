@@ -22,6 +22,7 @@ python3 -m pipeline                 # lists the commands
 | --- | --- |
 | `python3 -m pipeline start <place> [<name>]` | Begins a place, or a building in it |
 | `python3 -m pipeline tidy` | Puts files in the house style and rewrites the made pages |
+| `python3 -m pipeline upgrade` | Brings old files up to date after a format has changed |
 | `python3 -m pipeline check [<place>]` | Finds mistakes and says how to fix them |
 | `python3 -m pipeline check <place> --online` | Also asks OpenStreetMap whether the ids still exist |
 | `python3 -m pipeline preview <place> [<name> ...]` | Makes a 3D page and a picture of each building in `build/preview/` |
@@ -33,6 +34,7 @@ python3 -m pipeline                 # lists the commands
 
 ```
 data/places.geojson                    every place, one line each, in order of id
+data/organisations.json                who looks after them, in order of id
 data/models/places/<slug>/
   README.md                            which file is which building (made)
   place.json                           what the build needs to know
@@ -57,7 +59,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 ## Correct a fact
 
-1. For a place's name, position, tags or description, edit its line in `data/places.geojson`. Search for its slug, because the file is long. Keep it on one line.
+1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Search for its slug, because the file is long. Keep it on one line.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
 3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`.
 4. Run `tidy`, then `check`.
@@ -138,7 +140,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 
 ## Start a place
 
-1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`.
+1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
 2. Run `python3 -m pipeline start <slug>`.
 3. Add the sources you use to `datapackage.json`.
 4. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
@@ -153,6 +155,16 @@ A new material, part or plant goes in its own folder in `data/models/shared/`.
 - Add a **material** or **part** only when a second place needs it, or when nothing there comes close.
 - A **material** is a glTF file. Without `paint` it is a plain colour, which is enough to begin with. A pattern has to be added to `site/js/paint.js` too.
 - Say in the pull request which buildings use it. The check makes previews of a few of them.
+
+## Change a format
+
+A change that would break files people already have needs a way to bring them along:
+
+1. Change the schema, and add one to its `format`.
+2. Add a function to `UPGRADES` in `pipeline/upgrade.py` that turns the old contents into the new. Say what it can't work out by itself.
+3. Run `upgrade`, `check` and `pytest`.
+
+A new field that can be left out needs none of this. See [docs/formats.md](docs/formats.md).
 
 ## Open the pull request
 

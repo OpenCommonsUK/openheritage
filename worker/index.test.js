@@ -83,6 +83,7 @@ test('built files come from R2 with their own headers', async () => {
 test('data files have addresses that stay the same', async () => {
   const files = {
     'places.geojson': 'every place',
+    'organisations.json': 'every organisation',
     'places/a-place/latest.json': all,
     'places/a-place/models/1/place.json': 'the place',
     'places/a-place/models/1/buildings.geojson': 'buildings',
@@ -90,6 +91,7 @@ test('data files have addresses that stay the same', async () => {
   };
   for (const [path, body] of [
     ['/places.geojson', 'every place'],
+    ['/organisations.json', 'every organisation'],
     ['/places/a-place.json', 'the place'],
     ['/places/a-place/buildings.geojson', 'buildings'],
     ['/places/a-place/plants.geojson', 'plants'],

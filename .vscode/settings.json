@@ -6,6 +6,12 @@
   "json.schemas": [
     {
       "fileMatch": [
+        "data/organisations.json"
+      ],
+      "url": "./schemas/organisations.schema.json"
+    },
+    {
+      "fileMatch": [
         "data/places.geojson"
       ],
       "url": "./schemas/places.schema.json"

@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "organisations": [
+    {"id": "cadw", "name": "Cadw", "type": "government", "website": "https://cadw.gov.wales/", "wikidata": "Q1025341"},
+    {
+      "id": "churches-conservation-trust",
+      "name": "Churches Conservation Trust",
+      "type": "charity",
+      "website": "https://www.visitchurches.org.uk/",
+      "wikidata": "Q166274",
+      "org_ids": ["GB-CHC-258612"]
+    },
+    {
+      "id": "department-for-communities",
+      "name": "Department for Communities",
+      "type": "government",
+      "website": "https://www.communities-ni.gov.uk/",
+      "wikidata": "Q3044779"
+    },
+    {
+      "id": "english-heritage",
+      "name": "English Heritage",
+      "type": "charity",
+      "website": "https://www.english-heritage.org.uk/",
+      "wikidata": "Q936287",
+      "org_ids": ["GB-CHC-1140351", "GB-COH-07447221"]
+    },
+    {
+      "id": "friends-of-friendless-churches",
+      "name": "Friends of Friendless Churches",
+      "type": "charity",
+      "website": "https://friendsoffriendlesschurches.org.uk/",
+      "wikidata": "Q1435648",
+      "org_ids": ["GB-CHC-1113097", "GB-COH-01119137"]
+    },
+    {
+      "id": "historic-environment-scotland",
+      "name": "Historic Environment Scotland",
+      "type": "public-body",
+      "website": "https://www.historicenvironment.scot/",
+      "wikidata": "Q21997561",
+      "org_ids": ["GB-SC-SC045925"]
+    },
+    {
+      "id": "historic-royal-palaces",
+      "name": "Historic Royal Palaces",
+      "type": "public-body",
+      "website": "https://www.hrp.org.uk/",
+      "wikidata": "Q1620796",
+      "org_ids": ["GB-CHC-1068852"]
+    },
+    {
+      "id": "landmark-trust",
+      "name": "Landmark Trust",
+      "type": "charity",
+      "website": "https://www.landmarktrust.org.uk/",
+      "wikidata": "Q2689124",
+      "org_ids": ["GB-CHC-243312", "GB-SC-SC039205"]
+    },
+    {
+      "id": "national-trust",
+      "name": "National Trust",
+      "type": "charity",
+      "website": "https://www.nationaltrust.org.uk/",
+      "wikidata": "Q333515",
+      "org_ids": ["GB-CHC-205846"]
+    },
+    {
+      "id": "national-trust-for-scotland",
+      "name": "National Trust for Scotland",
+      "type": "charity",
+      "website": "https://www.nts.org.uk/",
+      "wikidata": "Q599997",
+      "org_ids": ["GB-SC-SC007410"]
+    }
+  ]
+}

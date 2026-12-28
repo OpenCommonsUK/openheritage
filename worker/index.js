@@ -13,6 +13,7 @@ const DATA = {
   'former-buildings.glb': 'models',
 };
 const HOUR = 'public, max-age=3600';
+const LISTS = new Set(['/places.geojson', '/organisations.json']);
 
 export default {
   async fetch(request, env) {
@@ -20,7 +21,7 @@ export default {
       return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
     const url = new URL(request.url);
     if (url.pathname === '/') return moved(url, `/places/${FIRST}`, 302);
-    if (url.pathname === '/places.geojson') return stored(request, env, 'places.geojson', HOUR);
+    if (LISTS.has(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
     const [, slug, rest] = url.pathname.match(/^\/places\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
     if (!slug) return missing(url);
     // The map gets these from files.openheritage.uk instead. This is for `npm run dev`, which has a bucket of its own.

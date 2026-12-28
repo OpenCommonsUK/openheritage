@@ -13,6 +13,7 @@ MODELS = DATA / "models"
 PLACES = MODELS / "places"
 SHARED = MODELS / "shared"
 PLACE_LIST = DATA / "places.geojson"
+ORGANISATIONS = DATA / "organisations.json"
 
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 OTHER_ID = re.compile(r"[nwr]\d+|q\d+|(nhle|lb|sm|cadw)-?\d+")  # what people might name a file after instead
@@ -32,6 +33,12 @@ def rows(path):
 def place_list():
     """Every place in data/places.geojson, by slug."""
     return {feature["id"]: feature for feature in read(PLACE_LIST)["features"]}
+
+
+@cache
+def organisations():
+    """Every body that looks after places, by slug."""
+    return {organisation["id"]: organisation for organisation in read(ORGANISATIONS)["organisations"]}
 
 
 def features(path):

@@ -5,6 +5,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | File | Follows | Schema |
 | --- | --- | --- |
 | `data/places.geojson` | [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) | [places](../schemas/places.schema.json) |
+| `data/organisations.json` | Our own, with [org-id.guide](https://org-id.guide) ids for charity and company numbers | [organisations](../schemas/organisations.schema.json) |
 | `buildings/<name>.geojson` | GeoJSON and [OpenStreetMap tags](https://wiki.openstreetmap.org/wiki/Map_features), with our own `model` | [building](../schemas/building.schema.json), [model](../schemas/model.schema.json) |
 | `former/<name>.geojson` | The same, with what happened to it | [former-building](../schemas/former-building.schema.json) |
 | `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
@@ -25,6 +26,14 @@ Every file follows a published standard where there is one that fits. Each also 
 - **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`.
 - **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
 - **File names** are plain names, not ids, because ids change when a building is redrawn and many buildings don't have one.
+
+## When a format changes
+
+Every data file has a `format` number, which says which version of its layout it follows. Each kind of file counts for itself. A material keeps its number in `asset.extras`, where glTF puts extra fields. CSV files have no number, because `datapackage.json` describes their columns.
+
+If a change would break old files, the number goes up and [pipeline/upgrade.py](../pipeline/upgrade.py) learns how to turn the old layout into the new one. After that, `python3 -m pipeline upgrade` rewrites every old file, including any you haven't sent yet. The check tells you when a file needs it.
+
+New fields that can be left out don't break anything, so they don't change the number.
 
 ## What a build makes
 
