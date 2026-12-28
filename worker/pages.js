@@ -1,5 +1,6 @@
 // The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
 import { listing } from '../site/js/credits.js';
+import { versioned } from './files.js';
 import { PAGE, byName, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, layout, link, position, searchBox } from './layout.js';
 
@@ -191,7 +192,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <select id="sort" name="sort" autocomplete="off">${sorts.map((key) => `<option value="${key === 'name' ? '' : key}"${key === sort ? ' selected' : ''}>${SORTS[key][0]}</option>`).join('')}</select>
 <noscript><button type="submit">Sort</button></noscript>
 </form>
-<script type="module" src="/js/sort.js"></script>`;
+<script type="module" src="${versioned('/js/sort.js')}"></script>`;
   const main = `${breadcrumb([])}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
@@ -294,6 +295,6 @@ export function map(all, bar, url) {
   const head = `${about('/places', 'Map of places', description, '/places.geojson')}
 <link rel="stylesheet" href="https://opencommons.uk/shared/maplibre-gl.css?v=6.21.0" />
 <link rel="preload" href="/places.geojson" as="fetch" crossorigin />
-<script type="module" src="/js/places.js"></script>`;
+<script type="module" src="${versioned('/js/places.js')}"></script>`;
   return layout({ title: 'Map of places - OpenHeritage', description, head, bar, main, full: true });
 }

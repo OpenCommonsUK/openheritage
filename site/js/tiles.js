@@ -1,5 +1,5 @@
 // The map's own tiles. tile-worker.js makes them, so that the page can carry on drawing in the meantime.
-import { F, file } from './frame.js';
+import { F, file, toFlat } from './frame.js';
 import { setTerrain } from './terrain.js';
 
 const AT_ONCE = 2; // jobs each worker is given, so that it has one to do while the other's files arrive
@@ -8,11 +8,12 @@ const PACKS = 12; // pictures of four tiles kept ready, shared out between the w
 function hire(kind, setup) {
   const worker = new Worker(new URL('./tile-worker.js', import.meta.url), { type: 'module' }),
     waiting = [],
+    spare = [], // jobs for when there is nothing else to do
     busy = new Map();
   let last = 0;
   const next = () => {
-    while (busy.size < AT_ONCE && waiting.length) {
-      const job = waiting.shift();
+    while (waiting.length ? busy.size < AT_ONCE : spare.length && !busy.size) {
+      const job = waiting.shift() || spare.shift();
       busy.set(++last, job);
       worker.postMessage({ id: last, kind, ...job.what });
     }
@@ -43,7 +44,12 @@ function hire(kind, setup) {
       });
       next();
     });
-  return { ask, started: ask({ setup }) };
+  const prepare = (whats) => {
+    const none = () => {}; // the map asks again for what could not be made
+    spare.splice(0, spare.length, ...whats.map((what) => ({ what: { ...what, ahead: true }, yes: none, no: none })));
+    next();
+  };
+  return { ask, prepare, started: ask({ setup }) };
 }
 
 let painters, surveyor;
@@ -56,6 +62,34 @@ export async function startTiles(extent, phone) {
   setTerrain(extent, heights);
 }
 // Four neighbouring tiles come from one picture, so the same worker makes them.
-export const groundTile = (z, x, y, season, signal) =>
-  painters[((x >> 1) + (y >> 1)) % painters.length].ask({ tile: [z, x, y, season] }, signal);
+const painter = (x, y) => painters[((x >> 1) + (y >> 1)) % painters.length];
+export const groundTile = (z, x, y, season, signal) => painter(x, y).ask({ tile: [z, x, y, season] }, signal);
 export const hillTile = (z, x, y, signal) => surveyor.ask({ tile: [z, x, y] }, signal);
+
+// Makes the hills of the whole place, and its ground at zoom `UNDER`, before the map asks for them. Without them the first
+// flight across the place leaves holes in the ground, and buildings, cliffs and stones are drawn over nothing.
+export const UNDER = 13;
+const toMerc = (x, y) => {
+  const [u, v] = toFlat(x - F.origin[0], y - F.origin[1]);
+  return [F.mx + u * F.scale, F.my - v * F.scale];
+};
+export function prepareTiles([west, south, east, north], season, phone) {
+  const corners = [toMerc(west, south), toMerc(west, north), toMerc(east, south), toMerc(east, north)],
+    [left, right] = [Math.min, Math.max].map((most) => most(...corners.map((c) => c[0]))),
+    [top, bottom] = [Math.min, Math.max].map((most) => most(...corners.map((c) => c[1]))),
+    over = (z) => {
+      const n = 2 ** z,
+        all = [];
+      for (let y = Math.floor(top * n); y <= bottom * n; y++)
+        for (let x = Math.floor(left * n); x <= right * n; x++) all.push([z, x, y]);
+      return all;
+    };
+  surveyor.prepare([UNDER, 14, 15].flatMap(over).map((tile) => ({ tile })));
+  if (phone) return; // which has less memory
+  for (const p of painters)
+    p.prepare(
+      over(UNDER)
+        .filter(([, x, y]) => painter(x, y) === p)
+        .map((tile, i) => ({ tile: [...tile, season], forget: !i })),
+    );
+}
