@@ -74,16 +74,15 @@ def test_nothing_is_sent_twice_and_old_builds_stay(bucket):
 
 def test_models_and_landscape_leave_each_other_alone(bucket, tmp_path):
     p.publish(bucket, ["a-place"])
-    for name, text in {"landscape/plants.json": "[]", "photos/thumbs.json": '{"7": "data:image/webp;base64,QUJD"}'}.items():
+    for name in ("landscape/plants.json", "photos/thumbs.json"):
         path = tmp_path / "a-place" / name
         path.parent.mkdir()
-        path.write_text(text)
+        path.write_text("[]")
     assert bucket.files["places.geojson"] == b"[]"
     p.publish_by_hand(bucket, "a-place")
     assert bucket.files["places.geojson"] == b'["a-place"]'  # only now is there enough to show
     before = current(bucket)
     assert f"places/a-place/{before['landscape']}/plants.geojson" in bucket.files
-    assert bucket.files[f"places/a-place/{before['photos']}/small/7.webp"] == b"ABC"
     assert set(before) == {"models", "landscape", "photos"}
     bucket.says = "two"
     p.publish(bucket, ["a-place"])

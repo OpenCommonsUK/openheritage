@@ -97,6 +97,8 @@ def check_place_list(report):
             if feature["id"] in seen:
                 report.problem(PLACE_LIST, "is in the list twice. Each place needs its own id", feature["id"])
             seen.add(feature["id"])
+        check_place_links(value["features"], seen, report)
+        for feature in value["features"]:
             for slug in feature["properties"]["organisations"]:
                 if known and slug not in known:
                     report.problem(
@@ -104,6 +106,28 @@ def check_place_list(report):
                     )
     if package:
         check_sources(DATA / "datapackage.json", package, report)
+
+
+def check_place_links(features, ids, report):
+    """Places that say they are part of another, and the ids that places used to have."""
+    parents = {feature["id"]: feature["properties"].get("part_of") for feature in features}
+    was = {}
+    for feature in features:
+        name = feature["id"]
+        above = parents[name]
+        if above and above not in ids:
+            report.problem(PLACE_LIST, f"is part of {above!r}, which isn't in the list. {schema.nearest(above, ids)}", name)
+        climbed = [name]
+        while above and above not in climbed:
+            climbed.append(above)
+            above = parents.get(above)
+        if above == name:
+            report.problem(PLACE_LIST, "is part of itself. Follow part_of upwards from it and you come back to where you began", name)
+        for old in feature["properties"].get("old_ids", []):
+            if old in ids:
+                report.problem(PLACE_LIST, f"used to be {old!r}, but a place has that id now, so old links would go astray", name)
+            elif was.setdefault(old, name) != name:
+                report.problem(PLACE_LIST, f"used to be {old!r}, but so did {was[old]}. Only one of them can have it", name)
 
 
 def check_organisations(report):

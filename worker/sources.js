@@ -13,17 +13,12 @@ const source = (s) =>
   (s.credit ? `<span>${escaped(s.credit)}</span>` : '') +
   '</li>';
 
-// The title beside a picture says what it is, so the picture is left out for people who can't see it.
-const photo = (small, id, p) => [
-  `<img src="${small}/${id}.webp" alt="" width="200" height="150" loading="lazy" decoding="async" />`,
-  link(p.url, p.title),
-  escaped(p.by),
-  terms(p.license),
-];
+// site/js/sources.js puts the picture in the first cell.
+const photo = (id, p) => [`<span data-photo="${id}"></span>`, link(p.url, p.title), escaped(p.by), terms(p.license)];
 
-// `head` is put in the head, `bar` links the OpenCommons sites, `home` is the place's own address, and `small` is where the
-// small copies of its photos are.
-export const sources = ({ name, home, head, bar, page, small }) => `<!doctype html>
+// `head` is put in the head, `bar` links the OpenCommons sites, `home` is the place's own address, and `photos` is the
+// folder of its photos.
+export const sources = ({ name, home, head, bar, page, photos }) => `<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8" />
@@ -32,6 +27,7 @@ export const sources = ({ name, home, head, bar, page, small }) => `<!doctype ht
 <link rel="stylesheet" href="https://opencommons.uk/shared/opencommons.css" />
 <link rel="stylesheet" href="/css/page.css" />
 <script async data-domain="openheritage.uk" src="https://fiveb.ar/js/tally.js"></script>
+<script type="module" src="/js/sources.js"></script>
 ${head}
 </head>
 <body>
@@ -56,14 +52,16 @@ ${bar}
   ${page.sources.map(source).join('\n  ')}
   </ul>
   <h2>Photos</h2>
-  <p>Each photo keeps its own licence and is not part of the ODbL data. They are shown smaller than the originals.</p>
+  <p>Each photo keeps its own licence and is not part of the ODbL data.</p>
+  <div id="photos" data-from="${photos}">
   ${table(
     'photos',
     ['Photo', 'Title', 'By', 'Licence'],
     Object.entries(page.photos)
       .filter(([, p]) => p.width)
-      .map(([id, p]) => photo(small, id, p)),
+      .map(([id, p]) => photo(id, p)),
   )}
+  </div>
   <h2>Software</h2>
   ${table(
     'software',
