@@ -74,7 +74,13 @@
                 "type": "number",
                 "minimum": 0.2,
                 "maximum": 5,
-                "description": "Metres across a column, on average. A cliff has it only where the whole face is tall columns, side by side."
+                "description": "Metres across a column, on average. A cliff has it only where the face is tall columns, side by side."
+              },
+              "height": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 200,
+                "description": "How far the columns of a cliff with a width go up, in metres from the foot of its lowest rock. The rock above them is broken, as it is where the top of a lava flow cooled fast. Leave it out if they go all the way up."
               },
               "evidence": {
                 "$ref": "#/$defs/evidence",
@@ -110,8 +116,8 @@
         },
         {
           "propertyNames": {
-            "enum": ["outline", "heights", "rock", "colour", "width"],
-            "description": "What the evidence is for: outline, heights, rock, colour or width."
+            "enum": ["outline", "heights", "rock", "colour", "width", "height"],
+            "description": "What the evidence is for: outline, heights (of the ground), rock, colour, width or height (of the columns)."
           }
         }
       ]

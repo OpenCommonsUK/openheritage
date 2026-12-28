@@ -146,6 +146,15 @@ def test_bare_soil_on_a_cliff_takes_its_colour_and_grass_does_not(cliff):
     assert np.allclose(after[:, 60, 150], picture[:, 60, 150], atol=0.01), "outside the outline"
 
 
+def test_a_row_of_columns_can_stop_below_broken_rock(cliff):
+    cliff.place.rocks[0]["properties"] |= {"rock": "basalt", "width": 0.7}
+    assert (cliffs.tops(cliff.place, cliff.ground, cliff.box, 1) == cliffs.REACH).all(), "they go all the way up"
+    cliff.place.rocks[0]["properties"]["height"] = 12
+    below = cliffs.tops(cliff.place, cliff.ground, cliff.box, 1)[:, 50]
+    foot = cliff.ground[cliffs.bare(cliff.place, cliff.ground, cliff.box, 1)[:, 50] > 0.5, 50].min()
+    assert below == pytest.approx(foot + 12 - cliff.ground[:, 50]) and below[95] < 0 < below[108]
+
+
 def test_every_rock_has_a_colour():
     schema = json.loads((ROOT / "schemas/rocks.schema.json").read_text())
     rock = schema["properties"]["features"]["items"]["properties"]["properties"]["properties"]["rock"]
@@ -158,7 +167,7 @@ def test_the_map_can_put_a_cliff_back(cliff):
     found = cliffs.heights(cliff.box, cliff.ground, bare)
     x, y, height, _, north, _, drawn = found
     stone, earth = np.full((3, 200, 200), 90, "u1"), np.full((3, 200, 200), 30, "u1")
-    packed = cliffs.packed(job, *found, cliffs.columnar(cliff.place, cliff.box, 1), stone, earth)
+    packed = cliffs.packed(job, *found, cliffs.columnar(cliff.place, cliff.box, 1), np.full((200, 200), 9), 0.7, stone, earth)
     assert set(base64.b64decode(packed["colour"])) == {90} and set(base64.b64decode(packed["earth"])) == {30}
     at = np.frombuffer(base64.b64decode(packed["at"]), "u1").reshape(-1, 2)
     high = packed["low"] + np.frombuffer(base64.b64decode(packed["height"]), "<u2") / 100
@@ -232,6 +241,7 @@ def test_good_rocks_pass(folder):
         (lambda f: f["evidence"].update(size={"basis": "guess"}), "size"),
         (lambda f: f["features"][0]["properties"].update(colour="#a5613f"), "needs to say how 'colour' is known"),
         (lambda f: f["features"][0]["properties"].update(colour="red"), "red"),
+        (lambda f: f["features"][0]["properties"].update(height=12), "only for the columns of a cliff with a 'width'"),
     ],
 )
 def test_mistakes_in_rocks(folder, edit, words):

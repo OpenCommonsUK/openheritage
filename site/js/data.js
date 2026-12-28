@@ -1,4 +1,4 @@
-// The page about the data: copies what is beside a Copy button, and lists another place's files as soon as it is chosen.
+// The pages about the data and about contributing: copies what is beside a Copy button, and lists another place's files as soon as it is chosen.
 const form = document.querySelector('.choose');
 form?.addEventListener('change', () => location.assign(`/data?${new URLSearchParams(new FormData(form))}#place`));
 

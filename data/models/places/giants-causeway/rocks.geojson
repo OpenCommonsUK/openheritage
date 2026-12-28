@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "format": 1,
   "drawn_as_in": "2021",
-  "how": "The height of each column is the middle one of the laser points on it, about three for each, and its colour is from the aerial photograph taken with them. The photograph isn't sharp enough to show where one column ends and the next begins, so where each one stands is made up, at the size that columns here usually are. They have four, five, six, seven and eight sides as often as the 206 stones that J. P. O’Reilly counted here in 1879. The joints across them and the shapes of their tops are made up to look like photographs. Cliffs have a height every metre from the same survey, and are bare rock where they are steeper than about 50 degrees. Their colour, the columns and cracks in them and the lines between flows of lava are made up from photographs.",
+  "how": "The height of each column is the middle one of the laser points on it, about three for each, and its colour is from the aerial photograph taken with them. The photograph isn't sharp enough to show where one column ends and the next begins, so where each one stands is made up, at the size that columns here usually are. They have four, five, six, seven and eight sides as often as the 206 stones that J. P. O’Reilly counted here in 1879. The joints across them and the shapes of their tops are made up to look like photographs, with as many hollow tops, and as deep, as is usual in a laser scan by Queen’s University Belfast. Cliffs have a height every metre from the same survey, and are bare rock where they are steeper than about 50 degrees. The Organ is a row of tall columns with broken rock on top, as in photographs, and its columns are as wide and lean as much as the scan shows on average. Where each one stands is made up. The colour of the cliffs, the columns and cracks in them and the lines between flows of lava are made up from photographs.",
   "evidence": {
     "outline": {
       "basis": "measured",
@@ -192,20 +192,31 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [-6.5039255, 55.2411555], [-6.5037212, 55.241153], [-6.5036796, 55.2414221], [-6.5036852, 55.2416917], [-6.5038732, 55.241712],
-            [-6.5039311, 55.2414251], [-6.5039255, 55.2411555]
+            [-6.5039292, 55.2410567], [-6.5037406, 55.2410544], [-6.5036553, 55.2412331], [-6.5036325, 55.2414215], [-6.5036555, 55.2416464],
+            [-6.5037136, 55.2417729], [-6.5038394, 55.2417744], [-6.5039391, 55.2416319], [-6.5039626, 55.2414255], [-6.5039292, 55.2410567]
           ]
         ]
       },
       "properties": {
         "kind": "cliff",
         "rock": "basalt",
-        "width": 0.45,
+        "width": 0.7,
+        "height": 12,
         "evidence": {
           "outline": {
             "basis": "guess",
             "sources": ["openstreetmap", "wikimedia-commons"],
-            "note": "Around the place where OpenStreetMap has the Organ. Photographs commons-114897239 and commons-122415818 show columns standing side by side there, about 12 metres tall."
+            "note": "Around the place where OpenStreetMap has the Organ, and wherever the survey has a steep face beside it. Photographs commons-114897239 and commons-122415818 show columns standing side by side there."
+          },
+          "height": {
+            "basis": "photographs",
+            "sources": ["wikimedia-commons"],
+            "note": "The same photographs show columns about 12 metres tall, with rough, broken rock on top of them."
+          },
+          "width": {
+            "basis": "measured",
+            "sources": ["queens-belfast-causeway-scan"],
+            "note": "A typical width across the columns that the scan shows from the path."
           }
         }
       }

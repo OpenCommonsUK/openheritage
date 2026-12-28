@@ -257,6 +257,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
   const pages = (await Promise.all(index.map((path) => locs(path)))).flat();
   assert.deepEqual(pages.toSorted(), [
     '/',
+    '/contribute',
     '/data',
     '/nation/england',
     '/nation/northern-ireland',
@@ -562,4 +563,21 @@ test('the options in the address of a map make no difference to its page', async
   );
   assert.match(plain, /<link rel="canonical" href="https:\/\/openheritage\.uk\/place\/a-place\/the-barn" \/>/);
   assert.equal(winter, plain);
+});
+
+test('the page about contributing gives an agent one link, and the place that was chosen', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  const prompt = async (path) => (await text(path)).match(/<code>(.*?)<\/code>/s)[1];
+  const guide = 'https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md';
+  for (const at of ['/contribute', '/contribute?place=b-place', '/contribute?place=a-place'])
+    assert.equal((await prompt(at)).split('https://').length, 2); // only the one link
+  assert.match(await prompt('/contribute'), /^Help me to choose/);
+  assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Read ${guide} and`));
+  assert.match(await prompt('/contribute?place=a-place'), /^Improve the 3D model of/);
+  assert.match(await prompt('/contribute?place=bryn+castle'), /^Add Bryn Castle \(b-place\)/); // by its name
+  assert.match(await text('/contribute'), /js\/suggest\.js/);
+  assert.match(await text('/contribute?place=nowhere-at-all'), /No places match/);
+  assert.doesNotMatch(await text('/contribute?place=%3Cscript%3Ealert(1)'), /<script>alert/);
+  assert.match(await text('/'), /href="\/contribute">How to contribute/);
+  assert.ok((await text('/place/b-place')).includes('href="/contribute?place=b-place"'));
 });

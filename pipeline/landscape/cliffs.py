@@ -24,6 +24,7 @@ COLOURS = {
     "schist": "#87857d", "gneiss": "#8b8781", "quartzite": "#b0a89c", "marble": "#cdc9c0",
     "residualMaterial": "#6c4637",
 }  # fmt: skip
+REACH = 64  # metres above and below the top of a row of columns that the map is told of
 COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they cool
 
 
@@ -96,8 +97,13 @@ def write(job):
         return
     ground = np.load(job.work / "laser.npz")["ground"]
     rock = bare(job.place, ground, job.extent, SIZE)
+    below = tops(job.place, ground, job.extent, SIZE)
+    widths = [rock["properties"].get("width") for rock in job.place.rocks if rock["properties"]["kind"] == "cliff"]
+    wide = float(np.mean([width for width in widths if width] or [0.7]))
     lit = np.load(job.work / "cliffs.npz")
-    content = packed(job, *heights(job.extent, ground, rock), columnar(job.place, job.extent, SIZE), lit["stone"], lit["earth"])
+    content = packed(
+        job, *heights(job.extent, ground, rock), columnar(job.place, job.extent, SIZE), below, wide, lit["stone"], lit["earth"]
+    )
     path.write_text(json.dumps(content, separators=(",", ":")), encoding="utf-8")
     print(f"  cliffs: {content['n']:,} heights")
 
@@ -106,6 +112,19 @@ def columnar(place, box, size):
     """How much of the rock in each cell splits into columns, from 0 to 1."""
     splits = np.array([split for *_, split in of(place)] + [0], "f4")  # the last one is for -1, outside them all
     return splits[whose(place, box, size)]
+
+
+def tops(place, ground, box, size):
+    """How far each cell is below the top of the columns that it is in, in metres, or REACH where they go all the way up."""
+    below, steep = np.full(ground.shape, REACH, "f4"), bare(place, ground, box, size) > 0.5
+    which = whose(place, box, size)
+    for i, rock in enumerate(rock for rock in place.rocks if rock["properties"]["kind"] == "cliff"):
+        here = which == i
+        if "height" in rock["properties"] and (here & steep).any():
+            top = ground[here & steep].min() + rock["properties"]["height"]
+            beside = ndimage.binary_dilation(here, iterations=2)  # so that nothing changes suddenly along its edge
+            below[beside] = top - ground[beside]
+    return below
 
 
 def heights(box, ground, rock):
@@ -119,10 +138,10 @@ def heights(box, ground, rock):
     return x, y, height, -right, down, rock, drawn
 
 
-def packed(job, x, y, height, east, north, rock, drawn, columns, stone, earth):
+def packed(job, x, y, height, east, north, rock, drawn, columns, below, wide, stone, earth):
     """The heights as whole numbers, in squares. The ones along an edge are in both of the squares that it is between."""
     low, long = float(np.floor(height[drawn].min())), np.sqrt(east**2 + north**2 + 1)
-    lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "earth", "rock", "columns")}, []
+    lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "earth", "rock", "columns", "below")}, []
     first = 0
     for top in range(0, drawn.shape[0], SQUARE):
         for left in range(0, drawn.shape[1], SQUARE):
@@ -137,9 +156,21 @@ def packed(job, x, y, height, east, north, rock, drawn, columns, stone, earth):
                 lists[name].append(sample(picture, job.extent, SIZE, x[part][here], y[part][here]).T)
             lists["rock"].append(rock[part][here] * 255)
             lists["columns"].append(sample([columns], job.extent, SIZE, x[part][here], y[part][here])[0] * 255)
+            lists["below"].append(
+                np.clip(sample([below], job.extent, SIZE, x[part][here], y[part][here])[0] / REACH, -1, 1) * 127
+            )
             squares.append([left, -top, first, len(row)])
             first += len(row)
-    kinds = {"at": "u1", "height": "<u2", "lean": "i1", "colour": "u1", "earth": "u1", "rock": "u1", "columns": "u1"}
+    kinds = {
+        "at": "u1",
+        "height": "<u2",
+        "lean": "i1",
+        "colour": "u1",
+        "earth": "u1",
+        "rock": "u1",
+        "columns": "u1",
+        "below": "i1",
+    }
     return {
         "n": first,
         "size": SIZE,
@@ -147,6 +178,8 @@ def packed(job, x, y, height, east, north, rock, drawn, columns, stone, earth):
         "west": job.extent[0] - job.origin[0],
         "north": job.extent[3] - job.origin[1],
         "low": low,
+        "reach": REACH,
+        "wide": wide,
         "squares": squares,
         **{name: base64_of(np.concatenate(each), kinds[name]) for name, each in lists.items()},
     }

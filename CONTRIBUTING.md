@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. There are three ways, from easiest to most involved.
+Thank you for helping. There are four ways, from easiest to most involved. [openheritage.uk/contribute](https://openheritage.uk/contribute) says the same in fewer words.
 
 ## Report a mistake
 
@@ -21,6 +21,16 @@ A model is a text file that describes a building as walls, roofs, windows and ot
 
 [AGENTS.md](AGENTS.md) has every step. It is written so that agents can follow it, and it works for people too.
 
+## Add a whole place
+
+Most places have no model yet. A place is its ground, trees and ordinary buildings, which are made from open surveys by one command, and the few things that people come to see, which somebody has to draw.
+
+Most people will want an AI agent for this. Give it this, with the name of the place:
+
+> Add Kinwarton Dovecote to OpenHeritage. Read https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md and follow it from "Begin here". Ask me before you put anything online.
+
+It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it. A very small place took an agent about an hour and a half, much of it waiting for downloads. A castle or an estate takes far longer.
+
 ## What we ask
 
 1. **Say what you know and what you guessed.** Every building file has `evidence`, which says how each thing is known. A guess is fine if it says so.
@@ -29,4 +39,4 @@ A model is a text file that describes a building as walls, roofs, windows and ot
 4. **Send your own work.** By opening a pull request, you agree that your changes to `data/` are released under the [Open Database License](data/LICENSE.md) and your changes to code under the [MIT licence](LICENSE), and you confirm that you have the right to do that.
 5. **Keep people out of it.** No names or pictures of private people, and nothing about how a building is secured.
 
-Someone reviews every pull request before it is merged. [docs/reviewing.md](docs/reviewing.md) says what they look at.
+A maintainer looks at every pull request before it is merged, and may ask for changes. [docs/reviewing.md](docs/reviewing.md) says what they look at. A place appears on the map about 15 minutes after it is merged.
