@@ -29,8 +29,11 @@ BROWSER_PATHS = (
 PICTURE = (1500, 1100)
 
 
-def preview(place, building, parts=None):
-    """Write the page for a building, or for some of its named parts, and return its path."""
+def preview(place, building, parts=None, seen_from=()):
+    """Write the page for a building, or for some of its named parts, and return its path.
+
+    `seen_from` lists places to stand, on the grid with their height, for `picture` to look at the building from.
+    """
     scene = Scene(place)
     for osm in building.osm:
         if osm in place.surveyed and not parts:
@@ -53,6 +56,7 @@ def preview(place, building, parts=None):
         "ground": tags["ele"],
         "bearing": tags.get("view", {}).get("bearing", 0),
         "triangles": triangles,
+        "seenFrom": [[east - scene.origin[0], up, scene.origin[1] - north] for east, north, up in seen_from],
         "glb": base64.b64encode(glb.read_bytes()).decode(),
     }
     path = glb.with_suffix(".html")
@@ -103,9 +107,9 @@ def find_browser():
     return next((c for c in choices if c and Path(c).exists()), None)
 
 
-def picture(page, browser):
-    """A picture of a preview page from the front, the back, a corner and above."""
-    path = page.with_suffix(".png")
+def picture(page, browser, seen_from=None, size=PICTURE):
+    """A picture of a preview page from the front, the back, a corner and above, or from one of the places it lists."""
+    path = page.with_suffix(".png") if seen_from is None else page.with_name(f"{page.stem}-from-{seen_from}.png")
     path.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as profile:
         command = [
@@ -116,8 +120,8 @@ def picture(page, browser):
             "--use-angle=swiftshader",
             "--enable-unsafe-swiftshader",
         ]
-        command += [f"--user-data-dir={profile}", f"--window-size={PICTURE[0]},{PICTURE[1]}", "--virtual-time-budget=20000"]
-        command += [f"--screenshot={path}", page.as_uri() + "#pictures"]
+        command += [f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}", "--virtual-time-budget=20000"]
+        command += [f"--screenshot={path}", page.as_uri() + ("#pictures" if seen_from is None else f"#from-{seen_from}")]
         done = subprocess.run(command, capture_output=True, text=True, timeout=180)
     if not path.exists():
         raise RuntimeError(f"The browser couldn't take a picture:\n{done.stderr[-800:]}")

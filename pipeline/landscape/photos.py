@@ -111,7 +111,7 @@ def _on_commons(names):
                 yield name, about[0].get("thumburl", about[0]["url"])
 
 
-def _get(address, tries=4):
+def _get(address, tries=4, longest=LONGEST_WAIT):
     """What is at an address, or None if there is nothing. Waits as long as a busy site asks us to."""
     for left in reversed(range(tries)):
         try:
@@ -122,7 +122,7 @@ def _get(address, tries=4):
                 return None
             asked = error.headers.get("Retry-After", "")
             wait = int(asked) if asked.isdigit() else 30
-            if wait > LONGEST_WAIT:
+            if wait > longest:
                 return None
             time.sleep(wait + 1)
         except CUT_OFF:
