@@ -52,7 +52,7 @@ For each thing on your list, with the most important first:
 1. **Measure.** Write the sizes at the top of the `.scad` file, and where each came from.
 2. **Say what you expect**, before you look at a picture of your own model: how many windows, how high the ridge is beside the tower, which end is nearer the road.
 3. **Draw it** with [the shape library](openscad.md). `ruined_wall()` is for ruins, `rough_stone()` for standing stones, and a part that is `inside` or `underground` for rooms.
-4. **Preview it**, and hold it beside two photographs from different sides.
+4. **Preview it**, and hold it beside two photographs from different sides. For at least one, put the map's camera where the photographer stood (`photos.csv` has the position of most), and compare the two pictures. That shows whether it faces the right way. The survey can't, because a symmetrical building turned half round looks the same from above.
 5. **Compare it**: `python3 -m pipeline compare <slug> <name>` sets it against the laser survey from above, and says where it is wrong.
 6. **Correct it.** After two rounds of corrections, stop, and say what is still wrong. Whatever you don't know is a guess, so say so in `evidence`.
 
@@ -72,6 +72,7 @@ Every one of these has to be true:
 - [ ] `python3 -m pipeline compare <slug>` has no ✗, or the pull request says why the survey is wrong, such as a tree over the roof or a building that is newer than the survey.
 - [ ] Everything on the list from step 1 is on the map, or the pull request says why it isn't.
 - [ ] Every thing that was drawn has been held beside a photograph, or its `details` are called a guess.
+- [ ] Every building that was drawn faces the right way, seen on the map from where a photographer stood.
 - [ ] Somebody who didn't draw it, such as a fresh agent, was given only the photographs and pictures of the model, and what they found is corrected or explained.
 - [ ] Nothing is called `measured` that no survey covers.
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
