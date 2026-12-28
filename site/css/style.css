@@ -814,7 +814,7 @@ dd {
   height: 34px !important;
 }
 .maplibregl-ctrl-group .maplibregl-ctrl-compass .maplibregl-ctrl-icon {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath d='m14.5 6 3.5 8.5h-7z' fill='%23c62828'/%3E%3Cpath d='m14.5 23 3.5-8.5h-7z' fill='%23767676'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath d='m14.5 2.5 4 12h-8z' fill='%23c62828'/%3E%3Cpath d='m14.5 26.5 4-12h-8z' fill='%23767676'/%3E%3C/svg%3E") !important;
 }
 /* The band with the site's name is as wide as the panel, so that the map beside it is as tall as it can be. */
 @media (min-width: 761px) {
@@ -852,7 +852,7 @@ dd {
     top: 56px;
   }
 }
-@media (max-width: 840px) {
+@media (max-width: 786px) {
   #past {
     top: 98px;
   }
@@ -970,6 +970,9 @@ dd {
   .maplibregl-ctrl-zoom-in,
   .maplibregl-ctrl-zoom-out {
     display: none !important;
+  }
+  .maplibregl-ctrl-group .maplibregl-ctrl-compass {
+    border-top: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
