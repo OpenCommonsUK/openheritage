@@ -187,6 +187,21 @@ def test_grass_under_a_bare_tree_does_not_make_it_evergreen():
     assert trees.keeps(greenness, through, wood).tolist() == [False, True, False, True, True]
 
 
+def test_walls_and_poles_are_not_trees():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import trees
+
+    survey, buildings = np.zeros((60, 60), "f4"), np.zeros((60, 60), bool)
+    buildings[20:30, 10:50] = True
+    survey[30:33, 10:50] = 9  # a wall that sticks out of the outline
+    survey[12:19, 20:27] = 9  # a tree beside the building
+    survey[50, 30] = 12  # a pole
+    survey[45:48, 5:55] = 9  # a tall hedge, away from it
+    found = trees.not_trees(survey, buildings)
+    assert found[30:33, 12:48].all() and found[50, 30]
+    assert not found[13:18, 21:26].any() and not found[45:48, 6:54].any()
+
+
 def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
     pytest.importorskip("scipy")
     from pipeline.geo import BRITISH

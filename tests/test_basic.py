@@ -1,0 +1,225 @@
+"""The basic version of a place: choosing its survey and pictures, and measuring its ordinary buildings."""
+
+import json
+from datetime import date
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+from shapely.geometry import Polygon, box
+
+from pipeline import basic, schema, start
+from pipeline.geo import BRITISH
+from pipeline.landscape import fetch, measure, scenes
+from pipeline.landscape.heights import write_tif
+from pipeline.survey_shapes import building as drawn
+
+BOX = (400000, 300000, 400100, 300080)
+GROUND = 50
+
+
+@pytest.fixture
+def survey(tmp_path):
+    """A function that writes a survey of level ground with something on it, and returns its heights."""
+
+    def made(top):
+        x, y = np.meshgrid(np.arange(100) + 0.5, 80 - (np.arange(80) + 0.5))
+        for kind, grid in (("ground", np.full(x.shape, GROUND)), ("surface", GROUND + top(x, y))):
+            write_tif(tmp_path / "laser" / kind / "a.tif", BRITISH.crs, BOX, 1, grid.astype("f4")[None])
+        return measure.Heights(SimpleNamespace(downloads=tmp_path, extent=BOX, core=BOX))
+
+    return made
+
+
+def house(x, y):
+    """10 m by 20 m from (40, 30), with eaves at 5 m and a ridge at 8 m that runs along y."""
+    inside = (abs(x - 45) < 5) & (abs(y - 40) < 10)
+    return np.where(inside, 8 - 3 * abs(x - 45) / 5, 0)
+
+
+def outline(west, south, east, north):
+    return box(BOX[0] + west, BOX[1] + south, BOX[0] + east, BOX[1] + north)
+
+
+def blocks(found):
+    return [tags for _, tags in found if tags["building:part"] == "yes"]
+
+
+def test_a_roof_is_measured_even_if_the_outline_is_out_of_place(survey):
+    found = measure.building(outline(42, 31, 52, 51), {"building": "house"}, survey(house), {"walls": "stone"})
+    (block,) = blocks(found)
+    assert (block["roof:shape"], block["building:material"], block["door"]) == ("gabled", "stone", "yes")
+    assert block["ele"] == GROUND
+    assert block["height"] == pytest.approx(8, abs=0.3)
+    assert block["height"] - block["roof:height"] == pytest.approx(5, abs=0.4)
+    assert "roof:orientation" not in block and "source:height" not in block
+    middle = np.mean(found[0][0][:-1], 0) - BOX[:2]
+    assert middle == pytest.approx([45, 40], abs=0.8)
+
+
+def test_the_ridge_is_drawn_the_way_it_was_measured(survey):
+    """The tags go through the code that draws them, because the two have to mean the same."""
+    lean_to = lambda x, y: np.where((abs(x - 45) < 5) & (abs(y - 40) < 10), 3 + (x - 40) * 0.3, 0)
+    ((ring, tags),) = measure.building(outline(40, 30, 50, 50), {"building": "yes"}, survey(lean_to), {})
+    assert tags["roof:shape"] == "skillion"
+    assert tags["roof:direction"] == pytest.approx(270, abs=1)  # it falls to the west
+    feature = measure._feature(BRITISH, "w1", ring, tags)
+    *_, (part,) = drawn([feature], BRITISH)
+    assert part["shape"] == "shed"
+
+
+def test_a_building_that_the_survey_missed_is_assumed(survey):
+    heights = survey(house)
+    (seen,) = blocks(measure.building(outline(70, 10, 78, 20), {"building": "yes", "building:levels": "3"}, heights, {}))
+    assert seen["source:height"] == "assumed"
+    assert seen["height"] - seen["roof:height"] == pytest.approx(9)
+
+
+def test_a_wing_that_the_survey_missed_is_as_high_as_the_rest(survey):
+    shape = outline(40, 30, 50, 50).union(outline(50, 30, 75, 38))
+    found = measure.building(shape, {"building": "church"}, survey(house), {})
+    missed, seen = sorted(blocks(found), key=lambda tags: tags.get("source:height", "survey"))
+    assert "source:height" not in seen and missed["source:height"] == "assumed"
+    assert missed["height"] <= seen["height"] + 0.01
+
+
+def test_nothing_is_measured_from_a_map_of_the_ground_alone(survey):
+    heights = survey(lambda x, y: np.zeros(x.shape))
+    assert not heights.measured
+    (block,) = blocks(measure.building(outline(40, 30, 50, 50), {"building": "yes"}, heights, {}))
+    assert block["source:height"] == "assumed"
+
+
+def test_a_chimney_is_found_and_a_tree_is_not(survey):
+    def top(x, y):
+        roof = house(x, y)
+        roof = np.where((abs(x - 45.5) < 0.6) & (abs(y - 48.5) < 0.6), 9.5, roof)
+        return np.where((abs(x - 42) < 2) & (abs(y - 34) < 3), 16, roof)
+
+    found = measure.building(outline(40, 30, 50, 50), {"building": "house"}, survey(top), {})
+    (chimney,) = [(at, tags) for at, tags in found if tags["building:part"] == "chimney"]
+    assert chimney[0] - BOX[:2] == pytest.approx([45.5, 48.5], abs=1)
+    (block,) = blocks(found)
+    assert block["height"] == pytest.approx(8, abs=0.6)
+
+
+def test_a_flat_building_keeps_its_own_outline(survey):
+    corners = [(20, 20), (50, 20), (50, 32), (32, 32), (32, 50), (20, 50)]
+    shape = Polygon([(BOX[0] + x, BOX[1] + y) for x, y in corners])
+    top = lambda x, y: np.where((x > 20) & (y > 20) & (((x < 50) & (y < 32)) | ((x < 32) & (y < 50))), 6, 0)
+    ((ring, tags),) = measure.building(shape, {"building": "yes"}, survey(top), {})
+    assert len(ring) == 7 and tags["roof:shape"] == "flat"
+    assert tags["height"] == pytest.approx(6, abs=0.1)
+
+
+def test_a_courtyard_is_not_filled_in():
+    shape = box(0, 0, 40, 40).difference(box(10, 10, 30, 30))
+    covered = sum((x1 - x0) * (y1 - y0) for x0, y0, x1, y1 in measure._rectangles(shape))
+    assert covered < 1.4 * shape.area
+    assert not any(x0 < 15 < x1 and y0 < 20 < y1 for x0, y0, x1, y1 in measure._rectangles(shape))
+
+
+def test_walls_get_their_height_and_say_when_it_is_assumed(survey):
+    heights = survey(lambda x, y: np.where(abs(y - 40) < 1, 2.5, 0))
+    line = np.array([(BOX[0] + x, BOX[1] + 40.0) for x in (10, 30, 30, 60)])
+    ((kept, wall),) = measure._barrier(line, {"barrier": "wall", "material": "brick"}, heights)
+    assert len(kept) == 3 and len(wall["ele"]) == 2
+    assert (wall["height"], wall["material"]) == (pytest.approx(2.5, abs=0.2), "brick")
+    ((_, hedge),) = measure._barrier(line - (0, 20), {"barrier": "hedge"}, heights)
+    assert (hedge["height"], hedge["source:height"]) == (measure.USUAL["hedge"], "assumed")
+
+
+def test_the_two_files_follow_their_schemas(survey, tmp_path):
+    survey(house)
+    corners = [(38, 28), (50, 28), (50, 52), (38, 52)]
+    points = BRITISH.to_lonlat([(BOX[0] + x, BOX[1] + y) for x, y in corners])
+    nodes = [{"type": "node", "id": n, "lon": lon, "lat": lat} for n, (lon, lat) in enumerate(points, 1)]
+    ways = [
+        {"type": "way", "id": 1, "nodes": [1, 2, 3, 4, 1], "tags": {"building": "house"}},
+        {"type": "way", "id": 2, "nodes": [1, 2, 3, 4, 1], "tags": {"building": "ruins"}},
+        {"type": "way", "id": 3, "nodes": [1, 2], "tags": {"barrier": "wall"}},
+    ]
+    (tmp_path / "osm.json").write_text(json.dumps({"elements": nodes + ways}))
+    place = SimpleNamespace(folder=tmp_path)
+    job = SimpleNamespace(downloads=tmp_path, extent=BOX, core=BOX, grid=BRITISH, settings={}, place=place)
+    assert measure.run(job) == (1, 1, 0)
+    for kind in ("buildings", "barriers"):
+        found = json.loads((tmp_path / f"{kind}.geojson").read_text())
+        assert not list(schema.problems(found, kind))
+
+
+def test_the_newest_complete_survey_is_chosen(monkeypatch):
+    def tile(product, year, fineness, name="a"):
+        return {"product": {"id": product}, "year": {"id": str(year)}, "resolution": {"id": fineness}, "tile": {"id": name}}
+
+    tiles = [
+        tile(p, y, "1", n)
+        for p in ("lidar_composite_dtm", "lidar_composite_first_return_dsm")
+        for y in (2020, 2022)
+        for n in "ab"
+    ]
+    tiles.append(tile("lidar_composite_dtm", 2023, "1"))  # half the place, and no surface
+    national = ("vom", "intensity", "point_cloud")
+    tiles += [tile(f"national_lidar_programme_{p}", y, "1") for p in national for y in (2017, 2021)]
+    tiles += [tile(f"lidar_tiles_{p}", y, "0.5") for p in ("dtm", "dsm") for y in (2005,)]
+    monkeypatch.setattr(fetch, "_tiles", lambda grid, extent: tiles)
+    assert fetch.best_years(BRITISH, BOX, BOX) == {"survey": 2022, "flights": [2021, 2017]}
+
+
+def test_the_clearest_picture_of_each_season_is_chosen(monkeypatch):
+    asked = []
+
+    def answer(address, data):
+        question = json.loads(data)
+        asked.append(question["datetime"])
+        year = question["datetime"].split("/")[1][:4]
+        around, beside = ([[w, 50], [w + 9, 50], [w + 9, 59], [w, 59], [w, 50]] for w in (-6, 5))
+        found = [("good", around), ("away", beside)]
+        return json.dumps(
+            {
+                "features": [
+                    {"id": f"{name}-{year}", "geometry": {"type": "Polygon", "coordinates": [ring]}} for name, ring in found
+                ]
+            }
+        )
+
+    monkeypatch.setattr(scenes, "ask", answer)
+    monkeypatch.setattr(
+        scenes, "_score", lambda grid, extent, scene, today: -1 if "2026" in scene["id"] else int(scene["id"][-4:])
+    )
+    chosen = scenes.choose(BRITISH, BOX, date(2026, 12, 28))
+    assert chosen == dict.fromkeys(("spring", "summer", "autumn", "winter"), "good-2025")
+    assert "2024-12-01T00:00:00Z/2025-02-20T23:59:59Z" in asked  # winter begins in the year before
+
+
+def test_what_place_json_says_already_is_kept(monkeypatch):
+    monkeypatch.setattr(fetch, "best_years", lambda *_: {"survey": 2022})
+    monkeypatch.setattr(scenes, "choose", lambda *_: pytest.fail("the pictures were chosen already"))
+    facts = {"geometry": {"coordinates": [-2, 52]}, "properties": {"country": "England"}}
+    settings = {"extent": [0, 0, 600, 600], "core": [100, 100, 500, 500], "sentinel": {}, "materials": {"walls": "brick"}}
+    basic.choose(settings, BRITISH, facts, {"roof": "thatch"})
+    assert settings["laser"] == {"survey": 2022}
+    assert settings["materials"] == {"walls": "brick", "roof": "thatch"}
+    assert settings["view"]["zoom"] == pytest.approx(17.7)
+
+
+def test_a_small_place_is_all_core():
+    assert start._square(1000, 1000, 400) == [800, 800, 1200, 1200]
+    assert start._square(1000, 1000, 150) == [900, 900, 1100, 1100]
+
+
+def test_the_sources_that_were_used_are_credited(tmp_path):
+    (tmp_path / "laser").mkdir()
+    used = [
+        {"name": "phase-5", "share": 0.6, "credit": "Crown copyright, SEPA"},
+        {"name": "phase-1", "share": 0.2, "credit": "Scottish Water"},
+    ]
+    (tmp_path / "laser/surveys.json").write_text(json.dumps(used))
+    (tmp_path / "listed.json").write_text('{"features": [{}]}')
+    (tmp_path / "datapackage.json").write_text('{"sources": [{"name": "sentinel-2", "used_for": "Mine"}]}')
+    basic.credit(SimpleNamespace(downloads=tmp_path, country="Scotland", settings={}, place=SimpleNamespace(folder=tmp_path)))
+    found = {source["name"]: source for source in json.loads((tmp_path / "datapackage.json").read_text())["sources"]}
+    assert found["sentinel-2"]["used_for"] == "Mine"
+    assert found["scottish-lidar"]["credit"] == "Crown copyright, SEPA. Scottish Water"
+    assert "gaps" in found["os-terrain-50"]["used_for"]
+    assert "historic-environment-scotland-list" in found and "forestry-england" not in found

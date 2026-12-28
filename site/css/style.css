@@ -657,6 +657,50 @@ dd {
   color: var(--color-link);
   font-weight: 600;
 }
+#hint {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--w) + 12px);
+  right: 12px;
+  bottom: 48px;
+  width: fit-content;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding-left: 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 2px 10px var(--shade);
+}
+#hint p {
+  padding: 6px 0;
+}
+#hint kbd {
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-panel-bg);
+}
+#hint button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  color: var(--color-muted);
+}
+#hint button:hover {
+  color: var(--color-text);
+}
+#caption:not([hidden]) ~ #hint {
+  display: none; /* they have the same place */
+}
 #attrib {
   position: absolute;
   z-index: 2;
@@ -957,6 +1001,7 @@ dd {
   }
   #panel.up ~ #tools > div,
   #panel.up ~ #attrib,
+  #panel.up ~ #hint,
   #panel.up ~ #caption {
     display: none;
   }
@@ -965,6 +1010,15 @@ dd {
     right: 8px;
     bottom: calc(var(--sheet, 44%) + 34px);
     font-size: var(--text-base);
+  }
+  #hint {
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--sheet, 44%) + 34px);
+  }
+  #hint button {
+    width: 40px;
+    height: 40px;
   }
   #attrib .far {
     display: none;

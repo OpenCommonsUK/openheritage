@@ -29,4 +29,4 @@ These are in [guide.geojson](guide.geojson).
 - Portnaboe (`portnaboe`)
 - Aird Snout (`aird-snout`)
 
-Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): Grand Causeway, Middle Causeway, Little Causeway, Giant's Gate, cliffs, runkerry-cliffs, portnaboe-cliffs, eastern-headland, portnaboe-headland, eastern-cliffs.
+Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): Grand Causeway, Middle Causeway, Little Causeway, Giant's Gate, chimney-tops-red-band, port-reostan-red-band, cliffs, runkerry-cliffs, portnaboe-cliffs, eastern-headland, portnaboe-headland, eastern-cliffs.

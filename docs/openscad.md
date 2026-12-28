@@ -170,6 +170,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-timber` | Dark stained timber |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
+| `grass` | Rough grass, for a roof or a bank |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
 | `lead` | Sheet lead roofing |

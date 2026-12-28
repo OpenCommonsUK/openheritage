@@ -17,18 +17,28 @@ SIZE = 1  # metres from one height to the next
 SQUARE = 64  # metres along the squares that the map draws or leaves out
 STEEP = 46, 60  # degrees at which rock starts to show, and at which there is nothing else
 FRINGE = 3  # metres that the map draws beyond the rock, so that it runs into the ground
-# How each rock usually looks once it has weathered, in sunshine
+# How each rock usually looks once it has weathered, before the sun is put on it
 COLOURS = {
-    "basalt": "#5a544c", "gabbro": "#6b6863", "granite": "#9a8f86", "rhyolite": "#a08d80", "sandstone": "#a98a66",
+    "basalt": "#4e4943", "gabbro": "#6b6863", "granite": "#9a8f86", "rhyolite": "#a08d80", "sandstone": "#a98a66",
     "limestone": "#b3ac9b", "chalk": "#e4e0d3", "mudstone": "#857b6d", "conglomerate": "#94806c", "slate": "#6a6d72",
     "schist": "#87857d", "gneiss": "#8b8781", "quartzite": "#b0a89c", "marble": "#cdc9c0",
+    "residualMaterial": "#6c4637",
 }  # fmt: skip
+COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they cool
 
 
 def of(place):
     """The outline of each cliff on the grid, with its rock."""
     cliffs = [rock["properties"] | {"shape": rock["geometry"]} for rock in place.rocks if rock["properties"]["kind"] == "cliff"]
     return [(transform(shape(cliff["shape"]), place.grid.to_grid), cliff["rock"]) for cliff in cliffs]
+
+
+def whose(place, box, size):
+    """Which cliff each cell belongs to, by its place in the list, or -1. Where two overlap, it is the first of them."""
+    found = np.full(shape_of(box, size), -1, "i2")
+    for i, (outline, _) in enumerate(of(place)):
+        found[(found < 0) & (burn([outline], box, size) > 0)] = i
+    return found
 
 
 def bare(place, ground, box, size):
@@ -42,11 +52,11 @@ def bare(place, ground, box, size):
 
 def paint(place, picture, ground, box, size):
     """The ground with bare rock on its cliffs. A photograph from above hardly shows them, so their colour is a usual one."""
-    rock = bare(place, ground, box, size)
+    rock, which = bare(place, ground, box, size), whose(place, box, size)
     light = picture.mean(0)
     light = (light / np.maximum(ndimage.gaussian_filter(light, 8 / size), 1e-3)).clip(0.6, 1.5)  # what the photograph does show
-    for outline, kind in of(place):
-        shown = 0.85 * rock * (burn([outline], box, size) > 0)
+    for i, (_, kind) in enumerate(of(place)):
+        shown = 0.85 * rock * (which == i)
         picture = picture * (1 - shown) + colour(COLOURS[kind]) * light * shown
     return picture
 
@@ -58,9 +68,16 @@ def write(job):
         return
     ground = np.load(job.work / "laser.npz")["ground"]
     rock = bare(job.place, ground, job.extent, SIZE)
-    content = packed(job, *heights(job.extent, ground, rock), np.load(job.work / "whole-ground.npy", mmap_mode="r"))
+    picture = np.load(job.work / "whole-ground.npy", mmap_mode="r")
+    content = packed(job, *heights(job.extent, ground, rock), columnar(job.place, job.extent, SIZE), picture)
     path.write_text(json.dumps(content, separators=(",", ":")), encoding="utf-8")
     print(f"  cliffs: {content['n']:,} heights")
+
+
+def columnar(place, box, size):
+    """1 where the rock splits into columns, and 0 where it doesn't."""
+    splits = np.array([kind in COLUMNS for _, kind in of(place)] + [False], "f4")  # the last one is for -1, outside them all
+    return splits[whose(place, box, size)]
 
 
 def heights(box, ground, rock):
@@ -74,10 +91,10 @@ def heights(box, ground, rock):
     return x, y, height, -right, down, rock, drawn
 
 
-def packed(job, x, y, height, east, north, rock, drawn, picture):
+def packed(job, x, y, height, east, north, rock, drawn, columns, picture):
     """The heights as whole numbers, in squares. The ones along an edge are in both of the squares that it is between."""
     low, long = float(np.floor(height[drawn].min())), np.sqrt(east**2 + north**2 + 1)
-    lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "rock")}, []
+    lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "rock", "columns")}, []
     first = 0
     for top in range(0, drawn.shape[0], SQUARE):
         for left in range(0, drawn.shape[1], SQUARE):
@@ -90,9 +107,10 @@ def packed(job, x, y, height, east, north, rock, drawn, picture):
             lists["lean"].append(np.c_[(east / long)[part][here], (north / long)[part][here]] * 127)
             lists["colour"].append(sample(picture, job.extent, SIZE, x[part][here], y[part][here]).T)
             lists["rock"].append(rock[part][here] * 255)
+            lists["columns"].append(sample([columns], job.extent, SIZE, x[part][here], y[part][here])[0] * 255)
             squares.append([left, -top, first, len(row)])
             first += len(row)
-    kinds = {"at": "u1", "height": "<u2", "lean": "i1", "colour": "u1", "rock": "u1"}
+    kinds = {"at": "u1", "height": "<u2", "lean": "i1", "colour": "u1", "rock": "u1", "columns": "u1"}
     return {
         "n": first,
         "size": SIZE,

@@ -1,5 +1,5 @@
 import * as data from './data.js';
-import { escaped, inScript } from './layout.js';
+import { escaped, inScript, position } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
@@ -144,6 +144,7 @@ async function page(request, env, slug, latest, id) {
   const home = `https://openheritage.uk/place/${slug}`,
     url = thing ? `${home}/${id}` : home, // what is only known by its OpenStreetMap id counts as part of the place
     title = thing ? `${name}, ${place.name}` : name;
+  const geo = place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
   const head =
     `<link rel="canonical" href="${url}" />` +
@@ -151,6 +152,7 @@ async function page(request, env, slug, latest, id) {
     meta('property', 'og:title', title) +
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +
+    (!thing && geo ? position(geo) : '') +
     (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
   if (id === 'sources') {

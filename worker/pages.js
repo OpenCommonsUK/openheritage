@@ -1,7 +1,7 @@
 // The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
 import { listing } from '../site/js/credits.js';
 import { PAGE, byName, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, layout, link, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, inScript, layout, link, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -195,9 +195,11 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
   const main = `${breadcrumb([])}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
+<div class="count">
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
-${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
 ${showing.length > 1 ? sortForm : ''}
+</div>
+${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
 ${paged([...showing].sort(SORTS[sort][1]), url, part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${data(`${path}.json`)}`;
   return layout({
@@ -251,8 +253,10 @@ ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 </dl>
 ${data(`${path}.json`)}`;
   const [longitude, latitude] = place.at;
+  const geo = { latitude, longitude };
   const head =
     about(path, place.name, place.description, `${path}.json`) +
+    position(geo) +
     jsonLd({
       '@type': 'LandmarksOrHistoricalBuildings',
       '@id': `${SITE}${path}#place`,
@@ -260,7 +264,7 @@ ${data(`${path}.json`)}`;
       ...(names.length && { alternateName: names.map(([lang, name]) => ({ '@language': lang, '@value': name })) }),
       description: place.description,
       url: SITE + path,
-      geo: { '@type': 'GeoCoordinates', latitude, longitude },
+      geo: { '@type': 'GeoCoordinates', ...geo },
     });
   return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main });
 }

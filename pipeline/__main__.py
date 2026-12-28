@@ -6,6 +6,7 @@ import sys
 from .place import PLACES, Place, places
 
 HELP = """commands:
+  basic     make a place with everything that needs no drawing: its area, ground, trees and ordinary buildings
   start     begin a new building or a new place
   check     find mistakes and say how to fix them
   tidy      put files in the house style and rewrite the pages made from them
@@ -35,6 +36,12 @@ def main():
         "--at", nargs=2, type=float, metavar=("LATITUDE", "LONGITUDE"), help="where it is, if it isn't on OpenStreetMap"
     )
     start.add_argument("--ele", type=float, help="height of the ground above sea level in metres, if it hasn't been measured")
+
+    basic = commands.add_parser("basic", help="make a place with everything that needs no drawing")
+    basic.add_argument("place", help="a slug from data/places.geojson, such as merkland-cross")
+    basic.add_argument("--across", type=int, metavar="METRES", help="how wide its area is. 3000 if left out")
+    basic.add_argument("--walls", choices=("brick", "stone", "plaster", "wood"), help="what most buildings there are made of")
+    basic.add_argument("--roof", choices=("slate", "roof_tiles", "thatch", "lead"), help="what most roofs there are made of")
 
     check = commands.add_parser("check", help="find mistakes and say how to fix them")
     check.add_argument("places", nargs="*", help="slugs, such as clumber-park. All of them if left out")
@@ -87,6 +94,7 @@ def main():
 
     options = parser.parse_args()
     commands = {
+        "basic": run_basic,
         "start": run_start,
         "check": run_check,
         "tidy": run_tidy,
@@ -115,6 +123,30 @@ def run_start(options):
         print(f"✗ {problem}")
         return 1
     return 0
+
+
+def run_basic(options):
+    from .basic import basic
+    from .check import check
+    from .shapes import Problem
+    from .tidy import tidy
+
+    if options.across is not None and options.across < 200:
+        print("A place has to be at least 200 metres across")
+        return 2
+    materials = {kind: value for kind, value in (("walls", options.walls), ("roof", options.roof)) if value}
+    try:
+        said = basic(options.place, options.across, materials)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    tidy()
+    for line in said:
+        print(line)
+    for line in (problems := check([options.place]).problems):
+        print(f"✗ {line}")
+    print(f"Next: python3 -m pipeline landscape {options.place}, then python3 -m pipeline map {options.place}")
+    return 1 if problems else 0
 
 
 def run_check(options):

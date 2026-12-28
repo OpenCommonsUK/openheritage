@@ -24,7 +24,14 @@ let bar = async () => new Response('<nav>the bar</nav>');
 globalThis.fetch = () => bar();
 
 const page = {
-  place: { name: 'A Place', description: 'Bricks & "mortar"', schema_org: { name: '</script>' } },
+  place: {
+    name: 'A Place',
+    description: 'Bricks & "mortar"',
+    schema_org: {
+      name: '</script>',
+      '@graph': [{}, { '@id': 'https://openheritage.uk/place/a-place#place', geo: { latitude: 51.5, longitude: -0.12 } }],
+    },
+  },
   things: { 'the-barn': { name: 'The Barn', description: 'Oak & <thatch>', schema_org: { name: 'barn' } } },
   sources: { name: 'Sources', description: 'Who made it', schema_org: { name: 'data' } },
   walks: { 'the-lake': { name: 'The Lake', description: 'All the way round', schema_org: { name: 'walk' } } },
@@ -184,6 +191,7 @@ test('long lists are in pages', async () => {
 test('a place without a model has a page that says so', async () => {
   const text = await (await ask('/place/b-place', listed)).text();
   assert.match(text, /<h1>Bryn Castle<\/h1>[^]*lang="cy">Castell y Brŷn<[^]*doesn't have a 3D model yet/);
+  assert.match(text, /<meta name="geo.position" content="53; -3" \/><meta name="ICBM" content="53, -3" \/>/);
   const json = await (await ask('/place/b-place.json', listed)).json();
   assert.equal(json.url, 'https://openheritage.uk/place/b-place');
   assert.deepEqual([json.latitude, json.things, json.files], [53, [], {}]);
@@ -258,7 +266,8 @@ test('a place shows the map once everything is published', async () => {
   const text = await answer.text();
   assert.match(text, /^title A Place - OpenHeritage$/m);
   assert.match(text, /^#name A Place$/m);
-  assert.match(text, /<script type="application\/ld\+json">{"name":"\\u003c\/script>"}<\/script>/);
+  assert.match(text, /<script type="application\/ld\+json">{"name":"\\u003c\/script>","@graph":.+}<\/script>/);
+  assert.match(text, /<meta name="geo.position" content="51.5; -0.12" \/><meta name="ICBM" content="51.5, -0.12" \/>/);
   assert.match(text, /^html data-files https:\/\/files.openheritage.uk$/m);
   assert.match(text, /og:description" content="Bricks &#38; &#34;mortar&#34;"/);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place"/);
@@ -296,6 +305,7 @@ test('each thing in a place has a page of its own', async () => {
   assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place/the-barn.json" title="JSON">'));
   assert.match(text, /^#detail .*<h1>The Barn<\/h1><p>Oak &#38; &#60;thatch&#62;<\/p>/m);
   assert.match(text, /ld\+json">{"name":"barn"}/);
+  assert.doesNotMatch(text, /geo.position|ICBM/); // that is where the whole place is
   for (const path of ['/place/a-place/no-barn', '/place/a-place/constructor']) assert.equal((await ask(path, files)).status, 404);
   assert.equal((await ask('/place/a-place/the-barn/', files)).headers.get('location'), '/place/a-place/the-barn');
 });

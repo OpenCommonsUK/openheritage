@@ -234,6 +234,7 @@ async function start() {
     $('main-content').scrollTop = top;
   } else follows(false);
   if (!S.moved) go(D.view, 6500);
+  hint();
 }
 const tiles = () => `ground://{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
 function pad() {
@@ -281,6 +282,57 @@ function compass() {
   const button = document.querySelector('.maplibregl-ctrl-compass');
   button.title = 'Face north, or turn back';
   button.setAttribute('aria-label', button.title);
+}
+// Says how to turn the map, which nothing on the screen shows, on the first few visits or until somebody does it or closes this.
+// How often it has been shown is the only thing kept in the browser, and opencommons.uk/privacy says so.
+function hint() {
+  const ENOUGH = 3,
+    kept = 'times-shown-how-to-turn';
+  let times = 0;
+  const keep = (n) => {
+    times = n;
+    try {
+      localStorage.setItem(kept, n);
+    } catch {} // some browsers don't allow it, and then it is shown every time
+  };
+  try {
+    times = +localStorage.getItem(kept) || 0;
+  } catch {}
+  if (times >= ENOUGH) return;
+  const key = (textContent) => el('kbd', { textContent }),
+    mac = /mac/i.test(navigator.userAgentData?.platform || navigator.platform),
+    words = matchMedia('(pointer: coarse)').matches
+      ? ['Twist two fingers to turn the map. Slide both up or down to tilt it.']
+      : [
+          'Hold ',
+          key(mac ? '⌃ Control' : 'Ctrl'),
+          ' and drag to turn and tilt the map, or use ',
+          key('Shift'),
+          ' and the arrow keys.',
+        ];
+  let done = false;
+  const box = $('hint'),
+    end = () => {
+      if (done) return;
+      done = box.hidden = true;
+      keep(ENOUGH);
+      map.triggerRepaint();
+    },
+    turned = (e) => {
+      if (e.originalEvent) end(); // and not when the map was flown somewhere
+    },
+    show = () => {
+      if (done) return;
+      box.hidden = false;
+      keep(times + 1);
+      map.triggerRepaint();
+    };
+  $('hinttext').replaceChildren(...words);
+  $('hintclose').onclick = end;
+  map.on('rotatestart', turned);
+  map.on('pitchstart', turned);
+  // It comes once the map has arrived.
+  setTimeout(() => (map.isMoving() ? map.once('moveend', show) : show()), 500);
 }
 // steady the frame rate on slower machines by drawing a little less
 function pace() {
@@ -373,12 +425,12 @@ function labels() {
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
-  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, S.season].join();
+  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, S.season, $('hint').hidden].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
     const { left, top } = $('stage').getBoundingClientRect();
-    controls.boxes = [$('past'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
+    controls.boxes = [$('past'), $('hint'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
       .map((n) => n.getBoundingClientRect())
       .filter((r) => r.width)
       .map((r) => [r.left - left, r.top - top, r.right - left, r.bottom - top]);
@@ -459,6 +511,14 @@ function slugOf(q) {
   if (q.walk) return D.walks.find((w) => w.id === q.walk).address;
   if (/^[nwr]\d+$/.test(q.id) || D.others?.some((b) => b.id === q.id)) return q.id;
 }
+// What we have our own facts about has them at the same address with .json after it. Other things on the map are only OpenStreetMap's.
+const dataLink = (path) =>
+  el(
+    'ul',
+    { className: 'data-links' },
+    el('li', {}, el('a', { className: 'format-json', href: `${path}.json`, textContent: 'JSON' })),
+  );
+const hasData = (slug) => !!slug && !/^[nwr]\d+$/.test(slug);
 // The opposite. An OpenStreetMap id can only be looked up once the model has loaded.
 function named(slug) {
   if (D.guide.some((p) => p.id === slug)) return { place: slug };
@@ -485,6 +545,7 @@ function visit(q, title, replace = false) {
     state = !q || slug ? null : q.photo ? { photo: q.photo } : q.id ? { id: q.id } : { plant: 1 };
   if (path + JSON.stringify(state) !== spot()) history[replace ? 'replaceState' : 'pushState'](state, '', path);
   at = spot();
+  document.querySelector('link[type="application/json"]')?.setAttribute('href', `${hasData(slug) ? path : HOME}.json`);
   document.title = `${title ? title + ', ' : ''}${D.name} - OpenHeritage`;
 }
 // Shows what the address says.
@@ -554,38 +615,31 @@ function lists() {
   const box = $('lists');
   box.replaceChildren();
   const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no', textContent: '3D' });
+  const section = (title, rows, under) => {
+    if (!rows.length) return; // a small place has only one or two of these
+    const note = under ? el('p', { className: 'under', textContent: under }) : '';
+    box.append(el('section', {}, el('h2', { textContent: title }), note, el('ul', {}, ...rows)));
+  };
   for (const [g, t] of [
     ['Gardens', 'Gardens'],
     ['Buildings', 'Buildings and gates'],
     ['Landscape', 'Landscape'],
     ['Former', 'Former buildings'],
   ])
-    box.append(
-      el(
-        'section',
-        {},
-        el('h2', { textContent: t }),
-        el(
-          'ul',
-          {},
-          ...D.guide
-            .filter((p) => p.group === g)
-            .map((p) =>
-              row(first(p), p.name, p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '), {
-                place: p.id,
-              }),
-            ),
+    section(
+      t,
+      D.guide
+        .filter((p) => p.group === g)
+        .map((p) =>
+          row(first(p), p.name, p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '), {
+            place: p.id,
+          }),
         ),
-      ),
     );
-  box.append(
-    el(
-      'section',
-      {},
-      el('h2', { textContent: 'Walks' }),
-      el('p', { className: 'under', textContent: 'Routes from OpenStreetMap' }),
-      el('ul', {}, ...D.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id }))),
-    ),
+  section(
+    'Walks',
+    D.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id })),
+    'Routes from OpenStreetMap',
   );
   const order = [...new Set(D.guide.flatMap((p) => p.photos))],
     rank = (i) => {
@@ -639,11 +693,7 @@ function lists() {
       {},
       el('h2', { textContent: 'Data' }),
       el('p', { textContent: 'Facts, plants, sources and 3D models, for your own maps and programs.' }),
-      el(
-        'ul',
-        { className: 'data-links' },
-        el('li', {}, el('a', { className: 'format-json', href: `${HOME}.json`, textContent: 'JSON' })),
-      ),
+      dataLink(HOME),
     ),
     el(
       'footer',
@@ -681,7 +731,7 @@ const osmLinks = (ids) =>
   );
 const listLinks = (entries) => many((entries || []).map((n) => (listing(n) ? link(listing(n), n) : n)));
 const ending = (p) => `${p.former.end[0].toUpperCase() + p.former.end.slice(1)} in ${p.former.ended}`;
-// Opens an issue on GitHub with the name already filled in. Left out while the repository is private.
+// Opens an issue on GitHub with the name already filled in. Left out if there is no REPOSITORY.
 const fix = (name) => {
   if (!REPOSITORY) return '';
   const about = new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name });
@@ -1027,6 +1077,8 @@ function open(q, move = true, replace = false) {
     mark({ geo: f.geo, built: f.built });
     if (move) go(viewOf(q.id));
   }
+  const slug = slugOf(q);
+  if (hasData(slug)) inn.append(dataLink(`${HOME}/${slug}`));
   kids.push(inn);
   box.replaceChildren(...kids);
   sayWhen();
