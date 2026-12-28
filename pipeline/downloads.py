@@ -12,7 +12,7 @@ from shapely import set_precision, unary_union
 from shapely.geometry import mapping, shape
 
 from .geo import to_lonlat
-from .place import DATA, organisations, place_list, places, read
+from .place import DATA, organisations, place_list, places, read, read_package
 
 SITE = "https://openheritage.uk"
 LICENCE = {
@@ -93,7 +93,7 @@ def every_place(shown):
     for slug, feature in place_list().items():
         links = _links(slug) if slug in shown else {}
         features.append(feature | {"properties": _with_names(feature["properties"]) | links})
-    sources = read(DATA / "datapackage.json")["sources"]
+    sources = read_package(DATA / "datapackage.json")["sources"]
     top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(sources)}
     return _dump({**top, "features": features})
 
@@ -105,7 +105,7 @@ def every_organisation():
         theirs = [f["properties"]["country"] for f in place_list().values() if slug in f["properties"]["organisations"]]
         records = [_record(entry) for entry in organisation.get("org_ids", [])]
         found.append({**organisation, "places": len(theirs), "countries": sorted(set(theirs)), "records": records})
-    sources = read(DATA / "datapackage.json")["sources"]
+    sources = read_package(DATA / "datapackage.json")["sources"]
     top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(sources)}
     return _dump({**top, "organisations": found})
 
