@@ -135,6 +135,22 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.equal((await ask('/nation/wales/?page=2', listed)).headers.get('location'), '/nation/wales?page=2');
 });
 
+test('the places of a nation or an organisation can be sorted, and the choice is in the address', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  const order = async (path) => [...(await text(path)).matchAll(/<b><a href="\/place\/([a-c])/g)].map(([, id]) => id).join('');
+  assert.equal(await order('/organisation/b-trust'), 'cb');
+  assert.equal(await order('/organisation/b-trust?sort=area'), 'cb'); // Tyrone, then Wales, which stands in for its area
+  assert.equal(await order('/organisation/a-trust'), 'ba');
+  assert.equal(await order('/organisation/a-trust?sort=area'), 'ab');
+  assert.equal(await order('/organisation/a-trust?sort=3d'), 'ab');
+  assert.equal(await order('/organisation/a-trust?sort=constructor'), 'ba');
+  const sorted = await text('/organisation/a-trust?sort=area');
+  assert.match(sorted, /<a href="\/organisation\/a-trust\?sort=area" aria-current="true">Area<\/a>/);
+  assert.match(sorted, /<a href="\/organisation\/a-trust\?nation=wales&#38;sort=area">Wales/);
+  assert.match(sorted, /rel="canonical" href="https:\/\/openheritage.uk\/organisation\/a-trust"/);
+  assert.doesNotMatch(await text('/organisation/b-trust'), /3D models first/); // it has none
+});
+
 test('long lists are in pages', async () => {
   const [, , last] = listed['places.geojson'].features;
   const features = Array.from({ length: 101 }, (_, i) => ({
