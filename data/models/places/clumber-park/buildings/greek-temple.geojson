@@ -34,5 +34,5 @@
     "view": {"center": [-1.05727959, 53.26411], "zoom": 20.8, "pitch": 79, "bearing": 148},
     "ground_view": {"center": [-1.0573, 53.26413], "zoom": 20.1, "pitch": 80, "bearing": 140}
   },
-  "model": {"file": "greek-temple.scad", "turn": 222.2}
+  "model": {"file": "greek-temple.scad", "turn": 42.2}
 }
