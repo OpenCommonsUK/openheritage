@@ -21,7 +21,7 @@ Revert the pull request. The place is built again as it was before, and sent. To
 
 ## The ground, trees and photographs
 
-These come from laser surveys and satellite pictures, take much longer to make and rarely change, so a merge doesn't make them again. After merging a change to a garden, a walk, a place's settings or `pipeline/landscape/`, open the [Publish workflow](../../../actions/workflows/publish.yml), press "Run workflow" and type the place's name. It downloads the source data, makes everything from the start and sends it, then deletes the downloads. Nobody has to upload anything.
+These come from laser surveys and satellite pictures, take much longer to make and rarely change, so a merge doesn't make them again. After merging a change to a garden, a walk, a place's settings or `pipeline/landscape/`, open the [Publish workflow](../../../actions/workflows/publish.yml), press "Run workflow" and type the place's name, or several with spaces between. Up to 15 are made side by side, and one that fails doesn't stop the others. It downloads the source data, makes everything from the start and sends it, then deletes the downloads. Nobody has to upload anything.
 
 The same can be done on any computer with the key to the bucket, set as in [Setting it up](#setting-it-up):
 
@@ -32,6 +32,12 @@ python3 -m pipeline publish clumber-park --landscape
 ```
 
 They have folders and versions of their own, so publishing models never touches them. A place appears on the map once its models, landscape and photographs have all been sent.
+
+### OpenStreetMap
+
+The free servers that answer questions about OpenStreetMap are often too busy, and making many places would be unfair on them. So we keep a copy of the data around every place, cut into squares, in `sources/openstreetmap/` on files.openheritage.uk. The [OpenStreetMap workflow](../../../actions/workflows/openstreetmap.yml) makes it from Geofabrik's file of the United Kingdom. Run it every few months, or after adding places. A place that the copy doesn't cover still uses the free servers.
+
+To use an edit that you have just made on OpenStreetMap, run the workflow a day later, delete `build/downloads/<place>/osm.json`, and make the place again.
 
 ## The site
 
@@ -60,7 +66,7 @@ The "Suggest a fix" links go to the repository named by `REPOSITORY` in [site/js
 
 Everything that reaches `main` goes live, so only maintainers can put it there.
 
-- **`main` has two sets of rules**, in Settings, then Rules. One needs a pull request approved by someone who can write here, and lets repository admins past. The other stops everyone, admins too, from deleting `main` or rewriting its history.
+- **`main` has two sets of rules**, in Settings, then Rules. One needs a pull request, which only someone who can write here can merge, and lets repository admins past. It asks for no approval, because GitHub doesn't let people approve their own pull requests. If more people are given write access, set its required approvals to 1. The other stops everyone, admins too, from deleting `main` or rewriting its history.
 - **A pull request from a fork** is checked without any secret, after a maintainer lets the check run. Nothing it makes is published.
 - **Cloudflare** only builds `main`. Turning on its preview builds would run code from other branches with a Cloudflare key, so leave them off.
 
