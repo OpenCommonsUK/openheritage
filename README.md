@@ -14,6 +14,7 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 
 | Folder | What it holds |
 | --- | --- |
+| [data/sources.json](data/sources.json) | Sources that many places use, with their licences and credits |
 | [data/places.geojson](data/places.geojson) | Every place, one line each: name, who looks after it, where it is |
 | [data/organisations.json](data/organisations.json) | The bodies that look after them |
 | [data/models/places/](data/models/places) | A folder for each place that has models, with a file for each important building |

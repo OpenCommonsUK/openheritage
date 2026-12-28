@@ -35,6 +35,7 @@ python3 -m pipeline                 # lists the commands
 ```
 data/places.geojson                    every place, one line each, in order of id
 data/organisations.json                who looks after them, in order of id
+data/sources.json                      sources that many places use, in order of name
 data/models/places/<slug>/
   README.md                            which file is which building (made)
   place.json                           what the build needs to know
@@ -62,7 +63,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, with others beside it, such as `name:cy` for Welsh. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
-3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`.
+3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`. If it is in `data/sources.json`, give only its `name`, what it was `used_for` and when you `accessed` it. If not, give its `title`, `license` and the rest too.
 4. Run `tidy`, then `check`.
 
 ## Add or improve a building
@@ -143,7 +144,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 
 1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
 2. Run `python3 -m pipeline start <slug>`.
-3. Add the sources you use to `datapackage.json`.
+3. Add the sources you use to `datapackage.json`, with the date you `accessed` each one. The date can't be worked out later.
 4. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
 5. If you learnt something that would help the next person, write it in a `LESSONS.md` in the place's folder.
 
