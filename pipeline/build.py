@@ -5,20 +5,18 @@ import json
 
 import numpy as np
 
+from .changed import shared
 from .downloads import MEASURED, SITE, attribution, write_downloads
 from .gltf import write_glb
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
 from .scene import Scene
+from .shapes import Problem
 
 BUILD = ROOT / "build"
 NEAR, FAR = (100, 25)  # steps to the metre for features under and over 325 m from their middle
-HERE = {
-    "model": ".",
-    "landscape": "landscape",
-    "photo": "photos",
-}  # where the map finds each kind. publish.py uses other folders
+HERE = {"model": ".", "landscape": "landscape", "photo": "photos"}  # where the map finds each kind. publish.py uses other folders
 FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
 
 
@@ -26,6 +24,7 @@ def build(slug):
     """Write one place's files, and say what was written."""
     place = Place(PLACES / slug)
     scene = Scene(place).everything()
+    _check_named(slug, scene)
     folder = BUILD / slug
     folder.mkdir(parents=True, exist_ok=True)
     page = make_page(place, scene)
@@ -45,6 +44,13 @@ def build(slug):
     return written
 
 
+def _check_named(slug, scene):
+    """changed.py finds what a place uses by looking for its name, so a material can't be drawn without being named somewhere."""
+    drawn = {scene.materials[i] for i in np.unique(scene.mesh.arrays()[2])}
+    if missed := sorted(drawn - {path.parent.name for path in shared(slug)}):
+        raise Problem(f"{slug} uses {', '.join(missed)}, but none of its files has that name written in full")
+
+
 def notice(place):
     """The licence and credit that every copy of a model carries."""
     return f"Open Database License 1.0. {attribution(f'{SITE}/place/{place.slug}/sources')}"
@@ -58,9 +64,8 @@ def write_map_model(path, scene):
     uvs = uvs - (np.floor(uvs.min(1) / repeats) * repeats)[:, None]  # whole repeats taken off, so the numbers stay small
     small_points, small_uvs = np.zeros(points.shape, "<i2"), np.zeros(uvs.shape, "<i2")
     frames = []
-    for i in range(len(scene.mesh.ids)):
-        mine = features == i
-        if not mine.any():
+    for mine in scene.mesh.by_feature():
+        if not len(mine):
             frames.append([0, 0, 0, NEAR, FINE])
             continue
         corners = points[mine].reshape(-1, 3)

@@ -1,27 +1,55 @@
 # Publishing
 
-Finished models are never kept in git. When a change is merged, [a workflow](../.github/workflows/publish.yml) builds them and puts them on Cloudflare R2, at files.openheritage.uk, where the map reads them.
+Finished models are never kept in git. When a change is merged, [the Publish workflow](../.github/workflows/publish.yml) builds whatever it affects and puts it on Cloudflare R2, at files.openheritage.uk, where the map reads it. Nobody has to start anything.
 
 ## What happens after a merge
 
-1. The workflow looks at what has changed since the last time it finished. A change to one place builds that place. A change to `data/models/shared/`, `schemas/` or `pipeline/` could show up anywhere, so it builds every place.
-2. Only files that came out different are sent. Every file keeps one address, such as `https://files.openheritage.uk/place/clumber-park/photo/thumbs.json`.
-3. The [schemas](../schemas) are sent too, because every data file links to the one it follows.
-4. `place/clumber-park/latest.json` gets a new version for that kind of file. The map reads it first, so visitors see the change within a minute or so.
+1. The workflow works out a fingerprint of everything that each place is made from. Those that the public map was made from are kept there, in each place's `latest.json`. Where the two are different, the place is out of date. `python3 -m pipeline waiting` shows the same list on any computer.
+2. A place whose **models or data files** are out of date is checked, built and sent, which takes a minute or two.
+3. A place whose **ground, trees or photographs** are out of date has those made first, which takes 5 to 15 minutes, or longer if it has many new photographs. Up to 15 places are made side by side. Its models wait, and everything goes at the same time, so that nobody sees a new garden on old grass.
+4. Only files that came out different are sent. Every file keeps one address, such as `https://files.openheritage.uk/place/clumber-park/photo/thumbs.json`. The [schemas](../schemas) are sent too, because every data file links to the one it follows.
+5. `place/clumber-park/latest.json` is written last, with a new version for each kind of file and what it was made from. The map reads it first, so visitors see the change within a minute or so.
+6. The workflow asks openheritage.uk for the place, as a visitor would, and fails if it doesn't get the new version.
 
 Copies of files are kept in Cloudflare and in browsers for up to an hour. So that nobody gets some old files and some new ones, the map adds the version to the addresses it asks for, as in `thumbs.json?v=3b9eb46468804a59`. R2 takes no notice of it, but it means that a copy from before the change is never used. Anyone else can leave it off, and may get a file that is up to an hour old.
 
 A map that somebody already has open could still mix the two until they reload it, because it fetches more of the ground as they move around.
 
-If a run fails, the next one picks up everything it missed. To publish again without a merge, open the workflow on GitHub and press "Run workflow".
+## What a change affects
+
+| A change to | Builds again |
+| --- | --- |
+| A place's files, or its line in `data/places.geojson` | That place |
+| Its gardens, rocks, walks, area, settings or measured buildings, or the shape or position of a building | Its ground and trees too |
+| Which photographs it has | Its photographs too |
+| A shared material or part | The places whose files, or the code that draws, have its name in them. A new one affects none |
+| The shape library, a plant, or the code that `build` uses | The models of **every place** |
+| The code in `pipeline/landscape/` | Nothing by itself. See below |
+| Anything else, such as the preview, the check or a schema | Nothing |
+
+Building the models of every place is shared out between up to ten computers. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
+
+A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's from the start.
+
+### After a change to the code that makes landscapes
+
+Making every landscape again could take more than a day, once there are thousands, and would download a few GB for each place, so a change to that code leaves them as they are. The Publish workflow lists every place that was made by older code, in the summary of each run. To make some of them again, open the [Publish workflow](../../../actions/workflows/publish.yml), press "Run workflow" and type their names with spaces between, or `old` for all of them.
+
+## When something goes wrong
+
+The run is marked as failed, GitHub emails whoever merged the change, and the top of the run's page says which place it was and why. The other places are still sent. The place itself stays as it was, and stays out of date, so it is tried again by the next merge, by a run early every morning, or when somebody presses "Re-run failed jobs".
+
+Merges can come as close together as you like. Only one job sends at a time, and the others queue. Two runs never make the same place's landscape at once: the second waits, then looks whether there is anything left to do. If a place changes again while its landscape is being made, the older one isn't sent.
+
+If a run says that a place was sent but visitors don't get it, the files are on R2 and something between them and the visitor is wrong, so look at Cloudflare.
 
 ## Undo a change
 
-Revert the pull request. The place is built again as it was before, and sent. To undo a change to the ground, trees or photographs, make them again too, as below. Files that are no longer made stay where they are until somebody deletes them.
+Revert the pull request. The place is made again as it was before, and sent. Files that are no longer made stay where they are until somebody deletes them.
 
 ## The ground, trees and photographs
 
-These come from laser surveys and satellite pictures, take much longer to make and rarely change, so a merge doesn't make them again. After merging a change to a garden, a walk, a place's settings or `pipeline/landscape/`, open the [Publish workflow](../../../actions/workflows/publish.yml), press "Run workflow" and type the place's name, or several with spaces between. Up to 15 are made side by side, and one that fails doesn't stop the others. It downloads the source data, makes everything from the start and sends it, then deletes the downloads. Nobody has to upload anything.
+These come from laser surveys and satellite pictures. The workflow downloads the source data, makes everything from the start and sends it, then deletes the downloads.
 
 The same can be done on any computer with the key to the bucket, set as in [Setting it up](#setting-it-up):
 
@@ -31,13 +59,13 @@ python3 -m pipeline landscape clumber-park
 python3 -m pipeline publish clumber-park --landscape
 ```
 
-They have folders and versions of their own, so publishing models never touches them. A place appears on the map once its models, landscape and photographs have all been sent.
+They have folders and versions of their own, so publishing only the models never touches them. A place appears on the map once its models, landscape and photographs have all been sent.
 
 ### OpenStreetMap
 
 The free servers that answer questions about OpenStreetMap are often too busy, and making many places would be unfair on them. So we keep a copy of the data around every place, cut into squares, in `sources/openstreetmap/` on files.openheritage.uk. The [OpenStreetMap workflow](../../../actions/workflows/openstreetmap.yml) makes it from Geofabrik's file of the United Kingdom. Run it every few months, or after adding places. A place that the copy doesn't cover still uses the free servers.
 
-To use an edit that you have just made on OpenStreetMap, run the workflow a day later, delete `build/downloads/<place>/osm.json`, and make the place again.
+To use an edit that you have just made on OpenStreetMap, run the workflow a day later, then run the Publish workflow with the place's name.
 
 ## The site
 
@@ -48,7 +76,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 - **[worker/pages.js](../worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson` and `organisations.json`, so a change to either list shows within about ten minutes of being published.
 - **`site/img/places/`** can hold a picture of a place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. A place without one is listed without a picture.
 - **`site/img/share/`** can hold a picture for links to a place that are shared in messages and on social media, 1200 by 630 pixels, as `<slug>.jpg`. A place without one uses `openheritage.jpg`.
-- **Scripts and styles** are at an address with a version in it, such as `/v/3b9eb4646880/js/main.js`, which browsers keep for a year. [worker/version.mjs](../worker/version.mjs) makes the version from what is in the files, so it only changes when one of them does. Only the version that is live is there. A page that asks for another one loads itself again, so nobody gets some old files and some new ones.
+- **Scripts and styles** are at an address with a version in it, such as `/v/3b9eb4646880/js/main.js`, which browsers keep for a year. [worker/version.mjs](../worker/version.mjs) makes the version from what is in the files, so it only changes when one of them does. Only the version that is live is there. A deploy takes a few seconds to reach all of Cloudflare, so a page can ask for a version that isn't there yet, or has gone. It then loads itself again until the two match, so nobody gets some old files and some new ones.
 - **Safety headers**, such as the one that stops other sites from showing ours in a frame, are in `worker/index.js` and again in `site/_headers`, for the files that are served as they are. They turn off the camera, the microphone and the visitor's location. If the map ever needs one of those, change it in both.
 - **[site/llms.txt](../site/llms.txt)** tells AI assistants what is here. Change it when an address on [the page about the data](https://openheritage.uk/data) changes. `/.well-known/security.txt` comes from the Worker and lasts a year from the last deploy.
 - **files.openheritage.uk** is the `openheritage-builds` bucket itself. The map loads its big files from there, and Cloudflare keeps copies for an hour.

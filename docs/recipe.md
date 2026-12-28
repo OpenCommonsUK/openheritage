@@ -93,4 +93,4 @@ Every one of these has to be true:
 
 Open one pull request with the place's name. Say what is drawn, what is guessed and what you left out, and add a picture of the map for each main thing. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
 
-Then look at the public page once it is merged and published.
+Merging publishes it, with its ground, trees and photographs, in about 15 minutes. Then look at the public page.

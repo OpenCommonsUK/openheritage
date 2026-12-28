@@ -8,6 +8,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 from site_answers import publish_into
 
+from pipeline.place import PLACES, Place
+from pipeline.scene import Scene
+
 
 @pytest.fixture
 def zipped():
@@ -58,6 +61,13 @@ def on_the_web(monkeypatch):
 
 
 @pytest.fixture(scope="session")
-def published(tmp_path_factory):
-    """Every file that is published, by its name. Clumber Park is drawn for this, which takes a minute, so it is done once."""
-    return publish_into(tmp_path_factory.mktemp("published"))
+def clumber():
+    """Clumber Park, and a scene with everything in it. Drawing it takes half a minute, so every test shares it."""
+    place = Place(PLACES / "clumber-park")
+    return place, Scene(place).everything()
+
+
+@pytest.fixture(scope="session")
+def published(tmp_path_factory, clumber):
+    """Every file that is published, by its name."""
+    return publish_into(tmp_path_factory.mktemp("published"), clumber[0])

@@ -14,18 +14,18 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
+  check: # the shared files and the code
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # to see what the pull request changes
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: pip
+          cache-dependency-path: requirements*.txt
       - uses: actions/setup-node@v7 # draws the OpenSCAD files
         with:
           node-version: 24
@@ -34,9 +34,101 @@ jobs:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
       - run: pip install -r requirements.txt -r requirements-landscape.txt
-      - name: Check the files
-        run: python3 -m pipeline check --online
+      - name: Check the shared files
+        run: python3 -m pipeline check --shared
       - name: Test the pipeline
         run: python3 -m pytest -q
       - name: Test the site's Worker
         run: npm test
+
+  changed: # which places this could make a difference to. After a merge, the Publish workflow checks them instead
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      shares: ${{ steps.look.outputs.shares }}
+      landscape: ${{ steps.look.outputs.landscape }}
+    steps:
+      - uses: actions/checkout@v7 # the pull request merged into main
+        with:
+          fetch-depth: 2 # and main without it
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - id: look
+        name: See which places it changes
+        run: |
+          set -o pipefail
+          python3 -m pipeline changed HEAD^1 --outputs "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  places: # those places, shared out between up to ten computers
+    name: ${{ matrix.places }}
+    needs: changed
+    if: needs.changed.outputs.shares != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false # so that everything that is wrong is said at once
+      matrix:
+        include: ${{ fromJSON(needs.changed.outputs.shares) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - run: pip install -r requirements.txt
+      - name: Check the places
+        env:
+          PLACES: ${{ matrix.places }}
+          ONLINE: ${{ matrix.online && '--online' || '' }} # only needed when a place's own files are different
+        run: python3 -m pipeline check $PLACES $ONLINE
+      - name: Build the places
+        env:
+          PLACES: ${{ matrix.places }}
+        run: python3 -m pipeline build $PLACES
+
+  landscape: # a try at the smallest place, when the code that makes landscapes is different
+    needs: changed
+    if: needs.changed.outputs.landscape
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache@v6
+        with:
+          path: build/downloads/country
+          key: country-${{ hashFiles('pipeline/landscape/country.py') }}
+      - run: pip install -r requirements-landscape.txt
+      - name: Make the ground, trees and photographs
+        env:
+          PLACE: ${{ needs.changed.outputs.landscape }}
+        run: python3 -m pipeline landscape "$PLACE"
