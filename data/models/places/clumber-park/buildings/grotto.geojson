@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "grotto",
-  "geometry": {"type": "Point", "coordinates": [-1.06974967, 53.25884182]},
+  "geometry": {"type": "Point", "coordinates": [-1.06973678, 53.25882903]},
   "properties": {
     "name": "The Grotto",
     "group": "Buildings",
@@ -12,16 +12,16 @@
     "start_date": "1765~",
     "ele": 32.9,
     "description": "A small stone garden building with open arches on three sides, close to the cascade at the head of the lower lake.",
-    "how": "Outline from OpenStreetMap. The rough rock piers, open arches and ivy are drawn from photographs, and the height is an estimate.",
+    "how": "The size is from OpenStreetMap, moved a metre so that its front stands at the edge of the water in the laser survey. The rough stone, ivy and the arch on the left are drawn from photographs. Bushes hide most of the arch on the right, so it is drawn to match, and the height is an estimate.",
     "evidence": {
-      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"], "note": "The front is at the edge of the water"},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
       "heights": {"basis": "guess", "note": "Height"},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "1763/1767", "sources": ["parks-and-gardens-uk"]}]}
     },
     "photos": ["commons-13192616", "commons-13192617", "commons-109848432"],
-    "view": {"center": [-1.06974779, 53.25882334], "zoom": 20.8, "pitch": 75, "bearing": 40}
+    "view": {"center": [-1.06973678, 53.25882903], "zoom": 20.8, "pitch": 75, "bearing": 200}
   },
-  "model": {"file": "grotto.scad", "turn": -52}
+  "model": {"file": "grotto.scad", "turn": 128}
 }

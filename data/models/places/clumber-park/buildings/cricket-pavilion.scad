@@ -1,6 +1,6 @@
 use <openheritage-1.scad>
 
-// Plan and roof heights are from the laser survey. Thatch, chequered walls and porch are drawn from photographs.
+// Plan and roof heights are from the laser survey. Thatch, chequered ends, dark front and porch are drawn from photographs.
 // The long roof runs along y, and the porch looks towards the pitch, minus x.
 FROM = [-0.9, -7.4];
 TO = [5, 3.9];
@@ -39,12 +39,19 @@ module main_building() {
   size = TO - FROM;
   material("brick") box([FROM[0], FROM[1], -0.8], [TO[0], TO[1], FLOOR]);
   openings() {
-    material("split-branches") translate([(FROM[0] + TO[0]) / 2, FROM[1], 0]) slab(size[1])
-      polygon([[-size[0] / 2, FLOOR - 0.01], [size[0] / 2, FLOOR - 0.01], [size[0] / 2, EAVES], [0, RIDGE], [-size[0] / 2, EAVES]]);
+    union() {
+      material("split-branches") translate([(FROM[0] + TO[0]) / 2, FROM[1], 0]) slab(size[1])
+        polygon([[-size[0] / 2, FLOOR - 0.01], [size[0] / 2, FLOOR - 0.01], [size[0] / 2, EAVES], [0, RIDGE], [-size[0] / 2, EAVES]]);
+      material("dark-timber") {  // the front is dark all over, with posts and rails
+        box([FROM[0] - 0.03, FROM[1], FLOOR - 0.01], [FROM[0] + 0.05, TO[1], EAVES]);
+        for (y = [FROM[1] : size[1] / 8 : TO[1] + 0.01]) box([FROM[0] - 0.09, max(FROM[1], y - 0.07), FLOOR - 0.01], [FROM[0], min(TO[1], y + 0.07), EAVES]);
+        for (z = [FLOOR, 1.55]) box([FROM[0] - 0.08, FROM[1], z - 0.01], [FROM[0], TO[1], z + 0.13]);
+      }
+    }
     stand(FROM, [TO[0], FROM[1]]) translate([size[0] / 2, 0, 1.15]) sash();
     stand(TO, [FROM[0], TO[1]]) translate([size[0] / 2, 0, 1.15]) sash();
     for (along = [2, 5.6, 9.2]) stand([TO[0], FROM[1]], TO) translate([along, 0, 1.15]) sash();
-    for (along = [1.6, 9.8]) stand([FROM[0], TO[1]], FROM) translate([along, 0, 1.15]) sash();
+    for (along = [1.6, 9.8]) stand([FROM[0], TO[1]], FROM) translate([along, 0, 0.75]) opening("flat", 0.85, 0.75, depth = 0.06, fill = "louvres", sides = "dark-timber");
     stand([FROM[0], TO[1]], FROM) translate([5.7, 0, FLOOR]) opening("flat", 1.1, 1.95, depth = 0.1, fill = "door", sides = "dark-timber");
   }
   translate([(FROM[0] + TO[0]) / 2, TO[1] + 0.45, 0]) rotate(-90) thatch(size[1] + 0.9, size[0], RIDGE);
@@ -54,7 +61,7 @@ module porch() {
   wide = PORCH[2] - PORCH[1];
   material("brick") box([PORCH[0], PORCH[1], -0.8], [FROM[0] + 0.05, PORCH[2], FLOOR - 0.04]);
   material("timber") box([PORCH[0], PORCH[1], FLOOR - 0.05], [FROM[0] + 0.05, PORCH[2], FLOOR]);
-  material("split-branches") {
+  material("dark-timber") {
     stand([PORCH[0], PORCH[2]], [PORCH[0], PORCH[1]]) slab(0.1) polygon([[0, 2.4], [wide, 2.4], [wide / 2, PORCH_RIDGE]]);
     for (y = [PORCH[1], PORCH[2] - 0.1]) box([PORCH[0] + 0.1, y, FLOOR - 0.01], [FROM[0] + 0.05, y + 0.1, EAVES]);
   }
