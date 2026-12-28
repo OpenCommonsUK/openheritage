@@ -1,7 +1,7 @@
 // The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
 import { listing } from '../site/js/credits.js';
 import { PAGE, byName, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, layout, link, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, inScript, layout, link, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -251,8 +251,10 @@ ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 </dl>
 ${data(`${path}.json`)}`;
   const [longitude, latitude] = place.at;
+  const geo = { latitude, longitude };
   const head =
     about(path, place.name, place.description, `${path}.json`) +
+    position(geo) +
     jsonLd({
       '@type': 'LandmarksOrHistoricalBuildings',
       '@id': `${SITE}${path}#place`,
@@ -260,7 +262,7 @@ ${data(`${path}.json`)}`;
       ...(names.length && { alternateName: names.map(([lang, name]) => ({ '@language': lang, '@value': name })) }),
       description: place.description,
       url: SITE + path,
-      geo: { '@type': 'GeoCoordinates', latitude, longitude },
+      geo: { '@type': 'GeoCoordinates', ...geo },
     });
   return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main });
 }

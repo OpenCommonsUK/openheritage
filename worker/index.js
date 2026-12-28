@@ -1,5 +1,5 @@
 import * as data from './data.js';
-import { escaped, inScript } from './layout.js';
+import { escaped, inScript, position } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
@@ -151,6 +151,7 @@ async function page(request, env, slug, latest, id) {
     meta('property', 'og:title', title) +
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +
+    (!thing && place.schema_org?.geo ? position(place.schema_org.geo) : '') +
     (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
   if (id === 'sources') {

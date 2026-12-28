@@ -13,6 +13,9 @@ export const about = (path, title, description, data) =>
 <meta property="og:description" content="${escaped(description)}" />
 <meta property="og:url" content="${SITE}${path}" />`;
 
+// Where in the world a place is. `geo` is from its schema.org facts.
+export const position = ({ latitude, longitude }) => `<meta name="geo.position" content="${latitude}; ${longitude}" />`;
+
 export const breadcrumb = (trail) =>
   `<nav class="breadcrumb" aria-label="Breadcrumb">
     <ol>
