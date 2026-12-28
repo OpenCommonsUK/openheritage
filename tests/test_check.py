@@ -272,3 +272,25 @@ def test_a_place_with_a_model_links_to_its_official_website(folder, monkeypatch)
     assert problems(folder) == ""
     monkeypatch.delitem(place_list()["clumber-park"]["properties"], "websites")
     assert "clumber-park: needs 'websites'" in problems(folder)
+
+
+def test_a_height_that_is_not_a_number_is_refused(folder):
+    block = {"osm": "w1", "building:part": "yes", "ele": float("nan"), "height": 5}
+    ring = [[-1.06, 53.26], [-1.05, 53.26], [-1.05, 53.27], [-1.06, 53.26]]
+    feature = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ring]}, "properties": block}
+    (folder / "buildings.geojson").write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": [feature]}))
+    assert "buildings.geojson: has NaN where a number belongs" in problems(folder)
+
+
+def test_a_drawn_building_replaces_its_surveyed_parts(folder):
+    """Whole w1 has a part w2, and w3 is another building. A drawing of the part leaves the rest of the whole."""
+
+    def left(drawn):
+        place = Place(folder)
+        blocks = {"w1": {}, "w2": {"part_of": "w1"}, "w3": {}}
+        place.__dict__["measured"] = {name: [{"properties": {"osm": name, **more}}] for name, more in blocks.items()}
+        place.__dict__["replaced"] = {drawn}
+        return [*place.surveyed], len(place.survey_of("w1"))
+
+    assert left("w1") == (["w3"], 2)
+    assert left("w2") == (["w1", "w3"], 2)

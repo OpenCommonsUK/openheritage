@@ -72,7 +72,7 @@ A survey of the ground alone, or one without its points, is still worth having. 
 
 ## How ordinary buildings are measured
 
-`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Walls and hedges get their height in the same way. [measure.py](../pipeline/landscape/measure.py) says how.
+`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Where people have drawn the parts of a building on OpenStreetMap, such as the houses along a street, each part is measured for itself and keeps its own id, with the whole building's in `part_of`. Draw one part, and only that part gives way. Draw the whole building, and all of its parts do. Walls and hedges get their height in the same way, but only from stretches that no tree or building hides. The rest are given a usual height, and say `assumed`. [measure.py](../pipeline/landscape/measure.py) says how.
 
 - At Clumber Park, nine in ten come out within 30 cm of the heights that were measured and looked at there.
 - Where the survey shows nothing, the height comes from the `height` or `building:levels` on OpenStreetMap, or is what is usual for that kind of building. Those say `"source:height": "assumed"`.

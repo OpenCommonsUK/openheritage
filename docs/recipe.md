@@ -33,6 +33,8 @@ python3 -m pipeline map <slug>
 ```
 
 - `--across` is what a visitor would walk round, with some fields or streets around it. 400 is enough for a cross or a chapel, 600 to 1000 for a castle or an abbey, and 1500 to 3000 for an estate.
+- To run `basic` again, leave out `--across`. The area is in `place.json` by then.
+- `--roof` can be `slate`, `roof_tiles`, `thatch` or `lead`, and `--walls` can be `brick`, `stone`, `plaster` or `wood`.
 - Look at the map before you draw anything. See that the ground isn't stepped or torn, that the trees are where the pictures show them, and that streams and roads lie on the ground.
 - Look for ordinary buildings that have the wrong kind of windows. A church gets the windows of a house until it is drawn.
 
