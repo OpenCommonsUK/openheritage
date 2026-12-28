@@ -15,7 +15,8 @@
       "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
       "publisher": "European Union, ESA and Airbus",
       "license": "LicenseRef-Copernicus",
-      "credit": "Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved."
+      "credit": "Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+      "on_map": "Copernicus"
     },
     {
       "name": "environment-agency-lidar",
@@ -23,7 +24,8 @@
       "path": "https://environment.data.gov.uk/survey",
       "publisher": "Environment Agency",
       "license": "OGL-UK-3.0",
-      "credit": "© Environment Agency copyright and/or database right 2022. All rights reserved."
+      "credit": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "on_map": "Environment Agency"
     },
     {
       "name": "esa-worldcover",
@@ -103,7 +105,8 @@
       "path": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
       "publisher": "European Union, Copernicus programme",
       "license": "LicenseRef-Copernicus",
-      "credit": "Contains modified Copernicus Sentinel data"
+      "credit": "Contains modified Copernicus Sentinel data",
+      "on_map": "Copernicus"
     },
     {"name": "wikidata", "title": "Wikidata", "path": "https://www.wikidata.org", "publisher": "Wikidata contributors", "license": "CC0-1.0"},
     {
