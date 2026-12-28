@@ -75,6 +75,7 @@ def _draw_neighbours(place, building, scene):
             and np.hypot(*(np.array(place.grid.to_grid(other.anchor)) - here)) < AROUND
         ):
             scene.building(other)
+    scene.furniture(here, AROUND)
 
 
 def _page(page):

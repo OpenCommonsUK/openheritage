@@ -467,6 +467,12 @@ def check_ids(place, report):
                     f"{name} is in {claimed[name].path.name} already. If they are the same building, keep one file. "
                     "If one entry covers both, leave it in the main one only",
                 )
+    for feature in place.furniture:
+        if (name := feature["properties"]["osm"]) in claimed:
+            report.problem(
+                place.folder / "furniture.geojson",
+                f"{name} is in {claimed[name].path.name} already, so it would be drawn twice. Remove it here",
+            )
 
 
 def check_building(place, building, report):

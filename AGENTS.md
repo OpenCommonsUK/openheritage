@@ -106,6 +106,8 @@ Find photographs with an open licence, the official list entry and any open surv
 
 Check what each photograph really shows. Titles are often wrong.
 
+Check which way it faces too. A gateway stands across its path, not along it. Stand where the photographer stood: the end of the building that was nearer in the photograph has to be nearer in the model.
+
 ### 4. Draw it in OpenSCAD
 
 The shape is an [OpenSCAD](https://openscad.org) file with the same name as the building's file. [docs/openscad.md](docs/openscad.md) has our additions to it, every material and what makes a good file.

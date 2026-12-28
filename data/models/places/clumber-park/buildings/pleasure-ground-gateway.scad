@@ -1,6 +1,7 @@
 use <openheritage-1.scad>
 
 // Drawn from two photographs. Position is from OpenStreetMap, and every size is an estimate.
+// The front, which both photographs show, faces minus y: north, to the track. The path runs through along y.
 HALF = 3.55;              // from the middle to each end
 THICK = 0.84;
 SPRING = 2.35;            // where the arch begins to curve
@@ -48,8 +49,19 @@ material("ashlar") {
   box([-1.02, -0.56, 4.01], [1.02, 0.56, 4.14]);
   translate([0, -0.56, 0]) slab(1.12) polygon([[-1.02, 4.13], [1.02, 4.13], [0, 4.62]]);
 }
-// Iron gates, standing open.
-material("iron") both() translate([GATE / 2, THICK / 2, 0]) {
-  for (i = [0 : 8]) translate([0, 0.03 + i * 0.085, 0.05]) box([-0.012, -0.012, 0], [0.012, 0.012, 1.9 + 0.03 * i]);
-  for (z = [0.15, 1, 1.8]) box([-0.015, 0, z], [0.015, 0.74, z + 0.04]);
+// Iron gates, hung at the front and standing open into the archway. Each dips along the top and has closer bars low down.
+LEAF = 0.72;
+LOW_RAIL = 0.55;
+function top(y) = 2.05 - 0.2 * sin(180 * y / LEAF);
+material("iron") both() translate([GATE / 2 - 0.05, -THICK / 2, 0]) {
+  for (y = [0 : LEAF / 8 : LEAF + 0.01]) box([-0.012, y - 0.012, 0.05], [0.012, y + 0.012, top(y)]);
+  for (y = [LEAF / 16 : LEAF / 8 : LEAF]) box([-0.012, y - 0.012, 0.05], [0.012, y + 0.012, LOW_RAIL + 0.1]);
+  for (z = [0.08, LOW_RAIL, 1.75]) box([-0.015, 0, z], [0.015, LEAF, z + 0.04]);
 }
+// Wooden post-and-rail fences that carry on from both ends of the wall. Beyond them the photographs show wire and a hedge.
+module fence(posts, to) material("timber") {
+  for (x = posts) box([x - 0.06, -0.06, -0.5], [x + 0.06, 0.06, 1.3]);
+  for (z = [0.28, 0.68, 1.08]) box([HALF, -0.1, z], [to, -0.05, z + 0.1]);
+}
+fence([HALF + 0.4, HALF + 2.6], HALF + 2.66);
+mirror([1, 0, 0]) fence([HALF + 0.08, HALF + 0.85, HALF + 1.95], HALF + 2.01);

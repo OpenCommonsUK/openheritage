@@ -84,13 +84,17 @@ class Scene:
             for feature in found:
                 shapes.draw(self.mesh, survey_shapes.barrier(feature, self.origin, self.grid))
 
-    def furniture(self):
+    def furniture(self, near=None, within=0):
+        """Benches, gates and signs: all of them, or those within so many metres of a point on the grid."""
         library, drawn = self.place.library, {}
         for feature in self.place.furniture:
+            where = self.grid.to_grid(feature["geometry"]["coordinates"])
+            if near is not None and np.hypot(*(np.array(where) - near)) >= within:
+                continue
             tags = feature["properties"]
             self.mesh.feature(tags["osm"])
             front = compass(tags["direction"])  # a part's front faces -y
-            self.mesh.frame(*self.grid.to_grid(feature["geometry"]["coordinates"]), tags["ele"], front + 90)
+            self.mesh.frame(*where, tags["ele"], front + 90)
             part = survey_shapes.furniture_part(tags)
             if part not in drawn:
                 drawn[part] = scad.draw_part(part, library).faces(library)
