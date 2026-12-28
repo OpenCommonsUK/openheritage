@@ -66,6 +66,7 @@ jobs:
           python3 -m pipeline changed HEAD^1 --outputs "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
   places: # those places, shared out between up to ten computers
+    name: ${{ matrix.places }}
     needs: changed
     if: needs.changed.outputs.shares != '[]'
     runs-on: ubuntu-latest

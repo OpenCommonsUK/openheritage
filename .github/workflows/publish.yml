@@ -49,6 +49,7 @@ jobs:
           python3 -m pipeline waiting --again "$AGAIN" --outputs "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
   landscape: # each place whose ground, trees or photographs are out of date, side by side. They are sent with its models
+    name: ${{ matrix.place }}
     needs: waiting
     if: needs.waiting.outputs.landscapes != '[]'
     strategy:
