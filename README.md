@@ -2,4 +2,44 @@
 
 Open 3D models of the heritage places of the United Kingdom, that anyone can improve.
 
-Code is under the [MIT licence](LICENSE), and everything in `data/` is under the [Open Database License](data/LICENSE.md).
+Every place looked after by the main heritage bodies is in one list, [data/places.geojson](data/places.geojson). Some have 3D models. [Clumber Park](data/models/places/clumber-park) is the first.
+
+## Help out
+
+- **Seen a mistake?** [Open an issue](../../issues/new/choose). You don't need to know how any of this works.
+- **Want to fix or add something?** Read [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Using an AI agent?** Point it at [AGENTS.md](AGENTS.md), which has every step.
+
+## What is where
+
+| Folder | What it holds |
+| --- | --- |
+| [data/places.geojson](data/places.geojson) | Every place, one line each: name, who looks after it, where it is |
+| [data/models/places/](data/models/places) | A folder for each place that has models, with a file for each important building |
+| [data/models/shared/](data/models/shared) | Materials, plants and small parts that every place can use |
+| [schemas/](schemas) | A JSON Schema for every kind of file |
+| [pipeline/](pipeline) | The Python that checks the files and turns them into 3D |
+| [site/](site) | How things look on screen, and the page that previews a model |
+| [docs/](docs) | [Shapes](docs/shapes.md), [file formats](docs/formats.md), [sources](docs/sources.md) and [reviewing](docs/reviewing.md) |
+
+Finished models are built from these files and are never kept here.
+
+## Try it
+
+You need Python 3.12 or newer, and Chrome for the pictures.
+
+```sh
+pip install -r requirements.txt
+python3 -m pipeline check
+python3 -m pipeline preview clumber-park w135475998
+```
+
+The last command makes a page you can open to turn the chapel round, and a picture of it from four sides.
+
+## Licences
+
+- **Code and schemas:** [MIT](LICENSE)
+- **Everything in data/:** [Open Database License 1.0](data/LICENSE.md). Use it for anything, credit OpenHeritage contributors and the sources, and share improvements to the data the same way.
+- **Photographs** aren't kept here. Each one listed in a `photos.csv` has its own licence and credit.
+
+The way contributing works here is modelled on [OpenCities](https://github.com/william-wei-zhu/opencities).

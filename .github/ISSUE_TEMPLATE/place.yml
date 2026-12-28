@@ -1,0 +1,26 @@
+name: Ask for a place or a building
+description: Suggest what should be modelled next
+labels: [place]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Which place or building?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What makes it worth doing?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Are there open photographs or surveys of it?
+      description: Links to Wikimedia Commons or Geograph help. So do photographs you took yourself.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to help?
+      options:
+        - label: I can take photographs or measurements
+        - label: I can work on the model

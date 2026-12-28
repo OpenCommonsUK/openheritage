@@ -1,0 +1,30 @@
+# File formats
+
+Every file follows a published standard where there is one that fits. Each also has a [JSON Schema](../schemas), which is what the check uses. VS Code picks the schemas up by itself.
+
+| File | Follows | Schema |
+| --- | --- | --- |
+| `data/places.geojson` | [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) | [places](../schemas/places.schema.json) |
+| `buildings/<id>.geojson` | GeoJSON and [OpenStreetMap tags](https://wiki.openstreetmap.org/wiki/Map_features), with our own `model` | [building](../schemas/building.schema.json), [model](../schemas/model.schema.json) |
+| `former/<slug>.geojson` | The same, with what happened to it | [former-building](../schemas/former-building.schema.json) |
+| `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
+| `barriers.geojson`, `furniture.geojson` | GeoJSON and OpenStreetMap tags | [barriers](../schemas/barriers.schema.json), [furniture](../schemas/furniture.schema.json) |
+| `guide.geojson` | GeoJSON | [guide](../schemas/guide.schema.json) |
+| `datapackage.json` | [Data Package 2.0](https://datapackage.org) | [datapackage](../schemas/datapackage.schema.json) |
+| `photos.csv`, `wildlife.csv` | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
+| `material.gltf`, `*.glb` | [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | [material](../schemas/material.schema.json) |
+| `plant.json` | Our own, with Darwin Core names | [plant](../schemas/plant.schema.json) |
+| `place.json`, `tour.json`, `part.json` | Our own | [place](../schemas/place.schema.json), [tour](../schemas/tour.schema.json), [part](../schemas/part.schema.json) |
+
+## Inside the files
+
+- **Positions** are longitude then latitude (WGS 84), with up to eight decimal places.
+- **Heights** in `ele` are metres above sea level. Everything else is metres above that.
+- **Dates** use the [Extended Date/Time Format](https://www.loc.gov/standards/datetime/): `1889`, `1886/1889`, `1765~` for about 1765, `18XX` for some time in the 1800s.
+- **Licences** are [SPDX](https://spdx.org/licenses/) ids. `LicenseRef-per-photo` means that each photo has its own, and `facts-only` means that a source was read but nothing was copied.
+- **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`.
+- **List numbers** use OpenStreetMap's `ref:GB:nhle`.
+
+## Why models have a format of their own
+
+Simple 3D Buildings describes a building as blocks with roofs, and we use it for ordinary buildings. It can't describe a traceried window, a buttress or a spire. glTF can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. `model` sits between the two: it says "a pointed window, 1.2 m wide, with a stone surround", which people and agents can both edit. The build turns it into glTF, so anyone can use the result in other tools.

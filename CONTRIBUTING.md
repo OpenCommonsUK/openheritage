@@ -1,0 +1,32 @@
+# Contributing
+
+Thank you for helping. There are three ways, from easiest to most involved.
+
+## Report a mistake
+
+[Open an issue](../../issues/new/choose) and say what is wrong and how you know. A photograph you took helps a lot.
+
+If a building's outline, a path or a tree is in the wrong place, fix it on [OpenStreetMap](https://www.openstreetmap.org) instead. It helps everyone who uses that map, and we pick it up the next time a place is built.
+
+## Change some words or facts
+
+Every file can be edited on GitHub. Open it, press the pencil, make the change and propose it. A check runs by itself and tells you if anything needs fixing.
+
+- General facts about a place are in [data/places.geojson](data/places.geojson).
+- What the guide says about a building is in its own file, in the place's `buildings` folder. The place's README lists which file is which.
+
+## Make or improve a model
+
+A model is a text file that describes a building as walls, roofs, windows and other shapes. You can write it by hand, ask an AI agent to do it, or make a model in Blender.
+
+[AGENTS.md](AGENTS.md) has every step. It is written so that agents can follow it, and it works for people too.
+
+## What we ask
+
+1. **Say what you know and what you guessed.** Every model has a `how` and a `guessed` list. A guess is fine if it says so.
+2. **Use open sources only.** Never trace, measure or copy from Google Maps, Google Earth, Street View, Bing, Apple Maps or any other closed source. [docs/sources.md](docs/sources.md) lists good open ones.
+3. **Write descriptions in your own words**, in British English.
+4. **Send your own work.** By opening a pull request, you agree that your changes to `data/` are released under the [Open Database License](data/LICENSE.md) and your changes to code under the [MIT licence](LICENSE), and you confirm that you have the right to do that.
+5. **Keep people out of it.** No names or pictures of private people, and nothing about how a building is secured.
+
+Someone reviews every pull request before it is merged. [docs/reviewing.md](docs/reviewing.md) says what they look at.
