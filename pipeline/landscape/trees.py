@@ -54,6 +54,7 @@ def run(job):
     green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
     survey = laser["canopy"].copy()
     survey[solid(job, osm) | (green["summer"] < 0.28)] = 0
+    survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0)] = 0
     survey = survey.clip(0, TALLEST)
     canopy = ndimage.grey_closing(survey, size=(3, 3))  # the gaps between the twigs of bare crowns
     row, column = _tops(canopy)
@@ -117,6 +118,18 @@ def solid(job, osm):
     if "water" in job.settings:
         found.append(osm.area(job.settings["water"]).buffer(-1))
     return (burn(found, job.extent, 1) > 0) | ndimage.binary_dilation(footprints(job), iterations=1)
+
+
+def not_trees(survey, buildings):
+    """Walls, poles and birds, which are all as tall as a tree but narrower.
+
+    The outline of a building is often mapped a few metres off, so a strip of its wall sticks out. A tree that has grown so
+    tall beside a building has a wider crown. A pole or a bird is one or two points with nothing round them.
+    """
+    tall = survey > SHRUB
+    wide = ndimage.binary_opening(np.pad(tall, 3), np.hypot(*np.mgrid[-2:3, -2:3]) < 2.5)[3:-3, 3:-3]
+    wall = ~wide & (ndimage.distance_transform_edt(~buildings) < 5)
+    return tall & (wall | (ndimage.uniform_filter(tall.astype("f4"), 5) < 2.5 / 25))
 
 
 def footprints(job):

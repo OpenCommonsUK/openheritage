@@ -51,7 +51,7 @@
               }
             },
             "required": ["type"],
-            "description": "The edge of the rock, as a GeoJSON Polygon. Where two overlap, the first one has the stones."
+            "description": "The edge of the rock, as a GeoJSON Polygon. Where two of a kind overlap, the first one counts, so a band of another rock in a cliff goes before the cliff."
           },
           "properties": {
             "type": "object",
@@ -62,9 +62,9 @@
               },
               "rock": {
                 "enum": [
-                  "basalt", "gabbro", "granite", "rhyolite", "sandstone", "limestone", "chalk", "mudstone", "conglomerate", "slate", "schist", "gneiss", "quartzite", "marble"
+                  "basalt", "gabbro", "granite", "rhyolite", "sandstone", "limestone", "chalk", "mudstone", "conglomerate", "slate", "schist", "gneiss", "quartzite", "marble", "residualMaterial"
                 ],
-                "description": "What it is made of, in the words of INSPIRE's list of rocks: http://inspire.ec.europa.eu/codelist/LithologyValue"
+                "description": "What it is made of, in the words of INSPIRE's list of rocks: http://inspire.ec.europa.eu/codelist/LithologyValue. residualMaterial is what is left of rock that weathered where it lay, such as red laterite."
               },
               "width": {
                 "type": "number",
