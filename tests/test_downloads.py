@@ -7,7 +7,6 @@ import numpy as np
 import pytest
 
 from pipeline import downloads as d
-from pipeline.geo import to_lonlat
 from pipeline.place import PLACES, Place, places, read
 from pipeline.schema import problems
 
@@ -65,7 +64,7 @@ def test_walks_come_out_where_they_were_drawn(place, tmp_path):
     assert path.relative_to(tmp_path).as_posix() == "walk/parkrun.json"
     assert problems(made, "published-feature") == []
     assert made["url"] == "https://openheritage.uk/place/clumber-park/walk/parkrun"
-    assert made["geometry"]["coordinates"][0][0] == pytest.approx(to_lonlat(place.settings["origin"]), abs=1e-6)
+    assert made["geometry"]["coordinates"][0][0] == pytest.approx(place.grid.to_lonlat(place.settings["origin"]), abs=1e-6)
     assert (made["properties"]["distance"], made["properties"]["mapped_distance"], made["properties"]["laps"]) == (5, 2.9, 2)
 
 
@@ -101,7 +100,7 @@ def test_plants_come_out_where_they_were_packed(place, tmp_path):
     made = read(d.write_plants(tmp_path, place))
     assert problems(made, "published-features") == []
     yew, oak = made["features"]
-    assert yew["geometry"]["coordinates"] == pytest.approx(to_lonlat(place.settings["origin"]), abs=1e-6)
+    assert yew["geometry"]["coordinates"] == pytest.approx(place.grid.to_lonlat(place.settings["origin"]), abs=1e-6)
     assert yew["properties"]["kind"] == "yew" and yew["properties"]["scientificName"] == "Taxus baccata"
     assert (yew["properties"]["height"], yew["properties"]["spread"]) == (10, 4)
     assert [yew["properties"]["known"], oak["properties"]["known"]] == ["recorded", "guessed"]

@@ -16,7 +16,7 @@ from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 
 from . import COUNTRY, country, gardens
-from .grids import GRID, as_bytes, burn, colour, grown, sample, shape_of
+from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour
 from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
 from .osm import Osm
@@ -31,7 +31,7 @@ WOODLAND_FLOOR = {"spring": (1.0, 1.06, 0.95), "summer": (1, 1, 1), "autumn": (1
 
 
 def run(job):
-    osm = Osm(job.downloads / "osm.json")
+    osm = Osm(job.downloads / "osm.json", job.grid)
     _seasons(job, osm)
     _heights(job)
     cutter = Cutter(job, osm)
@@ -66,13 +66,13 @@ def listing(job):
         west, east, north, south = (n >> (7 - zoom) for n in (country.WEST, country.EAST - 1, country.NORTH, country.SOUTH - 1))
         found += [(zoom, x, y) for x in range(west, east + 1) for y in range(north, south + 1)]
     for zoom in (8, 9, 10):
-        found += tiles_over(grown(job.extent, AROUND), zoom)
-    found += tiles_over(grown(job.extent, 3500), 11) + tiles_over(grown(job.extent, 1500), 12)
+        found += tiles_over(job.grid, grown(job.extent, AROUND), zoom)
+    found += tiles_over(job.grid, grown(job.extent, 3500), 11) + tiles_over(job.grid, grown(job.extent, 1500), 12)
     for zoom in (13, 14, 15):
-        found += tiles_over(job.extent, zoom)
+        found += tiles_over(job.grid, job.extent, zoom)
     tiles = [(*tile, False) for tile in found]
-    tiles += [(*tile, True) for tile in tiles_over(job.extent, UNDER) + tiles_over(job.core, 16)]
-    closest = {tile for garden in gardens.of(job.place) for tile in tiles_over(garden.reach(), 17)}
+    tiles += [(*tile, True) for tile in tiles_over(job.grid, job.extent, UNDER) + tiles_over(job.grid, job.core, 16)]
+    closest = {tile for garden in gardens.of(job.place) for tile in tiles_over(job.grid, garden.reach(), 17)}
     return tiles + [(*tile, True) for tile in sorted(closest)]
 
 
@@ -80,7 +80,7 @@ class Cutter:
     """Holds every picture that tiles are cut from. Each one fades into the coarser one around it."""
 
     def __init__(self, job, osm):
-        self.extent, self.core = job.extent, job.core
+        self.grid, self.extent, self.core = job.grid, job.extent, job.core
         self.around = grown(job.extent, AROUND)
         self.ground, self.fine_ground = (np.load(job.work / f"{n}-ground.npy", mmap_mode="r") for n in ("whole", "core"))
         self.above, self.fine_above = (
@@ -107,7 +107,7 @@ class Cutter:
         picture = picture.astype("f4") / 255
         _, rows, columns = picture.shape
         west, south, east, north = self.around
-        corners = to_mercator([(west, south), (east, north)])
+        corners = to_mercator(self.grid, [(west, south), (east, north)])
         left, right = ((corners[:, 0] - country.BOX[0]) / country.SIZE).astype(int)
         bottom, top = ((country.BOX[3] - corners[:, 1]) / country.SIZE).astype(int)
         gain = (self.surroundings.mean((1, 2)) / 255 / picture[:, top:bottom, left:right].mean((1, 2))) ** 0.92
@@ -123,7 +123,7 @@ class Cutter:
         west, north = -EDGE + x * span, EDGE - y * span
         # Positions are worked out for a coarse mesh and blended between, which is within a centimetre on these tiles.
         line = np.linspace(0, span, 65)
-        mesh = from_mercator(np.stack(np.meshgrid(west + line, north - line), -1))
+        mesh = from_mercator(self.grid, np.stack(np.meshgrid(west + line, north - line), -1))
         at = (np.arange(TILE) + 0.5) / TILE * 64
         at = np.meshgrid(at, at, indexing="ij")
         east_of, north_of = (ndimage.map_coordinates(mesh[..., i], at, order=1) for i in (0, 1))
@@ -264,7 +264,7 @@ def _heights(job):
     """The land every 2 m in the place, every 100 m around it, and about every kilometre in the rest of the country."""
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 2)[1::2, 1::2]
     if "water" in job.settings:  # a lake bed, so that the water doesn't lie level with its own surface
-        lake = burn([Osm(job.downloads / "osm.json").area(job.settings["water"])], job.extent, 2) > 0
+        lake = burn([Osm(job.downloads / "osm.json", job.grid).area(job.settings["water"])], job.extent, 2) > 0
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
     _save_heights(job.out / "ground.png", ground)
     heights = np.load(COUNTRY / "country.npz")["heights"]
@@ -277,7 +277,7 @@ def _heights(job):
             src_transform=from_bounds(*country.BOX, heights.shape[1], heights.shape[0]),
             src_crs=3857,
             dst_transform=from_origin(box[0], box[3], 100, 100),
-            dst_crs=GRID,
+            dst_crs=job.grid.crs,
             resampling=Resampling.bilinear,
         )
     _save_heights(job.out / "ground-around.png", around)

@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from .geo import compass, to_grid
+from .geo import compass
 from .mesh import FOOTING
 
 # OpenStreetMap's words for materials, and ours
@@ -24,9 +24,9 @@ FURNITURE = {
 # Buildings
 
 
-def building(features):
+def building(features, grid):
     """Where a surveyed building stands (x, y, degrees) and its parts in that frame."""
-    corners = [to_grid(f["geometry"]["coordinates"][0]) for f in features if f["geometry"]["type"] == "Polygon"]
+    corners = [grid.to_grid(f["geometry"]["coordinates"][0]) for f in features if f["geometry"]["type"] == "Polygon"]
     sides = np.array([(*ring[0], *step) for ring in corners for step in (ring[1] - ring[0], ring[2] - ring[1])])
     length = np.hypot(sides[:, 2], sides[:, 3])
     longest = int(length.argmax())
@@ -43,11 +43,11 @@ def building(features):
     for feature in features:
         tags = feature["properties"]
         if tags["building:part"] == "chimney":
-            at = local(to_grid(feature["geometry"]["coordinates"]))
+            at = local(grid.to_grid(feature["geometry"]["coordinates"]))
             z = [tags["ele"] + tags["min_height"], tags["ele"] + tags["height"]]
             parts.append({"shape": "chimney", "at": at.tolist(), "z": z})
         else:
-            parts.append(_block(local(to_grid(feature["geometry"]["coordinates"][0])), tags, np.degrees(angle)))
+            parts.append(_block(local(grid.to_grid(feature["geometry"]["coordinates"][0])), tags, np.degrees(angle)))
     return x, y, np.degrees(angle), parts
 
 
@@ -93,10 +93,10 @@ def is_rectangle(ring, tolerance=0.05):
 # Hedges, walls and weirs
 
 
-def barrier(feature, origin):
+def barrier(feature, origin, grid):
     """A hedge or wall as one shape, in metres from the place's origin."""
     tags = feature["properties"]
-    points = np.round(to_grid(feature["geometry"]["coordinates"]) - origin, 3).tolist()
+    points = np.round(grid.to_grid(feature["geometry"]["coordinates"]) - origin, 3).tolist()
     pieces = len(points) - 1
     ground = tags["ele"] if isinstance(tags["ele"], list) else [tags["ele"]] * pieces
     heights = tags.get("heights") or [tags["height"]] * pieces

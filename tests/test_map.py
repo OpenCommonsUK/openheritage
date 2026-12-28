@@ -12,7 +12,7 @@ from jsonschema import Draft202012Validator
 
 from pipeline import serve
 from pipeline.dates import in_words
-from pipeline.geo import to_lonlat
+from pipeline.geo import BRITISH, IRISH
 from pipeline.page import EARTH, _mercator, _terms, frame
 from pipeline.place import PLACES, Place
 from pipeline.schema import SCHEMAS
@@ -60,15 +60,16 @@ def _date_problems(date):
     return list(Draft202012Validator(rule).iter_errors(date))
 
 
-def test_frame_puts_the_grid_on_the_web_map():
-    origin, extent = [462500, 374500], [460000, 372000, 465000, 377000]
-    made = frame(origin, extent)
-    points = np.array([[460000, 372000], [462500, 374500], [464321, 376543]], float)
-    x, y = _mercator(np.array(to_lonlat(points))).T
+@pytest.mark.parametrize("grid, origin", [(BRITISH, [462500, 374500]), (IRISH, [694700, 944500])])
+def test_frame_puts_the_grid_on_the_web_map(grid, origin):
+    extent = [origin[0] - 2500, origin[1] - 2500, origin[0] + 2500, origin[1] + 2500]
+    made = frame(grid, origin, extent)
+    points = np.array([extent[:2], origin, [origin[0] + 1821, origin[1] + 2043]], float)
+    x, y = _mercator(np.array(grid.to_lonlat(points))).T
     flat = np.stack([(x - made["mx"]) / made["scale"], (made["my"] - y) / made["scale"]], -1)
     guess = _terms(points - origin) @ np.array([made["fu"], made["fv"]]).T
     assert np.abs(guess - flat).max() < 0.01  # metres
-    assert made["scale"] == pytest.approx(1 / (EARTH * np.cos(np.radians(to_lonlat(origin)[1]))))
+    assert made["scale"] == pytest.approx(1 / (EARTH * np.cos(np.radians(grid.to_lonlat(origin)[1]))))
 
 
 @pytest.fixture

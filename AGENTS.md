@@ -196,7 +196,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 4. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
 5. If you learnt something that would help the next person, write it in a `LESSONS.md` in the place's folder.
 
-The build uses the British National Grid, so places in Northern Ireland and the Channel Islands can be listed but not modelled yet.
+Places in Northern Ireland are built on their own grid, Irish Transverse Mercator, and `start` chooses it. The build has no grid for the Channel Islands yet, so places there can be listed but not modelled.
 
 The ground, trees and photographs come next, and [docs/landscape.md](docs/landscape.md) says how. The one script that isn't in this repository yet is the one that measures ordinary buildings, for `buildings.geojson` and `barriers.geojson`.
 

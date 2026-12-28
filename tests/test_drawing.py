@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from pipeline import scad, shapes, start
+from pipeline.geo import BRITISH
 from pipeline.gltf import read_glb, write_glb
 from pipeline.mesh import Mesh
 from pipeline.place import PLACES, Library, Place
@@ -60,7 +61,7 @@ def test_starting_from_an_outline_fits_it():
     square = [(-1.0, 53.0), (-0.9998, 53.0), (-0.9998, 53.0001), (-1.0, 53.0001)]
     nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(square)]
     way = {"type": "way", "id": 9, "nodes": [0, 1, 2, 3, 0], "tags": {"building": "yes", "building:levels": "3"}}
-    _, model = start._from_outline([*nodes, way], way["tags"])
+    _, model = start._from_outline([*nodes, way], way["tags"], BRITISH)
     part = model["parts"][0]
     assert part["shape"] == "house" and part["z"][1] == 9
     assert part["to"][0] - part["from"][0] == pytest.approx(13.4, abs=0.2)

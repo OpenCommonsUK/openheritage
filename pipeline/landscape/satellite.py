@@ -9,7 +9,7 @@ from rasterio.warp import Resampling, reproject, transform_bounds
 from rasterio.windows import from_bounds
 
 from ..shapes import Problem
-from .grids import GRID, grown, shape_of
+from .grids import grown, shape_of
 
 SCENES = "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs"
 SEASONS = ("spring", "summer", "autumn", "winter")
@@ -34,7 +34,7 @@ def run(job):
         pictures[f"{season}-around"] = (scenes[season], (RED, GREEN, BLUE), grown(job.extent, AROUND), FAR)
     with rasterio.Env(**REMOTE), ThreadPoolExecutor(12) as pool:
         waiting = {
-            name: [pool.submit(_band, scene, band, box, size) for band in bands]
+            name: [pool.submit(_band, scene, band, job.grid.crs, box, size) for band in bands]
             for name, (scene, bands, box, size) in pictures.items()
         }
         np.savez(path, **{name: np.stack([band.result() for band in bands]) for name, bands in waiting.items()})
@@ -46,11 +46,11 @@ def address(scene, band):
     return f"{SCENES}/{int(tile[:-3])}/{tile[-3]}/{tile[-2:]}/{date[:4]}/{int(date[4:6])}/{scene}/{band}.tif"
 
 
-def _band(scene, band, box, size):
+def _band(scene, band, crs, box, size):
     grid = np.zeros(shape_of(box, size), "f4")
     with rasterio.open(address(scene, band)) as source:
         window = (
-            from_bounds(*grown(transform_bounds(GRID, source.crs, *box), 300), source.transform).round_offsets().round_lengths()
+            from_bounds(*grown(transform_bounds(crs, source.crs, *box), 300), source.transform).round_offsets().round_lengths()
         )
         step = max(1, size // 10)
         rows, columns = int(window.height // step), int(window.width // step)
@@ -62,7 +62,7 @@ def _band(scene, band, box, size):
             src_transform=source.window_transform(window) * scale,
             src_crs=source.crs,
             dst_transform=from_origin(box[0], box[3], size, size),
-            dst_crs=GRID,
+            dst_crs=crs,
             resampling=Resampling.cubic,
         )
     return grid

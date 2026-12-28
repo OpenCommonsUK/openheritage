@@ -50,7 +50,7 @@ LEAN = np.array([0, 1, -1])  # towards evergreen, by the numbers in WOODLAND. 0 
 def run(job):
     """Writes trees.npz: `x`, `y`, `height`, `spread` (from the trunk to the edge), `known` and `kind`, a number in `kinds`."""
     laser, seasons = np.load(job.work / "laser.npz"), np.load(job.downloads / "satellite.npz")
-    osm, box = Osm(job.downloads / "osm.json"), job.extent
+    osm, box = Osm(job.downloads / "osm.json", job.grid), job.extent
     green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
     survey = laser["canopy"].copy()
     survey[solid(job, osm) | (green["summer"] < 0.28)] = 0

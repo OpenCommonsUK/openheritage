@@ -12,7 +12,6 @@ from shapely import contains_xy
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-from ..geo import to_grid
 from ..place import features, read
 from .grids import colour, noise, sample
 
@@ -30,19 +29,19 @@ TRAINED = {"espalier", "cordon", "raspberry"}  # grown flat along a wall or wire
 def of(place):
     mapped = {thing["id"]: thing["properties"].get("osm", "") for thing in place.guide}
     paths = sorted((place.folder / "gardens").glob("*.geojson"))
-    return [Garden(path, place.library, mapped.get(path.stem, "")) for path in paths]
+    return [Garden(path, place.library, place.grid, mapped.get(path.stem, "")) for path in paths]
 
 
 class Garden:
     """One garden, in metres of its own: `u` runs along the side that is nearest to east, and `v` runs to the right of that."""
 
-    def __init__(self, path, library, mapped=""):
+    def __init__(self, path, library, national, mapped=""):
         self.name = path.stem
         self.mapped = [name for name in mapped.split(";") if name]  # its OpenStreetMap ids
         self.file = read(path)
         self.features = features(path)
-        self.library = library
-        edge = Polygon(to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0]))
+        self.library, self.national = library, national
+        edge = Polygon(self.national.to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0]))
         x, y = _side(edge)
         self.along = np.array(max(((x, y), (-x, -y), (y, -x), (-y, x))))
         self.across = np.array([self.along[1], -self.along[0]])
@@ -53,7 +52,7 @@ class Garden:
 
     def outline(self, osm):
         """Its edge on the grid. Wherever OpenStreetMap says it reaches is part of it too."""
-        found = Polygon(to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0]))
+        found = Polygon(self.national.to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0]))
         return unary_union([found, *(osm.area(name) for name in self.mapped if name[0] != "n")])
 
     def local(self, points):
@@ -66,7 +65,7 @@ class Garden:
     def corners(self, feature):
         """The points of a line, or of the outside of an area, in the garden's own metres."""
         points = feature["geometry"]["coordinates"]
-        return self.local(to_grid(points if feature["geometry"]["type"] == "LineString" else points[0]))
+        return self.local(self.national.to_grid(points if feature["geometry"]["type"] == "LineString" else points[0]))
 
     def box(self, feature):
         points = self.corners(feature).round(2)
@@ -189,7 +188,7 @@ class Garden:
 
     def _singles(self, feature, _, random):
         points = feature["geometry"]["coordinates"]
-        points = self.local(to_grid([points] if feature["geometry"]["type"] == "Point" else points))
+        points = self.local(self.national.to_grid([points] if feature["geometry"]["type"] == "Point" else points))
         lines = [line for line in feature["properties"]["plants"] for _ in range(line.get("share", 1))]
         for number, (u, v) in enumerate(points):
             yield lines[number % len(lines)], u, v, 0

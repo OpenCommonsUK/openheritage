@@ -11,7 +11,6 @@ from shapely import contains_xy
 from shapely.geometry import LineString, Point, mapping
 from shapely.ops import transform
 
-from ..geo import to_lonlat
 from . import gardens
 from .grids import burn, grown
 from .osm import Osm, metres
@@ -39,7 +38,7 @@ SMALL_WORDS = {"a", "and", "at", "by", "for", "in", "of", "on", "over", "the", "
 
 
 def run(job):
-    osm = Osm(job.downloads / "osm.json")
+    osm = Osm(job.downloads / "osm.json", job.grid)
     ground = np.load(job.work / "laser.npz")
     _write(job, "plants.json", _plants(job, osm, ground["canopy"]))
     _write(job, "features.json", {"type": "FeatureCollection", "features": _features(job, osm)})
@@ -163,7 +162,7 @@ def _features(job, osm):
         if tags.get("type") == "multipolygon" and "building" not in tags and any(key in tags for key in AREAS[:3]):
             area = osm.area(name)
             if not area.is_empty:
-                add(name, "area", _lonlat(area.simplify(0.5)), area.centroid.coords[0], area.area)
+                add(name, "area", _lonlat(job.grid, area.simplify(0.5)), area.centroid.coords[0], area.area)
     for name in osm.nodes:
         tags = osm.tags[name]
         if any(key in tags for key in POINTS) or ("barrier" in tags and "name" in tags):
@@ -184,9 +183,9 @@ def _six(point):
     return [round(float(value), 6) for value in point]
 
 
-def _lonlat(shape):
+def _lonlat(grid, shape):
     """A shape on the grid as GeoJSON."""
-    moved = mapping(transform(lambda x, y: np.asarray(to_lonlat(np.stack([x, y], -1))).T, shape))
+    moved = mapping(transform(lambda x, y: np.asarray(grid.to_lonlat(np.stack([x, y], -1))).T, shape))
 
     def rounded(part):
         return [rounded(p) for p in part] if isinstance(part[0], (list, tuple)) else _six(part)
@@ -263,7 +262,11 @@ def _listed(job, osm):
     for feature in json.loads(path.read_text(encoding="utf-8"))["features"]:
         about, at = feature["properties"], feature["geometry"]["coordinates"]
         x, y = at if feature["geometry"]["type"] == "Point" else at[0]
-        entry = {"listing": f"NHLE {about['ListEntry']}", "name": _title(about["Name"]), "grade": about["Grade"]}
+        entry = {
+            "listing": about.get("listing") or f"NHLE {about['ListEntry']}",
+            "name": _title(about["Name"]),
+            "grade": about["Grade"],
+        }
         if entry["listing"] not in ours:
             if boundary is not None and not contains_xy(boundary, x, y):
                 continue

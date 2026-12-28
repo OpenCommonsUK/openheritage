@@ -8,6 +8,7 @@ from functools import cache, cached_property
 from pathlib import Path
 
 from .dates import in_words
+from .geo import GRIDS
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -208,6 +209,11 @@ class Place:
     def settings(self):
         """What the build needs to know about the place. General facts are in data/places.geojson."""
         return read(self.folder / "place.json")
+
+    @property
+    def grid(self):
+        """The national grid it is built on."""
+        return GRIDS[self.settings["crs"]]
 
     @cached_property
     def buildings(self):

@@ -21,7 +21,7 @@ class Job:
         self.settings = self.place.settings
         self.extent = tuple(self.settings["extent"])
         self.core = tuple(self.settings.get("core", self.extent))
-        self.origin = self.settings["origin"]
+        self.origin, self.grid = self.settings["origin"], self.place.grid
         self.downloads = DOWNLOADS / slug
         self.work = WORK / slug
         self.out = BUILD / slug / "landscape"

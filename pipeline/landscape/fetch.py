@@ -1,8 +1,8 @@
 """Downloads what a landscape is made from. No account or key is needed for any of it.
 
-The laser survey, listings and Forestry England woods cover England only. For a place elsewhere, get the survey by hand
-and put its GeoTIFFs in the folders named in `LASER`, under build/downloads/<place>/laser/. This step leaves a folder alone
-if somebody else's files are in it.
+The laser survey, listings and Forestry England woods here cover England only. northern_ireland.py has what there is for
+the coast of Northern Ireland. For a place elsewhere, get the survey by hand and put its GeoTIFFs in the folders named in
+`LASER`, under build/downloads/<place>/laser/. This step leaves a folder alone if somebody else's files are in it.
 """
 
 import http.client
@@ -16,8 +16,9 @@ import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-from ..geo import to_lonlat
+from ..geo import IRISH
 from ..shapes import Problem
+from . import northern_ireland
 from .grids import grown
 
 AGENT = {"User-Agent": "openheritage-landscape/1.0"}
@@ -53,7 +54,11 @@ def run(job):
         found = get(job, name)
         path.write_text(json.dumps(found), encoding="utf-8")
         print(f"  {name}: {len(found.get('elements') or found.get('features') or [])} things")
-    _laser(job)
+    if job.grid is IRISH:
+        northern_ireland.fetch_laser(job)
+        northern_ireland.fetch_photo(job)
+    else:
+        _laser(job)
 
 
 def ask(address, data=None, kind="application/json", tries=4):
@@ -69,16 +74,16 @@ def ask(address, data=None, kind="application/json", tries=4):
             time.sleep(10 * (tries - left))
 
 
-def lonlat_box(box):
+def lonlat_box(grid, box):
     """The longitudes and latitudes that hold a box on the grid, as west, south, east, north."""
-    corners = to_lonlat([(x, y) for x in (box[0], box[2]) for y in (box[1], box[3])])
+    corners = grid.to_lonlat([(x, y) for x in (box[0], box[2]) for y in (box[1], box[3])])
     longitudes, latitudes = zip(*corners)
     return min(longitudes), min(latitudes), max(longitudes), max(latitudes)
 
 
 def _osm(job, _):
     """Everything within 1.5 km of the place, and the whole of any walk or lake that reaches in."""
-    west, south, east, north = lonlat_box(grown(job.extent, 1500))
+    west, south, east, north = lonlat_box(job.grid, grown(job.extent, 1500))
     box = f"({south},{west},{north},{east})"
     boundary = f"relation({job.settings['osm_relation']})" if "osm_relation" in job.settings else f"relation{box}[leisure=park]"
     query = (
@@ -96,16 +101,17 @@ def _osm(job, _):
     raise Problem("No OpenStreetMap server answered. Try again in a few minutes")
 
 
-def _layer(address, box, crs):
-    """Every feature of an open ArcGIS layer that touches a box."""
+def _layer(address, job):
+    """Every feature of an open ArcGIS layer that touches the place, in metres on its grid."""
+    code = job.grid.crs.removeprefix("EPSG:")
     found = []
     while True:
         query = {
             "where": "1=1",
-            "geometry": ",".join(map(str, box)),
+            "geometry": ",".join(map(str, job.extent)),
             "geometryType": "esriGeometryEnvelope",
-            "inSR": 27700,
-            "outSR": crs,
+            "inSR": code,
+            "outSR": code,
             "spatialRel": "esriSpatialRelIntersects",
             "outFields": "*",
             "f": "geojson",
@@ -121,11 +127,12 @@ def _layer(address, box, crs):
 
 
 def _listed(job, _):
-    return _layer(LISTED, job.extent, 27700)  # in grid metres
+    return northern_ireland.listed(job) if job.grid is IRISH else _layer(LISTED, job)
 
 
 def _woods(job, name):
-    return _layer(WOODS[name], job.extent, 27700)  # in grid metres
+    """What is planted. These two lists stop at the Irish Sea."""
+    return {"type": "FeatureCollection", "features": []} if job.grid is IRISH else _layer(WOODS[name], job)
 
 
 def _laser(job):
@@ -140,7 +147,7 @@ def _laser(job):
         print("  place.json doesn't name a laser survey, or it was put here by hand")
         return
     west, south, east, north = job.extent
-    ring = to_lonlat([(west, south), (east, south), (east, north), (west, north), (west, south)])
+    ring = job.grid.to_lonlat([(west, south), (east, south), (east, north), (west, north), (west, south)])
     area = json.dumps({"type": "Polygon", "coordinates": [ring]}).encode()
     tiles = json.loads(ask(SURVEY, area, "application/geo+json"))["results"]
     jobs = []
