@@ -43,6 +43,11 @@ KNOWN = (
 )
 
 
+def schema_link(name):
+    """The first field of every file: where to find the JSON Schema that it follows. publish.py puts them there."""
+    return {"$schema": f"{SITE}/schema/published-{name}.schema.json"}
+
+
 def write_downloads(folder, place):
     """Write a place's data files, except its plants and walks, and return their paths."""
     standing, former, things = [], [], {}
@@ -101,6 +106,7 @@ def alone(place, feature):
     """A feature as it is in the file it came from, with its place, its licence and the sources and photographs it names."""
     tags = feature["properties"]
     return {
+        **schema_link("feature"),
         "type": "Feature",
         "url": tags["url"],
         "json_url": tags["json_url"],
@@ -150,7 +156,7 @@ def every_place(shown):
         features.append(feature | {"properties": _with_names(feature["properties"]) | links})
     sources = read_package(DATA / "datapackage.json")["sources"]
     top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(sources)}
-    return _dump({**top, "features": features})
+    return _dump({**schema_link("places"), **top, "features": features})
 
 
 def every_organisation():
@@ -162,7 +168,7 @@ def every_organisation():
         found.append({**organisation, "places": len(theirs), "countries": sorted(set(theirs)), "records": records})
     sources = read_package(DATA / "datapackage.json")["sources"]
     top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(sources)}
-    return _dump({**top, "organisations": found})
+    return _dump({**schema_link("organisations"), **top, "organisations": found})
 
 
 def renamed():
@@ -187,6 +193,7 @@ def about(place):
     """One place: its facts, and where to find everything else."""
     longitude, latitude = place.facts["geometry"]["coordinates"]
     return {
+        **schema_link("place"),
         "id": place.slug,
         **_with_names(place.facts["properties"]),
         "latitude": latitude,
@@ -204,6 +211,7 @@ def about(place):
 def credits(place):
     """The sources, and the photographs that buildings give the ids of."""
     return {
+        **schema_link("credits"),
         "url": _address(place, "credits.json"),
         **_licence(place),
         "sources": place.package["sources"],
@@ -225,7 +233,8 @@ def _photos(place, ids):
 
 def collection(place, name, features, **extra):
     top = {"type": "FeatureCollection", "url": _address(place, name), **_licence(place), **extra}
-    return {**top, "features": features}  # last, so that a person who opens the file sees the licence first
+    # The features are last, so that a person who opens the file sees the licence first
+    return {**schema_link("features"), **top, "features": features}
 
 
 def attribution(sources):

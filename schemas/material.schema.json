@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/material.schema.json",
+  "$id": "https://openheritage.uk/schema/material.schema.json",
   "title": "Material",
   "description": "A glTF 2.0 file holding a single material.",
   "type": "object",

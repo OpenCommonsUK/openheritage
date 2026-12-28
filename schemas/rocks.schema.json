@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/rocks.schema.json",
+  "$id": "https://openheritage.uk/schema/rocks.schema.json",
   "title": "Rocks",
   "description": "Rocks that the map draws more finely than the ground, from a survey: columns stone by stone, and cliffs. A single rock with a shape of its own goes in buildings/, and names and the words for visitors go in guide.geojson.",
   "allOf": [

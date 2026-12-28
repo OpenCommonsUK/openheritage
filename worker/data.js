@@ -1,6 +1,6 @@
 // The same lists as pages.js, for programs. docs/data.md describes them.
 import { PAGE, inNation, lookedAfterBy, search } from './list.js';
-import { SITE } from './layout.js';
+import { SITE, schema } from './layout.js';
 
 const addresses = (path) => ({ url: SITE + path, json_url: `${SITE}${path}.json` });
 
@@ -14,13 +14,27 @@ const plain = ({ at: [longitude, latitude], modelled, words, id, url, json_url, 
 });
 const short = (place) => ({ ...plain(place), has_model: place.modelled });
 
-export const facts = ({ terms }, place) => ({ ...plain(place), things: [], walks: [], files: {}, ...terms });
+export const facts = ({ terms }, place) => ({
+  $schema: schema('place'),
+  ...plain(place),
+  things: [],
+  walks: [],
+  files: {},
+  ...terms,
+});
 
 export function group({ places, nations, organisations, terms }, kind, id) {
   const it = (kind === 'nation' ? nations : organisations).find((g) => g.id === id);
   if (!it) return null;
   const inside = places.filter(kind === 'nation' ? inNation(id) : lookedAfterBy(id));
-  return { ...it, count: inside.length, ...addresses(`/${kind}/${id}`), ...terms, places: inside.map(short) };
+  return {
+    $schema: schema(kind),
+    ...it,
+    count: inside.length,
+    ...addresses(`/${kind}/${id}`),
+    ...terms,
+    places: inside.map(short),
+  };
 }
 
 export function results(all, url) {
@@ -29,6 +43,7 @@ export function results(all, url) {
   const found = search(all, query);
   const next = found.length > page * PAGE ? `${SITE}/search.json?${new URLSearchParams({ q: query, page: page + 1 })}` : null;
   return {
+    $schema: schema('search'),
     query,
     count: found.length,
     count_capped: false,

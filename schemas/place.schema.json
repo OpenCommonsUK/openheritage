@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/place.schema.json",
+  "$id": "https://openheritage.uk/schema/place.schema.json",
   "title": "Place settings",
   "description": "What the build needs to know about a place. Its name, location and other general facts are in data/places.geojson.",
   "type": "object",

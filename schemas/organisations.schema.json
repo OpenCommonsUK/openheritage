@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/organisations.schema.json",
+  "$id": "https://openheritage.uk/schema/organisations.schema.json",
   "title": "Organisations",
   "description": "The bodies that look after the places in data/places.geojson, in order of id. Where each one works is worked out from that list, so it isn't repeated here.",
   "type": "object",
