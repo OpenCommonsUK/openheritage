@@ -1,0 +1,16 @@
+# Holy Trinity, Goodramgate, York
+
+Medieval church tucked behind a York street, with box pews and old stained glass.
+
+This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
+
+## Buildings
+
+| Name | File | Ids |
+| --- | --- | --- |
+| Churchyard gateway | [churchyard-gateway](buildings/churchyard-gateway.geojson) | [NHLE 1257695](https://historicengland.org.uk/listing/the-list/list-entry/1257695) |
+| Holy Trinity Church | [church](buildings/church.geojson) | [w28752946](https://www.openstreetmap.org/way/28752946), [NHLE 1257686](https://historicengland.org.uk/listing/the-list/list-entry/1257686), [Q17530619](https://www.wikidata.org/wiki/Q17530619) |
+| Lady Row | [lady-row](buildings/lady-row.geojson) | [w259373602](https://www.openstreetmap.org/way/259373602), [NHLE 1257710](https://historicengland.org.uk/listing/the-list/list-entry/1257710), [Q17530622](https://www.wikidata.org/wiki/Q17530622) |
+| York Minster | [york-minster](buildings/york-minster.geojson) | [w28750371](https://www.openstreetmap.org/way/28750371), [NHLE 1257222](https://historicengland.org.uk/listing/the-list/list-entry/1257222), [Q252575](https://www.wikidata.org/wiki/Q252575) |
+
+Another 75 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

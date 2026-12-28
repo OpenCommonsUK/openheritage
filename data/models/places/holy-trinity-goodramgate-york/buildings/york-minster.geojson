@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "york-minster",
+  "geometry": {"type": "Point", "coordinates": [-1.08197067, 53.96230117]},
+  "properties": {
+    "name": "York Minster",
+    "osm": "w28750371",
+    "listing": ["NHLE 1257222"],
+    "wikidata": "Q252575",
+    "building": "cathedral",
+    "historic": "cathedral",
+    "amenity": "place_of_worship",
+    "ele": 15.95,
+    "how": "Only the mass of the building, drawn plainly so that the churchyard has the right skyline. The walls, roofs and towers are measured from the laser survey, a point every metre. Windows, buttresses, pinnacles and carving are left out.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The materials. No windows or carving are drawn"}
+    }
+  },
+  "model": {"file": "york-minster.scad", "turn": 1.9}
+}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard-gateway",
+  "geometry": {"type": "Point", "coordinates": [-1.08007985, 53.96075326]},
+  "properties": {
+    "name": "Churchyard gateway",
+    "group": "Buildings",
+    "listing": ["NHLE 1257695"],
+    "barrier": "gate",
+    "start_date": "17XX",
+    "ele": 15.7,
+    "description": "This brick arch, squeezed between the shops on Goodramgate, is the way in to the churchyard. It was built in the early 1700s, and its cast-iron gates are about a century younger.",
+    "how": "The width, place and height of the top are measured from a dozen points of the laser survey. The arch, pilasters, pediment and gates are drawn from photographs and the listing.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "note": "How thick it is, and the width of the arch, are estimates", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "note": "Only the top is measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "york-her"]},
+      "start_date": {"basis": "recorded", "sources": ["york-her"]}
+    },
+    "events": [{"date": "18XX", "what": "altered", "note": "The iron gates, early in the century", "sources": ["york-her"]}]
+  },
+  "model": {"file": "churchyard-gateway.scad", "turn": 67.3}
+}

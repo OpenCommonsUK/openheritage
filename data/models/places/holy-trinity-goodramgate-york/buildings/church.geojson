@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-1.08041343, 53.96103096]},
+  "properties": {
+    "name": "Holy Trinity Church",
+    "group": "Buildings",
+    "osm": "w28752946",
+    "listing": ["NHLE 1257686"],
+    "building": "church",
+    "amenity": "place_of_worship",
+    "wikidata": "Q17530619",
+    "start_date": "11XX",
+    "ele": 16.0,
+    "description": "A small medieval church, built piece by piece from the 1100s to the 1400s, with three roofs side by side and a low tower. Inside are box pews from the 1600s and 1700s, and an east window given in 1471 by the rector, John Walker. Anne Lister and Ann Walker took communion together here on 30 March 1834, and regarded it as a blessing on their marriage.",
+    "how": "The plan, roofs, ridges and tower are measured from the laser survey. Where the windows, doors and buttresses are, and how many lights each window has, is from the Royal Commission's account of 1981. Their shapes, the tracery and the materials are drawn from photographs. Tracery and carving are simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-york"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-york"]}
+    },
+    "events": [
+      {"date": "12XX", "what": "extended", "note": "A chapel at the south-east", "sources": ["rchme-york"]},
+      {"date": "1340~", "what": "extended", "note": "The south aisle", "sources": ["rchme-york"]},
+      {"date": "14XX", "what": "extended", "note": "The chapel of St James, the tower and the north aisle", "sources": ["rchme-york"]},
+      {"date": "1633", "what": "altered", "note": "The floor was raised", "sources": ["rchme-york"]},
+      {"date": "1792", "what": "extended", "note": "The vestry, made larger in 1823", "sources": ["rchme-york"]},
+      {"date": "1823", "what": "rebuilt", "note": "The walls of the north aisle", "sources": ["rchme-york"]},
+      {"date": "1849", "what": "rebuilt", "note": "The porch", "sources": ["rchme-york"]},
+      {"date": "1973/1974", "what": "restored", "sources": ["rchme-york"]}
+    ]
+  },
+  "model": {"file": "church.scad", "turn": 49.9}
+}
