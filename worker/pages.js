@@ -62,7 +62,7 @@ export function home(all, bar, pictures) {
     others = nations.filter((n) => !UK.includes(n.id));
   const main = `<div class="index-layout">
 <div>
-  <p class="lede">The UK's castles, historic houses, gardens and coast, being modelled in 3D one place at a time.</p>
+  <p class="lede">The UK's castles, historic houses, gardens and coast, modelled publicly and reusably in 3D.</p>
   ${searchBox('Search places')}
   <h2>Nations</h2>
   <ul class="nations">

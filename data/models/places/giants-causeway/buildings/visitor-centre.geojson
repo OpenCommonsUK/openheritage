@@ -12,7 +12,7 @@
     "start_date": "2012",
     "ele": 44.4,
     "description": "The visitor centre is a fold in the land. Its roof is a field that runs down to the ground on the side by the hotel, and its open edges stand on columns of basalt. The centre before it was built in 1986 and burned down in 2000.",
-    "how": "The north of the roof is measured by laser, and is part of the ground on this map. The rest is drawn between that and the two fronts, whose heights are worked out from a photograph to about half a metre. The columns are measured from it for the first 35 m of the east front, and repeat after that. The ground beside the west front is only known every 10 metres, so it stands higher here than it does in life.",
+    "how": "The north of the roof is measured by laser. The rest is drawn between that and the two fronts, whose heights are worked out from a photograph to about half a metre. The columns are measured from it for the first 35 m of the east front, and repeat after that. The seats and the line of steel posts are where OpenStreetMap has them, and their shapes and the two low walls by the lawn are from photographs. The ground beside the west front is from a survey made before the centre was built, so the middle of that front stands less high here than it does in life.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
@@ -23,8 +23,8 @@
       },
       "details": {
         "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "Most of the columns, the ways in and out, and the east end of the southern skylight. The rest is from a photograph"
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "Most of the columns, the ways in and out, the east end of the southern skylight, and how far apart the steel posts are. The rest is from photographs"
       },
       "start_date": {"basis": "recorded", "sources": ["wikipedia", "dezeen"]},
       "architect": {"basis": "recorded", "sources": ["dezeen"]},

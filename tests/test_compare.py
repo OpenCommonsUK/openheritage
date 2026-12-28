@@ -24,7 +24,13 @@ class Survey:
 
     def around(self, shape):
         west, south, east, north = shape.bounds
-        top = compare.from_above(self.corners, np.array([west, south]), np.array([east, north]))
+        flat = self.corners.reshape(-1, 3)[:, :2]
+        low = np.minimum(np.floor(flat.min(0)) - 1, [west, south])  # all of it, wherever the shape is that asks
+        high = np.maximum(np.ceil(flat.max(0)) + 1, [east, north])
+        (left, first), (right, last) = (
+            np.round((np.array(at) - low) / compare.STEP).astype(int) for at in ((west, south), (east, north))
+        )
+        top = compare.from_above(self.corners, low, high)[first:last, left:right]
         middle = [(west + east) / 2, (south + north) / 2]
 
         def read(x, y):

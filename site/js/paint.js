@@ -575,9 +575,10 @@ const P = {
     (g, n) => {
       g.fillStyle = '#8b9862';
       g.fillRect(0, 0, n, n);
-      for (let i = 0; i < 9000; i++) {
-        g.fillStyle = shade(rnd() < 0.3 ? '#a8a474' : '#84945a', 0.8 + rnd() * 0.4);
-        g.fillRect(rnd() * n, rnd() * n, 2, 3 + rnd() * 5);
+      for (let i = 0; i < 14000; i++) {
+        g.fillStyle = shade(rnd() < 0.3 ? '#a8a474' : '#84945a', 0.84 + rnd() * 0.32);
+        const long = 2 + rnd() * 3; // both ways round, or from afar the blades join up into stripes
+        g.fillRect(rnd() * n, rnd() * n, i % 2 ? 2 : long, i % 2 ? long : 2);
       }
     },
   ],
@@ -790,6 +791,7 @@ const P = {
     },
   ],
   paving: [3, 3, (g, n) => ashlar(g, n, '#a8a294', 5, 4, 0.9)],
+  basalt: [4, 4, (g, n) => ashlar(g, n, '#464a50', 5, 3, 0.94)],
 };
 function stack(list, n, draw) {
   const data = new Uint8Array(n * n * 4 * list.length),

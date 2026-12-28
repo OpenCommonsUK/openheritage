@@ -46,20 +46,28 @@ def run(job):
 
 def _core(job, folder, years, ground, surface):
     box = job.core
-    if any((folder / "fine-ground").glob("*.tif")):
-        ground = filled(_grid(folder / "fine-ground", box, FINE))
-        surface = filled(_grid(folder / "fine-surface", box, FINE))
-    else:  # no finer survey here, so the 1 m one is stretched
-        rows, columns = shape_of(box, FINE)
-        top, left = round((job.extent[3] - box[3]) / COARSE), round((box[0] - job.extent[0]) / COARSE)
-        part = np.s_[top : top + rows // 2, left : left + columns // 2]
-        ground, surface = (
-            ndimage.zoom(grid[part], COARSE / FINE, order=1, mode="nearest", grid_mode=True) for grid in (ground, surface)
-        )
+    ground, surface = in_the_core(folder, job.extent, box, ground, surface)
     flights = [_points(_files(folder, year), box, FINE) for year in years]
     brightness, flight = joined(flights, ground.shape, FINE)
     canopy = np.nan_to_num(surface - ground).clip(0, 45)
     np.savez(job.work / "laser-core.npz", ground=ground, canopy=canopy, brightness=_soft(brightness), flight=flight)
+
+
+def in_the_core(folder, extent, box, ground, surface):
+    """The ground and the surface of the core every half metre: from the finer survey, and stretched from the 1 m one where
+    that has nothing. A survey's file can be there and still be empty at the place."""
+    rows, columns = shape_of(box, FINE)
+    top, left = round((extent[3] - box[3]) / COARSE), round((box[0] - extent[0]) / COARSE)
+    part = np.s_[top : top + rows // 2, left : left + columns // 2]
+    stretched = [ndimage.zoom(grid[part], COARSE / FINE, order=1, mode="nearest", grid_mode=True) for grid in (ground, surface)]
+    if not any((folder / "fine-ground").glob("*.tif")):
+        return stretched
+    fine = [_grid(folder / f"fine-{kind}", box, FINE) for kind in ("ground", "surface")]
+    empty = np.isnan(fine[0]) & np.isnan(fine[1])
+    empty = ndimage.binary_opening(empty, np.ones((9, 9)))  # small gaps are water or glass, which filled() closes
+    if empty.any():
+        print(f"  the half-metre survey is empty over {empty.mean():.0%} of the core, so the 1 m one is used there", flush=True)
+    return [filled(np.where(empty, coarse, finer)) for coarse, finer in zip(stretched, fine)]
 
 
 def _files(folder, year):
