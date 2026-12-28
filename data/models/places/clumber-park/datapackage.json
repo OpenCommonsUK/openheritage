@@ -61,6 +61,25 @@
       "path": "https://commons.wikimedia.org/wiki/Category:Clumber_Park",
       "used_for": "Photos of the places in the guide, and the shapes and colours of buildings",
       "accessed": "2026-12"
+    },
+    {
+      "name": "whites-directory-1853",
+      "title": "White's Directory of Nottinghamshire, 1853: Worksop",
+      "path": "https://www.genuki.org.uk/big/eng/NTT/Worksop/White1853",
+      "publisher": "GENUKI",
+      "used_for": "What Clumber House was built of",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "photochrom-print",
+      "title": "Clumber House. Nr. Worksop",
+      "path": "https://www.loc.gov/item/2017659764/",
+      "publisher": "Library of Congress",
+      "used_for": "Colours of the roofs and chimneys of Clumber House",
+      "license": "LicenseRef-public-domain",
+      "credit": "The Photochrom Co., Ltd., about 1890 to 1906. Library of Congress, LC-DIG-ppmsca-52450",
+      "accessed": "2026-12-28"
     }
   ],
   "considered": [
@@ -69,6 +88,10 @@
     {
       "title": "National Trust Gardens and Plants map",
       "reason": "Its licence terms contradict each other, so it is left out until the Trust says otherwise."
+    },
+    {
+      "title": "Clumber House, S.-W., a tinted postcard at Bridgeman Images",
+      "reason": "No open licence. It was only looked at, to compare its colours: cream stone, stone-coloured chimneys and blue-green roofs, all added by hand."
     }
   ],
   "resources": [

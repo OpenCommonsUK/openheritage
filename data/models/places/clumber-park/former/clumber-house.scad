@@ -236,17 +236,21 @@ module north_side() {
   }
 }
 
+// Red brick, as in a print of about 1900 that was coloured by hand. Photographs of 1908 can't settle it, because the red
+// sandstone spire of the chapel comes out pale grey in them, much like the cream stone of the house.
 module chimneys() {
   // Where each stands, and how high it goes.
   for (c = [[-30, 0, 13.2], [-21.8, -1.7, 14.6], [-12, 3, 14.2], [-7, 6, 14.8], [2.4, 1, 14.4], [10.5, -2, 13.8], [8, 9, 14.2], [16, 6, 14.2], [16, 14, 14], [16.5, 23, 14]])
     translate([c[0], c[1], CORNICE - 1]) {
       height = c[2] - CORNICE + 1;
-      material("weathered-stone") box([-0.8, -0.5, 0], [0.8, 0.5, height]);
-      material("ashlar") for (band = [[0.12, height - 0.75, height - 0.6], [0.16, height - 0.2, height]])
+      material("brick") for (band = [[0, 0, height], [0.12, height - 0.75, height - 0.6], [0.16, height - 0.2, height]])
         box([-0.8 - band[0], -0.5 - band[0], band[1]], [0.8 + band[0], 0.5 + band[0], band[2]]);
       material("clay-pot") for (x = [-0.5, 0, 0.5]) translate([x, 0, height - 0.05]) cylinder(d1 = 0.3, d2 = 0.24, h = 0.5, $fn = 8);
     }
-  // A little open turret on the roof, behind the arches.
+}
+
+// A little open turret on the roof, behind the arches.
+module turret() {
   translate([-1.5, 10, CORNICE]) {
     material("ashlar") {
       box([-0.8, -0.8, 0], [0.8, 0.8, 2.6]);
@@ -276,10 +280,13 @@ module terrace() {
   material("ashlar") for (i = [0 : 6]) box([steps - 2.3, y - 0.3 - 0.36 * (i + 1), -1.6], [steps + 2.3, y + 0.2, -0.17 * i]);
 }
 
-west_wing();
-middle();
-east_wing();
-east_range();
-north_side();
-chimneys();
-terrace();
+part("house") {
+  west_wing();
+  middle();
+  east_wing();
+  east_range();
+  north_side();
+  turret();
+  terrace();
+}
+part("chimneys") chimneys();
