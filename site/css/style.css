@@ -534,6 +534,10 @@ dd {
   font-size: 14px;
   line-height: 1.3;
 }
+#options {
+  display: none;
+}
+#options,
 #toggles,
 #menus,
 .menu > div {
@@ -915,7 +919,7 @@ dd {
   #panel {
     top: auto;
     width: 100%;
-    height: 44%;
+    height: 36%;
     border-radius: 6px 6px 0 0;
     overflow: hidden;
     transition: height 0.25s;
@@ -924,13 +928,21 @@ dd {
     height: 88%;
   }
   #panel.down {
-    height: 104px;
+    height: calc(72px + env(safe-area-inset-bottom));
   }
   #grip {
     display: grid;
     place-items: center;
-    height: 30px;
+    height: 22px;
     flex: none;
+    position: relative;
+    z-index: 1;
+  }
+  /* A finger can also take hold of it a little lower than it looks. */
+  #grip::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -10px;
   }
   #grip span {
     width: 44px;
@@ -939,9 +951,27 @@ dd {
     background: #8a8a8a;
     font-size: 0;
   }
+  /* The bar that links the OpenCommons sites and the band with this site's name share one line. The list of sites opens under both. */
+  .opencommons-bar-inner {
+    padding-block: 0;
+  }
+  .opencommons-bar-menu > summary {
+    width: fit-content;
+    line-height: 40px;
+  }
+  .opencommons-bar-menu ul {
+    margin-top: 0;
+  }
+  .opencommons-bar ~ header {
+    position: absolute;
+    left: 148px;
+    right: 0;
+    top: 0;
+  }
   .header-inner {
-    min-height: 3rem;
-    padding-block: 0.5rem;
+    height: 40px;
+    min-height: 0;
+    padding-block: 0;
   }
   .about {
     padding: 2px 18px 0;
@@ -950,6 +980,7 @@ dd {
     font-size: 1.75rem;
   }
   .back {
+    min-height: 44px;
     padding: 0 18px;
   }
   #lists section,
@@ -961,7 +992,35 @@ dd {
     --size: 40px;
     right: calc(8px + var(--size) + 8px);
     top: 8px;
-    flex-flow: column-reverse;
+    flex-flow: column;
+    align-items: flex-end;
+  }
+  #options {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--size);
+    padding: 0 10px 0 14px;
+    font-weight: 500;
+  }
+  #options svg {
+    color: var(--color-muted);
+  }
+  .open > #options svg {
+    transform: rotate(180deg);
+  }
+  #menus {
+    order: 1; /* above the tick boxes */
+  }
+  #toggles {
+    order: 2;
+  }
+  #toggles,
+  #menus {
+    width: 100%;
+  }
+  #tools:not(.open) > div {
+    display: none;
   }
   .menu > div button {
     height: 44px;
@@ -978,7 +1037,7 @@ dd {
     left: 8px;
     right: 8px;
     width: auto;
-    top: 104px;
+    top: 56px;
     padding-left: 12px;
     gap: 10px;
     justify-content: space-between;
@@ -996,10 +1055,11 @@ dd {
   #past .far {
     display: none;
   }
-  #panel.up ~ #past {
+  #panel.up ~ #past,
+  .open ~ #past {
     display: none;
   }
-  #panel.up ~ #tools > div,
+  #panel.up ~ #tools,
   #panel.up ~ #attrib,
   #panel.up ~ #hint,
   #panel.up ~ #caption {
@@ -1008,13 +1068,13 @@ dd {
   #caption {
     left: 8px;
     right: 8px;
-    bottom: calc(var(--sheet, 44%) + 34px);
+    bottom: calc(var(--sheet, 36%) + 34px);
     font-size: var(--text-base);
   }
   #hint {
     left: 8px;
     right: 8px;
-    bottom: calc(var(--sheet, 44%) + 34px);
+    bottom: calc(var(--sheet, 36%) + 34px);
   }
   #hint button {
     width: 40px;
@@ -1024,12 +1084,9 @@ dd {
     display: none;
   }
   #attrib {
-    left: 0;
-    right: 0;
-    bottom: var(--sheet, 44%);
-    border-radius: 0;
-    text-align: center;
-    font-size: var(--text-sm);
+    right: 8px;
+    bottom: calc(var(--sheet, 36%) + 6px);
+    font-size: 12px;
   }
 }
 /* Two fingers do this on a phone. */
