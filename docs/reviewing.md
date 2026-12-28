@@ -21,7 +21,7 @@ The report is made without any key, by [review.yml](../.github/workflows/review.
 
 The check covers the format, licences, sizes and ids. These need a person.
 
-1. **Does it look like the building?** Compare the pictures in the report. To turn a model round, download `preview` from the same run and open its page.
+1. **Does it look like the building?** The pull request should have a picture of each thing on the map beside its photograph, as [the recipe](recipe.md#6-set-it-beside-its-photographs) asks. If you can see at once what is wrong, send it back, even if the pull request admits it. Compare the pictures in the report too. To turn a model round, download `preview` from the same run and open its page.
 2. **Is it honest?** `how` and `evidence` should match what the sources could really show. A neat model with no guesses and no survey deserves a question.
 3. **Are the sources real and open?** Open one or two of them.
 4. **Are the words fit to publish?** They should be in the contributor's own words, plain, and in British English.
@@ -34,7 +34,7 @@ The check covers the format, licences, sizes and ids. These need a person.
 Merging [publishes it by itself](publishing.md#what-happens-after-a-merge), in about 15 minutes.
 
 1. Open `openheritage.uk/place/<slug>` and look at the whole place, each thing in its guide and its sources.
-2. Add its picture for the front page, and the one for links that people share, as [publishing.md](publishing.md#the-site) says. Contributors don't make these.
+2. Add its picture for links that people share, as [publishing.md](publishing.md#the-site) says. Contributors don't make that one.
 
 ## Changes that affect everything
 
