@@ -284,3 +284,13 @@ def test_water_can_be_one_id_or_a_list(tmp_path):
     assert [round(shape.area) for shape in osm.drawn_water({"water": "w1"}, job.extent)] == [2000]
     assert [round(shape.area) for shape in osm.drawn_water({"water": ["w1", "w3"]}, (0, 0, 150, 100))] == [2000, 1000]
     assert osm.drawn_water({}, job.extent) == []
+
+
+def test_shade_falls_away_from_the_sun():
+    from pipeline.landscape.tiles import SHADY, skyline
+
+    ground = np.zeros((40, 40), "f4")
+    ground[20:24] = 60  # a ridge from west to east, with the sun over the south of it
+    up = skyline(ground, 10)
+    assert up[17, 20] > SHADY[1] and up[2, 20] < SHADY[1], "it shades the ground close to it on the north"
+    assert (up[26:] < 1).all(), "and none on the south"

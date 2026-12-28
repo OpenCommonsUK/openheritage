@@ -72,7 +72,7 @@ A survey of the ground alone, or one without its points, is still worth having. 
 
 ## How ordinary buildings are measured
 
-`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Walls and hedges get their height in the same way. [measure.py](../pipeline/landscape/measure.py) says how.
+`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Where people have drawn the parts of a building on OpenStreetMap, such as the houses along a street, each part is measured for itself and keeps its own id, with the whole building's in `part_of`. Draw one part, and only that part gives way. Draw the whole building, and all of its parts do. Walls and hedges get their height in the same way, but only from stretches that no tree or building hides. The rest are given a usual height, and say `assumed`. [measure.py](../pipeline/landscape/measure.py) says how.
 
 - At Clumber Park, nine in ten come out within 30 cm of the heights that were measured and looked at there.
 - Where the survey shows nothing, the height comes from the `height` or `building:levels` on OpenStreetMap, or is what is usual for that kind of building. Those say `"source:height": "assumed"`.
@@ -125,11 +125,11 @@ The map draws the ground from a height every 2 metres, which is too coarse for a
 | `kind` | What is drawn |
 | --- | --- |
 | `columns` | Every stone of a pavement or bank of columns. `width` is how far it is across one, on average, and decides how many there are |
-| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre |
+| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre. Give it a `width` only where the whole face is tall columns, side by side |
 
 - **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
-- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get theirs from the photograph. Only basalt is drawn with columns.
+- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.
 - **A band of another rock** in a cliff is an outline of its own, before the cliff's in the file. The red bands at the Giant's Causeway were traced between two heights in the survey.
 - **The height of each stone is measured**, from the laser points on it. On the coast of Northern Ireland that is about three points for each. Elsewhere it is from the ground every half metre, which makes for smoother steps.
-- **The sides of columns and the cracks in cliffs are made up.** No open survey is sharp enough to show them. Say so in `how`.
+- **The sides of columns, the joints across them and the cracks in cliffs are made up.** No open survey is sharp enough to show them, so they are drawn to match photographs and what people have counted. Columns have four to eight sides, half of them six, as at the Giant's Causeway. Say so in `how`.
 - **A single rock that people come to see** can have a shape of its own in `buildings/`, tagged `natural=stone`.

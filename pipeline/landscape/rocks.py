@@ -19,10 +19,13 @@ from shapely.ops import unary_union
 from ..geo import IRISH
 from . import cliffs, northern_ireland
 from .grids import base64_of, sample
+from .ground import VIVID
 
 CELL = 16  # metres along the squares that the map draws stones in
-SHAKE = 0.52  # how far a stone can be from its place in the grid, as a part of a stone's width
+SHAKE = 0.79  # how far a stone can be from its place in the grid, as a part of a stone's width. See `middles`
 ROW = 0.75**0.5  # from one row of hexagons to the next, as a part of their width
+AROUND, OWN = 24, 0.25  # how many stones share a colour, and how much of it is a stone's own
+TINT = 0.3  # how much of the photograph's tint a stone keeps
 REACH = 1.5  # metres. A stone that no laser point hit is as high as the others within this
 
 
@@ -59,6 +62,9 @@ def middles(outlines, width):
 
     Where a stone is depends only on where it is on the national grid. So rocks that touch fit together, and changing an
     outline leaves the other stones as they were.
+
+    SHAKE gives them the sides that real ones have. J. P. O'Reilly counted 206 stones of the Giant's Causeway in 1879, and
+    3.5% had four sides, 24.8% five, 50.5% six, 19.2% seven and 2% eight (Sosman, Journal of Geology 24, 1916, table I).
     """
     mine = [(number, outline) for number, (outline, wide) in enumerate(outlines) if wide == width]
     west, south, east, north = np.array([outline.bounds for _, outline in mine]).T
@@ -144,5 +150,16 @@ def _points(job):
 
 
 def _colours(job, x, y):
-    """The colour of the ground at each stone, with no light on it, as red, green and blue from 0 to 255."""
-    return sample(np.load(job.work / "core-plain.npy", mmap_mode="r"), job.core, 0.5, x, y).T
+    """The colour of the rock at each stone, with no light on it, as red, green and blue from 0 to 255.
+
+    A cell of the picture is as big as a stone, so it mixes stones with the dark gaps between them, and with people. Most of
+    a stone's colour is therefore the middle one of those around it.
+    """
+    own = sample(np.load(job.work / "core-plain.npy", mmap_mode="r"), job.core, 0.5, x, y).T
+    _, near = cKDTree(np.c_[x, y]).query(np.c_[x, y], k=min(AROUND, len(x)))
+    colour = OWN * own + (1 - OWN) * np.median(own[near.reshape(len(x), -1)], 1)
+    # Light from the sky and from wet weed tints a photograph, so each stone keeps its brightness but only part of its tint
+    grey = colour.mean(1, keepdims=True)
+    tint = colour / np.maximum(grey, 1)
+    usual = 1 + (np.median(tint, 0) - 1) / VIVID  # the ground step made the greens stronger, which rock doesn't need
+    return (grey * (usual + TINT * (tint - usual))).clip(0, 255)

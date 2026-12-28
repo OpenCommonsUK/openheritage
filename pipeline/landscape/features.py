@@ -52,7 +52,10 @@ def run(job):
     _write(job, "plants.json", _plants(job, osm, ground["canopy"]))
     _write(job, "features.json", {"type": "FeatureCollection", "features": _features(job, osm)})
     drawn = {*job.place.measured, *(name for building in job.place.buildings for name in building.osm)}
-    _write(job, "buildings.json", {name: osm.tags[name] for name in sorted(drawn) if name in osm.tags})
+    # A part of a building has the building's facts too, such as its name
+    whole = {name: blocks[0]["properties"].get("part_of") for name, blocks in job.place.measured.items()}
+    facts = {name: osm.tags.get(whole.get(name), {}) | osm.tags[name] for name in sorted(drawn) if name in osm.tags}
+    _write(job, "buildings.json", facts)
     _write(job, "walks.json", [_walk(job, osm, walk) for walk in job.settings.get("walks", [])])
     _write(job, "listed.json", _listed(job, osm))
     _write(job, "water.json", _water(job, osm, ground["ground"]))
@@ -266,7 +269,7 @@ def _listed(job, osm):
         return []
     ours = {entry for building in job.place.buildings for entry in building.ids.get("listing", [])}
     boundary = osm.area(f"r{job.settings['osm_relation']}").buffer(60) if "osm_relation" in job.settings else None
-    outlines = {name: area for name, area in osm.buildings().items() if name in job.place.measured}
+    outlines = {name: area for name, area in (osm.buildings() | osm.parts()).items() if name in job.place.measured}
     found = []
     for feature in json.loads(path.read_text(encoding="utf-8"))["features"]:
         about, at = feature["properties"], feature["geometry"]["coordinates"]

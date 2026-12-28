@@ -117,6 +117,7 @@ function softLight(alpha) {
   return (blends[alpha] = t);
 }
 const SOFT = Float32Array.from({ length: 700 }, (_, v) => (v < 118 ? 1 : (118 + 74 * (1 - Math.exp(-(v - 118) / 74))) / v)); // pale ground rolls off instead of burning out
+const PAVED = 0.75; // how much less grain grey ground has
 const NEUTRAL = Math.round(Math.sqrt(1 / 2.4) * 255);
 const TINT = Float32Array.from({ length: 256 }, (_, v) => (v * v * 2.4) / 65025);
 const canvas = (size, quality = 'high') => {
@@ -179,7 +180,8 @@ export async function groundTile(z, x, y, season) {
     d = D.data,
     r = h.getImageData(0, 0, px, px).data,
     soft = z > 12,
-    near = z > 14;
+    near = z > 14,
+    smooth = z >= 16 ? new Uint8Array(px * px) : null; // how grey each pixel is
   for (let i = 0; i < d.length; i += 4) {
     let R = TINT[r[i]],
       G = TINT[r[i + 1]],
@@ -193,6 +195,7 @@ export async function groundTile(z, x, y, season) {
       R += (mean - R) * grey;
       G += (mean - G) * grey;
       B += (mean - B) * grey;
+      if (smooth) smooth[i >> 2] = grey * 255;
     }
     const a = d[i] * R,
       b = d[i + 1] * G,
@@ -208,10 +211,11 @@ export async function groundTile(z, x, y, season) {
       mix = softLight(z >= 18 ? 0.62 : z === 17 ? 0.5 : 0.3);
     for (let j = 0, i = 0; j < px; j++)
       for (let c = 0; c < px; c++, i += 4) {
-        const t = ((j & (m - 1)) * m + (c & (m - 1))) * 4;
-        d[i] = mix[(f[t] << 8) | d[i]];
-        d[i + 1] = mix[(f[t + 1] << 8) | d[i + 1]];
-        d[i + 2] = mix[(f[t + 2] << 8) | d[i + 2]];
+        const t = ((j & (m - 1)) * m + (c & (m - 1))) * 4,
+          keep = 1 - PAVED * (smooth[i >> 2] / 255); // tarmac and paving have no blades of grass in them
+        d[i] += (mix[(f[t] << 8) | d[i]] - d[i]) * keep;
+        d[i + 1] += (mix[(f[t + 1] << 8) | d[i + 1]] - d[i + 1]) * keep;
+        d[i + 2] += (mix[(f[t + 2] << 8) | d[i + 2]] - d[i + 2]) * keep;
       }
   }
   g.putImageData(D, 0, 0);

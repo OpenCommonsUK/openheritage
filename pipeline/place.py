@@ -243,7 +243,7 @@ class Place:
 
     @cached_property
     def measured(self):
-        """Every building the laser survey measured, by OpenStreetMap id."""
+        """Every building the laser survey measured, by OpenStreetMap id. A part with an id of its own is one too."""
         found = {}
         for feature in features(self.folder / "buildings.geojson"):
             found.setdefault(feature["properties"]["osm"], []).append(feature)
@@ -252,7 +252,17 @@ class Place:
     @cached_property
     def surveyed(self):
         """The measured buildings that are drawn as they were measured."""
-        return {osm: parts for osm, parts in self.measured.items() if osm not in self.replaced}
+        whole = lambda parts: parts[0]["properties"].get("part_of")
+        return {osm: parts for osm, parts in self.measured.items() if self.replaced.isdisjoint((osm, whole(parts)))}
+
+    def survey_of(self, osm):
+        """What the survey measured of a building, with any of its parts that have ids of their own."""
+        return [
+            f
+            for found in self.measured.values()
+            for f in found
+            if osm in (f["properties"]["osm"], f["properties"].get("part_of"))
+        ]
 
     @cached_property
     def barriers(self):

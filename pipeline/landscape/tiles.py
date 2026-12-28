@@ -5,6 +5,7 @@ show the ground under them. Four tiles go in each file, to keep the number of fi
 """
 
 import json
+import math
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 
@@ -27,6 +28,8 @@ UNDER_ROCKS = 0.5  # metres that the ground is kept below the lowest stones
 UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
 ROOFS = {"greenhouse": "#a9bcbc", "industrial": "#9a9d9e", "warehouse": "#a3a6a8", "farm_auxiliary": "#8f9293"}
 SMALL_ROOF, LARGE_ROOF = "#8a6250", "#8b8d90"  # tiles and slates
+PASS = 160  # degrees round from north that the sun is when the satellite passes, late in the morning
+SHADY = 10, 24  # degrees up to the skyline on that side at which ground is often in shade, and only blue sky lights it
 DIM = {"spring": 1.02, "summer": 1.0, "autumn": 0.95, "winter": 0.84}  # how light each season is
 STRENGTH = {"spring": 1, "summer": 1, "autumn": 0.8, "winter": 0.5}  # how much of its colour to keep
 WOODLAND_FLOOR = {"spring": (1.0, 1.06, 0.95), "summer": (1, 1, 1), "autumn": (1.75, 1.12, 0.75), "winter": (1.35, 1.02, 0.9)}
@@ -230,6 +233,16 @@ def _roofs(picture, osm, box, size):
     return picture
 
 
+def skyline(ground, size, reach=200):
+    """How many degrees up the land stands from each cell, towards the sun when the satellite passes."""
+    down, right = -math.cos(math.radians(PASS)), math.sin(math.radians(PASS))
+    found = np.zeros(ground.shape, "f4")
+    for far in range(size, reach + 1, size):
+        there = ndimage.shift(ground, (-down * far / size, -right * far / size), order=1, mode="nearest")
+        found = np.maximum(found, np.degrees(np.arctan((there - ground) / far)))
+    return ndimage.gaussian_filter(found, 1)
+
+
 def _seasons(job, osm):
     """How each season's colour differs from the picture in the tiles, from four real satellite pictures.
 
@@ -243,6 +256,8 @@ def _seasons(job, osm):
     lake = np.zeros(wood.shape, bool)
     if water := osm.drawn_water(job.settings, job.extent):
         lake = burn([shape.buffer(12) for shape in water], job.extent, 10) > 0
+    ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 10)[5::10, 5::10]
+    sunny = 1 - ((skyline(ground, 10) - SHADY[0]) / (SHADY[1] - SHADY[0])).clip(0, 1)
     for name, suffix, step in (("near", "", 2), ("wide", "-around", 4)):
         small = {
             season: np.stack([ndimage.gaussian_filter(b, step / 2)[step // 2 :: step, step // 2 :: step] for b in bands[:3]])
@@ -254,7 +269,8 @@ def _seasons(job, osm):
             change /= np.median(change.mean(0))  # haze and the height of the sun change a whole picture, so leave those out
             change[:, (bands.min(0) <= 0) | (lake if name == "near" else False)] = 1
             light = change.mean(0)
-            change = ((light + (change - light) * STRENGTH[season]) * DIM[season]).clip(0.45, 1.75)
+            strength = STRENGTH[season] * (sunny if name == "near" else 1)
+            change = ((light + (change - light) * strength) * DIM[season]).clip(0.45, 1.75)
             _save_change(folder / f"{season}_{name}.png", change)
             if name == "near":
                 leaves = np.array(WOODLAND_FLOOR[season], "f4")[:, None, None]

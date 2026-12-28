@@ -29,7 +29,8 @@ void main(){
   float d=max(dot(n,uSun),0.); float s=.5+.5*n.z, sh=shade();
   vec3 c=pow(t.rgb,vec3(1.05));
   if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
-  vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s); c*=L; float a=1.;
+  if(abs(vMat-GRASS)<.5){ float w=n1(vP.xy*.09)*.5+n1(vP.xy*.4+7.)*.3+n1(vP.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
+  vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s)+uSunCol*.24*l*l*(1.-abs(n.z)); c*=L; float a=1.;
   if(uInside>.5) c=pow(t.rgb,vec3(1.05))*vec3(1.02,1.,.97)*(.98+.16*n.z+.16*dot(n.xy,vec2(.8,.6)));   // lamps, not the sun
   if(pane){ vec3 r=reflect(-v,n); float f=.10+.75*pow(1.-max(dot(n,v),0.),4.); vec3 sky=mix(vec3(.42,.47,.42),vec3(.70,.80,.90),smoothstep(-.05,.35,r.z)); c=mix(c*.8,sky,f)+pow(max(dot(r,uSun),0.),90.)*.7*sh; }
   if(isG>.5){ float f=pow(1.-abs(dot(n,v)),3.); vec3 r=reflect(-v,n); float sp=pow(max(dot(r,uSun),0.),60.); float bar=smoothstep(.775,.9,l); c=mix(mix(vec3(.60,.70,.74),vec3(.86,.92,.95),f)*(.55+.5*d),c*1.1,bar)+sp*.8; a=mix(.46+.45*f,1.,bar); }
@@ -284,6 +285,7 @@ export async function loadBuilt(size) {
         vertexShader: VS,
         fragmentShader: FS.replace('GLASS', glass + '.')
           .replace('SASH', J.mats.indexOf('sash') + '.')
+          .replace('GRASS', J.mats.indexOf('grass') + '.')
           .replace('LEADED', J.mats.indexOf('leaded') + '.')
           .replace('TRACERY', J.mats.indexOf('tracery') + '.'),
         side: o.side ?? THREE.FrontSide,

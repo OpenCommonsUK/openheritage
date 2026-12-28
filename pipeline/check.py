@@ -95,10 +95,21 @@ def check(slugs=None):
     return report
 
 
+class NotANumber(Exception):
+    """Python writes NaN and Infinity into JSON without a word, and nothing else can read them."""
+
+
+def _not_a_number(word):
+    raise NotANumber(word)
+
+
 def load(path, name, report):
     """The file's contents if it matches its schema, otherwise None."""
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
+        value = json.loads(path.read_text(encoding="utf-8"), parse_constant=_not_a_number)
+    except NotANumber as error:
+        report.problem(path, f"has {error} where a number belongs, so something couldn't be measured")
+        return None
     except UnicodeDecodeError:
         report.problem(path, "isn't saved as UTF-8 text")
         return None
@@ -411,8 +422,10 @@ def check_rocks(place, report):
             if name not in whole["evidence"] | tags.get("evidence", {}):
                 report.problem(path, f"needs to say how {name!r} is known, here or in the evidence for all the rocks", where)
         found = _drawable(path, rock, report)
-        if "width" in tags and not columns:
-            report.problem(path, "is a cliff, so take out its 'width'. That is for columns", where)
+        if "width" in tags and not columns and tags["rock"] != "basalt":
+            report.problem(
+                path, f"is a cliff of {tags['rock']}, so take out its 'width'. Only basalt is drawn with columns", where
+            )
         inside, name = (core, "core") if columns else (whole_place, "extent")
         if found is not None and not inside.contains(transform(found, place.grid.to_grid)):
             report.problem(path, f"is outside the place's {name!r}. Longitude comes before latitude", where)
@@ -498,8 +511,8 @@ def check_building(place, building, report):
         for name in tags.get("still_here", []):
             if name not in standing:
                 report.problem(path, f"still_here {name!r} isn't a standing building here")
-    measured = {*place.surveyed, *(f["properties"].get("osm") for f in place.barriers)}
-    if building.on_top and not measured.intersection(building.osm):
+    walls = {f["properties"].get("osm") for f in place.barriers}
+    if building.on_top and not any(osm in walls or place.survey_of(osm) for osm in building.osm):
         report.problem(path, "on_top_of_survey needs an 'osm' id that is in buildings.geojson or barriers.geojson. Remove it")
         return
 
