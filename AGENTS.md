@@ -33,6 +33,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
+| `python3 -m pipeline waiting` | Says which places are out of date on the public map. Merging puts that right by itself: see [docs/publishing.md](docs/publishing.md) |
 | `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code |
 
 ## Find your way

@@ -57,7 +57,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `built.json` | Which triangles belong to which building, and what to say about each |
-| `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each](publishing.md) |
+| `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each, and a fingerprint of what it was made from](publishing.md) |
 | `landscape/` | The ground, trees, water and paths. Made by [`landscape`](landscape.md) |
 | `photos/` | Small copies of the photographs, made the same way |
 
