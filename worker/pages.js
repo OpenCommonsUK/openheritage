@@ -18,19 +18,20 @@ const inOthers = (place) =>
     .map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`)
     .join(', ');
 
-// `without` is what the whole page is about, so it isn't said again for each place.
-const row = (place, without) => {
+// `without` is what the whole page is about, so it isn't said again for each place. `aged` says how old each one is.
+const row = (place, without, aged) => {
   const names = inOthers(place);
   const where = [place.council, without !== 'nation' && place.country].filter(Boolean).join(', ');
   return `<li>
   <div><b>${placeLink(place)}</b>${place.modelled ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}<p>${escaped(place.description)}</p></div>
-  <p class="muted"><span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>
+  <p class="muted">${aged ? `<span>${escaped(place.period || UNDATED)}</span>` : ''}<span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>
 </li>`;
 };
-const rows = (places, without) => `<ul class="places">\n${places.map((place) => row(place, without)).join('\n')}\n</ul>`;
+const rows = (places, without, aged) =>
+  `<ul class="places">\n${places.map((place) => row(place, without, aged)).join('\n')}\n</ul>`;
 
 // The part of a list that is on this page, and links to the pages on either side.
-function paged(places, url, without) {
+function paged(places, url, without, aged) {
   const pages = Math.max(1, Math.ceil(places.length / PAGE)),
     page = Math.min(pages, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
   const to = (n, rel, words) => {
@@ -44,7 +45,7 @@ function paged(places, url, without) {
     pages > 1
       ? `<nav class="pagination" aria-label="Pages"><span>${to(page - 1, 'prev', '← Previous')}</span><span class="muted">Page ${page} of ${pages}</span><span>${to(page + 1, 'next', 'Next →')}</span></nav>`
       : '';
-  return rows(places.slice((page - 1) * PAGE, page * PAGE), without) + turn;
+  return rows(places.slice((page - 1) * PAGE, page * PAGE), without, aged) + turn;
 }
 
 const jsonLd = (value) =>
@@ -134,12 +135,16 @@ ${found.length ? paged(found, url) : ''}`;
   });
 }
 
-// The ways to sort the places of a nation or an organisation. They are in order of name already, and stay so within each area.
-// There is no sort by age, because one in six places has no period.
+// The ways to sort the places of a nation or an organisation. They are in order of name already, and stay so among equals.
+const AGES = ['Prehistoric', 'Roman', 'Early medieval', 'Medieval', 'Tudor and Stuart', 'Georgian', 'Victorian', '20th century'];
+const UNDATED = 'Undated'; // mostly coast and countryside, which go last whichever way round the ages are
+const byAge = (way) => (a, b) => !a.period - !b.period || way * (AGES.indexOf(a.period) - AGES.indexOf(b.period));
 const SORTS = {
-  name: ['Name', (places) => places],
-  area: ['Area', (places) => [...places].sort((a, b) => byName(a.council || a.country, b.council || b.country))],
-  '3d': ['3D models first', (places) => [...places].sort((a, b) => b.modelled - a.modelled)],
+  name: ['Name', () => 0],
+  area: ['Area', (a, b) => byName(a.council || a.country, b.council || b.country)],
+  oldest: ['Oldest first', byAge(1)],
+  newest: ['Newest first', byAge(-1)],
+  '3d': ['3D models first', (a, b) => b.modelled - a.modelled],
 };
 
 // A nation or an organisation, whichever `kind` says, with the places in it. They can be narrowed down by the other one.
@@ -157,7 +162,8 @@ export function group(all, bar, url, kind, id) {
   const part = parts.find((o) => o.id === url.searchParams.get(other)); // anything else in the address is taken no notice of
   const path = `/${kind}/${id}`;
   const showing = part?.places || every;
-  const sorts = Object.keys(SORTS).filter((key) => key !== '3d' || showing.some((p) => p.modelled));
+  const offered = { oldest: 'period', newest: 'period', '3d': 'modelled' }; // only where a place here has one
+  const sorts = Object.keys(SORTS).filter((key) => !offered[key] || showing.some((p) => p[offered[key]]));
   const asked = url.searchParams.get('sort');
   const sort = sorts.includes(asked) ? asked : 'name';
   const to = (part, sort) => {
@@ -179,13 +185,20 @@ export function group(all, bar, url, kind, id) {
     ...(it.records || []).map((at) => link(at, at.includes('opencompanies') ? 'OpenCompanies' : 'OpenCharities')),
   ].filter(Boolean);
   const seen = new URLSearchParams({ [kind]: id, ...(part && { [other]: part.id }) });
+  const sortForm = `<form class="sort" action="${path}">
+${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
+<label for="sort">Sort by</label>
+<select id="sort" name="sort" autocomplete="off">${sorts.map((key) => `<option value="${key === 'name' ? '' : key}"${key === sort ? ' selected' : ''}>${SORTS[key][0]}</option>`).join('')}</select>
+<noscript><button type="submit">Sort</button></noscript>
+</form>
+<script type="module" src="/js/sort.js"></script>`;
   const main = `${breadcrumb([])}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
 ${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
-${showing.length > 1 ? `<nav class="sort" aria-label="Sort"><span class="muted">Sort by</span>${sorts.map((key) => `<a href="${to(part, key)}"${key === sort ? ' aria-current="true"' : ''}>${SORTS[key][0]}</a>`).join('')}</nav>` : ''}
-${paged(SORTS[sort][1](showing), url, part ? 'both' : kind)}
+${showing.length > 1 ? sortForm : ''}
+${paged([...showing].sort(SORTS[sort][1]), url, part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${data(`${path}.json`)}`;
   return layout({
     title: `${it.name} - OpenHeritage`,
