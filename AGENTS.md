@@ -72,6 +72,8 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline review` | Makes the page that a reviewer gets, of everything you changed since `origin/main`: each model beside its photographs, how well it fits the laser survey, and what is guessed. It is `build/review/report.html`. In a fork, run `git fetch https://github.com/OpenCommonsUK/openheritage main` first and add `--changed FETCH_HEAD` |
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
 | `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
+| `python3 -m pipeline beside <place> [<name> ...]` | Sets each thing that people come to see beside its photographs, as it is on the map, in `build/beside/`. Every place has to pass [the test](docs/recipe.md#6-set-it-beside-its-photographs) that uses them |
+| `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
 | `python3 -m pipeline waiting` | Says which places are out of date on the public map. Merging puts that right by itself: see [docs/publishing.md](docs/publishing.md) |

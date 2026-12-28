@@ -76,7 +76,7 @@ def test_without_a_survey_or_a_photograph_nothing_is_taken_on_trust():
 
 def test_photographs_are_from_different_sides_and_the_cameras_stand_where_they_say():
     temple = building("greek-temple")
-    middle, reach = review._middle(PLACE, temple)
+    middle, reach, _ = review.middle(PLACE, temple)
     shots, spots = review._choose(PLACE, temple, middle, reach, None)
     assert 2 <= len(shots) <= review.PICTURES and len(shots) == len(spots)
     for shot, (x, y, z) in zip(shots, spots):
@@ -89,7 +89,7 @@ def test_photographs_are_from_different_sides_and_the_cameras_stand_where_they_s
 def test_a_photograph_with_no_position_is_still_shown():
     place = Place(PLACES / "giants-causeway")
     hotel = next(b for b in place.buildings if b.id == "causeway-hotel")
-    shots, spots = review._choose(place, hotel, *review._middle(place, hotel), None)
+    shots, spots = review._choose(place, hotel, *review.middle(place, hotel)[:2], None)
     assert shots and not spots and all(shot.away is None for shot in shots)
 
 

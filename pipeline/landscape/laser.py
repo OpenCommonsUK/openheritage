@@ -12,11 +12,14 @@ from contextlib import contextmanager
 import numpy as np
 from scipy import ndimage
 
+from ..geo import IRISH
 from ..shapes import Problem
 from .grids import cells, filled, grown, mosaic, shape_of
 
 COARSE, FINE = 1, 0.5  # metres to a cell
 GROUND_RETURN = 2  # the class that surveys give to points on the ground
+SEABED = 0.05, 3  # how steeply the ground is taken to fall away under the sea, and the most it falls in metres
+OPEN_SEA = 10_000  # square metres. Smaller water isn't the sea
 NEAR_GROUND = 1.5  # metres. A pulse that ends lower than this got through the tree
 
 
@@ -28,6 +31,8 @@ def run(job):
     folder = job.downloads / "laser"
     ground = filled(_grid(folder / "ground", job.extent, COARSE))
     surface = filled(_grid(folder / "surface", job.extent, COARSE))
+    if "sea" in job.settings and job.grid is not IRISH:  # that survey has a bed of its own already
+        ground, surface = under_the_sea(ground, surface, job.settings["sea"], COARSE)
     canopy = surface - ground
     if any((folder / "canopy").glob("*.tif")):  # the canopy model finds more of the bare crowns than the surface does
         canopy = np.maximum(canopy, np.nan_to_num(_grid(folder / "canopy", job.extent, COARSE)))
@@ -68,6 +73,23 @@ def in_the_core(folder, extent, box, ground, surface):
     if empty.any():
         print(f"  the half-metre survey is empty over {empty.mean():.0%} of the core, so the 1 m one is used there", flush=True)
     return [filled(np.where(empty, coarse, finer)) for coarse, finer in zip(stretched, fine)]
+
+
+def under_the_sea(ground, surface, level, size):
+    """The two grids with a bed under the sea, where the survey has only waves. The bed is a guess.
+
+    Pools inland that are lower than the sea are left alone.
+    """
+    wet, count = ndimage.label(ndimage.binary_opening(ground < level, np.ones((3, 3))))
+    if not count:
+        return ground, surface
+    sizes = np.bincount(wet.ravel())[1:] * size**2
+    sea = np.isin(wet, 1 + np.flatnonzero(sizes >= OPEN_SEA))
+    depth = np.minimum(ndimage.distance_transform_edt(sea) * size * SEABED[0], SEABED[1])
+    bed = level - ndimage.gaussian_filter(depth, 10 / size)
+    ground = np.where(sea, np.minimum(ground, bed), ground).astype("f4")
+    stray = ndimage.binary_dilation(sea, iterations=round(3 / size)) & (surface < level + 1.5)  # waves at its edge
+    return ground, np.where(sea | stray, ground, surface).astype("f4")
 
 
 def _files(folder, year):

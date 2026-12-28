@@ -567,6 +567,7 @@ const P = {
     },
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
+  granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   oldwin: [
     'bay',
     0,

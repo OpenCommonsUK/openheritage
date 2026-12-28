@@ -34,6 +34,7 @@ from ..geo import IRISH
 from ..shapes import Problem
 from .grids import EMPTY, as_bytes, burn, cells, filled, shape_of
 from .heights import coarse, run_into, write_tif
+from .laser import SEABED
 from .mercator import EDGE, tiles_over
 from .osm import Osm
 from .web import FarZip
@@ -67,7 +68,6 @@ EXPOSURE = 1.55
 SHORE = 0.3  # metres. The ground above this is dry
 OFFSHORE = 15, 60  # metres from dry ground between which the photograph gives way to the satellite's sea
 FOLDERS = {"whole": "ground", "core": "fine-ground"}
-SEABED = 0.05, 3  # how steeply the ground is taken to fall away under the sea, and the most it falls in metres
 
 
 def fetch_laser(job):

@@ -43,8 +43,8 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 - **`materials`** is what most of the buildings are made of, where OpenStreetMap doesn't say.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** lists the OpenStreetMap ids of the lakes, ponds and rivers to draw. Each has to be mapped as an area, so a stream that is only a line can't be one. The laser survey says how high the water is, and a weir on OpenStreetMap parts what is above it from what is below.
-- **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide.
-- **`walks`** are routes that are on OpenStreetMap, each with an id for its address.
+- **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide. The survey of England has waves instead of a sea bed, so a bed is made up below this height, and the ground there is painted from the satellite. Choose satellite pictures taken at low tide, so that they show the beach, and use the height of their shore.
+- **`walks`** are routes that are on OpenStreetMap, each with an id for its address. A long one, such as a national trail, is cut at the edge of the place.
 - **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
 
 ## Outside England
@@ -125,10 +125,10 @@ The map draws the ground from a height every 2 metres, which is too coarse for a
 | `kind` | What is drawn |
 | --- | --- |
 | `columns` | Every stone of a pavement or bank of columns. `width` is how far it is across one, on average, and decides how many there are |
-| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre. Give it a `width` only where the whole face is tall columns, side by side |
+| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre. Give it a `width` only where the face is tall columns, side by side, and a `height` if they stop below broken rock |
 
 - **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
-- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.
+- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. A cliff that has weathered to another colour, such as the red mudstone of Devon, can have a `colour` taken from photographs. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.
 - **A band of another rock** in a cliff is an outline of its own, before the cliff's in the file. The red bands at the Giant's Causeway were traced between two heights in the survey.
 - **The height of each stone is measured**, from the laser points on it. On the coast of Northern Ireland that is about three points for each. Elsewhere it is from the ground every half metre, which makes for smoother steps.
 - **The sides of columns, the joints across them and the cracks in cliffs are made up.** No open survey is sharp enough to show them, so they are drawn to match photographs and what people have counted. Columns have four to eight sides, half of them six, as at the Giant's Causeway. Say so in `how`.

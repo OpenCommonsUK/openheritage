@@ -261,8 +261,8 @@ def _building(place, building, heights, surveyed, browser):
     try:
         if surveyed and not building.former:
             seen.survey = compare.building(place, building, heights)
-        middle, reach = _middle(place, building)
-        seen.shots, spots = _choose(place, building, middle, reach, heights)
+        centre, reach, _ = middle(place, building)
+        seen.shots, spots = _choose(place, building, centre, reach, heights)
         page = preview(place, building, seen_from=spots)
         if browser:
             seen.sides = _webp(picture(page, browser), 2 * WIDTH)
@@ -274,8 +274,8 @@ def _building(place, building, heights, surveyed, browser):
     return seen
 
 
-def _middle(place, building):
-    """The middle of a building on the grid, and how far it reaches from there."""
+def middle(place, building):
+    """The middle of a building on the grid, how far it reaches from there, and the heights of its bottom and top."""
     from .scene import Scene
 
     scene = Scene(place)
@@ -287,7 +287,7 @@ def _middle(place, building):
     if not len(corners):
         raise Problem("The shape is empty")
     low, high = corners.min(0), corners.max(0)
-    return (low + high)[:2] / 2 + scene.origin, float(np.linalg.norm(high - low) / 2)
+    return (low + high)[:2] / 2 + scene.origin, float(np.linalg.norm(high - low) / 2), (float(low[2]), float(high[2]))
 
 
 def _choose(place, building, middle, reach, heights):

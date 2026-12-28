@@ -69,7 +69,7 @@ def name_photos(folder, place):
         thumbs.write_text(json.dumps({ids.get(name, name): picture for name, picture in small.items()}), encoding="utf-8")
 
 
-def server(slug, port, pack=None):
+def server(slug, port, pack=None, handler=Handler):
     """Build a place, and return a server that shows it."""
     if pack:
         unpack(slug, pack)
@@ -84,4 +84,4 @@ def server(slug, port, pack=None):
         )
     build(slug)
     write_walks(BUILD / slug / "landscape", Place(PLACES / slug))
-    return http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    return http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)

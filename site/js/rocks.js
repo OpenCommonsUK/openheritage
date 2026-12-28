@@ -197,9 +197,9 @@ export async function loadRocks(opt) {
       const higher = ring.reduce((sum, r) => sum + (r[2] < 0 ? 0 : Math.max(0, Math.min(1.2, z[r[2]] - z[i]))), 0) / m,
         ao = 1 - 0.6 * Math.min(1, higher * 1.6), // a stone among higher ones sees less of the sky
         shade = 0.93 + 0.14 * roll(i, 5),
-        // About as many tops are cups as domes, and some of the cups hold rain
-        dome = [0.045, 0.028, 0.012, 0.006, -0.012, -0.024, -0.036][Math.floor(roll(i, 6) * 7)],
-        wet = dome < -0.02 && roll(i, 7) < 0.4 ? 0.25 : 0,
+        // More tops are cups than domes, usually 5 to 10 cm deep, and some of the cups hold rain
+        dome = [0.04, 0.022, 0.008, -0.018, -0.04, -0.06, -0.085][Math.floor(roll(i, 6) * 7)],
+        wet = dome < -0.03 && roll(i, 7) < 0.4 ? 0.25 : 0,
         over = (px, py) => [(px - x[i]) / wd / 2.4 + 0.5, (py - y[i]) / wd / 1.2], // where it is on the top
         nx = -leanX[i],
         ny = -leanY[i],

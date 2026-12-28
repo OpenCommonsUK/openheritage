@@ -4,7 +4,7 @@ import argparse
 import os
 import sys
 
-from .place import PLACES, Place, places
+from .place import PLACES, ROOT, Place, places
 
 HELP = """commands:
   basic     make a place with everything that needs no drawing: its area, ground, trees and ordinary buildings
@@ -16,6 +16,8 @@ HELP = """commands:
   build     build a place's downloads into build/
   compare   compare a place's drawn buildings with the laser survey, from above
   review    make a page that helps somebody review a change: survey, pictures beside photographs, and guesses
+  beside    set what people come to see beside its photographs, as it is on the map
+  cover     take the picture of a place that the front page shows, from the map
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
@@ -95,6 +97,14 @@ def main():
     )
     show.add_argument("--port", type=int, default=8000)
 
+    beside = commands.add_parser("beside", help="set what people come to see beside its photographs, as it is on the map")
+    beside.add_argument("place", help="a slug, such as clumber-park")
+    beside.add_argument("things", nargs="*", help="names in its guide, such as chapel. All of them if left out")
+
+    cover = commands.add_parser("cover", help="take the picture of a place that the front page shows")
+    cover.add_argument("place", help="a slug, such as clumber-park")
+    cover.add_argument("thing", nargs="?", help="something in its guide to look at, such as chapel. The whole place if left out")
+
     publish = commands.add_parser("publish", help="send finished places to the public map")
     publish.add_argument("places", nargs="*", help="slugs. The models of every place that is out of date if left out")
     publish.add_argument(
@@ -135,6 +145,8 @@ def main():
         "review": run_review,
         "photos": run_photos,
         "map": run_map,
+        "beside": run_beside,
+        "cover": run_cover,
         "publish": run_publish,
         "waiting": run_waiting,
         "changed": run_changed,
@@ -355,6 +367,35 @@ def run_photos(options):
         print(
             f"They are put in build/{options.place}/photos. Take out any that don't show the place with --without and their ids"
         )
+    return 0
+
+
+def run_beside(options):
+    from .beside import beside
+    from .shapes import Problem
+
+    try:
+        pages, missing = beside(options.place, options.things)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    for page in pages:
+        print(page.relative_to(ROOT))
+    for line in missing:
+        print(f"✗ {line}")
+    return 1 if missing else 0
+
+
+def run_cover(options):
+    from .cover import cover
+    from .shapes import Problem
+
+    try:
+        path = cover(options.place, options.thing)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    print(f"{path.relative_to(ROOT)} is ready. Look at it before you commit it")
     return 0
 
 
