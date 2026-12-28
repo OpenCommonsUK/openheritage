@@ -97,16 +97,22 @@ def evidence_for_each_thing(value):
     The old files had one list of sources for everything, so this can only say which of them usually says what. Read
     `how` and look again at the sources, then put right what is wrong.
     """
-    tags = dict(value["properties"])
-    sources, guessed = tags.pop("sources"), tags.pop("guessed")
+    tags = _with_evidence(value["properties"], ("position", "outline", "heights", "details"))
+    return _photos_with_origin({**value, "geometry": _first(value["geometry"]), "properties": tags})
+
+
+def _with_evidence(old, always):
+    """The facts with `evidence` for the things in `always`, and for each fact that needs it."""
+    tags = {key: value for key, value in old.items() if key not in ("sources", "guessed")}
+    sources, guessed = old.get("sources", []), old.get("guessed", [])
     evidence = {}
     for thing, usual in USUAL_SOURCES.items():
-        if thing in tags or thing in ("position", "outline", "heights", "details"):
+        if thing in tags or thing in always:
             found = next((name for name in usual if name in sources), None)
             evidence[thing] = {"basis": BASIS.get(found, "recorded"), "sources": [found]} if found else {"basis": "guess"}
     if guessed:
         evidence["details"] = {"basis": "guess", "note": ". ".join(guessed)}
-    return _photos_with_origin({**value, "geometry": _first(value["geometry"]), "properties": tags | {"evidence": evidence}})
+    return tags | {"evidence": evidence}
 
 
 def _first(geometry):
@@ -117,6 +123,16 @@ def _first(geometry):
 def photos_in_the_guide(value):
     """Photo ids that say where the photo is from."""
     return {**value, "features": [_photos_with_origin(feature) for feature in value["features"]]}
+
+
+@_upgrades("guide")
+def evidence_in_the_guide(value):
+    """`evidence` in place of `sources` and `guessed`, as in a building file.
+
+    Most old guides named no sources, so this calls everything a guess. Look each one up, then put it right.
+    """
+    features = [{**f, "properties": _with_evidence(f["properties"], ("position",))} for f in value["features"]]
+    return {**value, "features": features}
 
 
 def _photos_with_origin(feature):

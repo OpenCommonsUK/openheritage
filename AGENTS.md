@@ -159,6 +159,7 @@ For something carved or scanned, such as a statue, build it in Blender and save 
 - `sources` are names from the place's `datapackage.json`. Only `typical` and `guess` can do without.
 - `others` holds the answers of sources that disagree. Keep them, and use the best one as the fact.
 - A building with a shape needs `position`, `outline`, `heights` and `details`. `start_date`, `end_date` and `architect` need evidence wherever they are given. Any other fact can have it too.
+- Things in `guide.geojson` have `evidence` as well. They need `position`, and `start_date` if it is given.
 - If only some of a thing is a guess, call it a guess and say which part in `note`.
 
 What happened to a building after it was built goes in `events`, oldest first, such as `{"date": "1912", "what": "burned", "sources": ["wikipedia"]}`. The schema lists the words for `what`.
