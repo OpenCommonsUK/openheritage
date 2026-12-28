@@ -143,6 +143,18 @@ A buttress in the middle of its place on the wall. `stages` go up from the groun
 
 A ruined wall between two points on the ground, [x, y], with its thickness to the left of the way from `from` to `to`. `tops` follows its broken top, each [distance along, height], from 0 to the far end. What follows is cut out of it, drawn flat as [distance along, height], such as an `arch()` that has been moved to its place.
 
+### battlements
+
+`battlements(path, thick, from, sill, top, merlon = 1.5, gap = 0.75, closed = false, cap = 0.12)`
+
+A parapet with battlements along a path of points on the ground, [x, y], with its thickness to the left of the way along it. It is solid from `from` up to `sill`, and the merlons stand up from there to `top`, each about `merlon` wide with about `gap` between them. A path with many short pieces makes the parapet of a round tower, and `closed` joins its end to its beginning. `cap` is the height of a coping that stands out a little round the top, and 0 leaves it out.
+
+### tower
+
+`tower(path, from, roof, sill, top, walls, floor = "lead", thick = 0.6, merlon = 1.5, gap = 0.75, batter = [0, 0], string)`
+
+A solid castle tower on an outline of points on the ground, [x, y], anticlockwise, with a flat roof behind battlements. `from` is the foot of its walls, `roof` the height of its roof, and `sill` and `top` the two heights of the battlements, which are `thick`. `batter` is how far the foot of the walls slopes out and how high the slope goes, and works only for an outline without hollows. `string` is the height of a thin band round it.
+
 ## Stones
 
 ### rough_stone
@@ -185,6 +197,7 @@ A square bar between two points in the air, each [x, y, z].
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `basalt` | Sawn basalt, dark grey |
+| `blue-paint` | Light blue painted iron |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
@@ -209,6 +222,7 @@ A square bar between two points in the air, each [x, y, z].
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `louvres` | Dark louvres, for bell openings |
 | `paving` | Stone paving |
+| `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |

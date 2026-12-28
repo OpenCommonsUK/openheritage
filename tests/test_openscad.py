@@ -31,6 +31,8 @@ SHAPES = {
     "opening": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 0]) opening("pointed", 2, 3, depth = 2, sides = "ashlar"); }',
     "buttress": 'material("stone") buttress(0.8, [[1, 3], [0.5, 6]]);',
     "ruined_wall": 'material("stone") ruined_wall([0, 0], [6, 2], 1.2, [[0, 3], [2, 4.5], [5, 1]]) translate([2, 0]) arch("pointed", 1, 2);',
+    "battlements": 'material("stone") battlements([[0, 0], [6, 0], [6, 5]], 0.5, 2, 3, 3.8);',
+    "tower": 'tower([for (a = [0 : 30 : 330]) 4 * [cos(a), sin(a)]], -0.5, 9, 10, 10.8, "stone", batter = [0.5, 2], string = 8);',
     "rough_stone": 'material("bare-rock") rough_stone([1.2, 0.4, 3], 7, slope = 0.5);',
     "turned": 'material("ashlar") { turned([[0.2, 0], [0.4, 0.5], [0, 1]]); translate([2, 0, 0]) turned([[0.2, 0], [0, 1]], sides = 5); }',
     "dome": 'material("lead") dome(2, 2);',

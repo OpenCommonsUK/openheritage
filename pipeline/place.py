@@ -267,7 +267,9 @@ class Place:
 
     @cached_property
     def barriers(self):
-        return features(self.folder / "barriers.geojson")
+        """The measured walls and hedges, without those that a drawn building takes the place of."""
+        found = features(self.folder / "barriers.geojson")
+        return [f for f in found if f["properties"].get("osm") not in self.replaced]
 
     @cached_property
     def furniture(self):
