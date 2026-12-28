@@ -39,7 +39,7 @@ jobs:
       - name: Test the pipeline
         run: python3 -m pytest -q
       - name: Test the site's Worker
-        run: node --test "worker/*.test.js"
+        run: npm test
 
   preview:
     if: github.event_name == 'pull_request'
