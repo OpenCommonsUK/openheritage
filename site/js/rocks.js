@@ -6,30 +6,61 @@ import { elevGrid } from './terrain.js';
 import { U, GLSL } from './light.js';
 import { SHADOW, SHADE } from './built.js';
 
-const SIDES = 7, // of the shape that each stone is cut from
-  REACH = 0.95, // how far that goes from its middle, in widths of a stone
-  JOINT = 0.5, // metres from one crack across a column to the next
-  BEVEL = 0.022; // metres that the edge of a top is worn down
+const SIDES = 8, // of the shape that each stone is cut from
+  REACH = 1.12, // how far that goes from its middle, in widths of a stone
+  REST = 0.84, // the part of a top that is inside its worn edge
+  BEVEL = 0.028; // metres that the edge is worn down
 const VS = `
-in vec3 aN; in vec4 aC,aK; out vec3 vP,vN; out vec4 vC,vK; out vec3 vS; uniform mat4 uShM;
-void main(){ vP=position; vN=aN; vC=aC; vK=aK; vS=(uShM*vec4(position+aN*.12,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+in vec4 aN,aC,aK; out vec3 vP; out vec4 vN,vC,vK; out vec3 vS; uniform mat4 uShM;
+void main(){ vP=position; vN=aN; vC=aC; vK=aK; vS=(uShM*vec4(position+aN.xyz*.12,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+// vK.x is 1 on a side, 0 on a top and 0.25 on a top that holds water, and vK.y is a number that is the stone's own. On a side,
+// the other two are how far along it this is, and its length in metres. On a top they are how far it is out to the edge, and
+// how far east of the middle in widths of the stone, with how far north in vN.w.
 const FS = `precision highp float;
 ${GLSL} ${SHADE}
-in vec3 vP,vN; in vec4 vC,vK; out vec4 o;
+in vec3 vP; in vec4 vN,vC,vK; out vec4 o;
+float h1(float p){ p=fract(p*.1031); p*=p+33.33; p*=p+p; return fract(p); }
 float h3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 float n3(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); vec2 e=vec2(0.,1.);
   return mix(mix(mix(h3(i),h3(i+e.yxx),f.x),mix(h3(i+e.xyx),h3(i+e.yyx),f.x),f.y),mix(mix(h3(i+e.xxy),h3(i+e.yxy),f.x),mix(h3(i+e.xyy),h3(i+e.yyy),f.x),f.y),f.z); }
+// The joints across a column. The Encyclopaedia Britannica of 1860 has them "from a few inches to some feet" apart, and in
+// photographs most are 0.3 to 1.2 m. Each is a shallow cup, so it bends across every face. Returns how far above the nearest one this is, how open that one is, and a number for the piece.
+vec3 joint(float own, float along, float rough){
+  float apart=mix(.30,.58,h1(own*7.1+3.)), u=vP.z/apart+own*3.7, k=floor(u), near=9., open=0., piece=k-2.;
+  for(int i=-1;i<=1;i++){ float j=k+float(i), id=j*13.7+own*5.3; if(h1(id+1.)<.25) continue;
+    float up=(u-j-.5-(h1(id+2.)-.5)*.7)*apart-(h1(id+3.)-.5)*.10*along+rough;
+    if(up>0.) piece=j; if(abs(up)<abs(near)){ near=up; open=h1(id+4.); } }
+  return vec3(near,open,h1(piece*3.1+own));
+}
 void main(){
   float dist=distance(uEye,vP), far=.85*smoothstep(90.,420.,dist); // from afar, stones smaller than a pixel would glitter
-  vec3 n=normalize(mix(normalize(vN),vec3(0.,0.,1.),far)); float side=vK.x*(1.-far), ao=mix(vC.a,.66,far); vec3 c=mix(vC.rgb,vec3(dot(vC.rgb,vec3(.333)))*vec3(1.02,1.,.95),far*.5);
-  float fine=smoothstep(60.,12.,dist), a=n3(vP*3.1), b=mix(.5,n3(vP*23.),fine), d=mix(.5,n3(vP*80.),smoothstep(22.,5.,dist));
-  c=mix(c,vec3(dot(c,vec3(.3,.55,.15))),.3);
-  c*=.80+.22*a+.24*(b-.5)+.20*(d-.5)+.10;
-  c=mix(c,c*vec3(.78,.76,.75),side);                                              // a fresh face is darker than a worn top
-  float pale=smoothstep(.62,.80,n3(vP*9.+7.))*fine*(1.-side); c=mix(c,vec3(.70,.70,.64)*(.55+.6*dot(c,vec3(.333))),pale*.42);  // lichen
-  float q=fract(vP.z/JOINT_M+vK.y), w=fwidth(vP.z/JOINT_M)+.03, crack=1.-smoothstep(0.,w,min(q,1.-q)); c*=1.-.55*crack*side*smoothstep(1.2,.3,w);
+  float side=step(.5,vK.x), own=floor(vK.y*255.+.5), fine=smoothstep(60.,12.,dist), px=length(fwidth(vP));
+  float a=n3(vP*3.1), b=mix(.5,n3(vP*23.),fine), d=mix(.5,n3(vP*80.),smoothstep(22.,5.,dist));
+  vec3 n=normalize(vN.xyz), c=mix(vC.rgb,vec3(dot(vC.rgb,vec3(.333)))*vec3(1.02,1.,.95),far*.5); float pool=0., worn=0.;
+  c=mix(c,vec3(dot(c,vec3(.3,.55,.15)))*vec3(1.02,.995,.97),.45);
+  c*=.72+.32*a+.30*(b-.5)+.22*(d-.5)+.10;
+  if(side>.5){
+    float t=vK.z, wide=max(vK.w,.02), left=t*wide, right=wide-left, corner=min(left,right);
+    vec3 q=joint(own,4.*t*(1.-t)*min(1.,wide*wide*14.),(n3(vP*vec3(14.,14.,5.))-.5)*.022*fine);
+    float gap=.0025+.011*q.y*q.y*(.35+n3(vP*17.))+.012*q.y*exp(-corner/.03), up=abs(q.x);    // widest where the corners have chipped
+    float seen=smoothstep(.16,.04,px), line=clamp((gap+px*.5-up)/px,0.,1.)*min(1.,2.2*gap/px)*(.35+.5*q.y);
+    c*=vec3(.80,.76,.74)*mix(1.,.90+.20*q.z,seen);                                         // a side is darker than a worn top
+    c*=1.-line*seen; c*=1.-.30*exp(-corner/.014)*smoothstep(.10,.02,px);
+    float soft=smoothstep(.05,.012,px); n.z-=sign(q.x)*exp(-up/.022)*(.15+.45*q.y)*soft;      // each piece is rounded at both ends
+    n+=vec3(-vN.y,vN.x,0.)*(exp(-right/.028)-exp(-left/.028))*.55*soft; n+=vec3(b-.5,d-.5,a-.5)*.22*fine; n=normalize(n);
+  } else {
+    float out_=vK.z+(b-.5)*.05*fine, gap=smoothstep(.93,1.,out_)*smoothstep(.12,.02,px); c*=1.-.62*gap;
+    n=normalize(n+vec3(b-.5,d-.5,0.)*.20*fine);
+    float in_=length(vec2(vK.w*2.4-1.2,vN.w*1.2)); worn=1.;
+    pool=step(.1,vK.x)*smoothstep(.27,.24,in_+(n3(vP*9.)-.5)*.16)*smoothstep(.86,.74,vK.z)*fine; c*=1.-.22*step(.1,vK.x)*smoothstep(.42,.24,in_);
+    c*=1.-.30*smoothstep(16.,5.,dist)*smoothstep(.66,.84,n3(vP*64.))*(1.-pool);                                  // pitted by gas in the lava
+    c=mix(c,c*vec3(.40,.35,.29),pool); n=normalize(mix(n,vec3(0.,0.,1.),pool));
+  }
+  n=normalize(mix(n,vec3(0.,0.,1.),far)); float ao=mix(vC.a,.66,far);
+  float pale=smoothstep(.60,.76,n3(vP*9.+7.)*.75+n3(vP*31.)*.25)*fine*(1.-pool); c=mix(c,vec3(.72,.705,.67)*(.55+.6*dot(c,vec3(.333))),pale*mix(.30,.45,worn));  // lichen
   float l=max(dot(n,uSun),0.), s=.5+.5*n.z; vec3 L=uSunCol*l*.86*mix(shade(),.8,far)*(.55+.45*ao)+uSky*(.46+.34*s)*ao+uSunCol*.10*(.5+.5*dot(n,normalize(vec3(-uSun.xy,.4))))*ao;  // the last is light thrown back by the ground
-  o=vec4(haze(c*L*1.12,vP),1.);
+  c=c*L*1.12; if(pool>0.){ vec3 v=normalize(uEye-vP); c+=pool*uSky*(.06+.75*pow(1.-max(v.z,0.),4.))*ao; }
+  o=vec4(haze(c,vP),1.);
 }`;
 
 export let rocks;
@@ -115,7 +146,7 @@ export async function loadRocks(opt) {
             dx = x[j] - x[i],
             dy = y[j] - y[i],
             far = dx * dx + dy * dy;
-          if (j !== i && far < (w * REACH * 2) ** 2) near.push([far, j, dx, dy]);
+          if (j !== i && far < (w * 2) ** 2) near.push([far, j, dx, dy]);
         }
     near.sort((a, b) => a[0] - b[0]);
     let ring = Array.from({ length: SIDES }, (_, k) => {
@@ -148,53 +179,83 @@ export async function loadRocks(opt) {
       K = [],
       I = [];
     let phase = 0;
-    const point = (px, py, pz, nx, ny, nz, i, shade, ao, side) => {
+    const point = (px, py, pz, nx, ny, nz, i, shade, ao, kind, along, last, north = 0) => {
       const [u, v] = toFlat(J.west + px, J.south + py);
       P.push(u, v, pz);
       const l = 127 / Math.hypot(nx, ny, nz);
-      N.push(nx * l, ny * l, nz * l, 0);
+      N.push(nx * l, ny * l, nz * l, north * 127);
       C.push(...[0, 1, 2].map((k) => Math.min(255, colour[i * 3 + k] * shade)), ao * 255);
-      K.push(side * 255, phase, 0, 0);
+      K.push(kind * 255, phase, along * 255, Math.min(1, last) * 255);
       return P.length / 3 - 1;
     };
     for (let i = first; i < first + count; i++) {
       const ring = corners(i),
         m = ring.length;
       if (m < 3) continue;
+      const wd = J.rocks[of[i]].width;
       phase = roll(i, 4) * 255;
       const higher = ring.reduce((sum, r) => sum + (r[2] < 0 ? 0 : Math.max(0, Math.min(1.2, z[r[2]] - z[i]))), 0) / m,
         ao = 1 - 0.6 * Math.min(1, higher * 1.6), // a stone among higher ones sees less of the sky
-        shade = 0.93 + 0.16 * roll(i, 5),
-        dome = [0.02, 0.012, -0.014, 0.004][Math.floor(roll(i, 6) * 4)],
+        shade = 0.93 + 0.14 * roll(i, 5),
+        // About as many tops are cups as domes, and some of the cups hold rain
+        dome = [0.045, 0.028, 0.012, 0.006, -0.012, -0.024, -0.036][Math.floor(roll(i, 6) * 7)],
+        wet = dome < -0.02 && roll(i, 7) < 0.4 ? 0.25 : 0,
+        over = (px, py) => [(px - x[i]) / wd / 2.4 + 0.5, (py - y[i]) / wd / 1.2], // where it is on the top
         nx = -leanX[i],
         ny = -leanY[i],
-        middle = point(x[i], y[i], z[i] + dome, nx, ny, 1, i, shade, ao, 0),
-        edge = close ? BEVEL : 0;
-      let inner = [];
-      if (close)
-        inner = ring.map(([px, py]) => {
-          const qx = x[i] + (px - x[i]) * 0.87,
-            qy = y[i] + (py - y[i]) * 0.87;
-          return point(qx, qy, top(i, qx, qy), nx + (px - x[i]) * dome * 9, ny + (py - y[i]) * dome * 9, 1, i, shade, ao, 0);
-        });
-      const rim = ring.map(([px, py]) =>
-        point(
-          px,
-          py,
-          top(i, px, py) - edge,
-          nx + (px - x[i]) * (close ? 3.6 : 0.5),
-          ny + (py - y[i]) * (close ? 3.6 : 0.5),
-          1,
-          i,
-          shade * (close ? 0.82 : 0.86),
-          ao * 0.8,
-          0,
-        ),
-      );
+        middle = point(x[i], y[i], z[i] + dome, nx, ny, 1, i, shade, ao, wet, 0, 0.5),
+        edge = close ? BEVEL : 0,
+        // A ring of points on the top, `out` of the way from its middle to its edge
+        around = (out) =>
+          ring.map(([px, py]) => {
+            const dx = (px - x[i]) * out,
+              dy = (py - y[i]) * out,
+              bend = (7.4 * dome) / wd ** 2; // so that the dome is level with the edge at `REST`
+            return point(
+              x[i] + dx,
+              y[i] + dy,
+              top(i, x[i] + dx, y[i] + dy) + dome * (1 - (out / REST) ** 2),
+              nx + dx * bend,
+              ny + dy * bend,
+              1,
+              i,
+              shade,
+              ao,
+              wet,
+              out,
+              ...over(x[i] + dx, y[i] + dy),
+            );
+          }),
+        half = close ? around(0.5) : [],
+        inner = close ? around(REST) : [];
+      const drop = (k) => (ring[k][2] < 0 ? 1 : z[i] - z[ring[k][2]]),
+        rim = ring.map(([px, py], k) =>
+          point(
+            px,
+            py,
+            top(i, px, py) - edge,
+            nx + (px - x[i]) * (close ? 3.6 : 0.5),
+            ny + (py - y[i]) * (close ? 3.6 : 0.5),
+            1,
+            i,
+            shade * (close ? 0.9 : 0.86),
+            ao * 0.85,
+            wet,
+            Math.min(drop(k), drop((k + m - 1) % m)) > 0.06 ? 0.93 : 1, // no dark gap where it stands clear of the others
+            ...over(px, py),
+          ),
+        );
       for (let k = 0; k < m; k++) {
         const l = (k + 1) % m;
-        if (close) I.push(middle, inner[k], inner[l], inner[k], rim[k], rim[l], inner[k], rim[l], inner[l]);
-        else I.push(middle, rim[k], rim[l]);
+        if (!close) I.push(middle, rim[k], rim[l]);
+        else {
+          I.push(middle, half[k], half[l]);
+          for (const [p, q] of [
+            [half, inner],
+            [inner, rim],
+          ])
+            I.push(p[k], q[k], q[l], p[k], q[l], p[l]);
+        }
       }
       for (let k = 0; k < m; k++) {
         const a = ring[k],
@@ -211,11 +272,12 @@ export async function loadRocks(opt) {
         const sx = b[1] - a[1],
           sy = a[0] - b[0],
           low = Math.max(0.35, 0.8 - 0.4 * Math.max(ta - fa, tb - fb)),
+          long = Math.hypot(sx, sy),
           q = [
-            point(a[0], a[1], ta, sx, sy, 0, i, shade, 0.9 * ao, 1),
-            point(a[0], a[1], fa, sx, sy, 0, i, shade * 0.9, low * ao, 1),
-            point(b[0], b[1], fb, sx, sy, 0, i, shade * 0.9, low * ao, 1),
-            point(b[0], b[1], tb, sx, sy, 0, i, shade, 0.9 * ao, 1),
+            point(a[0], a[1], ta, sx, sy, 0, i, shade, 0.9 * ao, 1, 0, long),
+            point(a[0], a[1], fa, sx, sy, 0, i, shade * 0.9, low * ao, 1, 0, long),
+            point(b[0], b[1], fb, sx, sy, 0, i, shade * 0.9, low * ao, 1, 1, long),
+            point(b[0], b[1], tb, sx, sy, 0, i, shade, 0.9 * ao, 1, 1, long),
           ];
         I.push(q[0], q[1], q[2], q[0], q[2], q[3]);
       }
@@ -233,7 +295,7 @@ export async function loadRocks(opt) {
   const mat = new THREE.ShaderMaterial({
     glslVersion: THREE.GLSL3,
     vertexShader: VS,
-    fragmentShader: FS.replaceAll('JOINT_M', JOINT.toFixed(2)),
+    fragmentShader: FS,
     side: THREE.DoubleSide,
     uniforms: { ...U, ...SHADOW },
   });

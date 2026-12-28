@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "format": 1,
   "drawn_as_in": "2021",
-  "how": "The height of each column is the middle one of the laser points on it, about three for each, and its colour is from the aerial photograph taken with them. The photograph isn't sharp enough to show where one column ends and the next begins, so where each one stands, its sides and its joints are made up, at the size that columns here usually are. Cliffs have a height every metre from the same survey, and are bare rock where they are steeper than about 50 degrees. Their colour, the cracks in them and the lines between flows of lava are made up.",
+  "how": "The height of each column is the middle one of the laser points on it, about three for each, and its colour is from the aerial photograph taken with them. The photograph isn't sharp enough to show where one column ends and the next begins, so where each one stands is made up, at the size that columns here usually are. They have four, five, six, seven and eight sides as often as the 206 stones that J. P. O’Reilly counted here in 1879. The joints across them and the shapes of their tops are made up to look like photographs. Cliffs have a height every metre from the same survey, and are bare rock where they are steeper than about 50 degrees. Their colour, the columns and cracks in them and the lines between flows of lava are made up from photographs.",
   "evidence": {
     "outline": {
       "basis": "measured",
@@ -13,8 +13,8 @@
     "rock": {"basis": "recorded", "sources": ["openstreetmap"]},
     "width": {
       "basis": "recorded",
-      "sources": ["encyclopaedia-britannica-1860"],
-      "note": "It says that the columns are from 15 to 20 inches across, which is 38 to 51 cm."
+      "sources": ["encyclopaedia-britannica-1860", "sosman-1916"],
+      "note": "The first says that the columns are from 15 to 20 inches across, which is 38 to 51 cm. The second says that O’Reilly measured them as 40 to 50 cm."
     }
   },
   "features": [
@@ -181,6 +181,31 @@
             "basis": "photographs",
             "sources": ["northern-ireland-coastal-survey"],
             "note": "Its red colour. It is the layer between two sets of lava flows, which weathered to red clay before the next lava covered it."
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "organ-columns",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.5039255, 55.2411555], [-6.5037212, 55.241153], [-6.5036796, 55.2414221], [-6.5036852, 55.2416917], [-6.5038732, 55.241712],
+            [-6.5039311, 55.2414251], [-6.5039255, 55.2411555]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "cliff",
+        "rock": "basalt",
+        "width": 0.45,
+        "evidence": {
+          "outline": {
+            "basis": "guess",
+            "sources": ["openstreetmap", "wikimedia-commons"],
+            "note": "Around the place where OpenStreetMap has the Organ. Photographs commons-114897239 and commons-122415818 show columns standing side by side there, about 12 metres tall."
           }
         }
       }
