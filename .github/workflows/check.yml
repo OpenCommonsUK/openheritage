@@ -26,6 +26,13 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
+      - uses: actions/setup-node@v7 # draws the OpenSCAD files
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
       - run: pip install -r requirements.txt
       - name: Check the files
         run: python3 -m pipeline check --online
@@ -47,6 +54,13 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
+      - uses: actions/setup-node@v7 # draws the OpenSCAD files
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
       - run: pip install -r requirements.txt
       - name: Draw what changed
         env:

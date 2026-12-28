@@ -16,14 +16,43 @@
     "sections": {"type": "array", "items": {"$ref": "#/$defs/section"}, "minItems": 1, "description": "The building, piece by piece."},
     "file": {
       "type": "string",
-      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.glb$",
-      "description": "A hand-made glTF 2.0 model in the same folder, instead of sections."
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(scad|glb)$",
+      "description": "The file in the same folder that holds the shape: OpenSCAD (.scad), or glTF (.glb) for something carved or scanned."
+    },
+    "parts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/named_part"},
+      "minItems": 1,
+      "description": "The parts that the shape file names, and what is known about each. Leave it out if there is nothing to say about one that isn't true of the whole building."
     }
   },
   "required": [],
   "additionalProperties": false,
   "oneOf": [{"required": ["sections"]}, {"required": ["file"]}],
   "$defs": {
+    "named_part": {
+      "type": "object",
+      "description": "One part of the building, such as a nave or a porch.",
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/slug", "description": "The name that the shape file uses, such as nave."},
+        "name": {"type": "string", "minLength": 1, "description": "What people call it, such as Nave."},
+        "where": {
+          "enum": ["outside", "inside", "underground"],
+          "description": "outside if it is left out. Only parts that are outside are on the map for now."
+        },
+        "start_date": {"$ref": "common.schema.json#/$defs/date"},
+        "end_date": {"$ref": "common.schema.json#/$defs/date"},
+        "end": {"$ref": "common.schema.json#/$defs/end"},
+        "description": {"type": "string", "minLength": 1, "description": "A sentence or two for visitors, in your own words."},
+        "osm": {"$ref": "common.schema.json#/$defs/osm_ids"},
+        "listing": {"$ref": "common.schema.json#/$defs/listing"},
+        "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
+        "evidence": {"$ref": "common.schema.json#/$defs/evidence"}
+      },
+      "required": ["id", "name"],
+      "dependentRequired": {"end": ["end_date"]},
+      "additionalProperties": false
+    },
     "xy": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Two numbers, in metres."},
     "xyz": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "Three numbers, in metres: x, y and height."},
     "range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Two numbers, in metres."},

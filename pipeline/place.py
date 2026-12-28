@@ -94,6 +94,24 @@ class Building:
         return self.feature["model"]
 
     @property
+    def shape(self):
+        """The file that holds its shape, if that is a file of its own."""
+        return self.path.parent / self.model["file"] if "file" in self.model else None
+
+    @property
+    def parts(self):
+        """What is known about each named part, by id."""
+        return {part["id"]: part for part in self.model.get("parts", [])}
+
+    @property
+    def shown(self):
+        """The parts to draw: those outside, and for a standing building only those still there. None means everything."""
+        if not self.parts:
+            return None
+        here = [p for p in self.parts.values() if p.get("where", "outside") == "outside"]
+        return [p["id"] for p in here if self.former or "end_date" not in p]
+
+    @property
     def anchor(self):
         """Longitude and latitude of the model's own zero point."""
         geometry = self.feature["geometry"]
@@ -107,7 +125,7 @@ class Building:
     @property
     def osm(self):
         """The OpenStreetMap ids of everything this file draws. Most have one, and some have none."""
-        return self.tags["osm"].split(";") if "osm" in self.tags else []
+        return [osm for each in (self.tags, *self.parts.values()) if "osm" in each for osm in each["osm"].split(";")]
 
     @property
     def on_top(self):

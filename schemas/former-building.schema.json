@@ -59,7 +59,7 @@
           "$ref": "common.schema.json#/$defs/date",
           "description": "A date in the Extended Date/Time Format (EDTF): 1889, 1886/1889 (from and to), 1765~ (about), 18XX (some time in the 1800s), [1879..] (1879 or later). When it went."
         },
-        "end": {"enum": ["demolished", "burned", "collapsed", "moved", "replaced", "ruined"], "description": "What happened to it."},
+        "end": {"$ref": "common.schema.json#/$defs/end"},
         "today": {"type": "string", "minLength": 1, "description": "What a visitor finds there now."},
         "drawn_as_in": {"$ref": "common.schema.json#/$defs/date", "description": "The year the model shows."},
         "still_here": {

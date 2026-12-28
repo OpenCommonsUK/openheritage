@@ -1,0 +1,200 @@
+# Shapes in OpenSCAD
+
+This page is written by `python3 -m pipeline tidy` from [the shape library](../data/models/shared/shapes/openheritage-1.scad).
+
+The shape of a building is an [OpenSCAD](https://openscad.org) file beside its `.geojson` file, with the same name. OpenSCAD describes solid shapes in text: you put blocks together, cut pieces out of them and repeat things with loops. Its [cheat sheet](https://openscad.org/cheatsheet/) has everything that is built in, and this page has what we add.
+
+- **Lengths** are in metres. `x` and `y` run along the ground and `z` is height.
+- **Zero** is the point in the building file's `geometry`, at the height in `ele`.
+- **Turns** are in degrees, anticlockwise seen from above. `turn` in the building file turns the whole model, so that its walls line up with `x` and `y`. With 0, `x` is east and `y` is north.
+
+A small lodge looks like this:
+
+```openscad
+use <openheritage-1.scad>
+
+EAVES = 2.6;
+FRONT = [[-4, -3], [4, -3]];  // the outside is on the right as you walk along it
+
+part("lodge") {
+  openings() {
+    house([-4, -3], [4, 3], EAVES, 4.8, walls = "brick", roof = "slate");
+    for (along = [1.6, 6.4]) stand(FRONT[0], FRONT[1]) translate([along, 0, 0.9])
+      opening("segmental", 1.1, 1.4, fill = "sash-window", ring = "ashlar", sill = "ashlar");
+    stand(FRONT[0], FRONT[1]) translate([4, 0, 0]) opening("flat", 1, 2.1, fill = "door", sides = "ashlar");
+  }
+  translate([-2.5, 0, 4]) chimney([0.9, 0.7], 1.8);
+}
+```
+
+Its building file says `"model": {"file": "lodge.scad", "turn": 12, "parts": [{"id": "lodge", "name": "Lodge"}]}`.
+
+## What makes a good file
+
+- **Put sizes at the top**, with a name for each and a comment that says where it came from. A correction is then one line.
+- **Say things once.** Use loops and modules for anything repeated.
+- **Make solid shapes that overlap a little.** OpenSCAD joins them and removes what is hidden inside.
+- **Start walls half a metre below zero**, so that no gap shows on sloping ground.
+- **Keep curves simple.** 12 to 24 sides are plenty for a column. The most is 60,000 triangles for a building.
+- Text, `import()` and `surface()` don't work, because files can't read anything but this library.
+
+## Parts
+
+Use `part()` when there is something to say about one piece of a building that isn't true of the rest: another date, a different source, or that it is inside, underground or gone. List each one in the building file's `model`, where it can have a `start_date`, an `end_date` and its own `evidence`. Give any piece a part if you like. If the building file lists parts, everything has to be in one, and if it doesn't, don't use `part()`.
+
+A part that has gone from a standing building stays in that building's file, with an `end_date`. A whole building that has gone goes in `former/`.
+
+## Using the OpenSCAD app
+
+You don't need it, because `preview` draws the file. If you like to see changes as you type, tell the app where the library is by setting `OPENSCADPATH` to `data/models/shared/shapes`, and use a [recent snapshot](https://openscad.org/downloads.html#snapshots), because the last stable release is from 2021 and very slow.
+
+## Saying what things are
+
+### part
+
+`part(id)`
+
+One named part of the building, such as "nave". Its name is an `id` in the building file's `parts`, which says when it was built, whether it is still there, and what about it is a guess. A part can be made in several goes.
+
+### material
+
+`material(name)`
+
+What something is made of: the name of a folder in data/models/shared/materials. Everything needs one, and so does anything taken away with `difference()`, because the sides of the hole are made of it. If it is all one material, put `material()` around the `difference()` instead.
+
+## Blocks
+
+### box
+
+`box(from, to)`
+
+A block from one corner to the opposite one, each [x, y, z].
+
+### house
+
+`house(from, to, eaves, ridge, walls, roof, along = "x", hip = 0, overhang = 0.25, base = -0.5)`
+
+A block with a pitched roof. `from` and `to` are the corners of its ground plan, [x, y]. The ridge runs along "x" or "y". `hip` is how far each end of the ridge is from the end wall, and 0 gives gables.
+
+### lean_to
+
+`lean_to(from, to, low, high, walls, roof, up = "y", base = -0.5)`
+
+A block whose roof is one slope, such as a lean-to. `low` and `high` are the heights of its two edges, and it climbs towards `up`, which is "x", "-x", "y" or "-y".
+
+### chimney
+
+`chimney(size, height, stone = "brick", pots = 2)`
+
+A brick or stone chimney with its pots, standing on [0, 0, 0]. `size` is [x, y] and `height` is without the pots.
+
+## Things on walls
+
+### stand
+
+`stand(from, to)`
+
+Stands what follows against a wall that runs between two points on the ground, [x, y]. There, x is the distance along the wall, z is still height, and minus y points out of it. The outside is on the right as you walk from `from` to `to`.
+
+### slab
+
+`slab(depth, proud = 0)`
+
+Gives a flat drawing some thickness and stands it upright. Draw it as [distance along, height]. It reaches `depth` into the wall and stands `proud` of it.
+
+### arch
+
+`arch(kind, width, height, rise)`
+
+The outline of a window, door or arch, to use with `slab()`. It is centred on 0 and stands on 0, and `height` is to its very top. `kind` is "flat", "round", "pointed" or "segmental". `rise` is the height of the curved piece.
+
+### openings
+
+`openings()`
+
+Cuts openings through whatever comes first. Everything after that should be an `opening()`, moved to where it goes.
+
+### opening
+
+`opening(kind, width, height, depth = 0.15, fill, sides, ring, ring_width = 0.2, proud = 0.05, sill, rise)`
+
+A window, door or archway for `openings()`, standing on 0 and facing minus y. `depth` is how far back the glass or door sits, and `fill` is its material. Leave `fill` out to see through, and make `depth` more than the wall's thickness. `sides` is what the sides of the hole are made of. `ring` is the material of a raised surround, and `sill` of a sill.
+
+### buttress
+
+`buttress(width, stages, slope = 1.4, base = -0.5)`
+
+A buttress in the middle of its place on the wall. `stages` go up from the ground, each [how far it stands out, the height it ends], and each one slopes back to the next.
+
+## Round and pointed things
+
+### turned
+
+`turned(profile, sides = 24)`
+
+Something turned on a lathe, such as an urn, a column or a finial. `profile` goes from the bottom to the top, each [radius, height].
+
+### dome
+
+`dome(radius, height, sides = 24, rings = 6)`
+
+A dome standing on 0. A `height` equal to the radius makes half a ball.
+
+### pinnacle
+
+`pinnacle(width, height)`
+
+A square pinnacle standing on 0: a shaft, a little cap and a spirelet.
+
+### bar
+
+`bar(from, to, width)`
+
+A square bar between two points in the air, each [x, y, z].
+
+## Materials
+
+| Name | What it is |
+| --- | --- |
+| `ashlar` | Smooth, finely jointed stone, for sills, cornices and copings |
+| `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
+| `brick` | Red brick with pale mortar |
+| `brick-lintel` | Flat arch of rubbed brick over a window |
+| `cladding` | Grey metal cladding |
+| `clay-pot` | Clay chimney pot |
+| `clay-tile` | Red clay roof tiles |
+| `clock-face` | Blue clock dial with gilt numerals on a stone ground |
+| `concrete` | Plain concrete |
+| `cream-paint` | Cream painted wood or plaster |
+| `dark-red-sandstone` | Darker, weathered red sandstone |
+| `dark-timber` | Dark stained timber |
+| `door` | Dark green panelled door. Stretched once over the opening |
+| `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
+| `hedge` | Clipped hedge |
+| `iron` | Painted iron |
+| `lead` | Sheet lead roofing |
+| `leaded-window` | Leaded church window. Stretched once over the opening |
+| `louvres` | Dark louvres, for bell openings |
+| `paving` | Stone paving |
+| `red-sandstone` | Red sandstone blocks |
+| `render` | Pale painted render |
+| `rock-faced-stone` | Rough, rock-faced stone |
+| `sash-window` | White sash window. Stretched once over the opening |
+| `shadow` | Near black, for the inside of dark openings |
+| `slate` | Grey roof slates |
+| `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
+| `steetley-stone` | Cream limestone blocks |
+| `stone` | Pale building stone in courses |
+| `thatch` | Straw thatch |
+| `timber` | Weathered timber boards |
+| `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
+| `weathered-stone` | Old stone, stained and worn |
+| `white-paint` | White painted wood |
+
+## Shared parts
+
+Begin the file with `use <name.scad>`, and the module has its name with `_` for `-`.
+
+| Name | What it is |
+| --- | --- |
+| `stone-urn` | A stone urn about 1 m high, for terraces and parapets. |

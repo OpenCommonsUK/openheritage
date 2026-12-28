@@ -32,6 +32,7 @@
       "pattern": "^(\\[?(\\.\\.)?[0-9X]{4}(-[0-9X]{2}){0,2}[~?%]?(\\.\\.)?\\]?|\\.\\.)(/([0-9X]{4}(-[0-9X]{2}){0,2}[~?%]?|\\.\\.)?)?$",
       "description": "A date in the Extended Date/Time Format (EDTF): 1889, 1886/1889 (from and to), 1765~ (about), 18XX (some time in the 1800s), [1879..] (1879 or later)."
     },
+    "end": {"enum": ["demolished", "burned", "collapsed", "moved", "replaced", "ruined"], "description": "What happened to it."},
     "position": {
       "type": "array",
       "prefixItems": [
@@ -69,6 +70,54 @@
       "minItems": 1,
       "uniqueItems": true,
       "description": "Where the facts came from: names from the sources list in this place's datapackage.json."
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "position": {"$ref": "#/$defs/basis", "description": "Where it is."},
+        "outline": {"$ref": "#/$defs/basis", "description": "Its lengths and its shape on the ground."},
+        "heights": {"$ref": "#/$defs/basis", "description": "How high its walls and roofs are."},
+        "details": {"$ref": "#/$defs/basis", "description": "Windows, doors, mouldings and materials."}
+      },
+      "additionalProperties": {"$ref": "#/$defs/basis"},
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_:-]*$",
+        "description": "What the evidence is for: position, outline, heights, details, or another field, such as start_date."
+      },
+      "minProperties": 1,
+      "description": "How each thing is known: position, outline, heights, details, and any other field by its name, such as start_date."
+    },
+    "basis": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "enum": ["measured", "recorded", "photographs", "typical", "guess"],
+          "description": "measured: by a survey. recorded: a list, a book or a map says so. photographs: worked out from pictures. typical: usual for its kind and date. guess: nothing says so."
+        },
+        "sources": {"$ref": "#/$defs/sources"},
+        "note": {"type": "string", "minLength": 1, "description": "Anything a reader should know, such as which side can't be seen."},
+        "others": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {"type": "string", "minLength": 1, "description": "What the other source says."},
+              "sources": {"$ref": "#/$defs/sources"}
+            },
+            "required": ["value", "sources"],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "description": "Different answers from other sources."
+        }
+      },
+      "required": ["basis"],
+      "additionalProperties": false,
+      "if": {"properties": {"basis": {"enum": ["measured", "recorded", "photographs"]}}, "required": ["basis"]},
+      "then": {
+        "properties": {"sources": {"description": "Where that came from. Only typical and guess can do without."}},
+        "required": ["sources"]
+      }
     },
     "photos": {
       "type": "array",

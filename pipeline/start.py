@@ -1,5 +1,6 @@
 """Starts a new place or a new building file, with everything that can be filled in already."""
 
+import json
 import re
 
 import numpy as np
@@ -22,6 +23,7 @@ WALLS = {
     "wood": "timber",
 }
 STOREY, FOOTING = 3.0, 0.5  # metres
+SKIN = 0.1  # metres of roof on a flat-topped block
 AREA = 1500  # metres from a new place's middle to the edge of its area
 
 OPENSTREETMAP = {
@@ -72,7 +74,7 @@ def start_place(slug):
 
 
 def start_building(place, name, osm_id=None, at=None, ground=None):
-    """A building file that already draws something: the measured shape if there is one, or a plain block.
+    """A building file and a shape file that already draw something: the measured shape if there is one, or a plain block.
 
     `at` is the latitude and longitude of a building that isn't on OpenStreetMap.
     """
@@ -117,11 +119,57 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
         "id": name,
         "geometry": {"type": "Point", "coordinates": to_lonlat(zero)},
         "properties": properties,
-        "model": model,
+        "model": {"file": f"{name}.scad", "turn": model["turn"]},
     }
     path.parent.mkdir(exist_ok=True)
+    path.with_suffix(".scad").write_text(_as_openscad(properties["name"], model["parts"]), encoding="utf-8")
     _write(path, feature)
     return path
+
+
+def _as_openscad(name, parts):
+    """The shape file for some plain blocks."""
+    lines = [f"// {name}. Lengths are in metres, and zero is the ground at the point in the building file.", ""]
+    lines += ["use <openheritage-1.scad>", ""]
+    return "\n".join([*lines, *(line for part in parts for line in _block_as_openscad(part)), ""])
+
+
+def _block_as_openscad(p):
+    shape = p["shape"]
+    if shape == "chimney":
+        (x, y), (low, high) = p["at"], p["z"]
+        return [f"translate({_numbers([x, y, low])}) chimney([0.9, 0.7], {_number(high - low)});"]
+    if shape in ("house", "shed"):
+        corners = f"{_numbers(p['from'])}, {_numbers(p['to'])}"
+        base, first, second = p["z"]
+        looks = f'walls = "{p["walls"]}", roof = "{p["roof"]}"'
+        if shape == "house":
+            extra = "".join(f", {k} = {json.dumps(v)}" for k, v in (("along", p.get("ridge")), ("hip", p.get("hip"))) if v)
+            return [f"house({corners}, {_number(first)}, {_number(second)}, {looks}{extra}, base = {_number(base)});"]
+        up = ("-" if first > second else "") + p.get("slope", "x")
+        low, high = sorted((first, second))
+        return [f'lean_to({corners}, {_number(low)}, {_number(high)}, {looks}, up = "{up}", base = {_number(base)});']
+    if shape == "box":
+        (*low, base), (*high, height) = p["from"], p["to"]
+        outline, material = [low, [high[0], low[1]], high, [low[0], high[1]]], p["material"]
+    else:
+        outline, (base, height), material = p["outline"], p["z"], p["material"]
+    if p.get("top", material) == material and shape == "box":
+        return [f'material("{material}") box({_numbers(p["from"])}, {_numbers(p["to"])});']
+    lines, top = [f"outline = [{', '.join(map(_numbers, outline))}];"], p.get("top") or material
+    for looks, low, high in ((material, base, height - SKIN), (top, height - SKIN, height)):
+        lines.append(
+            f'material("{looks}") translate([0, 0, {_number(low)}]) linear_extrude({_number(high - low)}) polygon(outline);'
+        )
+    return ["union() {", *(f"  {line}" for line in lines), "}"]
+
+
+def _number(value):
+    return f"{round(float(value), 3):g}"
+
+
+def _numbers(values):
+    return f"[{', '.join(map(_number, values))}]"
 
 
 def _from_openstreetmap(place, osm_id):
@@ -140,7 +188,7 @@ def _from_openstreetmap(place, osm_id):
 
 def _block():
     block = {"shape": "box", "from": [-1, -1, -FOOTING], "to": [1, 1, 2], "material": "stone"}
-    return {"turn": 0, "sections": [{"name": "Main building", "parts": [block]}]}
+    return {"turn": 0, "parts": [block]}
 
 
 def _from_survey(features):
@@ -151,7 +199,7 @@ def _from_survey(features):
             part["z"] = [round(z - ground, 3) for z in part["z"]]
         else:
             part["from"][2], part["to"][2] = (round(part[end][2] - ground, 3) for end in ("from", "to"))
-    return (x, y), ground, {"turn": round(float(turn), 2), "sections": [{"name": "Main building", "parts": parts}]}
+    return (x, y), ground, {"turn": round(float(turn), 2), "parts": parts}
 
 
 def _from_outline(elements, tags):
@@ -177,7 +225,7 @@ def _from_outline(elements, tags):
         part = {"shape": "house", "from": low, "to": high, "z": [-FOOTING, eaves, ridge], "walls": walls, "roof": "slate"}
     else:
         part = {"shape": "prism", "outline": ring[:-1].tolist(), "z": [-FOOTING, eaves], "material": walls, "top": "lead"}
-    return zero, {"turn": round(float(np.degrees(angle)), 2), "sections": [{"name": "Main building", "parts": [part]}]}
+    return zero, {"turn": round(float(np.degrees(angle)), 2), "parts": [part]}
 
 
 def _write(path, value):
