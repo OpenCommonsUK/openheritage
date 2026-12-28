@@ -177,7 +177,7 @@ module buttress(width, stages, slope = 1.4, base = -0.5) {
 
 // Something turned on a lathe, such as an urn, a column or a finial. `profile` goes from the bottom to the top, each
 // [radius, height].
-module turned(profile, sides = 24) rotate_extrude(start = 180, $fn = sides)
+module turned(profile, sides = 24) rotate_extrude($fn = sides)
   polygon(concat([[0, profile[0][1]]], profile, [[0, profile[len(profile) - 1][1]]]));
 
 // A dome standing on 0. A `height` equal to the radius makes half a ball.
