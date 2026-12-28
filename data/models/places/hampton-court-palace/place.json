@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [515800, 168500],
+  "extent": [514800, 167900, 517200, 169200],
+  "core": [515400, 168000, 516400, 169000],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "brick", "roof": "roof_tiles"},
+  "view": {"center": [-0.337499, 51.4034], "zoom": 16.4, "pitch": 60, "bearing": -20},
+  "laser": {"survey": 2022, "fine": 2017, "flights": [2021, 2018]},
+  "sentinel": {
+    "spring": "S2C_30UXC_20260525_0_L2A",
+    "summer": "S2B_30UXC_20260729_0_L2A",
+    "autumn": "S2A_30UXC_20261031_0_L2A",
+    "winter": "S2C_30UXC_20260105_1_L2A"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-hall",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.33778347,
+      51.40361146
+    ]
+  },
+  "properties": {
+    "name": "Great Hall",
+    "group": "Buildings",
+    "building": "palace",
+    "ele": 9.35,
+    "description": "x",
+    "how": "x",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Draft",
+        "sources": [
+          "rchme-middlesex-1937"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "great-hall.scad",
+    "turn": -8.6
+  }
+}
