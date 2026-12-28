@@ -625,14 +625,12 @@ function lists() {
     const note = under ? el('p', { className: 'under', textContent: under }) : '';
     box.append(el('section', {}, el('h2', { textContent: title }), note, el('ul', {}, ...rows)));
   };
-  for (const [g, t] of [
-    ['Gardens', 'Gardens'],
-    ['Buildings', 'Buildings and gates'],
-    ['Landscape', 'Landscape'],
-    ['Former', 'Former buildings'],
-  ])
+  const titles = { Buildings: 'Buildings and gates', Former: 'Former buildings' },
+    groups = new Set(D.guide.map((p) => p.group)); // in the order the guide first comes to each
+  if (groups.delete('Former')) groups.add('Former'); // what has gone is always last
+  for (const g of groups)
     section(
-      t,
+      titles[g] || g,
       D.guide
         .filter((p) => p.group === g)
         .map((p) =>

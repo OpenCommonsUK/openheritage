@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "weir",
+  "geometry": {"type": "Point", "coordinates": [-1.0436472, 53.27029361]},
+  "properties": {
+    "name": "Lake weir",
+    "group": "Landscape",
+    "osm": "n2455970967",
+    "ele": 28.8,
+    "description": "The lake ends at a broad weir under a wooden bridge. The water runs 4 metres down a stone slope, and the River Poulter carries on east out of the park.",
+    "how": "The slope of the weir, its width, the height of the bridge and both water levels are from the laser survey. The walls and their fences are drawn from a photograph taken from the bridge. The walls are drawn thicker than they are, because the banks on the map would cover thinner ones.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sides of the bridge. The rest is from a photograph"}
+    },
+    "photos": ["commons-107804482", "commons-52949458"],
+    "view": {"center": [-1.04347, 53.27020244], "zoom": 18, "pitch": 64, "bearing": 60}
+  },
+  "model": {"file": "weir.scad", "turn": 90}
+}

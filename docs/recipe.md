@@ -64,7 +64,7 @@ If you need a material, a part or a format that doesn't exist, make it in a pull
 
 ## 5. Write the guide
 
-Put everything that a visitor would look for in `guide.geojson` or in its building file, with a `group`. Write a sentence or two about each in your own words, from sources that you name. Set `view` so that the thing fills the picture and is seen from its best side. Then put the names in order in `guide` in `place.json`, as somebody would walk round.
+Put everything that a visitor would look for in `guide.geojson` or in its building file, with a `group`. Write a sentence or two about each in your own words, from sources that you name. Set `view` so that the thing fills the picture and is seen from its best side. Then put the names in order in `guide` in `place.json`, as somebody would walk round. Start with what people come for, because the page lists the group of the first entry first: Landscape at the Giant's Causeway, Gardens at Clumber Park.
 
 ## 6. See whether it is good enough
 

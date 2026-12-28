@@ -115,7 +115,7 @@
       "type": "array",
       "items": {"type": "string", "minLength": 1, "description": "An id from guide.geojson or the buildings. Former buildings start with former-."},
       "uniqueItems": true,
-      "description": "Everything in the guide, in the order it is listed. In order of id if left out."
+      "description": "Everything in the guide, in the order it is listed. Start with what people come for: the group of the first entry, such as Landscape, is the first list on the page, and the other groups follow in the order they first appear. Former buildings are always last. In order of id if left out."
     },
     "walks": {
       "type": "array",

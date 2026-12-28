@@ -31,7 +31,7 @@
       {"date": "2001", "what": "other", "note": "Bought by the National Trust", "sources": ["lord-belmont"]}
     ],
     "view": {"center": [-6.51764043, 55.23348785], "zoom": 18.2, "pitch": 68, "bearing": -38},
-    "photos": ["commons-25163442", "commons-9325918"]
+    "photos": ["commons-9325918", "commons-25163442"]
   },
   "model": {"file": "causeway-hotel.scad", "turn": -20}
 }
