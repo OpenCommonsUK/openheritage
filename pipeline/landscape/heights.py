@@ -55,13 +55,14 @@ class Survey:
         return np.where(neither, np.nan, np.stack([ground, surface]))
 
 
-def fetch(job, find_surveys, find_national, fine):
+def fetch(job, find_surveys, find_national, fine, points=True):
     """Writes the GeoTIFFs that the laser step reads, and gets the points of the surveys that were used.
 
     Returns where on the 1 m grid no survey measured what stands on the ground, for canopy.py to fill.
 
     `find_surveys` lists the surveys of a place, best first. `find_national` gets the coarse map, as a function of a box and
-    a size of cell, and is only called if there are gaps. `fine` is whether to keep half-metre heights too.
+    a size of cell, and is only called if there are gaps. `fine` is whether to keep half-metre heights too, and
+    `points` whether to get the points.
     """
     folder = job.downloads / "laser"
     if any((folder / "ground").glob("*.tif")):
@@ -72,13 +73,13 @@ def fetch(job, find_surveys, find_national, fine):
         used, unmeasured = _write(job, folder, surveys, national, "", job.extent, COARSE)
         if fine and used:
             _write(job, folder, surveys, national, "fine-", job.core, FINE)
-    points = [
+    files = [
         (address, folder / f"points-{number}-{survey.name}" / address.rsplit("/")[-1])
         for number, survey in enumerate(used)
-        for address in survey.points
+        for address in (survey.points if points else ())
     ]
     with ThreadPoolExecutor(4) as pool:
-        list(pool.map(lambda each: save(*each), points))
+        list(pool.map(lambda each: save(*each), files))
     return unmeasured
 
 

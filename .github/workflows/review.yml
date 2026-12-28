@@ -1,0 +1,72 @@
+name: Review
+
+# Makes a page that helps somebody review a change to a place. docs/reviewing.md says how to use it.
+#
+# Pull requests can come from anyone, and this runs their code. So it has no secrets and can't write anything. What it
+# finds goes to review-comment.yml, which runs from main and treats it as data.
+
+on:
+  pull_request:
+    paths:
+      - data/models/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # to see what the pull request changes
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7 # draws the OpenSCAD files
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache@v6 # so that a second try doesn't ask for the same survey and photographs again
+        with:
+          path: |
+            build/downloads/review
+            build/review/photos
+          key: review-${{ github.event.pull_request.number }}-${{ github.sha }}
+          restore-keys: review-${{ github.event.pull_request.number }}-
+      - run: pip install -r requirements-landscape.txt
+      - name: Compare what changed with the survey and photographs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 -m pipeline review --changed "$BASE"
+          cat build/review/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/review/report.html
+          archive: false # so that it opens in the browser
+          retention-days: 30
+      - uses: actions/upload-artifact@v7
+        with:
+          name: review-findings
+          path: build/review/review.json
+          retention-days: 30
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: |
+            build/preview/*.html
+            build/preview/*.png
+          if-no-files-found: ignore
+          retention-days: 30

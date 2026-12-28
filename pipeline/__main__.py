@@ -14,6 +14,7 @@ HELP = """commands:
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
   compare   compare a place's drawn buildings with the laser survey, from above
+  review    make a page that helps somebody review a change: survey, pictures beside photographs, and guesses
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
@@ -64,6 +65,9 @@ def main():
     compare.add_argument("place", help="a slug, such as clumber-park")
     compare.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
 
+    review = commands.add_parser("review", help="make a page that helps somebody review a change")
+    review.add_argument("--changed", metavar="REVISION", default="origin/main", help="what to compare with. origin/main if left out")
+
     build = commands.add_parser("build", help="build a place's downloads into build/")
     build.add_argument("places", nargs="*", help="slugs. All of them if left out")
 
@@ -108,6 +112,7 @@ def main():
         "build": run_build,
         "landscape": run_landscape,
         "compare": run_compare,
+        "review": run_review,
         "photos": run_photos,
         "map": run_map,
         "publish": run_publish,
@@ -219,6 +224,14 @@ def run_compare(options):
     print(*found, sep="\n")
     if any(each.told and not each.good for each in found):
         print("Fix each ✗, or say in the pull request why the survey is wrong")
+    return 0
+
+
+def run_review(options):
+    from .review import review
+
+    page, summary = review(options.changed)
+    print(f"{page} ({page.stat().st_size / 1e6:.1f} MB)\n\n{summary}")
     return 0
 
 

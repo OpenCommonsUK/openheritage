@@ -15,6 +15,7 @@ from .measure import Heights
 STEP = 0.5  # metres between the points that are compared
 NEAR = 0.5  # metres. Nearer than this is as good as the survey can tell
 ENOUGH = 0.8  # the share of a building's roof that has to be near
+ALIKE = 0.05  # shares nearer to each other than this say nothing about which way a building faces
 FEW = 12  # points away from the edges. With fewer, one of them decides, so it says nothing about the shape
 
 
@@ -24,11 +25,23 @@ class Compared:
     points: int = 0
     near: float = 0.0  # the share of the points within NEAR
     middle: float = 0.0  # the middle difference in metres. Above 0, the shape is too high
+    turned: float = 0.0  # the share that would be near if the shape faced the other way
+    bare: bool = False  # nothing stands there in the survey
     worst: tuple = ()  # the biggest piece that is wrong: x and y in the shape's own metres, square metres, and how far out
 
     @property
     def told(self):
-        return self.points >= FEW
+        return self.points >= FEW and not self.bare
+
+    @property
+    def backwards(self):
+        """Whether the shape would fit clearly better if it faced the other way."""
+        return self.told and self.turned > self.near + ALIKE
+
+    @property
+    def symmetrical(self):
+        """Whether the survey can't tell the shape's front from its back."""
+        return self.told and self.good and self.turned >= self.near - ALIKE
 
     @property
     def good(self):
@@ -36,11 +49,17 @@ class Compared:
 
     def __str__(self):
         name = self.building.tags["name"]
+        if self.bare:
+            return f"? {name}: nothing stands there in the survey. It may be older than the building, or not cover it, or it stands somewhere else"
         if not self.told:
             return f"? {name}: the survey can't tell, because it is too small or thin, made of glass or outside the area. Use photographs"
         text = f"{'✓' if self.good else '✗'} {name}: {self.near:.0%} of it is within {NEAR} m of the survey"
         if abs(self.middle) >= 0.1:
             text += f". Most of it is {abs(self.middle):.1f} m too {'high' if self.middle > 0 else 'low'}"
+        if self.backwards:
+            text += f". Turned round, {self.turned:.0%} of it would be, so it may face the wrong way"
+        elif self.symmetrical:
+            text += ". It would fit as well turned round, so see from photographs which way it faces"
         if self.worst:
             x, y, area, out = self.worst
             text += f". The biggest difference is round x {x:.0f}, y {y:.0f}: {area:.0f} m² that is {abs(out):.1f} m too "
@@ -67,6 +86,25 @@ def building(place, wanted, heights):
     corners = corners[materials != scene.materials.index("glass")] + [*scene.origin, 0]  # a laser goes through glass
     if not len(corners) or not box(*place.settings["extent"]).contains(MultiPoint(corners.reshape(-1, 3)[:, :2])):
         return Compared(wanted)
+    found = _against(place, wanted, corners, heights)
+    if found.told:
+        found.turned = max(
+            _against(place, wanted, turned, heights).near
+            for turned in turned_round(corners, wanted.model.get("turn", 0), place.grid.to_grid(wanted.anchor))
+        )
+    return found
+
+
+def turned_round(corners, turn, zero):
+    """The same shape facing the other way: on the same spot, and as it would be if `turn` were half a circle out."""
+    along = np.radians(turn)
+    axes = np.array([[np.cos(along), np.sin(along)], [-np.sin(along), np.cos(along)]])
+    flat = corners[..., :2].reshape(-1, 2) @ axes.T
+    middle = (flat.min(0) + flat.max(0)) / 2 @ axes
+    return [np.concatenate([2 * np.array(at) - corners[..., :2], corners[..., 2:]], -1) for at in (middle, zero)]
+
+
+def _against(place, wanted, corners, heights):
     low = np.floor(corners.reshape(-1, 3).min(0)[:2] / STEP - 1) * STEP
     high = np.ceil(corners.reshape(-1, 3).max(0)[:2] / STEP + 1) * STEP
     top = from_above(corners, low, high)
@@ -78,13 +116,15 @@ def building(place, wanted, heights):
     whole = there & ndimage.binary_erosion(there, np.ones((3, 3)))  # a survey sees only some of what is thinner than this
     if whole.sum() < FEW:
         return Compared(wanted, int(whole.sum()))
+    if np.percentile((surface - ground)[whole], 90) < 0.5:
+        return Compared(wanted, int(whole.sum()), bare=True)
     off = np.abs(out[there])
     return Compared(
         wanted,
         int(whole.sum()),
         float((off <= NEAR).mean()),
         float(np.median(-plain[whole])),
-        _worst(place, wanted, -out, -plain, x, y),
+        worst=_worst(place, wanted, -out, -plain, x, y),
     )
 
 
