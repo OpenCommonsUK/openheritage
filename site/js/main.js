@@ -775,6 +775,8 @@ function walk(w) {
     );
 }
 function close(replace = false) {
+  const was = S.open;
+  if (S.walking) stop();
   if (S.pastHere) showPast(false);
   S.sel = S.open = null;
   $('lists').before($('load'));
@@ -785,6 +787,8 @@ function close(replace = false) {
   if (S.walk) walk(null);
   if (map) place();
   visit(null, '', replace);
+  if (was && W) go(D.view);
+  else S.moved = false; // it goes there once everything has loaded
 }
 // `replace` keeps the browser's history as it is, for when it was the address that asked for this.
 function open(q, move = true, replace = false) {
