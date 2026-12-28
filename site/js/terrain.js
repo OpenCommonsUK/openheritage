@@ -34,15 +34,18 @@ export function setTerrain(extent, grids) {
 }
 export function elevGrid(x, y) {
   // local grid metres
-  const e = Math.min(x - ext[0], ext[2] - x, y - ext[1], ext[3] - y);
-  let h = 0;
-  if (e > 0) h = bil(est, (x - ext[0]) / 2 - 0.5, (ext[3] - y) / 2 - 0.5);
-  if (e > 150) return h;
-  const w = bil(wide, (x - ext[0] + 17000) / 100 - 0.5, (ext[3] + 17000 - y) / 100 - 0.5);
-  if (e <= 0) return w;
-  const t = e / 150;
-  return w + (h - w) * t;
+  const nx = Math.min(Math.max(x, ext[0]), ext[2]), // the nearest point in the place
+    ny = Math.min(Math.max(y, ext[1]), ext[3]),
+    out = Math.hypot(x - nx, y - ny);
+  if (out >= JOIN) return around(x, y);
+  const h = bil(est, (nx - ext[0]) / 2 - 0.5, (ext[3] - ny) / 2 - 0.5);
+  if (!out) return h;
+  // The two surveys never agree at the edge, because radar sees roofs and trees. What is between them there fades away
+  // outside the place, so that the ground is as measured everywhere in it.
+  return around(x, y) + (h - around(nx, ny)) * (1 - out / JOIN);
 }
+const JOIN = 150; // metres outside a place in which its ground meets the coarse heights
+const around = (x, y) => bil(wide, (x - ext[0] + 17000) / 100 - 0.5, (ext[3] + 17000 - y) / 100 - 0.5);
 // How far the ground in the place is below a height, as a picture of 0 to 255 for 0 to `deepest` metres.
 export function depthsBelow(level, deepest = 3) {
   const data = new Uint8Array(est.a.length);
