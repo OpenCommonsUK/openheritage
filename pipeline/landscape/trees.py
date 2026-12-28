@@ -129,7 +129,8 @@ def not_trees(survey, buildings):
     tall = survey > SHRUB
     wide = ndimage.binary_opening(np.pad(tall, 3), np.hypot(*np.mgrid[-2:3, -2:3]) < 2.5)[3:-3, 3:-3]
     wall = ~wide & (ndimage.distance_transform_edt(~buildings) < 5)
-    return tall & (wall | (ndimage.uniform_filter(tall.astype("f4"), 5) < 2.5 / 25))
+    lone = ndimage.uniform_filter((survey > SHORTEST).astype("f4"), 5) < 2.5 / 25
+    return tall & (wall | lone)
 
 
 def footprints(job):
