@@ -1,12 +1,13 @@
 {
   "type": "Feature",
-  "id": "w237726256",
+  "id": "grotto",
   "geometry": {"type": "Point", "coordinates": [-1.06975074, 53.2588224]},
   "properties": {
     "name": "The Grotto",
     "group": "Buildings",
+    "osm": "w237726256",
+    "listing": ["NHLE 1045034"],
     "historic": "folly",
-    "ref:GB:nhle": "1045034",
     "start_date": "1765~",
     "ele": 32.9,
     "description": "A small stone garden building with open arches on three sides, close to the cascade at the head of the lower lake.",

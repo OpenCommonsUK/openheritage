@@ -6,31 +6,29 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 
 ## Buildings
 
-| Name | File | Map |
+| Name | File | Ids |
 | --- | --- | --- |
-| Apleyhead Lodge | [nhle1267083](buildings/nhle1267083.geojson) | [National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/1267083) |
-| Apleyhead Lodge, east side | [w388580315](buildings/w388580315.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/388580315) |
-| Apleyhead Lodge, west side | [w388580314](buildings/w388580314.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/388580314) |
-| Carburton Lodges | [nhle1045733](buildings/nhle1045733.geojson) | [National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/1045733) |
-| Chapel of St Mary the Virgin | [w135475998](buildings/w135475998.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/135475998) |
-| Clumber Bridge | [w66333003](buildings/w66333003.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/66333003) |
-| Cricket pavilion | [w388583774](buildings/w388583774.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/388583774) |
-| Drayton Gate | [nhle1045058](buildings/nhle1045058.geojson) | [National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/1045058) |
-| Greek Garden Temple | [w237719311](buildings/w237719311.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/237719311) |
-| Hardwick War Memorial | [n2997496252](buildings/n2997496252.geojson) | [OpenStreetMap](https://www.openstreetmap.org/node/2997496252) |
-| Normanton Gate | [nhle1156026](buildings/nhle1156026.geojson) | [National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/1156026) |
-| Palm house and long glasshouse | [w135476274](buildings/w135476274.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/135476274) |
-| Pleasure ground gateway | [n1488469950](buildings/n1488469950.geojson) | [OpenStreetMap](https://www.openstreetmap.org/node/1488469950) |
-| Roman Garden Temple | [nhle1156484](buildings/nhle1156484.geojson) | [National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/1156484) |
-| Sundial | [nhle1370437](buildings/nhle1370437.geojson) | [National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/1370437) |
-| The Duke's study | [nhle1156466](buildings/nhle1156466.geojson) | [National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/1156466) |
-| The Grotto | [w237726256](buildings/w237726256.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/237726256) |
-| Walled garden gate piers | [w135476277](buildings/w135476277.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/135476277) |
-| West stables and clock tower | [w135475996](buildings/w135475996.geojson) | [OpenStreetMap](https://www.openstreetmap.org/way/135475996) |
+| Apleyhead Lodge | [apleyhead-lodge](buildings/apleyhead-lodge.geojson) | [w388580314](https://www.openstreetmap.org/way/388580314), [w388580315](https://www.openstreetmap.org/way/388580315), [NHLE 1267083](https://historicengland.org.uk/listing/the-list/list-entry/1267083) |
+| Carburton Lodges | [carburton-lodges](buildings/carburton-lodges.geojson) | [NHLE 1045733](https://historicengland.org.uk/listing/the-list/list-entry/1045733) |
+| Chapel of St Mary the Virgin | [chapel](buildings/chapel.geojson) | [w135475998](https://www.openstreetmap.org/way/135475998), [NHLE 1045032](https://historicengland.org.uk/listing/the-list/list-entry/1045032), [Q5117302](https://www.wikidata.org/wiki/Q5117302) |
+| Clumber Bridge | [clumber-bridge](buildings/clumber-bridge.geojson) | [w66333003](https://www.openstreetmap.org/way/66333003), [NHLE 1045732](https://historicengland.org.uk/listing/the-list/list-entry/1045732), [Q17547303](https://www.wikidata.org/wiki/Q17547303) |
+| Cricket pavilion | [cricket-pavilion](buildings/cricket-pavilion.geojson) | [w388583774](https://www.openstreetmap.org/way/388583774) |
+| Drayton Gate | [drayton-gate](buildings/drayton-gate.geojson) | [NHLE 1045058](https://historicengland.org.uk/listing/the-list/list-entry/1045058) |
+| Greek Garden Temple | [greek-temple](buildings/greek-temple.geojson) | [w237719311](https://www.openstreetmap.org/way/237719311), [NHLE 1156511](https://historicengland.org.uk/listing/the-list/list-entry/1156511), [Q17547318](https://www.wikidata.org/wiki/Q17547318) |
+| Hardwick War Memorial | [hardwick-war-memorial](buildings/hardwick-war-memorial.geojson) | [n2997496252](https://www.openstreetmap.org/node/2997496252), [NHLE 1421781](https://historicengland.org.uk/listing/the-list/list-entry/1421781), [Q26676894](https://www.wikidata.org/wiki/Q26676894) |
+| Normanton Gate | [normanton-gate](buildings/normanton-gate.geojson) | [NHLE 1156026](https://historicengland.org.uk/listing/the-list/list-entry/1156026) |
+| Palm house and long glasshouse | [palm-house](buildings/palm-house.geojson) | [w135476274](https://www.openstreetmap.org/way/135476274), [NHLE 1232350](https://historicengland.org.uk/listing/the-list/list-entry/1232350) |
+| Pleasure ground gateway | [pleasure-ground-gateway](buildings/pleasure-ground-gateway.geojson) | [n1488469950](https://www.openstreetmap.org/node/1488469950) |
+| Roman Garden Temple | [roman-temple](buildings/roman-temple.geojson) | [NHLE 1156484](https://historicengland.org.uk/listing/the-list/list-entry/1156484) |
+| Sundial | [sundial](buildings/sundial.geojson) | [NHLE 1370437](https://historicengland.org.uk/listing/the-list/list-entry/1370437) |
+| The Duke's study | [dukes-study](buildings/dukes-study.geojson) | [NHLE 1156466](https://historicengland.org.uk/listing/the-list/list-entry/1156466) |
+| The Grotto | [grotto](buildings/grotto.geojson) | [w237726256](https://www.openstreetmap.org/way/237726256), [NHLE 1045034](https://historicengland.org.uk/listing/the-list/list-entry/1045034) |
+| Walled garden gate piers | [walled-garden-gate-piers](buildings/walled-garden-gate-piers.geojson) | [w135476277](https://www.openstreetmap.org/way/135476277) |
+| West stables and clock tower | [west-stables](buildings/west-stables.geojson) | [w135475996](https://www.openstreetmap.org/way/135475996), [NHLE 1156450](https://historicengland.org.uk/listing/the-list/list-entry/1156450) |
 
 ## Former buildings
 
-| Name | File | Map |
+| Name | File | Ids |
 | --- | --- | --- |
 | Clumber House | [clumber-house](former/clumber-house.geojson) |  |
 

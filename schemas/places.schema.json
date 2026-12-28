@@ -102,17 +102,7 @@
                 "enum": ["Prehistoric", "Roman", "Early medieval", "Medieval", "Tudor and Stuart", "Georgian", "Victorian", "20th century"],
                 "description": "When its main feature dates from."
               },
-              "listing": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "description": "One entry, such as NHLE 1001079, HES LB4715, Cadw 5959, Cadw AN001 or NISMR ANT001:002.",
-                  "pattern": "^(NHLE [0-9]{7}|HES (LB|SM|GDL|BTL)[0-9]+|Cadw ([A-Z]{2})?[0-9]+|NISMR [A-Z]{3}[0-9]{3}:[0-9]{3})$"
-                },
-                "minItems": 1,
-                "uniqueItems": true,
-                "description": "Official list entries: NHLE for England, HES for Scotland, Cadw for Wales and NISMR for Northern Ireland, then the number."
-              },
+              "listing": {"$ref": "common.schema.json#/$defs/listing"},
               "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
               "osm": {"$ref": "common.schema.json#/$defs/osm"},
               "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "The article, tagged as in OpenStreetMap, such as en:Clumber Park."},

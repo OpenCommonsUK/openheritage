@@ -1,12 +1,13 @@
 {
   "type": "Feature",
-  "id": "w237719311",
+  "id": "greek-temple",
   "geometry": {"type": "Point", "coordinates": [-1.05727804, 53.26409061]},
   "properties": {
     "name": "Greek Garden Temple",
     "group": "Buildings",
+    "osm": "w237719311",
+    "listing": ["NHLE 1156511"],
     "building": "temple",
-    "ref:GB:nhle": "1156511",
     "wikidata": "Q17547318",
     "start_date": "1765~",
     "ele": 37.97,

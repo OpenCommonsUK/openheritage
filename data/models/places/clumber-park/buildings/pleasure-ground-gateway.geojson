@@ -1,10 +1,11 @@
 {
   "type": "Feature",
-  "id": "n1488469950",
+  "id": "pleasure-ground-gateway",
   "geometry": {"type": "Point", "coordinates": [-1.05497434, 53.2679408]},
   "properties": {
     "name": "Pleasure ground gateway",
     "group": "Gardens",
+    "osm": "n1488469950",
     "barrier": "gate",
     "ele": 37.28,
     "description": "A small arched gateway of heavily textured stone on the path into the pleasure ground, in the same style as the Drayton and Normanton gates.",

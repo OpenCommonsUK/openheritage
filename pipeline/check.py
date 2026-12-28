@@ -9,10 +9,9 @@ import numpy as np
 from . import schema, tidy
 from .geo import to_grid
 from .gltf import read_glb
-from .place import DATA, PLACE_LIST, PLACES, ROOT, SHARED, Library, Place, place_list, places, rows
+from .place import DATA, OTHER_ID, PLACE_LIST, PLACES, ROOT, SHARED, SLUG, Library, Place, place_list, places, rows
 from .scene import Scene
 from .shapes import Problem
-from .start import UNNAMED
 
 MOST_MEGABYTES = 10  # for one hand-made model
 MOST_TRIANGLES = 60_000  # for one building
@@ -29,7 +28,6 @@ PLACE_FILES = {
     "guide.geojson": "guide",
 }
 OTHER_FILES = {"README.md", "LESSONS.md", "photos.csv", "wildlife.csv"}
-BUILDING_ID = re.compile(r"[nwr][1-9]\d*|nhle\d{7}")
 
 OPEN_LICENCES = re.compile(
     r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"
@@ -160,7 +158,7 @@ def check_shared(report):
 
 
 def check_slug(folder, report):
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", folder.name):
+    if not SLUG.fullmatch(folder.name):
         report.problem(folder, "folder names use lower-case letters, numbers and single hyphens")
 
 
@@ -227,6 +225,7 @@ def check_place(folder, report):
     place = Place(folder)
     check_sources(folder / "datapackage.json", place.package, report)
     check_tables(place, report)
+    check_ids(place, report)
     for building in place.buildings:
         check_building(place, building, report)
     check_guide(place, report)
@@ -240,15 +239,31 @@ def check_building_files(folder, report):
             if path.suffix != ".geojson":
                 report.problem(path, "isn't a building file. Building files end in .geojson, and hand-made models in .glb")
                 continue
-            if kind == "buildings" and not BUILDING_ID.fullmatch(path.stem):
+            if OTHER_ID.fullmatch(path.stem) or not SLUG.fullmatch(path.stem):
                 report.problem(
                     path,
-                    "name it after the building's OpenStreetMap id, such as w135475998.geojson. "
-                    "If it isn't on OpenStreetMap yet, use nhle and its National Heritage List number",
+                    "give it a plain name in lower case with hyphens, such as chapel.geojson or estate-workshops.geojson. "
+                    "Ids go inside, in 'osm', 'listing' and 'wikidata'",
                 )
             value = load(path, name, report)
             if value and value["id"] != path.stem:
                 report.problem(path, f"has the id {value['id']!r}. Make it {path.stem!r}, the same as the file's name")
+
+
+def check_ids(place, report):
+    """One file for each building: no two can claim the same id, in this place's guide or anywhere else."""
+    guide = {feature.get("id") for feature in place.guide}
+    claimed = {}
+    for building in place.buildings:
+        if building.id in guide:
+            report.problem(building.path, f"{building.id!r} is the id of something in guide.geojson too. Rename one of them")
+        for name in [*building.osm, *building.tags.get("listing", []), building.tags.get("wikidata")]:
+            if name and claimed.setdefault(name, building) is not building:
+                report.problem(
+                    building.path,
+                    f"{name} is in {claimed[name].path.name} already. If they are the same building, keep one file. "
+                    "If one entry covers both, leave it in the main one only",
+                )
 
 
 def check_building(place, building, report):
@@ -264,18 +279,17 @@ def check_building(place, building, report):
     for field in ("how", "description"):
         if closed := CLOSED_SOURCES.search(tags.get(field, "")):
             report.problem(path, _closed(closed[0]), field)
-    if tags["name"] == UNNAMED:
-        report.problem(path, "needs its usual name. If it has none, say what it is, such as Estate workshops", "name")
-    if building.slug.startswith("nhle") and tags.get("ref:GB:nhle") != building.slug[4:]:
-        report.problem(path, f'needs "ref:GB:nhle": "{building.slug[4:]}", the same number as its name')
+    for tag in ("ref:GB:nhle", "HE_ref"):
+        if tag in tags:
+            report.problem(path, f'write it as "listing": ["NHLE {tags[tag]}"] instead', tag)
     if building.former:
         standing = {b.id for b in place.buildings if not b.former} | set(place.surveyed)
         for name in tags.get("still_here", []):
             if name not in standing:
                 report.problem(path, f"still_here {name!r} isn't a standing building here")
     measured = {*place.surveyed, *(f["properties"].get("osm") for f in place.barriers)}
-    if building.on_top and building.slug not in measured:
-        report.problem(path, "on_top_of_survey needs a shape with this id in buildings.geojson or barriers.geojson. Remove it")
+    if building.on_top and not measured.intersection(building.osm):
+        report.problem(path, "on_top_of_survey needs an 'osm' id that is in buildings.geojson or barriers.geojson. Remove it")
         return
 
     before = len(report.problems)

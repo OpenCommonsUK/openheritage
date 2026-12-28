@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 from dataclasses import dataclass, field
 from functools import cache, cached_property
 from pathlib import Path
@@ -12,6 +13,9 @@ MODELS = DATA / "models"
 PLACES = MODELS / "places"
 SHARED = MODELS / "shared"
 PLACE_LIST = DATA / "places.geojson"
+
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+OTHER_ID = re.compile(r"[nwr]\d+|q\d+|(nhle|lb|sm|cadw)-?\d+")  # what people might name a file after instead
 
 
 def read(path):
@@ -74,6 +78,11 @@ class Building:
         return self.feature["properties"]
 
     @property
+    def ids(self):
+        """Every id it has elsewhere, by kind."""
+        return {kind: self.tags[kind] for kind in ("osm", "listing", "wikidata") if kind in self.tags}
+
+    @property
     def model(self):
         return self.feature["model"]
 
@@ -85,8 +94,13 @@ class Building:
 
     @property
     def id(self):
-        """The name the map knows this building by: its OpenStreetMap or National Heritage List id."""
+        """The name the map and the tour know this building by."""
         return f"former-{self.slug}" if self.former else self.slug
+
+    @property
+    def osm(self):
+        """The OpenStreetMap ids of everything this file draws. Most have one, and some have none."""
+        return self.tags["osm"].split(";") if "osm" in self.tags else []
 
     @property
     def on_top(self):
@@ -128,7 +142,7 @@ class Place:
     @cached_property
     def replaced(self):
         """OpenStreetMap ids whose surveyed shape gives way to a building file."""
-        return {b.id for b in self.buildings if not b.former and not b.on_top}
+        return {osm for b in self.buildings if not b.former and not b.on_top for osm in b.osm}
 
     @cached_property
     def surveyed(self):

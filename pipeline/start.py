@@ -7,11 +7,11 @@ from shapely.geometry import Polygon
 
 from . import osm, survey_shapes
 from .geo import to_grid, to_lonlat
-from .place import PLACES, place_list
+from .place import OTHER_ID, PLACES, SLUG, place_list
 from .shapes import Problem
 from .tidy import as_text
 
-KEPT_TAGS = ("building", "historic", "architect", "start_date", "wikidata", "ref:GB:nhle", "amenity", "man_made", "barrier")
+KEPT_TAGS = ("building", "historic", "architect", "start_date", "amenity", "man_made", "barrier")
 WALLS = {
     "brick": "brick",
     "stone": "stone",
@@ -21,7 +21,6 @@ WALLS = {
     "wood": "timber",
 }
 STOREY, FOOTING = 3.0, 0.5  # metres
-UNNAMED = "Name it here"
 AREA = 1500  # metres from a new place's middle to the edge of its area
 
 OPENSTREETMAP = {
@@ -65,32 +64,44 @@ def start_place(slug):
     return folder
 
 
-def start_building(place, name, ground=None):
-    """A building file that already draws something: the measured shape if there is one, or a plain block."""
+def start_building(place, name, osm_id=None, at=None, ground=None):
+    """A building file that already draws something: the measured shape if there is one, or a plain block.
+
+    `at` is the latitude and longitude of a building that isn't on OpenStreetMap.
+    """
     if not place.folder.exists():
         raise Problem(f"There is no {place.slug} folder yet. Start the place first: python3 -m pipeline start {place.slug}")
-    if not re.fullmatch(r"[nwr][1-9]\d*", name):
-        raise Problem(
-            f"{name} isn't an OpenStreetMap id. They look like w135475998: n, w or r for node, way or relation, then the number"
-        )
+    if OTHER_ID.fullmatch(name) or not SLUG.fullmatch(name):
+        raise Problem(f"{name!r} can't be a file's name. Use plain words in lower case with hyphens, such as estate-workshops")
+    if (osm_id is None) == (at is None):
+        raise Problem("Say which building it is, with --osm w135475998, or with --at and its latitude and longitude")
     path = place.folder / "buildings" / f"{name}.geojson"
     if path.exists():
         raise Problem(f"{path} is there already")
-    elements = osm.elements(name)
-    if elements is None:
-        raise Problem(f"{name} isn't on OpenStreetMap")
-    tags = next(e for e in elements if e["type"][0] + str(e["id"]) == name).get("tags", {})
-    if name in place.surveyed:
-        zero, ground, model = _from_survey(place.surveyed[name])
+    tags, elements = {}, []
+    if osm_id:
+        tags, elements = _from_openstreetmap(place, osm_id)
+    if osm_id in place.surveyed:
+        zero, ground, model = _from_survey(place.surveyed[osm_id])
         how, guessed, sources = "Shape and heights from the laser survey.", [], ["environment-agency-lidar", "openstreetmap"]
     else:
         if ground is None:
             raise Problem(
                 "There is no measured shape for it, so say how high its ground is: --ele 36.5, in metres above sea level"
             )
-        zero, model = _from_outline(name, elements, tags)
-        how, guessed, sources = "Outline from OpenStreetMap. Heights are a guess.", ["Heights", "Roof"], ["openstreetmap"]
-    properties = {"name": tags.get("name", UNNAMED)}
+        if osm_id:
+            zero, model = _from_outline(elements, tags)
+            how, guessed, sources = "Outline from OpenStreetMap. Heights are a guess.", ["Heights", "Roof"], ["openstreetmap"]
+        else:
+            zero, model = to_grid(at[::-1]), _block()
+            how, guessed, sources = "A plain block to begin with.", ["Everything"], []  # the check asks for a source
+    properties = {"name": tags.get("name", name.replace("-", " ").capitalize())}
+    if osm_id:
+        properties["osm"] = osm_id
+    if entries := osm.listing(tags):
+        properties["listing"] = entries
+    if "wikidata" in tags:
+        properties["wikidata"] = tags["wikidata"]
     properties |= {tag: tags[tag] for tag in KEPT_TAGS if tag in tags}
     properties |= {"ele": round(float(ground), 2), "how": how, "guessed": guessed, "sources": sources}
     feature = {
@@ -105,6 +116,25 @@ def start_building(place, name, ground=None):
     return path
 
 
+def _from_openstreetmap(place, osm_id):
+    """The tags of an object, and everything it is made of."""
+    if not re.fullmatch(r"[nwr][1-9]\d*", osm_id):
+        raise Problem(
+            f"{osm_id} isn't an OpenStreetMap id. They look like w135475998: n, w or r for node, way or relation, then the number"
+        )
+    if taken := next((b for b in place.buildings if osm_id in b.osm), None):
+        raise Problem(f"{osm_id} is {taken.tags['name']}, which has a file already: {taken.path}")
+    elements = osm.elements(osm_id)
+    if elements is None:
+        raise Problem(f"{osm_id} isn't on OpenStreetMap")
+    return next(e for e in elements if e["type"][0] + str(e["id"]) == osm_id).get("tags", {}), elements
+
+
+def _block():
+    block = {"shape": "box", "from": [-1, -1, -FOOTING], "to": [1, 1, 2], "material": "stone"}
+    return {"turn": 0, "sections": [{"name": "Main building", "parts": [block]}]}
+
+
 def _from_survey(features):
     x, y, turn, parts = survey_shapes.building(features)
     ground = features[0]["properties"]["ele"]
@@ -116,14 +146,12 @@ def _from_survey(features):
     return (x, y), ground, {"turn": round(float(turn), 2), "sections": [{"name": "Main building", "parts": parts}]}
 
 
-def _from_outline(name, elements, tags):
+def _from_outline(elements, tags):
     nodes = {e["id"]: (e["lon"], e["lat"]) for e in elements if e["type"] == "node"}
     ways = [e["nodes"] for e in elements if e["type"] == "way"]
     rings = [to_grid([nodes[n] for n in way]) for way in ways if way[0] == way[-1] and len(way) > 3]
     if not rings:
-        zero = to_grid(next(iter(nodes.values())))
-        block = {"shape": "box", "from": [-1, -1, -FOOTING], "to": [1, 1, 2], "material": "stone"}
-        return zero, {"turn": 0, "sections": [{"name": "Main building", "parts": [block]}]}
+        return to_grid(next(iter(nodes.values()))), _block()
     outline = Polygon(max(rings, key=lambda ring: Polygon(ring).area))
     corners = np.array(outline.minimum_rotated_rectangle.exterior.coords)
     sides = np.diff(corners, axis=0)

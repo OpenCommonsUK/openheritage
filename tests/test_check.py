@@ -9,7 +9,7 @@ from pipeline.check import Report, check_place
 from pipeline.place import PLACES
 from pipeline.tidy import tidy_text, data_files
 
-SUNDIAL = "buildings/nhle1370437.geojson"
+SUNDIAL = "buildings/sundial.geojson"
 
 
 @pytest.fixture
@@ -52,12 +52,14 @@ def test_a_good_place_passes(folder):
         (lambda f: first_part(f).update(sides=2), "should be at least 3, not 2"),
         (lambda f: first_part(f).update(at="here"), "should be a list, not here"),
         (lambda f: f["properties"].pop("how"), "needs 'how': How the model was worked out"),
-        (lambda f: f["properties"].update(name="Name it here"), "needs its usual name"),
+        (lambda f: f["properties"].update({"ref:GB:nhle": "1370437"}), 'write it as "listing": ["NHLE 1370437"]'),
+        (lambda f: f["properties"].update(listing=["1370437"]), "One entry, such as NHLE 1001079"),
+        (lambda f: f["properties"].update(osm="135475998"), "Its OpenStreetMap id, such as w135475998"),
         (lambda f: f["properties"].update(sources=["a-book"]), "source 'a-book' isn't in this place's datapackage.json"),
         (lambda f: f["properties"].update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
         (lambda f: f["properties"].update(photos=[1]), "photo 1 isn't in this place's photos.csv"),
         (lambda f: f["properties"].update(start_date="about 1765"), "Extended Date/Time Format"),
-        (lambda f: f.update(id="sundial"), "Make it 'nhle1370437', the same as the file's name"),
+        (lambda f: f.update(id="dial"), "Make it 'sundial', the same as the file's name"),
         (lambda f: f["geometry"].update(coordinates=[53.26, -1.06]), "Longitude comes first, then latitude"),
         (lambda f: f["geometry"].update(coordinates=[-2.0, 53.26]), "outside this place's area"),
         (lambda f: f["model"].update(file="sundial.glb"), "has both 'sections' and 'file'. Keep one"),
@@ -80,9 +82,18 @@ def test_closed_licences_are_refused(folder):
     assert "licence 'CC-BY-NC-4.0' can't be used" in problems(folder)
 
 
-def test_buildings_are_named_by_openstreetmap_id(folder):
-    (folder / SUNDIAL).rename(folder / "buildings/sundial.geojson")
-    assert "name it after the building's OpenStreetMap id" in problems(folder)
+@pytest.mark.parametrize("name", ["w135475998", "nhle1370437", "Sundial", "sun_dial"])
+def test_buildings_have_plain_names(folder, name):
+    (folder / SUNDIAL).rename(folder / f"buildings/{name}.geojson")
+    assert "give it a plain name" in problems(folder)
+
+
+@pytest.mark.parametrize("ids", [{"osm": "w1;w2"}, {"listing": ["NHLE 1370437"]}, {"wikidata": "Q1"}])
+def test_two_files_cannot_claim_the_same_id(folder, ids):
+    change(folder / SUNDIAL, lambda f: f["properties"].update(ids))
+    shutil.copy(folder / SUNDIAL, folder / "buildings/another.geojson")
+    change(folder / "buildings/another.geojson", lambda f: f.update(id="another"))
+    assert "is in another.geojson already. If they are the same building, keep one file" in problems(folder)
 
 
 def test_places_have_to_be_in_the_list(folder):

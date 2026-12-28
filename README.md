@@ -31,7 +31,7 @@ You need Python 3.12 or newer, and Chrome for the pictures.
 ```sh
 pip install -r requirements.txt
 python3 -m pipeline check
-python3 -m pipeline preview clumber-park w135475998
+python3 -m pipeline preview clumber-park chapel
 ```
 
 The last command makes a page you can open to turn the chapel round, and a picture of it from four sides.

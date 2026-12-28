@@ -20,7 +20,7 @@
             "properties": {
               "name": {"type": "string", "minLength": 1, "description": "Its usual name. It comes first, so people can tell what the file is."},
               "group": {"$ref": "common.schema.json#/$defs/group"},
-              "ref:GB:nhle": {"$ref": "common.schema.json#/$defs/nhle"},
+              "listing": {"$ref": "common.schema.json#/$defs/listing"},
               "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
               "start_date": {
                 "$ref": "common.schema.json#/$defs/date",

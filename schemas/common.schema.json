@@ -10,7 +10,22 @@
       "pattern": "^[nwr][1-9][0-9]*$",
       "description": "An OpenStreetMap id: n for a node, w for a way or r for a relation, then its number, such as w135475998."
     },
-    "nhle": {"type": "string", "pattern": "^[0-9]{7}$", "description": "The seven-figure number in the National Heritage List for England."},
+    "osm_ids": {
+      "type": "string",
+      "pattern": "^[nwr][1-9][0-9]*(;[nwr][1-9][0-9]*)*$",
+      "description": "Its OpenStreetMap id, such as w135475998: n for a node, w for a way or r for a relation, then its number. If it is mapped as several things, put a semicolon between them, as OpenStreetMap does. Leave it out if it isn't mapped."
+    },
+    "listing": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "One entry, such as NHLE 1001079, HES LB4715, Cadw 5959, Cadw AN001 or NISMR ANT001:002.",
+        "pattern": "^(NHLE [0-9]{7}|HES (LB|SM|GDL|BTL)[0-9]+|Cadw ([A-Z]{2})?[0-9]+|NISMR [A-Z]{3}[0-9]{3}:[0-9]{3})$"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Official list entries: NHLE for England, HES for Scotland, Cadw for Wales and NISMR for Northern Ireland, then the number."
+    },
     "wikidata": {"type": "string", "pattern": "^Q[1-9][0-9]*$", "description": "A Wikidata id, such as Q5117302."},
     "date": {
       "type": "string",

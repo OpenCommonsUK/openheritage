@@ -15,6 +15,7 @@ class Scene:
         self.origin = place.settings["origin"]
         self.mesh = Mesh(self.origin, self.materials)
         self.info = {}  # how each model was made, shown on the map
+        self.names = {osm: b.id for b in place.buildings if b.on_top for osm in b.osm}  # surveyed shapes with a file of details
 
     def everything(self):
         for osm in self.place.surveyed:
@@ -28,13 +29,14 @@ class Scene:
     def surveyed(self, osm):
         features = self.place.surveyed[osm]
         x, y, turn, parts = survey_shapes.building(features)
-        self.mesh.feature(osm)
+        name = self.names.get(osm, osm)
+        self.mesh.feature(name)
         self.mesh.frame(x, y, 0, turn)
         self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
         shapes.draw_joined(self.mesh, parts, self.place.library.parts)
         self.mesh.door = False
         blocks = [f["properties"] for f in features if f["properties"]["building:part"] == "yes"]
-        self.info[osm] = {
+        self.info[name] = {
             "how": "laser",
             "parts": [
                 {
@@ -57,7 +59,7 @@ class Scene:
             for copy in section.get("copies", [section]):
                 with mesh.shifted(copy.get("at", (0, 0, 0)), copy.get("turn", 0)):
                     shapes.draw(mesh, section["parts"], self.place.library.parts)
-        self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "note": building.tags["how"]}
+        self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "note": building.tags["how"], **building.ids}
 
     def barriers(self):
         """Runs that share an OpenStreetMap id, or a name, become one feature."""

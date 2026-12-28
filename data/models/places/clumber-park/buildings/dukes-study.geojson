@@ -1,12 +1,12 @@
 {
   "type": "Feature",
-  "id": "nhle1156466",
+  "id": "dukes-study",
   "geometry": {"type": "Point", "coordinates": [-1.0629895, 53.26390076]},
   "properties": {
     "name": "The Duke's study",
     "group": "Buildings",
+    "listing": ["NHLE 1156466"],
     "building": "yes",
-    "ref:GB:nhle": "1156466",
     "start_date": "[1879..]",
     "ele": 36.26,
     "description": "The one piece of Clumber House that still stands: a stone bow with tall windows that lit the duke's study, now part of the café.",

@@ -24,7 +24,11 @@ def main():
 
     start = commands.add_parser("start", help="begin a new building or a new place")
     start.add_argument("place", help="a slug from data/places.geojson, such as clumber-park")
-    start.add_argument("building", nargs="?", help="an OpenStreetMap id, such as w135476274. Leave it out to begin a place")
+    start.add_argument("building", nargs="?", help="a plain name for its file, such as palm-house. Leave it out to begin a place")
+    start.add_argument("--osm", metavar="ID", help="the building's OpenStreetMap id, such as w135476274")
+    start.add_argument(
+        "--at", nargs=2, type=float, metavar=("LATITUDE", "LONGITUDE"), help="where it is, if it isn't on OpenStreetMap"
+    )
     start.add_argument("--ele", type=float, help="height of the ground above sea level in metres, if it hasn't been measured")
 
     check = commands.add_parser("check", help="find mistakes and say how to fix them")
@@ -35,7 +39,7 @@ def main():
 
     preview = commands.add_parser("preview", help="make a 3D page and a picture of a building")
     preview.add_argument("place", nargs="?", help="a slug, such as clumber-park")
-    preview.add_argument("buildings", nargs="*", help="ids, such as w135475998. All of them if left out")
+    preview.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
     preview.add_argument("--changed", metavar="REVISION", help="every building changed since a git revision, such as origin/main")
 
     build = commands.add_parser("build", help="build a place's downloads into build/")
@@ -52,7 +56,8 @@ def run_start(options):
 
     try:
         if options.building:
-            print(f"Started {start_building(Place(PLACES / options.place), options.building, options.ele)}")
+            place = Place(PLACES / options.place)
+            print(f"Started {start_building(place, options.building, options.osm, options.at, options.ele)}")
         else:
             print(f"Started {start_place(options.place)}")
     except Problem as problem:
@@ -110,7 +115,7 @@ def run_preview(options):
         place = loaded.setdefault(slug, Place(PLACES / slug))
         building = next((b for b in place.buildings if name in (b.id, b.slug)), None)
         if building is None:
-            print(f"✗ There is no {name} in {slug}. Its README.md lists the ids")
+            print(f"✗ There is no {name} in {slug}. Its README.md lists the names")
             failed += 1
             continue
         page = preview(place, building)

@@ -5,8 +5,8 @@ Every file follows a published standard where there is one that fits. Each also 
 | File | Follows | Schema |
 | --- | --- | --- |
 | `data/places.geojson` | [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) | [places](../schemas/places.schema.json) |
-| `buildings/<id>.geojson` | GeoJSON and [OpenStreetMap tags](https://wiki.openstreetmap.org/wiki/Map_features), with our own `model` | [building](../schemas/building.schema.json), [model](../schemas/model.schema.json) |
-| `former/<slug>.geojson` | The same, with what happened to it | [former-building](../schemas/former-building.schema.json) |
+| `buildings/<name>.geojson` | GeoJSON and [OpenStreetMap tags](https://wiki.openstreetmap.org/wiki/Map_features), with our own `model` | [building](../schemas/building.schema.json), [model](../schemas/model.schema.json) |
+| `former/<name>.geojson` | The same, with what happened to it | [former-building](../schemas/former-building.schema.json) |
 | `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
 | `barriers.geojson`, `furniture.geojson` | GeoJSON and OpenStreetMap tags | [barriers](../schemas/barriers.schema.json), [furniture](../schemas/furniture.schema.json) |
 | `guide.geojson` | GeoJSON | [guide](../schemas/guide.schema.json) |
@@ -23,7 +23,8 @@ Every file follows a published standard where there is one that fits. Each also 
 - **Dates** use the [Extended Date/Time Format](https://www.loc.gov/standards/datetime/): `1889`, `1886/1889`, `1765~` for about 1765, `18XX` for some time in the 1800s.
 - **Licences** are [SPDX](https://spdx.org/licenses/) ids. `LicenseRef-per-photo` means that each photo has its own, and `facts-only` means that a source was read but nothing was copied.
 - **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`.
-- **List numbers** use OpenStreetMap's `ref:GB:nhle`.
+- **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
+- **File names** are plain names, not ids, because ids change when a building is redrawn and many buildings don't have one.
 
 ## Why models have a format of their own
 

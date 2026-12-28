@@ -1,9 +1,10 @@
 {
   "type": "Feature",
-  "id": "w135476277",
+  "id": "walled-garden-gate-piers",
   "geometry": {"type": "Point", "coordinates": [-1.06307217, 53.26726513]},
   "properties": {
     "name": "Walled garden gate piers",
+    "osm": "w135476277",
     "barrier": "gate",
     "ele": 41.75,
     "how": "Placed with the garden walls, which come from the laser scan. The shape is simplified.",

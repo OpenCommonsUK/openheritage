@@ -63,9 +63,9 @@ def place_index(place):
     for title, former in (("Buildings", False), ("Former buildings", True)):
         found = sorted((b for b in place.buildings if b.former == former), key=lambda b: b.tags["name"])
         if found:
-            lines += [f"## {title}", "", "| Name | File | Map |", "| --- | --- | --- |"]
+            lines += [f"## {title}", "", "| Name | File | Ids |", "| --- | --- | --- |"]
             lines += [
-                f"| {b.tags['name']} | [{b.slug}]({b.path.relative_to(place.folder).as_posix()}) | {_link(b)} |" for b in found
+                f"| {b.tags['name']} | [{b.slug}]({b.path.relative_to(place.folder).as_posix()}) | {_ids(b)} |" for b in found
             ]
             lines.append("")
     if place.guide:
@@ -77,13 +77,16 @@ def place_index(place):
     return "\n".join(lines)
 
 
-def _link(building):
+def _ids(building):
     kinds = {"n": "node", "w": "way", "r": "relation"}
-    if not building.former and building.slug[1:].isdigit():
-        return f"[OpenStreetMap](https://www.openstreetmap.org/{kinds[building.slug[0]]}/{building.slug[1:]})"
-    if number := building.tags.get("ref:GB:nhle"):
-        return f"[National Heritage List](https://historicengland.org.uk/listing/the-list/list-entry/{number})"
-    return ""
+    links = [f"[{osm}](https://www.openstreetmap.org/{kinds[osm[0]]}/{osm[1:]})" for osm in building.osm]
+    for entry in building.tags.get("listing", []):
+        if entry.startswith("NHLE "):
+            entry = f"[{entry}](https://historicengland.org.uk/listing/the-list/list-entry/{entry[5:]})"
+        links.append(entry)
+    if wikidata := building.tags.get("wikidata"):
+        links.append(f"[{wikidata}](https://www.wikidata.org/wiki/{wikidata})")
+    return ", ".join(links)
 
 
 def wanted():

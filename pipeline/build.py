@@ -21,8 +21,7 @@ def build(slug):
     folder = BUILD / slug
     folder.mkdir(parents=True, exist_ok=True)
     written = [write_map_model(folder / "built.json", scene)]
-    names = {b.tags["name"]: b for b in place.buildings}
-    extras = {b.id: {"name": name, "how": b.tags["how"], "guessed": b.tags["guessed"]} for name, b in names.items()}
+    extras = {b.id: {**{k: b.tags[k] for k in ("name", "how", "guessed")}, **b.ids} for b in place.buildings}
     standing = [name for name in dict.fromkeys(scene.mesh.ids) if not name.startswith("former-")]
     former = [name for name in dict.fromkeys(scene.mesh.ids) if name.startswith("former-")]
     for file, wanted in (("buildings.glb", standing), ("former-buildings.glb", former)):

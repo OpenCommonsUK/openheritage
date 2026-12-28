@@ -1,13 +1,13 @@
 {
   "type": "Feature",
-  "id": "nhle1370437",
+  "id": "sundial",
   "geometry": {"type": "Point", "coordinates": [-1.06274001, 53.26429228]},
   "properties": {
     "name": "Sundial",
     "group": "Gardens",
+    "listing": ["NHLE 1370437"],
     "amenity": "clock",
     "display": "sundial",
-    "ref:GB:nhle": "1370437",
     "ele": 36.86,
     "description": "A bronze sundial on a stone pedestal and steps, on the lawn south of the old vicarage with the chapel behind.",
     "how": "Position from its listing. The shape is drawn from photographs, and sizes are estimates.",

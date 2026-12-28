@@ -2,20 +2,21 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/building.schema.json",
   "title": "Building",
-  "description": "One standing building with a model of its own: a GeoJSON Feature with a model beside its properties. These files are in buildings/, named by OpenStreetMap id.",
+  "description": "One standing building with a model of its own: a GeoJSON Feature with a model beside its properties. These files are in buildings/, with plain names such as chapel.geojson, and the building's ids elsewhere go inside.",
   "allOf": [{"$ref": "https://geojson.org/schema/Feature.json"}],
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
     "type": {"const": "Feature"},
-    "id": {"type": "string", "description": "The same as the file's name."},
+    "id": {"$ref": "common.schema.json#/$defs/slug", "description": "A plain name, the same as the file's."},
     "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "The model's zero point."},
     "properties": {
       "type": "object",
       "properties": {
         "name": {"type": "string", "minLength": 1, "description": "Its usual name. It comes first, so people can tell what the file is."},
         "group": {"$ref": "common.schema.json#/$defs/group"},
-        "ref:GB:nhle": {"$ref": "common.schema.json#/$defs/nhle"},
+        "osm": {"$ref": "common.schema.json#/$defs/osm_ids"},
+        "listing": {"$ref": "common.schema.json#/$defs/listing"},
         "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
         "start_date": {
           "$ref": "common.schema.json#/$defs/date",

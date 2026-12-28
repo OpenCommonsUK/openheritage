@@ -20,11 +20,11 @@ python3 -m pipeline                 # lists the commands
 
 | Command | What it does |
 | --- | --- |
-| `python3 -m pipeline start <place> [<id>]` | Begins a place, or a building in it |
+| `python3 -m pipeline start <place> [<name>]` | Begins a place, or a building in it |
 | `python3 -m pipeline tidy` | Puts files in the house style and rewrites the made pages |
 | `python3 -m pipeline check [<place>]` | Finds mistakes and says how to fix them |
 | `python3 -m pipeline check <place> --online` | Also asks OpenStreetMap whether the ids still exist |
-| `python3 -m pipeline preview <place> [<id> ...]` | Makes a 3D page and a picture of each building in `build/preview/` |
+| `python3 -m pipeline preview <place> [<name> ...]` | Makes a 3D page and a picture of each building in `build/preview/` |
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
 | `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code |
 
@@ -36,8 +36,8 @@ data/models/places/<slug>/
   README.md                            which file is which building (made)
   place.json                           what the build needs to know
   datapackage.json                     every source, its licence and its credit
-  buildings/<id>.geojson               one building with a model of its own
-  former/<slug>.geojson                one building that is no longer there
+  buildings/<name>.geojson             one building with a model of its own
+  former/<name>.geojson                one building that is no longer there
   guide.geojson                        gardens, avenues, lakes and views
   tour.json                            the order of the guide, and a short tour
   buildings.geojson, barriers.geojson  shapes measured by laser (made)
@@ -48,8 +48,9 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 ```
 
 - **`<slug>`** is the place's `id` in `data/places.geojson`.
-- **`<id>`** is the building's OpenStreetMap id: `w135475998` for way 135475998, `r…` for a relation and `n…` for a node.
-- The best example is [the chapel](data/models/places/clumber-park/buildings/w135475998.geojson). The [sundial](data/models/places/clumber-park/buildings/nhle1370437.geojson) is the shortest.
+- **`<name>`** is a plain name in lower case with hyphens, such as `chapel` or `apleyhead-lodge`. It only has to be different from the others in the same place. If a building has no name, say what it is, such as `estate-workshops` or `estate-cottage-1`.
+- **Ids go inside the file**, never in its name: `osm` for OpenStreetMap (`w135475998` for way 135475998, `r…` for a relation and `n…` for a node), `listing` for the official lists and `wikidata`. Give the ones that exist and leave out the rest. No two files in a place can have the same id.
+- The best example is [the chapel](data/models/places/clumber-park/buildings/chapel.geojson). The [sundial](data/models/places/clumber-park/buildings/sundial.geojson) is the shortest.
 
 [docs/formats.md](docs/formats.md) says which standard each file follows.
 
@@ -62,17 +63,25 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 ## Add or improve a building
 
-### 1. Find it on OpenStreetMap
+### 1. See whether it has a file
 
-Find the building on [openstreetmap.org](https://www.openstreetmap.org) and note its id. If it isn't there, add it to OpenStreetMap first. If you can't, name the file after its National Heritage List number instead, such as `nhle1370437.geojson`, and copy the sundial's file to begin.
+Look in the place's `README.md`, which lists every building and its ids. If it isn't there, find the building on [openstreetmap.org](https://www.openstreetmap.org) and note its id. If it isn't mapped, add it to OpenStreetMap if you can. You can still go on if you can't.
 
 ### 2. Start the file
 
 ```sh
-python3 -m pipeline start clumber-park w135444349
+python3 -m pipeline start clumber-park estate-workshops --osm w135444349
 ```
 
-This writes a file that already draws something. If the building was measured by laser, it begins with the measured shape and heights, so keep those unless you have a better source. If not, it begins with the outline and a guessed height, and you need to give the height of the ground with `--ele`, in metres above sea level.
+This writes `buildings/estate-workshops.geojson`, which already draws something. If the building was measured by laser, it begins with the measured shape and heights, so keep those unless you have a better source. If not, it begins with the outline and a guessed height, and you need to give the height of the ground with `--ele`, in metres above sea level.
+
+For a building that isn't on OpenStreetMap, give its latitude and longitude instead. It begins as a plain block:
+
+```sh
+python3 -m pipeline start clumber-park ice-house --at 53.2650 -1.0600 --ele 36
+```
+
+Then check `name`, and add `listing` and `wikidata` if it has them. A plain block has no `sources` yet, so add yours, or the check will ask for them.
 
 ### 3. Gather evidence
 
@@ -110,14 +119,14 @@ For a shape these can't make, build it in Blender and save it beside the file as
 ```sh
 python3 -m pipeline tidy
 python3 -m pipeline check clumber-park --online
-python3 -m pipeline preview clumber-park w135444349
+python3 -m pipeline preview clumber-park estate-workshops
 ```
 
 Open the picture in `build/preview/`. It shows the front, the back, a corner and the view from above, with a figure 1.7 m tall. Compare it with your photographs. Look for holes, walls facing the wrong way, windows at different heights and roofs that don't meet. Fix and repeat.
 
 ## Add a building that is no longer there
 
-Put it in `former/`, named by a slug such as `clumber-house.geojson`. Copy [Clumber House](data/models/places/clumber-park/former/clumber-house.geojson) to begin. It is a building file with more to say:
+Put it in `former/`, with a plain name such as `clumber-house.geojson`. Copy [Clumber House](data/models/places/clumber-park/former/clumber-house.geojson) to begin. It is a building file with more to say:
 
 - `geometry` holds the zero point and then the ground plan.
 - `end` and `end_date` say what happened to it and when.

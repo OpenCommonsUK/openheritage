@@ -33,8 +33,9 @@ PICTURE = (1500, 1100)
 def preview(place, building):
     """Write the page for a building, and return its path."""
     scene = Scene(place)
-    if building.on_top and building.slug in place.surveyed:
-        scene.surveyed(building.slug)
+    for osm in building.osm:
+        if osm in place.surveyed:
+            scene.surveyed(osm)
     scene.building(building)
     main = list(dict.fromkeys(scene.mesh.ids))
     triangles = len(scene.mesh.arrays()[0])
@@ -65,7 +66,7 @@ def _draw_neighbours(place, building, scene):
     for osm, parts in place.surveyed.items():
         corner = parts[0]["geometry"]["coordinates"]
         corner = corner if parts[0]["geometry"]["type"] == "Point" else corner[0][0]
-        if osm != building.slug and np.hypot(*(np.array(to_grid(corner)) - here)) < AROUND:
+        if osm not in building.osm and np.hypot(*(np.array(to_grid(corner)) - here)) < AROUND:
             scene.surveyed(osm)
     for other in place.buildings:
         if other.slug != building.slug and not other.former and np.hypot(*(np.array(to_grid(other.anchor)) - here)) < AROUND:

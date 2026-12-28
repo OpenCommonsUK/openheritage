@@ -1,12 +1,13 @@
 {
   "type": "Feature",
-  "id": "w66333003",
+  "id": "clumber-bridge",
   "geometry": {"type": "Point", "coordinates": [-1.07047157, 53.25782627]},
   "properties": {
     "name": "Clumber Bridge",
     "group": "Buildings",
+    "osm": "w66333003",
+    "listing": ["NHLE 1045732"],
     "bridge": "yes",
-    "ref:GB:nhle": "1045732",
     "wikidata": "Q17547303",
     "start_date": "1763/1770",
     "ele": 31.74,

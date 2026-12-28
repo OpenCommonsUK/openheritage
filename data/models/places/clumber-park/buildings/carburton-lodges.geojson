@@ -1,12 +1,12 @@
 {
   "type": "Feature",
-  "id": "nhle1045733",
+  "id": "carburton-lodges",
   "geometry": {"type": "Point", "coordinates": [-1.07887148, 53.25343417]},
   "properties": {
     "name": "Carburton Lodges",
     "group": "Buildings",
+    "listing": ["NHLE 1045733"],
     "building": "gatehouse",
-    "ref:GB:nhle": "1045733",
     "start_date": "1789",
     "ele": 37.12,
     "description": "A matching pair of single-storey stone lodges with gate piers, where the avenue enters the park from the south-west.",

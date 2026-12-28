@@ -1,12 +1,13 @@
 {
   "type": "Feature",
-  "id": "w135475996",
+  "id": "west-stables",
   "geometry": {"type": "Point", "coordinates": [-1.06335159, 53.26416045]},
   "properties": {
     "name": "West stables and clock tower",
     "group": "Buildings",
+    "osm": "w135475996",
+    "listing": ["NHLE 1156450"],
     "building": "stable",
-    "ref:GB:nhle": "1156450",
     "start_date": "17XX",
     "ele": 37.22,
     "description": "A 15-bay brick range with a carriage arch under a pediment and a square clock tower above the roof.",

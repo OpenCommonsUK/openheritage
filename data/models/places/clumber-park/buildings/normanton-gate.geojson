@@ -1,12 +1,12 @@
 {
   "type": "Feature",
-  "id": "nhle1156026",
+  "id": "normanton-gate",
   "geometry": {"type": "Point", "coordinates": [-1.02915105, 53.26485957]},
   "properties": {
     "name": "Normanton Gate",
     "group": "Buildings",
+    "listing": ["NHLE 1156026"],
     "barrier": "gate",
-    "ref:GB:nhle": "1156026",
     "start_date": "1700~",
     "ele": 51.61,
     "description": "Banded stone piers that are older than the park. They came from Shireoaks Hall in the early 20th century.",

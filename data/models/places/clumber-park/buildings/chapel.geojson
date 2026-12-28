@@ -1,13 +1,14 @@
 {
   "type": "Feature",
-  "id": "w135475998",
+  "id": "chapel",
   "geometry": {"type": "Point", "coordinates": [-1.06186775, 53.26475735]},
   "properties": {
     "name": "Chapel of St Mary the Virgin",
     "group": "Buildings",
+    "osm": "w135475998",
+    "listing": ["NHLE 1045032"],
     "building": "chapel",
     "architect": "George Frederick Bodley",
-    "ref:GB:nhle": "1045032",
     "wikidata": "Q5117302",
     "start_date": "1886/1889",
     "ele": 36.61,

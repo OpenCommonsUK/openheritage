@@ -1,12 +1,12 @@
 {
   "type": "Feature",
-  "id": "nhle1045058",
+  "id": "drayton-gate",
   "geometry": {"type": "Point", "coordinates": [-1.02836254, 53.26326657]},
   "properties": {
     "name": "Drayton Gate",
     "group": "Buildings",
+    "listing": ["NHLE 1045058"],
     "barrier": "gate",
-    "ref:GB:nhle": "1045058",
     "start_date": "1785/1786",
     "ele": 44.53,
     "description": "Heavily textured stone piers with arched recesses, coats of arms and pediments, moved here in the 1820s.",

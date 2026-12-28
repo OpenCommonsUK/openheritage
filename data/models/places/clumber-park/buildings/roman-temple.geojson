@@ -1,12 +1,12 @@
 {
   "type": "Feature",
-  "id": "nhle1156484",
+  "id": "roman-temple",
   "geometry": {"type": "Point", "coordinates": [-1.05969379, 53.26612455]},
   "properties": {
     "name": "Roman Garden Temple",
     "group": "Buildings",
+    "listing": ["NHLE 1156484"],
     "building": "temple",
-    "ref:GB:nhle": "1156484",
     "start_date": "1765~",
     "ele": 38.34,
     "description": "The second garden temple has two columns in front, round-headed windows at the ends and a coffered ceiling with a small dome.",

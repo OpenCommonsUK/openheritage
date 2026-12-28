@@ -1,25 +1,25 @@
 {
   "order": [
     "walled-garden",
-    "w135476274",
+    "palm-house",
     "cedar-avenue",
     "pleasure-ground",
-    "n1488469950",
+    "pleasure-ground-gateway",
     "lincoln-terrace",
-    "nhle1370437",
-    "w135475998",
+    "sundial",
+    "chapel",
     "stables",
-    "w135475996",
-    "nhle1156466",
-    "w66333003",
-    "w237719311",
-    "nhle1156484",
-    "w237726256",
-    "w388583774",
-    "nhle1267083",
-    "nhle1045733",
-    "nhle1156026",
-    "nhle1045058",
+    "west-stables",
+    "dukes-study",
+    "clumber-bridge",
+    "greek-temple",
+    "roman-temple",
+    "grotto",
+    "cricket-pavilion",
+    "apleyhead-lodge",
+    "carburton-lodges",
+    "normanton-gate",
+    "drayton-gate",
     "south-lodge",
     "hardwick",
     "former-clumber-house",
@@ -35,7 +35,7 @@
       "view": {"center": [-1.06145389, 53.26380125], "zoom": 14.3, "pitch": 58, "bearing": -20}
     },
     {
-      "stop": "w135475998",
+      "stop": "chapel",
       "text": "The chapel, finished in 1889. The laser found the tip of its spire at 53.7 m.",
       "view": {"center": [-1.06186618, 53.26482925], "zoom": 17.5, "pitch": 70, "bearing": -30}
     },
@@ -56,12 +56,12 @@
       "view": {"center": [-1.06352705, 53.2677278], "zoom": 17.5, "pitch": 60, "bearing": -35}
     },
     {
-      "stop": "w135476274",
+      "stop": "palm-house",
       "text": "The long glasshouse, 137.5 m from end to end.",
       "view": {"center": [-1.06410327, 53.26811886], "zoom": 18.9, "pitch": 68, "bearing": -10}
     },
     {
-      "stop": "w237719311",
+      "stop": "greek-temple",
       "text": "The Greek temple, on the lake side of the pleasure ground.",
       "view": {"center": [-1.05728983, 53.26430775], "zoom": 17.8, "pitch": 72, "bearing": 40}
     },
@@ -71,7 +71,7 @@
       "view": {"center": [-1.05546388, 53.26348428], "zoom": 16.2, "pitch": 72, "bearing": 55}
     },
     {
-      "stop": "w66333003",
+      "stop": "clumber-bridge",
       "text": "Clumber Bridge, from the 1760s.",
       "view": {"center": [-1.07047406, 53.25782222], "zoom": 17.9, "pitch": 72, "bearing": 42}
     },
@@ -81,7 +81,7 @@
       "view": {"center": [-1.06938425, 53.27833582], "zoom": 16.7, "pitch": 72, "bearing": 62}
     },
     {
-      "stop": "nhle1267083",
+      "stop": "apleyhead-lodge",
       "text": "The avenue ends at Apleyhead Lodge, the grandest way in: a stone arch between two curved lodges.",
       "view": {"center": [-1.03399512, 53.2890823], "zoom": 19, "pitch": 66, "bearing": 72}
     }

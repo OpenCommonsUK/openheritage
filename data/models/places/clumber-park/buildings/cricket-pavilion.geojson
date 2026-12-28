@@ -1,10 +1,11 @@
 {
   "type": "Feature",
-  "id": "w388583774",
+  "id": "cricket-pavilion",
   "geometry": {"type": "Point", "coordinates": [-1.06776309, 53.26695646]},
   "properties": {
     "name": "Cricket pavilion",
     "group": "Buildings",
+    "osm": "w388583774",
     "building": "pavilion",
     "ele": 47.55,
     "description": "A thatched pavilion beside the cricket pitch, with walls of split branches laid in a chequered pattern of light and dark squares.",

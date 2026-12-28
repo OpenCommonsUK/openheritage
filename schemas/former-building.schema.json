@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/former-building.schema.json",
   "title": "Former building",
-  "description": "A building that is no longer there: a building file that also says what happened and what a visitor finds now. These files are in former/, named by slug.",
+  "description": "A building that is no longer there: a building file that also says what happened and what a visitor finds now. These files are in former/, with plain names such as clumber-house.geojson.",
   "allOf": [{"$ref": "https://geojson.org/schema/Feature.json"}],
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
     "type": {"const": "Feature"},
-    "id": {"type": "string", "description": "The same as the file's name."},
+    "id": {"$ref": "common.schema.json#/$defs/slug", "description": "A plain name, the same as the file's."},
     "geometry": {
       "type": "object",
       "description": "For former buildings: the zero point, then the ground plan.",
@@ -32,7 +32,7 @@
       "properties": {
         "name": {"type": "string", "minLength": 1, "description": "Its usual name. It comes first, so people can tell what the file is."},
         "group": {"$ref": "common.schema.json#/$defs/group"},
-        "ref:GB:nhle": {"$ref": "common.schema.json#/$defs/nhle"},
+        "listing": {"$ref": "common.schema.json#/$defs/listing"},
         "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
         "start_date": {
           "$ref": "common.schema.json#/$defs/date",
@@ -63,7 +63,7 @@
         "drawn_as_in": {"$ref": "common.schema.json#/$defs/date", "description": "The year the model shows."},
         "still_here": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1, "description": "A building id."},
+          "items": {"type": "string", "minLength": 1, "description": "A building's id, such as chapel."},
           "description": "Parts that survive: ids of standing buildings."
         }
       },

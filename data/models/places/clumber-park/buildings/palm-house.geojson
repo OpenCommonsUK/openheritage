@@ -1,12 +1,13 @@
 {
   "type": "Feature",
-  "id": "w135476274",
+  "id": "palm-house",
   "geometry": {"type": "Point", "coordinates": [-1.06469356, 53.26800303]},
   "properties": {
     "name": "Palm house and long glasshouse",
     "group": "Gardens",
+    "osm": "w135476274",
+    "listing": ["NHLE 1232350"],
     "building": "greenhouse",
-    "ref:GB:nhle": "1232350",
     "start_date": "1897/1910",
     "ele": 46.14,
     "description": "At 137.5 m (451 ft) this is the longest glasshouse the National Trust looks after. The palm house in the middle came first, in 1897. The ranges either side grow vines, figs, peaches and ornamental plants, and the whole building was restored in 2023.",
