@@ -234,6 +234,7 @@ async function start() {
     $('main-content').scrollTop = top;
   } else follows(false);
   if (!S.moved) go(D.view, 6500);
+  hint();
 }
 const tiles = () => `ground://{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
 function pad() {
@@ -281,6 +282,40 @@ function compass() {
   const button = document.querySelector('.maplibregl-ctrl-compass');
   button.title = 'Face north, or turn back';
   button.setAttribute('aria-label', button.title);
+}
+// Says how to turn the map, which nothing on the screen shows, until somebody does it or closes this.
+function hint() {
+  const key = (textContent) => el('kbd', { textContent }),
+    mac = /mac/i.test(navigator.userAgentData?.platform || navigator.platform),
+    words = matchMedia('(pointer: coarse)').matches
+      ? ['Twist two fingers to turn the map. Slide both up or down to tilt it.']
+      : [
+          'Hold ',
+          key(mac ? '⌃ Control' : 'Ctrl'),
+          ' and drag to turn and tilt the map, or use ',
+          key('Shift'),
+          ' and the arrow keys.',
+        ];
+  let done = false;
+  const box = $('hint'),
+    end = () => {
+      done = box.hidden = true;
+      map.triggerRepaint();
+    },
+    turned = (e) => {
+      if (e.originalEvent) end(); // and not when the map was flown somewhere
+    },
+    show = () => {
+      if (done) return;
+      box.hidden = false;
+      map.triggerRepaint();
+    };
+  $('hinttext').replaceChildren(...words);
+  $('hintclose').onclick = end;
+  map.on('rotatestart', turned);
+  map.on('pitchstart', turned);
+  // It comes once the map has arrived.
+  setTimeout(() => (map.isMoving() ? map.once('moveend', show) : show()), 500);
 }
 // steady the frame rate on slower machines by drawing a little less
 function pace() {
@@ -373,12 +408,12 @@ function labels() {
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
-  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, S.season].join();
+  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, S.season, $('hint').hidden].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
     const { left, top } = $('stage').getBoundingClientRect();
-    controls.boxes = [$('past'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
+    controls.boxes = [$('past'), $('hint'), ...$('tools').children, ...document.querySelectorAll('.maplibregl-ctrl-group')]
       .map((n) => n.getBoundingClientRect())
       .filter((r) => r.width)
       .map((r) => [r.left - left, r.top - top, r.right - left, r.bottom - top]);
