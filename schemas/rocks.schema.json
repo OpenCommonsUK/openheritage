@@ -70,7 +70,7 @@
                 "type": "number",
                 "minimum": 0.2,
                 "maximum": 5,
-                "description": "Metres across a column, on average. A cliff has none."
+                "description": "Metres across a column, on average. A cliff has it only where the whole face is tall columns, side by side."
               },
               "evidence": {
                 "$ref": "#/$defs/evidence",

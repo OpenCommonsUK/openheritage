@@ -1,4 +1,4 @@
-"""The plain data files, which other people's programs rely on staying the way docs/data.md says."""
+"""The plain data files, which other people's programs rely on staying the way openheritage.uk/data says."""
 
 import base64
 import json
@@ -8,13 +8,13 @@ import pytest
 
 from pipeline import downloads as d
 from pipeline import schema
-from pipeline.place import PLACES, Place, places, read
+from pipeline.place import places, read
 from pipeline.schema import problems
 
 
 @pytest.fixture(scope="module")
-def place():
-    return Place(PLACES / "clumber-park")
+def place(clumber):
+    return clumber[0]
 
 
 @pytest.fixture(scope="module")

@@ -1,5 +1,7 @@
 name: Publish
 
+# Puts on the public map whatever is out of date there. docs/publishing.md explains it.
+
 on:
   push:
     branches: [main]
@@ -9,124 +11,66 @@ on:
       - schemas/**
       - requirements*.txt
       - .github/workflows/publish.yml
+      - .github/workflows/landscape.yml
+      - .github/workflows/models.yml
+  schedule:
+    - cron: '23 4 * * *' # tries again whatever failed, such as when a survey's website was down
   workflow_dispatch:
     inputs:
       landscape:
-        description: Make the ground, trees and photographs of these places too, with spaces between. For example, clumber-park conwy-castle
+        description: Make the ground, trees and photographs of these places again, even if nothing about them has changed. Names with spaces between, or old for every place made by older code
 
 permissions:
   contents: read
 
 jobs:
-  places:
-    if: inputs.landscape
+  waiting: # what is out of date
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
-      places: ${{ steps.split.outputs.places }}
+      landscapes: ${{ steps.look.outputs.landscapes }}
     steps:
-      - id: split
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # as it is now, which can be newer than what started this
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: See what is out of date on the public map
+        id: look
         env:
-          PLACES: ${{ inputs.landscape }}
-        run: jq -cn --arg places "$PLACES" '$places | [scan("[a-z0-9-]+")] | unique | "places=\(.)"' -r >> "$GITHUB_OUTPUT"
+          AGAIN: ${{ inputs.landscape }}
+        run: |
+          set -o pipefail
+          python3 -m pipeline waiting --again "$AGAIN" --outputs "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
 
-  landscape: # one job for each place, side by side
-    needs: places
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
+  landscape: # each place whose ground, trees or photographs are out of date, side by side. They are sent with its models
+    name: ${{ matrix.place }}
+    needs: waiting
+    if: needs.waiting.outputs.landscapes != '[]'
     strategy:
       fail-fast: false # the other places are still worth having
       max-parallel: 15 # GitHub gives us 20 at once, and merges need some
       matrix:
-        place: ${{ fromJSON(needs.places.outputs.places || '[]') }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - uses: actions/setup-node@v7 # draws the OpenSCAD files
-        with:
-          node-version: 24
-      - uses: actions/cache@v6
-        with:
-          path: build/tools
-          key: tools-${{ hashFiles('pipeline/scad.py') }}
-      - uses: actions/cache@v6 # the same for every place
-        with:
-          path: build/downloads/country
-          key: country-${{ hashFiles('pipeline/landscape/country.py') }}
-      - run: pip install -r requirements-landscape.txt
-      - name: Make the ground, trees and photographs
-        env:
-          PLACE: ${{ matrix.place }}
-        run: python3 -m pipeline landscape "$PLACE"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: landscape-${{ matrix.place }}
-          path: |
-            build/${{ matrix.place }}/landscape
-            build/${{ matrix.place }}/photos
-          retention-days: 1
-          if-no-files-found: error
+        include: ${{ fromJSON(needs.waiting.outputs.landscapes) }}
+    concurrency: # two runs never make the same place at once. The second looks again, and often has nothing left to do
+      group: landscape-${{ matrix.place }}
+      queue: max
+    uses: ./.github/workflows/landscape.yml
+    with:
+      place: ${{ matrix.place }}
+      again: ${{ matrix.again }}
+    secrets: inherit # there are none but those of the `publish` environment, which only main can use
 
-  publish:
-    needs: landscape
-    if: github.ref == 'refs/heads/main' && !cancelled()
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    # Only sending is one at a time. Without `queue: max`, a merge would cancel one that is still waiting.
+  models: # every other place whose models are out of date
+    if: github.ref == 'refs/heads/main'
+    # Only one job sends at a time. Without `queue: max`, a merge would cancel one that is still waiting.
     concurrency:
       group: publish
       queue: max
-    environment: publish # holds the key to R2, and only lets main use it
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main # as it is now, because a landscape can take so long that something newer was sent meanwhile
-          fetch-depth: 0 # to see what has changed since the last time
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-          cache: pip
-          cache-dependency-path: requirements*.txt
-      - uses: actions/setup-node@v7 # draws the OpenSCAD files
-        with:
-          node-version: 24
-      - uses: actions/cache@v6
-        with:
-          path: build/tools
-          key: tools-${{ hashFiles('pipeline/scad.py') }}
-      - run: pip install -r requirements-publish.txt
-      - name: Check the files
-        run: python3 -m pipeline check
-      - uses: actions/download-artifact@v8
-        if: inputs.landscape
-        with:
-          pattern: landscape-*
-          path: landscapes
-      - name: Send the ground, trees and photographs to R2
-        if: inputs.landscape
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: |
-          failed=0
-          for folder in landscapes/landscape-*; do
-            [ -d "$folder" ] || continue # none of them could be made
-            place="${folder#landscapes/landscape-}"
-            mkdir -p "build/$place"
-            mv "$folder"/* "build/$place/"
-            mkdir -p "build/$place/photos" # a place with no photographs has nothing to upload
-            python3 -m pipeline publish "$place" --landscape || failed=1
-          done
-          exit $failed
-      - name: Build what changed and send it to R2
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-        run: python3 -m pipeline publish
+    uses: ./.github/workflows/models.yml
+    secrets: inherit

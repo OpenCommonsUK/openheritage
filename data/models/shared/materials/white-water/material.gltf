@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "white-water",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.6308, 0.6939, 0.6795, 1], "metallicFactor": 0, "roughnessFactor": 0.4},
+      "extras": {"description": "Water falling over a weir or a waterfall", "paint": "whitewater", "metres_per_repeat": [3, 3]}
+    }
+  ]
+}

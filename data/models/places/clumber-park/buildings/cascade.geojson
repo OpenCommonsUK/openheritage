@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cascade",
+  "geometry": {"type": "Point", "coordinates": [-1.06914935, 53.25873922]},
+  "properties": {
+    "name": "Cascade",
+    "group": "Landscape",
+    "osm": "w237603645;w237603646",
+    "listing": ["NHLE 1156520"],
+    "start_date": "1763~/1765~",
+    "ele": 32.71,
+    "description": "A stone weir near the bridge, listed Grade II*, drops water between the two parts of the lake.",
+    "how": "The two lines of the weir are from OpenStreetMap, and the laser survey found the upper lake 0.9 m higher than the lower one. The falling water and boulders are drawn from photographs, though not stone by stone.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Which stones are where. Their kind and size are from photographs"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The two water levels"}
+    },
+    "events": [
+      {"date": "1788/1790", "what": "altered", "note": "By John Marson", "sources": ["historic-england-list"]},
+      {"date": "1822/1823", "what": "altered", "note": "Improved and repaired", "sources": ["historic-england-list"]}
+    ],
+    "photos": ["commons-109848463", "commons-107809847", "commons-13378585"],
+    "view": {"center": [-1.06912004, 53.25873754], "zoom": 18.6, "pitch": 66, "bearing": -30}
+  },
+  "model": {"file": "cascade.scad", "turn": 0}
+}

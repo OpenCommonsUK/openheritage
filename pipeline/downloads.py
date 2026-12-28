@@ -1,4 +1,4 @@
-"""Plain data files for other people's maps and programs. docs/data.md says what is in each.
+"""Plain data files for other people's maps and programs. openheritage.uk/data says what is in each.
 
 They are GeoJSON or JSON, use longitude and latitude, and carry their own licence and credit. The shapes a building is
 drawn with are left out: those are in the .glb files, or in git for anyone who wants to change them.
@@ -28,7 +28,6 @@ FILES = {
     "former-buildings.glb": "3D model of the buildings that are no longer there",
 }
 ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")
-NOT_IN_THE_DATA = ("facts-only", "LicenseRef-per-photo")  # sources that were only read, and photographs, which have their own
 ROUTE = "The line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground."
 MAPPED = {"outline": {"basis": "recorded", "sources": ["openstreetmap"]}}
 MEASURED = "The shape comes from an outline on OpenStreetMap and a laser survey."
@@ -154,8 +153,7 @@ def every_place(shown):
     for slug, feature in place_list().items():
         links = _links(slug) if slug in shown else {}
         features.append(feature | {"properties": _with_names(feature["properties"]) | links})
-    sources = read_package(DATA / "datapackage.json")["sources"]
-    top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(sources)}
+    top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("places"), **top, "features": features})
 
 
@@ -166,8 +164,7 @@ def every_organisation():
         theirs = [f["properties"]["country"] for f in place_list().values() if slug in f["properties"]["organisations"]]
         records = [_record(entry) for entry in organisation.get("org_ids", [])]
         found.append({**organisation, "places": len(theirs), "countries": sorted(set(theirs)), "records": records})
-    sources = read_package(DATA / "datapackage.json")["sources"]
-    top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(sources)}
+    top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("organisations"), **top, "organisations": found})
 
 
@@ -237,17 +234,16 @@ def collection(place, name, features, **extra):
     return {**schema_link("features"), **top, "features": features}
 
 
-def attribution(sources):
-    """What to write beside anything made from these files."""
-    named = dict.fromkeys(s["credit"].rstrip(".") for s in sources if "credit" in s and s["license"] not in NOT_IN_THE_DATA)
-    return ". ".join(["OpenHeritage contributors", *named]) + "."
+def attribution(page):
+    """What to write beside anything made from these files. `page` lists every source, with the credit that each one asks for."""
+    return f"© OpenHeritage contributors, {page}"
 
 
 def _building(place, building):
     properties = _known(building.feature, building.guessed)
     if building.parts:
         properties["parts"] = [*building.parts.values()]
-    if building.model or any(osm in place.surveyed for osm in building.osm):
+    if building.model or any(map(place.survey_of, building.osm)):
         properties |= {"how": building.tags.get("how", MEASURED), "model": building.id}
     return {"type": "Feature", "id": building.slug, "geometry": outline(place, building), "properties": properties}
 
@@ -296,7 +292,7 @@ def _with_links(place, address, feature):
 
 
 def _licence(place):
-    return {**LICENCE, "attribution": attribution(place.package["sources"])}
+    return {**LICENCE, "attribution": attribution(_address(place, "sources"))}
 
 
 def _address(place, name):

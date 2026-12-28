@@ -29,8 +29,12 @@ This is for a whole place. For a correction, only the last step matters.
 2. **See that nobody has it already.** It is taken if `data/models/places/` has a folder for it, or if an open issue or pull request names it. Look for its name as well as its slug:
 
    ```sh
-   curl -s "https://api.github.com/search/issues?q=repo:OpenCommonsUK/openheritage+is:open+kinwarton" | grep -E '"(title|html_url|total_count)"'
+   for kind in issue pull-request; do
+     curl -s "https://api.github.com/search/issues?q=repo:OpenCommonsUK/openheritage+is:open+is:$kind+kinwarton" | grep -E '"(title|html_url|total_count|message)"'
+   done
    ```
+
+   `"total_count": 0` twice means that nobody has it. A `message` means that the search failed, so look at the [issues](https://github.com/OpenCommonsUK/openheritage/issues) and [pull requests](https://github.com/OpenCommonsUK/openheritage/pulls) yourself.
 
    If somebody has it, choose another, or offer to help in their issue. An issue that says somebody is making a place, but has had no news for two weeks, no longer holds it.
 3. **See that there is enough to draw from.** Look on Wikimedia Commons and Geograph for open photographs that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some.
@@ -65,10 +69,12 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline check [<place>]` | Finds mistakes and says how to fix them |
 | `python3 -m pipeline check <place> --online` | Also asks OpenStreetMap whether the ids still exist |
 | `python3 -m pipeline preview <place> [<name> ...]` | Makes a 3D page and a picture of each building in `build/preview/` |
+| `python3 -m pipeline review` | Makes the page that a reviewer gets, of everything you changed since `origin/main`: each model beside its photographs, how well it fits the laser survey, and what is guessed. It is `build/review/report.html`. In a fork, run `git fetch https://github.com/OpenCommonsUK/openheritage main` first and add `--changed FETCH_HEAD` |
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
 | `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
+| `python3 -m pipeline waiting` | Says which places are out of date on the public map. Merging puts that right by itself: see [docs/publishing.md](docs/publishing.md) |
 | `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code |
 
 ## Find your way
@@ -129,7 +135,7 @@ For a building that isn't on OpenStreetMap, give its latitude and longitude inst
 python3 -m pipeline start clumber-park ice-house --at 53.2650 -1.0600 --ele 36
 ```
 
-Then check `name`, and add `listing` and `wikidata` if it has them. Everything about a plain block is marked as a guess, so change its `evidence` as you find things out.
+Then check `name`, which can be misspelt on OpenStreetMap, and add `listing` and `wikidata` if it has them. The place's own line in `data/places.geojson` may have all three. Everything about a plain block is marked as a guess, so change its `evidence` as you find things out.
 
 A building doesn't need a shape. If you only know facts about it, delete the `.scad` file and take `model`, `ele` and `how` out of the building file. Then `geometry` can be a point, or its outline as a `Polygon`. With a shape, `geometry` is always the shape's zero point, and the outline on the map comes from the shape.
 
@@ -144,6 +150,8 @@ Find photographs with an open licence, the official list entry and any open surv
 
 Check what each photograph really shows. Titles are often wrong.
 
+**If a website turns you away**, such as an official list that doesn't open for programs, don't try to get round it. Ask the person you work for to open the page and paste what it says. Wikimedia answers programs that give a `User-Agent`, and only a few requests a minute.
+
 Check which way it faces too. A gateway stands across its path, not along it. Stand where the photographer stood: the end of the building that was nearer in the photograph has to be nearer in the model.
 
 ### 4. Draw it in OpenSCAD
@@ -155,6 +163,7 @@ The shape is an [OpenSCAD](https://openscad.org) file with the same name as the 
 - Put sizes at the top with names, and say in a comment where each came from.
 - Put everything inside `material()`.
 - Start walls about half a metre below zero, so no gap shows on sloping ground.
+- To turn metres on the grid into the longitude and latitude for `geometry`, use ours: `from pipeline.geo import grid_of`, then `grid_of("England").to_lonlat([[easting, northing]])`. `pyproj` by itself can be 1 to 2 metres out, and doesn't say so.
 - Repeat things with loops and modules instead of writing them out again.
 - Draw what can be seen from outside. An interior or a cellar is welcome if you have good sources, as a part of its own.
 - To add details to a measured building without redrawing it, set `"on_top_of_survey": true` in `model`.
@@ -175,7 +184,7 @@ If you know something about one piece of the building that isn't true of the res
 
 - A part with an `end_date` has gone, so it isn't on the map. It stays in the file, because its building still stands. A whole building that has gone goes in `former/`.
 - A part can be `"where": "inside"` or `"underground"`. Draw the space in the room, not its walls. The map shows it when a visitor presses "See inside", if the building has a `group`, and so is in the guide.
-- See any of them with `preview clumber-park estate-workshops --parts forge`.
+- See any of them with `preview clumber-park estate-workshops --parts forge`. That picture takes the place of the whole building's, so make the whole one again afterwards.
 
 For something carved or scanned, such as a statue, build it in Blender and save it beside the building's file as glTF Binary (`.glb`), up to 10 MB. Then use `"model": {"file": "statue.glb"}`. Name its Blender materials after the folders in `data/models/shared/materials`, and don't put pictures in it. If the building file lists parts, name each object after one. In Blender, `x` is east, `y` is north and `z` is up, as here.
 
@@ -300,7 +309,7 @@ A new field that can be left out needs none of this. See [docs/formats.md](docs/
 
 ### After you send it
 
-- **The check waits for a maintainer** to let it run, because the pull request is from a fork. That is usual, and nothing is wrong.
+- **The checks wait for a maintainer** to let them run, because the pull request is from a fork. That is usual, and nothing is wrong. One of them makes the report that you have seen from `review`.
 - **If the check fails**, its messages say what to change. They are the same ones you get from `python3 -m pipeline check`. Push the correction to the same branch.
 - **Somebody reads it** and may ask for changes. [docs/reviewing.md](docs/reviewing.md) is the list they go by, so go through it yourself first.
-- **Once it is merged, your part is done.** A maintainer publishes it, as you can't, and it then appears at `openheritage.uk/place/<slug>`.
+- **Once it is merged, your part is done.** It is published by itself and appears at `openheritage.uk/place/<slug>` in about 15 minutes. Look at it there, and send another pull request if something is wrong.

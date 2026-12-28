@@ -6,18 +6,21 @@ come to see needs a file of its own.
 """
 
 import json
+import math
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from itertools import pairwise, product
 from multiprocessing import get_context
 
 import numpy as np
-from shapely import affinity, contains_xy
+import shapely
+from shapely import STRtree, affinity, contains_xy
 from shapely.geometry import box as rectangle
+from shapely.ops import unary_union
 
 from ..shapes import Problem
 from .grids import filled, mosaic, sample
-from .laser import COARSE, FINE
+from .laser import COARSE, FINE, in_the_core
 from .osm import Osm
 
 SMALLEST = 6  # square metres of a building worth drawing
@@ -25,6 +28,8 @@ EDGE = 5  # metres from the edge of the place where buildings are left out, beca
 TALLEST = 60  # metres. Anything higher is a mistake in the survey, or a landmark
 LOWEST = 1.5  # metres from the ground to the eaves
 SLID = 3  # metres that an outline can be out by
+JOINED = 0.5  # metres between two buildings that touch
+SLIVER = 0.8  # metres. What is left between a building's parts is only drawn if it is twice as wide as this
 WALLS = {
     "brick": "brick",
     "stone": "stone",
@@ -50,12 +55,19 @@ ROOFS = {
 }
 SHEDS = ("shed", "garage", "garages", "hut", "cabin", "carport", "boathouse", "stable")
 FACTORIES = ("industrial", "warehouse", "farm_auxiliary", "barn", "hangar", "retail", "supermarket")
+SHOPS = ("retail", "supermarket")  # sheds too, but not where they touch others or have courtyards, as in a town
 WORSHIP = ("church", "chapel", "cathedral", "religious", "temple", "mosque", "synagogue")  # bellcotes, but rarely chimneys
 NOT_BUILT = ("no", "ruins", "roof", "tent", "construction", "demolished", "collapsed")
 BARRIERS = {"wall": "wall", "city_wall": "wall", "castle_wall": "wall", "retaining_wall": "retaining_wall", "hedge": "hedge"}
 USUAL = {"wall": 1.4, "retaining_wall": 1.2, "hedge": 1.6}  # metres high, where the survey can't tell
 THICK = {"wall": 0.4, "retaining_wall": 0.4}
 BRICKS = ("brick", "bricks")
+STEP = 0.5  # metres that the ground rises or falls along one level stretch of a wall or hedge
+BESIDE = 1.5  # metres from a building where what the survey sees may be its eaves
+CLEAR = 2.5  # metres to either side of a wall, where the survey should be back on the ground
+DEFENCES = ("city_wall", "castle_wall")  # so thick, and so often banked up, that it isn't
+HIGHEST = 6  # metres. A garden wall or a hedge that seems higher is something else
+SHORTEST = 2  # metres. No stretch is cut shorter than this
 
 
 class Heights:
@@ -64,14 +76,15 @@ class Heights:
     def __init__(self, job):
         folder = job.downloads / "laser"
         self.levels = []
-        for kind, area, size, inside in (("fine-", job.core, FINE, 8), ("", job.extent, COARSE, 0)):
-            if any((folder / f"{kind}ground").glob("*.tif")):
-                ground, surface = (
-                    filled(mosaic(list((folder / f"{kind}{each}").glob("*.tif")), area, size)) for each in ("ground", "surface")
-                )
-                self.levels.append((ground, surface, area, size, rectangle(*area).buffer(-inside)))
-        if not self.levels:
+        if not any((folder / "ground").glob("*.tif")):
             raise Problem(f"There are no heights in {folder}. Run the fetch step first")
+        ground, surface = (
+            filled(mosaic(list((folder / each).glob("*.tif")), job.extent, COARSE)) for each in ("ground", "surface")
+        )
+        if any((folder / "fine-ground").glob("*.tif")):
+            fine = in_the_core(folder, job.extent, job.core, ground, surface)
+            self.levels.append((*fine, job.core, FINE, rectangle(*job.core).buffer(-8)))
+        self.levels.append((ground, surface, job.extent, COARSE, rectangle(*job.extent)))
         ground, surface = self.levels[-1][:2]
         self.measured = bool((surface - ground > LOWEST).any())  # a map of the ground alone has nothing standing on it
 
@@ -91,22 +104,30 @@ def run(job):
     osm, heights = Osm(job.downloads / "osm.json", job.grid), Heights(job)
     usual = job.settings.get("materials", {})
     inside = rectangle(*job.extent).buffer(-EDGE)
-    wanted = []
-    for name, shape in sorted(osm.buildings().items()):
+    wanted, standing = [], osm.buildings()
+    everything, parts = STRtree([*standing.values()]), _parts(osm, standing)
+    for name, shape in sorted(standing.items()):
         tags = osm.tags[name]
         if tags["building"] in NOT_BUILT or tags.get("ruins") == "yes" or not inside.contains(shape):
             continue
-        for piece in getattr(shape, "geoms", [shape]):
+        pieces = getattr(shape, "geoms", [shape])
+        in_a_street = len(everything.query(shape, "dwithin", JOINED)) > 1 or any(piece.interiors for piece in pieces)
+        if tags["building"] in SHOPS and in_a_street:  # the query always finds the building itself
+            tags = tags | {"building": "yes"}
+        for piece in pieces:
             if piece.area >= SMALLEST:
-                wanted.append((name, piece, tags))
+                mine = {part: area for part, area in parts.get(name, {}).items() if _mostly_in(area, piece)}
+                wanted.append((name, piece, tags, {part: (area, osm.tags[part]) for part, area in mine.items()}))
     with ProcessPoolExecutor(mp_context=get_context("spawn"), initializer=_keep, initargs=(heights, usual)) as pool:
         measured = list(pool.map(_one, wanted, chunksize=8))
-    buildings = [_feature(job.grid, name, *block) for (name, *_), blocks in zip(wanted, measured) for block in blocks]
+    buildings = [_feature(job.grid, name, *block) for blocks in measured for name, *block in blocks]
+    solid = unary_union([*standing.values()]).buffer(BESIDE)
+    shapely.prepare(solid)
     barriers = [
         _line(job.grid, name, line, tags)
         for name in sorted(osm.ways)
         if osm.tags[name].get("barrier") in BARRIERS and inside.contains(osm.shape(name))
-        for line, tags in _barrier(osm.line(name), osm.tags[name], heights)
+        for line, tags in _barrier(osm.line(name), osm.tags[name], heights, solid)
     ]
     for file, features in (("buildings.geojson", buildings), ("barriers.geojson", barriers)):
         path = job.place.folder / file
@@ -115,7 +136,7 @@ def run(job):
         else:
             path.unlink(missing_ok=True)
     assumed = {f["properties"]["osm"] for f in buildings if f["properties"].get("source:height") == "assumed"}
-    return len({name for name, *_ in wanted}), len(barriers), len(assumed)
+    return len({f["properties"]["osm"] for f in buildings}), len(barriers), len(assumed)
 
 
 _shared = {}
@@ -126,17 +147,64 @@ def _keep(heights, usual):
 
 
 def _one(wanted):
-    _, outline, tags = wanted
-    return building(outline, tags, _shared["heights"], _shared["usual"])
+    return in_parts(*wanted, _shared["heights"], _shared["usual"])
 
 
 # Buildings
 
 
-def building(outline, tags, heights, usual):
-    """The blocks and chimneys of one building, as (corners or a point, tags)."""
+def _parts(osm, standing):
+    """The parts that people have drawn inside each building, by its id. A pinnacle, or a part in the air, isn't one."""
+    names, tree = [*standing], STRtree([*standing.values()])
+    found = {}
+    for part, area in osm.parts().items():
+        tags = osm.tags[part]
+        if area.area < SMALLEST or area.geom_type != "Polygon" or tags["building:part"] in NOT_BUILT:
+            continue
+        if _number(tags.get("min_height")) or _number(tags.get("building:min_level")):
+            continue
+        for at in tree.query(area, "intersects"):
+            if _mostly_in(area, standing[names[at]]):
+                mine = found.setdefault(names[at], {})
+                # Two storeys can be two parts with the same outline. From above they are one, but a tower on a nave isn't
+                if not any(_mostly_in(area, other) and _mostly_in(other, area) for other in mine.values()):
+                    mine[part] = area
+                break
+    return found
+
+
+def _mostly_in(area, other):
+    return area.intersection(other).area > 0.8 * area.area
+
+
+def in_parts(name, outline, tags, parts, heights, usual):
+    """The blocks and chimneys of one building, as (id, corners or a point, tags).
+
+    Where its parts are on the map, as with the houses along a street, each is measured for itself and keeps its own id. So
+    does whatever is left of the outline between them.
+    """
+    if not parts:
+        return [(name, *block) for block in building(outline, tags, heights, usual)]
+    if heights.measured:  # they all move together, or two that touch could end up on top of each other
+        moved = _slid(outline, heights.around(outline.buffer(SLID + 2)))
+        by = np.subtract(moved.centroid.coords[0], outline.centroid.coords[0])
+        outline, parts = moved, {part: (affinity.translate(area, *by), own) for part, (area, own) in parts.items()}
+    found = []
+    for part, (area, own) in parts.items():
+        blocks = building(area, tags | own, heights, usual, slide=False)
+        found += [(part, where, {"part_of": name, **block}) for where, block in blocks]
+    left = outline.difference(unary_union([area for area, _ in parts.values()])).buffer(-SLIVER, join_style="mitre")
+    for piece in getattr(left, "geoms", [left]):
+        piece = piece.buffer(SLIVER, join_style="mitre")
+        if piece.area >= SMALLEST:
+            found += [(name, *block) for block in building(piece, tags, heights, usual, slide=False)]
+    return found
+
+
+def building(outline, tags, heights, usual, slide=True):
+    """The blocks and chimneys of one outline, as (corners or a point, tags)."""
     read = heights.around(outline.buffer(SLID + 2))
-    if heights.measured:
+    if heights.measured and slide:
         outline = _slid(outline, read)
     turn = _direction(outline)
     centre = outline.centroid.coords[0]
@@ -430,10 +498,15 @@ def _materials(outline, tags, usual):
 # Walls and hedges
 
 
-def _barrier(line, tags, heights):
-    """A wall or hedge with the height of each straight stretch."""
+def _barrier(line, tags, heights, solid=None):
+    """A wall or hedge with the height of each straight stretch.
+
+    A tree over a wall, or a house beside it, hides it from above. So a stretch is only measured where the survey is back on
+    the ground on at least one side, and lower on the other, and away from the buildings, which are `solid`.
+    """
     kind = BARRIERS[tags["barrier"]]
     read = heights.around(rectangle(*line.min(0), *line.max(0)).buffer(2))
+    line = _stepped(line, read)
     ground, tall = [], []
     for start, end in pairwise(line):
         length = float(np.hypot(*(end - start)))
@@ -444,21 +517,47 @@ def _barrier(line, tags, heights):
         aside = np.array([-along[1], along[0]]) * np.arange(-1, 1.1, 0.5)[:, None, None]
         levels, tops = read(*(middle + aside).reshape(-1, 2).T)
         ground.append(float(np.median(levels)))
-        # A tree over a wall hides it, so the lower part of the stretch counts
-        tall.append(float(np.quantile((tops - levels).reshape(len(aside), -1).max(0), 0.3)))
+        over = (tops - levels).reshape(len(aside), -1).max(0)
+        if tags["barrier"] not in DEFENCES:
+            sides = np.array([-along[1], along[0]]) * np.array([-CLEAR, CLEAR])[:, None, None]
+            low, high = read(*(middle + sides).reshape(-1, 2).T)
+            beside = (high - low).reshape(2, -1)
+            clear = (beside.min(0) < 0.5) & (beside.max(0) < 0.6 * np.maximum(over, 1))
+            if solid is not None:
+                clear &= ~contains_xy(solid, *middle.T)
+            over = over[clear]
+        if len(over) > 1:
+            tall.append(float(np.quantile(over, 0.3)))  # the lower part counts, because twigs still get in the way
     if not ground:
         return []
     line = np.array([line[0], *(end for start, end in pairwise(line) if np.hypot(*(end - start)) >= 0.05)])
     given = _number(tags.get("height"))
-    seen = [height for height in tall if 0.6 < height < (4 if kind == "hedge" else 15)]
-    usual = given or (float(np.median(seen)) if heights.measured and len(seen) * 2 >= len(tall) else USUAL[kind])
+    highest = 4 if kind == "hedge" else 15 if tags["barrier"] in DEFENCES else HIGHEST
+    seen = [height for height in tall if 0.6 < height < highest]
+    enough = heights.measured and seen and len(seen) * 2 >= len(tall)
+    usual = given or (float(np.median(seen)) if enough else USUAL[kind])
     found = {"barrier": kind, "height": round(usual, 2), "ele": [round(each, 2) for each in ground]}
-    if not given and not seen:
+    if not given and not enough:
         found["source:height"] = "assumed"
     if kind != "hedge":
         found["material"] = "brick" if tags.get("material") in BRICKS else "stone"
-        found["width"] = _number(tags.get("width")) or THICK[kind]
+        found["width"] = _number(tags.get("width")) or _number(tags.get("est_width")) or THICK[kind]
     return [(line, found)]
+
+
+def _stepped(line, read):
+    """The line with its long stretches cut wherever the ground has risen or fallen by a step.
+
+    Each stretch is drawn level, so one that climbs a hillside would be buried at one end and in the air at the other.
+    """
+    points = [line[0]]
+    for start, end in pairwise(line):
+        length = float(np.hypot(*(end - start)))
+        levels = read(*np.array([start, end]).T)[0]
+        rise = abs(float(levels[1] - levels[0])) if np.isfinite(levels).all() else 0
+        pieces = max(1, min(int(length // SHORTEST), math.ceil(rise / STEP)))
+        points += list(start + (end - start) * np.linspace(0, 1, pieces + 1)[1:, None])
+    return np.array(points)
 
 
 # The two files

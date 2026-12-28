@@ -18,6 +18,7 @@ export const pagesSitemap = ({ places, nations, organisations }) =>
   urls([
     '/',
     '/places',
+    '/data',
     '/sources',
     ...nations.map((n) => `/nation/${n.id}`),
     ...organisations.map((o) => `/organisation/${o.id}`),

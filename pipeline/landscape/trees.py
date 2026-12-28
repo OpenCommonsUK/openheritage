@@ -115,8 +115,7 @@ def solid(job, osm):
     """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens."""
     found = [area.buffer(1.5) for area in osm.buildings().values()]
     found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place)]
-    if "water" in job.settings:
-        found.append(osm.area(job.settings["water"]).buffer(-1))
+    found += [water.buffer(-1) for water in osm.drawn_water(job.settings, job.extent)]
     return (burn(found, job.extent, 1) > 0) | ndimage.binary_dilation(footprints(job), iterations=1)
 
 

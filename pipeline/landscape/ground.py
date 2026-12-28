@@ -34,6 +34,7 @@ WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
 LITTER, MOSS = "#5d5236", "#56642f"
 ROADS = [road for road, width in WIDTHS.items() if width >= 5]
 ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
+VIVID = 1.5  # how much stronger colours are close to the ground than in a photograph taken through a kilometre of air
 FADE = 12  # metres over which a photograph runs into the painted ground
 DRY = 2  # metres above the sea, and so above the waves
 SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.90], [0.52, 0.58, 0.68]))
@@ -55,13 +56,17 @@ def run(job):
             photo, shown = _photo(path, size, painted, survey["ground"])
             shown = shown * (1 - wood)  # it shows the tops of trees, not what is under them
             painted = painted * (1 - shown) + photo * shown
+        earth = painted
         if cliffs.of(job.place):
-            painted = cliffs.paint(job.place, painted, survey["ground"], box, size)
+            painted = cliffs.paint(job.place, earth, survey["ground"], box, size)
         if name == "core" and job.place.rocks:
             np.save(job.work / "core-plain.npy", as_bytes(painted))  # the rocks step gives each stone its colour from this
         crowns = smooth_canopy(survey["canopy"])
         lit = _lit(painted, survey, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
+        if name == "whole" and cliffs.of(job.place):  # the map draws a cliff as rock and earth, and mixes them itself
+            light, stone = lit / np.maximum(painted, 1e-3), cliffs.stone(job.place, earth, box, size)
+            np.savez(job.work / "cliffs.npz", stone=as_bytes(stone * light), earth=as_bytes(earth * light))
         np.save(job.work / f"{name}-wood.npy", as_bytes(wood))
         seen = _crowns(job, lit, survey["ground"], crowns, water, trees, box, size)
         np.save(job.work / f"{name}-above.npy", as_bytes(seen))
@@ -82,6 +87,7 @@ def _photo(path, size, painted, ground):
     photo, dry = layers[:3].astype("f4") / 255, (shown == 1) & (ground > DRY)
     if dry.any():
         photo *= (np.median(painted[:, dry], 1) / np.median(photo[:, dry], 1))[:, None, None]
+    photo = (photo.mean(0) + (photo - photo.mean(0)) * VIVID).clip(0.01)
     return photo, shown.astype("f4")
 
 
@@ -198,7 +204,8 @@ def _surfaces(osm, moved):
         tags = osm.tags[way]
         road, area = tags.get("highway"), osm.closed(way) and (tags.get("area") == "yes" or "area:highway" in tags)
         if tags.get("amenity") == "parking" and osm.closed(way):
-            found["asphalt" if tags.get("surface") == "asphalt" else "gravel"].append(osm.area(way))
+            made_of = next((name for name, words in MEANING.items() if tags.get("surface") in words), "gravel")
+            found.get(made_of, []).append(osm.area(way))  # one of grass is left as it is
         elif area and (road or "area:highway" in tags):
             found["gravel"].append(osm.area(way))
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":

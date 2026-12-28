@@ -12,7 +12,7 @@
     "start_date": "17XX",
     "ele": 37.22,
     "description": "A 15-bay brick range with a carriage arch under a pediment and a square clock tower above the roof.",
-    "how": "Plan and heights come from the laser survey. The front, the carriage arch, the blue dials and the open cupola are drawn from photographs. The dormers behind are where the laser shows them, and the other windows there are a guess.",
+    "how": "Plan and heights come from the laser survey. The front, the carriage arch, the blue dials and the open cupola are drawn from photographs. The dormers behind are where the laser shows them, and the other windows there are a guess. The ivy and grey end wall beside the Duke's study are from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
@@ -24,7 +24,7 @@
       },
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "photos": ["commons-14432762", "commons-12929085", "commons-13798932", "commons-13602487", "commons-120963588"],
+    "photos": ["commons-14432762", "commons-12929085", "commons-13798932", "commons-13602487", "commons-120963588", "commons-109733291"],
     "view": {"center": [-1.06346968, 53.26417666], "zoom": 18.8, "pitch": 66, "bearing": -60}
   },
   "model": {"file": "west-stables.scad", "turn": -55}

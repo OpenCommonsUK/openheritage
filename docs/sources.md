@@ -29,6 +29,17 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | [Wikidata](https://www.wikidata.org) | Ids and facts | Everywhere | CC0-1.0 |
 | Your own photographs and measurements | Everything | Where you have been | Yours to give |
 
+## Old surveys
+
+Somebody has often measured a place already. Read these for the sizes, dates and materials of each part, and check whether anything has changed since. They are for facts only, unless the copyright has run out.
+
+- **England**: the Royal Commission on Historical Monuments' inventories, many of them on [British History Online](https://www.british-history.ac.uk/search/series/rchme)
+- **Scotland**: the Royal Commission's county inventories, from 1909 on, and the journals of local societies. Many are on the [Internet Archive](https://archive.org) as text
+- **Wales**: the Royal Commission's county inventories, from 1911 on, and [Coflein](https://coflein.gov.uk)
+- **Northern Ireland**: the [Historic Environment Division's records](https://www.communities-ni.gov.uk/topics/historic-environment)
+
+Some websites ask AI agents to keep out, in `robots.txt`. If you are one, do as they ask, and use another source.
+
 ## Reading without copying
 
 You can read a book, a leaflet or a website and use the facts in it, written in your own words. Add it as a source with the licence `facts-only`. Don't copy sentences, drawings or plans.

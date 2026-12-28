@@ -257,6 +257,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
   const pages = (await Promise.all(index.map((path) => locs(path)))).flat();
   assert.deepEqual(pages.toSorted(), [
     '/',
+    '/data',
     '/nation/england',
     '/nation/northern-ireland',
     '/nation/wales',
@@ -550,4 +551,15 @@ test('security.txt says where to report something, for the next year', async () 
   assert.match(text, /^Contact: https:\/\/github\.com\/OpenCommonsUK\/openheritage\/security\/advisories\/new$/m);
   const days = (new Date(text.match(/^Expires: (.+)$/m)[1]) - Date.now()) / 86_400_000;
   assert.ok(days > 300 && days < 366);
+});
+
+test('the options in the address of a map make no difference to its page', async () => {
+  const files = { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const [plain, winter] = await Promise.all(
+    ['/place/a-place/the-barn', '/place/a-place/the-barn?season=winter&year=1908'].map(async (path) =>
+      (await ask(path, files)).text(),
+    ),
+  );
+  assert.match(plain, /<link rel="canonical" href="https:\/\/openheritage\.uk\/place\/a-place\/the-barn" \/>/);
+  assert.equal(winter, plain);
 });

@@ -1,22 +1,40 @@
 # Reviewing a pull request
 
+## Start with the report
+
+A pull request from a fork waits until you press "Approve workflows to run" on its page. Look at what it changes first. If it touches more than `data/`, read that part before you press it.
+
+Every pull request that changes a place gets a comment with a link to a report, a few minutes after its checks begin. It opens in the browser, if you are signed in to GitHub. It has:
+
+- **what to look at first**, such as a building that doesn't match the laser survey, or that nothing can check
+- **each model beside its photographs**, from where the photographer stood. The survey looks from above, so it can't see that a temple with two equal ends is facing backwards. Here you can. The position of a photograph is often ten metres out, so look at which side it shows and not at the exact angle
+- **how much of each building is within half a metre of the survey**, or that there is no survey
+- **what is guessed**, and what has no evidence
+
+A place with no laser survey, or a photograph whose position nobody knows, makes the report say less, and it says so. It can't tell whether the sources are real or the words are any good, and it doesn't show the ground, the trees or the gardens.
+
+If the pull request also changes code, the comment says so. Read that code first, because it could have changed the report. To make the same page yourself, run `python3 -m pipeline review --changed origin/main`.
+
+The report is made without any key, by [review.yml](../.github/workflows/review.yml). Only [review-comment.yml](../.github/workflows/review-comment.yml) can write to a pull request. It runs from `main`, and takes nothing from the report but numbers, names of files and words it knows.
+
+## Then look for these
+
 The check covers the format, licences, sizes and ids. These need a person.
 
-1. **Does it look like the building?** Open the preview from the check's artifacts and compare it with a photograph.
+1. **Does it look like the building?** Compare the pictures in the report. To turn a model round, download `preview` from the same run and open its page.
 2. **Is it honest?** `how` and `evidence` should match what the sources could really show. A neat model with no guesses and no survey deserves a question.
 3. **Are the sources real and open?** Open one or two of them.
 4. **Are the words fit to publish?** They should be in the contributor's own words, plain, and in British English.
-5. **Does it agree with the survey?** For a place with a laser survey, the pull request should say what `compare` found, and explain every ✗.
+5. **Does it agree with the survey?** For a place with a laser survey, the pull request should explain every ✗ in the report.
 6. **Is it one place?** Shared materials, parts, schemas and code should come separately.
 7. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
 
 ## After merging a new place
 
-Merging publishes its models, but not its ground, trees and photographs, and the map shows a place only when it has all of them.
+Merging [publishes it by itself](publishing.md#what-happens-after-a-merge), in about 15 minutes.
 
-1. Open the [Publish workflow](../../../actions/workflows/publish.yml), press "Run workflow" and type the place's slug. [publishing.md](publishing.md#the-ground-trees-and-photographs) says more.
-2. When it has finished, open `openheritage.uk/place/<slug>` and look at the whole place, each thing in its guide and its sources.
-3. Add its picture for the front page, and the one for links that people share, as [publishing.md](publishing.md#the-site) says. Contributors don't make these.
+1. Open `openheritage.uk/place/<slug>` and look at the whole place, each thing in its guide and its sources.
+2. Add its picture for the front page, and the one for links that people share, as [publishing.md](publishing.md#the-site) says. Contributors don't make these.
 
 ## Changes that affect everything
 

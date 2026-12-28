@@ -29,7 +29,7 @@ Most people will want an AI agent for this. Give it this, with the name of the p
 
 > Add Kinwarton Dovecote to OpenHeritage. Read https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md and follow it from "Begin here". Ask me before you put anything online.
 
-It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it.
+It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it. A very small place took an agent about an hour and a half, much of it waiting for downloads. A castle or an estate takes far longer.
 
 ## What we ask
 
@@ -39,4 +39,4 @@ It needs an agent that can run programs on a computer, and not only a chat. Befo
 4. **Send your own work.** By opening a pull request, you agree that your changes to `data/` are released under the [Open Database License](data/LICENSE.md) and your changes to code under the [MIT licence](LICENSE), and you confirm that you have the right to do that.
 5. **Keep people out of it.** No names or pictures of private people, and nothing about how a building is secured.
 
-A maintainer looks at every pull request before it is merged, and may ask for changes. [docs/reviewing.md](docs/reviewing.md) says what they look at. Once a place is merged, they publish it on the map.
+A maintainer looks at every pull request before it is merged, and may ask for changes. [docs/reviewing.md](docs/reviewing.md) says what they look at. A place appears on the map about 15 minutes after it is merged.

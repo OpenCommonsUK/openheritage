@@ -160,7 +160,31 @@ material("lead") {
   box([2.9, 11.4, 2.39], [8.1, 16.6, 2.5]);
 }
 lean_to([21.3, 3.7], [32, 11], 2.4, 3.6, "brick", "slate");
-house([31.8, -3.2], [36.9, 11], 4.7, 5.55, "brick", "slate", along = "y");
+study_wing();
+
+// The wing that the Duke's study stands out from. It has a low wall in front of its roof, which is under ivy except where the
+// study is. Its plan and heights are from the laser survey, and the ivy and the grey end wall from a photograph.
+WING = [[31.5, -3.5], [37.45, 10.6]];
+STUDY = [-0.35, 6.7];    // from here to here along the front
+WING_EAVES = 4.55;
+WING_WALL = 5.45;
+
+module study_wing() {
+  front = WING[1][0];
+  house(WING[0], [front - 0.95, WING[1][1]], WING_EAVES, 5.6, "brick", "slate", along = "y", hip = 2.5);
+  material("render") {
+    box([front - 1, WING[0][1], -0.8], [front, WING[1][1], 4.7]);
+    for (side = [[WING[0][1], STUDY[0]], [STUDY[1], WING[1][1]]]) box([front - 0.4, side[0], 4], [front, side[1], WING_WALL]);
+    box([WING[0][0], WING[1][1] - 0.2, -0.8], [front, WING[1][1] + 0.04, WING_EAVES - 0.05]);
+  }
+  material("lead") box([front - 1.2, WING[0][1] + 0.1, 4.6], [front - 0.2, WING[1][1] - 0.1, 4.74]);
+  material("hedge") for (side = [[WING[0][1], STUDY[0]], [STUDY[1], WING[1][1]]], row = [0 : 7], i = [0 : 5]) {
+    wide = (side[1] - side[0]) / 6;
+    r = rands(0, 1, 3, 100 * side[0] + 10 * row + i);
+    box([front - 0.02 - (row == 7 ? 0.45 : 0), side[0] + i * wide - 0.1 * r[0], row * 0.7 - 0.3],
+      [front + 0.1 + 0.16 * r[1], side[0] + (i + 1) * wide - (i == 5 ? 0 : -0.1 * r[0]), row * 0.7 + 0.45 + 0.2 * r[2]]);
+  }
+}
 
 translate([MIDDLE, 1, 0]) {
   tower();

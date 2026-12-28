@@ -664,7 +664,8 @@ export async function loadPlants(opt, library) {
       }
   }
   const list = [...cells.values()],
-    R = J.cell * 0.5 * 1.42 + 8;
+    R = J.cell * 0.5 * 1.42 + 8,
+    left = new Map(); // plants that aren't shown, and how high they stand
   plants = {
     group,
     types,
@@ -686,6 +687,18 @@ export async function loadPlants(opt, library) {
         s.geo.instanceCount = 1;
         s.mesh.visible = true;
       }
+    },
+    // Takes the plants for which `inWay` is true off the map, or with nothing puts them all back.
+    leaveOut(inWay) {
+      for (const [i, z] of left) A[i * 4 + 2] = z;
+      left.clear();
+      if (inWay)
+        for (let i = 0; i < n; i++)
+          if (inWay(A[i * 4], A[i * 4 + 1])) {
+            left.set(i, A[i * 4 + 2]);
+            A[i * 4 + 2] = -9e3;
+          }
+      this.changed = true;
     },
     update(planes, eye) {
       // choose what to draw and how finely

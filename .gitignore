@@ -7,6 +7,9 @@ __pycache__/
 node_modules/
 .wrangler/
 
+# Large source files that someone keeps beside the data, such as laser scans
+data/raw/
+
 # Settings for one editor or agent. What everyone needs goes in AGENTS.md
 .vscode/
 .idea/

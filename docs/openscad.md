@@ -184,8 +184,12 @@ A square bar between two points in the air, each [x, y, z].
 | `ashlar` | Smooth, finely jointed stone, for sills, cornices and copings |
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
+| `basalt` | Sawn basalt, dark grey |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
+| `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
+| `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
+| `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
 | `cladding` | Grey metal cladding |
 | `clay-pot` | Clay chimney pot |
 | `clay-tile` | Red clay roof tiles |
@@ -218,6 +222,7 @@ A square bar between two points in the air, each [x, y, z].
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |
+| `white-water` | Water falling over a weir or a waterfall |
 
 ## Shared parts
 

@@ -8,13 +8,14 @@
     "osm": "w135476277",
     "barrier": "gate",
     "ele": 41.75,
-    "how": "Placed with the garden walls, which come from the laser scan. The shape is simplified.",
+    "how": "Placed with the garden walls, which come from the laser scan. The pair at the north, in front of the glasshouse, are drawn from a photograph. The pair at the south are a guess, made to match.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {"basis": "guess", "note": "Sizes"},
       "heights": {"basis": "guess", "note": "Heights"},
-      "details": {"basis": "guess", "note": "A simple shape"}
-    }
+      "details": {"basis": "guess", "note": "The pair at the south. The pair at the north are from a photograph", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-13602509"]
   },
   "model": {"file": "walled-garden-gate-piers.scad", "turn": 25.473, "on_top_of_survey": true}
 }

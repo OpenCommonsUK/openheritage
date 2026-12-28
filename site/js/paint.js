@@ -245,6 +245,28 @@ const P = {
         true,
       ),
   ],
+  carved: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#c2b08c', [
+        ['#a9966f', 70, 0.08, 0.3],
+        ['#d3c4a3', 70, 0.07, 0.35],
+        ['#8d8268', 60, 0.02, 0.4],
+        ['#c9c9b6', 40, 0.016, 0.5], // lichen
+      ]),
+  ],
+  carvedred: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#8a5846', [
+        ['#70463a', 80, 0.07, 0.35],
+        ['#a06d57', 70, 0.06, 0.35],
+        ['#5e4a41', 60, 0.02, 0.4],
+        ['#b3ad9c', 40, 0.014, 0.5], // lichen
+      ]),
+  ],
   vermic: [
     1.6,
     1.6,
@@ -279,6 +301,26 @@ const P = {
         g.beginPath();
         g.moveTo(x, y);
         g.lineTo(x + (rnd() - 0.5) * 5, y + 12 + rnd() * 26);
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+    },
+  ],
+  whitewater: [
+    3,
+    3,
+    (g, n) => {
+      g.fillStyle = '#a9b4b2';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 3400; i++) {
+        const x = rnd() * n,
+          y = rnd() * n;
+        g.strokeStyle = ['#ffffff', '#f1f5f4', '#dfe7e6', '#7f8d8b', '#c6d0ce'][(rnd() * 5) | 0];
+        g.globalAlpha = 0.35 + rnd() * 0.4;
+        g.lineWidth = 1 + rnd() * 3;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + (rnd() - 0.5) * 7, y + 6 + rnd() * 24);
         g.stroke();
       }
       g.globalAlpha = 1;
@@ -338,6 +380,7 @@ const P = {
   ],
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
+  browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
   lead: [
     3,
     3,
@@ -554,9 +597,10 @@ const P = {
     (g, n) => {
       g.fillStyle = '#8b9862';
       g.fillRect(0, 0, n, n);
-      for (let i = 0; i < 9000; i++) {
-        g.fillStyle = shade(rnd() < 0.3 ? '#a8a474' : '#84945a', 0.8 + rnd() * 0.4);
-        g.fillRect(rnd() * n, rnd() * n, 2, 3 + rnd() * 5);
+      for (let i = 0; i < 14000; i++) {
+        g.fillStyle = shade(rnd() < 0.3 ? '#a8a474' : '#84945a', 0.84 + rnd() * 0.32);
+        const long = 2 + rnd() * 3; // both ways round, or from afar the blades join up into stripes
+        g.fillRect(rnd() * n, rnd() * n, i % 2 ? 2 : long, i % 2 ? long : 2);
       }
     },
   ],
@@ -769,6 +813,7 @@ const P = {
     },
   ],
   paving: [3, 3, (g, n) => ashlar(g, n, '#a8a294', 5, 4, 0.9)],
+  basalt: [4, 4, (g, n) => ashlar(g, n, '#464a50', 5, 3, 0.94)],
 };
 function stack(list, n, draw) {
   const data = new Uint8Array(n * n * 4 * list.length),

@@ -4,12 +4,22 @@ import { VERSION } from '../build/site-version.js';
 
 export const versioned = (path) => `/v/${VERSION}${path}`;
 
-// Just after a deploy, a page from before it can ask for a file that it hasn't got yet. That version has gone, so the page is
-// loaded again, which gets the new one. Only once: if that didn't help, going round again wouldn't either.
-export const RELOAD = `<script>addEventListener('error', ({ target: t }) => {
-  if ((t.src || t.href || '').startsWith(location.origin + '/v/') && performance.getEntriesByType('navigation')[0]?.type !== 'reload')
-    location.reload();
-}, true);</script>`;
+// For a few seconds after a deploy, some of Cloudflare's locations have the new version and others the old one. A page can come
+// from one and ask for its scripts at the other, which hasn't got them. The page is then loaded again every two seconds until they
+// match, for up to 20 seconds. When that began is kept in the page's own history entry, which lasts through a reload.
+export const RELOAD = `<script>{
+  const { missing, ...rest } = history.state || {}, state = Object.keys(rest).length ? rest : null;
+  if (missing) history.replaceState(state, ''); // the map has its own use for this
+  let waiting;
+  addEventListener('error', ({ target: t }) => {
+    if (waiting || !(t.src || t.href || '').startsWith(location.origin + '/v/')) return;
+    const now = Date.now(), began = now - missing < 60000 ? missing : now;
+    if (now - began > 20000) return;
+    waiting = true;
+    history.replaceState({ ...state, missing: began }, '');
+    setTimeout(() => location.reload(), 2000);
+  }, true);
+}</script>`;
 
 // Nothing if this isn't one of them, or it is from another version.
 export async function siteFile(request, env, url) {

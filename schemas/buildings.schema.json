@@ -20,6 +20,7 @@
             "type": "object",
             "properties": {
               "osm": {"$ref": "common.json#/$defs/osm"},
+              "part_of": {"$ref": "common.json#/$defs/osm", "description": "The whole building's id, if osm is the id of one of its parts. A building in buildings/ replaces its parts too."},
               "building:part": {"enum": ["yes", "chimney"], "description": "A block of the building, or a chimney."},
               "ele": {"$ref": "common.json#/$defs/ele"},
               "height": {"type": "number", "exclusiveMinimum": 0, "description": "Height of the top above ele, in metres."},

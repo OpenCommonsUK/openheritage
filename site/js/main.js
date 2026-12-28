@@ -22,8 +22,9 @@ const small = matchMedia('(max-width:760px)'),
   still = matchMedia('(prefers-reduced-motion:reduce)');
 const phone = small.matches || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
 const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 0, bearing: 0 },
-  SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
-const S = { season: 1, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
+  SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'],
+  SUMMER = 1;
+const S = { season: SUMMER, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
 let D, map, W, opt, FE, TH;
 
 const step = (() => {
@@ -61,6 +62,7 @@ async function words() {
   for (const id in D.photos) D.photos[id].id = id;
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
   for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
+  takeOptions();
   $('name').textContent = D.name;
   const others = Object.entries(D.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   $('names').replaceChildren(...others.map(([lang, textContent]) => el('span', { lang, textContent })));
@@ -221,6 +223,8 @@ async function start() {
   W = w;
   FE = fe;
   prepare(FE, tags, D, W.built);
+  seasonFrom(S.season, S.season); // it can be in the address, or chosen while this was loading
+  seasonFade(1);
   far();
   $('load').hidden = true;
   ready();
@@ -430,7 +434,7 @@ function labels() {
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
-  const key = [innerWidth, $('stage').clientHeight, $('panel').className, S.past, S.season, $('hint').hidden].join();
+  const key = [innerWidth, $('stage').clientHeight, $('panel').className, $('tools').className, S.past, S.season, $('hint').hidden].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
@@ -541,15 +545,84 @@ const ground = (id) => {
   const p = D.guide.find((x) => split(x.osm).includes(id));
   return p ? { place: p.id } : { id };
 };
-const spot = () => location.pathname + JSON.stringify(history.state);
-let at;
+// Options that change what is shown are in the address, such as ?season=winter&year=1908, so that a link shows the same and Back
+// undoes them. To add one, give it a name here, what to `say` in the address of a page (null for what that page shows anyway) and how
+// to `take` what an address says, which can be null or something that doesn't exist. Then call chose() after a visitor changes it.
+// Switches that only change how the same view looks, such as Names and Plants, don't belong here.
+const OPTIONS = {
+  season: {
+    say: () => (S.season === SUMMER ? null : SEASONS[S.season].toLowerCase()),
+    take: (value) => {
+      const i = SEASONS.findIndex((name) => name.toLowerCase() === value);
+      setSeason(i < 0 ? SUMMER : i);
+    },
+  },
+  year: {
+    // The page of a former building shows its year unless the address says today. The others show today.
+    say: (path) => {
+      if (!D) return asked('year'); // which years there are isn't known yet
+      const p = FORMER();
+      if (!p) return null;
+      if (!isFormer(path)) return S.past ? p.former.drawn_as_in : null;
+      return S.past || !S.open || path !== pathOf(S.open) ? null : 'today';
+    },
+    take: (value) => {
+      const p = D && FORMER();
+      if (!p) return;
+      const chosen = value === p.former.drawn_as_in,
+        past = chosen || (value !== 'today' && isFormer(location.pathname));
+      if (past !== S.past) {
+        showPast(past);
+        S.pastHere = past;
+      }
+      if (chosen) S.pastHere = false; // it stays when the page is closed
+    },
+  },
+};
+const asked = (name) => new URLSearchParams(location.search).get(name);
+const isFormer = (path) => D.guide.some((p) => p.former && path === `${HOME}/${p.id}`);
+const pathOf = (q) => {
+  const slug = q && slugOf(q);
+  return slug ? `${HOME}/${slug}` : HOME;
+};
+function takeOptions() {
+  for (const [name, { take }] of Object.entries(OPTIONS)) take(asked(name));
+}
+// A page's address with the options in it. Anything else after the ? stays for as long as the page does.
+function withOptions(path) {
+  const words = new URLSearchParams(path === location.pathname ? location.search : '');
+  for (const [name, { say }] of Object.entries(OPTIONS)) {
+    const value = say(path);
+    if (value == null) words.delete(name);
+    else words.set(name, value);
+  }
+  return String(words) ? `${path}?${words}` : path;
+}
+// Links have the options too, for opening in a new tab.
+function freshen() {
+  for (const a of document.querySelectorAll('a[data-path]')) a.href = withOptions(a.dataset.path);
+}
+// A visitor chose an option, which is a step that Back undoes.
+function chose() {
+  const address = withOptions(location.pathname);
+  if (address !== location.pathname + location.search) history.pushState(history.state, '', address);
+  at = spot();
+  freshen();
+}
+const thing = () => location.pathname + JSON.stringify(history.state),
+  spot = () => thing() + location.search;
+let at, shown; // the whole address that is on the screen, and the thing in it
 function visit(q, title, replace = false) {
   const slug = q && slugOf(q),
-    path = slug ? `${HOME}/${slug}` : HOME,
+    path = pathOf(q),
+    address = withOptions(path),
     // what has no address is remembered with the visit instead, so that Back and Forward still work
     state = !q || slug ? null : q.photo ? { photo: q.photo } : q.id ? { id: q.id } : { plant: 1 };
-  if (path + JSON.stringify(state) !== spot()) history[replace ? 'replaceState' : 'pushState'](state, '', path);
+  if (path + JSON.stringify(state) + address.slice(path.length) !== spot())
+    history[replace ? 'replaceState' : 'pushState'](state, '', address);
   at = spot();
+  shown = thing();
+  freshen();
   document.querySelector('link[type="application/json"]')?.setAttribute('href', `${hasData(slug) ? path : HOME}.json`);
   document.title = `${title ? title + ', ' : ''}${D.name} - OpenHeritage`;
 }
@@ -559,13 +632,18 @@ function follows(focus) {
     s = history.state,
     q = slug ? named(slug) : s?.photo || (s?.id && W) ? s : null;
   at = spot();
+  shown = thing();
   if (q) return open({ ...q, key: focus }, true, true);
   if (slug && !W && lockWebgl()) return; // it may be known once the model has loaded
   close(true);
 }
 addEventListener('popstate', () => {
   $('large').close();
-  if (D && spot() !== at) follows(true); // it also happens when the skip link is used
+  if (!D || spot() === at) return; // it also happens when the skip link is used
+  takeOptions();
+  if (thing() !== shown) return follows(true);
+  at = spot(); // only the options changed, so the panel and the camera stay as they are
+  freshen();
 });
 // The sources are a page of their own, which opens in a new window so that the map stays as it is.
 function sourcesLink() {
@@ -577,7 +655,8 @@ function sourcesLink() {
 }
 // A link that opens something here, and still works in a new tab.
 const to = (q) => ({
-  href: `${HOME}/${slugOf(q)}`,
+  href: withOptions(pathOf(q)),
+  'data-path': pathOf(q),
   onclick: (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -625,14 +704,12 @@ function lists() {
     const note = under ? el('p', { className: 'under', textContent: under }) : '';
     box.append(el('section', {}, el('h2', { textContent: title }), note, el('ul', {}, ...rows)));
   };
-  for (const [g, t] of [
-    ['Gardens', 'Gardens'],
-    ['Buildings', 'Buildings and gates'],
-    ['Landscape', 'Landscape'],
-    ['Former', 'Former buildings'],
-  ])
+  const titles = { Buildings: 'Buildings and gates', Former: 'Former buildings' },
+    groups = new Set(D.guide.map((p) => p.group)); // in the order the guide first comes to each
+  if (groups.delete('Former')) groups.add('Former'); // what has gone is always last
+  for (const g of groups)
     section(
-      t,
+      titles[g] || g,
       D.guide
         .filter((p) => p.group === g)
         .map((p) =>
@@ -699,6 +776,7 @@ function lists() {
       el('h2', { textContent: 'Data' }),
       el('p', { textContent: 'Facts, plants, sources and 3D models, for your own maps and programs.' }),
       dataLink(HOME),
+      el('p', {}, link('/data', 'How to use the data')),
     ),
     el(
       'footer',
@@ -859,7 +937,8 @@ function open(q, move = true, replace = false) {
     kids = [
       el('a', {
         className: 'back',
-        href: HOME,
+        href: withOptions(HOME),
+        'data-path': HOME,
         textContent: `Back to ${D.name}`,
         onclick: (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -934,7 +1013,7 @@ function open(q, move = true, replace = false) {
           ),
         ),
       );
-    if (p.former && !S.past) {
+    if (p.former && !S.past && (replace === false || asked('year') !== 'today')) {
       showPast(true);
       S.pastHere = true;
     }
@@ -1266,7 +1345,8 @@ function setSeason(i) {
     };
   requestAnimationFrame(f);
 }
-// Former buildings: today's view shows only their plan on the ground. The past view shows a pale model, and says so for as long as it is on.
+// Former buildings: today's view shows only their plan on the ground. The past view shows them as they were, without what is in
+// their place now, and says so for as long as it is on.
 const FORMER = () => D.guide.find((p) => p.former?.drawn_as_in);
 const within = (at, plan) => {
   // Crossing any edge changes sides, so courtyards and separate wings need nothing more. A plan can also be just a point.
@@ -1310,7 +1390,7 @@ function formerNote(p) {
   );
 }
 function whenButton(p) {
-  return el('button', { type: 'button', className: 'btn when', textContent: '', onclick: () => showPast(!S.past) });
+  return el('button', { type: 'button', className: 'btn when', textContent: '', onclick: () => choosePast(!S.past) });
 }
 function insideButton(p) {
   const says = () => (S.inside ? 'Back outside' : 'See inside');
@@ -1331,6 +1411,10 @@ function showInside(id) {
   W.built.showInside(id);
   map.triggerRepaint();
 }
+function choosePast(on) {
+  showPast(on);
+  chose();
+}
 function showPast(on) {
   S.past = on;
   S.pastHere = false;
@@ -1343,10 +1427,11 @@ function showPast(on) {
     $('pasttext').replaceChildren(
       el('b', { textContent: `${p.former.drawn_as_in} view. ` }),
       `${p.name} is not there now. `,
-      el('span', { className: 'far', textContent: 'Everything else is as it is today.' }),
+      el('span', { className: 'far', textContent: 'Everything around it is as today.' }),
     );
   if (W) {
-    W.built.former.visible = on;
+    W.built.showPast(on);
+    W.plants.leaveOut(on && W.built.inFormer);
     map.setLayoutProperty('former-fill', 'visibility', on ? 'none' : 'visible');
     for (const l of L)
       if (l.place?.former) {
@@ -1412,10 +1497,15 @@ function menu(box, name, choices, pick) {
     items.at(to % items.length).focus();
   });
   box.addEventListener('focusout', (e) => e.relatedTarget && !box.contains(e.relatedTarget) && shut());
-  // A tap on the map while the list is open only closes it.
+  shutOutside(box, () => !list.hidden, shut);
+  show(0);
+  return { show };
+}
+// A tap on the map while something is open only closes it.
+function shutOutside(box, isOpen, shut) {
   let closing = false;
   document.addEventListener('pointerdown', (e) => {
-    closing = !list.hidden && !box.contains(e.target);
+    closing = isOpen() && !box.contains(e.target);
     if (closing) shut();
   });
   $('map').addEventListener(
@@ -1426,8 +1516,6 @@ function menu(box, name, choices, pick) {
     },
     true,
   );
-  show(0);
-  return { show };
 }
 const drawing = (d, size, width) =>
   `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1444,9 +1532,13 @@ const seasonMenu = menu(
   $('seasons'),
   'Season',
   SEASONS.map((text, i) => ({ text, icon: SEASON_ICONS[i] })),
-  setSeason,
+  (i) => {
+    setSeason(i);
+    chose();
+  },
 );
 seasonMenu.show(S.season);
+takeOptions(); // so that a season chosen while the page loads isn't undone, and the first ground is right
 $('t-names').onchange = (e) => {
   S.names = e.target.checked;
   if (map) place();
@@ -1456,18 +1548,39 @@ $('t-trees').onchange = (e) => {
   W.plants.visible = e.target.checked;
   map.triggerRepaint();
 };
+// On a phone the seasons and switches are behind one button.
+{
+  const box = $('tools'),
+    button = $('options'),
+    isOpen = () => box.classList.contains('open'),
+    show = (on) => {
+      box.classList.toggle('open', on);
+      button.setAttribute('aria-expanded', on);
+      if (map) place(); // names keep clear of what is open
+    };
+  button.insertAdjacentHTML('beforeend', ARROW);
+  button.onclick = () => show(!isOpen());
+  shutOutside(box, isOpen, () => show(false));
+  box.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    e.stopPropagation();
+    show(false);
+    button.focus();
+  });
+}
 let whenMenu; // only where there is a former building to show
 function whenSwitch() {
   const p = FORMER();
   if (!p) return;
   $('when').hidden = false;
   whenMenu = menu($('when'), 'Time shown', [{ text: 'Today' }, { text: p.former.drawn_as_in }], (i) => {
-    showPast(i === 1);
-    if (i) open({ place: p.id });
-    S.pastHere = false;
+    if (!i) return choosePast(false);
+    showPast(true);
+    open({ place: p.id });
   });
+  whenMenu.show(S.past ? 1 : 0);
 }
-$('pastback').onclick = () => showPast(false);
+$('pastback').onclick = () => choosePast(false);
 $('stop').onclick = () => stop();
 $('credits').href = `${HOME}/sources`;
 function sheetTo(c) {
