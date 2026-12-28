@@ -6,3 +6,10 @@ __pycache__/
 .env
 node_modules/
 .wrangler/
+
+# Settings for one editor or agent. What everyone needs goes in AGENTS.md
+.vscode/
+.idea/
+.cursor/
+.claude/
+CLAUDE.md

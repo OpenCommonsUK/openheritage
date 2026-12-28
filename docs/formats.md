@@ -1,6 +1,6 @@
 # File formats
 
-Every file follows a published standard where there is one that fits. Each also has a [JSON Schema](../schemas), which is what the check uses. VS Code picks the schemas up by itself.
+Every file follows a published standard where there is one that fits. Each also has a [JSON Schema](../schemas), which is what the check uses.
 
 | File | Follows | Schema |
 | --- | --- | --- |
