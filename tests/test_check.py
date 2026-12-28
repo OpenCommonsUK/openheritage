@@ -266,3 +266,9 @@ def test_the_guide_has_an_order(folder):
     assert "guide is missing 'sundial'" in found and "'chapel' isn't in the guide" in found
     change(folder / "place.json", lambda s: s.update(guide=["sundial"]))
     assert problems(folder) == ""
+
+
+def test_a_place_with_a_model_links_to_its_official_website(folder, monkeypatch):
+    assert problems(folder) == ""
+    monkeypatch.delitem(place_list()["clumber-park"]["properties"], "websites")
+    assert "clumber-park: needs 'websites'" in problems(folder)

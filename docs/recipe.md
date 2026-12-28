@@ -20,7 +20,7 @@ This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](.
 1. Read the place's line in `data/places.geojson`, its entry in the official list, and its organisation's page if you can open it.
 2. Write down **what people come to see**. That is what you draw, and nothing else is. A small place has one thing, most have three to six, and few need more than fifteen.
 3. For each, note its OpenStreetMap id, its list number, which open photographs show it and from which sides, and whether the survey covers it.
-4. Correct the place's line first if it is wrong or an id is missing.
+4. Correct the place's line first if it is wrong or an id is missing. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
 
 **Stop and ask** if the pin is somewhere else than the place, if sources disagree about what stands there today, or if there is no open photograph of the main thing.
 
@@ -54,7 +54,7 @@ For each thing on your list, with the most important first:
 3. **Draw it** with [the shape library](openscad.md). `ruined_wall()` is for ruins, `rough_stone()` for standing stones, and a part that is `inside` or `underground` for rooms.
 4. **Preview it**, and hold it beside two photographs from different sides.
 5. **Compare it**: `python3 -m pipeline compare <slug> <name>` sets it against the laser survey from above, and says where it is wrong.
-6. **Correct it.** After three rounds, stop. Whatever you still don't know is a guess, so say so in `evidence`.
+6. **Correct it.** After two rounds of corrections, stop, and say what is still wrong. Whatever you don't know is a guess, so say so in `evidence`.
 
 Draw no more than the photographs show. A plain wall is better than windows that you made up.
 
@@ -72,7 +72,10 @@ Every one of these has to be true:
 - [ ] `python3 -m pipeline compare <slug>` has no ✗, or the pull request says why the survey is wrong, such as a tree over the roof or a building that is newer than the survey.
 - [ ] Everything on the list from step 1 is on the map, or the pull request says why it isn't.
 - [ ] Every thing that was drawn has been held beside a photograph, or its `details` are called a guess.
+- [ ] Somebody who didn't draw it, such as a fresh agent, was given only the photographs and pictures of the model, and what they found is corrected or explained.
+- [ ] Nothing is called `measured` that no survey covers.
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
+- [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
 - [ ] A visitor couldn't be misled. What has gone is in `former/`, and what is closed or on private land says so.
 

@@ -288,6 +288,12 @@ def check_place(folder, report):
     if len(report.problems) > before:
         return
     place = Place(folder)
+    if "websites" not in place.facts["properties"]:
+        report.problem(
+            PLACE_LIST,
+            "needs 'websites', now that it has a model: its page for visitors on the website of whoever runs it",
+            place.slug,
+        )
     check_sources(folder / "datapackage.json", place.package, report)
     check_tables(place, report)
     check_ids(place, report)
