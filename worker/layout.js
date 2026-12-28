@@ -1,4 +1,6 @@
 // What every page of words on the site shares. The 3D map of a place has a page of its own, site/index.html.
+import { RELOAD, versioned } from './files.js';
+
 export const SITE = 'https://openheritage.uk';
 // The JSON Schema that a kind of data follows. They are in schemas/, and the pipeline publishes them.
 export const schema = (name) => `${SITE}/schema/${name}.json`;
@@ -7,12 +9,19 @@ export const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</
 export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // nothing in the data can end the script early
 export const FAVICON = '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />';
 
+// What shows where a link to the page is shared. They are 1200 by 630 pixels, and JPEG because not every app shows WebP.
+export const picture = (path = '/img/share/openheritage.jpg', alt = '3D model of Clumber Park and its chapel') =>
+  `<meta property="og:image" content="${SITE}${path}" /><meta property="og:image:width" content="1200" />` +
+  `<meta property="og:image:height" content="630" /><meta property="og:image:alt" content="${escaped(alt)}" />` +
+  '<meta name="twitter:card" content="summary_large_image" />';
+
 // Where a page is, and where its data is, if it has any.
 export const about = (path, title, description, data) =>
   `<link rel="canonical" href="${SITE}${path}" />
 ${data ? `<link rel="alternate" type="application/json" href="${data}" title="JSON" />\n` : ''}<meta property="og:title" content="${escaped(title)}" />
 <meta property="og:description" content="${escaped(description)}" />
-<meta property="og:url" content="${SITE}${path}" />`;
+<meta property="og:url" content="${SITE}${path}" />
+${picture()}`;
 
 // Where in the world a place is. `geo` is from its schema.org facts.
 // The two tags say the same thing, but one has a semicolon and the other a comma.
@@ -53,12 +62,13 @@ export const layout = ({ title, description, head = '', bar, main, home, ownSear
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="text-scale" content="scale" />
+${RELOAD}
 <title>${escaped(title)}</title>
 <meta name="description" content="${escaped(description)}" />
 ${FAVICON}
 <link rel="preload" href="https://opencommons.uk/shared/fonts/InterVariable.woff2?v=2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="https://opencommons.uk/shared/opencommons.css" />
-<link rel="stylesheet" href="/css/page.css" />
+<link rel="stylesheet" href="${versioned('/css/page.css')}" />
 <script async data-domain="openheritage.uk"${results == null ? '' : ` data-search-results="${results}"`} src="https://fiveb.ar/js/tally.js"></script>
 ${head}
 <script type="speculationrules">${AHEAD}</script>

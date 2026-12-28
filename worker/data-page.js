@@ -4,6 +4,7 @@
 import common from '../schemas/common.schema.json' with { type: 'json' };
 import listSchema from '../schemas/places.schema.json' with { type: 'json' };
 import published from '../schemas/published-common.schema.json' with { type: 'json' };
+import { versioned } from './files.js';
 import { otherNames } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
@@ -264,7 +265,7 @@ ${Object.entries(SECTIONS)
 ${reference}
 </div>
 </div>
-<script type="module" src="/js/data.js"></script>`;
+<script type="module" src="${versioned('/js/data.js')}"></script>`;
 
   const download = (path, encodingFormat) => ({ '@type': 'DataDownload', contentUrl: SITE + path, encodingFormat });
   const dataset = {

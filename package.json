@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "wrangler dev --var FILES:",
     "deploy": "wrangler deploy",
-    "test": "node --test \"worker/*.test.js\""
+    "test": "node worker/version.mjs && node --test \"worker/*.test.js\""
   },
   "devDependencies": {
     "wrangler": "^4.177.0"

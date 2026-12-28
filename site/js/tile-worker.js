@@ -3,7 +3,7 @@ import { setFrame } from './flat.js';
 import { loadGround, groundTile } from './ground.js';
 import { readTerrain, setTerrain, demTile } from './terrain.js';
 
-let ready;
+let begun;
 const start = {
   async ground({ frame, extent, folder, packs }) {
     setFrame(frame);
@@ -21,11 +21,20 @@ const start = {
   },
 };
 const make = { ground: groundTile, hills: demTile };
-onmessage = async ({ data: { id, kind, setup, tile } }) => {
+const kept = new Map(), // tiles made before the map asked for them. It is given copies, as it may ask again
+  exact = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }; // the colours of the hills are heights
+onmessage = async ({ data: { id, kind, setup, tile, ahead, forget } }) => {
   try {
-    if (setup) return postMessage({ id, answer: (await (ready = start[kind](setup))).tell });
-    await ready;
-    const answer = await make[kind](...tile);
+    if (setup) return postMessage({ id, answer: (await (begun = start[kind](setup))).tell });
+    await begun;
+    const key = tile.join();
+    if (forget) kept.clear();
+    if (ahead) {
+      if (!kept.has(key)) kept.set(key, await make[kind](...tile));
+      return postMessage({ id });
+    }
+    const ready = kept.get(key),
+      answer = ready ? await createImageBitmap(ready, exact) : await make[kind](...tile);
     postMessage({ id, answer }, answer ? [answer] : []);
   } catch (e) {
     postMessage({ id, error: e.message });

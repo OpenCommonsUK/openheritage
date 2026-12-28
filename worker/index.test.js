@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import worker from './index.js';
+import { versioned } from './files.js';
 import { forget } from './list.js';
 
 // Node has no HTMLRewriter, so this one only lists what would be changed. `npm run dev` shows the real thing.
@@ -11,7 +13,9 @@ globalThis.HTMLRewriter = class {
     const content = {
       setInnerContent: (html) => note(html),
       setAttribute: note,
-      append: (html) => note(html),
+      append: (html) => (note(html), content),
+      prepend: (html) => (note(html), content),
+      getAttribute: () => `/one of ${selector}`,
       after: (html) => note(html),
     };
     element({ ...content, removeAttribute: (name) => (note('without', name), content) });
@@ -79,7 +83,13 @@ const listed = {
         ['a-trust', 'b-trust'],
         { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'], period: 'Medieval' },
       ],
-      ['c-place', 'Abbey Mill', 'Northern Ireland', ['b-trust'], { description: 'Near Bryn', council: 'Tyrone', websites: ['https://b.example/visit/mill', 'https://c.example/mill'] }],
+      [
+        'c-place',
+        'Abbey Mill',
+        'Northern Ireland',
+        ['b-trust'],
+        { description: 'Near Bryn', council: 'Tyrone', websites: ['https://b.example/visit/mill', 'https://c.example/mill'] },
+      ],
     ].map(([id, name, country, organisations, more]) => ({
       id,
       geometry: { coordinates: [-3, 53] },
@@ -471,4 +481,74 @@ test('only what is under places/ can be read', async () => {
 
 test('nothing can be sent', async () => {
   assert.equal((await ask('/place/a-place/latest.json', {}, { method: 'PUT', body: 'x' })).status, 405);
+});
+
+const site = (path) => new URL(`../site${path}`, import.meta.url);
+
+test('every answer has the safety headers, and so do the files that are served without the Worker', async () => {
+  const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const rules = readFileSync(site('/_headers'), 'utf8');
+  for (const path of [
+    '/',
+    '/places.geojson',
+    '/search.json',
+    '/place/a-place',
+    '/nowhere',
+    '/nowhere.json',
+    versioned('/js/main.js'),
+  ]) {
+    const { headers } = await ask(path, files);
+    for (const name of [
+      'content-security-policy',
+      'x-frame-options',
+      'x-content-type-options',
+      'permissions-policy',
+      'cross-origin-opener-policy',
+    ])
+      assert.ok(rules.toLowerCase().includes(`  ${name}: ${headers.get(name)?.toLowerCase()}\n`), `${path} ${name}`);
+  }
+  for (const path of ['/places.geojson', '/search.json', '/place/a-place.json', '/nowhere.json'])
+    assert.equal((await ask(path, files)).headers.get('access-control-allow-origin'), '*');
+});
+
+test('scripts and styles are kept for a year, but only at the address of this version', async () => {
+  const now = await ask(versioned('/js/main.js'));
+  assert.equal(await now.text(), 'site /js/main.js');
+  assert.match(now.headers.get('cache-control'), /immutable/);
+  for (const path of ['/v/0123456789ab/js/main.js', versioned('/index.html'), versioned('/js/../index.html')]) {
+    const old = await ask(path);
+    assert.deepEqual([old.status, old.headers.get('cache-control')], [404, 'no-store']);
+  }
+  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
+    const text = await (await ask(path, listed)).text();
+    assert.doesNotMatch(text, /(src|href)="\/(js|css|lib)\//, path);
+    for (const [, file] of text.matchAll(/"\/v\/[0-9a-f]+(\/[^"]+)"/g)) assert.ok(existsSync(site(file)), file);
+  }
+});
+
+test('a shared link has a picture', async () => {
+  const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  for (const [path, name] of [
+    ['/', 'openheritage'],
+    ['/place/b-place', 'openheritage'],
+    ['/place/a-place', 'a-place'],
+    ['/place/a-place/the-barn', 'a-place'],
+  ]) {
+    const text = await (await ask(path, files)).text();
+    assert.match(
+      text,
+      new RegExp(`og:image" content="https://openheritage.uk/img/share/${name}.jpg"[^]*summary_large_image`),
+      path,
+    );
+  }
+  assert.ok(existsSync(site('/img/share/openheritage.jpg')));
+});
+
+test('security.txt says where to report something, for the next year', async () => {
+  const answer = await ask('/.well-known/security.txt');
+  assert.match(answer.headers.get('content-type'), /^text\/plain/);
+  const text = await answer.text();
+  assert.match(text, /^Contact: https:\/\/github\.com\/OpenCommonsUK\/openheritage\/security\/advisories\/new$/m);
+  const days = (new Date(text.match(/^Expires: (.+)$/m)[1]) - Date.now()) / 86_400_000;
+  assert.ok(days > 300 && days < 366);
 });

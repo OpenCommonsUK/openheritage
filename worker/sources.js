@@ -2,6 +2,7 @@
 import list from '../data/datapackage.json' with { type: 'json' };
 import shared from '../data/sources.json' with { type: 'json' };
 import { licence, SOFTWARE } from '../site/js/credits.js';
+import { versioned } from './files.js';
 import { SITE, about, breadcrumb, escaped, layout, link, schema } from './layout.js';
 
 const terms = (id) => licence(id, (url, name) => ({ url, name })).map((t) => (t.url ? link(t.url, t.name) : escaped(t)));
@@ -89,7 +90,7 @@ export const sources = ({ name, home, title, description, head, bar, page, small
   layout({
     title,
     description,
-    head: '<script type="module" src="/js/sources.js"></script>\n' + head,
+    head: `<script type="module" src="${versioned('/js/sources.js')}"></script>\n${head}`,
     bar,
     main: main({ name, home, page, small }),
   });

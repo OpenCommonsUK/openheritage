@@ -27,10 +27,10 @@ def page(files):
 
 
 def test_every_address_on_the_page_works(files, page):
-    links = set(re.findall(r'href="(/[^"#]*)"', page)) | set(re.findall(rf"{SITE}(/[^\s&\"'<)]+)", page))
+    links = set(re.findall(r'(?:href|src)="(/[^"#]*)"', page)) | set(re.findall(rf"{SITE}(/[^\s&\"'<)]+)", page))
     # The map and a place's sources are pages that Cloudflare fills in, which index.test.js covers
     pages = {link for link in map(html.unescape, links) if re.fullmatch(r"/place/clumber-park/[a-z-]+", link)}
-    served = {link for link in map(html.unescape, links) if not re.match(r"/(css|js|favicon)", link)} - pages
+    served = {link for link in map(html.unescape, links) if not re.match(r"/(img|favicon)", link)} - pages
     assert {"/places.csv", f"/{HERE}/buildings.glb", f"/{HERE}/plants.geojson", "/schema/feature.json"} <= served
     assert {link: answer["status"] for link, answer in ask(files, served).items() if answer["status"] != 200} == {}
     for link in pages - {f"/{HERE}/sources"}:
