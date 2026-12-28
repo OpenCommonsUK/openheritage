@@ -12,16 +12,16 @@ on:
   workflow_dispatch:
     inputs:
       landscape:
-        description: Make this place's ground, trees and photographs too. Takes about half an hour. For example, clumber-park
+        description: Make this place's ground, trees and photographs too. Takes about 15 minutes. For example, clumber-park
 
 permissions:
   contents: read
 
-# One at a time. A run that is replaced while it waits loses nothing, because the next one looks at everything
-# that has changed since the last run that finished.
+# One at a time and in order, so that nothing older is sent last. They all wait their turn: without `queue: max`, a merge would
+# cancel a landscape that is still waiting. Other branches never send anything, so they don't wait for main.
 concurrency:
-  group: publish
-  cancel-in-progress: false
+  group: publish-${{ github.ref }}
+  queue: max
 
 jobs:
   landscape:
