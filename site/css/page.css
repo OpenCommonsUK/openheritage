@@ -1,5 +1,9 @@
 /* Pages of words, such as the front page and a place's sources, and the map of every place. Everything they share with the other OpenCommons sites is in
    https://opencommons.uk/shared/opencommons.css, loaded first. The map has a stylesheet of its own, style.css. */
+/* The shared styles fade from one page to the next. A click during the fade is lost, though the new page can already be seen. */
+@view-transition {
+  navigation: none;
+}
 .site-title {
   font-weight: 700;
   letter-spacing: -0.02em;
