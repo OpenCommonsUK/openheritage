@@ -20,7 +20,7 @@
       "start_date": {"basis": "recorded", "sources": ["york-her"]}
     },
     "events": [{"date": "18XX", "what": "altered", "note": "The iron gates, early in the century", "sources": ["york-her"]}],
-    "view": {"center": [-1.08008, 53.960755], "zoom": 21, "pitch": 72, "bearing": -45}
+    "view": {"center": [-1.08024059, 53.96078148], "zoom": 21.29, "pitch": 84, "bearing": -72}
   },
   "model": {"file": "churchyard-gateway.scad", "turn": 67.3}
 }

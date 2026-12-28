@@ -22,8 +22,8 @@
       "start_date": {"basis": "recorded", "sources": ["york-conservation-trust"], "others": [{"value": "1317", "sources": ["york-her"]}]}
     },
     "events": [{"date": "17XX", "what": "rebuilt", "note": "Part of numbers 60 and 62, late in the century", "sources": ["york-her"]}],
-    "view": {"center": [-1.08002, 53.96093], "zoom": 19.2, "pitch": 65, "bearing": -65},
-    "ground_view": {"center": [-1.08005, 53.96082], "zoom": 20.2, "pitch": 80, "bearing": -25}
+    "view": {"center": [-1.08002, 53.96091], "zoom": 20.2, "pitch": 50, "bearing": -80},
+    "ground_view": {"center": [-1.08003668, 53.96088351], "zoom": 21.14, "pitch": 84, "bearing": -12}
   },
   "model": {"file": "lady-row.scad", "turn": 82.0}
 }
