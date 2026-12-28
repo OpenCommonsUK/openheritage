@@ -114,7 +114,16 @@ jobs:
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          PLACES: ${{ inputs.landscape }}
         run: |
+          # One landscape alone is unpacked straight into landscapes/, without a folder of its own
+          if [ -d landscapes/landscape ]; then
+            set -- $PLACES
+            if [ $# -ne 1 ]; then echo "Only one of $PLACES was made, and nothing says which. Run them one at a time"; exit 1; fi
+            mkdir "landscapes/landscape-$1"
+            mv landscapes/landscape "landscapes/landscape-$1/"
+            if [ -d landscapes/photos ]; then mv landscapes/photos "landscapes/landscape-$1/"; fi
+          fi
           failed=0
           for folder in landscapes/landscape-*; do
             [ -d "$folder" ] || continue # none of them could be made
