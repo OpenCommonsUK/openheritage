@@ -1,0 +1,199 @@
+"""Laser surveys outside England: finding them, putting them together, and doing without one."""
+
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from pipeline.geo import BRITISH, IRISH
+from pipeline.landscape import heights, laser, rivers, scotland, web
+from pipeline.landscape.heights import Survey, write_tif
+
+BOX = (325000, 572000, 325200, 572100)
+
+
+def job(tmp_path, **more):
+    about = {"extent": BOX, "core": BOX, "grid": BRITISH, "downloads": tmp_path, "work": tmp_path, "settings": {}}
+    return SimpleNamespace(**{**about, **more})
+
+
+def sheet(corner, cell, rows, *, none=-9999, middle=False):
+    """An ASCII grid, as text. `middle` is whether it says where the middle of the first cell is, and not its corner."""
+    rows = np.asarray(rows)
+    x, y = (at + cell / 2 * middle for at in corner)
+    kind = "center" if middle else "corner"
+    head = f"ncols {rows.shape[1]}\nnrows {rows.shape[0]}\nxll{kind} {x}\nyll{kind} {y}\ncellsize {cell}\nNODATA_value {none}\n"
+    return head + "\n".join(" ".join(map(str, row)) for row in rows)
+
+
+@pytest.mark.parametrize(
+    "at, large, small",
+    [
+        ((325021, 572116), "NY27", "NY2572"),
+        ((121298, 933027), "NB23", "NB2133"),
+        ((445730, 1123660), "HU42", "HU4523"),
+        ((278374, 377459), "SH77", "SH7877"),
+    ],
+)
+def test_a_square_has_the_name_that_maps_give_it(at, large, small):
+    assert (heights.square(*at), heights.square(*at, 1000)) == (large, small)
+    for name, size in ((large, 10_000), (small, 1000)):
+        west, south, east, north = scotland.box_of(scotland.SHEET.match(f"{name}_50CM_DTM.tif"))
+        assert (east - west, north - south) == (size, size)
+        assert west <= at[0] < east and south <= at[1] < north
+
+
+def test_a_quarter_of_a_square_is_five_kilometres_across():
+    assert scotland.box_of(scotland.SHEET.match("NS88NE_50CM_DTM_PHASE5.tif")) == (285000, 685000, 290000, 690000)
+
+
+def test_scottish_sheets_of_every_size_are_found(monkeypatch, tmp_path):
+    kept = [
+        "phase-3/dtm/27700/gridded/NY27SE_50CM_DTM_PHASE3.tif",
+        "phase-3/dsm/27700/gridded/NY27SE_50CM_DSM_PHASE3.tif",
+        "phase-3/dsm/27700/gridded/NY27NE_50CM_DSM_PHASE3.tif",  # too far away
+        "national-lidar-programme/dtm/27700/gridded/NY2572_50cm_DTM_ScotlandNationalLiDAR.tif",
+        "national-lidar-programme/dsm/27700/gridded/NY2572_50cm_DSM_ScotlandNationalLiDAR.tif",
+        "national-lidar-programme/laz/27700/gridded/NY2572_10PPM_LAZ_ScotlandNationalLiDAR.laz",
+        "phase-1/dtm/27700/gridded/NY27_1M_DTM_PHASE1.tif",  # its surface is missing
+    ]
+
+    def bucket(address):
+        start = web.urllib.parse.parse_qs(address.split("?")[1])["prefix"][0]
+        keys = "".join(f"<Contents><Key>lidar/{key}</Key></Contents>" for key in kept if f"lidar/{key}".startswith(start))
+        return f'<ListBucketResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">{keys}</ListBucketResult>'
+
+    monkeypatch.setattr(scotland, "ask", bucket)
+    national, phase = scotland.surveys(job(tmp_path))
+    assert (national.name, phase.name) == ("national-2026", "phase-3")
+    assert len(national.points) == 1 and not phase.points
+    assert len(phase.surface) == 1
+
+
+def test_no_survey_that_forbids_commercial_use_is_read():
+    folders = [folder for _, heights_, points, _ in scotland.SURVEYS for folder in (heights_, points) if folder]
+    assert not [folder for folder in folders if folder.startswith("hes")]
+    assert "phase-2/laz" not in folders
+
+
+@pytest.fixture
+def surveys(tmp_path):
+    """One survey of the west half of the place, and an older one, 1 metre higher, of all but the last 60 metres."""
+
+    def made(name, height, until):
+        grid = np.full((1, 100, 200), height, "f4")
+        grid[:, :, until:] = heights.EMPTY
+        files = []
+        for kind, more in (("ground", 0), ("surface", 5)):
+            files.append(tmp_path / f"{name}-{kind}.tif")
+            write_tif(files[-1], BRITISH.crs, BOX, 1, np.where(grid == heights.EMPTY, grid, grid + more))
+        return Survey(name, [files[0]], [files[1]])
+
+    return [made("new", 10, 100), made("old", 11, 140), made("empty", 0, 0)]
+
+
+def test_the_best_survey_wins_and_the_map_fills_what_is_left(tmp_path, surveys, capsys):
+    place = job(tmp_path)
+    flat = lambda box, size: np.full(heights.shape_of(box, size), 20.0)
+    heights.fetch(place, lambda _: surveys, lambda _: flat, fine=True)
+    ground, surface = (heights.mosaic([tmp_path / "laser" / kind / "surveys.tif"], BOX, 1)[50] for kind in ("ground", "surface"))
+    assert (ground[50], ground[120]) == (10, 11)
+    assert (surface - ground)[[50, 120, 199]] == pytest.approx([5, 5, 0])
+    assert np.abs(np.diff(ground[138:])).max() < 0.5  # no step where the map takes over
+    assert ground[199] > 18
+    said = capsys.readouterr().out
+    assert "new covers 50%" in said and "old covers 20%" in said and "empty" not in said
+    assert "No laser survey covers 30% of the core" in said
+    assert (tmp_path / "laser/fine-ground/surveys.tif").exists()
+
+
+def test_the_map_is_not_asked_for_when_the_surveys_cover_everything(tmp_path, surveys):
+    place = job(tmp_path, extent=(*BOX[:2], BOX[0] + 100, BOX[3]), core=(*BOX[:2], BOX[0] + 100, BOX[3]))
+    heights.fetch(place, lambda _: surveys, None, fine=False)
+    heights.fetch(place, None, None, fine=False)  # nor is anything, once it is here
+
+
+def test_a_place_with_no_survey_gets_the_shape_of_the_land(tmp_path):
+    place = job(tmp_path)
+    slope = lambda box, size: np.tile(np.linspace(0, 9, round((box[2] - box[0]) / size)), (round((box[3] - box[1]) / size), 1))
+    heights.fetch(place, lambda _: [], lambda _: slope, fine=True)
+    laser.run(place)
+    for name in ("laser.npz", "laser-core.npz"):
+        found = np.load(tmp_path / name)
+        assert not found["canopy"].any() and np.isnan(found["brightness"]).all()
+        assert found["ground"][:, -1] == pytest.approx(9, abs=0.1)
+
+
+def test_out_at_sea_the_ground_stays_level():
+    ground = np.full((40, 400), np.nan)
+    ground[:, :100] = np.linspace(30, -2, 100)
+    ground[:, 90:120] = -2
+    found = heights.patched(ground, np.full(ground.shape, np.nan), 1)
+    assert found[:, 150:] == pytest.approx(-2)
+
+
+def test_terrain_is_read_from_the_squares_that_are_needed(tmp_path, monkeypatch, on_the_web, zipped):
+    rows = np.tile(np.arange(200) * 0.5, (200, 1))  # half a metre up in every 50 metres east
+    small = zipped({"NY27.asc": sheet((320000, 570000), 50, rows), "NY27.gml": "<gml/>"})
+    monkeypatch.setattr(
+        heights, "TERRAIN", on_the_web("all.zip", zipped({"data/ny/ny27_X.zip": small, "data/ny/ny99_X.zip": b""}))
+    )
+    found = heights.britain(job(tmp_path))(BOX, 1)
+    assert np.diff(found, axis=1) == pytest.approx(0.01, abs=0.001)
+    assert found[0, 0] == pytest.approx(50, abs=0.5)
+
+
+def test_part_of_a_zip_is_read_without_the_rest(on_the_web, zipped):
+    text = "\n".join(map(str, range(50_000)))
+    archive = web.FarZip(on_the_web("big.zip", zipped({"a/first.txt": "x" * 99, "a/second.txt": text})))
+    assert list(archive) == ["a/first.txt", "a/second.txt"]
+    assert archive.start("a/second.txt").startswith(b"0\n1\n2") and len(archive.start("a/second.txt")) < len(text)
+    assert archive.read("a/second.txt").decode() == text
+
+
+@pytest.fixture
+def river(monkeypatch, on_the_web, zipped):
+    """Two tiles of a river survey in millimetres, one of them in a zip of its own, and one a long way off."""
+    x, y = 222000, 346000
+    level, far = np.full((60, 60), 45_000), np.full((60, 60), 99_000)
+    files = {
+        "R_05_03_2012/DTM_1m/V1.asc": sheet((x, y), 1, level),
+        "R_05_03_2012/DTM_1m/V2.asc": sheet((x + 60, y), 1, level + 1000, middle=True),
+        "R_05_03_2012/DTM_1m/V3.asc": sheet((x + 5000, y), 1, far),
+        "R_05_03_2012/DSM_1m/D1.asc": sheet((x, y), 1, level + 9000),
+        "R_05_03_2012/DSM_1m/rest.zip": zipped({"D2.asc": sheet((x + 60, y), 1, level + 1000)}),
+        "R_05_03_2012/DSM_PointCloud/d2_raw.xyz": "1 2 3",
+    }
+    monkeypatch.setattr(rivers, "ADDRESS", on_the_web("R_05_03_2012.zip", zipped(files)).replace("R_05_03_2012", "{}"))
+    monkeypatch.setattr(rivers, "SURVEYS", {"R_05_03_2012": (222, 346, 228, 347), "Far_01_01_2009": (300, 400, 301, 401)})
+    old = rivers.Transformer.from_crs(IRISH.crs, rivers.OLD_GRID, always_xy=True)
+    west, south = (round(at) for at in old.transform(x + 10, y + 10, direction="INVERSE"))
+    return west, south, west + 100, south + 40
+
+
+def test_a_river_survey_is_read_in_metres_and_without_a_seam(river):
+    (found,) = rivers.surveys(SimpleNamespace(extent=river, grid=IRISH))
+    ground, surface = found.read(river, 1)
+    assert not np.isnan(ground).any()
+    assert ground[20, 5] == pytest.approx(45) and ground[20, 95] == pytest.approx(46)
+    assert (surface - ground)[20, [5, 95]] == pytest.approx([9, 0])
+
+
+def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_path):
+    import laspy
+
+    cloud = laspy.create(point_format=6, file_version="1.4")
+    cloud.header.offsets, cloud.header.scales = [*BOX[:2], 0], [0.01] * 3
+    x, y = (each.ravel() + 0.5 for each in np.meshgrid(np.arange(200), np.arange(100)))
+    cloud.x, cloud.y, cloud.z = BOX[0] + x, BOX[1] + y, np.zeros(len(x))
+    cloud.intensity, cloud.classification = np.where(x < 100, 300, 900), np.full(len(x), 2)
+    cloud.return_number = cloud.number_of_returns = np.ones(len(x), "u1")
+    folder = tmp_path / "laser"
+    (folder / "points-0-national").mkdir(parents=True)
+    cloud.write(folder / "points-0-national" / "NY2572.laz")
+    for kind in ("ground", "surface"):
+        write_tif(folder / kind / "surveys.tif", BRITISH.crs, BOX, 1, np.zeros((1, 100, 200), "f4"))
+    laser.run(job(tmp_path))
+    found = np.load(tmp_path / "laser.npz")
+    assert found["brightness"][50, [20, 180]].tolist() == [300, 900]
+    assert found["through"][50, 100] == pytest.approx(1)

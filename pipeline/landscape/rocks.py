@@ -128,7 +128,7 @@ def packed(origin, x, y, height, rock, colours):
 def _points(job):
     """The laser points on and beside the rocks, or the middle of each cell of the ground where the points can't be had."""
     around = unary_union([outline for outline, _ in shapes(job.place)]).buffer(REACH)
-    if job.grid is IRISH:
+    if job.grid is IRISH and "laser" in job.settings:  # the coast
         path = job.downloads / "rocks" / f"{hashlib.sha256(around.wkb).hexdigest()[:12]}.npz"
         if not path.exists():
             path.parent.mkdir(exist_ok=True)

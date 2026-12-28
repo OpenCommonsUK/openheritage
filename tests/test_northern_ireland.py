@@ -1,9 +1,7 @@
 """Reading the laser survey and aerial photograph of Northern Ireland's coast."""
 
-import io
 import json
 import struct
-import zipfile
 
 import numpy as np
 import pytest
@@ -11,6 +9,7 @@ import pytest
 from pipeline.geo import IRISH
 from pipeline.landscape import northern_ireland as ni
 from pipeline.landscape.ground import _photo
+from pipeline.landscape.heights import write_tif
 
 BOX = [694600, 944500, 694700, 944600]
 
@@ -123,15 +122,18 @@ def test_heights_join_the_national_survey_and_the_sea():
     assert heights.top[4, 70] == 20 and np.isnan(heights.top[4, 80])  # a plant counts, but a point of no kind doesn't
 
 
-def test_the_national_survey_is_read_from_its_sheets(monkeypatch):
+def test_the_national_survey_is_read_from_its_sheets(monkeypatch, on_the_web, zipped):
     east, north = np.meshgrid(np.arange(294505, 294905, 10), np.arange(444305, 444705, 10))
     text = "\n".join(f"{x} {y} {(x - 294505) / 10:.1f}" for x, y in zip(east.ravel(), north.ravel()))
-    sheets = io.BytesIO()
-    with zipfile.ZipFile(sheets, "w") as archive:
-        archive.writestr("Sheet007.txt", text)
-        archive.writestr("Sheet200.txt", "\n".join(f"{x} 100005 500.0" for x in range(100005, 100405, 10)))
-    monkeypatch.setattr(ni, "_open", lambda address: sheets.getvalue())
-    found = ni._national(BOX)(BOX, 1)
+    far = "\n".join(f"{x} 100005 500.0" for x in range(100005, 100405, 10))
+    address = on_the_web("1-50.zip", zipped({"Sheet007.txt": text, "Sheet200.txt": far}))
+    monkeypatch.setattr(ni, "SHEETS", address.replace("1-50", "{}"))
+    monkeypatch.setattr(ni, "ROWS", {"1-50": (405, 454), "51-100": (378, 412)})  # the second isn't there to be read
+
+    class Job:
+        extent = BOX
+
+    found = ni.national(Job)(BOX, 1)
     assert not np.isnan(found).any()
     assert np.diff(found, axis=1) == pytest.approx(0.1, abs=0.001)  # 1 m up in every 10 m east
 
@@ -151,7 +153,7 @@ def test_a_photograph_fades_in_and_takes_the_colours_around_it(tmp_path):
     picture[3] = 255
     picture[3, :, 60:] = 0
     picture[3, 30] = 0  # a seam between two tiles
-    ni._write(tmp_path / "whole.tif", [0, 0, 80, 60], 1, picture)
+    write_tif(tmp_path / "whole.tif", IRISH.crs, [0, 0, 80, 60], 1, picture)
     painted, ground = np.full((3, 60, 80), 0.6, "f4"), np.full((60, 80), 9.0)
     photo, shown = _photo(tmp_path / "whole.tif", 1, painted, ground)
     assert photo[:, 10, 10] == pytest.approx(0.6)

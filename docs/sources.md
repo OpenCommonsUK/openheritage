@@ -18,8 +18,10 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | --- | --- | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Outlines, names, ids, paths | Everywhere | ODbL-1.0 |
 | [National LIDAR Programme](https://environment.data.gov.uk/survey) | Heights and the shape of the ground | England | OGL-UK-3.0 |
-| [DataMapWales LiDAR](https://datamap.gov.wales) | Heights and the shape of the ground | Wales | OGL-UK-3.0 for the downloads. Older surveys can differ, so check each one |
-| [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot) | Heights and the shape of the ground | Parts of Scotland | OGL-UK-3.0 for most. Some surveys forbid commercial use, so check each one |
+| [DataMapWales LiDAR](https://datamap.gov.wales) | Heights and the shape of the ground | Wales | OGL-UK-3.0 |
+| [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot) | Heights and the shape of the ground | Parts of Scotland | OGL-UK-3.0 for most. The surveys flown for Historic Environment Scotland and the points of phase 2 forbid commercial use, so `fetch` leaves them out |
+| [OSNI river surveys](https://www.data.gov.uk/search?q=osni+lidar) | Heights and the shape of the ground | Along rivers in Northern Ireland | OGL-UK-3.0 |
+| [OS Terrain 50](https://osdatahub.os.uk/downloads/open/Terrain50) | The shape of the ground, every 50 metres, where there is no laser survey | Great Britain | OGL-UK-3.0 |
 | [National Heritage List for England](https://historicengland.org.uk/listing/the-list/) | Dates, list numbers and positions | England | OGL-UK-3.0 for the open data. Check the text of an entry before you copy any of it |
 | [Cadw](https://cadw.gov.wales) and [Historic Environment Scotland](https://portal.historicenvironment.scot) records | Dates and list numbers | Wales and Scotland | OGL-UK-3.0 for the open data |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Photographs | Everywhere | Each photo has its own |

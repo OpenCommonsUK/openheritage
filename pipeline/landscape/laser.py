@@ -4,8 +4,10 @@ Brightness is how strongly the ground sends the laser back. It works like a phot
 shows paths, beds and the marks of buildings that are gone.
 """
 
+import shutil
 import tempfile
 import zipfile
+from contextlib import contextmanager
 
 import numpy as np
 from scipy import ndimage
@@ -29,10 +31,12 @@ def run(job):
     canopy = surface - ground
     if any((folder / "canopy").glob("*.tif")):  # the canopy model finds more of the bare crowns than the surface does
         canopy = np.maximum(canopy, np.nan_to_num(_grid(folder / "canopy", job.extent, COARSE)))
-    years = job.settings.get("laser", {}).get("flights", [])
-    flights = [_grid(folder / f"brightness-{year}", job.extent, COARSE) for year in years]
+    years = job.settings.get("laser", {}).get("flights") or sorted(
+        each.name.removeprefix("points-") for each in folder.glob("points-*")
+    )
+    flights = [_brightness(folder, year, job.extent) for year in years]
     brightness, flight = joined(flights, ground.shape, COARSE)
-    clouds = [cloud for year in years for cloud in sorted((folder / f"points-{year}").glob("*.zip"))]
+    clouds = [cloud for year in years for cloud in _files(folder, year)]
     through = _through(clouds, job.extent, ground)
     np.savez(
         job.work / "laser.npz", ground=ground, canopy=canopy, brightness=brightness, flight=flight, through=through.astype("f4")
@@ -52,10 +56,22 @@ def _core(job, folder, years, ground, surface):
         ground, surface = (
             ndimage.zoom(grid[part], COARSE / FINE, order=1, mode="nearest", grid_mode=True) for grid in (ground, surface)
         )
-    flights = [_points(sorted((folder / f"points-{year}").glob("*.zip")), box, FINE) for year in years]
+    flights = [_points(_files(folder, year), box, FINE) for year in years]
     brightness, flight = joined(flights, ground.shape, FINE)
     canopy = np.nan_to_num(surface - ground).clip(0, 45)
     np.savez(job.work / "laser-core.npz", ground=ground, canopy=canopy, brightness=_soft(brightness), flight=flight)
+
+
+def _files(folder, year):
+    """A flight's clouds of points: zipped in England, and as they are in Scotland."""
+    return [file for file in sorted((folder / f"points-{year}").glob("*")) if file.suffix in (".zip", ".laz")]
+
+
+def _brightness(folder, year, box):
+    """How bright the ground is in one flight, from the picture of it if there is one and from its points if not."""
+    if any((folder / f"brightness-{year}").glob("*.tif")):
+        return _grid(folder / f"brightness-{year}", box, COARSE)
+    return _points(_files(folder, year), box, COARSE)
 
 
 def _grid(folder, box, size):
@@ -118,13 +134,8 @@ def _clouds(files, box, size, wanted):
 
     columns = shape_of(box, size)[1]
     for path in files:
-        with zipfile.ZipFile(path) as archive, tempfile.NamedTemporaryFile(suffix=".laz") as cloud:
-            inside = next(name for name in archive.namelist() if name.lower().endswith((".laz", ".las")))
-            with archive.open(inside) as source:
-                while piece := source.read(1 << 24):
-                    cloud.write(piece)
-            cloud.flush()
-            with laspy.open(cloud.name) as reader:
+        with _unzipped(path) as cloud:
+            with laspy.open(cloud) as reader:
                 if not _overlap(reader.header, box):
                     continue
                 for chunk in reader.chunk_iterator(4_000_000):
@@ -132,6 +143,20 @@ def _clouds(files, box, size, wanted):
                     mine = (x >= box[0]) & (x < box[2]) & (y > box[1]) & (y <= box[3]) & np.asarray(wanted(chunk))
                     row, column = cells(np.stack([x[mine], y[mine]], -1), box, size)
                     yield chunk[mine], row * columns + column
+
+
+@contextmanager
+def _unzipped(path):
+    """The name of a file of points that can be read, which only lasts as long as it is needed if it came in a zip."""
+    if path.suffix != ".zip":
+        yield path
+        return
+    with zipfile.ZipFile(path) as archive, tempfile.NamedTemporaryFile(suffix=".laz") as cloud:
+        inside = next(name for name in archive.namelist() if name.lower().endswith((".laz", ".las")))
+        with archive.open(inside) as source:
+            shutil.copyfileobj(source, cloud, 1 << 24)
+        cloud.flush()
+        yield cloud.name
 
 
 def _overlap(header, box):

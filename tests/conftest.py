@@ -1,0 +1,56 @@
+"""Things that several tests use."""
+
+import io
+import threading
+import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import pytest
+
+
+@pytest.fixture
+def zipped():
+    """A function that makes a zip, as bytes, from names and what is in them."""
+
+    def make(files):
+        whole = io.BytesIO()
+        with zipfile.ZipFile(whole, "w", zipfile.ZIP_DEFLATED) as archive:
+            for name, inside in files.items():
+                archive.writestr(name, inside)
+        return whole.getvalue()
+
+    return make
+
+
+@pytest.fixture
+def on_the_web(monkeypatch):
+    """A function that puts bytes on a web server of its own, which can send part of a file, and returns the address."""
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    files = {}
+
+    class Answer(BaseHTTPRequestHandler):
+        def do_GET(self):
+            data = files.get(self.path)
+            if data is None:
+                return self.send_error(404)
+            start, end = self.headers["Range"].removeprefix("bytes=").split("-")
+            part = data[int(start) : int(end) + 1]
+            self.send_response(206)
+            self.send_header("Content-Range", f"bytes {start}-{end}/{len(data)}")
+            self.send_header("Content-Length", str(len(part)))
+            self.end_headers()
+            self.wfile.write(part)
+
+        def log_message(self, *_):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Answer)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    def put(name, data):
+        files[f"/{name}"] = data
+        return f"http://127.0.0.1:{server.server_port}/{name}"
+
+    yield put
+    server.shutdown()
+    server.server_close()

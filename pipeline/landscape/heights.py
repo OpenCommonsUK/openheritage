@@ -1,0 +1,226 @@
+"""Heights for places outside England: whatever laser surveys there are, and a coarser national map in the gaps.
+
+The surveys are tried in order, and each only fills what the ones before it left. A survey's file can exist and still be
+empty at a place, so what counts is the heights that are in it.
+"""
+
+import io
+import re
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from functools import cache
+
+import numpy as np
+import rasterio
+from rasterio.transform import from_origin
+from scipy import ndimage
+
+from .grids import EMPTY, filled, mosaic, shape_of
+from .web import FarZip, save
+
+REMOTE = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MAX_RETRY": 4, "GDAL_HTTP_RETRY_DELAY": 2}
+COARSE, FINE = 1, 0.5  # metres to a cell, over the whole place and over its core
+JOIN = 40  # metres over which a survey's heights run into the national map's
+SMALL = 25  # metres. Gaps that reach less far than this from the survey are left for the laser step to fill
+WORTH = 0.02  # the least of a place that a survey has to cover for its points to be worth downloading
+TERRAIN = "https://api.os.uk/downloads/v1/products/Terrain50/downloads?area=GB&format=ASCII+Grid+and+GML+%28Grid%29&redirect"
+HEADING = re.compile(rb"\s*(ncols|nrows|xll\w+|yll\w+|cellsize|nodata_value)\s+(\S+)", re.IGNORECASE)
+
+
+@dataclass
+class Survey:
+    """One laser survey. The files are addresses that GDAL can open, or None for a surface that wasn't published."""
+
+    name: str
+    ground: list
+    surface: list | None
+    points: tuple = ()  # where its .laz files are
+    credit: str = ""
+
+    @property
+    def has_tops(self):
+        return self.surface is not None
+
+    def read(self, box, size):
+        """The ground, and the top of whatever stands on it, with nan where the survey has neither."""
+        if not self.ground:
+            return np.full((2, *shape_of(box, size)), np.nan, "f4")
+        ground = mosaic(self.ground, box, size)
+        if self.surface is None:
+            return np.stack([ground, ground])
+        surface = mosaic(self.surface, box, size) if self.surface else np.full_like(ground, np.nan)
+        neither = np.isnan(ground) | np.isnan(surface)
+        return np.where(neither, np.nan, np.stack([ground, surface]))
+
+
+def fetch(job, find_surveys, find_national, fine):
+    """Writes the GeoTIFFs that the laser step reads, and gets the points of the surveys that were used.
+
+    `find_surveys` lists the surveys of a place, best first. `find_national` gets the coarse map, as a function of a box and
+    a size of cell, and is only called if there are gaps. `fine` is whether to keep half-metre heights too.
+    """
+    folder = job.downloads / "laser"
+    if any((folder / "ground").glob("*.tif")):
+        print("  the heights are already here")
+        return
+    surveys, national = find_surveys(job), cache(lambda: find_national(job))
+    with rasterio.Env(**REMOTE):
+        used = _write(job, folder, surveys, national, "", job.extent, COARSE)
+        if fine and used:
+            _write(job, folder, surveys, national, "fine-", job.core, FINE)
+    points = [
+        (address, folder / f"points-{number}-{survey.name}" / address.rsplit("/")[-1])
+        for number, survey in enumerate(used)
+        for address in survey.points
+    ]
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda each: save(*each), points))
+
+
+def _write(job, folder, surveys, national, kind, box, size):
+    """The heights of one area from every survey. Returns the surveys that they came from."""
+    found = np.full((2, *shape_of(box, size)), np.nan, "f4")
+    used = []
+    for survey in surveys:
+        gaps = np.isnan(found[0])
+        if not gaps.any():
+            break
+        new = survey.read(box, size)
+        share = (gaps & ~np.isnan(new[0])).mean()
+        if share:
+            found = np.where(gaps, new, found)
+            if not kind:
+                tops = "" if survey.has_tops else ", of the ground but not of what stands on it"
+                print(f"  {survey.name} covers {share:.0%} of the place{tops}. Credit: {survey.credit}", flush=True)
+        if share > WORTH:
+            used.append(survey)
+    if not kind:
+        _say_what_is_missing(job, found[0])
+    ground = patched(found[0], national()(box, size), size) if np.isnan(found[0]).any() else found[0]
+    surface = np.where(np.isnan(found[1]), ground, np.fmax(found[1], ground))
+    for name, grid in (("ground", ground), ("surface", surface)):
+        write_tif(folder / f"{kind}{name}" / "surveys.tif", job.grid.crs, box, size, np.nan_to_num(grid, nan=EMPTY)[None])
+    return used
+
+
+def _say_what_is_missing(job, ground):
+    (west, _, _, north), core = job.extent, job.core
+    middle = ground[
+        round((north - core[3]) / COARSE) : round((north - core[1]) / COARSE),
+        round((core[0] - west) / COARSE) : round((core[2] - west) / COARSE),
+    ]
+    if (bare := np.isnan(middle).mean()) > 0.01:
+        print(
+            f"  No laser survey covers {bare:.0%} of the core. The ground there is from the coarse national map, "
+            "and no tree or building can be measured",
+            flush=True,
+        )
+
+
+def patched(ground, national, size):
+    """A survey's ground with its larger gaps filled from the national map, moved up or down to meet it at the edge."""
+    known = ~np.isnan(ground)
+    if not known.any():
+        return national.astype("f4")
+    away, nearest = ndimage.distance_transform_edt(~known, return_indices=True)
+    away *= size
+    gap = ~known & (ndimage.maximum_filter(away, 2 * round(SMALL / size) + 1) > SMALL)
+    beside = ndimage.uniform_filter(ground[tuple(nearest)], round(JOIN / 2 / size))  # out at sea the map has nothing either
+    filling = np.where(np.isnan(national), beside, run_into(ground, national, away, nearest, size))
+    return np.where(gap, filling, ground).astype("f4")
+
+
+def run_into(ground, national, away, nearest, size):
+    """The national map's heights, with the step between it and the survey spread over the first metres of the gap."""
+    step = np.nan_to_num(ground - national)[tuple(nearest)]
+    return national + ndimage.uniform_filter(step, round(JOIN / 2 / size)) * (1 - away / JOIN).clip(0, 1)
+
+
+def britain(job):
+    """Ordnance Survey's Terrain 50, which has a height every 50 metres, as a function like the one `coarse` returns.
+
+    It comes as one zip of a small zip for every 10 km square, so only the squares that are needed are downloaded.
+    """
+    west, south, east, north = (round(edge) for edge in job.extent)
+    squares = {square(x, y).lower() for x in (west - 200, east + 200) for y in (south - 200, north + 200)}
+    pieces, country = [], FarZip(TERRAIN)
+    for name in country:
+        if name.rsplit("/")[-1].split("_")[0].lower() in squares:
+            with zipfile.ZipFile(io.BytesIO(country.read(name))) as tile:
+                pieces += [spots(*ascii_grid(tile.read(each))) for each in tile.namelist() if each.lower().endswith(".asc")]
+    return coarse(pieces, 50, job.extent)
+
+
+def square(x, y, size=10_000):
+    """The name of a square of the British grid, 10 km or 1 km across, such as NY27 or NY2572."""
+    letters = "ABCDEFGHJKLMNOPQRSTUVWXYZ"  # five rows of five, from the north-west, and each has 25 more inside it
+    column, row = int(x // 100_000) + 10, 19 - int(y // 100_000)
+    first, second = row // 5 * 5 + column // 5, row % 5 * 5 + column % 5
+    figures = 1 if size == 10_000 else 2
+    return letters[first] + letters[second] + "".join(f"{int(at % 100_000 // size):0{figures}}" for at in (x, y))
+
+
+def ascii_grid(data):
+    """An ESRI ASCII grid as its west edge, south edge, size of cell and heights, with nan for none."""
+    about, end = heading(data)
+    cell = about["cellsize"]
+    west, south = (about.get(f"{axis}llcorner", about.get(f"{axis}llcenter", 0) - cell / 2) for axis in "xy")
+    grid = np.array(data[end:].split(), "f8").reshape(int(about["nrows"]), int(about["ncols"]))
+    grid[(grid == about.get("nodata_value", EMPTY)) | (grid <= -90)] = np.nan
+    return west, south, cell, grid
+
+
+def heading(data):
+    """The lines at the top of an ASCII grid, and where they end."""
+    about, end = {}, 0
+    while line := HEADING.match(data, end):
+        about[line[1].decode().lower()] = float(line[2])
+        end = line.end()
+    return about, end
+
+
+def spots(west, south, cell, grid):
+    """A grid as the south-west corner of each of its cells, and the height there."""
+    row, column = np.indices(grid.shape)
+    return west + column.ravel() * cell, south + (grid.shape[0] - 1 - row.ravel()) * cell, grid.ravel()
+
+
+def coarse(pieces, cell, extent, change=None):
+    """A coarse map as a function that gives its heights for a box and a size of cell.
+
+    Each piece is the south-west corners of some of its cells, and their heights. `change` turns positions on the place's
+    grid into the map's own, where that is different.
+    """
+    change = change or (lambda x, y: (x, y))
+    x, y = change(*(np.array(each, float) for each in zip(*[(x, y) for x in extent[::2] for y in extent[1::2]])))
+    low = np.floor(np.array([x.min(), y.min()]) / cell) - 5
+    high = np.ceil(np.array([x.max(), y.max()]) / cell) + 5
+    grid = np.full((high - low).astype(int)[::-1], np.nan)
+    for east, north, height in pieces:
+        column, row = (east // cell - low[0]).astype(int), (north // cell - low[1]).astype(int)
+        inside = (column >= 0) & (row >= 0) & (column < grid.shape[1]) & (row < grid.shape[0])
+        grid[row[inside], column[inside]] = height[inside]
+    smooth = filled(grid) if not np.isnan(grid).all() else grid
+
+    def heights(box, size):
+        rows, columns = shape_of(box, size)
+        x, y = np.meshgrid(box[0] + (np.arange(columns) + 0.5) * size, box[3] - (np.arange(rows) + 0.5) * size)
+        x, y = change(x, y)
+        at = [y / cell - low[1] - 0.5, x / cell - low[0] - 0.5]
+        found = ndimage.map_coordinates(smooth, at, order=3, prefilter=False, mode="nearest")  # straight lines look like steps
+        found[np.isnan(ndimage.map_coordinates(grid, at, order=1, cval=np.nan))] = np.nan
+        return found
+
+    return heights
+
+
+def write_tif(path, crs, box, size, layers):
+    """Saves layers of a grid as a GeoTIFF."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    count, rows, columns = layers.shape
+    form = {"driver": "GTiff", "width": columns, "height": rows, "count": count, "dtype": layers.dtype, "compress": "deflate"}
+    if layers.dtype != "uint8":
+        form["nodata"] = EMPTY
+    with rasterio.open(path, "w", crs=crs, transform=from_origin(box[0], box[3], size, size), **form) as file:
+        file.write(layers)

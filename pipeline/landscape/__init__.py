@@ -5,7 +5,7 @@ for a place the size of Clumber Park. Only somebody publishing a place has to ru
 """
 
 from ..build import BUILD
-from ..place import PLACES, Place
+from ..place import PLACES, Place, place_list
 from ..shapes import Problem
 
 DOWNLOADS = BUILD / "downloads"  # kept between runs, because they are slow to get
@@ -21,6 +21,7 @@ class Job:
         self.settings = self.place.settings
         self.extent = tuple(self.settings["extent"])
         self.core = tuple(self.settings.get("core", self.extent))
+        self.country = place_list()[slug]["properties"]["country"]
         self.origin, self.grid = self.settings["origin"], self.place.grid
         self.downloads = DOWNLOADS / slug
         self.work = WORK / slug

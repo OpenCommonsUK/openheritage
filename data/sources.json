@@ -86,8 +86,8 @@
     },
     {
       "name": "northern-ireland-heights",
-      "title": "OSNI Open Data, 10M DTM, sheets 1 to 50",
-      "path": "https://admin.opendatani.gov.uk/dataset/osni-open-data-10m-dtm-sheets-1-50",
+      "title": "OSNI Open Data, 10M DTM",
+      "path": "https://www.data.gov.uk/search?q=osni+10m+dtm",
       "publisher": "Land & Property Services, Ordnance Survey of Northern Ireland",
       "license": "OGL-UK-3.0",
       "credit": "Contains Land & Property Services data, © Crown copyright and database right. Licensed under the Open Government Licence v3.0"
@@ -99,6 +99,15 @@
       "publisher": "Department for Communities, Historic Environment Division",
       "license": "OGL-UK-3.0",
       "credit": "Contains Department for Communities data, © Crown copyright. Licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "northern-ireland-river-surveys",
+      "title": "OSNI Open Data, LiDAR of river basins and towns, 2004 to 2014",
+      "path": "https://www.data.gov.uk/search?q=osni+lidar",
+      "publisher": "Land & Property Services, Ordnance Survey of Northern Ireland",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Land & Property Services data, © Crown copyright and database right. Licensed under the Open Government Licence v3.0",
+      "on_map": "Land & Property Services"
     },
     {
       "name": "northern-ireland-sites-and-monuments-record",
@@ -117,6 +126,24 @@
       "credit": "© OpenStreetMap contributors"
     },
     {
+      "name": "os-terrain-50",
+      "title": "OS Terrain 50",
+      "path": "https://osdatahub.os.uk/downloads/open/Terrain50",
+      "publisher": "Ordnance Survey",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains OS data © Crown copyright and database right {year}",
+      "on_map": "Ordnance Survey"
+    },
+    {
+      "name": "scottish-lidar",
+      "title": "Scottish Public Sector LiDAR and the Scottish National LiDAR Programme, 2011 to 2026",
+      "path": "https://remotesensingdata.gov.scot",
+      "publisher": "Scottish Government and its partners",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Scottish Government data, © Crown copyright. Licensed under the Open Government Licence v3.0",
+      "on_map": "Scottish Government"
+    },
+    {
       "name": "sentinel-2",
       "title": "Sentinel-2 L2A",
       "path": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
@@ -124,6 +151,15 @@
       "license": "LicenseRef-Copernicus",
       "credit": "Contains modified Copernicus Sentinel data",
       "on_map": "Copernicus"
+    },
+    {
+      "name": "welsh-lidar",
+      "title": "Welsh Government LiDAR, terrain and surface, 2020 to 2023",
+      "path": "https://datamap.gov.wales",
+      "publisher": "Welsh Government",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Welsh Government information, licensed under the Open Government Licence v3.0",
+      "on_map": "Welsh Government"
     },
     {"name": "wikidata", "title": "Wikidata", "path": "https://www.wikidata.org", "publisher": "Wikidata contributors", "license": "CC0-1.0"},
     {
