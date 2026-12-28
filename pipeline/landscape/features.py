@@ -209,9 +209,16 @@ def _lonlat(grid, shape):
 
 
 def _walk(job, osm, walk):
-    """One walk, as lines that can be followed. The ways of a route come in any order, so they are put end to end here."""
-    tags = osm.tags.get(walk["osm"], {})
-    pieces = [osm.line(way) for way, _ in osm.members.get(walk["osm"], []) if way in osm.ways]
+    """One walk, as lines that can be followed. The ways of a route come in any order, so they are put end to end here.
+
+    A long route that goes on far beyond the place, such as a national trail, is cut at the place's edge.
+    """
+    tags, ways = osm.tags.get(walk["osm"], {}), [way for way, _ in osm.members.get(walk["osm"], [])]
+    pieces = [osm.line(way) for way in ways if way in osm.ways]
+    if len(pieces) < len(ways):
+        cut = [LineString(piece).intersection(rectangle(*job.extent)) for piece in pieces]
+        cut = [line for part in cut for line in getattr(part, "geoms", [part])]
+        pieces = [np.array(line.coords) for line in cut if line.geom_type == "LineString" and not line.is_empty]
     kilometres = round(sum(map(metres, pieces)) / 1000, 1)
     parts = in_order(pieces)
     print(f"  {walk['name']}: {kilometres} km in {len(parts)} parts")

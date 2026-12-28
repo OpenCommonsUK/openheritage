@@ -66,6 +66,10 @@
                 ],
                 "description": "What it is made of, in the words of INSPIRE's list of rocks: http://inspire.ec.europa.eu/codelist/LithologyValue. residualMaterial is what is left of rock that weathered where it lay, such as red laterite."
               },
+              "colour": {
+                "$ref": "common.json#/$defs/colour",
+                "description": "What colour a cliff has weathered to, with no sun or shade on it, where that isn't the usual colour of its rock. The red mudstone of Devon is an example. Take it from photographs."
+              },
               "width": {
                 "type": "number",
                 "minimum": 0.2,
@@ -106,8 +110,8 @@
         },
         {
           "propertyNames": {
-            "enum": ["outline", "heights", "rock", "width"],
-            "description": "What the evidence is for: outline, heights, rock or width."
+            "enum": ["outline", "heights", "rock", "colour", "width"],
+            "description": "What the evidence is for: outline, heights, rock, colour or width."
           }
         }
       ]

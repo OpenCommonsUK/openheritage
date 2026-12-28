@@ -28,12 +28,12 @@ COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they
 
 
 def of(place):
-    """The outline of each cliff on the grid, with its rock, and how much of it splits into columns, from 0 to 1."""
+    """The outline of each cliff on the grid, with its colour, and how much of it splits into columns, from 0 to 1."""
     cliffs = [rock["properties"] | {"shape": rock["geometry"]} for rock in place.rocks if rock["properties"]["kind"] == "cliff"]
     return [
         (
             transform(shape(cliff["shape"]), place.grid.to_grid),
-            cliff["rock"],
+            cliff.get("colour", COLOURS[cliff["rock"]]),
             1 if "width" in cliff else 0.5 * (cliff["rock"] in COLUMNS),
         )
         for cliff in cliffs
@@ -58,13 +58,13 @@ def bare(place, ground, box, size):
 
 
 def stone(place, picture, box, size):
-    """What the picture would be if it were all bare rock. One taken from above hardly shows cliffs, so their colour is a usual one."""
+    """What the picture would be if it were all bare rock. One taken from above hardly shows cliffs, so they get their own colour."""
     which, light = whose(place, box, size), picture.mean(0)
     light = (light / np.maximum(ndimage.gaussian_filter(light, 8 / size), 1e-3)).clip(0.6, 1.5)  # what the photograph does show
     rock = picture.copy()
-    for i, (_, kind, _) in enumerate(of(place)):
+    for i, (_, weathered, _) in enumerate(of(place)):
         near = ndimage.binary_dilation(which == i, iterations=round(FRINGE / size)) & ((which < 0) | (which == i))
-        rock = np.where(near, colour(COLOURS[kind]) * light, rock)
+        rock = np.where(near, colour(weathered) * light, rock)
     return rock
 
 

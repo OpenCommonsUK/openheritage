@@ -83,6 +83,13 @@ def test_a_wing_that_the_survey_missed_is_as_high_as_the_rest(survey):
     assert missed["height"] <= seen["height"] + 0.01
 
 
+def test_a_missed_wing_up_a_hill_still_stands_on_the_ground():
+    house = {"ground": 20, "eaves": 25, "rise": 3, "shape": "gabled"}
+    wing = {"ground": 32, "eaves": 38, "rise": 2, "shape": "gabled", "assumed": True}
+    measure._match([((0, 0, 20, 10), house), ((20, 0, 28, 8), wing)])
+    assert wing["eaves"] == 37 and house["eaves"] == 25
+
+
 def test_nothing_is_measured_from_a_map_of_the_ground_alone(survey):
     heights = survey(lambda x, y: np.zeros(x.shape))
     assert not heights.measured

@@ -129,6 +129,12 @@ def test_a_band_of_another_rock_goes_before_the_cliff_that_it_is_in(cliff):
     assert painted[0, 100, 20] < 0.4 and painted[0, 100, 80] > 0.7
 
 
+def test_a_cliff_can_have_a_colour_of_its_own(cliff):
+    cliff.place.rocks[0]["properties"] |= {"rock": "mudstone", "colour": "#ff0000"}
+    red, green, blue = cliffs.paint(cliff.place, np.full((3, 200, 200), 0.5, "f4"), cliff.ground, cliff.box, 1)[:, 100, 50]
+    assert red > 0.8 and green < 0.2 and blue < 0.2
+
+
 def test_every_rock_has_a_colour():
     schema = json.loads((ROOT / "schemas/rocks.schema.json").read_text())
     rock = schema["properties"]["features"]["items"]["properties"]["properties"]["properties"]["rock"]
@@ -212,7 +218,9 @@ def test_good_rocks_pass(folder):
         (lambda f: f["features"][0]["properties"].update(width=0.01), "0.2"),
         (lambda f: f["features"][0]["properties"].pop("width"), "needs 'width'"),
         (lambda f: f["features"][0]["properties"].update(kind="cliff", rock="chalk"), "take out its 'width'"),
-        (lambda f: f["evidence"].update(colour={"basis": "guess"}), "colour"),
+        (lambda f: f["evidence"].update(size={"basis": "guess"}), "size"),
+        (lambda f: f["features"][0]["properties"].update(colour="#a5613f"), "needs to say how 'colour' is known"),
+        (lambda f: f["features"][0]["properties"].update(colour="red"), "red"),
     ],
 )
 def test_mistakes_in_rocks(folder, edit, words):

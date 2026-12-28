@@ -418,9 +418,13 @@ def _match(blocks):
     size = lambda corners: (corners[2] - corners[0]) * (corners[3] - corners[1])
     if seen := [(corners, block) for corners, block in blocks if "assumed" not in block]:
         lowest = min((block for _, block in seen), key=lambda block: block["eaves"] + max(block["rise"], 0))
+        rises = lowest["eaves"] - lowest["ground"]
         for corners, block in blocks:
             if "assumed" in block and size(corners) < sum(size(each) for each, _ in seen):
-                block["eaves"], block["rise"] = lowest["eaves"], min(block["rise"], abs(lowest["rise"]))
+                eaves = lowest["eaves"]
+                if min(eaves, eaves + lowest["rise"]) - block["ground"] < LOWEST:  # the wing it saw is further down a hill
+                    eaves = block["ground"] + rises
+                block["eaves"], block["rise"] = eaves, min(block["rise"], abs(lowest["rise"]))
                 block["shape"] = "gabled" if block["rise"] else "flat"
 
 
