@@ -1,5 +1,7 @@
+import { BUILT } from '../build/site-version.js';
 import * as data from './data.js';
-import { escaped, inScript, position, schema } from './layout.js';
+import { RELOAD, siteFile, versioned } from './files.js';
+import { SITE, escaped, inScript, picture, position, schema } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
@@ -8,6 +10,7 @@ import { listSources, listSourcesData, sources } from './sources.js';
 
 // Answers for openheritage.uk. Files in site/ are served without this, except for site/index.html, which is the 3D map.
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
+const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
 const KINDS = ['model', 'landscape', 'photo']; // a place can be shown once all of these have been published
 // Data files for other people, and the folder that each one is in. docs/data.md describes them.
 const DATA = {
@@ -26,42 +29,74 @@ const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisatio
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
 const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
 
+// Sent with every answer. The files in site/ that are served without this get the same ones from site/_headers.
+const SAFETY = {
+  'content-security-policy': "frame-ancestors 'self'", // only our own pages can show ours in a frame
+  'x-frame-options': 'SAMEORIGIN', // the same, for old browsers
+  'x-content-type-options': 'nosniff',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=()', // the site uses none of them
+  'cross-origin-opener-policy': 'same-origin',
+};
+
 export default {
   async fetch(request, env) {
-    if (request.method !== 'GET' && request.method !== 'HEAD')
-      return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
-    const url = new URL(request.url);
-    if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
-    if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
-    const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
-    if (!slug) return listed(env, url);
-    const latest = await current(env, slug);
-    if (!latest) {
-      const all = await lists(env);
-      const now = (await read(env, 'renamed.json'))?.[slug];
-      if (all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
-      if (rest === '/') return moved(url, `/place/${slug}`, 301);
-      const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
-      if (!place || (rest && rest !== '.json')) return missing(url);
-      return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place));
-    }
-    if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
-    const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+\.webp)$/)?.[1];
-    if (photo) return stored(request, env, `${latest.photo}/${photo}`, HOUR);
-    // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
-    if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
-    if (!rest) return page(request, env, slug, latest);
-    if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
-    const name = rest.slice(1);
-    if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
-    if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
-    // Every page has its data at the same address with .json after it.
-    if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR, 'credits');
-    if (/^walk\/[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.landscape}/${name}`, HOUR, 'feature');
-    if (/^[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.model}/thing/${name}`, HOUR, 'feature');
-    return missing(url);
+    const answer = await respond(request, env);
+    for (const [name, value] of Object.entries(SAFETY)) answer.headers.set(name, value);
+    return answer;
   },
 };
+
+async function respond(request, env) {
+  if (request.method !== 'GET' && request.method !== 'HEAD')
+    return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
+  const url = new URL(request.url);
+  if (url.pathname.startsWith('/v/')) return (await siteFile(request, env, url)) || missing(url);
+  if (url.pathname === '/.well-known/security.txt') return securityTxt();
+  if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
+  if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
+  const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
+  if (!slug) return listed(env, url);
+  const latest = await current(env, slug);
+  if (!latest) {
+    const all = await lists(env);
+    const now = (await read(env, 'renamed.json'))?.[slug];
+    if (all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
+    if (rest === '/') return moved(url, `/place/${slug}`, 301);
+    const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
+    if (!place || (rest && rest !== '.json')) return missing(url);
+    return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place));
+  }
+  if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
+  const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+\.webp)$/)?.[1];
+  if (photo) return stored(request, env, `${latest.photo}/${photo}`, HOUR);
+  // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
+  if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
+  if (!rest) return page(request, env, slug, latest);
+  if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
+  const name = rest.slice(1);
+  if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
+  if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
+  // Every page has its data at the same address with .json after it.
+  if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR, 'credits');
+  if (/^walk\/[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.landscape}/${name}`, HOUR, 'feature');
+  if (/^[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.model}/thing/${name}`, HOUR, 'feature');
+  return missing(url);
+}
+
+// https://securitytxt.org. It has to say when it runs out, so each deploy gives it another year.
+function securityTxt() {
+  const expires = new Date(BUILT);
+  expires.setUTCDate(expires.getUTCDate() + 364);
+  const lines = {
+    Contact: `${REPOSITORY}/security/advisories/new`,
+    Expires: expires.toISOString(),
+    'Preferred-Languages': 'en',
+    Canonical: `${SITE}/.well-known/security.txt`,
+    Policy: `${REPOSITORY}/blob/main/SECURITY.md`,
+  };
+  const text = Object.entries(lines).map(([name, value]) => `${name}: ${value}\n`);
+  return new Response(text.join(''), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': MINUTES } });
+}
 
 // The front page, and everything else that is made from the lists of places and organisations.
 async function listed(env, url) {
@@ -104,13 +139,11 @@ async function sitemap(env, url) {
 // The places with a model that also have a picture of it for the front page, in site/img/places/.
 async function pictured(env, url, places) {
   const modelled = places.filter((p) => p.modelled).map((p) => p.id);
-  const there = await Promise.all(
-    modelled.map(
-      async (id) => (await env.ASSETS.fetch(new Request(new URL(`/img/places/${id}.webp`, url), { method: 'HEAD' }))).ok,
-    ),
-  );
+  const there = await Promise.all(modelled.map((id) => inSite(env, url, `/img/places/${id}.webp`)));
   return new Set(modelled.filter((_, i) => there[i]));
 }
+
+const inSite = async (env, url, path) => (await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'HEAD' }))).ok;
 
 const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
 const xml = (text) =>
@@ -153,12 +186,15 @@ async function page(request, env, slug, latest, id) {
     title = thing ? `${name}, ${place.name}` : name;
   const geo = place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
+  const shared = `/img/share/${slug}.jpg`;
+  const shown = (await inSite(env, request.url, shared)) ? picture(shared, `3D model of ${place.name}`) : picture();
   const head =
     `<link rel="canonical" href="${url}" />` +
     `<link rel="alternate" type="application/json" href="${new URL(url).pathname}.json" title="JSON">` +
     meta('property', 'og:title', title) +
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +
+    shown +
     (!thing && geo ? position(geo) : '') +
     (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
@@ -194,7 +230,11 @@ async function page(request, env, slug, latest, id) {
     .on('#name', { element: (e) => void e.setInnerContent(place.name) })
     .on('#lead', { element: (e) => void e.setInnerContent(place.description) })
     .on('.skip-link', { element: (e) => void e.after(links, { html: true }) })
-    .on('head', { element: (e) => void e.append(head, { html: true }) });
+    .on('head', { element: (e) => void e.prepend(RELOAD, { html: true }).append(head, { html: true }) })
+    .on('script[src^="/js/"]', { element: (e) => void e.setAttribute('src', versioned(e.getAttribute('src'))) })
+    .on('link[href^="/js/"], link[href^="/css/"]', {
+      element: (e) => void e.setAttribute('href', versioned(e.getAttribute('href'))),
+    });
   if (others.length) {
     const lines = others.map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`).join('');
     answer.on('#names', { element: (e) => void e.removeAttribute('hidden').setInnerContent(lines, { html: true }) });
@@ -245,7 +285,7 @@ function missing(url) {
 <meta charset="utf-8" />
 <title>Page not found - OpenHeritage</title>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="${versioned('/css/style.css')}" />
 <script async data-domain="openheritage.uk" data-status="404" src="https://fiveb.ar/js/tally.js"></script>
 <main style="padding: 24px">
   <h1>Page not found</h1>
@@ -253,6 +293,6 @@ function missing(url) {
 </main>
 </html>
 `,
-    { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } },
+    { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
   );
 }
