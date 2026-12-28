@@ -17,7 +17,7 @@ Every file can be edited on GitHub. Open it, press the pencil, make the change a
 
 ## Make or improve a model
 
-A model is a text file that describes a building as walls, roofs, windows and other shapes. You can write it by hand, ask an AI agent to do it, or make a model in Blender.
+A model is a text file that describes a building as walls, roofs, windows and other shapes, in [OpenSCAD](docs/openscad.md). You can write it by hand, ask an AI agent to do it, or make a model in Blender.
 
 [AGENTS.md](AGENTS.md) has every step. It is written so that agents can follow it, and it works for people too.
 

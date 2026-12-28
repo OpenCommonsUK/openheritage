@@ -30,16 +30,16 @@ BROWSER_PATHS = (
 PICTURE = (1500, 1100)
 
 
-def preview(place, building):
-    """Write the page for a building, and return its path."""
+def preview(place, building, parts=None):
+    """Write the page for a building, or for some of its named parts, and return its path."""
     scene = Scene(place)
     for osm in building.osm:
-        if osm in place.surveyed:
+        if osm in place.surveyed and not parts:
             scene.surveyed(osm)
-    scene.building(building)
+    scene.building(building, parts)
     main = list(dict.fromkeys(scene.mesh.ids))
     triangles = len(scene.mesh.arrays()[0])
-    if not building.former:
+    if not building.former and not parts:
         _draw_neighbours(place, building, scene)
 
     PREVIEWS.mkdir(parents=True, exist_ok=True)
@@ -123,15 +123,26 @@ def changed_buildings(base):
     """(place, building) ids for what differs from the git revision `base`, and a few buildings that use a changed shared thing."""
     command = ["git", "diff", "--name-only", "--diff-filter=d", f"{base}...HEAD", "--", "data/models"]
     names = subprocess.run(command, capture_output=True, text=True, check=True, cwd=ROOT).stdout.split()
-    building = re.compile(r"data/models/places/([^/]+)/(buildings|former)/([^/.]+)\.(geojson|glb)")
+    building = re.compile(r"data/models/places/([^/]+)/(buildings|former)/([^/.]+)\.(geojson|scad|glb)")
     shared = re.compile(r"data/models/shared/(materials|parts)/([^/]+)/.+")
     found = {(m[1], ("former-" if m[2] == "former" else "") + m[3]) for m in map(building.fullmatch, names) if m}
+    if any(name.startswith("data/models/shared/shapes/") for name in names):
+        found.update(_users(".scad")[:EXAMPLES])
     for m in filter(None, map(shared.fullmatch, names)):
         found.update(_users(m[2])[:EXAMPLES])
     return sorted(found)
 
 
 def _users(name):
-    """Buildings that use a shared material or part."""
+    """Buildings that use a shared material or part, or all those with a kind of file."""
     every = ((slug, b) for slug in places() for b in Place(PLACES / slug).buildings)
-    return [(slug, b.id) for slug, b in every if f'"{name}"' in json.dumps(b.model)]
+    return [(slug, b.id) for slug, b in every if name in _words_of(b)]
+
+
+def _words_of(building):
+    """Every name that a building's files use."""
+    words = set(re.findall(r'"([^"]*)"', json.dumps(building.model)))
+    if building.shape and building.shape.suffix == ".scad":
+        text = building.shape.read_text(encoding="utf-8")
+        words |= {".scad", *re.findall(r'"([^"\n]*)"', text), *re.findall(r"<(.*)\.scad>", text)}
+    return words

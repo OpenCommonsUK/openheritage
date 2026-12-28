@@ -1,4 +1,6 @@
-# Shapes
+# Shapes in JSON
+
+**This is the old way, and it is being replaced by [OpenSCAD](openscad.md). Don't use it for anything new.**
 
 This page is written by `python3 -m pipeline tidy` from [model.schema.json](../schemas/model.schema.json).
 

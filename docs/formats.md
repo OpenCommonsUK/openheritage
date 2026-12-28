@@ -6,7 +6,8 @@ Every file follows a published standard where there is one that fits. Each also 
 | --- | --- | --- |
 | `data/places.geojson` | [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) | [places](../schemas/places.schema.json) |
 | `data/organisations.json` | Our own, with [org-id.guide](https://org-id.guide) ids for charity and company numbers | [organisations](../schemas/organisations.schema.json) |
-| `buildings/<name>.geojson` | GeoJSON and [OpenStreetMap tags](https://wiki.openstreetmap.org/wiki/Map_features), with our own `model` | [building](../schemas/building.schema.json), [model](../schemas/model.schema.json) |
+| `buildings/<name>.geojson` | GeoJSON and [OpenStreetMap tags](https://wiki.openstreetmap.org/wiki/Map_features), with a `model` that says where its shape is | [building](../schemas/building.schema.json), [model](../schemas/model.schema.json) |
+| `buildings/<name>.scad`, `part.scad` | [OpenSCAD](https://openscad.org), with [our library](openscad.md) | None. The check draws it |
 | `former/<name>.geojson` | The same, with what happened to it | [former-building](../schemas/former-building.schema.json) |
 | `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
 | `barriers.geojson`, `furniture.geojson` | GeoJSON and OpenStreetMap tags | [barriers](../schemas/barriers.schema.json), [furniture](../schemas/furniture.schema.json) |
@@ -24,6 +25,7 @@ Every file follows a published standard where there is one that fits. Each also 
 - **Heights** in `ele` are metres above sea level. Everything else is metres above that.
 - **Dates** use the [Extended Date/Time Format](https://www.loc.gov/standards/datetime/): `1889`, `1886/1889`, `1765~` for about 1765, `18XX` for some time in the 1800s, `[1100..1150]` for some time between the two, `0122` for AD 122 and `-2500~` for about 2500 BC. The format has a year 0, so an exact year BC is one less: 55 BC is `-0054`.
 - **Licences** are [SPDX](https://spdx.org/licenses/) ids. `LicenseRef-per-photo` means that each photo has its own, and `facts-only` means that a source was read but nothing was copied.
+- **Evidence** says how each thing is known: `measured`, `recorded`, `photographs`, `typical` or `guess`, and from which sources. If sources disagree, `others` holds the other answers.
 - **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`.
 - **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`, `Cadw PGW(Gm)78(CAE)` for a Welsh park or garden, and for Northern Ireland `NISMR ANT001:002` for a monument or `DfC HB26/50/001` for a listed building. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
 - **Names** are in English, or in the only language a place is known by. Others go beside it with OpenStreetMap's tags, such as `name:cy` for Welsh and `name:gd` for Scottish Gaelic.
@@ -37,6 +39,8 @@ Every data file has a `format` number, which says which version of its layout it
 If a change would break old files, the number goes up and [pipeline/upgrade.py](../pipeline/upgrade.py) learns how to turn the old layout into the new one. After that, `python3 -m pipeline upgrade` rewrites every old file, including any you haven't sent yet. The check tells you when a file needs it.
 
 New fields that can be left out don't break anything, so they don't change the number.
+
+OpenSCAD files say which version of our library they use in their first line, `use <openheritage-1.scad>`. Old versions of the library stay in the repository, so old files keep working. OpenSCAD itself is fixed at one version in [pipeline/scad.py](../pipeline/scad.py), so every computer draws the same shape.
 
 ## What a build makes
 
@@ -53,6 +57,13 @@ New fields that can be left out don't break anything, so they don't change the n
 | `landscape/` | The ground, trees, water and paths. Made by scripts that aren't in this repository yet |
 | `photos/` | Small copies of the photographs, made the same way |
 
-## Why models have a format of their own
+## Why shapes are in OpenSCAD
 
-Simple 3D Buildings describes a building as blocks with roofs, and we use it for ordinary buildings. It can't describe a traceried window, a buttress or a spire. glTF can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. `model` sits between the two: it says "a pointed window, 1.2 m wide, with a stone surround", which people and agents can both edit. The build turns it into glTF, so anyone can use the result in other tools.
+A building's shape has to be something that people and agents can write, that a reviewer can read line by line, and that still opens in 50 years. We [modelled the same chapel six times](https://github.com/OpenCommonsUK/openheritage/pull/12) in three formats to choose one.
+
+- **Simple 3D Buildings** describes a building as blocks with roofs, and we use it for ordinary buildings. It can't describe a traceried window, a buttress or a spire.
+- **glTF** can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. We use it for finished models, and for things that are carved or scanned.
+- **A JSON format of our own** was the first choice. It looked as good, but the same chapel took about five times as much text, and only this repository could read it.
+- **OpenSCAD** has been used since 2010, is free software and describes shapes in text, with names, loops and solid pieces that can be cut from each other.
+
+An OpenSCAD file is a program, and anyone can send one. So we only run them in OpenSCAD's WebAssembly version, which can't see the computer it is on, with limits on time and memory. Everything we know about a building stays out of the shape file, in GeoJSON, so the facts don't depend on this choice. If OpenSCAD ever had to be replaced, it can write any file out as [plain shapes without loops or names](https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/CSG_Export), for a script to convert.

@@ -6,7 +6,7 @@ from datetime import date
 
 import numpy as np
 
-from . import schema, tidy
+from . import scad, schema, tidy
 from .geo import to_grid
 from .gltf import read_glb
 from .place import (
@@ -33,7 +33,7 @@ from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
 TAKEN = {"photos", "sources", "walk"}  # openheritage.uk/place/<slug>/ has something else at each of these
 
-MOST_MEGABYTES = 10  # for one hand-made model
+MOST_MEGABYTES = {".glb": 10, ".scad": 0.3}  # for one building's shape
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
 MOST_UP = 180  # metres above its ground
@@ -306,12 +306,13 @@ def check_place(folder, report):
 
 
 def check_building_files(folder, report):
+    named = set()
     for kind, name in (("buildings", "building"), ("former", "former-building")):
         for path in sorted((folder / kind).glob("*")):
-            if path.suffix == ".glb":
+            if path.suffix in MOST_MEGABYTES:
                 continue
             if path.suffix != ".geojson":
-                report.problem(path, "isn't a building file. Building files end in .geojson, and hand-made models in .glb")
+                report.problem(path, "isn't a building file. Building files end in .geojson, and their shapes in .scad or .glb")
                 continue
             if OTHER_ID.fullmatch(path.stem) or not SLUG.fullmatch(path.stem):
                 report.problem(
@@ -322,6 +323,17 @@ def check_building_files(folder, report):
             value = load(path, name, report)
             if value and value["id"] != path.stem:
                 report.problem(path, f"has the id {value['id']!r}. Make it {path.stem!r}, the same as the file's name")
+            if value is None:  # there is enough to put right already
+                named |= {path.with_suffix(suffix) for suffix in MOST_MEGABYTES}
+            elif "file" in value["model"]:
+                named.add(path.parent / value["model"]["file"])
+        for path in sorted((folder / kind).glob("*")):
+            if path.suffix in MOST_MEGABYTES and path not in named:
+                report.problem(
+                    path,
+                    "isn't used. Some map tools drop 'model' when they save a building file, so see whether it is missing: "
+                    f'"model": {{"file": "{path.name}"}}',
+                )
 
 
 def check_ids(place, report):
@@ -349,7 +361,7 @@ def check_ids(place, report):
 def check_building(place, building, report):
     path, tags, model = building.path, building.tags, building.model
     sources = {source["name"] for source in place.package["sources"]}
-    for name in tags["sources"]:
+    for name in dict.fromkeys([*tags["sources"], *_sources_in(model.get("parts", []))]):
         if name not in sources:
             report.problem(
                 path,
@@ -359,6 +371,12 @@ def check_building(place, building, report):
     for field in ("how", "description"):
         if closed := CLOSED_SOURCES.search(tags.get(field, "")):
             report.problem(path, _closed(closed[0]), field)
+    ids = [part["id"] for part in model.get("parts", [])]
+    for name in sorted({name for name in ids if ids.count(name) > 1}):
+        report.problem(path, f"two parts have the id {name!r}. Change one")
+    for part in building.parts.values():
+        if closed := CLOSED_SOURCES.search(json.dumps(part)):
+            report.problem(path, _closed(closed[0]), f"part {part['id']}")
     for tag in ("ref:GB:nhle", "HE_ref"):
         if tag in tags:
             report.problem(path, f'write it as "listing": ["NHLE {tags[tag]}"] instead', tag)
@@ -375,22 +393,45 @@ def check_building(place, building, report):
     before = len(report.problems)
     for section in model.get("sections", []):
         check_parts(path, section["parts"], place.library, report, f'section "{section["name"]}", ')
-    if "file" in model and not check_glb(path.parent / model["file"], place, report):
+    if building.shape and not check_shape(place, building, report):
         return
     if len(report.problems) == before:
         check_drawing(place, building, report)
 
 
-def check_glb(path, place, report):
+def _sources_in(value):
+    """Every source named anywhere in a part's evidence."""
+    if isinstance(value, dict):
+        yield from value.get("sources", [])
+        for inner in value.values():
+            yield from _sources_in(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from _sources_in(inner)
+
+
+def check_shape(place, building, report):
+    """See that every part of a shape file can be drawn, also those that aren't on the map."""
+    path = building.shape
     if not path.exists():
         report.problem(path, "is named in the building file but isn't there")
         return False
     megabytes = path.stat().st_size / 1e6
-    if megabytes > MOST_MEGABYTES:
-        report.problem(path, f"is {megabytes:.1f} MB. The most is {MOST_MEGABYTES} MB. Leave out faces nobody can see")
+    most = MOST_MEGABYTES[path.suffix]
+    if megabytes > most:
+        hint = "Use loops instead of long lists of points" if path.suffix == ".scad" else "Leave out faces nobody can see"
+        report.problem(path, f"is {megabytes:.1f} MB. The most is {most} MB. {hint}")
         return False
     try:
-        read_glb(path, place.library.materials)
+        if path.suffix == ".scad":
+            if closed := CLOSED_SOURCES.search(path.read_text(encoding="utf-8")):
+                report.problem(path, _closed(closed[0]))
+            scad.draw(path, place.library, building.parts)
+        else:
+            read_glb(path, place.library.materials, building.parts)
+    except UnicodeDecodeError:
+        report.problem(path, "isn't saved as UTF-8 text")
+        return False
     except Problem as problem:
         report.problem(path, str(problem))
         return False
@@ -400,7 +441,7 @@ def check_glb(path, place, report):
 def check_drawing(place, building, report):
     """Draw it, and see that it is a sensible size and in the right place."""
     scene = Scene(place)
-    scene.building(building)
+    scene.building(building, None if building.shown is None else building.shown or [*building.parts])
     points = scene.mesh.arrays()[0]
     if len(points) == 0:
         report.problem(building.path, "draws nothing")
