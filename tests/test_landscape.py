@@ -51,7 +51,7 @@ def ran(tmp_path, monkeypatch):
 
 
 def test_a_second_run_has_nothing_to_make(ran):
-    assert ran() == ["laser", "trees", "ground", "tiles", "features"]
+    assert ran() == ["laser", "trees", "ground", "tiles", "rocks", "features"]
     assert ran() == []
 
 
@@ -60,13 +60,13 @@ def test_only_what_depends_on_a_change_is_made_again(ran):
     ran.change(walks=[])
     assert ran() == ["features"]
     ran.change(sun={"azimuth": 180, "altitude": 30})
-    assert ran() == ["ground", "tiles"]
+    assert ran() == ["ground", "tiles", "rocks"]
 
 
 def test_a_new_download_or_a_lost_file_is_noticed(ran):
     ran()
     (ran.folder / "downloads/clumber-park/osm.json").write_text("a newer copy")
-    assert ran() == ["laser", "trees", "ground", "tiles", "features"]
+    assert ran() == ["laser", "trees", "ground", "tiles", "rocks", "features"]
     (ran.folder / "work/clumber-park/trees.npy").unlink()
     assert "trees" in ran()
 
@@ -197,7 +197,9 @@ def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
     ends = BRITISH.to_lonlat([(462200, 374010), (462200, 374390)])  # drawn 5 m west of the dark strip below
     nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(ends)]
     path = tmp_path / "osm.json"
-    path.write_text(json.dumps({"elements": [*nodes, {"type": "way", "id": 1, "nodes": [0, 1], "tags": {"highway": "tertiary"}}]}))
+    path.write_text(
+        json.dumps({"elements": [*nodes, {"type": "way", "id": 1, "nodes": [0, 1], "tags": {"highway": "tertiary"}}]})
+    )
     osm = Osm(path, BRITISH)
     unknown = np.full((400, 400), np.nan)  # not every survey has the brightness
     assert ground.straightened(osm, unknown, box) == {}
@@ -206,3 +208,24 @@ def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
     brightness[:, 202:208] = 100
     moved = ground.straightened(osm, brightness, box)["w1"]
     assert np.abs(moved[:, 0] - 462205).max() < 0.8
+
+
+def test_the_sea_lies_over_its_bed():
+    from pipeline.landscape.tiles import _under_sea
+
+    ground = np.tile(np.r_[np.zeros(20), np.full(5, 12)], (4, 1))  # flat sea, then a cliff
+    bed = _under_sea(ground, 100, -0.3)
+    assert (bed[:, 20:] == 12).all()
+    assert (bed[:, :20] < -1).all(), "or the sea would flicker on top of it"
+    assert (
+        bed.min() == pytest.approx(-3.3) and (np.diff(bed[0, :20]) >= 0).all()
+    ), "it falls away from the shore, but not for ever"
+
+
+def test_the_map_is_told_how_high_the_sea_is():
+    from types import SimpleNamespace
+
+    from pipeline.landscape.features import _water
+
+    assert _water(SimpleNamespace(settings={"sea": -0.3}), None, None) == {"level": 0, "v": [], "i": [], "sea": -0.3}
+    assert "sea" not in _water(SimpleNamespace(settings={}), None, None)

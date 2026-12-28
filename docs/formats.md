@@ -12,6 +12,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
 | `barriers.geojson`, `furniture.geojson` | GeoJSON and OpenStreetMap tags | [barriers](../schemas/barriers.schema.json), [furniture](../schemas/furniture.schema.json) |
 | `gardens/<name>.geojson` | GeoJSON, with our own names for beds and planting, and `evidence` | [garden](../schemas/garden.schema.json) |
+| `rocks.geojson` | GeoJSON, with rocks named as in [INSPIRE's list](http://inspire.ec.europa.eu/codelist/LithologyValue), and `evidence` | [rocks](../schemas/rocks.schema.json) |
 | `guide.geojson` | GeoJSON, with `evidence` as in a building file | [guide](../schemas/guide.schema.json) |
 | `data/sources.json` | Our own, with the same fields as a source in a Data Package | [sources](../schemas/sources.schema.json) |
 | `datapackage.json` | [Data Package 2.0](https://datapackage.org) | [datapackage](../schemas/datapackage.schema.json) |

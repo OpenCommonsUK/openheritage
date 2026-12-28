@@ -37,6 +37,7 @@ def make_page(place, scene):
         "walks": place.settings.get("walks", []),
         "photos": photos,
         "sources": place.package["sources"],
+        "rocks": sorted({rock["properties"]["kind"] for rock in place.rocks}),
         "plants": place.library.plants,
     }
 

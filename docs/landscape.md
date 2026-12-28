@@ -21,6 +21,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `trees` | Finds each tree, measures it and gives it a kind |
 | `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with light and shadow |
 | `tiles` | Cuts the ground into tiles for the map |
+| `rocks` | Finds the height and colour of every stone, and of the cliffs, where a place has rocks |
 | `features` | Writes the plants, water, paths, walks and listings |
 | `photos` | Downloads the photographs and makes small copies |
 
@@ -41,6 +42,7 @@ These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-par
 - **`sentinel`** names a satellite picture for each season. Search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** is the OpenStreetMap id of the lake, if there is one.
+- **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide.
 - **`walks`** are routes that are on OpenStreetMap, each with an id for its address.
 - **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
 
@@ -87,3 +89,18 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **Ids** decide how the plants fall, so changing one bed leaves the rest as they were.
 - **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
 - **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
+
+## Draw rocks and cliffs
+
+The map draws the ground from a height every 2 metres, which is too coarse for a place like the Giant's Causeway. Put the edge of such a rock in `rocks.geojson`, and the map draws it more finely. The [schema](../schemas/rocks.schema.json) describes each field. There are two kinds:
+
+| `kind` | What is drawn |
+| --- | --- |
+| `columns` | Every stone of a pavement or bank of columns. `width` is how far it is across one, on average, and decides how many there are |
+| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre |
+
+- **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
+- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get theirs from the photograph.
+- **The height of each stone is measured**, from the laser points on it. On the coast of Northern Ireland that is about three points for each. Elsewhere it is from the ground every half metre, which makes for smoother steps.
+- **The sides of columns and the cracks in cliffs are made up.** No open survey is sharp enough to show them. Say so in `how`.
+- **A single rock that people come to see** can have a shape of its own in `buildings/`, tagged `natural=stone`.

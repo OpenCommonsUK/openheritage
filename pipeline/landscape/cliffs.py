@@ -1,0 +1,105 @@
+"""Finds the bare rock of the cliffs in rocks.geojson, for the map to draw more finely than the rest of the ground.
+
+Ground inside the outline of a cliff is bare rock wherever it is steep. The map draws that with a height every metre, over
+ground that is kept below it, and adds cracks that are smaller than any survey can show.
+"""
+
+import json
+
+import numpy as np
+from scipy import ndimage
+from shapely import transform
+from shapely.geometry import shape
+
+from .grids import base64_of, burn, colour, sample, shape_of
+
+SIZE = 1  # metres from one height to the next
+SQUARE = 64  # metres along the squares that the map draws or leaves out
+STEEP = 46, 60  # degrees at which rock starts to show, and at which there is nothing else
+FRINGE = 3  # metres that the map draws beyond the rock, so that it runs into the ground
+# How each rock usually looks once it has weathered, in sunshine
+COLOURS = {
+    "basalt": "#5a544c", "gabbro": "#6b6863", "granite": "#9a8f86", "rhyolite": "#a08d80", "sandstone": "#a98a66",
+    "limestone": "#b3ac9b", "chalk": "#e4e0d3", "mudstone": "#857b6d", "conglomerate": "#94806c", "slate": "#6a6d72",
+    "schist": "#87857d", "gneiss": "#8b8781", "quartzite": "#b0a89c", "marble": "#cdc9c0",
+}  # fmt: skip
+
+
+def of(place):
+    """The outline of each cliff on the grid, with its rock."""
+    cliffs = [rock["properties"] | {"shape": rock["geometry"]} for rock in place.rocks if rock["properties"]["kind"] == "cliff"]
+    return [(transform(shape(cliff["shape"]), place.grid.to_grid), cliff["rock"]) for cliff in cliffs]
+
+
+def bare(place, ground, box, size):
+    """How much of each cell is bare rock, from 0 to 1."""
+    down, right = np.gradient(ndimage.gaussian_filter(ground, 0.8 / size), size)
+    slope = np.degrees(np.arctan(np.hypot(down, right)))
+    steep = ((slope - STEEP[0]) / (STEEP[1] - STEEP[0])).clip(0, 1)
+    inside = burn([outline for outline, _ in of(place)], box, size) > 0
+    return ndimage.gaussian_filter(np.where(inside, steep, 0).astype("f4"), 0.5 / size)
+
+
+def paint(place, picture, ground, box, size):
+    """The ground with bare rock on its cliffs. A photograph from above hardly shows them, so their colour is a usual one."""
+    rock = bare(place, ground, box, size)
+    light = picture.mean(0)
+    light = (light / np.maximum(ndimage.gaussian_filter(light, 8 / size), 1e-3)).clip(0.6, 1.5)  # what the photograph does show
+    for outline, kind in of(place):
+        shown = 0.85 * rock * (burn([outline], box, size) > 0)
+        picture = picture * (1 - shown) + colour(COLOURS[kind]) * light * shown
+    return picture
+
+
+def write(job):
+    path = job.out / "cliffs.json"
+    if not of(job.place):
+        path.unlink(missing_ok=True)
+        return
+    ground = np.load(job.work / "laser.npz")["ground"]
+    rock = bare(job.place, ground, job.extent, SIZE)
+    content = packed(job, *heights(job.extent, ground, rock), np.load(job.work / "whole-ground.npy", mmap_mode="r"))
+    path.write_text(json.dumps(content, separators=(",", ":")), encoding="utf-8")
+    print(f"  cliffs: {content['n']:,} heights")
+
+
+def heights(box, ground, rock):
+    """The ground every metre, how it leans, how much is rock, and which of it to draw."""
+    rows, columns = shape_of(box, SIZE)
+    y, x = np.mgrid[:rows, :columns]
+    x, y = box[0] + x * SIZE, box[3] - y * SIZE  # on the corners of the cells, which are the same from square to square
+    height, rock = sample([ground, rock], box, SIZE, x, y)
+    down, right = np.gradient(ndimage.gaussian_filter(height, 0.6), SIZE)
+    drawn = ndimage.binary_dilation(rock > 0.05, iterations=FRINGE)
+    return x, y, height, -right, down, rock, drawn
+
+
+def packed(job, x, y, height, east, north, rock, drawn, picture):
+    """The heights as whole numbers, in squares. The ones along an edge are in both of the squares that it is between."""
+    low, long = float(np.floor(height[drawn].min())), np.sqrt(east**2 + north**2 + 1)
+    lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "rock")}, []
+    first = 0
+    for top in range(0, drawn.shape[0], SQUARE):
+        for left in range(0, drawn.shape[1], SQUARE):
+            part = np.s_[top : top + SQUARE + 1, left : left + SQUARE + 1]
+            if not (here := drawn[part]).any():
+                continue
+            row, column = np.nonzero(here)
+            lists["at"].append(np.c_[column, row])
+            lists["height"].append((height[part][here] - low) * 100)
+            lists["lean"].append(np.c_[(east / long)[part][here], (north / long)[part][here]] * 127)
+            lists["colour"].append(sample(picture, job.extent, SIZE, x[part][here], y[part][here]).T)
+            lists["rock"].append(rock[part][here] * 255)
+            squares.append([left, -top, first, len(row)])
+            first += len(row)
+    kinds = {"at": "u1", "height": "<u2", "lean": "i1", "colour": "u1", "rock": "u1"}
+    return {
+        "n": first,
+        "size": SIZE,
+        "square": SQUARE,
+        "west": job.extent[0] - job.origin[0],
+        "north": job.extent[3] - job.origin[1],
+        "low": low,
+        "squares": squares,
+        **{name: base64_of(np.concatenate(each), kinds[name]) for name, each in lists.items()},
+    }

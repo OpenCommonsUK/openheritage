@@ -295,6 +295,7 @@ def check_place(folder, report):
         check_building(place, building, report)
     check_guide(place, report)
     check_planting(place, report)
+    check_rocks(place, report)
 
 
 def check_building_files(folder, report):
@@ -382,6 +383,46 @@ def check_garden(place, path, report):
     check_garden_shapes(place, path, things, report)
 
 
+def check_rocks(place, report):
+    """Each rock has to say how it is known, and be in the part of the place that is drawn finely enough for its stones."""
+    path = place.folder / "rocks.geojson"
+    if not place.rocks:
+        return
+    whole, sources = json.loads(path.read_text(encoding="utf-8")), {source["name"] for source in place.package["sources"]}
+    for name in sorted({*sources_in(whole)} - sources):
+        report.problem(path, f"source {name!r} isn't in this place's datapackage.json. {schema.nearest(name, sources)}")
+    if closed := CLOSED_SOURCES.search(json.dumps(whole)):
+        report.problem(path, _closed(closed[0]))
+    ids = [rock["id"] for rock in place.rocks]
+    for name in sorted({name for name in ids if ids.count(name) > 1}):
+        report.problem(path, f"two rocks have the id {name!r}. Change one")
+    whole_place = box(*place.settings["extent"])
+    core = box(*place.settings.get("core", place.settings["extent"]))
+    for rock in place.rocks:
+        where, tags = f"feature {rock['id']}", rock["properties"]
+        columns = tags["kind"] == "columns"
+        for name in ("outline", "heights", "rock", *["width"] * columns):
+            if name not in whole["evidence"] | tags.get("evidence", {}):
+                report.problem(path, f"needs to say how {name!r} is known, here or in the evidence for all the rocks", where)
+        found = _drawable(path, rock, report)
+        if "width" in tags and not columns:
+            report.problem(path, "is a cliff, so take out its 'width'. That is for columns", where)
+        inside, name = (core, "core") if columns else (whole_place, "extent")
+        if found is not None and not inside.contains(transform(found, place.grid.to_grid)):
+            report.problem(path, f"is outside the place's {name!r}. Longitude comes before latitude", where)
+
+
+def _drawable(path, thing, report):
+    """The shape of a feature, or None if it is one that can't be drawn."""
+    where = f"feature {thing['id']}"
+    if thing["geometry"]["type"] == "Polygon" and len(thing["geometry"]["coordinates"]) > 1:
+        report.problem(path, "has a hole in it. Split it into two shapes that go round the hole", where)
+    elif not (found := shape(thing["geometry"])).is_valid:
+        report.problem(path, f"crosses or touches itself ({explain_validity(found)})", where)
+    else:
+        return found
+
+
 def check_garden_shapes(place, path, things, report):
     """Every shape has to be one that can be drawn, and inside the garden, which has to be inside the place."""
     edges = [thing for thing in things if thing["properties"]["kind"] == "outline"]
@@ -390,12 +431,7 @@ def check_garden_shapes(place, path, things, report):
         return
     shapes = {}
     for thing in things:
-        where = f"feature {thing['id']}"
-        if thing["geometry"]["type"] == "Polygon" and len(thing["geometry"]["coordinates"]) > 1:
-            report.problem(path, "has a hole in it. Split it into two shapes that go round the hole", where)
-        elif not (found := shape(thing["geometry"])).is_valid:
-            report.problem(path, f"crosses or touches itself ({explain_validity(found)})", where)
-        else:
+        if (found := _drawable(path, thing, report)) is not None:
             shapes[thing["id"]] = transform(found, place.grid.to_grid)
     edge = shapes.pop(edges[0]["id"], None)
     if edge is None:

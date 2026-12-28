@@ -15,13 +15,15 @@ from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 
-from . import COUNTRY, country, gardens
+from . import COUNTRY, cliffs, country, gardens, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour
 from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
 from .osm import Osm
 from .satellite import AROUND, FAR, SEASONS
 
+SEABED = 0.02, 3  # how steeply the ground around a place is taken to fall away under the sea, and the most it falls in metres
+UNDER_ROCKS = 0.5  # metres that the ground is kept below the lowest stones
 UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
 ROOFS = {"greenhouse": "#a9bcbc", "industrial": "#9a9d9e", "warehouse": "#a3a6a8", "farm_auxiliary": "#8f9293"}
 SMALL_ROOF, LARGE_ROOF = "#8a6250", "#8b8d90"  # tiles and slates
@@ -266,6 +268,12 @@ def _heights(job):
     if "water" in job.settings:  # a lake bed, so that the water doesn't lie level with its own surface
         lake = burn([Osm(job.downloads / "osm.json", job.grid).area(job.settings["water"])], job.extent, 2) > 0
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
+    if columns := rocks.shapes(job.place):
+        ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
+    if cliffs.of(job.place):
+        ground = np.where(
+            cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground
+        )
     _save_heights(job.out / "ground.png", ground)
     heights = np.load(COUNTRY / "country.npz")["heights"]
     box = grown(job.extent, AROUND)
@@ -280,9 +288,25 @@ def _heights(job):
             dst_crs=job.grid.crs,
             resampling=Resampling.bilinear,
         )
+    if "sea" in job.settings:
+        around = _under_sea(around, 100, job.settings["sea"])
     _save_heights(job.out / "ground-around.png", around)
     rows, columns = heights.shape
     _save_heights(job.out / "ground-nation.png", heights.reshape(rows // 8, 8, columns // 8, 8).mean((1, 3)))
+
+
+def _under_sea(ground, size, level):
+    """The ground with a bed under the sea, which is flat and about 0 in heights measured from space. The bed is a guess."""
+    sea = ground < max(level, 0) + 0.2
+    return np.where(sea, level - np.minimum(ndimage.distance_transform_edt(sea) * size * SEABED[0], SEABED[1]), ground)
+
+
+def _under_rocks(ground, rock):
+    """The ground without the rocks, which the map draws stone by stone. It is as high as what is beside them, or lower."""
+    edge = ndimage.binary_dilation(rock)  # a cell beside a wall of rock is part wall
+    beside = ground[tuple(ndimage.distance_transform_edt(edge, return_distances=False, return_indices=True))]
+    found = np.where(edge, np.minimum(ground, beside), ground)
+    return np.where(rock, np.minimum(found, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS), found)
 
 
 def _save_heights(path, heights):

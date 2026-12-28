@@ -4,16 +4,20 @@ import { toFlat, unpack, json } from './frame.js';
 import { surfaces } from './paint.js';
 import { U, GLSL } from './light.js';
 export let built;
+// How much sun gets to a place that needs `vS`, its place in the shadow picture.
+export const SHADE = `
+uniform highp sampler2DShadow uSh; uniform float uShOn; in vec3 vS;
+float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }`;
 const VS = `
 in vec2 aUv; in float aMat; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec3 aN; out vec3 vS;
 uniform float uLift; uniform mat4 uShM;
 void main(){ vP=position; vUv=aUv; vMat=aMat; vN=aN; vS=(uShM*vec4(position+aN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
-uniform sampler2DArray uMap; uniform highp sampler2DShadow uSh; uniform float uAlpha,uPast,uHot,uShOn; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; in vec3 vS; out vec4 o;
+${SHADE}
+uniform sampler2DArray uMap; uniform float uAlpha,uPast,uHot; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
-float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }
 void main(){
   vec4 t=texture(uMap,vec3(vUv,vMat)); if(t.a<.4) discard;
   vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(uEye-vP); float dist=distance(uEye,vP), isG=step(abs(vMat-GLASS),.5), l=dot(t.rgb,vec3(.333));
@@ -31,12 +35,13 @@ void main(){
   if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30);
   o=vec4(haze(c,vP),a);
 }`;
-const SH = { uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShOn: { value: 0 } };
+export const SHADOW = { uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShOn: { value: 0 } };
 let shadow = null;
-// One sun shadow picture of the buildings round the middle of the view, drawn again only when the view has moved on.
-export function castShadows(renderer, at, size, H) {
+// One sun shadow picture of the buildings, and of anything in `others`, round the middle of the view. It is drawn again
+// only when the view has moved on.
+export function castShadows(renderer, at, size, H, others = []) {
   if (H > 1500) {
-    SH.uShOn.value = 0;
+    SHADOW.uShOn.value = 0;
     return;
   }
   const R = 170;
@@ -53,14 +58,14 @@ export function castShadows(renderer, at, size, H) {
         vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
         fragmentShader: 'precision highp float; out vec4 o; void main(){ o=vec4(1.); }',
       });
-    for (const g of [built.solid]) {
-      const m = new THREE.Mesh(g.geometry, mat);
+    for (const geometry of [built.solid.geometry, ...others]) {
+      const m = new THREE.Mesh(geometry, mat);
       m.frustumCulled = false;
       sc.add(m);
     }
     shadow = { rt, cam, sc, at: null };
   }
-  SH.uShOn.value = 1;
+  SHADOW.uShOn.value = 1;
   if (shadow.at && Math.hypot(at[0] - shadow.at[0], at[1] - shadow.at[1]) < 45) return;
   const s = U.uSun.value,
     c = shadow.cam;
@@ -79,8 +84,8 @@ export function castShadows(renderer, at, size, H) {
   renderer.render(shadow.sc, c);
   renderer.setRenderTarget(old);
   gl.depthRange(dr[0], dr[1]);
-  SH.uSh.value = shadow.rt.depthTexture;
-  SH.uShM.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
+  SHADOW.uSh.value = shadow.rt.depthTexture;
+  SHADOW.uShM.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
   shadow.at = at;
 }
 export async function loadBuilt(size) {
@@ -145,7 +150,7 @@ export async function loadBuilt(size) {
         depthWrite: !o.t || !!o.w,
         uniforms: {
           ...U,
-          ...SH,
+          ...SHADOW,
           uMap: { value: S.map },
           uAlpha: { value: o.a ?? 1 },
           uPast: { value: o.g ? 1 : 0 },

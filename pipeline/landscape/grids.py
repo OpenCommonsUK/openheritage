@@ -3,6 +3,8 @@
 A box is always (west, south, east, north) in metres, and `size` is how many metres one cell covers.
 """
 
+import base64
+
 import numpy as np
 from rasterio.enums import Resampling
 from rasterio.features import rasterize
@@ -72,6 +74,12 @@ def sample(layers, box, size, x, y):
             for layer in layers
         ]
     )
+
+
+def base64_of(numbers, kind):
+    """Whole numbers of one kind as text, for the map to unpack."""
+    limit = np.iinfo(kind)
+    return base64.b64encode(np.ascontiguousarray(np.round(numbers).clip(limit.min, limit.max).astype(kind)).tobytes()).decode()
 
 
 def grown(box, by):

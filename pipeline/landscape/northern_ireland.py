@@ -29,6 +29,7 @@ from pyproj import Transformer
 from rasterio.transform import from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
+from shapely import contains_xy
 
 from ..geo import IRISH
 from ..shapes import Problem
@@ -75,7 +76,7 @@ def fetch_laser(job):
         at = IRISH.to_grid(piece.lonlat)
         whole.add(at, piece.height, piece.kind)
         core.add(at, piece.height, piece.kind)
-    print(f"  the coast in {YEAR}: {int(whole.count.sum()):,} points on the ground")
+    print(f"  the coast in {YEAR}: {int(whole.count.sum()):,} points on the ground, with the sea at {whole.sea_level:.1f} m")
     inland = _national(job.extent)
     for kind, heights in (("", whole), ("fine-", core)):
         ground = heights.ground(inland, whole.sea_level)
@@ -276,6 +277,14 @@ class Points:
     def only(self, *kinds):
         keep = np.isin(self.kind, kinds)
         return Points(self.lonlat[keep], self.height[keep], self.kind[keep])
+
+
+def ground_in(outline):
+    """Where each laser point on the ground is inside a shape on the grid, and how high it is."""
+    points = points_in(_around(outline.bounds)).only(GROUND)
+    at = IRISH.to_grid(points.lonlat)
+    inside = contains_xy(outline, at[:, 0], at[:, 1])
+    return at[inside], points.height[inside]
 
 
 def points_in(box, get=None):
