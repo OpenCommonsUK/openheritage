@@ -44,6 +44,7 @@ STANDS = {
 }
 GENERA = {"Tilia": "common-lime", "Quercus": "oak"}
 WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
+LEAN = np.array([0, 1, -1])  # towards evergreen, by the numbers in WOODLAND. 0 is outside the woods
 
 
 def run(job):
@@ -64,23 +65,20 @@ def run(job):
     number = {name: i for i, name in enumerate(kinds)}
     keeps_leaves = {name for name, plant in job.place.library.plants.items() if plant["colours"]["winter"]}
     winter = green["winter"][row, column]
-    dense = ndimage.uniform_filter((laser["canopy"] > canopy * 0.6).astype("f4"), 7)[row, column]
     woods = [
         (shape(f["geometry"]).buffer(0), WOODLAND[f["properties"]["IFT_IOA"]])
         for f in _features(job, "woods.json")
         if f["properties"]["IFT_IOA"] in WOODLAND
     ]
     wood = burn(woods, box, 1)[row, column]
-    # Green in winter from space, or solid to a laser flown in winter, which goes straight through a bare crown.
-    evergreen = (winter > 0.78) | ((winter > 0.68) & (wood == 1)) | ((winter > 0.72) & (dense > 0.9))
-    evergreen |= (winter > 0.66) & (dense > 0.93) & (wood != 2)
+    evergreen = keeps(winter, laser["through"][row, column], wood)
     kind = np.where(evergreen, number["conifer"], number["broadleaf"])
     kind = np.where(height < SHRUB, np.where(evergreen, number["evergreen-shrub"], number["shrub"]), kind)
     known = np.full(len(x), UNKNOWN)
 
-    def name(plant, which, how, line=0.76):
-        """Give these trees a kind, unless the satellite shows that they lose their leaves when it doesn't, or the reverse."""
-        which = which & ((winter > 0.66) if plant in keeps_leaves else (winter < line))
+    def name(plant, which, how):
+        """Give these trees a kind, unless they lose their leaves in winter and it doesn't, or the reverse."""
+        which = which & (evergreen == (plant in keeps_leaves))
         kind[which], known[which] = number[plant], how
 
     stands = [
@@ -91,13 +89,25 @@ def run(job):
     stands.sort(key=lambda stand: -stand[0].area)  # they overlap, and the smaller one says more
     stand = burn(stands, box, 1)[row, column]
     for plant in sorted(set(STANDS.values())):
-        name(plant, (stand == number[plant] + 1) & (height >= SHRUB), WOOD, 0.74)
+        name(plant, (stand == number[plant] + 1) & (height >= SHRUB), WOOD)
     _single(osm, job.place.library.plants, number, cKDTree(np.c_[x, y]), kind, known)
     for rule in job.settings.get("planting", []):
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
         name(rule["plant"], (burn(shapes, box, 1)[row, column] > 0) & (height > rule.get("taller_than", 0)), RECORDED)
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
+
+
+def keeps(winter, through, wood):
+    """Which trees are evergreen.
+
+    `winter` is how green the place is from space in winter. That isn't enough, because grass and moss under a bare tree
+    are green too. So a tree has to be greener, the more of a winter laser gets `through` it. What the National Forest
+    Inventory says about the `wood` only tips the balance. The numbers fit the woods at Clumber Park where Forestry
+    England recorded what was planted: they are right for about 19 in 20 evergreen trees and 18 in 20 bare ones.
+    """
+    through = np.where(np.isnan(through), 0.8, through)  # between a bare tree and a pine
+    return winter > through - 0.02 - 0.1 * LEAN[wood]
 
 
 def solid(job, osm):

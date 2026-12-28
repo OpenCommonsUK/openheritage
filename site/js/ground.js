@@ -178,11 +178,25 @@ export async function groundTile(z, x, y, season) {
   const D = g.getImageData(0, 0, px, px),
     d = D.data,
     r = h.getImageData(0, 0, px, px).data,
-    soft = z > 12;
+    soft = z > 12,
+    near = z > 14;
   for (let i = 0; i < d.length; i += 4) {
-    const a = d[i] * TINT[r[i]],
-      b = d[i + 1] * TINT[r[i + 1]],
-      e = d[i + 2] * TINT[r[i + 2]],
+    let R = TINT[r[i]],
+      G = TINT[r[i + 1]],
+      B = TINT[r[i + 2]];
+    if (near) {
+      // Grey ground is tarmac or stone. It doesn't turn brown in winter as grass and leaves do, so it only gets lighter or darker.
+      const top = Math.max(d[i], d[i + 1], d[i + 2]),
+        colour = (top - Math.min(d[i], d[i + 1], d[i + 2])) / (top + 1),
+        grey = Math.min(1, Math.max(0, (0.2 - colour) * 10)),
+        mean = (R + G + B) / 3;
+      R += (mean - R) * grey;
+      G += (mean - G) * grey;
+      B += (mean - B) * grey;
+    }
+    const a = d[i] * R,
+      b = d[i + 1] * G,
+      e = d[i + 2] * B,
       k = soft ? SOFT[Math.min(699, Math.max(a, b, e) | 0)] : 1;
     d[i] = a * k;
     d[i + 1] = b * k;

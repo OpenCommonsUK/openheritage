@@ -28,7 +28,11 @@ export default {
     const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
     if (!slug) return missing(url);
     const latest = await current(env, slug);
-    if (!latest) return missing(url);
+    if (!latest) {
+      const now = (await read(env, 'renamed.json'))?.[slug];
+      const there = now && (await current(env, now));
+      return there ? moved(url, `/place/${now}${rest || ''}`, 301) : missing(url);
+    }
     if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
     const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+\.webp)$/)?.[1];
     if (photo) return stored(request, env, `${latest.photo}/${photo}`, HOUR);

@@ -165,6 +165,11 @@ def every_organisation():
     return _dump({**top, "organisations": found})
 
 
+def renamed():
+    """The id that each place has now, by every id it used to have, so that its old address still works."""
+    return _dump({old: slug for slug, place in place_list().items() for old in place["properties"].get("old_ids", [])})
+
+
 def _record(entry):
     """Where to read more about a charity or company, from its org-id.guide id."""
     _, register, number = entry.split("-", 2)

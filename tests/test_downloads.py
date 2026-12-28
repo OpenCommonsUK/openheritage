@@ -130,3 +130,9 @@ def test_the_list_links_only_to_places_on_the_map():
     linked = {f["id"]: f["properties"]["json_url"] for f in made["features"] if "json_url" in f["properties"]}
     assert linked == {"clumber-park": "https://openheritage.uk/place/clumber-park.json"}
     assert len(made["features"]) > len(places())
+
+
+def test_a_place_can_be_found_by_an_id_it_used_to_have(monkeypatch):
+    barn = {"properties": {"old_ids": ["the-old-barn", "barn"]}}
+    monkeypatch.setattr(d, "place_list", lambda: {"the-barn": barn, "a-house": {"properties": {}}})
+    assert json.loads(d.renamed()) == {"the-old-barn": "the-barn", "barn": "the-barn"}

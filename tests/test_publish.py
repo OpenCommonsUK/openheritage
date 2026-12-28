@@ -8,7 +8,7 @@ import pytest
 
 from pipeline import publish as p
 
-LISTS = ["places.geojson", "organisations.json"]
+LISTS = ["places.geojson", "organisations.json", "renamed.json"]
 
 
 class Pretend:
@@ -68,7 +68,7 @@ def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
     assert bucket.order[sent:] == LISTS  # small, and they always have one name
     bucket.says = "two"
     p.publish(bucket, ["a-place"])
-    assert bucket.order[-4:] == ["place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
+    assert bucket.order[-5:] == ["place/a-place/model/page.json", "place/a-place/latest.json", *LISTS]
     assert bucket.files["place/a-place/model/page.json"] == b'"two"'
     assert current(bucket)["model"] == first["model"] == "model"
     assert current(bucket)["versions"] != first["versions"]

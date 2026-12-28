@@ -32,7 +32,7 @@ Every page describes itself in [schema.org](https://schema.org) terms, as JSON-L
 - **`osm`, `listing` and `wikidata`** are its ids elsewhere, written as in [formats.md](formats.md).
 - **`organisations`** says who looks after a place, as ids from `/organisations.json`. `operator` is the same as names.
 - **`other_names`** holds a place's names in other languages, as a list for each with the usual one first: `cy` Welsh, `ga` Irish, `gd` Scottish Gaelic and `kw` Cornish. Most places have none.
-- **`part_of`** is the id of the bigger place that a place stands inside. **`old_ids`** are ids it used to have, for matching data you downloaded earlier.
+- **`part_of`** is the id of the bigger place that a place stands inside. **`old_ids`** are ids it used to have, for matching data you downloaded earlier. Addresses with an old id go on to the new one.
 - **`websites`** are a place's pages on official websites, the main one for visitors first. Most places don't have theirs yet.
 - **`url` and `json_url`** are the page and the data of anything that has a page of its own. Ordinary buildings don't.
 - **`distance`**, on walks, is how far you walk in kilometres. `mapped_distance` is the length of the line, which is shorter if you go round more than once. The line has gaps where OpenStreetMap does.
