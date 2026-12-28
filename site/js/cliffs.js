@@ -4,11 +4,12 @@ import * as THREE from '../lib/three.js';
 import { toFlat, unpack, json } from './frame.js';
 import { U, GLSL } from './light.js';
 
-const VS = `in vec3 aN; in vec4 aC; in vec3 aE; out vec3 vP,vN,vE; out vec4 vC; out float vSplit;
-void main(){ vP=position; vN=vec3(aN.xy,sqrt(max(.02,1.-dot(aN.xy,aN.xy)))); vC=aC; vE=aE; vSplit=aN.z; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
+const VS = `in vec4 aN,aC; in vec3 aE; uniform float uReach; out vec3 vP,vN,vE; out vec4 vC; out float vSplit,vBelow;
+void main(){ vP=position; vN=vec3(aN.xy,sqrt(max(.02,1.-dot(aN.xy,aN.xy)))); vC=aC; vE=aE; vSplit=aN.z; vBelow=aN.w*uReach; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
 // `vC` is the colour of the rock with sunlight already on it, and how much of the ground is rock. `vE` is the colour of the earth
 // and grass there. `vSplit` is 1 where the rock is all upright columns, about a half where some layers are, and 0 where none are.
-const FS = `precision highp float; in vec3 vP,vN,vE; in vec4 vC; in float vSplit; out vec4 o;
+// `vBelow` is how many metres it is up to the top of a row of tall columns.
+const FS = `precision highp float; uniform float uWide; uniform vec2 uLean; in vec3 vP,vN,vE; in vec4 vC; in float vSplit,vBelow; out vec4 o;
 ${GLSL}
 float h3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 vec3 h33(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }
@@ -34,24 +35,27 @@ void main(){
   float kind=h3(vec3(layer,2.,9.)), up=(flow-low)/(high-low), some=n3(vec3(vP.xy*.022,layer*3.7));
   float reach=mix(.15,.7,kind)*smoothstep(.25,.6,some)+(vSplit-.55)*2.2*step(.75,vSplit), columns=smoothstep(.04,-.04,up-reach+(mid-.5)*.14)*step(.2,vSplit);
   // Columns stand side by side along the face, which is taken to look one of eight ways
-  float turn=floor((atan(n.y,n.x)+.4*(n3(vP*.09)-.5))/.7854+.5)*.7854, wide=mix(.55,.95,kind); vec2 along=vec2(-sin(turn),cos(turn));
-  float s=dot(vP.xy,along)/wide+layer*17.3+.22*n3(vec3(vP.xy*.5,vP.z*.12)), i=floor(s), left=j(i,layer), right=j(i+1.,layer);
+  float turn=floor((atan(n.y,n.x)+.4*(n3(vP*.09)-.5))/.7854+.5)*.7854, wide=vSplit>.75?uWide*1.05:mix(.55,.95,kind); vec2 along=vec2(-sin(turn),cos(turn));
+  vec2 foot=vP.xy-vP.z*(vSplit>.75?uLean:vec2(h3(vec3(layer,4.,1.)),h3(vec3(layer,5.,1.)))*.24-.12);   // they lean by about six degrees
+  float s=dot(foot,along)/wide+layer*17.3+.22*n3(vec3(vP.xy*.5,vP.z*.12)), i=floor(s), left=j(i,layer), right=j(i+1.,layer);
   if(s<left){ i-=1.; right=left; left=j(i,layer); }
+  if(vSplit>.75) columns=smoothstep(-.2,.2,vBelow+(h3(vec3(i,8.,2.))-.5)*1.4+(mid-.5)*1.2);   // broken rock lies on their uneven tops
   float side=min(s-left,right-s)*wide, over=(s-left)/(right-left)*2.-1.;
   // Pieces have fallen out of many columns, so some stand further back than their neighbours, and in their shade
   float piece=floor(vP.z/6.+h3(vec3(i,layer,5.))*9.), back=h3(vec3(i,piece,layer)), beside=h3(vec3(i+sign(over),floor(vP.z/6.+h3(vec3(i+sign(over),layer,5.))*9.),layer));
   float gap=smoothstep(.16,.0,side)*mix(.55,1.,back), shade=smoothstep(.0,.5,back-beside)*smoothstep(-.2,1.,abs(over));
-  float joint=smoothstep(.035,.0,abs(fract(vP.z/mix(.35,.6,back)+back*31.)-.5)*mix(.35,.6,back))*close*.5;
-  vec3 bent=vP+(vec3(n3(vP*1.3),n3(vP*1.3+5.),n3(vP*1.3+9.))-.5)*1.1; vec4 large=block(bent*vec3(.55,.55,.33)), small=block(bent*vec3(1.7,1.7,1.05)+large.xyz);
-  float cracks=max(smoothstep(.2,.0,large.w)*.8,smoothstep(.22,.0,small.w)*.55*smoothstep(.3,.6,n3(vP*.6+2.)));
-  vec3 rough=(large.xyz*1.3+small.xyz*1.4)*near+(vec3(fine,n3(vP*2.9+9.),n3(vP*2.9+4.))-.5)*.7*near+(vec3(n3(vP*9.),n3(vP*9.+9.),n3(vP*9.+4.))-.5)*.5*close;
+  float joint=smoothstep(.035,.0,abs(fract(vP.z/mix(.35,.6,back)+back*31.)-.5)*mix(.35,.6,back))*close*.4;
+  float bands=vSplit>.75?n3(vec3(i*7.,layer,vP.z*9.+n3(vP*2.)*2.))*close:0.; joint*=vSplit>.75?step(.75,h3(vec3(i,floor(vP.z/mix(.35,.6,back)+back*31.),4.))):1.;
+  vec3 bent=vP+(vec3(n3(vP*1.3),n3(vP*1.3+5.),n3(vP*1.3+9.))-.5)*1.1; vec4 large=block(bent*vec3(.55,.55,.33)), small=block(bent*vec3(1.7,1.7,1.05)+large.xyz), chips=close>0.?block(mix(vP,bent,.12)*vec3(4.6,4.6,3.4)):vec4(0.,0.,0.,1.);
+  float cracks=max(smoothstep(.2,.0,large.w)*.8,smoothstep(.22,.0,small.w)*.55*smoothstep(.3,.6,n3(vP*.6+2.))*mix(1.,.6,close)); cracks=max(cracks,smoothstep(.2,.0,chips.w)*.5*close);
+  vec3 rough=(large.xyz*1.3+small.xyz*1.4+chips.xyz*1.5*close)*near+(vec3(fine,n3(vP*2.9+9.),n3(vP*2.9+4.))-.5)*.7*near+(vec3(n3(vP*9.),n3(vP*9.+9.),n3(vP*9.+4.))-.5)*.5*close;
   vec3 upright=vec3(along*over*1.1*near+n.xy*(back-.5)*.4*near,0.)+(vec3(n3(vP*5.),n3(vP*5.+9.),n3(vP*5.+4.))-.5)*.35*close;
   vec3 t=normalize(n+mix(rough,upright,columns));
   float lit=clamp((.42+max(dot(t,uSun),0.))/(.42+max(dot(n,uSun),0.)),.35,1.7);
   // Weather: dark and rusty streaks run down the face, and pale lichen grows in spots
   float streak=n3(vP*vec3(.7,.7,.05)), rust=smoothstep(.5,.85,n3(vP*vec3(.5,.5,.05)+11.))*smoothstep(.45,.75,n3(vP*.045+3.)), pale=smoothstep(.55,.75,fine*.55+mid*.45+(n3(vP*7.)-.5)*.3*close);
   vec3 c=vC.rgb*mix(1.,lit,far)*(.62+.45*streak+.35*big);
-  c*=mix(1.,mix((1.-.5*cracks)*(1.+.3*(large.x+small.y)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back),columns),near);
+  c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(.3,.1,close)*(large.x+small.y)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
   c=mix(c,c*vec3(1.2,.98,.82),rust*.8); c=mix(c,dot(vC.rgb,vec3(.42))*vec3(1.18,1.17,1.1)*lit,pale*mix(.42,.3,columns));
   // Grass is tufted, and hangs over the rock below it with a line of shade
   float tuft=n3(vP*vec3(1.7,1.7,1.1))*.6+n3(vP*5.5)*.4; vec3 grass=vE*(.72+.5*tuft)*mix(1.,.72,smoothstep(.12,.32,bare)*near);
@@ -67,6 +71,7 @@ export async function loadCliffs() {
     earth = unpack(J.earth ?? J.colour, Uint8Array), // a landscape made before 29 December 2026 has none
     rock = unpack(J.rock, Uint8Array),
     columns = unpack(J.columns ?? J.rock, Uint8Array),
+    below = J.below && unpack(J.below, Int8Array),
     group = new THREE.Group(),
     side = J.square + 1,
     mat = new THREE.ShaderMaterial({
@@ -77,7 +82,12 @@ export async function loadCliffs() {
       polygonOffset: true, // in front of the ground where the two run into each other
       polygonOffsetFactor: -1,
       polygonOffsetUnits: -4,
-      uniforms: U,
+      uniforms: {
+        ...U,
+        uReach: { value: J.reach ?? 1 },
+        uWide: { value: J.wide ?? 0.7 },
+        uLean: { value: new THREE.Vector2(0, -0.1) },
+      },
     }),
     squares = J.squares.map(([left, up, first, count]) => {
       const p = new Float32Array(count * 3),
@@ -94,7 +104,7 @@ export async function loadCliffs() {
           y = at[i * 2 + 1],
           z = J.low + height[i] / 100;
         p.set([...toFlat(J.west + (left + x) * J.size, J.north + (up - y) * J.size), z], k * 3);
-        n.set([lean[i * 2], lean[i * 2 + 1], columns[i] >> 1, 0], k * 4);
+        n.set([lean[i * 2], lean[i * 2 + 1], columns[i] >> 1, below ? below[i] : 127], k * 4);
         c.set([colour[i * 3], colour[i * 3 + 1], colour[i * 3 + 2], rock[i]], k * 4);
         place[y * side + x] = k;
         low = Math.min(low, z);
