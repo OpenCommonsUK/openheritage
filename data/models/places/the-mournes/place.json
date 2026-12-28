@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "crs": "EPSG:2157",
+  "origin": [736500, 828200],
+  "extent": [733800, 825500, 739300, 830900],
+  "core": [738200, 826600, 739200, 827600],
+  "view": {"center": [-5.915, 54.188], "zoom": 12.6, "pitch": 62, "bearing": 215},
+  "sentinel": {
+    "spring": "S2B_29UPA_20260429_0_L2A",
+    "summer": "S2B_29UPA_20260708_0_L2A",
+    "autumn": "S2B_29UPA_20240906_0_L2A",
+    "winter": "S2B_29UPA_20260228_0_L2A"
+  },
+  "sun": {"azimuth": 130, "altitude": 38},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "guide": [
+    "slieve-donard",
+    "summit-tower",
+    "great-cairn",
+    "lesser-cairn",
+    "mourne-wall",
+    "the-saddle",
+    "slieve-commedagh",
+    "glen-river",
+    "ice-house",
+    "donard-forest",
+    "donard-park",
+    "brandy-pad",
+    "bloody-bridge",
+    "coast-path"
+  ],
+  "walks": [
+    {"id": "slieve-donard-trail", "name": "Slieve Donard Trail", "osm": "r19612766"},
+    {"id": "glen-river-trail", "name": "Glen River Trail", "osm": "r15630733"},
+    {"id": "granite-trail", "name": "Granite Trail", "osm": "r20050013"},
+    {"id": "bloody-bridge-river-walk", "name": "Bloody Bridge River Walk", "osm": "r20050011"},
+    {"id": "coastal-path-walk", "name": "Coastal Path Walk", "osm": "r20050012"}
+  ],
+  "photos": {"most": 42}
+}
