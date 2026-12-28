@@ -1,12 +1,20 @@
 // Ground height anywhere: 2 m laser survey in the place, coarser radar heights around it and for the rest of the country.
-import { F, toGrid, pixels } from './frame.js';
+// The page uses it to stand things on the ground, and tile-worker.js to make the map's hills.
+import { F, toGrid } from './flat.js';
 let est, wide, nat, ext;
-function heights(img) {
-  const n = img.width * img.height,
-    a = new Float32Array(n),
-    d = img.data;
-  for (let i = 0; i < n; i++) a[i] = (d[i * 4] * 256 + d[i * 4 + 1]) / 10 - 50;
-  return { a, w: img.width, h: img.height };
+// Heights are kept as they are stored, in tenths of a metre above -50 m, because there are millions of them.
+async function heights(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} ${r.status}`);
+  const bmp = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }),
+    { width: w, height: h } = bmp,
+    g = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true });
+  g.drawImage(bmp, 0, 0);
+  bmp.close();
+  const d = g.getImageData(0, 0, w, h).data,
+    a = new Uint16Array(w * h);
+  for (let i = 0; i < a.length; i++) a[i] = d[i * 4] * 256 + d[i * 4 + 1];
+  return { a, w, h };
 }
 function bil(g, c, r) {
   c = Math.min(Math.max(c, 0), g.w - 1.001);
@@ -17,15 +25,12 @@ function bil(g, c, r) {
     fr = r - r0,
     i = r0 * g.w + c0,
     a = g.a;
-  return (a[i] * (1 - fc) + a[i + 1] * fc) * (1 - fr) + (a[i + g.w] * (1 - fc) + a[i + g.w + 1] * fc) * fr;
+  return ((a[i] * (1 - fc) + a[i + 1] * fc) * (1 - fr) + (a[i + g.w] * (1 - fc) + a[i + g.w + 1] * fc) * fr) / 10 - 50;
 }
-export async function loadTerrain(extent) {
+export const readTerrain = (urls) => Promise.all(urls.map(heights));
+export function setTerrain(extent, grids) {
   ext = [extent[0] - F.origin[0], extent[1] - F.origin[1], extent[2] - F.origin[0], extent[3] - F.origin[1]];
-  [est, wide, nat] = (
-    await Promise.all(
-      ['landscape/ground.png', 'landscape/ground-around.png', 'landscape/ground-nation.png'].map((f) => pixels(f)),
-    )
-  ).map(heights);
+  [est, wide, nat] = grids;
 }
 export function elevGrid(x, y) {
   // local grid metres
