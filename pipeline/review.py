@@ -46,7 +46,21 @@ BASES = (
     ("recorded", "Written down somewhere"),
     ("measured", "Measured"),
 )
-NEEDS_NONE = {"name", "group", "building", "osm", "listing", "wikidata", "ele", "how", "evidence", "events", "photos", "view", "ground_view"}
+NEEDS_NONE = {
+    "name",
+    "group",
+    "building",
+    "osm",
+    "listing",
+    "wikidata",
+    "ele",
+    "how",
+    "evidence",
+    "events",
+    "photos",
+    "view",
+    "ground_view",
+}
 KINDS = (
     ("photos.csv", "the photographs"),
     ("wildlife.csv", "the wildlife"),

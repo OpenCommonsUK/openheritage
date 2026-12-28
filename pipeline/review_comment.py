@@ -65,6 +65,8 @@ def comment(facts, code=False, link=None):
             first.append(f"- {words}: {', '.join(names[:12])}{f' and {len(names) - 12} more' if len(names) > 12 else ''}.")
     out += ["**Look at these first**", "", *first, ""] if first else ["Nothing stands out.", ""]
     for place in facts["places"]:
+        if len(facts["places"]) > 1:
+            out += [f"#### `{place['id']}`", ""]
         standing = [each for each in place["buildings"] if not each["former"]]
         if standing and place["survey"] == "none":
             out += [f"There is no laser survey of these buildings in `{place['id']}`, so only photographs can check them.", ""]
