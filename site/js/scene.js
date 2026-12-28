@@ -52,13 +52,13 @@ export async function loadScene(opt, place, step) {
   water.frustumCulled = false;
   water.renderOrder = 4;
   scene.add(water);
-  step('water');
+  step();
   built = await loadBuilt(opt.texture);
   scene.add(built.group);
-  step('buildings');
+  step();
   plants = await loadPlants(opt, place.plants);
   scene.add(plants.group);
-  step('plants');
+  step();
   // Draw it all once while the map is still far away. The graphics card has a lot to get ready the first time, and
   // the map would stop for that just as it arrives.
   plants.rehearse();

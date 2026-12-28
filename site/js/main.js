@@ -28,12 +28,14 @@ let D, map, W, opt, FE, TH;
 
 const step = (() => {
   let n = 0;
-  const all = 7;
-  return (t) => {
-    n++;
-    $('loadbar').style.width = Math.min(100, 4 + (n / all) * 96) + '%';
+  const all = 5,
+    show = (done) => ($('loadbar').style.width = Math.min(100, 4 + (done / all) * 96) + '%');
+  const next = (t) => {
+    show(++n);
     $('loadtext').textContent = t;
   };
+  next.part = (tiles) => show(n + tiles / (tiles + 12)); // nobody knows how many there will be
+  return next;
 })();
 function lockWebgl() {
   try {
@@ -87,16 +89,23 @@ async function start() {
   setFrame(D.frame);
   whenSwitch();
   await startTiles(D.extent, phone);
-  step('Loading the map');
+  const scones = D.organisations?.some((o) => o.id === 'national-trust');
+  step(scones ? 'Baking the scones' : 'Loading the map');
   const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
     blank = () => createImageBitmap(new ImageData(1, 1));
+  let count = 0,
+    loading = true;
+  const got = (data) => {
+    if (loading) step.part(++count);
+    return { data };
+  };
   ml.addProtocol('ground', async (r, { signal }) => {
     const [z, x, y, s] = part(r.url);
-    return { data: (await groundTile(+z, +x, +y, s, signal)) ?? (await blank()) };
+    return got((await groundTile(+z, +x, +y, s, signal)) ?? (await blank()));
   });
   ml.addProtocol('hills', async (r, { signal }) => {
     const [z, x, y] = part(r.url);
-    return { data: await hillTile(+z, +x, +y, signal) };
+    return got(await hillTile(+z, +x, +y, signal));
   });
   const empty = { type: 'FeatureCollection', features: [] };
   map = new ml.Map({
@@ -176,6 +185,7 @@ async function start() {
     },
   });
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
+  compass();
   map.touchZoomRotate.enable();
   map.keyboard.enable();
   map.getCanvas().setAttribute('aria-label', 'Map. Arrow keys move, plus and minus zoom, Shift with arrow keys turns and tilts.');
@@ -193,20 +203,15 @@ async function start() {
     $('loadtext').textContent = 'The graphics card ran out of room. Reload the page to carry on.';
   });
   await new Promise((r) => map.once('load', r));
+  loading = false;
   step('Planting the trees');
   opt = phone
     ? { shadow: 1024, texture: 256, leafSize: 128, near: 65, mid: 290, far: 1200, herb: 130 }
     : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260 };
   far();
   map.addLayer(layer);
-  const scones = D.organisations?.some((o) => o.id === 'national-trust');
-  let baked = 0; // when the scones have been in for long enough to read about. The map doesn't wait for them.
   const [w, fe, tags] = await Promise.all([
-    loadScene(opt, D, (done) => {
-      if (done === 'water' || !scones) return step('Putting up the buildings');
-      baked ||= performance.now() + 2500;
-      step('Baking the scones');
-    }),
+    loadScene(opt, D, () => step('Putting up the buildings')),
     json('landscape/features.json'),
     json('landscape/buildings.json'),
   ]);
@@ -214,7 +219,7 @@ async function start() {
   FE = fe;
   prepare(FE, tags, D, W.built);
   far();
-  setTimeout(() => ($('load').hidden = true), Math.max(0, baked - performance.now()));
+  $('load').hidden = true;
   pace();
   window.heritage = { map, W, S, go, open, view, D };
   if (S.past) {
@@ -257,6 +262,25 @@ function go(v, ms = 3200) {
     to = { ...v, zoom: v.zoom - back, padding: pad() };
   if (still.matches) map.jumpTo(to);
   else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
+}
+// The compass faces north and looks straight down, and a second press goes back to how the map was turned before.
+function compass() {
+  let before = null;
+  map.resetNorthPitch = () => {
+    const now = { bearing: map.getBearing(), pitch: map.getPitch() },
+      flat = Math.abs(now.bearing) < 0.5 && now.pitch < 0.5,
+      to = before || (flat ? { bearing: D.view.bearing, pitch: D.view.pitch } : { bearing: 0, pitch: 0 });
+    before = before || flat ? null : now;
+    map.easeTo({ ...to, duration: 1000 }, { compass: true });
+  };
+  const turned = (e) => {
+    if (!e.compass) before = null;
+  };
+  map.on('rotatestart', turned);
+  map.on('pitchstart', turned);
+  const button = document.querySelector('.maplibregl-ctrl-compass');
+  button.title = 'Face north, or turn back';
+  button.setAttribute('aria-label', button.title);
 }
 // steady the frame rate on slower machines by drawing a little less
 function pace() {
