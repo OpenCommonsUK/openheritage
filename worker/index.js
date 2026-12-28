@@ -25,7 +25,7 @@ const DATA = {
   'buildings.glb': 'model',
   'former-buildings.glb': 'model',
 };
-const OSM = /^[nwr]\d+$/; // anything else on the map can be opened by its OpenStreetMap id
+const UNNAMED = /^([nwr]\d+|os-\d+-\d+)$/; // anything else on the map can be opened by its OpenStreetMap id, or ours
 const HOUR = 'public, max-age=3600';
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
@@ -205,7 +205,7 @@ async function page(request, env, slug, latest, id) {
   } = (await built('pages.json')) || { place: await built('page.json'), things: {}, walks: {} };
   const [of, key] = id?.startsWith('walk/') ? [walks, id.slice(5)] : [things, id];
   const thing = id === 'sources' ? about : key && Object.hasOwn(of, key) ? of[key] : null;
-  if (id && !thing && !OSM.test(id)) return missing(new URL(request.url));
+  if (id && !thing && !UNNAMED.test(id)) return missing(new URL(request.url));
   const { name, description, schema_org } = thing || place;
   const home = `https://openheritage.uk/place/${slug}`,
     url = thing ? `${home}/${id}` : home, // what is only known by its OpenStreetMap id counts as part of the place

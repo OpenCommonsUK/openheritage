@@ -30,7 +30,7 @@ def _outline(place, building):
     if building.model and not building.on_top:
         return _from_above(place, building) or geometry
     if geometry["type"] == "Point":
-        return surveyed([part for osm in building.osm for part in place.survey_of(osm)]) or geometry
+        return surveyed([part for osm in building.outlines for part in place.survey_of(osm)]) or geometry
     return geometry
 
 

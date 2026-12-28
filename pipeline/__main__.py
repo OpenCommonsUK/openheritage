@@ -38,7 +38,7 @@ def main():
     start = commands.add_parser("start", help="begin a new building or a new place")
     start.add_argument("place", help="a slug from data/places.geojson, such as clumber-park")
     start.add_argument("building", nargs="?", help="a plain name for its file, such as palm-house. Leave it out to begin a place")
-    start.add_argument("--osm", metavar="ID", help="the building's OpenStreetMap id, such as w135476274")
+    start.add_argument("--osm", metavar="ID", help="the building's id in buildings.geojson, or on OpenStreetMap, such as w135476274")
     start.add_argument(
         "--at", nargs=2, type=float, metavar=("LATITUDE", "LONGITUDE"), help="where it is, if it isn't on OpenStreetMap"
     )

@@ -92,6 +92,11 @@ def features(path):
     return read(path)["features"] if path.exists() else []
 
 
+def outline_id(tags):
+    """The id of the outline that a measured building came from, on OpenStreetMap or on Ordnance Survey's open map."""
+    return tags.get("osm") or tags["openmap_local"]
+
+
 class Library:
     """Everything in data/models/shared, by folder name."""
 
@@ -191,6 +196,11 @@ class Building:
         return [osm for each in (self.tags, *self.parts.values()) if "osm" in each for osm in each["osm"].split(";")]
 
     @property
+    def outlines(self):
+        """The ids of every outline it covers, on OpenStreetMap or on Ordnance Survey's open map."""
+        return self.osm + [name for name in self.tags.get("openmap_local", "").split(";") if name]
+
+    @property
     def on_top(self):
         """Whether this adds to the surveyed shape instead of replacing it."""
         return self.model.get("on_top_of_survey", False)
@@ -234,8 +244,8 @@ class Place:
 
     @cached_property
     def replaced(self):
-        """OpenStreetMap ids whose surveyed shape gives way to a building's own."""
-        return {osm for b in self.buildings if b.model and not b.former and not b.on_top for osm in b.osm}
+        """Ids of the outlines whose surveyed shape gives way to a building's own."""
+        return {osm for b in self.buildings if b.model and not b.former and not b.on_top for osm in b.outlines}
 
     @cached_property
     def outlines(self):
@@ -244,10 +254,10 @@ class Place:
 
     @cached_property
     def measured(self):
-        """Every building the laser survey measured, by OpenStreetMap id. A part with an id of its own is one too."""
+        """Every building the laser survey measured, by the id of its outline. A part with an id of its own is one too."""
         found = {}
         for feature in features(self.folder / "buildings.geojson"):
-            found.setdefault(feature["properties"]["osm"], []).append(feature)
+            found.setdefault(outline_id(feature["properties"]), []).append(feature)
         return found
 
     @cached_property
@@ -262,7 +272,7 @@ class Place:
             f
             for found in self.measured.values()
             for f in found
-            if osm in (f["properties"]["osm"], f["properties"].get("part_of"))
+            if osm in (outline_id(f["properties"]), f["properties"].get("part_of"))
         ]
 
     @cached_property
