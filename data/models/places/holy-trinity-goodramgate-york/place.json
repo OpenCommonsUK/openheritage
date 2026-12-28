@@ -7,7 +7,7 @@
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "brick", "roof": "roof_tiles"},
   "view": {"center": [-1.080389, 53.96104], "zoom": 17.7, "pitch": 60, "bearing": -20},
-  "guide": ["church", "churchyard-gateway", "lady-row"],
+  "guide": ["church", "churchyard", "churchyard-gateway", "lady-row"],
   "laser": {"survey": 2022, "flights": [2021]},
   "sentinel": {
     "spring": "S2C_30UXE_20260525_0_L2A",

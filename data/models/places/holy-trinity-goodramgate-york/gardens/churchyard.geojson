@@ -1,0 +1,182 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "churchyard",
+  "drawn_as_in": "2019",
+  "how": "The edge and paths are from OpenStreetMap. The brightness of the laser survey shows the same paths. The grass and the two flower beds are drawn from photographs, and what grows in the beds is a guess. The trees stand where the laser survey found them, with its heights, and their kinds are mostly guesses.",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "guess"},
+    "heights": {"basis": "guess"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "edge",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.08055422, 53.96094591], [-1.08060536, 53.96091377], [-1.08056862, 53.96089623], [-1.08054271, 53.96091391],
+            [-1.08033974, 53.96081875], [-1.08016625, 53.96076119], [-1.08009218, 53.96073888], [-1.08006768, 53.96076797],
+            [-1.08014557, 53.96078629], [-1.08007056, 53.96108069], [-1.08006298, 53.96112435], [-1.08010937, 53.96113255], [-1.080287, 53.96118866],
+            [-1.08038957, 53.96122313], [-1.08043868, 53.9612446], [-1.08059149, 53.96114311], [-1.08056529, 53.96113213], [-1.08071227, 53.96103599],
+            [-1.08055422, 53.96094591]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline", "osm": "w128178958"}
+    },
+    {
+      "type": "Feature",
+      "id": "east-lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.08014785, 53.96079161], [-1.0800691, 53.96107757], [-1.08006786, 53.96111139], [-1.08011634, 53.96112779], [-1.08029198, 53.96118526],
+            [-1.08039556, 53.96121905], [-1.08043675, 53.96123767], [-1.08057629, 53.96114249], [-1.08055553, 53.96113191],
+            [-1.08070367, 53.96103636], [-1.08055385, 53.96095166], [-1.08052893, 53.96096866], [-1.080381, 53.96094314], [-1.08032741, 53.96094671],
+            [-1.08030221, 53.96093505], [-1.08031855, 53.96091428], [-1.08014785, 53.96079161]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "west-lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.08033659, 53.96081952], [-1.08018323, 53.96076748], [-1.08016329, 53.96078107], [-1.08033369, 53.9609012], [-1.08037002, 53.96090666],
+            [-1.08044604, 53.96090977], [-1.08052405, 53.96091152], [-1.08033659, 53.96081952]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "gate-path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.08007657, 53.96075824], [-1.08014232, 53.96078874], [-1.08032174, 53.9609146], [-1.08033923, 53.96090592], [-1.0801591, 53.96077958],
+            [-1.08009074, 53.96074766], [-1.08007657, 53.96075824]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "porch-paving",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.08037102, 53.96090598], [-1.080335, 53.96090306], [-1.08031955, 53.9609136], [-1.08030436, 53.96093496], [-1.08032841, 53.96094603],
+            [-1.08036791, 53.96092459], [-1.08039376, 53.9609152], [-1.08037102, 53.96090598]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "hornpot-path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.08038254, 53.96091667], [-1.08044863, 53.96092409], [-1.0805374, 53.96093059], [-1.08058996, 53.96090759], [-1.08057695, 53.96089762],
+            [-1.08053333, 53.96091824], [-1.08045193, 53.96091166], [-1.08038653, 53.96090431], [-1.08038254, 53.96091667]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "chapel-bed",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0802613, 53.96101517], [-1.0802015, 53.96105597], [-1.08021648, 53.96106361], [-1.08027629, 53.96102282], [-1.0802613, 53.96101517]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 0.8}, {"plant": "geranium"}], "layout": {"pattern": "drifts", "spacing": 0.7}}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-bed",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.08025169, 53.96090217], [-1.08021007, 53.96089758], [-1.08020671, 53.96090537], [-1.08024213, 53.96092106], [-1.08025638, 53.9609402],
+            [-1.08027326, 53.96093693], [-1.080276, 53.96092407], [-1.08025169, 53.96090217]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "lavender"}, {"plant": "sage"}, {"plant": "geranium"}], "layout": {"pattern": "drifts", "spacing": 0.5}}
+    },
+    {
+      "type": "Feature",
+      "id": "hawthorn",
+      "geometry": {"type": "Point", "coordinates": [-1.08027631, 53.9609266]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 7.9, "spread": 6.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cherry-by-lady-row",
+      "geometry": {"type": "Point", "coordinates": [-1.08014274, 53.96097374]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cherry", "height": 9.8, "spread": 8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "yard-tree-south",
+      "geometry": {"type": "Point", "coordinates": [-1.08012422, 53.96092866]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 8, "spread": 7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "weeping-tree",
+      "geometry": {"type": "Point", "coordinates": [-1.08033327, 53.96084515]},
+      "properties": {"kind": "plants", "plants": [{"plant": "silver-birch", "height": 5.5, "spread": 6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-north-1",
+      "geometry": {"type": "Point", "coordinates": [-1.08060885, 53.96107355]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 7.6, "spread": 6.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-north-2",
+      "geometry": {"type": "Point", "coordinates": [-1.08063551, 53.96104437]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 7.2, "spread": 5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-north-3",
+      "geometry": {"type": "Point", "coordinates": [-1.0805569, 53.96112548]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 7.2, "spread": 5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-east-1",
+      "geometry": {"type": "Point", "coordinates": [-1.08035735, 53.96119839]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 4.6, "spread": 4.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-east-2",
+      "geometry": {"type": "Point", "coordinates": [-1.0802684, 53.96117799]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 3.6, "spread": 4}]}
+    }
+  ]
+}

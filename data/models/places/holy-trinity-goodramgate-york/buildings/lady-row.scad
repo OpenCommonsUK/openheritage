@@ -13,7 +13,7 @@ FRAME = "white-paint";
 BASE = -0.6;
 
 // ------------------------------------------------------------------ Sizes
-SOUTH = 0.7;                     // the south end
+SOUTH = -0.5;                    // the south end, before it is cut at a slant
 STEP = 24.5;                     // where the taller houses, 60 and 62, begin
 CORNER = 36.4;                   // the end of the front of 60
 NORTH = 39.4;                    // the end of the piece set back beside it
@@ -29,6 +29,12 @@ TALL_FRONT = -0.15;
 
 FRONT = [[0, 0], [1, 0]];        // on the ground floor
 REAR = [[0, BACK], [-1, BACK]];  // where x runs the other way
+
+// The south wall leans away from the street, so the back is a metre shorter than the front.
+module slant() difference() {
+  children();
+  translate([0, 0, -2]) linear_extrude(20) polygon([[-3, -3], [-0.4, -3], [1.45, 7], [-3, 7]]);
+}
 
 module along(x0, x1) translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) children();
 module front(x, z, y = 0) translate([x, y, z]) children();
@@ -64,8 +70,8 @@ module tiles(r, thick = 0.12) polygon([[r[0], r[1] - thick], [r[2], r[3] - thick
 module row() {
   openings() {
     union() {
-      material(PLASTER) along(SOUTH, STEP) gable([LOW_ROOF[0], LOW_ROOF[1] - 0.1, LOW_ROOF[2], LOW_ROOF[3] - 0.1, LOW_ROOF[4], LOW_ROOF[5] - 0.1]);
-      material(BRICK) box([SOUTH, BACK - 0.05, BASE], [STEP - 6.6, BACK + 0.03, 2.4]);   // the back is brick below, except at 64
+      material(PLASTER) slant() along(SOUTH, STEP) gable([LOW_ROOF[0], LOW_ROOF[1] - 0.1, LOW_ROOF[2], LOW_ROOF[3] - 0.1, LOW_ROOF[4], LOW_ROOF[5] - 0.1]);
+      material(BRICK) slant() box([SOUTH, BACK - 0.05, BASE], [STEP - 6.6, BACK + 0.03, 2.4]);   // the back is brick below, except at 64
     }
     // Ground floor, from the south: 72, the three bays of 70, 68 with 66, and 64
     front(1.05, 0.9) panes(0.45, 1.2, 1, 1);
@@ -102,7 +108,7 @@ module row() {
     rear(17, 3.2) panes(0.4, 0.5, 1, 1);
     rear(21, 0.9) panes(1, 1, 3, 2);
   }
-  material(TILE) along(SOUTH - 0.1, STEP) tiles(LOW_ROOF);
+  material(TILE) slant() along(SOUTH, STEP) tiles(LOW_ROOF);
   // The chimneys, one between 70 and 72 and one on 64
   translate([5.95, 2.4, 7.4]) chimney([0.9, 0.7], 1.8, pots = 2);
 }
