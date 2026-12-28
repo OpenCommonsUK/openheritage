@@ -145,12 +145,17 @@ class Place:
         return {osm for b in self.buildings if not b.former and not b.on_top for osm in b.osm}
 
     @cached_property
-    def surveyed(self):
-        """Surveyed buildings by OpenStreetMap id, without the replaced ones."""
+    def measured(self):
+        """Every building the laser survey measured, by OpenStreetMap id."""
         found = {}
         for feature in features(self.folder / "buildings.geojson"):
             found.setdefault(feature["properties"]["osm"], []).append(feature)
-        return {osm: parts for osm, parts in found.items() if osm not in self.replaced}
+        return found
+
+    @cached_property
+    def surveyed(self):
+        """The measured buildings that are drawn as they were measured."""
+        return {osm: parts for osm, parts in self.measured.items() if osm not in self.replaced}
 
     @cached_property
     def barriers(self):

@@ -5,6 +5,7 @@ import json
 
 import numpy as np
 
+from .downloads import attribution, write_downloads
 from .gltf import write_glb
 from .page import write_page
 from .place import PLACES, ROOT, Place
@@ -27,6 +28,7 @@ def build(slug):
     folder = BUILD / slug
     folder.mkdir(parents=True, exist_ok=True)
     written = [write_page(folder / "page.json", place, scene), write_map_model(folder / "built.json", scene)]
+    written += write_downloads(folder, place)
     extras = {b.id: {**{k: b.tags[k] for k in ("name", "how", "guessed")}, **b.ids} for b in place.buildings}
     standing = [name for name in dict.fromkeys(scene.mesh.ids) if not name.startswith("former-")]
     former = [name for name in dict.fromkeys(scene.mesh.ids) if name.startswith("former-")]
@@ -40,8 +42,7 @@ def build(slug):
 
 def notice(place):
     """The credits every copy of a model has to carry."""
-    credits = dict.fromkeys(s["credit"] for s in place.package["sources"] if "credit" in s)
-    return "OpenHeritage contributors, Open Database License 1.0. " + " ".join(c.rstrip(".") + "." for c in credits)
+    return f"Open Database License 1.0. {attribution(place.package['sources'])}"
 
 
 def write_map_model(path, scene):

@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // openheritage.uk: the files in site/, each place's page, and data at addresses that stay the same.
+  "name": "openheritage",
+  "main": "worker/index.js",
+  "account_id": "211195b9bf606f797a6d2dbc0bf41791",
+  "compatibility_date": "2026-12-17",
+  // Logs keep 1 request in 10.
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 },
+  // An edge cache in front of the Worker, driven by each answer's cache-control header. A deploy starts it cold.
+  "cache": { "enabled": true },
+  "workers_dev": false,
+  "routes": [{ "pattern": "openheritage.uk", "custom_domain": true }],
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/"] },
+  "r2_buckets": [{ "binding": "BUILDS", "bucket_name": "openheritage-builds" }],
+  // The same bucket's own address, where the map gets the big files. `npm run dev` leaves it out.
+  "vars": { "FILES": "https://files.openheritage.uk" }
+}

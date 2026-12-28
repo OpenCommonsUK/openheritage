@@ -19,7 +19,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self, path):
         parts = [p for p in unquote(urlsplit(path).path).split("/") if p not in ("", ".", "..")]
         root = SITE
-        if parts[:1] == ["places"]:
+        if parts[:1] != ["places"]:
+            return str(root.joinpath(*parts))
+        if len(parts) == 2 and (BUILD / parts[1] / "latest.json").is_file():
+            parts = []  # a place's own address shows the map, as worker/index.js does on openheritage.uk
+        elif len(parts) == 2 and parts[1].endswith(".json"):
+            root, parts = BUILD, [parts[1].removesuffix(".json"), "place.json"]
+        else:
             root, parts = BUILD, parts[1:]
         return str(root.joinpath(*parts))
 

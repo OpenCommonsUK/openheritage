@@ -1,6 +1,6 @@
 // The map of one place, its lists, and what happens when something is tapped.
-import * as ml from '../lib/maplibre-gl.js';
-import { PLACE, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
+import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
+import { PLACE, REPOSITORY, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
 import { loadTerrain, demTile, elevFlat, elevGrid } from './terrain.js';
 import { loadGround, groundTile } from './ground.js';
 import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
@@ -84,7 +84,6 @@ async function start() {
     const [z, x, y] = part(r.url);
     return { data: await demTile(+z, +x, +y) };
   });
-  ml.setWorkerUrl(new URL('../lib/maplibre-gl-worker.js', import.meta.url).href);
   const empty = { type: 'FeatureCollection', features: [] };
   map = new ml.Map({
     container: 'map',
@@ -127,28 +126,28 @@ async function start() {
           type: 'fill',
           source: 'sel',
           filter: ['==', ['geometry-type'], 'Polygon'],
-          paint: { 'fill-color': '#d3e65c', 'fill-opacity': 0.22 },
+          paint: { 'fill-color': '#1a5fb4', 'fill-opacity': 0.3 },
         },
         {
           id: 'sel-line',
           type: 'line',
           source: 'sel',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': '#d3e65c', 'line-width': 4 },
+          paint: { 'line-color': '#fff', 'line-width': 4 },
         },
         {
           id: 'walk-case',
           type: 'line',
           source: 'walk',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': '#15402f', 'line-width': 9 },
+          paint: { 'line-color': '#fff', 'line-width': 9 },
         },
         {
           id: 'walk',
           type: 'line',
           source: 'walk',
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': '#ffe14d', 'line-width': 5 },
+          paint: { 'line-color': '#1a5fb4', 'line-width': 5 },
         },
       ],
       terrain: { source: 'hills', exaggeration: 1 },
@@ -206,7 +205,7 @@ function pad() {
   return small.matches ? { left: 0, top: 0, right: 0, bottom: sheet() } : { left: 368, top: 0, right: 0, bottom: 0 };
 }
 function sheet() {
-  return small.matches ? Math.min($('panel').offsetHeight, innerHeight * 0.46) : 0;
+  return small.matches ? Math.min($('panel').offsetHeight, $('stage').clientHeight * 0.46) : 0;
 }
 function fit() {
   document.documentElement.style.setProperty('--sheet', $('panel').offsetHeight + 'px');
@@ -214,7 +213,7 @@ function fit() {
 }
 function far() {
   if (!opt) return;
-  const H = innerHeight;
+  const H = $('stage').clientHeight;
   opt.far = (phone ? 420 + H * 0.95 : 420 + H * 1.68) * (opt.cut || 1);
   if (W) {
     W.plants.mat.uniforms.uFar.value = opt.far;
@@ -223,7 +222,7 @@ function far() {
 }
 // Move the camera to a view, a little further out on smaller screens.
 function go(v, ms = 3200) {
-  const back = small.matches ? 0.75 : innerWidth < 1000 ? 0.35 : 0,
+  const back = small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0,
     to = { ...v, zoom: v.zoom - back, padding: pad() };
   if (still.matches) map.jumpTo(to);
   else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
@@ -312,8 +311,8 @@ function labels() {
 function place() {
   const z = map.getZoom(),
     used = [],
-    w = innerWidth,
-    h = innerHeight,
+    w = $('stage').clientWidth,
+    h = $('stage').clientHeight,
     x0 = small.matches ? 0 : 368,
     y1 = h - (small.matches ? $('panel').offsetHeight : 0),
     eye = view.eye;
@@ -468,8 +467,19 @@ function lists() {
   );
   box.append(
     el(
-      'div',
-      { className: 'foot' },
+      'section',
+      {},
+      el('h2', { textContent: 'Data' }),
+      el('p', { textContent: 'Facts, plants, sources and 3D models, for your own maps and programs.' }),
+      el(
+        'ul',
+        { className: 'data-links' },
+        el('li', {}, el('a', { className: 'format-json', href: `/places/${PLACE}.json`, textContent: 'JSON' })),
+      ),
+    ),
+    el(
+      'footer',
+      {},
       el('p', {
         textContent:
           'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
@@ -484,6 +494,9 @@ function lists() {
           onclick: () => open({ credits: 1 }),
         }),
       ),
+      el('p', {}, link('https://opencommons.uk/privacy#openheritage', 'Privacy')),
+      el('p', {}, '👋 ', link('https://jasoncartwright.com/', 'Jason Cartwright')),
+      el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),
     ),
   );
 }
@@ -497,17 +510,12 @@ const osmLinks = (ids) =>
   );
 const listLinks = (entries) => many((entries || []).map((n) => (listing(n) ? link(listing(n), n) : n)));
 const ending = (p) => `${p.former.end[0].toUpperCase() + p.former.end.slice(1)} in ${p.former.ended}`;
-// Opens an issue on GitHub with the name already filled in.
-const fix = (name) =>
-  el(
-    'p',
-    { className: 'fix' },
-    link(
-      'https://github.com/OpenCommonsUK/openheritage/issues/new?' +
-        new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name }),
-      'Suggest a fix',
-    ),
-  );
+// Opens an issue on GitHub with the name already filled in. Left out while the repository is private.
+const fix = (name) => {
+  if (!REPOSITORY) return '';
+  const about = new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name });
+  return el('p', { className: 'fix' }, link(`${REPOSITORY}/issues/new?${about}`, 'Suggest a fix'));
+};
 function table(rows) {
   const d = el('dl');
   for (const [k, v] of rows) if (v != null && v !== '') d.append(el('dt', { textContent: k }), el('dd', {}, v));
@@ -582,7 +590,7 @@ function close() {
   S.sel = null;
   $('detail').hidden = true;
   $('home').hidden = false;
-  $('scroll').scrollTop = S.top || 0;
+  $('main-content').scrollTop = S.top || 0;
   mark(null);
   if (S.walk) walk(null);
   place();
@@ -590,7 +598,7 @@ function close() {
 function open(q, move = true) {
   if (S.tour && !q.tour) stop();
   S.moved = true;
-  if ($('detail').hidden) S.top = $('scroll').scrollTop;
+  if ($('detail').hidden) S.top = $('main-content').scrollTop;
   const box = $('detail'),
     inn = el('div', { className: 'in' }),
     kids = [el('button', { className: 'back', type: 'button', textContent: `Back to ${D.name}`, onclick: close })];
@@ -808,7 +816,7 @@ function open(q, move = true) {
   sayWhen();
   box.hidden = false;
   $('home').hidden = true;
-  $('scroll').scrollTop = 0;
+  $('main-content').scrollTop = 0;
   if (small.matches && $('panel').classList.contains('down')) sheetTo('');
   if (map) place();
   if (q.key !== false) inn.querySelector('h2')?.focus({ preventScroll: true });
@@ -942,7 +950,7 @@ function tap(e) {
   if (!g) return;
   const site = D.guide.find((q) => q.former && within(g.at, q.former.plan));
   if (site) return open({ place: site.id, key: false }, false);
-  const px = (g.t / innerHeight) * 1.5,
+  const px = (g.t / $('stage').clientHeight) * 1.5,
     f = hit(flatToLngLat(g.at[0], g.at[1]), Math.max(2.5, px * 9));
   if (!f) return;
   const pl = D.guide.find((x) => split(x.osm).includes(f));
@@ -1298,5 +1306,5 @@ start().catch((e) => {
   $('load').hidden = false;
   $('loadtext').textContent = PLACE
     ? 'Something did not load, so the 3D map cannot be shown. Reload the page to try again.'
-    : 'No place was chosen. Add one to the end of the address, such as ?place=clumber-park';
+    : 'No place was chosen. Add one to the end of the address, such as /clumber-park';
 });

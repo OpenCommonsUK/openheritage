@@ -24,5 +24,5 @@ export function listing(entry) {
 export const SOFTWARE = [
   ['MapLibre GL JS 6.21.0', 'https://maplibre.org/', 'BSD 3-Clause'],
   ['three.js r187', 'https://threejs.org/', 'MIT'],
-  ['Cabin typeface', 'https://github.com/impallari/Cabin', 'SIL Open Font License 1.1'],
+  ['Inter typeface', 'https://rsms.me/inter/', 'SIL Open Font License 1.1'],
 ];

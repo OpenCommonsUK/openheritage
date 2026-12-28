@@ -26,7 +26,7 @@ python3 -m pipeline                 # lists the commands
 | `python3 -m pipeline check <place> --online` | Also asks OpenStreetMap whether the ids still exist |
 | `python3 -m pipeline preview <place> [<name> ...]` | Makes a 3D page and a picture of each building in `build/preview/` |
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
-| `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000`. Needs its ground, trees and photographs, which aren't published yet, so use `preview` for now |
+| `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/places/<place>`. Needs its ground, trees and photographs, which aren't published yet, so use `preview` for now |
 | `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code |
 
 ## Find your way

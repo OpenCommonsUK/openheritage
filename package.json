@@ -1,0 +1,14 @@
+{
+  "name": "openheritage",
+  "private": true,
+  "description": "openheritage.uk, on Cloudflare Workers and R2",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --var FILES:",
+    "deploy": "wrangler deploy",
+    "test": "node --test \"worker/*.test.js\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

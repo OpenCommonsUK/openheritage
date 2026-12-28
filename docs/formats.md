@@ -34,6 +34,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | --- | --- |
 | `page.json` | The guide, tour, photographs, credits and position, with dates written in words |
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
+| `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `built.json` | Which triangles belong to which building, and what to say about each |
 | `latest.json` | Which folder holds each kind of file. On the public map they are in [folders named by version](publishing.md) |
 | `landscape/` | The ground, trees, water and paths. Made by scripts that aren't in this repository yet |

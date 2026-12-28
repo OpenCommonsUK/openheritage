@@ -20,7 +20,10 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [schemas/](schemas) | A JSON Schema for every kind of file |
 | [pipeline/](pipeline) | The Python that checks the files and turns them into 3D |
 | [site/](site) | The map, and the page that previews a model |
+| [worker/](worker) | The part of [openheritage.uk](https://openheritage.uk) that runs on Cloudflare |
 | [docs/](docs) | [Shapes](docs/shapes.md), [file formats](docs/formats.md), [sources](docs/sources.md) and [reviewing](docs/reviewing.md) |
+
+To use the data in a map or program of your own, read [docs/data.md](docs/data.md).
 
 Finished models are built from these files after every merge and are never kept here. [docs/publishing.md](docs/publishing.md) says how.
 
