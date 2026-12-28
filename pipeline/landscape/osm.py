@@ -71,6 +71,11 @@ class Osm:
                 found[name] = self.area(name)
         return {name: shape for name, shape in found.items() if not shape.is_empty}
 
+    def parts(self):
+        """Every part of a building that is drawn by itself, by id."""
+        found = {name: self.area(name) for name in (*self.ways, *self.members) if "building:part" in self.tags[name]}
+        return {name: shape for name, shape in found.items() if "building" not in self.tags[name] and not shape.is_empty}
+
     def drawn_water(self, settings, box):
         """The lakes and rivers that a place's settings name, each cut off at the edge of the box."""
         names = settings.get("water", [])
