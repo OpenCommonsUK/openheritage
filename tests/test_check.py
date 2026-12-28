@@ -238,3 +238,21 @@ def test_a_place_can_have_names_in_other_languages(names, good):
     facts = {**causeway["properties"], "other_names": names}
     value = {"type": "FeatureCollection", "format": 2, "features": [{**causeway, "properties": facts}]}
     assert (schema.problems(value, "places") == []) == good
+
+
+@pytest.mark.parametrize(
+    "edit, words",
+    [
+        (lambda tags: tags["evidence"].pop("start_date"), "feature walled-garden, evidence: needs to say how 'start_date'"),
+        (lambda tags: tags["evidence"]["position"].update(sources=["a-book"]), "source 'a-book' isn't in this place's"),
+        (lambda tags: tags["evidence"].update(lawns={"basis": "guess"}), "is for 'lawns', which this file doesn't have"),
+        (lambda tags: tags.update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
+    ],
+)
+def test_the_guide_says_how_it_knows(folder, edit, words):
+    guide = json.loads((PLACES / "clumber-park/guide.geojson").read_text())
+    garden = next(f for f in guide["features"] if f["id"] == "walled-garden")
+    (folder / "guide.geojson").write_text(json.dumps({**guide, "features": [garden]}))
+    assert problems(folder) == ""
+    change(folder / "guide.geojson", lambda value: edit(value["features"][0]["properties"]))
+    assert words in problems(folder)

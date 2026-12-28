@@ -31,7 +31,7 @@ Every page describes itself in [schema.org](https://schema.org) terms, as JSON-L
 - **`part_of`** is the id of the bigger place that a place stands inside. **`old_ids`** are ids it used to have, for matching data you downloaded earlier.
 - **`websites`** are a place's pages on official websites, the main one for visitors first. Most places don't have theirs yet.
 - **`model`** is the name of the building's node in the `.glb` file.
-- **`evidence`** says how each thing about a building is known: `measured`, `recorded`, `photographs`, `typical` or `guess`, and from which sources in `credits.json`. `others` holds different answers from other sources.
+- **`evidence`** says how each thing about a building, garden or lake is known: `measured`, `recorded`, `photographs`, `typical` or `guess`, and from which sources in `credits.json`. `others` holds different answers from other sources.
 - **`guessed`** lists what shouldn't be relied on. It is a summary of `evidence`, and `how` says the same in a sentence or two.
 - **`events`** are what happened to a building after it was built, oldest first.
 - **`known`**, on plants, says how sure we are. The top of the file explains each value. Only "recorded" means that somebody noted that tree or row.
