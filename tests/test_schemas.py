@@ -57,6 +57,8 @@ def answers(tmp_path_factory):
     schemas = {address(path): read(path) for path in SCHEMAS.glob("*.schema.json")}
     files |= {name.removeprefix("/"): value for name, value in schemas.items()}
     asked = json.dumps({"files": files, "paths": [*FOLLOWS, *schemas]})
+    # The Worker is built with build/site-version.js, which wrangler and `npm test` write first. So do we.
+    subprocess.run(["node", str(ROOT / "worker" / "version.mjs")], check=True)
     command = ["node", str(ROOT / "tests" / "answers.mjs")]
     return json.loads(subprocess.run(command, input=asked, capture_output=True, text=True, check=True, encoding="utf-8").stdout)
 
