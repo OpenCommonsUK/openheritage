@@ -52,7 +52,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 - **`<slug>`** is the place's `id` in `data/places.geojson`.
 - **`<name>`** is a plain name in lower case with hyphens, such as `chapel` or `apleyhead-lodge`. It only has to be different from the others in the same place. If a building has no name, say what it is, such as `estate-workshops` or `estate-cottage-1`.
-- **The name is also the end of its address**, such as `openheritage.uk/place/clumber-park/chapel`, and so are the ids in `guide.geojson`. Walks are listed in `place.json`, and their addresses end in `walk/` and their id. Don't change one that is already published, or links to it will break. A building in `former/` has `former-` in front.
+- **The name is also the end of its address**, such as `openheritage.uk/place/clumber-park/chapel`, and so are the ids in `guide.geojson`. Walks are listed in `place.json`, and their addresses end in `walk/` and their id. Don't change one that is already published, or links to it will break. If a place's own id has to change, keep the old one in `old_ids`. A building in `former/` has `former-` in front.
 - **Ids go inside the file**, never in its name: `osm` for OpenStreetMap (`w135475998` for way 135475998, `r…` for a relation and `n…` for a node), `listing` for the official lists and `wikidata`. Give the ones that exist and leave out the rest. No two files in a place can have the same id.
 - The best example is [the chapel](data/models/places/clumber-park/buildings/chapel.geojson). The [sundial](data/models/places/clumber-park/buildings/sundial.geojson) is the shortest.
 
@@ -60,7 +60,7 @@ schemas/<kind>.schema.json             what each file can hold, field by field
 
 ## Correct a fact
 
-1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line.
+1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its pages on official websites go in `websites`, the main one for visitors first. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, with others beside it, such as `name:cy` for Welsh. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
 3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `sources`.
 4. Run `tidy`, then `check`.

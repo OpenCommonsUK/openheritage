@@ -16,13 +16,13 @@
           "type": {"const": "Feature"},
           "id": {
             "$ref": "common.schema.json#/$defs/slug",
-            "description": "Its slug, used in web addresses and as its folder name. It never changes once published."
+            "description": "Its slug, used in web addresses and as its folder name. If it has to change, keep the old one in old_ids."
           },
           "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "The place to send visitors to, or its middle."},
           "properties": {
             "type": "object",
             "properties": {
-              "name": {"type": "string", "minLength": 1, "description": "Its usual name."},
+              "name": {"type": "string", "minLength": 1, "description": "Its usual name in English, or its only name."},
               "organisations": {
                 "type": "array",
                 "items": {"$ref": "common.schema.json#/$defs/slug", "description": "An id from data/organisations.json, such as national-trust."},
@@ -100,6 +100,17 @@
               "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
               "osm": {"$ref": "common.schema.json#/$defs/osm"},
               "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "The article, tagged as in OpenStreetMap, such as en:Clumber Park."},
+              "part_of": {
+                "$ref": "common.schema.json#/$defs/slug",
+                "description": "The id of the bigger place in this list that it stands inside, such as lundy for its lighthouse. Leave it out if it is only nearby."
+              },
+              "old_ids": {
+                "type": "array",
+                "items": {"$ref": "common.schema.json#/$defs/slug"},
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "Ids it used to have, so that old links can be sent to the new one."
+              },
               "location_accuracy": {"enum": ["approximate"], "description": "Only given when the position is approximate."},
               "location_source": {
                 "enum": [
@@ -115,6 +126,13 @@
                   "Wikipedia"
                 ],
                 "description": "Where the position came from."
+              }
+            },
+            "patternProperties": {
+              "^name:[a-z]{2,3}$": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Its name in another language, tagged as in OpenStreetMap, such as name:cy for Welsh or name:gd for Scottish Gaelic."
               }
             },
             "required": ["name", "organisations", "country"],

@@ -19,18 +19,18 @@
       "type": "array",
       "items": {
         "type": "string",
-        "description": "One entry, such as NHLE 1001079, HES LB4715, Cadw 5959, Cadw AN001 or NISMR ANT001:002.",
-        "pattern": "^(NHLE [0-9]{7}|HES (LB|SM|GDL|BTL)[0-9]+|Cadw ([A-Z]{2})?[0-9]+|NISMR [A-Z]{3}[0-9]{3}:[0-9]{3})$"
+        "description": "One entry, such as NHLE 1001079, HES LB4715, Cadw 5959, Cadw AN001, Cadw PGW(Gm)78(CAE), NISMR ANT001:002 or DfC HB26/50/001.",
+        "pattern": "^(NHLE [0-9]{7}|HES (LB|SM|GDL|BTL)[0-9]+|Cadw ([A-Z]{2})?[0-9]+|Cadw PGW\\([A-Z][a-z]?\\)[0-9]+\\([A-Z]{3}\\)|NISMR [A-Z]{3}[0-9]{3}:[0-9]{3}|DfC HB[0-9]{2}/[0-9]{2}/[0-9]{3}( ?[A-Z]{1,2})?)$"
       },
       "minItems": 1,
       "uniqueItems": true,
-      "description": "Official list entries: NHLE for England, HES for Scotland, Cadw for Wales and NISMR for Northern Ireland, then the number."
+      "description": "Official list entries: NHLE for England, HES for Scotland, Cadw for Wales, and for Northern Ireland NISMR for monuments and DfC for listed buildings, then the number."
     },
     "wikidata": {"type": "string", "pattern": "^Q[1-9][0-9]*$", "description": "A Wikidata id, such as Q5117302."},
     "date": {
       "type": "string",
-      "pattern": "^(\\[?(\\.\\.)?[0-9X]{4}(-[0-9X]{2}){0,2}[~?%]?(\\.\\.)?\\]?|\\.\\.)(/([0-9X]{4}(-[0-9X]{2}){0,2}[~?%]?|\\.\\.)?)?$",
-      "description": "A date in the Extended Date/Time Format (EDTF): 1889, 1886/1889 (from and to), 1765~ (about), 18XX (some time in the 1800s), [1879..] (1879 or later)."
+      "pattern": "^(-?([0-9]{4}|[0-9]{3}X|[0-9]{2}XX|[0-9]XXX)(-[0-9X]{2}){0,2}[~?%]?|\\[\\.\\.-?([0-9]{4}|[0-9]{3}X|[0-9]{2}XX|[0-9]XXX)(-[0-9X]{2}){0,2}[~?%]?\\]|\\[-?([0-9]{4}|[0-9]{3}X|[0-9]{2}XX|[0-9]XXX)(-[0-9X]{2}){0,2}[~?%]?\\.\\.(-?([0-9]{4}|[0-9]{3}X|[0-9]{2}XX|[0-9]XXX)(-[0-9X]{2}){0,2}[~?%]?)?\\]|\\.\\.)(/(-?([0-9]{4}|[0-9]{3}X|[0-9]{2}XX|[0-9]XXX)(-[0-9X]{2}){0,2}[~?%]?|\\.\\.)?)?$",
+      "description": "A date in the Extended Date/Time Format (EDTF): 1889, 1886/1889 (from and to), 1765~ (about), 18XX (some time in the 1800s), [1879..] (1879 or later), [1100..1150] (some time between them), 0122 (AD 122), -2500~ (about 2500 BC), -2XXX (3rd millennium BC). There is a year 0, so an exact year BC is one less: 55 BC is -0054."
     },
     "position": {
       "type": "array",
