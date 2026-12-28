@@ -811,6 +811,7 @@ function close(replace = false) {
   const was = S.open;
   if (S.walking) stop();
   if (S.pastHere) showPast(false);
+  showInside(null);
   S.sel = S.open = null;
   $('lists').before($('load'));
   $('detail').hidden = true;
@@ -826,6 +827,7 @@ function close(replace = false) {
 // `replace` keeps the browser's history as it is, for when it was the address that asked for this.
 function open(q, move = true, replace = false) {
   if (S.walking) stop();
+  showInside(null);
   S.moved = true;
   S.open = q;
   S.early = !map;
@@ -863,9 +865,10 @@ function open(q, move = true, replace = false) {
         'div',
         { className: 'acts' },
         p.former ? whenButton(p) : '',
+        p.inside ? insideButton(p) : '',
         el('button', {
           type: 'button',
-          className: p.former ? 'btn two' : 'btn',
+          className: p.former || p.inside ? 'btn two' : 'btn',
           textContent: p.former ? 'Fly to the site' : 'Fly there',
           onclick: () => go(p.view),
         }),
@@ -1285,6 +1288,25 @@ function formerNote(p) {
 }
 function whenButton(p) {
   return el('button', { type: 'button', className: 'btn when', textContent: '', onclick: () => showPast(!S.past) });
+}
+function insideButton(p) {
+  const says = () => (S.inside ? 'Back outside' : 'See inside');
+  return el('button', {
+    type: 'button',
+    className: 'btn',
+    textContent: says(),
+    onclick: (e) => {
+      showInside(S.inside ? null : p.inside);
+      e.target.textContent = says();
+      if (S.inside) go(p.view);
+    },
+  });
+}
+function showInside(id) {
+  if (!W || (S.inside ?? null) === id) return;
+  S.inside = id;
+  W.built.showInside(id);
+  map.triggerRepaint();
 }
 function showPast(on) {
   S.past = on;

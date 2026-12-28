@@ -30,6 +30,8 @@ SHAPES = {
     "openings": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 1]) opening("round", 1, 2, fill = "door", ring = "ashlar", sill = "ashlar"); }',
     "opening": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 0]) opening("pointed", 2, 3, depth = 2, sides = "ashlar"); }',
     "buttress": 'material("stone") buttress(0.8, [[1, 3], [0.5, 6]]);',
+    "ruined_wall": 'material("stone") ruined_wall([0, 0], [6, 2], 1.2, [[0, 3], [2, 4.5], [5, 1]]) translate([2, 0]) arch("pointed", 1, 2);',
+    "rough_stone": 'material("bare-rock") rough_stone([1.2, 0.4, 3], 7, slope = 0.5);',
     "turned": 'material("ashlar") { turned([[0.2, 0], [0.4, 0.5], [0, 1]]); translate([2, 0, 0]) turned([[0.2, 0], [0, 1]], sides = 5); }',
     "dome": 'material("lead") dome(2, 2);',
     "pinnacle": 'material("stone") pinnacle(0.5, 3);',
@@ -182,10 +184,23 @@ def width(place, parts=None):
 def test_only_what_a_visitor_would_see_is_drawn(folder):
     assert problems(folder) == ""
     place = Place(folder)
-    assert width(place) == (8, 29.5)
+    assert width(place) == (8, 26)  # with the cellar, which the map keeps apart
     assert width(place, ["hall", "wing"]) == (12, 29.5)
     assert width(place, ["cellar"]) == (6, 26)
+    assert place.buildings[0].rooms == ["cellar"]
     assert len(scad.draw(place.buildings[0].shape, LIBRARY, place.buildings[0].parts, []).points) == 0
+
+def test_a_room_faces_whoever_is_in_it(folder):
+    scene = Scene(Place(folder))
+    scene.building(scene.place.buildings[0])
+    points, _, _, features = scene.mesh.arrays()
+
+    def volume(name):
+        a, b, c = (points[features == scene.mesh.ids.index(name)] - points.mean((0, 1))).transpose(1, 0, 2)
+        return (a * np.cross(b, c)).sum() / 6
+
+    assert volume("hall") == pytest.approx(8 * 5 * 4.5)
+    assert volume("inside-hall") == pytest.approx(-6 * 3 * 3)
 
 
 @pytest.mark.parametrize(

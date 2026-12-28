@@ -56,6 +56,48 @@ function slates(g, n, base, rows, per) {
       g.fillRect(x, r * h, 1, h);
     }
 }
+// Rock without courses or joints. Whatever goes over one edge comes back at the other, so that it repeats without a seam.
+function rock(g, n, base, patches, marks) {
+  g.fillStyle = base;
+  g.fillRect(0, 0, n, n);
+  const wrapped = (x, y, draw) => {
+    for (const a of [-n, 0, n])
+      for (const b of [-n, 0, n]) {
+        g.save();
+        g.translate(x + a, y + b);
+        draw();
+        g.restore();
+      }
+  };
+  for (const [colour, count, size, alpha] of patches)
+    for (let i = 0; i < count; i++) {
+      const w = n * size * (0.4 + rnd()),
+        h = w * (0.4 + rnd() * 0.6),
+        turn = rnd() * 3.14;
+      g.globalAlpha = alpha * (0.5 + rnd() * 0.5);
+      g.fillStyle = colour;
+      wrapped(rnd() * n, rnd() * n, () => {
+        g.beginPath();
+        g.ellipse(0, 0, w, h, turn, 0, 6.3);
+        g.fill();
+      });
+    }
+  g.globalAlpha = 1;
+  if (marks) {
+    g.strokeStyle = 'rgba(70,50,25,.22)'; // where a pick has been
+    g.lineWidth = n / 300;
+    for (let i = 0; i < 420; i++) {
+      const l = n * (0.02 + rnd() * 0.03);
+      wrapped(rnd() * n, rnd() * n, () => {
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(l * 0.6, l);
+        g.stroke();
+      });
+    }
+  }
+  speckle(g, n, 0, 0.14);
+}
 function sash(g, x, y, w, h, frame, cols, rows, sill) {
   g.fillStyle = 'rgba(0,0,0,.35)';
   g.fillRect(x - 3, y - 3, w + 6, h + 5);
@@ -176,6 +218,33 @@ const P = {
   redstone: [2.4, 2.4, (g, n) => blocks(g, n, ['#9c5a43', '#8e4f3b', '#a7654c', '#7f4a3a', '#a86a50'], 8, 4)],
   darkred: [2.4, 2.4, (g, n) => blocks(g, n, ['#76503f', '#6a4638', '#805a48', '#5e4035', '#875f4b'], 8, 4)],
   steetley: [3.6, 2.8, (g, n) => blocks(g, n, ['#e2d1a4', '#dac897', '#e8dab2', '#d3bf90', '#dfd0a6'], 8, 5)],
+  rock: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#8f8c84', [
+        ['#6f6d68', 90, 0.07, 0.35],
+        ['#aaa69b', 90, 0.06, 0.4],
+        ['#c3c3b4', 70, 0.018, 0.6], // lichen
+        ['#5d5c55', 60, 0.012, 0.5],
+      ]),
+  ],
+  cutrock: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(
+        g,
+        n,
+        '#b9a27c',
+        [
+          ['#a38b63', 60, 0.1, 0.3],
+          ['#cbb894', 60, 0.09, 0.35],
+          ['#8f7a58', 40, 0.03, 0.25],
+        ],
+        true,
+      ),
+  ],
   vermic: [
     1.6,
     1.6,

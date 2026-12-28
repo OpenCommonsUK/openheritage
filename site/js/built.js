@@ -15,7 +15,7 @@ void main(){ vP=position; vUv=aUv; vMat=aMat; vN=aN; vS=(uShM*vec4(position+aN*.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
 ${SHADE}
-uniform sampler2DArray uMap; uniform float uAlpha,uPast,uHot; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
+uniform sampler2DArray uMap; uniform float uAlpha,uPast,uHot,uInside; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 void main(){
@@ -29,6 +29,7 @@ void main(){
   vec3 c=pow(t.rgb,vec3(1.05));
   if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
   vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s); c*=L; float a=uAlpha;
+  if(uInside>.5) c=pow(t.rgb,vec3(1.05))*vec3(1.02,1.,.97)*(.98+.16*n.z+.16*dot(n.xy,vec2(.8,.6)));   // lamps, not the sun
   if(pane){ vec3 r=reflect(-v,n); float f=.10+.75*pow(1.-max(dot(n,v),0.),4.); vec3 sky=mix(vec3(.42,.47,.42),vec3(.70,.80,.90),smoothstep(-.05,.35,r.z)); c=mix(c*.8,sky,f)+pow(max(dot(r,uSun),0.),90.)*.7*sh; }
   if(isG>.5){ float f=pow(1.-abs(dot(n,v)),3.); vec3 r=reflect(-v,n); float sp=pow(max(dot(r,uSun),0.),60.); float bar=smoothstep(.775,.9,l); c=mix(mix(vec3(.60,.70,.74),vec3(.86,.92,.95),f)*(.55+.5*d),c*1.1,bar)+sp*.8; a=mix(.46+.45*f,1.,bar); }
   if(uPast>.5){ float g=dot(c,vec3(.3,.55,.15)); c=mix(vec3(.34,.36,.40),vec3(1.,.975,.90),smoothstep(.04,.62,g)); a=uAlpha*(.80+.20*pow(1.-abs(dot(n,v)),2.)); }
@@ -123,10 +124,12 @@ export async function loadBuilt(size) {
     for (let k = 0; k < 3; k++) b.toArray(nor, t * 9 + k * 3);
   }
   const glass = J.mats.indexOf('glass'),
+    inside = new Set(J.ids.map((k, i) => (k.startsWith('inside-') ? i : -1))),
     former = new Set(J.ids.map((k, i) => (k.startsWith('former-') ? i : -1))),
     idx = { solid: [], glass: [], former: [] };
   for (let t = 0; t < n; t++)
-    (former.has(fid[t]) ? idx.former : mat[t] === glass ? idx.glass : idx.solid).push(t * 3, t * 3 + 1, t * 3 + 2);
+    if (!inside.has(fid[t]))
+      (former.has(fid[t]) ? idx.former : mat[t] === glass ? idx.glass : idx.solid).push(t * 3, t * 3 + 1, t * 3 + 2);
   const attr = {
     position: new THREE.BufferAttribute(pos, 3),
     aUv: new THREE.BufferAttribute(U2, 2),
@@ -155,6 +158,7 @@ export async function loadBuilt(size) {
           uAlpha: { value: o.a ?? 1 },
           uPast: { value: o.g ? 1 : 0 },
           uHot: { value: 0 },
+          uInside: { value: o.i ? 1 : 0 },
           uLift: { value: o.l ?? 0 },
         },
       });
@@ -169,6 +173,26 @@ export async function loadBuilt(size) {
     gl = mk(idx.glass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'glass'),
     gh = mk(idx.former, { t: 1, w: 1, a: 0.8, g: 1, r: 7 }, 'former'),
     hot = mk([], { l: 0.00002, r: 3 }, 'hot');
+  // Rooms go over everything else, which a veil makes faint. They only hide each other.
+  const veil = new THREE.Mesh(
+      new THREE.PlaneGeometry(2, 2),
+      new THREE.ShaderMaterial({
+        glslVersion: THREE.GLSL3,
+        vertexShader: 'void main(){ gl_Position=vec4(position.xy,0.,1.); }',
+        fragmentShader: 'precision highp float; out vec4 o; void main(){ o=vec4(.93,.94,.92,.62); }',
+        transparent: true,
+        depthTest: false,
+        depthWrite: false,
+      }),
+    ),
+    rooms = mk([], { t: 1, w: 1, i: 1, r: 21 }, 'rooms');
+  veil.frustumCulled = veil.visible = rooms.visible = false;
+  veil.renderOrder = 20;
+  group.add(veil);
+  rooms.onBeforeRender = (renderer) => {
+    renderer.state.buffers.depth.setMask(true);
+    renderer.clearDepth();
+  };
   hot.material.uniforms.uHot.value = 1;
   gh.visible = false;
   const box = J.ids.map(() => [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]);
@@ -200,13 +224,20 @@ export async function loadBuilt(size) {
         }
       hot.geometry.setIndex(s);
     },
+    // The rooms with this name, or none
+    showInside(id) {
+      const s = [];
+      if (id) for (let t = 0; t < n; t++) if (J.ids[fid[t]] === id) s.push(t * 3, t * 3 + 1, t * 3 + 2);
+      rooms.geometry.setIndex(s);
+      veil.visible = rooms.visible = s.length > 0;
+    },
     pick(o, d, max) {
       // nearest face along a ray
       let best = max,
         hit = -1;
       const p = pos;
       for (let f = 0; f < J.ids.length; f++) {
-        if (former.has(f) && !gh.visible) continue;
+        if (inside.has(f) || (former.has(f) && !gh.visible)) continue;
         const q = box[f];
         let lo = 0,
           hi = best;

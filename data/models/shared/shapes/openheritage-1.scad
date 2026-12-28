@@ -173,6 +173,39 @@ module buttress(width, stages, slope = 1.4, base = -0.5) {
   translate([-width / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(width) polygon(outline);
 }
 
+// A ruined wall between two points on the ground, [x, y], with its thickness to the left of the way from `from` to `to`.
+// `tops` follows its broken top, each [distance along, height], from 0 to the far end. What follows is cut out of it, drawn
+// flat as [distance along, height], such as an `arch()` that has been moved to its place.
+module ruined_wall(from, to, thick, tops, base = -0.5) {
+  long = norm(to - from);
+  stand(from, to) translate([0, thick, 0]) rotate([90, 0, 0]) linear_extrude(thick) difference() {
+    polygon(concat([[0, base], [long, base], [long, tops[len(tops) - 1][1]]],
+      [for (i = [len(tops) - 1 : -1 : 0]) if (tops[i][0] < long) tops[i]]));
+    children();
+  }
+}
+
+// # Stones
+
+// An uneven stone that stands on 0, for a stone circle, a boulder or a rough marker. `size` is [how wide, how thick, how
+// high]. `taper` is how much narrower it is at the top, from 0 to 1, and `slope` how much lower its top is at one side, in
+// metres. `sunk` is how far it goes on below the ground. Each `seed` makes another shape, which is always the same.
+module rough_stone(size, seed, taper = 0.3, slope = 0, sunk = 0.4) {
+  levels = [-sunk, 0, size[2] * 0.35, size[2] * 0.7, size[2] * 0.93, size[2]];
+  sides = 9;
+  uneven = rands(0.76, 1, len(levels) * sides, seed);
+  hull() for (i = [0 : len(levels) - 1]) {
+    up = max(levels[i], 0) / size[2];
+    small = (1 - taper * up) * (i == len(levels) - 1 ? 0.72 : 1);
+    for (k = [0 : sides - 1]) {
+      out = small * uneven[i * sides + k];
+      x = size[0] / 2 * out * cos(k * 360 / sides);
+      translate([x, size[1] / 2 * out * sin(k * 360 / sides), levels[i] - (slope * up * (0.5 + x / size[0]))])
+        cube(0.01, center = true);
+    }
+  }
+}
+
 // # Round and pointed things
 
 // Something turned on a lathe, such as an urn, a column or a finial. `profile` goes from the bottom to the top, each

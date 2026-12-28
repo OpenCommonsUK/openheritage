@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "cut-rock",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4851, 0.3613, 0.2016, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Pale sandstone cut away with picks, such as the walls of a room in a cliff",
+        "paint": "cutrock",
+        "metres_per_repeat": [2.4, 2.4]
+      }
+    }
+  ]
+}
