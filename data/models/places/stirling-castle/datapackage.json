@@ -17,9 +17,39 @@
     },
     {"name": "os-terrain-50", "used_for": "Shape of the ground where the laser survey has gaps", "accessed": "2026-12-28"},
     {"name": "global-canopy-height", "used_for": "Heights of trees where no laser survey measured them", "accessed": "2026-12-28"},
-    {"name": "historic-environment-scotland-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "historic-environment-scotland-list", "used_for": "Listed buildings, and what their entries say about them", "accessed": "2026-12-28"},
     {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
-    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-28"}
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-28"},
+    {
+      "name": "stirling-castle-statement",
+      "title": "Statement of Significance: Stirling Castle",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/12e1d968-03de-446a-90ea-afd200e088d2",
+      "publisher": "Historic Environment Scotland",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland. Licensed under the Open Government Licence v3.0",
+      "used_for": "History of the castle, and what each building is",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "kings-knot-statement",
+      "title": "Statement of Significance: King's Knot",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/3ddebe4b-488b-443b-ae2c-ab52010b21cc",
+      "publisher": "Historic Environment Scotland",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland. Licensed under the Open Government Licence v3.0",
+      "used_for": "History of the King's Knot",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "mars-wark-statement",
+      "title": "Statement of Significance: Mar's Wark",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/eed5e4d1-5adc-48ba-b53c-ab3c00a1507e",
+      "publisher": "Historic Environment Scotland",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland. Licensed under the Open Government Licence v3.0",
+      "used_for": "History of Mar's Wark",
+      "accessed": "2026-12-28"
+    }
   ],
   "resources": [
     {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},

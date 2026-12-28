@@ -11,13 +11,15 @@
   },
   "properties": {
     "name": "Curtain walls",
-    "group": "Castle",
+    "group": "Buildings",
     "osm": "w1514738970;w1514738971;w1514738975;w1514738978;w1514738973;w68956495;w68956499;w125181014;w125181032",
+    "listing": [
+      "HES SM90291"
+    ],
     "historic": "citywalls",
-    "start_date": "1689",
     "ele": 84.0,
-    "description": "x",
-    "how": "Measured from the laser survey.",
+    "description": "Walls follow the edge of the rock all the way round the castle and the Nether Bailey. They are of many dates, and the part between the gatehouse and the North Gate is from the 15th century.",
+    "how": "The lines and heights of the walls are measured from the laser survey. Trees hide the wall by the garden, so part of its height there is a guess.",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -42,6 +44,12 @@
         "note": "Details",
         "sources": [
           "wikimedia-commons"
+        ]
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": [
+          "stirling-castle-statement"
         ]
       }
     }

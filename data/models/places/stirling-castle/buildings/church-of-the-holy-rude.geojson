@@ -11,13 +11,17 @@
   },
   "properties": {
     "name": "Church of the Holy Rude",
-    "group": "Old town",
+    "group": "Buildings",
     "osm": "w147216778",
+    "listing": [
+      "HES LB41083"
+    ],
     "building": "church",
     "wikidata": "Q1783051",
+    "start_date": "1456",
     "ele": 65.0,
-    "description": "x",
-    "how": "Measured from the laser survey.",
+    "description": "Stirling's parish church. The nave was built from 1456, and the choir, which is higher, between 1507 and 1540. James VI was crowned here on 29 July 1567, when he was one year old. The church was divided in two in 1656, and the wall across it came down only in the restoration of 1936 to 1940.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -43,7 +47,31 @@
         "sources": [
           "wikimedia-commons"
         ]
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": [
+          "historic-environment-scotland-list"
+        ]
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": [
+          "historic-environment-scotland-list"
+        ]
       }
+    },
+    "photos": [
+      "commons-109103679"
+    ],
+    "view": {
+      "center": [
+        -3.9445107,
+        56.12080094
+      ],
+      "zoom": 18,
+      "pitch": 64,
+      "bearing": 20
     }
   },
   "model": {

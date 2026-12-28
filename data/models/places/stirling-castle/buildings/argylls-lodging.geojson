@@ -11,13 +11,18 @@
   },
   "properties": {
     "name": "Argyll's Lodging",
-    "group": "Old town",
+    "group": "Buildings",
     "osm": "w147216777",
+    "listing": [
+      "HES LB41255",
+      "HES SM90286"
+    ],
     "building": "house",
     "wikidata": "Q4789846",
+    "start_date": "1632",
     "ele": 65.0,
-    "description": "x",
-    "how": "Measured from the laser survey.",
+    "description": "A great town house of the 17th century, round a courtyard closed by a wall and an arched gate. Sir William Alexander, Earl of Stirling, enlarged it about 1632, and more was added in 1674, after the Marquess of Argyll had bought it. It became an army hospital in the late 18th century.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -43,7 +48,31 @@
         "sources": [
           "wikimedia-commons"
         ]
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": [
+          "historic-environment-scotland-list"
+        ]
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": [
+          "historic-environment-scotland-list"
+        ]
       }
+    },
+    "photos": [
+      "commons-54387142"
+    ],
+    "view": {
+      "center": [
+        -3.94381608,
+        56.12170157
+      ],
+      "zoom": 18.5,
+      "pitch": 60,
+      "bearing": 80
     }
   },
   "model": {

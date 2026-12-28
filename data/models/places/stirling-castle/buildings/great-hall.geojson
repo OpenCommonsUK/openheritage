@@ -11,14 +11,17 @@
   },
   "properties": {
     "name": "Great Hall",
-    "group": "Castle",
+    "group": "Buildings",
     "osm": "w68955265;w748875675;w748875667;w125181033",
+    "listing": [
+      "HES SM90291"
+    ],
     "building": "castle",
     "wikidata": "Q17572172",
-    "start_date": "1503",
+    "start_date": "1503~",
     "ele": 98.0,
-    "description": "x",
-    "how": "Measured from the laser survey.",
+    "description": "The most ambitious hall of its kind ever built in Scotland, 42 m long and 14 m wide, going up for James IV at the time of his wedding in 1503. Two bay windows, facing each other, lit the high table, and five fires warmed the hall. The army later took it over. Its restoration began after the soldiers left in 1964, and the hammerbeam roof is a copy of the first.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -44,7 +47,33 @@
         "sources": [
           "wikimedia-commons"
         ]
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": [
+          "stirling-castle-statement"
+        ]
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": [
+          "stirling-castle-statement"
+        ]
       }
+    },
+    "photos": [
+      "commons-54664260",
+      "commons-153602178",
+      "commons-109103679"
+    ],
+    "view": {
+      "center": [
+        -3.94777945,
+        56.12404758
+      ],
+      "zoom": 18.2,
+      "pitch": 66,
+      "bearing": -60
     }
   },
   "model": {

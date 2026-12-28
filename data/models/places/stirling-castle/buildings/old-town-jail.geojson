@@ -11,12 +11,17 @@
   },
   "properties": {
     "name": "Old Town Jail",
-    "group": "Old town",
+    "group": "Buildings",
     "osm": "w136841145",
+    "listing": [
+      "HES LB41104"
+    ],
     "building": "prison",
+    "architect": "Thomas Brown",
+    "start_date": "1847",
     "ele": 50.0,
-    "description": "x",
-    "how": "Measured from the laser survey.",
+    "description": "Stirling's prison of 1847, which looks like a castle. It replaced the cells in the Tolbooth, called the worst prison in Britain in 1842. All its 57 cells could be watched from one place in the middle. The army used it as a military prison from 1888 to 1935.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -42,7 +47,37 @@
         "sources": [
           "wikimedia-commons"
         ]
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": [
+          "historic-environment-scotland-list"
+        ]
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": [
+          "historic-environment-scotland-list"
+        ]
+      },
+      "architect": {
+        "basis": "recorded",
+        "sources": [
+          "historic-environment-scotland-list"
+        ]
       }
+    },
+    "photos": [
+      "commons-61815417"
+    ],
+    "view": {
+      "center": [
+        -3.94408146,
+        56.11994497
+      ],
+      "zoom": 18.3,
+      "pitch": 64,
+      "bearing": 60
     }
   },
   "model": {

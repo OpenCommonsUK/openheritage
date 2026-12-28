@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "kings-knot",
+      "geometry": {"type": "Point", "coordinates": [-3.9495459, 56.1201644]},
+      "properties": {
+        "name": "The King's Knot",
+        "group": "Landscape",
+        "listing": ["HES SM90288"],
+        "osm": "w103152199",
+        "start_date": "162X?",
+        "label_height": 6,
+        "photos": ["commons-83614685"],
+        "description": "A mound of grass in eight-sided steps, 3 m high, and what is left of a formal garden below the castle. It is generally thought to have been made in the 1620s, before Charles I came to be crowned. Old maps don't show it, so it may instead be a copy made in the 1860s. People here call it the cup and saucer.",
+        "how": "The steps are in the laser survey, which the ground is made from.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+          "description": {"basis": "recorded", "sources": ["kings-knot-statement"]},
+          "start_date": {"basis": "recorded", "sources": ["kings-knot-statement"], "others": [{"value": "186X?", "sources": ["kings-knot-statement"]}]}
+        },
+        "view": {"center": [-3.9495459, 56.1201644], "zoom": 17.6, "pitch": 58, "bearing": 25}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ladies-rock",
+      "geometry": {"type": "Point", "coordinates": [-3.9463637, 56.1214097]},
+      "properties": {
+        "name": "Ladies' Rock",
+        "group": "Landscape",
+        "osm": "n1501225422",
+        "label_height": 5,
+        "description": "A bare rock between the castle and the church, with a view over the cemetery and the valley of the Forth. Jousts are said to have been held in the hollow beside it, with people watching from the rock.",
+        "how": "The rock is in the laser survey, which the ground is made from.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+        },
+        "view": {"center": [-3.9463637, 56.1214097], "zoom": 18, "pitch": 62, "bearing": -20}
+      }
+    }
+  ]
+}

@@ -12,10 +12,13 @@
   "properties": {
     "name": "Magazine in the Douglas Garden",
     "osm": "w68955271",
+    "listing": [
+      "HES SM90291"
+    ],
     "building": "military",
     "ele": 104.8,
-    "description": "x",
-    "how": "Measured from the laser survey.",
+    "description": "A small powder store in the garden behind the King's Old Building, with a thick wall round it.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
       "position": {
         "basis": "measured",
@@ -40,6 +43,12 @@
         "note": "Details",
         "sources": [
           "wikimedia-commons"
+        ]
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": [
+          "stirling-castle-statement"
         ]
       }
     }
