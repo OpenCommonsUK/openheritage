@@ -1,7 +1,8 @@
 // Asks the site's Worker for some addresses, for test_schemas.py. It is given {files, paths} and prints what each one answers.
 import { text } from 'node:stream/consumers';
-import worker from '../worker/index.js';
+import '../worker/version.mjs'; // writes a file that the Worker needs, so the Worker can only be imported after it
 
+const { default: worker } = await import('../worker/index.js');
 const { files, paths } = JSON.parse(await text(process.stdin));
 const get = async (key) =>
   key in files
