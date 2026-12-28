@@ -2,50 +2,26 @@
   "type": "Feature",
   "format": 2,
   "id": "base-court",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -0.33846258,
-      51.40347841
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-0.33846258, 51.40347841]},
   "properties": {
-    "name": "Base Court and Great Gatehouse",
+    "name": "Great Gatehouse and Base Court",
     "group": "Buildings",
     "building": "palace",
+    "osm": "r21104",
+    "listing": ["NHLE 1193127"],
+    "start_date": "1514~",
     "ele": 9.35,
-    "description": "x",
-    "how": "The plan, parapets, ridges, turrets and chimneys are measured from the laser survey.",
+    "description": "The way in. A stone bridge over the moat, built for Henry VIII in 1536, leads to Cardinal Wolsey's gatehouse and the wide first courtyard behind it, where his guests had their lodgings. The gatehouse was five storeys high until it was taken down and rebuilt lower in the 1770s.",
+    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. ",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Draft",
-        "sources": [
-          "rchme-middlesex-1937"
-        ]
-      }
-    }
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Windows, doors and carving", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
+    },
+    "view": {"center": [-0.33846565, 51.40349133], "zoom": 18, "pitch": 58, "bearing": 80}
   },
-  "model": {
-    "file": "base-court.scad",
-    "turn": -8.6
-  }
+  "model": {"file": "base-court.scad", "turn": -8.6}
 }

@@ -2,50 +2,24 @@
   "type": "Feature",
   "format": 2,
   "id": "clock-court",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -0.33783528,
-      51.40337343
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-0.33783528, 51.40337343]},
   "properties": {
     "name": "Clock Court",
     "group": "Buildings",
     "building": "palace",
+    "start_date": "1514~",
     "ele": 9.35,
-    "description": "x",
-    "how": "x",
+    "description": "The heart of Wolsey's palace. Anne Boleyn's Gateway, on the west side, carries the astronomical clock made for Henry VIII in 1540, which shows the hour, the month, the phase of the moon and the time of high water at London Bridge. Christopher Wren's stone colonnade crosses the south side.",
+    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. ",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Draft",
-        "sources": [
-          "rchme-middlesex-1937"
-        ]
-      }
-    }
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Windows, doors and carving", "sources": ["rchme-middlesex-1937", "vch-middlesex-2", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
+    },
+    "view": {"center": [-0.33782226, 51.40339228], "zoom": 18.6, "pitch": 52, "bearing": 60}
   },
-  "model": {
-    "file": "clock-court.scad",
-    "turn": -8.6
-  }
+  "model": {"file": "clock-court.scad", "turn": -8.6}
 }

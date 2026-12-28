@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tiltyard-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.33881733, 51.4056906]},
+  "properties": {
+    "name": "Tiltyard Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1065440"],
+    "start_date": "153X~",
+    "ele": 10.3,
+    "description": "Henry VIII had five towers built for guests to watch jousting in the Tiltyard. This is the only one left, now with a café at its foot.",
+    "how": "From the laser survey: the plan, the height and the stair turret.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Windows, doors and battlements", "sources": ["rchme-middlesex-1937"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "view": {"center": [-0.33874841, 51.40560869], "zoom": 19.2, "pitch": 62, "bearing": -30}
+  },
+  "model": {"file": "tiltyard-tower.scad", "turn": -8.6}
+}

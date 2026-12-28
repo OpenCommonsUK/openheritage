@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-tennis-court",
+  "geometry": {"type": "Point", "coordinates": [-0.33613093, 51.40443844]},
+  "properties": {
+    "name": "Royal Tennis Court",
+    "group": "Buildings",
+    "osm": "w1564160785",
+    "listing": ["NHLE 1080809"],
+    "ele": 9.4,
+    "description": "Real tennis, the old indoor game from which lawn tennis comes, is still played here. There has been a court on this side of the palace since Henry VIII's time, though most of this building is later.",
+    "how": "From the laser survey: the plan, the roofs and the chimney.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Windows and doors", "sources": ["rchme-middlesex-1937"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "view": {"center": [-0.33613093, 51.40443844], "zoom": 18.4, "pitch": 60, "bearing": -60}
+  },
+  "model": {"file": "royal-tennis-court.scad", "turn": -10.5}
+}

@@ -4,4 +4,49 @@ Henry VIII's great Tudor palace, extended by Christopher Wren, with gardens and 
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 
-Another 596 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+## Buildings
+
+| Name | File | Ids |
+| --- | --- | --- |
+| Banqueting House | [banqueting-house](buildings/banqueting-house.geojson) | [w128739752](https://www.openstreetmap.org/way/128739752), [NHLE 1357714](https://historicengland.org.uk/listing/the-list/list-entry/1357714) |
+| Barrack Block | [barrack-block](buildings/barrack-block.geojson) | [w25590058](https://www.openstreetmap.org/way/25590058), [NHLE 1080810](https://historicengland.org.uk/listing/the-list/list-entry/1080810) |
+| Chapel Royal and Chapel Court | [chapel-royal](buildings/chapel-royal.geojson) | [w519425547](https://www.openstreetmap.org/way/519425547), [w128739747](https://www.openstreetmap.org/way/128739747) |
+| Clock Court | [clock-court](buildings/clock-court.geojson) |  |
+| Georgian House | [georgian-house](buildings/georgian-house.geojson) | [w143419319](https://www.openstreetmap.org/way/143419319), [NHLE 1358065](https://historicengland.org.uk/listing/the-list/list-entry/1358065) |
+| Great Gatehouse and Base Court | [base-court](buildings/base-court.geojson) | [r21104](https://www.openstreetmap.org/relation/21104), [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
+| Great Hall | [great-hall](buildings/great-hall.geojson) | [w519425546](https://www.openstreetmap.org/way/519425546) |
+| Great Vine | [great-vine-house](buildings/great-vine-house.geojson) | [w128739721](https://www.openstreetmap.org/way/128739721) |
+| Hampton Court Bridge | [hampton-court-bridge](buildings/hampton-court-bridge.geojson) | [w583428253](https://www.openstreetmap.org/way/583428253), [NHLE 1358100](https://historicengland.org.uk/listing/the-list/list-entry/1358100) |
+| Lower Orangery | [lower-orangery](buildings/lower-orangery.geojson) | [NHLE 1193195](https://historicengland.org.uk/listing/the-list/list-entry/1193195) |
+| Royal Tennis Court | [royal-tennis-court](buildings/royal-tennis-court.geojson) | [w1564160785](https://www.openstreetmap.org/way/1564160785), [NHLE 1080809](https://historicengland.org.uk/listing/the-list/list-entry/1080809) |
+| South and east fronts and Fountain Court | [wren-ranges](buildings/wren-ranges.geojson) |  |
+| Tiltyard Tower | [tiltyard-tower](buildings/tiltyard-tower.geojson) | [NHLE 1065440](https://historicengland.org.uk/listing/the-list/list-entry/1065440) |
+| Tudor kitchens | [tudor-kitchens](buildings/tudor-kitchens.geojson) |  |
+| Yews of the Great Fountain Garden | [great-fountain-garden-yews](buildings/great-fountain-garden-yews.geojson) |  |
+
+## Gardens and landscape
+
+These are in [guide.geojson](guide.geojson).
+
+- Privy Garden (`privy-garden`)
+- Great Fountain Garden (`great-fountain-garden`)
+- Maze (`maze`)
+- Wilderness (`wilderness`)
+- Pond Garden (`pond-garden`)
+- Royal Kitchen Garden (`kitchen-garden`)
+- Rose Garden (`rose-garden`)
+- Long Water (`long-water`)
+- Home Park (`home-park`)
+- Broad Walk (`broad-walk`)
+- Hampton Court Green (`hampton-court-green`)
+
+## Laid out in detail
+
+Every bed, path and plant in these gardens has been drawn by hand.
+
+- Royal Kitchen Garden ([kitchen-garden](gardens/kitchen-garden.geojson))
+- Pond Garden ([pond-garden](gardens/pond-garden.geojson))
+- Privy Garden ([privy-garden](gardens/privy-garden.geojson))
+- Rose Garden ([rose-garden](gardens/rose-garden.geojson))
+
+Another 587 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

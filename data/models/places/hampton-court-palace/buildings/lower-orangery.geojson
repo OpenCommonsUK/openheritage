@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lower-orangery",
+  "geometry": {"type": "Point", "coordinates": [-0.33859212, 51.40310559]},
+  "properties": {
+    "name": "Lower Orangery",
+    "group": "Buildings",
+    "listing": ["NHLE 1193195"],
+    "start_date": "1702/1714",
+    "ele": 8.4,
+    "description": "A long gallery of 21 tall openings, built for Queen Anne to shelter orange trees in winter. It became the home of Andrea Mantegna's Triumphs of Caesar, nine great paintings that Charles I bought.",
+    "how": "From the laser survey: the plan and the roof. The number of openings is from the survey printed in 1937.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Sizes of the windows, and which are doors", "sources": ["rchme-middlesex-1937", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "view": {"center": [-0.33858056, 51.40309727], "zoom": 18.4, "pitch": 62, "bearing": -8}
+  },
+  "model": {"file": "lower-orangery.scad", "turn": -8.6}
+}

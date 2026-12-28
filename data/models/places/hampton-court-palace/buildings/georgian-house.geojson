@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "georgian-house",
+  "geometry": {"type": "Point", "coordinates": [-0.33726223, 51.40416672]},
+  "properties": {
+    "name": "Georgian House",
+    "group": "Buildings",
+    "osm": "w143419319",
+    "listing": ["NHLE 1358065"],
+    "start_date": "1719",
+    "ele": 9.4,
+    "description": "Built as a royal kitchen in 1719, and later made into two houses for the clerk of works and the gardener. The Landmark Trust lets it for holidays.",
+    "how": "From the laser survey: the plan, the ring of roofs round two wells and the chimneys.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Number and size of the windows, and the doors", "sources": ["landmark-trust-pages"]},
+      "description": {"basis": "recorded", "sources": ["landmark-trust-pages"]},
+      "start_date": {"basis": "recorded", "sources": ["landmark-trust-pages"]}
+    },
+    "view": {"center": [-0.33726223, 51.40416672], "zoom": 18.9, "pitch": 60, "bearing": 20}
+  },
+  "model": {"file": "georgian-house.scad", "turn": -8.6}
+}

@@ -2,50 +2,25 @@
   "type": "Feature",
   "format": 2,
   "id": "chapel-royal",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -0.33678955,
-      51.40366997
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-0.33678955, 51.40366997]},
   "properties": {
     "name": "Chapel Royal and Chapel Court",
     "group": "Buildings",
     "building": "palace",
+    "osm": "w519425547;w128739747",
+    "start_date": "1514~",
     "ele": 9.35,
-    "description": "x",
-    "how": "x",
+    "description": "Wolsey built the chapel and Henry VIII gave it its blue and gold ceiling. Two eight-sided turrets stand at its west end. In Chapel Court beside it is a small garden made in 2009 as one from Henry's time might have looked.",
+    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. ",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Draft",
-        "sources": [
-          "rchme-middlesex-1937"
-        ]
-      }
-    }
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Windows and doors", "sources": ["rchme-middlesex-1937", "vch-middlesex-2", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
+    },
+    "view": {"center": [-0.33680561, 51.40367462], "zoom": 18.4, "pitch": 52, "bearing": 140}
   },
-  "model": {
-    "file": "chapel-royal.scad",
-    "turn": -8.6
-  }
+  "model": {"file": "chapel-royal.scad", "turn": -8.6}
 }

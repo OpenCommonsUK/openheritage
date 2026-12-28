@@ -11,7 +11,59 @@
     {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
     {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-28"},
     {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
-    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"}
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
+    {
+      "name": "vch-middlesex-2",
+      "title": "A History of the County of Middlesex, volume 2: Hampton Court Palace, architectural description",
+      "path": "https://www.british-history.ac.uk/vch/middx/vol2/pp371-379",
+      "publisher": "Victoria County History, on British History Online",
+      "used_for": "What each part of the palace is made of, and when it was built",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "rchme-middlesex-1937",
+      "title": "An Inventory of the Historical Monuments in Middlesex: Hampton",
+      "path": "https://www.british-history.ac.uk/rchme/middx/pp30-50",
+      "publisher": "Royal Commission on Historical Monuments (England), on British History Online",
+      "used_for": "Sizes, windows and dates of the palace and its garden buildings",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "parks-and-gardens-uk",
+      "title": "Hampton Court record",
+      "path": "https://www.parksandgardens.org/places/hampton-court",
+      "publisher": "Parks and Gardens UK",
+      "used_for": "Dates of the gardens",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "landmark-trust-pages",
+      "title": "The Georgian House",
+      "path": "https://www.landmarktrust.org.uk/properties/georgian-house",
+      "publisher": "Landmark Trust",
+      "used_for": "Date and use of the Georgian House",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "wikipedia",
+      "title": "Wikipedia: Hampton Court Palace, Hampton Court Maze and Hampton Court Bridge",
+      "path": "https://en.wikipedia.org/wiki/Hampton_Court_Palace",
+      "used_for": "Facts about the palace, the gardens, the maze and the bridge",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "landscape-notes",
+      "title": "Hampton Court Palace gardens",
+      "path": "https://landscapenotes.com/2017/07/14/hampton-court-palace-gardens/",
+      "publisher": "Landscape Notes",
+      "used_for": "The Royal Kitchen Garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    }
   ],
   "resources": [{"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"}]
 }

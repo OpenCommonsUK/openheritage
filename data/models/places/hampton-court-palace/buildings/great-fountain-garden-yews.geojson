@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-fountain-garden-yews",
+  "geometry": {"type": "Point", "coordinates": [-0.33518078, 51.40288714]},
+  "properties": {
+    "name": "Yews of the Great Fountain Garden",
+    "group": "Gardens",
+    "ele": 9.4,
+    "description": "The giant clipped yews in front of the east front line the three gravel walks that fan out from the palace. They were small when the garden was new, had grown far out of shape by the 1850s, and are now clipped into cones that people can shelter under.",
+    "how": "From the laser survey: the place, width and height of each of the 87 yews. They are all drawn in the average shape.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "How high the lowest branches are", "sources": ["parks-and-gardens-uk"]},
+      "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
+    },
+    "view": {"center": [-0.33510893, 51.40288612], "zoom": 17.2, "pitch": 62, "bearing": 75}
+  },
+  "model": {"file": "great-fountain-garden-yews.scad", "turn": 0}
+}
