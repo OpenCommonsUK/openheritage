@@ -1,6 +1,16 @@
 // Where things are: British National Grid metres (as surveyed) <-> flat web-mercator metres (as drawn) <-> longitude/latitude.
 export const PLACE = new URLSearchParams(location.search).get('place');
-export const file = (name) => new URL(`../places/${encodeURIComponent(PLACE)}/${name}`, import.meta.url).href; // made by `python3 -m pipeline build`
+const HOME = new URL(`../places/${encodeURIComponent(PLACE)}/`, import.meta.url);
+let latest; // the folder that holds the current version of each kind of file
+export async function findLatest() {
+  const r = await fetch(new URL('latest.json', HOME));
+  if (!r.ok) throw new Error(`latest.json ${r.status}`);
+  latest = await r.json();
+}
+export function file(name) {
+  const [, kind, rest] = name.match(/^(landscape|photos)\/(.+)/) || [, 'models', name];
+  return new URL(`${latest[kind]}/${rest}`, HOME).href;
+}
 export async function json(name) {
   const r = await fetch(file(name));
   if (!r.ok) throw new Error(`${name} ${r.status}`);

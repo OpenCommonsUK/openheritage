@@ -1,6 +1,6 @@
 // The map of one place, its lists, and what happens when something is tapped.
 import * as ml from '../lib/maplibre-gl.js';
-import { PLACE, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
+import { PLACE, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
 import { loadTerrain, demTile, elevFlat, elevGrid } from './terrain.js';
 import { loadGround, groundTile } from './ground.js';
 import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
@@ -45,6 +45,7 @@ function lockWebgl() {
 
 // Everything that can be read without the map.
 async function words() {
+  await findLatest();
   const [page, walks, listed, thumbs] = await Promise.all(
     ['page.json', 'landscape/walks.json', 'landscape/listed.json', 'photos/thumbs.json'].map(json),
   );
