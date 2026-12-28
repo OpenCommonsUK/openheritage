@@ -57,7 +57,7 @@ async function words() {
   for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
   $('name').textContent = D.name;
   $('lead').textContent = `${D.description} Tap any building, path, wood or tree to find out what it is.`;
-  const official = (D.websites || []).map((u) => link(u, new URL(u).hostname.replace(/^www\./, '')));
+  const official = (D.websites || []).map(website);
   if (official.length)
     $('websites').replaceChildren(official.length > 1 ? 'Official websites: ' : 'Official website: ', many(official));
   $('websites').hidden = !official.length;
@@ -571,6 +571,18 @@ function lists() {
 }
 const link = (href, t) => el('a', { href, target: '_blank', rel: 'noopener', textContent: t });
 const many = (links) => (links.length ? el('span', {}, ...links.flatMap((l, i) => (i ? [', ', l] : [l]))) : null);
+const host = (url) => new URL(url).hostname.replace(/^www\./, '');
+// An official website, with the icon of the organisation whose site it is. docs/logos.md says what the icons are.
+const website = (url) => {
+  const to = link(url, host(url)),
+    whose = D.organisations?.find((o) => host(o.website) === host(url)); // not there if the place was published before the icons
+  if (whose) {
+    const icon = el('img', { className: 'site-icon', src: `/img/logos/${whose.id}.svg`, alt: '' });
+    icon.onerror = () => icon.remove();
+    to.prepend(icon);
+  }
+  return to;
+};
 const osmLinks = (ids) =>
   many(
     split(ids)

@@ -137,6 +137,17 @@ h1 {
 }
 #websites a {
   color: #fff;
+  white-space: nowrap;
+}
+.site-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+/* Most of the organisations' own colours are hard to see on the blue. */
+header .site-icon {
+  filter: brightness(0) invert(1);
 }
 .go {
   display: flex;

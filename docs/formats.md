@@ -12,6 +12,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
 | `barriers.geojson`, `furniture.geojson` | GeoJSON and OpenStreetMap tags | [barriers](../schemas/barriers.schema.json), [furniture](../schemas/furniture.schema.json) |
 | `guide.geojson` | GeoJSON | [guide](../schemas/guide.schema.json) |
+| `data/sources.json` | Our own, with the same fields as a source in a Data Package | [sources](../schemas/sources.schema.json) |
 | `datapackage.json` | [Data Package 2.0](https://datapackage.org) | [datapackage](../schemas/datapackage.schema.json) |
 | `photos.csv`, `wildlife.csv` | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
 | `material.gltf`, `*.glb` | [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | [material](../schemas/material.schema.json) |
@@ -29,7 +30,7 @@ Every file follows a published standard where there is one that fits. Each also 
 - **Photo ids** begin with where the photo is from: `commons-`, `geograph-`, `inaturalist-`, or `own-` for one that a contributor gave us.
 - **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`.
 - **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`, `Cadw PGW(Gm)78(CAE)` for a Welsh park or garden, and for Northern Ireland `NISMR ANT001:002` for a monument or `DfC HB26/50/001` for a listed building. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
-- **Names** are in English, or in the only language a place is known by. Others go beside it with OpenStreetMap's tags, such as `name:cy` for Welsh and `name:gd` for Scottish Gaelic.
+- **Names** are in English, or in the only language a place is known by. Its names in other languages go next to it in `other_names`, as a list for each language with the usual one first: `"other_names": {"ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}`. This is a [JSON-LD language map](https://www.w3.org/TR/json-ld11/#language-maps), and the codes are the same as in OpenStreetMap's `name:cy`: `cy` for Welsh, `ga` for Irish, `gd` for Scottish Gaelic, `kw` for Cornish and `sco` for Scots. Only names that people use, from a source: "Castell y Waun" for Chirk Castle, and never a translation of our own. If the usual name is already in that language, as with Castell Coch, there is nothing to add.
 - **`part_of`** is the id of the bigger place in the list that a place stands inside. **`old_ids`** are ids that a place used to have.
 - **File names** are plain names, not ids, because ids change when a building is redrawn and many buildings don't have one.
 

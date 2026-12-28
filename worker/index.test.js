@@ -116,6 +116,7 @@ test('the sources have a page of their own', async () => {
   const text = await (await ask('/place/a-place/sources', files)).text();
   assert.match(text, /<title>Sources, A Place - OpenHeritage<\/title>/);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/sources"/);
+  assert.match(text, /logos of those organisations.* are not part of the ODbL data/);
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<a href="\/place\/a-place">A Place<\/a>/);
   assert.match(text, /<b>Shapes &#60;3<\/b><span><a href="https:\/\/a.example\/\?b&#38;c">A map<\/a>/);

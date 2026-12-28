@@ -5,12 +5,13 @@ import shutil
 
 import pytest
 
+from pipeline import schema
 from pipeline.check import Report, check_place, check_place_links
 from pipeline.downloads import _building
 from pipeline.page import make_page
-from pipeline.place import PLACES, Place
+from pipeline.place import PLACES, Place, full_source, place_list
 from pipeline.scene import Scene
-from pipeline.tidy import tidy_text, data_files
+from pipeline.tidy import data_files, tidy_text
 
 SUNDIAL = "buildings/sundial.geojson"
 
@@ -199,3 +200,41 @@ def test_good_links_between_places_pass():
 def test_list_numbers_from_every_nation(folder, entry, good):
     change(folder / SUNDIAL, lambda value: value["properties"].update(listing=[entry]))
     assert ("listing" in problems(folder)) != good
+
+
+def test_a_source_that_isnt_shared_has_to_say_what_it_is(folder):
+    source = {"name": "historic-england", "used_for": "Dates", "accessed": "2026-12-28"}
+    change(folder / "datapackage.json", lambda p: p["sources"].append(source))
+    found = problems(folder)
+    assert "needs 'title' and 'license', because it isn't in data/sources.json" in found
+    assert "historic-england-list" in found
+
+
+def test_a_source_has_to_say_when_it_was_read(folder):
+    change(folder / "datapackage.json", lambda p: p["sources"][0].pop("accessed"))
+    assert "accessed" in problems(folder)
+
+
+def test_a_shared_source_is_filled_in():
+    whole = full_source({"name": "historic-england-list", "used_for": "Dates", "accessed": "2027-03-09"})
+    assert whole["license"] == "OGL-UK-3.0"
+    assert whole["credit"].startswith("© Historic England 2027.")
+    assert "was obtained in March 2027." in whole["credit"]
+    assert full_source({**whole, "credit": "Mine"})["credit"] == "Mine"
+
+
+@pytest.mark.parametrize(
+    "names, good",
+    [
+        ({"ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}, True),
+        ({"ga": "Clochán an Aifir"}, False),
+        ({"irish": ["Clochán an Aifir"]}, False),
+        ({"ga": []}, False),
+        ({}, False),
+    ],
+)
+def test_a_place_can_have_names_in_other_languages(names, good):
+    causeway = place_list()["giants-causeway"]
+    facts = {**causeway["properties"], "other_names": names}
+    value = {"type": "FeatureCollection", "format": 2, "features": [{**causeway, "properties": facts}]}
+    assert (schema.problems(value, "places") == []) == good

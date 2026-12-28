@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import date
 
 import numpy as np
 from shapely.geometry import Polygon
@@ -28,12 +29,7 @@ AREA = 1500  # metres from a new place's middle to the edge of its area
 
 OPENSTREETMAP = {
     "name": "openstreetmap",
-    "title": "OpenStreetMap",
-    "path": "https://www.openstreetmap.org/copyright",
-    "publisher": "OpenStreetMap contributors",
     "used_for": "Outlines and names of buildings",
-    "license": "ODbL-1.0",
-    "credit": "© OpenStreetMap contributors",
 }
 
 
@@ -62,7 +58,7 @@ def start_place(slug):
         "licenses": [
             {"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}
         ],
-        "sources": [OPENSTREETMAP],
+        "sources": [OPENSTREETMAP | {"accessed": date.today().isoformat()}],
         "resources": [
             {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"}
         ],
