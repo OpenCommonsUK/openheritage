@@ -335,6 +335,10 @@ def check_garden_files(folder, report):
             report.problem(path, f"has the id {value['id']!r}. Make it {path.stem!r}, the same as the file's name")
 
 
+def _missing(name, known, kind):
+    return f"{name!r} isn't in data/models/shared/{kind}. {schema.nearest(name, known)}"
+
+
 def check_planting(place, report):
     """Every plant that is asked for has to be in the shared library, and every garden has to say how it is known."""
     known = place.library.plants
