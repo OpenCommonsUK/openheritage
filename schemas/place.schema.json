@@ -32,6 +32,51 @@
       "additionalProperties": false
     },
     "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the map opens. The whole area if left out."},
+    "laser": {
+      "type": "object",
+      "description": "Which years of the Environment Agency's laser survey to use. docs/landscape.md says how to choose. Leave it out where the survey is put in place by hand.",
+      "properties": {
+        "survey": {"type": "integer", "description": "The 1 m heights that cover the whole place."},
+        "fine": {"type": "integer", "description": "The half-metre heights for the core. The 1 m ones are used if left out."},
+        "flights": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "minItems": 1,
+          "description": "The years of the national programme, for the height of trees and the brightness of the ground. Name the best first."
+        }
+      },
+      "required": ["survey"],
+      "additionalProperties": false
+    },
+    "water": {
+      "type": "string",
+      "pattern": "^[wr][1-9][0-9]*$",
+      "description": "The OpenStreetMap id of the lake to draw as still water."
+    },
+    "planting": {
+      "type": "array",
+      "description": "Trees whose kind is known, such as the limes of an avenue. Later lines win over earlier ones.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "osm": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^w[1-9][0-9]*$"},
+            "minItems": 1,
+            "description": "OpenStreetMap ways the trees stand along, or in."
+          },
+          "within": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "How many metres either side of a line. Leave it out for an area."
+          },
+          "plant": {"type": "string", "description": "A folder in data/models/shared/plants."},
+          "taller_than": {"type": "number", "minimum": 0, "description": "Only trees above this height, in metres."}
+        },
+        "required": ["osm", "plant"],
+        "additionalProperties": false
+      }
+    },
     "walks": {
       "type": "array",
       "description": "Walks to show, in this order.",

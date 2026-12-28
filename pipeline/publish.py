@@ -41,7 +41,7 @@ KINDS = {
     ".png": "image/png",
 }
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
-# Made on somebody's computer, because they need the laser survey. Beside each is its folder in build/<slug>/.
+# Made by pipeline/landscape, because they need the laser survey. Beside each is its folder in build/<slug>/.
 BY_HAND = {"landscape": "landscape", "photo": "photos"}
 # A change to any of these can change any place
 EVERYWHERE = ("pipeline/", "schemas/", "data/models/shared/", "data/organisations.json", "data/sources.json")
@@ -109,7 +109,7 @@ def publish(bucket, slugs=None):
 
 
 def publish_by_hand(bucket, slug):
-    """Send the landscape and photographs, which GitHub can't make."""
+    """Send the landscape and photographs, that are in build/. GitHub can't make these."""
     for folder in BY_HAND.values():
         if not (BUILD / slug / folder).is_dir():
             raise Problem(f"build/{slug}/ has no {folder} folder, so there is nothing to send")

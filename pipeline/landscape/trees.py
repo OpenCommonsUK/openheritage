@@ -1,0 +1,182 @@
+"""Finds every tree in the laser survey, measures it and gives it a kind.
+
+How sure we are of the kind is kept with each tree, as one of the numbers in `KNOWN` in pipeline/downloads.py.
+"""
+
+import json
+from collections import Counter
+
+import numpy as np
+from scipy import ndimage
+from scipy.spatial import cKDTree
+from shapely.geometry import LineString, shape
+
+from ..scene import Scene
+from . import gardens
+from .grids import burn, cells
+from .osm import Osm
+
+RECORDED, WOOD, UNKNOWN = 0, 1, 2
+SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
+SHRUB = 4  # metres. Shorter than this is a shrub
+# How close together trees can stand: (from this height, to this height), in metres.
+BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
+# What Forestry England and OpenStreetMap call the plants in data/models/shared/plants.
+STANDS = {
+    "Corsican pine": "corsican-pine",
+    "Scots pine": "scots-pine",
+    "Birch (downy/silver)": "silver-birch",
+    "Red oak": "red-oak",
+    "Douglas fir": "douglas-fir",
+    "Beech": "beech",
+    "Norway spruce": "spruce",
+    "Leyland cypress": "cypress",
+    "Hybrid larch": "larch",
+    "Oak (robur/petraea)": "oak",
+    "Sweet chestnut": "sweet-chestnut",
+    "Sycamore": "sycamore",
+    "Lawsons cypress": "cypress",
+    "Yew": "yew",
+    "Other Cherries": "cherry",
+    "Wild cherry/gean": "cherry",
+    "Small-leaved lime": "common-lime",
+    "Grand Fir": "douglas-fir",
+}
+GENERA = {"Tilia": "common-lime", "Quercus": "oak"}
+WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
+
+
+def run(job):
+    """Writes trees.npz: `x`, `y`, `height`, `spread` (from the trunk to the edge), `known` and `kind`, a number in `kinds`."""
+    laser, seasons = np.load(job.work / "laser.npz"), np.load(job.downloads / "satellite.npz")
+    osm, box = Osm(job.downloads / "osm.json"), job.extent
+    green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
+    survey = laser["canopy"].copy()
+    survey[solid(job, osm) | (green["summer"] < 0.28)] = 0
+    survey = survey.clip(0, TALLEST)
+    canopy = ndimage.grey_closing(survey, size=(3, 3))  # the gaps between the twigs of bare crowns
+    row, column = _tops(canopy)
+    height = ndimage.maximum_filter(canopy, 3)[row, column]
+    spread = _spread(canopy, row, column, height)
+    x, y = box[0] + column + 0.5, box[3] - row - 0.5
+
+    kinds = list(job.place.library.plants)
+    number = {name: i for i, name in enumerate(kinds)}
+    keeps_leaves = {name for name, plant in job.place.library.plants.items() if plant["colours"]["winter"]}
+    winter = green["winter"][row, column]
+    dense = ndimage.uniform_filter((laser["canopy"] > canopy * 0.6).astype("f4"), 7)[row, column]
+    woods = [
+        (shape(f["geometry"]).buffer(0), WOODLAND[f["properties"]["IFT_IOA"]])
+        for f in _features(job, "woods.json")
+        if f["properties"]["IFT_IOA"] in WOODLAND
+    ]
+    wood = burn(woods, box, 1)[row, column]
+    # Green in winter from space, or solid to a laser flown in winter, which goes straight through a bare crown.
+    evergreen = (winter > 0.78) | ((winter > 0.68) & (wood == 1)) | ((winter > 0.72) & (dense > 0.9))
+    evergreen |= (winter > 0.66) & (dense > 0.93) & (wood != 2)
+    kind = np.where(evergreen, number["conifer"], number["broadleaf"])
+    kind = np.where(height < SHRUB, np.where(evergreen, number["evergreen-shrub"], number["shrub"]), kind)
+    known = np.full(len(x), UNKNOWN)
+
+    def name(plant, which, how, line=0.76):
+        """Give these trees a kind, unless the satellite shows that they lose their leaves when it doesn't, or the reverse."""
+        which = which & ((winter > 0.66) if plant in keeps_leaves else (winter < line))
+        kind[which], known[which] = number[plant], how
+
+    stands = [
+        (shape(f["geometry"]).buffer(0), number[STANDS[f["properties"]["spis"]]] + 1)
+        for f in _features(job, "stands.json")
+        if f["properties"]["spis"] in STANDS
+    ]
+    stands.sort(key=lambda stand: -stand[0].area)  # they overlap, and the smaller one says more
+    stand = burn(stands, box, 1)[row, column]
+    for plant in sorted(set(STANDS.values())):
+        name(plant, (stand == number[plant] + 1) & (height >= SHRUB), WOOD, 0.74)
+    _single(osm, job.place.library.plants, number, cKDTree(np.c_[x, y]), kind, known)
+    for rule in job.settings.get("planting", []):
+        shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
+        name(rule["plant"], (burn(shapes, box, 1)[row, column] > 0) & (height > rule.get("taller_than", 0)), RECORDED)
+    np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
+    print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
+
+
+def solid(job, osm):
+    """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens."""
+    found = [area.buffer(1.5) for area in osm.buildings().values()]
+    found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place)]
+    if "water" in job.settings:
+        found.append(osm.area(job.settings["water"]).buffer(-1))
+    return (burn(found, job.extent, 1) > 0) | ndimage.binary_dilation(footprints(job), iterations=1)
+
+
+def footprints(job):
+    """The ground under every building that stands today, from the models themselves."""
+    scene = Scene(job.place)
+    for osm in job.place.surveyed:
+        scene.surveyed(osm)
+    for building in job.place.buildings:
+        if not building.former:
+            scene.building(building)
+    points, *_ = scene.mesh.arrays()
+    corners = np.asarray(points)[..., :2] + job.origin
+    under = np.zeros((round(job.extent[3] - job.extent[1]), round(job.extent[2] - job.extent[0])), bool)
+    # Points spread evenly over each triangle, closer together than the cells are.
+    longest = np.hypot(*np.moveaxis(corners - np.roll(corners, 1, 1), -1, 0)).max(1)
+    for steps in np.unique(np.ceil(longest / 0.7).astype(int)):
+        steps = max(steps, 1)
+        a, b = np.mgrid[0 : steps + 1, 0 : steps + 1]
+        a, b = (v[a + b <= steps] / steps for v in (a, b))
+        mine = corners[np.maximum(np.ceil(longest / 0.7), 1) == steps]
+        weights = np.stack([a, b, 1 - a - b])
+        row, column = cells(np.einsum("tck,cp->tpk", mine, weights).reshape(-1, 2), job.extent, 1)
+        inside = (row >= 0) & (column >= 0) & (row < under.shape[0]) & (column < under.shape[1])
+        under[row[inside], column[inside]] = True
+    return under
+
+
+def _features(job, name):
+    path = job.downloads / name
+    return json.loads(path.read_text(encoding="utf-8"))["features"] if path.exists() else []
+
+
+def _greenness(bands, shape):
+    """How much living leaf a satellite picture shows, from about 0 to 1, stretched to 1 m."""
+    red, infrared = bands[0], bands[3]
+    size = shape[0] / red.shape[0]
+    return ndimage.zoom((infrared - red) / (infrared + red + 1), size, order=1)[: shape[0], : shape[1]]
+
+
+def _tops(canopy):
+    """Row and column of the highest point of each crown. Tall trees are looked for further apart than short ones."""
+    smooth = ndimage.gaussian_filter(canopy, 1)
+    found = []
+    for low, high in BANDS:
+        reach = round(1 + 0.105 * (low + min(high, 30)) / 2)
+        around = np.hypot(*np.mgrid[-reach : reach + 1, -reach : reach + 1]) <= reach + 0.3
+        found.append(
+            np.argwhere((smooth == ndimage.maximum_filter(smooth, footprint=around)) & (smooth >= low) & (smooth < high))
+        )
+    return np.vstack(found).T
+
+
+def _spread(canopy, row, column, height):
+    """Each bit of canopy belongs to the nearest treetop. The radius is that of a circle with the same area."""
+    leaves = np.argwhere(canopy > 1.8)
+    far, nearest = cKDTree(np.c_[row, column]).query(leaves, distance_upper_bound=9, workers=-1)
+    leaves, nearest = leaves[np.isfinite(far)], nearest[np.isfinite(far)]
+    crown = canopy[leaves[:, 0], leaves[:, 1]] > height[nearest] * 0.35  # not the bushes underneath
+    return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, 8.5)
+
+
+def _single(osm, plants, number, trees, kind, known):
+    """Trees that OpenStreetMap maps one by one, with a species or genus."""
+    latin = {plant["scientificName"]: name for name, plant in plants.items() if plant.get("scientificName")}
+    for node in osm.nodes:
+        tags = osm.tags[node]
+        if tags.get("natural") != "tree":
+            continue
+        species = tags.get("species") or tags.get("taxon") or ""
+        plant = latin.get(species) or GENERA.get(tags.get("genus") or species.split(" ")[0])
+        far, tree = trees.query(osm.point(node), distance_upper_bound=9)
+        if plant and np.isfinite(far):
+            kind[tree], known[tree] = number[plant], RECORDED

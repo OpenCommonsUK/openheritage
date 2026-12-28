@@ -1,0 +1,75 @@
+# The ground, trees and photographs
+
+Buildings stand in a landscape: the shape and colour of the ground, every tree, the paths, the water and the photographs. One command makes it all from open data.
+
+```sh
+pip install -r requirements-landscape.txt
+python3 -m pipeline landscape clumber-park
+python3 -m pipeline map clumber-park          # to look at it
+```
+
+You don't need this to add or correct a building. It is for starting a place, or for changing a garden, a walk or the way trees are drawn.
+
+## The steps
+
+| Step | What it does |
+| --- | --- |
+| `fetch` | Downloads the laser survey, OpenStreetMap, official listings and Forestry England's woods |
+| `satellite` | Downloads a satellite picture for each season |
+| `country` | Makes the picture of the whole country. Every place shares it |
+| `laser` | Turns the survey into heights, and the brightness of the ground |
+| `trees` | Finds each tree, measures it and gives it a kind |
+| `ground` | Paints the ground, with light and shadow |
+| `tiles` | Cuts the ground into tiles for the map |
+| `features` | Writes the plants, water, paths, walks and listings |
+| `photos` | Downloads the photographs and makes small copies |
+
+TIMINGS
+
+**Run it again after any change.** Downloads are kept, and a step is only done again if something it reads has changed: the place's files, the code or an earlier step. To do one step whatever has changed, add its name, such as `landscape clumber-park trees`.
+
+- `build/downloads/` holds the downloads. To get a newer copy of something, such as OpenStreetMap, delete it (`osm.json`) and run the command again. Delete the whole folder when you have finished, if you need the space.
+- `build/work/` holds what is made on the way, with the time and memory each step took in `steps.json`.
+- `build/<place>/landscape/` and `build/<place>/photos/` are what the map reads. [Publishing](publishing.md) says how they get there.
+
+## What a place needs
+
+These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
+
+- **`extent`** is the whole area, as west, south, east and north on the British National Grid. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
+- **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do.
+- **`sentinel`** names a satellite picture for each season. Search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
+- **`sun`** is where the light comes from. It is the same for the ground and the buildings.
+- **`water`** is the OpenStreetMap id of the lake, if there is one.
+- **`walks`** are routes that are on OpenStreetMap, each with an id for its address.
+- **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
+
+`fetch` gets laser surveys, listings and woods for England only. For Wales or Scotland, download the survey by hand and put its GeoTIFFs in the folders that [fetch.py](../pipeline/landscape/fetch.py) lists. No place outside England has been made yet, so expect to have to change something.
+
+## How trees get their kind
+
+Laser finds a tree and its height, but not what it is. In order, a tree's kind comes from:
+
+1. a `planting` line, or a tree mapped on OpenStreetMap
+2. what Forestry England says is planted there
+3. whether it keeps its leaves in the winter picture, which only says conifer or broadleaved
+
+Each tree keeps a note of which of these it was. [data.md](data.md) says where to find it.
+
+## Lay out a garden
+
+A garden that people come to see deserves better than the survey can do. Draw it in `gardens/<name>.geojson`. [The walled garden](../data/models/places/clumber-park/gardens/walled-garden.geojson) is the example, and the [schema](../schemas/garden.schema.json) lists the choices.
+
+It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) or QGIS, with these kinds of feature:
+
+| `kind` | What it is |
+| --- | --- |
+| `outline` | The edge of the garden. There has to be one |
+| `lawn`, `path` | Mown grass, or a path |
+| `bed` | Dug ground. `planting` fills it, for example with `herbs` or `roses` |
+| `row` | A line of one plant, such as espaliers on a wall |
+| `orchard` | Trees in grass. The laser survey says where each one is |
+
+- `turn` is the way the beds run. Beds are planted as rectangles that line up with it.
+- Trace layouts from open data only. The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
+- Put `"known": "described"` only if a source says what grows there. Everything else is `"guessed"`.

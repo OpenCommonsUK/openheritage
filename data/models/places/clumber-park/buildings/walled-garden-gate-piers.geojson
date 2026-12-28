@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "walled-garden-gate-piers",
-  "geometry": {"type": "Point", "coordinates": [-1.06307217, 53.26726513]},
+  "geometry": {"type": "Point", "coordinates": [-1.06307118, 53.26728461]},
   "properties": {
     "name": "Walled garden gate piers",
     "osm": "w135476277",

@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "clumber-house",
-  "geometry": {"type": "Point", "coordinates": [-1.063021, 53.26344052]},
+  "geometry": {"type": "Point", "coordinates": [-1.06301994, 53.26345999]},
   "properties": {
     "name": "Clumber House",
     "group": "Buildings",

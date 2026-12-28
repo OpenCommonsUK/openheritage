@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "west-stables",
-  "geometry": {"type": "Point", "coordinates": [-1.06335159, 53.26416045]},
+  "geometry": {"type": "Point", "coordinates": [-1.06335055, 53.26417992]},
   "properties": {
     "name": "West stables and clock tower",
     "group": "Buildings",

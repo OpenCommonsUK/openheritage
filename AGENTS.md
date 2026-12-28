@@ -29,7 +29,8 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline check <place> --online` | Also asks OpenStreetMap whether the ids still exist |
 | `python3 -m pipeline preview <place> [<name> ...]` | Makes a 3D page and a picture of each building in `build/preview/` |
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
-| `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, which aren't published yet, so use `preview` for now |
+| `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
+| `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
 | `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code |
 
 ## Find your way
@@ -45,6 +46,7 @@ data/models/places/<slug>/
   buildings/<name>.geojson             one building: the facts about it
   buildings/<name>.scad                its shape, in OpenSCAD
   former/<name>.geojson                one building that is no longer there
+  gardens/<name>.geojson               one garden, with its beds, paths and plants
   guide.geojson                        gardens, avenues, lakes and views
   tour.json                            the order of the guide, and a short tour
   buildings.geojson, barriers.geojson  shapes measured by laser (made)
@@ -195,7 +197,9 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 4. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
 5. If you learnt something that would help the next person, write it in a `LESSONS.md` in the place's folder.
 
-The build uses the British National Grid, so places in Northern Ireland and the Channel Islands can be listed but not modelled yet. Laser surveys and gardens are made by separate scripts that aren't in this repository yet.
+The build uses the British National Grid, so places in Northern Ireland and the Channel Islands can be listed but not modelled yet.
+
+The ground, trees and photographs come next, and [docs/landscape.md](docs/landscape.md) says how. The one script that isn't in this repository yet is the one that measures ordinary buildings, for `buildings.geojson` and `barriers.geojson`.
 
 ## Change something shared
 

@@ -30,6 +30,12 @@
     },
     {
       "fileMatch": [
+        "data/models/places/*/gardens/*.geojson"
+      ],
+      "url": "./schemas/garden.schema.json"
+    },
+    {
+      "fileMatch": [
         "data/models/places/*/buildings.geojson"
       ],
       "url": "./schemas/buildings.schema.json"

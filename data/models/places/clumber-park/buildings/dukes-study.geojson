@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "dukes-study",
-  "geometry": {"type": "Point", "coordinates": [-1.0629895, 53.26390076]},
+  "geometry": {"type": "Point", "coordinates": [-1.06298845, 53.26392023]},
   "properties": {
     "name": "The Duke's study",
     "group": "Buildings",

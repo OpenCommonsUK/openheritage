@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "greek-temple",
-  "geometry": {"type": "Point", "coordinates": [-1.05727804, 53.26409061]},
+  "geometry": {"type": "Point", "coordinates": [-1.05727692, 53.26411012]},
   "properties": {
     "name": "Greek Garden Temple",
     "group": "Buildings",

@@ -21,6 +21,7 @@ from .place import (
     SOURCES,
     Library,
     Place,
+    features,
     place_list,
     places,
     read_package,
@@ -289,8 +290,8 @@ def check_place(folder, report):
     for path in sorted(folder.iterdir()):
         if path.is_file() and path.name not in PLACE_FILES and path.name not in OTHER_FILES:
             report.problem(path, f"isn't a file a place can have. It can have: {', '.join([*PLACE_FILES, *sorted(OTHER_FILES)])}")
-        if path.is_dir() and path.name not in ("buildings", "former"):
-            report.problem(path, "isn't a folder a place can have. It can have buildings/ and former/")
+        if path.is_dir() and path.name not in ("buildings", "former", "gardens"):
+            report.problem(path, "isn't a folder a place can have. It can have buildings/, former/ and gardens/")
     for name in ("place.json", "datapackage.json"):
         if not (folder / name).exists():
             report.problem(folder, f"needs a {name}. Copy the one in clumber-park and change it")
@@ -298,6 +299,7 @@ def check_place(folder, report):
         if (folder / name).exists():
             load(folder / name, kind, report)
     check_building_files(folder, report)
+    check_garden_files(folder, report)
     if len(report.problems) > before:
         return
     place = Place(folder)
@@ -307,6 +309,7 @@ def check_place(folder, report):
     for building in place.buildings:
         check_building(place, building, report)
     check_guide(place, report)
+    check_plants(place, report)
 
 
 def check_building_files(folder, report):
@@ -338,6 +341,32 @@ def check_building_files(folder, report):
                     "isn't used. Some map tools drop 'model' when they save a building file, so see whether it is missing: "
                     f'"model": {{"file": "{path.name}"}}',
                 )
+
+
+def check_garden_files(folder, report):
+    for path in sorted((folder / "gardens").glob("*")):
+        if path.suffix != ".geojson" or not SLUG.fullmatch(path.stem):
+            report.problem(path, "give it a plain name in lower case with hyphens, such as walled-garden.geojson")
+            continue
+        value = load(path, "garden", report)
+        if value:
+            count = sum(feature["properties"]["kind"] == "outline" for feature in value["features"])
+            if count != 1:
+                report.problem(path, f"needs one feature of the kind 'outline', for its edge. It has {count}")
+            if closed := CLOSED_SOURCES.search(value["how"]):
+                report.problem(path, _closed(closed[0]), "how")
+
+
+def check_plants(place, report):
+    """Every plant that is asked for has to be in the shared library."""
+    asked = [(place.folder / "place.json", "planting", line["plant"]) for line in place.settings.get("planting", [])]
+    for path in sorted((place.folder / "gardens").glob("*.geojson")):
+        for number, feature in enumerate(features(path), 1):
+            if plant := feature["properties"].get("plant"):
+                asked.append((path, f"feature {number}", plant))
+    for path, where, plant in asked:
+        if plant not in place.library.plants:
+            report.problem(path, _missing(plant, place.library.plants, "plants"), where)
 
 
 def check_ids(place, report):

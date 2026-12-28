@@ -1,0 +1,87 @@
+"""The OpenStreetMap data around a place, by the ids used in the rest of the repository, such as `w135475998`."""
+
+import json
+from functools import cache
+
+import numpy as np
+from shapely.geometry import LineString, Polygon
+from shapely.ops import polygonize, unary_union
+
+from ..geo import to_grid
+
+
+class Osm:
+    """`nodes`, `ways` and `relations` hold the elements, and `tags` the tags of all three."""
+
+    def __init__(self, path):
+        elements = json.loads(path.read_text(encoding="utf-8"))["elements"]
+        kind = {"node": "n", "way": "w", "relation": "r"}
+        by_id = {f"{kind[e['type']]}{e['id']}": e for e in elements}
+        self.tags = {name: e.get("tags", {}) for name, e in by_id.items()}
+        self.nodes = {name: (e["lon"], e["lat"]) for name, e in by_id.items() if name[0] == "n"}
+        self.members = {
+            name: [(f"{kind[m['type']]}{m['ref']}", m["role"]) for m in e["members"]]
+            for name, e in by_id.items()
+            if name[0] == "r"
+        }
+        self._ways = {name: [f"n{n}" for n in e["nodes"]] for name, e in by_id.items() if name[0] == "w"}
+        # Ways that run off the edge of the download lack some of their points, so they can't be drawn.
+        self.ways = {name: nodes for name, nodes in self._ways.items() if len(nodes) > 1 and all(n in self.nodes for n in nodes)}
+        self.line = cache(self._line)
+        self.area = cache(self._area)
+
+    def lonlat(self, way):
+        return [self.nodes[n] for n in self.ways[way]]
+
+    def point(self, node):
+        return to_grid(self.nodes[node])
+
+    def _line(self, way):
+        """A way as eastings and northings."""
+        return to_grid(self.lonlat(way))
+
+    def closed(self, way):
+        return way in self.ways and len(self.ways[way]) > 3 and self.ways[way][0] == self.ways[way][-1]
+
+    def _area(self, name):
+        """A closed way or a multipolygon as a shape."""
+        if name[0] == "w":
+            shape = Polygon(self.line(name)) if self.closed(name) else Polygon()
+            return shape if shape.is_valid else shape.buffer(0)
+        rings = {True: [], False: []}
+        for member, role in self.members[name]:
+            if member in self.ways:
+                rings[role == "inner"].append(LineString(self.line(member)))
+        outside, holes = (
+            unary_union(list(polygonize(unary_union(lines)))) if lines else Polygon() for lines in (rings[False], rings[True])
+        )
+        return outside.difference(holes)
+
+    def shape(self, name):
+        """An area where the element is one, otherwise its line."""
+        if name[0] == "r" or (self.closed(name) and "highway" not in self.tags[name] and "barrier" not in self.tags[name]):
+            return self.area(name)
+        return LineString(self.line(name))
+
+    def buildings(self):
+        """Every building outline, by id."""
+        found = {name: self.area(name) for name in self.ways if "building" in self.tags[name]}
+        for name in self.members:
+            if "building" in self.tags[name]:
+                found[name] = self.area(name)
+        return {name: shape for name, shape in found.items() if not shape.is_empty}
+
+    def water(self):
+        """Lakes, ponds and rivers. A river that is only mapped as a line is drawn 4.4 m wide."""
+        found = {}
+        for name in (*self.ways, *self.members):
+            tags = self.tags[name]
+            if tags.get("natural") == "water":
+                found[name] = self.area(name)
+            elif tags.get("waterway") == "river" and name[0] == "w":
+                found[name] = LineString(self.line(name)).buffer(2.2)
+        return {name: shape for name, shape in found.items() if not shape.is_empty}
+
+
+def metres(line):
+    return float(np.hypot(*np.diff(line, axis=0).T).sum())

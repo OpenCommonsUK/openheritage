@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "roman-temple",
-  "geometry": {"type": "Point", "coordinates": [-1.05969379, 53.26612455]},
+  "geometry": {"type": "Point", "coordinates": [-1.05969274, 53.26614405]},
   "properties": {
     "name": "Roman Garden Temple",
     "group": "Buildings",

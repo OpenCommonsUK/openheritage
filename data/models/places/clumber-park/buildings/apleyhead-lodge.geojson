@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "apleyhead-lodge",
-  "geometry": {"type": "Point", "coordinates": [-1.03402169, 53.28906344]},
+  "geometry": {"type": "Point", "coordinates": [-1.0340208, 53.28908317]},
   "properties": {
     "name": "Apleyhead Lodge",
     "group": "Buildings",
