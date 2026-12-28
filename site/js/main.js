@@ -25,7 +25,6 @@ const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 
   SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
 const S = { season: 1, names: true, past: false, sel: null, walk: null, tour: 0, open: null };
 let D, map, W, opt, FE, TH;
-let kept = history.state?.view ? history.state : null; // how the map looked when somebody left for the sources page
 
 const step = (() => {
   let n = 0;
@@ -79,10 +78,6 @@ async function start() {
   await words();
   setFrame(D.frame);
   whenSwitch();
-  if (kept) {
-    S.moved = true;
-    setSeason(kept.season);
-  }
   await Promise.all([loadTerrain(D.extent), loadGround(D.extent)]);
   step('Loading the map');
   const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
@@ -109,7 +104,7 @@ async function start() {
     fadeDuration: 0,
     canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' },
     pixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.6 : 2),
-    ...(kept?.view || NATION),
+    ...NATION,
     padding: pad(),
     style: {
       version: 8,
@@ -217,15 +212,9 @@ async function start() {
   if (S.open) {
     // again, now that there is a model to describe and somewhere to fly to
     const top = $('main-content').scrollTop;
-    open({ ...S.open, key: false }, S.early && !kept, null);
+    open({ ...S.open, key: false }, S.early, null);
     $('main-content').scrollTop = top;
   } else follows(false);
-  seasonFrom(S.season, S.season);
-  if (kept) {
-    if (S.past !== kept.past) showPast(kept.past);
-    map.jumpTo({ ...kept.view, padding: pad() });
-    kept = null;
-  }
   if (!S.moved) go(D.view, 6500);
 }
 const tiles = () => `ground://{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
@@ -426,22 +415,19 @@ function follows(focus) {
     s = history.state,
     q = slug ? named(slug) : s?.photo || (s?.id && W) ? s : null;
   at = spot();
-  if (q) return open({ ...q, key: focus }, !kept, true);
+  if (q) return open({ ...q, key: focus }, true, true);
   if (slug && !W && lockWebgl()) return; // it may be known once the model has loaded
   close(true);
 }
 addEventListener('popstate', () => D && spot() !== at && follows(true)); // it also happens when the skip link is used
-// The sources are a page of their own. Coming back from it finds the map as it was, even if it has to load again.
-const toSources = {
-  href: `${HOME}/sources`,
-  onclick: () => {
-    if (!W) return;
-    const { lng, lat } = map.getCenter(),
-      view = { center: [lng, lat], zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
-    history.replaceState({ ...history.state, view, season: S.season, past: S.past }, '');
-    at = spot();
-  },
-};
+// The sources are a page of their own, which opens in a new window so that the map stays as it is.
+function sourcesLink() {
+  const a = $('credits').cloneNode(true);
+  a.removeAttribute('id');
+  a.className = 'btn';
+  a.firstChild.textContent = 'Sources, credits and licence';
+  return a;
+}
 // A link that opens something here, and still works in a new tab.
 const to = (q) => ({
   href: `${HOME}/${slugOf(q)}`,
@@ -576,7 +562,7 @@ function lists() {
         textContent:
           'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
       }),
-      el('p', {}, el('a', { className: 'btn', textContent: 'Sources, credits and licence', ...toSources })),
+      el('p', {}, sourcesLink()),
       el('p', {}, link('https://opencommons.uk/privacy', 'Privacy')),
       el('p', {}, '👋 ', link('https://jasoncartwright.com/', 'Jason Cartwright')),
       el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),
@@ -1300,7 +1286,7 @@ for (const id of ['tour', 'nation']) {
 }
 $('tour').onclick = tour;
 $('stop').onclick = () => stop();
-Object.assign($('credits'), toSources);
+$('credits').href = `${HOME}/sources`;
 $('nation').onclick = () => {
   S.moved = true;
   if (S.tour) stop();
