@@ -120,10 +120,8 @@ test('the sources have a page of their own', async () => {
   assert.match(text, /<a href="\/place\/a-place">A Place<\/a>/);
   assert.match(text, /<b>Shapes &#60;3<\/b><span><a href="https:\/\/a.example\/\?b&#38;c">A map<\/a>/);
   assert.match(text, /A barn<\/a><\/td><td>Unknown<\/td><td><a href="https:\/\/creativecommons.org\/licenses\/by-sa\/2.0\/">/);
-  assert.match(
-    text,
-    /<img src="https:\/\/files.openheritage.uk\/places\/a-place\/photos\/1\/small\/7.webp" alt="" [^>]*loading="lazy"/,
-  );
+  assert.match(text, /<div id="photos" data-from="https:\/\/files.openheritage.uk\/places\/a-place\/photos\/1">/);
+  assert.match(text, /<td><span data-photo="7"><\/span><\/td>/);
   assert.match(text, /MapLibre[^<]*<\/a><\/td><td>The map<\/td><td>BSD 3-Clause<\/td>/);
   assert.doesNotMatch(text, /Only linked to|undefined|\[object/);
 });
