@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/part.schema.json",
+  "title": "Shared part",
+  "description": "A small thing used in many places, such as a bench.",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "name": {"type": "string", "minLength": 1, "description": "What it is."},
+    "description": {"type": "string", "minLength": 1, "description": "What it looks like, its size, and which way it faces."},
+    "parts": {"type": "array", "items": {"$ref": "model.schema.json#/$defs/part"}, "minItems": 1, "description": "The shapes it is made of."}
+  },
+  "required": ["name", "description", "parts"],
+  "additionalProperties": false
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/material.schema.json",
+  "title": "Material",
+  "description": "A glTF 2.0 file holding a single material.",
+  "type": "object",
+  "properties": {
+    "asset": {
+      "type": "object",
+      "description": "Says that this is glTF 2.0.",
+      "properties": {"version": {"const": "2.0"}},
+      "required": ["version"],
+      "additionalProperties": false
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"$ref": "common.schema.json#/$defs/slug", "description": "The same as its folder's name."},
+          "pbrMetallicRoughness": {
+            "type": "object",
+            "description": "Standard glTF colour and shine.",
+            "properties": {
+              "baseColorFactor": {
+                "type": "array",
+                "items": {"type": "number", "minimum": 0, "maximum": 1},
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "Red, green, blue and opacity, from 0 to 1, in linear light as glTF asks."
+              },
+              "metallicFactor": {"type": "number", "minimum": 0, "maximum": 1, "description": "0 for everything but bare metal."},
+              "roughnessFactor": {"type": "number", "minimum": 0, "maximum": 1, "description": "0 is a mirror and 1 is chalk."}
+            },
+            "required": ["baseColorFactor", "metallicFactor", "roughnessFactor"],
+            "additionalProperties": false
+          },
+          "alphaMode": {"enum": ["OPAQUE", "BLEND"], "description": "BLEND for glass."},
+          "doubleSided": {"type": "boolean", "description": "true to see it from both sides."},
+          "extras": {
+            "type": "object",
+            "description": "What glTF has no field for.",
+            "properties": {
+              "description": {"type": "string", "minLength": 1, "description": "What it is and where to use it."},
+              "paint": {
+                "type": "string",
+                "pattern": "^[a-z]+$",
+                "description": "The pattern in site/js/paint.js that draws it. Leave it out for a plain colour."
+              },
+              "metres_per_repeat": {
+                "type": "array",
+                "items": {"type": "number", "exclusiveMinimum": 0},
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "How wide and tall one repeat of the pattern is. Leave it out if the pattern is stretched once over a face, as a window is."
+              }
+            },
+            "required": ["description"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["name", "pbrMetallicRoughness", "extras"],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 1,
+      "description": "Exactly one material."
+    }
+  },
+  "required": ["asset", "materials"],
+  "additionalProperties": false
+}

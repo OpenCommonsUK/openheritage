@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/tour.schema.json",
+  "title": "Tour",
+  "description": "The order of the guide, and a short tour.",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "order": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1, "description": "An id from the guide or the buildings. Former buildings start with former-."},
+      "uniqueItems": true,
+      "description": "Every place in the guide, in the order it is listed."
+    },
+    "stops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stop": {"type": "string", "minLength": 1, "description": "An id from the guide or the buildings. Former buildings start with former-."},
+          "text": {"type": "string", "minLength": 1, "description": "A sentence or two for this stop."},
+          "view": {"$ref": "common.schema.json#/$defs/view"},
+          "former": {"type": "boolean", "description": "true shows the former buildings at this stop."}
+        },
+        "required": ["text", "view"],
+        "additionalProperties": false
+      },
+      "description": "The tour, stop by stop."
+    }
+  },
+  "required": ["order", "stops"],
+  "additionalProperties": false
+}

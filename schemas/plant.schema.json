@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/plant.schema.json",
+  "title": "Plant",
+  "description": "One kind of plant. Names use Darwin Core terms.",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "vernacularName": {"type": "string", "minLength": 1, "description": "Its usual English name."},
+    "scientificName": {"type": "string", "minLength": 1, "description": "Its botanical name. Leave it out if the plant stands for an unrecorded kind."},
+    "group": {"enum": ["flower", "fruit", "herb", "tree", "vegetable", "wild"], "description": "What sort of plant it is."},
+    "form": {
+      "enum": [
+        "round",
+        "spreading",
+        "birch",
+        "pine",
+        "spruce",
+        "cedar",
+        "yew",
+        "lime",
+        "shrub",
+        "goblet",
+        "mound",
+        "spike",
+        "daisy",
+        "grass",
+        "rosette",
+        "bigleaf",
+        "upright",
+        "climber",
+        "fan",
+        "cordon",
+        "mat",
+        "reed"
+      ],
+      "description": "Its overall shape."
+    },
+    "leaf": {
+      "enum": ["broad", "fine", "tuft", "spray", "twig", "bark", "blossom", "big", "daisy", "spire", "blade", "veg"],
+      "description": "The kind of foliage."
+    },
+    "colours": {
+      "type": "object",
+      "properties": {
+        "spring": {
+          "oneOf": [{"$ref": "common.schema.json#/$defs/colour"}, {"type": "null"}],
+          "description": "Leaf colour in spring, or null when it is bare or below ground."
+        },
+        "summer": {
+          "oneOf": [{"$ref": "common.schema.json#/$defs/colour"}, {"type": "null"}],
+          "description": "Leaf colour in summer, or null when it is bare or below ground."
+        },
+        "autumn": {
+          "oneOf": [{"$ref": "common.schema.json#/$defs/colour"}, {"type": "null"}],
+          "description": "Leaf colour in autumn, or null when it is bare or below ground."
+        },
+        "winter": {
+          "oneOf": [{"$ref": "common.schema.json#/$defs/colour"}, {"type": "null"}],
+          "description": "Leaf colour in winter, or null when it is bare or below ground."
+        }
+      },
+      "required": ["spring", "summer", "autumn", "winter"],
+      "additionalProperties": false
+    },
+    "bark": {"$ref": "common.schema.json#/$defs/colour", "description": "Colour of its trunk or stems."},
+    "flower": {
+      "type": "object",
+      "description": "Its flowers or fruit, if they show.",
+      "properties": {
+        "colour": {"$ref": "common.schema.json#/$defs/colour"},
+        "season": {"enum": ["spring", "summer", "autumn"], "description": "When it flowers."},
+        "amount": {"type": "number", "minimum": 0, "maximum": 1, "description": "How much of the plant is covered, from 0 to 1."}
+      },
+      "required": ["colour", "season", "amount"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["vernacularName", "group", "form", "leaf", "colours", "bark"],
+  "additionalProperties": false
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/place.schema.json",
+  "title": "Place settings",
+  "description": "What the build needs to know about a place. Its name, location and other general facts are in data/places.geojson.",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "crs": {
+      "enum": ["EPSG:27700"],
+      "description": "The metre grid it is built on: the British National Grid. Northern Ireland and the Channel Islands need their own, which the build does not have yet."
+    },
+    "origin": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "The zero point of the build on that grid."},
+    "extent": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "West, south, east and north of the whole area, on that grid."
+    },
+    "core": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "The part drawn in most detail."},
+    "osm_relation": {"type": "integer", "minimum": 1, "description": "The OpenStreetMap relation with its boundary."},
+    "sun": {
+      "type": "object",
+      "description": "Where the sun stands.",
+      "properties": {
+        "azimuth": {"type": "number", "description": "Compass direction in degrees."},
+        "altitude": {"type": "number", "description": "Degrees above the horizon."}
+      },
+      "required": ["azimuth", "altitude"],
+      "additionalProperties": false
+    },
+    "sentinel": {
+      "type": "object",
+      "description": "Satellite pictures for the seasons.",
+      "properties": {
+        "spring": {"type": "string", "minLength": 1, "description": "A Sentinel-2 scene id."},
+        "summer": {"type": "string", "minLength": 1, "description": "A Sentinel-2 scene id."},
+        "autumn": {"type": "string", "minLength": 1, "description": "A Sentinel-2 scene id."},
+        "winter": {"type": "string", "minLength": 1, "description": "A Sentinel-2 scene id."}
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": ["crs", "origin", "extent"],
+  "additionalProperties": false
+}

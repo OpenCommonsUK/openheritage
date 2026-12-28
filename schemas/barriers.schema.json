@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/barriers.schema.json",
+  "title": "Walls and hedges",
+  "description": "Walls, hedges and weirs as OpenStreetMap barrier lines.",
+  "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
+  "type": "object",
+  "properties": {
+    "type": {"const": "FeatureCollection"},
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"const": "Feature"},
+          "id": {"$ref": "common.schema.json#/$defs/slug"},
+          "geometry": {"type": "object", "properties": {"type": {"enum": ["LineString"]}}, "required": ["type", "coordinates"]},
+          "properties": {
+            "type": "object",
+            "properties": {
+              "osm": {"$ref": "common.schema.json#/$defs/osm"},
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "description": "What to call it, if it is not on OpenStreetMap. Stretches with the same name belong together."
+              },
+              "barrier": {"enum": ["wall", "retaining_wall", "hedge"], "description": "What it is."},
+              "waterway": {"enum": ["weir"], "description": "For a weir."},
+              "material": {"enum": ["brick", "stone"], "description": "What it is made of."},
+              "width": {"type": "number", "exclusiveMinimum": 0, "description": "Thickness in metres."},
+              "coping": {"enum": ["raised", "flush"], "description": "raised is taller than the wall, flush is only a different material."},
+              "height": {"type": "number", "exclusiveMinimum": 0, "description": "Usual height in metres."},
+              "heights": {"type": "array", "items": {"type": "number"}, "description": "Height of each straight stretch, where it varies."},
+              "ele": {
+                "oneOf": [
+                  {"$ref": "common.schema.json#/$defs/ele"},
+                  {"type": "array", "items": {"$ref": "common.schema.json#/$defs/ele"}, "description": "One for each straight stretch."}
+                ],
+                "description": "Ground height, one for all or one for each stretch."
+              }
+            },
+            "required": ["height", "ele"],
+            "additionalProperties": false,
+            "anyOf": [{"required": ["osm"]}, {"required": ["name"]}]
+          }
+        },
+        "required": ["type", "geometry", "properties"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["type", "features"],
+  "additionalProperties": false
+}
