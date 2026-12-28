@@ -139,7 +139,9 @@ def check_place_links(features, ids, report):
             climbed.append(above)
             above = parents.get(above)
         if above == name:
-            report.problem(PLACE_LIST, "is part of itself. Follow part_of upwards from it and you come back to where you began", name)
+            report.problem(
+                PLACE_LIST, "is part of itself. Follow part_of upwards from it and you come back to where you began", name
+            )
         for old in feature["properties"].get("old_ids", []):
             if old in ids:
                 report.problem(PLACE_LIST, f"used to be {old!r}, but a place has that id now, so old links would go astray", name)

@@ -140,6 +140,16 @@ test('a place that was published before there were pages still shows', async () 
   assert.equal((await ask('/place/a-place/the-barn', files)).status, 404);
 });
 
+test('names in other languages are under the name, and say which language they are in', async () => {
+  const names = { ga: ['Áit', 'An <Áit>'], cy: ['Lle'] };
+  const files = { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const text = async () => (await ask('/place/a-place', files)).text();
+  assert.doesNotMatch(await text(), /#names/);
+  files['place/a-place/model/pages.json'] = { ...page, place: { ...page.place, other_names: names } };
+  const lines = '<span lang="ga">Áit</span><span lang="ga">An &#60;Áit&#62;</span><span lang="cy">Lle</span>';
+  assert.ok((await text()).includes(`#names ${lines}`));
+});
+
 test('photographs have addresses that stay the same', async () => {
   const files = { 'place/a-place/latest.json': all, 'place/a-place/photo/commons-7.webp': 'a photo' };
   assert.equal(await (await ask('/place/a-place/photo/commons-7.webp', files)).json(), 'a photo');

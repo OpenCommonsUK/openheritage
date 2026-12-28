@@ -98,6 +98,7 @@ async function page(request, env, slug, latest, id) {
       headers,
     });
   }
+  const others = Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   const [map, links] = await Promise.all([env.ASSETS.fetch(new Request(new URL('/', request.url))), bar()]);
   const told = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
   const answer = new HTMLRewriter()
@@ -109,6 +110,10 @@ async function page(request, env, slug, latest, id) {
     .on('#lead', { element: (e) => void e.setInnerContent(place.description) })
     .on('.skip-link', { element: (e) => void e.after(links, { html: true }) })
     .on('head', { element: (e) => void e.append(head, { html: true }) });
+  if (others.length) {
+    const lines = others.map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`).join('');
+    answer.on('#names', { element: (e) => void e.removeAttribute('hidden').setInnerContent(lines, { html: true }) });
+  }
   if (thing) {
     const words = `<div class="in"><h1>${escaped(name)}</h1><p>${escaped(description)}</p></div>`;
     answer

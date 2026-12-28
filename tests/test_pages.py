@@ -75,3 +75,13 @@ def test_the_map_is_told_who_looks_after_a_place():
     place = Place(PLACES / "clumber-park")
     trust = {"id": "national-trust", "name": "National Trust", "website": "https://www.nationaltrust.org.uk/"}
     assert make_page(place, Scene(place).everything())["organisations"] == [trust]
+
+
+def test_names_in_other_languages_say_which_language_they_are_in():
+    place = Place(PLACES / "clumber-park")
+    place.facts["properties"]["other_names"] = {"cy": ["Castell y Waun"], "ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}
+    page = make_page(place, Scene(place).everything())
+    found = pages(place, page)["place"]
+    assert page["other_names"] == found["other_names"] == place.facts["properties"]["other_names"]
+    names = found["schema_org"]["@graph"][1]["alternateName"]
+    assert names[0] == {"@language": "cy", "@value": "Castell y Waun"} and len(names) == 3

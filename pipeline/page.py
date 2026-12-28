@@ -22,6 +22,7 @@ def make_page(place, scene):
     photos = _photos(place)
     return {
         "name": facts["name"],
+        "other_names": facts.get("other_names", {}),
         "description": facts.get("description", ""),
         "websites": facts.get("websites", []),
         "organisations": _organisations(facts),

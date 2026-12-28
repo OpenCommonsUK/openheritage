@@ -56,6 +56,9 @@ async function words() {
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
   for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
   $('name').textContent = D.name;
+  const others = Object.entries(D.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
+  $('names').replaceChildren(...others.map(([lang, textContent]) => el('span', { lang, textContent })));
+  $('names').hidden = !others.length;
   $('lead').textContent = `${D.description} Tap any building, path, wood or tree to find out what it is.`;
   const official = (D.websites || []).map(website);
   if (official.length)

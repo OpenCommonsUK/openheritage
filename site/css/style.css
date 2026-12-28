@@ -122,6 +122,16 @@ h1 {
 .lead {
   margin-top: 10px;
 }
+/* A place's names in other languages, each on a line of its own. */
+#names {
+  margin-top: 4px;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+#names span {
+  display: block;
+}
 #websites {
   margin-top: 10px;
 }
