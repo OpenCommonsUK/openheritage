@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/published-common.schema.json",
+  "title": "Shared definitions for published data",
+  "description": "Pieces used by the schemas of the data at openheritage.uk.",
+  "$defs": {
+    "schema": {
+      "type": "string",
+      "format": "uri",
+      "description": "The JSON Schema that this file follows, which says what each field holds."
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/",
+      "description": "The page about it."
+    },
+    "json_url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/",
+      "description": "The address of its data."
+    },
+    "licence": {
+      "type": "string",
+      "description": "The licence of this file."
+    },
+    "licence_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where to read it."
+    },
+    "attribution": {
+      "type": "string",
+      "pattern": "^OpenHeritage contributors",
+      "description": "What to write beside anything made from this file."
+    },
+    "place_facts": {
+      "type": "object",
+      "description": "What the list of places says about one of them.",
+      "properties": {
+        "name": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/name"},
+        "other_names": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/other_names"},
+        "organisations": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/organisations"},
+        "country": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/country"},
+        "council": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/council"},
+        "description": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/description"},
+        "tags": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/tags"},
+        "period": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/period"},
+        "websites": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/websites"},
+        "listing": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/listing"},
+        "wikidata": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/wikidata"},
+        "osm": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/osm"},
+        "wikipedia": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/wikipedia"},
+        "part_of": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/part_of"},
+        "old_ids": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/old_ids"},
+        "location_accuracy": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/location_accuracy"},
+        "location_source": {"$ref": "places.schema.json#/properties/features/items/properties/properties/properties/location_source"},
+        "operator": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Who looks after it: the names of its organisations, in the same order."
+        }
+      },
+      "required": ["name", "organisations", "country", "operator"]
+    },
+    "listed_place": {
+      "description": "One place, as it is in the lists for a nation, an organisation or a search.",
+      "allOf": [{"$ref": "#/$defs/place_facts"}],
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/slug"},
+        "latitude": {"type": "number"},
+        "longitude": {"type": "number"},
+        "url": {"$ref": "#/$defs/url"},
+        "json_url": {"$ref": "#/$defs/json_url"},
+        "has_model": {"type": "boolean", "description": "Whether it has a 3D model yet."}
+      },
+      "required": ["id", "latitude", "longitude", "url", "json_url", "has_model"]
+    },
+    "feature_facts": {
+      "type": "object",
+      "description": "What is known about a building, garden, walk or other thing. Each has only some of these. Anything else is an OpenStreetMap tag, such as architect or historic.",
+      "properties": {
+        "name": {"type": "string", "description": "Its usual name. Ordinary buildings don't have one."},
+        "full_name": {"type": "string", "description": "For walks: the name of the route on OpenStreetMap."},
+        "osm": {"$ref": "common.schema.json#/$defs/osm_ids"},
+        "listing": {"$ref": "common.schema.json#/$defs/listing"},
+        "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
+        "description": {"type": "string", "description": "A few sentences for visitors."},
+        "start_date": {
+          "$ref": "common.schema.json#/$defs/date",
+          "description": "When it was built, in the Extended Date/Time Format (EDTF), such as 1889, 1765~ (about) or 18XX (some time in the 1800s)."
+        },
+        "end_date": {
+          "$ref": "common.schema.json#/$defs/date",
+          "description": "When it went, in the same form as start_date. Only given for what is no longer there."
+        },
+        "end": {"$ref": "common.schema.json#/$defs/end"},
+        "today": {"$ref": "former-building.schema.json#/properties/properties/properties/today"},
+        "drawn_as_in": {"$ref": "former-building.schema.json#/properties/properties/properties/drawn_as_in"},
+        "still_here": {"$ref": "former-building.schema.json#/properties/properties/properties/still_here"},
+        "ele": {"$ref": "common.schema.json#/$defs/ele"},
+        "height": {"type": "number", "description": "Height in metres."},
+        "how": {"type": "string", "description": "How its shape was worked out."},
+        "evidence": {"$ref": "common.schema.json#/$defs/evidence"},
+        "guessed": {"type": "array", "items": {"type": "string"}, "description": "What shouldn't be relied on. It is a summary of evidence."},
+        "sources": {
+          "type": "array",
+          "items": {"$ref": "common.schema.json#/$defs/slug"},
+          "description": "Where the facts came from, as names from sources in credits.json."
+        },
+        "events": {"$ref": "common.schema.json#/$defs/events"},
+        "photos": {
+          "type": "array",
+          "items": {"$ref": "common.schema.json#/$defs/photo"},
+          "description": "Photographs of it, as ids from photos in credits.json."
+        },
+        "model": {"type": "string", "description": "The name of its node in the .glb file."},
+        "parts": {
+          "type": "array",
+          "items": {"type": "object"},
+          "description": "Pieces of it that something is known about, such as a porch that was added later."
+        },
+        "distance": {"type": "number", "description": "For walks: how far you walk, in kilometres."},
+        "mapped_distance": {
+          "type": "number",
+          "description": "For walks: the length of the line in kilometres, which is shorter if you go round more than once."
+        },
+        "laps": {"type": "integer", "description": "For walks: how many times to go round, if it is more than once."},
+        "url": {"$ref": "#/$defs/url"},
+        "json_url": {"$ref": "#/$defs/json_url"}
+      }
+    }
+  }
+}

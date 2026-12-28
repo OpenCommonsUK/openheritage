@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/published-feature.schema.json",
+  "$id": "https://openheritage.uk/schema/published-feature.schema.json",
   "title": "Published feature",
   "description": "One building, garden, walk or other thing at the address of its page with .json after it. It is the same feature as in the place's GeoJSON files, with what is needed to use it by itself. Made by the build.",
   "allOf": [
@@ -10,6 +10,7 @@
   ],
   "type": "object",
   "properties": {
+    "$schema": {"$ref": "published-common.schema.json#/$defs/schema"},
     "type": {
       "const": "Feature"
     },
@@ -69,13 +70,8 @@
       "type": "object"
     },
     "properties": {
-      "type": "object",
-      "description": "What is known about it. docs/data.md explains the fields.",
-      "properties": {
-        "name": {
-          "type": "string"
-        }
-      },
+      "allOf": [{"$ref": "published-common.schema.json#/$defs/feature_facts"}],
+      "description": "What is known about it.",
       "required": ["name", "guessed", "sources"]
     },
     "sources": {

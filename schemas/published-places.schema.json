@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/published-places.schema.json",
+  "title": "Published places",
+  "description": "openheritage.uk/places.geojson: every place in the list. Made by the build.",
+  "allOf": [
+    {
+      "$ref": "https://geojson.org/schema/FeatureCollection.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "published-common.schema.json#/$defs/schema"
+    },
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "url": {
+      "$ref": "published-common.schema.json#/$defs/url",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "$ref": "published-common.schema.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "published-common.schema.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "published-common.schema.json#/$defs/attribution"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"const": "Feature"},
+          "id": {"$ref": "common.schema.json#/$defs/slug"},
+          "geometry": {"$ref": "common.schema.json#/$defs/point"},
+          "properties": {
+            "allOf": [{"$ref": "published-common.schema.json#/$defs/place_facts"}],
+            "properties": {
+              "url": {"$ref": "published-common.schema.json#/$defs/url", "description": "Its page. Only given if it has a 3D model."},
+              "json_url": {
+                "$ref": "published-common.schema.json#/$defs/json_url",
+                "description": "The address of its data. Only given if it has a 3D model."
+              }
+            }
+          }
+        },
+        "required": ["type", "id", "geometry", "properties"]
+      }
+    }
+  },
+  "required": [
+    "type",
+    "url",
+    "features",
+    "licence",
+    "licence_url",
+    "attribution"
+  ],
+  "additionalProperties": false
+}

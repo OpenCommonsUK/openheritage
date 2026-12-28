@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/published-search.schema.json",
+  "title": "Published search",
+  "description": "openheritage.uk/search.json?q=<words>: the places that a search finds, 100 at a time.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "published-common.schema.json#/$defs/schema"
+    },
+    "query": {
+      "type": "string",
+      "description": "What was searched for."
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many places were found, on every page together."
+    },
+    "count_capped": {
+      "type": "boolean",
+      "description": "Whether there are more than count says. It is always false here, and other OpenCommons sites use it."
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Which page of results this is."
+    },
+    "next": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "The address of the next page, or null if this is the last."
+    },
+    "error": {
+      "type": ["string", "null"],
+      "description": "What went wrong, or null."
+    },
+    "results": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {"$ref": "published-common.schema.json#/$defs/listed_place"},
+      "description": "The places on this page, the best match first."
+    },
+    "licence": {
+      "$ref": "published-common.schema.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "published-common.schema.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "published-common.schema.json#/$defs/attribution"
+    }
+  },
+  "required": [
+    "query",
+    "count",
+    "count_capped",
+    "page",
+    "next",
+    "error",
+    "results",
+    "licence",
+    "licence_url",
+    "attribution"
+  ],
+  "additionalProperties": false
+}

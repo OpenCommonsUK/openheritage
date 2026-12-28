@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/datapackage.schema.json",
+  "$id": "https://openheritage.uk/schema/datapackage.schema.json",
   "title": "Sources and credits",
   "description": "A Frictionless Data Package (https://datapackage.org) that names every source, its licence and the credit it needs.",
   "allOf": [{"$ref": "https://datapackage.org/profiles/2.0/datapackage.json"}],
