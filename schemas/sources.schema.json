@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/sources.schema.json",
+  "title": "Shared sources",
+  "description": "Sources that many places use, in order of name. A place's datapackage.json gives the name, what it was used for and when it was read, and the rest comes from here.",
+  "type": "object",
+  "properties": {
+    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {"$ref": "common.schema.json#/$defs/slug", "description": "The short name that other files use. It never changes, because every place points to it."},
+          "title": {"type": "string", "minLength": 1, "description": "Its full name."},
+          "path": {"type": "string", "pattern": "^https://", "description": "Where to find it."},
+          "publisher": {"type": "string", "minLength": 1, "description": "Who made it."},
+          "license": {"$ref": "common.schema.json#/$defs/spdx"},
+          "credit": {
+            "type": "string",
+            "pattern": "^([^{}]|\\{(year|month)\\})+$",
+            "description": "The credit its licence asks for. {year} and {month} become the year, and the month and year, in which the place read it."
+          }
+        },
+        "required": ["name", "title", "path", "publisher", "license"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["format", "sources"],
+  "additionalProperties": false
+}
