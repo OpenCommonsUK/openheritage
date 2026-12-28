@@ -1,0 +1,91 @@
+// Every place and organisation, from the two lists that the pipeline publishes, and how they are searched.
+export const PAGE = 100; // places in one page of a list
+const MINUTE = 60_000;
+const FILES = ['places.geojson', 'organisations.json'];
+const byName = new Intl.Collator('en', { numeric: true }).compare;
+let kept; // reading the lists takes a while, so they are kept between requests, and once a minute we ask if they have changed
+
+export const forget = () => (kept = null); // for the tests
+export const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
+
+// Nothing if the lists haven't been published.
+export async function lists(env) {
+  if (kept?.until > Date.now()) return kept;
+  const objects = await Promise.all(FILES.map((key) => env.BUILDS.get(key)));
+  if (objects.some((object) => !object)) return null;
+  const tags = objects.map((object) => object.httpEtag).join();
+  if (kept?.tags === tags) {
+    kept.until = Date.now() + MINUTE;
+    await Promise.all(objects.map((object) => object.body?.cancel?.()));
+    return kept;
+  }
+  const [found, bodies] = await Promise.all(objects.map(contents));
+  const places = found.features
+    .map(({ id, geometry, properties }) => ({ id, at: geometry.coordinates, modelled: 'json_url' in properties, ...properties }))
+    .sort((a, b) => byName(a.name, b.name));
+  const nations = new Map();
+  for (const { country } of places) nations.set(country, (nations.get(country) || 0) + 1);
+  const { licence, licence_url, attribution } = found;
+  return (kept = {
+    tags,
+    until: Date.now() + MINUTE,
+    places,
+    byId: new Map(places.map((p) => [p.id, p])),
+    nations: [...nations].map(([name, count]) => ({ id: slugOf(name), name, places: count })).sort((a, b) => b.places - a.places),
+    organisations: [...bodies.organisations].sort((a, b) => b.places - a.places),
+    terms: { licence, licence_url, attribution },
+  });
+}
+
+async function contents(object) {
+  if (object.httpMetadata?.contentEncoding !== 'gzip') return object.json();
+  return new Response(object.body.pipeThrough(new DecompressionStream('gzip'))).json(); // R2 hands it over as it is stored
+}
+
+export const inNation = (id) => (place) => slugOf(place.country) === id;
+export const lookedAfterBy = (id) => (place) => place.organisations.includes(id);
+export const otherNames = (place) =>
+  Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((n) => [lang, n]));
+
+// Words as they are compared: no accents, apostrophes or capitals, and the ways people shorten names made the same.
+const plain = (text) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{M}|['’‘]/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\bsaint\b/g, 'st')
+    .replace(/\band\b/g, ' ')
+    .replace(/ +/g, ' ')
+    .trim();
+
+// Every place that has all of the words, or the beginnings of them, in any order. Those with them in the name come first, then
+// those where they are in the facts, then those where they are only in the description.
+export function search({ places }, query) {
+  const wanted = plain(query);
+  if (!wanted) return [];
+  const words = wanted.split(' ').map((word) => ` ${word}`);
+  const has = (text) => words.every((word) => text.includes(word));
+  const found = [];
+  for (const place of places) {
+    const { names, facts, all } = (place.words ||= wordsOf(place));
+    const rank = names.includes(` ${wanted}`)
+      ? 0
+      : names.some((n) => n.startsWith(` ${wanted}`))
+        ? 1
+        : names.some(has)
+          ? 2
+          : has(facts)
+            ? 3
+            : 4;
+    if (rank < 4 || has(all)) found.push([rank, place]);
+  }
+  return found.sort((a, b) => a[0] - b[0]).map(([, place]) => place); // the places are in order of name already
+}
+
+function wordsOf(place) {
+  const names = [place.name, ...otherNames(place).map(([, name]) => name)].map((name) => ` ${plain(name)}`);
+  const said = [place.council, place.country, place.period, ...place.operator, ...(place.tags || []), ...(place.listing || [])];
+  const facts = `${names.join('')} ${plain(said.filter(Boolean).join(' '))}`;
+  return { names, facts, all: `${facts} ${plain(place.description)}` };
+}

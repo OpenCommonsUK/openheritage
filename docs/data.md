@@ -4,8 +4,12 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 
 | Address | What it holds |
 | --- | --- |
-| `/places.geojson` | Every place in the United Kingdom's list. Places that are on the map have a `json_url` |
+| `/places.geojson` | Every place in the United Kingdom's list. Places that have a 3D model have a `json_url` |
 | `/organisations.json` | The bodies that look after them, with their charity and company numbers |
+| `/sources.json` | Where the two lists above came from, with licences and credits |
+| `/nation/wales.json` | The places in one nation |
+| `/organisation/cadw.json` | One organisation, and the places it looks after |
+| `/search.json?q=castle` | The places that a search finds, 100 at a time. `next` is the address of the next 100 |
 | `/place/clumber-park.json` | One place, with links to all of its files |
 | `/place/clumber-park/buildings.geojson` | Buildings that stand today |
 | `/place/clumber-park/former-buildings.geojson` | Buildings that are no longer there, with what happened to them and what a visitor finds now |
@@ -18,6 +22,8 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | `/place/clumber-park/photo/commons-13926973.webp` | One photograph, by its id in `credits.json` |
 
 Add `.json` to the address of any page to get its data. `/place/clumber-park.json` lists every page in the place.
+
+A place that has no 3D model yet has a page and a `.json` too, with what the list says about it. Its `things`, `walks` and `files` are empty. In the lists for a nation, an organisation or a search, `has_model` says which places have one.
 
 The data for one building, garden or walk is a GeoJSON feature, the same one as in the bigger files. It also has its `place`, its licence, and the `sources` and `photos` it names in full, so it can be used by itself.
 

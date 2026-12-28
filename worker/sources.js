@@ -1,50 +1,91 @@
-// The page that says where everything about a place came from, at /place/<slug>/sources.
+// The pages that say where things came from: /place/<slug>/sources for a place, and /sources for the list of them all.
+import list from '../data/datapackage.json' with { type: 'json' };
+import shared from '../data/sources.json' with { type: 'json' };
 import { licence, SOFTWARE } from '../site/js/credits.js';
+import { SITE, about, breadcrumb, escaped, layout, link } from './layout.js';
 
-export const escaped = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</a>`;
 const terms = (id) => licence(id, (url, name) => ({ url, name })).map((t) => (t.url ? link(t.url, t.name) : escaped(t)));
 const table = (kind, columns, rows) =>
   `<div class="table-wrap"><table class="${kind}"><thead><tr>${columns.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead>` +
   `<tbody>\n${rows.map((cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n</tbody></table></div>`;
 
-const source = (s) =>
-  `<li><b>${escaped(s.used_for)}</b><span>${link(s.path, s.title)}</span><span>${escaped(s.publisher)}. ${terms(s.license)}.</span>` +
-  (s.credit ? `<span>${escaped(s.credit)}</span>` : '') +
-  '</li>';
+// A few sources have no address of their own, only the one of their licence.
+const source = (s) => {
+  const [licensed] = licence(s.license, (url) => url);
+  const title = s.path && s.path !== licensed ? link(s.path, s.title) : escaped(s.title);
+  const by = s.publisher ? `${escaped(s.publisher)}. ` : '';
+  const credit = s.credit ? `<span>${escaped(s.credit)}</span>` : '';
+  return `<li><b>${escaped(s.used_for)}</b><span>${title}</span><span>${by}${terms(s.license)}.</span>${credit}</li>`;
+};
+const software = () =>
+  table(
+    'software',
+    ['Name', 'Used for', 'Licence'],
+    SOFTWARE.map(([title, url, use, words]) => [link(url, title), escaped(use), escaped(words)]),
+  );
+
+// The sources of data/places.geojson, with what data/sources.json says about the ones that many places use. This does the same
+// as full_source in pipeline/place.py.
+const LISTED = list.sources.map((one) => {
+  const whole = { ...shared.sources.find((s) => s.name === one.name), ...one };
+  const [year, month] = one.accessed.split('-');
+  const inWords = new Date(Date.UTC(year, month - 1)).toLocaleDateString('en-GB', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  return whole.credit ? { ...whole, credit: whole.credit.replaceAll('{year}', year).replaceAll('{month}', inWords) } : whole;
+});
+
+export const listSourcesData = ({ terms }) => ({
+  url: `${SITE}/sources`,
+  json_url: `${SITE}/sources.json`,
+  ...terms,
+  sources: LISTED,
+});
+
+export function listSources(all, bar) {
+  const title = 'Sources, credits and licence';
+  const description = 'Where the list of heritage places came from, who to credit and how you can use it.';
+  const modelled = all.places.filter((p) => p.modelled).map((p) => link(`/place/${p.id}/sources`, p.name));
+  const main = `${breadcrumb([])}
+  <h1>${title}</h1>
+  <p>The list of places is released under the ${terms('ODbL-1.0')}. If you use it, credit OpenHeritage contributors and the sources below.</p>
+  ${modelled.length ? `<p>Places with a 3D model have a page of their own for its sources and photos: ${modelled.join(', ')}.</p>` : ''}
+  <p>The organisations' icons are their own logos. They belong to them and are not part of the ODbL data.</p>
+  <h2>Sources</h2>
+  <ul class="sources">
+  ${LISTED.map(source).join('\n  ')}
+  <li><b>Map of every place</b><span>${link('https://openfreemap.org/', 'OpenFreeMap')}</span><span>© ${link('https://openmaptiles.org/', 'OpenMapTiles')}. Data from ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}.</span></li>
+  <li><b>Coast on the small map</b><span>${link('https://www.naturalearthdata.com/', 'Natural Earth')}</span><span>Public domain.</span></li>
+  </ul>
+  <h2>Software</h2>
+  ${software()}`;
+  return layout({
+    title: `${title} - OpenHeritage`,
+    description,
+    head: about('/sources', title, description, '/sources.json'),
+    bar,
+    main,
+  });
+}
 
 // site/js/sources.js puts the picture in the first cell.
 const photo = (id, p) => [`<span data-photo="${id}"></span>`, link(p.url, p.title), escaped(p.by), terms(p.license)];
 
 // `head` is put in the head, `bar` links the OpenCommons sites, `home` is the place's own address, and `small` is the
 // file that holds the small copies of its photos.
-export const sources = ({ name, home, head, bar, page, small }) => `<!doctype html>
-<html lang="en-GB">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="stylesheet" href="https://opencommons.uk/shared/opencommons.css" />
-<link rel="stylesheet" href="/css/page.css" />
-<script async data-domain="openheritage.uk" src="https://fiveb.ar/js/tally.js"></script>
-<script type="module" src="/js/sources.js"></script>
-${head}
-</head>
-<body>
-<a class="skip-link" href="#main-content">Skip to content</a>
-${bar}
-<header>
-  <div class="header-inner">
-    <p class="site-title"><a href="/">Open<span>Heritage</span></a></p>
-  </div>
-</header>
-<main id="main-content" tabindex="-1">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <ol>
-      <li><a href="/">OpenHeritage</a></li>
-      <li><a href="${home}">${escaped(name)}</a></li>
-    </ol>
-  </nav>
+export const sources = ({ name, home, title, description, head, bar, page, small }) =>
+  layout({
+    title,
+    description,
+    head: '<script type="module" src="/js/sources.js"></script>\n' + head,
+    bar,
+    main: main({ name, home, page, small }),
+  });
+
+const main = ({ name, home, page, small }) => `
+  ${breadcrumb([[home, name]])}
   <h1>Sources, credits and licence</h1>
   <p>The model, ground picture and data are released under the ${terms('ODbL-1.0')}. If you use them, credit OpenStreetMap contributors and the sources below. No copyrighted map or photo was traced.</p>
   <p>The icons beside links to official websites are the logos of those organisations. They belong to them and are not part of the ODbL data.</p>
@@ -64,18 +105,4 @@ ${bar}
   )}
   </div>
   <h2>Software</h2>
-  ${table(
-    'software',
-    ['Name', 'Used for', 'Licence'],
-    SOFTWARE.map(([title, url, use, words]) => [link(url, title), escaped(use), escaped(words)]),
-  )}
-</main>
-<footer>
-  <div class="footer-inner">
-    <p><a href="https://opencommons.uk/privacy">Privacy</a></p>
-    <p>👋 <a href="https://jasoncartwright.com/">Jason Cartwright</a>. Cookieless analytics by <a href="https://fiveb.ar/?ref=openheritage.uk">fivebar</a></p>
-  </div>
-</footer>
-</body>
-</html>
-`;
+  ${software()}`;

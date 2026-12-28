@@ -1,0 +1,90 @@
+// What every page of words on the site shares. The 3D map of a place has a page of its own, site/index.html.
+export const SITE = 'https://openheritage.uk';
+export const escaped = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+export const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</a>`;
+export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // nothing in the data can end the script early
+export const FAVICON = '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />';
+
+// Where a page is, and where its data is.
+export const about = (path, title, description, data) =>
+  `<link rel="canonical" href="${SITE}${path}" />
+<link rel="alternate" type="application/json" href="${data}" title="JSON" />
+<meta property="og:title" content="${escaped(title)}" />
+<meta property="og:description" content="${escaped(description)}" />
+<meta property="og:url" content="${SITE}${path}" />`;
+
+export const breadcrumb = (trail) =>
+  `<nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      ${[['/', 'OpenHeritage'], ...trail].map(([url, name]) => `<li>${link(url, name)}</li>`).join('\n      ')}
+    </ol>
+  </nav>`;
+
+// Gets the next page ready when a link to it is pointed at. Not the 3D maps, which are too big to load on a guess.
+const everything = { href_matches: '/*' },
+  files = { href_matches: ['/*.json', '/*.geojson'] },
+  marked = { selector_matches: '[target=_blank], [data-no-prefetch]' };
+const rule = { where: { and: [everything, { not: files }, { not: marked }] } };
+const AHEAD = inScript({
+  prefetch: [{ ...rule, eagerness: 'moderate' }],
+  prerender: [{ ...rule, eagerness: 'conservative' }],
+});
+
+export const searchBox = (label, value = '') =>
+  `<form action="/search" class="search" role="search">
+    <input type="search" name="q" value="${escaped(value)}" placeholder="${label}" aria-label="${label}" autocomplete="off" />
+    <button type="submit">Search</button>
+  </form>`;
+
+// `head` goes in the head and `bar` links the OpenCommons sites. A page with a big search box of its own leaves out the one at
+// the top. A `full` page fills the window and has no footer. `results` is how
+// many places a search found, which fivebar counts.
+export const layout = ({ title, description, head = '', bar, main, home, ownSearch = home, full, results }) => {
+  const mark = 'Open<span>Heritage</span>';
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="text-scale" content="scale" />
+<title>${escaped(title)}</title>
+<meta name="description" content="${escaped(description)}" />
+${FAVICON}
+<link rel="preload" href="https://opencommons.uk/shared/fonts/InterVariable.woff2?v=2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="https://opencommons.uk/shared/opencommons.css" />
+<link rel="stylesheet" href="/css/page.css" />
+<script async data-domain="openheritage.uk"${results == null ? '' : ` data-search-results="${results}"`} src="https://fiveb.ar/js/tally.js"></script>
+${head}
+<script type="speculationrules">${AHEAD}</script>
+</head>
+<body${full ? ' class="full"' : ''}>
+<a class="skip-link" href="#main-content">Skip to content</a>
+${bar}
+<header>
+  <div class="header-inner">
+    ${home ? `<h1 class="site-title">${mark}</h1>` : `<p class="site-title"><a href="/">${mark}</a></p>`}
+    ${ownSearch ? '' : searchBox('Search places')}
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+${main}
+</main>
+${
+  full
+    ? ''
+    : `<footer>
+  <div class="footer-inner">
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/places">Map</a>
+      <a href="/sources">Sources</a>
+      <a href="https://opencommons.uk/privacy">Privacy</a>
+    </nav>
+    <p>👋 <a href="https://jasoncartwright.com/">Jason Cartwright</a><br />Cookieless analytics by <a href="https://fiveb.ar/?ref=openheritage.uk">fivebar</a></p>
+  </div>
+</footer>`
+}
+</body>
+</html>
+`;
+};

@@ -37,10 +37,21 @@ They have folders and versions of their own, so publishing models never touches 
 [openheritage.uk](https://openheritage.uk) is a Cloudflare Worker. Cloudflare deploys it from `main` after each merge.
 
 - **Files in `site/`** are served as they are.
-- **[worker/index.js](../worker/index.js)** answers for everything else: each place's page, with its name and description filled in, and the [data files](data.md).
+- **[worker/index.js](../worker/index.js)** answers for everything else: the page of each place with a model, with its name and description filled in, and the [data files](data.md).
+- **[worker/pages.js](../worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson` and `organisations.json`, so a change to either list shows within about ten minutes of being published.
+- **`site/img/places/`** can hold a picture of a place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. A place without one is listed without a picture.
 - **files.openheritage.uk** is the `openheritage-builds` bucket itself. The map loads its big files from there, and Cloudflare keeps copies for an hour.
 
-To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. `npm test` tests the Worker.
+To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
+
+```sh
+for list in places.geojson organisations.json; do
+  curl -s --compressed "https://openheritage.uk/$list" -o "/tmp/$list"
+  npx wrangler r2 object put --local "openheritage-builds/$list" --file "/tmp/$list"
+done
+```
+
+`npm test` tests the Worker.
 
 While this repository is private, the site doesn't link to it. To show the "Suggest a fix" links, set `REPOSITORY` in [site/js/frame.js](../site/js/frame.js).
 
