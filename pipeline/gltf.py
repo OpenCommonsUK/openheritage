@@ -1,0 +1,184 @@
+"""Reads hand-made models, and writes a place's buildings out, as binary glTF 2.0 (.glb).
+
+glTF is in metres with x east, y up and z south. The pipeline has x east, y north and z up.
+"""
+
+import json
+import struct
+
+import numpy as np
+
+from .shapes import Problem
+
+JSON_CHUNK, BINARY_CHUNK = 0x4E4F534A, 0x004E4942
+COMPONENTS = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
+WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
+FLOAT, TRIANGLES, ARRAY_BUFFER = 5126, 4, 34962
+
+
+# Reading
+
+
+def open_glb(path):
+    """The JSON part and the binary part of a .glb file."""
+    data = path.read_bytes()
+    if data[:4] != b"glTF" or len(data) < 20:
+        raise Problem("isn't a binary glTF file. In Blender, choose File, Export, glTF 2.0, and the format glTF Binary")
+    version, length = struct.unpack("<II", data[4:12])
+    if version != 2 or length > len(data):
+        raise Problem("is damaged or isn't glTF 2.0. Export it again")
+    document, binary, at = None, b"", 12
+    while at + 8 <= length:
+        size, kind = struct.unpack("<II", data[at : at + 8])
+        chunk = data[at + 8 : at + 8 + size]
+        if kind == JSON_CHUNK:
+            document = json.loads(chunk)
+        elif kind == BINARY_CHUNK:
+            binary = chunk
+        at += 8 + size
+    if document is None:
+        raise Problem("has no contents. Export it again")
+    return document, binary
+
+
+def read_glb(path, materials):
+    """Every triangle of a hand-made model as (corners, material, texture positions), ready for Mesh.face."""
+    document, binary = open_glb(path)
+    if document.get("extensionsRequired"):
+        raise Problem(f"needs {', '.join(document['extensionsRequired'])}. Export it again without compression")
+    if document.get("images"):
+        raise Problem("has pictures in it. Remove them: materials take their look from models/shared/materials")
+    names = [m.get("name", "").split(".")[0] for m in document.get("materials", [])]  # Blender adds .001
+    unknown = sorted({n or "(no name)" for n in names if n not in materials})
+    if unknown:
+        raise Problem(f"uses materials that aren't in data/models/shared/materials: {', '.join(unknown)}")
+    found = []
+    scene = document["scenes"][document.get("scene", 0)]
+    for node in scene.get("nodes", []):
+        _walk(document, binary, node, np.eye(4), names, materials, found)
+    if not found:
+        raise Problem("has no triangles in it")
+    return found
+
+
+def _walk(document, binary, index, above, names, materials, found):
+    node = document["nodes"][index]
+    matrix = above @ _matrix(node)
+    for primitive in document["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
+        if primitive.get("mode", TRIANGLES) != TRIANGLES:
+            raise Problem("has loose edges or points in it. Leave only faces")
+        if "material" not in primitive:
+            raise Problem("has faces with no material. Give each face a material from models/shared/materials")
+        name = names[primitive["material"]]
+        points = _accessor(document, binary, primitive["attributes"]["POSITION"]).astype(float)
+        points = np.c_[points, np.ones(len(points))] @ matrix.T
+        points = np.c_[points[:, 0], -points[:, 2], points[:, 1]]
+        order = np.arange(len(points))
+        if "indices" in primitive:
+            order = _accessor(document, binary, primitive["indices"]).ravel().astype(int)
+        if np.linalg.det(matrix[:3, :3]) < 0:  # mirrored in Blender, so inside out
+            order = order.reshape(-1, 3)[:, ::-1].ravel()
+        uv = None
+        if "metres_per_repeat" not in materials[name].get("extras", {}):  # stretched once, so it needs its own positions
+            if "TEXCOORD_0" in primitive["attributes"]:
+                uv = _accessor(document, binary, primitive["attributes"]["TEXCOORD_0"]).astype(float) * [1, -1] + [0, 1]
+        for triangle in order.reshape(-1, 3):
+            found.append((points[triangle], name, None if uv is None else uv[triangle]))
+    for child in node.get("children", []):
+        _walk(document, binary, child, matrix, names, materials, found)
+
+
+def _matrix(node):
+    if "matrix" in node:
+        return np.array(node["matrix"], float).reshape(4, 4).T
+    x, y, z, w = node.get("rotation", (0, 0, 0, 1))
+    turn = np.array(
+        [
+            [1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)],
+        ]
+    )
+    matrix = np.eye(4)
+    matrix[:3, :3] = turn * node.get("scale", (1, 1, 1))
+    matrix[:3, 3] = node.get("translation", (0, 0, 0))
+    return matrix
+
+
+def _accessor(document, binary, index):
+    accessor = document["accessors"][index]
+    view = document["bufferViews"][accessor["bufferView"]]
+    kind, width = np.dtype(COMPONENTS[accessor["componentType"]]), WIDTHS[accessor["type"]]
+    start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+    stride = view.get("byteStride", kind.itemsize * width)
+    values = np.ndarray((accessor["count"], width), kind, binary, start, (stride, kind.itemsize))
+    if accessor.get("normalized"):
+        values = values / np.iinfo(kind).max
+    return values
+
+
+# Writing
+
+
+def write_glb(path, scene, names, extras=None, notice=""):
+    """Write the named features of a scene. `extras` maps a name to facts stored on its node."""
+    points, uvs, materials, features = scene.mesh.arrays()
+    binary, views, accessors, meshes, nodes = bytearray(), [], [], [], []
+
+    def add(values, bounds=False):
+        values = np.ascontiguousarray(values, "<f4")
+        views.append({"buffer": 0, "byteOffset": len(binary), "byteLength": values.nbytes, "target": ARRAY_BUFFER})
+        binary.extend(values.tobytes())
+        kind = {2: "VEC2", 3: "VEC3"}[values.shape[1]]
+        accessor = {"bufferView": len(views) - 1, "componentType": FLOAT, "count": len(values), "type": kind}
+        if bounds:
+            accessor.update(min=values.min(0).tolist(), max=values.max(0).tolist())
+        accessors.append(accessor)
+        return len(accessors) - 1
+
+    for name in names:
+        mine = np.isin(features, [i for i, k in enumerate(scene.mesh.ids) if k == name])
+        if not mine.any():
+            continue
+        corners = points[mine]
+        flat = corners.reshape(-1, 3)
+        middle = np.r_[(flat[:, :2].min(0) + flat[:, :2].max(0)) / 2, flat[:, 2].min()].round(2)
+        primitives = []
+        for material in np.unique(materials[mine]):
+            same = materials[mine] == material
+            shape = (corners[same] - middle)[:, :, [0, 2, 1]] * [1, 1, -1]
+            normal = np.cross(shape[:, 1] - shape[:, 0], shape[:, 2] - shape[:, 0])
+            size = np.linalg.norm(normal, axis=1, keepdims=True)
+            normal = np.where(size > 1e-12, normal / np.maximum(size, 1e-12), [0, 1, 0])
+            attributes = {
+                "POSITION": add(shape.reshape(-1, 3), True),
+                "NORMAL": add(np.repeat(normal, 3, 0)),
+                "TEXCOORD_0": add(uvs[mine][same].reshape(-1, 2) * [1, -1] + [0, 1]),
+            }
+            primitives.append({"attributes": attributes, "material": int(material)})
+        meshes.append({"name": name, "primitives": primitives})
+        node = {"name": name, "mesh": len(meshes) - 1, "translation": [middle[0], middle[2], -middle[1]]}
+        nodes.append({**node, "extras": extras[name]} if extras and name in extras else node)
+
+    asset = {"version": "2.0", "generator": "OpenHeritage"}
+    asset["extras"] = {"crs": scene.place.settings["crs"], "origin": scene.origin}
+    if notice:
+        asset["copyright"] = notice
+    document = {
+        "asset": asset,
+        "scene": 0,
+        "scenes": [{"nodes": list(range(len(nodes)))}],
+        "nodes": nodes,
+        "meshes": meshes,
+        "materials": [scene.place.library.materials[name] for name in scene.materials],
+        "accessors": accessors,
+        "bufferViews": views,
+        "buffers": [{"byteLength": len(binary)}],
+    }
+    text = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode()
+    text += b" " * (-len(text) % 4)
+    binary.extend(b"\0" * (-len(binary) % 4))
+    with open(path, "wb") as file:
+        file.write(struct.pack("<4sII", b"glTF", 2, 28 + len(text) + len(binary)))
+        file.write(struct.pack("<II", len(text), JSON_CHUNK) + text)
+        file.write(struct.pack("<II", len(binary), BINARY_CHUNK) + bytes(binary))

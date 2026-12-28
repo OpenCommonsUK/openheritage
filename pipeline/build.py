@@ -1,0 +1,78 @@
+"""Builds what the map and other people download. Nothing here is kept in git."""
+
+import base64
+import json
+
+import numpy as np
+
+from .gltf import write_glb
+from .place import PLACES, ROOT, Place
+from .scene import Scene
+
+BUILD = ROOT / "build"
+NEAR, FAR = 100, 25  # steps to the metre for features under and over 325 m from their middle
+FINE, COARSE = 200, 50  # the same for texture positions, under and over 160
+
+
+def build(slug):
+    """Write one place's files, and say what was written."""
+    place = Place(PLACES / slug)
+    scene = Scene(place).everything()
+    folder = BUILD / slug
+    folder.mkdir(parents=True, exist_ok=True)
+    written = [write_map_model(folder / "built.json", scene)]
+    names = {b.tags["name"]: b for b in place.buildings}
+    extras = {b.id: {"name": name, "how": b.tags["how"], "guessed": b.tags["guessed"]} for name, b in names.items()}
+    standing = [name for name in dict.fromkeys(scene.mesh.ids) if not name.startswith("former-")]
+    former = [name for name in dict.fromkeys(scene.mesh.ids) if name.startswith("former-")]
+    for file, wanted in (("buildings.glb", standing), ("former-buildings.glb", former)):
+        if wanted:
+            write_glb(folder / file, scene, wanted, extras, notice(place))
+            written.append(folder / file)
+    return written
+
+
+def notice(place):
+    """The credits every copy of a model has to carry."""
+    credits = dict.fromkeys(s["credit"] for s in place.package["sources"] if "credit" in s)
+    return "OpenHeritage contributors, Open Database License 1.0. " + " ".join(c.rstrip(".") + "." for c in credits)
+
+
+def write_map_model(path, scene):
+    """The compact form the map loads: whole numbers, counted from the middle of each feature."""
+    points, uvs, materials, features = scene.mesh.arrays()
+    extras = [scene.place.library.materials[name]["extras"] for name in scene.materials]
+    repeats = np.array([e.get("metres_per_repeat", (1, 1)) for e in extras])[materials]
+    uvs = uvs - (np.floor(uvs.min(1) / repeats) * repeats)[:, None]  # whole repeats taken off, so the numbers stay small
+    small_points, small_uvs = np.zeros(points.shape, "<i2"), np.zeros(uvs.shape, "<i2")
+    frames = []
+    for i in range(len(scene.mesh.ids)):
+        mine = features == i
+        if not mine.any():
+            frames.append([0, 0, 0, NEAR, FINE])
+            continue
+        corners = points[mine].reshape(-1, 3)
+        middle = np.round((corners.min(0) + corners.max(0)) / 2, 2)
+        steps = NEAR if np.abs(corners - middle).max() < 325 else FAR
+        fine = FINE if np.abs(uvs[mine]).max() < 160 else COARSE
+        small_points[mine] = np.round((points[mine] - middle) * steps)
+        small_uvs[mine] = np.round(uvs[mine] * fine)
+        frames.append([*middle.tolist(), steps, fine])
+    model = {
+        "origin": scene.origin,
+        "mats": [e.get("paint", name) for e, name in zip(extras, scene.materials)],
+        "ids": scene.mesh.ids,
+        "n": len(points),
+        "org": frames,
+        "pos": _packed(small_points),
+        "uv": _packed(small_uvs),
+        "mat": _packed(materials),
+        "fid": _packed(features),
+        "info": scene.info,
+    }
+    path.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return path
+
+
+def _packed(array):
+    return base64.b64encode(array.tobytes()).decode()

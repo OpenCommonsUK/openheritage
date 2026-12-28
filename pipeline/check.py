@@ -1,0 +1,400 @@
+"""Checks every file a contributor can change, and says how to fix what is wrong."""
+
+import json
+import re
+from datetime import date
+
+import numpy as np
+
+from . import schema, tidy
+from .geo import to_grid
+from .gltf import read_glb
+from .place import DATA, PLACE_LIST, PLACES, ROOT, SHARED, Library, Place, place_list, places, rows
+from .scene import Scene
+from .shapes import Problem
+from .start import UNNAMED
+
+MOST_MEGABYTES = 10  # for one hand-made model
+MOST_TRIANGLES = 60_000  # for one building
+MOST_ACROSS = 400  # metres from a building's zero point
+MOST_UP = 180  # metres above its ground
+
+PLACE_FILES = {
+    "place.json": "place",
+    "datapackage.json": "datapackage",
+    "tour.json": "tour",
+    "buildings.geojson": "buildings",
+    "barriers.geojson": "barriers",
+    "furniture.geojson": "furniture",
+    "guide.geojson": "guide",
+}
+OTHER_FILES = {"README.md", "LESSONS.md", "photos.csv", "wildlife.csv"}
+BUILDING_ID = re.compile(r"[nwr][1-9]\d*|nhle\d{7}")
+
+OPEN_LICENCES = re.compile(
+    r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"
+    r"|LicenseRef-(public-domain|Copernicus|per-photo)|facts-only"
+)
+CLOSED_SOURCES = re.compile(
+    r"google|street ?view|bing (maps|aerial)|apple (maps|look)|mapbox|esri|digimap|mastermap|what3words", re.IGNORECASE
+)
+
+
+class Report:
+    """Problems stop a pull request. Notes don't."""
+
+    def __init__(self):
+        self.problems, self.notes = [], []
+
+    def problem(self, path, what, where=""):
+        self._add(self.problems, path, what, where)
+
+    def note(self, path, what, where=""):
+        self._add(self.notes, path, what, where)
+
+    def _add(self, found, path, what, where):
+        name = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix()
+        line = f"{name}: {where + ': ' if where else ''}{what}"
+        if line not in found:
+            found.append(line)
+
+
+def check(slugs=None):
+    """Check the shared files and these places, or every place."""
+    report = Report()
+    check_place_list(report)
+    check_shared(report)
+    if not report.problems:  # a place can't be drawn while a shared file is broken
+        for slug in slugs or places():
+            check_place(PLACES / slug, report)
+    if not report.problems:
+        check_tidy(report, slugs)
+    return report
+
+
+def load(path, name, report):
+    """The file's contents if it matches its schema, otherwise None."""
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except UnicodeDecodeError:
+        report.problem(path, "isn't saved as UTF-8 text")
+        return None
+    except json.JSONDecodeError as error:
+        report.problem(path, f"isn't valid JSON at line {error.lineno}, column {error.colno}: {error.msg}")
+        return None
+    found = schema.problems(value, name)
+    for where, what in found:
+        report.problem(path, what, where)
+    return None if found else value
+
+
+# The list of places
+
+
+def check_place_list(report):
+    value = load(PLACE_LIST, "places", report)
+    package = load(DATA / "datapackage.json", "datapackage", report)
+    if value:
+        seen = set()
+        for feature in value["features"]:
+            if feature["id"] in seen:
+                report.problem(PLACE_LIST, "is in the list twice. Each place needs its own id", feature["id"])
+            seen.add(feature["id"])
+    if package:
+        check_sources(DATA / "datapackage.json", package, report)
+
+
+def check_sources(path, package, report):
+    seen = set()
+    for source in package["sources"]:
+        if source["name"] in seen:
+            report.problem(path, "is in the list twice", f"source {source['name']}")
+        seen.add(source["name"])
+        check_licence(path, source["license"], f"source {source['name']}", report)
+        if closed := CLOSED_SOURCES.search(f"{source['title']} {source.get('path', '')}"):
+            report.problem(path, _closed(closed[0]), f"source {source['name']}")
+
+
+def check_licence(path, licence, where, report):
+    if not OPEN_LICENCES.fullmatch(licence):
+        report.problem(
+            path,
+            f"licence {licence!r} can't be used. It must be an open one that allows changes and any use, written as an "
+            "SPDX id such as CC-BY-SA-4.0, OGL-UK-3.0 or CC0-1.0",
+            where,
+        )
+
+
+def _closed(name):
+    return f"mentions {name!r}, which is copyright. Take the facts from an open source instead (see docs/sources.md)"
+
+
+# Shared plants, materials and parts
+
+
+def check_shared(report):
+    painted = set(re.findall(r"^  ([a-z]+): \[", (ROOT / "site/js/paint.js").read_text(encoding="utf-8"), re.MULTILINE))
+    for kind, file, name in (
+        ("plants", "plant.json", "plant"),
+        ("materials", "material.gltf", "material"),
+        ("parts", "part.json", "part"),
+    ):
+        for folder in sorted((SHARED / kind).iterdir()):
+            path = folder / file
+            if not path.exists():
+                report.problem(folder, f"needs a {file}")
+                continue
+            check_slug(folder, report)
+            value = load(path, name, report)
+            if value and kind == "materials":
+                material = value["materials"][0]
+                if material["name"] != folder.name:
+                    report.problem(path, f"is called {material['name']!r}, but its folder is {folder.name!r}. Make them the same")
+                paint = material["extras"].get("paint")
+                if paint and paint not in painted:
+                    report.problem(path, f"paint {paint!r} isn't in site/js/paint.js. Leave it out for a plain colour")
+    if not report.problems:
+        library = Library()
+        for name, parts in library.parts.items():
+            check_parts(SHARED / "parts" / name / "part.json", parts, library, report)
+
+
+def check_slug(folder, report):
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", folder.name):
+        report.problem(folder, "folder names use lower-case letters, numbers and single hyphens")
+
+
+def check_parts(path, parts, library, report, before=""):
+    """What the schema can't say: that names exist, and that shapes make sense."""
+    for i, part in enumerate(parts):
+        where = f"{before}part {i + 1} ({part['shape']})"
+        for name in _materials_in(part):
+            if name not in library.materials:
+                report.problem(path, _missing(name, library.materials, "materials"), where)
+        if part["shape"] == "shared" and part["part"] not in library.parts:
+            report.problem(path, _missing(part["part"], library.parts, "parts"), where)
+        if part["shape"] in ("wall", "gable-end", "band", "moulding", "bar") and part["from"] == part["to"]:
+            report.problem(path, "starts and ends at the same point", where)
+        if part["shape"] in ("box", "house", "shed") and any(a >= b for a, b in zip(part["from"], part["to"])):
+            report.problem(path, "'to' must be larger than 'from' in every direction", where)
+        if part["shape"] == "mesh":
+            if max(i for face in part["faces"] for i in face) >= len(part["points"]):
+                report.problem(path, f"has a face with a point number over {len(part['points']) - 1}, the last one", where)
+            if "uv" in part and [len(f) for f in part["uv"]] != [len(f) for f in part["faces"]]:
+                report.problem(path, "'uv' needs one pair for every corner of every face", where)
+
+
+def _materials_in(value):
+    if isinstance(value, dict):
+        for key, inner in value.items():
+            if key in ("material", "top", "walls", "roof", "cap", "coping", "back", "reveal") and isinstance(inner, str):
+                yield inner
+            elif isinstance(inner, (dict, list)):
+                yield from _materials_in(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from _materials_in(inner)
+
+
+def _missing(name, known, kind):
+    return f"{name!r} isn't in data/models/shared/{kind}. {schema.nearest(name, known)}"
+
+
+# A place
+
+
+def check_place(folder, report):
+    before = len(report.problems)
+    if folder.name not in place_list():
+        report.problem(
+            folder, "isn't in data/places.geojson. Use the id from that list as the folder name, or add the place first"
+        )
+        return
+    for path in sorted(folder.iterdir()):
+        if path.is_file() and path.name not in PLACE_FILES and path.name not in OTHER_FILES:
+            report.problem(path, f"isn't a file a place can have. It can have: {', '.join([*PLACE_FILES, *sorted(OTHER_FILES)])}")
+        if path.is_dir() and path.name not in ("buildings", "former"):
+            report.problem(path, "isn't a folder a place can have. It can have buildings/ and former/")
+    for name in ("place.json", "datapackage.json"):
+        if not (folder / name).exists():
+            report.problem(folder, f"needs a {name}. Copy the one in clumber-park and change it")
+    for name, kind in PLACE_FILES.items():
+        if (folder / name).exists():
+            load(folder / name, kind, report)
+    check_building_files(folder, report)
+    if len(report.problems) > before:
+        return
+    place = Place(folder)
+    check_sources(folder / "datapackage.json", place.package, report)
+    check_tables(place, report)
+    for building in place.buildings:
+        check_building(place, building, report)
+    check_guide(place, report)
+
+
+def check_building_files(folder, report):
+    for kind, name in (("buildings", "building"), ("former", "former-building")):
+        for path in sorted((folder / kind).glob("*")):
+            if path.suffix == ".glb":
+                continue
+            if path.suffix != ".geojson":
+                report.problem(path, "isn't a building file. Building files end in .geojson, and hand-made models in .glb")
+                continue
+            if kind == "buildings" and not BUILDING_ID.fullmatch(path.stem):
+                report.problem(
+                    path,
+                    "name it after the building's OpenStreetMap id, such as w135475998.geojson. "
+                    "If it isn't on OpenStreetMap yet, use nhle and its National Heritage List number",
+                )
+            value = load(path, name, report)
+            if value and value["id"] != path.stem:
+                report.problem(path, f"has the id {value['id']!r}. Make it {path.stem!r}, the same as the file's name")
+
+
+def check_building(place, building, report):
+    path, tags, model = building.path, building.tags, building.model
+    sources = {source["name"] for source in place.package["sources"]}
+    for name in tags["sources"]:
+        if name not in sources:
+            report.problem(
+                path,
+                f"source {name!r} isn't in this place's datapackage.json. Add it there, or use: {', '.join(sorted(sources))}",
+            )
+    check_photos(place, path, tags, "", report)
+    for field in ("how", "description"):
+        if closed := CLOSED_SOURCES.search(tags.get(field, "")):
+            report.problem(path, _closed(closed[0]), field)
+    if tags["name"] == UNNAMED:
+        report.problem(path, "needs its usual name. If it has none, say what it is, such as Estate workshops", "name")
+    if building.slug.startswith("nhle") and tags.get("ref:GB:nhle") != building.slug[4:]:
+        report.problem(path, f'needs "ref:GB:nhle": "{building.slug[4:]}", the same number as its name')
+    if building.former:
+        standing = {b.id for b in place.buildings if not b.former} | set(place.surveyed)
+        for name in tags.get("still_here", []):
+            if name not in standing:
+                report.problem(path, f"still_here {name!r} isn't a standing building here")
+    measured = {*place.surveyed, *(f["properties"].get("osm") for f in place.barriers)}
+    if building.on_top and building.slug not in measured:
+        report.problem(path, "on_top_of_survey needs a shape with this id in buildings.geojson or barriers.geojson. Remove it")
+        return
+
+    before = len(report.problems)
+    for section in model.get("sections", []):
+        check_parts(path, section["parts"], place.library, report, f'section "{section["name"]}", ')
+    if "file" in model and not check_glb(path.parent / model["file"], place, report):
+        return
+    if len(report.problems) == before:
+        check_drawing(place, building, report)
+
+
+def check_glb(path, place, report):
+    if not path.exists():
+        report.problem(path, "is named in the building file but isn't there")
+        return False
+    megabytes = path.stat().st_size / 1e6
+    if megabytes > MOST_MEGABYTES:
+        report.problem(path, f"is {megabytes:.1f} MB. The most is {MOST_MEGABYTES} MB. Leave out faces nobody can see")
+        return False
+    try:
+        read_glb(path, place.library.materials)
+    except Problem as problem:
+        report.problem(path, str(problem))
+        return False
+    return True
+
+
+def check_drawing(place, building, report):
+    """Draw it, and see that it is a sensible size and in the right place."""
+    scene = Scene(place)
+    scene.building(building)
+    points = scene.mesh.arrays()[0]
+    if len(points) == 0:
+        report.problem(building.path, "draws nothing")
+        return
+    if len(points) > MOST_TRIANGLES:
+        report.problem(
+            building.path, f"takes {len(points):,} triangles. The most is {MOST_TRIANGLES:,}. Use fewer sides, or less detail"
+        )
+    x, y = to_grid(building.anchor)
+    west, south, east, north = place.settings["extent"]
+    if not (west <= x <= east and south <= y <= north):
+        report.problem(building.path, "is outside this place's area. Check that geometry has longitude first, then latitude")
+        return
+    zero = np.array([x, y, building.tags["ele"]]) - [*scene.origin, 0]
+    away = points.reshape(-1, 3) - zero
+    if np.abs(away[:, :2]).max() > MOST_ACROSS:
+        report.problem(building.path, f"reaches {np.abs(away[:, :2]).max():.0f} m from its zero point. Lengths are in metres")
+    if away[:, 2].max() > MOST_UP:
+        report.problem(building.path, f"is {away[:, 2].max():.0f} m high. Lengths are in metres")
+    if away[:, 2].min() > 1:
+        report.problem(building.path, f"floats {away[:, 2].min():.1f} m above the ground")
+
+
+def check_photos(place, path, tags, where, report):
+    for photo in tags.get("photos", []):
+        if photo not in place.photos:
+            report.problem(path, f"photo {photo} isn't in this place's photos.csv", where)
+
+
+def check_guide(place, report):
+    path = place.folder / "guide.geojson"
+    ids = {b.id for b in place.buildings if "group" in b.tags}
+    for feature in place.guide:
+        if "id" not in feature:
+            report.problem(path, f"{feature['properties']['name']!r} needs an id")
+            return
+        ids.add(feature["id"])
+        check_photos(place, path, feature["properties"], f"feature {feature['id']}", report)
+    if not (place.folder / "tour.json").exists():
+        return
+    path = place.folder / "tour.json"
+    for name in sorted(ids - set(place.tour["order"])):
+        report.problem(path, f"order is missing {name!r}. Add it where it should be listed")
+    for name in [*place.tour["order"], *(stop["stop"] for stop in place.tour["stops"] if "stop" in stop)]:
+        if name not in ids:
+            report.problem(path, f"{name!r} isn't in the guide or among the buildings with a 'group'. Remove it or fix the id")
+
+
+def check_tables(place, report):
+    """CSV files against the columns described in datapackage.json."""
+    described = {r.get("path"): r.get("schema", {}).get("fields", []) for r in place.package["resources"]}
+    for path in sorted(place.folder.glob("*.csv")):
+        fields = described.get(path.name)
+        if not fields:
+            report.problem(path, "isn't described in this place's datapackage.json. Copy the description from clumber-park")
+            continue
+        table = rows(path)
+        names = [field["name"] for field in fields]
+        if table and list(table[0]) != names:
+            report.problem(path, f"columns should be: {', '.join(names)}")
+            continue
+        seen = set()
+        for line, row in enumerate(table, 2):
+            for field in fields:
+                if problem := _cell(row[field["name"]], field):
+                    report.problem(path, f"{field['name']} {problem}", f"row {line}")
+            if row[names[0]] in seen:
+                report.problem(path, f"{names[0]} {row[names[0]]} is there twice", f"row {line}")
+            seen.add(row[names[0]])
+            check_licence(path, row["license"], f"row {line}", report)
+
+
+def _cell(value, field):
+    if not value:
+        return "is empty" if field.get("constraints", {}).get("required") else ""
+    try:
+        {"integer": int, "number": float}.get(field["type"], str)(value)
+    except ValueError:
+        return f"should be a {'whole number' if field['type'] == 'integer' else 'number'}, not {value!r}"
+    if field["name"] == "year" and not 1500 <= int(value) <= date.today().year:
+        return f"{value} can't be right"
+    return ""
+
+
+def check_tidy(report, slugs):
+    for path, text in tidy.wanted().items():
+        inside = path.relative_to(PLACES).parts[0] if path.is_relative_to(PLACES) else None
+        if inside and slugs and inside not in slugs:
+            continue
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            report.problem(path, "isn't tidy. Run: python3 -m pipeline tidy")
