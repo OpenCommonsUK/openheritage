@@ -3,11 +3,11 @@
   "materials": [
     {
       "name": "carved-red-sandstone",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.2542, 0.0976, 0.0612, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2086, 0.147, 0.0762, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
       "extras": {
         "description": "Red sandstone, worn and without joints, for something carved from one block",
         "paint": "carvedred",
-        "metres_per_repeat": [2.4, 2.4]
+        "metres_per_repeat": [1.6, 1.6]
       }
     }
   ]
