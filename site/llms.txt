@@ -7,18 +7,19 @@
 - `evidence` says how each thing about a building is known: measured, recorded, photographs, typical or guess. `guessed` lists what shouldn't be relied on.
 - Opening times and prices aren't held. A place's official website has them.
 - Every JSON and GeoJSON file links to the JSON Schema that it follows, in `$schema`.
-- Licence: the data and models are under the Open Database Licence (ODbL) 1.0. Credit OpenHeritage contributors and the sources listed for the place. Each photograph has its own licence and isn't part of the data.
+- Licence: the data and models are under the Open Database Licence (ODbL) 1.0. Credit "© OpenHeritage contributors" with a link to https://openheritage.uk/sources, or to the place's own /sources page. Each file's `attribution` has the right words. Each photograph has its own licence and isn't part of the data.
 
 ## Data
 
 - [Every place](https://openheritage.uk/places.geojson): the whole list as GeoJSON, with positions, who looks after each place and its official list numbers.
+- [Every place, as a spreadsheet](https://openheritage.uk/places.csv): the same list as CSV, one row for each place.
 - [Every organisation](https://openheritage.uk/organisations.json): the bodies that look after the places.
 - [Search](https://openheritage.uk/search.json?q=castle): places by name, area, organisation or list number, 100 at a time.
 - [The places in one nation](https://openheritage.uk/nation/wales.json)
 - [The places one organisation looks after](https://openheritage.uk/organisation/cadw.json)
 - [A place](https://openheritage.uk/place/clumber-park.json): the facts about it, the things in it, and links to all of its files, the 3D models among them.
 - [A building](https://openheritage.uk/place/clumber-park/chapel.json): one GeoJSON feature, with its evidence, sources and photographs.
-- [Guide to the data](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/data.md): every address, what it holds and what to expect.
+- [Guide to the data](https://openheritage.uk/data): every address, what it holds, how sure we are of it and what is missing.
 
 ## Contributing
 

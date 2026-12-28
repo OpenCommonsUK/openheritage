@@ -4,7 +4,7 @@ Everything in this folder is made available under the [Open Database License 1.0
 
 You can use it for anything, including commercially, if you:
 
-- **credit** "OpenHeritage contributors", and the sources in the `datapackage.json` beside the data you use
+- **credit** "© OpenHeritage contributors" with a link to [the sources](https://openheritage.uk/sources), or to the sources of the place you use, such as [Clumber Park's](https://openheritage.uk/place/clumber-park/sources)
 - **share alike**: if you publish an improved version of the data, use the same licence
 - **keep it open**: if you publish it with technical restrictions, also publish a version without them
 

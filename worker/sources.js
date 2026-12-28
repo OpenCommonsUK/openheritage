@@ -25,18 +25,26 @@ const software = () =>
     SOFTWARE.map(([title, url, use, words]) => [link(url, title), escaped(use), escaped(words)]),
   );
 
+const inWords = (year, month) =>
+  new Date(Date.UTC(year, month - 1)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 // The sources of data/places.geojson, with what data/sources.json says about the ones that many places use. This does the same
 // as full_source in pipeline/place.py.
 const LISTED = list.sources.map((one) => {
   const whole = { ...shared.sources.find((s) => s.name === one.name), ...one };
   const [year, month] = one.accessed.split('-');
-  const inWords = new Date(Date.UTC(year, month - 1)).toLocaleDateString('en-GB', {
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-  return whole.credit ? { ...whole, credit: whole.credit.replaceAll('{year}', year).replaceAll('{month}', inWords) } : whole;
+  return whole.credit
+    ? { ...whole, credit: whole.credit.replaceAll('{year}', year).replaceAll('{month}', inWords(year, month)) }
+    : whole;
 });
+
+// The month that the list's sources were last read in, in words.
+const [year, month] = list.sources
+  .map((s) => s.accessed)
+  .sort()
+  .at(-1)
+  .split('-');
+export const LAST_READ = inWords(year, month);
 
 export const listSourcesData = ({ terms }) => ({
   $schema: schema('sources'),
@@ -52,9 +60,10 @@ export function listSources(all, bar) {
   const modelled = all.places.filter((p) => p.modelled).map((p) => link(`/place/${p.id}/sources`, p.name));
   const main = `${breadcrumb([])}
   <h1>${title}</h1>
-  <p>The list of places is released under the ${terms('ODbL-1.0')}. If you use it, credit OpenHeritage contributors and the sources below.</p>
+  <p>The list of places is released under the ${terms('ODbL-1.0')}. If you use it, credit “© OpenHeritage contributors” with a link to this page.</p>
   ${modelled.length ? `<p>Places with a 3D model have a page of their own for its sources and photos: ${modelled.join(', ')}.</p>` : ''}
   <p>The organisations' icons are their own logos. They belong to them and are not part of the ODbL data.</p>
+  <p>To download the data and see how to use it, go to ${link('/data', 'Data')}.</p>
   <h2>Sources</h2>
   <ul class="sources">
   ${LISTED.map(source).join('\n  ')}
@@ -89,7 +98,7 @@ export const sources = ({ name, home, title, description, head, bar, page, small
 const main = ({ name, home, page, small }) => `
   ${breadcrumb([[home, name]])}
   <h1>Sources, credits and licence</h1>
-  <p>The model, ground picture and data are released under the ${terms('ODbL-1.0')}. If you use them, credit OpenStreetMap contributors and the sources below. No copyrighted map or photo was traced.</p>
+  <p>The model, ground picture and data are released under the ${terms('ODbL-1.0')}. If you use them, credit “© OpenHeritage contributors” with a link to this page. No copyrighted map or photo was traced.</p>
   <p>The icons beside links to official websites are the logos of those organisations. They belong to them and are not part of the ODbL data.</p>
   <h2>Sources</h2>
   <ul class="sources">

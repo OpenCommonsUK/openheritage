@@ -1,18 +1,13 @@
 """What openheritage.uk answers has to follow the schema that it links to."""
 
-import json
 import re
-import subprocess
 from urllib.parse import urljoin
 
 import pytest
+from site_answers import HERE, address, ask
 
-from pipeline import downloads as d
-from pipeline.place import PLACES, ROOT, Place, read
 from pipeline.schema import SCHEMAS, load, problems
 
-HERE = "place/clumber-park"
-WALK = {"id": "r1", "full": "The run", "km": 2.9, "parts": [[0, 0, 100, 50, 100, 80]]}
 FOLLOWS = {
     "/places.geojson": "places",
     "/organisations.json": "organisations",
@@ -38,29 +33,9 @@ FOLLOWS = {
 }
 
 
-def address(path):
-    """Where a schema is on the site."""
-    return read(path)["$id"].removeprefix("https://openheritage.uk")
-
-
 @pytest.fixture(scope="module")
-def answers(tmp_path_factory):
-    """Every address above, answered by the real Worker from what the pipeline really publishes."""
-    folder, place = tmp_path_factory.mktemp("built"), Place(PLACES / "clumber-park")
-    files = {f"{HERE}/model/{path.relative_to(folder).as_posix()}": read(path) for path in d.write_downloads(folder, place)}
-    parkrun = next(walk for walk in place.settings["walks"] if walk["id"] == "parkrun")
-    (folder / "walks.json").write_text(json.dumps([WALK | {"id": parkrun["osm"]}]))
-    files |= {f"{HERE}/landscape/walk/{path.name}": read(path) for path in d.write_walks(folder, place)}
-    files[f"{HERE}/latest.json"] = {kind: kind for kind in ("model", "landscape", "photo")}
-    files["places.geojson"] = json.loads(d.every_place({"clumber-park"}))
-    files["organisations.json"] = json.loads(d.every_organisation())
-    schemas = {address(path): read(path) for path in SCHEMAS.glob("*.schema.json")}
-    files |= {name.removeprefix("/"): value for name, value in schemas.items()}
-    asked = json.dumps({"files": files, "paths": [*FOLLOWS, *schemas]})
-    # The Worker is built with build/site-version.js, which wrangler and `npm test` write first. So do we.
-    subprocess.run(["node", str(ROOT / "worker" / "version.mjs")], check=True)
-    command = ["node", str(ROOT / "tests" / "answers.mjs")]
-    return json.loads(subprocess.run(command, input=asked, capture_output=True, text=True, check=True, encoding="utf-8").stdout)
+def answers(published):
+    return ask(published, [*FOLLOWS, *(address(path) for path in SCHEMAS.glob("*.schema.json"))])
 
 
 @pytest.mark.parametrize("path", FOLLOWS)

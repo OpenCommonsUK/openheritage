@@ -1,5 +1,7 @@
 import { BUILT } from '../build/site-version.js';
+import { csv } from './csv.js';
 import * as data from './data.js';
+import { NEEDS, chosen, dataPage } from './data-page.js';
 import { RELOAD, siteFile, versioned } from './files.js';
 import { SITE, escaped, inScript, picture, position, schema } from './layout.js';
 import { lists } from './list.js';
@@ -12,7 +14,7 @@ import { listSources, listSourcesData, sources } from './sources.js';
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
 const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
 const KINDS = ['model', 'landscape', 'photo']; // a place can be shown once all of these have been published
-// Data files for other people, and the folder that each one is in. docs/data.md describes them.
+// Data files for other people, and the folder that each one is in. The page at /data describes them.
 const DATA = {
   'buildings.geojson': 'model',
   'former-buildings.geojson': 'model',
@@ -104,12 +106,26 @@ async function listed(env, url) {
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
-  if (!kind && !['/', '/search', '/search.json', '/places', '/places.svg', '/sources', '/sources.json'].includes(path))
+  if (
+    !kind &&
+    !['/', '/search', '/search.json', '/places', '/places.svg', '/places.csv', '/data', '/sources', '/sources.json'].includes(
+      path,
+    )
+  )
     return missing(url);
   const all = await lists(env);
   if (!all) return missing(url);
   if (path === '/places.svg')
     return new Response(smallMap(all.places), { headers: { 'content-type': 'image/svg+xml', 'cache-control': MINUTES } });
+  if (path === '/places.csv')
+    return new Response(csv(all), {
+      headers: {
+        'content-type': 'text/csv; charset=utf-8',
+        'content-disposition': 'attachment; filename="openheritage-places.csv"',
+        'cache-control': MINUTES,
+        'access-control-allow-origin': '*',
+      },
+    });
   if (path === '/search.json') return json(data.results(all, url));
   if (path === '/sources.json') return json(listSourcesData(all));
   if (ending) {
@@ -120,9 +136,20 @@ async function listed(env, url) {
   if (path === '/') return words(pages.home(all, links, await pictured(env, url, all.places)));
   if (path === '/search') return words(pages.results(all, links, url));
   if (path === '/places') return words(pages.map(all, links, url));
+  if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(all, links));
   const page = pages.group(all, links, url, kind, id);
   return page ? words(page) : missing(url);
+}
+
+// What the page about the data shows of a place: its own file, how big the others are to download, and one building.
+async function examples(env, place) {
+  if (!place) return {};
+  const latest = await current(env, place.id);
+  const [inside, chapel] = await Promise.all([latest && read(env, `${latest.model}/place.json`), read(env, NEEDS)]);
+  const names = Object.keys(inside?.files || {}).filter((name) => Object.hasOwn(DATA, name));
+  const found = await Promise.all(names.map((name) => env.BUILDS.head(`${latest[DATA[name]]}/${name}`)));
+  return { place, inside, chapel, sizes: Object.fromEntries(names.map((name, i) => [name, found[i]?.size])) };
 }
 
 async function sitemap(env, url) {
