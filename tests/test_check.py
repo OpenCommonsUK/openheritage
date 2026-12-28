@@ -14,6 +14,7 @@ from pipeline.scene import Scene
 from pipeline.tidy import data_files, tidy_text
 
 SUNDIAL = "buildings/sundial.geojson"
+OLD_PART = {"shape": "turned", "at": [0, 0, 0], "profile": [[1, 0], [1, 0.5]], "sides": 16, "material": "ashlar"}
 
 
 @pytest.fixture
@@ -21,7 +22,7 @@ def folder(tmp_path):
     """A copy of Clumber Park with only the sundial in it."""
     copy = tmp_path / "clumber-park"
     (copy / "buildings").mkdir(parents=True)
-    for name in ("place.json", "datapackage.json", "photos.csv", SUNDIAL):
+    for name in ("place.json", "datapackage.json", "photos.csv", SUNDIAL, SUNDIAL.replace(".geojson", ".scad")):
         shutil.copy(PLACES / "clumber-park" / name, copy / name)
     change(copy / "place.json", lambda settings: settings.pop("guide"))  # it lists everything else too
     return copy
@@ -39,8 +40,11 @@ def change(path, edit):
     path.write_text(json.dumps(value))
 
 
-def first_part(feature):
-    return feature["model"]["sections"][0]["parts"][0]
+def old_shape(feature):
+    """Gives the building a shape in the old way, and returns the first piece of it."""
+    part = dict(OLD_PART)
+    feature["model"] = {"turn": 0, "sections": [{"name": "Sundial", "parts": [part]}]}
+    return part
 
 
 def test_a_good_place_passes(folder):
@@ -50,12 +54,12 @@ def test_a_good_place_passes(folder):
 @pytest.mark.parametrize(
     "edit, words",
     [
-        (lambda f: first_part(f).update(material="ashler"), "The nearest are: ashlar"),
-        (lambda f: first_part(f).update(shape="cylinder"), "'cylinder' isn't one of the choices"),
-        (lambda f: first_part(f).update(colour="red"), "part 1: doesn't have a field called 'colour'"),
-        (lambda f: first_part(f).pop("sides"), "needs 'sides': How many flat sides"),
-        (lambda f: first_part(f).update(sides=2), "should be at least 3, not 2"),
-        (lambda f: first_part(f).update(at="here"), "should be a list, not here"),
+        (lambda f: old_shape(f).update(material="ashler"), "The nearest are: ashlar"),
+        (lambda f: old_shape(f).update(shape="cylinder"), "'cylinder' isn't one of the choices"),
+        (lambda f: old_shape(f).update(colour="red"), "part 1: doesn't have a field called 'colour'"),
+        (lambda f: old_shape(f).pop("sides"), "needs 'sides': How many flat sides"),
+        (lambda f: old_shape(f).update(sides=2), "should be at least 3, not 2"),
+        (lambda f: old_shape(f).update(at="here"), "should be a list, not here"),
         (lambda f: f["properties"].pop("how"), "needs 'how': How the model was worked out"),
         (lambda f: f["properties"].update({"ref:GB:nhle": "1370437"}), 'write it as "listing": ["NHLE 1370437"]'),
         (lambda f: f["properties"].update(listing=["1370437"]), "One entry, such as NHLE 1001079"),
@@ -79,12 +83,14 @@ def test_a_good_place_passes(folder):
         (lambda f: f.update(id="dial"), "Make it 'sundial', the same as the file's name"),
         (lambda f: f["geometry"].update(coordinates=[53.26, -1.06]), "Longitude comes first, then latitude"),
         (lambda f: f["geometry"].update(coordinates=[-2.0, 53.26]), "outside this place's area"),
-        (lambda f: f["model"].update(file="sundial.glb"), "has both 'sections' and 'file'. Keep one"),
-        (lambda f: first_part(f).update(places=[[900, 0, 0]]), "Lengths are in metres"),
+        (lambda f: [old_shape(f), f["model"].update(file="sundial.glb")], "has both 'sections' and 'file'. Keep one"),
+        (lambda f: old_shape(f).update(places=[[900, 0, 0]]), "Lengths are in metres"),
     ],
 )
 def test_mistakes_in_a_building(folder, edit, words):
     change(folder / SUNDIAL, edit)
+    if "sections" in json.loads((folder / SUNDIAL).read_text()).get("model", {}):
+        (folder / SUNDIAL).with_suffix(".scad").unlink()  # not used by a shape in the old way
     assert words in problems(folder)
 
 
@@ -123,6 +129,7 @@ def test_a_building_needs_no_shape(folder):
     outline = [[[-1.06, 53.265], [-1.0598, 53.265], [-1.0598, 53.2651], [-1.06, 53.265]]]
     change(folder / SUNDIAL, lambda f: f.pop("model"))
     change(folder / SUNDIAL, lambda f: f["geometry"].update(type="Polygon", coordinates=outline))
+    (folder / SUNDIAL).with_suffix(".scad").unlink()
     change(folder / SUNDIAL, lambda f: [f["properties"].pop(name) for name in ("ele", "how")])
     assert problems(folder) == ""
     place = Place(folder)

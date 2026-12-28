@@ -49,4 +49,4 @@ These are in [guide.geojson](guide.geojson).
 - Cascade (`cascade`)
 - Lake weir (`weir`)
 
-Another 83 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 82 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
