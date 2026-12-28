@@ -1,6 +1,6 @@
 # Making a place, from start to finish
 
-This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request.
+This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request. Do [Before you start](../AGENTS.md#before-you-start) and [Set up](../AGENTS.md#set-up) first.
 
 ## Two versions
 
@@ -22,7 +22,7 @@ This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](.
 3. For each, note its OpenStreetMap id, its list number, which open photographs show it and from which sides, and whether the survey covers it.
 4. Correct the place's line first if it is wrong or an id is missing. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
 
-**Stop and ask** if the pin is somewhere else than the place, if sources disagree about what stands there today, or if there is no open photograph of the main thing.
+**Stop and ask** the person you work for, or in the place's issue, if the pin is somewhere else than the place, if sources disagree about what stands there today, or if there is no open photograph of the main thing.
 
 ## 2. Make the basic version
 
@@ -83,4 +83,4 @@ Every one of these has to be true:
 
 Open one pull request with the place's name. Say what is drawn, what is guessed and what you left out, and add a picture of the map for each main thing. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
 
-Then look at the public page once it is merged and published.
+[Open the pull request](../AGENTS.md#open-the-pull-request) says how to send it from a fork, and what happens then.
