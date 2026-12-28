@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from pipeline import scad, shapes, start
+from pipeline import scene as scene_module
 from pipeline.geo import BRITISH
 from pipeline.gltf import read_glb, write_glb
 from pipeline.mesh import Mesh
@@ -37,6 +38,42 @@ def test_a_wall_faces_right():
     mesh.wall([0, 0], [6, 0], 0, 3, "brick")
     a, b, c = mesh.arrays()[0][0]
     assert np.cross(b - a, c - a)[1] < 0
+
+
+def _drawn(part, plain):
+    mesh = Mesh([0, 0], list(Library().materials))
+    mesh.feature("test")
+    mesh.plain = plain
+    shapes.draw(mesh, part)
+    return mesh
+
+
+def test_a_plain_house_has_the_same_size_and_windows_in_far_fewer_triangles():
+    house = {"shape": "house", **BLOCK, "ridge": "x", "windows": "brick"}
+    (full, *_), (few, _, materials, _) = (_drawn(house, plain).arrays() for plain in (False, True))
+    assert len(few) < len(full) / 5
+    assert np.allclose(few.min((0, 1)), full.min((0, 1)), atol=0.2) and np.allclose(few.max((0, 1)), full.max((0, 1)), atol=0.2)
+    panes = few[materials == list(Library().materials).index("sash-window")]
+    assert len(panes) == 2 * 6, "two on each long side and one on each end"
+    outside = panes.mean(1)
+    assert ((outside[:, :2] < 0) | (outside[:, :2] > [6, 4])).any(1).all(), "in front of the walls"
+
+
+def test_only_a_town_is_drawn_plainly_and_only_outside_the_core(monkeypatch):
+    place = Place(PLACES / "clumber-park")
+    counts = {}
+    for most in (len(place.surveyed), 1):
+        monkeypatch.setattr(scene_module, "TOWN", most)
+        scene = Scene(place)
+        for osm in place.surveyed:
+            scene.surveyed(osm)
+        counts[most] = np.bincount(scene.mesh.arrays()[3], minlength=len(scene.mesh.ids))
+    many, few = counts.values()
+    west, south, east, north = place.settings["core"]
+    middles = [place.grid.to_grid(place.surveyed[osm][0]["geometry"]["coordinates"][0])[0] for osm in place.surveyed]
+    inside = np.array([west + 30 < x < east - 30 and south + 30 < y < north - 30 for x, y in middles])
+    assert inside.any() and (many[inside] == few[inside]).all()
+    assert few.sum() < many.sum()
 
 
 @pytest.mark.parametrize("name", sorted(set(FURNITURE.values())))

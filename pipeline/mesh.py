@@ -12,6 +12,7 @@ from shapely.geometry import Polygon
 from shapely.geometry import box as rectangle
 from shapely.geometry.polygon import orient
 
+PROUD = 0.04  # metres that a flat window stands in front of its wall, so that the two don't flicker
 FOOTING = 0.8  # walls start this far below the ground, so no gap shows on a slope
 
 
@@ -35,6 +36,7 @@ class Mesh:
         self.blocks = None  # the blocks of a joined building, see `hidden`
         self.block = 0
         self.door = False  # the next long wall with windows gets a door
+        self.plain = False  # draw only what shows from a distance: flat windows, and no sills, gutters or chimney shoulders
         self.frame(*origin, 0.0, 0.0)
 
     # Where things go
@@ -185,6 +187,13 @@ class Mesh:
             self.face([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], material, uv)
             return
         openings = self._windows(length, ground, z1, material, windows, bay, storey)
+        if self.plain:
+            self.face([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], material, [(0, z0), (length, z0), (length, z1), (0, z1)])
+            along, whole = (b - a) / length, [(0, 0), (1, 0), (1, 1), (0, 1)]
+            out = np.array([along[1], -along[0]]) * PROUD
+            for o in openings:
+                self.face([(*(a + along * u + out), z) for u, z in o["outline"]], o["back"], whole)
+            return
         at = self.panel(a, b, z0, z1, material, openings)
         for o in openings:
             if "head" in o:
@@ -328,10 +337,10 @@ class Mesh:
             self.face(
                 [(start, middle, high), (end, middle, high), (end, middle + 0.13, low), (start, middle + 0.13, low)], capping
             )
-            if hip and pull - overhang > 0.5:
+            if hip and pull - overhang > 0.5 and not self.plain:
                 for x, y, top in ((left, front, start), (left, back, start), (right, front, end), (right, back, end)):
                     self._strip((x, y, edge + 0.03), (top, middle, ridge + 0.06), 0.11, capping)
-        if overhang > 0.12:
+        if overhang > 0.12 and not self.plain:
             soffit = edge - 0.1
             self.face([(left, y0, soffit), (right, y0, soffit), (right, front, soffit), (left, front, soffit)], "cream-paint")
             self.face([(left, back, soffit), (right, back, soffit), (right, y1, soffit), (left, y1, soffit)], "cream-paint")
@@ -397,6 +406,11 @@ class Mesh:
 
     def chimney(self, x, y, z0, z1, half_x=0.45, half_y=0.35, material="brick", pots=2):
         w, d = half_x, half_y
+        if self.plain:
+            self.box(x - w, y - d, x + w, y + d, z0, z1, material, "shadow")
+            for i in range(pots):
+                self.cone(x + (i - (pots - 1) / 2) * w * 0.8, y, 0.17, 0.14, z1, z1 + 0.42, 4, "clay-pot")
+            return
         self.box(x - w, y - d, x + w, y + d, z0, z1 - 0.22, material)
         self.box(x - w - 0.07, y - d - 0.07, x + w + 0.07, y + d + 0.07, z1 - 0.22, z1 - 0.08, material, "ashlar")
         self.box(x - w, y - d, x + w, y + d, z1 - 0.08, z1, material, "shadow")
