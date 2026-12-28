@@ -238,7 +238,9 @@ def national(job):
             x, y = (float(number) for number in text.split()[:2])  # somewhere in the sheet, so allow for the whole of one
             if west - WIDE < x < east + WIDE and south - WIDE < y < north + WIDE:
                 pieces.append(np.array(sheets.read(name).split(), float).reshape(-1, 3).T)
-    return coarse(pieces, 10, job.extent, old.transform)
+    # On high ground these heights were filled in from points about 50 m apart, as flat triangles. Left alone, a
+    # mountainside is drawn as facets with creases between them, so they are rounded over 20 m.
+    return coarse(pieces, 10, job.extent, old.transform, soften=2)
 
 
 @dataclass

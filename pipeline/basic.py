@@ -99,6 +99,8 @@ def credit(job):
         used["northern-ireland-heights" if country == "Northern Ireland" else "os-terrain-50"] = "Shape of the ground" + (
             " where the laser survey has gaps" if surveys else ""
         )
+    if (folder / "laser" / "canopy" / "estimated.tif").exists():
+        used["global-canopy-height"] = "Heights of trees where no laser survey measured them"
     if (_read(folder / "listed.json") or {}).get("features"):
         used[LISTS[country]] = "Listed buildings"
     for file, name, why in (

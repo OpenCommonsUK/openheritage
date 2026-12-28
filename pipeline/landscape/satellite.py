@@ -54,7 +54,9 @@ def _band(scene, band, crs, box, size):
         )
         step = max(1, size // 10)
         rows, columns = int(window.height // step), int(window.width // step)
-        pixels = source.read(1, window=window, out_shape=(rows, columns)).astype("f4")
+        # A place near the edge of a scene needs more than the scene has. Without `boundless`, what there is would be
+        # stretched over the whole window, and so drawn kilometres from where it is. The rest is left as 0.
+        pixels = source.read(1, window=window, out_shape=(rows, columns), boundless=True, fill_value=0).astype("f4")
         scale = rasterio.Affine.scale(window.width / columns, window.height / rows)
         reproject(
             pixels,
@@ -63,6 +65,8 @@ def _band(scene, band, crs, box, size):
             src_crs=source.crs,
             dst_transform=from_origin(box[0], box[3], size, size),
             dst_crs=crs,
+            src_nodata=0,
+            dst_nodata=0,
             resampling=Resampling.cubic,
         )
     return grid

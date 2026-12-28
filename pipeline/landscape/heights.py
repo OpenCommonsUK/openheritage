@@ -58,16 +58,18 @@ class Survey:
 def fetch(job, find_surveys, find_national, fine):
     """Writes the GeoTIFFs that the laser step reads, and gets the points of the surveys that were used.
 
+    Returns where on the 1 m grid no survey measured what stands on the ground, for canopy.py to fill.
+
     `find_surveys` lists the surveys of a place, best first. `find_national` gets the coarse map, as a function of a box and
     a size of cell, and is only called if there are gaps. `fine` is whether to keep half-metre heights too.
     """
     folder = job.downloads / "laser"
     if any((folder / "ground").glob("*.tif")):
         print("  the heights are already here")
-        return
+        return None
     surveys, national = find_surveys(job), cache(lambda: find_national(job))
     with rasterio.Env(**REMOTE):
-        used = _write(job, folder, surveys, national, "", job.extent, COARSE)
+        used, unmeasured = _write(job, folder, surveys, national, "", job.extent, COARSE)
         if fine and used:
             _write(job, folder, surveys, national, "fine-", job.core, FINE)
     points = [
@@ -77,11 +79,13 @@ def fetch(job, find_surveys, find_national, fine):
     ]
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda each: save(*each), points))
+    return unmeasured
 
 
 def _write(job, folder, surveys, national, kind, box, size):
-    """The heights of one area from every survey. Returns the surveys that they came from."""
+    """The heights of one area from every survey. Returns the surveys they came from, and where none measured the tops."""
     found = np.full((2, *shape_of(box, size)), np.nan, "f4")
+    measured = np.zeros(found.shape[1:], bool)  # where a survey says how high the trees and buildings are
     used, told = [], []
     for survey in surveys:
         gaps = np.isnan(found[0])
@@ -91,6 +95,7 @@ def _write(job, folder, surveys, national, kind, box, size):
         share = (gaps & ~np.isnan(new[0])).mean()
         if share:
             found = np.where(gaps, new, found)
+            measured |= gaps & ~np.isnan(new[0]) & survey.has_tops
             if not kind:
                 tops = "" if survey.has_tops else ", of the ground but not of what stands on it"
                 told.append({"name": survey.name, "share": round(float(share), 3), "credit": survey.credit})
@@ -105,7 +110,7 @@ def _write(job, folder, surveys, national, kind, box, size):
     surface = np.where(np.isnan(found[1]), ground, np.fmax(found[1], ground))
     for name, grid in (("ground", ground), ("surface", surface)):
         write_tif(folder / f"{kind}{name}" / "surveys.tif", job.grid.crs, box, size, np.nan_to_num(grid, nan=EMPTY)[None])
-    return used
+    return used, ~measured
 
 
 def _say_what_is_missing(job, ground):
@@ -190,22 +195,26 @@ def spots(west, south, cell, grid):
     return west + column.ravel() * cell, south + (grid.shape[0] - 1 - row.ravel()) * cell, grid.ravel()
 
 
-def coarse(pieces, cell, extent, change=None):
+def coarse(pieces, cell, extent, change=None, soften=0):
     """A coarse map as a function that gives its heights for a box and a size of cell.
 
     Each piece is the south-west corners of some of its cells, and their heights. `change` turns positions on the place's
-    grid into the map's own, where that is different.
+    grid into the map's own, where that is different. `soften` is how many cells to round its creases over, for a map
+    that was itself filled in from fewer heights than it has cells.
     """
     change = change or (lambda x, y: (x, y))
     x, y = change(*(np.array(each, float) for each in zip(*[(x, y) for x in extent[::2] for y in extent[1::2]])))
-    low = np.floor(np.array([x.min(), y.min()]) / cell) - 5
-    high = np.ceil(np.array([x.max(), y.max()]) / cell) + 5
+    spare = 5 + 4 * soften  # cells beyond the place, so that its edge isn't the edge of what is rounded
+    low = np.floor(np.array([x.min(), y.min()]) / cell) - spare
+    high = np.ceil(np.array([x.max(), y.max()]) / cell) + spare
     grid = np.full((high - low).astype(int)[::-1], np.nan)
     for east, north, height in pieces:
         column, row = (east // cell - low[0]).astype(int), (north // cell - low[1]).astype(int)
         inside = (column >= 0) & (row >= 0) & (column < grid.shape[1]) & (row < grid.shape[0])
         grid[row[inside], column[inside]] = height[inside]
     smooth = filled(grid) if not np.isnan(grid).all() else grid
+    if soften:
+        smooth = softened(smooth, soften)
 
     def heights(box, size):
         rows, columns = shape_of(box, size)
@@ -217,6 +226,16 @@ def coarse(pieces, cell, extent, change=None):
         return found
 
     return heights
+
+
+def softened(grid, cells):
+    """A grid with its creases rounded off, and its summits left nearly as high as they were.
+
+    Blurring alone takes metres off a summit. So what the blur took away is blurred too and put back, which returns the
+    height of whole hills but not the creases.
+    """
+    blurred = ndimage.gaussian_filter(grid, cells)
+    return blurred + ndimage.gaussian_filter(grid - blurred, cells)
 
 
 def write_tif(path, crs, box, size, layers):
