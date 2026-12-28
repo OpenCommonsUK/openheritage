@@ -1,8 +1,8 @@
 // The map of one place, its lists, and what happens when something is tapped.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 import { PLACE, REPOSITORY, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
-import { loadTerrain, demTile, elevFlat, elevGrid } from './terrain.js';
-import { loadGround, groundTile } from './ground.js';
+import { elevFlat, elevGrid } from './terrain.js';
+import { startTiles, groundTile, hillTile } from './tiles.js';
 import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { TOWNS } from './towns.js';
@@ -81,17 +81,17 @@ async function start() {
   await words();
   setFrame(D.frame);
   whenSwitch();
-  await Promise.all([loadTerrain(D.extent), loadGround(D.extent)]);
+  await startTiles(D.extent, phone);
   step('Loading the map');
   const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
     blank = () => createImageBitmap(new ImageData(1, 1));
-  ml.addProtocol('ground', async (r) => {
+  ml.addProtocol('ground', async (r, { signal }) => {
     const [z, x, y, s] = part(r.url);
-    return { data: (await groundTile(+z, +x, +y, s)) ?? (await blank()) };
+    return { data: (await groundTile(+z, +x, +y, s, signal)) ?? (await blank()) };
   });
-  ml.addProtocol('hills', async (r) => {
+  ml.addProtocol('hills', async (r, { signal }) => {
     const [z, x, y] = part(r.url);
-    return { data: await demTile(+z, +x, +y) };
+    return { data: await hillTile(+z, +x, +y, signal) };
   });
   const empty = { type: 'FeatureCollection', features: [] };
   map = new ml.Map({

@@ -1,20 +1,25 @@
 // The ground picture: our own tiles, tinted for the season with colour changes measured from four real satellite scenes.
-import { F, toGrid, file, json } from './frame.js';
-let have,
-  ext,
+// It takes long enough to make one that the map would stutter, so it is done in tile-worker.js.
+import { F, toGrid } from './flat.js';
+let have, ext, file, keep;
+const cache = new Map(),
   tints = {};
-const cache = new Map();
-export async function loadGround(extent) {
+// `address` says where a file is, and `packs` how many pictures of four tiles to hold on to.
+export async function loadGround(extent, address, packs) {
   ext = [extent[0] - F.origin[0], extent[1] - F.origin[1], extent[2] - F.origin[0], extent[3] - F.origin[1]];
-  have = new Set(await json('landscape/tiles.json'));
+  file = address;
+  keep = packs;
+  const r = await fetch(file('tiles.json'));
+  if (!r.ok) throw new Error(`tiles.json ${r.status}`);
+  have = new Set(await r.json());
 }
-async function bitmap(url) {
-  const r = await fetch(file(url));
-  if (!r.ok) throw new Error(url);
+async function bitmap(name) {
+  const r = await fetch(file(name));
+  if (!r.ok) throw new Error(`${name} ${r.status}`);
   return createImageBitmap(await r.blob());
 }
 async function tint(season) {
-  return (tints[season] ||= Promise.all(['wide', 'near', 'floor'].map((k) => bitmap(`landscape/season/${season}_${k}.png`))));
+  return (tints[season] ||= Promise.all(['wide', 'near', 'floor'].map((k) => bitmap(`season/${season}_${k}.png`))));
 }
 function source(z, x, y) {
   // this tile, or the nearest coarser one that covers it
@@ -39,10 +44,10 @@ function get(k) {
     cache.set(k, v);
     return v;
   }
-  const p = bitmap(`landscape/tiles/${k}.webp`);
+  const p = bitmap(`tiles/${k}.webp`);
   cache.set(k, p);
   p.catch(() => cache.delete(k));
-  if (cache.size > 12) cache.delete(cache.keys().next().value);
+  if (cache.size > keep) cache.delete(cache.keys().next().value);
   return p;
 }
 // Fine grain for close views: the satellite and laser pictures have nothing smaller than half a metre, so this only stops the ground looking like fog.
@@ -90,86 +95,111 @@ function grainTile() {
   g.putImageData(D, 0, 0);
   return (grain = c);
 }
+const grains = {};
+function grainAt(size) {
+  if (grains[size]) return grains[size];
+  const g = canvas(size);
+  g.drawImage(grainTile(), 0, 0, size, size);
+  return (grains[size] = g.getImageData(0, 0, size, size).data);
+}
+// The canvas's soft-light blend, worked out once for every pair of values: grain * 256 + ground.
+const blends = {};
+function softLight(alpha) {
+  if (blends[alpha]) return blends[alpha];
+  const t = new Uint8ClampedArray(65536);
+  for (let i = 0; i < 65536; i++) {
+    const s = (i >> 8) / 255,
+      b = (i & 255) / 255,
+      d = b <= 0.25 ? ((16 * b - 12) * b + 4) * b : Math.sqrt(b),
+      mixed = s <= 0.5 ? b - (1 - 2 * s) * b * (1 - b) : b + (2 * s - 1) * (d - b);
+    t[i] = (b + (mixed - b) * alpha) * 255;
+  }
+  return (blends[alpha] = t);
+}
 const SOFT = Float32Array.from({ length: 700 }, (_, v) => (v < 118 ? 1 : (118 + 74 * (1 - Math.exp(-(v - 118) / 74))) / v)); // pale ground rolls off instead of burning out
 const NEUTRAL = Math.round(Math.sqrt(1 / 2.4) * 255);
+const TINT = Float32Array.from({ length: 256 }, (_, v) => (v * v * 2.4) / 65025);
+const canvas = (size, quality = 'high') => {
+  const g = new OffscreenCanvas(size, size).getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingQuality = quality;
+  return g;
+};
 export async function groundTile(z, x, y, season) {
   if (z < 5) {
     // whole-country view on phones: four tiles in one
-    const c = new OffscreenCanvas(1024, 1024),
-      g = c.getContext('2d'),
+    const g = canvas(1024, 'low'),
       q = await Promise.all([0, 1, 2, 3].map((i) => groundTile(z + 1, x * 2 + (i & 1), y * 2 + (i >> 1), season)));
     if (!q.some(Boolean)) return null;
     g.fillStyle = '#102c3a';
     g.fillRect(0, 0, 1024, 1024);
     q.forEach((b, i) => b && g.drawImage(b, (i & 1) * 512, (i >> 1) * 512, 512, 512));
-    return createImageBitmap(c);
+    return g.canvas.transferToImageBitmap();
   }
   const s = source(z, x, y);
   if (!s) return null;
   const im = await get(s.k),
     px = s.dz && z < 16 ? 512 : 1024,
-    c = new OffscreenCanvas(px, px),
-    g = c.getContext('2d', { willReadFrequently: season !== 'summer' }),
+    g = canvas(px),
     T = im.width / 2,
     w = T / (1 << s.dz);
-  g.imageSmoothingQuality = 'high';
   g.drawImage(im, (s.ox + s.fx) * T, (s.oy + s.fy) * T, w, w, 0, 0, px, px);
-  if (season !== 'base' && z >= 8) {
-    const [wd, nr, fl] = await tint(season),
-      n = 128,
-      t = new OffscreenCanvas(n, n),
-      q = t.getContext('2d', { willReadFrequently: true });
-    q.fillStyle = `rgb(${NEUTRAL},${NEUTRAL},${NEUTRAL})`;
-    q.fillRect(0, 0, n, n);
-    const at = (i, j) => {
-      const k = 1 / 2 ** z,
-        u = ((x + i) * k - F.mx) / F.scale,
-        v = -((y + j) * k - F.my) / F.scale;
-      return toGrid(u, v);
-    };
-    const o = at(0, 0),
-      a = at(1, 0),
-      b = at(0, 1);
-    const lay = (img, box) => {
-      // grid-aligned tint image laid onto this tile
-      const sx = img.width / (box[2] - box[0]),
-        sy = img.height / (box[3] - box[1]),
-        I = (p) => [(p[0] - box[0]) * sx, (box[3] - p[1]) * sy],
-        O = I(o),
-        A = I(a),
-        B = I(b);
-      const m = new DOMMatrix([(A[0] - O[0]) / n, (A[1] - O[1]) / n, (B[0] - O[0]) / n, (B[1] - O[1]) / n, O[0], O[1]]).inverse();
-      q.setTransform(m);
-      q.drawImage(img, 0, 0);
-      q.resetTransform();
-    };
-    lay(wd, [ext[0] - 17000, ext[1] - 17000, ext[2] + 17000, ext[3] + 17000]);
-    lay(z > 15 ? fl : nr, ext);
-    const u = new OffscreenCanvas(px, px),
-      h = u.getContext('2d', { willReadFrequently: true });
-    h.imageSmoothingQuality = 'high';
-    h.drawImage(t, 0, 0, px, px);
-    const D = g.getImageData(0, 0, px, px),
-      d = D.data,
-      r = h.getImageData(0, 0, px, px).data,
-      K = 2.4 / 65025;
-    for (let i = 0; i < d.length; i += 4) {
-      const a = d[i] * r[i] * r[i] * K,
-        b = d[i + 1] * r[i + 1] * r[i + 1] * K,
-        e = d[i + 2] * r[i + 2] * r[i + 2] * K,
-        k = z > 12 ? SOFT[Math.min(699, Math.max(a, b, e) | 0)] : 1;
-      d[i] = a * k;
-      d[i + 1] = b * k;
-      d[i + 2] = e * k;
-    }
-    g.putImageData(D, 0, 0);
+  if (z < 8) return g.canvas.transferToImageBitmap();
+  const [wd, nr, fl] = await tint(season),
+    n = 128,
+    q = canvas(n, 'low');
+  q.fillStyle = `rgb(${NEUTRAL},${NEUTRAL},${NEUTRAL})`;
+  q.fillRect(0, 0, n, n);
+  const at = (i, j) => {
+    const k = 1 / 2 ** z,
+      u = ((x + i) * k - F.mx) / F.scale,
+      v = -((y + j) * k - F.my) / F.scale;
+    return toGrid(u, v);
+  };
+  const o = at(0, 0),
+    a = at(1, 0),
+    b = at(0, 1);
+  const lay = (img, box) => {
+    // grid-aligned tint image laid onto this tile
+    const sx = img.width / (box[2] - box[0]),
+      sy = img.height / (box[3] - box[1]),
+      I = (p) => [(p[0] - box[0]) * sx, (box[3] - p[1]) * sy],
+      O = I(o),
+      A = I(a),
+      B = I(b);
+    const m = new DOMMatrix([(A[0] - O[0]) / n, (A[1] - O[1]) / n, (B[0] - O[0]) / n, (B[1] - O[1]) / n, O[0], O[1]]).inverse();
+    q.setTransform(m);
+    q.drawImage(img, 0, 0);
+    q.resetTransform();
+  };
+  lay(wd, [ext[0] - 17000, ext[1] - 17000, ext[2] + 17000, ext[3] + 17000]);
+  lay(z > 15 ? fl : nr, ext);
+  const h = canvas(px, 'medium'); // takes half the time of 'high', and the tint has no detail to lose
+  h.drawImage(q.canvas, 0, 0, px, px);
+  const D = g.getImageData(0, 0, px, px),
+    d = D.data,
+    r = h.getImageData(0, 0, px, px).data,
+    soft = z > 12;
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i] * TINT[r[i]],
+      b = d[i + 1] * TINT[r[i + 1]],
+      e = d[i + 2] * TINT[r[i + 2]],
+      k = soft ? SOFT[Math.min(699, Math.max(a, b, e) | 0)] : 1;
+    d[i] = a * k;
+    d[i + 1] = b * k;
+    d[i + 2] = e * k;
   }
   if (z >= 16) {
-    const q = grainTile(),
-      m = (px / (1 << Math.max(0, 18 - z))) * 1;
-    g.globalCompositeOperation = 'soft-light';
-    g.globalAlpha = z >= 18 ? 0.62 : z === 17 ? 0.5 : 0.3;
-    for (let j = 0; j < px; j += m) for (let i = 0; i < px; i += m) g.drawImage(q, i, j, m, m);
+    const m = px / (1 << Math.max(0, 18 - z)), // how many pixels one repeat of the grain covers, always a power of two
+      f = grainAt(m),
+      mix = softLight(z >= 18 ? 0.62 : z === 17 ? 0.5 : 0.3);
+    for (let j = 0, i = 0; j < px; j++)
+      for (let c = 0; c < px; c++, i += 4) {
+        const t = ((j & (m - 1)) * m + (c & (m - 1))) * 4;
+        d[i] = mix[(f[t] << 8) | d[i]];
+        d[i + 1] = mix[(f[t + 1] << 8) | d[i + 1]];
+        d[i + 2] = mix[(f[t + 2] << 8) | d[i + 2]];
+      }
   }
-  return createImageBitmap(c);
+  g.putImageData(D, 0, 0);
+  return g.canvas.transferToImageBitmap();
 }

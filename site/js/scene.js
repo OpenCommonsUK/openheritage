@@ -13,7 +13,8 @@ let renderer,
   built,
   plants,
   last = '',
-  shadowSize = 2048;
+  shadowSize = 2048,
+  rehearsed; // called after everything has been drawn once
 export async function loadScene(opt, place, step) {
   shadowSize = opt.shadow || 2048;
   const az = (place.sun.azimuth * Math.PI) / 180,
@@ -58,9 +59,14 @@ export async function loadScene(opt, place, step) {
   plants = await loadPlants(opt, place.plants);
   scene.add(plants.group);
   step('plants');
-  view.ready = true;
-  last = '';
-  map?.triggerRepaint();
+  // Draw it all once while the map is still far away. The graphics card has a lot to get ready the first time, and
+  // the map would stop for that just as it arrives.
+  plants.rehearse();
+  await new Promise((done) => {
+    rehearsed = done;
+    view.ready = true;
+    map.triggerRepaint();
+  });
   return { built, plants, water };
 }
 export const layer = {
@@ -85,7 +91,7 @@ export const layer = {
     view.eye = [q.x / q.w, q.y / q.w, q.z / q.w];
     view.w = map.getCanvas().clientWidth;
     view.h = map.getCanvas().clientHeight;
-    if (!view.ready || map.getZoom() < 11.5) return;
+    if (!view.ready || (map.getZoom() < 11.5 && !rehearsed)) return;
     U.uEye.value.set(...view.eye);
     camera.projectionMatrix.copy(m);
     camera.projectionMatrixInverse.copy(view.I);
@@ -96,7 +102,7 @@ export const layer = {
         .map((v) => v.toFixed(3))
         .join() +
       plants.visible;
-    if (key !== last) {
+    if (key !== last && !rehearsed) {
       last = key;
       const e = m.elements,
         row = (i) => [e[i], e[4 + i], e[8 + i], e[12 + i]],
@@ -121,6 +127,8 @@ export const layer = {
     castShadows(renderer, [at[0], at[1], elevFlat(at[0], at[1])], shadowSize, view.eye[2]);
     renderer.render(scene, camera);
     renderer.resetState();
+    rehearsed?.();
+    rehearsed = null;
   },
 };
 export function screenOf(u, v, z) {
