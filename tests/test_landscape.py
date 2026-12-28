@@ -51,7 +51,7 @@ def ran(tmp_path, monkeypatch):
 
 
 def test_a_second_run_has_nothing_to_make(ran):
-    assert ran() == ["laser", "trees", "ground", "tiles", "features"]
+    assert ran() == ["laser", "trees", "ground", "tiles", "rocks", "features"]
     assert ran() == []
 
 
@@ -60,13 +60,13 @@ def test_only_what_depends_on_a_change_is_made_again(ran):
     ran.change(walks=[])
     assert ran() == ["features"]
     ran.change(sun={"azimuth": 180, "altitude": 30})
-    assert ran() == ["ground", "tiles"]
+    assert ran() == ["ground", "tiles", "rocks"]
 
 
 def test_a_new_download_or_a_lost_file_is_noticed(ran):
     ran()
     (ran.folder / "downloads/clumber-park/osm.json").write_text("a newer copy")
-    assert ran() == ["laser", "trees", "ground", "tiles", "features"]
+    assert ran() == ["laser", "trees", "ground", "tiles", "rocks", "features"]
     (ran.folder / "work/clumber-park/trees.npy").unlink()
     assert "trees" in ran()
 

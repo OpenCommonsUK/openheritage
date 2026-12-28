@@ -5,6 +5,7 @@ import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
 import { loadBuilt, castShadows } from './built.js';
 import { loadPlants } from './plants.js';
+import { loadRocks } from './rocks.js';
 export const scene = new THREE.Scene(),
   camera = new THREE.Camera();
 export const view = { eye: [0, 0, 1e5], M: new THREE.Matrix4(), I: new THREE.Matrix4(), w: 1, h: 1, ready: false };
@@ -12,6 +13,7 @@ let renderer,
   map,
   built,
   plants,
+  rocks,
   last = '',
   shadowSize = 2048,
   rehearsed; // called after everything has been drawn once
@@ -56,6 +58,10 @@ export async function loadScene(opt, place, step) {
   built = await loadBuilt(opt.texture);
   scene.add(built.group);
   step();
+  if (place.rocks) {
+    rocks = await loadRocks(opt);
+    scene.add(rocks.group);
+  }
   plants = await loadPlants(opt, place.plants);
   scene.add(plants.group);
   step();
@@ -67,7 +73,7 @@ export async function loadScene(opt, place, step) {
     view.ready = true;
     map.triggerRepaint();
   });
-  return { built, plants, water };
+  return { built, plants, rocks, water };
 }
 export const layer = {
   id: 'models',
@@ -120,11 +126,15 @@ export const layer = {
         });
       plants.group.visible = plants.visible;
       if (plants.visible) plants.update(P, view.eye);
+      if (rocks?.update(P, view.eye)) {
+        last = ''; // there is more to make
+        map.triggerRepaint();
+      }
     }
     const c = map.getCenter(),
       at = lngLatToFlat(c.lng, c.lat);
     renderer.resetState();
-    castShadows(renderer, [at[0], at[1], elevFlat(at[0], at[1])], shadowSize, view.eye[2]);
+    castShadows(renderer, [at[0], at[1], elevFlat(at[0], at[1])], shadowSize, view.eye[2], rocks?.casters);
     renderer.render(scene, camera);
     renderer.resetState();
     rehearsed?.();

@@ -55,6 +55,8 @@ def run(job):
             photo, shown = _photo(path, size, painted, survey["ground"])
             shown = shown * (1 - wood)  # it shows the tops of trees, not what is under them
             painted = painted * (1 - shown) + photo * shown
+        if name == "core" and job.place.rocks:
+            np.save(job.work / "core-plain.npy", as_bytes(painted))  # the rocks step gives each stone its colour from this
         crowns = smooth_canopy(survey["canopy"])
         lit = _lit(painted, survey, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))

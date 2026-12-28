@@ -47,6 +47,7 @@ data/models/places/<slug>/
   buildings/<name>.scad                its shape, in OpenSCAD
   former/<name>.geojson                one building that is no longer there
   gardens/<name>.geojson               one garden, with its beds, paths and plants
+  rocks.geojson                        rocks that are drawn stone by stone
   guide.geojson                        gardens, avenues, lakes and views
   buildings.geojson, barriers.geojson  shapes measured by laser (made)
   furniture.geojson                    benches, gates and signs
