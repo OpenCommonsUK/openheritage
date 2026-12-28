@@ -135,6 +135,17 @@ def test_a_cliff_can_have_a_colour_of_its_own(cliff):
     assert red > 0.8 and green < 0.2 and blue < 0.2
 
 
+def test_bare_soil_on_a_cliff_takes_its_colour_and_grass_does_not(cliff):
+    picture = np.zeros((3, 200, 200), "f4") + np.array([0.9, 0.9, 0.8], "f4")[:, None, None]  # as a satellite sees a sunny cliff
+    picture[:, :, :40] = np.array([0.3, 0.5, 0.3])[:, None, None]
+    assert (cliffs.soil(cliff.place, picture, cliff.box, 1) == picture).all(), "the usual colour of a rock is only a guess"
+    cliff.place.rocks[0]["properties"] |= {"rock": "mudstone", "colour": "#aa4422"}
+    after = cliffs.soil(cliff.place, picture, cliff.box, 1)
+    assert after[2, 60, 70] < 0.3 and after[0, 60, 70] > 0.6, "bare soil, though it isn't steep"
+    assert np.allclose(after[:, 60, 20], picture[:, 60, 20], atol=0.01), "grass"
+    assert np.allclose(after[:, 60, 150], picture[:, 60, 150], atol=0.01), "outside the outline"
+
+
 def test_every_rock_has_a_colour():
     schema = json.loads((ROOT / "schemas/rocks.schema.json").read_text())
     rock = schema["properties"]["features"]["items"]["properties"]["properties"]["properties"]["rock"]

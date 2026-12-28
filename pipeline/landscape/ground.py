@@ -58,6 +58,7 @@ def run(job):
             painted = painted * (1 - shown) + photo * shown
         earth = painted
         if cliffs.of(job.place):
+            earth = cliffs.soil(job.place, painted, box, size)
             painted = cliffs.paint(job.place, earth, survey["ground"], box, size)
         if name == "core" and job.place.rocks:
             np.save(job.work / "core-plain.npy", as_bytes(painted))  # the rocks step gives each stone its colour from this

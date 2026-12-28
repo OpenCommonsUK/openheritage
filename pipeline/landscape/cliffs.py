@@ -68,6 +68,21 @@ def stone(place, picture, box, size):
     return rock
 
 
+def soil(place, picture, box, size):
+    """The picture with bare soil in the colour of the cliff that it is on, if that cliff has a colour of its own.
+
+    Satellites show bare cliffs in the sun as nearly white. What is green stays as it is.
+    """
+    own = [transform(shape(rock["geometry"]), place.grid.to_grid) for rock in place.rocks if "colour" in rock["properties"]]
+    if not own:
+        return picture
+    red, green, _ = picture
+    leafless = ((red / np.maximum(green, 1e-3) - 0.85) / 0.12).clip(0, 1)
+    inside = ndimage.gaussian_filter(burn(own, box, size).astype("f4"), 1.5 / size)
+    shown = 0.85 * ndimage.gaussian_filter(leafless, 1 / size) * inside
+    return picture * (1 - shown) + stone(place, picture, box, size) * shown
+
+
 def paint(place, picture, ground, box, size):
     """The ground with bare rock on its cliffs."""
     shown = 0.85 * bare(place, ground, box, size)
