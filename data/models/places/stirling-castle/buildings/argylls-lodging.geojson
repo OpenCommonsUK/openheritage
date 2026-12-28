@@ -1,0 +1,53 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "argylls-lodging",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94381608,
+      56.12170157
+    ]
+  },
+  "properties": {
+    "name": "Argyll's Lodging",
+    "group": "Old town",
+    "osm": "w147216777",
+    "building": "house",
+    "wikidata": "Q4789846",
+    "ele": 65.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "argylls-lodging.scad",
+    "turn": -3
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "star-pyramid",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.9455104,
+      56.12209007
+    ]
+  },
+  "properties": {
+    "name": "Star Pyramid",
+    "group": "Old town",
+    "osm": "w147995925",
+    "historic": "monument",
+    "ele": 79.6,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "star-pyramid.scad",
+    "turn": 25
+  }
+}

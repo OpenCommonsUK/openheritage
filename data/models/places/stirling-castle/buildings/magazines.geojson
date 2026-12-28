@@ -1,0 +1,53 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "magazines",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.948569,
+      56.12470914
+    ]
+  },
+  "properties": {
+    "name": "Nether Bailey magazines",
+    "group": "Castle",
+    "osm": "w68955282;w68955312;w124803462;w125181018;w125181030;w125181015;w125181016;w748875677;w748875684;w748875685",
+    "building": "military",
+    "start_date": "1810",
+    "ele": 84.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "magazines.scad",
+    "turn": -28.75
+  }
+}

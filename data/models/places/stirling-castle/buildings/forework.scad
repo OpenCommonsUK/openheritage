@@ -35,4 +35,10 @@ material("weathered-stone") {
   }
   battlement([-5, -0.1], [5, -0.1], 0.5, 5.3, 7, 7.7);
   battlement([6.7, 7.8], [-5.8, 7.8], 0.4, 5.6, 7, 7.7);
+  // The curtain wall between the gatehouse and the Prince's Tower, which has a walk along its western half.
+  stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 10.7]);
+  battlement([-39.4, 8.9], [-18.5, 7.9], 0.6, 5, 7.9, 8.7, 1.3, 0.7);
+  battlement([-18.5, 7.9], [-5.4, 7.2], 1, -4, 6, 6.7, 1.3, 0.7);
+  // What is left of the round tower between them
+  translate([-15.6, 8, -4]) cylinder(r = 4.2, h = 4.4, $fn = 32);
 }

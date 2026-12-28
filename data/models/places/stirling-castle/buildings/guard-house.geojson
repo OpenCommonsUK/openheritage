@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "guard-house",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94733251,
+      56.12411753
+    ]
+  },
+  "properties": {
+    "name": "Guard house",
+    "osm": "w68955308;w68955295",
+    "building": "military",
+    "ele": 95.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "guard-house.scad",
+    "turn": -40
+  }
+}

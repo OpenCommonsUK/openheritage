@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-town-jail",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94408146,
+      56.11994497
+    ]
+  },
+  "properties": {
+    "name": "Old Town Jail",
+    "group": "Old town",
+    "osm": "w136841145",
+    "building": "prison",
+    "ele": 50.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "old-town-jail.scad",
+    "turn": -35
+  }
+}

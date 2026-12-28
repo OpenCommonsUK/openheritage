@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tolbooth",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94292952,
+      56.12070901
+    ]
+  },
+  "properties": {
+    "name": "Tolbooth",
+    "group": "Old town",
+    "osm": "w136841155",
+    "building": "civic",
+    "ele": 50.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "tolbooth.scad",
+    "turn": -26
+  }
+}

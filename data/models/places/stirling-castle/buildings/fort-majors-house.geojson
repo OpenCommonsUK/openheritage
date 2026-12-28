@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fort-majors-house",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94725664,
+      56.12357053
+    ]
+  },
+  "properties": {
+    "name": "Fort Major's House",
+    "group": "Castle",
+    "osm": "w748875706;w748875669;w749197585",
+    "building": "house",
+    "ele": 97.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "fort-majors-house.scad",
+    "turn": 29.9
+  }
+}

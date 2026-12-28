@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-magazine",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94901977,
+      56.12439647
+    ]
+  },
+  "properties": {
+    "name": "Magazine in the Douglas Garden",
+    "osm": "w68955271",
+    "building": "military",
+    "ele": 104.8,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "garden-magazine.scad",
+    "turn": 10
+  }
+}

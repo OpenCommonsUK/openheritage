@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "nether-bailey-building",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.94773056,
+      56.1243539
+    ]
+  },
+  "properties": {
+    "name": "Small building in the Nether Bailey",
+    "osm": null,
+    "building": "military",
+    "ele": 80.0,
+    "description": "x",
+    "how": "Measured from the laser survey.",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "scottish-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Details",
+        "sources": [
+          "wikimedia-commons"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "nether-bailey-building.scad",
+    "turn": -48
+  }
+}
