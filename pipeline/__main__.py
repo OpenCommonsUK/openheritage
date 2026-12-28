@@ -1,6 +1,7 @@
 """The commands. Run `python3 -m pipeline` to see them."""
 
 import argparse
+import os
 import sys
 
 from .place import PLACES, Place, places
@@ -18,6 +19,8 @@ HELP = """commands:
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
+  waiting   say which places are out of date on the public map
+  changed   say what a place is made from, or which places are different since a git revision
 """
 
 
@@ -46,6 +49,7 @@ def main():
 
     check = commands.add_parser("check", help="find mistakes and say how to fix them")
     check.add_argument("places", nargs="*", help="slugs, such as clumber-park. All of them if left out")
+    check.add_argument("--shared", action="store_true", help="only the files that places share")
     check.add_argument("--online", action="store_true", help="also ask OpenStreetMap whether its ids still exist")
 
     commands.add_parser("tidy", help="put files in the house style and rewrite the pages made from them")
@@ -88,14 +92,30 @@ def main():
     show.add_argument("--port", type=int, default=8000)
 
     publish = commands.add_parser("publish", help="send finished places to the public map")
-    publish.add_argument("places", nargs="*", help="slugs. Everything that changed since the last time if left out")
+    publish.add_argument("places", nargs="*", help="slugs. The models of every place that is out of date if left out")
     publish.add_argument(
         "--landscape",
         metavar="FILE",
         nargs="?",
         const="",
-        help="send one place's ground, trees and photographs instead of its models: a .zip of them, or what is in build/",
+        help="send one place's ground, trees and photographs with its models: a .zip of them, or what is in build/",
     )
+    publish.add_argument(
+        "--share", metavar="FILE", help="if there is a lot to build, send nothing and add `shares`, a list of lists, to this file"
+    )
+    publish.add_argument("--part", action="store_true", help="this is one of those shares, so leave the lists of places alone")
+    publish.add_argument("--lists", action="store_true", help="send only the lists of places")
+
+    late = commands.add_parser("waiting", help="say which places are out of date on the public map")
+    late.add_argument("places", nargs="*", help="slugs. All of them if left out")
+    late.add_argument(
+        "--again", metavar="PLACES", default="", help="landscapes to make whatever happens: slugs, or `old` for all by older code"
+    )
+    late.add_argument("--outputs", metavar="FILE", help="add `landscapes` and `kinds`, as JSON, to this file for GitHub")
+
+    differs = commands.add_parser("changed", help="say what places are made from, or which are different since a git revision")
+    differs.add_argument("revision", nargs="?", help="such as origin/main. If left out, prints every fingerprint as JSON")
+    differs.add_argument("--outputs", metavar="FILE", help="add `shares` and `landscape`, as JSON, to this file for GitHub")
 
     options = parser.parse_args()
     commands = {
@@ -111,6 +131,8 @@ def main():
         "photos": run_photos,
         "map": run_map,
         "publish": run_publish,
+        "waiting": run_waiting,
+        "changed": run_changed,
     }
     return commands[options.command](options)
 
@@ -162,11 +184,12 @@ def run_check(options):
     if unknown:
         print(f"There is no folder for {', '.join(unknown)} in data/models/places")
         return 2
-    report = check(options.places)
+    slugs = [] if options.shared else options.places or places()
+    report = check(slugs)
     if options.online and not report.problems:
         from .osm import check_ids
 
-        for slug in options.places or places():
+        for slug in slugs:
             check_ids(Place(PLACES / slug), report)
     for line in report.problems:
         print(f"✗ {line}")
@@ -292,8 +315,7 @@ def run_landscape(options):
     try:
         steps.run(options.place, options.steps)
     except Problem as problem:
-        print(f"✗ {problem}")
-        return 1
+        return _say(f"{options.place}: {problem}")
     print(f"Done. To see it, run: python3 -m pipeline map {options.place}")
     return 0
 
@@ -344,29 +366,119 @@ def run_map(options):
 
 
 def run_publish(options):
-    from .publish import Bucket, publish, publish_by_hand
+    from .changed import seconds, shares
+    from .publish import Bucket, publish, publish_slow, send_list, send_schemas, waiting
     from .serve import unpack
     from .shapes import Problem
 
     if unknown := [slug for slug in options.places if slug not in places()]:
-        print(f"There is no folder for {', '.join(unknown)} in data/models/places")
-        return 2
-    by_hand = options.landscape is not None
-    if by_hand and len(options.places) != 1:
-        print("Say which place the landscape is for")
-        return 2
+        return _say(f"There is no folder for {', '.join(unknown)} in data/models/places", 2)
+    if options.landscape is not None and len(options.places) != 1:
+        return _say("Say which place the landscape is for", 2)
     try:
         bucket = Bucket()
-        if by_hand:
+        if options.lists:
+            send_list(bucket)
+            return 0
+        if options.landscape is not None:
             if options.landscape:
                 unpack(options.places[0], options.landscape)
-            publish_by_hand(bucket, options.places[0])
-        elif not publish(bucket, options.places or None):
-            print("No places have changed")
+            if publish_slow(bucket, options.places[0]) is None:
+                _annotate("warning", f"{options.places[0]} has changed since this was made, so the run for that change sends it")
+            send_list(bucket)
+            return 0
+        slugs = options.places or waiting(bucket)["models"]
+        if options.share and len(groups := shares(slugs)) > 1:
+            send_schemas(bucket)  # first, so that nothing links to one that isn't there
+            _output(options.share, shares=groups)
+            print(f"{len(slugs)} places would take {sum(map(seconds, slugs)) / 60:.0f} minutes or so, so they are shared out")
+            return 0
+        if not slugs:
+            print("Every model on the public map is up to date")
+        try:
+            publish(bucket, slugs)
+        finally:  # for the places that did go
+            if not options.part:
+                send_list(bucket)
     except Problem as problem:
-        print(f"✗ {problem}")
-        return 1
+        return _say(problem)
     return 0
+
+
+def run_waiting(options):
+    from .publish import MOST_PLACES, Public, waiting
+    from .shapes import Problem
+
+    again = options.again.replace(",", " ").split()
+    if unknown := [slug for slug in [*options.places, *again] if slug != "old" and slug not in places()]:
+        return _say(f"There is no folder for {', '.join(unknown)} in data/models/places", 2)
+    try:
+        found = waiting(Public(), options.places or None)
+    except (Problem, OSError) as problem:
+        return _say(f"Can't tell what is out of date: {problem}")
+    asked = {*again, *(found["old"] if "old" in again else [])} - {"old"}
+    landscapes = {**found["landscapes"], **{slug: ["landscape", "photo"] for slug in asked}}
+    for slug, kinds in landscapes.items():
+        print(f"- {slug}: {' and '.join(kinds)} to make{', as asked' if slug in asked else ''}")
+    for slug in found["models"]:
+        print(f"- {slug}: models to build")
+    if not landscapes and not found["models"]:
+        print("Everything on the public map is up to date")
+    if old := [slug for slug in found["old"] if slug not in landscapes]:
+        print(f"\nMade by code that has changed since: {', '.join(old)}")
+        print("They stay as they are until somebody runs Publish with their names, or with `old` for all of them")
+        _annotate("notice", f"{len(old)} landscapes were made by code that has changed since. The summary says which")
+    if left := sorted(landscapes)[MOST_PLACES:]:
+        _annotate("warning", f"{len(left)} more landscapes than one run can make. The next run makes them")
+    if options.outputs:
+        jobs = [{"place": slug, "again": slug in asked} for slug in sorted(landscapes)[:MOST_PLACES]]
+        kinds = [kind for each in landscapes.values() for kind in each]
+        _output(options.outputs, landscapes=jobs, kinds=sorted(set(kinds)))
+    return 0
+
+
+def run_changed(options):
+    import json
+
+    from . import changed
+
+    if not options.revision:
+        print(json.dumps(changed.fingerprints(), indent=1))
+        return 0
+    found = changed.since(options.revision)
+    print(f"Its own files: {', '.join(found['own']) or 'none'}")
+    print(f"Something that it shares: {', '.join(found['others']) or 'none'}")
+    if found["landscape"]:
+        print(f"The code that makes landscapes: tried on {found['landscape']}")
+    if options.outputs:
+        groups = [
+            {"places": " ".join(group), "online": kind == "own"}
+            for kind in ("own", "others")
+            for group in changed.shares(found[kind])
+        ]
+        _output(options.outputs, shares=groups, landscape=found["landscape"])
+    return 0
+
+
+def _say(words, code=1):
+    """Say what is wrong, also at the top of the run's page on GitHub."""
+    print(f"✗ {words}")
+    _annotate("error", words)
+    return code
+
+
+def _annotate(kind, words):
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::{kind}::" + str(words).replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
+
+
+def _output(file, **values):
+    """Add values to the file that GitHub reads a step's outputs from. Everything but words is written as JSON."""
+    import json
+
+    with open(file, "a", encoding="utf-8") as out:
+        for name, value in values.items():
+            out.write(f"{name}={value if isinstance(value, str) else json.dumps(value)}\n")
 
 
 if __name__ == "__main__":

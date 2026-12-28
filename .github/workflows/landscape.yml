@@ -1,0 +1,111 @@
+name: Landscape
+
+# Part of the Publish workflow: makes one place's ground, trees and photographs, and sends them together with its models,
+# so that visitors never see a new building on old ground.
+
+on:
+  workflow_call:
+    inputs:
+      place:
+        type: string
+        required: true
+      again:
+        description: Make it even if nothing has changed
+        type: boolean
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180 # Wikimedia hands out photographs slowly
+    outputs:
+      landscapes: ${{ steps.look.outputs.landscapes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # as it is now, because this can have waited for another run
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-landscape.txt
+      - name: See whether it still has to be made
+        id: look
+        env:
+          PLACE: ${{ inputs.place }}
+          AGAIN: ${{ inputs.again && inputs.place || '' }}
+        run: python3 -m pipeline waiting "$PLACE" --again "$AGAIN" --outputs "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v7 # draws the OpenSCAD files
+        if: steps.look.outputs.landscapes != '[]'
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        if: steps.look.outputs.landscapes != '[]'
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache@v6 # the same for every place
+        if: contains(steps.look.outputs.kinds, 'landscape')
+        with:
+          path: build/downloads/country
+          key: country-${{ hashFiles('pipeline/landscape/country.py') }}
+      - name: Make the ground, trees and photographs
+        if: steps.look.outputs.landscapes != '[]'
+        env:
+          PLACE: ${{ inputs.place }}
+          ONLY: ${{ steps.look.outputs.kinds == '["photo"]' && 'photos' || '' }} # they are quick when the rest stays the same
+        run: |
+          python3 -m pipeline landscape "$PLACE" $ONLY
+          mkdir -p "made/$PLACE"
+          mv "build/$PLACE/photos" "build/$PLACE/made.json" "made/$PLACE/"
+          if [ -z "$ONLY" ]; then mv "build/$PLACE/landscape" "made/$PLACE/"; fi
+      - uses: actions/upload-artifact@v7
+        if: steps.look.outputs.landscapes != '[]'
+        with:
+          name: landscape-${{ inputs.place }}
+          path: made # its folder inside has the place's name
+          retention-days: 1
+          if-no-files-found: error
+
+  send:
+    needs: make
+    if: needs.make.outputs.landscapes != '[]' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: # one job sends at a time, with those in models.yml
+      group: publish
+      queue: max
+    environment: publish # holds the key to R2, and only lets main use it
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }} # so that its models are the newest. If its landscape isn't, nothing is sent and a newer run does it
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v7 # draws the OpenSCAD files
+        with:
+          node-version: 24
+      - uses: actions/cache@v6
+        with:
+          path: build/tools
+          key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - run: pip install -r requirements-publish.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: landscape-${{ inputs.place }}
+          path: build
+      - name: Build its models and send everything together
+        env:
+          PLACE: ${{ inputs.place }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline publish "$PLACE" --landscape
