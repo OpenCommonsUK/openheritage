@@ -37,14 +37,14 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 
 `python3 -m pipeline basic <place>` fills in most of these, and leaves alone any that are there already. They go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
 
-- **`extent`** is the whole area, as west, south, east and north on the place's grid, which `crs` names. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres.
+- **`extent`** is the whole area, as west, south, east and north on the place's grid, which `crs` names. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres. In a place with more than 500 measured buildings, such as a town, those outside the core are drawn plainly, with flat windows, so that phones can load them all.
 - **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do. On the coast of Northern Ireland it is `{"survey": 2021}`. Leave it out in Scotland, Wales and the rest of Northern Ireland, where `fetch` finds the best survey by itself.
 - **`sentinel`** names a satellite picture for each season. `basic` takes the clearest recent one. To choose for yourself, search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
 - **`materials`** is what most of the buildings are made of, where OpenStreetMap doesn't say.
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** lists the OpenStreetMap ids of the lakes, ponds and rivers to draw. Each has to be mapped as an area, so a stream that is only a line can't be one. The laser survey says how high the water is, and a weir on OpenStreetMap parts what is above it from what is below.
-- **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide.
-- **`walks`** are routes that are on OpenStreetMap, each with an id for its address.
+- **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide. The survey of England has waves instead of a sea bed, so a bed is made up below this height, and the ground there is painted from the satellite. Choose satellite pictures taken at low tide, so that they show the beach, and use the height of their shore.
+- **`walks`** are routes that are on OpenStreetMap, each with an id for its address. A long one, such as a national trail, is cut at the edge of the place.
 - **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
 
 ## Outside England
@@ -128,7 +128,7 @@ The map draws the ground from a height every 2 metres, which is too coarse for a
 | `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre. Give it a `width` only where the face is tall columns, side by side, and a `height` if they stop below broken rock |
 
 - **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
-- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.
+- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. A cliff that has weathered to another colour, such as the red mudstone of Devon, can have a `colour` taken from photographs. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.
 - **A band of another rock** in a cliff is an outline of its own, before the cliff's in the file. The red bands at the Giant's Causeway were traced between two heights in the survey.
 - **The height of each stone is measured**, from the laser points on it. On the coast of Northern Ireland that is about three points for each. Elsewhere it is from the ground every half metre, which makes for smoother steps.
 - **The sides of columns, the joints across them and the cracks in cliffs are made up.** No open survey is sharp enough to show them, so they are drawn to match photographs and what people have counted. Columns have four to eight sides, half of them six, as at the Giant's Causeway. Say so in `how`.

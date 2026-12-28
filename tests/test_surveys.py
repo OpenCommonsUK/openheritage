@@ -248,3 +248,14 @@ def test_squares_meet_and_every_place_is_in_one():
     assert west <= -3.2 < east and south <= 55.0 < north
     last = 2**openstreetmap.DEPTH
     assert all(0 <= column < last and 0 <= row < last for column, row in openstreetmap.wanted())
+
+
+def test_the_sea_is_level_with_the_shore_when_the_survey_is_far_up_a_valley():
+    # a survey of a strip 100 m up a hillside, a national map that falls to the shore, and nothing at sea
+    national = np.repeat(np.linspace(160, -58, 300).clip(0)[None], 200, 0)
+    national[:, 300 - 80 :] = np.nan
+    ground = np.full(national.shape, np.nan)
+    ground[90:110, 20:60] = national[90:110, 20:60]
+    found = heights.patched(ground, national, 1)
+    assert not np.isnan(found).any()
+    assert found[:, -80:].max() < 3  # it stood as high as the survey, a wall along the coast
