@@ -6,6 +6,7 @@ const TEXTURE_SIZE = 512;
 const KINDS = { SCALAR: 1, VEC2: 2, VEC3: 3 };
 const page = JSON.parse(document.getElementById('model').textContent);
 const pictures = location.hash === '#pictures';
+const stand = page.seenFrom?.[location.hash.match(/^#from-(\d+)$/)?.[1]]; // where a photographer stood
 
 function openGlb(text) {
   const bytes = Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
@@ -160,6 +161,42 @@ function drawPictures() {
   });
 }
 
+// What somebody would see from one spot, looking at the building and zoomed in so that it fills the picture.
+function drawFrom(spot) {
+  camera.position.fromArray(spot);
+  camera.aspect = innerWidth / innerHeight;
+  const target = middle.clone();
+  const corner = new THREE.Vector3();
+  let up;
+  for (let i = 0; i < 4; i++) {
+    camera.lookAt(target); // each time nearer to the middle of what can be seen, because the near end looks larger
+    camera.updateMatrixWorld();
+    const seen = new THREE.Box2();
+    for (const { geometry, position } of mine.children) {
+      const points = geometry.attributes.position;
+      for (let j = 0; j < points.count; j++) {
+        corner.fromBufferAttribute(points, j).add(position);
+        corner.y = Math.max(corner.y, page.ground);
+        camera.worldToLocal(corner);
+        const away = Math.max(-corner.z, 0.1);
+        seen.expandByPoint(new THREE.Vector2(corner.x / away, corner.y / away));
+      }
+    }
+    const [half, centre] = [seen.getSize(new THREE.Vector2()).divideScalar(2), seen.getCenter(new THREE.Vector2())];
+    up = Math.max(half.y, half.x / camera.aspect);
+    target.copy(camera.localToWorld(new THREE.Vector3(centre.x, centre.y, -1).multiplyScalar(camera.position.distanceTo(middle))));
+  }
+  camera.fov = Math.min(THREE.MathUtils.radToDeg(2 * Math.atan(up * 1.2)), 100);
+  camera.near = 0.1;
+  camera.far = camera.position.distanceTo(middle) + reach * 12;
+  camera.updateProjectionMatrix();
+  renderer.setPixelRatio(devicePixelRatio);
+  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.05 - page.ground)]; // footings, seen from lower down
+  person.visible = false;
+  renderer.render(scene, camera);
+}
+
 function drawLive() {
   camera.aspect = innerWidth / innerHeight;
   const start = { bearing: page.bearing + 25, pitch: 18 };
@@ -233,4 +270,6 @@ document.getElementById('guessed').hidden = !page.guessed.length;
 for (const text of page.guessed)
   document.querySelector('#guessed ul').append(Object.assign(document.createElement('li'), { textContent: text }));
 document.body.classList.toggle('pictures', pictures);
-(pictures ? drawPictures : drawLive)();
+document.getElementById('about').hidden = Boolean(stand);
+if (stand) drawFrom(stand);
+else (pictures ? drawPictures : drawLive)();

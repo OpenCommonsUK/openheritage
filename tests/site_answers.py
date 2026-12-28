@@ -4,7 +4,7 @@ import json
 import subprocess
 
 from pipeline import downloads as d
-from pipeline.place import PLACES, ROOT, Place, read
+from pipeline.place import ROOT, read
 from pipeline.schema import SCHEMAS
 
 HERE = "place/clumber-park"
@@ -16,9 +16,8 @@ def address(path):
     return read(path)["$id"].removeprefix("https://openheritage.uk")
 
 
-def publish_into(folder):
+def publish_into(folder, place):
     """What the pipeline really publishes, with Clumber Park as the only place that has a model."""
-    place = Place(PLACES / "clumber-park")
     files = {f"{HERE}/model/{path.relative_to(folder).as_posix()}": read(path) for path in d.write_downloads(folder, place)}
     walks = [WALK | {"id": walk["osm"]} for walk in place.settings["walks"]]
     (folder / "walks.json").write_text(json.dumps(walks))

@@ -85,8 +85,9 @@ export const layer = {
         .map((v) => v.toFixed(3))
         .join() +
       plants.visible;
-    if (key !== last && !rehearsed) {
+    if ((key !== last || plants.changed) && !rehearsed) {
       last = key;
+      plants.changed = false;
       const e = m.elements,
         row = (i) => [e[i], e[4 + i], e[8 + i], e[12 + i]],
         w = row(3),

@@ -2,17 +2,7 @@
 
 import json
 
-from .place import (
-    MODELS,
-    ORGANISATIONS,
-    PLACE_LIST,
-    PLACES,
-    SOURCES,
-    Library,
-    Place,
-    places,
-    read,
-)
+from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Library, Place, places, read
 from .scad import LIBRARY, materials_file
 from .shape_guide import OPENSCAD_GUIDE, openscad_guide
 
@@ -67,14 +57,11 @@ def text_of(path, value):
 
 
 def data_files():
-    kinds = ("*.json", "*.geojson", "*.gltf")
-    return [
-        PLACE_LIST,
-        ORGANISATIONS,
-        PLACE_LIST.parent / "datapackage.json",
-        SOURCES,
-        *sorted(p for kind in kinds for p in MODELS.rglob(kind)),
-    ]
+    return [PLACE_LIST, ORGANISATIONS, PLACE_LIST.parent / "datapackage.json", SOURCES, *_written_by_people(MODELS)]
+
+
+def _written_by_people(folder):
+    return sorted(path for kind in ("*.json", "*.geojson", "*.gltf") for path in folder.rglob(kind))
 
 
 def place_index(place):
@@ -121,8 +108,18 @@ def _ids(building):
 
 def wanted():
     """Every file this command looks after, with the text it should hold."""
-    files = {path: tidy_text(path) for path in data_files()}
-    files |= {PLACES / slug / "README.md": place_index(Place(PLACES / slug)) for slug in places()}
+    return wanted_shared() | {path: text for slug in places() for path, text in wanted_in(slug).items()}
+
+
+def wanted_in(slug):
+    """The files of one place."""
+    files = {path: tidy_text(path) for path in _written_by_people(PLACES / slug)}
+    return files | {PLACES / slug / "README.md": place_index(Place(PLACES / slug))}
+
+
+def wanted_shared():
+    """The files that don't belong to a place."""
+    files = {path: tidy_text(path) for path in data_files() if not path.is_relative_to(PLACES)}
     files[OPENSCAD_GUIDE] = openscad_guide()
     files[LIBRARY / "materials.scad"] = materials_file(Library().materials)
     return files

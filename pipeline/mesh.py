@@ -56,7 +56,8 @@ class Mesh:
     def face(self, points, material, uv=None):
         """A flat convex polygon, counter-clockwise seen from outside."""
         p = np.asarray(points, float)
-        keep = np.linalg.norm(p - np.roll(p, 1, 0), axis=1) > 1e-5
+        steps = p - p[np.arange(len(p)) - 1]
+        keep = np.sqrt((steps * steps).sum(1)) > 1e-5
         if not keep.all():
             p = p[keep]
             uv = None if uv is None else np.asarray(uv, float)[keep]
@@ -449,6 +450,12 @@ class Mesh:
             np.array(self.features, "u2"),
         )
 
+    def by_feature(self):
+        """The numbers of the triangles in each feature, in the order of `ids`."""
+        features = np.array(self.features, "u2")
+        order = np.argsort(features, kind="stable")
+        return np.split(order, np.searchsorted(features[order], np.arange(1, len(self.ids)))) if self.ids else []
+
 
 def _opening_at(centre, width, sill, head):
     """Outline of a door or window, counter-clockwise seen from outside."""
@@ -458,14 +465,20 @@ def _opening_at(centre, width, sill, head):
 
 def flat_uv(p):
     """Texture positions in metres on the plane of a face, level with the ground."""
-    n = np.cross(p, np.roll(p, -1, 0)).sum(0)
-    size = np.linalg.norm(n)
+    corners = p.tolist()  # written out, because this runs for every face and np.cross is slow for so few numbers
+    n = [0.0, 0.0, 0.0]
+    for (ax, ay, az), (bx, by, bz) in zip(corners, corners[1:] + corners[:1]):
+        n = [n[0] + (ay * bz - az * by), n[1] + (az * bx - ax * bz), n[2] + (ax * by - ay * bx)]
+    n = np.array(n)
+    size = np.sqrt(n.dot(n))
     n = n / size if size else np.array([0, 0, 1.0])
     if abs(n[2]) > 0.95:
         return p[:, :2]
     across = np.array([-n[1], n[0], 0])
-    across /= np.linalg.norm(across)
-    return np.c_[p @ across, p @ np.cross(n, across)]
+    across /= np.sqrt(across.dot(across))
+    (ax, ay, az), (bx, by, bz) = n.tolist(), across.tolist()
+    up = np.array([ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx])
+    return np.stack([p @ across, p @ up], -1)
 
 
 class _Turned:
