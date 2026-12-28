@@ -2,6 +2,7 @@
 import * as THREE from '../lib/three.js';
 import { toFlat, unpack, json } from './frame.js';
 import { surfaces } from './paint.js';
+import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
 export let built;
 // How much sun gets to a place that needs `vS`, its place in the shadow picture.
@@ -15,7 +16,7 @@ void main(){ vP=position; vUv=aUv; vMat=aMat; vN=aN; vS=(uShM*vec4(position+aN*.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
 ${SHADE}
-uniform sampler2DArray uMap; uniform float uAlpha,uPast,uHot,uInside; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
+uniform sampler2DArray uMap; uniform float uHot,uInside; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
 void main(){
@@ -28,66 +29,159 @@ void main(){
   float d=max(dot(n,uSun),0.); float s=.5+.5*n.z, sh=shade();
   vec3 c=pow(t.rgb,vec3(1.05));
   if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
-  vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s); c*=L; float a=uAlpha;
+  vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s); c*=L; float a=1.;
   if(uInside>.5) c=pow(t.rgb,vec3(1.05))*vec3(1.02,1.,.97)*(.98+.16*n.z+.16*dot(n.xy,vec2(.8,.6)));   // lamps, not the sun
   if(pane){ vec3 r=reflect(-v,n); float f=.10+.75*pow(1.-max(dot(n,v),0.),4.); vec3 sky=mix(vec3(.42,.47,.42),vec3(.70,.80,.90),smoothstep(-.05,.35,r.z)); c=mix(c*.8,sky,f)+pow(max(dot(r,uSun),0.),90.)*.7*sh; }
   if(isG>.5){ float f=pow(1.-abs(dot(n,v)),3.); vec3 r=reflect(-v,n); float sp=pow(max(dot(r,uSun),0.),60.); float bar=smoothstep(.775,.9,l); c=mix(mix(vec3(.60,.70,.74),vec3(.86,.92,.95),f)*(.55+.5*d),c*1.1,bar)+sp*.8; a=mix(.46+.45*f,1.,bar); }
-  if(uPast>.5){ float g=dot(c,vec3(.3,.55,.15)); c=mix(vec3(.34,.36,.40),vec3(1.,.975,.90),smoothstep(.04,.62,g)); a=uAlpha*(.80+.20*pow(1.-abs(dot(n,v)),2.)); }
   if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30);
   o=vec4(haze(c,vP),a);
 }`;
 export const SHADOW = { uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShOn: { value: 0 } };
+// What the sun sees of some shapes, as a picture of how far away they are. `R` is how far it reaches from its middle, in metres.
+function sunPicture(geometries, R, size) {
+  const rt = new THREE.WebGLRenderTarget(size, size, { depthBuffer: true, stencilBuffer: false });
+  rt.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType);
+  rt.depthTexture.compareFunction = THREE.LessEqualCompare;
+  rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.LinearFilter;
+  const cam = new THREE.OrthographicCamera(-R, R, R, -R, 1, 700),
+    sc = new THREE.Scene(),
+    mat = new THREE.ShaderMaterial({
+      glslVersion: THREE.GLSL3,
+      side: THREE.DoubleSide,
+      vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+      fragmentShader: 'precision highp float; out vec4 o; void main(){ o=vec4(1.); }',
+    }),
+    meshes = geometries.map((geometry) => {
+      const m = new THREE.Mesh(geometry, mat);
+      m.frustumCulled = false;
+      sc.add(m);
+      return m;
+    });
+  return {
+    meshes,
+    // Draws it round a point, and puts the picture and where it is into these uniforms.
+    draw(renderer, at, picture, matrix) {
+      const s = U.uSun.value;
+      cam.up.set(0, 0, 1);
+      cam.position.set(at[0] + s.x * 350, at[1] + s.y * 350, at[2] + s.z * 350);
+      cam.lookAt(at[0], at[1], at[2]);
+      cam.updateMatrixWorld(true);
+      cam.updateProjectionMatrix();
+      const old = renderer.getRenderTarget(),
+        gl = renderer.getContext(),
+        dr = gl.getParameter(gl.DEPTH_RANGE);
+      gl.depthRange(0, 1);
+      gl.clearDepth(1);
+      renderer.setRenderTarget(rt);
+      renderer.clear(true, true, false);
+      renderer.render(sc, cam);
+      renderer.setRenderTarget(old);
+      gl.depthRange(dr[0], dr[1]);
+      picture.value = rt.depthTexture;
+      matrix.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    },
+  };
+}
 let shadow = null;
 // One sun shadow picture of the buildings, and of anything in `others`, round the middle of the view. It is drawn again
 // only when the view has moved on.
 export function castShadows(renderer, at, size, H, others = []) {
+  if (built.past) for (const g of built.grounds) g.draw(renderer, size);
   if (H > 1500) {
     SHADOW.uShOn.value = 0;
     return;
   }
-  const R = 170;
-  if (!shadow) {
-    const rt = new THREE.WebGLRenderTarget(size, size, { depthBuffer: true, stencilBuffer: false });
-    rt.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType);
-    rt.depthTexture.compareFunction = THREE.LessEqualCompare;
-    rt.depthTexture.minFilter = rt.depthTexture.magFilter = THREE.LinearFilter;
-    const cam = new THREE.OrthographicCamera(-R, R, R, -R, 1, 700),
-      sc = new THREE.Scene(),
-      mat = new THREE.ShaderMaterial({
-        glslVersion: THREE.GLSL3,
-        side: THREE.DoubleSide,
-        vertexShader: 'void main(){ gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-        fragmentShader: 'precision highp float; out vec4 o; void main(){ o=vec4(1.); }',
-      });
-    for (const geometry of [built.solid.geometry, ...others]) {
-      const m = new THREE.Mesh(geometry, mat);
-      m.frustumCulled = false;
-      sc.add(m);
-    }
-    shadow = { rt, cam, sc, at: null };
-  }
+  shadow ||= {
+    ...sunPicture([built.solid.geometry, built.former.geometry, built.since.geometry, ...others], 170, size),
+    at: null,
+  };
   SHADOW.uShOn.value = 1;
-  if (shadow.at && Math.hypot(at[0] - shadow.at[0], at[1] - shadow.at[1]) < 45) return;
-  const s = U.uSun.value,
-    c = shadow.cam;
-  c.up.set(0, 0, 1);
-  c.position.set(at[0] + s.x * 350, at[1] + s.y * 350, at[2] + s.z * 350);
-  c.lookAt(at[0], at[1], at[2]);
-  c.updateMatrixWorld(true);
-  c.updateProjectionMatrix();
-  const old = renderer.getRenderTarget(),
-    gl = renderer.getContext(),
-    dr = gl.getParameter(gl.DEPTH_RANGE);
-  gl.depthRange(0, 1);
-  gl.clearDepth(1);
-  renderer.setRenderTarget(shadow.rt);
-  renderer.clear(true, true, false);
-  renderer.render(shadow.sc, c);
-  renderer.setRenderTarget(old);
-  gl.depthRange(dr[0], dr[1]);
-  SHADOW.uSh.value = shadow.rt.depthTexture;
-  SHADOW.uShM.value.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
+  if (shadow.at && shadow.past === built.past && Math.hypot(at[0] - shadow.at[0], at[1] - shadow.at[1]) < 45) return;
+  shadow.meshes[1].visible = built.past;
+  shadow.meshes[2].visible = !built.past;
+  shadow.draw(renderer, at, SHADOW.uSh, SHADOW.uShM);
   shadow.at = at;
+  shadow.past = built.past;
+}
+// The shadow of a former building on the ground. The ground is a picture with today's shadows already in it, so this is laid
+// over it, and darkens it as much as pipeline/landscape/ground.py does.
+function groundShadow(geometry, box) {
+  const s = U.uSun.value,
+    long = (box[5] - box[2]) / s.z, // how far the shadow reaches, for each unit of the sun's direction
+    ends = [0, 1].map((k) => [
+      box[k] - Math.max(0, s.getComponent(k) * long) - 2,
+      box[k + 3] - Math.min(0, s.getComponent(k) * long) + 2,
+    ]),
+    [nx, ny] = ends.map(([a, b]) => Math.ceil((b - a) / 2)),
+    at = [],
+    ix = [];
+  for (let j = 0; j <= ny; j++)
+    for (let i = 0; i <= nx; i++) {
+      const x = ends[0][0] + ((ends[0][1] - ends[0][0]) * i) / nx,
+        y = ends[1][0] + ((ends[1][1] - ends[1][0]) * j) / ny;
+      at.push(x, y, elevFlat(x, y));
+      if (i < nx && j < ny) {
+        const q = j * (nx + 1) + i;
+        ix.push(q, q + 1, q + nx + 2, q, q + nx + 2, q + nx + 1);
+      }
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(at, 3));
+  g.setIndex(ix);
+  const middle = [0, 1, 2].map((k) => (box[k] + box[k + 3]) / 2),
+    R = Math.hypot(...[0, 1, 2].map((k) => box[k + 3] - box[k])) / 2 + 1,
+    uniforms = { ...U, uOwn: { value: null }, uOwnM: { value: new THREE.Matrix4() }, uSoft: { value: 0.35 / R } },
+    mesh = new THREE.Mesh(
+      g,
+      new THREE.ShaderMaterial({
+        glslVersion: THREE.GLSL3,
+        vertexShader: `uniform mat4 uOwnM; out vec3 vP,vQ;
+void main(){ vP=position; vQ=(uOwnM*vec4(position,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position+vec3(0.,0.,.06),1.); gl_Position.z-=.00006*gl_Position.w; }`,
+        fragmentShader: `precision highp float; precision highp sampler2DShadow;
+${GLSL}
+uniform sampler2DShadow uOwn; uniform float uSoft; in vec3 vP,vQ; out vec4 o;
+void main(){
+  if(max(abs(vQ.x-.5),abs(vQ.y-.5))>.5) discard;
+  float s=0.; for(int i=0;i<16;i++){ float a=float(i)*2.4; s+=1.-texture(uOwn,vec3(vQ.xy+vec2(cos(a),sin(a))*sqrt((float(i)+.5)/16.)*uSoft,vQ.z-.0004)); }
+  vec3 sun=uSunCol*.72, sky=uSky*.52, dark=(sun*.34+sky)/(sun+sky); float d=distance(vP,uEye)/uHazeD;
+  o=vec4(mix(vec3(1.),dark,s/16.*exp(-d*d)),1.);
+}`,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.CustomBlending, // what is there already, times this
+        blendSrc: THREE.ZeroFactor,
+        blendDst: THREE.SrcColorFactor,
+        blendSrcAlpha: THREE.ZeroFactor,
+        blendDstAlpha: THREE.OneFactor,
+        uniforms,
+      }),
+    );
+  mesh.frustumCulled = false;
+  mesh.name = 'ground-shadow';
+  mesh.visible = false;
+  let done = false;
+  return {
+    mesh,
+    draw(renderer, size) {
+      if (!done) sunPicture([geometry], R, size).draw(renderer, middle, uniforms.uOwn, uniforms.uOwnM);
+      done = true;
+    },
+  };
+}
+// The smallest shape without dents that goes round some points, and whether a point is in it.
+function around(points) {
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]),
+    side = (list) => {
+      const r = [];
+      for (const p of list) {
+        while (r.length > 1 && cross(r.at(-2), r.at(-1), p) <= 0) r.pop();
+        r.push(p);
+      }
+      return r.slice(0, -1);
+    },
+    sorted = points.sort((a, b) => a[0] - b[0] || a[1] - b[1]),
+    ring = [...side(sorted), ...side(sorted.toReversed())];
+  return (x, y) => ring.every((p, i) => cross(p, ring[(i + 1) % ring.length], [x, y]) >= 0);
 }
 export async function loadBuilt(size) {
   const J = await json('built.json'),
@@ -126,10 +220,54 @@ export async function loadBuilt(size) {
   const glass = J.mats.indexOf('glass'),
     inside = new Set(J.ids.map((k, i) => (k.startsWith('inside-') ? i : -1))),
     former = new Set(J.ids.map((k, i) => (k.startsWith('former-') ? i : -1))),
-    idx = { solid: [], glass: [], former: [] };
-  for (let t = 0; t < n; t++)
-    if (!inside.has(fid[t]))
-      (former.has(fid[t]) ? idx.former : mat[t] === glass ? idx.glass : idx.solid).push(t * 3, t * 3 + 1, t * 3 + 2);
+    idx = { solid: [], glass: [], former: [], formerGlass: [], since: [] },
+    box = J.ids.map(() => [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]);
+  for (let t = 0; t < n; t++) {
+    const q = box[fid[t]];
+    for (let k = 0; k < 9; k++) {
+      const v = pos[t * 9 + k],
+        m = k % 3;
+      if (v < q[m]) q[m] = v;
+      if (v > q[m + 3]) q[m + 3] = v;
+    }
+  }
+  // Where each former building stood. Benches, signs and plants that are there now can't have been there with it.
+  const stood = [...former]
+      .filter((f) => f >= 0)
+      .map((f) => {
+        const ends = new Map(); // the lowest and highest point in each half metre from west to east, as there are very many
+        for (let t = 0; t < n; t++)
+          if (fid[t] === f)
+            for (let k = t * 9; k < t * 9 + 9; k += 3) {
+              const x = Math.floor(pos[k] * 2),
+                e = ends.get(x);
+              if (!e) ends.set(x, [k, k]);
+              else if (pos[k + 1] < pos[e[0] + 1]) e[0] = k;
+              else if (pos[k + 1] > pos[e[1] + 1]) e[1] = k;
+            }
+        return { box: box[f], has: around([...ends.values()].flat().map((k) => [pos[k], pos[k + 1]])) };
+      }),
+    inFormer = (x, y) => stood.some((f) => f.has(x, y)),
+    since = new Set(
+      J.ids.map((k, i) => {
+        const [w, s, , e, n] = box[i];
+        return /^n\d+$/.test(k) && !J.info[k] && inFormer((w + e) / 2, (s + n) / 2) ? i : -1; // furniture has no facts
+      }),
+    );
+  for (let t = 0; t < n; t++) {
+    if (inside.has(fid[t])) continue;
+    const pane = mat[t] === glass,
+      ix = former.has(fid[t])
+        ? pane
+          ? idx.formerGlass
+          : idx.former
+        : since.has(fid[t])
+          ? idx.since
+          : pane
+            ? idx.glass
+            : idx.solid;
+    ix.push(t * 3, t * 3 + 1, t * 3 + 2);
+  }
   const attr = {
     position: new THREE.BufferAttribute(pos, 3),
     aUv: new THREE.BufferAttribute(U2, 2),
@@ -155,8 +293,6 @@ export async function loadBuilt(size) {
           ...U,
           ...SHADOW,
           uMap: { value: S.map },
-          uAlpha: { value: o.a ?? 1 },
-          uPast: { value: o.g ? 1 : 0 },
           uHot: { value: 0 },
           uInside: { value: o.i ? 1 : 0 },
           uLift: { value: o.l ?? 0 },
@@ -171,7 +307,9 @@ export async function loadBuilt(size) {
     };
   const solid = mk(idx.solid, {}, 'solid'),
     gl = mk(idx.glass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'glass'),
-    gh = mk(idx.former, { t: 1, w: 1, a: 0.8, g: 1, r: 7 }, 'former'),
+    gone = mk(idx.former, {}, 'former'),
+    goneGlass = mk(idx.formerGlass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'former-glass'),
+    now = mk(idx.since, {}, 'since'),
     hot = mk([], { l: 0.00002, r: 3 }, 'hot');
   // Rooms go over everything else, which a veil makes faint. They only hide each other.
   const veil = new THREE.Mesh(
@@ -194,17 +332,9 @@ export async function loadBuilt(size) {
     renderer.clearDepth();
   };
   hot.material.uniforms.uHot.value = 1;
-  gh.visible = false;
-  const box = J.ids.map(() => [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]);
-  for (let t = 0; t < n; t++) {
-    const q = box[fid[t]];
-    for (let k = 0; k < 9; k++) {
-      const v = pos[t * 9 + k],
-        m = k % 3;
-      if (v < q[m]) q[m] = v;
-      if (v > q[m + 3]) q[m + 3] = v;
-    }
-  }
+  gone.visible = goneGlass.visible = false;
+  const grounds = stood.map((f) => groundShadow(gone.geometry, f.box));
+  for (const { mesh } of grounds) group.add(mesh);
   built = {
     group,
     ids: J.ids,
@@ -212,9 +342,19 @@ export async function loadBuilt(size) {
     box,
     pos,
     fid,
-    former: gh,
+    former: gone,
+    since: now,
     solid,
+    grounds,
+    inFormer,
     n,
+    past: false,
+    // Former buildings as they were, or what is there now
+    showPast(on) {
+      this.past = gone.visible = goneGlass.visible = on;
+      now.visible = !on;
+      for (const { mesh } of grounds) mesh.visible = on;
+    },
     highlight(id) {
       const s = [];
       if (id)
@@ -237,7 +377,7 @@ export async function loadBuilt(size) {
         hit = -1;
       const p = pos;
       for (let f = 0; f < J.ids.length; f++) {
-        if (inside.has(f) || (former.has(f) && !gh.visible)) continue;
+        if (inside.has(f) || (built.past ? since : former).has(f)) continue;
         const q = box[f];
         let lo = 0,
           hi = best;

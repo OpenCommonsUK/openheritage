@@ -19,7 +19,7 @@
     "description": "Clumber House, seat of the Dukes of Newcastle, faced the lake from here. Work began in 1759, with Stephen Wright as architect. After a fire in 1879 Charles Barry rebuilt much of it.",
     "today": "There is no house to see here. What you can visit is the lawn where it stood and the duke's study, now part of the café.",
     "drawn_as_in": "1908",
-    "how": "The house is drawn pale so it cannot be taken for a building that stands today. The laser scan still shows the edges of the south, east and west fronts in the grass, so the ground plan is partly real. The arcades, towers, roofs and terrace are drawn from photographs of 1908, with heights estimated. The north side is a guess. The stone has the colour of the duke's study, which is still there. The grey slate and the red brick chimneys follow a colour print of about 1900, whose colours were added by hand.",
+    "how": "The laser scan still shows the edges of the south, east and west fronts in the grass, so the ground plan is partly real. The arcades, towers, roofs and terrace are drawn from photographs of 1908, with heights estimated. The north side is a guess. The stone has the colour of the duke's study, which is still there. The grey slate and the red brick chimneys follow a colour print of about 1900, whose colours were added by hand.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The edges of three fronts still show in the grass"},
       "outline": {"basis": "guess", "note": "The north side. The edges of the other three fronts are measured", "sources": ["environment-agency-lidar"]},

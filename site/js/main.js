@@ -1265,7 +1265,8 @@ function setSeason(i) {
     };
   requestAnimationFrame(f);
 }
-// Former buildings: today's view shows only their plan on the ground. The past view shows a pale model, and says so for as long as it is on.
+// Former buildings: today's view shows only their plan on the ground. The past view shows them as they were, without what is in
+// their place now, and says so for as long as it is on.
 const FORMER = () => D.guide.find((p) => p.former?.drawn_as_in);
 const within = (at, plan) => {
   // Crossing any edge changes sides, so courtyards and separate wings need nothing more. A plan can also be just a point.
@@ -1342,10 +1343,11 @@ function showPast(on) {
     $('pasttext').replaceChildren(
       el('b', { textContent: `${p.former.drawn_as_in} view. ` }),
       `${p.name} is not there now. `,
-      el('span', { className: 'far', textContent: 'Everything else is as it is today.' }),
+      el('span', { className: 'far', textContent: 'Everything around it is as today.' }),
     );
   if (W) {
-    W.built.former.visible = on;
+    W.built.showPast(on);
+    W.plants.leaveOut(on && W.built.inFormer);
     map.setLayoutProperty('former-fill', 'visibility', on ? 'none' : 'visible');
     for (const l of L)
       if (l.place?.former) {
