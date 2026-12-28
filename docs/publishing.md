@@ -21,6 +21,8 @@ These come from laser surveys that are too big for the workflow, and they rarely
 1. attaches them to the [landscapes release](../../../releases/tag/landscapes) as `<place>.zip`, holding a `landscape` and a `photos` folder
 2. opens the [Publish workflow](../../../actions/workflows/publish.yml), presses "Run workflow" and types the place's name
 
+Publishing them also writes `photos/small/`, the little pictures on a place's sources page.
+
 They have version folders of their own, so publishing models never touches them. A place appears on the map once its models, landscape and photographs have all been sent.
 
 ## The site

@@ -13,6 +13,7 @@ files make the same folder name, so the map only has to be pointed back at it.
     published.json                           the commit that was last published
 """
 
+import base64
 import gzip
 import hashlib
 import json
@@ -105,10 +106,18 @@ def publish_by_hand(bucket, slug):
         if not (BUILD / slug / kind).is_dir():
             raise Problem(f"build/{slug}/ has no {kind} folder, so there is nothing to send")
     write_plants(BUILD / slug / "landscape", Place(PLACES / slug))
+    write_small(BUILD / slug / "photos")
     for kind in BY_HAND:
         latest = send(bucket, slug, kind, files(BUILD / slug / kind))
     send_list(bucket)
     return latest
+
+
+def write_small(folder):
+    """The small photographs as files of their own. The map loads them all at once, but the sources page only wants a few."""
+    (folder / "small").mkdir(exist_ok=True)
+    for name, picture in json.loads((folder / "thumbs.json").read_text(encoding="utf-8")).items():
+        (folder / "small" / f"{name}.webp").write_bytes(base64.b64decode(picture.split(",", 1)[1]))
 
 
 def send_list(bucket):
