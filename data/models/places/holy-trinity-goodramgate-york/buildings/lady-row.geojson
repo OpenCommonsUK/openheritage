@@ -6,7 +6,7 @@
   "properties": {
     "name": "Lady Row",
     "group": "Buildings",
-    "osm": "w259373602",
+    "osm": "w259373602;w468789689;w259740209;w259740213",
     "listing": ["NHLE 1257710"],
     "building": "terrace",
     "wikidata": "Q17530622",
@@ -21,7 +21,9 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons", "york-her"]},
       "start_date": {"basis": "recorded", "sources": ["york-conservation-trust"], "others": [{"value": "1317", "sources": ["york-her"]}]}
     },
-    "events": [{"date": "17XX", "what": "rebuilt", "note": "Part of numbers 60 and 62, late in the century", "sources": ["york-her"]}]
+    "events": [{"date": "17XX", "what": "rebuilt", "note": "Part of numbers 60 and 62, late in the century", "sources": ["york-her"]}],
+    "view": {"center": [-1.08002, 53.96093], "zoom": 19.2, "pitch": 65, "bearing": -65},
+    "ground_view": {"center": [-1.08005, 53.96082], "zoom": 20.2, "pitch": 80, "bearing": -25}
   },
   "model": {"file": "lady-row.scad", "turn": 82.0}
 }

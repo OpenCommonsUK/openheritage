@@ -31,7 +31,9 @@
       {"date": "1823", "what": "rebuilt", "note": "The walls of the north aisle", "sources": ["rchme-york"]},
       {"date": "1849", "what": "rebuilt", "note": "The porch", "sources": ["rchme-york"]},
       {"date": "1973/1974", "what": "restored", "sources": ["rchme-york"]}
-    ]
+    ],
+    "view": {"center": [-1.08038, 53.96102], "zoom": 18.9, "pitch": 62, "bearing": -15},
+    "ground_view": {"center": [-1.08033, 53.961], "zoom": 20, "pitch": 80, "bearing": -55}
   },
   "model": {"file": "church.scad", "turn": 49.9}
 }
