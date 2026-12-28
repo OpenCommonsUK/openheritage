@@ -274,6 +274,7 @@ function pace() {
 
 // ---------- names on the map
 const L = [];
+const pin = { z0: 0, z1: 30, p: 0, uv: null }; // where a photograph was taken
 function labels() {
   const box = el('div', { className: 'labels' });
   map.getCanvasContainer().append(box);
@@ -293,6 +294,11 @@ function labels() {
     }),
     { ll: D.location, z0: 0, z1: 12.4, p: 0 },
   );
+  const icon =
+    '<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31C12 31 23 19 23 12a11 11 0 0 0-22 0c0 7 11 19 11 19z"/></svg>';
+  pin.n = el('span', { className: 'lab pin', innerHTML: `Taken here${icon}` });
+  box.append(pin.n);
+  L.push(pin);
   for (const [t, x, y, k] of TOWNS)
     add(el('span', { className: 'lab town', textContent: t }), {
       ll: [x, y],
@@ -341,6 +347,8 @@ function place() {
       if (l.ll) {
         const q = map.project(l.ll);
         s = [q.x, q.y];
+      } else if (l === pin) {
+        s = pin.uv && screenOf(...pin.uv, elevFlat(...pin.uv));
       } else {
         const g = elevFlat(l.uv[0], l.uv[1]);
         s = screenOf(l.uv[0], l.uv[1], g + (l.place.former && !S.past ? 1.5 : l.place.height + 2));
@@ -639,6 +647,7 @@ function shots(ids) {
 // ---------- opening something
 function mark(q) {
   // outline on the ground and tint on the model
+  pin.uv = null;
   const s = map?.getSource('sel');
   if (!s) return;
   s.setData(q?.geo ? { type: 'Feature', properties: {}, geometry: q.geo } : { type: 'FeatureCollection', features: [] });
@@ -845,7 +854,12 @@ function open(q, move = true, replace = false) {
             type: 'button',
             className: 'btn',
             textContent: 'Go to where it was taken',
-            onclick: () => go({ center: p.at, zoom: 18, pitch: 68, bearing: map.getBearing() }),
+            onclick: () => {
+              pin.uv = lngLatToFlat(...p.at);
+              if (small.matches) sheetTo('');
+              go({ center: p.at, zoom: 19, pitch: 60, bearing: map.getBearing() });
+              place(); // for when the map is already there
+            },
           }),
         ),
       );
@@ -1012,18 +1026,16 @@ function stop(halt = true) {
     showPast(false);
     S.tourPast = false;
   }
-  $('tour').textContent = 'Take the tour';
   mark(null);
   S.sel = null;
   place();
 }
 function tour() {
-  if (S.tour) return stop();
+  if (S.tour) stop();
   if (!$('detail').hidden) close();
   S.moved = true;
   if (small.matches) sheetTo('down');
   const id = (S.tour = Date.now());
-  $('tour').textContent = 'Stop the tour';
   let i = 0;
   const next = () => {
     if (S.tour !== id) return;
@@ -1038,6 +1050,7 @@ function tour() {
     }
     $('captext').textContent = t.text;
     $('caption').hidden = false;
+    if (i === 1) $('stop').focus({ preventScroll: true }); // the button that was pressed is hidden during the tour
     S.sel = t.stop ? 'p:' + t.stop : null;
     const ms = i === 1 ? 3500 : 6000;
     go(t.view, ms);
@@ -1292,21 +1305,11 @@ function whenSwitch() {
   });
 }
 $('pastback').onclick = () => showPast(false);
-for (const id of ['tour', 'nation']) {
-  $(id).dataset.wait = '';
-  $(id).disabled = true;
-}
+$('tour').dataset.wait = '';
+$('tour').disabled = true;
 $('tour').onclick = tour;
 $('stop').onclick = () => stop();
 $('credits').href = `${HOME}/sources`;
-$('nation').onclick = () => {
-  S.moved = true;
-  if (S.tour) stop();
-  if (small.matches) sheetTo('down');
-  still.matches
-    ? map.jumpTo({ ...NATION, padding: pad() })
-    : map.flyTo({ ...NATION, padding: pad(), duration: 5000, essential: true });
-};
 function sheetTo(c) {
   $('panel').className = c;
   $('grip').setAttribute('aria-expanded', c === 'up');
