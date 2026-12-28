@@ -4,6 +4,7 @@
   "scientificName": "Hylotelephium",
   "group": "flower",
   "form": "mound",
+  "height": 0.48,
   "leaf": "daisy",
   "colours": {"spring": "#94ae7a", "summer": "#86a271", "autumn": "#8d8660", "winter": null},
   "bark": "#6a5a48",

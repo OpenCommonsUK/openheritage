@@ -4,6 +4,7 @@
   "scientificName": "Achillea",
   "group": "flower",
   "form": "daisy",
+  "height": 0.8,
   "leaf": "daisy",
   "colours": {"spring": "#8aa06a", "summer": "#7a915a", "autumn": "#8f8656", "winter": null},
   "bark": "#6a5a48",

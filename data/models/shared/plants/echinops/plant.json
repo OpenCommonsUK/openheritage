@@ -4,6 +4,7 @@
   "scientificName": "Echinops",
   "group": "flower",
   "form": "spike",
+  "height": 1.3,
   "leaf": "daisy",
   "colours": {"spring": "#8a9f74", "summer": "#7e9368", "autumn": "#908a62", "winter": null},
   "bark": "#6a5a48",

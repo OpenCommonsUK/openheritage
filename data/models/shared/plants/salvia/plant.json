@@ -4,6 +4,7 @@
   "scientificName": "Salvia",
   "group": "flower",
   "form": "spike",
+  "height": 0.68,
   "leaf": "spire",
   "colours": {"spring": "#7d9860", "summer": "#6a8650", "autumn": "#8a8454", "winter": null},
   "bark": "#6a5a48",

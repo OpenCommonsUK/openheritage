@@ -4,6 +4,7 @@
   "scientificName": "Solanum tuberosum",
   "group": "vegetable",
   "form": "mound",
+  "height": 0.55,
   "leaf": "broad",
   "colours": {"spring": "#7f9e4c", "summer": "#648441", "autumn": null, "winter": null},
   "bark": "#6a5a48"

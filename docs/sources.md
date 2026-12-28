@@ -10,6 +10,8 @@ Sources that many places use are in [data/sources.json](../data/sources.json) al
 
 Anything else you give replaces what is there, such as a `path` to the exact page. When a second place needs a source, move it to `data/sources.json`.
 
+The line along the bottom of the map credits OpenStreetMap and every source with an `on_map` name. Give one to a source that the picture of the ground is made from, such as a laser survey.
+
 ## Good open sources
 
 | Source | Good for | Covers | Licence |

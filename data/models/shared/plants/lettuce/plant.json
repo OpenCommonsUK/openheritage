@@ -4,6 +4,7 @@
   "scientificName": "Lactuca sativa",
   "group": "vegetable",
   "form": "rosette",
+  "height": 0.25,
   "leaf": "veg",
   "colours": {"spring": "#a5c661", "summer": "#97bb55", "autumn": "#9aa455", "winter": null},
   "bark": "#6a5a48"

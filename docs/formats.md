@@ -11,6 +11,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | `former/<name>.geojson` | The same, with what happened to it | [former-building](../schemas/former-building.schema.json) |
 | `buildings.geojson` | GeoJSON and [Simple 3D Buildings](https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings) tags | [buildings](../schemas/buildings.schema.json) |
 | `barriers.geojson`, `furniture.geojson` | GeoJSON and OpenStreetMap tags | [barriers](../schemas/barriers.schema.json), [furniture](../schemas/furniture.schema.json) |
+| `gardens/<name>.geojson` | GeoJSON, with our own names for beds and planting, and `evidence` | [garden](../schemas/garden.schema.json) |
 | `guide.geojson` | GeoJSON, with `evidence` as in a building file | [guide](../schemas/guide.schema.json) |
 | `data/sources.json` | Our own, with the same fields as a source in a Data Package | [sources](../schemas/sources.schema.json) |
 | `datapackage.json` | [Data Package 2.0](https://datapackage.org) | [datapackage](../schemas/datapackage.schema.json) |
@@ -56,7 +57,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `built.json` | Which triangles belong to which building, and what to say about each |
 | `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each](publishing.md) |
-| `landscape/` | The ground, trees, water and paths. Made by scripts that aren't in this repository yet |
+| `landscape/` | The ground, trees, water and paths. Made by [`landscape`](landscape.md) |
 | `photos/` | Small copies of the photographs, made the same way |
 
 ## Why shapes are in OpenSCAD

@@ -5,7 +5,7 @@
     {
       "type": "Feature",
       "id": "walled-garden",
-      "geometry": {"type": "Point", "coordinates": [-1.06357163, 53.26774613]},
+      "geometry": {"type": "Point", "coordinates": [-1.06357066, 53.26776561]},
       "properties": {
         "name": "Walled kitchen garden",
         "group": "Gardens",
@@ -23,14 +23,14 @@
         },
         "photos": ["commons-36469932", "commons-105228990", "commons-13602508", "commons-13602513", "commons-14040621", "commons-12930885"],
         "label_height": 4,
-        "view": {"center": [-1.06352705, 53.2677278], "zoom": 17.75, "pitch": 62, "bearing": -35},
-        "ground_view": {"center": [-1.06356711, 53.26795284], "zoom": 20.1, "pitch": 82, "bearing": -35}
+        "view": {"center": [-1.06352608, 53.26774728], "zoom": 17.75, "pitch": 62, "bearing": -35},
+        "ground_view": {"center": [-1.06356614, 53.26797232], "zoom": 20.1, "pitch": 82, "bearing": -35}
       }
     },
     {
       "type": "Feature",
       "id": "cedar-avenue",
-      "geometry": {"type": "Point", "coordinates": [-1.06229432, 53.26650459]},
+      "geometry": {"type": "Point", "coordinates": [-1.06229331, 53.26652408]},
       "properties": {
         "name": "Cedar Avenue",
         "group": "Gardens",
@@ -44,8 +44,8 @@
         },
         "photos": ["commons-13810268", "commons-13601265", "commons-13920245"],
         "label_height": 24,
-        "view": {"center": [-1.06229432, 53.26650459], "zoom": 17.6, "pitch": 68, "bearing": -20},
-        "ground_view": {"center": [-1.06251721, 53.26659623], "zoom": 20.1, "pitch": 82, "bearing": -25.9}
+        "view": {"center": [-1.06229331, 53.26652408], "zoom": 17.6, "pitch": 68, "bearing": -20},
+        "ground_view": {"center": [-1.06251621, 53.26661571], "zoom": 20.1, "pitch": 82, "bearing": -25.9}
       }
     },
     {
@@ -82,13 +82,13 @@
           "commons-13367326"
         ],
         "label_height": 20,
-        "view": {"center": [-1.05873203, 53.26485849], "zoom": 17.1, "pitch": 66, "bearing": 60}
+        "view": {"center": [-1.05873094, 53.264878], "zoom": 17.1, "pitch": 66, "bearing": 60}
       }
     },
     {
       "type": "Feature",
       "id": "lincoln-terrace",
-      "geometry": {"type": "Point", "coordinates": [-1.0561457, 53.26656396]},
+      "geometry": {"type": "Point", "coordinates": [-1.05614462, 53.26658349]},
       "properties": {
         "name": "Lincoln Terrace",
         "group": "Gardens",
@@ -107,13 +107,13 @@
         },
         "photos": ["commons-117254870", "commons-51109718"],
         "label_height": 4,
-        "view": {"center": [-1.05614807, 53.26645611], "zoom": 18.2, "pitch": 66, "bearing": 10}
+        "view": {"center": [-1.05614699, 53.26647564], "zoom": 18.2, "pitch": 66, "bearing": 10}
       }
     },
     {
       "type": "Feature",
       "id": "stables",
-      "geometry": {"type": "Point", "coordinates": [-1.06353285, 53.2647165]},
+      "geometry": {"type": "Point", "coordinates": [-1.063475, 53.264686]},
       "properties": {
         "name": "Stable court and old parsonage",
         "group": "Buildings",
@@ -139,14 +139,14 @@
         ],
         "photos": ["commons-120963588", "commons-12929085", "commons-14403840", "commons-13798932", "commons-13799102"],
         "label_height": 12,
-        "view": {"center": [-1.06360976, 53.26462721], "zoom": 18.0, "pitch": 60, "bearing": -25},
-        "ground_view": {"center": [-1.06324921, 53.26466034], "zoom": 20.6, "pitch": 79, "bearing": 40}
+        "view": {"center": [-1.06360873, 53.26464668], "zoom": 18.0, "pitch": 60, "bearing": -25},
+        "ground_view": {"center": [-1.06324818, 53.26467981], "zoom": 20.6, "pitch": 79, "bearing": 40}
       }
     },
     {
       "type": "Feature",
       "id": "south-lodge",
-      "geometry": {"type": "Point", "coordinates": [-1.05953717, 53.24865746]},
+      "geometry": {"type": "Point", "coordinates": [-1.05956, 53.24867]},
       "properties": {
         "name": "South Lodge",
         "group": "Buildings",
@@ -164,13 +164,13 @@
         },
         "photos": ["commons-112542196"],
         "label_height": 8,
-        "view": {"center": [-1.05953717, 53.24865746], "zoom": 18.3, "pitch": 64, "bearing": 0}
+        "view": {"center": [-1.05953576, 53.24867691], "zoom": 18.3, "pitch": 64, "bearing": 0}
       }
     },
     {
       "type": "Feature",
       "id": "hardwick",
-      "geometry": {"type": "Point", "coordinates": [-1.04505866, 53.27292988]},
+      "geometry": {"type": "Point", "coordinates": [-1.04505758, 53.27294949]},
       "properties": {
         "name": "Hardwick village",
         "group": "Buildings",
@@ -192,7 +192,7 @@
         },
         "photos": ["commons-107804718", "commons-13096545", "commons-13213814"],
         "label_height": 12,
-        "view": {"center": [-1.04520658, 53.27302096], "zoom": 16.7, "pitch": 60, "bearing": 30}
+        "view": {"center": [-1.0452055, 53.27304057], "zoom": 16.7, "pitch": 60, "bearing": 30}
       }
     },
     {

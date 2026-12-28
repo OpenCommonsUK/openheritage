@@ -4,6 +4,7 @@
   "scientificName": "Helenium autumnale",
   "group": "flower",
   "form": "daisy",
+  "height": 1.1,
   "leaf": "daisy",
   "colours": {"spring": "#7a9a50", "summer": "#66863f", "autumn": "#8b8048", "winter": null},
   "bark": "#6a5a48",

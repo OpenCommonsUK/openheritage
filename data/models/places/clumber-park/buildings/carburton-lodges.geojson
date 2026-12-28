@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "carburton-lodges",
-  "geometry": {"type": "Point", "coordinates": [-1.07887148, 53.25343417]},
+  "geometry": {"type": "Point", "coordinates": [-1.07887041, 53.25345351]},
   "properties": {
     "name": "Carburton Lodges",
     "group": "Buildings",

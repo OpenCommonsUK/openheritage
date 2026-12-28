@@ -23,7 +23,7 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [pipeline/](pipeline) | The Python that checks the files and turns them into 3D |
 | [site/](site) | The map, and the page that previews a model |
 | [worker/](worker) | The part of [openheritage.uk](https://openheritage.uk) that runs on Cloudflare |
-| [docs/](docs) | [Shapes](docs/openscad.md), [file formats](docs/formats.md), [sources](docs/sources.md) and [reviewing](docs/reviewing.md) |
+| [docs/](docs) | [Shapes](docs/openscad.md), [file formats](docs/formats.md), [sources](docs/sources.md), [landscape](docs/landscape.md) and [reviewing](docs/reviewing.md) |
 
 To use the data in a map or program of your own, read [docs/data.md](docs/data.md).
 
@@ -41,7 +41,7 @@ python3 -m pipeline preview clumber-park chapel
 
 The last command makes a page you can open to turn the chapel round, and a picture of it from four sides.
 
-The whole map runs on your computer too, with `python3 -m pipeline map clumber-park`. It also needs a file with the ground, trees and photographs, which isn't published yet, so you can't run it from a fresh copy for now. You don't need it to make or improve a model.
+The whole map runs on your computer too, with `python3 -m pipeline map clumber-park`. First it needs the ground, trees and photographs, which [take a few GB of downloads to make](docs/landscape.md). You don't need it to make or improve a model.
 
 ## Licences
 

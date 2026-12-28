@@ -12,6 +12,7 @@ HELP = """commands:
   upgrade   bring old files up to date after a format has changed
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
+  landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
 """
@@ -53,17 +54,27 @@ def main():
     build = commands.add_parser("build", help="build a place's downloads into build/")
     build.add_argument("places", nargs="*", help="slugs. All of them if left out")
 
+    landscape = commands.add_parser("landscape", help="make a place's ground, trees and photographs into build/")
+    landscape.add_argument("place", help="a slug, such as clumber-park")
+    landscape.add_argument(
+        "steps", nargs="*", help="only these steps, such as trees. Everything that isn't up to date if left out"
+    )
+
     show = commands.add_parser("map", help="show a place on the map, on this computer")
     show.add_argument("place", help="a slug, such as clumber-park")
     show.add_argument(
-        "--landscape", metavar="FILE", help="a .zip of its ground, trees and photographs. Only needed the first time"
+        "--landscape", metavar="FILE", help="a .zip of its ground, trees and photographs, if they aren't in build/ already"
     )
     show.add_argument("--port", type=int, default=8000)
 
     publish = commands.add_parser("publish", help="send finished places to the public map")
     publish.add_argument("places", nargs="*", help="slugs. Everything that changed since the last time if left out")
     publish.add_argument(
-        "--landscape", metavar="FILE", help="a .zip of one place's ground, trees and photographs, to send instead of its models"
+        "--landscape",
+        metavar="FILE",
+        nargs="?",
+        const="",
+        help="send one place's ground, trees and photographs instead of its models: a .zip of them, or what is in build/",
     )
 
     options = parser.parse_args()
@@ -74,6 +85,7 @@ def main():
         "upgrade": run_upgrade,
         "preview": run_preview,
         "build": run_build,
+        "landscape": run_landscape,
         "map": run_map,
         "publish": run_publish,
     }
@@ -195,6 +207,25 @@ def run_build(options):
     return 0
 
 
+def run_landscape(options):
+    from .landscape import steps
+    from .shapes import Problem
+
+    if options.place not in places():
+        print(f"There is no folder for {options.place} in data/models/places")
+        return 2
+    if unknown := [name for name in options.steps if name not in steps.STEPS]:
+        print(f"There is no step called {', '.join(unknown)}. There are: {', '.join(steps.STEPS)}")
+        return 2
+    try:
+        steps.run(options.place, options.steps)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    print(f"Done. To see it, run: python3 -m pipeline map {options.place}")
+    return 0
+
+
 def run_map(options):
     from .serve import server
     from .shapes import Problem
@@ -223,13 +254,15 @@ def run_publish(options):
     if unknown := [slug for slug in options.places if slug not in places()]:
         print(f"There is no folder for {', '.join(unknown)} in data/models/places")
         return 2
-    if options.landscape and len(options.places) != 1:
+    by_hand = options.landscape is not None
+    if by_hand and len(options.places) != 1:
         print("Say which place the landscape is for")
         return 2
     try:
         bucket = Bucket()
-        if options.landscape:
-            unpack(options.places[0], options.landscape)
+        if by_hand:
+            if options.landscape:
+                unpack(options.places[0], options.landscape)
             publish_by_hand(bucket, options.places[0])
         elif not publish(bucket, options.places or None):
             print("No places have changed")

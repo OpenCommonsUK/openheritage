@@ -1,0 +1,1085 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "walled-garden",
+  "drawn_as_in": "[2017..2018]",
+  "how": "Beds, paths and single trees are traced from the brightness of the laser survey. What grows in a bed is what the National Trust says, where it says so, and is otherwise typical.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "typical"},
+    "layout": {"basis": "typical"},
+    "heights": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06472635, 53.26801914], [-1.06286059, 53.26853415], [-1.06210565, 53.26755114], [-1.06397137, 53.26703614], [-1.06472635, 53.26801914]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06467137, 53.26801848], [-1.06463733, 53.26802788], [-1.06392248, 53.26709713], [-1.06395653, 53.26708773], [-1.06467137, 53.26801848]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06467137, 53.26801848], [-1.06289686, 53.26850831], [-1.06288181, 53.26848871], [-1.06465632, 53.26799888], [-1.06467137, 53.26801848]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06380114, 53.2682587], [-1.06376029, 53.26826997], [-1.06301536, 53.26730003], [-1.06305622, 53.26728875], [-1.06380114, 53.2682587]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06438167, 53.26764128], [-1.06260717, 53.2681311], [-1.06259212, 53.26811151], [-1.06436662, 53.26762169], [-1.06438167, 53.26764128]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06432523, 53.2675678], [-1.06255073, 53.26805762], [-1.06253443, 53.2680364], [-1.06430893, 53.26754657], [-1.06432523, 53.2675678]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06397283, 53.26710896], [-1.06219835, 53.26759878], [-1.06218267, 53.26757836], [-1.06395716, 53.26708855], [-1.06397283, 53.26710896]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06292954, 53.26849928], [-1.06289686, 53.26850831], [-1.06218205, 53.26757755], [-1.06221473, 53.26756853], [-1.06292954, 53.26849928]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06461307, 53.26800489], [-1.06425081, 53.26810489], [-1.06412038, 53.26793506], [-1.06448264, 53.26783507], [-1.06461307, 53.26800489]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06411995, 53.2679431], [-1.06373046, 53.26805061], [-1.06358875, 53.2678661], [-1.06397824, 53.26775858], [-1.06411995, 53.2679431]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06354252, 53.26810249], [-1.06279077, 53.26831], [-1.06264906, 53.26812548], [-1.06340081, 53.26791797], [-1.06354252, 53.26810249]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06426693, 53.26755421], [-1.06385837, 53.26766699], [-1.06379316, 53.26758208], [-1.06420171, 53.2674693], [-1.06426693, 53.26755421]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0638502, 53.26766924], [-1.06350974, 53.26776322], [-1.06317867, 53.26733214], [-1.06351913, 53.26723816], [-1.0638502, 53.26766924]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0633218, 53.2678151], [-1.06298679, 53.26790758], [-1.06265572, 53.26747649], [-1.06299073, 53.26738401], [-1.0633218, 53.2678151]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06298679, 53.26790758], [-1.06257006, 53.2680226], [-1.06250485, 53.26793769], [-1.06292158, 53.26782266], [-1.06298679, 53.26790758]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06417036, 53.26742848], [-1.06381084, 53.26752772], [-1.06366912, 53.2673432], [-1.06402865, 53.26724396], [-1.06417036, 53.26742848]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-9",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06400106, 53.26720804], [-1.06358434, 53.26732307], [-1.06351913, 53.26723816], [-1.06393585, 53.26712313], [-1.06400106, 53.26720804]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-10",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06271967, 53.26755977], [-1.06230294, 53.26767479], [-1.06223899, 53.26759152], [-1.06265572, 53.26747649], [-1.06271967, 53.26755977]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-11",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06327844, 53.26837329], [-1.06291618, 53.26847329], [-1.06279077, 53.26831], [-1.06315303, 53.26821], [-1.06327844, 53.26837329]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "double-herbaceous-border-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06385168, 53.26821704], [-1.06378903, 53.26823433], [-1.0635194, 53.26788326], [-1.06358205, 53.26786597], [-1.06385168, 53.26821704]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Double herbaceous border",
+        "plants": [
+          {"plant": "delphinium"},
+          {"plant": "helenium"},
+          {"plant": "phlox"},
+          {"plant": "geranium"},
+          {"plant": "achillea"},
+          {"plant": "salvia"},
+          {"plant": "aster"},
+          {"plant": "rudbeckia"},
+          {"plant": "grass"},
+          {"plant": "peony"},
+          {"plant": "sedum"},
+          {"plant": "echinops"}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.84, "front": 65},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "double-herbaceous-border-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06373728, 53.26824862], [-1.06367464, 53.26826591], [-1.06340501, 53.26791484], [-1.06346765, 53.26789754], [-1.06373728, 53.26824862]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Double herbaceous border",
+        "plants": [
+          {"plant": "delphinium"},
+          {"plant": "helenium"},
+          {"plant": "phlox"},
+          {"plant": "geranium"},
+          {"plant": "achillea"},
+          {"plant": "salvia"},
+          {"plant": "aster"},
+          {"plant": "rudbeckia"},
+          {"plant": "grass"},
+          {"plant": "peony"},
+          {"plant": "sedum"},
+          {"plant": "echinops"}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.84, "front": 245},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "double-herbaceous-border-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06350429, 53.26776473], [-1.06344165, 53.26778202], [-1.06311057, 53.26735093], [-1.06317322, 53.26733364], [-1.06350429, 53.26776473]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Double herbaceous border",
+        "plants": [
+          {"plant": "delphinium"},
+          {"plant": "helenium"},
+          {"plant": "phlox"},
+          {"plant": "geranium"},
+          {"plant": "achillea"},
+          {"plant": "salvia"},
+          {"plant": "aster"},
+          {"plant": "rudbeckia"},
+          {"plant": "grass"},
+          {"plant": "peony"},
+          {"plant": "sedum"},
+          {"plant": "echinops"}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.84, "front": 65},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "double-herbaceous-border-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0633899, 53.2677963], [-1.06332725, 53.2678136], [-1.06299618, 53.26738251], [-1.06305882, 53.26736522], [-1.0633899, 53.2677963]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Double herbaceous border",
+        "plants": [
+          {"plant": "delphinium"},
+          {"plant": "helenium"},
+          {"plant": "phlox"},
+          {"plant": "geranium"},
+          {"plant": "achillea"},
+          {"plant": "salvia"},
+          {"plant": "aster"},
+          {"plant": "rudbeckia"},
+          {"plant": "grass"},
+          {"plant": "peony"},
+          {"plant": "sedum"},
+          {"plant": "echinops"}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.84, "front": 245},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust describes the borders but doesn't name these flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peach-wall-north-side-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06431906, 53.26763284], [-1.06351285, 53.26785538], [-1.06350156, 53.26784069], [-1.06430778, 53.26761814], [-1.06431906, 53.26763284]]]
+      },
+      "properties": {"kind": "bed", "name": "Peach wall, north side"}
+    },
+    {
+      "type": "Feature",
+      "id": "peach-wall-north-side-espalier-1",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06430809, 53.26761855], [-1.06350187, 53.2678411]]},
+      "properties": {
+        "kind": "row",
+        "name": "Peach wall, north side",
+        "plants": [{"plant": "espalier", "height": 2.3, "spread": 3.3}],
+        "layout": {"spacing": 3.6},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peach-wall-north-side-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06343658, 53.26787643], [-1.06262627, 53.2681001], [-1.06261499, 53.26808541], [-1.0634253, 53.26786174], [-1.06343658, 53.26787643]]]
+      },
+      "properties": {"kind": "bed", "name": "Peach wall, north side"}
+    },
+    {
+      "type": "Feature",
+      "id": "peach-wall-north-side-espalier-2",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06342561, 53.26786215], [-1.0626153, 53.26808582]]},
+      "properties": {
+        "kind": "row",
+        "name": "Peach wall, north side",
+        "plants": [{"plant": "espalier", "height": 2.3, "spread": 3.3}],
+        "layout": {"spacing": 3.6},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peach-wall-south-side-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06430276, 53.26761161], [-1.06349654, 53.26783416], [-1.06347397, 53.26780476], [-1.06428018, 53.26758222], [-1.06430276, 53.26761161]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Peach wall, south side",
+        "plants": [{"plant": "lavender"}, {"plant": "sage"}, {"plant": "geranium"}, {"plant": "dianthus"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peach-wall-south-side-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0634184, 53.26785276], [-1.06260809, 53.26807643], [-1.0625874, 53.26804948], [-1.06339771, 53.26782581], [-1.0634184, 53.26785276]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Peach wall, south side",
+        "plants": [{"plant": "lavender"}, {"plant": "sage"}, {"plant": "geranium"}, {"plant": "dianthus"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-wall-border",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06469341, 53.26798271], [-1.06465528, 53.26799323], [-1.06436683, 53.26761767], [-1.06440497, 53.26760714], [-1.06469341, 53.26798271]]]
+      },
+      "properties": {"kind": "bed", "name": "West wall border"}
+    },
+    {
+      "type": "Feature",
+      "id": "west-wall-border-espalier",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06469273, 53.2679829], [-1.06440428, 53.26760733]]},
+      "properties": {
+        "kind": "row",
+        "name": "West wall border",
+        "plants": [{"plant": "espalier", "height": 2.4, "spread": 3.3}],
+        "layout": {"spacing": 3.6},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-wall-border-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06287532, 53.26848456], [-1.06283447, 53.26849584], [-1.06253976, 53.26811211], [-1.06258062, 53.26810083], [-1.06287532, 53.26848456]]]
+      },
+      "properties": {"kind": "bed", "name": "East wall border"}
+    },
+    {
+      "type": "Feature",
+      "id": "east-wall-border-espalier-1",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06254044, 53.26811192], [-1.06283515, 53.26849565]]},
+      "properties": {
+        "kind": "row",
+        "name": "East wall border",
+        "plants": [{"plant": "espalier", "height": 2.4, "spread": 3.3}],
+        "layout": {"spacing": 3.6},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-wall-border-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06256181, 53.26807634], [-1.06252095, 53.26808761], [-1.06241435, 53.26794882], [-1.06245521, 53.26793754], [-1.06256181, 53.26807634]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "East wall border",
+        "plants": [{"plant": "dahlia", "share": 2}, {"plant": "cosmos"}, {"plant": "rudbeckia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-wall-border-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06226083, 53.26768444], [-1.06221998, 53.26769572], [-1.06213847, 53.26758958], [-1.06217932, 53.2675783], [-1.06226083, 53.26768444]]]
+      },
+      "properties": {"kind": "bed", "name": "East wall border"}
+    },
+    {
+      "type": "Feature",
+      "id": "east-wall-border-espalier-2",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06213915, 53.26758939], [-1.06222066, 53.26769553]]},
+      "properties": {
+        "kind": "row",
+        "name": "East wall border",
+        "plants": [{"plant": "espalier", "height": 2.4, "spread": 3.3}],
+        "layout": {"spacing": 3.6},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-wall-border-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06395726, 53.26708654], [-1.06309931, 53.26732337], [-1.06307234, 53.26728826], [-1.0639303, 53.26705143], [-1.06395726, 53.26708654]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "South wall border",
+        "plants": [{"plant": "geranium"}, {"plant": "sedum"}, {"plant": "phlox"}, {"plant": "aster"}, {"plant": "grass"}, {"plant": "currant"}],
+        "layout": {"pattern": "drifts", "spacing": 1.0},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-wall-border-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06303121, 53.26734216], [-1.06213784, 53.26758876], [-1.06210962, 53.26755202], [-1.063003, 53.26730542], [-1.06303121, 53.26734216]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "South wall border",
+        "plants": [{"plant": "geranium"}, {"plant": "sedum"}, {"plant": "phlox"}, {"plant": "aster"}, {"plant": "grass"}, {"plant": "currant"}],
+        "layout": {"pattern": "drifts", "spacing": 1.0},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "glasshouse-border-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06466789, 53.26803329], [-1.06385759, 53.26825697], [-1.06384944, 53.26824636], [-1.06465974, 53.26802268], [-1.06466789, 53.26803329]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Glasshouse border",
+        "plants": [{"plant": "pelargonium", "share": 2}, {"plant": "canna"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "glasshouse-border-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06370642, 53.2682987], [-1.06291108, 53.26851823], [-1.06290293, 53.26850762], [-1.06369827, 53.26828808], [-1.06370642, 53.2682987]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Glasshouse border",
+        "plants": [{"plant": "pelargonium", "share": 2}, {"plant": "canna"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "no-dig-vegetable-plot-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0642192, 53.26809382], [-1.06406123, 53.26813743], [-1.06395463, 53.26799863], [-1.0641126, 53.26795502], [-1.0642192, 53.26809382]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "No-dig vegetable plot",
+        "plants": [
+          {"plant": "leek", "share": 2},
+          {"plant": "cabbage", "share": 2},
+          {"plant": "lettuce", "share": 2},
+          {"plant": "beetroot", "share": 2},
+          {"plant": "beans"},
+          {"plant": "chard", "share": 2},
+          {"plant": "potato", "share": 2},
+          {"plant": "kale", "share": 2}
+        ],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "no-dig-vegetable-plot-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06403672, 53.26814419], [-1.06385831, 53.26819344], [-1.06375171, 53.26805464], [-1.06393012, 53.2680054], [-1.06403672, 53.26814419]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "No-dig vegetable plot",
+        "plants": [
+          {"plant": "leek", "share": 2},
+          {"plant": "cabbage", "share": 2},
+          {"plant": "lettuce", "share": 2},
+          {"plant": "beetroot", "share": 2},
+          {"plant": "beans"},
+          {"plant": "chard", "share": 2},
+          {"plant": "potato", "share": 2},
+          {"plant": "kale", "share": 2}
+        ],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "no-dig-vegetable-plot-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06361998, 53.26825923], [-1.06349742, 53.26829306], [-1.06339082, 53.26815426], [-1.06351339, 53.26812043], [-1.06361998, 53.26825923]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "No-dig vegetable plot",
+        "plants": [
+          {"plant": "leek", "share": 2},
+          {"plant": "cabbage", "share": 2},
+          {"plant": "lettuce", "share": 2},
+          {"plant": "beetroot", "share": 2},
+          {"plant": "beans"},
+          {"plant": "chard", "share": 2},
+          {"plant": "potato", "share": 2},
+          {"plant": "kale", "share": 2}
+        ],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "no-dig-vegetable-plot-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06347699, 53.2682987], [-1.06327952, 53.26835321], [-1.06317292, 53.26821441], [-1.06337039, 53.2681599], [-1.06347699, 53.2682987]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "No-dig vegetable plot",
+        "plants": [
+          {"plant": "leek", "share": 2},
+          {"plant": "cabbage", "share": 2},
+          {"plant": "lettuce", "share": 2},
+          {"plant": "beetroot", "share": 2},
+          {"plant": "beans"},
+          {"plant": "chard", "share": 2},
+          {"plant": "potato", "share": 2},
+          {"plant": "kale", "share": 2}
+        ],
+        "layout": {"pattern": "rows", "spacing": 0.6, "row_spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical", "note": "The National Trust names potatoes and leeks. The others are common crops"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flower-and-herb-plot-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06444662, 53.26783116], [-1.06436491, 53.26785371], [-1.06430973, 53.26778186], [-1.06439144, 53.26775931], [-1.06444662, 53.26783116]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Flower and herb plot",
+        "plants": [{"plant": "dahlia", "share": 2}, {"plant": "cosmos"}, {"plant": "rudbeckia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flower-and-herb-plot-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06435129, 53.26785747], [-1.06411978, 53.26792138], [-1.06407087, 53.2678577], [-1.06430238, 53.26779379], [-1.06435129, 53.26785747]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Flower and herb plot",
+        "plants": [{"plant": "lavender"}, {"plant": "sage"}, {"plant": "geranium"}, {"plant": "dianthus"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flower-and-herb-plot-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06438391, 53.26774951], [-1.06423411, 53.26779086], [-1.06417893, 53.26771902], [-1.06432873, 53.26767766], [-1.06438391, 53.26774951]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Flower and herb plot",
+        "plants": [{"plant": "squash"}],
+        "layout": {"pattern": "rows", "spacing": 1.5},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flower-and-herb-plot-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06422551, 53.26780115], [-1.06406209, 53.26784627], [-1.06400189, 53.26776789], [-1.06416531, 53.26772278], [-1.06422551, 53.26780115]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Flower and herb plot",
+        "plants": [{"plant": "dahlia", "share": 2}, {"plant": "cosmos"}, {"plant": "rudbeckia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.75},
+        "evidence": {"plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rhubarb-collection-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06324744, 53.26837591], [-1.06317254, 53.26839659], [-1.06305716, 53.26824636], [-1.06313206, 53.26822569], [-1.06324744, 53.26837591]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Rhubarb collection",
+        "plants": [{"plant": "rhubarb"}],
+        "layout": {"pattern": "rows", "spacing": 1.35, "row_spacing": 1.5},
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rhubarb-collection-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0631453, 53.26840411], [-1.06304997, 53.26843042], [-1.06293459, 53.26828019], [-1.06302992, 53.26825388], [-1.0631453, 53.26840411]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Rhubarb collection",
+        "plants": [{"plant": "rhubarb"}],
+        "layout": {"pattern": "rows", "spacing": 1.35, "row_spacing": 1.5},
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rhubarb-collection-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06302273, 53.26843794], [-1.06292059, 53.26846613], [-1.06280521, 53.26831591], [-1.06290735, 53.26828771], [-1.06302273, 53.26843794]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Rhubarb collection",
+        "plants": [{"plant": "rhubarb"}],
+        "layout": {"pattern": "rows", "spacing": 1.35, "row_spacing": 1.5},
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "garden-room-beds-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06418833, 53.26745617], [-1.0637825, 53.2675682], [-1.06376306, 53.26754289], [-1.06416889, 53.26743086], [-1.06418833, 53.26745617]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Garden room beds",
+        "plants": [{"plant": "rose"}],
+        "layout": {"pattern": "rows", "spacing": 1.1, "row_spacing": 1.15},
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "garden-room-beds-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06402467, 53.26724308], [-1.06361884, 53.26735511], [-1.06359878, 53.26732898], [-1.06400461, 53.26721695], [-1.06402467, 53.26724308]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Garden room beds",
+        "plants": [{"plant": "rose"}],
+        "layout": {"pattern": "rows", "spacing": 1.1, "row_spacing": 1.15},
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "garden-room-beds-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06380937, 53.26753011], [-1.06376306, 53.26754289], [-1.06361884, 53.26735511], [-1.06366515, 53.26734232], [-1.06380937, 53.26753011]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Garden room beds",
+        "plants": [{"plant": "rose"}],
+        "layout": {"pattern": "rows", "spacing": 1.1, "row_spacing": 1.15},
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0628904, 53.26780356], [-1.06240558, 53.26793739], [-1.06223064, 53.2677096], [-1.06271546, 53.26757577], [-1.0628904, 53.26780356]]]
+      },
+      "properties": {"kind": "bed", "name": "Soft fruit room"}
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-raspberry-1",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06267645, 53.26761524], [-1.06281314, 53.26779323]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "raspberry", "height": 1.6, "spread": 0.84}],
+        "layout": {"spacing": 0.75},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-raspberry-2",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06259571, 53.2678196], [-1.06243773, 53.2678632]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
+        "layout": {"spacing": 0.8},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-raspberry-3",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06256436, 53.26777877], [-1.06240638, 53.26782238]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
+        "layout": {"spacing": 0.8},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-raspberry-4",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06253301, 53.26773795], [-1.06237503, 53.26778156]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
+        "layout": {"spacing": 0.8},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-raspberry-5",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06250166, 53.26769713], [-1.06234368, 53.26774073]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "raspberry", "height": 1.5, "spread": 0.84}],
+        "layout": {"spacing": 0.8},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-strawberry-1",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06274759, 53.26778955], [-1.0626272, 53.26763279]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
+        "layout": {"spacing": 0.5},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-strawberry-2",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06271355, 53.26779895], [-1.06259316, 53.26764219]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
+        "layout": {"spacing": 0.5},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-strawberry-3",
+      "geometry": {"type": "LineString", "coordinates": [[-1.0626795, 53.26780834], [-1.06255911, 53.26765158]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
+        "layout": {"spacing": 0.5},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-strawberry-4",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06264545, 53.26781774], [-1.06252506, 53.26766098]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "strawberry", "height": 0.22, "spread": 0.5}],
+        "layout": {"spacing": 0.5},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-currant-1",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06286266, 53.26779539], [-1.06241325, 53.26791944]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "currant", "height": 1.2, "spread": 1.3}],
+        "layout": {"spacing": 1.5},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-currant-2",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06270841, 53.26759454], [-1.062259, 53.26771859]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "currant", "height": 1.2, "spread": 1.3}],
+        "layout": {"spacing": 1.5},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soft-fruit-room-currant-3",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06241108, 53.26789728], [-1.06227941, 53.26772582]]},
+      "properties": {
+        "kind": "row",
+        "name": "Soft fruit room",
+        "plants": [{"plant": "currant", "height": 1.2, "spread": 1.3}],
+        "layout": {"spacing": 1.5},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "trained-fruit-cordon-1",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06269816, 53.26752316], [-1.06241489, 53.26760134]]},
+      "properties": {
+        "kind": "row",
+        "name": "Trained fruit",
+        "plants": [{"plant": "cordon", "height": 1.6, "spread": 1.5}],
+        "layout": {"spacing": 1.6},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "trained-fruit-cordon-2",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06266994, 53.26748642], [-1.06238668, 53.2675646]]},
+      "properties": {
+        "kind": "row",
+        "name": "Trained fruit",
+        "plants": [{"plant": "cordon", "height": 1.6, "spread": 1.5}],
+        "layout": {"spacing": 1.6},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "typical"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "trained-fruit-cordon-3",
+      "geometry": {"type": "LineString", "coordinates": [[-1.06358154, 53.26785671], [-1.06385556, 53.2682135]]},
+      "properties": {
+        "kind": "row",
+        "name": "Trained fruit",
+        "plants": [{"plant": "cordon", "height": 1.5, "spread": 1.8}],
+        "layout": {"spacing": 1.9},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "trained-fruit-cordon-4",
+      "geometry": {"type": "LineString", "coordinates": [[-1.0633936, 53.26790858], [-1.06366762, 53.26826537]]},
+      "properties": {
+        "kind": "row",
+        "name": "Trained fruit",
+        "plants": [{"plant": "cordon", "height": 1.5, "spread": 1.8}],
+        "layout": {"spacing": 1.9},
+        "evidence": {"outline": {"basis": "typical"}, "plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.0641032, 53.26794278], [-1.06372869, 53.26804616], [-1.06359074, 53.26786654], [-1.06396525, 53.26776316], [-1.0641032, 53.26794278]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 3.0, "spread": 3.3}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06353122, 53.26810066], [-1.062789, 53.26830554], [-1.06265105, 53.26812592], [-1.06339327, 53.26792105], [-1.06353122, 53.26810066]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 3.0, "spread": 3.3}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06382612, 53.26766798], [-1.06350609, 53.26775632], [-1.06335246, 53.26755629], [-1.0636725, 53.26746795], [-1.06382612, 53.26766798]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06365055, 53.26743937], [-1.06333052, 53.26752771], [-1.0631863, 53.26733993], [-1.06350633, 53.26725159], [-1.06365055, 53.26743937]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06424829, 53.26755144], [-1.06385336, 53.26766046], [-1.06379692, 53.26758698], [-1.06419186, 53.26747796], [-1.06424829, 53.26755144]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06397866, 53.26720037], [-1.06358373, 53.26730938], [-1.06353357, 53.26724407], [-1.0639285, 53.26713505], [-1.06397866, 53.26720037]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06330862, 53.26781082], [-1.06299539, 53.26789729], [-1.06284177, 53.26769725], [-1.06315499, 53.26761079], [-1.06330862, 53.26781082]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06313305, 53.26758222], [-1.06281982, 53.26766868], [-1.06267561, 53.26748089], [-1.06298883, 53.26739443], [-1.06313305, 53.26758222]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-9",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06295453, 53.26790856], [-1.06257321, 53.26801382], [-1.06251678, 53.26794034], [-1.0628981, 53.26783508], [-1.06295453, 53.26790856]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orchard-10",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.06459631, 53.26800457], [-1.06425585, 53.26809855], [-1.06413671, 53.26794342], [-1.06447717, 53.26784944], [-1.06459631, 53.26800457]]]
+      },
+      "properties": {
+        "kind": "orchard",
+        "plants": [{"plant": "apple", "height": 2.25, "spread": 2.0}],
+        "evidence": {"plants": {"basis": "recorded", "sources": ["national-trust-pages"]}}
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@
   "scientificName": "Cucurbita",
   "group": "vegetable",
   "form": "mat",
+  "height": 0.45,
   "leaf": "big",
   "colours": {"spring": null, "summer": "#6d8c40", "autumn": "#a08c3c", "winter": null},
   "bark": "#6a5a48",

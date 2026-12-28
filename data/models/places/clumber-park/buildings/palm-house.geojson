@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "palm-house",
-  "geometry": {"type": "Point", "coordinates": [-1.06469356, 53.26800303]},
+  "geometry": {"type": "Point", "coordinates": [-1.06469261, 53.2680225]},
   "properties": {
     "name": "Palm house and long glasshouse",
     "group": "Gardens",

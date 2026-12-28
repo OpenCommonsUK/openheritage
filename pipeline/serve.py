@@ -12,7 +12,7 @@ from .place import PLACES, ROOT, Place
 from .shapes import Problem
 
 SITE = ROOT / "site"
-PACK = ("landscape", "photos")  # what the buildings stand in: too big for git, and not made here yet
+PACK = ("landscape", "photos")  # what the buildings stand in: too big for git, and made by pipeline/landscape
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -76,7 +76,7 @@ def server(slug, port, pack=None):
     if missing := [name for name in PACK if not (BUILD / slug / name).is_dir()]:
         raise Problem(
             f"The map needs the ground, trees and photographs of {slug}, and build/{slug}/ has no {' or '.join(missing)} folder. "
-            "Give the file that holds them with --landscape"
+            f"Give a file that holds them with --landscape, or make them with: python3 -m pipeline landscape {slug}"
         )
     build(slug)
     write_walks(BUILD / slug / "landscape", Place(PLACES / slug))

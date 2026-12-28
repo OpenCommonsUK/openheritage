@@ -53,5 +53,34 @@
     {"id": "curiosities-long-walk", "name": "Curiosities Long Walk", "osm": "r19063597"},
     {"id": "bluebell-woods-walk", "name": "Bluebell Woods Walk", "osm": "r19066397"},
     {"id": "northern-heath-and-woods", "name": "Northern Heath and Woods", "osm": "r19066333"}
+  ],
+  "laser": {"survey": 2022, "fine": 2013, "flights": [2017, 2018]},
+  "water": "r3097441",
+  "planting": [
+    {
+      "osm": [
+        "w26143085",
+        "w26143087",
+        "w26143088",
+        "w28761360",
+        "w28761363",
+        "w28761366",
+        "w81527433",
+        "w81527436",
+        "w226254223",
+        "w1101729497",
+        "w1382584285",
+        "w1382758148",
+        "w1382758150",
+        "w1382762436",
+        "w1382764798",
+        "w1526383931"
+      ],
+      "within": 24,
+      "plant": "common-lime",
+      "taller_than": 7
+    },
+    {"osm": ["w259614861", "w259614879"], "within": 7, "plant": "cedar", "taller_than": 6},
+    {"osm": ["w1339793212"], "plant": "apple"}
   ]
 }

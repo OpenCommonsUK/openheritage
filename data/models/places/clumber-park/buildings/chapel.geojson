@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "chapel",
-  "geometry": {"type": "Point", "coordinates": [-1.06186775, 53.26475735]},
+  "geometry": {"type": "Point", "coordinates": [-1.0618667, 53.26477683]},
   "properties": {
     "name": "Chapel of St Mary the Virgin",
     "group": "Buildings",

@@ -68,6 +68,9 @@ async function words() {
   if (official.length) $('websites').replaceChildren(many(official));
   $('websites').hidden = !official.length;
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
+  $('ground-credit').textContent = [...new Set(D.sources.map((s) => s.on_map).filter(Boolean))]
+    .map((name) => `, ${name}`)
+    .join('');
   lists();
   if (location.pathname !== HOME) $('detail').before($('load')); // the loading bar is in the part that is hidden
   follows(false);

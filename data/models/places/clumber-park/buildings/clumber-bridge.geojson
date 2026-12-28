@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "clumber-bridge",
-  "geometry": {"type": "Point", "coordinates": [-1.07047157, 53.25782627]},
+  "geometry": {"type": "Point", "coordinates": [-1.07047049, 53.25784568]},
   "properties": {
     "name": "Clumber Bridge",
     "group": "Buildings",

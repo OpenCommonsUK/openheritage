@@ -4,6 +4,7 @@
   "scientificName": "Canna indica",
   "group": "flower",
   "form": "upright",
+  "height": 1.3,
   "leaf": "veg",
   "colours": {"spring": null, "summer": "#5f7c3e", "autumn": "#7e743c", "winter": null},
   "bark": "#6a5a48",

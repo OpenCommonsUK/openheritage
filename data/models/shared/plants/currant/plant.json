@@ -4,6 +4,7 @@
   "scientificName": "Ribes",
   "group": "fruit",
   "form": "shrub",
+  "height": 1.1,
   "leaf": "broad",
   "colours": {"spring": "#93b05a", "summer": "#688540", "autumn": "#a99243", "winter": null},
   "bark": "#6d5848",

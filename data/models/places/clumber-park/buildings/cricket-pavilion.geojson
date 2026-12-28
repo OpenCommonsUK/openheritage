@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "cricket-pavilion",
-  "geometry": {"type": "Point", "coordinates": [-1.06776309, 53.26695646]},
+  "geometry": {"type": "Point", "coordinates": [-1.06776215, 53.26697591]},
   "properties": {
     "name": "Cricket pavilion",
     "group": "Buildings",

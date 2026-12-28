@@ -1,0 +1,175 @@
+"""The landscape: which steps are done again, and how a garden is planted."""
+
+import json
+
+import numpy as np
+import pytest
+
+from pipeline.check import Report, check_garden_files, check_planting
+from pipeline.landscape import steps
+from pipeline.place import PLACES, Place
+from pipeline.shapes import Problem
+from pipeline.upgrade import newest
+
+GARDEN = PLACES / "clumber-park/gardens/walled-garden.geojson"
+
+
+@pytest.fixture
+def ran(tmp_path, monkeypatch):
+    """The steps that were done, without doing them. `ran.change` changes a field of place.json."""
+    from pipeline import landscape
+
+    done = []
+    settings = json.loads((PLACES / "clumber-park/place.json").read_text())
+    for name, folder in {"BUILD": "", "DOWNLOADS": "downloads", "WORK": "work", "COUNTRY": "downloads/country"}.items():
+        monkeypatch.setattr(landscape, name, tmp_path / folder)
+        if hasattr(steps, name):
+            monkeypatch.setattr(steps, name, tmp_path / folder)
+    monkeypatch.setattr(steps, "find_spec", lambda name: True)
+    monkeypatch.setattr(Place, "settings", settings)
+
+    def pretend(name, slug):
+        done.append(name)
+        folder = tmp_path / ("downloads/clumber-park" if steps.STEPS[name].downloads else "work/clumber-park")
+        made = folder / {"fetch": "osm.json", "satellite": "satellite.npz"}.get(name, f"{name}.npy")
+        if not made.exists() or not steps.STEPS[name].downloads:
+            made.write_text(name)
+        return 1.5
+
+    monkeypatch.setattr(steps, "_apart", pretend)
+
+    class Ran:
+        folder = tmp_path
+        change = staticmethod(settings.update)
+
+        def __call__(self, *wanted):
+            done.clear()
+            steps.run("clumber-park", wanted)
+            return [name for name in done if not steps.STEPS[name].downloads]
+
+    return Ran()
+
+
+def test_a_second_run_has_nothing_to_make(ran):
+    assert ran() == ["laser", "trees", "ground", "tiles", "features"]
+    assert ran() == []
+
+
+def test_only_what_depends_on_a_change_is_made_again(ran):
+    ran()
+    ran.change(walks=[])
+    assert ran() == ["features"]
+    ran.change(sun={"azimuth": 180, "altitude": 30})
+    assert ran() == ["ground", "tiles"]
+
+
+def test_a_new_download_or_a_lost_file_is_noticed(ran):
+    ran()
+    (ran.folder / "downloads/clumber-park/osm.json").write_text("a newer copy")
+    assert ran() == ["laser", "trees", "ground", "tiles", "features"]
+    (ran.folder / "work/clumber-park/trees.npy").unlink()
+    assert "trees" in ran()
+
+
+def test_a_step_can_be_asked_for(ran):
+    with pytest.raises(Problem, match="trees needs fetch and satellite and laser first"):
+        ran("trees")
+    ran()
+    assert ran("trees") == ["trees"]
+
+
+def test_old_downloads_are_not_used_for_a_new_area(ran):
+    ran()
+    ran.change(extent=[460000, 372000, 466000, 378000])
+    with pytest.raises(Problem, match="Delete them from build/downloads"):
+        ran()
+
+
+@pytest.mark.parametrize(
+    "edit, words",
+    [
+        (lambda f: _first(f, "outline").update(kind="edge"), "'edge' isn't one of the choices"),
+        (lambda f: f["features"].pop(0), "needs one feature of the kind 'outline'"),
+        (lambda f: _first(f, "row")["layout"].pop("spacing"), "needs 'spacing': Metres from one plant to the next"),
+        (lambda f: _first(f, "row")["plants"][0].update(plant="triffid"), "'triffid' isn't in data/models/shared/plants"),
+        (lambda f: _first(f, "orchard")["plants"][0].pop("height"), "needs a 'height' for apple"),
+        (lambda f: _first(f, "row").pop("evidence"), "needs to say how 'plants' is known"),
+        (lambda f: f["features"][1].update(id="outline"), "two features have the id 'outline'"),
+        (lambda f: f.update(id="kitchen-garden"), "Make it 'walled-garden'"),
+        (lambda f: f["features"][1]["geometry"]["coordinates"].append(_ring(f, 1)), "has a hole in it"),
+        (lambda f: _ring(f, 1).insert(2, _ring(f, 1).pop(1)), "crosses or touches itself"),
+        (lambda f: [point.reverse() for point in _ring(f, 0)], "is outside the place's 'extent'"),
+        (lambda f: [point.reverse() for point in _ring(f, 1)], "outside the garden's outline"),
+        (lambda f: [point.__setitem__(0, point[0] - 0.01) for point in _ring(f, 1)], "outside the garden's outline"),
+        (lambda f: _first(f, "row")["evidence"].update(plant={"basis": "guess"}), "'plant' isn't one of the choices"),
+        (lambda f: f["evidence"].pop("layout"), "needs to say how 'layout' is known"),
+        (lambda f: f["evidence"].pop("heights"), "needs to say how 'heights' is known"),
+        (lambda f: _first(f, "row")["evidence"]["plants"].update(note="Seen on Google Maps"), "Google"),
+        (
+            lambda f: _first(f, "row")["evidence"]["plants"].update(sources=["a-book"]),
+            "'a-book' isn't in this place's datapackage.json",
+        ),
+        (lambda f: f.pop("how"), "needs 'how'"),
+    ],
+)
+def test_mistakes_in_a_garden(tmp_path, edit, words):
+    folder = tmp_path / "clumber-park"
+    (folder / "gardens").mkdir(parents=True)
+    for name in ("place.json", "datapackage.json", "guide.geojson"):
+        (folder / name).write_text((GARDEN.parent.parent / name).read_text())
+    garden = json.loads(GARDEN.read_text())
+    edit(garden)
+    (folder / "gardens/walled-garden.geojson").write_text(json.dumps(garden))
+    report = Report()
+    check_garden_files(folder, report)
+    if not report.problems:
+        check_planting(Place(folder), report)
+    assert words in "\n".join(report.problems)
+
+
+def _ring(garden, number):
+    return garden["features"][number]["geometry"]["coordinates"][0]
+
+
+def _first(garden, kind):
+    return next(f["properties"] for f in garden["features"] if f["properties"]["kind"] == kind)
+
+
+@pytest.fixture
+def garden():
+    """The walled garden without its orchards, which need the laser survey."""
+    pytest.importorskip("rasterio")
+    from pipeline.landscape.gardens import Garden
+
+    garden = Garden(GARDEN, Place(PLACES / "clumber-park").library)
+    garden.features = [f for f in garden.features if f["properties"]["kind"] != "orchard"]
+    return garden
+
+
+def test_plants_stand_in_their_beds(garden):
+    plants = garden.planting(None, None)
+    left, top, right, bottom = garden.box(garden.of_kind("outline")[0])
+    places = np.array([plant[1:3] for plant in plants])
+    assert len(plants) > 1000
+    assert (places > (left - 1, top - 1)).all() and (places < (right + 1, bottom + 1)).all()
+    assert garden.planting(None, None) == plants, "it has to come out the same every time"
+
+
+def test_changing_one_bed_leaves_the_others(garden):
+    before = garden.planting(None, None)
+    border = next(f for f in garden.features if f["id"] == "double-herbaceous-border-1")
+    garden.features = [f for f in garden.features if f is not border]
+    after = garden.planting(None, None)
+    assert len(after) < len(before) and set(after) < set(before)
+
+
+def test_low_plants_are_at_the_front(garden):
+    """The border faces the path to its right, so that is the front."""
+    garden.features = [f for f in garden.features if f["id"] == "double-herbaceous-border-1"]
+    across, height = np.array([(plant[1], plant[3]) for plant in garden.planting(None, None)]).T
+    middle = np.median(across)
+    assert height[across > middle].mean() < 0.75 * height[across < middle].mean()
+
+
+def test_the_garden_format_is_upgraded_too():
+    assert newest("garden") == json.loads(GARDEN.read_text())["format"]

@@ -1,0 +1,199 @@
+"""Paints the ground: satellite colour, made sharp with the brightness of the laser survey, with the surfaces that
+OpenStreetMap knows about, lit by the sun. Two pictures are made, one of the ground under the trees and one from above.
+"""
+
+import math
+
+import numpy as np
+from scipy import ndimage
+from scipy.spatial import cKDTree
+from shapely.geometry import LineString, box as rectangle
+
+from . import gardens
+from .grids import as_bytes, burn, colour, filled, noise
+from .osm import Osm
+
+WIDTHS = {
+    "motorway": 11, "motorway_link": 7, "trunk": 8, "trunk_link": 6, "primary": 8, "secondary": 7, "tertiary": 6, "unclassified": 5,
+    "residential": 5, "living_street": 5, "service": 3.6, "track": 2.8, "bridleway": 2.2, "cycleway": 2.4, "footway": 1.7,
+    "path": 1.2, "steps": 1.8, "pedestrian": 3,
+}  # fmt: skip
+# Drawn in this order. Grass paths are left as the satellite shows them.
+SURFACES = {"dirt": "#94805f", "gravel": "#b3a588", "sett": "#8d8880", "wood": "#8d7a5f", "asphalt": "#74736f"}
+MEANING = {
+    "asphalt": ("asphalt", "paved", "chipseal", "concrete"),
+    "gravel": ("compacted", "gravel", "fine_gravel", "unpaved", "pebblestone"),
+    "dirt": ("dirt", "ground", "earth", "mud"),
+    "sett": ("sett", "paving_stones", "cobblestone"),
+    "wood": ("wood",),
+    "grass": ("grass",),
+}
+USUAL = {"cycleway": "gravel", "footway": "gravel", "track": "gravel", "path": "dirt", "bridleway": "dirt", "steps": "dirt"}
+WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
+LITTER, MOSS = "#5d5236", "#56642f"
+SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.90], [0.52, 0.58, 0.68]))
+
+
+def run(job):
+    """Writes ground, above and wood pictures for the whole place and its core, and one of each garden."""
+    osm, seasons, trees = (
+        Osm(job.downloads / "osm.json"),
+        np.load(job.downloads / "satellite.npz"),
+        np.load(job.work / "trees.npz"),
+    )
+    satellite = seasons["spring"] * 0.5 + seasons["summer"] * 0.5
+    for name, box, size, laser in (("whole", job.extent, 1, "laser.npz"), ("core", job.core, 0.5, "laser-core.npz")):
+        survey = dict(np.load(job.work / laser))
+        painted, wood, water = _painted(job, osm, satellite, survey, box, size)
+        crowns = smooth_canopy(survey["canopy"])
+        lit = _lit(painted, survey, crowns, water, size, job.settings["sun"])
+        np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
+        np.save(job.work / f"{name}-wood.npy", as_bytes(wood))
+        seen = _crowns(job, lit, survey["ground"], crowns, water, trees, box, size)
+        np.save(job.work / f"{name}-above.npy", as_bytes(seen))
+    for garden in gardens.of(job.place):
+        picture, shown = garden.paint(job, lit, survey["brightness"])
+        np.savez(job.work / f"garden-{garden.name}.npz", picture=as_bytes(picture), shown=as_bytes(shown))
+
+
+def natural_colour(bands):
+    """Satellite brightness as a picture from 0 to about 1, the way an eye would see it."""
+    dark, bright = (np.array(v, "f4")[:, None, None] for v in ([60, 90, 70], [2050, 2010, 1800]))
+    return (np.maximum(bands[:3] - dark, 0) / bright).clip(0, 1.15) ** 0.56
+
+
+def smooth_canopy(canopy):
+    return ndimage.gaussian_filter(ndimage.grey_closing(canopy.clip(0, 42), size=(3, 3)), 0.8)
+
+
+def _painted(job, osm, satellite, survey, box, size):
+    """The ground without any light on it, with how wooded and how wet each cell is."""
+    canopy = survey["canopy"]
+    shape, extent = canopy.shape, job.extent
+    top, left = round((extent[3] - box[3]) / 5), round((box[0] - extent[0]) / 5)
+    part = np.s_[top : top + round(shape[0] * size / 5), left : left + round(shape[1] * size / 5)]
+
+    def stretched(layer):
+        return ndimage.zoom(layer[part], 5 / size, order=1, mode="nearest", grid_mode=True)
+
+    picture = np.stack([ndimage.gaussian_filter(stretched(layer), 5 / size) for layer in natural_colour(satellite)])
+    red, infrared = satellite[0], satellite[3]
+    leaf = stretched((infrared - red) / (infrared + red + 1))
+    growing = 0.35 * ((leaf - 0.25) / 0.3).clip(0, 1)
+    picture = picture * (1 - growing) + picture.mean(0) * np.array([1, 1.06, 0.66], "f4")[:, None, None] * growing
+
+    bright = _against_surroundings(survey, size)
+    picture = picture * (1 + (bright - 1) * 0.3)
+    small, large = noise(shape, 1.6 / size, 2), noise(shape, 6 / size, 1)
+    # Open ground that is dark to the laser is a path, soil or tarmac.
+    bare = 0.62 * ((0.66 - bright) / 0.3).clip(0, 1) * (canopy < 1) * ((leaf - 0.25) / 0.45).clip(0, 1)
+    picture = picture * (1 - bare) + colour(EARTH) * (0.9 + 0.072 * noise(shape, 2 / size, 3)) * bare
+    wood = ndimage.gaussian_filter((canopy > 3).astype("f4"), 2.2 / size).clip(0, 1)
+    moss = (0.5 + 0.28 * large).clip(0, 1)
+    floor = (colour(LITTER) * (1 - moss) + colour(MOSS) * moss) * (1 + 0.1 * small)
+    picture = picture * (1 - 0.86 * wood) + floor * 0.86 * wood
+    picture *= 1 + 0.03 * small + 0.018 * noise(shape, 0.7 / size, 5)
+
+    here = rectangle(*box)
+    for surface, shapes in _surfaces(osm).items():
+        drawn = burn([s for s in shapes if s.intersects(here)], box, size).astype("f4")
+        drawn = ndimage.gaussian_filter(drawn, 0.45 / size) * (0.55 if surface == "dirt" else 0.86)
+        picture = picture * (1 - drawn) + colour(SURFACES[surface]) * (1 + 0.05 * small) * drawn
+    wet = burn([s for s in osm.water().values() if s.intersects(here)], box, size).astype("f4")
+    wet = ndimage.gaussian_filter(wet, 0.6 / size)
+    picture = picture * (1 - wet) + colour(WATER) * (1 + 0.03 * large) * wet
+    built = 0.7 * burn([s for s in osm.buildings().values() if s.intersects(here)], box, size).astype("f4")
+    return picture * (1 - built) + colour(UNDER_BUILDINGS) * built, wood, wet
+
+
+def _against_surroundings(survey, size):
+    """The laser's brightness, compared with the open ground within about 14 m. Each flight is only compared with itself."""
+    brightness, open_ground = filled(survey["brightness"], 1.5), survey["canopy"] < 1.2
+    result = np.ones(brightness.shape, "f4")
+    for number in np.unique(survey["flight"]):
+        mine = survey["flight"] == number
+        usable = mine & open_ground
+        if not usable.any():
+            continue
+        weight = ndimage.gaussian_filter(usable.astype("f4"), 14 / size) + 1e-3
+        around = ndimage.gaussian_filter(np.where(usable, brightness, 0), 14 / size) / weight
+        usual = np.median(brightness[usable])
+        result[mine] = (brightness / np.maximum(around, usual * 0.55)).clip(0, 1.6)[mine]
+    return ndimage.gaussian_filter(result, 0.35 / size)
+
+
+def _surfaces(osm):
+    """Roads, paths and car parks as shapes, by what they are made of."""
+    found = {surface: [] for surface in SURFACES}
+    for way in osm.ways:
+        tags = osm.tags[way]
+        road, area = tags.get("highway"), osm.closed(way) and (tags.get("area") == "yes" or "area:highway" in tags)
+        if tags.get("amenity") == "parking" and osm.closed(way):
+            found["asphalt" if tags.get("surface") == "asphalt" else "gravel"].append(osm.area(way))
+        elif area and (road or "area:highway" in tags):
+            found["gravel"].append(osm.area(way))
+        elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":
+            surface = next((name for name, words in MEANING.items() if tags.get("surface") in words), USUAL.get(road, "asphalt"))
+            if surface in found:
+                found[surface].append(LineString(osm.line(way)).buffer(_width(tags) / 2, cap_style="round"))
+    return found
+
+
+def _width(tags):
+    try:
+        return float(tags["width"])
+    except (KeyError, ValueError):
+        return WIDTHS[tags["highway"]] * (0.8 if tags.get("service") in ("parking_aisle", "driveway") else 1)
+
+
+def _lit(picture, survey, crowns, water, size, sun):
+    """Sunlight with shadows, and light from the sky. Under trees it is dim, but still light enough to see the floor."""
+    ground, azimuth, altitude = survey["ground"], math.radians(sun["azimuth"]), math.radians(sun["altitude"])
+    shadow = _shadow(ground + crowns, ground, size, azimuth, altitude)
+    down, right = np.gradient(ndimage.gaussian_filter(ground, 0.6 / size), size)
+    down, right = down * 1.6, right * 1.6  # slopes drawn steeper than they are, so that they show
+    facing = (-right * math.sin(azimuth) + down * math.cos(azimuth)) * math.cos(altitude) + math.sin(altitude)
+    facing = (facing / np.sqrt(right**2 + down**2 + 1) / math.sin(altitude)).clip(0.4, 1.5)
+    tall = crowns.clip(0, 20)
+    sky = 1 - 0.42 * (ndimage.gaussian_filter(tall, 3.5 / size) / 9).clip(0, 1)
+    sky -= 0.22 * (ndimage.gaussian_filter(tall, 1.2 / size) / 5).clip(0, 1)
+    under = ndimage.gaussian_filter((survey["canopy"] > 3).astype("f4"), 1.5 / size)
+    shadow, sky = shadow * (1 - 0.42 * under), sky + (1 - sky) * 0.6 * under
+    light = SUNLIGHT * facing * (1 - 0.66 * shadow) * 0.72 + SKYLIGHT * sky * 0.52
+    return picture * (light * (1 - water) + 0.9 * water) * 1.02
+
+
+def _shadow(surface, ground, size, azimuth, altitude):
+    """How much of each cell is in shadow, found by stepping towards the sun."""
+    step, rows, columns = max(size, 0.5), *ground.shape
+    shadow = np.zeros(ground.shape, "f4")
+    for i in range(1, int(36 / math.tan(altitude) / step)):  # nothing here is more than 36 m tall
+        right, down = (round(v * i * step / size) for v in (math.sin(azimuth), -math.cos(azimuth)))
+        here = np.s_[max(0, -down) : rows - max(0, down), max(0, -right) : columns - max(0, right)]
+        there = np.s_[max(0, down) : rows - max(0, -down), max(0, right) : columns - max(0, -right)]
+        above = surface[there] - i * step * math.tan(altitude) - ground[here]
+        np.maximum(shadow[here], ((above - 0.25) / 1.2).clip(0, 1), out=shadow[here])
+    return ndimage.gaussian_filter(shadow, 0.7 / size)
+
+
+def _crowns(job, picture, ground, crowns, water, trees, box, size):
+    """What a plane would see: the ground with every crown on it in the colour of its kind."""
+    plants = job.place.library.plants
+    near = (trees["x"] > box[0] - 10) & (trees["x"] < box[2] + 10) & (trees["y"] > box[1] - 10) & (trees["y"] < box[3] + 10)
+    leaves = np.array([colour(plants[kind]["colours"]["summer"]).ravel() for kind in trees["kinds"].tolist()], "f4")
+    tint = 1 + 0.09 * np.random.default_rng(4).normal(0, 1, (near.sum(), 1)).astype("f4")
+    colours = leaves[trees["kind"][near]] * tint
+    high = crowns > 1.6
+    row, column = np.nonzero(high)
+    middles = np.c_[box[0] + (column + 0.5) * size, box[3] - (row + 0.5) * size]
+    _, nearest = cKDTree(np.c_[trees["x"][near], trees["y"][near]]).query(middles, workers=-1)
+    sun = job.settings["sun"]
+    azimuth, altitude = math.radians(sun["azimuth"]), math.radians(sun["altitude"])
+    down, right = np.gradient(ndimage.gaussian_filter(ground + crowns, 0.5 / size), size)
+    light = (-right * math.sin(azimuth) + down * math.cos(azimuth)) * math.cos(altitude) + 1.48 * math.sin(altitude)
+    light = 0.55 + 0.75 * (light / np.sqrt(right**2 + down**2 + 2.2)).clip(0, 1.3)
+    light *= 1 - 0.55 * (ndimage.gaussian_filter(crowns, 4 / size) - crowns).clip(0, 9) / 9
+    painted = np.zeros_like(picture)
+    painted[:, row, column] = colours[nearest].T
+    shown = ndimage.gaussian_filter(high.astype("f4"), 0.7 / size) * (1 - water)
+    return picture * (1 - shown) + painted * light * 1.05 * shown

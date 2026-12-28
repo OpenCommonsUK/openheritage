@@ -4,6 +4,7 @@
   "scientificName": "Paeonia",
   "group": "flower",
   "form": "mound",
+  "height": 0.8,
   "leaf": "broad",
   "colours": {"spring": "#7d8a4a", "summer": "#56783a", "autumn": "#9a5a3c", "winter": null},
   "bark": "#6a5a48",

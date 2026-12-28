@@ -4,6 +4,7 @@
   "scientificName": "Rheum × hybridum",
   "group": "vegetable",
   "form": "bigleaf",
+  "height": 0.78,
   "leaf": "big",
   "colours": {"spring": "#7d9d46", "summer": "#5f8038", "autumn": "#8f8a45", "winter": null},
   "bark": "#b2404a"

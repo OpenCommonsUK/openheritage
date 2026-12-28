@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "grotto",
-  "geometry": {"type": "Point", "coordinates": [-1.06975074, 53.2588224]},
+  "geometry": {"type": "Point", "coordinates": [-1.06974967, 53.25884182]},
   "properties": {
     "name": "The Grotto",
     "group": "Buildings",

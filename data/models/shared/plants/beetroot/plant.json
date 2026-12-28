@@ -4,6 +4,7 @@
   "scientificName": "Beta vulgaris",
   "group": "vegetable",
   "form": "rosette",
+  "height": 0.35,
   "leaf": "veg",
   "colours": {"spring": null, "summer": "#6b7a3e", "autumn": "#7a5040", "winter": null},
   "bark": "#6a5a48"

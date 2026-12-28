@@ -196,7 +196,7 @@ def every_file():
         yield from ((path, kind) for path in sorted((SHARED / folder).glob(f"*/{name}")))
     for place in sorted(PLACES.iterdir()):
         yield from ((place / name, kind) for name, kind in PLACE_FILES.items() if (place / name).exists())
-        for folder, kind in (("buildings", "building"), ("former", "former-building")):
+        for folder, kind in (("buildings", "building"), ("former", "former-building"), ("gardens", "garden")):
             yield from ((path, kind) for path in sorted((place / folder).glob("*.geojson")))
 
 

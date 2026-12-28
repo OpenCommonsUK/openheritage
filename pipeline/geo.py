@@ -1,12 +1,12 @@
 """Between longitude and latitude, used in every file, and British National Grid metres, used to build."""
 
 import numpy as np
+from convertbng.cutil import convert_osgb36_to_ll, convert_to_osgb36
 from pyproj import Transformer
 
-# Written out in full so that every machine gets the same answer, with or without extra grid files.
-# It is Ordnance Survey's seven-parameter shift, good to about 3 metres on the ground. Everything in
-# a place goes through it, so things stay where they are relative to each other.
-_TO_GRID = Transformer.from_pipeline(
+# Longitude and latitude to the grid without Ordnance Survey's table of corrections, good to about 3 metres.
+# Only used out at sea, where the table (OSTN15) has no answer.
+_ROUGH = Transformer.from_pipeline(
     "+proj=pipeline "
     "+step +proj=unitconvert +xy_in=deg +xy_out=rad "
     "+step +proj=push +v_3 "
@@ -21,17 +21,23 @@ DECIMALS = 8  # of a degree, about a millimetre
 
 
 def to_grid(points):
-    """[longitude, latitude] pairs to eastings and northings."""
-    points = np.asarray(points, float)
-    x, y = _TO_GRID.transform(points[..., 0], points[..., 1])
-    return np.stack([x, y], -1)
+    """[longitude, latitude] pairs to eastings and northings, the way Ordnance Survey defines them."""
+    return _converted(points, convert_to_osgb36, "FORWARD")
 
 
 def to_lonlat(points):
     """Eastings and northings to [longitude, latitude] pairs, rounded for a file."""
+    return np.round(_converted(points, convert_osgb36_to_ll, "INVERSE"), DECIMALS).tolist()
+
+
+def _converted(points, exact, direction):
     points = np.asarray(points, float)
-    lon, lat = _TO_GRID.transform(points[..., 0], points[..., 1], direction="INVERSE")
-    return np.round(np.stack([lon, lat], -1), DECIMALS).tolist()
+    x, y = points[..., 0].ravel(), points[..., 1].ravel()
+    found = np.stack(exact(x, y), -1)
+    missing = np.isnan(found).any(-1)
+    if missing.any():
+        found[missing] = np.stack(_ROUGH.transform(x[missing], y[missing], direction=direction), -1)
+    return found.reshape(points.shape)
 
 
 def compass(degrees):

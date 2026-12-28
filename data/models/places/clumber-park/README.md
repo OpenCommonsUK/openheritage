@@ -49,4 +49,10 @@ These are in [guide.geojson](guide.geojson).
 - Cascade (`cascade`)
 - Lake weir (`weir`)
 
+## Laid out in detail
+
+Every bed, path and plant in these gardens has been drawn by hand.
+
+- Walled kitchen garden ([walled-garden](gardens/walled-garden.geojson))
+
 Another 82 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

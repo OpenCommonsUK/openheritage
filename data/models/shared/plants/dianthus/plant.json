@@ -4,6 +4,7 @@
   "scientificName": "Dianthus",
   "group": "flower",
   "form": "mat",
+  "height": 0.3,
   "leaf": "blade",
   "colours": {"spring": "#9bb09a", "summer": "#92a792", "autumn": "#8fa18d", "winter": "#8a9a88"},
   "bark": "#6a5a48",
