@@ -65,8 +65,7 @@ async function words() {
   $('names').hidden = !others.length;
   $('lead').textContent = `${D.description} Tap any building, path, wood or tree to find out what it is.`;
   const official = (D.websites || []).map(website);
-  if (official.length)
-    $('websites').replaceChildren(official.length > 1 ? 'Official websites: ' : 'Official website: ', many(official));
+  if (official.length) $('websites').replaceChildren(many(official));
   $('websites').hidden = !official.length;
   $('map').setAttribute('aria-label', `3D map of ${D.name}`);
   lists();
@@ -197,8 +196,9 @@ async function start() {
     : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260 };
   far();
   map.addLayer(layer);
+  const scones = D.organisations?.some((o) => o.id === 'national-trust');
   const [w, fe, tags] = await Promise.all([
-    loadScene(opt, D, () => step('Putting up the buildings')),
+    loadScene(opt, D, (done) => step(done !== 'water' && scones ? 'Baking the scones' : 'Putting up the buildings')),
     json('landscape/features.json'),
     json('landscape/buildings.json'),
   ]);
