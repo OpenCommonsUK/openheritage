@@ -125,7 +125,7 @@ The map draws the ground from a height every 2 metres, which is too coarse for a
 | `kind` | What is drawn |
 | --- | --- |
 | `columns` | Every stone of a pavement or bank of columns. `width` is how far it is across one, on average, and decides how many there are |
-| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre. Give it a `width` only where the whole face is tall columns, side by side |
+| `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre. Give it a `width` only where the face is tall columns, side by side, and a `height` if they stop below broken rock |
 
 - **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
 - **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.

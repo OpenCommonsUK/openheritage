@@ -115,6 +115,15 @@
       "used_for": "Architect, date and idea of the visitor centre",
       "license": "facts-only",
       "accessed": "2026-12-28"
+    },
+    {
+      "name": "queens-belfast-causeway-scan",
+      "title": "Laser scan of the Causeway's path and cliffs, from Andrew Bratton's thesis on digital documentation for integrated hazard assessment",
+      "path": "https://pure.qub.ac.uk/en/studentTheses/digital-documentation-for-integrated-hazard-assessment-and-sustai/",
+      "publisher": "Queen's University Belfast",
+      "used_for": "What is usual for columns here: how wide the Organ’s are and how much they lean, and how hollow the tops of stones are. No positions, outlines or heights were taken from it",
+      "license": "facts-only",
+      "accessed": "2026-12-29"
     }
   ],
   "resources": [

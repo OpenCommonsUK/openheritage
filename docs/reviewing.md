@@ -2,6 +2,8 @@
 
 ## Start with the report
 
+A pull request from a fork waits until you press "Approve workflows to run" on its page. Look at what it changes first. If it touches more than `data/`, read that part before you press it.
+
 Every pull request that changes a place gets a comment with a link to a report, a few minutes after its checks begin. It opens in the browser, if you are signed in to GitHub. It has:
 
 - **what to look at first**, such as a building that doesn't match the laser survey, or that nothing can check
@@ -26,5 +28,14 @@ The check covers the format, licences, sizes and ids. These need a person.
 5. **Does it agree with the survey?** For a place with a laser survey, the pull request should explain every ✗ in the report.
 6. **Is it one place?** Shared materials, parts, schemas and code should come separately.
 7. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
+
+## After merging a new place
+
+Merging [publishes it by itself](publishing.md#what-happens-after-a-merge), in about 15 minutes.
+
+1. Open `openheritage.uk/place/<slug>` and look at the whole place, each thing in its guide and its sources.
+2. Add its picture for the front page, and the one for links that people share, as [publishing.md](publishing.md#the-site) says. Contributors don't make these.
+
+## Changes that affect everything
 
 Pull requests that change `data/models/shared/`, `schemas/`, `pipeline/`, `site/`, `worker/` or `.github/` affect everything, so look at the previews of several buildings and read the code. Never run code from a pull request before reading it. OpenSCAD files are the exception, as long as `pipeline` runs them: it keeps them [away from the computer](formats.md#why-shapes-are-in-openscad). Don't open a stranger's in the OpenSCAD app without reading it. Once merged, code in `.github/`, `pipeline/` and the `requirements` files can use [the key that publishes](publishing.md). Code in `site/` and `worker/` is live on openheritage.uk as soon as it is merged.

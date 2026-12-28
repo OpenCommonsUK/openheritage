@@ -15,6 +15,7 @@ from .place import (
     DATA,
     ORGANISATIONS,
     OTHER_ID,
+    PICTURES,
     PLACE_LIST,
     PLACES,
     ROOT,
@@ -307,6 +308,8 @@ def check_place(folder, report):
             "needs 'websites', now that it has a model: its page for visitors on the website of whoever runs it",
             place.slug,
         )
+    if not (picture := PICTURES / f"{place.slug}.webp").exists():
+        report.problem(picture, f"is missing. The front page shows it. Make it with: python3 -m pipeline cover {place.slug}")
     check_sources(folder / "datapackage.json", place.package, report)
     check_tables(place, report)
     check_ids(place, report)
@@ -428,6 +431,8 @@ def check_rocks(place, report):
             report.problem(
                 path, f"is a cliff of {tags['rock']}, so take out its 'width'. Only basalt is drawn with columns", where
             )
+        if "height" in tags and (columns or "width" not in tags):
+            report.problem(path, "has a 'height', which is only for the columns of a cliff with a 'width'", where)
         inside, name = (core, "core") if columns else (whole_place, "extent")
         if found is not None and not inside.contains(transform(found, place.grid.to_grid)):
             report.problem(path, f"is outside the place's {name!r}. Longitude comes before latitude", where)
