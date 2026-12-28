@@ -129,6 +129,23 @@ def test_a_band_of_another_rock_goes_before_the_cliff_that_it_is_in(cliff):
     assert painted[0, 100, 20] < 0.4 and painted[0, 100, 80] > 0.7
 
 
+def test_a_cliff_can_have_a_colour_of_its_own(cliff):
+    cliff.place.rocks[0]["properties"] |= {"rock": "mudstone", "colour": "#ff0000"}
+    red, green, blue = cliffs.paint(cliff.place, np.full((3, 200, 200), 0.5, "f4"), cliff.ground, cliff.box, 1)[:, 100, 50]
+    assert red > 0.8 and green < 0.2 and blue < 0.2
+
+
+def test_bare_soil_on_a_cliff_takes_its_colour_and_grass_does_not(cliff):
+    picture = np.zeros((3, 200, 200), "f4") + np.array([0.9, 0.9, 0.8], "f4")[:, None, None]  # as a satellite sees a sunny cliff
+    picture[:, :, :40] = np.array([0.3, 0.5, 0.3])[:, None, None]
+    assert (cliffs.soil(cliff.place, picture, cliff.box, 1) == picture).all(), "the usual colour of a rock is only a guess"
+    cliff.place.rocks[0]["properties"] |= {"rock": "mudstone", "colour": "#aa4422"}
+    after = cliffs.soil(cliff.place, picture, cliff.box, 1)
+    assert after[2, 60, 70] < 0.3 and after[0, 60, 70] > 0.6, "bare soil, though it isn't steep"
+    assert np.allclose(after[:, 60, 20], picture[:, 60, 20], atol=0.01), "grass"
+    assert np.allclose(after[:, 60, 150], picture[:, 60, 150], atol=0.01), "outside the outline"
+
+
 def test_a_row_of_columns_can_stop_below_broken_rock(cliff):
     cliff.place.rocks[0]["properties"] |= {"rock": "basalt", "width": 0.7}
     assert (cliffs.tops(cliff.place, cliff.ground, cliff.box, 1) == cliffs.REACH).all(), "they go all the way up"
@@ -221,8 +238,10 @@ def test_good_rocks_pass(folder):
         (lambda f: f["features"][0]["properties"].update(width=0.01), "0.2"),
         (lambda f: f["features"][0]["properties"].pop("width"), "needs 'width'"),
         (lambda f: f["features"][0]["properties"].update(kind="cliff", rock="chalk"), "take out its 'width'"),
+        (lambda f: f["evidence"].update(size={"basis": "guess"}), "size"),
+        (lambda f: f["features"][0]["properties"].update(colour="#a5613f"), "needs to say how 'colour' is known"),
+        (lambda f: f["features"][0]["properties"].update(colour="red"), "red"),
         (lambda f: f["features"][0]["properties"].update(height=12), "only for the columns of a cliff with a 'width'"),
-        (lambda f: f["evidence"].update(colour={"basis": "guess"}), "colour"),
     ],
 )
 def test_mistakes_in_rocks(folder, edit, words):

@@ -1,6 +1,7 @@
 """The landscape: which steps are done again, and how a garden is planted."""
 
 import json
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -225,6 +226,30 @@ def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
     assert np.abs(moved[:, 0] - 462205).max() < 0.8
 
 
+def test_waves_in_the_survey_become_a_sea_bed():
+    from pipeline.landscape.laser import under_the_sea
+
+    ground = np.full((200, 300), 20, "f4")
+    ground[:, 150:] = -2 + np.random.default_rng(1).normal(0, 0.1, (200, 150))  # the sea
+    ground[50:60, 20:30] = -2  # a pit inland
+    surface = ground.copy()
+    surface[:, 200] += 1  # a wave
+    bed, top = under_the_sea(ground, surface, -1.5, 1)
+    assert (bed[:, 150:] < -1.5).all() and bed[100, 290] == pytest.approx(-4.5, abs=0.2)
+    assert (top[:, 150:] == bed[:, 150:]).all(), "nothing stands on the sea"
+    assert (bed[:, :150] == ground[:, :150]).all()
+
+
+def test_a_long_walk_is_cut_at_the_edge_of_the_place():
+    from pipeline.landscape.features import _walk
+
+    lines = {1: np.array([[50.0, 50], [150, 50]]), 2: np.array([[0.0, 90], [40, 90]])}
+    osm = SimpleNamespace(tags={}, ways=lines, line=lines.get, members={"r1": [(1, ""), (2, ""), (3, "")], "r2": [(1, "")]})
+    job = SimpleNamespace(extent=[0, 0, 100, 100], origin=np.array([0, 0]))
+    east = lambda walk: max(x for part in _walk(job, osm, {"osm": walk, "name": "Walk"})["parts"] for x in part[::2])
+    assert east("r1") == 100 and east("r2") == 150, "a walk that is all here may leave and come back"
+
+
 def test_the_sea_lies_over_its_bed():
     from pipeline.landscape.tiles import _under_sea
 
@@ -238,8 +263,6 @@ def test_the_sea_lies_over_its_bed():
 
 
 def test_the_map_is_told_how_high_the_sea_is():
-    from types import SimpleNamespace
-
     from pipeline.landscape.features import _water
 
     assert _water(SimpleNamespace(settings={"sea": -0.3}), None, None) == {"level": 0, "v": [], "i": [], "sea": -0.3}
@@ -248,8 +271,6 @@ def test_the_map_is_told_how_high_the_sea_is():
 
 def _river(tmp_path):
     """A pond 100 m long whose far half is 1 m lower, below a weir, then a river that falls 4 m in 200 m."""
-    from types import SimpleNamespace
-
     from pipeline.landscape.osm import Osm
 
     corners = {1: (0, 40), 2: (100, 40), 3: (100, 60), 4: (0, 60), 5: (50, 42), 6: (50, 58), 7: (300, 40), 8: (300, 60)}

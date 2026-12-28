@@ -67,7 +67,7 @@
     },
     "sea": {
       "type": "number",
-      "description": "How high to draw the sea, in metres from the same zero as the laser survey. Use the height that the survey found it at, so that the shore is where the aerial photograph has it. Leave it out inland."
+      "description": "How high to draw the sea, in metres from the same zero as the laser survey. Use the height that the survey found it at, so that the shore is where the aerial photograph has it. In England that is the shore in the satellite pictures. Leave it out inland."
     },
     "photos": {
       "type": "object",
