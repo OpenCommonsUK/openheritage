@@ -1,7 +1,7 @@
 // Which place this is, and where its files are.
 export const PLACE = decodeURIComponent(location.pathname.split('/')[2]); // openheritage.uk/place/clumber-park
-// Set this to 'https://github.com/OpenCommonsUK/openheritage' when the repository is public, to show "Suggest a fix".
-export const REPOSITORY = null;
+// Where "Suggest a fix" goes. A copy of the site that takes no suggestions can set it to null, which leaves the link out.
+export const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
 // On openheritage.uk the built files come straight from R2 at files.openheritage.uk, which worker/index.js says in the page.
 const { files, latest: told } = document.documentElement.dataset;
 const HOME = new URL(`/place/${encodeURIComponent(PLACE)}/`, files || location.origin);
