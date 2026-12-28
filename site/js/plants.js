@@ -566,6 +566,16 @@ export async function loadPlants(opt, library) {
     visible: true,
     opt,
     mat,
+    rehearse() {
+      // one plant of every shape, for the first drawing
+      for (const s of slots) {
+        grow(s, 1);
+        s.a.set(A.subarray(0, 4));
+        s.b.set(B.subarray(0, 4));
+        s.geo.instanceCount = 1;
+        s.mesh.visible = true;
+      }
+    },
     update(planes, eye) {
       // choose what to draw and how finely
       for (const s of slots) s.n = 0;
