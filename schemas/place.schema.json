@@ -59,9 +59,11 @@
       "additionalProperties": false
     },
     "water": {
-      "type": "string",
-      "pattern": "^[wr][1-9][0-9]*$",
-      "description": "The OpenStreetMap id of the lake to draw as still water."
+      "description": "The OpenStreetMap ids of the lakes, ponds and rivers to draw, which have to be mapped as areas. One id can go without a list.",
+      "anyOf": [
+        {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
+        {"type": "array", "items": {"type": "string", "pattern": "^[wr][1-9][0-9]*$"}, "minItems": 1, "uniqueItems": true}
+      ]
     },
     "sea": {
       "type": "number",

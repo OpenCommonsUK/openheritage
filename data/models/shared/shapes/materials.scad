@@ -37,6 +37,7 @@ MATERIALS = [
   ["tracery-window", [0.347, 0.376, 0.417]],
   ["weathered-stone", [0.766, 0.727, 0.625]],
   ["white-paint", [0.928, 0.912, 0.866]],
+  ["white-water", [0.816, 0.851, 0.843]],
 ];
 PARTS = [];  // the build lists the building's parts here, and in DRAW those it wants
 DRAW = [];

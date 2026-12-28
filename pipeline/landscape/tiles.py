@@ -241,8 +241,8 @@ def _seasons(job, osm):
     wood = np.load(job.work / "whole-wood.npy").astype("f4") / 255
     wood = ndimage.uniform_filter(wood, 10)[5::10, 5::10]
     lake = np.zeros(wood.shape, bool)
-    if "water" in job.settings:
-        lake = burn([osm.area(job.settings["water"]).buffer(12)], job.extent, 10) > 0
+    if water := osm.drawn_water(job.settings, job.extent):
+        lake = burn([shape.buffer(12) for shape in water], job.extent, 10) > 0
     for name, suffix, step in (("near", "", 2), ("wide", "-around", 4)):
         small = {
             season: np.stack([ndimage.gaussian_filter(b, step / 2)[step // 2 :: step, step // 2 :: step] for b in bands[:3]])
@@ -269,8 +269,8 @@ def _save_change(path, change):
 def _heights(job):
     """The land every 2 m in the place, every 100 m around it, and about every kilometre in the rest of the country."""
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 2)[1::2, 1::2]
-    if "water" in job.settings:  # a lake bed, so that the water doesn't lie level with its own surface
-        lake = burn([Osm(job.downloads / "osm.json", job.grid).area(job.settings["water"])], job.extent, 2) > 0
+    if "water" in job.settings:  # a bed, so that the water doesn't lie level with its own surface
+        lake = burn(Osm(job.downloads / "osm.json", job.grid).drawn_water(job.settings, job.extent), job.extent, 2) > 0
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
     if columns := rocks.shapes(job.place):
         ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)

@@ -218,6 +218,7 @@ A square bar between two points in the air, each [x, y, z].
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |
+| `white-water` | Water falling over a weir or a waterfall |
 
 ## Shared parts
 
