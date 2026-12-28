@@ -75,7 +75,7 @@ def _label(value):
     if not isinstance(value, dict):
         return None
     properties = value.get("properties") or {}
-    return value.get("id") or properties.get("osm") or (f'"{value["name"]}"' if "name" in value else None)
+    return value.get("id") or properties.get("osm") or properties.get("openmap_local") or (f'"{value["name"]}"' if "name" in value else None)
 
 
 def _words(error):

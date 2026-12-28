@@ -35,7 +35,7 @@ def preview(place, building, parts=None, seen_from=()):
     `seen_from` lists places to stand, on the grid with their height, for `picture` to look at the building from.
     """
     scene = Scene(place)
-    for osm in building.osm:
+    for osm in building.outlines:
         if osm in place.surveyed and not parts:
             scene.surveyed(osm)
     scene.building(building, parts)
@@ -69,7 +69,7 @@ def _draw_neighbours(place, building, scene):
     for osm, parts in place.surveyed.items():
         corner = parts[0]["geometry"]["coordinates"]
         corner = corner if parts[0]["geometry"]["type"] == "Point" else corner[0][0]
-        if osm not in building.osm and np.hypot(*(np.array(place.grid.to_grid(corner)) - here)) < AROUND:
+        if osm not in building.outlines and np.hypot(*(np.array(place.grid.to_grid(corner)) - here)) < AROUND:
             scene.surveyed(osm)
     for other in place.buildings:
         if (

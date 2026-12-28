@@ -231,7 +231,7 @@ export function describe(id) {
     rows = [],
     bi = B ? B.ids.findIndex((k) => k === id || k.startsWith(id + '/')) : -1;
   const own = f?.properties || t;
-  let k = info?.listing && !t.building ? 'Listed building' : kind(own);
+  let k = info?.listing && !t.building ? 'Listed building' : /^os-\d/.test(id) ? 'Building' : kind(own);
   if (LEAF[own.leaf_type] && /Wood|Plantation/.test(k)) k = LEAF[own.leaf_type] + ' ' + k.toLowerCase();
   const nm = info?.name || own.name || own['addr:housename'] || l[0]?.name || null,
     title = nm || k;
