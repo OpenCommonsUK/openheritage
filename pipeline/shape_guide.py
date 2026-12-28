@@ -53,6 +53,17 @@ Use `part()` when there is something to say about one piece of a building that i
 
 A part that has gone from a standing building stays in that building's file, with an `end_date`. A whole building that has gone goes in `former/`.
 
+## Rooms, caves and passages
+
+A part whose `where` is `inside` or `underground` is a room, and the map shows it when a visitor presses "See inside". **Draw the space in it, not its walls.** The map turns that shape inside out, so that its sides become the walls, floor and ceiling, and leaves out whichever wall is in the way. Pillars, benches and altars are cut out of the space with `difference()`, and so stand in the room. Rooms that open into each other are one shape, and a doorway is a space too.
+
+```openscad
+part("cellar") difference() {
+  material("cut-rock") box([1, 1, -4], [7, 4, -1]);
+  material("ashlar") translate([4, 2.5, -4.1]) cylinder(r = 0.3, h = 3.2, $fn = 12);  // a pillar
+}
+```
+
 ## Using the OpenSCAD app
 
 You don't need it, because `preview` draws the file. If you like to see changes as you type, tell the app where the library is by setting `OPENSCADPATH` to `data/models/shared/shapes`, and use a [recent snapshot](https://openscad.org/downloads.html#snapshots), because the last stable release is from 2021 and very slow.

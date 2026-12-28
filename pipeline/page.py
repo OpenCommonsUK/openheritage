@@ -8,6 +8,7 @@ from shapely.geometry import shape
 from .dates import in_words
 from .outline import outline
 from .place import guesses, organisations
+from .scene import INSIDE
 
 EARTH = 40075016.68557849  # metres round the equator on the web map
 SUN = {"azimuth": 180, "altitude": 45}
@@ -119,6 +120,8 @@ def _guide(place, scene):
         else:
             low = high = place.grid.to_grid(_middle(building.feature["geometry"]))
             entry["height"] = 3
+        if building.rooms:
+            entry["inside"] = INSIDE + building.id
         entry["at"] = place.grid.to_lonlat((low[:2] + high[:2]) / 2)
         entry.setdefault("view", {"center": entry["at"], "zoom": 18, "pitch": 55, "bearing": 0})
         if building.former:

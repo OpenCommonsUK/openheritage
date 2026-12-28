@@ -154,6 +154,13 @@ class Building:
         return [p["id"] for p in here if self.former or "end_date" not in p]
 
     @property
+    def rooms(self):
+        """The parts that are inside or underground. The map shows them when a visitor asks to see inside."""
+        if self.former:
+            return []
+        return [p["id"] for p in self.parts.values() if p.get("where", "outside") != "outside" and "end_date" not in p]
+
+    @property
     def anchor(self):
         """Longitude and latitude of the model's own zero point, or of the first corner of its outline."""
         at = self.feature["geometry"]["coordinates"]

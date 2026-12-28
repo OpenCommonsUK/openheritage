@@ -44,6 +44,17 @@ Use `part()` when there is something to say about one piece of a building that i
 
 A part that has gone from a standing building stays in that building's file, with an `end_date`. A whole building that has gone goes in `former/`.
 
+## Rooms, caves and passages
+
+A part whose `where` is `inside` or `underground` is a room, and the map shows it when a visitor presses "See inside". **Draw the space in it, not its walls.** The map turns that shape inside out, so that its sides become the walls, floor and ceiling, and leaves out whichever wall is in the way. Pillars, benches and altars are cut out of the space with `difference()`, and so stand in the room. Rooms that open into each other are one shape, and a doorway is a space too.
+
+```openscad
+part("cellar") difference() {
+  material("cut-rock") box([1, 1, -4], [7, 4, -1]);
+  material("ashlar") translate([4, 2.5, -4.1]) cylinder(r = 0.3, h = 3.2, $fn = 12);  // a pillar
+}
+```
+
 ## Using the OpenSCAD app
 
 You don't need it, because `preview` draws the file. If you like to see changes as you type, tell the app where the library is by setting `OPENSCADPATH` to `data/models/shared/shapes`, and use a [recent snapshot](https://openscad.org/downloads.html#snapshots), because the last stable release is from 2021 and very slow.
@@ -126,6 +137,20 @@ A window, door or archway for `openings()`, standing on 0 and facing minus y. `d
 
 A buttress in the middle of its place on the wall. `stages` go up from the ground, each [how far it stands out, the height it ends], and each one slopes back to the next.
 
+### ruined_wall
+
+`ruined_wall(from, to, thick, tops, base = -0.5)`
+
+A ruined wall between two points on the ground, [x, y], with its thickness to the left of the way from `from` to `to`. `tops` follows its broken top, each [distance along, height], from 0 to the far end. What follows is cut out of it, drawn flat as [distance along, height], such as an `arch()` that has been moved to its place.
+
+## Stones
+
+### rough_stone
+
+`rough_stone(size, seed, taper = 0.3, slope = 0, sunk = 0.4)`
+
+An uneven stone that stands on 0, for a stone circle, a boulder or a rough marker. `size` is [how wide, how thick, how high]. `taper` is how much narrower it is at the top, from 0 to 1, and `slope` how much lower its top is at one side, in metres. `sunk` is how far it goes on below the ground. Each `seed` makes another shape, which is always the same.
+
 ## Round and pointed things
 
 ### turned
@@ -158,6 +183,7 @@ A square bar between two points in the air, each [x, y, z].
 | --- | --- |
 | `ashlar` | Smooth, finely jointed stone, for sills, cornices and copings |
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
+| `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
 | `cladding` | Grey metal cladding |
@@ -166,6 +192,7 @@ A square bar between two points in the air, each [x, y, z].
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |
+| `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-timber` | Dark stained timber |
 | `door` | Dark green panelled door. Stretched once over the opening |

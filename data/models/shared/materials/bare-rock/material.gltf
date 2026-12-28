@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "bare-rock",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2747, 0.2623, 0.2307, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Grey rock that nobody has cut, with lichen, such as a standing stone", "paint": "rock", "metres_per_repeat": [2.4, 2.4]}
+    }
+  ]
+}
