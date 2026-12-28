@@ -750,6 +750,48 @@ const disc = (n, r) => {
     q = Math.sqrt(rnd()) * r;
   return [n / 2 + Math.cos(a) * q, n / 2 + Math.sin(a) * q, a, q / r];
 };
+// Bare branches, for winter. `twigs` splits a branch again and again, each time shorter and thinner.
+// It stops where `inside` says that the crown ends.
+const twigs = (g, x, y, a, l, w, up, inside) => {
+  if (l < 9 || !inside(x, y)) return;
+  const q = (150 + rnd() * 70) | 0,
+    X = x + Math.cos(a) * l,
+    Y = y + Math.sin(a) * l,
+    b = a + (rnd() - 0.5) * 0.3;
+  g.strokeStyle = `rgb(${q},${q},${q})`;
+  g.lineWidth = Math.max(w, 1.5);
+  g.beginPath();
+  g.moveTo(x, y);
+  g.quadraticCurveTo(x + Math.cos(b) * l * 0.5, y + Math.sin(b) * l * 0.5, X, Y);
+  g.stroke();
+  const lift = (t) => t + (-Math.PI / 2 - t) * up; // twigs turn towards the light
+  twigs(g, X, Y, lift(a + (rnd() - 0.5) * 0.35), l * 0.83, w * 0.74, up, inside);
+  twigs(g, X, Y, lift(a + (rnd() < 0.5 ? -1 : 1) * (0.4 + rnd() * 0.45)), l * 0.7, w * 0.6, up, inside);
+  if (rnd() < 0.45)
+    twigs(g, x + (X - x) * 0.55, y + (Y - y) * 0.55, lift(a + (rnd() - 0.5) * 1.7), l * 0.55, w * 0.45, up, inside);
+};
+// A whole bare tree seen from the side, filling the square: how high the first limbs are, how far up the trunk
+// goes before it divides, how steeply limbs rise, and how wide the crown is at each height from 0 to 1.
+const bareTree = (first, leader, rise, limbs, wide) => (g, n) => {
+  const inside = (x, y) => y > n * 0.02 && Math.abs(x - n / 2) < n * 0.48 * wide(1 - y / n);
+  g.fillStyle = '#b4b4b4';
+  g.beginPath();
+  g.moveTo(n * 0.462, n);
+  g.lineTo(n * 0.482, n * (1 - first));
+  g.lineTo(n * 0.497, n * (1 - leader));
+  g.lineTo(n * 0.503, n * (1 - leader));
+  g.lineTo(n * 0.518, n * (1 - first));
+  g.lineTo(n * 0.538, n);
+  g.fill();
+  for (let i = 0; i < limbs; i++) {
+    const t = i / (limbs - 1),
+      z = first + (leader - first) * t,
+      side = i % 2 ? 1 : -1,
+      steep = rise + (1.35 - rise) * t * t + (rnd() - 0.5) * 0.2,
+      reach = n * 0.5 * wide(Math.min(1, z + 0.12)) * (0.75 + rnd() * 0.25);
+    twigs(g, n / 2, n * (1 - z), side > 0 ? -steep : -Math.PI + steep, reach * 0.3, 11 * (1 - t * 0.6), 0.1, inside);
+  }
+};
 const LEAVES = [
   (g, n) => {
     for (let i = 0; i < 210; i++) {
@@ -911,6 +953,18 @@ const LEAVES = [
   },
   (g, n) => {
     for (let i = 0; i < 3; i++) leaf(g, n / 2, n - 6, n * (0.92 - i * 0.06), n * 0.33, (i - 1) * 0.42, 150 + i * 40);
+  },
+  (g, n) => {
+    // a spray of twigs, growing up from the bottom
+    const inside = (x, y) => Math.hypot((x - n / 2) / 0.47, (y - n * 0.52) / 0.5) < n || y > n * 0.9;
+    for (const a of [-0.45, 0, 0.45]) twigs(g, n / 2, n, -Math.PI / 2 + a + (rnd() - 0.5) * 0.15, n * 0.2, 8, 0.03, inside);
+  },
+  bareTree(0.2, 0.95, 0.75, 17, (z) => Math.min(1, 2.4 * (1 - z) + 0.1)), // tall, with one trunk most of the way up
+  bareTree(0.24, 0.72, 0.5, 13, (z) => Math.sqrt(Math.max(0.05, 1 - ((z - 0.58) / 0.46) ** 2))), // round
+  (g, n) => {
+    // a shrub, with many stems from the ground
+    const inside = (x, y) => Math.hypot((x - n / 2) / 0.48, (y - n * 0.55) / 0.53) < n || y > n * 0.8;
+    for (let i = 0; i < 7; i++) twigs(g, n * (0.44 + rnd() * 0.12), n, -Math.PI / 2 + (i - 3) * 0.3, n * 0.2, 7, 0.02, inside);
   },
 ];
 export const leaves = (n) => {

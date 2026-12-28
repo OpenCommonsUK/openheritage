@@ -15,10 +15,14 @@ from .grids import cells, filled, grown, mosaic, shape_of
 
 COARSE, FINE = 1, 0.5  # metres to a cell
 GROUND_RETURN = 2  # the class that surveys give to points on the ground
+NEAR_GROUND = 1.5  # metres. A pulse that ends lower than this got through the tree
 
 
 def run(job):
-    """Writes laser.npz and laser-core.npz: `ground`, `canopy` (height above it), `brightness` and `flight`."""
+    """Writes laser.npz and laser-core.npz: `ground`, `canopy` (height above it), `brightness` and `flight`.
+
+    laser.npz also has `through`, which tells bare trees from evergreen ones. See `_through`.
+    """
     folder = job.downloads / "laser"
     ground = filled(_grid(folder / "ground", job.extent, COARSE))
     surface = filled(_grid(folder / "surface", job.extent, COARSE))
@@ -28,7 +32,11 @@ def run(job):
     years = job.settings.get("laser", {}).get("flights", [])
     flights = [_grid(folder / f"brightness-{year}", job.extent, COARSE) for year in years]
     brightness, flight = joined(flights, ground.shape, COARSE)
-    np.savez(job.work / "laser.npz", ground=ground, canopy=canopy, brightness=brightness, flight=flight)
+    clouds = [cloud for year in years for cloud in sorted((folder / f"points-{year}").glob("*.zip"))]
+    through = _through(clouds, job.extent, ground)
+    np.savez(
+        job.work / "laser.npz", ground=ground, canopy=canopy, brightness=brightness, flight=flight, through=through.astype("f4")
+    )
     _core(job, folder, years, ground, surface)
 
 
@@ -80,10 +88,35 @@ def joined(flights, shape, size):
 
 def _points(files, box, size):
     """The brightness of points on the ground, averaged in each cell."""
-    import laspy
-
     rows, columns = shape_of(box, size)
     total, count = np.zeros(rows * columns), np.zeros(rows * columns)
+    for chunk, cell in _clouds(files, box, size, lambda chunk: np.asarray(chunk.classification) == GROUND_RETURN):
+        total += np.bincount(cell, np.asarray(chunk.intensity), len(total))
+        count += np.bincount(cell, minlength=len(count))
+    with np.errstate(invalid="ignore"):
+        return (total / count).reshape(rows, columns).astype("f4")
+
+
+def _through(files, box, ground):
+    """The share of laser pulses that reached the ground, from 0 to 1, over 5 m squares. Unknown is NaN.
+
+    The survey is flown in winter. Nearly all of the light gets through a bare crown, and about half through a pine.
+    """
+    rows, columns = ground.shape
+    low, count = np.zeros(rows * columns), np.zeros(rows * columns)
+    for chunk, cell in _clouds(files, box, COARSE, lambda chunk: chunk.return_number == chunk.number_of_returns):
+        near = np.asarray(chunk.z) - ground.ravel()[cell] < NEAR_GROUND
+        low += np.bincount(cell[near], minlength=len(low))
+        count += np.bincount(cell, minlength=len(count))
+    low, count = (ndimage.uniform_filter(grid.reshape(rows, columns), 5) for grid in (low, count))
+    return np.where(count > 0.02, low / np.maximum(count, 0.02), np.nan)
+
+
+def _clouds(files, box, size, wanted):
+    """The points inside a box that `wanted` picks, a few million at a time, with the number of the cell each is in."""
+    import laspy
+
+    columns = shape_of(box, size)[1]
     for path in files:
         with zipfile.ZipFile(path) as archive, tempfile.NamedTemporaryFile(suffix=".laz") as cloud:
             inside = next(name for name in archive.namelist() if name.lower().endswith((".laz", ".las")))
@@ -96,19 +129,9 @@ def _points(files, box, size):
                     continue
                 for chunk in reader.chunk_iterator(4_000_000):
                     x, y = np.asarray(chunk.x), np.asarray(chunk.y)
-                    mine = (
-                        (x >= box[0])
-                        & (x < box[2])
-                        & (y > box[1])
-                        & (y <= box[3])
-                        & (np.asarray(chunk.classification) == GROUND_RETURN)
-                    )
+                    mine = (x >= box[0]) & (x < box[2]) & (y > box[1]) & (y <= box[3]) & np.asarray(wanted(chunk))
                     row, column = cells(np.stack([x[mine], y[mine]], -1), box, size)
-                    cell = row * columns + column
-                    total += np.bincount(cell, np.asarray(chunk.intensity)[mine], len(total))
-                    count += np.bincount(cell, minlength=len(count))
-    with np.errstate(invalid="ignore"):
-        return (total / count).reshape(rows, columns).astype("f4")
+                    yield chunk[mine], row * columns + column
 
 
 def _overlap(header, box):
