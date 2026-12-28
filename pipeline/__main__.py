@@ -12,6 +12,7 @@ HELP = """commands:
   upgrade   bring old files up to date after a format has changed
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
+  photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
@@ -60,6 +61,13 @@ def main():
         "steps", nargs="*", help="only these steps, such as trees. Everything that isn't up to date if left out"
     )
 
+    photos = commands.add_parser("photos", help="choose photographs of a place from Wikimedia Commons")
+    photos.add_argument("place", help="a slug, such as clumber-park")
+    photos.add_argument("--most", type=int, metavar="NUMBER", help="how many the place should have, this time")
+    photos.add_argument(
+        "--without", nargs="+", default=[], metavar="ID", help="take these out for good, and choose others instead"
+    )
+
     show = commands.add_parser("map", help="show a place on the map, on this computer")
     show.add_argument("place", help="a slug, such as clumber-park")
     show.add_argument(
@@ -86,6 +94,7 @@ def main():
         "preview": run_preview,
         "build": run_build,
         "landscape": run_landscape,
+        "photos": run_photos,
         "map": run_map,
         "publish": run_publish,
     }
@@ -223,6 +232,31 @@ def run_landscape(options):
         print(f"✗ {problem}")
         return 1
     print(f"Done. To see it, run: python3 -m pipeline map {options.place}")
+    return 0
+
+
+def run_photos(options):
+    from .photos import choose
+    from .shapes import Problem
+
+    try:
+        added, count, most = choose(Place(PLACES / options.place), options.without, options.most)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    for row in added:
+        print(f"{row['id']}  {row['title']}, by {row['creator']}\n  {row['source']}")
+    if added:
+        print(f"\nAdded {len(added)}, so the place has {count}")
+    else:
+        print(f"The place has {count} photographs already" if count else "Found none")
+    if count < most:
+        print(f"It could have {most}, but no others have an open licence and say that they are of this place")
+    if added:
+        print(f"Now look at each one, because titles are often wrong: python3 -m pipeline landscape {options.place} photos")
+        print(
+            f"They are put in build/{options.place}/photos. Take out any that don't show the place with --without and their ids"
+        )
     return 0
 
 
