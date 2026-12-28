@@ -57,6 +57,24 @@
       "type": "number",
       "description": "How high to draw the sea, in metres from the same zero as the laser survey. Use the height that the survey found it at, so that the shore is where the aerial photograph has it. Leave it out inland."
     },
+    "photos": {
+      "type": "object",
+      "description": "What the photos command should know about this place.",
+      "properties": {
+        "most": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many photographs to choose. If left out it is 12, or 40 for a place that very many people have photographed."
+        },
+        "left_out": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true,
+          "description": "Ids of photographs that somebody looked at and took out, so that they aren't chosen again."
+        }
+      },
+      "additionalProperties": false
+    },
     "planting": {
       "type": "array",
       "description": "Trees whose kind is known, such as the limes of an avenue. Later lines win over earlier ones.",

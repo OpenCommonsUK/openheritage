@@ -30,6 +30,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline preview <place> [<name> ...]` | Makes a 3D page and a picture of each building in `build/preview/` |
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
 | `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
+| `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
 | `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code |
 
@@ -194,12 +195,29 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
 2. Run `python3 -m pipeline start <slug>`.
 3. Add the sources you use to `datapackage.json`, with the date you `accessed` each one. The date can't be worked out later.
-4. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
-5. If you learnt something that would help the next person, write it in a `LESSONS.md` in the place's folder.
+4. Choose photographs, as below.
+5. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
+6. If you learnt something that would help the next person, write it in a `LESSONS.md` in the place's folder.
 
 Places in Northern Ireland are built on their own grid, Irish Transverse Mercator, and `start` chooses it. The build has no grid for the Channel Islands yet, so places there can be listed but not modelled.
 
 The ground, trees and photographs come next, and [docs/landscape.md](docs/landscape.md) says how. The one script that isn't in this repository yet is the one that measures ordinary buildings, for `buildings.geojson` and `barriers.geojson`.
+
+## Choose photographs
+
+```sh
+python3 -m pipeline photos mousa-broch                              # chooses, and fills in photos.csv
+python3 -m pipeline landscape mousa-broch photos                    # downloads them to build/mousa-broch/photos
+python3 -m pipeline photos mousa-broch --without commons-56617018   # takes one out, and chooses another
+```
+
+A place needs only its `place.json` for this. It gets 12 photographs, or 40 if very many people have photographed it. To have another number, set `"photos": {"most": 20}` in `place.json`.
+
+- **Don't look for more than you need.** Wikimedia sends one to three pictures a minute, so 12 take up to ten minutes and 200 take hours. Never fetch from several computers at once to go faster.
+- **Look at every one.** The choice is made from titles and from where the camera stood, and both can be wrong. Take out what doesn't show the place, and it won't be chosen again.
+- **Run it again whenever you like.** What is in `photos.csv` stays, and it only fills the gaps. You can add a photograph by hand too.
+- **A few places have hardly any.** It says so and gives what there is. A photograph of your own helps most there.
+- **For drawing a building**, you need its sides more than its best view. If one is missing, look for it on Wikimedia Commons and add that photograph by hand.
 
 ## Change something shared
 
