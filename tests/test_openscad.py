@@ -31,7 +31,7 @@ SHAPES = {
     "openings": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 1]) opening("round", 1, 2, fill = "door", ring = "ashlar", sill = "ashlar"); }',
     "opening": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 0]) opening("pointed", 2, 3, depth = 2, sides = "ashlar"); }',
     "buttress": 'material("stone") buttress(0.8, [[1, 3], [0.5, 6]]);',
-    "turned": 'material("ashlar") turned([[0.2, 0], [0.4, 0.5], [0, 1]]);',
+    "turned": 'material("ashlar") { turned([[0.2, 0], [0.4, 0.5], [0, 1]]); translate([2, 0, 0]) turned([[0.2, 0], [0, 1]], sides = 5); }',
     "dome": 'material("lead") dome(2, 2);',
     "pinnacle": 'material("stone") pinnacle(0.5, 3);',
     "bar": 'material("iron") bar([0, 0, 1], [2, 1, 3], 0.1);',

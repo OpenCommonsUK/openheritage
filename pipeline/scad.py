@@ -63,8 +63,16 @@ class Shapes:
 
 def draw(path, library, parts=(), wanted=None):
     """Draw a building's file. `parts` are the names it can use, and `wanted` those to draw, or None for them all."""
+    return _draw(path.read_text(encoding="utf-8"), library, parts, wanted)
+
+
+def draw_part(name, library):
+    """Draw a shared part, such as a bench. Its module has the name of its folder."""
+    return _draw(f"use <{name}.scad>\n{name.replace('-', '_')}();\n", library)
+
+
+def _draw(text, library, parts=(), wanted=None):
     names = list(library.materials)
-    text = path.read_text(encoding="utf-8")
     files = library_files() | {BUILDING: text}
     files["/materials.scad"] = _materials(names, parts, [""] if wanted == [] else wanted or [])
     mesh, says = _run(files, BUILDING)

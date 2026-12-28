@@ -2,15 +2,14 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/part.schema.json",
   "title": "Shared part",
-  "description": "A small thing used in many places, such as a bench.",
+  "description": "A small thing used in many places, such as a bench. Its shape is in part.scad beside it.",
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
     "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "name": {"type": "string", "minLength": 1, "description": "What it is."},
-    "description": {"type": "string", "minLength": 1, "description": "What it looks like, its size, and which way it faces."},
-    "parts": {"type": "array", "items": {"$ref": "model.schema.json#/$defs/part"}, "minItems": 1, "description": "The shapes it is made of."}
+    "description": {"type": "string", "minLength": 1, "description": "What it looks like, its size, and which way it faces."}
   },
-  "required": ["format", "name", "description", "parts"],
+  "required": ["format", "name", "description"],
   "additionalProperties": false
 }

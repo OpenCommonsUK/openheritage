@@ -1,4 +1,4 @@
-"""Turns simple shapes into triangles.
+"""Turns simple shapes into triangles, for what was measured by laser. Buildings drawn by hand are in OpenSCAD.
 
 Every shape is drawn in the building's own frame: metres, x and y along the
 ground, z up. `frame` says where that frame sits and which way it is turned.
@@ -13,33 +13,6 @@ from shapely.geometry import box as rectangle
 from shapely.geometry.polygon import orient
 
 FOOTING = 0.8  # walls start this far below the ground, so no gap shows on a slope
-
-
-def arch(centre, width, sill, spring, kind="round", steps=8):
-    """Outline of an opening, counter-clockwise seen from outside.
-
-    `spring` is where the curve starts, or the top of a flat opening.
-    """
-    half = width / 2
-    left, right = centre - half, centre + half
-    if kind == "flat":
-        return [(left, sill), (right, sill), (right, spring), (left, spring)]
-    foot = [(left, sill), (right, sill)]
-    if kind == "round":
-        return foot + [(centre + half * np.cos(t), spring + half * np.sin(t)) for t in np.linspace(0, np.pi, steps + 1)]
-    if kind == "segmental":
-        rise = half * 0.45
-        radius = (half * half + rise * rise) / (2 * rise)
-        t0 = np.arcsin(half / radius)
-        return foot + [
-            (centre + radius * np.sin(t), spring + radius * (np.cos(t) - np.cos(t0))) for t in np.linspace(t0, -t0, steps + 1)
-        ]
-    if kind == "pointed":  # each side is an arc as wide as the opening
-        top = np.arccos((width - half) / width)
-        up = np.linspace(0, top, steps // 2 + 1)
-        side = [(half - width + width * np.cos(t), width * np.sin(t)) for t in up]
-        return foot + [(centre + x, spring + z) for x, z in side] + [(centre - x, spring + z) for x, z in side[-2::-1]]
-    raise ValueError(f"unknown arch: {kind}")
 
 
 def polygons(shape):
@@ -74,9 +47,9 @@ class Mesh:
         self.offset = np.array([x, y, z]) - self.origin
         self.turn = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1.0]])
 
-    def shifted(self, offset, degrees=0.0, scale=1.0):
-        """A context in which everything is moved, turned and scaled within the current frame."""
-        return _Shifted(self, offset, degrees, scale)
+    def turned(self, degrees):
+        """A context in which everything is turned within the current frame."""
+        return _Turned(self, degrees)
 
     # Triangles
 
@@ -122,7 +95,7 @@ class Mesh:
 
     # Walls
 
-    def panel(self, a, b, outline, material, openings=(), stand_off=0.0):
+    def panel(self, a, b, z0, z1, material, openings=()):
         """A wall from a to b, its outside on the right, with real openings cut through it."""
         a, b = np.asarray(a, float), np.asarray(b, float)
         length = np.hypot(*(b - a))
@@ -130,11 +103,9 @@ class Mesh:
         out = np.array([along[1], -along[0]])
 
         def at(u, z, proud=0.0):
-            return (*(a + along * u + out * (proud + stand_off)), z)
+            return (*(a + along * u + out * proud), z)
 
-        if len(outline) == 2:
-            z0, z1 = outline
-            outline = [(0, z0), (length, z0), (length, z1), (0, z1)]
+        outline = [(0, z0), (length, z0), (length, z1), (0, z1)]
         self.sheet([outline] + [o["outline"][::-1] for o in openings], at, material)
         for o in openings:
             self._opening(o, at, material)
@@ -156,10 +127,9 @@ class Mesh:
         if o.get("sill"):
             self._sill(low, high, depth, at, **o["sill"])
 
-    def _ring(self, edge, low, high, at, width, material, proud, above=None):
-        """The raised surround of an opening, down to the height `above`."""
-        foot = low[1] if above is None else above
-        clip = rectangle(low[0] - width - 1, foot, high[0] + width + 1, high[1] + width + 1)
+    def _ring(self, edge, low, high, at, width, material, proud):
+        """The raised surround of an opening, down to its foot."""
+        clip = rectangle(low[0] - width - 1, low[1], high[0] + width + 1, high[1] + width + 1)
         hole = Polygon(edge)
         surround = hole.buffer(width, join_style=2, mitre_limit=2.5).intersection(clip).difference(hole.buffer(1e-6))
         for part in polygons(surround):
@@ -214,7 +184,7 @@ class Mesh:
             self.face([(*a, z0), (*b, z0), (*b, z1), (*a, z1)], material, uv)
             return
         openings = self._windows(length, ground, z1, material, windows, bay, storey)
-        at = self.panel(a, b, (z0, z1), material, openings)
+        at = self.panel(a, b, z0, z1, material, openings)
         for o in openings:
             if "head" in o:
                 (u0, _), (u1, top) = np.min(o["outline"], 0), np.max(o["outline"], 0)
@@ -242,7 +212,7 @@ class Mesh:
                 if row == 0 and column == door:
                     openings.append(
                         {
-                            "outline": arch(centre, 1.0, ground + 0.12, ground + 2.15, "flat"),
+                            "outline": _opening_at(centre, 1.0, ground + 0.12, ground + 2.15),
                             "depth": 0.16,
                             "back": "door",
                             "ring": {"width": 0.09, "material": "cream-paint", "proud": 0.03},
@@ -250,7 +220,7 @@ class Mesh:
                     )
                     continue
                 window = {
-                    "outline": arch(centre, width, sill, sill + height, "flat"),
+                    "outline": _opening_at(centre, width, sill, sill + height),
                     "depth": 0.11,
                     "back": "sash-window",
                     "reveal": "brick" if style == "brick" else material,
@@ -325,7 +295,7 @@ class Mesh:
     ):
         """Four walls under a gabled roof. `hip` pulls the ridge in by that much at each end."""
         if along == "y":
-            with self.shifted((0, 0, 0), 90):
+            with self.turned(90):
                 self.house(y0, -x1, y1, -x0, z0, eaves, ridge, walls, roof, windows, "x", overhang, hip, bay, storey)
             return
         for a, b in (((x0, y0), (x1, y0)), ((x1, y1), (x0, y1)), ((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))):
@@ -424,80 +394,6 @@ class Mesh:
         if cap:
             self.face([(x + r1 * c[i], y + r1 * s[i], z1) for i in range(sides)], cap)
 
-    def turned(self, x, y, z, profile, sides, material, turn=0.0, cap=None):
-        """A shape turned on a lathe: (radius, height) pairs from the bottom up."""
-        steps = list(zip(profile, profile[1:]))
-        for i, ((r0, z0), (r1, z1)) in enumerate(steps):
-            self.cone(x, y, r0, r1, z + z0, z + z1, sides, material, turn, cap if i == len(steps) - 1 else None)
-
-    def dome(self, x, y, radius, z, height, sides, material, rings=5):
-        for i in range(rings):
-            a, b = i / rings * np.pi / 2, (i + 1) / rings * np.pi / 2
-            top = radius * np.cos(b) if i < rings - 1 else 0
-            self.cone(x, y, radius * np.cos(a), top, z + height * np.sin(a), z + height * np.sin(b), sides, material)
-
-    # Details that buildings share
-
-    def bar(self, p, q, half, material):
-        """A square bar between two points, such as a glazing bar."""
-        p, q = np.array(p, float), np.array(q, float)
-        d = (q - p) / np.linalg.norm(q - p)
-        a = np.cross(d, [0, 0, 1.0] if abs(d[2]) < 0.95 else [1.0, 0, 0])
-        a /= np.linalg.norm(a)
-        b = np.cross(a, d)
-        square = [a * half * u + b * half * v for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        for m, n in zip(square, square[1:] + square[:1]):
-            self.face([p + n, p + m, q + m, q + n], material)
-
-    def band(self, a, b, z0, z1, proud, material):
-        """A string course or plinth along a wall, with a sloping top."""
-        a, b = np.asarray(a, float), np.asarray(b, float)
-        d = (b - a) / np.hypot(*(b - a))
-        out = np.array([d[1], -d[0]]) * proud
-        slope = z1 + proud * 0.6
-        self.face([(*(a + out), z0), (*(b + out), z0), (*(b + out), z1), (*(a + out), z1)], material)
-        self.face([(*(a + out), z1), (*(b + out), z1), (*b, slope), (*a, slope)], material)
-        self.face([(*a, z0), (*b, z0), (*(b + out), z0), (*(a + out), z0)], material)
-
-    def buttress(self, x, y, degrees, height, half, depth, material):
-        """A stepped buttress against a wall, standing out towards `degrees` (0 is +x, 90 is +y)."""
-        with self.shifted((x, y, 0), degrees):
-            w, mid, top = half, height * 0.52, height * 0.86
-            for z0, z1, out in ((-1, 1.2, depth + 0.18), (1.2, mid, depth), (mid, top, depth * 0.66)):
-                self.box(0, -w, out, w, z0, z1, material)
-            for z, out, back in ((mid, depth, depth * 0.66), (top, depth * 0.66, 0.05)):
-                peak = z + (out - back) * 1.3
-                self.face([(out, -w, z), (out, w, z), (back, w, peak), (back, -w, peak)], material)
-                self.face([(out, w, z), (back, w, z), (back, w, peak)], material)
-                self.face([(back, -w, z), (out, -w, z), (back, -w, peak)], material)
-
-    def pinnacle(self, x, y, z, half, height, material):
-        """A square shaft with a small spire and crockets."""
-        w, h = half, height
-        self.box(x - w, y - w, x + w, y + w, z, z + h * 0.42, material)
-        self.cone(x, y, w * 1.5, w * 1.5, z + h * 0.42, z + h * 0.46, 4, material, np.pi / 4, cap=material)
-        self.cone(x, y, w * 1.25, 0, z + h * 0.46, z + h, 4, material, np.pi / 4)
-        self.cone(x, y, w * 0.35, w * 0.35, z + h * 0.9, z + h * 0.95, 6, material, cap=material)
-        for t in (0.55, 0.68, 0.81):
-            q = w * 1.25 * (1 - (t - 0.46) / 0.54) * 0.75
-            for sx in (-1, 1):
-                for sy in (-1, 1):
-                    cx, cy = x + sx * q, y + sy * q
-                    self.box(cx - 0.05, cy - 0.05, cx + 0.05, cy + 0.05, z + h * t, z + h * t + 0.12, material)
-
-    def moulding(self, a, b, centre, spring, inner, outer, proud, material, steps=24):
-        """A raised half-ring round an arch in the wall a-b. inner and outer are (half width, rise)."""
-        a, b = np.asarray(a, float), np.asarray(b, float)
-        d = (b - a) / np.hypot(*(b - a))
-        out = np.array([d[1], -d[0]])
-
-        def at(size, t, stand):
-            return (*(a + d * (centre + size[0] * np.cos(t)) + out * stand), spring + size[1] * np.sin(t))
-
-        for t0, t1 in zip(np.linspace(0, np.pi, steps + 1), np.linspace(0, np.pi, steps + 1)[1:]):
-            self.face([at(inner, t0, proud), at(outer, t0, proud), at(outer, t1, proud), at(inner, t1, proud)], material)
-            self.face([at(outer, t0, proud), at(outer, t0, 0), at(outer, t1, 0), at(outer, t1, proud)], material)
-
     def chimney(self, x, y, z0, z1, half_x=0.45, half_y=0.35, material="brick", pots=2):
         w, d = half_x, half_y
         self.box(x - w, y - d, x + w, y + d, z0, z1 - 0.22, material)
@@ -554,6 +450,12 @@ class Mesh:
         )
 
 
+def _opening_at(centre, width, sill, head):
+    """Outline of a door or window, counter-clockwise seen from outside."""
+    left, right = centre - width / 2, centre + width / 2
+    return [(left, sill), (right, sill), (right, head), (left, head)]
+
+
 def flat_uv(p):
     """Texture positions in metres on the plane of a face, level with the ground."""
     n = np.cross(p, np.roll(p, -1, 0)).sum(0)
@@ -566,17 +468,16 @@ def flat_uv(p):
     return np.c_[p @ across, p @ np.cross(n, across)]
 
 
-class _Shifted:
-    def __init__(self, mesh, offset, degrees, scale):
-        self.mesh, self.offset, self.scale = mesh, np.asarray(offset, float), scale
+class _Turned:
+    def __init__(self, mesh, degrees):
+        self.mesh = mesh
         a = np.radians(degrees)
         self.turn = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1.0]])
 
     def __enter__(self):
         mesh = self.mesh
-        self.before = mesh.turn, mesh.offset
-        mesh.offset = mesh.turn @ self.offset + mesh.offset
-        mesh.turn = mesh.turn @ self.turn * self.scale
+        self.before = mesh.turn
+        mesh.turn = mesh.turn @ self.turn
 
     def __exit__(self, *_):
-        self.mesh.turn, self.mesh.offset = self.before
+        self.mesh.turn = self.before
