@@ -803,7 +803,7 @@ function open(q, move = true, replace = false) {
       el(
         'details',
         {},
-        el('summary', { textContent: 'How it was made' }),
+        el('summary', { textContent: 'How we made this model' }),
         p.how ? el('p', { textContent: p.how }) : null,
         p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
       ),

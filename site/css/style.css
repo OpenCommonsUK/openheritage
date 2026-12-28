@@ -83,6 +83,7 @@ figure {
   box-shadow: 0 0 24px var(--shade);
 }
 #main-content {
+  position: relative; /* so that words only for screen readers scroll with the rest, and don't make the page taller */
   overflow-y: auto;
   flex: 1;
   overscroll-behavior: contain;
