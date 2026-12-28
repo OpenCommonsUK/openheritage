@@ -43,9 +43,10 @@ def ran(tmp_path, monkeypatch):
         folder = tmp_path
         change = staticmethod(settings.update)
 
-        def __call__(self, *wanted):
+        def __call__(self, *wanted, photos=True):
             done.clear()
-            steps.run("clumber-park", wanted)
+            steps.run("clumber-park", wanted, photos=photos)
+            self.photos = "photos" in done
             return [name for name in done if not steps.STEPS[name].downloads]
 
     return Ran()
@@ -70,6 +71,14 @@ def test_a_new_download_or_a_lost_file_is_noticed(ran):
     assert ran() == ["laser", "trees", "ground", "tiles", "rocks", "features"]
     (ran.folder / "work/clumber-park/trees.npy").unlink()
     assert "trees" in ran()
+
+
+def test_photographs_can_be_left_for_later(ran):
+    ran(photos=False)
+    made = ran.folder / "clumber-park/made.json"
+    assert not ran.photos and list(json.loads(made.read_text())) == ["landscape"]
+    ran()
+    assert ran.photos and sorted(json.loads(made.read_text())) == ["landscape", "photo"]
 
 
 def test_a_step_can_be_asked_for(ran):
@@ -257,9 +266,9 @@ def test_the_sea_lies_over_its_bed():
     bed = _under_sea(ground, 100, -0.3)
     assert (bed[:, 20:] == 12).all()
     assert (bed[:, :20] < -1).all(), "or the sea would flicker on top of it"
-    assert (
-        bed.min() == pytest.approx(-3.3) and (np.diff(bed[0, :20]) >= 0).all()
-    ), "it falls away from the shore, but not for ever"
+    assert bed.min() == pytest.approx(-3.3) and (np.diff(bed[0, :20]) >= 0).all(), (
+        "it falls away from the shore, but not for ever"
+    )
 
 
 def test_the_map_is_told_how_high_the_sea_is():

@@ -29,7 +29,7 @@ This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](.
 
 ```sh
 python3 -m pipeline basic <slug> --across 600 --walls stone --roof slate
-python3 -m pipeline landscape <slug>
+python3 -m pipeline landscape <slug> --no-photos
 python3 -m pipeline map <slug>
 ```
 
@@ -56,6 +56,8 @@ python3 -m pipeline landscape <slug> photos
 Look at every one. Titles are often wrong. Take out those of somewhere else, those that show people closely, and those that say nothing, with `--without <id>`. Never run this for two places at the same time, because Wikimedia Commons refuses quick requests.
 
 It can take an hour, so start it as soon as the photographs are chosen, and carry on. The map opens without them. Until they are here, draw a first version from the survey and from what has been written, but no windows, doors or carving. Those are nearly always wrong before you see a photograph.
+
+If somebody else is getting the photographs for you, put `--no-photos` after every `landscape` that you run. Without it, `landscape` asks Wikimedia for any that aren't here. Copy those that arrive into `build/<slug>/photos/`.
 
 ## 4. Draw one thing at a time
 

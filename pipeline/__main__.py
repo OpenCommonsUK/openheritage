@@ -72,7 +72,9 @@ def main():
     compare.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
 
     review = commands.add_parser("review", help="make a page that helps somebody review a change")
-    review.add_argument("--changed", metavar="REVISION", default="origin/main", help="what to compare with. origin/main if left out")
+    review.add_argument(
+        "--changed", metavar="REVISION", default="origin/main", help="what to compare with. origin/main if left out"
+    )
 
     build = commands.add_parser("build", help="build a place's downloads into build/")
     build.add_argument("places", nargs="*", help="slugs. All of them if left out")
@@ -82,6 +84,7 @@ def main():
     landscape.add_argument(
         "steps", nargs="*", help="only these steps, such as trees. Everything that isn't up to date if left out"
     )
+    landscape.add_argument("--no-photos", action="store_true", help="ask no other site for photographs, and use what is here")
 
     photos = commands.add_parser("photos", help="choose photographs of a place from Wikimedia Commons")
     photos.add_argument("place", help="a slug, such as clumber-park")
@@ -338,7 +341,7 @@ def run_landscape(options):
         print(f"There is no step called {', '.join(unknown)}. There are: {', '.join(steps.STEPS)}")
         return 2
     try:
-        steps.run(options.place, options.steps)
+        steps.run(options.place, options.steps, photos=not options.no_photos)
     except Problem as problem:
         return _say(f"{options.place}: {problem}")
     print(f"Done. To see it, run: python3 -m pipeline map {options.place}")

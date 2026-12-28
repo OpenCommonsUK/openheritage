@@ -1,6 +1,7 @@
 """What the map is given: dates in words, and a page that agrees with the place's own files."""
 
 import json
+import subprocess
 import threading
 import urllib.error
 import urllib.request
@@ -14,7 +15,7 @@ from pipeline import serve
 from pipeline.dates import in_words
 from pipeline.geo import BRITISH, IRISH
 from pipeline.page import EARTH, _mercator, _terms, frame
-from pipeline.place import PLACES, Place
+from pipeline.place import PLACES, ROOT, Place
 from pipeline.schema import SCHEMAS
 from pipeline.shapes import Problem
 
@@ -146,3 +147,18 @@ def test_photographs_with_old_names_get_their_new_ones(tmp_path):
         serve.name_photos(tmp_path, place)
     assert {path.name for path in tmp_path.glob("*.webp")} == {f"{new}.webp", "another.webp"}
     assert json.loads((tmp_path / "thumbs.json").read_text()) == {new: "small"}
+
+
+def test_the_ground_is_as_measured_up_to_the_edge_of_a_place():
+    """Radar heights around a place include roofs. They must not raise the ground in it, and mustn't leave a step."""
+    code = """
+        import { setFrame } from './site/js/flat.js';
+        import { setTerrain, elevGrid } from './site/js/terrain.js';
+        const flat = (w, h, metres) => ({ a: new Uint16Array(w * h).fill((metres + 50) * 10), w, h });
+        setFrame({ origin: [1000, 2000] });
+        setTerrain([1000, 2000, 1400, 2400], [flat(200, 200, 10), flat(344, 344, 14), flat(2, 2, 0)]);
+        console.log(JSON.stringify([200, 399, 400, 401, 475, 550, 900].map((x) => elevGrid(x, 200))));
+    """
+    command = ["node", "--input-type=module", "-e", code]
+    heights = json.loads(subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    assert heights == pytest.approx([10, 10, 10, 10.03, 12, 14, 14], abs=0.01)
