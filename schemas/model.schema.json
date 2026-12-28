@@ -1,0 +1,622 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/model.schema.json",
+  "title": "Model",
+  "description": "A building's shape. Lengths are in metres. x and y run along the ground and z is height, all measured from the point in the file's geometry. Turns are in degrees, anticlockwise seen from above.",
+  "type": "object",
+  "properties": {
+    "turn": {
+      "type": "number",
+      "description": "Turns the whole model by this many degrees anticlockwise, so that its walls line up with x and y. With 0, x is east and y is north."
+    },
+    "on_top_of_survey": {
+      "type": "boolean",
+      "description": "true keeps the measured shape from buildings.geojson or barriers.geojson and adds these details to it. Otherwise the model replaces the measured building."
+    },
+    "sections": {"type": "array", "items": {"$ref": "#/$defs/section"}, "minItems": 1, "description": "The building, piece by piece."},
+    "file": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.glb$",
+      "description": "A hand-made glTF 2.0 model in the same folder, instead of sections."
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "oneOf": [{"required": ["sections"]}, {"required": ["file"]}],
+  "$defs": {
+    "xy": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Two numbers, in metres."},
+    "xyz": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "Three numbers, in metres: x, y and height."},
+    "range": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Two numbers, in metres."},
+    "triple": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3, "description": "Three numbers, in metres."},
+    "outline": {"type": "array", "items": {"$ref": "#/$defs/xy"}, "minItems": 3, "description": "Three or more corners, in order."},
+    "material": {"$ref": "common.schema.json#/$defs/slug", "description": "The name of a folder in data/models/shared/materials."},
+    "pieces": {
+      "type": "array",
+      "items": {"type": "array", "items": {"type": "number"}, "minItems": 6, "maxItems": 6},
+      "minItems": 1,
+      "description": "Straight stretches, each [x0, y0, x1, y1, ground height, wall height]."
+    },
+    "opening": {
+      "type": "object",
+      "description": "A hole cut in a wall.",
+      "properties": {
+        "arch": {
+          "type": "object",
+          "description": "A window, door or arch by its measurements.",
+          "properties": {
+            "kind": {"enum": ["flat", "round", "pointed", "segmental"], "description": "The shape of its top."},
+            "centre": {"type": "number", "description": "Distance along the wall to its middle."},
+            "width": {"type": "number", "exclusiveMinimum": 0, "description": "Its width."},
+            "sill": {"type": "number", "description": "Height of its bottom."},
+            "spring": {"type": "number", "description": "Height where the curve starts, or of the top if it is flat."},
+            "steps": {"type": "integer", "minimum": 1, "maximum": 64, "description": "How many straight pieces make up the curve, 8 if left out."}
+          },
+          "required": ["kind", "centre", "width", "sill", "spring"],
+          "additionalProperties": false
+        },
+        "outline": {"$ref": "#/$defs/outline", "description": "Any other shape, as [distance along, height] corners."},
+        "depth": {"type": "number", "minimum": 0, "description": "How far back the window or door sits, 0.12 if left out."},
+        "back": {"$ref": "#/$defs/material", "description": "What closes the opening, such as sash-window or door. Leave it out to see through."},
+        "reveal": {"$ref": "#/$defs/material", "description": "What its sides are made of. The same as the wall if left out."},
+        "ring": {
+          "type": "object",
+          "description": "A raised surround.",
+          "properties": {
+            "width": {"type": "number", "exclusiveMinimum": 0, "description": "Its width."},
+            "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+            "proud": {"type": "number", "description": "How far it stands out."},
+            "above": {"type": "number", "description": "Only draw it above this height."}
+          },
+          "required": ["width", "material", "proud"],
+          "additionalProperties": false
+        },
+        "sill": {
+          "type": "object",
+          "description": "A sill underneath.",
+          "properties": {
+            "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+            "proud": {"type": "number", "description": "How far it stands out."}
+          },
+          "required": ["material", "proud"],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [{"required": ["arch"]}, {"required": ["outline"]}]
+    },
+    "part": {
+      "type": "object",
+      "description": "One shape. What else it needs depends on the shape.",
+      "properties": {
+        "shape": {
+          "enum": [
+            "box",
+            "prism",
+            "house",
+            "shed",
+            "wall",
+            "gable-end",
+            "cone",
+            "turned",
+            "dome",
+            "chimney",
+            "band",
+            "buttress",
+            "pinnacle",
+            "bar",
+            "moulding",
+            "hedge",
+            "boundary",
+            "mesh",
+            "shared"
+          ],
+          "description": "Which shape to draw."
+        }
+      },
+      "required": ["shape"],
+      "allOf": [
+        {"if": {"properties": {"shape": {"const": "box"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/box"}},
+        {"if": {"properties": {"shape": {"const": "prism"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/prism"}},
+        {"if": {"properties": {"shape": {"const": "house"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/house"}},
+        {"if": {"properties": {"shape": {"const": "shed"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/shed"}},
+        {"if": {"properties": {"shape": {"const": "wall"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/wall"}},
+        {"if": {"properties": {"shape": {"const": "gable-end"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/gable-end"}},
+        {"if": {"properties": {"shape": {"const": "cone"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/cone"}},
+        {"if": {"properties": {"shape": {"const": "turned"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/turned"}},
+        {"if": {"properties": {"shape": {"const": "dome"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/dome"}},
+        {"if": {"properties": {"shape": {"const": "chimney"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/chimney"}},
+        {"if": {"properties": {"shape": {"const": "band"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/band"}},
+        {"if": {"properties": {"shape": {"const": "buttress"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/buttress"}},
+        {"if": {"properties": {"shape": {"const": "pinnacle"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/pinnacle"}},
+        {"if": {"properties": {"shape": {"const": "bar"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/bar"}},
+        {"if": {"properties": {"shape": {"const": "moulding"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/moulding"}},
+        {"if": {"properties": {"shape": {"const": "hedge"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/hedge"}},
+        {"if": {"properties": {"shape": {"const": "boundary"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/boundary"}},
+        {"if": {"properties": {"shape": {"const": "mesh"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/mesh"}},
+        {"if": {"properties": {"shape": {"const": "shared"}}, "required": ["shape"]}, "then": {"$ref": "#/$defs/shared"}}
+      ]
+    },
+    "section": {
+      "type": "object",
+      "description": "A named group of shapes that belong together.",
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "description": "What this piece of the building is, such as West front."},
+        "parts": {"type": "array", "items": {"$ref": "#/$defs/part"}, "minItems": 1, "description": "The shapes, drawn in order."},
+        "at": {"$ref": "#/$defs/xyz", "description": "Moves the whole section."},
+        "turn": {"type": "number", "description": "Turns the whole section by this many degrees anticlockwise."},
+        "copies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {"$ref": "#/$defs/xyz", "description": "Where this copy goes."},
+              "turn": {"type": "number", "description": "Turns this copy, in degrees anticlockwise."}
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "description": "Draws the section once for each entry, instead of once."
+        }
+      },
+      "required": ["name", "parts"],
+      "additionalProperties": false
+    },
+    "box": {
+      "type": "object",
+      "description": "A block with upright sides. The workhorse: steps, plinths, piers, posts.",
+      "properties": {
+        "shape": {"const": "box"},
+        "from": {"$ref": "#/$defs/xyz", "description": "Lowest corner."},
+        "to": {"$ref": "#/$defs/xyz", "description": "Highest corner."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "top": {"$ref": "#/$defs/material", "description": "A different material for the top."},
+        "windows": {
+          "enum": ["brick", "stone", "framed"],
+          "description": "Adds rows of evenly spaced sash windows. brick and stone say what the lintels are made of. framed gives each window a stone surround."
+        },
+        "bay": {"type": "number", "exclusiveMinimum": 0, "description": "Distance between windows, 3.2 if left out."},
+        "storey": {"type": "number", "exclusiveMinimum": 0, "description": "Height of each floor, 2.95 if left out."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "material"],
+      "additionalProperties": false
+    },
+    "prism": {
+      "type": "object",
+      "description": "Any flat outline pulled straight up, such as an octagon or an L-shaped plan.",
+      "properties": {
+        "shape": {"const": "prism"},
+        "outline": {"$ref": "#/$defs/outline", "description": "The outline on the ground, as [x, y] corners in order."},
+        "z": {"$ref": "#/$defs/range", "description": "Bottom and top."},
+        "material": {"$ref": "#/$defs/material", "description": "What the sides are made of."},
+        "top": {
+          "oneOf": [{"$ref": "#/$defs/material", "description": "A material."}, {"type": "null"}],
+          "description": "What the top is made of. null leaves it open."
+        },
+        "windows": {
+          "enum": ["brick", "stone", "framed"],
+          "description": "Adds rows of evenly spaced sash windows. brick and stone say what the lintels are made of. framed gives each window a stone surround."
+        },
+        "bay": {"type": "number", "exclusiveMinimum": 0, "description": "Distance between windows, 3.2 if left out."},
+        "storey": {"type": "number", "exclusiveMinimum": 0, "description": "Height of each floor, 2.95 if left out."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "outline", "z", "material"],
+      "additionalProperties": false
+    },
+    "house": {
+      "type": "object",
+      "description": "Four walls under a pitched roof, with gables or hips.",
+      "properties": {
+        "shape": {"const": "house"},
+        "from": {"$ref": "#/$defs/xy", "description": "One corner on the ground."},
+        "to": {"$ref": "#/$defs/xy", "description": "The opposite corner, with larger x and y."},
+        "z": {"$ref": "#/$defs/triple", "description": "Heights of the ground, the eaves and the ridge."},
+        "walls": {"$ref": "#/$defs/material", "description": "What the walls are made of."},
+        "roof": {"$ref": "#/$defs/material", "description": "What the roof is made of."},
+        "ridge": {"enum": ["x", "y"], "description": "Which way the ridge runs. x if left out."},
+        "overhang": {"type": "number", "minimum": 0, "description": "How far the eaves stick out, 0.3 if left out."},
+        "hip": {"type": "number", "minimum": 0, "description": "Pulls the ridge in by this much at both ends, for a hipped roof. 0 gives gables."},
+        "windows": {
+          "enum": ["brick", "stone", "framed"],
+          "description": "Adds rows of evenly spaced sash windows. brick and stone say what the lintels are made of. framed gives each window a stone surround."
+        },
+        "bay": {"type": "number", "exclusiveMinimum": 0, "description": "Distance between windows, 3.2 if left out."},
+        "storey": {"type": "number", "exclusiveMinimum": 0, "description": "Height of each floor, 2.95 if left out."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "z", "walls", "roof"],
+      "additionalProperties": false
+    },
+    "shed": {
+      "type": "object",
+      "description": "Four walls under a single slope, such as a lean-to.",
+      "properties": {
+        "shape": {"const": "shed"},
+        "from": {"$ref": "#/$defs/xy", "description": "One corner on the ground."},
+        "to": {"$ref": "#/$defs/xy", "description": "The opposite corner, with larger x and y."},
+        "z": {"$ref": "#/$defs/triple", "description": "Heights of the ground, and of the roof at the start and at the end of its slope."},
+        "walls": {"$ref": "#/$defs/material", "description": "What the walls are made of."},
+        "roof": {"$ref": "#/$defs/material", "description": "What the roof is made of."},
+        "slope": {"enum": ["x", "y"], "description": "Which way the roof slopes. x if left out."},
+        "windows": {
+          "enum": ["brick", "stone", "framed"],
+          "description": "Adds rows of evenly spaced sash windows. brick and stone say what the lintels are made of. framed gives each window a stone surround."
+        },
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "z", "walls", "roof"],
+      "additionalProperties": false
+    },
+    "wall": {
+      "type": "object",
+      "description": "One wall seen from outside, with windows, doors and arches cut through it.",
+      "properties": {
+        "shape": {"const": "wall"},
+        "from": {"$ref": "#/$defs/xy", "description": "Where the wall starts."},
+        "to": {"$ref": "#/$defs/xy", "description": "Where the wall ends. Its outside is on the right as you walk from start to end."},
+        "z": {"$ref": "#/$defs/range", "description": "Bottom and top. Give this or outline."},
+        "outline": {
+          "$ref": "#/$defs/outline",
+          "description": "The shape of the wall as [distance along, height] corners, anticlockwise seen from outside. For gables and curved tops."
+        },
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "openings": {"type": "array", "items": {"$ref": "#/$defs/opening"}, "description": "Windows, doors and arches."},
+        "stand_off": {"type": "number", "description": "Moves the wall outwards by this much."},
+        "windows": {
+          "enum": ["brick", "stone", "framed"],
+          "description": "Adds rows of evenly spaced sash windows. brick and stone say what the lintels are made of. framed gives each window a stone surround."
+        },
+        "bay": {"type": "number", "exclusiveMinimum": 0, "description": "Distance between windows, 3.2 if left out."},
+        "storey": {"type": "number", "exclusiveMinimum": 0, "description": "Height of each floor, 2.95 if left out."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "material"],
+      "additionalProperties": false,
+      "oneOf": [{"required": ["z"]}, {"required": ["outline"]}],
+      "not": {"required": ["openings", "windows"]},
+      "dependentRequired": {"windows": ["z"]}
+    },
+    "gable-end": {
+      "type": "object",
+      "description": "The triangle of wall under a roof slope.",
+      "properties": {
+        "shape": {"const": "gable-end"},
+        "from": {"$ref": "#/$defs/xy", "description": "Where the wall starts."},
+        "to": {"$ref": "#/$defs/xy", "description": "Where the wall ends. Its outside is on the right as you walk from start to end."},
+        "outline": {"$ref": "#/$defs/outline", "description": "Corners as [distance along, height]."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "outline", "material"],
+      "additionalProperties": false
+    },
+    "cone": {
+      "type": "object",
+      "description": "A cylinder, a cone or a cut-off cone: columns, spires, turret roofs.",
+      "properties": {
+        "shape": {"const": "cone"},
+        "at": {"$ref": "#/$defs/xy", "description": "Its centre."},
+        "radius": {"$ref": "#/$defs/range", "description": "Radius at the bottom and at the top. A top of 0 makes a point."},
+        "z": {"$ref": "#/$defs/range", "description": "Bottom and top."},
+        "sides": {"type": "integer", "minimum": 3, "maximum": 64, "description": "How many flat sides stand in for the curve. 8 to 24 is usual."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "turn": {"type": "number", "description": "Turns it by this many degrees anticlockwise."},
+        "cap": {"$ref": "#/$defs/material", "description": "Closes the top with this material."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "at", "radius", "z", "sides", "material"],
+      "additionalProperties": false
+    },
+    "turned": {
+      "type": "object",
+      "description": "A shape turned on a lathe: urns, balusters, column bases, finials.",
+      "properties": {
+        "shape": {"const": "turned"},
+        "at": {"$ref": "#/$defs/xyz", "description": "Centre of its foot."},
+        "profile": {"type": "array", "items": {"$ref": "#/$defs/xy"}, "minItems": 2, "description": "[radius, height] pairs from the bottom up."},
+        "sides": {"type": "integer", "minimum": 3, "maximum": 64, "description": "How many flat sides stand in for the curve. 8 to 24 is usual."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "turn": {"type": "number", "description": "Turns it by this many degrees anticlockwise."},
+        "cap": {"$ref": "#/$defs/material", "description": "Closes the top with this material."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "at", "profile", "sides", "material"],
+      "additionalProperties": false
+    },
+    "dome": {
+      "type": "object",
+      "description": "Half a ball, squashed or stretched to the height you give.",
+      "properties": {
+        "shape": {"const": "dome"},
+        "at": {"$ref": "#/$defs/xyz", "description": "Centre of its foot."},
+        "radius": {"type": "number", "exclusiveMinimum": 0, "description": "Radius at the foot."},
+        "height": {"type": "number", "description": "Height from foot to top."},
+        "sides": {"type": "integer", "minimum": 3, "maximum": 64, "description": "How many flat sides stand in for the curve. 8 to 24 is usual."},
+        "rings": {"type": "integer", "minimum": 1, "maximum": 64, "description": "How many steps from foot to top, 5 if left out."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "at", "radius", "height", "sides", "material"],
+      "additionalProperties": false
+    },
+    "chimney": {
+      "type": "object",
+      "description": "A chimney stack with a cap and clay pots.",
+      "properties": {
+        "shape": {"const": "chimney"},
+        "at": {"$ref": "#/$defs/xy", "description": "Its centre."},
+        "z": {"$ref": "#/$defs/range", "description": "Bottom and top of the stack."},
+        "size": {"$ref": "#/$defs/xy", "description": "Its size along x and y, [0.9, 0.7] if left out."},
+        "material": {"$ref": "#/$defs/material", "description": "brick if left out."},
+        "pots": {"type": "integer", "minimum": 0, "maximum": 12, "description": "How many pots, 2 if left out."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "at", "z"],
+      "additionalProperties": false
+    },
+    "band": {
+      "type": "object",
+      "description": "A string course, cornice or plinth running along a wall.",
+      "properties": {
+        "shape": {"const": "band"},
+        "from": {"$ref": "#/$defs/xy", "description": "Where the wall starts."},
+        "to": {"$ref": "#/$defs/xy", "description": "Where the wall ends. Its outside is on the right as you walk from start to end."},
+        "z": {"$ref": "#/$defs/range", "description": "Bottom and top."},
+        "proud": {"type": "number", "description": "How far it stands out from the wall."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "z", "proud", "material"],
+      "additionalProperties": false
+    },
+    "buttress": {
+      "type": "object",
+      "description": "A stepped buttress.",
+      "properties": {
+        "shape": {"const": "buttress"},
+        "at": {"$ref": "#/$defs/xy", "description": "Where it meets the wall."},
+        "facing": {"type": "number", "description": "Which way it stands out: 0 is along x, 90 is along y."},
+        "height": {"type": "number", "exclusiveMinimum": 0, "description": "Its height."},
+        "width": {"type": "number", "exclusiveMinimum": 0, "description": "Its width."},
+        "depth": {"type": "number", "exclusiveMinimum": 0, "description": "How far it stands out at the bottom."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "at", "facing", "height", "width", "depth", "material"],
+      "additionalProperties": false
+    },
+    "pinnacle": {
+      "type": "object",
+      "description": "A square Gothic pinnacle with crockets.",
+      "properties": {
+        "shape": {"const": "pinnacle"},
+        "at": {"$ref": "#/$defs/xyz", "description": "Centre of its foot."},
+        "width": {"type": "number", "exclusiveMinimum": 0, "description": "Its width."},
+        "height": {"type": "number", "exclusiveMinimum": 0, "description": "Its height."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "at", "width", "height", "material"],
+      "additionalProperties": false
+    },
+    "bar": {
+      "type": "object",
+      "description": "A square bar between any two points: rails, glazing bars, braces.",
+      "properties": {
+        "shape": {"const": "bar"},
+        "from": {"$ref": "#/$defs/xyz", "description": "One end."},
+        "to": {"$ref": "#/$defs/xyz", "description": "The other end."},
+        "width": {"type": "number", "exclusiveMinimum": 0, "description": "Its thickness."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "width", "material"],
+      "additionalProperties": false
+    },
+    "moulding": {
+      "type": "object",
+      "description": "A raised half-ring over an arch in a wall.",
+      "properties": {
+        "shape": {"const": "moulding"},
+        "from": {"$ref": "#/$defs/xy", "description": "Where the wall starts."},
+        "to": {"$ref": "#/$defs/xy", "description": "Where the wall ends. Its outside is on the right as you walk from start to end."},
+        "centre": {"type": "number", "description": "Distance along the wall to the middle of the arch."},
+        "spring": {"type": "number", "description": "Height where the arch starts to curve."},
+        "inner": {"$ref": "#/$defs/range", "description": "Half-width and rise of its inner edge."},
+        "outer": {"$ref": "#/$defs/range", "description": "Half-width and rise of its outer edge."},
+        "proud": {"type": "number", "description": "How far it stands out."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "from", "to", "centre", "spring", "inner", "outer", "proud", "material"],
+      "additionalProperties": false
+    },
+    "hedge": {
+      "type": "object",
+      "description": "A clipped hedge.",
+      "properties": {
+        "shape": {"const": "hedge"},
+        "pieces": {"$ref": "#/$defs/pieces"},
+        "material": {"$ref": "#/$defs/material", "description": "hedge if left out."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "pieces"],
+      "additionalProperties": false
+    },
+    "boundary": {
+      "type": "object",
+      "description": "A free-standing wall that follows the ground.",
+      "properties": {
+        "shape": {"const": "boundary"},
+        "pieces": {"$ref": "#/$defs/pieces"},
+        "thickness": {"type": "number", "exclusiveMinimum": 0, "description": "Its thickness."},
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "coping": {"$ref": "#/$defs/material", "description": "A different material on top."},
+        "coping_height": {"type": "number", "minimum": 0, "description": "Height of the coping, 0.09 if left out."},
+        "footing": {"type": "number", "minimum": 0, "description": "How far it carries on below the ground, 0.6 if left out."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "pieces", "thickness", "material"],
+      "additionalProperties": false
+    },
+    "mesh": {
+      "type": "object",
+      "description": "Loose faces, for a shape nothing else here can make. Use it sparingly, because nobody can easily edit it by hand.",
+      "properties": {
+        "shape": {"const": "mesh"},
+        "points": {"type": "array", "items": {"$ref": "#/$defs/xyz"}, "minItems": 3, "description": "Every corner."},
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {"type": "integer", "minimum": 0},
+            "minItems": 3,
+            "description": "Numbers of its corners in points, counting from 0, anticlockwise seen from outside."
+          },
+          "minItems": 1,
+          "description": "The faces. Each must be flat and have no dents."
+        },
+        "material": {"$ref": "#/$defs/material", "description": "What it is made of."},
+        "uv": {
+          "type": "array",
+          "items": {"type": "array", "items": {"$ref": "#/$defs/xy"}, "minItems": 3, "description": "One pair for each corner of the face."},
+          "description": "Where each corner falls on a material that is stretched once, from 0 to 1."
+        },
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "points", "faces", "material"],
+      "additionalProperties": false
+    },
+    "shared": {
+      "type": "object",
+      "description": "A copy of a shared part from data/models/shared/parts.",
+      "properties": {
+        "shape": {"const": "shared"},
+        "part": {"$ref": "common.schema.json#/$defs/slug", "description": "Its folder name, such as stone-urn."},
+        "at": {"$ref": "#/$defs/xyz", "description": "Where its zero point goes."},
+        "turn": {"type": "number", "description": "Turns it by this many degrees anticlockwise."},
+        "scale": {"type": "number", "exclusiveMinimum": 0, "description": "Makes it larger or smaller. 1 is its own size."},
+        "places": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/xyz"},
+          "minItems": 1,
+          "description": "Draws the shape once for each [x, y, z] here, moved by that much. Use it for repeats such as columns."
+        },
+        "note": {"type": "string", "minLength": 1, "description": "A note for other contributors."}
+      },
+      "required": ["shape", "part", "at"],
+      "additionalProperties": false
+    }
+  }
+}

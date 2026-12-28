@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Cordon or low trained fruit",
+  "scientificName": "Malus, Pyrus",
+  "group": "fruit",
+  "form": "cordon",
+  "leaf": "broad",
+  "colours": {"spring": "#8fae55", "summer": "#648238", "autumn": "#b48f3c", "winter": null},
+  "bark": "#6a5648",
+  "flower": {"colour": "#f7e4e6", "season": "spring", "amount": 0.4}
+}

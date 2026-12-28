@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Reeds and rushes",
+  "scientificName": "Phragmites / Typha",
+  "group": "wild",
+  "form": "reed",
+  "leaf": "blade",
+  "colours": {"spring": "#a2a45c", "summer": "#7f9450", "autumn": "#b59a58", "winter": "#b8a26c"},
+  "bark": "#6a5a48"
+}

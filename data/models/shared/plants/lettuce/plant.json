@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Lettuce",
+  "scientificName": "Lactuca sativa",
+  "group": "vegetable",
+  "form": "rosette",
+  "leaf": "veg",
+  "colours": {"spring": "#a5c661", "summer": "#97bb55", "autumn": "#9aa455", "winter": null},
+  "bark": "#6a5a48"
+}

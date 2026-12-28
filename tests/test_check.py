@@ -1,0 +1,111 @@
+"""Breaks a good place in the ways people do, and sees that the check says something useful."""
+
+import json
+import shutil
+
+import pytest
+
+from pipeline.check import Report, check_place
+from pipeline.place import PLACES
+from pipeline.tidy import tidy_text, data_files
+
+SUNDIAL = "buildings/sundial.geojson"
+
+
+@pytest.fixture
+def folder(tmp_path):
+    """A copy of Clumber Park with only the sundial in it."""
+    copy = tmp_path / "clumber-park"
+    (copy / "buildings").mkdir(parents=True)
+    for name in ("place.json", "datapackage.json", "photos.csv", SUNDIAL):
+        shutil.copy(PLACES / "clumber-park" / name, copy / name)
+    return copy
+
+
+def problems(folder):
+    report = Report()
+    check_place(folder, report)
+    return "\n".join(report.problems)
+
+
+def change(path, edit):
+    value = json.loads(path.read_text())
+    edit(value)
+    path.write_text(json.dumps(value))
+
+
+def first_part(feature):
+    return feature["model"]["sections"][0]["parts"][0]
+
+
+def test_a_good_place_passes(folder):
+    assert problems(folder) == ""
+
+
+@pytest.mark.parametrize(
+    "edit, words",
+    [
+        (lambda f: first_part(f).update(material="ashler"), "The nearest are: ashlar"),
+        (lambda f: first_part(f).update(shape="cylinder"), "'cylinder' isn't one of the choices"),
+        (lambda f: first_part(f).update(colour="red"), "part 1: doesn't have a field called 'colour'"),
+        (lambda f: first_part(f).pop("sides"), "needs 'sides': How many flat sides"),
+        (lambda f: first_part(f).update(sides=2), "should be at least 3, not 2"),
+        (lambda f: first_part(f).update(at="here"), "should be a list, not here"),
+        (lambda f: f["properties"].pop("how"), "needs 'how': How the model was worked out"),
+        (lambda f: f["properties"].update({"ref:GB:nhle": "1370437"}), 'write it as "listing": ["NHLE 1370437"]'),
+        (lambda f: f["properties"].update(listing=["1370437"]), "One entry, such as NHLE 1001079"),
+        (lambda f: f["properties"].update(osm="135475998"), "Its OpenStreetMap id, such as w135475998"),
+        (lambda f: f["properties"].update(sources=["a-book"]), "source 'a-book' isn't in this place's datapackage.json"),
+        (lambda f: f["properties"].update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
+        (lambda f: f["properties"].update(photos=[1]), "photo 1 isn't in this place's photos.csv"),
+        (lambda f: f["properties"].update(start_date="about 1765"), "Extended Date/Time Format"),
+        (lambda f: f.update(id="dial"), "Make it 'sundial', the same as the file's name"),
+        (lambda f: f["geometry"].update(coordinates=[53.26, -1.06]), "Longitude comes first, then latitude"),
+        (lambda f: f["geometry"].update(coordinates=[-2.0, 53.26]), "outside this place's area"),
+        (lambda f: f["model"].update(file="sundial.glb"), "has both 'sections' and 'file'. Keep one"),
+        (lambda f: first_part(f).update(places=[[900, 0, 0]]), "Lengths are in metres"),
+    ],
+)
+def test_mistakes_in_a_building(folder, edit, words):
+    change(folder / SUNDIAL, edit)
+    assert words in problems(folder)
+
+
+def test_broken_json_says_where(folder):
+    path = folder / SUNDIAL
+    path.write_text(path.read_text().replace('"group"', "group", 1))
+    assert "isn't valid JSON at line" in problems(folder)
+
+
+def test_closed_licences_are_refused(folder):
+    change(folder / "datapackage.json", lambda p: p["sources"][0].update(license="CC-BY-NC-4.0"))
+    assert "licence 'CC-BY-NC-4.0' can't be used" in problems(folder)
+
+
+@pytest.mark.parametrize("name", ["w135475998", "nhle1370437", "Sundial", "sun_dial"])
+def test_buildings_have_plain_names(folder, name):
+    (folder / SUNDIAL).rename(folder / f"buildings/{name}.geojson")
+    assert "give it a plain name" in problems(folder)
+
+
+@pytest.mark.parametrize("ids", [{"osm": "w1;w2"}, {"listing": ["NHLE 1370437"]}, {"wikidata": "Q1"}])
+def test_two_files_cannot_claim_the_same_id(folder, ids):
+    change(folder / SUNDIAL, lambda f: f["properties"].update(ids))
+    shutil.copy(folder / SUNDIAL, folder / "buildings/another.geojson")
+    change(folder / "buildings/another.geojson", lambda f: f.update(id="another"))
+    assert "is in another.geojson already. If they are the same building, keep one file" in problems(folder)
+
+
+def test_places_have_to_be_in_the_list(folder):
+    assert "isn't in data/places.geojson" in problems(folder.rename(folder.parent / "atlantis"))
+
+
+def test_photo_table_columns(folder):
+    path = folder / "photos.csv"
+    path.write_text(path.read_text().replace("CC-BY-SA-2.0", "All rights reserved", 1))
+    assert "licence 'All rights reserved' can't be used" in problems(folder)
+
+
+def test_tidy_leaves_tidy_files_alone():
+    path = next(p for p in data_files() if p.name == "clumber-house.geojson")
+    assert tidy_text(path) == path.read_text()

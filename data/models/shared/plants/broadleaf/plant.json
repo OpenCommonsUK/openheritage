@@ -1,0 +1,8 @@
+{
+  "vernacularName": "Broadleaved tree, kind not recorded",
+  "group": "tree",
+  "form": "round",
+  "leaf": "broad",
+  "colours": {"spring": "#8aa04c", "summer": "#5f7a36", "autumn": "#b08a3c", "winter": null},
+  "bark": "#6a5a48"
+}

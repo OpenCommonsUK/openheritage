@@ -1,0 +1,13 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "balustrade",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.632, 0.5605, 0.3993, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {
+        "description": "Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height",
+        "paint": "balustrade"
+      }
+    }
+  ]
+}

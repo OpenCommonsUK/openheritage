@@ -1,0 +1,27 @@
+name: Suggest a fix
+description: Something about a place, a building or a model is wrong
+labels: [fix]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Which place?
+      placeholder: Clumber Park
+    validations:
+      required: true
+  - type: input
+    id: building
+    attributes:
+      label: Which building or part of it?
+      description: Its name, or a link to it on the map
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How do you know?
+      description: A visit, a book, a link, or a photograph you took. Please don't use Google Maps or Street View, because we can't use anything that comes from them.

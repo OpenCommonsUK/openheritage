@@ -1,0 +1,12 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "glass",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4647, 0.5924, 0.6121, 0.4], "metallicFactor": 0, "roughnessFactor": 0.25},
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "extras": {"description": "Greenhouse glass with white bars. The picture is stretched once over each opening", "paint": "glass"}
+    }
+  ]
+}

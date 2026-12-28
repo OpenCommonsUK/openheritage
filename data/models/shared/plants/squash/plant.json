@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Squash",
+  "scientificName": "Cucurbita",
+  "group": "vegetable",
+  "form": "mat",
+  "leaf": "big",
+  "colours": {"spring": null, "summer": "#6d8c40", "autumn": "#a08c3c", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#e59a2c", "season": "autumn", "amount": 0.18}
+}

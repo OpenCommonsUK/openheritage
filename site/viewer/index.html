@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenHeritage preview</title>
+    <style>
+      :root {
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+        color: #26302a;
+        background: #dfe6e4;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        touch-action: none;
+      }
+      #about {
+        position: fixed;
+        inset: 12px auto auto 12px;
+        max-width: 24rem;
+        max-height: calc(100vh - 48px);
+        overflow: auto;
+      }
+      #about {
+        background: #fffffff0;
+        padding: 10px 14px;
+        border-radius: 6px;
+      }
+      h1 {
+        font-size: 1.1rem;
+        margin: 0 0 4px;
+      }
+      p {
+        margin: 4px 0;
+      }
+      ul {
+        margin: 4px 0;
+        padding-left: 1.2em;
+      }
+      .pictures #about {
+        max-width: none;
+        padding: 6px 12px;
+      }
+      .pictures #about :not(h1) {
+        display: none;
+      }
+      label {
+        display: block;
+        margin-top: 6px;
+      }
+    </style>
+    <!-- libraries -->
+  </head>
+  <body>
+    <canvas></canvas>
+    <div id="about">
+      <h1></h1>
+      <p id="size"></p>
+      <p id="how"></p>
+      <div id="guessed">
+        <p>Guessed:</p>
+        <ul></ul>
+      </div>
+      <label><input type="checkbox" id="around" checked /> Show what stands around it</label>
+      <p>Drag to turn, scroll to zoom, and drag with two fingers or the right button to move. The figure is 1.7 m tall.</p>
+    </div>
+    <script type="module">
+      /* viewer */
+    </script>
+  </body>
+</html>

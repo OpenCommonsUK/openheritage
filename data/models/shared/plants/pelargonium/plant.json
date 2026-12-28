@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Pelargonium",
+  "scientificName": "Pelargonium",
+  "group": "flower",
+  "form": "mound",
+  "leaf": "daisy",
+  "colours": {"spring": null, "summer": "#6b8c46", "autumn": "#76853f", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#d24a44", "season": "summer", "amount": 0.5}
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/building.schema.json",
+  "title": "Building",
+  "description": "One standing building with a model of its own: a GeoJSON Feature with a model beside its properties. These files are in buildings/, with plain names such as chapel.geojson, and the building's ids elsewhere go inside.",
+  "allOf": [{"$ref": "https://geojson.org/schema/Feature.json"}],
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "type": {"const": "Feature"},
+    "id": {"$ref": "common.schema.json#/$defs/slug", "description": "A plain name, the same as the file's."},
+    "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "The model's zero point."},
+    "properties": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "description": "Its usual name. It comes first, so people can tell what the file is."},
+        "group": {"$ref": "common.schema.json#/$defs/group"},
+        "osm": {"$ref": "common.schema.json#/$defs/osm_ids"},
+        "listing": {"$ref": "common.schema.json#/$defs/listing"},
+        "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
+        "start_date": {
+          "$ref": "common.schema.json#/$defs/date",
+          "description": "A date in the Extended Date/Time Format (EDTF): 1889, 1886/1889 (from and to), 1765~ (about), 18XX (some time in the 1800s), [1879..] (1879 or later). When it was built."
+        },
+        "ele": {"$ref": "common.schema.json#/$defs/ele"},
+        "description": {"type": "string", "minLength": 1, "description": "A few sentences for visitors, in your own words."},
+        "how": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How the model was worked out: what was measured, what was drawn from photographs, what is a guess."
+        },
+        "guessed": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1, "description": "One thing."},
+          "description": "Every part that is a guess, so nobody takes it as fact. An empty list says nothing was."
+        },
+        "sources": {"$ref": "common.schema.json#/$defs/sources"},
+        "photos": {"$ref": "common.schema.json#/$defs/photos"},
+        "view": {"$ref": "common.schema.json#/$defs/view", "description": "Where the camera goes when someone picks it."},
+        "ground_view": {"$ref": "common.schema.json#/$defs/view", "description": "A view from eye level."}
+      },
+      "required": ["name", "ele", "how", "guessed", "sources"],
+      "additionalProperties": {"type": ["string", "number", "boolean"]},
+      "description": "Anything else is an OpenStreetMap tag, such as architect or historic."
+    },
+    "model": {"$ref": "model.schema.json"}
+  },
+  "required": ["type", "id", "geometry", "properties", "model"],
+  "additionalProperties": false
+}

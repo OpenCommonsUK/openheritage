@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Common lime",
+  "scientificName": "Tilia × europaea",
+  "group": "tree",
+  "form": "lime",
+  "leaf": "broad",
+  "colours": {"spring": "#9fb457", "summer": "#6d8b3c", "autumn": "#cda63f", "winter": null},
+  "bark": "#665c4e"
+}

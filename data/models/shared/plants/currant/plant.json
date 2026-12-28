@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Currant or gooseberry bush",
+  "scientificName": "Ribes",
+  "group": "fruit",
+  "form": "shrub",
+  "leaf": "broad",
+  "colours": {"spring": "#93b05a", "summer": "#688540", "autumn": "#a99243", "winter": null},
+  "bark": "#6d5848",
+  "flower": {"colour": "#a8242c", "season": "summer", "amount": 0.05}
+}

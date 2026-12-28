@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Sage",
+  "scientificName": "Salvia officinalis",
+  "group": "herb",
+  "form": "mound",
+  "leaf": "broad",
+  "colours": {"spring": "#95a385", "summer": "#8d9b7d", "autumn": "#8b9779", "winter": "#868f74"},
+  "bark": "#6a5a48"
+}

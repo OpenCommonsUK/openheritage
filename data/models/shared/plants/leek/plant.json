@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Leek",
+  "scientificName": "Allium porrum",
+  "group": "vegetable",
+  "form": "upright",
+  "leaf": "blade",
+  "colours": {"spring": null, "summer": "#7f9f86", "autumn": "#7d9b82", "winter": "#7a947e"},
+  "bark": "#6a5a48"
+}

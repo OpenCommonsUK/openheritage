@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Birch",
+  "scientificName": "Betula pendula / pubescens",
+  "group": "tree",
+  "form": "birch",
+  "leaf": "fine",
+  "colours": {"spring": "#9cb052", "summer": "#7a934b", "autumn": "#d6ae3e", "winter": null},
+  "bark": "#d8d4c8"
+}

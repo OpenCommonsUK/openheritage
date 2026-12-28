@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Silver maple",
+  "scientificName": "Acer saccharinum",
+  "group": "tree",
+  "form": "round",
+  "leaf": "fine",
+  "colours": {"spring": "#a3b46a", "summer": "#7c965a", "autumn": "#d8ab42", "winter": null},
+  "bark": "#8b8378"
+}

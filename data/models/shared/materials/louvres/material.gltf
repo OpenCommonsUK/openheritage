@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "louvres",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0385, 0.0242, 0.0189, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Dark louvres, for bell openings", "paint": "slats"}
+    }
+  ]
+}

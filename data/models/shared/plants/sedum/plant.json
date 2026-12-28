@@ -1,0 +1,10 @@
+{
+  "vernacularName": "Sedum",
+  "scientificName": "Hylotelephium",
+  "group": "flower",
+  "form": "mound",
+  "leaf": "daisy",
+  "colours": {"spring": "#94ae7a", "summer": "#86a271", "autumn": "#8d8660", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#b0506a", "season": "autumn", "amount": 0.6}
+}

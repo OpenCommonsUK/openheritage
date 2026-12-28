@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/OpenCommonsUK/openheritage/main/schemas/places.schema.json",
+  "title": "Places",
+  "description": "Every heritage place, one line each, in order of id. This is the only home for general facts about a place.",
+  "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
+  "type": "object",
+  "properties": {
+    "type": {"const": "FeatureCollection"},
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {"const": "Feature"},
+          "id": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "Its slug, used in web addresses and as its folder name. It never changes once published."
+          },
+          "geometry": {"$ref": "common.schema.json#/$defs/point", "description": "The place to send visitors to, or its middle."},
+          "properties": {
+            "type": "object",
+            "properties": {
+              "name": {"type": "string", "minLength": 1, "description": "Its usual name."},
+              "operator": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "National Trust",
+                    "English Heritage",
+                    "Churches Conservation Trust",
+                    "Historic Environment Scotland",
+                    "Department for Communities",
+                    "Landmark Trust",
+                    "Cadw",
+                    "National Trust for Scotland",
+                    "Friends of Friendless Churches",
+                    "Historic Royal Palaces"
+                  ],
+                  "description": "A heritage body."
+                },
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "Who looks after it."
+              },
+              "country": {"enum": ["England", "Scotland", "Wales", "Northern Ireland", "Alderney", "Jersey"], "description": "Where it is."},
+              "council": {"type": "string", "minLength": 1, "description": "Council area."},
+              "description": {"type": "string", "minLength": 1, "description": "One sentence in your own words."},
+              "tags": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "abbey or priory",
+                    "barn or dovecote",
+                    "battlefield",
+                    "bridge",
+                    "burial site",
+                    "carved stone",
+                    "castle",
+                    "chalk figure",
+                    "church",
+                    "coast",
+                    "country house",
+                    "folly",
+                    "fort",
+                    "garden",
+                    "gatehouse",
+                    "hill or mountain",
+                    "hillfort",
+                    "historic house",
+                    "holiday let",
+                    "holy well",
+                    "industrial site",
+                    "island",
+                    "lighthouse",
+                    "mill",
+                    "monument",
+                    "museum",
+                    "nature",
+                    "palace",
+                    "parkland",
+                    "prehistoric site",
+                    "pub or inn",
+                    "public building",
+                    "river or lake",
+                    "roman site",
+                    "ruin",
+                    "settlement",
+                    "standing stones",
+                    "tower house",
+                    "town walls",
+                    "waterfall or gorge",
+                    "woodland",
+                    "world heritage site"
+                  ]
+                },
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "What kind of place it is."
+              },
+              "period": {
+                "enum": ["Prehistoric", "Roman", "Early medieval", "Medieval", "Tudor and Stuart", "Georgian", "Victorian", "20th century"],
+                "description": "When its main feature dates from."
+              },
+              "listing": {"$ref": "common.schema.json#/$defs/listing"},
+              "wikidata": {"$ref": "common.schema.json#/$defs/wikidata"},
+              "osm": {"$ref": "common.schema.json#/$defs/osm"},
+              "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "The article, tagged as in OpenStreetMap, such as en:Clumber Park."},
+              "location_accuracy": {"enum": ["approximate"], "description": "Only given when the position is approximate."},
+              "location_source": {
+                "enum": [
+                  "Cadw",
+                  "Cadw listed buildings",
+                  "HES listed buildings",
+                  "Historic Environment Scotland",
+                  "National Heritage List for England",
+                  "National Trust",
+                  "Northern Ireland Sites and Monuments Record",
+                  "OpenStreetMap",
+                  "Wikidata",
+                  "Wikipedia"
+                ],
+                "description": "Where the position came from."
+              }
+            },
+            "required": ["name", "operator", "country"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["type", "id", "geometry", "properties"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["type", "features"],
+  "additionalProperties": false
+}

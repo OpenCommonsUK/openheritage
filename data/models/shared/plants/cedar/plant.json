@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Cedar of Lebanon",
+  "scientificName": "Cedrus libani",
+  "group": "tree",
+  "form": "cedar",
+  "leaf": "spray",
+  "colours": {"spring": "#5a7258", "summer": "#506a52", "autumn": "#4e6750", "winter": "#4a624c"},
+  "bark": "#5e5348"
+}

@@ -1,0 +1,179 @@
+"""Reads a place's folder and the shared library."""
+
+import csv
+import json
+import re
+from dataclasses import dataclass, field
+from functools import cache, cached_property
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+MODELS = DATA / "models"
+PLACES = MODELS / "places"
+SHARED = MODELS / "shared"
+PLACE_LIST = DATA / "places.geojson"
+
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+OTHER_ID = re.compile(r"[nwr]\d+|q\d+|(nhle|lb|sm|cadw)-?\d+")  # what people might name a file after instead
+
+
+def read(path):
+    with open(path, encoding="utf-8") as file:
+        return json.load(file)
+
+
+def rows(path):
+    with open(path, encoding="utf-8", newline="") as file:
+        return list(csv.DictReader(file))
+
+
+@cache
+def place_list():
+    """Every place in data/places.geojson, by slug."""
+    return {feature["id"]: feature for feature in read(PLACE_LIST)["features"]}
+
+
+def features(path):
+    """The features in a GeoJSON file, or none if the place doesn't have that file."""
+    return read(path)["features"] if path.exists() else []
+
+
+class Library:
+    """Everything in data/models/shared, by folder name."""
+
+    def __init__(self, folder=SHARED):
+        self.folder = folder
+
+    def _each(self, kind, file):
+        return {path.parent.name: read(path) for path in sorted((self.folder / kind).glob(f"*/{file}"))}
+
+    @cached_property
+    def materials(self):
+        return {name: file["materials"][0] for name, file in self._each("materials", "material.gltf").items()}
+
+    @cached_property
+    def parts(self):
+        return {name: file["parts"] for name, file in self._each("parts", "part.json").items()}
+
+    @cached_property
+    def plants(self):
+        return self._each("plants", "plant.json")
+
+
+@dataclass
+class Building:
+    """One file in buildings/ or former/."""
+
+    path: Path
+    feature: dict
+    former: bool
+
+    @property
+    def slug(self):
+        return self.path.stem
+
+    @property
+    def tags(self):
+        return self.feature["properties"]
+
+    @property
+    def ids(self):
+        """Every id it has elsewhere, by kind."""
+        return {kind: self.tags[kind] for kind in ("osm", "listing", "wikidata") if kind in self.tags}
+
+    @property
+    def model(self):
+        return self.feature["model"]
+
+    @property
+    def anchor(self):
+        """Longitude and latitude of the model's own zero point."""
+        geometry = self.feature["geometry"]
+        return geometry["geometries"][0]["coordinates"] if "geometries" in geometry else geometry["coordinates"]
+
+    @property
+    def id(self):
+        """The name the map and the tour know this building by."""
+        return f"former-{self.slug}" if self.former else self.slug
+
+    @property
+    def osm(self):
+        """The OpenStreetMap ids of everything this file draws. Most have one, and some have none."""
+        return self.tags["osm"].split(";") if "osm" in self.tags else []
+
+    @property
+    def on_top(self):
+        """Whether this adds to the surveyed shape instead of replacing it."""
+        return self.model.get("on_top_of_survey", False)
+
+
+@dataclass
+class Place:
+    folder: Path
+    library: Library = field(default_factory=Library)
+
+    @property
+    def slug(self):
+        return self.folder.name
+
+    @property
+    def facts(self):
+        return place_list()[self.slug]
+
+    @cached_property
+    def package(self):
+        return read(self.folder / "datapackage.json")
+
+    @cached_property
+    def settings(self):
+        """What the build needs to know about the place. General facts are in data/places.geojson."""
+        return read(self.folder / "place.json")
+
+    @cached_property
+    def buildings(self):
+        """Buildings with a file of their own, standing ones first."""
+        return [
+            Building(path, read(path), folder == "former")
+            for folder in ("buildings", "former")
+            for path in sorted((self.folder / folder).glob("*.geojson"))
+        ]
+
+    @cached_property
+    def replaced(self):
+        """OpenStreetMap ids whose surveyed shape gives way to a building file."""
+        return {osm for b in self.buildings if not b.former and not b.on_top for osm in b.osm}
+
+    @cached_property
+    def surveyed(self):
+        """Surveyed buildings by OpenStreetMap id, without the replaced ones."""
+        found = {}
+        for feature in features(self.folder / "buildings.geojson"):
+            found.setdefault(feature["properties"]["osm"], []).append(feature)
+        return {osm: parts for osm, parts in found.items() if osm not in self.replaced}
+
+    @cached_property
+    def barriers(self):
+        return features(self.folder / "barriers.geojson")
+
+    @cached_property
+    def furniture(self):
+        return features(self.folder / "furniture.geojson")
+
+    @cached_property
+    def tour(self):
+        return read(self.folder / "tour.json")
+
+    @cached_property
+    def photos(self):
+        """Photos by id."""
+        path = self.folder / "photos.csv"
+        return {int(row["id"]): row for row in rows(path)} if path.exists() else {}
+
+    @cached_property
+    def guide(self):
+        return features(self.folder / "guide.geojson")
+
+
+def places():
+    return sorted(path.name for path in PLACES.iterdir() if path.is_dir()) if PLACES.exists() else []

@@ -1,0 +1,31 @@
+# Sources
+
+Anything used here has to have a licence that lets anyone use it for anything, change it and share it. Add every source to the place's `datapackage.json`, with its licence and the credit it asks for.
+
+## Good open sources
+
+| Source | Good for | Covers | Licence |
+| --- | --- | --- | --- |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Outlines, names, ids, paths | Everywhere | ODbL-1.0 |
+| [National LIDAR Programme](https://environment.data.gov.uk/survey) | Heights and the shape of the ground | England | OGL-UK-3.0 |
+| [DataMapWales LiDAR](https://datamap.gov.wales) | Heights and the shape of the ground | Wales | OGL-UK-3.0 for the downloads. Older surveys can differ, so check each one |
+| [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot) | Heights and the shape of the ground | Parts of Scotland | OGL-UK-3.0 for most. Some surveys forbid commercial use, so check each one |
+| [National Heritage List for England](https://historicengland.org.uk/listing/the-list/) | Dates, list numbers and positions | England | OGL-UK-3.0 for the open data. Check the text of an entry before you copy any of it |
+| [Cadw](https://cadw.gov.wales) and [Historic Environment Scotland](https://portal.historicenvironment.scot) records | Dates and list numbers | Wales and Scotland | OGL-UK-3.0 for the open data |
+| [Wikimedia Commons](https://commons.wikimedia.org) | Photographs | Everywhere | Each photo has its own |
+| [Geograph](https://www.geograph.org.uk) | Photographs. Don't download in bulk | Great Britain | CC-BY-SA-2.0 |
+| [Wikidata](https://www.wikidata.org) | Ids and facts | Everywhere | CC0-1.0 |
+| Your own photographs and measurements | Everything | Where you have been | Yours to give |
+
+## Reading without copying
+
+You can read a book, a leaflet or a website and use the facts in it, written in your own words. Add it as a source with the licence `facts-only`. Don't copy sentences, drawings or plans.
+
+## Never
+
+- Google Maps, Google Earth, Street View, Bing Maps, Apple Maps, Mapbox or Esri imagery
+- Ordnance Survey MasterMap or Digimap
+- Photographs without an open licence, or with one that forbids commercial use (NC) or changes (ND)
+- 3D models from other sites, unless their licence is open and you credit them
+
+If you looked at a source and left it out, add it to `considered` in `datapackage.json` with the reason, so nobody has to check it again.

@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "id": "hardwick-war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-1.04555999, 53.2744]},
+  "properties": {
+    "name": "Hardwick War Memorial",
+    "osm": "n2997496252",
+    "listing": ["NHLE 1421781"],
+    "historic": "memorial",
+    "memorial": "war_memorial",
+    "wikidata": "Q26676894",
+    "ele": 45.23,
+    "how": "Position from OpenStreetMap. The shape is a plain cross on a plinth, not measured.",
+    "guessed": ["Shape and sizes"],
+    "sources": ["openstreetmap", "historic-england-list"]
+  },
+  "model": {
+    "turn": 30,
+    "sections": [
+      {
+        "name": "Cross",
+        "parts": [
+          {"shape": "box", "from": [-0.9, -0.9, -0.5], "to": [0.9, 0.9, 0.35], "material": "ashlar"},
+          {"shape": "box", "from": [-0.4, -0.4, 0.35], "to": [0.4, 0.4, 1.2], "material": "ashlar"},
+          {"shape": "box", "from": [-0.12, -0.12, 1.2], "to": [0.12, 0.12, 3.5], "material": "ashlar"},
+          {"shape": "box", "from": [-0.65, -0.1, 2.7], "to": [0.65, 0.1, 2.9], "material": "ashlar"}
+        ]
+      }
+    ]
+  }
+}

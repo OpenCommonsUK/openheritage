@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0"},
+  "materials": [
+    {
+      "name": "rock-faced-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2801, 0.2468, 0.1801, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Rough, rock-faced stone", "paint": "vermic", "metres_per_repeat": [1.6, 1.6]}
+    }
+  ]
+}

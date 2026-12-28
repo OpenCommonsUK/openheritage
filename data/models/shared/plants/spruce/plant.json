@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Norway spruce",
+  "scientificName": "Picea abies",
+  "group": "tree",
+  "form": "spruce",
+  "leaf": "spray",
+  "colours": {"spring": "#425f38", "summer": "#365230", "autumn": "#35502f", "winter": "#324b2d"},
+  "bark": "#6b5443"
+}

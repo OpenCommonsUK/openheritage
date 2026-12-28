@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Cabbage",
+  "scientificName": "Brassica oleracea",
+  "group": "vegetable",
+  "form": "rosette",
+  "leaf": "veg",
+  "colours": {"spring": "#8bab84", "summer": "#7fa07c", "autumn": "#7a9a7a", "winter": "#76927a"},
+  "bark": "#6a5a48"
+}

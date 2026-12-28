@@ -1,0 +1,142 @@
+"""The commands. Run `python3 -m pipeline` to see them."""
+
+import argparse
+import sys
+
+from .place import PLACES, Place, places
+
+HELP = """commands:
+  start     begin a new building or a new place
+  check     find mistakes and say how to fix them
+  tidy      put files in the house style and rewrite the pages made from them
+  preview   make a 3D page and a picture of a building
+  build     build a place's downloads into build/
+"""
+
+
+def main():
+    if len(sys.argv) == 1:
+        sys.argv.append("--help")
+    parser = argparse.ArgumentParser(
+        prog="python3 -m pipeline", description=HELP, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    commands = parser.add_subparsers(dest="command", required=True, metavar="command")
+
+    start = commands.add_parser("start", help="begin a new building or a new place")
+    start.add_argument("place", help="a slug from data/places.geojson, such as clumber-park")
+    start.add_argument("building", nargs="?", help="a plain name for its file, such as palm-house. Leave it out to begin a place")
+    start.add_argument("--osm", metavar="ID", help="the building's OpenStreetMap id, such as w135476274")
+    start.add_argument(
+        "--at", nargs=2, type=float, metavar=("LATITUDE", "LONGITUDE"), help="where it is, if it isn't on OpenStreetMap"
+    )
+    start.add_argument("--ele", type=float, help="height of the ground above sea level in metres, if it hasn't been measured")
+
+    check = commands.add_parser("check", help="find mistakes and say how to fix them")
+    check.add_argument("places", nargs="*", help="slugs, such as clumber-park. All of them if left out")
+    check.add_argument("--online", action="store_true", help="also ask OpenStreetMap whether its ids still exist")
+
+    commands.add_parser("tidy", help="put files in the house style and rewrite the pages made from them")
+
+    preview = commands.add_parser("preview", help="make a 3D page and a picture of a building")
+    preview.add_argument("place", nargs="?", help="a slug, such as clumber-park")
+    preview.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
+    preview.add_argument("--changed", metavar="REVISION", help="every building changed since a git revision, such as origin/main")
+
+    build = commands.add_parser("build", help="build a place's downloads into build/")
+    build.add_argument("places", nargs="*", help="slugs. All of them if left out")
+
+    options = parser.parse_args()
+    commands = {"start": run_start, "check": run_check, "tidy": run_tidy, "preview": run_preview, "build": run_build}
+    return commands[options.command](options)
+
+
+def run_start(options):
+    from .shapes import Problem
+    from .start import start_building, start_place
+
+    try:
+        if options.building:
+            place = Place(PLACES / options.place)
+            print(f"Started {start_building(place, options.building, options.osm, options.at, options.ele)}")
+        else:
+            print(f"Started {start_place(options.place)}")
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    return 0
+
+
+def run_check(options):
+    from .check import check
+
+    unknown = [slug for slug in options.places if slug not in places()]
+    if unknown:
+        print(f"There is no folder for {', '.join(unknown)} in data/models/places")
+        return 2
+    report = check(options.places)
+    if options.online and not report.problems:
+        from .osm import check_ids
+
+        for slug in options.places or places():
+            check_ids(Place(PLACES / slug), report)
+    for line in report.problems:
+        print(f"✗ {line}")
+    for line in report.notes:
+        print(f"• {line}")
+    count = len(report.problems)
+    print(f"\n{count} {'problem' if count == 1 else 'problems'} to fix" if count else "Everything is fine")
+    return 1 if count else 0
+
+
+def run_tidy(options):
+    from .tidy import tidy
+
+    changed = tidy()
+    for path in changed:
+        print(f"tidied {path}")
+    print(f"{len(changed)} changed" if changed else "Everything was tidy already")
+    return 0
+
+
+def run_preview(options):
+    from .preview import changed_buildings, find_browser, picture, preview
+
+    if options.changed:
+        wanted = changed_buildings(options.changed)
+    elif options.place in places():
+        wanted = [(options.place, name) for name in options.buildings or [b.id for b in Place(PLACES / options.place).buildings]]
+    else:
+        print(f"Say which place: {', '.join(places())}")
+        return 2
+    browser = find_browser()
+    failed = 0
+    loaded = {}
+    for slug, name in wanted:
+        place = loaded.setdefault(slug, Place(PLACES / slug))
+        building = next((b for b in place.buildings if name in (b.id, b.slug)), None)
+        if building is None:
+            print(f"✗ There is no {name} in {slug}. Its README.md lists the names")
+            failed += 1
+            continue
+        page = preview(place, building)
+        print(f"{building.tags['name']}: {page}")
+        if browser:
+            print(f"  picture: {picture(page, browser)}")
+    if not browser and wanted:
+        print("No pictures, because Chrome wasn't found. Set CHROME to its path, or open the pages yourself")
+    if not wanted:
+        print("No buildings have changed")
+    return 1 if failed else 0
+
+
+def run_build(options):
+    from .build import build
+
+    for slug in options.places or places():
+        for path in build(slug):
+            print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

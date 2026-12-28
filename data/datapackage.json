@@ -1,0 +1,96 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "uk-heritage-places",
+  "title": "UK heritage places",
+  "description": "Every place looked after by the main heritage bodies of the United Kingdom, one line each.",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "contributors": [{"title": "OpenCommons", "path": "https://opencommons.uk", "roles": ["publisher"]}],
+  "sources": [
+    {
+      "name": "national-trust-visitor-properties",
+      "title": "National Trust Visitor Properties",
+      "used_for": "National Trust list and locations",
+      "license": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Created by National Trust, SMU, GIS Product Team - 2024"
+    },
+    {
+      "name": "national-heritage-list-for-england",
+      "title": "National Heritage List for England (Historic England)",
+      "used_for": "Locations and list numbers in England",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026"
+    },
+    {
+      "name": "properties-in-care-and-listed-buildings",
+      "title": "Properties in Care and Listed Buildings (Historic Environment Scotland)",
+      "used_for": "Historic Environment Scotland list, locations and list numbers in Scotland",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Historic Environment Scotland and Ordnance Survey data © Historic Environment Scotland - Scottish Charity No. SC045925 © Crown copyright and database right 2026"
+    },
+    {
+      "name": "guardianship-monuments-and-listed-buildings",
+      "title": "Guardianship Monuments and Listed Buildings (Cadw, from DataMapWales)",
+      "used_for": "Cadw list, locations and list numbers in Wales",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Cadw data, © Crown copyright. Licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "northern-ireland-sites-and-monuments-record",
+      "title": "Northern Ireland Sites and Monuments Record (Department for Communities, Historic Environment Division)",
+      "used_for": "Northern Ireland state care list, locations and record numbers",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains Department for Communities data, © Crown copyright. Licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "counties-and-unitary-authorities",
+      "title": "Counties and Unitary Authorities, December 2025 (Office for National Statistics)",
+      "used_for": "Council area",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Source: Office for National Statistics licensed under the Open Government Licence v3.0. Contains OS data © Crown copyright and database right 2025"
+    },
+    {
+      "name": "churches-conservation-trust-annual-report-2025-26",
+      "title": "Churches Conservation Trust annual report 2025-26",
+      "used_for": "Checking the list of churches",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "openstreetmap",
+      "title": "OpenStreetMap",
+      "used_for": "Locations and OpenStreetMap ids",
+      "license": "ODbL-1.0",
+      "path": "https://www.openstreetmap.org/copyright",
+      "credit": "© OpenStreetMap contributors"
+    },
+    {
+      "name": "wikidata",
+      "title": "Wikidata",
+      "used_for": "Locations, ids and facts",
+      "license": "CC0-1.0",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "name": "wikipedia-and-dbpedia",
+      "title": "Wikipedia and DBpedia",
+      "used_for": "Lists of places for English Heritage, the Churches Conservation Trust, Friends of Friendless Churches, Landmark Trust, National Trust for Scotland and Historic Royal Palaces, and facts for descriptions. No text was copied",
+      "license": "CC-BY-SA-4.0",
+      "path": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Wikipedia contributors"
+    },
+    {
+      "name": "friends-of-friendless-churches-annual-accounts-2025-26",
+      "title": "Friends of Friendless Churches annual accounts 2025-26",
+      "used_for": "Checking the list of churches only",
+      "license": "facts-only"
+    }
+  ],
+  "resources": [{"name": "places", "path": "places.geojson", "title": "The list", "format": "geojson", "mediatype": "application/geo+json"}]
+}

@@ -1,0 +1,9 @@
+{
+  "vernacularName": "Larch",
+  "scientificName": "Larix × marschlinsii",
+  "group": "tree",
+  "form": "spruce",
+  "leaf": "spray",
+  "colours": {"spring": "#9db95a", "summer": "#74904a", "autumn": "#d3a740", "winter": null},
+  "bark": "#7b6350"
+}
