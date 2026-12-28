@@ -21,7 +21,7 @@ Everything on openheritage.uk can be downloaded, with no key and from any websit
 | `/place/clumber-park/walk/history-walk.json` | One walk, with its line |
 | `/place/clumber-park/photo/commons-13926973.webp` | One photograph, by its id in `credits.json` |
 
-Add `.json` to the address of any page to get its data. `/place/clumber-park.json` lists every page in the place.
+Add `.json` to the address of any page to get its data. `/place/clumber-park.json` lists every page in the place. `/sitemap.xml` has the addresses of every page on the site.
 
 A place that has no 3D model yet has a page and a `.json` too, with what the list says about it. Its `things`, `walks` and `files` are empty. In the lists for a nation, an organisation or a search, `has_model` says which places have one.
 

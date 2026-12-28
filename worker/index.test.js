@@ -184,6 +184,47 @@ test('the sources of the list have a page, which every page links to', async () 
   assert.ok(json.sources.length > 5 && json.attribution);
 });
 
+test('the sitemaps list every page once, at the address it says is its own', async () => {
+  const files = {
+    ...listed,
+    'place/a-place/latest.json': all,
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': { sources: [], photos: {} },
+  };
+  const locs = async (path, from = files) => {
+    const answer = await ask(path, from);
+    assert.equal(answer.headers.get('content-type'), 'application/xml; charset=utf-8');
+    return [...(await answer.text()).matchAll(/<loc>https:\/\/openheritage\.uk(.*?)<\/loc>/g)].map(([, at]) => at);
+  };
+  const index = await locs('/sitemap.xml');
+  assert.deepEqual(index, ['/sitemap-pages.xml', '/sitemap-place-a-place.xml']);
+  const pages = (await Promise.all(index.map((path) => locs(path)))).flat();
+  assert.deepEqual(pages.toSorted(), [
+    '/',
+    '/nation/england',
+    '/nation/northern-ireland',
+    '/nation/wales',
+    '/organisation/a-trust',
+    '/organisation/b-trust',
+    '/place/a-place',
+    '/place/a-place/sources',
+    '/place/a-place/the-barn',
+    '/place/a-place/walk/the-lake',
+    '/place/b-place',
+    '/place/c-place',
+    '/places',
+    '/sources',
+  ]);
+  for (const path of pages) {
+    const answer = await ask(path, files);
+    assert.equal(answer.status, 200, path);
+    assert.ok((await answer.text()).includes(`<link rel="canonical" href="https://openheritage.uk${path}"`), path);
+  }
+  assert.deepEqual(await locs('/sitemap-place-a-place.xml', listed), ['/place/a-place']); // its files haven't been sent yet
+  for (const path of ['/sitemap-place-b-place.xml', '/sitemap-place-x.xml', '/sitemap-x.xml'])
+    assert.equal((await ask(path, files)).status, 404, path);
+});
+
 test('a place shows the map once everything is published', async () => {
   const answer = await ask('/place/a-place', { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page });
   const text = await answer.text();
