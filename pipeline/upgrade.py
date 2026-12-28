@@ -39,10 +39,22 @@ def datapackage_1_to_2(value):
     return {**value, "sources": [short(source) for source in value["sources"]]}
 
 
+def places_1_to_2(value):
+    """Gathers names in other languages, such as `name:cy`, into `other_names`, next to the name."""
+
+    def gathered(facts):
+        others = {key.removeprefix("name:"): [text] for key, text in facts.items() if key.startswith("name:")}
+        kept = {key: text for key, text in facts.items() if not key.startswith("name:")}
+        return {"name": kept["name"], "other_names": others, **kept} if others else kept
+
+    features = [{**feature, "properties": gathered(feature["properties"])} for feature in value["features"]]
+    return {**value, "features": features}
+
+
 # For each kind of file, the format to upgrade from and the function that does it. A function is given the whole file
 # and returns it in the next format. A building's model counts as part of its file. For example:
 # UPGRADES = {"building": {1: building_1_to_2}, "former-building": {1: building_1_to_2}}
-UPGRADES = {"datapackage": {1: datapackage_1_to_2}}
+UPGRADES = {"datapackage": {1: datapackage_1_to_2}, "places": {1: places_1_to_2}}
 
 
 def newest(kind):
