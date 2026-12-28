@@ -48,6 +48,7 @@ function ask(path, files = {}, options = {}) {
       fetch: async (request) => new Response(request.method === 'HEAD' ? null : `site ${new URL(request.url).pathname}`),
     },
     BUILDS: {
+      head: async () => ({}), // the scripts and styles have been kept already
       get: async (key, { onlyIf } = {}) => {
         if (!(key in files)) return null;
         const body = JSON.stringify(files[key]);
@@ -524,6 +525,49 @@ test('scripts and styles are kept for a year, but only at the address of this ve
     assert.doesNotMatch(text, /(src|href)="\/(js|css|lib)\//, path);
     for (const [, file] of text.matchAll(/"\/v\/[0-9a-f]+(\/[^"]+)"/g)) assert.ok(existsSync(site(file)), file);
   }
+});
+
+test('while a deploy spreads, a location with another version has the files of this one, and each is right', async () => {
+  const { keepFiles, siteFile } = await import('./files.js?new'); // one that has kept nothing yet
+  const held = new Map(),
+    writes = [];
+  const env = {
+    ASSETS: {
+      fetch: async ({ url }) => new Response(`new ${new URL(url).pathname}`, { headers: { 'content-type': 'text/javascript' } }),
+    },
+    BUILDS: {
+      head: async (key) => held.get(key) || null,
+      put: async (key, body, { httpMetadata } = {}) => {
+        writes.push(key);
+        const writeHttpMetadata = (headers) => headers.set('content-type', httpMetadata.contentType);
+        held.set(key, { body, httpEtag: '"tag"', writeHttpMetadata });
+      },
+      get: async (key) => held.get(key) || null,
+    },
+  };
+  await keepFiles(env);
+  await keepFiles(env);
+  assert.equal(new Set(writes).size, writes.length); // once is enough
+  assert.match(writes.at(-1), /\/all$/);
+  const [, version] = versioned('/').match(/v\/(.+)\//);
+  assert.ok(held.has(`site/${version}/lib/three.js`) && held.has(`site/${version}/css/style.css`));
+
+  // The other version finds them in the bucket, not among its own.
+  held.set('site/0123456789ab/js/main.js', held.get(`site/${version}/js/main.js`));
+  env.ASSETS.fetch = async () => new Response('the wrong one');
+  const url = new URL('https://openheritage.uk/v/0123456789ab/js/main.js');
+  const other = await siteFile(new Request(url), env, url);
+  assert.equal(await other.text(), 'new /js/main.js');
+  assert.equal(other.headers.get('content-type'), 'text/javascript');
+  assert.match(other.headers.get('cache-control'), /immutable/);
+});
+
+test('a page is still sent when its files could not be kept', async () => {
+  const { keepFiles } = await import('./files.js?broken');
+  const said = console.error;
+  console.error = () => {};
+  await keepFiles({ BUILDS: { head: async () => Promise.reject(new Error('R2 is down')) } });
+  console.error = said;
 });
 
 test('a shared link has a picture', async () => {
