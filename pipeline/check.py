@@ -9,7 +9,24 @@ import numpy as np
 from . import scad, schema, tidy
 from .geo import to_grid
 from .gltf import read_glb
-from .place import DATA, ORGANISATIONS, OTHER_ID, PLACE_LIST, PLACES, ROOT, SHARED, SLUG, Library, Place, place_list, places, rows
+from .place import (
+    DATA,
+    ORGANISATIONS,
+    OTHER_ID,
+    PLACE_LIST,
+    PLACES,
+    ROOT,
+    SHARED,
+    SLUG,
+    SOURCES,
+    Library,
+    Place,
+    place_list,
+    places,
+    read_package,
+    rows,
+    shared_sources,
+)
 from .scene import Scene
 from .shapes import Problem
 from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
@@ -55,6 +72,7 @@ class Report:
 def check(slugs=None):
     """Check the shared files and these places, or every place."""
     report = Report()
+    check_shared_sources(report)
     check_place_list(report)
     check_shared(report)
     if not report.problems:  # a place can't be drawn while a shared file is broken
@@ -105,7 +123,7 @@ def check_place_list(report):
                         PLACE_LIST, f"{slug!r} isn't in data/organisations.json. {schema.nearest(slug, known)}", feature["id"]
                     )
     if package:
-        check_sources(DATA / "datapackage.json", package, report)
+        check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
 
 
 def check_place_links(features, ids, report):
@@ -145,9 +163,27 @@ def check_organisations(report):
     return seen
 
 
+def check_shared_sources(report):
+    value = load(SOURCES, "sources", report)
+    if value:
+        check_sources(SOURCES, value, report)
+        names = [source["name"] for source in value["sources"]]
+        if names != sorted(names):
+            report.problem(SOURCES, "keep these in order of name")
+
+
 def check_sources(path, package, report):
     seen = set()
     for source in package["sources"]:
+        if missing := [key for key in ("title", "license") if key not in source]:
+            names = shared_sources()
+            report.problem(
+                path,
+                f"needs {' and '.join(map(repr, missing))}, because it isn't in data/sources.json. "
+                f"{schema.nearest(source['name'], names)}",
+                f"source {source['name']}",
+            )
+            continue
         if source["name"] in seen:
             report.problem(path, "is in the list twice", f"source {source['name']}")
         seen.add(source["name"])

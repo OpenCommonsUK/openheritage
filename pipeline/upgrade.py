@@ -11,7 +11,16 @@ Adding a field that can be left out doesn't break anything, so it needs none of 
 """
 
 from . import schema
-from .place import DATA, ORGANISATIONS, PLACE_LIST, PLACES, SHARED, read
+from .place import (
+    DATA,
+    ORGANISATIONS,
+    PLACE_LIST,
+    PLACES,
+    SHARED,
+    SOURCES,
+    read,
+    shared_sources,
+)
 from .tidy import text_of
 
 PLACE_FILES = {
@@ -25,9 +34,35 @@ PLACE_FILES = {
 }
 SHARED_FILES = {"plants": ("plant.json", "plant"), "materials": ("material.gltf", "material"), "parts": ("part.json", "part")}
 
+
+def datapackage_1_to_2(value):
+    """Leaves out of each source what data/sources.json says already.
+
+    It can't know when a source was read. The check then asks for `accessed`, for a person to fill in.
+    """
+
+    def short(source):
+        shared = shared_sources().get(source["name"], {})
+        return {key: text for key, text in source.items() if key == "name" or shared.get(key) != text}
+
+    return {**value, "sources": [short(source) for source in value["sources"]]}
+
+
+def places_1_to_2(value):
+    """Gathers names in other languages, such as `name:cy`, into `other_names`, next to the name."""
+
+    def gathered(facts):
+        others = {key.removeprefix("name:"): [text] for key, text in facts.items() if key.startswith("name:")}
+        kept = {key: text for key, text in facts.items() if not key.startswith("name:")}
+        return {"name": kept["name"], "other_names": others, **kept} if others else kept
+
+    features = [{**feature, "properties": gathered(feature["properties"])} for feature in value["features"]]
+    return {**value, "features": features}
+
+
 # For each kind of file, the format to upgrade from and the function that does it. A function is given the whole file
 # and returns it in the next format. A building's model counts as part of its file.
-UPGRADES = {}
+UPGRADES = {"datapackage": {1: datapackage_1_to_2}, "places": {1: places_1_to_2}}
 
 
 def _upgrades(*kinds):
@@ -141,6 +176,7 @@ def every_file():
     yield PLACE_LIST, "places"
     yield ORGANISATIONS, "organisations"
     yield DATA / "datapackage.json", "datapackage"
+    yield SOURCES, "sources"
     for folder, (name, kind) in SHARED_FILES.items():
         yield from ((path, kind) for path in sorted((SHARED / folder).glob(f"*/{name}")))
     for place in sorted(PLACES.iterdir()):

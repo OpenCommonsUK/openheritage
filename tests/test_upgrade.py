@@ -5,7 +5,7 @@ import json
 import pytest
 
 from pipeline import schema, upgrade
-from pipeline.place import DATA, SHARED, read
+from pipeline.place import DATA, SHARED, read, shared_sources
 from pipeline.upgrade import every_file, format_of, newest, out_of_date, upgraded
 
 
@@ -76,3 +76,24 @@ def test_a_building_from_the_first_format_says_how_each_thing_is_known():
 def test_photos_in_an_old_guide_say_where_they_are_from():
     old = {"format": 1, "features": [{"properties": {"photos": [7]}}, {"properties": {}}]}
     assert [f["properties"] for f in upgraded(old, "guide")["features"]] == [{"photos": ["commons-7"]}, {}]
+
+
+def test_a_datapackage_keeps_only_what_the_shared_sources_dont_say():
+    shared = shared_sources()["openstreetmap"]
+    old = {"format": 1, "sources": [{**shared, "used_for": "Names"}, {**shared, "title": "A part of it", "used_for": "Paths"}]}
+    new = upgraded(old, "datapackage")
+    assert new["format"] == 2
+    assert new["sources"] == [
+        {"name": "openstreetmap", "used_for": "Names"},
+        {"name": "openstreetmap", "title": "A part of it", "used_for": "Paths"},
+    ]
+
+
+def test_names_in_other_languages_are_gathered_next_to_the_name():
+    facts = {"name": "Chirk Castle", "country": "Wales", "name:cy": "Castell y Waun"}
+    old = {"format": 1, "features": [{"id": "chirk-castle", "properties": facts}, {"id": "iona", "properties": {"name": "Iona"}}]}
+    new = upgraded(old, "places")
+    assert new["format"] == 2
+    chirk, iona = (feature["properties"] for feature in new["features"])
+    assert list(chirk.items()) == [("name", "Chirk Castle"), ("other_names", {"cy": ["Castell y Waun"]}), ("country", "Wales")]
+    assert iona == {"name": "Iona"}

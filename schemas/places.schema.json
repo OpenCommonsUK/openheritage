@@ -7,7 +7,7 @@
   "type": "object",
   "properties": {
     "type": {"const": "FeatureCollection"},
-    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
+    "format": {"const": 2, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "features": {
       "type": "array",
       "items": {
@@ -23,6 +23,18 @@
             "type": "object",
             "properties": {
               "name": {"type": "string", "minLength": 1, "description": "Its usual name in English, or its only name."},
+              "other_names": {
+                "type": "object",
+                "propertyNames": {"pattern": "^[a-z]{2,3}$"},
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {"type": "string", "minLength": 1},
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "minProperties": 1,
+                "description": "Names it has in other languages, as lists under each language's code, with the usual one first: cy for Welsh, ga for Irish, gd for Scottish Gaelic, kw for Cornish, sco for Scots. Only names people use, from a source, and never a translation made for this list. Leave out a language if its name is the same as name."
+              },
               "organisations": {
                 "type": "array",
                 "items": {"$ref": "common.schema.json#/$defs/slug", "description": "An id from data/organisations.json, such as national-trust."},
@@ -126,13 +138,6 @@
                   "Wikipedia"
                 ],
                 "description": "Where the position came from."
-              }
-            },
-            "patternProperties": {
-              "^name:[a-z]{2,3}$": {
-                "type": "string",
-                "minLength": 1,
-                "description": "Its name in another language, tagged as in OpenStreetMap, such as name:cy for Welsh or name:gd for Scottish Gaelic."
               }
             },
             "required": ["name", "organisations", "country"],

@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "name": "cadw-list",
+      "title": "Guardianship Monuments, Scheduled Monuments, Listed Buildings and Registered Parks and Gardens",
+      "path": "https://datamap.gov.wales",
+      "publisher": "Cadw, on DataMapWales",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Cadw data, © Crown copyright. Licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "copernicus-dem",
+      "title": "Copernicus DEM GLO-90",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "publisher": "European Union, ESA and Airbus",
+      "license": "LicenseRef-Copernicus",
+      "credit": "Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved."
+    },
+    {
+      "name": "environment-agency-lidar",
+      "title": "LIDAR Composite and National LIDAR Programme, surface, terrain, intensity and point clouds, 2013 to 2022",
+      "path": "https://environment.data.gov.uk/survey",
+      "publisher": "Environment Agency",
+      "license": "OGL-UK-3.0",
+      "credit": "© Environment Agency copyright and/or database right 2022. All rights reserved."
+    },
+    {
+      "name": "esa-worldcover",
+      "title": "ESA WorldCover 2021 Sentinel-2 composite",
+      "path": "https://esa-worldcover.org/en/data-access",
+      "publisher": "ESA WorldCover project",
+      "license": "CC-BY-4.0",
+      "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Colours adjusted."
+    },
+    {
+      "name": "forestry-england",
+      "title": "National Forest Estate Subcompartments, England",
+      "path": "https://data-forestry.opendata.arcgis.com/",
+      "publisher": "Forestry England",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains, or is based on, information supplied by the Forestry Commission. © Crown copyright and database right {year} Ordnance Survey AC0000814847."
+    },
+    {
+      "name": "historic-england-list",
+      "title": "National Heritage List for England",
+      "path": "https://historicengland.org.uk/listing/the-list/",
+      "publisher": "Historic England",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic England {year}. Contains Ordnance Survey data © Crown copyright and database right {year}. The Historic England GIS data contained in this material was obtained in {month}. The most publicly available up to date Historic England GIS data can be obtained from HistoricEngland.org.uk."
+    },
+    {
+      "name": "historic-environment-scotland-list",
+      "title": "Properties in Care, Scheduled Monuments and Listed Buildings",
+      "path": "https://portal.historicenvironment.scot",
+      "publisher": "Historic Environment Scotland",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Historic Environment Scotland and Ordnance Survey data © Historic Environment Scotland - Scottish Charity No. SC045925 © Crown copyright and database right {year}"
+    },
+    {
+      "name": "inaturalist",
+      "title": "iNaturalist, research-grade sightings",
+      "path": "https://www.inaturalist.org/",
+      "publisher": "The people named under each photo",
+      "license": "LicenseRef-per-photo",
+      "credit": "Each photo is credited to the person who took it."
+    },
+    {
+      "name": "national-forest-inventory",
+      "title": "National Forest Inventory Great Britain",
+      "path": "https://data-forestry.opendata.arcgis.com/",
+      "publisher": "Forestry Commission / Forest Research",
+      "license": "OGL-UK-3.0",
+      "credit": "© Forestry Commission copyright. Contains Ordnance Survey data © Crown copyright and database right {year}."
+    },
+    {
+      "name": "northern-ireland-listed-buildings",
+      "title": "Listed Buildings Northern Ireland",
+      "path": "https://admin.opendatani.gov.uk/dataset/listed-buildings-northern-ireland",
+      "publisher": "Department for Communities, Historic Environment Division",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Department for Communities data, © Crown copyright. Licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "northern-ireland-sites-and-monuments-record",
+      "title": "Northern Ireland Sites and Monuments Record",
+      "path": "https://admin.opendatani.gov.uk/dataset/northern-ireland-sites-and-monuments-record",
+      "publisher": "Department for Communities, Historic Environment Division",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Department for Communities data, © Crown copyright. Licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "openstreetmap",
+      "title": "OpenStreetMap",
+      "path": "https://www.openstreetmap.org/copyright",
+      "publisher": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "credit": "© OpenStreetMap contributors"
+    },
+    {
+      "name": "sentinel-2",
+      "title": "Sentinel-2 L2A",
+      "path": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "publisher": "European Union, Copernicus programme",
+      "license": "LicenseRef-Copernicus",
+      "credit": "Contains modified Copernicus Sentinel data"
+    },
+    {"name": "wikidata", "title": "Wikidata", "path": "https://www.wikidata.org", "publisher": "Wikidata contributors", "license": "CC0-1.0"},
+    {
+      "name": "wikimedia-commons",
+      "title": "Wikimedia Commons photographs",
+      "path": "https://commons.wikimedia.org",
+      "publisher": "The photographers named in photos.csv",
+      "license": "LicenseRef-per-photo",
+      "credit": "Each photo is credited to its photographer."
+    },
+    {
+      "name": "wikipedia",
+      "title": "Wikipedia",
+      "path": "https://en.wikipedia.org",
+      "publisher": "Wikipedia contributors",
+      "license": "CC-BY-SA-4.0",
+      "credit": "Facts retold in our own words."
+    }
+  ]
+}

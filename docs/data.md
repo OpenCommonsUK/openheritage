@@ -27,7 +27,7 @@ Every page describes itself in [schema.org](https://schema.org) terms, as JSON-L
 - **Outlines** of buildings with a model are the model seen from above. The rest come from OpenStreetMap or the laser survey. A building without one is a point.
 - **`osm`, `listing` and `wikidata`** are its ids elsewhere, written as in [formats.md](formats.md).
 - **`organisations`** says who looks after a place, as ids from `/organisations.json`. `operator` is the same as names.
-- **`name:cy`** and others like it are a place's name in another language, here Welsh.
+- **`other_names`** holds a place's names in other languages, as a list for each with the usual one first: `cy` Welsh, `ga` Irish, `gd` Scottish Gaelic and `kw` Cornish. Most places have none.
 - **`part_of`** is the id of the bigger place that a place stands inside. **`old_ids`** are ids it used to have, for matching data you downloaded earlier.
 - **`websites`** are a place's pages on official websites, the main one for visitors first. Most places don't have theirs yet.
 - **`model`** is the name of the building's node in the `.glb` file.

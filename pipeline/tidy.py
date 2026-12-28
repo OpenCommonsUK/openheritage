@@ -2,7 +2,17 @@
 
 import json
 
-from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, Library, Place, places, read
+from .place import (
+    MODELS,
+    ORGANISATIONS,
+    PLACE_LIST,
+    PLACES,
+    SOURCES,
+    Library,
+    Place,
+    places,
+    read,
+)
 from .scad import LIBRARY, materials_file
 from .shape_guide import OPENSCAD_GUIDE, SHAPE_GUIDE, openscad_guide, shape_guide
 
@@ -62,6 +72,7 @@ def data_files():
         PLACE_LIST,
         ORGANISATIONS,
         PLACE_LIST.parent / "datapackage.json",
+        SOURCES,
         *sorted(p for kind in kinds for p in MODELS.rglob(kind)),
     ]
 
