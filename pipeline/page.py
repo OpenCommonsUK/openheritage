@@ -41,7 +41,7 @@ def make_page(place, scene):
 
 
 def _organisations(facts):
-    """Who looks after it. The map shows each one's logo, from site/logos/<id>.svg."""
+    """Who looks after it. The map puts each one's icon, site/img/logos/<id>.svg, beside links to its website."""
     known = organisations()
     return [{key: known[slug][key] for key in ("id", "name", "website")} for slug in facts["organisations"]]
 

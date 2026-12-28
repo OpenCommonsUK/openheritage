@@ -138,25 +138,16 @@ h1 {
 #websites a {
   color: #fff;
 }
-#organisations a {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin-top: 10px;
-  color: #fff;
-}
-/* The logos are drawn for a white background, and are shown as their owners made them. */
-#organisations img {
-  display: block;
+/* The icons are drawn for a white background. */
+.site-icon {
   box-sizing: content-box;
-  width: auto;
-  height: auto;
-  max-width: min(200px, 100% - 24px);
-  max-height: 48px;
-  margin-top: 8px;
-  padding: 10px 12px;
-  border-radius: 6px;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  padding: 2px;
+  border-radius: 3px;
   background: #fff;
+  vertical-align: -4px;
 }
 .go {
   display: flex;

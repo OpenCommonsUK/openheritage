@@ -1,6 +1,7 @@
 """What search engines are told, which has to be true of each thing and lead to addresses that work."""
 
 import json
+import re
 
 import pytest
 
@@ -61,12 +62,13 @@ def test_photographs_say_their_licence_and_who_took_them(made):
     assert "null" not in json.dumps(made)
 
 
-def test_every_organisation_has_a_logo_the_map_can_show():
-    logos = {path.stem: path.read_text(encoding="utf-8") for path in (ROOT / "site" / "logos").glob("*.svg")}
-    assert set(logos) == set(organisations())
-    for name, logo in logos.items():
-        assert all(f' {size}="' in logo.split(">")[0] for size in ("width", "height", "viewBox")), name
-        assert "<script" not in logo and "<image" not in logo, name
+def test_every_organisation_has_a_square_icon():
+    icons = {path.stem: path.read_text(encoding="utf-8") for path in (ROOT / "site" / "img" / "logos").glob("*.svg")}
+    assert set(icons) == set(organisations())
+    for name, icon in icons.items():
+        _, _, width, height = re.search(r'viewBox="([^"]+)"', icon)[1].split()
+        assert width == height, name
+        assert "<script" not in icon and "<image" not in icon, name
 
 
 def test_the_map_is_told_who_looks_after_a_place():
