@@ -96,6 +96,9 @@ class Cutter:
 
     def _surroundings(self, seasons):
         """Satellite colour for 17 km around, matched to the picture of the place."""
+        # Beyond the edge of a satellite scene there is nothing, and the picture of the country shows through instead.
+        seen = ((seasons["spring-around"] > 0) & (seasons["summer-around"] > 0)).all(0)
+        self.seen = ndimage.gaussian_filter(ndimage.binary_erosion(seen, iterations=6).astype("f4"), 4)
         wide = natural_colour(seasons["spring-around"] * 0.5 + seasons["summer-around"] * 0.5)
         place = np.stack([ndimage.uniform_filter(layer.astype("f4") / 255, FAR)[10::FAR, 10::FAR] for layer in self.above])
         edge = AROUND // FAR
@@ -162,6 +165,7 @@ class Cutter:
             picture = np.stack([ndimage.map_coordinates(layer, at, order=1, mode="nearest") for layer in part])
         shown = close * np.clip((260 - metres) / 120, 0, 1)
         if shown.any():
+            shown = shown * sample([self.seen], self.around, FAR, x, y)[0]
             part = _averaged(self.surroundings, int(metres / FAR))
             picture = picture * (1 - shown) + sample(part, self.around, FAR, x, y) * shown
         return picture

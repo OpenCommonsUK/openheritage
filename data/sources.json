@@ -44,6 +44,14 @@
       "credit": "Contains, or is based on, information supplied by the Forestry Commission. © Crown copyright and database right {year} Ordnance Survey AC0000814847."
     },
     {
+      "name": "global-canopy-height",
+      "title": "High Resolution Canopy Height Maps",
+      "path": "https://registry.opendata.aws/dataforgood-fb-forests/",
+      "publisher": "Meta and World Resources Institute",
+      "license": "CC-BY-4.0",
+      "credit": "Canopy height © Meta and World Resources Institute, CC BY 4.0"
+    },
+    {
       "name": "historic-england-list",
       "title": "National Heritage List for England",
       "path": "https://historicengland.org.uk/listing/the-list/",

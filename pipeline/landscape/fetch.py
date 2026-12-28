@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from ..geo import IRISH
 from ..shapes import Problem
-from . import heights, northern_ireland, rivers, scotland, wales
+from . import canopy, heights, northern_ireland, rivers, scotland, wales
 from .grids import grown
 from .web import AGENT, CUT_OFF, ask
 
@@ -52,17 +52,20 @@ def run(job):
         found = get(job, name)
         path.write_text(json.dumps(found), encoding="utf-8")
         print(f"  {name}: {len(found.get('elements') or found.get('features') or [])} things")
+    unmeasured = None
     if job.country == "Scotland":
-        heights.fetch(job, scotland.surveys, heights.britain, fine=True)
+        unmeasured = heights.fetch(job, scotland.surveys, heights.britain, fine=True)
     elif job.country == "Wales":
-        heights.fetch(job, wales.surveys, heights.britain, fine=False)
+        unmeasured = heights.fetch(job, wales.surveys, heights.britain, fine=False)
     elif job.grid is not IRISH:
         _laser(job)
     elif "laser" in job.settings:
         northern_ireland.fetch_laser(job)
         northern_ireland.fetch_photo(job)
     else:
-        heights.fetch(job, rivers.surveys, northern_ireland.national, fine=False)
+        unmeasured = heights.fetch(job, rivers.surveys, northern_ireland.national, fine=False)
+    if unmeasured is not None:
+        canopy.fetch(job, unmeasured)
 
 
 def lonlat_box(grid, box):

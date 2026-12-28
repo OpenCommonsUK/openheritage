@@ -63,6 +63,10 @@ These go in its `place.json`. [Clumber Park's](../data/models/places/clumber-par
 
 `fetch` uses a map of heights instead: Ordnance Survey's every 50 metres in Great Britain, or Land & Property Services' every 10 metres in Northern Ireland. It says how much of the core has no survey. The ground there is smooth, so banks, ditches and terraces don't show. No tree or building can be measured, so draw those from photographs, and mark their heights as a guess.
 
+Trees still get a height, from an estimate. Where no survey measured the tops of things, `fetch` reads the [canopy height map](https://registry.opendata.aws/dataforgood-fb-forests/) that Meta and the World Resources Institute worked out from satellite pictures, and says what share of the place it used it for. It is right to within a few metres for a wood and can't be trusted for one tree, and it is never used where a survey measured, or over a building. Name `global-canopy-height` in `datapackage.json` when `fetch` says it was used. [canopy.py](../pipeline/landscape/canopy.py) says how.
+
+Northern Ireland's heights are every 10 metres on paper only. On high ground they were filled in from points about 50 metres apart, which leaves flat triangles with creases between them, so `fetch` rounds them over 20 metres. A summit loses a metre or two by it.
+
 A survey of the ground alone, or one without its points, is still worth having. Without the points there is no brightness, so the ground is painted from the satellite picture and OpenStreetMap only.
 
 ## How trees get their kind
