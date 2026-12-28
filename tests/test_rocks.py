@@ -96,6 +96,16 @@ def test_only_steep_ground_in_the_outline_is_bare_rock(cliff):
     assert painted[0, 100, 50] > 0.7 and painted[0, 100, 150] == pytest.approx(0.2)
 
 
+def test_a_band_of_another_rock_goes_before_the_cliff_that_it_is_in(cliff):
+    band = {"geometry": mapping(box(1000, 2000, 1050, 2200)), "properties": {"kind": "cliff", "rock": "basalt"}}
+    cliff.place.rocks.insert(0, band)
+    whose = cliffs.whose(cliff.place, cliff.box, 1)
+    assert (whose[100, 20], whose[100, 80], whose[100, 150]) == (0, 1, -1)
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, [20, 80, 150]].tolist() == [1, 0, 0], "only basalt has columns"
+    painted = cliffs.paint(cliff.place, np.full((3, 200, 200), 0.5, "f4"), cliff.ground, cliff.box, 1)
+    assert painted[0, 100, 20] < 0.4 and painted[0, 100, 80] > 0.7
+
+
 def test_every_rock_has_a_colour():
     schema = json.loads((ROOT / "schemas/rocks.schema.json").read_text())
     rock = schema["properties"]["features"]["items"]["properties"]["properties"]["properties"]["rock"]
@@ -107,7 +117,7 @@ def test_the_map_can_put_a_cliff_back(cliff):
     bare = cliffs.bare(cliff.place, cliff.ground, cliff.box, 1)
     found = cliffs.heights(cliff.box, cliff.ground, bare)
     x, y, height, _, north, _, drawn = found
-    packed = cliffs.packed(job, *found, np.zeros((3, 200, 200), "u1"))
+    packed = cliffs.packed(job, *found, cliffs.columnar(cliff.place, cliff.box, 1), np.zeros((3, 200, 200), "u1"))
     at = np.frombuffer(base64.b64decode(packed["at"]), "u1").reshape(-1, 2)
     high = packed["low"] + np.frombuffer(base64.b64decode(packed["height"]), "<u2") / 100
     back = np.full(drawn.shape, np.nan)

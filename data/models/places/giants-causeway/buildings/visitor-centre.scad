@@ -78,7 +78,7 @@ module skylight(from, to) {
 }
 
 // The roof that the survey didn't reach. The rest is the ground of the map.
-material("hedge") intersection() {
+material("grass") intersection() {
   below_grass(undef, 0);
   translate([0, 0, -2]) linear_extrude(12) polygon(concat([[0, 0], EAST_FRONT], SEEN));
 }

@@ -113,7 +113,8 @@ The map draws the ground from a height every 2 metres, which is too coarse for a
 | `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre |
 
 - **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
-- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get theirs from the photograph.
+- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. Stones get theirs from the photograph. Only basalt is drawn with columns.
+- **A band of another rock** in a cliff is an outline of its own, before the cliff's in the file. The red bands at the Giant's Causeway were traced between two heights in the survey.
 - **The height of each stone is measured**, from the laser points on it. On the coast of Northern Ireland that is about three points for each. Elsewhere it is from the ground every half metre, which makes for smoother steps.
 - **The sides of columns and the cracks in cliffs are made up.** No open survey is sharp enough to show them. Say so in `how`.
 - **A single rock that people come to see** can have a shape of its own in `buildings/`, tagged `natural=stone`.

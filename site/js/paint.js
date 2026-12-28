@@ -479,6 +479,18 @@ const P = {
       }
     },
   ],
+  grass: [
+    4,
+    4,
+    (g, n) => {
+      g.fillStyle = '#8b9862';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 9000; i++) {
+        g.fillStyle = shade(rnd() < 0.3 ? '#a8a474' : '#84945a', 0.8 + rnd() * 0.4);
+        g.fillRect(rnd() * n, rnd() * n, 2, 3 + rnd() * 5);
+      }
+    },
+  ],
   louvre: [
     'bay',
     0,
