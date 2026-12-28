@@ -138,7 +138,7 @@ If you know something about one piece of the building that isn't true of the res
 ```
 
 - A part with an `end_date` has gone, so it isn't on the map. It stays in the file, because its building still stands. A whole building that has gone goes in `former/`.
-- A part can be `"where": "inside"` or `"underground"`, and isn't on the map for now.
+- A part can be `"where": "inside"` or `"underground"`. Draw the space in the room, not its walls. The map shows it when a visitor presses "See inside", if the building has a `group`, and so is in the guide.
 - See any of them with `preview clumber-park estate-workshops --parts forge`.
 
 For something carved or scanned, such as a statue, build it in Blender and save it beside the building's file as glTF Binary (`.glb`), up to 10 MB. Then use `"model": {"file": "statue.glb"}`. Name its Blender materials after the folders in `data/models/shared/materials`, and don't put pictures in it. If the building file lists parts, name each object after one. In Blender, `x` is east, `y` is north and `z` is up, as here.
@@ -182,6 +182,8 @@ python3 -m pipeline preview clumber-park estate-workshops
 
 Open the picture in `build/preview/`. It shows the front, the back, a corner and the view from above, with a figure 1.7 m tall. Compare it with your photographs. Look for holes, walls facing the wrong way, windows at different heights and roofs that don't meet. Fix and repeat.
 
+If you have the place's laser survey, which `landscape <slug> fetch` gets, `python3 -m pipeline compare clumber-park estate-workshops` says how far the shape is from it, and where.
+
 ## Add a building that is no longer there
 
 Put it in `former/`, with a plain name such as `clumber-house.geojson`. Copy [Clumber House](data/models/places/clumber-park/former/clumber-house.geojson) to begin. It is a building file with more to say:
@@ -194,6 +196,8 @@ Put it in `former/`, with a plain name such as `clumber-house.geojson`. Copy [Cl
 Don't add buildings that are gone to OpenStreetMap, which only maps what is there.
 
 ## Start a place
+
+[docs/recipe.md](docs/recipe.md) is the whole way from an empty place to a finished one, with what to check before you send it.
 
 1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
 2. Run `python3 -m pipeline basic <slug> --across 600 --walls stone --roof slate`. Say how many metres wide the area should be, and what most buildings there are made of. It chooses the survey and the satellite pictures, measures every ordinary building, and lists its sources. It needs `requirements-landscape.txt`, and takes from two minutes to about fifteen. To begin with an empty place instead, use `start`.

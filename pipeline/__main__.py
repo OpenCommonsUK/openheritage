@@ -13,6 +13,7 @@ HELP = """commands:
   upgrade   bring old files up to date after a format has changed
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
+  compare   compare a place's drawn buildings with the laser survey, from above
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
@@ -59,6 +60,10 @@ def main():
     )
     preview.add_argument("--changed", metavar="REVISION", help="every building changed since a git revision, such as origin/main")
 
+    compare = commands.add_parser("compare", help="compare a place's drawn buildings with the laser survey, from above")
+    compare.add_argument("place", help="a slug, such as clumber-park")
+    compare.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
+
     build = commands.add_parser("build", help="build a place's downloads into build/")
     build.add_argument("places", nargs="*", help="slugs. All of them if left out")
 
@@ -102,6 +107,7 @@ def main():
         "preview": run_preview,
         "build": run_build,
         "landscape": run_landscape,
+        "compare": run_compare,
         "photos": run_photos,
         "map": run_map,
         "publish": run_publish,
@@ -188,6 +194,31 @@ def run_upgrade(options):
     for path in changed:
         print(f"upgraded {path}")
     print(f"{len(changed)} changed. Now run: python3 -m pipeline check" if changed else "Every file is up to date already")
+    return 0
+
+
+def run_compare(options):
+    from .landscape import Job, compare
+    from .shapes import Problem
+
+    if options.place not in places():
+        print(f"There is no {options.place}. Places: {', '.join(places())}")
+        return 2
+    names = {b.id for b in Place(PLACES / options.place).buildings}
+    if missing := [name for name in options.buildings if name not in names]:
+        print(f"There is no {missing[0]} in {options.place}. Its README.md lists the names")
+        return 2
+    try:
+        found = compare.run(Job(options.place), options.buildings)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    if found is None:
+        print("The survey here has only the ground, so there is nothing to compare with. Use photographs")
+        return 0
+    print(*found, sep="\n")
+    if any(each.told and not each.good for each in found):
+        print("Fix each ✗, or say in the pull request why the survey is wrong")
     return 0
 
 
