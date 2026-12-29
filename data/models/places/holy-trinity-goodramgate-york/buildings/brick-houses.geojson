@@ -8,7 +8,7 @@
     "osm": "w259740214;w259740217",
     "ele": 16.0,
     "description": "Tall old brick houses on Goodramgate, whose backs shut in the east side of the churchyard.",
-    "how": "The outline, eaves and ridges are measured from the laser survey. The colour of the brick is from photographs taken in the churchyard, and the windows are mostly a guess.",
+    "how": "The outline, eaves and ridges are measured from the laser survey. The colour of the brick is from photographs taken in the churchyard, such as [this one from behind the church](commons-193683726), and the windows are mostly a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

@@ -30,6 +30,7 @@ FOLLOWS = {
     f"/{HERE}/guide.geojson": "features",
     f"/{HERE}/credits.json": "credits",
     f"/{HERE}/sources.json": "credits",
+    f"/{HERE}/history.json": "history",
 }
 
 

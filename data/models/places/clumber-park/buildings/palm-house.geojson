@@ -12,7 +12,7 @@
     "start_date": "1897/1910",
     "ele": 46.14,
     "description": "At 137.5 m (451 ft) this is the longest glasshouse the National Trust looks after. The palm house in the middle came first, in 1897. The ranges either side grow vines, figs, peaches and ornamental plants, and the whole building was restored in 2023.",
-    "how": "Length, heights and roof slopes come from the laser survey and the OpenStreetMap outline. The palm house front, its glazing bars, lantern and steps are drawn from photographs. The plants inside are a guess, and the sheds behind are left plain.",
+    "how": "Length, heights and roof slopes come from the laser survey and the OpenStreetMap outline. The [palm house front, its glazing bars, lantern and steps](commons-13602510) are drawn from photographs. The plants inside are a guess, and the sheds behind are left plain.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

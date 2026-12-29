@@ -13,7 +13,7 @@
     "start_date": "1763/1770",
     "ele": 31.74,
     "description": "Stephen Wright's ornamental bridge crosses the lake on three round arches under a stone balustrade, with round piers at the ends. A car was driven into it on purpose in March 2018. Much of the stone was recovered from the water, and it reopened to walkers in July 2020.",
-    "how": "The line and rise of the deck and the curve of the ends are measured by laser. The moulded arches, cutwaters and balustrade are drawn from photographs, so their widths are estimates. So is the red stone in the lower parts, though not block by block.",
+    "how": "The line and rise of the deck and the curve of the ends are measured by laser. The [moulded arches, cutwaters](commons-105702543) and [balustrade](commons-13190372) are drawn from photographs, so their widths are estimates. So is the [red stone in the lower parts](commons-14432760), though not block by block.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

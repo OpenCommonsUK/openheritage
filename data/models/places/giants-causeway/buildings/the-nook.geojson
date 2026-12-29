@@ -12,7 +12,7 @@
     "start_date": "1850~",
     "ele": 43.2,
     "description": "The school here before 1915, now a pub. Robert Quigg, who won the Victoria Cross on the Somme in 1916, was a pupil from 1893 to 1898, as a blue plaque on its wall says.",
-    "how": "The outline is from OpenStreetMap and the ground from the national survey's heights. The schoolroom, porch and windows are worked out from photographs, taking the door to be 2.4 m high. Nothing shows the back, so it is plain.",
+    "how": "The outline is from OpenStreetMap and the ground from the national survey's heights. The [schoolroom, porch](commons-125338855) and [windows](commons-75235176) are worked out from photographs, taking the door to be 2.4 m high. Nothing shows the back, so it is plain.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

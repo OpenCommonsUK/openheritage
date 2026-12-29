@@ -7,7 +7,7 @@
     "name": "Gravestones",
     "ele": 16.1,
     "description": "Old gravestones in the grass, some of them leaning.",
-    "how": "Where each one stands was worked out from photographs. The words on them are left out.",
+    "how": "Where each one stands was worked out from photographs taken [in front of the church](commons-144953384) and [behind it](commons-126825391). The words on them are left out.",
     "evidence": {
       "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "outline": {"basis": "guess", "note": "Sizes are judged from what stands beside them", "sources": ["wikimedia-commons"]},

@@ -7,7 +7,7 @@
     "name": "Goodramgate",
     "ele": 15.7,
     "description": "The shopping street that Lady Row and the churchyard gateway stand on, with its pavements and the fronts of the houses to the north.",
-    "how": "The kerbs, house fronts, eaves and ridges are measured from the laser survey. The colours of the houses on the same side as Lady Row, the road and its yellow lines are from photographs that look along the street. The windows and shopfronts, and the colours of the houses opposite, are partly a guess.",
+    "how": "The kerbs, house fronts, eaves and ridges are measured from the laser survey. The colours of the houses on the same side as Lady Row, the road and its yellow lines are from photographs that [look along the street](commons-203203641). The windows and shopfronts, and the colours of the houses opposite, are partly a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

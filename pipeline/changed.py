@@ -23,7 +23,7 @@ import tempfile
 from functools import cache
 from pathlib import Path
 
-from .place import PLACES, ROOT, SHARED, Place, organisations, places, shared_sources
+from .place import PLACES, ROOT, SHARED, Place, history_corrections, organisations, places, shared_sources
 
 HERE = Path(__file__).parent
 LANDSCAPE = HERE / "landscape"
@@ -63,6 +63,7 @@ def model(slug):
         place.facts,
         [organisations().get(name) for name in place.facts["properties"]["organisations"]],
         [known.get(name) for name in used],
+        history_corrections(slug),
     )
 
 
@@ -104,12 +105,17 @@ def checked(slug):
     return fingerprint(made, files, _files(PLACES / slug))
 
 
+def landscape_code():
+    """The files in pipeline/landscape that landscapes are made with."""
+    return [path for path in sorted(LANDSCAPE.glob("*.py")) if path.name not in NOT_MADE_WITH]
+
+
 @cache
 def tools(kind):
     """The code that makes landscapes, or photographs, and the plants that trees are drawn as."""
     if kind == "photo":
         return fingerprint([LANDSCAPE / "photos.py"])
-    made_with = [path for path in sorted(LANDSCAPE.glob("*.py")) if path.name not in NOT_MADE_WITH]
+    made_with = landscape_code()
     return fingerprint(made_with, MADE_WITH, sorted((SHARED / "plants").rglob("*.json")))
 
 

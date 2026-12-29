@@ -11,7 +11,7 @@
     "start_date": "17XX",
     "ele": 15.75,
     "description": "This brick arch, squeezed between the shops on Goodramgate, is the way in to the churchyard. It was built in the early 1700s, and its cast-iron gates are about a century younger.",
-    "how": "The place and the height of the top are measured from the laser survey. The rest is worked out from three photographs, scaled to that height, and so is the way it faces. The patterns in the iron gates are simplified.",
+    "how": "The place and the height of the top are measured from the laser survey. The rest is worked out from three photographs ([one of 2015](commons-38084391) and two of 2022, [the first](commons-120231394) and [the second](commons-120231393)), scaled to that height, and so is the way it faces. The patterns in the iron gates are simplified.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},

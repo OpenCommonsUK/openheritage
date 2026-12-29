@@ -12,7 +12,7 @@
     "architect": "Charles Barry",
     "ele": 36.26,
     "description": "The one piece of Clumber House that still stands: a stone bow with tall windows that lit the duke's study, now part of the café.",
-    "how": "The curve of the bow and the height of its top are measured by laser. The windows, arched panels and mouldings are drawn from a photograph taken across the lake, which shows three of the five sides clearly. The brown in the windows is blinds.",
+    "how": "The curve of the bow and the height of its top are measured by laser. The windows, arched panels and mouldings are drawn from [a photograph taken across the lake](commons-109733291), which shows three of the five sides clearly. The brown in the windows is blinds.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

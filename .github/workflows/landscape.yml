@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read # a place's history says what each one did
 
 jobs:
   make:
@@ -85,6 +86,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }} # so that its models are the newest. If its landscape isn't, nothing is sent and a newer run does it
+          fetch-depth: 0 # the history of each place comes from git
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -106,6 +108,7 @@ jobs:
       - name: Build its models and send everything together
         env:
           PLACE: ${{ inputs.place }}
+          GITHUB_TOKEN: ${{ github.token }} # to read pull requests for the history of each place
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 -m pipeline publish "$PLACE" --landscape

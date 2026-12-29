@@ -7,7 +7,7 @@
     "name": "Benches by the church wall",
     "ele": 16.1,
     "description": "Wooden benches along the south wall of the church, facing the sun.",
-    "how": "Drawn from a photograph of the south side.",
+    "how": "Drawn from [a photograph of the south side](commons-144953384).",
     "evidence": {
       "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "outline": {"basis": "guess", "note": "Sizes are judged from what stands beside them", "sources": ["wikimedia-commons"]},

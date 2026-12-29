@@ -10,7 +10,7 @@
     "barrier": "gate",
     "ele": 37.28,
     "description": "A small arched gateway of heavily textured stone on the path into the pleasure ground, in the same style as the Drayton and Normanton gates.",
-    "how": "Position from OpenStreetMap, where the footpath runs through it and the edge of the pleasure ground runs along it. The stonework, iron gates and wooden fences are drawn from two photographs, and every size is an estimate.",
+    "how": "Position from OpenStreetMap, where the footpath runs through it and the edge of the pleasure ground runs along it. The stonework, [iron gates](commons-107805110) and [wooden fences](commons-13192311) are drawn from two photographs, and every size is an estimate.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "guess", "note": "Sizes"},

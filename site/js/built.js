@@ -231,7 +231,7 @@ function soften(mats, mat, fid, rounded, pos, nor, n) {
       return Math.hypot(b * f - c * e, c * d - a * f, a * e - b * d);
     };
   for (let t = 0; t < n; t++) {
-    if (!smooth(t)) continue;
+    if (!smooth(t) || blades.has(mat[t])) continue; // grass beside a rounded stone is lit from above already
     const [x, y, z] = flat.subarray(t * 9, t * 9 + 3);
     for (let i = t * 9; i < t * 9 + 9; i += 3) {
       const sum = [0, 0, 0];

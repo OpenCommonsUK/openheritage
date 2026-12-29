@@ -14,7 +14,7 @@
     "start_date": "1886/1889",
     "ele": 36.61,
     "description": "G. F. Bodley built this chapel for the seventh Duke of Newcastle in white stone and red Runcorn sandstone, on the scale of a small cathedral. Four crocketed pinnacles and flying buttresses carry an open octagon, and the spire rises from it to 53 m (175 ft).",
-    "how": "The plan, ridges, eaves, buttresses, tower and spire are measured from the laser survey, which found the tip at 53.7 m. Windows, doors, mouldings, bands of cream and red stone, statues, parapets and the lantern are drawn from photographs of the south and west sides. Carving is simplified.",
+    "how": "The plan, ridges, eaves, buttresses, tower and spire are measured from the laser survey, which found the tip at 53.7 m. Windows, doors, mouldings, bands of cream and red stone, statues, parapets and the lantern are drawn from photographs of the [south](commons-109848330) and [west](commons-13378575) sides. Carving is simplified.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
