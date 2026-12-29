@@ -258,6 +258,8 @@ async function makeMap() {
   map.on('render', place);
   map.on('error', (e) => e.error?.name !== 'AbortError' && console.log('map:', e.error?.message || e));
   map.on('click', tap);
+  map.on('wheel', wheel);
+  map.on('movestart', (e) => e.aimed || (aim = null));
   map.on('dragstart', () => S.walking && stop(false));
   map.getCanvas().addEventListener('webglcontextlost', () => {
     $('load').hidden = false;
@@ -536,8 +538,7 @@ function outside({ center, zoom, pitch, bearing, elevation }) {
   if (!W || zoom < 15) return {};
   const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
     back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
-    screens = 0.5 / Math.tan((map.getVerticalFieldOfView() * Math.PI) / 360),
-    away = (screens * $('stage').clientHeight) / (512 * 2 ** zoom * F.scale),
+    away = screens() / (512 * 2 ** zoom * F.scale),
     ground = [...lngLatToFlat(center.lng, center.lat), elevation],
     at = (far) => ground.map((v, k) => v + back[k] * far),
     ahead = Math.min(3, away);
@@ -552,6 +553,66 @@ function outside({ center, zoom, pitch, bearing, elevation }) {
     }
   return far > away ? { zoom: zoom - Math.log2(far / away) } : {};
 }
+// By itself the map zooms towards the ground behind the pointer, and so past anything tall. When the wheel or trackpad starts
+// on a building, this goes straight to that spot instead, and keeps to it until the pointer or the map is moved.
+function wheel(event) {
+  const e = event.originalEvent;
+  if (!W || !view.ready || map.getZoom() < 15 || !e.deltaY || e.shiftKey) return;
+  if (!aim || Math.hypot(e.clientX - aim.x, e.clientY - aim.y) > 10) {
+    const box = map.getCanvas().getBoundingClientRect(),
+      ray = rayAt(e.clientX - box.left, e.clientY - box.top),
+      hit = W.built.pick(ray.o, ray.d, groundHit(ray)?.t ?? 1e4);
+    aim = hit && {
+      x: e.clientX,
+      y: e.clientY,
+      far: hit.t,
+      way: ray.d,
+      on: ray.o.map((v, k) => v + ray.d[k] * hit.t),
+      now: 0, // how many times the distance has been halved
+      goal: 0,
+    };
+  }
+  if (!aim) return;
+  event.preventDefault();
+  // As much for each turn of a wheel or slide on a trackpad as MapLibre does, which tells them apart like this too
+  const delta = e.deltaY * (e.deltaMode === 1 ? 40 : 1),
+    since = e.timeStamp - (aim.time ?? -1e3);
+  aim.time = e.timeStamp;
+  if (e.deltaMode === 1 || delta % 4.000244140625 === 0) aim.slide = false;
+  else if (Math.abs(delta) < 4) aim.slide = true;
+  else if (since > 400) aim.slide = null;
+  else aim.slide ??= Math.abs(since * delta) < 200;
+  const step = Math.log2(2 / (1 + Math.exp(-Math.abs(delta) * (aim.slide ? 1 / 100 : 1 / 450))));
+  aim.goal = Math.min(aim.goal - Math.sign(delta) * step, Math.log2(Math.max(1, aim.far / BESIDE)));
+  if (!aim.drawing) approach(aim, performance.now());
+}
+const BESIDE = 1.5; // metres from what the pointer is on
+let aim = null;
+function approach(to, before) {
+  to.drawing = requestAnimationFrame((time) => {
+    to.drawing = 0;
+    if (aim !== to || !W) return;
+    const left = to.goal - to.now,
+      done = still.matches || Math.abs(left) < 0.003;
+    const now = done ? to.goal : to.now + left * (1 - Math.exp(-Math.max(0, time - before) / 90)),
+      far = to.far / 2 ** now,
+      eye = to.on.map((v, k) => v - to.way[k] * far),
+      [tilt, turn] = [map.getPitch(), map.getBearing()].map((a) => (a * Math.PI) / 180),
+      ahead = [Math.sin(turn) * Math.sin(tilt), Math.cos(turn) * Math.sin(tilt), -Math.cos(tilt)],
+      ground = groundHit({ o: eye, d: ahead });
+    // What is in the middle of the view has to be on the ground for the map, and no nearer than its closest zoom
+    const zoom = ground && Math.log2(screens() / (512 * F.scale * ground.t));
+    if (!ground || zoom > map.getMaxZoom() || zoom < 14) {
+      to.goal = to.now;
+      return;
+    }
+    to.now = now;
+    map.jumpTo({ center: flatToLngLat(...ground.at), zoom, elevation: elevFlat(...ground.at) }, { aimed: true });
+    if (!done) approach(to, time);
+  });
+}
+// How far the camera is from the middle of the view, in pixels
+const screens = () => ($('stage').clientHeight * 0.5) / Math.tan((map.getVerticalFieldOfView() * Math.PI) / 360);
 // The compass faces north and looks straight down, and a second press goes back to how the map was turned before.
 function compass() {
   let before = null;
