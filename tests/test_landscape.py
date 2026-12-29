@@ -666,6 +666,22 @@ def test_water_that_is_only_a_line_has_a_width(tmp_path):
     assert pond.area == 2000 and pond.intersection(beside).area < 1e-6 and beside.area < alone.area
 
 
+def test_a_lake_goes_on_under_a_pier_that_its_shore_is_drawn_round(tmp_path):
+    from pipeline.landscape.osm import Osm
+
+    shore = [(0, 0), (49, 0), (49, 20), (52, 20), (52, 0), (100, 0), (100, 60), (0, 60)]
+    points = [*shore, (50.5, -5), (50.5, 20)]
+    nodes = [{"type": "node", "id": n, "lon": x, "lat": y} for n, (x, y) in enumerate(points)]
+    lake = {"type": "way", "id": 1, "nodes": [*range(8), 0], "tags": {"natural": "water"}}
+    pier = {"type": "way", "id": 2, "nodes": [8, 9], "tags": {"man_made": "pier"}}
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [*nodes, lake, pier]}))
+    osm = Osm(path, SimpleNamespace(to_grid=lambda points: np.array(points, float)))
+    (found,) = osm.drawn_water({"water": ["w1"]}, (-10, -10, 110, 110))
+    assert osm.area("w1").area == 5940 and 5999 < found.area < 6012  # and hardly any of the land
+    assert found.equals(osm.water()["w1"])
+
+
 def test_shade_falls_away_from_the_sun():
     from pipeline.landscape.tiles import SHADY, skyline
 
