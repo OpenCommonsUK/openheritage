@@ -74,14 +74,14 @@ function rubble(g, n, cols, mortar, rows, per) {
   }
   speckle(g, n, 1, 0.1);
 }
-// Stones of all shapes and sizes, fitted together without courses. `rows` has to be even, so that the picture repeats.
+// Rough stones of all sizes, fitted together in uneven courses. `rows` has to be even, so that the picture repeats.
 function fitted(g, n, cols, mortar, rows, per) {
   g.fillStyle = mortar;
   g.fillRect(0, 0, n, n);
   const h = n / rows,
     w = n / per / 2;
   const corners = Array.from({ length: rows }, () =>
-    Array.from({ length: per * 2 }, () => [(rnd() - 0.5) * w * 0.9, (rnd() - 0.5) * h * 0.7]),
+    Array.from({ length: per * 2 }, () => [(rnd() - 0.5) * w * 0.9, (rnd() - 0.5) * h * 0.42]),
   );
   const at = (r, k) => {
     const [x, y] = corners[r % rows][k % (per * 2)];
@@ -866,7 +866,7 @@ const P = {
     4.6,
     4.6,
     (g, n) => {
-      fitted(g, n, ['#a59c8a', '#9b9282', '#ada38f', '#948c7e', '#aa9d86', '#a0978a'], '#aca490', 18, 9);
+      fitted(g, n, ['#ada492', '#a29987', '#b4ab98', '#9a917f', '#afa28c', '#a69c8a'], '#aba18e', 22, 9);
       for (const [colour, count, size] of [
         ['#7d776a', 60, 0.03], // stains
         ['#c9c6b6', 90, 0.014], // lichen
