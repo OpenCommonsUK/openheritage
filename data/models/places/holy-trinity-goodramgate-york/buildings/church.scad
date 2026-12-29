@@ -168,7 +168,7 @@ module body() {
   material("weathered-stone") on_east(E) translate([-4.25, 0, 0]) slab(0.06, 0.06) difference() {
     arch("pointed", 3.5, 6.2, 2.5);
     translate([0, -0.1]) arch("pointed", 2.9, 5.95, 2.2);
-    translate([-3, -1]) square([6, 3.1]);
+    translate([-3, -1]) square([6, 4.5]);
   }
   // Timber gutters on brackets, and the pipes from them
   material("dark-timber") {

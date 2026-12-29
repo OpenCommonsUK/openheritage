@@ -65,12 +65,12 @@ material("bare-rock") box([-GATE / 2 - 0.05, FRONT - 0.24, -0.6], [GATE / 2 + 0.
 material("black-iron") for (p = [[-HALF - 0.02, 0.09], [-HALF + 0.1, 0.05]]) translate([p[0], FRONT - 0.18, -0.6]) cylinder(d = p[1], h = 4.1, $fn = 8);
 
 // The iron gates, shut, and the fan over them
-module bar_across(z, wide = 0.035) box([-GATE / 2, -0.018, z], [GATE / 2, 0.018, z + wide]);
+module bar_across(z, wide = 0.035) box([-GATE / 2 - 0.02, -0.018, z], [GATE / 2 + 0.02, 0.018, z + wide]);
 material("iron") {
   both() {
-    for (i = [0 : 7]) translate([0.06 + i * 0.098, 0, 0]) {
+    for (i = [0 : 8]) translate([0.055 + i * 0.099, 0, 0]) {
       box([-0.011, -0.011, 0.14], [0.011, 0.011, 1.93]);
-      if (i < 7) box([0.049 - 0.008, -0.008, 0.3], [0.049 + 0.008, 0.008, 0.72]);   // twice as many below
+      if (i < 8) box([0.049 - 0.008, -0.008, 0.3], [0.049 + 0.008, 0.008, 0.72]);   // twice as many below
     }
     box([0.003, -0.02, 0.1], [0.018, 0.02, 1.98]);
   }
@@ -81,7 +81,7 @@ material("iron") {
   for (z = [0.223, 1.137]) for (i = [-8 : 8]) for (s = [-1, 1]) translate([i * 0.09, 0, z]) rotate([0, s * 45, 0]) box([-0.045, -0.008, -0.007], [0.045, 0.008, 0.007]);
   for (turn = [18 : 18 : 162]) translate([0, 0, SPRING]) rotate([0, -turn, 0]) box([0.2, -0.01, -0.01], [GATE / 2, 0.01, 0.01]);
   translate([0, 0.01, SPRING]) rotate([90, 0, 0]) linear_extrude(0.02) intersection() {
-    for (r = [0.2, 0.4, 0.6]) difference() { circle(r, $fn = 32); circle(r - 0.022, $fn = 32); }
+    for (r = [0.2, 0.4, 0.62, GATE / 2]) difference() { circle(r, $fn = 32); circle(r - 0.022, $fn = 32); }
     translate([-1, 0]) square([2, 1]);
   }
   for (s = [-1, 1]) translate([s * 0.095, 0.01, SPRING + 0.1]) rotate([90, 0, 0]) linear_extrude(0.02) difference() { circle(0.075, $fn = 14); circle(0.055, $fn = 14); }

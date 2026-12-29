@@ -33,6 +33,6 @@ for (kind = [0, 1]) material("worn-flagstone") {
 // Between the walls of the passage from the street
 material("worn-flagstone") for (i = [0 : 5]) for (s = [-1, 1]) flag([-9.25 + s * 0.85, -36.2 + i * 0.9, -0.24 + i * 0.033, 90], 0.9, 0.55, 0.035);
 // What fills the joints
-material("bare-rock") {
+material("gravestone") {
   for (line = [[FROM_GATE, 1.1], [TO_LANE, 1.05]]) for (i = [1 : len(line[0]) - 2]) hull() for (p = [line[0][i], line[0][i + 1]]) translate([p[0], p[1], p[2] - 0.1]) cylinder(d = line[1], h = 0.125, $fn = 12);
 }

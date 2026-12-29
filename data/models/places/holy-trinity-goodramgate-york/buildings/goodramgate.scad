@@ -20,6 +20,12 @@ material("worn-flagstone") {
   ribbon(function(s) kerb(s) + 0.14, function(s) s[1] + 0.1, 0.17);
   ribbon(function(s) s[2] - 0.1, function(s) far_kerb(s) - 0.14, 0.17);
 }
+// The joints between the flags of the pavement by the houses. Where each one lies is a guess.
+function street_at(x, i = 1) = x <= STREET[i][0] || i == len(STREET) - 1 ? let (a = STREET[i - 1], b = STREET[i]) a + (b - a) * (x - a[0]) / (b[0] - a[0]) : street_at(x, i + 1);
+material("dark-timber") {
+  for (x = [-9 : 0.85 : 40]) { s = street_at(x); translate([x, kerb(s) + 0.15, s[3]]) cube([0.018, s[1] - kerb(s) - 0.1, 0.174]); }
+  ribbon(function(s) (kerb(s) + s[1]) / 2 + 0.05, function(s) (kerb(s) + s[1]) / 2 + 0.068, 0.174);
+}
 material("bare-rock") {
   ribbon(function(s) kerb(s), function(s) kerb(s) + 0.15, 0.17);
   ribbon(function(s) far_kerb(s) - 0.15, function(s) far_kerb(s), 0.17);

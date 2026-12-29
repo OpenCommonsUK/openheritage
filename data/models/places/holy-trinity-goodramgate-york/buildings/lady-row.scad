@@ -78,7 +78,7 @@ function bulge(x) = 0.05 * sin(x * 31) + 0.02 * sin(x * 73 + 40);
 function sag(x) = 0.06 * sin(x * 36 + 20) + 0.02 * sin(x * 80);
 module face(x) translate([x, 0, 0]) rotate([90, 0, 90]) linear_extrude(0.01) polygon([
   [JETTY - bulge(x) * 0.3, LOW_ROOF[1] + 0.05], [JETTY - bulge(x) * 0.5, 3.3], [JETTY - bulge(x) - 0.03, 2.5],
-  [JETTY - bulge(x) - 0.02, JETTY_UNDER + sag(x) + 0.24], [JETTY - bulge(x) + 0.03, JETTY_UNDER + sag(x) + 0.12], [JETTY + 0.12, JETTY_UNDER + sag(x) + 0.04], [JETTY + 0.24, JETTY_UNDER + sag(x) + 0.02],
+  [JETTY - bulge(x) - 0.02, JETTY_UNDER + sag(x) + 0.13], [JETTY - bulge(x) + 0.03, JETTY_UNDER + sag(x) + 0.05], [JETTY + 0.12, JETTY_UNDER + sag(x)], [JETTY + 0.24, JETTY_UNDER + sag(x) + 0.02],
   [0.05, JETTY_UNDER + sag(x) + 0.1], [0.2, 2.4], [0.2, LOW_ROOF[1] + 0.3]]);
 module jetty() for (x = [SOUTH : 0.5 : STEP - 0.5]) hull() { face(x); face(min(x + 0.5, STEP - 0.01)); }
 module tiles(r, thick = 0.12) polygon([[r[0], r[1] - thick], [r[2], r[3] - thick], [r[4], r[5] - thick], [r[4], r[5]], [r[2], r[3]], [r[0], r[1]]]);
@@ -160,7 +160,7 @@ module row() {
   hanging_sign(22.4, 3.0, "door", 0.6, 0.6);
   for (x = [20.6, 23.3]) bow(x);
   // The post at the corner by the gateway, and the plaster boards over the shop windows
-  material("timber") stand(END[0], END[1]) slab(0.1, 0.03) polygon([[5.66, 0.62], [5.76, 0.6], [5.8, 1.0], [5.87, 1.4], [5.86, 1.96], [5.74, 1.96], [5.75, 1.5], [5.67, 1.1]]);
+  material("weathered-sandstone") stand(END[0], END[1]) slab(0.1, 0.03) polygon([[5.64, 0.58], [5.77, 0.56], [5.8, 1.0], [5.88, 1.4], [5.89, 2.06], [5.7, 2.06], [5.74, 1.5], [5.66, 1.1]]);
   material("iron") { box([9.7, -0.06, 0.05], [11.5, 0.02, 0.7]); box([9.65, -0.1, 1.95], [11.5, 0.04, 2.08]); }
   material("yellow-paint") box([1.75, -0.36, 1.94], [3.6, -0.3, 2.1]);
   // The chimneys, one between 70 and 72 and one on 64
