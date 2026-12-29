@@ -259,6 +259,7 @@ A square bar between two points in the air, each [x, y, z].
 | `mixed-stone` | Worn sandstone blocks in brown, grey and pink, no two the same, as in a ruined town house |
 | `navy-door` | Dark blue panelled door. Stretched once over the opening |
 | `old-brick` | Old dark red and brown brick with pale mortar |
+| `pale-granite` | Bare granite, pale grey with lichen, and without joints |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
