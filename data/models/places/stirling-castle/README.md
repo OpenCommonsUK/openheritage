@@ -9,6 +9,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Name | File | Ids |
 | --- | --- | --- |
 | Argyll's Lodging | [argylls-lodging](buildings/argylls-lodging.geojson) | [w147216777](https://www.openstreetmap.org/way/147216777), HES LB41255, HES SM90286, [Q4789846](https://www.wikidata.org/wiki/Q4789846) |
+| Boer War memorial | [boer-war-memorial](buildings/boer-war-memorial.geojson) | [n1776333192](https://www.openstreetmap.org/node/1776333192), HES LB41117 |
 | Chapel Royal | [chapel-royal](buildings/chapel-royal.geojson) | [w68955287](https://www.openstreetmap.org/way/68955287), HES SM90291, [Q17572176](https://www.wikidata.org/wiki/Q17572176) |
 | Church of the Holy Rude | [church-of-the-holy-rude](buildings/church-of-the-holy-rude.geojson) | [w147216778](https://www.openstreetmap.org/way/147216778), HES LB41083, [Q1783051](https://www.wikidata.org/wiki/Q1783051) |
 | Cowane's Hospital | [cowanes-hospital](buildings/cowanes-hospital.geojson) | [w68955256](https://www.openstreetmap.org/way/68955256), HES LB41101, [Q16828278](https://www.wikidata.org/wiki/Q16828278) |
@@ -17,9 +18,11 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Gatehouse and Forework | [forework](buildings/forework.geojson) | [w68955277](https://www.openstreetmap.org/way/68955277), [w748875668](https://www.openstreetmap.org/way/748875668), [w748875664](https://www.openstreetmap.org/way/748875664), HES SM90291 |
 | Great Hall | [great-hall](buildings/great-hall.geojson) | [w68955265](https://www.openstreetmap.org/way/68955265), [w748875675](https://www.openstreetmap.org/way/748875675), [w748875667](https://www.openstreetmap.org/way/748875667), [w125181033](https://www.openstreetmap.org/way/125181033), HES SM90291, [Q17572172](https://www.wikidata.org/wiki/Q17572172) |
 | Guard house | [guard-house](buildings/guard-house.geojson) | [w68955308](https://www.openstreetmap.org/way/68955308), [w68955295](https://www.openstreetmap.org/way/68955295), HES SM90291 |
+| John Cowane's House | [john-cowanes-house](buildings/john-cowanes-house.geojson) | [w166155078](https://www.openstreetmap.org/way/166155078), HES LB41466 |
 | King's Old Building | [kings-old-building](buildings/kings-old-building.geojson) | [w68955260](https://www.openstreetmap.org/way/68955260), [w125181036](https://www.openstreetmap.org/way/125181036), HES SM90291, [Q17572187](https://www.wikidata.org/wiki/Q17572187) |
 | Magazine in the Douglas Garden | [garden-magazine](buildings/garden-magazine.geojson) | [w68955271](https://www.openstreetmap.org/way/68955271), HES SM90291 |
 | Mar's Wark | [mars-wark](buildings/mars-wark.geojson) | [w136841160](https://www.openstreetmap.org/way/136841160), HES SM90289, [Q3917638](https://www.wikidata.org/wiki/Q3917638) |
+| Mercat Cross | [mercat-cross](buildings/mercat-cross.geojson) | [n3742826428](https://www.openstreetmap.org/node/3742826428), HES LB41115 |
 | Nether Bailey magazines | [magazines](buildings/magazines.geojson) | [w68955282](https://www.openstreetmap.org/way/68955282), [w68955312](https://www.openstreetmap.org/way/68955312), [w124803462](https://www.openstreetmap.org/way/124803462), [w125181018](https://www.openstreetmap.org/way/125181018), [w125181030](https://www.openstreetmap.org/way/125181030), [w125181015](https://www.openstreetmap.org/way/125181015), [w125181016](https://www.openstreetmap.org/way/125181016), [w748875677](https://www.openstreetmap.org/way/748875677), [w748875684](https://www.openstreetmap.org/way/748875684), [w748875685](https://www.openstreetmap.org/way/748875685), HES SM90291 |
 | North Gate | [north-gate](buildings/north-gate.geojson) | [w68955243](https://www.openstreetmap.org/way/68955243), HES SM90291 |
 | Old Town Jail | [old-town-jail](buildings/old-town-jail.geojson) | [w136841145](https://www.openstreetmap.org/way/136841145), HES LB41104 |
@@ -27,6 +30,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Royal Palace | [palace](buildings/palace.geojson) | [r1083531](https://www.openstreetmap.org/relation/1083531), [w749197575](https://www.openstreetmap.org/way/749197575), HES SM90291 |
 | Small building in the Nether Bailey | [nether-bailey-building](buildings/nether-bailey-building.geojson) | HES SM90291 |
 | Star Pyramid | [star-pyramid](buildings/star-pyramid.geojson) | [w147995925](https://www.openstreetmap.org/way/147995925), HES LB41126 |
+| Statue of Robert the Bruce | [robert-the-bruce-statue](buildings/robert-the-bruce-statue.geojson) | [n1776333200](https://www.openstreetmap.org/node/1776333200), HES LB41120, [Q56646417](https://www.wikidata.org/wiki/Q56646417) |
 | Tolbooth | [tolbooth](buildings/tolbooth.geojson) | [w136841155](https://www.openstreetmap.org/way/136841155), HES LB41110 |
 
 ## Gardens and landscape

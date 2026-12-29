@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mercat-cross",
+  "geometry": {"type": "Point", "coordinates": [-3.94258613, 56.12082225]},
+  "properties": {
+    "name": "Mercat Cross",
+    "group": "Buildings",
+    "osm": "n3742826428",
+    "listing": ["HES LB41115"],
+    "historic": "monument",
+    "start_date": "1891",
+    "ele": 57.0,
+    "description": "The unicorn on top is from the 16th century. The rest was made when the cross was put back in 1891. It had been taken away in 1792 to make room for traffic.",
+    "how": "The steps are measured from the laser survey. ",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Height of the shaft and the unicorn", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-178183899"],
+    "view": {"center": [-3.94258613, 56.12082225], "zoom": 19.5, "pitch": 64, "bearing": -40}
+  },
+  "model": {"file": "mercat-cross.scad", "turn": 50}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "john-cowanes-house",
+  "geometry": {"type": "Point", "coordinates": [-3.94262856, 56.12207973]},
+  "properties": {
+    "name": "John Cowane's House",
+    "group": "Buildings",
+    "osm": "w166155078",
+    "listing": ["HES LB41466"],
+    "building": "ruins",
+    "start_date": "1603?",
+    "ele": 50.0,
+    "description": "The ruin of a merchant's house of the 17th century, three storeys high round a small court, with a stair in a square tower to the street. The oldest part may have been begun in 1603. John Cowane left the money for the almshouse beside the church.",
+    "how": "The walls, and the uneven heights that they reach, are measured from the laser survey. ",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-156911493"],
+    "view": {"center": [-3.94262856, 56.12207973], "zoom": 18.8, "pitch": 62, "bearing": -60}
+  },
+  "model": {"file": "john-cowanes-house.scad", "turn": -21}
+}
