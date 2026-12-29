@@ -8,7 +8,7 @@
     "group": "Buildings",
     "ele": 9.05,
     "description": "The main way in from Hampton Court Road. A lead lion and unicorn holding shields sit on the two middle piers, with trophies of arms on the outer ones. John Oliver made them for William III, and the arms on the shields were changed for George II.",
-    "how": "From the laser survey: the place, the height and the spacing of the piers. From photographs: the lion, the unicorn, the trophies, the lanterns and the gates.",
+    "how": "From the [laser survey](environment-agency-lidar): the place, the height and the spacing of the piers. From photographs: [the lion and the unicorn](commons-140399420), [the trophies and the lanterns](commons-128849668), and [the gates](commons-182143153).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

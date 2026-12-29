@@ -10,7 +10,7 @@
     "start_date": "1514~",
     "ele": 9.35,
     "description": "The heart of Wolsey's palace. Anne Boleyn's Gateway, on the west side, carries the astronomical clock made for Henry VIII in 1540, which shows the hour, the month, the phase of the moon and the time of high water at London Bridge. Christopher Wren's stone colonnade crosses the south side.",
-    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. From photographs: the windows, the clock, the turrets and the colonnade.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From photographs: [the turrets and the clock](commons-135145098), and [the colonnade](commons-193337328).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

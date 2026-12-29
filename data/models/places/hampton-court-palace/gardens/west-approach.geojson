@@ -4,7 +4,7 @@
   "id": "west-approach",
   "drawn_as_in": "2017",
   "keeps_trees": true,
-  "how": "The drive, the forecourt, the lawns and the paths are traced from the brightness of the laser survey, in which tarmac is nearly black. What they are made of is from photographs.",
+  "how": "The drive, the forecourt, the lawns and the paths are traced from the brightness of the [laser survey](environment-agency-lidar), in which tarmac is nearly black. What they are made of is from photographs of [the drive](commons-193323202) and [the forecourt](commons-156912846).",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

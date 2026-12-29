@@ -3,7 +3,7 @@
   "format": 1,
   "id": "knot-garden",
   "drawn_as_in": "2017",
-  "how": "The hedge round the garden is measured from the laser survey. The low hedges and the flowers follow the shapes in photographs, but the pattern as a whole is an estimate.",
+  "how": "The hedge round the garden is measured from the [laser survey](environment-agency-lidar). The low hedges and the flowers follow the shapes in [a photograph](commons-134161966), but the pattern as a whole is an estimate.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

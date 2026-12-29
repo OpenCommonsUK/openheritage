@@ -8,7 +8,7 @@
     "group": "Buildings",
     "ele": 8.8,
     "description": "Christopher Wren leased this house beside the palace from 1708, and lived here until he died in 1723. It is a private home, so please look from the road.",
-    "how": "From the laser survey: the plan, the roofs and the chimneys. From a photograph: the front.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the roofs and the chimneys. From a photograph: [the front](commons-44671944).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "OpenStreetMap draws the right-hand end as Paper House"},

@@ -4,7 +4,7 @@
   "id": "wilderness",
   "drawn_as_in": "2017",
   "keeps_trees": true,
-  "how": "The paths are traced from the brightness of the laser survey, in which they are darker than grass. The trees are the ones that the survey found. That shrubs line the small paths is from a photograph. That grass is left long beside a mown path is from a photograph, and how far it reaches is a guess. Daffodils are known to grow here in spring, and where their drifts lie is a guess.",
+  "how": "The paths are traced from the brightness of the [laser survey](environment-agency-lidar), in which they are darker than grass. The trees are the ones that the survey found. That shrubs [line the small paths](commons-114375064) is from a photograph. That grass [is left long beside a mown path](commons-134980148) is from a photograph, and how far it reaches is a guess. Daffodils are known to grow here in spring, and where their drifts lie is a guess.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

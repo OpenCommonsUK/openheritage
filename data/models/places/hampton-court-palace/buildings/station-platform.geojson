@@ -7,7 +7,7 @@
     "name": "Platform of Hampton Court station",
     "ele": 8.6,
     "description": "The long platform between two tracks, which end here.",
-    "how": "From the laser survey: the platform, its height and the bridge over the river. From OpenStreetMap: the tracks. The bridge's girders and piers are a guess.",
+    "how": "From the [laser survey](environment-agency-lidar): the platform, its height and the bridge over the river. From OpenStreetMap: the tracks. The bridge's girders and piers are a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

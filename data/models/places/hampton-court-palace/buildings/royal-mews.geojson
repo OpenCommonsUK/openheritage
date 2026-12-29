@@ -8,7 +8,7 @@
     "group": "Buildings",
     "ele": 8.8,
     "description": "Henry VIII's stables, built in 1537 round a yard on Hampton Court Green. The long barn beside them carries the date 1570 and the name of Elizabeth I. They are homes now, so please look from the road.",
-    "how": "From the laser survey: the plan, the roofs and the ridges. From a photograph: the front with the archway, its windows and the chimneys.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the roofs and the ridges. From a photograph: [the front with the archway, its windows and the chimneys](commons-142171820).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

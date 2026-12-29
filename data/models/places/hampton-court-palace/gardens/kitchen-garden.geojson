@@ -3,7 +3,7 @@
   "format": 1,
   "id": "kitchen-garden",
   "drawn_as_in": "2017",
-  "how": "The paths and the way the beds run are traced from the laser survey. The beds are simplified, and what grows in each is a likely choice, because it changes every year.",
+  "how": "The paths and the way the beds run are traced from the [laser survey](environment-agency-lidar). The beds are simplified, and what grows in each is a likely choice, because it changes every year.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "typical"},

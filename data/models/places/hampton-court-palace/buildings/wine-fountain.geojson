@@ -7,7 +7,7 @@
     "name": "Wine fountain",
     "ele": 9.35,
     "description": "A copy, made in 2010, of the wine fountain in a painting of about 1545.",
-    "how": "From a photograph: the shape, the size and the colours.",
+    "how": "From a photograph: [the shape, the size and the colours](commons-193337328).",
     "evidence": {
       "position": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from the walls behind it"},
       "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},

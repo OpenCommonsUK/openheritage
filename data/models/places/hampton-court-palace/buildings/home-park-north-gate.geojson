@@ -8,7 +8,7 @@
     "group": "Gardens",
     "ele": 9.6,
     "description": "One of a pair of iron gates between the Great Fountain Garden and Home Park, at the end of a walk that runs out from the palace.",
-    "how": "From the laser survey: the place and the height. From a photograph: the ironwork.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From a photograph: [the ironwork](commons-128851361).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

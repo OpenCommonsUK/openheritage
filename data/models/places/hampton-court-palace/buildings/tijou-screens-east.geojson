@@ -7,7 +7,7 @@
     "name": "Tijou Screens, east side",
     "ele": 7.15,
     "description": "Three of the twelve gilded panels by Jean Tijou at the end of the Privy Garden.",
-    "how": "From the laser survey: the line, the length and the height. From a photograph: the pattern of the panels.",
+    "how": "From the [laser survey](environment-agency-lidar): the line, the length and the height. From a photograph: [the pattern of the panels](commons-110270544), and [the mask and the garlands](commons-114375331).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

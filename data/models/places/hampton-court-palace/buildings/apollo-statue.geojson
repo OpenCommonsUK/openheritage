@@ -7,7 +7,7 @@
     "name": "Statue of Apollo",
     "ele": 7.15,
     "description": "A marble statue with one arm raised, on a stone pedestal at the river end of the Privy Garden.",
-    "how": "From the laser survey: the place and the height. From photographs: the shape.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From photographs: the shape, from [his back](commons-154244402) and from [his front](commons-109171697).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

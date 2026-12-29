@@ -7,7 +7,7 @@
     "name": "Walls beside the Flowerpot Gate",
     "ele": 9.4,
     "description": "The garden wall that runs up to the gate on both sides, in old brick with a stone coping.",
-    "how": "From the laser survey: the line and the height. From a photograph: the brick.",
+    "how": "From the [laser survey](environment-agency-lidar): the line and the height. From a photograph: [the brick](commons-137358225).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

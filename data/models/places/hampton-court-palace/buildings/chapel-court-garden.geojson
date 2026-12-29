@@ -7,7 +7,7 @@
     "name": "Garden in Chapel Court",
     "ele": 9.35,
     "description": "Raised beds with striped green and white rails, planted as a small garden of Henry VIII's time might have been, and a gilded sphere on thin rods.",
-    "how": "The beds are placed from the laser survey. The rails, the posts, the plants and the sphere are from photographs.",
+    "how": "The beds are placed from the [laser survey](environment-agency-lidar). [The rails and the posts](commons-193326427), and [the plants and the sphere](commons-113726362), are from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

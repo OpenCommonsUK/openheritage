@@ -11,7 +11,7 @@
     "start_date": "1514~",
     "ele": 9.35,
     "description": "The way in. A stone bridge over the moat, built for Henry VIII in 1536 and guarded by carved beasts holding shields, leads to Cardinal Wolsey's gatehouse. It was five storeys high until it was taken down and rebuilt lower in the 1770s.",
-    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. From photographs: the windows, the carving, the beasts and the patterns in the brick.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From photographs: [the windows, the carving and the beasts](commons-123004971), and [the wings on either side](commons-156912846).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

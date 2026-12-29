@@ -8,7 +8,7 @@
     "group": "Buildings",
     "ele": 9.4,
     "description": "The gate at the north end of the Broad Walk. Its brick and stone piers carry lead groups of boys holding up baskets of flowers, made by John Nost in about 1700.",
-    "how": "From the laser survey: the place and the height. From a photograph: the piers, the niches, the boys and the gates.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From a photograph: [the piers, the niches, the boys and the gates](commons-137358225).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

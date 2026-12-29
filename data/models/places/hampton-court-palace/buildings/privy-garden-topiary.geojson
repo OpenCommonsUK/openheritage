@@ -7,7 +7,7 @@
     "name": "Topiary and statues of the Privy Garden",
     "ele": 7.5,
     "description": "Clipped yews, evergreens on stems and white statues stand among the flower borders, and more yews line the terraces.",
-    "how": "From the laser survey: the terraces and the borders, and where many of the yews are. From photographs: the other yews, all the clipped shapes and the statues.",
+    "how": "From the [laser survey](environment-agency-lidar): the terraces and the borders, and where many of the yews are. From photographs: [the other yews and the clipped shapes](commons-193328466), and the statues.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

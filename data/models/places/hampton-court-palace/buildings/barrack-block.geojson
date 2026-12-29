@@ -11,7 +11,7 @@
     "start_date": "166X/169X",
     "ele": 9.0,
     "description": "The long brick range beside the drive from the Trophy Gates was built for the soldiers who guarded the king, in the time of Charles II and William III.",
-    "how": "From the laser survey: the plan, the roofs and the chimneys. From photographs: the windows, the doors and the hedge in front.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the roofs and the chimneys. From photographs: [the windows, the doors and the hedge in front](commons-193323202).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

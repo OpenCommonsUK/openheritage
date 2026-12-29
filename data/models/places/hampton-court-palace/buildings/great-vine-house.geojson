@@ -9,12 +9,12 @@
     "osm": "w128739721",
     "ele": 9.1,
     "description": "The vine in this glasshouse was planted in 1768, when Capability Brown was the royal gardener, and still bears black dessert grapes every summer.",
-    "how": "From the laser survey: the plan and the slope of the glass. The vine isn't drawn.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan and the slope of the glass. The vine under it is drawn from [a photograph taken inside](commons-154243449). The glass over it is left out, so that the vine can be seen.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The frame of the glasshouse", "sources": ["parks-and-gardens-uk", "wikipedia"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The frame of the glasshouse is a guess"},
       "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
     },
     "view": {"center": [-0.33922064, 51.40289051], "zoom": 19.2, "pitch": 58, "bearing": 15},

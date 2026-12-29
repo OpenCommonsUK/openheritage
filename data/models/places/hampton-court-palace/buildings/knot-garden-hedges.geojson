@@ -7,7 +7,7 @@
     "name": "Hedges of the Knot Garden",
     "ele": 9.03,
     "description": "Low hedges in rings and curves, filled with bright flowers, inside a taller clipped hedge.",
-    "how": "From the laser survey: the tall hedge. From a photograph: the low ones.",
+    "how": "From the [laser survey](environment-agency-lidar): the tall hedge. From a photograph: [the low ones](commons-134161966).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

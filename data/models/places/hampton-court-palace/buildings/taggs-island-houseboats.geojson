@@ -7,7 +7,7 @@
     "name": "Houseboats at Tagg's Island",
     "ele": 6.65,
     "description": "Four of the houseboats moored at Tagg's Island, which are homes.",
-    "how": "From OpenStreetMap and the laser survey: where each boat lies, and how long, wide and high it is. The walls, windows and railings are guesses.",
+    "how": "From OpenStreetMap and the [laser survey](environment-agency-lidar): where each boat lies, and how long, wide and high it is. The walls, windows and railings are guesses.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap"]},

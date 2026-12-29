@@ -10,7 +10,7 @@
     "listing": ["NHLE 1080809"],
     "ele": 9.4,
     "description": "Real tennis, the old indoor game from which lawn tennis comes, is still played here. There has been a court on this side of the palace since Henry VIII's time, though most of this building is later.",
-    "how": "From the laser survey: the plan, the roofs and the chimney. From photographs: the band of high windows, the doorway and the balcony.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the roofs and the chimney. From photographs: [the band of high windows](commons-174012983), and [the doorway and the balcony](commons-139667781).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

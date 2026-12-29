@@ -11,7 +11,7 @@
     "start_date": "1514~",
     "ele": 9.35,
     "description": "Wolsey built the chapel and Henry VIII gave it its blue and gold ceiling. Two eight-sided turrets stand at its west end. In Chapel Court beside it is a small garden made in 2009 as one from Henry's time might have looked.",
-    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. From a photograph: the windows towards Chapel Court.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From a photograph: [the windows towards Chapel Court](commons-193326427).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

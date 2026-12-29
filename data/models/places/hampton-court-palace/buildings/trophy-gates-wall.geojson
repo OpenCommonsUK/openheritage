@@ -8,7 +8,7 @@
     "osm": "w234183644",
     "ele": 9.05,
     "description": "Old brick wall that begins at the Trophy Gates and follows Hampton Court Road to the north.",
-    "how": "From the laser survey: the line and the heights. From photographs of the gates: the brick, and how high the wall is beside the piers.",
+    "how": "From the [laser survey](environment-agency-lidar): the line and the heights. From photographs of the gates: [the brick, and how high the wall is beside the piers](commons-182143153).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

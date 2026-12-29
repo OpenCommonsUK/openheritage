@@ -7,7 +7,7 @@
     "name": "Railings between the Tijou Screens",
     "ele": 7.15,
     "description": "Plain iron railings on a low stone kerb, between the gilded panels.",
-    "how": "From the laser survey: the line and the height. From photographs: the bars and the kerb.",
+    "how": "From the [laser survey](environment-agency-lidar): the line and the height. From photographs: [the bars and the kerb](commons-109171697).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

@@ -8,7 +8,7 @@
     "group": "Buildings",
     "ele": 10.6,
     "description": "The way in from the north, beside the maze: two great stone piers with resting lions on top. They carry the letters A.R. for Queen Anne, but the iron gates between them are marked G.R., for a King George.",
-    "how": "From the laser survey: the place and the height. From photographs: the piers, the lions and the ironwork.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From photographs: [the piers and the lions](commons-14418977), and [the ironwork](commons-155193500).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

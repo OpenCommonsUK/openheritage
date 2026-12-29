@@ -3,7 +3,7 @@
   "format": 1,
   "id": "privy-garden",
   "drawn_as_in": "2017",
-  "how": "The layout is traced from the height and brightness of the laser survey, turned so that its two halves lie over each other, because one mirrors the other. The beds hold a likely mixture of flowers for a garden of about 1700.",
+  "how": "The layout is traced from the height and brightness of the [laser survey](environment-agency-lidar), turned so that its two halves lie over each other, because one mirrors the other. The beds hold a likely mixture of flowers for a garden of about 1700.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "typical"},

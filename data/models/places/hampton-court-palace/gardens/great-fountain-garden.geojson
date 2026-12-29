@@ -4,7 +4,7 @@
   "id": "great-fountain-garden",
   "drawn_as_in": "2017",
   "keeps_trees": true,
-  "how": "The walks, the lawns and the flower beds are traced from the brightness of the laser survey, in which gravel is darker than grass. The outline is OpenStreetMap's. What grows in the beds is a likely mixture of summer bedding. The clipped yews and the statues are in the files of buildings.",
+  "how": "The walks, the lawns and the flower beds are traced from the brightness of the [laser survey](environment-agency-lidar), in which gravel is darker than grass. The outline is OpenStreetMap's. What grows in the beds is a likely mixture of summer bedding. The clipped yews and the statues are in the files of buildings.",
   "evidence": {
     "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

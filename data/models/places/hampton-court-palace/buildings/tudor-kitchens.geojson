@@ -10,7 +10,7 @@
     "start_date": "1529~",
     "ele": 9.35,
     "description": "The kitchens that Henry VIII enlarged to feed several hundred people twice a day, in a string of narrow courts along the north side of the palace. The tall chimneys belong to the great fireplaces.",
-    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. From photographs: the twisted and patterned chimneys, and the brick.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From photographs: [the twisted and patterned chimneys](commons-135145098), and [the lane between the courts](commons-193323795).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

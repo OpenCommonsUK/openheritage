@@ -11,7 +11,7 @@
     "architect": "Christopher Wren",
     "ele": 9.35,
     "description": "In 1689 William III and Mary II had Christopher Wren pull down Henry VIII's royal apartments and build new ones. The long brick and stone fronts look over the Privy Garden to the south and the Great Fountain Garden to the east. Caius Gabriel Cibber carved Hercules overcoming Envy in the pediment of the east front.",
-    "how": "From the laser survey: the plan, the balustrades, the pediment and the chimneys. From photographs and surveys printed in 1911 and 1937: the windows, the columns and the carving.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the balustrades, the pediment and the chimneys. From photographs and surveys printed in [1911](vch-middlesex-2) and [1937](rchme-middlesex-1937): [the south front](commons-126709960), and [the east front](commons-157067216).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

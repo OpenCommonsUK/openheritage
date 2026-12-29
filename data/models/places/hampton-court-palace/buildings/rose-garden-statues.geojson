@@ -7,7 +7,7 @@
     "name": "Statues of the Rose Garden",
     "ele": 9.8,
     "description": "White statues on stone pedestals, clipped yews and iron arbours among the rose beds.",
-    "how": "From the laser survey: the place of the three pedestals and the clipped yews. From photographs: the figures, the pedestals and the arbours.",
+    "how": "From the [laser survey](environment-agency-lidar): the place of the three pedestals and the clipped yews. From photographs: [Flora and the pedestals](commons-113726426), and [the seated group and the arbours](commons-193340466).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

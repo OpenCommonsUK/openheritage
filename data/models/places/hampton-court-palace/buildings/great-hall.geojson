@@ -11,7 +11,7 @@
     "start_date": "1532/1535",
     "ele": 9.35,
     "description": "Henry VIII's hall for feasts and for dining his household, finished in about 1535 and the largest room in the palace. Each of its tall windows stands between two buttresses. The Great Watching Chamber, where the guards controlled the way to the king, is beyond its east end.",
-    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. From photographs and the survey printed in 1937: the windows, the buttresses and the pinnacles.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From a photograph of [the west end and the north side](commons-135145098), and the [survey printed in 1937](rchme-middlesex-1937): the windows, the buttresses and the pinnacles.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

@@ -7,7 +7,7 @@
     "name": "Garden walls",
     "ele": 9.35,
     "description": "The old brick walls round the palace gardens. Many go back to the Tudor gardens and tiltyard, and have been repaired ever since.",
-    "how": "From OpenStreetMap: the lines. From the laser survey: the ground and the heights. From photographs: the brick.",
+    "how": "From OpenStreetMap: the lines. From the [laser survey](environment-agency-lidar): the ground and the heights. From photographs: the brick.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

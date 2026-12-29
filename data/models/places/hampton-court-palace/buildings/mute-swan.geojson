@@ -7,7 +7,7 @@
     "name": "Mute Swan",
     "ele": 8.4,
     "description": "A white painted pub between the Mitre and the Old Court House.",
-    "how": "From the laser survey: the plan and the roof. From a photograph: the front.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan and the roof. From a photograph: [the front](commons-62155392).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

@@ -3,7 +3,7 @@
   "format": 1,
   "id": "pond-garden",
   "drawn_as_in": "2017",
-  "how": "The beds, lawns and paths are traced from the height and brightness of the laser survey. In the smaller half, a photograph gives the shapes of the beds and what grows in them. The flowers in the larger half are a likely mixture for summer bedding.",
+  "how": "The beds, lawns and paths are traced from the height and brightness of the [laser survey](environment-agency-lidar). In the smaller half, [a photograph](commons-62715499) gives the shapes of the beds and what grows in them. The flowers in the larger half are a likely mixture for summer bedding.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "typical"},

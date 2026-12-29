@@ -8,7 +8,7 @@
     "group": "Gardens",
     "ele": 9.4,
     "description": "The giant clipped yews in front of the east front line the three gravel walks that fan out from the palace. They were small when the garden was new, had grown far out of shape by the 1850s, and are now clipped into domes and cones that people can shelter under.",
-    "how": "From the laser survey: the place, the width and the outline of each of the 88 yews. From photographs: the trunks, and how high the leaves begin.",
+    "how": "From the [laser survey](environment-agency-lidar): the place, the width and the outline of each of the 88 yews. From photographs: [the trunks](commons-130925824), and [how high the leaves begin](commons-157067311).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

@@ -3,7 +3,7 @@
   "format": 1,
   "id": "rose-garden",
   "drawn_as_in": "2017",
-  "how": "The beds, grass and paths are traced from the height and brightness of the laser survey. That roses grow in the beds is from its name, and the rest is a likely mixture.",
+  "how": "The beds, grass and paths are traced from the height and brightness of the [laser survey](environment-agency-lidar). That roses grow in the beds is from its name, and the rest is a likely mixture.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "typical"},

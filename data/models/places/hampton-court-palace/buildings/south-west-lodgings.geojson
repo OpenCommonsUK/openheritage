@@ -9,7 +9,7 @@
     "group": "Buildings",
     "ele": 9.35,
     "description": "A cluster of gabled brick lodgings with tiled roofs and tall chimneys, at the corner of the palace beside the Lower Orangery.",
-    "how": "From the laser survey: the plans and roofs. From a photograph taken in 2015: the side that faces the Lower Orangery, with its creeper and chimneys.",
+    "how": "From the [laser survey](environment-agency-lidar): the plans and roofs. From a photograph taken in 2015: [the side that faces the Lower Orangery, with its creeper and chimneys](commons-154245884).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

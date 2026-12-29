@@ -11,7 +11,7 @@
     "start_date": "1719",
     "ele": 9.4,
     "description": "Built as a royal kitchen in 1719, and later made into two houses for the clerk of works and the gardener. The Landmark Trust lets it for holidays.",
-    "how": "From the laser survey: the plan, the ring of roofs round two wells and the chimneys.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the ring of roofs round two wells and the chimneys.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

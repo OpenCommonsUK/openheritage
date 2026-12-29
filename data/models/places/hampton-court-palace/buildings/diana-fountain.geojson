@@ -13,7 +13,7 @@
     "start_date": "163X",
     "events": [{"date": "1713", "what": "moved", "sources": ["wikipedia"]}],
     "description": "A gilded figure high above a round pool in Bushy Park, with bronze boys, sea nymphs and dolphins below. Charles I had the bronzes made for Henrietta Maria's garden at Somerset House. They later stood in the Privy Garden here, and were set up in the park in 1713. She is called Diana, but was listed as Arethusa, a water nymph, in 1659.",
-    "how": "From the laser survey: the place and the height. From photographs: the stone base, the figures and the gilding.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From photographs: [the stone base and the figures](commons-10610173), and [the gilding](commons-94298227).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},

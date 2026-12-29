@@ -7,7 +7,7 @@
     "name": "Fence along the Barge Walk",
     "ele": 8.28,
     "description": "A wooden fence between the riverside path and the bank of the Thames.",
-    "how": "It follows the path on OpenStreetMap, on the ground of the laser survey. Its posts and rails are from a photograph taken in 2010.",
+    "how": "It follows the path on OpenStreetMap, on the ground of the [laser survey](environment-agency-lidar). Its posts and rails are from [a photograph taken in 2010](commons-54149137).",
     "evidence": {
       "position": {"basis": "guess", "note": "The photograph shows the fence between the path and the river, but not exactly where it ends"},
       "outline": {"basis": "guess", "note": "How far it runs"},

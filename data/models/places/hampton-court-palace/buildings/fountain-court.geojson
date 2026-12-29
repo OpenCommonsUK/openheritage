@@ -11,7 +11,7 @@
     "architect": "Christopher Wren",
     "ele": 9.35,
     "description": "The courtyard in the middle of Christopher Wren's new apartments, begun in 1689. An open arcade runs round it at the foot, with tall windows above, then round ones set in carved lion skins, then square ones.",
-    "how": "From the laser survey: the plan, the balustrades and the roofs. From a photograph: the arcade and the rows of windows.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the balustrades and the roofs. From a photograph: [the arcade, the rows of windows and the chimneys behind](commons-35695482).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

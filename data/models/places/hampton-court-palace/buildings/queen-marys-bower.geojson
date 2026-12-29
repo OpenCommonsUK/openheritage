@@ -8,7 +8,7 @@
     "group": "Gardens",
     "ele": 10.85,
     "description": "A walk under a long tunnel of wooden hoops and laths with hornbeam trained over it, on the raised terrace beside the Privy Garden. Steps lead up to a wooden gateway at the palace end, with a gilt shield marked ER 1995, the year that the work of putting the garden back was finished.",
-    "how": "From the laser survey: the line, the length and the height. From photographs: the gateway, the hoops, the laths and the steps.",
+    "how": "From the [laser survey](environment-agency-lidar): the line, the length and the height. From photographs: [the gateway and the steps](commons-13815777), and [the hoops and the laths](commons-150405394).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

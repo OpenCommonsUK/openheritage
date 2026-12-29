@@ -7,7 +7,7 @@
     "name": "Stone posts along the drive",
     "ele": 8.55,
     "description": "Rows of short stone posts that keep traffic off the lawns in front of the palace.",
-    "how": "From the laser survey: the edges of the lawns that they follow, and the ground. From photographs: their shape and how far apart they stand.",
+    "how": "From the [laser survey](environment-agency-lidar): the edges of the lawns that they follow, and the ground. From photographs: [their shape](commons-193323202) and [how far apart they stand](commons-156912846).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},

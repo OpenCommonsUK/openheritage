@@ -8,7 +8,7 @@
     "group": "Buildings",
     "ele": 8.6,
     "description": "The branch line from London opened in 1849, and William Tite is believed to have designed this station for it, in red brick with curling gables to go with the palace. It is across the bridge in East Molesey.",
-    "how": "From the laser survey: the plan, the ridges and the eaves. From photographs: the front, the gables and the platform roofs.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the ridges and the eaves. From photographs: [the front and the gables](commons-141705364), and [the platform roofs](commons-123475998).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
