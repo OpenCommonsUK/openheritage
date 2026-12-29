@@ -5,7 +5,6 @@
   "origin": [279000, 694000],
   "extent": [278300, 693050, 279900, 694650],
   "sun": {"azimuth": 218, "altitude": 40},
-  "water": ["w85650331"],
   "materials": {"walls": "stone", "roof": "slate", "stone": "dark-stone"},
   "view": {"center": [-3.947262, 56.123568], "zoom": 15.7, "pitch": 60, "bearing": -20},
   "sentinel": {
