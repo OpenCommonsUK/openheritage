@@ -248,7 +248,7 @@ test('every tag is in the cloud, and has a page of the places with it', async ()
   assert.match(wales, /1 place in Wales\./);
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/place/b-place'), /<dt>Tags<\/dt><dd><a href="\/tag\/church">church<\/a><\/dd>/);
-  assert.match(await text('/'), /href="\/tags"/);
+  assert.match(await text('/'), /<h2>Tags<\/h2>[^]*<a href="\/tag\/church">Church<\/a> <span class="muted">2<\/span>[^]*<a href="\/tags">See all 2 tags<\/a>/);
   const json = async (path) => (await ask(path, listed)).json();
   const { tags } = await json('/tags.json');
   assert.deepEqual(
