@@ -29,4 +29,4 @@ These are in [guide.geojson](guide.geojson).
 - Brandy Pad (`brandy-pad`)
 - Mourne Coast Path (`coast-path`)
 
-Another 1158 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 6289 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
