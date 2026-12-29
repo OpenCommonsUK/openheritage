@@ -31,12 +31,12 @@ material("dark-timber") {
   roof(0.3) for (i = [0 : 2 * BAYS - 2]) translate([LONG[0] + 0.7 + i * step / 2, 0, 0]) box([-0.025, 0.4, -0.025], [0.025, SLOPE - 0.4, 0.025]);
 }
 module leaf(size) linear_extrude(0.02) polygon([for (a = [0 : 36 : 324]) size * (a % 72 == 0 ? 1 : 0.62) * [cos(a), sin(a)]]);
-for (kind = [0, 1]) material(kind == 0 ? "hedge" : "rough-turf") roof(0.3) for (i = [0 : 55], j = [0 : 9]) let (k = 3 * (i * 11 + j) % 880)
+for (kind = [0, 1]) material(kind == 0 ? "hedge" : "rough-turf") roof(0.3) for (i = [0 : 57], j = [0 : 12]) let (k = 3 * (i * 13 + j) % 290)
   if ((i * 5 + j * 3) % 7 < 4 == (kind == 0) && r[k + 3] > -0.75)
-    translate([LONG[0] + 0.45 + i * 0.36 + 0.15 * r[k + 1], 0.75 + j * (SLOPE - 1.3) / 9 + 0.15 * r[k + 2], 0.1 * r[k + 1]]) rotate([34 * r[k + 2], 34 * r[k], 90 * r[k + 1]]) leaf(0.33 + 0.08 * r[k]);
+    translate([LONG[0] + 0.45 + i * 0.35 + 0.15 * r[k + 1], 0.75 + j * (SLOPE - 1.3) / 12 + 0.15 * r[k + 2], 0.1 * r[k + 1]]) rotate([34 * r[k + 2], 34 * r[k], 90 * r[k + 1]]) leaf(0.33 + 0.08 * r[k]);
 // Black grapes hang below them
 material("maroon-paint") for (i = [0 : 25], j = [0 : 3]) let (k = (i * 13 + j * 5) % 880, y = FRONT + 1.4 + j * 1.35 + 0.4 * r[k])
-  translate([LONG[0] + 0.9 + i * 0.75 + 0.3 * r[k + 1], y, LOW + (y - FRONT) * tan(angle) - 0.85]) turned([[0.02, 0], [0.09, 0.2], [0.13, 0.36], [0.05, 0.46]], 6);
+  translate([LONG[0] + 0.9 + i * 0.75 + 0.3 * r[k + 1], y, LOW + (y - FRONT) * tan(angle) - 0.6]) turned([[0.01, 0], [0.05, 0.11], [0.07, 0.2], [0.03, 0.26]], 5);
 
 material("white-paint") {
   for (i = [0 : BAYS]) translate([LONG[0] + i * step, 0, 0]) {
