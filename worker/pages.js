@@ -30,7 +30,7 @@ const thumbnail = (place, { pictures, files = '' }) => {
   if (!photo && !pictures.has(place.id)) return '';
   const src = photo ? files + photoOf(place.id, `${photo.id}-small`) : `/img/places/${place.id}.webp`;
   const credit = photo ? ` title="${escaped(`Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`)}"` : '';
-  return `<a class="thumbnail" href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}${credit} tabindex="-1" aria-hidden="true"><img src="${src}" alt="" width="144" height="96" loading="lazy" /></a>`;
+  return `<a class="thumbnail" href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}${credit} tabindex="-1" aria-hidden="true"><img src="${src}" alt="" width="112" height="75" loading="lazy" /></a>`;
 };
 
 // `without` is what the whole page is about, so it isn't said again for each place. `aged` says how old each one is.

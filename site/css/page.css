@@ -320,7 +320,7 @@ h1 .site-icon {
   display: block;
 }
 .places.with-thumbnails li {
-  grid-template-columns: minmax(0, 1fr) 14rem 9rem;
+  grid-template-columns: minmax(0, 1fr) 15rem 7rem;
 }
 .thumbnail {
   grid-column: 3;
@@ -584,7 +584,7 @@ h1 .site-icon {
   }
   .thumbnail {
     grid-area: 1 / 2 / span 2;
-    width: 6rem;
+    width: 5rem;
   }
   .sort select {
     height: 40px;
