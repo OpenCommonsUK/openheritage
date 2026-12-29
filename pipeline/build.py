@@ -11,6 +11,7 @@ from .gltf import write_glb
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
+from .scad import shown_colour
 from .scene import Scene
 from .shapes import Problem
 
@@ -57,6 +58,12 @@ def notice(place):
     return f"Open Database License 1.0. {attribution(f'{SITE}/place/{place.slug}/sources')}"
 
 
+def paint(material):
+    """What the map draws a material with: a pattern in site/js/paint.js, or a plain colour such as "#4d8fb8"."""
+    plain = "#" + "".join(f"{round(c * 255):02x}" for c in shown_colour(material))
+    return material["extras"].get("paint", plain)
+
+
 def write_map_model(path, scene):
     """The compact form the map loads: whole numbers, counted from the middle of each feature."""
     points, uvs, materials, features = scene.mesh.arrays()
@@ -79,7 +86,7 @@ def write_map_model(path, scene):
         frames.append([*middle.tolist(), steps, fine])
     model = {
         "origin": scene.origin,
-        "mats": [e.get("paint", name) for e, name in zip(extras, scene.materials)],
+        "mats": [paint(scene.place.library.materials[name]) for name in scene.materials],
         "ids": scene.mesh.ids,
         "n": len(points),
         "org": frames,
