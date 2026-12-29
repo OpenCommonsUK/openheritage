@@ -3,7 +3,7 @@
   "vernacularName": "Hawthorn",
   "scientificName": "Crataegus monogyna",
   "group": "tree",
-  "form": "birch",
+  "form": "open",
   "leaf": "fine",
   "colours": {"spring": "#86a24a", "summer": "#5f7a38", "autumn": "#a8803a", "winter": null},
   "bark": "#6d6355",

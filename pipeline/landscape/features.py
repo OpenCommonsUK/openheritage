@@ -31,7 +31,7 @@ SLIVER = 0.5  # square metres
 CELL = 64  # metres along the squares that the map draws plants in
 # The shapes that site/js/plants.js can draw. New ones go at the end, because the order decides how each plant varies.
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
-         "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column")  # fmt: skip
+         "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open")  # fmt: skip
 VARIATIONS = 3  # of each shape
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py
 AREAS = ("natural", "landuse", "leisure", "amenity", "tourism", "golf")

@@ -198,11 +198,13 @@ A square bar between two points in the air, each [x, y, z].
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
+| `dark-blue-paint` | Dark blue painted wood, as on a shopfront |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-timber` | Dark stained timber |
 | `diamond-leads` | Small diamond panes of dark glass set in lead, as in old church windows |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
+| `faded-brick` | Old brick that has faded to a pinkish grey, with pale mortar |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
@@ -215,8 +217,9 @@ A square bar between two points in the air, each [x, y, z].
 | `limestone-rubble` | Small worn blocks of cream limestone, no two the same size |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
-| `old-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
 | `old-clay-tile` | Dark brown clay tiles, old and weathered, with some redder ones |
+| `old-plaster` | Old plaster under many coats of limewash, uneven, patched and dirty in places |
+| `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
 | `paving` | Stone paving |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
@@ -238,6 +241,8 @@ A square bar between two points in the air, each [x, y, z].
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
 | `window-glass` | One pane of window glass, with the sky in it. Stretched once over the opening |
+| `worn-flagstone` | Grey-brown flagstone, worn and without joints, for flags that are drawn one by one |
+| `yellow-paint` | Yellow paint, as on a shop sign |
 
 ## Shared parts
 

@@ -74,6 +74,15 @@ const CROWN = {
     ...ring(3, 0.24, 0.84, 0.3, 0.13, 0.7),
     ...ring(3, 0.5, 0.34, 0.3, 0.12),
   ],
+  // small clumps far apart, with sky between them, as an old thorn has
+  open: () => [
+    [0.1, 0, 0.86, 0.24, 0.09],
+    ...ring(4, 0.34, 0.76, 0.24, 0.085, 0.4),
+    ...ring(6, 0.62, 0.62, 0.25, 0.08),
+    ...ring(7, 0.76, 0.46, 0.24, 0.075, 0.5),
+    ...ring(4, 0.3, 0.52, 0.24, 0.08, 0.2),
+    ...ring(5, 0.6, 0.32, 0.22, 0.07, 0.3),
+  ],
   lime: () => [
     [0, 0, 0.6, 0.66, 0.34],
     ...ring(5, 0.5, 0.47, 0.46, 0.2),
@@ -107,10 +116,11 @@ function ring(n, r, z, br, bz, o = 0) {
   });
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
-const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column'];
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open'];
 const ASP = {
   weeping: 1.7,
   column: 4.8,
+  open: 2.4,
   round: 2.6,
   spreading: 2.2,
   birch: 3.6,
@@ -128,6 +138,7 @@ const BARE = {
   round: { first: 0.24, leader: 0.6, limbs: 11, rise: 0.55, far: 'bare-round' },
   spreading: { first: 0.2, leader: 0.5, limbs: 11, rise: 0.4, far: 'bare-round' },
   birch: { first: 0.26, leader: 0.88, limbs: 13, rise: 0.6, far: 'bare-tall' },
+  open: { first: 0.2, leader: 0.7, limbs: 13, rise: 0.45, far: 'bare-round' },
   lime: { first: 0.27, leader: 0.9, limbs: 17, rise: 0.72, far: 'bare-tall', burr: true },
   goblet: { first: 0.3, leader: 0.42, limbs: 7, rise: 0.5, far: 'bare-round' },
   shrub: { first: 0, leader: 0.06, limbs: 9, rise: 0.7, far: 'bare-shrub' },
@@ -368,11 +379,11 @@ function tree(form, lod) {
           return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
         }),
       ),
-    girth = { goblet: 0.09, birch: 0.055, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
+    girth = { goblet: 0.09, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
   if (BARE[form]) bare(S, form, lod, wide, girth);
   if (lod < 2 && woody) {
     const r = girth,
-      bend = (rnd() - 0.5) * 0.08,
+      bend = (rnd() - 0.5) * (form === 'open' ? 0.3 : 0.08),
       top = V(bend, bend * 0.6, low + 0.22);
     S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, low * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * 0.22, lod ? 4 : 7);
     if (!lod)

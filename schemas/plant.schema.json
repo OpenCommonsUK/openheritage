@@ -51,7 +51,8 @@
         "mat",
         "reed",
         "weeping",
-        "column"
+        "column",
+        "open"
       ],
       "description": "Its overall shape."
     },

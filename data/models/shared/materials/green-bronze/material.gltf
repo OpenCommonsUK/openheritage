@@ -4,7 +4,7 @@
     {
       "name": "green-bronze",
       "pbrMetallicRoughness": {"baseColorFactor": [0.2122, 0.4342, 0.3231, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
-      "extras": {"description": "Bronze that has turned green in the weather", "paint": "verdigris", "metres_per_repeat": [1.5, 1.5]}
+      "extras": {"description": "Bronze that has turned green in the weather", "paint": "greenbronze", "metres_per_repeat": [1.5, 1.5]}
     }
   ]
 }
