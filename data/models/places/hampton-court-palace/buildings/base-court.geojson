@@ -4,7 +4,7 @@
   "id": "base-court",
   "geometry": {"type": "Point", "coordinates": [-0.33846258, 51.40347841]},
   "properties": {
-    "name": "Great Gatehouse and Base Court",
+    "name": "Base Court",
     "group": "Buildings",
     "building": "palace",
     "osm": "r21104",

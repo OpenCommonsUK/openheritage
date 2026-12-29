@@ -5,7 +5,8 @@ use <openheritage-1.scad>
 //
 // Metres. x runs east and y runs north. Zero is the lawn in the middle of Fountain Court.
 // Plans, parapets, roofs and light wells are measured from the laser survey of 2017. The number of bays on the two long
-// fronts is from the Royal Commission's description of 1937.
+// fronts is from the Royal Commission's description of 1937. Windows, carving and stonework are placed from photographs.
+// The bays of Fountain Court are counted from a photograph of its west side, and guessed on the other three.
 
 BRICK = "brick";
 STONE = "ashlar";
@@ -26,22 +27,21 @@ GROUND = [0.9, 2.9];
 FIRST = [5.3, 4.0];
 ROUND = 11.2;                                  // the middle of the round windows
 ATTIC = [13.0, 1.9];
-WIDE = 1.35;
+WIDE = 1.55;
 
 translate([-CX, -CY, 0]) {
   openings() {
     walls();
     // South front: four bays, seventeen, four
     row([W, S - PROUD], 17.1, 4);
-    row([41.1, S], 61.9, 17);
+    row([41.1, S], 61.9, 17, [7 : 9], [2, 3, 4, 12, 13, 14]);
     row([103, S - PROUD], 18, 4);
     // East front: eight bays, seven, eight
-    east_wall() row([0, 0], EAST, 23);
+    east_wall() row([0, 0], EAST, 23, [8 : 14]);
     court_openings();
   }
   roofs();
   fronts();
-  court_fronts();
 }
 
 // ---------------------------------------------------------------- The body
@@ -70,14 +70,38 @@ module walls() material(BRICK) difference() {
 EAST = norm([LEAN, N - S + PROUD]);
 module east_wall() stand([E, S - PROUD], [E + LEAN, N]) children();
 
-// One stretch of a front, running along x from `at`
-module row(at, long, bays) let (bay = long / bays) for (i = [0 : bays - 1]) {
+// One stretch of a front, running along x from `at`. `without` lists the bays that something else covers, and `carved` the
+// ones that have carving in place of their round window.
+module row(at, long, bays, without = [], carved = []) let (bay = long / bays, gone = [for (i = without) i]) for (i = [0 : bays - 1]) if (len(search(i, gone)) == 0) {
   x = at[0] + (i + 0.5) * bay;
-  translate([x, at[1], GROUND[0]]) opening("segmental", WIDE, GROUND[1], fill = SASH, ring = STONE, ring_width = 0.22, sill = STONE, rise = 0.18);
-  translate([x, at[1], FIRST[0]]) opening("flat", WIDE, FIRST[1], fill = SASH, ring = STONE, ring_width = 0.24, proud = 0.1, sill = STONE);
-  translate([x, at[1], ROUND]) round_window(0.62, 0.3);
-  translate([x, at[1], ATTIC[0]]) opening("flat", WIDE, ATTIC[1], fill = SASH, ring = STONE, ring_width = 0.22, sill = STONE);
+  translate([x, at[1], GROUND[0]]) opening("segmental", WIDE, GROUND[1], fill = SASH, sides = STONE, sill = STONE, rise = 0.4);
+  translate([x, at[1], FIRST[0]]) opening("flat", WIDE, FIRST[1], fill = SASH, sides = STONE);
+  if (len(search(i, carved)) == 0) translate([x, at[1], ROUND]) round_window(0.68, 0.28);
+  translate([x, at[1], ATTIC[0]]) opening("flat", WIDE, ATTIC[1], fill = SASH, ring = STONE, ring_width = 0.24, sill = STONE);
 }
+
+// The stone round the tall windows of a front, which runs on down to the arches below them
+module stonework(at, long, bays, without = [], pediments = [], swags = []) let (bay = long / bays, gone = [for (i = without) i]) for (i = [0 : bays - 1])
+  if (len(search(i, gone)) == 0) translate([at[0] + (i + 0.5) * bay, at[1], 0]) {
+    half = WIDE / 2;
+    material(STONE) {
+      slab(0.05, 0.07) difference() {
+        translate([-half - 0.42, 0.5]) square([2 * half + 0.84, 4.8]);
+        translate([0, GROUND[0]]) arch("segmental", WIDE, GROUND[1], 0.4);
+      }
+      slab(0.05, 0.13) difference() {
+        translate([-half - 0.32, 4.55]) square([2 * half + 0.64, FIRST[0] + FIRST[1] + 0.42 - 4.55]);
+        translate([-half, FIRST[0]]) square([2 * half, FIRST[1]]);
+      }
+      box([-half - 0.5, -0.32, FIRST[0] + FIRST[1] + 0.42], [half + 0.5, 0, FIRST[0] + FIRST[1] + 0.6]);
+      box([-half - 0.45, -0.24, FIRST[0] - 0.18], [half + 0.45, 0, FIRST[0]]);
+      if (len(search(i, pediments)) > 0) translate([0, 0, FIRST[0] + FIRST[1] + 0.58]) slab(0, 0.34) polygon([[-half - 0.55, 0], [half + 0.55, 0], [half + 0.55, 0.12], [0, 0.75], [-half - 0.55, 0.12]]);
+    }
+    material(CARVED) translate([-0.16, -0.2, GROUND[0] + GROUND[1] - 0.05]) cube([0.32, 0.2, 0.5]);
+    if (len(search(i, swags)) > 0) material(CARVED) translate([0, 0, ROUND - 0.4]) slab(0, 0.16)
+      polygon([[-1.2, 0.9], [-1.0, 0.95], [-0.6, 0.45], [0, 0.25], [0.6, 0.45], [1.0, 0.95], [1.2, 0.9], [1.1, 0], [0.95, 0.4], [0.6, 0], [0, -0.25], [-0.6, 0], [-0.95, 0.4], [-1.1, 0]]);
+    if (len(search(i, pediments)) > 0) material(CARVED) translate([0, -0.12, ROUND - 0.5]) turned([[0.3, 0], [0.5, 0.3], [0.55, 0.9], [0.3, 1.2], [0.4, 1.4], [0.05, 1.7]], 8);
+  }
 
 // A round window with a carved frame, for `openings()`
 module round_window(r, frame, depth = 0.15) {
@@ -146,9 +170,9 @@ module strings(from, to) stand(from, to) let (long = norm(to - from)) {
   material("balustrade") box([0, 0.02, ROOF - 0.05], [long, 0.16, TOP - 0.17]);
 }
 
-// Long and short stones at a corner
-module quoins(at) material(STONE) for (i = [0 : 12]) let (r = i % 2 == 0 ? 0.62 : 0.45)
-  translate([at[0], at[1], 0.55 + i * 1.18]) box([-r, -r, 0], [r, r, 1.1]);
+// Bands of stone and brick at a corner
+module quoins(at) material(STONE) for (i = [0 : 20]) if (abs(0.6 + i * 0.72 - 4.3) > 0.3)
+  translate([at[0], at[1], 0.6 + i * 0.72]) box([-0.64, -0.64, 0], [0.64, 0.64, 0.36]);
 
 module fronts() {
   strings([W, S - PROUD], [41.1, S - PROUD]);
@@ -157,13 +181,18 @@ module fronts() {
   strings([E, S - PROUD], [E + LEAN, N]);
   strings([E + LEAN, N], [103.3, N]);
   for (c = [[W + 0.55, S - PROUD + 0.55], [40.55, S - PROUD + 0.55], [103.55, S - PROUD + 0.55], [E - 0.55, S - PROUD + 0.55], [E + LEAN - 0.55, N - 0.55]]) quoins(c);
+  stonework([W, S - PROUD], 17.1, 4);
+  stonework([41.1, S], 61.9, 17, [7 : 9], [3, 13], [2, 4, 12, 14]);
+  stonework([103, S - PROUD], 18, 4);
+  east_wall() stonework([0, 0], EAST, 23, [8 : 14]);
   east_centre();
   south_centre();
+  south_railing();
 }
 
-module column(tall) material(STONE) {
+module column(tall, stone = STONE) material(stone) {
   box([-0.62, -0.62, 0], [0.62, 0.62, 0.35]);
-  turned([[0.58, 0.3], [0.5, 0.6], [0.5, 2.2], [0.43, tall - 1.05], [0.46, tall - 1], [0.5, tall - 0.6], [0.66, tall - 0.18]], 14);
+  turned([[0.58, 0.3], [0.5, 0.6], [0.5, 2.2], [0.43, tall - 1.15], [0.5, tall - 1.1], [0.43, tall - 1.02], [0.6, tall - 0.7], [0.48, tall - 0.62], [0.7, tall - 0.2]], 12);
   box([-0.6, -0.6, tall - 0.2], [0.6, 0.6, tall]);
 }
 
@@ -172,12 +201,11 @@ module east_centre() let (bay = EAST / 23, long = 7 * bay) east_wall() translate
     material(STONE) box([0, -0.35, -0.4], [long, 0.1, 15.5]);
     for (i = [0 : 6]) translate([(i + 0.5) * bay, -0.35, 0]) {
       translate([0, 0, i >= 2 && i <= 4 ? 0.1 : GROUND[0]]) opening(i >= 2 && i <= 4 ? "round" : "segmental", i >= 2 && i <= 4 ? 1.9 : WIDE, i >= 2 && i <= 4 ? 3.7 : GROUND[1],
-        depth = 0.3, fill = i >= 2 && i <= 4 ? "iron" : SASH, sides = STONE, rise = i >= 2 && i <= 4 ? undef : 0.18);
+        depth = 0.3, fill = i >= 2 && i <= 4 ? "shadow" : SASH, sides = STONE, rise = i >= 2 && i <= 4 ? undef : 0.18);
       translate([0, 0, FIRST[0]]) opening("flat", WIDE + 0.1, FIRST[1], depth = 0.3, fill = SASH, ring = STONE, proud = 0.12);
       if (i < 2 || i > 4) {
-        translate([0, 0, ROUND]) round_window(0.62, 0.3, 0.3);
         translate([0, 0, ATTIC[0]]) opening("flat", WIDE, ATTIC[1], depth = 0.3, fill = SASH, ring = STONE);
-      } else translate([0, 0, ROUND - 1.3]) opening("flat", WIDE, 1.5, depth = 0.3, fill = SASH, ring = STONE);
+      }
     }
   }
   // Four columns carry the pediment, and pilasters stand either side
@@ -187,33 +215,81 @@ module east_centre() let (bay = EAST / 23, long = 7 * bay) east_wall() translate
     box([2 * bay - 0.8, -1.2, 4.2], [5 * bay + 0.8, -0.3, 4.62]);
     box([-0.4, -0.7, 12.3], [long + 0.4, -0.3, 12.9]);
     box([2 * bay - 0.8, -1.15, 12.3], [5 * bay + 0.8, -0.3, 13.2]);
-    translate([3.5 * bay, 0, 13.15]) slab(0, 1.3) polygon([[-1.5 * bay - 1.1, 0], [1.5 * bay + 1.1, 0], [1.5 * bay + 1.1, 0.25], [0, 3.05], [-1.5 * bay - 1.1, 0.25]]);
+    translate([3.5 * bay, 0, 13.15]) let (half = 1.5 * bay + 1.1, outline = [[-half, 0], [half, 0], [half, 0.25], [0, 3.05], [-half, 0.25]]) {
+      slab(0, 0.95) polygon(outline);
+      slab(0, 1.4) difference() {
+        polygon(outline);
+        polygon([[-half + 1.3, 0.3], [half - 1.3, 0.3], [0, 2.6]]);
+      }
+    }
+    // Rusticated pedestals below the columns
+    for (i = [2 : 5], z = [0 : 6]) box([i * bay - 0.62, -1.2, z * 0.6], [i * bay + 0.62, -0.3, z * 0.6 + 0.52]);
+    for (i = [2 : 5]) box([i * bay - 0.57, -1.14, -0.3], [i * bay + 0.57, -0.3, 4.3]);
+  }
+  // Hercules triumphing over Envy, with figures lying either side
+  material(CARVED) translate([3.5 * bay, -1.05, 13.5]) for (f = [[0, 1.9, 0.42], [-1, 1.35, 0.4], [1, 1.35, 0.4], [-2.1, 1.05, 0.45], [2.1, 1.05, 0.45], [-3.2, 0.75, 0.5], [3.2, 0.75, 0.5]])
+    translate([f[0], 0, 0]) scale([1, 0.5, 1]) turned([[f[2], 0], [f[2] * 0.8, f[1] * 0.4], [f[2] * 0.95, f[1] * 0.65], [f[2] * 0.35, f[1] * 0.78], [f[2] * 0.42, f[1] * 0.9], [0.02, f[1]]], 8);
+  material(CARVED) for (i = [2 : 4]) translate([(i + 0.5) * bay, -0.35, 10.2]) slab(0, 0.2) polygon([[-1, 1.2], [-0.5, 1.6], [0, 1.3], [0.5, 1.6], [1, 1.2], [0.7, 0.5], [0, 0.1], [-0.7, 0.5]]);
+}
+
+// The middle of the south front, in paler stone, with lead statues of Mars and Hercules in front of its outer piers
+module south_centre() let (bay = 61.9 / 17, from = 41.1 + 7 * bay, long = 3 * bay) stand([from, S], [from + long, S]) {
+  openings() {
+    material("cream-paint") box([-0.5, -0.35, -0.4], [long + 0.5, 0.1, 15.5]);
+    for (i = [0 : 2]) translate([(i + 0.5) * bay, -0.35, 0]) {
+      translate([0, 0, 0.2]) opening("flat", 1.5, 3.4, depth = 0.3, fill = SASH, ring = STONE);
+      translate([0, 0, FIRST[0]]) opening("flat", WIDE + 0.1, FIRST[1], depth = 0.3, fill = SASH, ring = "cream-paint", ring_width = 0.3, proud = 0.15);
+      translate([0, 0, ATTIC[0] + 0.3]) opening("flat", WIDE, ATTIC[1] - 0.2, depth = 0.3, fill = SASH, ring = "cream-paint", ring_width = 0.26, proud = 0.1);
+    }
+  }
+  for (i = [0 : 3]) translate([i * bay, -0.95, 4.6]) column(7.75, "cream-paint");
+  material(STONE) {
+    for (i = [0 : 3]) {
+      box([i * bay - 0.68, -1.6, -0.4], [i * bay + 0.68, -0.3, 4.4]);
+      for (z = [0 : 6]) box([i * bay - 0.76, -1.68, z * 0.6 + 0.05], [i * bay + 0.76, -0.3, z * 0.6 + 0.53]);
+      box([i * bay - 0.85, -1.78, 4.35], [i * bay + 0.85, -0.3, 4.62]);
+    }
+  }
+  material("cream-paint") {
+    box([-0.8, -1.65, 12.3], [long + 0.8, -0.3, 13.05]);
+    box([-1, -1.95, 13.0], [long + 1, -0.3, 13.25]);
+    for (i = [0, 2]) translate([(i + 0.5) * bay, -0.35, FIRST[0] + FIRST[1] + 0.32]) slab(0, 0.3) polygon([[-1.3, 0], [1.3, 0], [1.3, 0.15], [0, 0.8], [-1.3, 0.15]]);
+  }
+  // The trophy of arms over the middle window
+  material(CARVED) translate([1.5 * bay, -0.35, 9.7]) {
+    slab(0, 0.3) polygon([[-1.3, 1.6], [-0.7, 1.1], [-0.4, 2.0], [0, 2.35], [0.4, 2.0], [0.7, 1.1], [1.3, 1.6], [1.0, 0.6], [1.35, 0.1], [0.5, 0.3], [0, 0], [-0.5, 0.3], [-1.35, 0.1], [-1.0, 0.6]]);
+    translate([0, -0.3, 1.2]) sphere(0.4, $fn = 10);
+  }
+  for (i = [0, 3]) translate([i * bay, -2.6, 0]) {
+    material("black-iron") box([-0.55, -0.55, -0.3], [0.55, 0.55, 0.5]);
+    material("black-iron") translate([0, 0, 0.5]) figure();
   }
 }
 
-module south_centre() let (bay = 61.9 / 17, from = 41.1 + 7 * bay, long = 3 * bay) stand([from, S], [from + long, S]) {
-  openings() {
-    material(STONE) box([-0.5, -0.35, -0.4], [long + 0.5, 0.1, 15.5]);
-    for (i = [0 : 2]) translate([(i + 0.5) * bay, -0.35, 0]) {
-      translate([0, 0, i == 1 ? 0.1 : GROUND[0]]) opening("flat", i == 1 ? 1.7 : WIDE, i == 1 ? 3.6 : GROUND[1], depth = 0.3, fill = i == 1 ? "door" : SASH, ring = STONE);
-      translate([0, 0, FIRST[0]]) opening("flat", WIDE + 0.1, FIRST[1], depth = 0.3, fill = SASH, ring = STONE, proud = 0.12);
-      translate([0, 0, ROUND]) round_window(0.62, 0.3, 0.3);
-      translate([0, 0, ATTIC[0]]) opening("flat", WIDE, ATTIC[1], depth = 0.3, fill = SASH, ring = STONE);
-    }
-  }
-  for (i = [0 : 3]) translate([i * bay, -0.5, 4.6]) column(7.75);
-  material(STONE) {
-    box([-0.8, -1.2, 4.2], [long + 0.8, -0.3, 4.62]);
-    box([-0.8, -1.15, 12.3], [long + 0.8, -0.3, 13.2]);
-  }
+// A standing figure, a little larger than life, with a shield
+module figure() {
+  for (x = [-0.14, 0.14]) translate([x, 0, 0]) turned([[0.13, 0], [0.09, 0.15], [0.12, 0.45], [0.09, 0.6], [0.16, 1.0]], 7);
+  translate([0, 0, 0.9]) scale([1, 0.7, 1]) turned([[0.32, 0], [0.26, 0.25], [0.32, 0.65], [0.22, 0.82], [0.08, 0.9]], 8);
+  translate([0, 0, 2.0]) sphere(0.15, $fn = 8);
+  bar([-0.3, 0, 1.65], [-0.5, -0.25, 1.2], 0.13);
+  bar([0.3, 0, 1.65], [0.55, -0.1, 1.15], 0.13);
+  translate([0.6, -0.1, 0.7]) scale([0.3, 1, 1]) sphere(0.42, $fn = 8);
+}
+
+// Iron railings in front of the lower windows
+module south_railing() material("black-iron") for (x = [[41.4, 65.2], [78.9, 102.7]]) {
+  y = S - 2.5;
+  for (z = [0.2, 1.05]) box([x[0], y - 0.02, z], [x[1], y + 0.02, z + 0.04]);
+  for (a = [x[0] : 0.4 : x[1]]) translate([a, y, 0]) cylinder(r = 0.018, h = 1.35, $fn = 3);
+  for (a = [x[0] : 2.8 : x[1]]) translate([a, y, 0]) turned([[0.05, 0], [0.05, 1.35], [0.09, 1.42], [0.01, 1.6]], 5);
 }
 
 // ------------------------------------------------------------ Fountain Court
 
 SIDE_X = COURT[1][0] - COURT[0][0];
 SIDE_Y = COURT[1][1] - COURT[0][1];
-BAYS_X = 10;
-BAYS_Y = 9;
+BAYS_X = 12;
+BAYS_Y = 12;
 
 // Stands things against each wall of the court in turn: 0 north, 1 east, 2 south, 3 west
 module court_side(i) {
@@ -225,32 +301,11 @@ module court_openings() for (side = [0 : 3]) {
   bays = side % 2 == 0 ? BAYS_X : BAYS_Y;
   bay = (side % 2 == 0 ? SIDE_X : SIDE_Y) / bays;
   for (i = [0 : bays - 1]) court_side(side) translate([(i + 0.5) * bay, 0, 0]) {
-    translate([0, 0, 0.1]) opening("round", 2.35, 3.75, depth = 1.2, fill = "shadow", sides = STONE);
+    translate([0, 0, 0.1]) opening("round", 1.95, 3.7, depth = 1.2, fill = "shadow", sides = STONE);
     if (side < 3) {
       translate([0, 0, FIRST[0]]) opening("flat", WIDE, 3.7, fill = SASH, ring = STONE, ring_width = 0.24, proud = 0.1, sill = STONE);
-      translate([0, 0, ROUND + 0.1]) round_window(0.7, 0.42);
+      translate([0, 0, ROUND + 0.1]) round_window(0.66, 0.36);
       translate([0, 0, ATTIC[0]]) opening("flat", WIDE, ATTIC[1], fill = SASH, ring = STONE, sill = STONE);
-    } else translate([0, 0, 5.2]) opening("flat", WIDE, 2.7, fill = SASH, ring = STONE, sill = STONE);
-  }
-}
-
-module court_fronts() for (side = [0 : 3]) {
-  long = side % 2 == 0 ? SIDE_X : SIDE_Y;
-  bays = side % 2 == 0 ? BAYS_X : BAYS_Y;
-  top = side < 3 ? TOP : 10.0;
-  court_side(side) {
-    material(STONE) {
-      box([0, -0.12, 4.25], [long, 0.1, 4.6]);
-      if (side < 3) {
-        box([0, -0.4, 15.75], [long, 0.1, 16.2]);
-        box([0, -0.1, 12.35], [long, 0.1, 12.6]);
-      }
-      if (side == 3) box([0, -0.3, 8.8], [long, 0.1, 9.15]);
-      box([0, -0.08, top - 0.18], [long, 0.3, top]);
-      for (i = [0 : bays]) box([max(0, i * long / bays - 0.35), -0.06, top - 1.6], [min(long, i * long / bays + 0.35), 0.28, top - 0.02]);
-      if (side < 3) for (i = [0 : bays - 1]) translate([(i + 0.5) * long / bays, 0, FIRST[0] + 3.95]) slab(0, 0.3)
-        polygon([[-1.1, 0], [1.1, 0], [1.1, 0.12], [0, 0.6], [-1.1, 0.12]]);
-    }
-    material("balustrade") box([0, 0.02, top - 1.55], [long, 0.16, top - 0.17]);
+    } else translate([0, 0, 4.85]) opening("flat", 1.4, 3.35, fill = SASH, ring = STONE, ring_width = 0.26);
   }
 }

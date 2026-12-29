@@ -10,10 +10,12 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | --- | --- | --- |
 | Banqueting House | [banqueting-house](buildings/banqueting-house.geojson) | [w128739752](https://www.openstreetmap.org/way/128739752), [NHLE 1357714](https://historicengland.org.uk/listing/the-list/list-entry/1357714) |
 | Barrack Block | [barrack-block](buildings/barrack-block.geojson) | [w25590058](https://www.openstreetmap.org/way/25590058), [NHLE 1080810](https://historicengland.org.uk/listing/the-list/list-entry/1080810) |
+| Base Court | [base-court](buildings/base-court.geojson) | [r21104](https://www.openstreetmap.org/relation/21104), [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
 | Chapel Royal and Chapel Court | [chapel-royal](buildings/chapel-royal.geojson) | [w519425547](https://www.openstreetmap.org/way/519425547), [w128739747](https://www.openstreetmap.org/way/128739747) |
 | Clock Court | [clock-court](buildings/clock-court.geojson) |  |
+| Fountain Court | [fountain-court](buildings/fountain-court.geojson) |  |
 | Georgian House | [georgian-house](buildings/georgian-house.geojson) | [w143419319](https://www.openstreetmap.org/way/143419319), [NHLE 1358065](https://historicengland.org.uk/listing/the-list/list-entry/1358065) |
-| Great Gatehouse and Base Court | [base-court](buildings/base-court.geojson) | [r21104](https://www.openstreetmap.org/relation/21104), [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
+| Great Gatehouse and west front | [great-gatehouse](buildings/great-gatehouse.geojson) | [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
 | Great Hall | [great-hall](buildings/great-hall.geojson) | [w519425546](https://www.openstreetmap.org/way/519425546) |
 | Great Vine | [great-vine-house](buildings/great-vine-house.geojson) | [w128739721](https://www.openstreetmap.org/way/128739721) |
 | Hampton Court Bridge | [hampton-court-bridge](buildings/hampton-court-bridge.geojson) | [w583428253](https://www.openstreetmap.org/way/583428253), [NHLE 1358100](https://historicengland.org.uk/listing/the-list/list-entry/1358100) |
