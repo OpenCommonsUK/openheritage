@@ -1,8 +1,9 @@
 // The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
+import { licence } from '../site/js/credits.js';
 import { tagId, tagName } from '../site/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, position, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -130,8 +131,7 @@ export function inThreeD(all, bar, url) {
   const modelled = all.places.filter((p) => p.modelled);
   const title = 'Places in 3D';
   const description = `${many(modelled.length)} across the UK with a 3D model, and what each one is.`;
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
 ${paged(modelled, url, '3d')}`;
   const head = about('/places/3d', title, description, '/places.geojson');
@@ -142,8 +142,7 @@ export function results(all, bar, url) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 200);
   const found = search(all, query);
   const said = found.length ? `${many(found.length)} found` : 'No places match. Try fewer words, or part of a name.';
-  const main = `${breadcrumb([])}
-<h1>Search</h1>
+  const main = `<h1>Search</h1>
 ${searchBox('Search places', query)}
 ${query ? `<p class="muted">${said}</p>` : ''}
 ${found.length ? paged(found, url) : ''}`;
@@ -183,8 +182,7 @@ ${places.length ? rows(places) : ''}`
 ${models(picked, pictures)}`
       : '';
   const title = 'Page not found';
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">Nothing stands at this address. The link may be wrong, or the page may have moved.</p>
 ${searchBox('Search places')}
 <p>Or see <a href="/places">every place on the map</a>, or go to the <a href="/">front page</a>.</p>
@@ -210,8 +208,7 @@ export function tags(all, bar) {
     .slice(0, 3)
     .map((t) => tagName(t.name))
     .join(', ')} to the rarest.`;
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <ul class="tags">
 ${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}" title="${many(t.places)}">${escaped(tagName(t.name))}</a></li>`).join('\n')}
 </ul>
@@ -279,7 +276,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const main = `${breadcrumb(kind === 'tag' ? [['/tags', 'Tags']] : [])}
+  const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
@@ -313,8 +310,38 @@ const website = (url, organisations) => {
   return `${whose ? icon(whose.id) : ''}${link(url, host(url))}`;
 };
 
+// Photos of a place, the first one the largest. site/js/photos.js opens them larger, and without it they are links to the whole photo.
+// `files` is where the pictures come from.
+const gallery = ({ id, photos }, files) => {
+  const figure = (p, i) => {
+    const whole = files + photoOf(id, p.id),
+      small = files + photoOf(id, `${p.id}-small`),
+      sizes = i ? '(max-width: 640px) 46vw, 270px' : '(max-width: 640px) 94vw, 550px';
+    return `<figure>
+  <a href="${whole}" data-no-prefetch${p.year ? ` data-year="${p.year}"` : ''}><img src="${whole}" srcset="${small} ${Math.min(480, p.width)}w, ${whole} ${p.width}w" sizes="${sizes}" alt="${escaped(p.title)}" width="${p.width}" height="${p.height}" /></a>
+  <figcaption>${link(p.url, p.creator)}<span>${licence(p.license, link)[0]}</span></figcaption>
+</figure>`;
+  };
+  return photos.length
+    ? `<div class="gallery of-${photos.length}">\n${photos.map(figure).join('\n')}\n</div>
+<script type="module" src="${versioned('/js/photos.js')}"></script>`
+    : '';
+};
+// The same for search engines, which show who to credit.
+const images = ({ id, photos }) =>
+  photos.map((p) => ({
+    '@type': 'ImageObject',
+    contentUrl: SITE + photoOf(id, p.id),
+    name: p.title,
+    width: p.width,
+    height: p.height,
+    ...(licence(p.license, () => 1)[0] === 1 && { license: licence(p.license, (url) => url)[0] }),
+    acquireLicensePage: p.url,
+    creditText: p.creator,
+  }));
+
 // A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
-export function facts(all, bar, place) {
+export function facts(all, bar, place, files = '') {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
   const names = otherNames(place);
   const whole = all.byId.get(place.part_of);
@@ -343,6 +370,7 @@ export function facts(all, bar, place) {
 <h1>${escaped(place.name)}</h1>
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
+${gallery(place, files)}
 <p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map</a></p>
 <dl class="facts">
   ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
@@ -360,6 +388,7 @@ ${jsonLink(`${path}.json`)}`;
       ...(names.length && { alternateName: names.map(([lang, name]) => ({ '@language': lang, '@value': name })) }),
       description: place.description,
       url: SITE + path,
+      ...(place.photos.length && { image: images(place) }),
       ...(place.websites && { sameAs: place.websites }),
       geo: { '@type': 'GeoCoordinates', ...geo },
     });

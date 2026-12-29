@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter
 from datetime import date
 
 import numpy as np
@@ -12,6 +13,7 @@ from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
 from .gltf import read_glb
+from .list_photos import LARGEST, MOST, PHOTOS
 from .markdown import faults
 from .outline import outline
 from .place import (
@@ -157,6 +159,24 @@ def check_place_list(report):
                     )
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
+        check_list_photos(package, report)
+
+
+def check_list_photos(package, report):
+    """The photographs of places that have no model yet, in data/photos.csv."""
+    fields = next(r["schema"]["fields"] for r in package["resources"] if r["path"] == PHOTOS.name)
+    check_table(PHOTOS, fields, ("place", "id"), report)
+    counts = Counter()
+    for line, row in enumerate(rows(PHOTOS), 2):
+        slug = row["place"]
+        counts[slug] += 1
+        if slug not in place_list():
+            report.problem(PHOTOS, f"{slug!r} isn't in the list of places. {schema.nearest(slug, place_list())}", f"row {line}")
+        if max(int(row["width"] or 0), int(row["height"] or 0)) > LARGEST:
+            report.problem(PHOTOS, f"is larger than {LARGEST} pixels", f"row {line}")
+    for slug, count in counts.items():
+        if count > MOST:
+            report.problem(PHOTOS, f"{slug} has {count} photographs, and its page has room for {MOST}")
 
 
 def check_history(report):
@@ -751,20 +771,26 @@ def check_tables(place, report):
         if not fields:
             report.problem(path, "isn't described in this place's datapackage.json. Copy the description from clumber-park")
             continue
-        table = rows(path)
-        names = [field["name"] for field in fields]
-        if table and list(table[0]) != names:
-            report.problem(path, f"columns should be: {', '.join(names)}")
-            continue
-        seen = set()
-        for line, row in enumerate(table, 2):
-            for field in fields:
-                if problem := _cell(row[field["name"]], field):
-                    report.problem(path, f"{field['name']} {problem}", f"row {line}")
-            if row[names[0]] in seen:
-                report.problem(path, f"{names[0]} {row[names[0]]} is there twice", f"row {line}")
-            seen.add(row[names[0]])
-            check_licence(path, row["license"], f"row {line}", report)
+        check_table(path, fields, (fields[0]["name"],), report)
+
+
+def check_table(path, fields, key, report):
+    """One CSV file against its columns. `key` names those that no two rows have the same."""
+    table = rows(path)
+    names = [field["name"] for field in fields]
+    if table and list(table[0]) != names:
+        report.problem(path, f"columns should be: {', '.join(names)}")
+        return
+    seen = set()
+    for line, row in enumerate(table, 2):
+        for field in fields:
+            if problem := _cell(row[field["name"]], field):
+                report.problem(path, f"{field['name']} {problem}", f"row {line}")
+        same = tuple(row[name] for name in key)
+        if same in seen:
+            report.problem(path, f"{' and '.join(key)} {', '.join(same)} is there twice", f"row {line}")
+        seen.add(same)
+        check_licence(path, row["license"], f"row {line}", report)
 
 
 def _cell(value, field):

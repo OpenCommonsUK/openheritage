@@ -165,6 +165,29 @@ test('a search finds names in any language, however they are typed, and puts the
   }
 });
 
+test('a place with no model shows its photos, each with its credit', async () => {
+  const photo = { title: 'A "mill"', creator: 'Sam & Jo', license: 'CC-BY-SA-2.0', url: 'https://p.example/', width: 960, height: 640 };
+  const files = {
+    ...listed,
+    'photos.json': { 'c-place': [{ id: 'commons-1', ...photo, year: 2020 }, { id: 'commons-2', ...photo }] },
+    'place/c-place/photo/commons-1.webp': 'a picture',
+  };
+  const text = await (await ask('/place/c-place', files)).text();
+  const here = 'https://files.openheritage.uk/place/c-place/photo/commons-1';
+  assert.match(text, /<div class="gallery of-2">/);
+  assert.ok(text.includes(`srcset="${here}-small.webp 480w, ${here}.webp 960w"`));
+  assert.match(text, /alt="A &#34;mill&#34;"/);
+  assert.match(text, /<a href="https:\/\/p.example\/">Sam &#38; Jo<\/a><span><a href="[^"]+by-sa\/2.0\/">CC BY-SA 2.0</);
+  assert.match(text, /"creditText":"Sam & Jo"/);
+  const { photos } = await (await ask('/place/c-place.json', files)).json();
+  assert.equal(photos[0].image_url, 'https://openheritage.uk/place/c-place/photo/commons-1.webp');
+  assert.equal(await (await ask('/place/c-place/photo/commons-1.webp', files)).json(), 'a picture');
+  assert.equal((await ask('/place/c-place/photo/commons-9.webp', files)).status, 404);
+  assert.ok(!('photos' in (await (await ask('/search.json?q=mill', files)).json()).results[0])); // only on its own page
+  forget();
+  assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /gallery/);
+});
+
 test('each nation and organisation lists its places, and can be narrowed down by the other', async () => {
   const text = async (path) => (await ask(path, listed)).text();
   const wales = await text('/nation/wales');

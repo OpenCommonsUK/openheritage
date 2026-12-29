@@ -6,7 +6,7 @@ import listSchema from '../schemas/places.schema.json' with { type: 'json' };
 import published from '../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { idFrom, listed, otherNames } from './list.js';
-import { SITE, about, block, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
+import { SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
 const GIT = 'https://github.com/OpenCommonsUK/openheritage';
@@ -97,7 +97,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
   const description = `Download the list of ${count(places.length)} UK heritage places, their buildings and gardens, and 3D models. Free to use, with no key.`;
 
   const one = places.find((p) => otherNames(p).length && listed(p).length && idFrom(p, 'wikidata')) || places[0];
-  const { at: coordinates, modelled: _, words: __, id, ...properties } = one;
+  const { at: coordinates, modelled: _, words: __, photos: ___, id, ...properties } = one;
   const example = { type: 'Feature', id, geometry: { type: 'Point', coordinates }, properties };
   const facts = chapel?.properties;
   const part = facts && {
@@ -233,7 +233,7 @@ ${block(all.terms.attribution, 'wrap')}
 <p>In a paper or report, add the date you downloaded it:</p>
 ${block(`OpenHeritage contributors${at ? ` (${at.getUTCFullYear()})` : ''}. UK heritage places [data set]. OpenCommons. ${SITE}/data`, 'wrap')}
 <p>If you use the files of one place, link to that place's sources instead, such as ${code(`/place/${EXAMPLE}/sources`)}. Every file has the right words in <code>attribution</code>.</p>
-<p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>. The organisations' logos belong to them.</p>
+<p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>, or in the place's own file if it has no model yet. The organisations' logos belong to them.</p>
 <p>${link('/sources', 'Sources')} says where the data came from.</p>
 
 ${heading('schemas')}
@@ -251,8 +251,7 @@ ${table(
 ${heading('mistake')}
 <p>${link('/contribute#correct', 'Contribute')} says how to tell us, how to correct it yourself, and what you can do without a GitHub account.</p>`;
 
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">The data on this site is free to download and use, including commercially. There is no key and nothing to sign up for.</p>
 <p class="muted">${count(places.length)} places, ${count(modelled.length)} of them with a 3D model so far.${at ? ` Published ${long(at)}.` : ''}</p>
 <div class="ways">

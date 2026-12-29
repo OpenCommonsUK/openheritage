@@ -54,6 +54,21 @@ If a run says that a place was sent but visitors don't get it, the files are on 
 
 What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. Leave out what nobody could see on the map.
 
+## Photographs of places with no model yet
+
+The page of a place that has no model can show up to five photographs. [data/photos.csv](../data/photos.csv) lists them, best first, with who to credit. The pictures are too big for git, so they are left on GitHub in a commit that no branch has, which the list names, and publishing takes from there any that it hasn't sent yet. It never asks Wikimedia for them.
+
+To add some:
+
+1. Get small copies, as `<slug>/<id>.webp`, no larger than 960 pixels along the longer side. **Look at every one.** Titles are often wrong, and a good set shows different things, with the one that people would know the place by first.
+2. Add their lines to `data/photos.csv`.
+3. Commit and push that to your branch, then run `python3 -m pipeline list-photos <folder> <slugs> --send`. It makes an even smaller copy of each, leaves them on GitHub and writes the commit in the list. It needs write access.
+4. Commit that too, and open a pull request. They show on the place's page within about ten minutes of being merged. GitHub doesn't promise to keep such a commit for ever, so if the merge has to wait for months, run step 3 again.
+
+To take one down, remove its line and merge that. The picture stays at its address until somebody deletes it from the bucket.
+
+Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. Those that it shares with this list are at the same address already, so nothing has to be downloaded again.
+
 ## The contributors
 
 `openheritage.uk/contributors` ranks people by the places they added, then by their changes, and the same address with `.json` after it has the data. Nobody keeps it by hand. [pipeline/contributors.py](../pipeline/contributors.py) works it out from the start whenever the lists are sent, which is after each merge that publishes something and once a day:

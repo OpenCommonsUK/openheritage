@@ -1,11 +1,11 @@
 // The same lists as pages.js, for programs. The page at /data describes them.
 import { PAGE, inNation, lookedAfterBy, search, tagged } from './list.js';
-import { SITE, schema } from './layout.js';
+import { SITE, photoOf, schema } from './layout.js';
 
 const addresses = (path) => ({ url: SITE + path, json_url: `${SITE}${path}.json` });
 
 // A place with the same fields as in a place's own file. One without a model has nothing in it that has a page.
-const plain = ({ at: [longitude, latitude], modelled, words, id, url, json_url, ...facts }) => ({
+const plain = ({ at: [longitude, latitude], modelled, words, photos, id, url, json_url, ...facts }) => ({
   id,
   ...facts,
   latitude,
@@ -17,6 +17,7 @@ const short = (place) => ({ ...plain(place), has_model: place.modelled });
 export const facts = ({ terms }, place) => ({
   $schema: schema('place'),
   ...plain(place),
+  ...(place.photos.length && { photos: place.photos.map((p) => ({ ...p, image_url: `${SITE}${photoOf(place.id, p.id)}` })) }),
   things: [],
   walks: [],
   files: {},
