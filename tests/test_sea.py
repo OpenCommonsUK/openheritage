@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from pipeline.landscape import tiles
+from pipeline.landscape.grids import filled
 
 ROUGH, SHORE, SCENE_END = 125, 135, 225  # columns of 20 m: the coast by the heights, the real one, and where the scene ends
 SEA, LAND, SAND, ROCK, MUD = (110, 235, 280), (600, 900, 500), (300, 620, 520), (800, 800, 700), (1100, 900, 600)
@@ -111,3 +112,10 @@ def test_waves_in_the_photograph_are_not_painted_on_the_shore():
     assert _without_waves(photo, wide, -0.3, 1)[:, 15, 115] == pytest.approx(np.array([0.5, 0.45, 0.35]) * 0.62, abs=0.02)
     assert dry == pytest.approx([0.5, 0.45, 0.35], abs=0.01) and deep == pytest.approx([0.1, 0.16, 0.24], abs=0.01)
     assert shore[0] > shore[2] and 0.4 < shore[0] / dry[0] < 0.8, "wet rock has the colour of the rock beside it, but darker"
+
+
+def test_a_survey_that_stops_out_at_sea_goes_on_as_sea():
+    """The usual height of Sidmouth is 60 m, and that stood in the sea as a wall."""
+    survey = np.full((40, 2000), np.nan, "f4")
+    survey[:, :500], survey[:, 500:1000] = 60, -2
+    assert np.allclose(filled(survey)[:, 1000:], -2, atol=0.1)
