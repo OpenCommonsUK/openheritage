@@ -101,7 +101,7 @@ This puts each photograph in `build/beside/<slug>/` with the map next to it, fro
    - Is the surface right, or is it too clean, too smooth or too regular?
    - Does it meet the ground as it does in the photograph?
    - What would somebody who knows the place complain of first?
-2. **Ask for each fault to be called plain or small.** It is plain if somebody who has been there would see it within a few seconds.
+2. **Ask for each fault to be called plain or small.** It is plain if somebody who has been there would see it within a few seconds: something is missing, in the wrong place, or of the wrong shape, colour or material. How finely a surface is drawn from close up is small. List those in the pull request.
 3. **Put every plain fault right**, make the pictures again, and give them to another fresh reader. Don't say what you changed.
 4. **Go on until a reader finds no plain fault.** If there still is one after four rounds, don't send the place. Ask the person you work for, and show them the pictures.
 

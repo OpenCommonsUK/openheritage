@@ -87,7 +87,7 @@ If the jump is really there, such as a sea stack that is too thin to see from sp
 
 ## How ordinary buildings are measured
 
-`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Where people have drawn the parts of a building on OpenStreetMap, such as the houses along a street, each part is measured for itself and keeps its own id, with the whole building's in `part_of`. Draw one part, and only that part gives way. Draw the whole building, and all of its parts do. In Great Britain, where OpenStreetMap has nothing at all, the outline is from Ordnance Survey's OpenMap Local, and the building has an `openmap_local` id instead. A building drawn by hand only takes the place of the outlines it names, so `check` has a note for each ordinary building that still stands inside one. Walls and hedges get their height in the same way, but only from stretches that no tree or building hides. The rest are given a usual height, and say `assumed`. A wall gives way too, if a building file with a shape has its id. [measure.py](../pipeline/landscape/measure.py) says how.
+`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Where people have drawn the parts of a building on OpenStreetMap, such as the houses along a street, each part is measured for itself and keeps its own id, with the whole building's in `part_of`. Draw one part, and only that part gives way. Draw the whole building, and all of its parts do. So if you list a big outline, such as a row of shops, draw all of it. In Great Britain, where OpenStreetMap has nothing at all, the outline is from Ordnance Survey's OpenMap Local, and the building has an `openmap_local` id instead. A building drawn by hand only takes the place of the outlines it names, so `check` has a note for each ordinary building that still stands inside one. Walls and hedges get their height in the same way, but only from stretches that no tree or building hides. The rest are given a usual height, and say `assumed`. A wall gives way too, if a building file with a shape has its id. [measure.py](../pipeline/landscape/measure.py) says how.
 
 - At Clumber Park, nine in ten come out within 30 cm of the heights that were measured and looked at there.
 - Where the survey shows nothing, the height comes from the `height` or `building:levels` on OpenStreetMap, or is what is usual for that kind of building. Those say `"source:height": "assumed"`.
@@ -126,14 +126,14 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **`plants`** lists what grows there. The names are the folders in [data/models/shared/plants](../data/models/shared/plants). `share` says how much of each there is.
 - **`layout`** says how a bed is planted: in `rows`, or in `drifts` that run into each other. `spacing` is in metres.
 - **`front`** is the side of a border that people look from. Low plants go there, and tall ones at the back.
-- **`keeps_trees`**, beside `drawn_as_in`, is for a garden in a wood or among big trees. The trees that the survey found stay, and the ground keeps its own colour outside the lawns, paths and beds. Without it, everything inside the outline is mown grass, and only the plants in the file grow there and for 14 metres around.
+- **`keeps_trees`**, beside `drawn_as_in`, is for a garden in a wood or among big trees. The trees that the survey found stay, and the ground keeps its own colour outside the lawns, paths and beds. Without it, everything inside the outline is mown grass, and only the plants in the file grow there and for 14 metres around. It suits a very large garden too, whose lawns, gravel walks and beds can then be drawn without planting every tree.
 - **Trained fruit** faces to the left of its row as you walk along it. So with a wall on your right, it stands against the wall and faces out.
 - **`drawn_as_in`** is the date of what you drew it from. Beds change from year to year, and nobody can work this out later.
 - **Its name and OpenStreetMap ids** are in `guide.geojson`, under the same id as the garden's file.
 - **Draw round a hole**, such as a pond in a lawn, with two shapes that meet. A shape can't have a hole in it.
 - **Ids** decide how the plants fall, so changing one bed leaves the rest as they were.
 - **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
-- **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
+- **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well: grass is pale and gravel is a mid grey, and it is in `build/work/<place>/laser-core.npz`.
 
 ## Add woods that the survey misses
 
