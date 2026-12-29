@@ -204,6 +204,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
+| `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
 | `grass` | Rough grass, for a roof or a bank |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |

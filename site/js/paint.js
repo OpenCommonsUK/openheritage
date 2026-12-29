@@ -43,6 +43,37 @@ function ashlar(g, n, base, rows, per, line = 0.86) {
       g.fillRect((c + (r % 2) * 0.5) * w + 1, r * h + 1, w - 1.5, h - 1.5);
     }
 }
+// Rubble: rough stones of all sizes in uneven courses, with wide pale joints. Its rows and edges meet, so that it repeats.
+function rubble(g, n, cols, mortar, rows, per) {
+  g.fillStyle = mortar;
+  g.fillRect(0, 0, n, n);
+  const cuts = (parts) => {
+    const wide = Array.from({ length: parts }, () => 0.6 + rnd() * 0.8);
+    const all = wide.reduce((a, b) => a + b);
+    return wide.map((w) => (w / all) * n);
+  };
+  let y = 0;
+  for (const h of cuts(rows)) {
+    let x = rnd() * n;
+    for (const w of cuts(per)) {
+      g.fillStyle = shade(cols[(rnd() * cols.length) | 0], 0.86 + rnd() * 0.24);
+      const [a, b, c, d] = [0, 0, 0, 0].map(() => rnd() * h * 0.22);
+      for (const left of [x, x - n]) {
+        g.beginPath();
+        g.moveTo(left + 1.2 + a, y + 1);
+        g.lineTo(left + w - 1.2 - b, y + 1 + b * 0.4);
+        g.lineTo(left + w - 1, y + h - 1 - c);
+        g.lineTo(left + w - 1.5 - c, y + h - 1);
+        g.lineTo(left + 1 + d, y + h - 1 - d * 0.3);
+        g.lineTo(left + 1, y + 1 + a);
+        g.fill();
+      }
+      x = (x + w) % n;
+    }
+    y += h;
+  }
+  speckle(g, n, 1, 0.1);
+}
 function slates(g, n, base, rows, per) {
   const h = n / rows,
     w = n / per;
@@ -568,6 +599,7 @@ const P = {
     },
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
+  graniterubble: [4.6, 4.6, (g, n) => rubble(g, n, ['#b8ad95', '#b1a792', '#bdb198', '#aea692', '#b9ac90', '#b4a98f'], '#cbc3b0', 17, 8)],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   oldwin: [
     'bay',
