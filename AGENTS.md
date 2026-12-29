@@ -238,7 +238,7 @@ For a building that isn't on OpenStreetMap, give its latitude and longitude inst
 python3 -m pipeline start clumber-park ice-house --at 53.2650 -1.0600 --ele 36
 ```
 
-Then check `name`, which can be misspelt on OpenStreetMap. Use the one that visitors see at the place or on its own website. Add `listing` and `wikidata` if it has them. The place's own line in `data/places.geojson` may have all three. Everything about a plain block is marked as a guess, so change its `evidence` as you find things out.
+Then check `name`, which can be misspelt on OpenStreetMap. Use the one that visitors see at the place or on its own website. Add `listing` and `wikidata` if it has them. The place's own line in `data/places.geojson` may have the same ids in its `identifiers`, where they are written another way: `{"scheme": "nhle", "id": "1201161"}` is `"listing": ["NHLE 1201161"]` here, and `way/135475998` is `w135475998`. Everything about a plain block is marked as a guess, so change its `evidence` as you find things out.
 
 A building doesn't need a shape. If you only know facts about it, delete the `.scad` file and take `model`, `ele` and `how` out of the building file. Then `geometry` can be a point, or its outline as a `Polygon`. With a shape, `geometry` is always the shape's zero point, and the outline on the map comes from the shape.
 
