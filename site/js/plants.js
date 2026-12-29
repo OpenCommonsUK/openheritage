@@ -542,7 +542,7 @@ function herb(form, lod) {
     for (let i = 0; i < (few ? 3 : 6); i++) blade(i * 1.05 + rnd(), 0.05, 0.62, 0.72, 0.45, 1, 0.65);
     fluff(few ? 3 : 7, 0.82, 0.14, 0.5, 3);
   } else if (form === 'grass' || form === 'reed')
-    for (let i = 0; i < (few ? 2 : 5); i++) blade(i * 1.257 + rnd(), 0, 0.8, 1, 0.25, 1, 0.95);
+    for (let i = 0; i < (few ? 2 : 5); i++) blade(i * 1.257 + rnd(), 0, 0.8, 1, few ? 0.08 : 0.25, 1, 0.95);
   else if (form === 'rosette')
     for (let i = 0; i < (few ? 5 : 11); i++)
       blade(i * 2.4, 0.02, 0.42 - i * 0.012, 0.55 + i * 0.04, 0.85 - i * 0.06, 1, 0.55 + i * 0.04);
