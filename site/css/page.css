@@ -405,19 +405,39 @@ h1 .site-icon {
   border-color: var(--color-link);
   background: var(--color-accent-bg);
 }
-/* The cloud of tags. `--size` is from 0 to 1. */
+/* The cloud of tags. `--size` is from 0 to 1. The bigger ones are bolder and darker too. */
 .tags {
+  --big: 2.9rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 1.5rem;
-  margin: 1.5rem 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  max-width: 62rem;
+  margin: 2rem auto 2.5rem;
   padding: 0;
   list-style: none;
-  line-height: 1.3;
+  line-height: 1.1;
+  text-align: center;
 }
 .tags a {
-  font-size: calc(0.95rem + var(--size) * var(--size) * 1.6rem);
+  display: block;
+  padding: 0.15rem 0;
+  color: color-mix(in oklab, #0b2f66 calc(var(--size) * var(--size) * 100%), #3671c2);
+  font-size: calc(0.95rem + pow(var(--size), 2.2) * var(--big));
+  font-weight: calc(400 + var(--size) * 400);
+  letter-spacing: calc(var(--size) * -0.03em);
+  text-decoration: none;
+}
+.tags a:hover,
+.tags a:focus-visible {
+  color: #c2410c;
+}
+@media (max-width: 760px) {
+  .tags {
+    --big: 1.9rem;
+    gap: 0.35rem 0.9rem;
+  }
 }
 /* A place with no model yet */
 .names {

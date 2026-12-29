@@ -214,7 +214,7 @@ export function tags(all, bar) {
   const main = `${breadcrumb([])}
 <h1>${title}</h1>
 <ul class="tags">
-${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}">${escaped(tagName(t.name))}</a> <span class="muted">${count(t.places)}</span></li>`).join('\n')}
+${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}" title="${many(t.places)}">${escaped(tagName(t.name))}</a></li>`).join('\n')}
 </ul>
 ${jsonLink('/tags.json')}`;
   return layout({ title: `${title} - OpenHeritage`, description, head: about('/tags', title, description, '/tags.json'), bar, main });

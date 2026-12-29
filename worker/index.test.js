@@ -204,8 +204,8 @@ test('the places of a nation or an organisation can be sorted, and the choice is
 test('every tag is in the cloud, and has a page of the places with it', async () => {
   const text = async (path) => (await ask(path, listed)).text();
   const cloud = await text('/tags');
-  assert.match(cloud, /--size:1\.00"><a href="\/tag\/church">church<\/a> <span class="muted">2</);
-  assert.match(cloud, /--size:0\.00"><a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a> <span class="muted">1</);
+  assert.match(cloud, /--size:1\.00"><a href="\/tag\/church" title="2 places">church<\/a>/);
+  assert.match(cloud, /--size:0\.00"><a href="\/tag\/hadrians-wall" title="1 place">Hadrian's Wall<\/a>/);
   const church = await text('/tag/church');
   assert.match(church, /<a href="\/tags">Tags<\/a>[^]*<h1>Church<\/h1>[^]*\/place\/b-place[^]*\/place\/a-place/);
   assert.doesNotMatch(church, /\/place\/c-place|on the map/); // the map can't show one tag
