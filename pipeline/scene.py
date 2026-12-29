@@ -84,10 +84,15 @@ class Scene:
             mesh.face(points, material, uv)
 
     def barriers(self):
-        """Runs that share an OpenStreetMap id, or a name, become one feature."""
+        """Runs that share an OpenStreetMap id, or a name, become one feature.
+
+        A wall or hedge gives way to a building with its id. A weir stays, because it is the bed under what is drawn on it.
+        """
         runs = {}
         for feature in self.place.barriers:
             tags = feature["properties"]
+            if "barrier" in tags and tags.get("osm") in self.place.replaced:
+                continue
             name = tags.get("osm") or tags["name"].lower().replace(" ", "-")
             runs.setdefault(name, []).append(feature)
         for name, found in runs.items():
