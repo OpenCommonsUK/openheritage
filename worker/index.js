@@ -160,9 +160,9 @@ async function listed(request, env, url) {
     const picked = pick(all.places.filter((p) => p.modelled));
     return words(pages.home(all, links, picked, await pictured(env, url, picked)));
   }
-  if (path === '/search') return words(pages.results(all, links, url));
+  if (path === '/search') return words(pages.results(all, links, url, await thumbnails(env, url, all)));
   if (path === '/places') return everywhere(request, env, all, links, url);
-  if (path === '/places/3d') return words(pages.inThreeD(all, links, url));
+  if (path === '/places/3d') return words(pages.inThreeD(all, links, url, await thumbnails(env, url, all)));
   if (path === '/contribute') return words(contribute(all, links, url));
   if (path === '/contributors') {
     const people = await read(env, 'contributors.json');
@@ -171,7 +171,7 @@ async function listed(request, env, url) {
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(links));
   if (path === '/tags') return words(pages.tags(all, links));
-  const page = pages.group(all, links, url, kind, id);
+  const page = pages.group(all, links, url, kind, id, await thumbnails(env, url, all));
   return page ? words(page) : missing(env, url);
 }
 
@@ -202,6 +202,12 @@ async function pictured(env, url, places) {
   const there = await Promise.all(ids.map((id) => inSite(env, url, `/img/places/${id}.webp`)));
   return new Set(ids.filter((_, i) => there[i]));
 }
+
+// What a list needs to show a small picture beside each place that has one.
+const thumbnails = async (env, url, all) => ({
+  pictures: await pictured(env, url, all?.places.filter((p) => p.modelled) || []),
+  files: env.FILES,
+});
 
 // A few places at random, in a random order. The front page is kept for five minutes, so that is how often they change.
 function pick(places, most = PICKED) {
@@ -396,6 +402,6 @@ async function missing(env, url) {
     return new Response('Not found\n', { status: 404, headers });
   const [all, links] = await Promise.all([lists(env), bar()]);
   const picked = pick(all?.places.filter((p) => p.modelled) || [], 2);
-  const html = pages.notFound(all, links, url, picked, await pictured(env, url, picked));
+  const html = pages.notFound(all, links, url, picked, await thumbnails(env, url, all));
   return new Response(html, { status: 404, headers: { ...headers, 'content-type': 'text/html; charset=utf-8' } });
 }

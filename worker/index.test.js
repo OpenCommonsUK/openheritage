@@ -165,6 +165,22 @@ test('a search finds names in any language, however they are typed, and puts the
   }
 });
 
+test('lists show a small picture of each place that has one, and leave no room for them where none does', async () => {
+  const photo = { title: 'A mill', creator: 'Sam & Jo', license: 'CC-BY-SA-2.0', url: 'https://p.example/', width: 960, height: 640 };
+  const files = { ...listed, 'photos.json': { 'c-place': [{ id: 'commons-1', ...photo }, { id: 'commons-2', ...photo }] } };
+  forget();
+  const text = await (await ask('/search?q=abbey', files)).text();
+  assert.match(text, /<ul class="places with-thumbnails">/);
+  assert.match(text, /href="\/place\/c-place" title="Photo: Sam &#38; Jo, CC BY-SA 2.0"[^>]*><img src="https:\/\/files[^"]+\/commons-1-small.webp"/);
+  assert.doesNotMatch(text, /commons-2/); // only the first
+  assert.match(text, /href="\/place\/a-place" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="\/img\/places\/a-place.webp"/);
+  forget();
+  const without = await (await ask('/nation/wales', listed)).text();
+  assert.match(without, /<ul class="places">/);
+  assert.doesNotMatch(without, /thumbnail/);
+  forget();
+});
+
 test('a place with no model shows its photos, each with its credit', async () => {
   const photo = { title: 'A "mill"', creator: 'Sam & Jo', license: 'CC-BY-SA-2.0', url: 'https://p.example/', width: 960, height: 640 };
   const files = {

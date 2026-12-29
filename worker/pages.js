@@ -23,20 +23,33 @@ const inOthers = (place) =>
     .map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`)
     .join(', ');
 
+// A small picture of a place in a list: its model, or its first photo, whose credit is also on the place's own page. Most have neither.
+// `shown` says which places have a picture of their model, in `pictures`, and where the photos come from, in `files`.
+const thumbnail = (place, { pictures, files = '' }) => {
+  const [photo] = place.modelled ? [] : place.photos;
+  if (!photo && !pictures.has(place.id)) return '';
+  const src = photo ? files + photoOf(place.id, `${photo.id}-small`) : `/img/places/${place.id}.webp`;
+  const credit = photo ? ` title="${escaped(`Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`)}"` : '';
+  return `<a class="thumbnail" href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}${credit} tabindex="-1" aria-hidden="true"><img src="${src}" alt="" width="112" height="75" loading="lazy" /></a>`;
+};
+
 // `without` is what the whole page is about, so it isn't said again for each place. `aged` says how old each one is.
-const row = (place, without, aged) => {
+const row = (place, picture, without, aged) => {
   const names = inOthers(place);
   const where = [place.council, without !== 'nation' && place.country].filter(Boolean).join(', ');
   return `<li>
   <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}<p>${escaped(place.description)}</p></div>
-  <p class="muted">${aged ? `<span>${escaped(place.period || UNDATED)}</span>` : ''}<span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>
+  <p class="muted">${aged ? `<span>${escaped(place.period || UNDATED)}</span>` : ''}<span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>${picture}
 </li>`;
 };
-const rows = (places, without, aged) =>
-  `<ul class="places">\n${places.map((place) => row(place, without, aged)).join('\n')}\n</ul>`;
+const rows = (places, shown, without, aged) => {
+  const thumbnails = places.map((place) => thumbnail(place, shown));
+  const list = places.map((place, i) => row(place, thumbnails[i], without, aged)).join('\n');
+  return `<ul class="places${thumbnails.some(Boolean) ? ' with-thumbnails' : ''}">\n${list}\n</ul>`;
+};
 
 // The part of a list that is on this page, and links to the pages on either side.
-function paged(places, url, without, aged) {
+function paged(places, url, shown, without, aged) {
   const pages = Math.max(1, Math.ceil(places.length / PAGE)),
     page = Math.min(pages, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
   const to = (n, rel, words) => {
@@ -50,7 +63,7 @@ function paged(places, url, without, aged) {
     pages > 1
       ? `<nav class="pagination" aria-label="Pages"><span>${to(page - 1, 'prev', '← Previous')}</span><span class="muted">Page ${page} of ${pages}</span><span>${to(page + 1, 'next', 'Next →')}</span></nav>`
       : '';
-  return rows(places.slice((page - 1) * PAGE, page * PAGE), without, aged) + turn;
+  return rows(places.slice((page - 1) * PAGE, page * PAGE), shown, without, aged) + turn;
 }
 
 const jsonLd = (value) =>
@@ -135,25 +148,25 @@ export function home(all, bar, picked, pictures) {
 }
 
 // Every place that has a 3D model. The front page only has room for a few of them.
-export function inThreeD(all, bar, url) {
+export function inThreeD(all, bar, url, shown) {
   const modelled = all.places.filter((p) => p.modelled);
   const title = 'Places in 3D';
   const description = `${many(modelled.length)} across the UK with a 3D model, and what each one is.`;
   const main = `<h1>${title}</h1>
 <p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
-${paged(modelled, url, '3d')}`;
+${paged(modelled, url, shown, '3d')}`;
   const head = about('/places/3d', title, description, '/places.geojson');
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
-export function results(all, bar, url) {
+export function results(all, bar, url, shown) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 200);
   const found = search(all, query);
   const said = found.length ? `${many(found.length)} found` : 'No places match. Try fewer words, or part of a name.';
   const main = `<h1>Search</h1>
 ${searchBox('Search places', query)}
 ${query ? `<p class="muted">${said}</p>` : ''}
-${found.length ? paged(found, url) : ''}`;
+${found.length ? paged(found, url, shown) : ''}`;
   const head = `<meta name="robots" content="noindex" />
 <link rel="alternate" type="application/json" href="/search.json?${escaped(new URLSearchParams({ q: query }))}" title="JSON" />`;
   const title = query ? `${query} - Search - OpenHeritage` : 'Search - OpenHeritage';
@@ -172,7 +185,7 @@ ${found.length ? paged(found, url) : ''}`;
 const GUESSES = 5; // the most things that a page that isn't there offers instead
 
 // For an address with nothing at it. It offers what the address seems to be about or, if that can't be told, the `picked` places.
-export function notFound(all, bar, url, picked, pictures) {
+export function notFound(all, bar, url, picked, shown) {
   const guesses = all ? near(all, url.pathname, GUESSES) : [];
   const places = guesses.filter((one) => all.byId.get(one.id) === one);
   const groups = guesses
@@ -184,10 +197,10 @@ export function notFound(all, bar, url, picked, pictures) {
   const offered = guesses.length
     ? `<h2>Were you looking for…</h2>
 ${groups.length ? `<ul class="places">${groups.join('')}</ul>` : ''}
-${places.length ? rows(places) : ''}`
+${places.length ? rows(places, shown) : ''}`
     : picked.length
       ? `<h2>Places in 3D</h2>
-${models(picked, pictures)}`
+${models(picked, shown.pictures)}`
       : '';
   const title = 'Page not found';
   const main = `<h1>${title}</h1>
@@ -237,7 +250,7 @@ const SORTS = {
 
 // A nation, an organisation or a tag, whichever `kind` says, with the places in it. A nation can be narrowed down by organisation, and
 // the others by nation.
-export function group(all, bar, url, kind, id) {
+export function group(all, bar, url, kind, id, shown) {
   const groups = { nation: all.nations, organisation: all.organisations, tag: all.tags }[kind];
   const [others, other] = kind === 'nation' ? [all.organisations, 'organisation'] : [all.nations, 'nation'];
   const it = groups.find((g) => g.id === id);
@@ -291,7 +304,7 @@ ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 ${showing.length > 1 ? sortForm : ''}
 </div>
 ${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
-${paged([...showing].sort(SORTS[sort][1]), url, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
+${paged([...showing].sort(SORTS[sort][1]), url, shown, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${jsonLink(`${path}.json`)}`;
   return layout({
     title: `${name} - OpenHeritage`,

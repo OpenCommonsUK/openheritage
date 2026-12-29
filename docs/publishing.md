@@ -56,7 +56,7 @@ What an entry says is kept from then on, so editing a merged pull request change
 
 ## Photographs of places with no model yet
 
-The page of a place that has no model can show up to five photographs. [data/photos.csv](../data/photos.csv) lists them, best first, with who to credit. The pictures are too big for git, so they are left on GitHub in a commit that no branch has, which the list names, and publishing takes from there any that it hasn't sent yet. It never asks Wikimedia for them.
+The page of a place that has no model can show up to five photographs. Lists show the first one small beside the place, or the picture of its model once it has one. [data/photos.csv](../data/photos.csv) lists them, best first, with who to credit. The pictures are too big for git, so they are left on GitHub in a commit that no branch has, which the list names, and publishing takes from there any that it hasn't sent yet. It never asks Wikimedia for them.
 
 To add some:
 

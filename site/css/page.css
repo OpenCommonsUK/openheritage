@@ -326,6 +326,21 @@ h1 .site-icon {
 .places li > .muted span {
   display: block;
 }
+.places.with-thumbnails li {
+  grid-template-columns: minmax(0, 1fr) 15rem 7rem;
+}
+.thumbnail {
+  grid-column: 3;
+}
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eee;
+}
 .badge {
   display: inline-block;
   margin-left: 0.25rem;
@@ -565,6 +580,18 @@ h1 .site-icon {
   }
   .places li {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* The picture goes beside the words, or leaves them all of the width where there is none. */
+  .places.with-thumbnails li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+  }
+  .places.with-thumbnails li > .muted {
+    grid-column: 1;
+  }
+  .thumbnail {
+    grid-area: 1 / 2 / span 2;
+    width: 5rem;
   }
   .sort select {
     height: 40px;
