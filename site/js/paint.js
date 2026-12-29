@@ -43,6 +43,27 @@ function ashlar(g, n, base, rows, per, line = 0.86) {
       g.fillRect((c + (r % 2) * 0.5) * w + 1, r * h + 1, w - 1.5, h - 1.5);
     }
 }
+// Soot and damp that run down a wall in soft, broad patches, so that no one stone stands out. They meet at the edges.
+function weathered(g, n) {
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * n,
+      y = rnd() * n,
+      wide = n * (0.04 + rnd() * 0.12),
+      dark = rnd() < 0.6;
+    for (const a of [x - n, x, x + n])
+      for (const b of [y - n, y, y + n]) {
+        g.save();
+        g.translate(a, b);
+        g.scale(1, 1.8);
+        const soft = g.createRadialGradient(0, 0, 0, 0, 0, wide);
+        soft.addColorStop(0, dark ? 'rgba(40,36,32,.2)' : 'rgba(190,165,130,.14)');
+        soft.addColorStop(1, 'rgba(110,100,85,0)');
+        g.fillStyle = soft;
+        g.fillRect(-wide, -wide, wide * 2, wide * 2);
+        g.restore();
+      }
+  }
+}
 // Rubble: rough stones of all sizes in uneven courses, with wide pale joints. Its rows and edges meet, so that it repeats.
 function rubble(g, n, cols, mortar, rows, per) {
   g.fillStyle = mortar;
@@ -101,6 +122,47 @@ function fitted(g, n, cols, mortar, rows, per) {
         }
     }
   speckle(g, n, 1, 0.1);
+}
+// Rubble brought roughly to courses: every stone has its own shape, and the rows wander. It repeats on every side.
+function courses(g, n, cols, mortar, rows, per) {
+  const wide = n / per,
+    high = n / rows,
+    stones = Array.from({ length: rows * per }, (_, i) => {
+      const row = (i / per) | 0;
+      return {
+        x: ((i % per) + (row % 2) * 0.5 + 0.12 + rnd() * 0.76) * wide,
+        y: (row + 0.32 + rnd() * 0.36) * high,
+        size: rnd() * 0.28,
+        colour: hex(cols[(rnd() * cols.length) | 0]).map(((k) => (v) => v * k)(0.82 + rnd() * 0.3)),
+      };
+    }),
+    joint = hex(mortar),
+    d = g.getImageData(0, 0, n, n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const column = (x / wide) | 0,
+        row = (y / high) | 0;
+      let near = 1e9,
+        next = 1e9,
+        mine;
+      for (let j = row - 2; j <= row + 2; j++)
+        for (let i = column - 2; i <= column + 2; i++) {
+          const stone = stones[((j + rows) % rows) * per + ((i + per) % per)],
+            dx = Math.abs(x - stone.x) % n,
+            dy = Math.abs(y - stone.y) % n,
+            u = Math.min(dx, n - dx) / wide,
+            v = Math.min(dy, n - dy) / high,
+            far = (u ** 4 + v ** 4) ** 0.25 - stone.size;
+          if (far < near) [next, near, mine] = [near, far, stone];
+          else if (far < next) next = far;
+        }
+      const edge = Math.min(1, (next - near) / 0.13),
+        at = (y * n + x) * 4;
+      for (let c = 0; c < 3; c++) d.data[at + c] = joint[c] + (mine.colour[c] - joint[c]) * edge;
+      d.data[at + 3] = 255;
+    }
+  g.putImageData(d, 0, 0);
+  speckle(g, n, 1, 0.16);
 }
 // Rough stones of every size and shape, fitted together without courses. Each point is part of the stone whose middle is nearest,
 // and the joints are where two are about as near. It meets itself at the edges, so that it repeats.
@@ -524,7 +586,7 @@ const P = {
     },
   ],
   ashlar: [2.4, 2.4, (g, n) => ashlar(g, n, '#cfc4a8', 6, 3, 0.93)],
-  pinkashlar: [2.4, 2.4, (g, n) => blocks(g, n, ['#a6785d', '#986b52', '#b18469', '#8b6350', '#b58c72'], 8, 4)],
+  pinkashlar: [2.4, 2.4, (g, n) => blocks(g, n, ['#a98670', '#9f7d68', '#b18e77', '#967563', '#ad8b76'], 8, 4)],
   redstone: [2.4, 2.4, (g, n) => blocks(g, n, ['#9c5a43', '#8e4f3b', '#a7654c', '#7f4a3a', '#a86a50'], 8, 4)],
   darkred: [2.4, 2.4, (g, n) => blocks(g, n, ['#76503f', '#6a4638', '#805a48', '#5e4035', '#875f4b'], 8, 4)],
   grinshill: [
@@ -591,6 +653,48 @@ const P = {
         ['#c3c3b4', 70, 0.018, 0.6], // lichen
         ['#5d5c55', 60, 0.012, 0.5],
       ]),
+  ],
+  oldrubble: [4.8, 4.8, (g, n) => courses(g, n, ['#907c74', '#9c897b', '#7c726c', '#a99a87', '#8a7671', '#968a7e', '#a08e7c', '#80736c'], '#84786d', 24, 14)],
+  crag: [
+    6,
+    6,
+    (g, n) => {
+      // Broken volcanic rock: slanting shards that lie over each other, some catching the light, with weeds in the cracks
+      g.fillStyle = '#2f2a25';
+      g.fillRect(0, 0, n, n);
+      const m = n / 6,
+        shard = (x, y, long, wide, turn, colour, edge) => {
+          const at = [-1, -0.55, 0.35, 1, 0.5, -0.45].map((u, i) => [u * long * (0.7 + rnd() * 0.45), [0.1, -0.8, -1, -0.1, 0.9, 1][i] * wide * (0.6 + rnd() * 0.6)]);
+          for (const a of [x - n, x, x + n])
+            for (const b of [y - n, y, y + n]) {
+              if (a < -n * 0.3 || a > n * 1.3 || b < -n * 0.3 || b > n * 1.3) continue;
+              g.save();
+              g.translate(a, b);
+              g.rotate(turn);
+              g.beginPath();
+              at.forEach(([u, v], i) => (i ? g.lineTo(u, v) : g.moveTo(u, v)));
+              g.closePath();
+              g.fillStyle = colour;
+              g.fill();
+              if (edge) {
+                g.strokeStyle = 'rgba(14,12,10,.55)';
+                g.lineWidth = m * 0.022;
+                g.stroke();
+              }
+              g.restore();
+            }
+        };
+      for (let i = 0; i < 1500; i++) {
+        const size = i < 260 ? 0.75 : i < 700 ? 0.4 : 0.17,
+          light = rnd();
+        shard(rnd() * n, rnd() * n, m * size * (0.6 + rnd() * 0.7), m * size * (0.25 + rnd() * 0.3), -0.5 + (rnd() - 0.5) * 0.9, shade(light < 0.12 ? '#6d6357' : light < 0.5 ? '#4a4239' : '#38322c', 0.7 + rnd() * 0.55), rnd() < 0.6);
+      }
+      for (let i = 0; i < 14; i++) {
+        const x = rnd() * n,
+          y = rnd() * n;
+        for (let k = 0; k < 16; k++) shard(x + (rnd() - 0.5) * m * 0.7, y + (rnd() - 0.5) * m * 0.3, m * 0.07, m * 0.035, rnd() * 3, shade('#6c6a3c', 0.7 + rnd() * 0.5), false);
+      }
+    },
   ],
   wetrock: [
     2.4,
@@ -1486,6 +1590,14 @@ const P = {
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a3927a', 9, 4, 0.8)],
   darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#93846a', '#7d7060', '#a8946f', '#6f6558', '#b09a75'], '#9c8d73', 15, 8)],
+  sootyrubble: [
+    4.8,
+    4.8,
+    (g, n) => {
+      courses(g, n, ['#907f6c', '#87776a', '#998571', '#7f7165', '#96806f', '#8d7a66', '#a58f76', '#6f645b'], '#7c6e60', 26, 15);
+      weathered(g, n);
+    },
+  ],
   whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#7d7468', '#857a6d', '#756d63', '#8d8171', '#7b756b', '#827667'], '#9a9184', 17)],
   mixedrubble: [
     3.2,
@@ -1496,11 +1608,11 @@ const P = {
     },
   ],
   cobbles: [2, 2, (g, n) => rubble(g, n, ['#8f8775', '#7f7766', '#9c9380', '#877e6c', '#776f60'], '#5f5848', 28, 24)],
-  setts: [3.2, 3.2, (g, n) => rubble(g, n, ['#77767a', '#6c6d70', '#82807c', '#74706a'], '#5a5752', 20, 11)],
+  setts: [3.2, 3.2, (g, n) => rubble(g, n, ['#7f7768', '#726b5d', '#8b8171', '#7a6f60', '#6f6d66'], '#57503f', 26, 16)],
   darkcarving: [2, 2, (g, n) => plain(g, n, '#81786a', ['#968c7c', '#6a6256', '#74705f'], 1500)],
-  bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
+  bronze: [2, 2, (g, n) => plain(g, n, '#6b5f48', ['#7f8369', '#524a38'])],
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
-  warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],
+  warmrubble: [4.8, 4.8, (g, n) => courses(g, n, ['#a18a70', '#927b64', '#ab947a', '#8a7766', '#a88a74', '#97846f', '#9d8579'], '#a08f79', 29, 13)],
   redpaint: [2, 2, (g, n) => plain(g, n, '#a3281f', ['#b23a30', '#8f221b'])],
   pinkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a39382', '#ab998a', '#978a7c', '#9d9080', '#b0a18f'], '#b3a290', 20, 7)],
   tawnystone: [
@@ -1778,6 +1890,8 @@ const P = {
     2,
     2,
     (g, n) => {
+      g.fillStyle = '#241810';
+      g.fillRect(0, 0, n, n); // the dark lines between the boards
       for (let i = 0; i < 10; i++) {
         g.fillStyle = shade('#4a3524', 0.8 + rnd() * 0.4);
         g.fillRect((i * n) / 10, 0, n / 10 - 3, n);

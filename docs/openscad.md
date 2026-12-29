@@ -193,6 +193,7 @@ A square bar between two points in the air, each [x, y, z].
 
 | Name | What it is |
 | --- | --- |
+| `army-green-paint` | The dark brownish green paint of army guns and vehicles |
 | `ashlar` | Smooth, finely jointed stone, for sills, cornices and copings |
 | `ballast` | Broken stone under a railway, reddish grey |
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
@@ -200,6 +201,7 @@ A square bar between two points in the air, each [x, y, z].
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `bark` | Grey-brown bark, on the trunks and branches of a rustic shelter |
 | `basalt` | Sawn basalt, dark grey |
+| `begonia-paint` | Crimson pink of begonias, for flowers planted close together in a pattern |
 | `black-boards` | Upright boards stained black, for walls |
 | `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |
@@ -212,6 +214,7 @@ A square bar between two points in the air, each [x, y, z].
 | `bronze` | Bronze that has weathered to a dark greenish brown, for statues |
 | `brown-brick` | Old brown stock brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
+| `brown-granite` | Pinkish brown granite, dressed smooth, for monuments |
 | `brown-rubble` | Rough reddish brown stones in thin courses with pale joints, as in the old jail at Stirling |
 | `brown-sandstone` | Warm brown sandstone in narrow, even courses |
 | `buff-sandstone` | Buff brown sandstone in narrow, even courses, darkened by the weather |
@@ -228,6 +231,7 @@ A square bar between two points in the air, each [x, y, z].
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `cobbles` | Small rounded cobbles, grey and brown, as in a stable yard |
 | `concrete` | Plain concrete |
+| `crag` | Dark volcanic rock, broken into slanting shards, with weeds in the cracks, as at Edinburgh Castle |
 | `cream-paint` | Cream painted wood or plaster |
 | `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
@@ -243,6 +247,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-slate` | Dark grey roof slates, small and close in colour |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-timber` | Dark stained timber |
+| `dark-verdigris` | Bronze that has gone dark green in the weather, for statues |
 | `darkened-stone` | Sandstone blocks, darkened by soot and weather |
 | `deep-blue-paint` | Deep blue painted wood or iron |
 | `diamond-leads` | Small diamond panes of dark glass set in lead, as in old church windows |
@@ -294,6 +299,7 @@ A square bar between two points in the air, each [x, y, z].
 | `old-clay-tile` | Dark brown clay tiles, old and weathered, with some redder ones |
 | `old-plaster` | Old plaster under many coats of limewash, uneven, patched and dirty in places |
 | `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
+| `old-rubble` | Rough old stones of many colours, pink, grey and buff, laid in no even rows, as in St Margaret's Chapel at Edinburgh |
 | `orange-brick` | Orange-red brick in thin courses with pale mortar |
 | `pale-granite` | Bare granite, pale grey with lichen, and without joints |
 | `pale-gravel` | Fine pale gravel, for paths |
@@ -326,6 +332,7 @@ A square bar between two points in the air, each [x, y, z].
 | `sky-blue-paint` | Pale sky blue paint on iron, as on a river bridge |
 | `slate` | Grey roof slates |
 | `smooth-buff-stone` | Smooth buff sandstone without joints, for columns and mouldings |
+| `sooty-rubble` | Rough brown and grey stones brought roughly to rows, with broad stains of soot and damp, as in the walls of Edinburgh Castle |
 | `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `speckled-granite` | Pale granite with black specks, for carving |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
