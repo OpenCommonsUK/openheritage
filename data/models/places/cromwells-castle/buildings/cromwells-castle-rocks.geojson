@@ -8,7 +8,7 @@
     "osm": "w232576838",
     "natural": "stone",
     "description": "The granite of the headland that the tower stands on, with the boulders on its shore, the rough wall that holds up the path, and the path itself.",
-    "how": "The bare rock has a height every 1.5 metres from the laser survey of 2020. Each boulder stands where that survey has a bump, with the width and height of that bump. Their shapes are made up, and those beside the path are placed by eye from a photograph. The line and the height of the wall are measured from the same survey. The path is drawn by eye from a photograph, on the measured ground, and so is how far up the rock is dark with weed.",
+    "how": "The bare rock has a height every 1.5 metres from the laser survey of 2020. Each boulder stands where that survey has a bump, with the width and height of that bump. Their shapes are made up, and those [beside the path](commons-114053689) are placed by eye. The line and the height of the wall are measured from the same survey. The [path](commons-138293816) is drawn by eye on the measured ground, and so is how far up the [rock is dark with weed](commons-104886822).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "guess", "sources": ["environment-agency-lidar"], "note": "The survey shows how wide each stone is, but not its shape"},

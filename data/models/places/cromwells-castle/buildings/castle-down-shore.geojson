@@ -7,7 +7,7 @@
     "name": "Rocky shore below Castle Down",
     "natural": "bare_rock",
     "description": "The beach of rocks and boulders along the channel, between Cromwell's Castle and New Grimsby.",
-    "how": "The rock has a height every 3 metres from the laser survey of 2020. Where it is rock, and not sand or grass, is worked out from how rough the ground is in that survey. How far up the rock is dark with weed is drawn by eye from photographs.",
+    "how": "The rock has a height every 3 metres from the laser survey of 2020. Where it is rock, and not sand or grass, is worked out from how rough the ground is in that survey. How far up the rock is dark with weed is drawn by eye from photographs, such as that of the [dark rocks at Frenchman's Point](commons-138293761).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "guess", "sources": ["environment-agency-lidar"], "note": "Where the rock ends and grass or sand begins"},

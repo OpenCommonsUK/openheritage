@@ -12,7 +12,7 @@
     "historic": "ruins",
     "start_date": "1548/1554",
     "description": "The ruin of a small fort for guns, built between 1548 and 1554 to guard New Grimsby harbour. The guns stood in the half of a hexagon that looks towards the sea, with a hall and kitchen behind them and two small bedrooms at the sides. It was a poor place for a fort: the hill is so steep that the guns couldn't be pointed down far enough to hit ships. Royalist soldiers held it in the Civil War and blew up part of it as they left in 1651. Its name is from that war, not from when it was built.",
-    "how": "Each wall is drawn along the line, and to the broken height, that the laser survey of 2020 measured. The doorway, the windows and the gunport on the south are from photographs. The official list says that each side of the battery had a gunport in the middle, so the other four are drawn like that one.",
+    "how": "Each wall is drawn along the line, and to the broken height, that the laser survey of 2020 measured. The [arched doorway](commons-136456560), the [square window](commons-112505084), the [walls inside](commons-13516456) and the gunport on the south are from photographs. The [official list](historic-england-list) says that each side of the battery had a gunport in the middle, so the other four are drawn like that one.",
     "events": [{"date": "1651", "what": "damaged", "note": "Blown up in part by the Royalists", "sources": ["english-heritage"]}],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},

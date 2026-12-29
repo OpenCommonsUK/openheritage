@@ -12,7 +12,7 @@
     "building": "church",
     "start_date": "1742",
     "description": "Bryher's small church, close to the water at the south-east of the island. It was first built in 1742 and rebuilt in 1821 and 1822. The short tower and the porch were added in 1860 and 1861.",
-    "how": "The walls, roofs and tower are measured from the laser survey of 2020. The windows, the belfry's louvres and the crosses are drawn from photographs of the south, west and east sides. We have none of the north, so its windows are like those on the south. The photographs show many gravestones, and where each of them stands is made up.",
+    "how": "The walls, roofs and tower are measured from the laser survey of 2020. The windows, the belfry's louvres and the crosses are drawn from photographs of the [tower and the south side](commons-63228835), the [west](commons-104867699) and the [east](commons-137202199). We have none of the north, so its windows are like those on the south. They show many gravestones, and where each of them stands is made up.",
     "events": [
       {"date": "1821/1822", "what": "rebuilt", "sources": ["wikipedia", "historic-england-list"]},
       {"date": "1860/1861", "what": "extended", "note": "The tower and the porch", "sources": ["wikipedia", "historic-england-list"]}

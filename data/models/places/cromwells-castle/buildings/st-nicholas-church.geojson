@@ -12,7 +12,7 @@
     "building": "church",
     "start_date": "1877/1879",
     "description": "The parish church of Tresco, in the shape of a cross, with a tower in one corner. It was built of the island's granite between 1877 and 1879 in memory of Augustus Smith, who had leased and run the Isles of Scilly for nearly forty years. The stained glass is by Charles Eamer Kempe.",
-    "how": "The walls, roofs and tower are measured from the laser survey of 2020. The rose window, the cross and the windows of the nave and the south transept are drawn from a photograph. We have none of the north and east sides, so their windows are like the others, and those of the tower are a guess. The photograph shows many old gravestones, and where each of them stands is made up.",
+    "how": "The walls, roofs and tower are measured from the laser survey of 2020. The rose window, the cross and the windows of the nave and the south transept are drawn from photographs of the [west end and the south transept](commons-122408840). We have none of the north and east sides, so their windows are like the others, and those of the tower are a guess. There are [many old gravestones](commons-137202215), and where each of them stands is made up.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -20,7 +20,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons", "historic-england-list"],
-        "note": "The windows on the north and east and in the tower, and the porch door. The rest are from a photograph"
+        "note": "The windows on the north and east and in the tower, and the porch door. The rest are from [the photograph of the south](commons-122408840)"
       },
       "start_date": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
       "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}

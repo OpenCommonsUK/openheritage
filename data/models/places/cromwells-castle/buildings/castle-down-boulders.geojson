@@ -7,7 +7,7 @@
     "name": "Boulders on Castle Down",
     "natural": "stone",
     "description": "Granite boulders on the steep heather-covered side of Castle Down, behind Cromwell's Castle.",
-    "how": "Each boulder stands where the laser survey of 2020 has a bump that also reflects light like stone and not like heather. Its width and height are those of the bump. The shapes are made up.",
+    "how": "Each boulder stands where the laser survey of 2020 has a bump that also reflects light like stone and not like heather. Its width and height are those of the bump. The shapes are made up, and look like the [pale boulders on the hillside](commons-104886822).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "guess", "sources": ["environment-agency-lidar"], "note": "The survey shows how wide each stone is, but not its shape"},

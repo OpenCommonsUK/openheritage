@@ -11,7 +11,7 @@
     "historic": "castle",
     "start_date": "1651/1652",
     "description": "A round granite gun tower standing in the sea on the rocks at the foot of Castle Down. Robert Blake built it for Parliament in 1651 and 1652, just after taking Scilly from the Royalists, partly with stone from King Charles's Castle on the hill above. Its guns were low enough to hit ships in the channel, which those of the older castle were not. The way in was once a door high on the south side, up wooden stairs. The wide platform towards the sea, with its low wall, was added in about 1740 for six more guns.",
-    "how": "The tower, its parapet, the stair turret, the platform and the two guns are measured from the laser survey of 2020. The gunports, the doorways, the outside stairs, the railing and the stones that stand out of the walls are from photographs.",
+    "how": "The tower, its parapet, the stair turret, the platform and the two guns are measured from the laser survey of 2020. The [gunports](commons-114053689), the [doorways and the outside stairs](commons-122408751), the [railing](commons-106643024), the [guns' carriages](commons-106643011) and the stones that stand out of the walls are from photographs.",
     "events": [{"date": "1739/1740~", "what": "extended", "note": "The lower gun platform, with a guardroom and a latrine", "sources": ["english-heritage"]}],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},

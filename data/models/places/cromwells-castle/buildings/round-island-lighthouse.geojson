@@ -19,7 +19,7 @@
       "details": {
         "basis": "guess",
         "sources": ["historic-england-list"],
-        "note": "The lantern's bars and dome, the railing, and a tower without windows. The official list says that it tapers and is painted white"
+        "note": "The lantern's bars and dome, the railing, and a tower without windows. The [official list](historic-england-list) says that it tapers and is painted white"
       },
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
