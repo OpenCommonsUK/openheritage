@@ -21,7 +21,7 @@
           "description": {"basis": "recorded", "sources": ["kings-knot-statement"]},
           "start_date": {"basis": "recorded", "sources": ["kings-knot-statement"], "others": [{"value": "186X?", "sources": ["kings-knot-statement"]}]}
         },
-        "view": {"center": [-3.9495459, 56.1201644], "zoom": 17.6, "pitch": 58, "bearing": 25}
+        "view": {"center": [-3.9495459, 56.1201644], "zoom": 17.9, "pitch": 62, "bearing": 187}
       }
     },
     {

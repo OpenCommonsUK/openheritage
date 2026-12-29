@@ -38,7 +38,7 @@ gabled([-1, 14.2], [7.8, 14.6], 14.6, 18.4, 1, STONE);
 gabled([-14.2, -0.9], [7.9, 13.6], 12.7, 15.8, 1, STONE, ends = [true, false]);
 gabled([-14.2, -5], [-12.4, -5.6], 13, 15.9, 1, STONE);
 gabled([-8.2, 5], [-16.4, -10.2], 12.8, 16, 1, STONE, ends = [true, false]);
-gabled([-3.8, 6], [13.4, 20], 13.8, 16.2, 1, STONE);
+gabled([6.9, 13.9], [11, 15.2], 14.4, 18.7, 1, STONE, along = "y", ends = [false, true]);
 tower([3.3, -8.2], 1.9, 15.6, 20.3);
 tower([7, 7.2], 1.7, 15.2, 18.6);
 tower([-12.1, 6.4], 1.8, 12.9, 16.8);
@@ -47,6 +47,8 @@ stack([-14.2, 10], [-13, 12], 14.5, 18.4, "sooty-stone");
 stack([-6.3, 9.6], [-5.3, 12], 14, 18, "sooty-stone");
 stack([-1.2, 9.8], [0, 13], 14, 19.4, STONE);
 stack([13, 9.8], [14.2, 12.4], 16, 19.6, STONE);
+stack([3.6, 13.9], [5.1, 14.75], 14, 19, STONE);
+stack([9.7, 14.3], [11.1, 15.2], 17, 20, STONE);
 stack([-8.2, -14.2], [-7.2, -12.3], 14, 17.8, STONE);
 stack([-2.2, -14.2], [-1.2, -11.8], 14, 18.4, STONE);
 stack([8, -17.4], [9.8, -16.4], 15, 18.8, STONE);
@@ -67,6 +69,7 @@ steps([-13.95, -9], 3.4, 13.2, 16.3, "x");
 steps([-0.75, 11.2], 3.4, 14.8, 18.8, "x");
 steps([13.95, 11.2], 3.4, 14.8, 18.8, "x");
 steps([8.9, -17.15], 4.3, 13.5, 17.5, "y");
+steps([10.4, 14.95], 3.5, 14.6, 19, "y");
 // The street front, from commons-110382682
 module sash(w, h) {
   material("sash-window") translate([0, -0.03, 0]) slab(0.06) arch("flat", w, h);
@@ -83,8 +86,15 @@ for (x = [-8.6, -3.3]) stand([x, 13.6], [x - 1, 13.6]) {
   material(STONE) box([-0.65, -0.08, 12.4], [0.65, 1.5, 13.1]);
   material("sooty-stone") slab(1.5, 0.16) polygon([[-0.85, 13.05], [0.85, 13.05], [0, 14.05]]);
 }
-stand([-1, 20], [-3.8, 20]) for (x = [-4.6, -1.2, 1.5]) for (z = [6.6, 10]) translate([x, 0, z]) sash(0.9, 1.9);
-stand([-3.8, 20], [-3.8, 13.6]) for (z = [6.6, 10]) translate([3.2, 0, z]) sash(0.9, 1.9);
+// The side to the yard. The laser survey caught scaffolding here, so what stands behind it is from the photograph.
+stand([6.9, 14.6], [-1, 14.6]) {
+  for (p = [[5.2, 10.6, 1.5], [3.9, 6.6, 2.5], [3.9, 4.9, 0.6]]) translate([p[0], 0, p[1]]) sash(0.85, p[2]);
+  material("iron") translate([7.6, -0.1, 4.8]) cylinder(r = 0.07, h = 9.7, $fn = 6);
+}
+stand([13.9, 15.2], [6.9, 15.2]) {
+  translate([5.6, 0, 10.6]) sash(0.85, 1.5);
+  for (z = [8.2, 11.8]) translate([3.2, 0, z]) sash(0.7, 1.2);
+}
 // The wall along the street, and its gate of deeply cut blocks, from commons-28073224
 GATE = 0.8;
 material(STONE) difference() {
@@ -117,10 +127,19 @@ material("black-iron") stand([-15.9, 2.9], [-15.9, -1.3]) {
   for (i = [0 : 21]) box([i * 0.2 - 0.012, 0, 3.7], [i * 0.2 + 0.012, 0.03, 5.05]);
 }
 material("dark-rubble") {
-  box([-14.2, 13.6, 4], [-13.7, 15.4, 9]);
-  box([-14.2, 15.4, 4.5], [-13.7, 17.6, 9.4]);
+  difference() {
+    box([-14.2, 13.6, 3.4], [-13.7, 17.6, 9.4]);
+    box([-14.5, 14.2, 3], [-13.4, 15.2, 6.2]);
+  }
   box([-14.2, 21, 5], [-13.7, 26, 9.7]);
 }
+material("dark-stone") {
+  box([-14.3, 13.6, 9.4], [-13.6, 17.6, 9.6]);
+  box([-14.3, 21, 9.7], [-13.6, 26, 9.9]);
+}
+// A small iron gate, and the wooden one, standing open
+material("black-iron") for (i = [0 : 6]) box([-14, 14.22 + i * 0.155, 3.4], [-13.96, 14.26 + i * 0.155, 6.2]);
+material("door") box([-13.6, 17.75, 5], [-11, 17.87, 9.2]);
 material("dark-stone") for (y = [17.6, 20.6]) box([-14.4, y, 4.5], [-13.5, y + 0.6, 9.9]);
 // The front of the main range, at the back of the courtyard, from commons-54387142, which was taken at night.
 module strapwork(w) slab(0.05, 0.08) polygon([[-w / 2, 0], [w / 2, 0], [w / 2, 0.12], [w * 0.36, 0.2], [w * 0.4, 0.34], [w * 0.2, 0.36], [w * 0.14, 0.52], [0, 0.68],
