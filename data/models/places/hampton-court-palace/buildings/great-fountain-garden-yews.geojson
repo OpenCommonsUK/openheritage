@@ -17,7 +17,7 @@
       "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
     },
     "view": {"center": [-0.33510893, 51.40288612], "zoom": 17.2, "pitch": 62, "bearing": 75},
-    "photos": ["commons-130925824", "commons-157067311", "commons-157067216"]
+    "photos": ["commons-130925824", "commons-157067311"]
   },
   "model": {"file": "great-fountain-garden-yews.scad", "turn": 0}
 }

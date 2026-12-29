@@ -89,10 +89,10 @@ material(BRICK) {
   box([EAST - 0.2, 4.5, -0.5], [14.5, 9.3, 3.3]);            // the low wing downstream
   box([-10.4, -3.8, -0.5], [WEST + 0.2, -0.5, 2.7]);         // the low wing upstream
 }
-// The doors and the ivy on the upstream wing
-stand([-10.4, -0.5], [-10.4, -3.8]) {
-  material("hedge") slab(0.02, 0.12) polygon([[1.35, 0], [3.3, 0], [3.35, 2.6], [2.4, 2.75], [1.4, 2.5]]);
-  garden_door(0.75, 1);
+// The door in the garden wall, the ivy on it, and the door of the upstream wing
+stand([-18, -2.93], [-10.4, -3.42]) {
+  material("hedge") slab(0.1, 0.14) polygon([[3.1, 0], [7.5, 0], [7.6, 2.4], [6, 2.75], [4.4, 2.55], [3.2, 2.7]]);
+  garden_door(1.9, 1.05);
 }
 stand([-10.4, -3.8], [WEST, -3.8]) garden_door(5.1, 0.85);
 module garden_door(x, wide) {
