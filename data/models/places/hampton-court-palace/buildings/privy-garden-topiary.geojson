@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "privy-garden-topiary",
+  "geometry": {"type": "Point", "coordinates": [-0.3373999, 51.40187547]},
+  "properties": {
+    "name": "Topiary and statues of the Privy Garden",
+    "ele": 7.5,
+    "description": "Clipped yews, evergreens on stems and white statues stand among the flower borders, and more yews line the terraces. The tall green tunnel on the west terrace is called Queen Mary's Bower.",
+    "how": "From the laser survey: the terraces, the bower and the borders, and where many of the yews are. From photographs: the other yews, all the clipped shapes and the statues.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "rchme-middlesex-1937"],
+        "note": "The statues are simplified, and one half of the garden is taken to mirror the other"
+      }
+    }
+  },
+  "model": {"file": "privy-garden-topiary.scad", "turn": -8.3}
+}

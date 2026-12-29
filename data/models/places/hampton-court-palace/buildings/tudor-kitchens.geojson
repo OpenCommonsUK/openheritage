@@ -10,12 +10,16 @@
     "start_date": "1529~",
     "ele": 9.35,
     "description": "The kitchens that Henry VIII enlarged to feed several hundred people twice a day, in a string of narrow courts along the north side of the palace. The tall chimneys belong to the great fireplaces.",
-    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. ",
+    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. From photographs: the twisted and patterned chimneys, and the brick.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "Windows, doors and the shapes of the chimneys", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"],
+        "note": "Windows in the narrow courts are a guess"
+      },
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },

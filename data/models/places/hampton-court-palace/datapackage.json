@@ -6,6 +6,7 @@
   "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
   "sources": [
     {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-28"},
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings and gardens look like", "accessed": "2026-12-29"},
     {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
     {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
     {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
@@ -65,5 +66,34 @@
       "accessed": "2026-12-28"
     }
   ],
-  "resources": [{"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"}]
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
 }

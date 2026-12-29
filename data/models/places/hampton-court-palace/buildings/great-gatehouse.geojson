@@ -10,13 +10,13 @@
     "listing": ["NHLE 1193127"],
     "start_date": "1514~",
     "ele": 9.35,
-    "description": "The way in. A stone bridge over the moat, built for Henry VIII in 1536, leads to Cardinal Wolsey's gatehouse and the wide first courtyard behind it, where his guests had their lodgings. The gatehouse was five storeys high until it was taken down and rebuilt lower in the 1770s.",
-    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. ",
+    "description": "The way in. A stone bridge over the moat, built for Henry VIII in 1536 and guarded by carved beasts holding shields, leads to Cardinal Wolsey's gatehouse. It was five storeys high until it was taken down and rebuilt lower in the 1770s.",
+    "how": "From the laser survey: the plan, the parapets, the roofs and the chimneys. From photographs: the windows, the carving, the beasts and the patterns in the brick.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "Windows, doors and carving", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"], "note": "The carving is simplified"},
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
     },

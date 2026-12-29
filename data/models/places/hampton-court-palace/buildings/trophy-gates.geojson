@@ -2,49 +2,24 @@
   "type": "Feature",
   "format": 2,
   "id": "trophy-gates",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -0.34141635,
-      51.40457182
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-0.34141635, 51.40457182]},
   "properties": {
     "name": "Trophy Gates",
     "group": "Buildings",
     "ele": 9.05,
-    "description": "Draft",
-    "how": "x",
+    "description": "The main way in from Hampton Court Road. A lead lion and unicorn holding shields sit on the two middle piers, with trophies of arms on the outer ones. John Oliver made them for William III, and the arms on the shields were changed for George II.",
+    "how": "From the laser survey: the place, the height and the spacing of the piers.",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Draft",
-        "sources": [
-          "rchme-middlesex-1937"
-        ]
-      }
-    }
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["historic-england-list"], "note": "The shapes of the sculpture and the ironwork"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "listing": ["NHLE 1065444"],
+    "start_date": "1701",
+    "view": {"center": [-0.34136, 51.404558], "zoom": 18.6, "pitch": 62, "bearing": -80}
   },
-  "model": {
-    "file": "trophy-gates.scad",
-    "turn": 55.4
-  }
+  "model": {"file": "trophy-gates.scad", "turn": 55.4}
 }

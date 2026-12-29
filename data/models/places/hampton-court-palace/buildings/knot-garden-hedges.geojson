@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "knot-garden-hedges",
+  "geometry": {"type": "Point", "coordinates": [-0.33796722, 51.40296267]},
+  "properties": {
+    "name": "Hedges of the Knot Garden",
+    "ele": 9.03,
+    "description": "Low hedges in rings and curves, filled with bright flowers, inside a taller clipped hedge.",
+    "how": "From the laser survey: the tall hedge. From a photograph: the low ones.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The survey is too coarse to show the pattern, so how many rings there are is a guess"
+      }
+    }
+  },
+  "model": {"file": "knot-garden-hedges.scad", "turn": -8.6}
+}

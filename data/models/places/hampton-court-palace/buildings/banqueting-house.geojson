@@ -11,12 +11,12 @@
     "start_date": "1700~",
     "ele": 8.0,
     "description": "A small brick house with battlements above the Thames, built for William III in about 1700 for suppers after an evening in the gardens.",
-    "how": "From the laser survey: the plan, the parapet and the roof.",
+    "how": "From the laser survey: the plan, the parapet, the roof and the chimneys. From photographs: the windows, the doorway towards the garden and the battlements.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "Windows and doors", "sources": ["rchme-middlesex-1937"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The river front is seen in only one photograph"},
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fountain-garden-statues",
+  "geometry": {"type": "Point", "coordinates": [-0.33518078, 51.40288714]},
+  "properties": {
+    "name": "Statues of the Great Fountain Garden",
+    "ele": 9.4,
+    "description": "Statues and vases on stone pedestals stand on the lawns, and bowls of plants stand in the pool.",
+    "how": "The national list says where each statue stands. The pedestals and the bowls are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["historic-england-list", "wikimedia-commons"],
+        "note": "The figures are all alike, so they show that there is a statue and not which one it is"
+      }
+    }
+  },
+  "model": {"file": "fountain-garden-statues.scad", "turn": 0.0}
+}

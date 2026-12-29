@@ -2,49 +2,24 @@
   "type": "Feature",
   "format": 2,
   "id": "flowerpot-gate",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -0.33536413,
-      51.40635339
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-0.33536413, 51.40635339]},
   "properties": {
     "name": "Flowerpot Gate",
     "group": "Buildings",
     "ele": 9.4,
-    "description": "Draft",
-    "how": "x",
+    "description": "The gate at the north end of the Broad Walk. Its brick and stone piers carry lead groups of boys holding up baskets of flowers, made by John Nost in about 1700.",
+    "how": "From the laser survey: the place and the height. From a photograph: the piers, the niches, the boys and the gates.",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "environment-agency-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Draft",
-        "sources": [
-          "rchme-middlesex-1937"
-        ]
-      }
-    }
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The figures are simplified"},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "listing": ["NHLE 1358067"],
+    "start_date": "1699/1700",
+    "view": {"center": [-0.335373, 51.406307], "zoom": 18.8, "pitch": 62, "bearing": -10}
   },
-  "model": {
-    "file": "flowerpot-gate.scad",
-    "turn": -9.6
-  }
+  "model": {"file": "flowerpot-gate.scad", "turn": -9.6}
 }

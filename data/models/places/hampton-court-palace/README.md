@@ -13,17 +13,26 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Base Court | [base-court](buildings/base-court.geojson) | [r21104](https://www.openstreetmap.org/relation/21104), [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
 | Chapel Royal and Chapel Court | [chapel-royal](buildings/chapel-royal.geojson) | [w519425547](https://www.openstreetmap.org/way/519425547), [w128739747](https://www.openstreetmap.org/way/128739747) |
 | Clock Court | [clock-court](buildings/clock-court.geojson) |  |
+| Flowerpot Gate | [flowerpot-gate](buildings/flowerpot-gate.geojson) | [NHLE 1358067](https://historicengland.org.uk/listing/the-list/list-entry/1358067) |
 | Fountain Court | [fountain-court](buildings/fountain-court.geojson) |  |
 | Georgian House | [georgian-house](buildings/georgian-house.geojson) | [w143419319](https://www.openstreetmap.org/way/143419319), [NHLE 1358065](https://historicengland.org.uk/listing/the-list/list-entry/1358065) |
 | Great Gatehouse and west front | [great-gatehouse](buildings/great-gatehouse.geojson) | [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
 | Great Hall | [great-hall](buildings/great-hall.geojson) | [w519425546](https://www.openstreetmap.org/way/519425546) |
 | Great Vine | [great-vine-house](buildings/great-vine-house.geojson) | [w128739721](https://www.openstreetmap.org/way/128739721) |
-| Hampton Court Bridge | [hampton-court-bridge](buildings/hampton-court-bridge.geojson) | [w583428253](https://www.openstreetmap.org/way/583428253), [NHLE 1358100](https://historicengland.org.uk/listing/the-list/list-entry/1358100) |
+| Hampton Court Bridge | [hampton-court-bridge](buildings/hampton-court-bridge.geojson) | [w583428253](https://www.openstreetmap.org/way/583428253), [w359835910](https://www.openstreetmap.org/way/359835910), [w359835911](https://www.openstreetmap.org/way/359835911), [w359835912](https://www.openstreetmap.org/way/359835912), [w359835913](https://www.openstreetmap.org/way/359835913), [NHLE 1358100](https://historicengland.org.uk/listing/the-list/list-entry/1358100) |
 | Hedges and topiary of the Pond Garden | [pond-garden-hedges](buildings/pond-garden-hedges.geojson) |  |
+| Hedges of the Knot Garden | [knot-garden-hedges](buildings/knot-garden-hedges.geojson) |  |
+| Lion Gates | [lion-gate](buildings/lion-gate.geojson) | [NHLE 1065442](https://historicengland.org.uk/listing/the-list/list-entry/1065442) |
 | Lower Orangery | [lower-orangery](buildings/lower-orangery.geojson) | [NHLE 1193195](https://historicengland.org.uk/listing/the-list/list-entry/1193195) |
+| North gate to Home Park | [home-park-north-gate](buildings/home-park-north-gate.geojson) | [NHLE 1357713](https://historicengland.org.uk/listing/the-list/list-entry/1357713) |
 | Royal Tennis Court | [royal-tennis-court](buildings/royal-tennis-court.geojson) | [w1564160785](https://www.openstreetmap.org/way/1564160785), [NHLE 1080809](https://historicengland.org.uk/listing/the-list/list-entry/1080809) |
-| South and east fronts and Fountain Court | [wren-ranges](buildings/wren-ranges.geojson) |  |
+| South and east fronts | [wren-ranges](buildings/wren-ranges.geojson) |  |
+| South gate to Home Park | [home-park-south-gate](buildings/home-park-south-gate.geojson) | [NHLE 1065439](https://historicengland.org.uk/listing/the-list/list-entry/1065439) |
+| Statues of the Great Fountain Garden | [fountain-garden-statues](buildings/fountain-garden-statues.geojson) |  |
+| Tijou Screens | [tijou-screens](buildings/tijou-screens.geojson) | [NHLE 1065441](https://historicengland.org.uk/listing/the-list/list-entry/1065441) |
 | Tiltyard Tower | [tiltyard-tower](buildings/tiltyard-tower.geojson) | [NHLE 1065440](https://historicengland.org.uk/listing/the-list/list-entry/1065440) |
+| Topiary and statues of the Privy Garden | [privy-garden-topiary](buildings/privy-garden-topiary.geojson) |  |
+| Trophy Gates | [trophy-gates](buildings/trophy-gates.geojson) | [NHLE 1065444](https://historicengland.org.uk/listing/the-list/list-entry/1065444) |
 | Tudor kitchens | [tudor-kitchens](buildings/tudor-kitchens.geojson) |  |
 | Yews of the Great Fountain Garden | [great-fountain-garden-yews](buildings/great-fountain-garden-yews.geojson) |  |
 
@@ -42,14 +51,16 @@ These are in [guide.geojson](guide.geojson).
 - Home Park (`home-park`)
 - Broad Walk (`broad-walk`)
 - Hampton Court Green (`hampton-court-green`)
+- Knot Garden (`knot-garden`)
 
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
 
 - Royal Kitchen Garden ([kitchen-garden](gardens/kitchen-garden.geojson))
+- Knot Garden ([knot-garden](gardens/knot-garden.geojson))
 - Pond Garden ([pond-garden](gardens/pond-garden.geojson))
 - Privy Garden ([privy-garden](gardens/privy-garden.geojson))
 - Rose Garden ([rose-garden](gardens/rose-garden.geojson))
 
-Another 587 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 584 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

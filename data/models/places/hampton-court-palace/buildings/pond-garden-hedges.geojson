@@ -6,13 +6,13 @@
   "properties": {
     "name": "Hedges and topiary of the Pond Garden",
     "ele": 8.6,
-    "description": "Hedges shelter the two sunken gardens, and a leafy arbour looks down the length of the larger one.",
-    "how": "From the laser survey: the place and height of each hedge and clipped bush.",
+    "description": "Hedges shelter the two sunken gardens. In the larger one, clipped yews and lead figures of children stand beside a flagged path that leads past a round pool to a statue of Venus in an arbour of yew.",
+    "how": "From the laser survey: the place and height of each hedge and clipped bush, and the terraces. From photographs: the clipped shapes, the pool, the steps and the statues.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The shapes that the bushes are clipped to"}
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The statues are simplified"}
     }
   },
   "model": {"file": "pond-garden-hedges.scad", "turn": -8.3}

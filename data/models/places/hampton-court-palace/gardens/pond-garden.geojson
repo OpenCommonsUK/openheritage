@@ -306,6 +306,24 @@
         ]
       },
       "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "large-walk-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33837326, 51.40268238], [-0.33834775, 51.40267969], [-0.33829598, 51.40287116], [-0.33832149, 51.40287386], [-0.33837326, 51.40268238]]]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "large-walk-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33842071, 51.40250686], [-0.3383952, 51.40250416], [-0.33836165, 51.40262827], [-0.33838716, 51.40263097], [-0.33842071, 51.40250686]]]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
     }
   ]
 }

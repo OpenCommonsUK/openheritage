@@ -1,0 +1,70 @@
+use <openheritage-1.scad>
+
+// The statues of the Great Fountain Garden at Hampton Court Palace, and the planted bowls in its pool.
+//
+// Metres. x runs east and y north. Each statue stands where the national list puts it. Only the pedestals and the size are
+// drawn from photographs, and the figures are all alike, so they show that there is a statue and not which one it is.
+
+STATUES = [[-75.0, -94.0, -0.0], [108.0, -12.0, 0.2], [47.0, 18.0, -0.0], [27.0, -83.0, 0.3], [-45.0, 160.0, -0.1], [-59.0, 54.0, -0.1], [-37.0, -67.0, 0.1], [55.0, 100.0, -0.2], [-17.0, 105.0, -0.2],];
+GRACES = [109, 0, 0.2];          // the group at the head of the Long Water
+BOWLS = [[11.4, -0.5], [24.6, -0.5], [5.6, 6.4], [30.4, 6.4], [5.6, 15.4], [30.4, 15.4], [11.4, 22.3], [24.6, 22.3],];
+WATER = -0.22;
+
+for (s = STATUES) translate(s) {
+  pedestal(0.55, 1.05);
+  material("cream-paint") translate([0, 0, 1.03]) rotate(90) figure(1.5);
+}
+translate(GRACES) {
+  pedestal(0.8, 1.2);
+  material("cream-paint") for (a = [0, 120, 240]) rotate(a) translate([0, -0.32, 1.18]) figure(1.75, a == 0);
+}
+for (b = BOWLS) translate([b[0], b[1], WATER]) {
+  material("iron") turned([[0, -0.3], [0.3, -0.3], [0.62, 0], [0.8, 0.45], [0.74, 0.45], [0.55, 0.3], [0, 0.3]], 16);
+  material("hedge") turned([[0, 0.25], [0.68, 0.36], [0.5, 0.6], [0, 0.72]], 10);
+}
+
+module pedestal(half, high) material("ashlar") {
+  box([-half - 0.12, -half - 0.12, -0.4], [half + 0.12, half + 0.12, 0.18]);
+  box([-half, -half, 0.1], [half, half, high - 0.1]);
+  box([-half - 0.08, -half - 0.08, high - 0.14], [half + 0.08, half + 0.08, high]);
+}
+
+// A standing marble figure about `high` tall. `raised` lifts the right arm.
+module figure(high, raised = false) scale(high / 1.9) {
+  turned([[0.36, 0], [0.36, 0.08], [0.3, 0.1]], 10);
+  limb([-0.1, 0, 0.1], [-0.12, -0.05, 0.55], 0.075, 0.1);
+  limb([-0.12, -0.05, 0.52], [-0.09, 0, 0.98], 0.09, 0.14);
+  limb([0.14, 0.08, 0.1], [0.12, 0, 0.55], 0.07, 0.1);
+  limb([0.12, 0, 0.52], [0.09, 0, 0.98], 0.09, 0.14);
+  limb([0.22, 0.14, 0.05], [0.24, 0.1, 0.95], 0.13, 0.09);         // the stump that holds it up
+  hull() {
+    translate([0, 0, 0.95]) scale([0.21, 0.15, 0.13]) sphere(1, $fn = 10);
+    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
+  }
+  hull() {
+    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
+    translate([0, 0, 1.45]) scale([0.23, 0.14, 0.1]) sphere(1, $fn = 10);
+  }
+  hull() {                                                            // the cloak over one shoulder
+    translate([0.17, 0.09, 1.45]) sphere(0.1, $fn = 8);
+    translate([-0.18, 0.08, 1]) sphere(0.11, $fn = 8);
+    translate([0.22, 0.14, 0.75]) sphere(0.1, $fn = 8);
+  }
+  limb([0, 0, 1.5], [0, 0, 1.62], 0.07, 0.06);
+  translate([0, -0.02, 1.73]) scale([0.1, 0.12, 0.14]) sphere(1, $fn = 10);
+  if (raised) {
+    limb([-0.2, 0, 1.48], [-0.33, -0.05, 1.78], 0.065, 0.055);
+    limb([-0.33, -0.05, 1.76], [-0.25, -0.12, 2.12], 0.055, 0.035);
+  } else {
+    limb([-0.22, 0, 1.46], [-0.33, -0.02, 1.15], 0.065, 0.055);
+    limb([-0.33, -0.02, 1.17], [-0.14, -0.16, 1], 0.05, 0.035);
+  }
+  limb([0.22, 0, 1.46], [0.33, 0, 1.17], 0.065, 0.055);
+  limb([0.33, 0, 1.18], [0.28, 0.02, 0.88], 0.05, 0.035);
+}
+
+// A rounded limb between two points
+module limb(from, to, low, high) hull() {
+  translate(from) sphere(low, $fn = 7);
+  translate(to) sphere(high, $fn = 7);
+}

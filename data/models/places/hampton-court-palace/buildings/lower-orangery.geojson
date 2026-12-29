@@ -10,12 +10,12 @@
     "start_date": "1702/1714",
     "ele": 8.4,
     "description": "A long gallery of 21 tall openings, built for Queen Anne to shelter orange trees in winter. It became the home of Andrea Mantegna's Triumphs of Caesar, nine great paintings that Charles I bought.",
-    "how": "From the laser survey: the plan and the roof. The number of openings is from the survey printed in 1937.",
+    "how": "From the laser survey: the plan and the roof. From a photograph and the survey printed in 1937: the 21 openings and the piers between them.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "Sizes of the windows, and which are doors", "sources": ["rchme-middlesex-1937", "wikipedia"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937", "wikipedia"], "note": "Which openings are doors"},
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },

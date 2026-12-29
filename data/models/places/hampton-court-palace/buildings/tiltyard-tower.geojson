@@ -15,7 +15,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "Windows, doors and battlements", "sources": ["rchme-middlesex-1937"]},
+      "details": {"basis": "guess", "sources": ["rchme-middlesex-1937"], "note": "Windows, doors and battlements"},
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },

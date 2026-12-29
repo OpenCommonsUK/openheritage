@@ -10,16 +10,16 @@
     "start_date": "1689",
     "architect": "Christopher Wren",
     "ele": 9.35,
-    "description": "In 1689 William III and Mary II had Christopher Wren pull down Henry VIII's royal apartments and build new ones round Fountain Court. The long brick and stone fronts look over the Privy Garden to the south and the Great Fountain Garden to the east. Caius Gabriel Cibber carved Hercules overcoming Envy in the pediment of the east front.",
-    "how": "From the laser survey: the plan, the balustrades, the pediment and the chimneys. The number of windows on the fronts, their shapes and the stone columns are from surveys printed in 1911 and 1937.",
+    "description": "The courtyard in the middle of Christopher Wren's new apartments, begun in 1689. An open arcade runs round it at the foot, with tall windows above, then round ones set in carved lion skins, then square ones.",
+    "how": "From the laser survey: the plan, the balustrades and the roofs. From a photograph: the arcade and the rows of windows.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
-        "basis": "guess",
-        "note": "Sizes of the windows and mouldings, and the bays round Fountain Court",
-        "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"],
+        "note": "The carving is simplified, and some sizes are judged by eye"
       },
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},

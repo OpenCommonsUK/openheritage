@@ -3,7 +3,7 @@ use <openheritage-1.scad>
 // The hedges round the two halves of the Pond Garden at Hampton Court Palace, with the clipped yews and the arbour inside.
 //
 // Metres. x runs east and y north. Zero is the grass between the two halves. Everything here is placed from the laser survey of
-// 2017, with its height. The shapes that the bushes are clipped to are estimates.
+// 2017, with its height. The clipped shapes, the statues, the steps and the pool are drawn from photographs.
 
 HEDGE = 1.2;                                          // how thick
 // Each hedge: from, to, how high, and the ground under it
@@ -13,20 +13,105 @@ HEDGES = [
   [[0.6, 23], [0.6, -22.4], 2, 0], [[0.6, 22.6], [12.3, 22.6], 1.3, 0], [[14.1, 22.6], [26, 22.6], 1.3, 0],
   [[25.8, 23], [25.8, -22.4], 2, -0.1], [[0.6, -22.1], [26, -22.1], 1.4, 0],
 ];
-// Clipped yews: [x, y, radius, height, ground]
-YEWS = [
-  [5, 20.7, 0.7, 1.6, -0.3], [11.5, 20.7, 0.7, 1.5, -0.3], [15, 20.5, 0.7, 1.6, -0.3], [21, 20, 0.7, 1.6, -0.2],
-  [5, 16.3, 0.7, 1.5, -0.5], [11.2, 16.2, 0.7, 1.5, -0.5], [15.1, 16.2, 0.7, 1.7, -0.5], [20.8, 16.3, 0.7, 1.5, -0.4],
-  [11.5, 6.8, 0.6, 0.7, -1.4], [15.2, 6.8, 0.6, 0.7, -1.4], [11.5, -10.1, 0.6, 0.8, -1.6], [15.1, -10.1, 0.6, 0.8, -1.6],
+// Yews clipped to tall blocks with flat tops: [x, y, height, ground]
+BLOCKS = [
+  [5, 20.7, 1.7, -0.3], [11.4, 20.7, 1.7, -0.3], [15.2, 20.5, 1.7, -0.3], [21, 20.4, 1.7, -0.2],
+  [5, 16.3, 1.6, -0.5], [11.4, 16.2, 1.6, -0.5], [15.2, 16.2, 1.6, -0.5], [20.9, 16.3, 1.6, -0.4],
 ];
+// Low round yews in two tiers: [x, y, ground]
+TIERS = [[11.3, 6.8, -1.45], [15.3, 6.8, -1.45], [11.3, -10.1, -1.6], [15.3, -10.1, -1.6]];
+PATH = 13.35;                                          // the middle of the flagged path
+POOL = [13.2, -1.9, -1.85];
+CHILDREN = [[-1.15, 14.9, -0.75], [1.15, 14.9, -0.75], [-1.05, 11.9, -1.1], [1.05, 11.9, -1.1]];   // lead figures beside the path
+// Stone edges that hold up the terraces: from, to, the height of the top
+KERBS = [
+  [[7.9, 11.2], [7.9, -14.4], -0.95], [[18.6, 11.2], [18.6, -14.4], -0.95], [[7.9, 11.2], [18.6, 11.2], -0.95], [[7.9, -14.4], [18.6, -14.4], -0.95],
+  [[4.6, 14.5], [4.6, -17.7], -0.5], [[21.7, 14.5], [21.7, -17.7], -0.5], [[4.6, 14.5], [21.7, 14.5], -0.5], [[4.6, -17.7], [21.7, -17.7], -0.5],
+];
+STEPS = [[14.5, 1, -0.5, -0.95], [11.2, 1, -0.95, -1.4], [-14.4, -1, -0.95, -1.5], [-17.7, -1, -0.4, -0.95]];   // [y, which way they go down, top, foot]
+POTS = [[6.3, 9.5, -1], [20.3, 9.5, -1], [6.3, -4, -1], [20.3, -4, -1]];
 
 for (h = HEDGES) translate([0, 0, h[3]]) material("hedge") hull() for (p = [h[0], h[1]]) {
   translate([p[0], p[1], -0.4]) rotate(22.5) cylinder(d = HEDGE, h = h[2] + 0.25, $fn = 8);
   translate([p[0], p[1], -0.4]) rotate(22.5) cylinder(d = HEDGE - 0.25, h = h[2] + 0.4, $fn = 8);
 }
-for (y = YEWS) translate([y[0], y[1], y[4]]) material("hedge")
-  turned([[0, -0.3], [y[2], -0.3], [y[2], 0.25 * y[3]], [y[2] * 0.7, 0.65 * y[3]], [y[2] * 0.3, 0.92 * y[3]], [0, y[3]]], 12);
-translate([13.5, -20.4, -0.6]) material("hedge") difference() {      // the arbour, open to the garden
-  translate([-1.6, -1.2, -0.3]) cube([3.2, 2.6, 2.7]);
-  translate([-0.9, -0.7, 0]) cube([1.8, 3, 1.95]);
+for (y = BLOCKS) translate([y[0], y[1], y[3]]) material("hedge") rotate(45)
+  turned([[0, -0.3], [0.98, -0.3], [0.98, 0.05], [0.5, y[2]], [0, y[2]]], 4);
+for (t = TIERS) translate(t) material("hedge")
+  turned([[0, -0.2], [0.75, -0.2], [0.85, 0.12], [0.8, 0.4], [0.6, 0.44], [0.62, 0.7], [0.45, 0.84], [0, 0.88]], 12);
+
+// The pool, with a mossy fountain in the middle
+translate(POOL) {
+  material("weathered-stone") ring(2.6, 2.05, 0.3);
+  material("glass") translate([0, 0, -0.1]) cylinder(r = 2.1, h = 0.2, $fn = 24);
+  material("hedge") turned([[0, 0], [0.42, 0], [0.45, 0.45], [0.25, 0.75], [0, 0.8]], 9);
+}
+for (k = KERBS) material("weathered-stone") hull() for (p = [k[0], k[1]]) translate([p[0] - 0.17, p[1] - 0.17, k[2] - 0.7]) cube([0.34, 0.34, 0.72]);
+for (s = STEPS) material("weathered-stone") for (i = [0 : 2]) let (top = s[2] + 0.05 + (s[3] - s[2]) * i / 3, far = s[0] - 0.2 - 0.35 * (i + 1))
+  translate([PATH - 0.95, s[1] > 0 ? far : -0.2 + s[0] + 0.35 * i, 0]) box([0, 0, s[3] - 0.3], [1.9, 0.36, s[1] > 0 ? top : s[2] + 0.05 + (s[3] - s[2]) * (2 - i) / 3]);
+for (c = CHILDREN) translate([PATH + c[0], c[1], c[2]]) {
+  material("weathered-stone") box([-0.2, -0.2, -0.3], [0.2, 0.2, 0.28]);
+  material("lead") translate([0, 0, 0.27]) rotate(c[0] < 0 ? 0 : 180) figure(0.85);
+}
+for (p = POTS) translate(p) {
+  material("clay-pot") cylinder(r1 = 0.24, r2 = 0.34, h = 0.45, $fn = 12);
+  material("hedge") translate([0, 0, 0.5]) scale([0.42, 0.42, 0.3]) sphere(1, $fn = 9);
+}
+
+// The arbour of clipped yew, with a lead Venus looking down the garden
+translate([13.5, -20.4, -0.6]) {
+  material("hedge") difference() {
+    translate([-1.6, -1.2, -0.3]) cube([3.2, 2.6, 2.7]);
+    translate([-0.9, -0.7, 0]) cube([1.8, 3, 1.95]);
+  }
+  material("weathered-stone") {
+    box([-1, 0.6, -0.4], [1, 1.9, 0.18]);
+    box([-0.28, 0.75, 0.1], [0.28, 1.25, 0.6]);
+  }
+  material("lead") translate([0, 1, 0.58]) rotate(180) figure(1.25);
+}
+
+module ring(outer, inner, high) translate([0, 0, -0.3]) linear_extrude(high + 0.3) difference() {
+  circle(outer, $fn = 28);
+  circle(inner, $fn = 28);
+}
+
+// A standing marble figure about `high` tall. `raised` lifts the right arm.
+module figure(high, raised = false) scale(high / 1.9) {
+  turned([[0.36, 0], [0.36, 0.08], [0.3, 0.1]], 10);
+  limb([-0.1, 0, 0.1], [-0.12, -0.05, 0.55], 0.075, 0.1);
+  limb([-0.12, -0.05, 0.52], [-0.09, 0, 0.98], 0.09, 0.14);
+  limb([0.14, 0.08, 0.1], [0.12, 0, 0.55], 0.07, 0.1);
+  limb([0.12, 0, 0.52], [0.09, 0, 0.98], 0.09, 0.14);
+  limb([0.22, 0.14, 0.05], [0.24, 0.1, 0.95], 0.13, 0.09);         // the stump that holds it up
+  hull() {
+    translate([0, 0, 0.95]) scale([0.21, 0.15, 0.13]) sphere(1, $fn = 10);
+    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
+  }
+  hull() {
+    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
+    translate([0, 0, 1.45]) scale([0.23, 0.14, 0.1]) sphere(1, $fn = 10);
+  }
+  hull() {                                                            // the cloak over one shoulder
+    translate([0.17, 0.09, 1.45]) sphere(0.1, $fn = 8);
+    translate([-0.18, 0.08, 1]) sphere(0.11, $fn = 8);
+    translate([0.22, 0.14, 0.75]) sphere(0.1, $fn = 8);
+  }
+  limb([0, 0, 1.5], [0, 0, 1.62], 0.07, 0.06);
+  translate([0, -0.02, 1.73]) scale([0.1, 0.12, 0.14]) sphere(1, $fn = 10);
+  if (raised) {
+    limb([-0.2, 0, 1.48], [-0.33, -0.05, 1.78], 0.065, 0.055);
+    limb([-0.33, -0.05, 1.76], [-0.25, -0.12, 2.12], 0.055, 0.035);
+  } else {
+    limb([-0.22, 0, 1.46], [-0.33, -0.02, 1.15], 0.065, 0.055);
+    limb([-0.33, -0.02, 1.17], [-0.14, -0.16, 1], 0.05, 0.035);
+  }
+  limb([0.22, 0, 1.46], [0.33, 0, 1.17], 0.065, 0.055);
+  limb([0.33, 0, 1.18], [0.28, 0.02, 0.88], 0.05, 0.035);
+}
+
+// A rounded limb between two points
+module limb(from, to, low, high) hull() {
+  translate(from) sphere(low, $fn = 7);
+  translate(to) sphere(high, $fn = 7);
 }

@@ -16,7 +16,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "Number and size of the windows, and the doors", "sources": ["landmark-trust-pages"]},
+      "details": {"basis": "guess", "sources": ["landmark-trust-pages"], "note": "Number and size of the windows, and the doors"},
       "description": {"basis": "recorded", "sources": ["landmark-trust-pages"]},
       "start_date": {"basis": "recorded", "sources": ["landmark-trust-pages"]}
     },
