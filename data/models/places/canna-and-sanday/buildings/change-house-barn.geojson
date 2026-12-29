@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "change-house-barn",
+  "geometry": {"type": "Point", "coordinates": [-6.50055009, 57.05776915]},
+  "properties": {
+    "name": "Barn beside Change House",
+    "osm": "w206996529",
+    "listing": ["HES LB14129"],
+    "building": "barn",
+    "start_date": "180X~",
+    "description": "A barn and byre with two floors, built into the slope, so that carts could go straight in to the upper floor from behind.",
+    "how": "Measured from the laser survey. The white front, the stone gable and the low store are drawn from [a photograph](commons-13404446), and the slits are where the official list puts them.",
+    "photos": ["commons-13404446", "commons-149987443"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons", "historic-environment-scotland-list"], "note": "The sizes of the openings"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "ele": 4.55
+  },
+  "model": {"file": "change-house-barn.scad", "turn": 50, "holds_ground": true}
+}

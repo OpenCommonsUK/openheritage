@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [127300, 805200],
+  "extent": [120300, 802600, 130500, 807800],
+  "core": [126300, 804400, 128300, 806000],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "plaster", "roof": "slate", "stone": "whinstone"},
+  "view": {"center": [-6.4965, 57.0565], "zoom": 15.4, "pitch": 64, "bearing": -30},
+  "sentinel": {
+    "spring": "S2C_29VPD_20260527_0_L2A",
+    "summer": "S2A_29VPD_20260715_0_L2A",
+    "autumn": "S2B_29VPD_20261105_0_L2A",
+    "winter": "S2C_29VPD_20260213_0_L2A"
+  },
+  "sea": 1.2,
+  "photos": {"most": 100},
+  "jumps": "Haslam, a small island in Tarbert Bay on the south side of Canna, stands about 5 metres out of the sea in the laser survey, and is too small to see in the heights from space",
+  "guide": [
+    "canna-harbour",
+    "canna-pier",
+    "church-of-scotland",
+    "canna-house",
+    "cafe-canna",
+    "coroghon-mor",
+    "coroghon-castle",
+    "coroghon-barn",
+    "compass-hill",
+    "change-house",
+    "post-office",
+    "st-columbas-chapel",
+    "punishment-stone",
+    "sculptured-cross",
+    "sanday-bridge",
+    "roadside-shrine",
+    "canna-school",
+    "st-edwards-church",
+    "sanday-lighthouse",
+    "dun-mor",
+    "dun-beag",
+    "carn-a-ghaill",
+    "carn-a-ghaill-trig-pillar",
+    "tarbert",
+    "rubha-nic-eamoin-fort",
+    "sgorr-nam-ban-naomha",
+    "dun-channa"
+  ],
+  "crags": "basalt",
+  "planting": [
+    {"osm": ["w456934381", "w490379736"], "plant": "sycamore", "every": true},
+    {
+      "at": [
+        [-6.489442, 57.060465], [-6.489775, 57.060219], [-6.489797, 57.060129], [-6.489232, 57.060365], [-6.489657, 57.060331],
+        [-6.489326, 57.060325], [-6.489517, 57.060265], [-6.48958, 57.060244], [-6.489151, 57.060242], [-6.489247, 57.06022], [-6.489602, 57.060154]
+      ],
+      "plant": "spruce",
+      "every": true
+    }
+  ]
+}

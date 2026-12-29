@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "coroghon-castle",
+  "geometry": {"type": "Point", "coordinates": [-6.48865658, 57.06030625]},
+  "properties": {
+    "name": "Coroghon Castle",
+    "group": "Buildings",
+    "osm": "n6019718621",
+    "wikidata": "Q56661701",
+    "historic": "castle",
+    "start_date": "[1597..1700]",
+    "description": "The ruin of a small gatehouse or prison on top of a stack of rock beside the beach. The story goes that one of the Clanranald chiefs shut his wife up here because he was jealous. The path is steep and the walls are dangerous, so look at it from below.",
+    "how": "The line and the height of the walls are read from the laser survey, to about half a metre. Their stone is drawn from a photograph [from the south-west](commons-13048835). The highest stones are rougher than drawn, and the doorway on the north side isn't clear enough in the survey to draw.",
+    "photos": ["commons-13048835", "commons-144411872", "commons-13387883"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The broken tops of the walls"},
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["highland-her"],
+        "note": "Only that it was built after the sixteenth century began its last years and was in ruins later"
+      },
+      "description": {"basis": "recorded", "sources": ["highland-her"]}
+    },
+    "ele": 24.5,
+    "view": {"center": [-6.48865658, 57.06030625], "zoom": 18.2, "pitch": 68, "bearing": 95}
+  },
+  "model": {"file": "coroghon-castle.scad", "turn": 0}
+}
