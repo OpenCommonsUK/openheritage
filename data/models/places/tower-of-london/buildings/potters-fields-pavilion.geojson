@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "potters-fields-pavilion",
+  "geometry": {"type": "Point", "coordinates": [-0.07734258, 51.50395873]},
+  "properties": {
+    "name": "Building in Potters Fields",
+    "osm": "w995900425",
+    "building": "yes",
+    "how": "The outline is from OpenStreetMap, and the height of the roof from the laser survey.",
+    "ele": 5.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "guess", "note": "The ground under it"},
+      "details": {"basis": "guess", "note": "No photograph has been compared yet"}
+    }
+  },
+  "model": {"file": "potters-fields-pavilion.scad"}
+}

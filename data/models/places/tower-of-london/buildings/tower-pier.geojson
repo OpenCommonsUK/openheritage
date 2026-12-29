@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tower-pier",
+  "geometry": {"type": "Point", "coordinates": [-0.07918871, 51.50751415]},
+  "properties": {
+    "name": "Tower Pier",
+    "group": "Buildings",
+    "osm": "r2734159;w998420060;w998420061;w203711143;w203711145",
+    "wikidata": "Q250306",
+    "building": "yes",
+    "photos": ["commons-28524632", "commons-138044796"],
+    "how": "The lines are from OpenStreetMap, and the heights of the roofs from the laser survey. The [long white roof](commons-28524632) is from a view from the air.",
+    "ele": 1.2,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The supports, and what is under the roof"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "description": "Where river boats stop for the Tower. It floats, so that it rises and falls with the tide.",
+    "view": {"center": [-0.07913413, 51.50744132], "zoom": 18, "pitch": 62, "bearing": 10}
+  },
+  "model": {"file": "tower-pier.scad"}
+}

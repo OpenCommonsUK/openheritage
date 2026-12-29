@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "all-hallows-by-the-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07925558, 51.50934976]},
+  "properties": {
+    "name": "All Hallows by the Tower",
+    "group": "Buildings",
+    "osm": "w59213570",
+    "wikidata": "Q579381",
+    "listing": ["NHLE 1064671"],
+    "building": "church",
+    "photos": ["commons-114320352"],
+    "how": "The walls, roofs and tower follow the laser survey. The [end wall with its cross and tall window](commons-114320352) is from a photograph in black and white, so its colours are a guess.",
+    "ele": 12.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The windows of the sides, and the materials and the details of the tower and its spire"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "One of London's oldest churches, with an arch inside that may be Saxon. Samuel Pepys climbed the tower in 1666 to watch the Great Fire. The tower is of 1658. Bombs gutted the rest in the Second World War, and it was rebuilt and opened again in 1957.",
+    "start_date": "1658",
+    "view": {"center": [-0.07928438, 51.50935023], "zoom": 18.7, "pitch": 60, "bearing": -60}
+  },
+  "model": {"file": "all-hallows-by-the-tower.scad", "turn": -9}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hospital-block",
+  "geometry": {"type": "Point", "coordinates": [-0.07524971, 51.50804033]},
+  "properties": {
+    "name": "Hospital Block",
+    "group": "Buildings",
+    "osm": "w369136791",
+    "listing": ["NHLE 1065767"],
+    "building": "yes",
+    "photos": ["commons-197535849", "commons-193571855"],
+    "how": "The walls, roofs and chimneys follow the laser survey. The [brick front, green doors and raised pavement](commons-197535849) and the [windows in the roof](commons-193571855) are from photographs.",
+    "ele": 12.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is a guess"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "A pair of brick houses put up in 1718 for clerks of the Ordnance, on a terrace with iron railings. Each house has six windows across, and they are now flats.",
+    "start_date": "1718",
+    "view": {"center": [-0.07524672, 51.50804298], "zoom": 20.2, "pitch": 62, "bearing": 40}
+  },
+  "model": {"file": "hospital-block.scad"}
+}

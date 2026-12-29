@@ -298,7 +298,7 @@ async function bring(slug) {
   step('Planting the trees');
   opt ||= phone
     ? { shadow: 1024, texture: 256, leafSize: 128, near: 65, mid: 290, far: 1200, herb: 130 }
-    : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260 };
+    : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260, grass: () => SEASONS[S.season].toLowerCase() };
   far();
   if (!map.getLayer(layer.id)) map.addLayer(layer, 'dots');
   const [w, fe, tags] = await Promise.all([
@@ -702,6 +702,8 @@ function pace() {
       opt.near *= 0.5;
       opt.mid *= 0.5;
       opt.herb *= 0.6;
+      opt.grass = null;
+      if (W?.grass) W.grass.on = false;
     } else if (lvl === 3) {
       opt.cut = 0.7;
       far();

@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "waterloo-block",
+  "geometry": {"type": "Point", "coordinates": [-0.07597162, 51.50858905]},
+  "properties": {
+    "name": "Waterloo Block",
+    "group": "Buildings",
+    "osm": "w369136185",
+    "wikidata": "Q2552591",
+    "listing": ["NHLE 1242210"],
+    "building": "barracks",
+    "photos": ["commons-193574223", "commons-186472355", "commons-52448486", "commons-192803133", "commons-193569427"],
+    "how": "The walls, roofs, towers and chimneys follow the laser survey. The [front with its two towers](commons-193574223), the [clock over the door](commons-192803133) and the [turret at the corner](commons-52448486) are from photographs.",
+    "ele": 11.7,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back and the sides are guesses"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "Barracks for a thousand men, begun in 1845 on the place of a great storehouse that burned down in 1841. The Crown Jewels have been shown on the ground floor since 1994.",
+    "start_date": "1845",
+    "view": {"center": [-0.07606, 51.50857792], "zoom": 19.0, "pitch": 62, "bearing": 38}
+  },
+  "model": {"file": "waterloo-block.scad", "turn": 0.5}
+}

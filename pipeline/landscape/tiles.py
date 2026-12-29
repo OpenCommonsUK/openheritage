@@ -23,7 +23,7 @@ from shapely.geometry import shape
 from ..geo import IRISH
 from ..outline import outline
 from ..shapes import Problem
-from . import COUNTRY, cliffs, country, gardens, jumps, laser, rocks
+from . import COUNTRY, cliffs, country, gardens, jumps, laser, roads, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour, town
 from .mercator import EDGE, TILE, from_mercator, tiles_over
@@ -84,6 +84,8 @@ def run(job):
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(write, sheets.items()))
     names = sorted(f"{name[0]}/{x}_{y}" for name, tiles in sheets.items() for _, x, y, _ in tiles)
+    if roads.write(job, osm):
+        names.append("roads")  # which tells the map that there is a roads.json too
     (job.out / "tiles.json").write_text(json.dumps(names), encoding="utf-8")
     print(f"  {len(names)} tiles in {len(sheets)} files")
 

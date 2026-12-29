@@ -20,7 +20,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `laser` | Turns the survey into heights, and the brightness of the ground |
 | `trees` | Finds each tree, measures it and gives it a kind |
 | `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with roads, paths and railways, light and shadow |
-| `tiles` | Cuts the ground into tiles for the map |
+| `tiles` | Cuts the ground into tiles for the map, and writes the streets as shapes in `roads.json`, which the map draws over it close up |
 | `rocks` | Finds the height and colour of every stone, and of the cliffs, where a place has rocks |
 | `features` | Writes the plants, water, paths, walks and listings |
 | `photos` | Downloads the photographs and makes small copies |
@@ -141,6 +141,15 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **Ids** decide how the plants fall, so changing one bed leaves the rest as they were.
 - **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
 - **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well: grass is pale and gravel is a mid grey, and it is in `build/work/<place>/laser-core.npz`.
+
+## Streets
+
+Close up, the map draws each street of asphalt or setts with a clear edge, over the painted ground. The lines are from OpenStreetMap, moved to where the laser survey sees tarmac. OpenStreetMap seldom has more than that, so these are guesses unless it says otherwise:
+
+- **A pavement and a kerb** run along both sides wherever there are buildings beside a street. `sidewalk` on OpenStreetMap decides it for certain.
+- **A dashed white line** runs down the middle of roads from `tertiary` up that are two lanes wide. `lane_markings=no` leaves it out.
+
+Gardens in `gardens/` have paths of their own, so no streets are drawn in them. Nor are they where a photograph from the air shows the real ones, on the coast of Northern Ireland.
 
 ## Add woods that the survey misses
 

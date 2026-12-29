@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "kings-house",
+  "geometry": {"type": "Point", "coordinates": [-0.07755473, 51.50777665]},
+  "properties": {
+    "name": "King's House and Tower Green",
+    "group": "Buildings",
+    "osm": "r13455455;r13455456;w933043557;w933043558;w933043563;w933043559;w933043560;w933043561;w933043562;w1004109910;w369135044;w369135031;w933043551;w933043545;w1004109911;w1004109912",
+    "building": "house",
+    "how": "The walls and roofs follow the laser survey. The [timber fronts and the brick houses beside them](commons-193568787) and the [whole row round the lawn](commons-193568794) are from photographs.",
+    "photos": ["commons-193568794", "commons-193568787", "commons-193574400", "commons-28524632"],
+    "ele": 9.1,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides that face the castle wall are plain, and the backs of the houses are guesses"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "Timber-framed houses from about 1540 in the corner of the green, with brick ones beside them of the 17th and 18th centuries. The largest was the Lieutenant's lodging, and is now the home of the Resident Governor.",
+    "start_date": "1540~",
+    "listing": ["NHLE 1242062"],
+    "view": {"center": [-0.07724463, 51.50782399], "zoom": 18.8, "pitch": 60, "bearing": 215}
+  },
+  "model": {"file": "kings-house.scad", "turn": -20.4}
+}
