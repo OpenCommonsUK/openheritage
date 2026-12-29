@@ -644,6 +644,19 @@ footer {
 .files .size {
   color: var(--color-muted);
 }
+/* The padding makes it easier to tap, and the margin keeps the comma after it close */
+.flat {
+  margin: 0 -0.25rem;
+  padding: 0.25rem;
+}
+.flat img,
+.reference p > img {
+  vertical-align: -0.15em;
+}
+.ways .flat {
+  margin: 0;
+  padding-inline: 0;
+}
 .code {
   position: relative;
   margin: 0 0 1rem;

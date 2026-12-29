@@ -56,14 +56,13 @@ export const listSourcesData = ({ terms }) => ({
   sources: LISTED,
 });
 
-export function listSources(all, bar) {
+export function listSources(bar) {
   const title = 'Sources, credits and licence';
   const description = 'Where the list of heritage places came from, who to credit and how you can use it.';
-  const modelled = all.places.filter((p) => p.modelled).map((p) => link(`/place/${p.id}/sources`, p.name));
   const main = `${breadcrumb([])}
   <h1>${title}</h1>
   <p>The list of places is released under the ${terms('ODbL-1.0')}. If you use it, credit “© OpenHeritage contributors” with a link to this page.</p>
-  ${modelled.length ? `<p>Places with a 3D model have a page of their own for its sources and photos: ${modelled.join(', ')}.</p>` : ''}
+  <p>A place with a 3D model has a page of its own for the model's sources and photos. It is under “All credits” on the place's map.</p>
   <p>The organisations' icons are their own logos. They belong to them and are not part of the ODbL data.</p>
   <p>To download the data and see how to use it, go to ${link('/data', 'Data')}.</p>
   <h2>Sources</h2>

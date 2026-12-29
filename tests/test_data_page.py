@@ -39,6 +39,13 @@ def test_every_address_on_the_page_works(files, page):
     assert set(re.findall(r'href="#([^"]+)"', page)) <= ids
 
 
+def test_flat_data_is_offered_for_tables_only(files, page):
+    links = [html.unescape(link) for link in re.findall(r'href="https://flatdata\.app/openheritage\.uk(/[^"]*)"', page)]
+    assert {"/places.csv", "/places.geojson", "/nation/wales.json", "/organisation/cadw.json", f"/{HERE}/buildings.geojson"} <= set(links)
+    assert not [link for link in links if link.endswith(".glb") or link == f"/{HERE}.json"]
+    assert {link: answer["status"] for link, answer in ask(files, set(links)).items() if answer["status"] != 200} == {}
+
+
 def test_the_examples_of_evidence_are_true(files):
     known = lambda name: files[f"{HERE}/model/thing/{name}.json"]["properties"]["evidence"]
     assert known("chapel")["heights"]["basis"] == "measured"
