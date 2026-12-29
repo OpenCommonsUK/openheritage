@@ -21,7 +21,7 @@ import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, season
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { EVERY, addPlaces, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
-import { WALKS, addGrades, addresses, ending, howFar, inShort, sections } from './guide.js';
+import { addGrades, addresses, chosen, ending, howFar, inShort, links, parts, tabbed } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
   el = (tag, props = {}, ...kids) => {
@@ -80,6 +80,7 @@ async function words() {
   TH = thumbs;
   for (const id in D.photos) D.photos[id].id = id;
   addGrades(D.guide, listed);
+  D.parts = parts(D, D.walks);
   if (!S.all) takeOptions();
   $('name').textContent = D.name;
   const others = Object.entries(D.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
@@ -376,7 +377,7 @@ function clear() {
   pin.uv = null;
   unloadScene();
   D = W = FE = TH = whenMenu = null;
-  Object.assign(S, { sel: null, walk: null, open: null, inside: null, moved: false, top: 0 });
+  Object.assign(S, { sel: null, walk: null, open: null, inside: null, moved: false, top: 0, list: null, kind: null });
   const when = $('when').cloneNode(false); // without its menu, and what that listens for
   when.hidden = true;
   $('when').replaceWith(when);
@@ -901,13 +902,25 @@ const OPTIONS = {
     take: (value) => {
       const p = D && FORMER();
       if (!p) return;
-      const chosen = value === p.former.drawn_as_in,
-        past = chosen || (value !== 'today' && isFormer(location.pathname));
+      const picked = value === p.former.drawn_as_in,
+        past = picked || (value !== 'today' && isFormer(location.pathname));
       if (past !== S.past) {
         showPast(past);
         S.pastHere = past;
       }
-      if (chosen) S.pastHere = false; // it stays when the page is closed
+      if (picked) S.pastHere = false; // it stays when the page is closed
+    },
+  },
+  // Which part of the place its panel shows.
+  list: {
+    say: (path) => {
+      if (path !== HOME) return null;
+      if (!D) return asked('list');
+      const now = chosen(D.parts, S.list);
+      return tabbed(D.parts) && now !== D.parts[0] ? now.id : null;
+    },
+    take: (value) => {
+      if (location.pathname === HOME) showList(value); // the page of one thing leaves it as it was
     },
   },
 };
@@ -933,6 +946,7 @@ function withOptions(path) {
 // Links have the options too, for opening in a new tab.
 function freshen() {
   for (const a of document.querySelectorAll('a[data-path]')) a.href = withOptions(a.dataset.path);
+  for (const a of $('lists').querySelectorAll('a[data-list]')) a.href = withList(a.dataset.list);
 }
 // A visitor chose an option, which is a step that Back undoes.
 function chose() {
@@ -974,14 +988,6 @@ addEventListener('popstate', () => {
   $('large').close();
   if (spot() !== at) arrive(); // it also happens when the skip link is used
 });
-// The sources are a page of their own, which opens in a new window so that the map stays as it is.
-function sourcesLink() {
-  const a = $('credits').cloneNode(true);
-  a.removeAttribute('id');
-  a.className = 'btn';
-  a.firstChild.textContent = 'Sources, credits and licence';
-  return a;
-}
 // A link that opens something here, and still works in a new tab.
 const to = (q) => ({
   href: withOptions(pathOf(q)),
@@ -1023,96 +1029,116 @@ function routeShape(w) {
     innerHTML: `<svg viewBox="0 0 64 48" aria-hidden="true"><path d="${lines.join('')}"/></svg>`,
   });
 }
+// The address of one part of the panel, with the other options as they are.
+function withList(id) {
+  const was = S.list;
+  S.list = id;
+  const address = withOptions(HOME);
+  S.list = was;
+  return address;
+}
+// The tabs, and the switch between the kinds of thing under them. They are links, so each part can be opened in a new tab or shared.
+function partLinks() {
+  const { tabs, kinds } = links(D.parts, chosen(D.parts, S.list), S.kind);
+  const nav = (label, className, all) =>
+    el(
+      'nav',
+      { className, ariaLabel: label, hidden: !all.length },
+      ...all.map(({ name, to, on }) =>
+        el('a', {
+          href: withList(to.id),
+          'data-list': to.id,
+          'aria-current': on ? 'true' : null,
+          textContent: name,
+          onclick: (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            showList(to.id);
+            chose();
+            $('lists').querySelector(`.${className} [aria-current]`).focus({ preventScroll: true });
+          },
+        }),
+      ),
+    );
+  return [nav('Parts of this page', 'tabs', tabs), nav('Kinds of thing', 'kinds', kinds)];
+}
+// Shows one part of the panel, or the first if there is no such part.
+function showList(id) {
+  S.list = id;
+  if (!D) return; // it is looked at again once there is something to show
+  const box = $('lists'),
+    now = chosen(D.parts, id);
+  if (now.things) S.kind = now.id;
+  if (!box.querySelector('section[data-part]') || !tabbed(D.parts)) return; // not drawn yet, or everything shows at once
+  for (const s of box.querySelectorAll('section')) s.hidden = s.dataset.part !== now.id;
+  box.querySelectorAll('nav').forEach((n) => n.remove());
+  box.prepend(...partLinks());
+  const scroll = $('main-content');
+  scroll.scrollTop = Math.min(scroll.scrollTop, box.offsetTop); // a long list can have been scrolled further than the new one goes
+}
 function lists() {
   const box = $('lists'),
-    on = box.contains(document.activeElement) && document.activeElement.pathname; // a link that the page came with
-  box.replaceChildren();
+    on = box.contains(document.activeElement) && document.activeElement.getAttribute('href'); // a link that the page came with
   const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no', textContent: '3D' });
-  const section = (title, rows, under) => {
-    if (!rows.length) return; // a small place has only one or two of these
-    const note = under ? el('p', { className: 'under', textContent: under }) : '';
-    box.append(el('section', {}, el('h2', { textContent: title }), note, el('ul', {}, ...rows)));
-  };
-  for (const [title, things] of sections(D.guide))
-    section(
-      title,
-      things.map((p) => row(first(p), p.name, inShort(p), { place: p.id })),
-    );
-  section(
-    WALKS[0],
-    D.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id })),
-    WALKS[1],
-  );
   const order = [...new Set(D.guide.flatMap((p) => p.photos))],
     rank = (i) => {
       const n = order.indexOf(i);
       return n < 0 ? 1e6 : n;
     },
-    ph = Object.values(D.photos)
-      .filter((p) => p.width)
-      .sort((a, b) => rank(a.id) - rank(b.id)),
     tile = (p) => {
       const i = pic(p.id);
       i.alt = p.title;
       i.loading = 'lazy';
       return el('button', { type: 'button', title: p.title, onclick: () => open({ photo: p.id }) }, i);
     };
-  const group = (t, all, note, n = 24) => {
-    if (!all.length) return;
-    const g = el('div', { className: 'grid' }, ...all.slice(0, n).map(tile)),
-      s = el('section', {}, el('h2', { textContent: t }), note ? el('p', { className: 'note', textContent: note }) : '', g);
-    if (all.length > n)
-      s.append(
-        el(
-          'div',
-          { className: 'acts' },
-          el('button', {
-            type: 'button',
-            className: 'btn two',
-            textContent: `Show all ${all.length}`,
-            onclick: (e) => {
-              g.append(...all.slice(n).map(tile));
-              e.target.parentNode.remove();
-              g.children[n].focus();
-            },
-          }),
-        ),
-      );
-    box.append(s);
+  const grid = (photos, n = 24) => {
+    const all = photos.toSorted((a, b) => rank(a.id) - rank(b.id)),
+      g = el('div', { className: 'grid' }, ...all.slice(0, n).map(tile));
+    if (all.length <= n) return [g];
+    const more = el('button', {
+      type: 'button',
+      className: 'btn two',
+      textContent: `Show all ${all.length}`,
+      onclick: (e) => {
+        g.append(...all.slice(n).map(tile));
+        e.target.parentNode.remove();
+        g.children[n].focus();
+      },
+    });
+    return [g, el('div', { className: 'acts' }, more)];
   };
-  group(
-    'Photos',
-    ph.filter((p) => !p.species),
-  );
-  group(
-    'Wildlife seen here',
-    ph.filter((p) => p.species),
-    'Photographed here by visitors and recorded on iNaturalist.',
-  );
-  box.append(
-    el(
-      'section',
-      {},
-      el('h2', { textContent: 'Data' }),
-      el('p', { textContent: 'Facts, plants, sources and 3D models, for your own maps and programs.' }),
-      dataLink(HOME),
-      el('p', {}, link('/data', 'How to use the data')),
-    ),
-    el(
-      'footer',
-      {},
+  const inPart = (p) => {
+    if (p.things) return [el('ul', {}, ...p.things.map((t) => row(first(t), t.name, inShort(t), { place: t.id })))];
+    if (p.walks) return [el('ul', {}, ...p.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id })))];
+    if (p.photos) return grid(p.photos);
+    return [
       el('p', {
         textContent:
           'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
       }),
-      el('p', {}, sourcesLink()),
-      hasHistory() ? el('p', {}, link(`${HOME}/history`, 'How this model has changed')) : '',
-      el('p', {}, link('https://opencommons.uk/privacy', 'Privacy')),
-      el('p', {}, '👋 ', link('https://jasoncartwright.com/', 'Jason Cartwright')),
-      el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),
+      el(
+        'ul',
+        { className: 'plist' },
+        el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
+        hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
+        el('li', {}, link('/data', 'How to use the data')),
+      ),
+      dataLink(HOME),
+    ];
+  };
+  box.replaceChildren(
+    ...D.parts.map((p) =>
+      el(
+        'section',
+        { 'data-part': p.id },
+        el('h2', { textContent: p.title }),
+        p.under ? el('p', { className: 'under', textContent: p.under }) : null,
+        ...inPart(p),
+      ),
     ),
   );
-  if (on) [...box.querySelectorAll('a')].find((a) => a.pathname === on)?.focus({ preventScroll: true });
+  showList(S.list);
+  if (on) [...box.querySelectorAll('a')].find((a) => a.getAttribute('href') === on)?.focus({ preventScroll: true });
 }
 const link = (href, t) => el('a', { href, target: '_blank', rel: 'noopener', textContent: t });
 const many = (links) => (links.length ? el('span', {}, ...links.flatMap((l, i) => (i ? [', ', l] : [l]))) : null);
@@ -1507,7 +1533,8 @@ function profile(line) {
   if (!W) return '';
   const N = 160,
     d = [0];
-  for (let i = 2; i < line.length; i += 2) d.push(d[d.length - 1] + Math.hypot(line[i] - line[i - 2], line[i + 1] - line[i - 1]));
+  for (let i = 2; i < line.length; i += 2)
+    d.push(d[d.length - 1] + Math.hypot(line[i] - line[i - 2], line[i + 1] - line[i - 1]));
   const T = d[d.length - 1],
     h = [];
   let k = 0;

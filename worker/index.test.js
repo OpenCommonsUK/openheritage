@@ -544,9 +544,35 @@ test('a place lists what is in it before the map starts', async () => {
   assert.match(text, /href="\/place\/a-place\/walk\/the-lake".*3\.2 km<.*href="\/place\/a-place\/r2".*1 km, 2 laps</);
   for (const path of ['.json', '/sources', '/history']) assert.ok(text.includes(`href="/place/a-place${path}"`), path);
   assert.doesNotMatch(text, /undefined|\[object/);
+  assert.doesNotMatch(text, /class="tabs"| hidden/); // it has too little in it for tabs
   assert.equal(await list('/the-barn'), undefined); // it is hidden there
   delete files['place/a-place/landscape/walks.json'];
   assert.doesNotMatch(await list(), /Walks/);
+});
+
+test('a place with a lot in it has tabs, and its address says which is open', async () => {
+  const thing = (group, n) => ({ id: `${group}-${n}`, name: `${group} ${n}`, group });
+  const files = {
+    'place/a-place/latest.json': all,
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': {
+      guide: [1, 2, 3, 4].flatMap((n) => [thing('Gardens', n), thing('Buildings', n)]),
+      photos: { 1: { width: 9 }, 2: { width: 9, species: 'Robin' }, 3: {} },
+    },
+    'place/a-place/landscape/walks.json': [{ id: 'r1', name: 'The Lake', km: 3.2 }],
+  };
+  const list = async (query) => (await (await ask(`/place/a-place${query}`, files)).text()).match(/^#lists .*$/m)[0];
+  const seen = (text) => [...text.matchAll(/<section><h2>(.*?)</g)].map((m) => m[1]);
+  const on = (text) => [...text.matchAll(/aria-current="true">(.*?)</g)].map((m) => m[1]);
+  const first = await list('');
+  assert.deepEqual([seen(first), on(first)], [['Gardens'], ['Explore', 'Gardens']]);
+  assert.match(first, /<section hidden><h2>Walks<.*The Lake/); // still in the page, for search engines
+  for (const id of ['buildings', 'walks', 'photos', 'wildlife', 'about'])
+    assert.ok(first.includes(`href="/place/a-place?list=${id}"`), id);
+  assert.deepEqual(on(await list('?list=buildings')), ['Explore', 'Buildings']);
+  const walks = await list('?list=walks');
+  assert.deepEqual([seen(walks), on(walks)], [['Walks'], ['Walks']]);
+  assert.equal(await list('?list=nothing'), first);
 });
 
 test('walks have addresses of their own under walk/', async () => {

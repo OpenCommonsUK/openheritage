@@ -321,7 +321,7 @@ async function page(request, env, slug, latest, id) {
     ]);
     if (about?.guide) {
       addGrades(about.guide, listed || []);
-      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history);
+      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history, new URL(request.url).searchParams.get('list'));
       answer.on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) });
     }
   }
