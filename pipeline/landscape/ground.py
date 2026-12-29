@@ -27,7 +27,7 @@ MEANING = {
     "asphalt": ("asphalt", "paved", "chipseal", "concrete"),
     "gravel": ("compacted", "gravel", "fine_gravel", "unpaved", "pebblestone"),
     "dirt": ("dirt", "ground", "earth", "mud"),
-    "sett": ("sett", "paving_stones", "cobblestone"),
+    "sett": ("sett", "paving_stones", "cobblestone", "stone"),
     "wood": ("wood",),
     "grass": ("grass",),
 }
@@ -225,24 +225,31 @@ def straightened(osm, brightness, box):
 def _surfaces(osm, moved):
     """Roads, paths and car parks as shapes, by what they are made of. `moved` has better lines for some roads."""
     found = {surface: [] for surface in SURFACES}
+    for square in (name for name, tags in osm.tags.items() if name[0] == "r" and tags.get("highway") in WIDTHS):
+        found.get(_made_of(osm.tags[square], "gravel"), []).append(osm.area(square))
     for way in osm.ways:
         tags = osm.tags[way]
         road, area = tags.get("highway"), osm.closed(way) and (tags.get("area") == "yes" or "area:highway" in tags)
         if tags.get("amenity") == "parking" and osm.closed(way):
-            made_of = next((name for name, words in MEANING.items() if tags.get("surface") in words), "gravel")
-            found.get(made_of, []).append(osm.area(way))  # one of grass is left as it is
+            found.get(_made_of(tags, "gravel"), []).append(osm.area(way))  # one of grass is left as it is
         elif area and (road or "area:highway" in tags):
-            found["gravel"].append(osm.area(way))
+            usual = "asphalt" if (road or tags["area:highway"]) in ROADS else "gravel"
+            found.get(_made_of(tags, usual), []).append(osm.area(way))
         elif tags.get("railway") in RAILWAYS and not tags.get("bridge") and not tags.get("tunnel"):
             found["ballast"].append(LineString(osm.line(way)).buffer(RAILWAYS[tags["railway"]] / 2))
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":
-            surface = next((name for name, words in MEANING.items() if tags.get("surface") in words), USUAL.get(road, "asphalt"))
+            surface = _made_of(tags, USUAL.get(road, "asphalt"))
             if surface in found:
                 line = moved.get(way, osm.line(way))
                 # A lane that met the road where it was drawn is taken on to where it is.
                 ends = [line] + [[drawn, now] for drawn, now in _joints(osm, way, moved) if way not in moved]
                 found[surface] += [LineString(part).buffer(_width(tags) / 2, cap_style="round") for part in ends]
     return found
+
+
+def _made_of(tags, usual):
+    """The surface that OpenStreetMap gives, or the usual one if it gives none that is known."""
+    return next((name for name, words in MEANING.items() if tags.get("surface") in words), usual)
 
 
 def _joints(osm, way, moved):

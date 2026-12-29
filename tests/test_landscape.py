@@ -263,6 +263,7 @@ def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(t
     assert east < 190103 and 3 < north - south < 5
 
 
+<<<<<<< ours
 def _coarse(path, places, ways):
     """What `shelved` makes of a hillside that rises 30 m to the north, with these ways on it."""
     from pipeline.geo import BRITISH
@@ -308,6 +309,35 @@ def test_a_lake_is_level_to_its_shore_where_only_a_coarse_map_has_heights(tmp_pa
     assert np.all(np.diff(cut[:70, 100]) < 0)  # the land rises from it all the way
     assert cut[65, 100] < cut[72, 100] + 1 < hillside[65, 100]
     assert np.allclose(cut[:5], hillside[:5])
+=======
+def test_a_square_is_painted_as_what_it_is_made_of(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.geo import BRITISH
+    from pipeline.landscape import ground
+    from pipeline.landscape.osm import Osm
+
+    square = {"highway": "pedestrian", "area": "yes"}
+    tags = [square | {"surface": "asphalt"}, square | {"surface": "paving_stones"}, square, square | {"surface": "grass"}]
+    tags += [{"area:highway": "tertiary"}, {}]
+    nodes, ways = [], []
+    for i, each in enumerate(tags):
+        corners = [(325000 + 50 * i + x, 673000 + y) for x, y in ((0, 0), (20, 0), (20, 20), (0, 20))]
+        nodes += [
+            {"type": "node", "id": 4 * i + k, "lon": lon, "lat": lat} for k, (lon, lat) in enumerate(BRITISH.to_lonlat(corners))
+        ]
+        ways.append({"type": "way", "id": i, "nodes": [4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3, 4 * i], "tags": each})
+    outline = [{"type": "way", "ref": len(tags) - 1, "role": "outer"}]
+    court = {
+        "type": "relation",
+        "id": 1,
+        "members": outline,
+        "tags": {"type": "multipolygon", "highway": "pedestrian", "surface": "sett"},
+    }
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [*nodes, *ways, court]}))
+    found = ground._surfaces(Osm(path, BRITISH), {})
+    assert {surface: len(shapes) for surface, shapes in found.items() if shapes} == {"asphalt": 2, "sett": 2, "gravel": 1}
+>>>>>>> theirs
 
 
 def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
