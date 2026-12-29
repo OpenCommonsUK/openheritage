@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "valley-paths",
+  "geometry": {"type": "Point", "coordinates": [-3.94630725, 56.12229139]},
+  "properties": {
+    "name": "Valley Lane and its paths",
+    "ele": 75,
+    "description": "A tarmac lane and gravel paths, between the cemetery and the castle.",
+    "how": "The lines are from OpenStreetMap, and the heights are measured, every 1 m. What they are made of is from OpenStreetMap.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "How wide the lane and the paths are"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    }
+  },
+  "model": {"file": "valley-paths.scad", "turn": 0, "lies_on_ground": true}
+}

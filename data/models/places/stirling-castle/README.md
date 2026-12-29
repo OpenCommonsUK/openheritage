@@ -34,7 +34,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Old Town Cemetery | [old-town-cemetery](buildings/old-town-cemetery.geojson) | [w89810856](https://www.openstreetmap.org/way/89810856), HES LB41126 |
 | Old Town Jail | [old-town-jail](buildings/old-town-jail.geojson) | [w136841145](https://www.openstreetmap.org/way/136841145), HES LB41104 |
 | Outer Close | [outer-close](buildings/outer-close.geojson) |  |
-| Outer defences | [outer-defences](buildings/outer-defences.geojson) | [w68955298](https://www.openstreetmap.org/way/68955298), [w748875670](https://www.openstreetmap.org/way/748875670), [w166152473](https://www.openstreetmap.org/way/166152473), [w748875653](https://www.openstreetmap.org/way/748875653), [w125181011](https://www.openstreetmap.org/way/125181011), [w125181007](https://www.openstreetmap.org/way/125181007), [w749197576](https://www.openstreetmap.org/way/749197576), [w749197577](https://www.openstreetmap.org/way/749197577), [w1514738974](https://www.openstreetmap.org/way/1514738974), [w125181008](https://www.openstreetmap.org/way/125181008), HES SM90291 |
+| Outer defences | [outer-defences](buildings/outer-defences.geojson) | [w68955298](https://www.openstreetmap.org/way/68955298), [w748875670](https://www.openstreetmap.org/way/748875670), [w166152473](https://www.openstreetmap.org/way/166152473), [w748875653](https://www.openstreetmap.org/way/748875653), [w125181011](https://www.openstreetmap.org/way/125181011), [w125181007](https://www.openstreetmap.org/way/125181007), [w749197576](https://www.openstreetmap.org/way/749197576), [w749197577](https://www.openstreetmap.org/way/749197577), [w1514738974](https://www.openstreetmap.org/way/1514738974), [w125181008](https://www.openstreetmap.org/way/125181008), [w748875659](https://www.openstreetmap.org/way/748875659), HES SM90291 |
 | Path over Ladies' Rock | [ladies-rock-path](buildings/ladies-rock-path.geojson) | [w136841143](https://www.openstreetmap.org/way/136841143) |
 | Paths of the Old Town Cemetery | [cemetery-paths](buildings/cemetery-paths.geojson) |  |
 | Royal Palace | [palace](buildings/palace.geojson) | [r1083531](https://www.openstreetmap.org/relation/1083531), [w749197575](https://www.openstreetmap.org/way/749197575), HES SM90291 |
@@ -43,6 +43,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Statue of Robert the Bruce | [robert-the-bruce-statue](buildings/robert-the-bruce-statue.geojson) | [n1776333200](https://www.openstreetmap.org/node/1776333200), HES LB41120, [Q56646417](https://www.wikidata.org/wiki/Q56646417) |
 | Tolbooth | [tolbooth](buildings/tolbooth.geojson) | [w136841155](https://www.openstreetmap.org/way/136841155), HES LB41110 |
 | Town wall | [town-wall](buildings/town-wall.geojson) | [w570484108](https://www.openstreetmap.org/way/570484108), HES SM1754 |
+| Valley Lane and its paths | [valley-paths](buildings/valley-paths.geojson) |  |
 | Wall of the Forework | [forework-wall](buildings/forework-wall.geojson) |  |
 | Walls of the churchyard | [churchyard-walls](buildings/churchyard-walls.geojson) |  |
 | Way up to the gatehouse | [gatehouse-ramp](buildings/gatehouse-ramp.geojson) |  |
@@ -65,4 +66,4 @@ Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geo
 
 Woods that the survey of tree heights misses, in [woods.geojson](woods.geojson): 1.
 
-Another 982 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 981 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
