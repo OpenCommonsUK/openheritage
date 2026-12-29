@@ -718,6 +718,16 @@ def test_a_wall_of_sea_is_found(coast):
     assert "There is a wall that can't be seen from space" in found
 
 
+def test_a_sharp_summit_that_is_blunt_from_space_is_not_a_jump(coast):
+    jumps, _, _ = coast
+    ground, space = np.full((500, 500), 500, "f4"), np.full((350, 350), 500, "f4")
+    space[170:180, 170:173], ground[:, :150] = 200, 200  # a valley beside the summit
+    for higher, wrong in ((45, False), (70, True)):  # a climb of 300 m allows 60
+        ground[200:300, 150:200] = 500 + higher
+        found = [what for what, _, _ in jumps.find(ground, space, (0, 0, 1000, 1000))]
+        assert ("The ground is higher than it is from space" in found) == wrong
+
+
 def test_a_pit_and_a_step_between_two_files_are_found(coast):
     jumps, ground, space = coast
     pit = ground.copy()
