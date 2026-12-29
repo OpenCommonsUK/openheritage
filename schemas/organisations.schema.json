@@ -15,10 +15,10 @@
           "id": {"$ref": "common.json#/$defs/slug", "description": "Its slug, which places use to say who looks after them."},
           "name": {"type": "string", "minLength": 1, "description": "The name it is usually known by."},
           "type": {
-            "enum": ["charity", "public-body", "government"],
-            "description": "government is a government department or part of one. public-body is set up or owned by a government but run separately, and may be a charity too. charity is any other registered charity."
+            "enum": ["charity", "public-body", "government", "council", "church", "university", "company"],
+            "description": "government is a government department or part of one. public-body is set up or owned by a government but run separately, and may be a charity too. council is a local authority, or a service that councils run. church is a church as a whole, such as the Church of England. university is a university or one of its colleges. company is a business or a private estate. charity is any other charity."
           },
-          "website": {"type": "string", "pattern": "^https://", "description": "Its home page."},
+          "website": {"type": "string", "pattern": "^https://", "description": "Its home page, or its page about what it looks after if it has no site of its own."},
           "wikidata": {"$ref": "common.json#/$defs/wikidata"},
           "org_ids": {
             "type": "array",

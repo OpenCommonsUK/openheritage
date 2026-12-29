@@ -21,7 +21,7 @@
         "properties": {
           "id": {"$ref": "repository/common.json#/$defs/slug", "description": "What places.geojson calls it in organisations."},
           "name": {"type": "string"},
-          "type": {"enum": ["charity", "public-body", "government"]},
+          "type": {"enum": ["charity", "public-body", "government", "council", "church", "university", "company"]},
           "website": {"type": "string", "format": "uri"},
           "wikidata": {"$ref": "repository/common.json#/$defs/wikidata"},
           "org_ids": {"type": "array", "items": {"type": "string"}, "description": "Its charity and company numbers, as org-id.guide ids."},

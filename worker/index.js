@@ -35,7 +35,7 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json /tags /tags.json'.split(
+  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json /tags /tags.json /organisations'.split(
     ' ',
   ),
 );
@@ -170,6 +170,7 @@ async function listed(request, env, url) {
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(links));
   if (path === '/tags') return words(pages.tags(all, links));
+  if (path === '/organisations') return words(pages.organisations(all, links));
   const page = pages.group(all, links, url, kind, id, await thumbnails(env, url, all));
   return page ? words(page) : missing(env, url);
 }

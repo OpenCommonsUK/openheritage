@@ -129,7 +129,7 @@ ${files([
 <p>If you only want some of them:</p>
 <dl class="facts">
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
-<dt>An organisation</dt><dd>${organisations.map((o) => link(`/organisation/${o.id}.json`, o.name)).join(', ')}</dd>
+<dt>An organisation</dt><dd>${code('/organisation/cadw.json')}. ${code('/organisations.json')} lists every organisation, with how many places it looks after.</dd>
 <dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
 <dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
 </dl>
@@ -216,7 +216,7 @@ ${table(
 ${heading('missing')}
 <ul>
 <li><b>3D models:</b> only ${count(modelled.length)} of ${count(places.length)} places have one.</li>
-<li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Most private houses and council sites aren't in it.</li>
+<li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Private homes aren't in it, and most council sites aren't yet.</li>
 <li><b>Age:</b> ${without('period')} places don't have a <code>period</code>, mostly coast and countryside. The rest are broad, and not all have been checked.</li>
 <li><b>Position:</b> ${count(holds('location_accuracy'))} are marked as approximate.</li>
 <li><b>Official list numbers:</b> ${count(places.filter((p) => !listed(p).length).length)} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
