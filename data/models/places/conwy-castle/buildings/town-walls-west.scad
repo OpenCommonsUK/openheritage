@@ -3,8 +3,8 @@ use <openheritage-1.scad>
 // Heights are metres above sea level, and the last line takes 25 from them. The lines are from OpenStreetMap, and the heights
 // and the towers are measured from the laser survey of 2021.
 
-STONE = "dark-rubble";
-DRESSED = "red-sandstone";
+STONE = "rubble";
+DRESSED = "weathered-sandstone";
 
 WALL = 1.65;   // how thick the town wall is
 WALK = 1.3;    // from the walk along the wall to the top of its battlements

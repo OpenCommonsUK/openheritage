@@ -3,8 +3,8 @@ use <openheritage-1.scad>
 // apartments. x is east and y north, in metres from 278380, 377455 on the National Grid. Heights are metres above sea
 // level, and the last line takes 23.5 from them. Positions and heights are measured from the laser surveys of 2013 and 2021.
 
-STONE = "dark-rubble";
-DRESSED = "red-sandstone";
+STONE = "rubble";
+DRESSED = "weathered-sandstone";
 TOWER = 6.05;  // outside of a tower
 ROOM = 2.9;    // the round room inside it
 SILL = 1.3;    // from the walk on a tower to the bottom of the gaps in its battlements

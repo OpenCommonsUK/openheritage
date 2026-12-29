@@ -3,8 +3,8 @@ use <openheritage-1.scad>
 // 277904, 377474 on the National Grid. Heights are metres above sea level, and the last line takes 29 from them. The towers
 // are measured from the laser survey of 2021.
 
-STONE = "dark-rubble";
-DRESSED = "red-sandstone";
+STONE = "rubble";
+DRESSED = "weathered-sandstone";
 
 // The slit that archers shot through
 module slit(h = 1.4, w = 0.14, deep = 0.7) material("shadow") slab(deep, 0.4) translate([-w / 2, 0]) square([w, h]);
