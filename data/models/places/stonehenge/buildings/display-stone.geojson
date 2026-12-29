@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "display-stone",
+  "geometry": {"type": "Point", "coordinates": [-1.85689849, 51.18413081]},
+  "properties": {
+    "name": "Stone on display",
+    "ele": 96.9,
+    "description": "A rough stone standing by the path between the visitor centre and the Neolithic houses.",
+    "how": "Its place is from a few laser points and [a photograph that shows it beside the houses](commons-127960519), and its shape is from the same photograph.",
+    "evidence": {
+      "position": {"basis": "guess", "sources": ["environment-agency-lidar", "wikimedia-commons"], "note": "Within about 2 m"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["environment-agency-lidar", "wikimedia-commons"], "note": "About 1.7 m"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-127960519"]
+  },
+  "model": {"file": "display-stone.glb"}
+}
