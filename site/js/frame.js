@@ -12,6 +12,7 @@ export async function findLatest() {
   if (!r.ok) throw new Error(`latest.json ${r.status}`);
   latest = await r.json();
 }
+export const hasHistory = () => !!latest?.history; // a place on this computer has none, because publishing makes it
 export function file(name) {
   const [, kind, rest] = name.match(/^(landscape|photo)\/(.+)/) || [, 'model', name];
   const version = latest.versions?.[kind]; // so that files kept from before a change are never mixed with newer ones

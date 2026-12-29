@@ -1,6 +1,17 @@
 // The map of one place, its lists, and what happens when something is tapped.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
-import { PLACE, REPOSITORY, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
+import {
+  PLACE,
+  REPOSITORY,
+  findLatest,
+  hasHistory,
+  setFrame,
+  flatToLngLat,
+  gridToLngLat,
+  lngLatToFlat,
+  file,
+  json,
+} from './frame.js';
 import { elevFlat, elevGrid } from './terrain.js';
 import { startTiles, prepareTiles, groundTile, hillTile, UNDER } from './tiles.js';
 import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
@@ -787,6 +798,7 @@ function lists() {
           'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
       }),
       el('p', {}, sourcesLink()),
+      hasHistory() ? el('p', {}, link(`${HOME}/history`, 'How this model has changed')) : '',
       el('p', {}, link('https://opencommons.uk/privacy', 'Privacy')),
       el('p', {}, '👋 ', link('https://jasoncartwright.com/', 'Jason Cartwright')),
       el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),

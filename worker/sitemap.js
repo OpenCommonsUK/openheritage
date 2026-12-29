@@ -28,8 +28,8 @@ export const pagesSitemap = ({ places, nations, organisations }) =>
   ]);
 
 // A place, and everything in it that has a page. `pages` is its pages.json, or nothing if that hasn't been published.
-export function placeSitemap(id, pages) {
+export function placeSitemap(id, pages, history) {
   const { things = {}, walks = {}, sources } = pages || {};
-  const inside = [...Object.keys(things), ...Object.keys(walks).map((walk) => `walk/${walk}`), ...(sources ? ['sources'] : [])];
+  const inside = [...Object.keys(things), ...Object.keys(walks).map((walk) => `walk/${walk}`), ...(sources ? ['sources'] : []), ...(history ? ['history'] : [])];
   return urls([`/place/${id}`, ...inside.map((name) => `/place/${id}/${name}`)]);
 }

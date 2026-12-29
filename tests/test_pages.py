@@ -41,7 +41,7 @@ def test_a_place_holds_its_things_and_its_data(made):
     held = {thing["name"] for thing in place["containsPlace"]}
     assert {"Carburton Lodges", "Clumber Lake", "Site of Clumber House"} <= held
     assert "History Walk" not in held  # a walk isn't a place
-    assert len(data["distribution"]) == 8 and len(model["encoding"]) == 2
+    assert len(data["distribution"]) == 9 and len(model["encoding"]) == 2
 
 
 def test_the_sources_page_is_about_the_data(made):

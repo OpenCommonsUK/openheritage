@@ -88,6 +88,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 data/places.geojson                    every place, one line each, in order of id
 data/organisations.json                who looks after them, in order of id
 data/sources.json                      sources that many places use, in order of name
+data/history.json                      corrections to what the history pages say
 data/models/places/<slug>/
   README.md                            which file is which building (made)
   place.json                           what the build needs to know, and the order of the guide
@@ -319,7 +320,8 @@ A new field that can be left out needs none of this. See [docs/formats.md](docs/
    ```
 
    For a change to a few buildings, add their names. Look at every picture in `build/screenshots/<slug>/` before you go on. Then push your branch, and run the same line with only `--send` after the place. That puts the pictures on GitHub without leaving them in the branch, and writes `pull-request.md` beside them. Paste what is in it under "What it looks like". If `--send` can't push, ask the person to drop the pictures into the pull request in a web browser. Never commit them.
-7. Add your best photograph beside the model too, from `beside` or `preview`, and when you change a building, take its screenshot again.
+7. **Write one plain sentence under "For its history page"**, for visitors who know nothing of the code, such as "The chapel has its spire again." It goes on `openheritage.uk/place/<slug>/history` with your screenshots.
+8. Add your best photograph beside the model too, from `beside` or `preview`, and when you change a building, take its screenshot again.
 
 ### After you send it
 

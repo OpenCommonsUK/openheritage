@@ -24,6 +24,7 @@ FILES = {
     "guide.geojson": "Gardens, avenues, lakes and views",
     "plants.geojson": "Every tree and plant, and how sure we are of each",
     "credits.json": "Sources, photographs and their licences",
+    "history.json": "Every change to the model, when it was made and by whom",
     "buildings.glb": "3D model of the buildings that stand today",
     "former-buildings.glb": "3D model of the buildings that are no longer there",
 }
