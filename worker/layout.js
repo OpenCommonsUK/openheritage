@@ -57,8 +57,8 @@ export const searchBox = (label, value = '') =>
 
 // `head` goes in the head and `bar` links the OpenCommons sites. A page with a big search box of its own leaves out the one at
 // the top. A `full` page fills the window and has no footer. `results` is how
-// many places a search found, which fivebar counts.
-export const layout = ({ title, description, head = '', bar, main, home, ownSearch = home, full, results }) => {
+// many places a search found, and `status` the page's own if it isn't 200, which fivebar counts.
+export const layout = ({ title, description, head = '', bar, main, home, ownSearch = home, full, results, status }) => {
   const mark = 'Open<span>Heritage</span>';
   return `<!doctype html>
 <html lang="en-GB">
@@ -73,7 +73,7 @@ ${FAVICON}
 <link rel="preload" href="https://opencommons.uk/shared/fonts/InterVariable.woff2?v=2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="https://opencommons.uk/shared/opencommons.css" />
 <link rel="stylesheet" href="${versioned('/css/page.css')}" />
-<script async data-domain="openheritage.uk"${results == null ? '' : ` data-search-results="${results}"`} src="https://fiveb.ar/js/tally.js"></script>
+<script async data-domain="openheritage.uk"${results == null ? '' : ` data-search-results="${results}"`}${status ? ` data-status="${status}"` : ''} src="https://fiveb.ar/js/tally.js"></script>
 ${head}
 <script type="speculationrules">${AHEAD}</script>
 </head>

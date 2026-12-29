@@ -1,7 +1,7 @@
 // The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
 import { listing } from '../site/js/credits.js';
 import { versioned } from './files.js';
-import { PAGE, byName, inNation, lookedAfterBy, otherNames, search, slugOf } from './list.js';
+import { PAGE, byName, inNation, lookedAfterBy, near, otherNames, search, slugOf } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, layout, link, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -53,6 +53,18 @@ const jsonLd = (value) =>
   `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
 const data = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
 
+// Places with a model, and the pictures of those that have one in site/img/places/, whose ids are in `pictures`.
+const models = (places, pictures) => `<ul class="modelled">
+    ${places
+      .map(
+        (p) => `<li>
+      ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
+      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p></div>
+    </li>`,
+      )
+      .join('\n    ')}
+  </ul>`;
+
 // `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/img/places/.
 export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
@@ -74,16 +86,7 @@ export function home(all, bar, picked, pictures) {
     ${organisations.map((o) => `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${count(o.places)}</span></li>`).join('\n    ')}
   </ul>
   <h2>Places in 3D</h2>
-  <ul class="modelled">
-    ${picked
-      .map(
-        (p) => `<li>
-      ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
-      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p></div>
-    </li>`,
-      )
-      .join('\n    ')}
-  </ul>
+  ${models(picked, pictures)}
   ${modelled > picked.length ? `<p><a href="/places/3d">See all ${many(modelled)} in 3D</a></p>` : ''}
 </div>
 <aside class="stats-column">
@@ -152,6 +155,44 @@ ${found.length ? paged(found, url) : ''}`;
     main,
     ownSearch: true,
     results: query ? found.length : null,
+  });
+}
+
+const GUESSES = 5; // the most things that a page that isn't there offers instead
+
+// For an address with nothing at it. It offers what the address seems to be about or, if that can't be told, the `picked` places.
+export function notFound(all, bar, url, picked, pictures) {
+  const guesses = all ? near(all, url.pathname, GUESSES) : [];
+  const places = guesses.filter((one) => all.byId.get(one.id) === one);
+  const groups = guesses
+    .filter((one) => !places.includes(one))
+    .map((one) => {
+      const kind = all.nations.includes(one) ? 'nation' : 'organisation';
+      return `<li><div><b>${link(`/${kind}/${one.id}`, one.name)}</b><p>${many(one.places)}</p></div></li>`;
+    });
+  const offered = guesses.length
+    ? `<h2>Were you looking for…</h2>
+${groups.length ? `<ul class="places">${groups.join('')}</ul>` : ''}
+${places.length ? rows(places) : ''}`
+    : picked.length
+      ? `<h2>Places in 3D</h2>
+${models(picked, pictures)}`
+      : '';
+  const title = 'Page not found';
+  const main = `${breadcrumb([])}
+<h1>${title}</h1>
+<p class="lede">Nothing stands at this address. The link may be wrong, or the page may have moved.</p>
+${searchBox('Search places')}
+<p>Or see <a href="/places">every place on the map</a>, or go to the <a href="/">front page</a>.</p>
+${offered}`;
+  return layout({
+    title: `${title} - OpenHeritage`,
+    description: 'There is nothing at this address.',
+    head: '<meta name="robots" content="noindex" />',
+    bar,
+    main,
+    ownSearch: true,
+    status: 404,
   });
 }
 
