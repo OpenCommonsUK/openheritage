@@ -44,19 +44,23 @@ module main_house() {
     six_sided(0.35, RIDGE - 0.1, RIDGE);
   }
   material("black-iron") translate([0.9, -0.4, RIDGE - 0.6]) {
-    cylinder(r = 0.1, h = 1.1, $fn = 12);
-    translate([0, 0, 1.15]) cylinder(r1 = 0.2, r2 = 0.12, h = 0.12, $fn = 12);
+    cylinder(r = 0.07, h = 1.1, $fn = 12);
+    translate([0, 0, 1.15]) cylinder(r1 = 0.15, r2 = 0.09, h = 0.12, $fn = 12);
   }
 }
 
-// A porch against one wall, running out to `front`, with a pediment. Its arch is in its front, or right through its sides, or
-// nowhere.
+// A porch against one wall, running out to `front`, with a pediment. `open` says where its arches are.
 module porch(front, open = "front") {
   half = PORCH_WIDTH / 2;
   middle = -(WALL + front) / 2;
   difference() {
     material(STONE) box([-half, -front, -0.5], [half, -WALL + 0.05, PORCH_EAVES]);
-    if (open == "sides") material(STONE) translate([0, middle, 0]) rotate(90) slab(4, 4) translate([0, 0.05]) arch("round", ARCH[0], ARCH[1] - 0.15);
+    // Under the open one is a space with an arch on each of its three outer sides.
+    if (open == "sides") material(STONE) {
+      box([-half + 0.42, -front + 0.42, 0.05], [half - 0.42, -WALL + 0.2, 3.4]);
+      translate([0, -front, 0]) slab(0.62, 1) translate([0, 0.05]) arch("round", ARCH[0], ARCH[1] - 0.15);
+      translate([0, middle, 0]) rotate(90) slab(4, 4) translate([0, 0.05]) arch("round", ARCH[0], ARCH[1] - 0.15);
+    }
     if (open == "front") material(STONE) {
       translate([0, -front, 0]) slab(0.62, 1) translate([0, 0.15]) arch("round", ARCH[0], ARCH[1] - 0.15);
       box([-half + 0.4, -front + 0.6, 0.15], [half - 0.4, -WALL + 0.2, 3.4]);

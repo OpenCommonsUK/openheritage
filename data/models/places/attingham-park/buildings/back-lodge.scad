@@ -12,7 +12,8 @@ TOWER_TOP = 6.65;
 BATTLEMENT = 0.65;
 SIDE = 2.15;             // from the middle to the windows beside the tower
 STONE = "grinshill-stone";
-WALL = "render";
+WALL = "cream-paint";
+FRAME = "render";         // round the windows that are shaped like a flower and a wheel, which is paler
 
 // The window bars of a pointed opening: one down the middle, one across, and two that cross in the head.
 module bars(width, height) material("white-paint") {
@@ -25,7 +26,7 @@ module bars(width, height) material("white-paint") {
 
 // A flat frame standing against the wall, with dark glass and white bars in it.
 module round_window(radius, frame) rotate([90, 0, 0]) {
-  material(WALL) difference() {
+  material(FRAME) difference() {
     cylinder(r = radius + frame, h = 0.08, $fn = 28);
     translate([0, 0, -1]) cylinder(r = radius, h = 2, $fn = 28);
   }
@@ -40,7 +41,7 @@ module round_window(radius, frame) rotate([90, 0, 0]) {
 }
 module leaves(r, out) for (a = [0 : 90 : 270]) rotate(a) translate([out, 0]) circle(r, $fn = 16);
 module quatrefoil() rotate([90, 0, 0]) {
-  material(WALL) linear_extrude(0.08) difference() {
+  material(FRAME) linear_extrude(0.08) difference() {
     leaves(0.24, 0.18);
     leaves(0.135, 0.17);
     circle(0.12);
@@ -97,7 +98,7 @@ module tower() translate([(TOWER[0][0] + TOWER[1][0]) / 2, 0, 0]) {
 }
 
 // A carved stone urn on a square foot.
-module urn() material("weathered-sandstone") {
+module urn() material(STONE) {
   box([-0.36, -0.36, 0], [0.36, 0.36, 0.1]);
   translate([0, 0, 0.1]) turned([[0, 0], [0.24, 0], [0.24, 0.06], [0.1, 0.2], [0.1, 0.32], [0.24, 0.42], [0.35, 0.72], [0.36, 0.9], [0.27, 0.98], [0.27, 1.04], [0.1, 1.16], [0.1, 1.22], [0.05, 1.3], [0.08, 1.38], [0, 1.5]], sides = 16);
 }
@@ -120,7 +121,7 @@ module garden_wall() {
 gable_front();
 tower();
 house([-HALF, STEP - 0.05], [HALF, BACK], 3.5, 5.4, WALL, "slate", along = "y", overhang = 0.18);
-translate([0.45, -1.4, 5]) chimney([1.2, 0.65], 2.4, pots = 1);
+translate([0.45, -1.4, 5]) chimney([1.25, 0.7], 3, pots = 1);
 garden_wall();
 // The lower rooms beside and behind it.
 lean_to([-7.4, -5.6], [-HALF, 2.4], 1.9, 2.4, WALL, "slate", up = "x");

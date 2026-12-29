@@ -44,6 +44,15 @@ BAY = 3.44;
 SILLS = [1.55, 8, 12.25];        // the three rows of windows, and their sizes
 WINDOWS = [[1.75, 3.95], [1.5, 2.4], [1.5, 1.3]];
 PIPES = 3.5 * BAY;               // the iron rainwater pipes
+// The west side of the house, from a photograph: three pairs of windows, with a pair of flat pillars between one and the next.
+SIDE_MIDDLE = -3.8;
+SIDE_WINDOWS = [-11.3, -7.5, -1.75, 1.75, 7.5, 11.3];
+SIDE_PILLARS = [-5.05, -3.75, 3.75, 5.05];
+// The colonnade, from photographs.
+WALK = 0.85;                     // the height of its floor, up a few steps
+COLUMN = 3.9;
+WING_CORNICE = 5.75;             // under the parapet, which has balusters where it bends
+WING_PARAPET = 6.7;
 // The side towards the courtyard, from a photograph. Heights are above the courtyard.
 COURT_FRONT = 32.6;
 COURT_HALF = 15.4;
@@ -129,6 +138,27 @@ module main_walls() {
     // The half-round windows of the basement.
     translate([-WALL_X, FRONT, 0]) for (x = outer) translate([x, 0, 0.05])
       opening("round", 1.35, 0.68, depth = 0.25, fill = "shadow", sides = STONE, ring = STONE, ring_width = 0.2, proud = 0.06);
+    // Both sides of the house. The two tall windows nearest the front are blank.
+    for (side = [-1, 1]) translate([side * WALL_X, SIDE_MIDDLE, 0]) rotate(side * 90) {
+      windows(SIDE_WINDOWS, SILLS[1], WINDOWS[1]);
+      windows(SIDE_WINDOWS, SILLS[2], WINDOWS[2]);
+      windows([for (y = SIDE_WINDOWS) if (y > -7) y * side], SILLS[0], WINDOWS[0], hood = true);
+      for (y = SIDE_WINDOWS) if (y < -7) translate([y * side, 0, SILLS[0]])
+        opening("flat", WINDOWS[0][0], WINDOWS[0][1], depth = 0.14, fill = STONE, sides = STONE, ring = STONE, ring_width = 0.24, proud = 0.06);
+      for (y = SIDE_WINDOWS) translate([y, 0, 0.05])
+        opening("round", 1.35, 0.68, depth = 0.25, fill = "shadow", sides = STONE, ring = STONE, ring_width = 0.2, proud = 0.06);
+    }
+  }
+  for (side = [-1, 1]) translate([side * WALL_X, SIDE_MIDDLE, 0]) rotate(side * 90) {
+    hoods(SIDE_WINDOWS, SILLS[0], WINDOWS[0]);
+    material(STONE) for (y = SIDE_PILLARS) {
+      box([y - 0.42, -0.2, FLOOR], [y + 0.42, 0.1, 13.3]);
+      box([y - 0.55, -0.32, 12.7], [y + 0.55, 0.1, 13.3]);
+      box([y - 0.52, -0.28, FLOOR], [y + 0.52, 0.1, FLOOR + 0.35]);
+    }
+    material(STONE) for (y = [-4.4, 4.4]) box([y - 1.3, -0.4, 13.3], [y + 1.3, 0.1, 13.75]);
+    material("black-iron") translate([0, -0.12, 0]) cylinder(r = 0.075, h = 13.2, $fn = 8);
+    material("black-iron") box([-0.24, -0.34, 13.2], [0.24, 0.05, 13.6]);
   }
   translate([-WALL_X, FRONT, 0]) hoods(outer, SILLS[0], WINDOWS[0]);
   // The fanlight over the door, and plain panels over the windows beside it.
@@ -239,20 +269,56 @@ module gallery() {
 BEND = [[-23, 13.2], [5.4, 10]];
 function bend(a, out = 0) = BEND[0] + [(BEND[1][0] - out) * sin(a), (BEND[1][1] - out) * cos(a)];
 
+// The ground plan of a piece of the parapet that follows the bend, between two angles.
+module round_strip(from, to, outer, inner) polygon(concat([for (i = [0 : 6]) bend(from + (to - from) * i / 6, outer)],
+  [for (i = [6 : -1 : 0]) bend(from + (to - from) * i / 6, inner)]));
+
 module wings() mirrored() {
   far = -PAVILION[0] - 0.1;
   // The colonnade: a flat roof on columns, in front of a plain wall. It bends towards the house at its end.
   curve = [for (i = [0 : 10]) bend(9 * i)];
   floor_plan = concat([[far, WING_WALL], [far, WING_FRONT]], curve, [[-15.7, 13.2], [-15.7, WING_WALL]]);
-  material(STONE) translate([0, 0, -0.8]) linear_extrude(1.05) polygon(floor_plan);
-  material(STONE) translate([0, 0, WING_TOP - 1.2]) linear_extrude(0.85) polygon(floor_plan);
-  material(STONE) translate([0, 0, WING_TOP - 0.4]) linear_extrude(0.25) offset(delta = 0.3) polygon(floor_plan);
-  material(STONE) translate([0, 0, WING_TOP - 0.2]) linear_extrude(0.2) polygon(floor_plan);
-  material("lead") translate([0, 0, WING_TOP - 0.1]) linear_extrude(0.13) offset(delta = -0.2) polygon(floor_plan);
-  material(STONE) box([far, WING_WALL - 0.1, -0.8], [-15, WING_WALL + 0.5, WING_TOP - 0.3]);
-  material("grinshill-stone") box([-16.4, 13.1, -0.8], [-15.6, WING_WALL, WING_TOP - 0.3]);
-  for (i = [0 : 6]) translate([-39.4 + i * 2.68, WING_FRONT + 0.45, 0.25]) small_column(WING_TOP - 1.4);
-  for (a = [28, 58, 88]) translate(concat(bend(a, 0.45), 0.25)) small_column(WING_TOP - 1.4);
+  material(STONE) translate([0, 0, -0.8]) linear_extrude(WALK + 0.8) polygon(floor_plan);
+  material(STONE) translate([0, 0, WALK - 0.16]) linear_extrude(0.18) offset(delta = 0.06) polygon(floor_plan);
+  material(STONE) translate([0, 0, WALK + COLUMN]) linear_extrude(WING_CORNICE - WALK - COLUMN - 0.1) polygon(floor_plan);
+  material(STONE) translate([0, 0, WALK + COLUMN + 0.42]) linear_extrude(0.1) offset(delta = 0.06) polygon(floor_plan);
+  material(STONE) translate([0, 0, WING_CORNICE - 0.25]) linear_extrude(0.25) offset(delta = 0.32) polygon(floor_plan);
+  material("lead") translate([0, 0, WING_CORNICE - 0.1]) linear_extrude(0.15) offset(delta = -0.2) polygon(floor_plan);
+  material("lead") box([far, WING_FRONT + 0.3, WING_CORNICE], [BEND[0][0], WING_WALL, 6.2]);
+  material(STONE) box([far, WING_FRONT, WING_CORNICE - 0.05], [BEND[0][0] + 0.05, WING_FRONT + 0.35, WING_PARAPET]);
+  material(STONE) box([far, WING_FRONT - 0.07, WING_PARAPET - 0.14], [BEND[0][0] + 0.05, WING_FRONT + 0.42, WING_PARAPET]);
+  // Round the bend, the parapet has four rows of balusters.
+  material(STONE) {
+    translate([0, 0, WING_CORNICE - 0.05]) linear_extrude(0.2) round_strip(0, 90, 0, 0.35);
+    translate([0, 0, WING_PARAPET - 0.16]) linear_extrude(0.16) round_strip(0, 90, -0.07, 0.42);
+    for (a = [[0, 7], [21, 26], [40, 45], [59, 64], [78, 90]]) translate([0, 0, WING_CORNICE]) linear_extrude(WING_PARAPET - WING_CORNICE - 0.1) round_strip(a[0], a[1], 0.03, 0.32);
+    for (a = [7, 26, 45, 64], k = [0.5 : 5.5]) translate(concat(bend(a + k * 14 / 6, 0.17), WING_CORNICE + 0.1)) turned([[0.07, 0], [0.12, 0.2], [0.05, 0.5], [0.08, 0.72]], sides = 6);
+  }
+  material(STONE) box([far, WING_WALL - 0.1, -0.8], [-15, WING_WALL + 0.5, WING_CORNICE]);
+  material(STONE) box([-16.4, 13.1, -0.8], [-15.6, WING_WALL, WING_CORNICE]);
+  STRAIGHT = [for (i = [0 : 6]) -39.4 + i * 2.68];
+  AROUND = [20, 40, 58, 74];
+  for (x = STRAIGHT) translate([x, WING_FRONT + 0.4, WALK]) small_column(COLUMN);
+  for (a = AROUND) translate(concat(bend(a, 0.4), WALK)) rotate(-a) small_column(COLUMN);
+  // The last bay is walled in, with a window.
+  openings() {
+    material(STONE) box([-17.75, 13, WALK - 0.1], [-16.9, 15.5, WALK + COLUMN + 0.1]);
+    translate([-17.75, 14.15, WALK + 0.75]) rotate(-90) opening("flat", 1.15, 2.4, depth = 0.15, fill = "sash-window", sides = STONE, sill = STONE);
+  }
+  // Iron railings between the columns, but for the two bays with steps.
+  railing([for (x = STRAIGHT) [x, WING_FRONT + 0.4, WALK]]);
+  railing([for (a = [0, 10, 20, 30, 40, 49, 58]) concat(bend(a, 0.4), WALK)]);
+  material(STONE) for (i = [0 : 3]) {
+    box([-41.5, WING_FRONT - 0.35 * (i + 1), -0.6], [-39.8, WING_FRONT + 0.05, WALK - 0.19 * (i + 1)]);
+    translate(concat(bend(66), 0)) rotate(-66 - 8) box([-0.95, 0, -0.6], [0.95, 0.35 * (i + 1), WALK - 0.19 * (i + 1)]);
+  }
+  // Small trees in tubs along the walk.
+  for (at = [[-37.9, 23.95], [-32.5, 23.95], [-29.9, 23.95], [-27.2, 23.95], [-19.8, 20.5]]) translate([at[0], at[1] + 0.3, WALK]) {
+    material("white-paint") box([-0.32, -0.32, 0], [0.32, 0.32, 0.6]);
+    material("hedge") translate([0, 0, 1.15]) dome(0.5, 0.55, sides = 9, rings = 3);
+    material("hedge") translate([0, 0, 1.16]) mirror([0, 0, 1]) dome(0.5, 0.45, sides = 9, rings = 3);
+    material("timber") box([-0.04, -0.04, 0.5], [0.04, 0.04, 1.2]);
+  }
   // The range behind it, of brick with stone bands, and windows to the courtyard.
   openings() {
     house([far, WING_WALL + 0.3], [-COURT_HALF + 0.1, WING_BACK], WING_EAVES, WING_RIDGE, walls = "brick", roof = "slate", overhang = 0.12, base = -2.6);
@@ -272,6 +338,7 @@ module wings() mirrored() {
 module small_column(height) material(STONE) {
   box([-0.34, -0.34, 0], [0.34, 0.34, 0.14]);
   turned([[0.31, 0.13], [0.31, 0.24], [0.25, 0.3], [0.21, height - 0.3], [0.24, height - 0.28], [0.24, height - 0.2], [0.33, height - 0.1]], sides = 12);
+  for (side = [-1, 1]) translate([side * 0.27, 0, height - 0.2]) rotate([90, 0, 0]) cylinder(r = 0.1, h = 0.5, center = true, $fn = 10);
   box([-0.35, -0.35, height - 0.12], [0.35, 0.35, height + 0.05]);
 }
 
@@ -328,7 +395,16 @@ module pavilion() {
       translate([0, 0, 0.9]) opening("flat", 1.5, 3.6, depth = 0.2, fill = "sash-window", sides = STONE);
       translate([0, 0, 6]) opening("flat", 1.5, 1.3, depth = 0.2, fill = "sash-window", sides = STONE);
     }
+    // The outer side: a tall blank arch at each end, and a window over a door between them.
+    translate([to[0], 0, 0]) {
+      for (y = [25.7, 37.2]) translate([0, y, 0.45]) rotate(90) opening("round", 2.3, 6.9, depth = 0.14, fill = STONE, sides = STONE);
+      translate([0, 31.4, 5.7]) rotate(90) opening("flat", 1, 1.7, depth = 0.2, fill = "sash-window", sides = STONE);
+      translate([0, 31.4, 0.45]) rotate(90) opening("flat", 1.1, 3.2, depth = 0.2, fill = "sash-window", sides = STONE);
+    }
   }
+  translate([to[0] - 0.14, 37.2, 0.45]) rotate(90) material("door") box([-0.55, -0.05, 0], [0.55, 0.05, 2.6]);
+  material(STONE) box([to[0] - 0.1, from[1], 5.1], [to[0] + 0.06, to[1], 5.28]);
+  for (x = [-4.35, -1.45, 1.45, 4.35]) railing([[middle + x - 0.75, from[1] - 0.08, 0.9], [middle + x + 0.75, from[1] - 0.08, 0.9]]);
   // Five flat pillars the full height of the front.
   material(STONE) for (x = [-6.2, -2.9, 0, 2.9, 6.2]) {
     box([middle + x - 0.45, from[1] - 0.18, 0.4], [middle + x + 0.45, from[1] + 0.1, PAVILION_CORNICE - 0.8]);

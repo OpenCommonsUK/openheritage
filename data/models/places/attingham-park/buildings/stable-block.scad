@@ -45,6 +45,11 @@ STONE = "grinshill-stone";
 ARCADE = 2.7;                    // from one arch to the next
 MIDDLE_HALF = 2.9;
 
+// The west front, from a photograph of its northern end: blank brick arches with a small window in each.
+WEST_ARCHES = [for (i = [0 : 4]) 7.6 + i * 4.3, for (i = [0 : 4]) -5.8 - i * 4.3];
+// The doorway in the middle of the north side of the yard, from a photograph.
+DOORWAY = [-0.55, 2.1, 5.3, 6.5];    // its middle, half its width, and the heights of its sides and its point
+
 function middle(a, b) = (a + b) / 2;
 
 // A hipped roof over a rectangle, with no walls.
@@ -80,6 +85,11 @@ module ranges() {
       yard_window(0, 3.85, [1.1, 1]);
     }
     for (i = [0 : 15]) translate([YARD[0][0], -24.4 + 3.3 * i, 0]) rotate(90) yard_window(0, 1.1, [0.95, 2.6]);
+    // The north side of the yard, and the west front.
+    for (side = [-1, 1], x = [4.2, 7.3, 10.4, 13.4]) translate([DOORWAY[0] + side * x, YARD[1][1], 0]) yard_window(0, 1.1, [1.15, 2.2]);
+    for (y = WEST_ARCHES) translate([WEST + 0.3, y, 0]) rotate(-90) {
+      translate([0, 0, 0.35]) opening("round", 3.1, 4.1, depth = 0.12, fill = "brick", sides = "brick", ring = "brick", ring_width = 0.22, proud = 0.02);
+    }
     for (y = [-14.8, -18.1, -21.4, -24.7]) translate([YARD[1][0], y, 0]) rotate(-90) {
       yard_window(0, 1.2, [1.1, 1.6]);
       yard_window(0, 3.85, [1.1, 1]);
@@ -87,6 +97,27 @@ module ranges() {
   }
   material(STONE) box([WEST + 2, YARD[0][1] - 0.1, 3.45], [EAST - 2, YARD[0][1] + 0.05, 3.6]);
   material(STONE) box([YARD[1][0] - 0.05, YARD[0][1], 3.45], [YARD[1][0] + 0.1, HOUSE[0][1], 3.6]);
+  for (y = WEST_ARCHES) translate([WEST + 0.42, y, 0]) rotate(-90) {
+    material("sash-window") box([-0.48, -0.03, 0.85], [0.48, 0.05, 2.25]);
+    material("brick-lintel") box([-0.62, -0.02, 2.25], [0.62, 0.05, 2.5]);
+  }
+  material(STONE) for (y = [[CORNERS[0][1][1], -3.3], [5, CORNERS[2][0][1]]]) {
+    box([WEST + 0.24, y[0], 2.9], [WEST + 0.5, y[1], 3.04]);
+    box([WEST + 0.2, y[0], -0.5], [WEST + 0.5, y[1], 0.35]);
+  }
+  // A stone doorway with a pediment, on the north side of the yard.
+  openings() {
+    material(STONE) translate([DOORWAY[0], YARD[1][1], 0]) slab(1.5, 0.25)
+      polygon([[-DOORWAY[1], -0.5], [DOORWAY[1], -0.5], [DOORWAY[1], DOORWAY[2]], [0, DOORWAY[3]], [-DOORWAY[1], DOORWAY[2]]]);
+    translate([DOORWAY[0], YARD[1][1] - 0.25, 0]) opening("round", 1.7, 3.3, depth = 0.3, fill = "shadow", sides = STONE, ring = STONE, ring_width = 0.25);
+  }
+  material("door") translate([DOORWAY[0], YARD[1][1], 0]) box([-0.8, -0.03, 0], [0.8, 0.1, 2.3]);
+  material(STONE) translate([DOORWAY[0], YARD[1][1], 0]) {
+    slab(1.5, 0.5) polygon([[-DOORWAY[1] - 0.3, DOORWAY[2] - 0.05], [-DOORWAY[1] - 0.3, DOORWAY[2] + 0.2], [0, DOORWAY[3] + 0.3], [DOORWAY[1] + 0.3, DOORWAY[2] + 0.2], [DOORWAY[1] + 0.3, DOORWAY[2] - 0.05],
+      [DOORWAY[1] - 0.5, DOORWAY[2] - 0.05], [0, DOORWAY[3] - 0.15], [-DOORWAY[1] + 0.5, DOORWAY[2] - 0.05]]);
+    box([-DOORWAY[1] - 0.25, -0.45, DOORWAY[2] - 0.2], [DOORWAY[1] + 0.25, 0, DOORWAY[2]]);
+  }
+  material("slate") translate([DOORWAY[0], YARD[1][1] + 0.1, 0]) slab(3.4) polygon([[-DOORWAY[1] - 0.3, DOORWAY[2]], [DOORWAY[1] + 0.3, DOORWAY[2]], [0, DOORWAY[3] + 0.25]]);
   // The middle of the west side stands up in a parapet.
   material("brick") box([WEST - 0.1, -3.3, -0.5], [WEST + 1.2, 5, RIDGE + 0.05]);
   material("slate") box([WEST + 1, -3.1, EAVES], [WEST + 4.2, 4.8, RIDGE - 0.1]);
@@ -94,7 +125,22 @@ module ranges() {
 module corners() for (c = CORNERS) {
   material("brick") box([c[0][0], c[0][1], -0.5], [c[1][0], c[1][1], CORNER_WALL - 0.25]);
   material(STONE) box([c[0][0] - 0.2, c[0][1] - 0.2, CORNER_WALL - 0.3], [c[1][0] + 0.2, c[1][1] + 0.2, CORNER_WALL]);
-  hipped(c[0], c[1], CORNER_WALL, CORNER_TOP);
+  hipped(c[0] + [0.5, 0.5], c[1] - [0.5, 0.5], CORNER_WALL, CORNER_TOP);
+}
+// The two corners of the west front are faced with stone on that side, and have a parapet.
+module west_corners() for (c = [CORNERS[0], CORNERS[2]]) let (half = (c[1][1] - c[0][1]) / 2) translate([c[0][0], middle(c[0][1], c[1][1]), 0]) rotate(-90) {
+  openings() {
+    material(STONE) box([-half - 0.02, -0.12, -0.5], [half + 0.02, 0.4, CORNER_WALL - 0.2]);
+    translate([0, -0.12, 1.3]) opening("flat", 1.25, 2.15, depth = 0.15, fill = "sash-window", sides = STONE, sill = STONE);
+    translate([0, -0.12, 4.75]) opening("flat", 1.25, 1.3, depth = 0.15, fill = "sash-window", sides = STONE);
+  }
+  material(STONE) {
+    for (side = [-1, 1]) box([side * (half - 0.9) - 0.92, -0.22, -0.5], [side * (half - 0.9) + 0.92, 0, CORNER_WALL - 0.3]);
+    box([-half - 0.1, -0.3, 4.5], [half + 0.1, 0, 4.65]);
+    box([-half - 0.12, -0.32, -0.5], [half + 0.12, 0, 0.4]);
+    box([-half - 0.15, -0.32, CORNER_WALL - 0.75], [half + 0.15, 0, CORNER_WALL - 0.62]);
+    box([-half - 0.02, -0.12, CORNER_WALL - 0.1], [half + 0.02, 0.35, CORNER_WALL + 0.45]);
+  }
 }
 module gate() {
   openings() {
@@ -173,6 +219,7 @@ module low_rooms() {
 
 ranges();
 corners();
+west_corners();
 gate();
 east_house();
 coach_house();

@@ -212,7 +212,7 @@ A square bar between two points in the air, each [x, y, z].
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
-| `mixed-sandstone` | Purplish red and grey sandstone blocks, mixed together and weathered |
+| `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
 | `paving` | Stone paving |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |

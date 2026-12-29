@@ -19,6 +19,7 @@ PORCH_EAVES = 2.8;
 PORCH_RIDGE = 4.6;
 STONE = "mixed-sandstone";
 TRIM = "grinshill-stone";
+GREY = "weathered-stone";    // the buttresses that were added later, and the battlements
 ROOF = "brown-clay-tile";
 
 function middle(i) = (TOWER[0][i] + TOWER[1][i]) / 2;
@@ -36,7 +37,10 @@ module tower() {
       block(0, STAGES[1] - 0.1, TOWER_TOP - 1.4);
     }
     for (k = [0 : 3]) side_of_tower(k) translate([0, 0, BELFRY[0]]) opening("pointed", BELFRY[1], BELFRY[2], depth = 0.35, fill = "louvres", sides = STONE, ring = STONE, ring_width = 0.3, proud = 0.12);
-    side_of_tower(2, -0.12) for (x = [-0.36, 0.36]) translate([x, 0, 10.5]) opening("round", 0.5, 1.9, depth = 0.25, fill = "louvres", sides = STONE);
+    // The round-headed door and the tall slit above it on the west side.
+    side_of_tower(3, -0.3) translate([0, 0, 0.1]) opening("round", 1.35, 3.1, depth = 0.25, fill = "shadow", sides = STONE, ring = STONE, ring_width = 0.25);
+    side_of_tower(3, -0.3) translate([0, 0, 4]) opening("round", 0.45, 3.2, depth = 0.15, fill = "shadow", sides = STONE);
+    for (k = [0, 2]) side_of_tower(k, -0.12) for (x = [-0.36, 0.36]) translate([x, 0, 10.5]) opening("round", 0.5, 1.9, depth = 0.25, fill = "louvres", sides = STONE);
   }
   // The stone bar between the two halves of each bell opening.
   for (k = [0 : 3]) side_of_tower(k) material(TRIM) {
@@ -44,24 +48,22 @@ module tower() {
     for (side = [-1, 1]) bar([0, 0.2, BELFRY[0] + 1.35], [side * 0.6, 0.2, BELFRY[0] + 2.1], 0.12);
   }
   material(STONE) {
-    // Buttresses that clasp the corners, and step back as they climb.
-    for (x = [0, 1], y = [0, 1]) translate([TOWER[x][0], TOWER[y][1], 0]) mirror([x, 0, 0]) mirror([0, y, 0]) {
-      box([-0.75, -0.75, -0.5], [1.3, 1.3, 3.2]);
+    // Shallow strips at the corners, which step back as they climb, and a foot that spreads out.
+    for (x = [0, 1], y = [0, 1]) translate([TOWER[x][0], TOWER[y][1], 0]) mirror([x, 0, 0]) mirror([0, y, 0])
+      for (step = [[0.42, 1.5, -0.5, STAGES[0]], [0.24, 1.4, STAGES[0] - 0.1, STAGES[1]], [0.1, 1.2, STAGES[1] - 0.1, 16.4]])
+        box([-step[0], -step[0], step[2]], [step[1], step[1], step[3]]);
+    difference() {
       hull() {
-        box([-0.75, -0.75, 3.1], [1.3, 1.3, 3.2]);
-        box([-0.5, -0.5, 3.5], [1.2, 1.2, 3.6]);
+        block(0.8, -0.5, 0.1);
+        block(0.3, 0.7, 0.8);
       }
-      box([-0.5, -0.5, 3.5], [1.2, 1.2, 10]);
-      hull() {
-        box([-0.5, -0.5, 9.9], [1.2, 1.2, 10]);
-        box([-0.25, -0.25, 10.5], [1.1, 1.1, 10.6]);
-      }
-      box([-0.25, -0.25, 10.5], [1.1, 1.1, 16.2]);
+      side_of_tower(3) box([-0.65, -2, 0.1], [0.65, 0.4, 3]);
     }
-    block(0.42, STAGES[0] - 0.12, STAGES[0]);
-    block(0.24, STAGES[1] - 0.1, STAGES[1] + 0.05);
+    block(0.46, STAGES[0] - 0.12, STAGES[0]);
+    
   }
   material(TRIM) {
+    block(0.3, STAGES[1] - 0.06, STAGES[1] + 0.08);
     // The band of carving under the battlements, and the battlements.
     block(0.2, TOWER_TOP - 2.05, TOWER_TOP - 1.9);
     block(0.06, TOWER_TOP - 1.95, TOWER_TOP - 1.3);
@@ -106,11 +108,21 @@ module body() {
       for (x = [-11.9, -16.7]) translate([x, 0, 2.7]) opening("pointed", 1.45, 2.5, depth = 0.3, fill = "leaded-window", sides = STONE, ring = STONE, ring_width = 0.25);
       translate([-5.3, 0, 3.7]) opening("round", 0.3, 0.9, depth = 0.25, fill = "shadow", sides = STONE);
     }
+    translate([0, NAVE[0][1], 0]) {
+      translate([4.9, 0, 1.9]) opening("pointed", 2.2, 3.7, depth = 0.35, fill = "tracery-window", sides = TRIM, ring = STONE, ring_width = 0.25);
+      for (x = [13.4, 17.2]) translate([x, 0, 2.3]) opening("pointed", 1.3, 2.5, depth = 0.3, fill = "leaded-window", sides = STONE, ring = STONE, ring_width = 0.25);
+      translate([11.4, 0, -0.02]) opening("pointed", 0.95, 2.35, depth = 0.25, fill = "door", sides = STONE, ring = STONE, ring_width = 0.22);
+      translate([(PORCH[0][0] + PORCH[1][0]) / 2, 0, -0.02]) opening("pointed", 1.5, 2.5, depth = 0.4, fill = "door", sides = STONE);
+    }
   }
   // The bar down the middle of each chancel window.
   for (x = [11.9, 16.7]) material(STONE) box([x - 0.08, NAVE[1][1] - 0.3, 2.7], [x + 0.08, NAVE[1][1] - 0.02, 5]);
+  for (x = [13.4, 17.2]) material(STONE) box([x - 0.08, NAVE[0][1] + 0.02, 2.3], [x + 0.08, NAVE[0][1] + 0.3, 4.6]);
+  // The buttresses of the south side, both of newer grey stone, and the pipes.
+  for (x = [2.5, 8.4]) translate([x, NAVE[0][1], 0]) material(GREY) buttress(1.3, [[1.5, 2.6], [0.8, 4.8]]);
+  material("black-iron") for (x = [1.4, 14.7]) box([x - 0.05, NAVE[0][1] - 0.12, 0], [x + 0.05, NAVE[0][1], EAVES - 0.2]);
   // The buttresses of the north side: the two on the nave are of newer grey stone.
-  for (b = [[4.2, 1, 5.4, TRIM], [-6.5, 1.15, 5.7, TRIM], [14.6, 0.9, 5, STONE], [8.7, 0.8, 5.4, STONE]])
+  for (b = [[4.2, 1, 5.4, GREY], [-6.5, 1.15, 5.7, GREY], [14.6, 0.9, 5, STONE], [8.7, 0.8, 5.4, STONE]])
     translate([b[0], NAVE[1][1], 0]) rotate(180) material(b[3]) buttress(b[1], [[0.95, b[2] * 0.5], [0.6, b[2] - 0.5]]);
   // Stone along the edge of the east gable, and iron pipes.
   material(TRIM) translate([CHANCEL_END, (NAVE[0][1] + NAVE[1][1]) / 2, 0]) rotate(90) slab(0.35, 0.3) let (half = (NAVE[1][1] - NAVE[0][1]) / 2 + 0.3)
@@ -119,6 +131,69 @@ module body() {
   material("clay-tile") box([NAVE[0][0], (NAVE[0][1] + NAVE[1][1]) / 2 - 0.12, RIDGE - 0.05], [CHANCEL_END - 0.2, (NAVE[0][1] + NAVE[1][1]) / 2 + 0.12, RIDGE + 0.12]);
 }
 
+// The porch: a tiled roof on black timbers, with white panels in the sides and the gable, and an open front.
+module porch() {
+  middle_x = (PORCH[0][0] + PORCH[1][0]) / 2;
+  half = (PORCH[1][0] - PORCH[0][0]) / 2;
+  depth = PORCH[1][1] - PORCH[0][1];
+  translate([middle_x, PORCH[0][1], 0]) {
+    material(TRIM) for (side = [-1, 1]) box([side > 0 ? half - 0.25 : -half, 0, -0.5], [side > 0 ? half : -half + 0.25, depth, 0.6]);
+    for (side = [-1, 1]) {
+      material("white-paint") box([side * (half - 0.12) - 0.03, 0.1, 0.6], [side * (half - 0.12) + 0.03, depth, 1.7]);
+      material("black-iron") {
+        for (y = [0.1 : (depth - 0.2) / 4 : depth]) box([side * (half - 0.12) - 0.07, y - 0.07, 0.6], [side * (half - 0.12) + 0.07, y + 0.07, PORCH_EAVES]);
+        for (z = [0.6, 1.65, PORCH_EAVES - 0.15]) box([side * (half - 0.12) - 0.07, 0, z], [side * (half - 0.12) + 0.07, depth, z + 0.14]);
+        box([side * 0.95 - 0.08, 0, -0.1], [side * 0.95 + 0.08, 0.16, PORCH_EAVES]);
+        bar([side * 0.95, 0.08, 1.9], [side * 0.3, 0.08, PORCH_EAVES - 0.1], 0.14);
+      }
+    }
+    // The gable.
+    material("white-paint") translate([0, 0.08, PORCH_EAVES]) slab(0.06) polygon([[-half + 0.1, 0], [half - 0.1, 0], [0, PORCH_RIDGE - PORCH_EAVES - 0.1]]);
+    material("black-iron") {
+      box([-half, 0, PORCH_EAVES - 0.1], [half, 0.18, PORCH_EAVES + 0.1]);
+      for (x = [-1.2 : 0.3 : 1.2]) box([x - 0.06, 0.02, PORCH_EAVES], [x + 0.06, 0.14, PORCH_RIDGE - 0.12 - abs(x) * (PORCH_RIDGE - PORCH_EAVES) / half]);
+      for (side = [-1, 1]) bar([side * (half + 0.1), 0.02, PORCH_EAVES - 0.05], [0, 0.02, PORCH_RIDGE - 0.05], 0.2);
+    }
+    material(ROOF) translate([0, depth, 0]) slab(0.01, depth + 0.3) let (up = PORCH_RIDGE - PORCH_EAVES)
+      polygon([[-half - 0.3, PORCH_EAVES - 0.3 * up / half], [0, PORCH_RIDGE], [half + 0.3, PORCH_EAVES - 0.3 * up / half], [half + 0.3, PORCH_EAVES + 0.12 - 0.3 * up / half], [0, PORCH_RIDGE + 0.12], [-half - 0.3, PORCH_EAVES + 0.12 - 0.3 * up / half]]);
+  }
+}
+
 tower();
 body();
-house(PORCH[0], PORCH[1], PORCH_EAVES, PORCH_RIDGE, "timber", ROOF, along = "y", overhang = 0.2);
+porch();
+// The stone cross on the east gable.
+material(TRIM) translate([CHANCEL_END, (NAVE[0][1] + NAVE[1][1]) / 2, RIDGE + 0.2]) {
+  box([-0.08, -0.08, 0], [0.08, 0.08, 1]);
+  box([-0.07, -0.32, 0.55], [0.07, 0.32, 0.72]);
+}
+
+// The churchyard on the south side. The round monument, the carved tomb and the nearest stones are where photographs show them.
+// The other headstones are a guess: [x, y, the ground, height, how far it leans].
+HEADSTONES = [[-6.0, -19.7, 0.01, 0.89, 3], [-5.5, -18.8, 0.04, 0.96, 7], [-5.5, -12.9, 0.28, 1.05, 6], [-1.9, -13.2, 0.21, 0.93, -4], [2.4, -14.9, 0.04, 1.06, 3], [4.0, -15.5, 0.02, 1.14, -2], [5.0, -10.6, 0.02, 1.21, 0], [3.4, -9.9, 0.03, 0.74, -3], [1.5, -7.5, 0.08, 1.23, 3], [10.0, -7.8, -0.09, 0.81, -1], [17.6, -7.5, -0.21, 1.19, -5], [-3.0, -10.5, 0.33, 1.12, -3], [6.8, -10.2, -0.03, 1.07, -7], [9.1, -10.4, -0.08, 1.18, 4], [12.2, -10.5, -0.05, 1.05, 2], [15.4, -10.8, -0.11, 0.96, -1], [17.0, -10.4, -0.16, 1.21, -4], [9.9, -13.0, -0.09, 1.14, -4], [17.8, -13.7, -0.16, 1.21, -7], [-6.1, -16.9, 0.06, 1.04, -3], [6.5, -16.9, -0.05, 0.76, 5], [9.8, -16.9, -0.09, 1.12, -1]];
+module churchyard() {
+  for (i = [0 : len(HEADSTONES) - 1]) let (h = HEADSTONES[i]) translate([h[0], h[1], h[2]]) rotate(90 + h[4]) rotate([h[4], 0, 0]) material("weathered-stone") {
+    if (i % 3 == 0) slab(0.06, 0.06) translate([0, -0.3]) arch("round", 0.62, h[3] + 0.3);
+    else if (i % 3 == 1) slab(0.06, 0.06) translate([0, -0.3]) arch("pointed", 0.6, h[3] + 0.3);
+    else slab(0.07, 0.07) translate([0, -0.3]) arch("segmental", 0.7, h[3] + 0.3);
+  }
+  translate([-3.4, -17.0, 0.01]) material("weathered-stone") {
+    box([-0.85, -0.85, -0.3], [0.85, 0.85, 0.25]);
+    box([-0.62, -0.62, 0.2], [0.62, 0.62, 0.5]);
+    turned([[0, 0.5], [0.52, 0.5], [0.52, 0.62], [0.42, 0.7], [0.42, 1.75], [0.5, 1.8], [0.5, 2.05], [0.42, 2.1], [0.42, 2.2], [0, 2.25]], sides = 20);
+  }
+  translate([0.9, -22.4, -0.01]) {
+    material("brick") box([-1.7, -1.3, -0.4], [1.7, 1.3, 0.35]);
+    material("weathered-stone") {
+      box([-1.85, -1.45, 0.35], [1.85, 1.45, 0.5]);
+      box([-1.1, -0.55, 0.5], [1.1, 0.55, 0.66]);
+      box([-1, -0.46, 0.6], [1, 0.46, 1.35]);
+      box([-1.12, -0.58, 1.35], [1.12, 0.58, 1.47]);
+      for (side = [-1, 1], x = [-0.62, 0, 0.62]) translate([x, side * 0.46, 1]) rotate([90, 0, 0]) translate([0, 0, -0.04]) linear_extrude(0.08) difference() {
+        for (a = [0 : 90 : 270]) rotate(a) translate([0.12, 0]) circle(0.17, $fn = 12);
+        for (a = [0 : 90 : 270]) rotate(a) translate([0.12, 0]) circle(0.1, $fn = 12);
+      }
+    }
+  }
+}
+churchyard();
