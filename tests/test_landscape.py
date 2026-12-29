@@ -158,6 +158,15 @@ def garden():
     return garden
 
 
+def test_flowers_in_a_meadow_stand_in_groups_and_the_ground_is_not_dug(garden):
+    bed = next(f for f in garden.features if f["properties"].get("layout", {}).get("pattern") == "drifts")
+    meadow = bed | {"id": "snowdrops", "properties": bed["properties"] | {"kind": "meadow", "plants": [{"plant": "snowdrop"}]}}
+    garden.features = [garden.of_kind("outline")[0], meadow]
+    plants = garden.planting(None, None)
+    assert {plant[0] for plant in plants} == {"snowdrop"} and len(plants) > 10
+    assert not garden.of_kind("bed")
+
+
 def test_plants_stand_in_their_beds(garden):
     plants = garden.planting(None, None)
     left, top, right, bottom = garden.box(garden.of_kind("outline")[0])

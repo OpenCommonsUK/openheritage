@@ -94,9 +94,14 @@ def run(job):
     _single(osm, job.place.library.plants, number, cKDTree(np.c_[x, y]), kind, known)
     for rule in job.settings.get("planting", []):
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
-        name(rule["plant"], (burn(shapes, box, 1)[row, column] > 0) & (height > rule.get("taller_than", 0)), RECORDED)
+        name(rule["plant"], (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height), RECORDED)
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
+
+
+def _tall(rule, height):
+    """Which trees are the height that a `planting` line asks for."""
+    return (height > rule.get("taller_than", 0)) & (height < rule.get("shorter_than", np.inf))
 
 
 def keeps(winter, through, wood):
@@ -112,9 +117,12 @@ def keeps(winter, through, wood):
 
 
 def solid(job, osm):
-    """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens."""
+    """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens.
+
+    A garden with keeps_trees keeps the ones that the survey found.
+    """
     found = [area.buffer(1.5) for area in osm.buildings().values()]
-    found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place)]
+    found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place) if not garden.keeps_trees]
     found += [water.buffer(-1) for water in osm.drawn_water(job.settings, job.extent)]
     return (burn(found, job.extent, 1) > 0) | ndimage.binary_dilation(footprints(job), iterations=1)
 
