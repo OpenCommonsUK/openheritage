@@ -105,7 +105,12 @@
             "description": "How many metres either side of a line. Leave it out for an area."
           },
           "plant": {"type": "string", "description": "A folder in data/models/shared/plants."},
-          "taller_than": {"type": "number", "minimum": 0, "description": "Only trees above this height, in metres."}
+          "taller_than": {"type": "number", "minimum": 0, "description": "Only trees above this height, in metres."},
+          "shorter_than": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Only trees below this height, in metres. It picks out young trees that were planted among old ones."
+          }
         },
         "required": ["osm", "plant"],
         "additionalProperties": false

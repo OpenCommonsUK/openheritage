@@ -45,7 +45,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 - **`water`** lists the OpenStreetMap ids of the lakes, ponds and rivers to draw. Each has to be mapped as an area, so a stream that is only a line can't be one. The laser survey says how high the water is, and a weir on OpenStreetMap parts what is above it from what is below.
 - **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide. The survey of England has waves instead of a sea bed, so a bed is made up below this height, and the ground there is painted from the satellite. Choose satellite pictures taken at low tide, so that they show the beach, and use the height of their shore.
 - **`walks`** are routes that are on OpenStreetMap, each with an id for its address. A long one, such as a national trail, is cut at the edge of the place.
-- **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
+- **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes. `taller_than` and `shorter_than` pick out old trees, or young ones planted among them.
 
 ## Outside England
 
@@ -103,6 +103,7 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 | `outline` | The edge of the garden. There has to be one |
 | `lawn`, `path` | Mown grass, or a path and what it is made of |
 | `bed` | Dug ground, with what grows in it |
+| `meadow` | Flowers in grass or under trees, where the ground isn't dug, such as a drift of snowdrops |
 | `row` | A line of plants, such as espaliers on a wall |
 | `orchard` | Trees in grass. The laser survey says where each one is |
 | `plants` | Single plants, each at a point |
@@ -110,6 +111,7 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **`plants`** lists what grows there. The names are the folders in [data/models/shared/plants](../data/models/shared/plants). `share` says how much of each there is.
 - **`layout`** says how a bed is planted: in `rows`, or in `drifts` that run into each other. `spacing` is in metres.
 - **`front`** is the side of a border that people look from. Low plants go there, and tall ones at the back.
+- **`keeps_trees`**, beside `drawn_as_in`, is for a garden in a wood or among big trees. The trees that the survey found stay, and the ground keeps its own colour outside the lawns, paths and beds. Without it, everything inside the outline is mown grass, and only the plants in the file grow there and for 14 metres around.
 - **Trained fruit** faces to the left of its row as you walk along it. So with a wall on your right, it stands against the wall and faces out.
 - **`drawn_as_in`** is the date of what you drew it from. Beds change from year to year, and nobody can work this out later.
 - **Its name and OpenStreetMap ids** are in `guide.geojson`, under the same id as the garden's file.
