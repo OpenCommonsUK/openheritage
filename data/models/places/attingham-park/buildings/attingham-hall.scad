@@ -51,8 +51,9 @@ SIDE_PILLARS = [-5.05, -3.75, 3.75, 5.05];
 // The colonnade, from photographs.
 WALK = 0.85;                     // the height of its floor, up a few steps
 COLUMN = 3.9;
-WING_CORNICE = 5.75;             // under the parapet, which has balusters where it bends
+WING_CORNICE = 5.75;             // under the parapet
 WING_PARAPET = 6.7;
+BALUSTERS = [7.2, 8.2];          // the foot and the top of the row that stands behind it
 // The side towards the courtyard, from a photograph. Heights are above the courtyard.
 COURT_FRONT = 32.6;
 COURT_HALF = 15.4;
@@ -287,14 +288,9 @@ module wings() mirrored() {
   material("lead") box([far, WING_FRONT + 0.3, WING_CORNICE], [BEND[0][0], WING_WALL, 6.2]);
   material(STONE) box([far, WING_FRONT, WING_CORNICE - 0.05], [BEND[0][0] + 0.05, WING_FRONT + 0.35, WING_PARAPET]);
   material(STONE) box([far, WING_FRONT - 0.07, WING_PARAPET - 0.14], [BEND[0][0] + 0.05, WING_FRONT + 0.42, WING_PARAPET]);
-  // Round the bend, the parapet has four rows of balusters.
-  material(STONE) {
-    translate([0, 0, WING_CORNICE - 0.05]) linear_extrude(0.2) round_strip(0, 90, 0, 0.35);
-    translate([0, 0, WING_PARAPET - 0.16]) linear_extrude(0.16) round_strip(0, 90, -0.07, 0.42);
-    for (a = [[0, 7], [21, 26], [40, 45], [59, 64], [78, 90]]) translate([0, 0, WING_CORNICE]) linear_extrude(WING_PARAPET - WING_CORNICE - 0.1) round_strip(a[0], a[1], 0.03, 0.32);
-    for (a = [7, 26, 45, 64], k = [0.5 : 5.5]) translate(concat(bend(a + k * 14 / 6, 0.17), WING_CORNICE + 0.1)) turned([[0.07, 0], [0.12, 0.2], [0.05, 0.5], [0.08, 0.72]], sides = 6);
-  }
-  material(STONE) box([far, WING_WALL - 0.1, -0.8], [-15, WING_WALL + 0.5, WING_CORNICE]);
+  material(STONE) translate([0, 0, WING_CORNICE - 0.05]) linear_extrude(WING_PARAPET - WING_CORNICE - 0.05) round_strip(0, 90, 0, 0.35);
+  material(STONE) translate([0, 0, WING_PARAPET - 0.14]) linear_extrude(0.14) round_strip(0, 90, -0.07, 0.42);
+  material("cream-render") box([far, WING_WALL - 0.1, -0.8], [-15, WING_WALL + 0.5, WING_CORNICE]);
   material(STONE) box([-16.4, 13.1, -0.8], [-15.6, WING_WALL, WING_CORNICE]);
   STRAIGHT = [for (i = [0 : 6]) -39.4 + i * 2.68];
   AROUND = [20, 40, 58, 74];
@@ -332,8 +328,15 @@ module wings() mirrored() {
   // The link from the house to the range, seen from the courtyard, with a higher wall along it.
   material("brick") box([-14.1, 12.5, -2.6], [-COURT_X, WING_WALL + 1, 4.5]);
   material("lead") box([-14.1, 12.6, 4.4], [-COURT_X - 0.1, WING_WALL + 0.8, 4.55]);
-  material("brick") box([-15.6, 12.5, -2.6], [-14.2, WING_BACK - 0.1, 8.2]);
-  material(STONE) box([-15.68, 12.5, 8.15], [-14.1, WING_BACK - 0.1, 8.4]);
+  // The wall that runs back from the house, higher than the colonnade, with rows of balusters along its top.
+  material(STONE) {
+    box([-15.6, 11.8, -2.6], [-14.2, WING_BACK - 0.1, BALUSTERS[0]]);
+    box([-15.7, 11.8, BALUSTERS[0] - 0.2], [-14.1, WING_BACK - 0.1, BALUSTERS[0] + 0.08]);
+    box([-15.68, 11.8, BALUSTERS[1]], [-15.2, WING_BACK - 0.1, BALUSTERS[1] + 0.2]);
+    for (i = [0 : 6]) let (y = 13.2 + i * 3.1) box([-15.6, y - 0.55, BALUSTERS[0]], [-15.28, y + 0.55, BALUSTERS[1] + 0.05]);
+    for (i = [0 : 5], k = [0 : 6]) translate([-15.44, 13.2 + i * 3.1 + 0.7 + k * 0.283, BALUSTERS[0] + 0.05]) turned([[0.07, 0], [0.12, 0.28], [0.05, 0.65], [0.08, 0.96]], sides = 6);
+  }
+  material(STONE) box([-17.7, 11.8, -0.8], [-15.5, 13.1, WING_CORNICE]);
 }
 module small_column(height) material(STONE) {
   box([-0.34, -0.34, 0], [0.34, 0.34, 0.14]);

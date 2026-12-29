@@ -197,6 +197,7 @@ A square bar between two points in the air, each [x, y, z].
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |
+| `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-timber` | Dark stained timber |

@@ -12,7 +12,7 @@ TOWER_TOP = 6.65;
 BATTLEMENT = 0.65;
 SIDE = 2.15;             // from the middle to the windows beside the tower
 STONE = "grinshill-stone";
-WALL = "cream-paint";
+WALL = "cream-render";
 FRAME = "render";         // round the windows that are shaped like a flower and a wheel, which is paler
 
 // The window bars of a pointed opening: one down the middle, one across, and two that cross in the head.
@@ -98,7 +98,7 @@ module tower() translate([(TOWER[0][0] + TOWER[1][0]) / 2, 0, 0]) {
 }
 
 // A carved stone urn on a square foot.
-module urn() material(STONE) {
+module urn() material("carved-stone") {
   box([-0.36, -0.36, 0], [0.36, 0.36, 0.1]);
   translate([0, 0, 0.1]) turned([[0, 0], [0.24, 0], [0.24, 0.06], [0.1, 0.2], [0.1, 0.32], [0.24, 0.42], [0.35, 0.72], [0.36, 0.9], [0.27, 0.98], [0.27, 1.04], [0.1, 1.16], [0.1, 1.22], [0.05, 1.3], [0.08, 1.38], [0, 1.5]], sides = 16);
 }

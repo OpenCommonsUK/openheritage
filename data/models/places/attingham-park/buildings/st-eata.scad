@@ -19,7 +19,7 @@ PORCH_EAVES = 2.8;
 PORCH_RIDGE = 4.6;
 STONE = "mixed-sandstone";
 TRIM = "grinshill-stone";
-GREY = "weathered-stone";    // the buttresses that were added later, and the battlements
+GREY = "grinshill-stone";    // the buttresses that were added later, and the battlements
 ROOF = "brown-clay-tile";
 
 function middle(i) = (TOWER[0][i] + TOWER[1][i]) / 2;
@@ -172,19 +172,19 @@ material(TRIM) translate([CHANCEL_END, (NAVE[0][1] + NAVE[1][1]) / 2, RIDGE + 0.
 // The other headstones are a guess: [x, y, the ground, height, how far it leans].
 HEADSTONES = [[-6.0, -19.7, 0.01, 0.89, 3], [-5.5, -18.8, 0.04, 0.96, 7], [-5.5, -12.9, 0.28, 1.05, 6], [-1.9, -13.2, 0.21, 0.93, -4], [2.4, -14.9, 0.04, 1.06, 3], [4.0, -15.5, 0.02, 1.14, -2], [5.0, -10.6, 0.02, 1.21, 0], [3.4, -9.9, 0.03, 0.74, -3], [1.5, -7.5, 0.08, 1.23, 3], [10.0, -7.8, -0.09, 0.81, -1], [17.6, -7.5, -0.21, 1.19, -5], [-3.0, -10.5, 0.33, 1.12, -3], [6.8, -10.2, -0.03, 1.07, -7], [9.1, -10.4, -0.08, 1.18, 4], [12.2, -10.5, -0.05, 1.05, 2], [15.4, -10.8, -0.11, 0.96, -1], [17.0, -10.4, -0.16, 1.21, -4], [9.9, -13.0, -0.09, 1.14, -4], [17.8, -13.7, -0.16, 1.21, -7], [-6.1, -16.9, 0.06, 1.04, -3], [6.5, -16.9, -0.05, 0.76, 5], [9.8, -16.9, -0.09, 1.12, -1]];
 module churchyard() {
-  for (i = [0 : len(HEADSTONES) - 1]) let (h = HEADSTONES[i]) translate([h[0], h[1], h[2]]) rotate(90 + h[4]) rotate([h[4], 0, 0]) material("weathered-stone") {
+  for (i = [0 : len(HEADSTONES) - 1]) let (h = HEADSTONES[i]) translate([h[0], h[1], h[2]]) rotate(90 + h[4]) rotate([h[4], 0, 0]) material("bare-rock") {
     if (i % 3 == 0) slab(0.06, 0.06) translate([0, -0.3]) arch("round", 0.62, h[3] + 0.3);
     else if (i % 3 == 1) slab(0.06, 0.06) translate([0, -0.3]) arch("pointed", 0.6, h[3] + 0.3);
     else slab(0.07, 0.07) translate([0, -0.3]) arch("segmental", 0.7, h[3] + 0.3);
   }
-  translate([-3.4, -17.0, 0.01]) material("weathered-stone") {
+  translate([-3.4, -17.0, 0.01]) material("grinshill-stone") {
     box([-0.85, -0.85, -0.3], [0.85, 0.85, 0.25]);
     box([-0.62, -0.62, 0.2], [0.62, 0.62, 0.5]);
     turned([[0, 0.5], [0.52, 0.5], [0.52, 0.62], [0.42, 0.7], [0.42, 1.75], [0.5, 1.8], [0.5, 2.05], [0.42, 2.1], [0.42, 2.2], [0, 2.25]], sides = 20);
   }
   translate([0.9, -22.4, -0.01]) {
     material("brick") box([-1.7, -1.3, -0.4], [1.7, 1.3, 0.35]);
-    material("weathered-stone") {
+    material("grinshill-stone") {
       box([-1.85, -1.45, 0.35], [1.85, 1.45, 0.5]);
       box([-1.1, -0.55, 0.5], [1.1, 0.55, 0.66]);
       box([-1, -0.46, 0.6], [1, 0.46, 1.35]);

@@ -131,8 +131,8 @@ module corners() for (c = CORNERS) {
 module west_corners() for (c = [CORNERS[0], CORNERS[2]]) let (half = (c[1][1] - c[0][1]) / 2) translate([c[0][0], middle(c[0][1], c[1][1]), 0]) rotate(-90) {
   openings() {
     material(STONE) box([-half - 0.02, -0.12, -0.5], [half + 0.02, 0.4, CORNER_WALL - 0.2]);
-    translate([0, -0.12, 1.3]) opening("flat", 1.25, 2.15, depth = 0.15, fill = "sash-window", sides = STONE, sill = STONE);
-    translate([0, -0.12, 4.75]) opening("flat", 1.25, 1.3, depth = 0.15, fill = "sash-window", sides = STONE);
+    translate([0, -0.12, 1.3]) opening("flat", 1.25, 2.15, depth = 0.1, fill = "sash-window", sides = STONE, sill = STONE);
+    translate([0, -0.12, 4.75]) opening("flat", 1.25, 1.3, depth = 0.1, fill = "sash-window", sides = STONE);
   }
   material(STONE) {
     for (side = [-1, 1]) box([side * (half - 0.9) - 0.92, -0.22, -0.5], [side * (half - 0.9) + 0.92, 0, CORNER_WALL - 0.3]);
