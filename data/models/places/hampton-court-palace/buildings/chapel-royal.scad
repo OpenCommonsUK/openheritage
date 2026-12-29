@@ -104,7 +104,7 @@ module east_range() {
       slab(0.05, 0.12) translate([-0.95, 0]) square([1.9, 3.4]);
       box([-1.15, -0.4, 3.3], [1.15, 0, 3.6]);
     }
-    material("door") slab(0.05, 0.16) translate([-0.5, 0]) square([1, 2.2]);
+    material("navy-door") slab(0.05, 0.16) translate([-0.5, 0]) square([1, 2.2]);
     material("lattice-window") slab(0.05, 0.16) translate([-0.4, 2.45]) square([0.8, 0.6]);
   }
   courses("w", 93.3, 38, 62, [8.7]);

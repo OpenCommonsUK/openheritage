@@ -32,9 +32,9 @@ material("cream-paint") {
   box([-HALF[0] - 0.2, -HALF[1] - 0.2, EAVES - 0.5], [HALF[0] + 0.2, -HALF[1] + 0.1, EAVES - 0.32]);
   box([-HALF[0] - 0.42, -HALF[1] - 0.42, EAVES - 0.33], [HALF[0] + 0.42, -HALF[1] + 0.1, EAVES - 0.06]);
 }
-// The terrace wall in front, with a rounded stone top, the paved walk above it, and shrubs and small yews along its foot
-material("brown-brick") box([-27.2, -18.4, -0.4], [27.2, -18.02, 1.05]);
-material("weathered-stone") translate([-27.3, -18.21, 1.02]) rotate([0, 90, 0]) scale([0.75, 1, 1]) rotate(22.5) cylinder(r = 0.29, h = 54.6, $fn = 8);
+// The terrace wall in front, of old dark brick with a rounded stone top gone nearly black, the paved walk above it, and shrubs and small yews along its foot
+material("old-brick") box([-27.2, -18.4, -0.4], [27.2, -18.02, 1.05]);
+material("blackened-stone") translate([-27.3, -18.21, 1.0]) rotate([0, 90, 0]) scale([0.95, 1, 1]) cylinder(r = 0.27, h = 54.6, $fn = 16);
 material("paving") hull() {
   box([-29, -20.7, 0.3], [-28.9, -18.35, 0.76]);
   box([27.9, -20.7, 0.1], [28, -18.35, 0.5]);

@@ -14,8 +14,8 @@ material("black-boards") box([-APART + 0.7, -0.04, 0.05], [APART - 0.7, 0.02, 3.
 // The line where the two doors meet, and a small door in one of them
 material("grey-sandstone") for (y = [-0.115, 0.095]) {
   box([-0.03, y, 0.12], [-0.005, y + 0.015, 3.3]);
-  for (x = [-1.55, -0.65]) box([x, y, 0.2], [x + 0.02, y + 0.015, 2.1]);
-  box([-1.55, y, 2.08], [-0.63, y + 0.015, 2.1]);
+  for (x = [0.63, 1.53]) box([x, y, 0.2], [x + 0.02, y + 0.015, 2.1]);
+  box([0.63, y, 2.08], [1.55, y + 0.015, 2.1]);
 }
 material("black-iron") {
   for (y = [-0.1, 0.02]) {

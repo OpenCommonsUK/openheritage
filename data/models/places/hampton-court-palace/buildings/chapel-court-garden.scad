@@ -23,7 +23,7 @@ for (b = BEDS) translate([0, 0, 0.12]) {
   rail([b[0], b[3]], [b[0], b[1]]);
   material("bronze") box([b[0] + 0.1, b[1] + 0.1, -0.1], [b[2] - 0.1, b[3] - 0.1, 0.2]);
   for (x = [b[0] + 0.4 : 0.55 : b[2] - 0.3], y = [b[1] + 0.4 : 0.55 : b[3] - 0.3]) let (s = (0.26 + 0.12 * abs(sin(x * 131 + y * 77))) * (b == BEDS[2] ? 0.5 : 1))
-    if (min([for (t = concat(TREES, [SPHERE])) norm([x, y] - t)]) > 0.4) material(sin(x * 57 + y * 91) > -0.3 ? "long-grass" : "hedge") translate([x, y, 0.2]) scale([s, s, s * 1.3]) sphere(1, $fn = 6);
+    if (min([for (t = concat(TREES, [SPHERE])) norm([x, y] - t)]) > 0.4) material(sin(x * 57 + y * 91) > -0.3 ? "rough-turf" : "hedge") translate([x, y, 0.2]) scale([s, s, s * 1.3]) sphere(1, $fn = 6);
 }
 for (t = TREES) translate([t[0], t[1], 0.2]) {
   material("dark-timber") cylinder(r = 0.04, h = 1.1, $fn = 6);
