@@ -1,6 +1,53 @@
 // The address and the look of a tag, such as "abbey or priory". The Worker and the map both make links from them.
-const PROPER =
-  /\b(antonine wall|bronze age|edwardian|georgian|hadrian's wall|iron age|neolithic|norman|pictish|roman|saxon|stuart|tudor|victorian|viking)\b/g; // tags are in lower case in the data, names included
+const PROPER = new RegExp(
+  `\\b(${[
+    'antonine wall',
+    'augustinian',
+    'augustus pugin',
+    'beatrix potter',
+    'bronze age',
+    'capability brown',
+    'charles rennie mackintosh',
+    'cistercian',
+    'civil war',
+    'edward i',
+    'edwardian',
+    'edwin lutyens',
+    'french',
+    'george gilbert scott',
+    'georgian',
+    "hadrian's wall",
+    'henry viii',
+    'humphry repton',
+    'iron age',
+    'italian',
+    'jacobite',
+    'james gibbs',
+    'james wyatt',
+    'john nash',
+    'knights hospitaller',
+    'knights templar',
+    'lady anne clifford',
+    'mary queen of scots',
+    'neolithic',
+    'norman',
+    'palladian',
+    'pictish',
+    'robert adam',
+    'robert the bruce',
+    'roman',
+    'saxon',
+    'stuart',
+    'tudor',
+    'victorian',
+    'viking',
+    'welsh',
+    'william adam',
+    'william burges',
+    'william morris',
+  ].join('|')})\\b`,
+  'g',
+); // tags are in lower case in the data, names included
 
 export const tagId = (tag) =>
   tag
@@ -8,4 +55,5 @@ export const tagId = (tag) =>
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-export const tagName = (tag) => tag.replace(PROPER, (name) => name.replace(/(^| )[a-z]/g, (start) => start.toUpperCase()));
+export const tagName = (tag) =>
+  tag.replace(PROPER, (name) => name.replace(/\b(?!(of|the|s)\b)(viii\b|[a-z])/g, (start) => start.toUpperCase()));
