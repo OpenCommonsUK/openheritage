@@ -23,7 +23,8 @@
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "view": {"center": [-0.34251343, 51.40367456], "zoom": 17.6, "pitch": 66, "bearing": 70}
+    "view": {"center": [-0.34251343, 51.40367456], "zoom": 17.6, "pitch": 66, "bearing": 70},
+    "photos": ["commons-54149137"]
   },
   "model": {"file": "hampton-court-bridge.scad", "turn": 66.8}
 }

@@ -24,7 +24,8 @@
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2", "wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
     },
-    "view": {"center": [-0.33680561, 51.40367462], "zoom": 18.4, "pitch": 52, "bearing": 140}
+    "view": {"center": [-0.33680561, 51.40367462], "zoom": 18.4, "pitch": 52, "bearing": 140},
+    "photos": ["commons-193326427"]
   },
   "model": {"file": "chapel-royal.scad", "turn": -8.6}
 }

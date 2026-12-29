@@ -250,11 +250,31 @@ module south_range() {
     turret([0, 0], 1.15, 14.2, [4.6, 8.4]);
     material(LEAD) translate([0, 0, 13.4]) turned([[1.2, 0], [1.15, 0.6], [0.8, 1.4], [0.3, 1.9], [0.05, 2.5]], 8);
   }
+  // Above the Knot Garden
+  windows("s", -36.3, [[2.1, 4.0, 2, 1.3, 3.1, 2], [11.5, 4.0, 2, 1.3, 3.1, 2], [2, 0.5, 2, 1.3, 2.1, 1], [5.7, 0.5, 4, 2.4, 2.1, 1], [9.1, 0.5, 4, 2.4, 2.1, 1], [11.6, 0.5, 2, 1.2, 2.1, 1]]);
+  for (x = [6.2, 8.8]) on_wall("s", -36.3, x) translate([0, 0, 4.0]) tall_sash(1.3, 3);
+  courses("s", -36.3, 0.3, 12.3, [3.1]);
 }
 
 module elizabethan_block() {
   wing([12.4, -43.6], [24.2, -35.7], 13.7, 14.7, "x", "wsn", LEAD);
   turret([12.7, -35.7], 0.9, 15, [4.6, 9.2]);
+  // The west side is in the edge of a photograph of the Knot Garden. The south side is drawn to match it
+  windows("w", 12.4, [for (y = [-38.4, -41.6]) [y, 0.5, 2, 1.3, 2.1, 1]]);
+  for (y = [-38.4, -41.6], z = [4, 8.7]) on_wall("w", 12.4, y) translate([0, 0, z]) tall_sash(1.25, 3);
+  windows("s", -43.6, [for (x = [14.6, 18.3, 22]) [x, 0.5, 2, 1.3, 2.1, 1]]);
+  for (x = [14.6, 18.3, 22], z = [4, 8.7]) on_wall("s", -43.6, x) translate([0, 0, z]) tall_sash(1.25, 3);
+  courses("s", -43.6, 12.4, 24.2, [3.1, 7.8]);
+  courses("w", 12.4, -43.6, -36.3, [3.1, 7.8]);
+}
+
+// A sash window in a wide frame of pale stone, put in where a Tudor one had been
+module tall_sash(width, height) {
+  material(STONE) slab(0.05, 0.1) difference() {
+    translate([-width / 2 - 0.35, -0.35]) square([width + 0.7, height + 0.7]);
+    translate([-width / 2, 0]) square([width, height]);
+  }
+  material("sash-window") slab(0.03, 0.03) translate([-width / 2, 0]) square([width, height]);
 }
 
 // The wine fountain, a copy made in 2010 of the one in a painting of 1545

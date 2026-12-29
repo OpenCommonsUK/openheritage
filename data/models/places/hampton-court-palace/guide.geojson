@@ -23,7 +23,8 @@
           "description": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.33754451, 51.40193148], "zoom": 17.2, "pitch": 60, "bearing": -8}
+        "view": {"center": [-0.33754451, 51.40193148], "zoom": 17.2, "pitch": 60, "bearing": -8},
+        "photos": ["commons-193328466", "commons-98159698", "commons-126711071"]
       }
     },
     {
@@ -42,7 +43,8 @@
           "description": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.33496361, 51.40292902], "zoom": 16.4, "pitch": 60, "bearing": 70}
+        "view": {"center": [-0.33496361, 51.40292902], "zoom": 16.4, "pitch": 60, "bearing": 70},
+        "photos": ["commons-130925824", "commons-157067311"]
       }
     },
     {
@@ -62,7 +64,8 @@
           "description": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.33840649, 51.40591859], "zoom": 18.6, "pitch": 50, "bearing": 10}
+        "view": {"center": [-0.33840649, 51.40591859], "zoom": 18.6, "pitch": 50, "bearing": 10},
+        "photos": ["commons-114375104"]
       }
     },
     {
@@ -78,7 +81,8 @@
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.33746874, 51.40521283], "zoom": 17.3, "pitch": 62, "bearing": 0}
+        "view": {"center": [-0.33746874, 51.40521283], "zoom": 17.3, "pitch": 62, "bearing": 0},
+        "photos": ["commons-134980148"]
       }
     },
     {
@@ -98,7 +102,8 @@
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.33846588, 51.40269096], "zoom": 18.7, "pitch": 58, "bearing": -20}
+        "view": {"center": [-0.33846588, 51.40269096], "zoom": 18.7, "pitch": 58, "bearing": -20},
+        "photos": ["commons-35694987", "commons-113597034"]
       }
     },
     {
@@ -118,7 +123,8 @@
           "description": {"basis": "recorded", "sources": ["landscape-notes", "parks-and-gardens-uk"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.34018319, 51.40569197], "zoom": 18, "pitch": 60, "bearing": -18}
+        "view": {"center": [-0.34018319, 51.40569197], "zoom": 18, "pitch": 60, "bearing": -18},
+        "photos": ["commons-135145098"]
       }
     },
     {
@@ -137,7 +143,8 @@
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.33950961, 51.40483709], "zoom": 18, "pitch": 60, "bearing": -18}
+        "view": {"center": [-0.33950961, 51.40483709], "zoom": 18, "pitch": 60, "bearing": -18},
+        "photos": ["commons-193340466"]
       }
     },
     {
@@ -156,7 +163,8 @@
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.33015465, 51.4027257], "zoom": 15.6, "pitch": 68, "bearing": -85}
+        "view": {"center": [-0.33015465, 51.4027257], "zoom": 15.6, "pitch": 68, "bearing": -85},
+        "photos": ["commons-157068374"]
       }
     },
     {
@@ -209,7 +217,8 @@
           "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "wikipedia"]}
         },
         "label_height": 6,
-        "view": {"center": [-0.34297052, 51.40614509], "zoom": 16.5, "pitch": 62, "bearing": -60}
+        "view": {"center": [-0.34297052, 51.40614509], "zoom": 16.5, "pitch": 62, "bearing": -60},
+        "photos": ["commons-44671944", "commons-142171820"]
       }
     },
     {
@@ -219,7 +228,7 @@
       "properties": {
         "name": "Knot Garden",
         "group": "Gardens",
-        "photos": [],
+        "photos": ["commons-134161966"],
         "description": "Low hedges cut in rings and curves and filled with bright flowers, below the old Tudor windows of the south side.",
         "how": "From the laser survey: the hedge round the garden. From a photograph: the pattern inside.",
         "evidence": {

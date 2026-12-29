@@ -25,7 +25,8 @@
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
       "architect": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
     },
-    "view": {"center": [-0.33682353, 51.40318026], "zoom": 17.4, "pitch": 60, "bearing": -35}
+    "view": {"center": [-0.33682353, 51.40318026], "zoom": 17.4, "pitch": 60, "bearing": -35},
+    "photos": ["commons-35695482"]
   },
   "model": {"file": "fountain-court.scad", "turn": -8.6}
 }

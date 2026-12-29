@@ -20,7 +20,8 @@
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },
-    "view": {"center": [-0.34021403, 51.40444239], "zoom": 17.8, "pitch": 62, "bearing": -20}
+    "view": {"center": [-0.34021403, 51.40444239], "zoom": 17.8, "pitch": 62, "bearing": -20},
+    "photos": ["commons-193323202", "commons-135145098"]
   },
   "model": {"file": "barrack-block.scad", "turn": -22}
 }

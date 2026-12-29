@@ -17,7 +17,8 @@
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },
     "listing": ["NHLE 1357713"],
-    "view": {"center": [-0.333593, 51.403854], "zoom": 18.8, "pitch": 62, "bearing": 65}
+    "view": {"center": [-0.333593, 51.403854], "zoom": 18.8, "pitch": 62, "bearing": 65},
+    "photos": ["commons-128851361"]
   },
   "model": {"file": "home-park-north-gate.scad", "turn": -8.6}
 }

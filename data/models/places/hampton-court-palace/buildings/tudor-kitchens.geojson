@@ -23,7 +23,8 @@
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },
-    "view": {"center": [-0.33804929, 51.40387213], "zoom": 18.2, "pitch": 52, "bearing": 170}
+    "view": {"center": [-0.33804929, 51.40387213], "zoom": 18.2, "pitch": 52, "bearing": 170},
+    "photos": ["commons-144034072", "commons-135145098"]
   },
   "model": {"file": "tudor-kitchens.scad", "turn": -8.6}
 }

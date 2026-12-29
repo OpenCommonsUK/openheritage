@@ -19,7 +19,8 @@
     },
     "listing": ["NHLE 1358067"],
     "start_date": "1699/1700",
-    "view": {"center": [-0.335373, 51.406307], "zoom": 18.8, "pitch": 62, "bearing": -10}
+    "view": {"center": [-0.335373, 51.406307], "zoom": 18.8, "pitch": 62, "bearing": -10},
+    "photos": ["commons-137358225"]
   },
   "model": {"file": "flowerpot-gate.scad", "turn": -9.6}
 }

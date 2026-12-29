@@ -19,7 +19,8 @@
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },
-    "view": {"center": [-0.33858056, 51.40309727], "zoom": 18.4, "pitch": 62, "bearing": -8}
+    "view": {"center": [-0.33858056, 51.40309727], "zoom": 18.4, "pitch": 62, "bearing": -8},
+    "photos": ["commons-154245884"]
   },
   "model": {"file": "lower-orangery.scad", "turn": -8.6}
 }

@@ -21,7 +21,7 @@ BLOCKS = [
 // Low round yews in two tiers: [x, y, ground]
 TIERS = [[11.3, 6.8, -1.45], [15.3, 6.8, -1.45], [11.3, -10.1, -1.6], [15.3, -10.1, -1.6]];
 PATH = 13.35;                                          // the middle of the flagged path
-POOL = [13.2, -1.9, -1.85];
+POOL = [13.2, -1.9, -1.7];
 CHILDREN = [[-1.15, 14.9, -0.75], [1.15, 14.9, -0.75], [-1.05, 11.9, -1.1], [1.05, 11.9, -1.1]];   // lead figures beside the path
 // Stone edges that hold up the terraces: from, to, the height of the top
 KERBS = [

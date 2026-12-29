@@ -18,7 +18,8 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The sides away from the garden are a guess"},
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },
-    "view": {"center": [-0.33613093, 51.40443844], "zoom": 18.4, "pitch": 60, "bearing": -60}
+    "view": {"center": [-0.33613093, 51.40443844], "zoom": 18.4, "pitch": 60, "bearing": -60},
+    "photos": ["commons-174012983"]
   },
   "model": {"file": "royal-tennis-court.scad", "turn": -10.5}
 }

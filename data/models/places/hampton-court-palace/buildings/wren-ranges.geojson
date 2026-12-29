@@ -21,7 +21,8 @@
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
       "architect": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
     },
-    "view": {"center": [-0.33682353, 51.40318026], "zoom": 17.4, "pitch": 60, "bearing": -35}
+    "view": {"center": [-0.33682353, 51.40318026], "zoom": 17.4, "pitch": 60, "bearing": -35},
+    "photos": ["commons-126709960", "commons-126711071", "commons-157067311", "commons-157067216", "commons-98159698"]
   },
   "model": {"file": "wren-ranges.scad", "turn": -8.6}
 }
