@@ -8,7 +8,7 @@
     "osm": "w259373592",
     "ele": 15.75,
     "description": "The shop beside the churchyard gateway, with a dark blue front. Its long brick wall runs down one side of the passage.",
-    "how": "The outline, eaves and ridge are measured from the laser survey. The shopfront is from the edge of three photographs, and most of it is a guess.",
+    "how": "The outline, eaves and ridge are measured from the laser survey. The shopfront is from the edge of three photographs of [the gateway beside it](commons-120231394), and most of it is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

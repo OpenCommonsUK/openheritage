@@ -277,7 +277,7 @@ export function describe(id) {
     }
     rows.push(['Length', s > 950 ? (s / 1000).toFixed(1) + ' km' : Math.round(s) + ' m']);
   }
-  if (info?.note) rows.push(['Model', info.note]);
+  if (info?.note) rows.push(['Model', Object.assign(document.createElement('span'), { innerHTML: info.note })]);
   for (const [q, n] of NICE)
     if (own[q]) rows.push([n, q === 'width' && /^[\d.]+$/.test(own[q]) ? `${own[q]} m` : cap(words(own[q]))]);
   const addr = [own['addr:housenumber'], own['addr:street']].filter(Boolean).join(' ');

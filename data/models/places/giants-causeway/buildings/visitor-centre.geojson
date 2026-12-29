@@ -12,7 +12,7 @@
     "start_date": "2012",
     "ele": 44.4,
     "description": "The visitor centre is a fold in the land. Its roof is a field that runs down to the ground on the side by the hotel, and its open edges stand on columns of basalt. The centre before it was built in 1986 and burned down in 2000.",
-    "how": "The north of the roof is measured by laser. The rest is drawn between that and the two fronts, whose heights are worked out from a photograph to about half a metre. The columns are measured from it for the first 35 m of the east front, and repeat after that. The seats and the line of steel posts are where OpenStreetMap has them, and their shapes and the two low walls by the lawn are from photographs. The ground beside the west front is from a survey made before the centre was built, so the middle of that front stands less high here than it does in life.",
+    "how": "The north of the roof is measured by laser. The rest is drawn between that and the two fronts, whose heights are worked out from [a photograph](commons-25163442) to about half a metre. The columns are measured from it for the first 35 m of the east front, and repeat after that. The seats and the line of steel posts are where OpenStreetMap has them, and their shapes and the two low walls by the lawn are from photographs. The ground beside the west front is from a survey made before the centre was built, so the middle of that front stands less high here than it does in life.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
