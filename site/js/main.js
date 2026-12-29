@@ -38,7 +38,7 @@ const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 
   SUMMER = 1;
 const S = { season: SUMMER, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
 let D, map, W, opt, FE, TH;
-let wanted = PLACE; // the place that was asked for last, or null at /place
+let wanted = PLACE; // the place that was asked for last, or null at /places
 
 const step = (() => {
   let n = 0;
@@ -141,7 +141,7 @@ const got = (data) => {
 const begin = () => (begun ||= makeMap()),
   live = () => !!map?.getLayer('dots'); // it is there, with every place on it
 async function makeMap() {
-  // Every place has the picture of the whole country, and worker/index.js says in the page which one's to use at /place
+  // Every place has the picture of the whole country, and worker/index.js says in the page which one's to use at /places
   const nation = document.documentElement.dataset.nation || (PLACE && file('landscape/*'));
   if (nation) await startNation(nation);
   ml.addProtocol('nation', async (r, { signal }) => {
@@ -1210,11 +1210,11 @@ function open(q, move = true, replace = false) {
       el(
         'div',
         { className: 'acts' },
-        p.former ? whenButton(p) : '',
+        p.former?.drawn_as_in ? whenButton(p) : '',
         p.inside ? insideButton(p) : '',
         el('button', {
           type: 'button',
-          className: p.former || p.inside ? 'btn two' : 'btn',
+          className: p.former?.drawn_as_in || p.inside ? 'btn two' : 'btn',
           textContent: p.former ? 'Fly to the site' : 'Fly there',
           onclick: () => go(p.view),
         }),
@@ -1258,7 +1258,7 @@ function open(q, move = true, replace = false) {
           ),
         ),
       );
-    if (p.former && !S.past && (replace === false || asked('year') !== 'today')) {
+    if (p.former?.drawn_as_in && !S.past && (replace === false || asked('year') !== 'today')) {
       showPast(true);
       S.pastHere = true;
     }

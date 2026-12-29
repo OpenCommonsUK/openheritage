@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-house",
+  "geometry": {"type": "Point", "coordinates": [-0.29558392, 51.48422621]},
+  "properties": {
+    "name": "Garden house",
+    "osm": "w119092415",
+    "building": "yes",
+    "ele": 5.6,
+    "how": "The size is OpenStreetMap's and the roof is measured from laser surveys. The brick walls and open doorways are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-71674322"]
+  },
+  "model": {"file": "garden-house.scad", "turn": 28.45}
+}

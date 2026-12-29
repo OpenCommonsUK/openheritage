@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "grey-bronze",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0612, 0.0685, 0.0685, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Bronze weathered to a dark grey", "paint": "greybronze", "metres_per_repeat": [1, 1]}
+    }
+  ]
+}

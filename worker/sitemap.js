@@ -17,7 +17,7 @@ export function sitemapIndex({ places }) {
 export const pagesSitemap = ({ places, nations, organisations }) =>
   urls([
     '/',
-    '/place',
+    '/places',
     '/places/3d',
     '/contribute',
     '/data',

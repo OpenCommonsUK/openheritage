@@ -1,7 +1,7 @@
-// Every place, as dots on the map, and the panel that lists them at /place. main.js has the map, and opens a place on it.
+// Every place, as dots on the map, and the panel that lists them at /places. main.js has the map, and opens a place on it.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 
-export const EVERY = '/place';
+export const EVERY = '/places';
 const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
 // What a place without a model is, as a small drawing in a box of 24: the first of these that has one of its tags.
 const KINDS = [
@@ -262,7 +262,7 @@ export function loadPlaces() {
 }
 export const placeOf = (id) => places.find((p) => p.id === id);
 
-// The panel is in the page already at /place. On the page of a place, it comes from there the first time it is asked for.
+// The panel is in the page already at /places. On the page of a place, it comes from there the first time it is asked for.
 function fill() {
   return (filling ||= (async () => {
     if (!$('filters')) {
@@ -295,6 +295,8 @@ let goTo; // moves the map to a camera
 // Makes the panel say what the address does, and returns where the map should go for that, if anywhere.
 export async function showPlaces(go) {
   goTo = go;
+  // worker/index.js sends people here from /place with a ? or & at the end
+  if (/[?&]$/.test(location.href)) history.replaceState(history.state, '', location.href.slice(0, -1));
   await Promise.all([fill(), loadPlaces()]);
   const asked = new URLSearchParams(location.search);
   for (const name of ['nation', 'organisation']) {

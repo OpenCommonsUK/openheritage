@@ -32,7 +32,7 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /place /places.svg /places.csv /places/3d /data /contribute /sources /sources.json'.split(' '),
+  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /sources /sources.json'.split(' '),
 );
 const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
@@ -114,7 +114,13 @@ function securityTxt() {
 // The front page, and everything else that is made from the lists of places and organisations.
 async function listed(request, env, url) {
   const path = url.pathname;
-  if (path === '/places') return moved(url, '/place', 301); // where it was before
+  // The map was at /place for a morning, and /places sent people there. A browser that remembers that would go round and
+  // round, so this is an address that it hasn't seen. site/js/places.js tidies it.
+  if (path === '/place')
+    return new Response(null, {
+      status: 301,
+      headers: { location: `/places${url.search ? `${url.search}&` : '?'}`, 'cache-control': MINUTES },
+    });
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
@@ -144,7 +150,7 @@ async function listed(request, env, url) {
     return words(pages.home(all, links, picked, await pictured(env, url, picked)));
   }
   if (path === '/search') return words(pages.results(all, links, url));
-  if (path === '/place') return everywhere(request, env, all, links, url);
+  if (path === '/places') return everywhere(request, env, all, links, url);
   if (path === '/places/3d') return words(pages.inThreeD(all, links, url));
   if (path === '/contribute') return words(contribute(all, links, url));
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
@@ -308,7 +314,7 @@ async function everywhere(request, env, all, bar, url) {
   const modelled = all.places.filter((p) => p.modelled);
   const { title, description, main } = pages.map(all, url, await pictured(env, url, modelled));
   const head =
-    about('/place', title, description, '/places.geojson') +
+    about('/places', title, description, '/places.geojson') +
     '<link rel="preload" href="/places.geojson" as="fetch" crossorigin />';
   const answer = mapWith(env, { title, description, head, bar })
     .on('#home, #tools', { element: (e) => void e.setAttribute('hidden', '') })
