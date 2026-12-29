@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cliveden-house-balusters",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Balusters of Cliveden House and its terrace",
+    "ele": 88.1,
+    "how": "They stand between the rails of the house's roof, balconies and wings and of the long terrace, which are from the [laser survey](environment-agency-lidar). Their shape is from [a close view of two](commons-24264235) and [the garden front](commons-28141690).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How many stand in each length"}
+    }
+  },
+  "model": {"file": "cliveden-house-balusters.glb", "turn": -7.6}
+}

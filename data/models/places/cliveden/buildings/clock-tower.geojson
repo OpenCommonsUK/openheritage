@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clock-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.6887973, 51.5588951]},
+  "properties": {
+    "name": "Clock Tower",
+    "group": "Buildings",
+    "osm": "w223163322",
+    "listing": ["NHLE 1125043"],
+    "building": "tower",
+    "architect": "Henry Clutton",
+    "start_date": "1861",
+    "ele": 88.1,
+    "description": "Henry Clutton's tower of 1861 is about 30 metres high, with an open stair winding up one side. It still holds the house's water. The gilded figure on top is a copy, put up in 2012, of the Spirit of Liberty in Paris.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The survey misses the open bell stage above the clocks, so its height is measured from photographs, as are [the clocks and balconies](commons-142839679) and [the open stair and the arches at the foot](commons-177371484).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The west side, and the carving round the clocks, which is simplified"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-142839679", "commons-24264268", "commons-177371484"],
+    "view": {"center": [-0.6887973, 51.5588951], "zoom": 18.8, "pitch": 70, "bearing": 200},
+    "ground_view": {"center": [-0.6887324, 51.55916176], "zoom": 19.2, "pitch": 82, "bearing": 190}
+  },
+  "model": {"file": "clock-tower.scad", "turn": -7.6}
+}

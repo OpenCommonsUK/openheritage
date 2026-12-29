@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-sarcophagi",
+  "geometry": {"type": "Point", "coordinates": [-0.6882886, 51.55930793]},
+  "properties": {
+    "name": "Roman sarcophagi",
+    "group": "Buildings",
+    "ele": 88.1,
+    "description": "Eight carved stone coffins from ancient Rome, which Astor brought here from Italy. They stand in a line at the end of the forecourt.",
+    "how": "Each place is from [OpenStreetMap](openstreetmap). The shape is from [a photograph of the western four](commons-177474197).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "That all eight are alike, the carving, and the heights"}
+    },
+    "photos": ["commons-177474197"],
+    "view": {"center": [-0.6879148, 51.55934532], "zoom": 18.4, "pitch": 64, "bearing": 0}
+  },
+  "model": {"file": "forecourt-sarcophagi.scad", "turn": -7.6}
+}

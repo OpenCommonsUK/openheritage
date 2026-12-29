@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ferry-cottage",
+  "geometry": {"type": "Point", "coordinates": [-0.6905672, 51.5558652]},
+  "properties": {
+    "name": "Ferry Cottage",
+    "osm": "w240671129",
+    "building": "house",
+    "ele": 26.8,
+    "description": "A cottage where a ferry once crossed the Thames.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The sides towards the river and downstream are from [a photograph taken across the water](commons-175984895).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The other two sides, which have been left plain"}
+    },
+    "photos": ["commons-175984895"]
+  },
+  "model": {"file": "ferry-cottage.scad"}
+}

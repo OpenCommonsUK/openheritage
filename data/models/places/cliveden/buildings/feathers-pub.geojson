@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "feathers-pub",
+  "geometry": {"type": "Point", "coordinates": [-0.6810729, 51.55716334]},
+  "properties": {
+    "name": "The Feathers",
+    "group": "Buildings",
+    "osm": "w424546342",
+    "listing": ["NHLE 1124366"],
+    "building": "yes",
+    "amenity": "pub",
+    "wikidata": "Q26417431",
+    "ele": 79.3,
+    "description": "An old inn that faces the main gates across the road.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The front and the south end are from [a photograph taken from the car park](commons-121831037).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The buildings behind, which are plain"}
+    },
+    "photos": ["commons-121831037"],
+    "view": {"center": [-0.681215, 51.55714778], "zoom": 19.6, "pitch": 60, "bearing": 40}
+  },
+  "model": {"file": "feathers-pub.scad", "turn": 11}
+}

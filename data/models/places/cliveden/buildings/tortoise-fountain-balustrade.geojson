@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tortoise-fountain-balustrade",
+  "geometry": {"type": "Point", "coordinates": [-0.6898376, 51.55555492]},
+  "properties": {
+    "name": "Balustrade by the Tortoise Fountain",
+    "ele": 57.3,
+    "how": "The curve and the heights are from the [laser survey](environment-agency-lidar), and the piers, balusters, seats and steps are from photographs of [the whole balustrade](commons-108250641) and [the fountain before it](commons-196633184). How the seats are spaced, and how many steps there are, is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How the seats are spaced, and how many steps there are"}
+    }
+  },
+  "model": {"file": "tortoise-fountain-balustrade.scad"}
+}

@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rose-garden-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.6883621, 51.56021244]},
+  "properties": {
+    "name": "Statue in the Rose Garden",
+    "tourism": "artwork",
+    "ele": 88.25,
+    "how": "The figure was modelled by eye from [a photograph taken in 2025](commons-177474203), which shows it in a niche of the hedge. Which side of the garden it stands on is a guess, from the yellow roses in front of it.",
+    "evidence": {
+      "position": {"basis": "guess", "note": "Which side of the garden it stands on"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The height, judged against the hedge"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back of the figure"}
+    }
+  },
+  "model": {"file": "rose-garden-statue.glb"}
+}

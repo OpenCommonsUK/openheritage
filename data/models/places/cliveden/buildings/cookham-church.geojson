@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cookham-church",
+  "geometry": {"type": "Point", "coordinates": [-0.7073221, 51.5613806]},
+  "properties": {
+    "name": "Holy Trinity, Cookham",
+    "group": "Buildings",
+    "osm": "w88310591",
+    "listing": ["NHLE 1117568"],
+    "building": "church",
+    "start_date": "11XX",
+    "ele": 27.0,
+    "description": "Cookham's flint and chalk church stands beside the Thames, with a tower of about 1500. Stanley Spencer, who was born in the village, set his painting The Resurrection, Cookham in this churchyard.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The walls, windows, porch, clock and roofs are from photographs taken from all round the churchyard, such as [the east end](commons-156436184), [the tower and porch](commons-156436260) and [the north side](commons-156436265).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The exact place of each window"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The nave"}
+    },
+    "photos": ["commons-156436265", "commons-156436184", "commons-156436260", "commons-165711133", "commons-1095778"],
+    "view": {"center": [-0.7073221, 51.5613806], "zoom": 18.7, "pitch": 64, "bearing": 20},
+    "ground_view": {"center": [-0.7075257, 51.56117444], "zoom": 19, "pitch": 82, "bearing": 0}
+  },
+  "model": {"file": "cookham-church.scad", "turn": -8.8}
+}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "loggia",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Cockerell Pavilion",
+    "group": "Buildings",
+    "osm": "w871892257",
+    "listing": ["NHLE 1125042"],
+    "ele": 88.1,
+    "description": "An open loggia at the end of the terrace, with arches on slim columns, for sitting in the shade above the river.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The arches, columns, roof and balcony are from photographs taken [from the terrace](commons-113211446) and [from the slope below](commons-139598641).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The number of arches along the front, and the back"}
+    },
+    "photos": ["commons-113211446", "commons-139598641"],
+    "view": {"center": [-0.6891559, 51.55824883], "zoom": 19.6, "pitch": 64, "bearing": 20},
+    "ground_view": {"center": [-0.6890613, 51.55815805], "zoom": 20.2, "pitch": 82, "bearing": -30}
+  },
+  "model": {"file": "loggia.scad", "turn": -7.6}
+}

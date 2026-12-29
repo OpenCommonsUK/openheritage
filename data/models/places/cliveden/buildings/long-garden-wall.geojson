@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "long-garden-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.6900279, 51.56278477]},
+  "properties": {
+    "name": "Long Garden wall",
+    "group": "Buildings",
+    "osm": "w871895900",
+    "listing": ["NHLE 1125046"],
+    "ele": 89.4,
+    "description": "An old wall of soft red brick that shelters the Long Garden from the north, and gives its long border a warm back.",
+    "how": "The line and the heights are from the [laser survey](environment-agency-lidar). The brick, the coping and the shallow piers are from photographs taken [in the Long Garden](commons-127014179) and [beside the Blenheim Pavilion](commons-177516851).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The part that goes down through the wood"}
+    },
+    "photos": ["commons-127014179", "commons-177516851"],
+    "view": {"center": [-0.6891703, 51.56250543], "zoom": 18.2, "pitch": 60, "bearing": 20}
+  },
+  "model": {"file": "long-garden-wall.scad"}
+}

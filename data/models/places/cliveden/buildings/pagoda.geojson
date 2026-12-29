@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pagoda",
+  "geometry": {"type": "Point", "coordinates": [-0.6843973, 51.56088109]},
+  "properties": {
+    "name": "Pagoda",
+    "group": "Buildings",
+    "osm": "w844989660",
+    "start_date": "1867",
+    "ele": 86.95,
+    "description": "A small painted pagoda made for the Paris Exhibition of 1867. Astor bought it in 1900 from the Chateau de Bagatelle and stood it among the ponds of the Water Garden.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The colours, the railings, the bells and the curved roofs are from [a photograph of 2025](commons-177474188) and [a close view of the roof](commons-34998769).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["national-trust-pages"]}
+    },
+    "photos": ["commons-177474188", "commons-34998769", "commons-113211614"],
+    "view": {"center": [-0.6843973, 51.56088109], "zoom": 19.8, "pitch": 64, "bearing": 30},
+    "ground_view": {"center": [-0.684284, 51.56080788], "zoom": 20, "pitch": 80, "bearing": -40}
+  },
+  "model": {"file": "pagoda.scad"}
+}

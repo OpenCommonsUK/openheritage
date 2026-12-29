@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "borghese-balustrade",
+  "geometry": {"type": "Point", "coordinates": [-0.6887644, 51.55655722]},
+  "properties": {
+    "name": "Borghese Balustrade",
+    "group": "Buildings",
+    "listing": ["NHLE 1332434"],
+    "start_date": "1618/1619",
+    "ele": 80.6,
+    "description": "This balustrade was carved in 1618 and 1619 for the gardens of the Villa Borghese in Rome. William Waldorf Astor bought it and set it up here in 1896. Its balusters are brick and stone by turns.",
+    "how": "The lines, the lengths and the heights are from the [laser survey](environment-agency-lidar). The piers, basins and benches are from [a view from the terrace](commons-12045592) and [one that shows the two gaps in the balustrade](commons-108250758).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The carving, the shape of the basins, and how many benches there are"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-12045592"],
+    "view": {"center": [-0.6884227, 51.55766157], "zoom": 18.2, "pitch": 64, "bearing": -10}
+  },
+  "model": {"file": "borghese-balustrade.scad", "turn": -7.6}
+}

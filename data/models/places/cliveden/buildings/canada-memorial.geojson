@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "canada-memorial",
+  "geometry": {"type": "Point", "coordinates": [-0.6899055, 51.55786032]},
+  "properties": {
+    "name": "Statue in the War Memorial Garden",
+    "group": "Buildings",
+    "historic": "memorial",
+    "architect": "Bertram Mackennal",
+    "ele": 68.2,
+    "description": "Bertram Mackennal's bronze woman throws back her head and spreads her arms over the graves. The words below her say that the dead are at peace.",
+    "how": "The figure, the pedestal and its words are from [a photograph taken from below](commons-24264226).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The exact place, which trees hide from the laser survey, and the size and back of the figure"
+      },
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-24264226"],
+    "view": {"center": [-0.689992, 51.55786128], "zoom": 19.4, "pitch": 60, "bearing": 90},
+    "ground_view": {"center": [-0.6900353, 51.55786177], "zoom": 20.4, "pitch": 84, "bearing": 90}
+  },
+  "model": {"file": "canada-memorial.glb", "holds_ground": true}
+}

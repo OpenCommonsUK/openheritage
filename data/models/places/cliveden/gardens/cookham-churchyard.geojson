@@ -1,0 +1,36 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "cookham-churchyard",
+  "how": "The gap between the two yews, which the [laser survey](environment-agency-lidar) shows, gives the line of the path to the porch. The path and the grass are from [a view from the gate](commons-1095778) and [one down the path between the yews](commons-165711133).",
+  "evidence": {
+    "outline": {"basis": "guess", "note": "Only the part beside the path is in this file"},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.7075547, 51.56112282], [-0.70735572, 51.56110137], [-0.70731294, 51.56125552], [-0.70751192, 51.56127697], [-0.7075547, 51.56112282]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.70740927, 51.56123687], [-0.70742047, 51.56118991], [-0.70745063, 51.56111287], [-0.70747586, 51.56111671], [-0.70744583, 51.5611934],
+            [-0.70743527, 51.56123659], [-0.7074391, 51.56126895], [-0.70741321, 51.56127014], [-0.70740927, 51.56123687]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}

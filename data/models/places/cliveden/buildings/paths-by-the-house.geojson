@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "paths-by-the-house",
+  "geometry": {"type": "Point", "coordinates": [-0.6883002, 51.55815259]},
+  "properties": {
+    "name": "Paths by the house",
+    "ele": 88.1,
+    "how": "The lines are from [OpenStreetMap](openstreetmap) and the heights from the [laser survey](environment-agency-lidar). That they are pale gravel, or tarmac in the churchyard, is from photographs such as [the forecourt drive](commons-24264268) and [the path by the terrace](commons-28141690).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How wide the paths are"}
+    }
+  },
+  "model": {"file": "paths-by-the-house.scad", "lies_on_ground": true}
+}

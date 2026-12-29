@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fountain-of-love",
+  "geometry": {"type": "Point", "coordinates": [-0.6873921, 51.56163401]},
+  "properties": {
+    "name": "Fountain of Love",
+    "group": "Buildings",
+    "osm": "n721091698",
+    "listing": ["NHLE 1125047"],
+    "architect": "Thomas Waldo Story",
+    "wikidata": "Q17524597",
+    "start_date": "1897",
+    "ele": 86.3,
+    "description": "Thomas Waldo Story carved this great marble shell for Astor in 1897. Three women and Cupid stand round it. It ends the long avenue to the house.",
+    "how": "The pond and the places and heights of the figures are from the [laser survey](environment-agency-lidar). The figures and the shell were modelled by eye from photographs of [the whole fountain](commons-24264205) and [the figure on top](commons-12051379).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The figures are a simple likeness, and their backs are a guess"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-24264205", "commons-38775774", "commons-12051379", "commons-113211695"],
+    "view": {"center": [-0.6873921, 51.56163401], "zoom": 19, "pitch": 62, "bearing": 0},
+    "ground_view": {"center": [-0.6873967, 51.5614722], "zoom": 19.6, "pitch": 80, "bearing": 0}
+  },
+  "model": {"file": "fountain-of-love.glb"}
+}

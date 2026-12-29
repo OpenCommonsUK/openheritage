@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "boathouse",
+  "geometry": {"type": "Point", "coordinates": [-0.6903924, 51.55346599]},
+  "properties": {
+    "name": "Boathouse",
+    "group": "Buildings",
+    "osm": "w223170798",
+    "listing": ["NHLE 1165660"],
+    "architect": "George Devey",
+    "wikidata": "Q26459131",
+    "start_date": "1860~",
+    "ele": 25.2,
+    "description": "Devey built this half-timbered boathouse at about the same time as the cottages. Boats come in from the Thames through the wide door.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The timber, boat door and roof are from photographs of [the river end and the south side](commons-24264243) and of [the boathouse from the water](commons-136884308).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side and the back"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-24264243", "commons-136884308"],
+    "view": {"center": [-0.6904351, 51.55348445], "zoom": 19, "pitch": 62, "bearing": 70}
+  },
+  "model": {"file": "boathouse.scad"}
+}

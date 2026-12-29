@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "terracotta-jars",
+  "geometry": {"type": "Point", "coordinates": [-0.6887644, 51.55655722]},
+  "properties": {
+    "name": "Terracotta jars",
+    "group": "Buildings",
+    "ele": 75.55,
+    "description": "Two huge round jars stand on stone pedestals, one at each side of the Parterre.",
+    "how": "The places and height are from the [laser survey](environment-agency-lidar). The shape is from photographs of [one jar on its pedestal](commons-177516743) and [another at the end of a path](commons-34998752).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-177516743"],
+    "view": {"center": [-0.6881846, 51.55682974], "zoom": 20.4, "pitch": 72, "bearing": 60}
+  },
+  "model": {"file": "terracotta-jars.scad", "turn": -7.6}
+}
