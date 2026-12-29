@@ -366,7 +366,12 @@ def test_a_station_is_level_where_only_a_coarse_map_has_heights(tmp_path):
     hillside, cut = _coarse(
         tmp_path / "osm.json",
         [(0, 50), (200, 50), *platform, *house, (88, 60), (112, 60)],
-        [([0, 1], {"railway": "rail"}), ([2, 3, 4, 5, 2], {"railway": "platform"}), ([6, 7, 8, 9, 6], {"building": "yes"}), ([10, 11], {"railway": "rail"})],
+        [
+            ([0, 1], {"railway": "rail"}),
+            ([2, 3, 4, 5, 2], {"railway": "platform"}),
+            ([6, 7, 8, 9, 6], {"building": "yes"}),
+            ([10, 11], {"railway": "rail"}),
+        ],
     )
     rails = cut[49, 100]
     assert np.ptp(cut[48:52, 100]) < 0.1 < np.ptp(hillside[48:52, 100])
