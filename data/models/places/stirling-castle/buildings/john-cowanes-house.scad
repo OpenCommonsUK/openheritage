@@ -18,7 +18,7 @@ module frames(list) for (o = list) translate([o[0], 0, o[1]]) slab(0.2, 0.04) di
   translate([0, -0.22]) arch("flat", o[2] + 0.44, o[3] + 0.44);
   arch("flat", o[2], o[3]);
 }
-material("dark-stone") {
+material("mixed-stone") {
   street(-12) frames(HIGH);
   street(-2) frames(LOW);
   stand([11.3, -5.3], [11.3, -1.9]) {
