@@ -45,8 +45,8 @@ module small_square() translate([0, 0, 0.8]) opening("flat", 1.1, 2.65, depth = 
 
 // One course of the plaster, jointed like great blocks of stone, with each joint half a block along from the last
 BLOCK = 1.15;
-module blocks(from, to, y, course, z) if (to - from > 0.2) material(WALL) for (k = [0 : ceil((to - from) / BLOCK)]) let (a = max(from, from + (k - (course % 2) / 2) * BLOCK), b = min(to, from + (k + 1 - (course % 2) / 2) * BLOCK))
-  if (b - a > 0.12) box([a + 0.035, y - 0.09, z], [b - 0.035, y + 0.1, z + COURSE - 0.075]);
+module blocks(from, to, y, course, z) if (to - from > 0.2) { material("concrete") box([from + 0.02, y - 0.025, z - 0.075], [to - 0.02, y + 0.1, z + COURSE - 0.075]); material(WALL) for (k = [0 : ceil((to - from) / BLOCK)]) let (a = max(from, from + (k - (course % 2) / 2) * BLOCK), b = min(to, from + (k + 1 - (course % 2) / 2) * BLOCK))
+  if (b - a > 0.12) box([a + 0.035, y - 0.09, z], [b - 0.035, y + 0.1, z + COURSE - 0.075]); }
 // Wedges fan round the head of each great window
 module fan() translate([0, 0, SPRING]) for (a = [-90 : 18 : 90]) material(WALL) slab(0.05, 0.12) rotate(a) polygon([[-0.21, 1.62], [0.21, 1.62], [0.3, 2.3], [-0.3, 2.3]]);
 openings() {

@@ -9,6 +9,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Name | File | Ids |
 | --- | --- | --- |
 | 1 and 2 Kew Cottages | [kew-cottages](buildings/kew-cottages.geojson) | [w1212388338](https://www.openstreetmap.org/way/1212388338), [w119092409](https://www.openstreetmap.org/way/119092409), [NHLE 1251793](https://historicengland.org.uk/listing/the-list/list-entry/1251793), [Q27082383](https://www.wikidata.org/wiki/Q27082383) |
+| Boy with a dolphin | [boy-with-a-dolphin](buildings/boy-with-a-dolphin.geojson) |  |
 | Davies Alpine House | [davies-alpine-house](buildings/davies-alpine-house.geojson) | [w55944786](https://www.openstreetmap.org/way/55944786), [Q120490829](https://www.wikidata.org/wiki/Q120490829) |
 | Garden house | [garden-house](buildings/garden-house.geojson) | [w119092415](https://www.openstreetmap.org/way/119092415) |
 | Gazebo on the mount | [garden-gazebo](buildings/garden-gazebo.geojson) | [w1212412239](https://www.openstreetmap.org/way/1212412239) |
@@ -20,6 +21,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Lower Nursery | [lower-nursery](buildings/lower-nursery.geojson) | [w4806048](https://www.openstreetmap.org/way/4806048) |
 | Nash Conservatory | [nash-conservatory](buildings/nash-conservatory.geojson) | [w19831104](https://www.openstreetmap.org/way/19831104), [NHLE 1250800](https://historicengland.org.uk/listing/the-list/list-entry/1250800), [Q17530909](https://www.wikidata.org/wiki/Q17530909) |
 | Paving of the Queen's Garden | [queens-garden-paving](buildings/queens-garden-paving.geojson) | [w119092453](https://www.openstreetmap.org/way/119092453), [w119092463](https://www.openstreetmap.org/way/119092463), [w1382614289](https://www.openstreetmap.org/way/1382614289) |
+| Piping satyr | [piping-satyr](buildings/piping-satyr.geojson) |  |
 | Princess of Wales Conservatory | [princess-of-wales-conservatory](buildings/princess-of-wales-conservatory.geojson) | [w4805797](https://www.openstreetmap.org/way/4805797), [Q126428116](https://www.wikidata.org/wiki/Q126428116) |
 | Royal Kitchens | [royal-kitchens](buildings/royal-kitchens.geojson) | [w119092417](https://www.openstreetmap.org/way/119092417), [NHLE 1263074](https://historicengland.org.uk/listing/the-list/list-entry/1263074), [Q17528054](https://www.wikidata.org/wiki/Q17528054) |
 | St Anne's Church | [st-annes-church](buildings/st-annes-church.geojson) | [w56046748](https://www.openstreetmap.org/way/56046748), [NHLE 1194022](https://historicengland.org.uk/listing/the-list/list-entry/1194022), [Q7586996](https://www.wikidata.org/wiki/Q7586996) |

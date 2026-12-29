@@ -1,6 +1,6 @@
 // The statues, fountain and well head of the Queen's Garden. Lengths are in metres, and zero is the Venetian well head, on
 // ground 5.0 m above sea level. y runs away from the palace. OpenStreetMap gives the positions. Shapes and sizes are from
-// photographs, and much simpler than the carving.
+// photographs, and much simpler than the carving. The boy with a dolphin and the satyr have files of their own.
 
 use <openheritage-1.scad>
 
@@ -20,7 +20,15 @@ part("well-head") {
   translate([0, 0, 0.4]) rotate(22.5) {
     material("weathered-stone") turned([[0.56, 0], [0.62, 0.8], [0.7, 0.84], [0.7, 0.98]], 8);
     material("shadow") translate([0, 0, 0.981]) cylinder(r = 0.5, h = 0.005, $fn = 8);
-    material(STONE) for (i = [0 : 7]) rotate(i * 45 + 22.5) { ball([0.57, 0, 0.62], 0.13); ball([0.55, 0, 0.42], 0.08); }
+    material(STONE) for (i = [0 : 7]) rotate(i * 45 + 22.5) {
+      // a lion's mask at each corner: a mane of curls, a muzzle and two eyes
+      translate([0.6, 0, 0.6]) scale([0.5, 1, 1.25]) sphere(0.12, $fn = 18);
+      for (a = [0 : 30 : 330]) translate([0.6, 0.12 * cos(a), 0.61 + 0.15 * sin(a)]) sphere(0.036, $fn = 10);
+      translate([0.665, 0, 0.56]) scale([0.7, 1, 0.8]) sphere(0.05, $fn = 14);
+      for (y = [-0.045, 0.045]) translate([0.655, y, 0.65]) sphere(0.018, $fn = 8);
+    }
+    // and a stone ring between each two
+    material(STONE) for (i = [0 : 7]) rotate(i * 45) translate([0.545, 0, 0.42]) rotate([0, 90, 0]) rotate_extrude($fn = 18) translate([0.055, 0]) circle(0.022, $fn = 8);
   }
   material("blue-grey-paint") translate([0, 0, 1.38]) {
     for (s = [-1, 1]) {
@@ -44,27 +52,6 @@ part("fountain") {
   translate([FOUNTAIN[0], FOUNTAIN[1], 0]) {
     material("weathered-stone") { box([-0.27, -0.27, -0.6], [0.27, 0.27, 0.6]); box([-0.33, -0.33, 0.52], [0.33, 0.33, 0.62]); }
     material(STONE) translate([0, 0, 0.6]) turned([[0.2, 0], [0.08, 0.08], [0.2, 0.2], [0.2, 0.26], [0.09, 0.36], [0.12, 0.4]], 14);
-    // He faces the palace, stands on one leg and holds the dolphin across himself. Water runs from its mouth into the pool.
-    material("iron") translate([0, 0, 1]) scale(1.12) {
-      round_limb([[0.04, 0, 0.35], [0.06, -0.03, 0.2], [0.05, 0.01, 0.05], [0.07, -0.08, 0.025]], [0.072, 0.056, 0.032, 0.024]);
-      round_limb([[-0.045, 0, 0.35], [-0.12, -0.07, 0.22], [-0.2, 0.03, 0.12], [-0.25, -0.01, 0.07]], [0.072, 0.056, 0.032, 0.022]);
-      round_limb([[0, 0, 0.38], [0.01, -0.03, 0.45], [0.02, 0, 0.55]], [0.095, 0.098, 0.085]);
-      round_limb([[0.03, -0.01, 0.6], [0.03, -0.02, 0.71]], [0.04, 0.088]);
-      for (a = [0 : 40 : 320], b = [25, 62]) translate([0.03 + 0.07 * cos(a) * cos(b), 0.075 * sin(a) * cos(b), 0.725 + 0.085 * sin(b)]) if (!(b == 25 && a > 210 && a < 330)) sphere(0.032, $fn = 9);
-      for (e = [-0.032, 0.032]) translate([0.03 + e, -0.103, 0.705]) sphere(0.024, $fn = 10);
-      translate([0.03, -0.11, 0.7]) sphere(0.014, $fn = 8);
-      round_limb([[-0.07, 0, 0.56], [-0.06, -0.1, 0.46], [0.08, -0.13, 0.49]], [0.045, 0.038, 0.03]);
-      round_limb([[0.11, 0, 0.56], [0.18, -0.06, 0.47], [0.15, -0.13, 0.55]], [0.045, 0.036, 0.028]);
-      // the dolphin: a tail with two fins, a fat body and a round head
-      round_limb([[-0.17, -0.05, 0.32], [-0.17, -0.07, 0.4], [-0.09, -0.11, 0.42], [0.02, -0.135, 0.45], [0.1, -0.13, 0.54], [0.16, -0.11, 0.64], [0.2, -0.1, 0.69]], [0.014, 0.028, 0.042, 0.056, 0.07, 0.072, 0.05]);
-      round_limb([[0.2, -0.1, 0.69], [0.27, -0.09, 0.72]], [0.04, 0.018]);
-      for (t = [[-0.24, -0.05, 0.27], [-0.12, -0.05, 0.26]]) hull() { translate([-0.17, -0.05, 0.32]) sphere(0.014, $fn = 8); translate(t) scale([1, 0.4, 1]) sphere(0.026, $fn = 8); }
-      // feathered wings
-      for (s = [-1, 1], f = [0 : 5]) let (a = 20 + f * 15, long = 0.3 - f * 0.025) hull() {
-        translate([0.03 + s * 0.09, 0.07, 0.56]) scale([1, 0.5, 1]) sphere(0.026, $fn = 8);
-        translate([0.03 + s * (0.09 + long * sin(a)), 0.12, 0.56 + long * cos(a)]) scale([1, 0.4, 1]) sphere(0.026, $fn = 8);
-      }
-    }
     material("white-water") for (i = [0 : 9]) let (f = function (t) [0.3 + t * 1.15, -0.1 - t * 0.5, 1.82 + t * 0.62 - t * t * 2.3]) bar(f(i / 10), f((i + 1) / 10), 0.018);
   }
 }
@@ -95,17 +82,6 @@ part("satyr") translate([SATYR[0], SATYR[1], 0]) {
   box([-0.3, -0.26, 0.1], [0.3, 0.26, 0.86]);
   box([-0.36, -0.32, 0.84], [0.36, 0.32, 0.95]);
  }
- material(STONE) translate([0, 0, 0.95]) {
-    limb([[-0.02, 0, 0.05], [0, 0, 0.42], [0.06, 0, 0.8]], [0.06, 0.075, 0.12]);        // the leg that he stands on
-    limb([[-0.17, -0.12, 0.04], [-0.06, -0.12, 0.42], [-0.06, 0, 0.8]], [0.05, 0.07, 0.11]); // the leg in front
-    limb([[0, 0, 0.82], [0.02, 0, 1.05], [0, 0, 1.3]], [0.16, 0.14, 0.18]);
-    limb([[-0.17, 0, 1.34], [0.17, 0, 1.34]], [0.09, 0.09]);
-    limb([[0.2, 0, 1.33], [0.3, -0.12, 1.12], [0.02, -0.24, 1.32]], [0.07, 0.055, 0.045]);
-    limb([[-0.2, 0, 1.33], [-0.28, -0.14, 1.14], [-0.1, -0.24, 1.36]], [0.07, 0.055, 0.045]);
-    bar([0, -0.14, 1.52], [-0.22, -0.3, 1.3], 0.035);                                    // the pipe
-    ball([0, -0.03, 1.57], 0.115, 1.2);
-    limb([[0.28, 0.05, 1.25], [0.3, 0.05, 0.6], [0.24, 0.06, 0.05]], [0.09, 0.1, 0.16]);   // the skin over his arm, and the stump
-  }
 }
 
 // ---- A copy of the Medici vase on a pedestal, beside the palace
@@ -130,6 +106,13 @@ part("pillar") translate([-20.95, -4.1, -0.2]) {
       for (z = [0.5, 1, 1.35, 1.7, 2.02]) { bar([-0.16, 0, z], [0.16, 0, z + 0.3], 0.02); bar([0.16, 0, z], [-0.16, 0, z + 0.3], 0.02); }
       for (s = [-1, 1]) { bar([s * 0.18, 0, 2.4], [s * 0.13, 0.05, 2.62], 0.035); bar([s * 0.13, 0.05, 2.62], [0, 0.18, 2.82], 0.035); }
     }
+  }
+  // gilded scrolls in every panel, balls at the corners and points on top
+  material("gold-paint") for (a = [0 : 90 : 270]) rotate(a) {
+    for (z = [0.62, 0.8, 1.12, 1.48, 1.82, 2.18]) for (s = [-1, 1]) translate([s * 0.07, -0.2, z]) rotate([90, 0, 0]) rotate_extrude($fn = 12) translate([0.055, 0]) circle(0.011, $fn = 5);
+    translate([0, -0.21, 1.3]) scale([0.11, 0.03, 0.17]) sphere(1, $fn = 14);
+    for (z = [0.5, 1, 1.7, 2.4]) translate([0.2, -0.2, z]) sphere(0.035, $fn = 8);
+    translate([0.17, -0.17, 2.42]) turned([[0.03, 0], [0.05, 0.06], [0.02, 0.14], [0.005, 0.26]], 8);
   }
   material("gold-paint") { ball([0, 0, 2.88], 0.08); for (a = [0 : 90 : 270]) rotate(a) translate([0, -0.2, 0]) for (z = [1.3, 1.98]) scale([1, 0.3, 1]) sphere(0.07, $fn = 8); }
 }

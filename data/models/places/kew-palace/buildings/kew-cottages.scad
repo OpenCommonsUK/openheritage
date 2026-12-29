@@ -12,7 +12,7 @@ COTTAGE = [[-7.9, -6.1], [1.1, -0.2]];  // the cottage with the slate roof
 TOP = 13.55 - SEA;
 
 openings() {
-  house([RANGE[0][0] + 0.1, RANGE[0][1]], [RANGE[1][0] - 0.1, RANGE[1][1]], EAVES, RIDGE, walls = "brown-brick", roof = "clay-tile", overhang = 0.05);
+  house([RANGE[0][0] + 0.1, RANGE[0][1]], [RANGE[1][0] - 0.1, RANGE[1][1]], EAVES, RIDGE, walls = "brown-brick", roof = "old-clay-tile", overhang = 0.05);
   for (x = [3.2, 7.6]) stand(RANGE[0], [RANGE[1][0], RANGE[0][1]]) translate([x, 0, EAVES - 1.08]) opening("flat", 1, 1, fill = "sash-window", sides = "white-paint");
 }
 // The east gable has two windows upstairs and a thin band of brick under them
@@ -68,3 +68,12 @@ for (i = [0, 1]) let (d = FENCE[i + 1] - FENCE[i], long = norm(d), n = round(lon
 }
 lean_to([-10.8, -7.2], [-8, -4.6], 2.2, 2.8, walls = "brick", roof = "slate");
 translate([-9.4, -7.2, 0]) material("cladding") slab(0.02, 0.05) arch("flat", 0.9, 1.95);
+
+// Gravel in front, and the border of shrubs along the fence. Which shrub stands where is a guess
+material("gravel") linear_extrude(0.12) polygon([[-13, -5], [-13, -14], [0, -15.5], [15, -17], [15, -13.8], [0, -12.4], [-7.6, -11], [-8.2, -7.4], [-10.8, -7.3], [-10.8, -5]]);
+function some(i, k) = let (s = sin(i * 127.1 + k * 311.7) * 437.58) s - floor(s);
+for (i = [0 : 27]) let (x = -7 + i * 0.75, y = -9.6 - i * 0.075 - some(i, 1) * 0.7, high = 0.5 + some(i, 2) * 0.9) translate([x, y, high * 0.45]) {
+  material("hedge") scale([0.5, 0.4, high * 0.6]) sphere(1, $fn = 8);
+  if (i % 4 == 1) material("laburnum-flowers") scale([0.65, 0.5, high * 0.75]) rotate(i * 40) sphere(1, $fn = 9);
+  else material("loose-leaves") scale([0.65, 0.5, high * 0.75]) rotate(i * 40) sphere(1, $fn = 9);
+}

@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "piping-satyr",
+  "geometry": {"type": "Point", "coordinates": [-0.29526504, 51.48411353]},
+  "properties": {
+    "name": "Piping satyr",
+    "ele": 5.0,
+    "how": "Sculpted by a program from one photograph of its front, whose proportions it follows. It is much simpler than the carving.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Its height, judged from the hedges"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back, which no photograph shows"}
+    },
+    "photos": ["commons-71674321"]
+  },
+  "model": {"file": "piping-satyr.glb", "turn": 28.45}
+}

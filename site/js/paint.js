@@ -436,6 +436,7 @@ const P = {
   ],
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
+  oldtile: [3.2, 3.2, (g, n) => slates(g, n, '#8a5342', 20, 16)],
   browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
   lead: [
     3,
@@ -631,6 +632,19 @@ const P = {
         g.lineTo(x + 14, n * 0.87);
         g.quadraticCurveTo(x + 38, n * 0.74, x + 34, n * 0.58);
         g.quadraticCurveTo(x + 12, n * 0.36, x + 17, n * 0.16);
+        g.fill();
+      }
+    },
+  ],
+  looseleaves: [
+    1.6,
+    1.6,
+    (g, n) => {
+      g.clearRect(0, 0, n, n);
+      for (let i = 0; i < 1300; i++) {
+        g.fillStyle = shade('#5f7d42', 0.6 + rnd() * 0.75);
+        g.beginPath();
+        g.ellipse(rnd() * n, rnd() * n, 9, 5.5, rnd() * 3, 0, 7);
         g.fill();
       }
     },
@@ -1018,13 +1032,13 @@ const P = {
     (g, n) => {
       const across = 26,
         w = n / across;
-      g.fillStyle = '#5f584c';
+      g.fillStyle = '#857a68';
       g.fillRect(0, 0, n, n);
       for (let r = 0; r < across; r++)
         for (let c = 0; c < across; c++) {
-          const x = (c + 0.5 + (rnd() - 0.5) * 0.3) * w,
-            y = (r + 0.5 + (rnd() - 0.5) * 0.3) * w,
-            colour = shade(['#a8a298', '#958e82', '#bcb5a8', '#8a8076'][(rnd() * 4) | 0], 0.9 + rnd() * 0.2),
+          const x = (c + 0.5 + (rnd() - 0.5) * 0.7) * w,
+            y = (r + 0.5 + (rnd() - 0.5) * 0.7) * w,
+            colour = shade(['#cfc4ae', '#b8ab94', '#ded5c3', '#a89a84'][(rnd() * 4) | 0], 0.9 + rnd() * 0.2),
             long = w * (0.42 + rnd() * 0.12),
             turn = rnd() * 3;
           for (const dx of [-n, 0, n])

@@ -12,7 +12,7 @@ BOTTOM = 3.2;
 TOP = 23.6 - SEA;
 ROOM = 4.9;        // radius of the round room
 ROOM_AT = 8.6;     // height of its middle
-SIZE = 0.78;       // length of one side of a cell
+SIZE = 0.82;       // length of one side of a cell
 LOW = 0.62;        // the cells are pressed flat, so that the layers show
 ROD = 0.04;
 GAP = 0.032;
@@ -53,12 +53,12 @@ material("black-iron") for (s = [-1, 1], i = [0 : 6]) translate([-0.4 + s * 1.7,
 WAY = [[-46, 7], [-31, 6.98], [-26, 6.9], [-23, 6.88], [-19, 6.93], [-16, 7.0], [-11, 7.0], [-8, 6.93], [-5, 6.75], [2, 6.75]];
 material("gravel") for (i = [0 : len(WAY) - 2]) hull() for (w = [WAY[i], WAY[i + 1]]) translate([-1.75, w[0], w[1] - SEA - 0.25]) cube([2.7, 0.01, 0.31]);
 // Behind the rods, the rest of the layers are thin sheets painted with the same lattice, cut away round the room in the middle
-module sheet(y) let (r = sqrt(max(0, ROOM * ROOM - y * y))) translate([0, y, 0]) rotate([90, 0, 0]) linear_extrude(0.015) difference() {
-  translate([-HALF + 0.15, BOTTOM + 0.3]) square([2 * HALF - 0.3, TOP - BOTTOM - 0.6]);
-  if (r > 0.5) translate([0, ROOM_AT]) scale([1, 1.18]) circle(r, $fn = 36);
+module sheet(y, high = TOP - 0.3) let (r = 3 + (HALF + y) * 0.5) translate([0, y, 0]) rotate([90, 0, 0]) linear_extrude(0.015) difference() {
+  translate([-HALF + 0.15, BOTTOM + 0.3]) square([2 * HALF - 0.3, high - BOTTOM - 0.3]);
+  translate([0, ROOM_AT]) scale([1, 1.18]) circle(r, $fn = 36);
 }
 material("aluminium-lattice") {
-  for (a = [0 : 3]) rotate(a * 90) for (y = [0.9, 2.4]) sheet(-HALF + y);
+  for (a = [0 : 3]) rotate(a * 90) { for (y = [0.8, 1.7, 2.8]) sheet(-HALF + y); for (y = [0.35, 1.2, 2.2, 3.4, 4.6]) sheet(-HALF + y, BOTTOM + 2.7); }
   // and the layers that lie flat under the floor, and over the room
   for (z = [BOTTOM + 0.9, TOP - 0.6]) translate([0, 0, z]) linear_extrude(0.015) difference() { square(2 * HALF - 0.4, center = true); if (z > 9) circle(2.6, $fn = 24); }
 }

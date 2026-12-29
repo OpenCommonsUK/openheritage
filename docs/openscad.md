@@ -218,7 +218,9 @@ A square bar between two points in the air, each [x, y, z].
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
+| `loose-leaves` | Leaves with gaps between them, for the edge of a hedge or shrub |
 | `louvres` | Dark louvres, for bell openings |
+| `old-clay-tile` | Clay tiles that have weathered to a dull brown-red |
 | `pale-granite` | Pale grey granite in courses |
 | `pale-green-paint` | Pale blue-green painted boards |
 | `paving` | Stone paving |

@@ -31,7 +31,7 @@ for (s = STACKS) translate([s[0], s[1], EAVES]) chimney([2.4, 0.8], STACK_TOP - 
 // outhouse's place and height, and the photograph its shape.
 material("weathered-stone") for (i = [0, 1]) box([-1 - i * 0.12, A[1] - 1.5 - i * 0.4, -0.5], [0.6 + i * 0.12, A[1] - 0.9, 0.18 - i * 0.12]);
 openings() {
-  house([4.2, -16.2], [7.7, -11.2], 8.35 - SEA, 9.65 - SEA, walls = "brick", roof = "slate", along = "y");
+  house([4.2, -16.2], [7.7, -11.2], 8.35 - SEA, 9.65 - SEA, walls = "brown-brick", roof = "slate", along = "y");
   translate([4.2, -13.6, 0]) rotate(-90) opening("flat", 0.85, 1.85, fill = "dark-timber", sides = "white-paint");
 }
 material("timber") box([-12.3, -24, -0.4], [-12.2, -9.3, 1.9]);

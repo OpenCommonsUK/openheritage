@@ -68,9 +68,11 @@ part("tall-hedges") material("hedge") {
 }
 part("tall-hedges") material("black-iron") translate([22.35, -21.65, 0]) for (x = [-0.45, 0.45], i = [0 : 11]) let (a = i * 15, b = a + 15) bar([x, 1.06 * cos(a), 1.3 + 1.06 * sin(a)], [x, 1.06 * cos(b), 1.3 + 1.06 * sin(b)], 0.04);
 part("hornbeam-walk") for (row = ROWS) {
-  material("hedge") translate([0, 0, STILTS[0]]) linear_extrude(STILTS[1] - STILTS[0]) along(row, STILTS_WIDE);
+  // clipped, but loose enough to see light through the edges
+  material("hedge") translate([0, 0, STILTS[0] + 0.35]) linear_extrude(STILTS[1] - STILTS[0] - 0.7) along(row, STILTS_WIDE - 0.55);
+  material("loose-leaves") for (k = [0 : 2]) translate([0, 0, STILTS[0] + k * 0.11]) linear_extrude(STILTS[1] - STILTS[0] - k * 0.22) along(row, STILTS_WIDE + 0.1 - k * 0.22);
   away = row[1] - row[0];
-  material("dark-timber") for (i = [0 : 10]) translate(row[0] + away * (i + 0.5) / 11) translate([0, 0, -0.4]) cylinder(d = 0.16, h = STILTS[0] + 0.6, $fn = 6);
+  material("dark-timber") for (i = [0 : 10]) translate(row[0] + away * (i + 0.5) / 11) translate([0, 0, -0.4]) cylinder(d1 = 0.24, d2 = 0.17, h = STILTS[0] + 0.9, $fn = 9);
 }
 part("front-beds") material("hedge") translate([0, 0, FRONT_GROUND - 0.3]) linear_extrude(0.85) for (b = FRONT) difference() { polygon(b); offset(delta = -BOX_WIDE) polygon(b); }
 // A yew clipped into a spiral stands in the middle of each bed in front of the palace, as photographs show

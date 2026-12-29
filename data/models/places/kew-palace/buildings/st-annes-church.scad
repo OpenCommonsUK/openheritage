@@ -131,10 +131,10 @@ translate([TURRET[0], TURRET[1], 0]) {
       slab(0.02, 0.08) { rotate(-50) translate([-0.03, 0]) square([0.06, 0.32]); rotate(60) translate([-0.02, 0]) square([0.04, 0.48]); } }
   }
   translate([0, 0, 22.35 - SEA]) {
-    material(COPPER) turned([[1.6, 0], [1.42, 0.12], [1.36, 0.6], [1.15, 1.15], [0.75, 1.65], [0.25, 2], [0.12, 2.15], [0.12, 2.3]], 16);
-    material(COPPER) translate([0, 0, 2.45]) sphere(0.25, $fn = 14);
-    material("iron") translate([0, 0, 2.6]) cylinder(d = 0.07, h = 1.5, $fn = 6);
-    material("iron") box([-0.45, -0.02, 3.5], [0.35, 0.02, 3.65]);
+    material(COPPER) turned([[1.6, 0], [1.3, 0.14], [1.24, 0.7], [1.1, 1.3], [0.78, 1.85], [0.36, 2.25], [0.14, 2.45], [0.1, 2.7]], 20);
+    material(COPPER) translate([0, 0, 2.75]) sphere(0.2, $fn = 14);
+    material("iron") translate([0, 0, 2.8]) cylinder(d = 0.05, h = 1.5, $fn = 6);
+    material("iron") box([-0.3, -0.015, 3.75], [0.25, 0.015, 3.83]);
   }
 }
 
