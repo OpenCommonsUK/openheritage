@@ -9,7 +9,8 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Name | File | Ids |
 | --- | --- | --- |
 | 74 Goodramgate | [74-goodramgate](buildings/74-goodramgate.geojson) | [w259373592](https://www.openstreetmap.org/way/259373592) |
-| Behind the houses on Goodramgate | [goodramgate-backs](buildings/goodramgate-backs.geojson) | [r933163](https://www.openstreetmap.org/relation/933163), [w1421412612](https://www.openstreetmap.org/way/1421412612) |
+| Behind 41 to 45 Goodramgate | [goodramgate-backs-east](buildings/goodramgate-backs-east.geojson) | [w1421412612](https://www.openstreetmap.org/way/1421412612) |
+| Behind the houses on Goodramgate | [goodramgate-backs](buildings/goodramgate-backs.geojson) | [r933163](https://www.openstreetmap.org/relation/933163) |
 | Bell beside the porch | [peace-bell](buildings/peace-bell.geojson) |  |
 | Benches by the church wall | [benches](buildings/benches.geojson) |  |
 | Churchyard gateway | [churchyard-gateway](buildings/churchyard-gateway.geojson) | [NHLE 1257695](https://historicengland.org.uk/listing/the-list/list-entry/1257695) |

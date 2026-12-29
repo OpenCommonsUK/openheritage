@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-1.08006253, 53.96076942]},
   "properties": {
     "name": "Behind the houses on Goodramgate",
-    "osm": "r933163;w1421412612",
+    "osm": "r933163",
     "ele": 15.7,
     "description": "The back rooms, workshops and long rear wings of the houses along Goodramgate.",
     "how": "The outlines, eaves and ridges are measured from the laser survey. The walls, windows and chimneys are a guess.",
