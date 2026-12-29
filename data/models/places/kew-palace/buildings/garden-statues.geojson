@@ -16,7 +16,17 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["openstreetmap", "landscape-notes-queens-garden"]}
     },
-    "photos": ["commons-71674322", "commons-71674321", "commons-71674320", "commons-171140050", "commons-95914618", "commons-141924655", "commons-122992924"],
+    "photos": [
+      "commons-71674322",
+      "commons-142216961",
+      "commons-71674321",
+      "commons-71674318",
+      "commons-71674320",
+      "commons-171140050",
+      "commons-95914618",
+      "commons-141924655",
+      "commons-122992924"
+    ],
     "view": {"center": [-0.29534017, 51.48420516], "zoom": 19.3, "pitch": 66, "bearing": -10}
   },
   "model": {
@@ -27,7 +37,9 @@
       {"id": "fountain", "name": "Pool and boy with a dolphin"},
       {"id": "bench", "name": "Stone bench"},
       {"id": "terms", "name": "Five terms"},
-      {"id": "satyr", "name": "Piping satyr"}
+      {"id": "satyr", "name": "Piping satyr"},
+      {"id": "vase", "name": "Medici vase"},
+      {"id": "pillar", "name": "Iron pillar"}
     ]
   }
 }

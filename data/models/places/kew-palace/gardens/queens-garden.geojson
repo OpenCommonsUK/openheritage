@@ -2,14 +2,14 @@
   "type": "FeatureCollection",
   "format": 1,
   "id": "queens-garden",
-  "drawn_as_in": "[2018..2021]",
-  "how": "The hedges, paths and sunken floor follow OpenStreetMap and laser surveys. Which plants grow in each bed is a guess, using kinds that were known in the 17th century.",
+  "drawn_as_in": "[2010..2021]",
+  "how": "The hedges, paths and sunken floor follow OpenStreetMap and laser surveys. The cotton lavender, sage, lavender and laburnums are what photographs of the garden show. Photographs also show the sunken garden full of herbs, but not which, so those are a guess. The number of laburnums is a guess too.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
     "surface": {"basis": "typical"},
     "layout": {"basis": "typical"},
     "heights": {"basis": "typical"},
-    "plants": {"basis": "typical"}
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]}
   },
   "features": [
     {
@@ -55,12 +55,7 @@
           ]
         ]
       },
-      "properties": {
-        "kind": "bed",
-        "osm": "w1382614300",
-        "plants": [{"plant": "lavender", "share": 2}, {"plant": "sage"}, {"plant": "geranium"}],
-        "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
-      }
+      "properties": {"kind": "bed", "osm": "w1382614300", "plants": [{"plant": "santolina"}], "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}}
     },
     {
       "type": "Feature",
@@ -74,12 +69,7 @@
           ]
         ]
       },
-      "properties": {
-        "kind": "bed",
-        "osm": "w1382614301",
-        "plants": [{"plant": "sage"}, {"plant": "dianthus"}, {"plant": "lavender"}],
-        "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
-      }
+      "properties": {"kind": "bed", "osm": "w1382614301", "plants": [{"plant": "santolina"}], "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}}
     },
     {
       "type": "Feature",
@@ -91,7 +81,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614302",
-        "plants": [{"plant": "rose", "height": 0.8}, {"plant": "lavender"}, {"plant": "geranium"}],
+        "plants": [{"plant": "lavender", "share": 3, "height": 0.6}, {"plant": "sage"}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
       }
     },
@@ -111,7 +101,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614303",
-        "plants": [{"plant": "lavender", "share": 2}, {"plant": "sage"}, {"plant": "geranium"}],
+        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
       }
     },
@@ -131,7 +121,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614304",
-        "plants": [{"plant": "sage"}, {"plant": "dianthus"}, {"plant": "lavender"}],
+        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -151,7 +141,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614305",
-        "plants": [{"plant": "rose", "height": 0.8}, {"plant": "lavender"}, {"plant": "geranium"}],
+        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -170,7 +160,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614306",
-        "plants": [{"plant": "lavender", "share": 2}, {"plant": "sage"}, {"plant": "geranium"}],
+        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -193,7 +183,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614311",
-        "plants": [{"plant": "sage"}, {"plant": "dianthus"}, {"plant": "lavender"}],
+        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -238,7 +228,7 @@
       "id": "sunken-floor",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.29546131, 51.48387553], [-0.29537159, 51.48390421], [-0.29554486, 51.48411547], [-0.29563457, 51.48408678], [-0.29546131, 51.48387553]]]
+        "coordinates": [[[-0.2954594, 51.48387715], [-0.29537353, 51.4839046], [-0.29554483, 51.48411346], [-0.2956307, 51.484086], [-0.2954594, 51.48387715]]]
       },
       "properties": {"kind": "path", "surface": "paving_stones"}
     },
@@ -250,6 +240,300 @@
         "coordinates": [[[-0.29493394, 51.48400374], [-0.29490831, 51.48401194], [-0.29512358, 51.48427441], [-0.29514921, 51.48426621], [-0.29493394, 51.48400374]]]
       },
       "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "middle-bed-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29544749, 51.48389813], [-0.29540776, 51.48391083], [-0.29547733, 51.48399565], [-0.29551706, 51.48398295], [-0.29544749, 51.48389813]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage"}, {"plant": "geranium"}, {"plant": "lavender"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "middle-bed-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29552887, 51.48399735], [-0.29548914, 51.48401006], [-0.2955574, 51.48409328], [-0.29559713, 51.48408057], [-0.29552887, 51.48399735]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage"}, {"plant": "peony"}, {"plant": "geranium"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-bed-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29547644, 51.48385453], [-0.29545209, 51.48386231], [-0.29554266, 51.48397274], [-0.29556701, 51.48396496], [-0.29547644, 51.48385453]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "geranium"}, {"plant": "sage"}, {"plant": "achillea"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 118}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-bed-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29558014, 51.48398096], [-0.29555579, 51.48398875], [-0.29564045, 51.48409197], [-0.2956648, 51.48408419], [-0.29558014, 51.48398096]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "peony"}, {"plant": "sage"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 118}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-bed-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29535981, 51.48389182], [-0.29534059, 51.48389796], [-0.29543116, 51.48400839], [-0.29545038, 51.48400225], [-0.29535981, 51.48389182]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage"}, {"plant": "peony"}, {"plant": "geranium"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-bed-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29546351, 51.48401825], [-0.29544428, 51.4840244], [-0.29552895, 51.48412763], [-0.29554817, 51.48412148], [-0.29546351, 51.48401825]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage"}, {"plant": "geranium"}, {"plant": "lavender"}],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-1",
+      "geometry": {"type": "Point", "coordinates": [-0.29544736, 51.48382696]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-2",
+      "geometry": {"type": "Point", "coordinates": [-0.29541532, 51.4838372]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-3",
+      "geometry": {"type": "Point", "coordinates": [-0.29538328, 51.48384745]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-4",
+      "geometry": {"type": "Point", "coordinates": [-0.29535124, 51.48385769]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-5",
+      "geometry": {"type": "Point", "coordinates": [-0.2954677, 51.48385176]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-6",
+      "geometry": {"type": "Point", "coordinates": [-0.29543566, 51.48386201]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-7",
+      "geometry": {"type": "Point", "coordinates": [-0.29540362, 51.48387225]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-8",
+      "geometry": {"type": "Point", "coordinates": [-0.29537158, 51.4838825]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-9",
+      "geometry": {"type": "Point", "coordinates": [-0.2956623, 51.48408903]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-10",
+      "geometry": {"type": "Point", "coordinates": [-0.29563026, 51.48409927]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-11",
+      "geometry": {"type": "Point", "coordinates": [-0.29559822, 51.48410952]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-12",
+      "geometry": {"type": "Point", "coordinates": [-0.29556618, 51.48411976]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-13",
+      "geometry": {"type": "Point", "coordinates": [-0.29568265, 51.48411383]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-14",
+      "geometry": {"type": "Point", "coordinates": [-0.2956506, 51.48412408]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-15",
+      "geometry": {"type": "Point", "coordinates": [-0.29561856, 51.48413432]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-16",
+      "geometry": {"type": "Point", "coordinates": [-0.29558652, 51.48414457]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-17",
+      "geometry": {"type": "Point", "coordinates": [-0.29552336, 51.48384861]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-18",
+      "geometry": {"type": "Point", "coordinates": [-0.29554108, 51.48387022]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-19",
+      "geometry": {"type": "Point", "coordinates": [-0.2955588, 51.48389183]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-20",
+      "geometry": {"type": "Point", "coordinates": [-0.29557652, 51.48391343]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-21",
+      "geometry": {"type": "Point", "coordinates": [-0.29559424, 51.48393504]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-22",
+      "geometry": {"type": "Point", "coordinates": [-0.29562509, 51.48397265]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-23",
+      "geometry": {"type": "Point", "coordinates": [-0.29564281, 51.48399425]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-24",
+      "geometry": {"type": "Point", "coordinates": [-0.29566053, 51.48401586]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-25",
+      "geometry": {"type": "Point", "coordinates": [-0.29567825, 51.48403747]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-26",
+      "geometry": {"type": "Point", "coordinates": [-0.29569597, 51.48405907]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-27",
+      "geometry": {"type": "Point", "coordinates": [-0.29548363, 51.48386132]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-28",
+      "geometry": {"type": "Point", "coordinates": [-0.29550135, 51.48388292]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-29",
+      "geometry": {"type": "Point", "coordinates": [-0.29551907, 51.48390453]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-30",
+      "geometry": {"type": "Point", "coordinates": [-0.29553679, 51.48392614]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-31",
+      "geometry": {"type": "Point", "coordinates": [-0.29555451, 51.48394774]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-32",
+      "geometry": {"type": "Point", "coordinates": [-0.29558536, 51.48398535]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-33",
+      "geometry": {"type": "Point", "coordinates": [-0.29560308, 51.48400696]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-34",
+      "geometry": {"type": "Point", "coordinates": [-0.2956208, 51.48402856]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-35",
+      "geometry": {"type": "Point", "coordinates": [-0.29563852, 51.48405017]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "laburnum-36",
+      "geometry": {"type": "Point", "coordinates": [-0.29565624, 51.48407177]},
+      "properties": {"kind": "plants", "plants": [{"plant": "laburnum", "height": 3.3, "spread": 3.4}]}
     }
   ]
 }

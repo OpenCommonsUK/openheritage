@@ -20,7 +20,7 @@
       "start_date": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]},
       "description": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]}
     },
-    "photos": ["commons-203346354"],
+    "photos": ["commons-144156351"],
     "view": {"center": [-0.29549533, 51.48399393], "zoom": 18.9, "pitch": 60, "bearing": -75}
   },
   "model": {"file": "laburnum-arch.scad", "turn": 28.45}

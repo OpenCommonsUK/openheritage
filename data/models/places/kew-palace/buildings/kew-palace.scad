@@ -1,7 +1,8 @@
 // Kew Palace. Lengths are in metres, and zero is the ground at the point in the building file, 5.57 m above sea level.
 // x runs along the entrance front from west to east, and the entrance front faces minus y.
 // The walls, roofs and heights are from the points of the laser surveys of 2018 and 2021. Windows, gables, cornices and
-// the arcade are measured from photographs of the two long fronts and of the east side. No photograph shows the west side.
+// the arcade are measured from photographs of all four sides. The lower part of the west side is hidden in ours, so what is
+// drawn there is only what shows above the wall.
 
 use <openheritage-1.scad>
 
@@ -59,6 +60,8 @@ EAST_AT = [-6.6, -4.3, 0.95, 3.2];     // in pairs, with one more between them
 EAST_ODD = -1.7;
 module on_front(x, y = SOUTH) translate([x, y, 0]) children();
 module on_back(x, y = NORTH) translate([x, y, 0]) rotate(180) children();
+WEST_AT = [0.85, 2.95];                // two windows on the top floor of the west side, over two blind ones
+module on_west(y) translate([WEST, y, 0]) rotate(-90) children();
 module on_east(y) translate([EAST, y, 0]) rotate(90) children();
 
 // The outline of a gable from its foot: [distance from the middle, height]. A sweep goes up to a neck, with a cap on it.
@@ -88,12 +91,12 @@ module cap(half, up, round) if (round) intersection() {
   translate([-half, 0]) square([2 * half, up]);
 } else polygon([[-half, 0], [half, 0], [0, up]]);
 // The two gables of the east side are plain points
-module plain_gable(window = true) {
+module plain_gable() {
   difference() {
     material(RED) slab(0.45) polygon([[-2.9, CORNICE - 0.3], [2.9, CORNICE - 0.3], [2.9, PARAPET], [2.3, PARAPET + 0.25], [0, 22 - SEA], [-2.3, PARAPET + 0.25], [-2.9, PARAPET]]);
-    if (window) material(FRAME) translate([0, 0, ATTIC[0]]) slab(0.12, 0.3) arch("flat", WIDE, ATTIC[1]);
+    material(FRAME) translate([0, 0, ATTIC[0]]) slab(0.12, 0.3) arch("flat", WIDE, ATTIC[1]);
   }
-  if (window) translate([0, 0, ATTIC[0]]) { let ($hole = false) window(height = ATTIC[1]); }
+  translate([0, 0, ATTIC[0]]) { let ($hole = false) window(height = ATTIC[1]); }
 }
 
 // ---- The walls and their openings
@@ -110,12 +113,17 @@ openings() {
   on_back(MIDDLE, RECESS_BACK) translate([0, 0, 10.65 - SEA]) opening("round", 1.3, 3.1, depth = 0.15, fill = "sash-window", sides = FRAME, ring = FRAME, ring_width = 0.28, proud = 0.12);
   on_back(MIDDLE, RECESS_BACK) translate([0, 0, 7 - SEA]) opening("round", 1.3, 3, depth = 0.15, fill = "sash-window", sides = FRAME, ring = FRAME, ring_width = 0.12);
   for (y = EAST_AT, f = FLOORS) on_east(y) translate([0, 0, f[0]]) window(height = f[1]);
+  for (y = WEST_AT) on_west(y) translate([0, 0, FLOORS[2][0]]) window(height = FLOORS[2][1]);
   on_east(EAST_ODD) translate([0, 0, FLOORS[2][0]]) window(height = FLOORS[2][1]);
   for (x = [-8.5, -4.6, 6.6]) on_back(x) translate([0, 0, -0.45]) opening("flat", 1, 0.32, depth = 0.2, fill = "louvres", sides = FRAME);
 }
 for (a = FRONT_AT, f = FLOORS) on_front(a[0], a[1]) translate([0, 0, f[0]]) surround(f[1]);
 for (x = BACK_WINGS, f = FLOORS) on_back(x) translate([0, 0, f[0]]) surround(f[1]);
 for (x = BACK_MIDDLE, f = FLOORS) on_back(x, RECESS_BACK) translate([0, 0, f[0]]) surround(f[1]);
+for (y = WEST_AT, f = [FLOORS[1], FLOORS[2]]) on_west(y) translate([0, 0, f[0]]) surround(f[1]);
+for (f = [FLOORS[1], FLOORS[2]]) on_west(-5.9) translate([0, 0, f[0]]) surround(f[1]);
+for (y = ALONG) on_west(y) translate([0, 0, 17.4 - SEA]) pediment(2.2, 0.75);
+for (y = EAST_AT, f = FLOORS) on_east(y) translate([0, 0, f[0]]) surround(f[1]);
 // The open door, seen from outside: one leaf of it
 material("dark-timber") on_front(MIDDLE) box([-0.72, 0.18, DOOR], [-0.05, 0.25, DOOR + 2.3]);
 material("paving") for (i = [0, 1]) on_front(MIDDLE) box([-1.6 - i * 0.4, -1 - i * 0.4, -0.3], [1.6 + i * 0.4, 0.1, DOOR - 0.12 - i * 0.2]);
@@ -170,7 +178,7 @@ material("brown-clay-tile") {
 for (x = ACROSS) on_front(x, x == ACROSS[1] ? SOUTH : FORWARD) gable(x == ACROSS[1]);
 for (x = [ACROSS[0], ACROSS[2]]) on_back(x) gable();
 on_back(ACROSS[1], RECESS_BACK) gable(true);
-for (y = ALONG) { on_east(y) plain_gable(); translate([WEST, y, 0]) rotate(-90) plain_gable(false); }
+for (y = ALONG) { on_east(y) plain_gable(); on_west(y) gable(); }
 
 // Chimneys: [from, to, height above sea level, flues across, flues deep]. Each flue is an eight-sided shaft with a cap.
 STACKS = [[[-8.4, -1.7], [-4.7, -0.8], 24.3, 4, 1], [[3.2, -1.7], [10.1, -0.8], 24.4, 8, 1], [[-3.1, -4.1], [-0.7, -3.1], 24.2, 3, 1],

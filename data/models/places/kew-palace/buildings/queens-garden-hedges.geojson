@@ -22,6 +22,7 @@
       {"id": "box", "name": "Box edging"},
       {"id": "tall-hedges", "name": "Tall hedges"},
       {"id": "hornbeam-walk", "name": "Hornbeam walk"},
+      {"id": "mount", "name": "Hedging on the mount"},
       {"id": "front-beds", "name": "Box edging in front of the palace"}
     ]
   }

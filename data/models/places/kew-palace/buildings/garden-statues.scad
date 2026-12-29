@@ -1,6 +1,6 @@
 // The statues, fountain and well head of the Queen's Garden. Lengths are in metres, and zero is the Venetian well head, on
 // ground 5.0 m above sea level. y runs away from the palace. OpenStreetMap gives the positions. Shapes and sizes are from
-// photographs, and much simpler than the carving. The Medici vase and the iron pillar aren't drawn: we have no good picture.
+// photographs, and much simpler than the carving.
 
 use <openheritage-1.scad>
 
@@ -84,4 +84,25 @@ part("satyr") translate([SATYR[0], SATYR[1], 0]) material(STONE) {
     ball([0, -0.03, 1.57], 0.115, 1.2);
     limb([[0.28, 0.05, 1.25], [0.3, 0.05, 0.6], [0.24, 0.06, 0.05]], [0.09, 0.1, 0.16]);   // the skin over his arm, and the stump
   }
+}
+
+// ---- A copy of the Medici vase on a pedestal, beside the palace
+part("vase") translate([14.4, -20.15, 0]) material(STONE) {
+  box([-0.48, -0.48, -0.4], [0.48, 0.48, 0.3]);
+  box([-0.33, -0.33, 0.25], [0.33, 0.33, 1.2]);
+  box([-0.45, -0.45, 1.16], [0.45, 0.45, 1.28]);
+  translate([0, 0, 1.28]) {
+    box([-0.2, -0.2, 0], [0.2, 0.2, 0.08]);
+    turned([[0.19, 0.07], [0.08, 0.22], [0.12, 0.3], [0.24, 0.36], [0.31, 0.48], [0.27, 0.58], [0.27, 0.86], [0.36, 0.95], [0.39, 1], [0.34, 1.02]], 24);
+    for (s = [-1, 1]) limb([[s * 0.29, 0, 0.4], [s * 0.37, 0, 0.52], [s * 0.27, 0, 0.58]], [0.035, 0.035, 0.03]);
+  }
+}
+
+// ---- The iron pillar from Hampton Court in the sunken garden. Only a small, distant picture shows it, so it is very plain.
+part("pillar") translate([-22.2, -3.85, -0.3]) material("blue-grey-paint") {
+  box([-0.25, -0.25, -0.2], [0.25, 0.25, 0.3]);
+  for (x = [-0.17, 0.17], y = [-0.17, 0.17]) bar([x, y, 0.2], [x, y, 2.2], 0.04);
+  for (z = [0.7, 1.2, 1.7, 2.2]) box([-0.2, -0.2, z], [0.2, 0.2, z + 0.04]);
+  for (x = [-0.17, 0.17], y = [-0.17, 0.17]) bar([x, y, 2.2], [0, 0, 2.6], 0.035);
+  ball([0, 0, 2.65], 0.07);
 }

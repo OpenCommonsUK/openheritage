@@ -13,7 +13,7 @@
     "start_date": "1631",
     "ele": 5.57,
     "description": "This red brick house was built in 1631 for Samuel Fortrey, a merchant whose family came from near Lille, and was long known as the Dutch House. Queen Caroline leased it for her daughters in about 1728, George III had lessons here as a boy, and Queen Charlotte died upstairs in November 1818. It opened to visitors at the end of Victoria's reign.",
-    "how": "The walls, roofs and chimneys are measured from the points of two laser surveys. The windows, gables, cornices, arcade and colours are drawn from photographs of three sides. We have no picture of the west side, so its wall is left plain.",
+    "how": "The walls, roofs and chimneys are measured from the points of two laser surveys. The windows, gables, cornices, arcade and colours are drawn from photographs. A wall hides the foot of the west side in ours, so only its upper part has any detail.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
