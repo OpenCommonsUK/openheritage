@@ -1033,21 +1033,29 @@ dd {
     background: #8a8a8a;
     font-size: 0;
   }
-  /* The bar that links the OpenCommons sites and the band with this site's name share one line. The list of sites opens under both. */
+  /* One blue line: this site's name on the left, the menu of OpenCommons sites on the right. The list of sites opens under both. */
+  .opencommons-bar {
+    background: var(--color-header-bg);
+  }
   .opencommons-bar-inner {
     padding-block: 0;
   }
   .opencommons-bar-menu > summary {
     width: fit-content;
+    margin-left: auto;
     line-height: 40px;
+    font-weight: 500;
+  }
+  .opencommons-bar-menu ul,
+  .opencommons-bar-menu li.opencommons-bar-home {
+    border-color: rgb(255 255 255 / 0.3);
   }
   .opencommons-bar-menu ul {
     margin-top: 0;
   }
   .opencommons-bar ~ header {
     position: absolute;
-    left: 148px;
-    right: 0;
+    left: 0;
     top: 0;
   }
   .header-inner {
