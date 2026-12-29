@@ -29,6 +29,16 @@
       "pattern": "^https://openheritage\\.uk/",
       "description": "The address of this file."
     },
+    "model_url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/buildings\\.glb$",
+      "description": "Its 3D model, as glTF: all the buildings that stand today. Only given if it has one."
+    },
+    "former_model_url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/former-buildings\\.glb$",
+      "description": "The 3D model of its buildings that are no longer there, as glTF. Only given if it has any."
+    },
     "photos": {
       "type": "array",
       "description": "Photographs of it, best first. Only given while it has no model: after that they are in credits.json. Each has its own licence.",

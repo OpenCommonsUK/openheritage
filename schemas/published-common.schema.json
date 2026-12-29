@@ -19,6 +19,11 @@
       "pattern": "^https://openheritage\\.uk/",
       "description": "The address of its data."
     },
+    "model_url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/(former-)?buildings\\.glb$",
+      "description": "The 3D model that it is in, as glTF. The file has every building of the place in it, and model is the name of this one's node."
+    },
     "licence": {
       "type": "string",
       "description": "The licence of this file."
@@ -143,7 +148,8 @@
         },
         "laps": {"type": "integer", "description": "For walks: how many times to go round, if it is more than once."},
         "url": {"$ref": "#/$defs/url"},
-        "json_url": {"$ref": "#/$defs/json_url"}
+        "json_url": {"$ref": "#/$defs/json_url"},
+        "model_url": {"$ref": "#/$defs/model_url"}
       }
     }
   }
