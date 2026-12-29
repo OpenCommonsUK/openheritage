@@ -74,6 +74,14 @@ def every(*kinds):
     return {f"{path.name} {kind}" for path in PLACES.iterdir() if path.is_dir() for kind in kinds}
 
 
+def that_name(thing, *kinds):
+    """The places that have this name in one of their files. There are more as places are added."""
+    word = re.compile(rf"(?<![a-z0-9-]){thing}(?![a-z0-9-])")
+    files = [path for path in PLACES.rglob("*") if path.is_file()]
+    named = {path.relative_to(PLACES).parts[0] for path in files if word.search(path.read_text(errors="ignore"))}
+    return set().union(*(only(slug, *kinds) for slug in named))
+
+
 def only(slug, *kinds):
     return {f"{slug} {kind}" for kind in (*kinds, "checked")}
 
@@ -96,11 +104,13 @@ def only(slug, *kinds):
         ("data/places.geojson", '"name": "Chirk Castle"', '"name": "Chirk"', set()),
         # Shared things reach the places that use them, and a new one reaches none
         (f"{SHARED}/materials/new-stone/material.gltf", "", "{}", set()),
-        (f"{SHARED}/materials/steetley-stone/material.gltf", "", " ", only("clumber-park", "model")),
-        (f"{SHARED}/parts/stone-urn/part.scad", "", " ", only("clumber-park", "model")),
+        (f"{SHARED}/materials/steetley-stone/material.gltf", "", " ", that_name("steetley-stone", "model")),
+        (f"{SHARED}/parts/stone-urn/part.scad", "", " ", that_name("stone-urn", "model")),
         (f"{SHARED}/materials/brick/material.gltf", "", " ", every("model", "checked")),
         (f"{SHARED}/shapes/openheritage-1.scad", "", " ", every("model", "checked")),
-        (f"{SHARED}/plants/oak/plant.json", "", " ", every("model", "checked") | {"tools landscape"}),
+        (f"{SHARED}/plants/new-tree/plant.json", "", "{}", set()),
+        (f"{SHARED}/plants/lavender/plant.json", "", " ", that_name("lavender", "model")),
+        (f"{SHARED}/plants/corsican-pine/plant.json", "", " ", that_name("corsican-pine", "model") | {"tools landscape"}),
         # Code
         ("pipeline/gltf.py", "", "\n", every("model", "checked")),
         ("pipeline/scad.mjs", "", "\n", every("model", "checked")),
@@ -132,7 +142,9 @@ print("\\n".join(names))
             opened.add(ROOT / name)
     counted = {*changed.code("build.py"), *changed.shared("giants-causeway"), *(PLACES / "giants-causeway").rglob("*")}
     lists = {ROOT / "data" / name for name in ("places.geojson", "organisations.json", "sources.json")}  # only its own lines
-    unused = {path for path in opened if path.parent.parent.name in ("materials", "parts")}  # the whole library is read first
+    unused = {
+        path for path in opened if path.parent.parent.name in ("materials", "parts", "plants")
+    }  # the whole library is read first
     assert (PLACES / "giants-causeway/place.json") in opened and ROOT / "pipeline/mesh.py" in opened
     assert opened - counted - lists - unused - {ROOT / "data/models/shared/shapes/materials.scad"} == set()
 
@@ -150,18 +162,58 @@ def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
         {"places": "giants-causeway", "online": True},
         {"places": "clumber-park", "online": False},
     ]
-    assert said["landscape"] == ""
-    assert sorted(json.loads(said["maps"])) == sorted(path.name for path in PLACES.iterdir() if path.is_dir())
+    assert said["landscape"] == said["steps"] == said["site"] == ""
+    opened = {place for group in json.loads(said["maps"]) for place in group.split()}
+    assert opened == {"giants-causeway", *changed.varied(changed.places())}
 
 
-def test_only_something_that_places_share_opens_the_map_of_every_one(copy):
-    (copy / CLUMBER / "README.md").write_text("words")
-    git(copy, "commit", "-qam", "after")
+VARIED = changed.varied(changed.places())
+
+
+@pytest.mark.parametrize(
+    "name, maps, site, tools",
+    [
+        (f"{CLUMBER}/README.md", ["clumber-park"], False, []),
+        (f"{SHARED}/plants/new-tree/plant.json", [], False, []),  # nothing draws it yet
+        (f"{SHARED}/plants/lavender/plant.json", VARIED, False, []),
+        (f"{SHARED}/materials/new-stone/material.gltf", VARIED, False, []),  # every model names it, so it can break them all
+        ("site/js/paint.js", VARIED, True, []),
+        ("pipeline/mesh.py", VARIED, False, []),
+        ("pipeline/preview.py", [], False, []),
+        ("pipeline/landscape/ground.py", [], False, ["landscape"]),
+        ("pipeline/landscape/photos.py", [], False, ["photo"]),
+    ],
+)
+def test_only_something_that_places_share_opens_the_maps_of_others(copy, name, maps, site, tools):
+    path = copy / name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text((path.read_text() if path.exists() else "") + "\n")
+    git(copy, "add", "-A")
+    git(copy, "commit", "-qm", "after")
     try:
         said = run(copy, "-c", "import json; from pipeline.changed import since; print(json.dumps(since('HEAD^1')))")
     finally:
         git(copy, "reset", "-q", "--hard", "HEAD^1")
-    assert json.loads(said)["maps"] == ["clumber-park"]
+    found = json.loads(said)
+    assert (found["maps"], found["site"], found["tools"]) == (maps, site, tools)
+
+
+def test_a_plant_that_only_the_landscape_has_counts_too():
+    silver_maple = ROOT / SHARED / "plants/silver-maple/plant.json"  # OpenStreetMap says that Clumber Park has one
+    assert silver_maple not in changed.shared("clumber-park")
+    assert silver_maple in changed.shared("clumber-park", ["silver-maple"])
+    assert changed.model("clumber-park", ["silver-maple"]) != changed.model("clumber-park")
+
+
+def test_the_places_to_open_have_everything_between_them(monkeypatch):
+    kinds = {"plain": {"walls"}, "coast": {"walls", "sea"}, "park": {"walls", "lake", "woods"}, "same": {"walls", "sea"}}
+    monkeypatch.setattr(changed, "_kinds", lambda slug: set(kinds[slug]))
+    monkeypatch.setattr(changed, "seconds", {"plain": 1, "coast": 5, "park": 9, "same": 6}.get)
+    assert changed.varied([]) == []
+    assert changed.varied(kinds) == ["coast", "park"]  # the quicker of two that are the same, and nothing twice
+    kinds |= {f"place-{number}": {f"thing {number}"} for number in range(9)}
+    monkeypatch.setattr(changed, "seconds", lambda slug: 100 if slug == "plain" else 1)
+    assert len(changed.varied(kinds)) == changed.SAMPLE and "plain" in changed.varied(kinds)  # it has the most to draw
 
 
 def test_places_are_opened_side_by_side():

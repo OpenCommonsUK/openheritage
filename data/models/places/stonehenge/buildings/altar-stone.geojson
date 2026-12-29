@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "altar-stone",
+  "geometry": {"type": "Point", "coordinates": [-1.82621617, 51.17883718]},
+  "properties": {
+    "name": "Altar Stone",
+    "group": "Landscape",
+    "osm": "w227236258",
+    "listing": ["NHLE 1010140"],
+    "historic": "stone",
+    "start_date": "-2500~",
+    "ele": 102.55,
+    "description": "A slab of greenish sandstone, broken in two and pinned under the fallen stones of the Great Trilithon. It is the largest stone here that is not sarsen. A study of 2024 found that it came from north-east Scotland, some 700 km away, but work published in 2026 questioned that.",
+    "how": "It is drawn where it shows on [a plan published in 1916](stevens-1916), in its published length and width, and its height is a guess. Its colour and the grass round it follow [a photograph taken from above](commons-151586152). It is raised a little, because the ground of the map is too coarse to show the hollow it lies in.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["stevens-1916"]},
+      "outline": {"basis": "recorded", "sources": ["wikipedia", "stevens-1916"], "note": "About 4.9 m by 1 m. Much of it is hidden under fallen stones"},
+      "heights": {"basis": "guess", "note": "It lies almost level with the grass"},
+      "details": {"basis": "guess", "note": "The surface is made up"},
+      "start_date": {"basis": "guess", "sources": ["english-heritage-history"], "note": "Taken to be as old as the sarsens round it"},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "stones-of-stonehenge"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-151586152"],
+    "view": {"center": [-1.82621617, 51.17883718], "zoom": 21, "pitch": 60, "bearing": 20}
+  },
+  "model": {
+    "file": "altar-stone.glb",
+    "parts": [
+      {
+        "id": "stone-80a",
+        "name": "Stone 80a",
+        "description": "Sandstone stone, hardly above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-80b",
+        "name": "Stone 80b",
+        "description": "Sandstone stone, hardly above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      }
+    ]
+  }
+}

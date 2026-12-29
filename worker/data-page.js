@@ -115,6 +115,7 @@ ${files([
   ['Every place, as a spreadsheet', '/places.csv'],
   ['Every place, for maps', '/places.geojson'],
   ['Who looks after them', '/organisations.json'],
+  ['Who has contributed', '/contributors.json'],
 ])}
 <p>If you only want some of them:</p>
 <dl class="facts">

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-gateway",
+  "geometry": {"type": "Point", "coordinates": [-2.39655726, 53.38415836]},
+  "properties": {
+    "name": "Garden gateway",
+    "group": "Gardens",
+    "osm": "n10778253237",
+    "listing": ["NHLE 1067943"],
+    "building": "yes",
+    "start_date": "1750~",
+    "ele": 26.3,
+    "description": "A gateway of about 1750 from the garden to the road, in big blocks of sandstone. Its iron gate is made of scrolls round the family's crest.",
+    "how": "Its place and height are from the [laser survey](environment-agency-lidar), and its [proportions and ironwork](commons-139299840) from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings"]}
+    },
+    "view": {"center": [-2.396557, 53.384158], "zoom": 20.4, "pitch": 66, "bearing": 30},
+    "photos": ["commons-139299840"]
+  },
+  "model": {"file": "garden-gateway.scad", "turn": -30}
+}

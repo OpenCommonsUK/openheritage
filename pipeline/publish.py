@@ -12,6 +12,8 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/history/         every change to the place, with pictures. history.py makes it
     places.geojson                the list of every place
     organisations.json            who looks after them
+    contributors.json             who has added places or changed the site. contributors.py makes it
+    contributor/<name>.webp       their pictures
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -29,7 +31,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from . import changed, history
+from . import changed, contributors, history
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
@@ -136,9 +138,9 @@ def waiting(source, slugs=None):
         made = about.get("made", {})
         if kinds := [kind for kind, written in changed.WRITTEN.items() if made.get(kind, {}).get("from") != written(slug)]:
             landscapes[slug] = kinds
-        elif made.get("model", {}).get("from") != changed.model(slug):
+        elif (model := made.get("model", {})).get("from") != changed.model(slug, model.get("plants", ())):
             models.append(slug)
-        if any(kind in made and made[kind]["tools"] != changed.tools(kind) for kind in SLOW):
+        if any(kind in made and made[kind]["tools"] != changed.tools(kind, slug) for kind in SLOW):
             old.append(slug)
     return {"landscapes": landscapes, "models": models, "old": old}
 
@@ -184,13 +186,23 @@ def publish_slow(bucket, slug):
 
 def _models(bucket, slug, found, made):
     """Build a place's models, and send them with whatever else was found."""
-    made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug)}}
+    plants = _plants(bucket, slug, found)
+    made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug, plants), "plants": plants}}
     build(slug)
     found = {**found, "model": models(slug)}
     folder = BUILD / slug / HISTORY
     before, _ = bucket.read(f"place/{slug}/{HISTORY}/{history.NAME}")
     history.write(folder, Place(PLACES / slug), before, _remade(bucket, slug, found) if before else [])
     return send(bucket, slug, {**found, HISTORY: files(folder)}, made)
+
+
+def _plants(bucket, slug, found):
+    """The kinds of plant in its landscape: the one that is sent now, or else the one that is already there."""
+    if "landscape" in found:
+        packed = json.loads((BUILD / slug / "landscape" / "plants.json").read_text(encoding="utf-8"))
+    else:
+        packed = bucket.read(f"place/{slug}/landscape/plants.json")[0]
+    return packed["kinds"] if packed else []
 
 
 def _remade(bucket, slug, found):
@@ -242,6 +254,19 @@ def send_list(bucket):
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
+    _send_contributors(bucket)
+
+
+def _send_contributors(bucket):
+    """Send the list of contributors. If GitHub doesn't answer, the one that is there stays until the next run."""
+    try:
+        listed, pictures = contributors.contributors()
+    except Problem as problem:
+        print(f"The list of contributors wasn't sent. {problem}", flush=True)
+        return
+    for name, picture in pictures.items():
+        bucket.write(name, picture, HOUR)
+    bucket.write(contributors.NAME, listed, BRIEFLY)
 
 
 def models(slug):

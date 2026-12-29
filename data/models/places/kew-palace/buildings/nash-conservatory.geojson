@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "nash-conservatory",
+  "geometry": {"type": "Point", "coordinates": [-0.29243704, 51.48431173]},
+  "properties": {
+    "name": "Nash Conservatory",
+    "group": "Buildings",
+    "osm": "w19831104",
+    "listing": ["NHLE 1250800"],
+    "building": "greenhouse",
+    "architect": "John Nash",
+    "wikidata": "Q17530909",
+    "start_date": "1836",
+    "ele": 5.82,
+    "description": "A glasshouse made for the garden of Buckingham Palace and moved to Kew for William IV in 1836. It was once full of arum lilies and their relations, and is now used for exhibitions and weddings.",
+    "how": "The walls and roof are measured from laser surveys. Columns, windows and mouldings are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "When it was moved here"},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"], "note": "Named after him"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-71674325", "commons-71673744"],
+    "view": {"center": [-0.29245155, 51.48429324], "zoom": 18.4, "pitch": 64, "bearing": -8}
+  },
+  "model": {"file": "nash-conservatory.scad", "turn": 26.77}
+}

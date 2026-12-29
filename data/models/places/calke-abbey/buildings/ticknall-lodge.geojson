@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ticknall-lodge",
+  "geometry": {"type": "Point", "coordinates": [-1.47336122, 52.81192328]},
+  "properties": {
+    "name": "Ticknall Lodge",
+    "group": "Buildings",
+    "osm": "w1342655822",
+    "listing": ["NHLE 1096470"],
+    "building": "gatehouse",
+    "start_date": "1805~",
+    "ele": 99.8,
+    "description": "The lodge at the north gate, of about 1805, with a rounded front towards the drive. A stone archway for people on foot stands either side of the gates.",
+    "how": "The plan and the heights are measured from the laser survey. The [lodge and the gateway from outside](commons-126222721) are drawn from a photograph, and [another](commons-164510270) shows both arches.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-126222721", "commons-164510270"],
+    "view": {"center": [-1.47347325, 52.81199291], "zoom": 20.2, "pitch": 76, "bearing": 169}
+  },
+  "model": {"file": "ticknall-lodge.scad", "turn": 11}
+}

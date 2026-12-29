@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "auricula-theatre",
+  "geometry": {"type": "Point", "coordinates": [-1.45240522, 52.79913363]},
+  "properties": {
+    "name": "Auricula theatre",
+    "group": "Buildings",
+    "ele": 97.35,
+    "description": "Gardeners used to show off their auriculas on shelves like a stage, under a roof that kept the rain from the powder on their leaves. In summer the pots here hold geraniums.",
+    "how": "The laser survey shows its flat top in the garden wall. The [front and the shelves](commons-164510653) are drawn from a photograph, and their size is worked out from it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess", "note": "Worked out from a photograph, with posts of the usual height", "sources": ["wikimedia-commons"]},
+      "heights": {
+        "basis": "guess",
+        "note": "The roof is measured. The rest is worked out from a photograph",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "The place along the wall, to a metre or two, and the back. The front is from a photograph",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-164510653"],
+    "view": {"center": [-1.45240522, 52.79913363], "zoom": 20.6, "pitch": 64, "bearing": -75}
+  },
+  "model": {"file": "auricula-theatre.scad", "turn": 101.7}
+}

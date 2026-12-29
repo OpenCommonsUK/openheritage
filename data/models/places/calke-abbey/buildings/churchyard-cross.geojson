@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard-cross",
+  "geometry": {"type": "Point", "coordinates": [-1.47995901, 52.81268144]},
+  "properties": {
+    "name": "Churchyard cross",
+    "group": "Buildings",
+    "listing": ["NHLE 1334582"],
+    "ele": 106.1,
+    "description": "The steps and part of the shaft of an old stone cross. Its head has been mended with concrete and an iron band, and has a sundial on it.",
+    "how": "The place and the height are from the laser survey, and the [steps, the shaft and the round head](commons-163544774) are measured from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The far side, and the lines of the sundial", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-163544774"],
+    "view": {"center": [-1.47995901, 52.81268144], "zoom": 21, "pitch": 70, "bearing": 160}
+  },
+  "model": {"file": "churchyard-cross.scad", "turn": 0}
+}

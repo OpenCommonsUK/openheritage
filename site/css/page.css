@@ -749,6 +749,62 @@ footer {
     padding-top: 2rem;
   }
 }
+/* Who has contributed */
+.contributors {
+  max-width: 46rem;
+}
+.contributors .num {
+  text-align: right;
+}
+.contributors .num:first-child {
+  width: 2.5rem;
+  text-align: left;
+}
+.contributors .who {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.contributors img {
+  display: block;
+  border-radius: 50%;
+}
+.contributors p {
+  margin: 0;
+}
+.contributors + p {
+  max-width: 46rem;
+}
+main > .invite {
+  max-width: 46rem;
+  margin-top: 1.5rem;
+}
+.invite h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+@media (max-width: 640px) {
+  .contributors th,
+  .contributors td {
+    padding-inline: 0.35rem;
+  }
+  .contributors .num:first-child {
+    width: 1.25rem;
+    padding-left: 0;
+  }
+  .contributors .num:last-child {
+    padding-right: 0;
+  }
+  .contributors .who {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .contributors img {
+    width: 32px;
+    height: 32px;
+  }
+}
 /* What changed in a place's model */
 .history {
   list-style: none;

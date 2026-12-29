@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stables",
+  "geometry": {"type": "Point", "coordinates": [-1.45724538, 52.80023003]},
+  "properties": {
+    "name": "Stables and riding school",
+    "group": "Buildings",
+    "osm": "r6414626",
+    "listing": ["NHLE 1096488"],
+    "building": "stable",
+    "start_date": "1712/1716",
+    "ele": 97.0,
+    "description": "Four brick ranges stand round a courtyard, under a clock and a cupola with an onion dome. They were built in 1712 to 1716. The long riding school behind them came in 1767 to 1769.",
+    "how": "The plan and the heights are measured from the laser survey. The [front with its arch and clock](commons-164510311), the [cupola](commons-148166247) and the [courtyard](commons-130991708) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The east side, the back, and the west and south sides of the courtyard. So are the places of the staddle stones. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-164510311", "commons-163294957", "commons-163294868", "commons-148166247", "commons-130991708", "commons-173181506"],
+    "view": {"center": [-1.45724538, 52.80023003], "zoom": 17.9, "pitch": 62, "bearing": -10},
+    "ground_view": {"center": [-1.45717424, 52.79998699], "zoom": 19.3, "pitch": 80, "bearing": 0}
+  },
+  "model": {"file": "stables.scad", "turn": 17.5}
+}

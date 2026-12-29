@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "well-house",
+  "geometry": {"type": "Point", "coordinates": [-2.39895598, 53.38427384]},
+  "properties": {
+    "name": "Well house and Bark House",
+    "group": "Gardens",
+    "osm": "w558097766",
+    "listing": ["NHLE 1067907"],
+    "building": "yes",
+    "start_date": "1720~",
+    "ele": 24.0,
+    "description": "A tiny brick house of about 1720, built over a well. The well is on the ground floor, and the cisterns were upstairs. The Bark House on its side is a garden seat under a roof held up by tree trunks, with branches laid in patterns between them.",
+    "how": "The house is measured in the [laser survey](environment-agency-lidar), which puts it 3 m from its outline on OpenStreetMap. The [Bark House](commons-63726041) is drawn from a photograph and that outline.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikimedia-commons"]}
+    },
+    "view": {"center": [-2.398956, 53.384274], "zoom": 20.3, "pitch": 62, "bearing": 40},
+    "photos": ["commons-63726041"]
+  },
+  "model": {
+    "file": "well-house.scad",
+    "turn": 39.1,
+    "parts": [
+      {"id": "well-house", "name": "Well house"},
+      {
+        "id": "bark-house",
+        "name": "Bark House",
+        "evidence": {
+          "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {
+            "basis": "photographs",
+            "sources": ["wikimedia-commons"],
+            "note": "From a photograph of 2014. The laser survey of 2021 has almost nothing above 3 m here, so it may be lower now"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "big-tree-cottages",
+  "geometry": {"type": "Point", "coordinates": [-2.39270268, 53.38467715]},
+  "properties": {
+    "name": "Big Tree Cottages",
+    "group": "Buildings",
+    "osm": "w562008820",
+    "listing": ["NHLE 1067915"],
+    "building": "yes",
+    "start_date": "1730",
+    "ele": 30.2,
+    "description": "A house and a cottage of 1730, later made into three cottages. The date is on a red and white plaque on the front.",
+    "how": "Walls, eaves, ridge and chimneys are measured in the [laser survey](environment-agency-lidar). The [front](commons-145112174) is drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The front is from a photograph, and the back is a guess"},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.392703, 53.384677], "zoom": 19.6, "pitch": 64, "bearing": 30},
+    "photos": ["commons-145112174"]
+  },
+  "model": {"file": "big-tree-cottages.scad", "turn": 15.8}
+}

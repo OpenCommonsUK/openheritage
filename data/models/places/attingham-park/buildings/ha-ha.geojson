@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ha-ha",
+  "geometry": {"type": "Point", "coordinates": [-2.66696012, 52.68420847]},
+  "properties": {
+    "name": "Ha-ha",
+    "group": "Gardens",
+    "listing": ["NHLE 1176834"],
+    "start_date": "1798~",
+    "description": "A sunk wall that keeps the cattle off the lawn without a fence to spoil the view. From the house, the grass seems to go on without a break.",
+    "how": "The line of the wall, the lawn and the ditch are measured by [laser](environment-agency-lidar). The stones along the top are from [a photograph along the wall](commons-163120135).",
+    "photos": ["commons-163120135"],
+    "view": {"center": [-2.66772668, 52.68403333], "zoom": 19.2, "pitch": 70, "bearing": 20},
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The face of the wall below its top stones, which no photograph shows"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 48.9
+  },
+  "model": {"file": "ha-ha.scad", "turn": 0}
+}

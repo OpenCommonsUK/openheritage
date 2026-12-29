@@ -1,0 +1,106 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-west-trilithon",
+  "geometry": {"type": "Point", "coordinates": [-1.82617625, 51.17890019]},
+  "properties": {
+    "name": "North-west Trilithon",
+    "group": "Landscape",
+    "listing": ["NHLE 1010140"],
+    "historic": "archaeological_site",
+    "start_date": "-2500~",
+    "ele": 102.47,
+    "description": "Only Stone 60 still stands. The other upright, Stone 59, lies in three pieces, and so does the lintel.",
+    "how": "Each stone starts from [a plan published in 1916](stevens-1916) or OpenStreetMap, and is put in place by the [laser survey of 2021](environment-agency-lidar). The standing stones and lintels are then cut to their outlines against the sky in up to thirteen photographs, such as [Stone 60 and the filling at its foot](commons-173250753) and [the side with the hollows](commons-61160586), and made as thick as their [published weights](stones-of-stonehenge) need. Half of the laser points on the stones are within 13 cm of them. Large hollows and ledges are placed from photographs, and the small roughness is made up.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap", "stevens-1916"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["wikimedia-commons", "stevens-1916", "openstreetmap", "stones-of-stonehenge"],
+        "note": "Thickness is worked out from published weights"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["stones-of-stonehenge", "environment-agency-lidar", "wikimedia-commons"],
+        "note": "Published heights for most uprights, and laser points for the lintels and the fallen stones"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the large hollows and ledges. The small roughness is made up"},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "The page gives about 2500 BC for the sarsens"},
+      "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "events": [
+      {
+        "date": "1959",
+        "what": "restored",
+        "note": "Stone 60 was set straight and the hollow at its foot was filled with concrete",
+        "sources": ["english-heritage-conservation"]
+      }
+    ],
+    "photos": ["commons-173250753", "commons-61160586"],
+    "view": {"center": [-1.82617625, 51.17890019], "zoom": 20, "pitch": 62, "bearing": -10}
+  },
+  "model": {
+    "file": "north-west-trilithon.glb",
+    "parts": [
+      {
+        "id": "stone-59a",
+        "name": "Stone 59a",
+        "description": "Sarsen stone, fallen, 1.2 m high. One of three pieces of a fallen upright.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-59b",
+        "name": "Stone 59b",
+        "description": "Sarsen stone, fallen, 0.8 m high. One of three pieces of a fallen upright.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-59c",
+        "name": "Stone 59c",
+        "description": "Sarsen stone, fallen, 0.7 m high. One of three pieces of a fallen upright.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-60",
+        "name": "Stone 60",
+        "description": "Sarsen upright, 5.0 m high. A hollow at its foot was filled with concrete in 1959.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge", "english-heritage-conservation"]}}
+      },
+      {
+        "id": "stone-160a",
+        "name": "Stone 160a",
+        "description": "Sarsen lintel, hardly above the grass. One of three pieces of a broken lintel.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "outline": {"basis": "measured", "sources": ["stevens-1916"]},
+          "heights": {
+            "basis": "guess",
+            "sources": ["stones-of-stonehenge"],
+            "note": "No laser point lies on it. The height is worked out from its published weight where there is one"
+          }
+        }
+      },
+      {
+        "id": "stone-160b",
+        "name": "Stone 160b",
+        "description": "Sarsen lintel, hardly above the grass. One of three pieces of a broken lintel.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "outline": {"basis": "measured", "sources": ["stevens-1916"]},
+          "heights": {
+            "basis": "guess",
+            "sources": ["stones-of-stonehenge"],
+            "note": "No laser point lies on it. The height is worked out from its published weight where there is one"
+          }
+        }
+      },
+      {
+        "id": "stone-160c",
+        "name": "Stone 160c",
+        "description": "Sarsen lintel, fallen or broken, 0.4 m high. One of three pieces of a broken lintel.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      }
+    ]
+  }
+}

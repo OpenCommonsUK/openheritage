@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "palace-flats",
+  "geometry": {"type": "Point", "coordinates": [-0.29505493, 51.48383173]},
+  "properties": {
+    "name": "Kew Palace Flats",
+    "osm": "w119092410",
+    "building": "house",
+    "ele": 5.1,
+    "how": "The walls and roofs are measured from laser surveys. The colours, the big window and the gable are drawn from a photograph of the south-east corner. No photograph showed us the other sides, so they have no windows.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The west and north sides, which are left plain"}
+    },
+    "photos": ["commons-129934593"]
+  },
+  "model": {"file": "palace-flats.scad", "turn": 28.45}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-giles-church",
+  "geometry": {"type": "Point", "coordinates": [-1.45379488, 52.79741852]},
+  "properties": {
+    "name": "St Giles' Church",
+    "group": "Buildings",
+    "osm": "w1341139476;w1341139477",
+    "listing": ["NHLE 1096490", "NHLE 1334590"],
+    "building": "church",
+    "start_date": "1827/1828",
+    "ele": 109.9,
+    "description": "The estate's own church, on the hill above the house. It was rebuilt in 1827 to 1828, with battlements all round and a low stone wall about the churchyard.",
+    "how": "The plan and the heights are measured from the laser survey. The [south and east sides](commons-159025374) and the [tower](commons-171669243) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The north side. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-138188123", "commons-159025374", "commons-171669243", "commons-129326904"],
+    "view": {"center": [-1.45379488, 52.79741852], "zoom": 18.6, "pitch": 62, "bearing": -30},
+    "ground_view": {"center": [-1.45409396, 52.79722212], "zoom": 19.4, "pitch": 80, "bearing": -40}
+  },
+  "model": {"file": "st-giles-church.scad", "turn": 6.5}
+}

@@ -73,6 +73,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
 | `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
 | `python3 -m pipeline beside <place> [<name> ...]` | Sets each thing that people come to see beside its photographs, as it is on the map, in `build/beside/`. Every place has to pass [the test](docs/recipe.md#6-set-it-beside-its-photographs) that uses them |
+| `python3 -m pipeline stood <place> <building> <photo> <file>` | Works out where a photographer stood, from about ten points in the photograph that you know on the building, and sets it beside the map from there, in `build/stood/`. [How to choose the points](docs/recipe.md#4-draw-one-thing-at-a-time) |
 | `python3 -m pipeline around <place> [--live]` | Takes pictures of the whole place from every side, its edges, its coast and close to the ground, in `build/around/`, and says if the ground or the sea has a jump that shouldn't be there. Every place has to pass [this test](docs/recipe.md#7-look-at-the-whole-place) too. `--live` looks at the public site |
 | `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one |
 | `python3 -m pipeline screenshots <place> [<name> ...]` | Takes the pictures that a pull request has to show, from the map: the whole place, and each building drawn for it. With `--send` instead of names, puts them on GitHub and writes the lines to paste |
@@ -80,7 +81,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
 | `python3 -m pipeline waiting` | Says which places are out of date on the public map. Merging puts that right by itself: see [docs/publishing.md](docs/publishing.md) |
-| `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code |
+| `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code. Add `-n auto --dist loadgroup` to use every core, which takes a third of the time |
 
 ## Find your way
 

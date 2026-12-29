@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-kitchens",
+  "geometry": {"type": "Point", "coordinates": [-0.2953799, 51.48320453]},
+  "properties": {
+    "name": "Royal Kitchens",
+    "group": "Buildings",
+    "osm": "w119092417",
+    "listing": ["NHLE 1263074"],
+    "building": "yes",
+    "architect": "William Kent",
+    "wikidata": "Q17528054",
+    "start_date": "173X",
+    "ele": 6.26,
+    "description": "Frederick, Prince of Wales, had this kitchen block built in the 1730s to serve the White House, which stood close by and has gone. The kitchens have been open to visitors since 2012, and are looked after with the palace.",
+    "how": "The walls, the flat-topped roof and the four chimneys are measured from laser surveys. Windows and doors are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"], "note": "Probably built by Thomas Ripley to Kent's design"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-144579136", "commons-129934593"],
+    "view": {"center": [-0.29537987, 51.48320543], "zoom": 18.6, "pitch": 62, "bearing": -30}
+  },
+  "model": {"file": "royal-kitchens.scad", "turn": 17.87}
+}

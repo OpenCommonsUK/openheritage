@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ticknall-arch",
+  "geometry": {"type": "Point", "coordinates": [-1.47324117, 52.81252774]},
+  "properties": {
+    "name": "Ticknall Arch",
+    "group": "Buildings",
+    "osm": "w1102981191",
+    "listing": ["NHLE 1281697"],
+    "building": "bridge",
+    "start_date": "1802~",
+    "ele": 95.2,
+    "description": "The horse-drawn tramway crossed the main road on this stone arch, taking lime, bricks and coal from Ticknall to the canal at Willesley. It ran from 1802 until it closed in 1915.",
+    "how": "The plan and the heights are measured from the laser survey. The [arch and its warning sign](commons-124802607) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "How far the bridge runs into the trees at each end. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["ticknall-conservation-area", "wikipedia"],
+        "others": [{"value": "1794", "sources": ["historic-england-list"]}]
+      }
+    },
+    "photos": ["commons-164510198", "commons-124802607"],
+    "view": {"center": [-1.47324117, 52.81252774], "zoom": 19, "pitch": 62, "bearing": -70},
+    "ground_view": {"center": [-1.47299807, 52.81250869], "zoom": 20, "pitch": 82, "bearing": -80}
+  },
+  "model": {"file": "ticknall-arch.scad", "turn": -4, "holds_ground": true}
+}

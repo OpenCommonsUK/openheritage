@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "alcove-fountain",
+  "geometry": {"type": "Point", "coordinates": [-1.48190644, 52.81011042]},
+  "properties": {
+    "name": "Alcove fountain",
+    "osm": "w1341957318",
+    "listing": ["NHLE 1334606"],
+    "ele": 104.18,
+    "description": "One of the village's iron taps stands in this stone alcove in a garden wall by the main road.",
+    "how": "The plan and the heights are measured from the laser survey. The [arch and the stones](commons-126272338) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The south end of the garden wall and the tap in the alcove, which is in shadow. The rest is from a photograph",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-126272338"]
+  },
+  "model": {"file": "alcove-fountain.scad", "turn": 77}
+}

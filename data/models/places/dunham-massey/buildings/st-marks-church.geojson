@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-marks-church",
+  "geometry": {"type": "Point", "coordinates": [-2.39212645, 53.38757874]},
+  "properties": {
+    "name": "St Mark's Church",
+    "group": "Buildings",
+    "osm": "w533601475",
+    "building": "church",
+    "start_date": "1866?",
+    "ele": 29.44,
+    "description": "The church of Dunham Town, given by the seventh Earl of Stamford in the 1860s. A small spire splays out over its bell turret.",
+    "how": "Walls, eaves, ridges and the turret are measured in the [laser survey](environment-agency-lidar). The [side towards the road, with the porch and turret](commons-137131139), and the [east end and the vestry](commons-128868009) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The west end isn't in any photograph here, so its window is a guess"},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["trafford-local-list"]}
+    },
+    "view": {"center": [-2.392126, 53.387579], "zoom": 19.2, "pitch": 62, "bearing": 55},
+    "photos": ["commons-137131139", "commons-128868009"]
+  },
+  "model": {"file": "st-marks-church.scad", "turn": 40.8}
+}

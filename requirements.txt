@@ -4,5 +4,6 @@ mapbox_earcut==2.1.0
 numpy==2.5.3
 pyproj==3.8.0
 pytest==9.1.1
+pytest-xdist==3.9.0
 referencing==0.37.0
 shapely==2.2.0

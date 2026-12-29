@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bee-house",
+  "geometry": {"type": "Point", "coordinates": [-2.67363465, 52.68862065]},
+  "properties": {
+    "name": "Bee House",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The back and the ends. The rest is from [photographs of the front](commons-156588082)"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia", "interview-bees-and-bras"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 57.2,
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The lattice and the slate roof are from photographs of [its front in winter](commons-156588082) and [the lawn with its two benches](commons-133655778).",
+    "group": "Gardens",
+    "listing": ["NHLE 1176873"],
+    "start_date": "1805~",
+    "description": "A wooden house for bees, with room for 12 straw hives behind its row of small arches. It stood in the orchard, where the bees could reach the blossom, and was moved here in the 1980s.",
+    "photos": ["commons-156588082", "commons-133655778"],
+    "view": {"center": [-2.67363317, 52.68862066], "zoom": 20.3, "pitch": 70, "bearing": 286}
+  },
+  "model": {"file": "bee-house.scad", "turn": 16.3}
+}

@@ -12,7 +12,7 @@ from pipeline import publish as p
 from pipeline.shapes import Problem
 
 SCHEMAS = [json.loads(path.read_text())["$id"].split("/", 3)[3] for path in sorted(p.SCHEMAS.glob("*.schema.json"))]
-LISTS = ["places.geojson", "organisations.json", "renamed.json"]
+LISTS = ["places.geojson", "organisations.json", "renamed.json", "contributor/a.webp", "contributors.json"]
 
 
 class Pretend:
@@ -66,11 +66,14 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "Place", lambda folder: None)
     monkeypatch.setattr(p, "served", lambda current: {})
     monkeypatch.setattr(p.history, "write", remember)
+    monkeypatch.setattr(p.contributors, "contributors", lambda: (b"[]", {"contributor/a.webp": b"a face"}))
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
     monkeypatch.setattr(p, "write_walks", lambda folder, place: None)
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
-    monkeypatch.setattr(changed, "model", lambda slug: bucket.now[slug, "model"])
-    monkeypatch.setattr(changed, "tools", lambda kind: bucket.now.get(("tools", kind), "one"))
+    monkeypatch.setattr(
+        changed, "model", lambda slug, grown=(): [bucket.now[slug, "model"], *(bucket.now.get(name, "one") for name in grown)]
+    )
+    monkeypatch.setattr(changed, "tools", lambda kind, slug=None: bucket.now.get(("tools", kind), "one"))
     written = {kind: lambda slug, kind=kind: bucket.now[slug, kind] for kind in ("landscape", "photo")}
     monkeypatch.setattr(changed, "WRITTEN", written)
 
@@ -80,7 +83,7 @@ def bucket(tmp_path, monkeypatch):
         for kind in kinds:
             path = tmp_path / slug / {"landscape": "landscape/plants.json", "photo": "photos/thumbs.json"}[kind]
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(bucket.now[slug, kind]))
+            path.write_text(json.dumps({"says": bucket.now[slug, kind], "kinds": ["oak"]}))
         (tmp_path / slug / "made.json").write_text(json.dumps(made))
 
     bucket.make = make
@@ -109,7 +112,16 @@ def test_the_map_is_pointed_at_a_place_only_once_it_is_all_there(bucket):
     assert set(current(bucket)["versions"]) == {*KINDS, "history"} and set(current(bucket)["made"]) == set(KINDS)
     p.send_list(bucket)
     assert bucket.files["places.geojson"] == b'["a-place"]'
-    assert bucket.order[-3:] == LISTS
+    assert bucket.order[-5:] == LISTS
+
+
+def test_the_lists_are_sent_even_if_github_does_not_answer(bucket, monkeypatch):
+    def fail():
+        raise Problem("GitHub didn't say")
+
+    monkeypatch.setattr(p.contributors, "contributors", fail)
+    p.send_list(bucket)
+    assert bucket.order == LISTS[:3]
 
 
 def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
@@ -155,6 +167,16 @@ def test_only_what_is_out_of_date_is_waiting(bucket):
     p.publish_slow(bucket, "a-place")
     assert p.waiting(bucket) == nothing
     assert "landscape" in current(bucket)["versions"]
+
+
+def test_a_plant_that_is_different_reaches_the_places_where_it_grows(bucket):
+    everything(bucket)
+    bucket.now["elm"] = "two"
+    assert p.waiting(bucket)["models"] == []
+    bucket.now["oak"] = "two"
+    assert p.waiting(bucket)["models"] == PLACES
+    p.publish(bucket, ["a-place"])  # only the models, so what grows there is read from the public map
+    assert p.waiting(bucket)["models"] == ["b-place"]
 
 
 def test_newer_code_only_says_which_landscapes_are_old(bucket):

@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "deercote",
+  "geometry": {"type": "Point", "coordinates": [-1.45700531, 52.79686686]},
+  "properties": {
+    "name": "Deercote",
+    "group": "Buildings",
+    "osm": "w324535062;w324535068",
+    "listing": ["NHLE 1031806"],
+    "building": "yes",
+    "start_date": "1774",
+    "ele": 105.6,
+    "description": "Deer came here to shelter and feed in winter. The brick building of 1774 has lost its roof, but its arches, stone columns and some of the beams still stand.",
+    "how": "The plan and the heights are measured from the laser survey. The [beam and columns on the south side](commons-116963119) and the [west gable with its worn limewash](commons-171210606) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The east end, and the arches on the north side, which no open photograph shows. The rest is from two photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-116963119", "commons-171210606"],
+    "view": {"center": [-1.45700531, 52.79686686], "zoom": 20, "pitch": 72, "bearing": 44},
+    "ground_view": {"center": [-1.45696294, 52.79669587], "zoom": 20, "pitch": 82, "bearing": 0}
+  },
+  "model": {"file": "deercote.scad", "turn": 11.5}
+}

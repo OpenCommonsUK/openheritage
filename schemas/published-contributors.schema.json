@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/contributors.json",
+  "title": "Published contributors",
+  "description": "openheritage.uk/contributors.json: the people who have added places or changed the site, from the pull requests on GitHub. Made each time something is published, and once a day.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "common.json#/$defs/schema"
+    },
+    "url": {
+      "$ref": "common.json#/$defs/url"
+    },
+    "json_url": {
+      "$ref": "common.json#/$defs/json_url",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "$ref": "common.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "common.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "common.json#/$defs/attribution"
+    },
+    "contributors": {
+      "type": "array",
+      "description": "In order of rank.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1 for whoever has added the most places. Among people who have added as many, more changes come first. Two people who have done the same have the same rank."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Their name on GitHub."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Their page on GitHub."
+          },
+          "picture": {
+            "type": "string",
+            "format": "uri",
+            "description": "A copy of their picture on GitHub, 96 pixels square. It isn't under the licence of the data."
+          },
+          "places_added": {
+            "type": "array",
+            "description": "The places that they made the first 3D model of, newest first.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "repository/common.json#/$defs/slug"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "$ref": "common.json#/$defs/url"
+                },
+                "json_url": {
+                  "$ref": "common.json#/$defs/json_url"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "url",
+                "json_url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "changes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of their pull requests were accepted, with those that added a place."
+          },
+          "latest": {
+            "type": "string",
+            "format": "date",
+            "description": "When the last of them was accepted."
+          }
+        },
+        "required": [
+          "rank",
+          "name",
+          "url",
+          "places_added",
+          "changes",
+          "latest"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "url",
+    "json_url",
+    "licence",
+    "licence_url",
+    "attribution",
+    "contributors"
+  ],
+  "additionalProperties": false
+}

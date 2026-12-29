@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mill-tail",
+  "geometry": {"type": "Point", "coordinates": [-2.40050964, 53.38141535]},
+  "properties": {
+    "name": "Mill tail",
+    "ele": 21.3,
+    "description": "The hollow in front of the lower doors of the mill, where the water left it.",
+    "how": "The [laser survey](environment-agency-lidar) smooths over this hollow, so how deep it is has been measured from [a photograph of the doors](commons-158283193).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "mill-tail.scad", "turn": 5.6, "holds_ground": true}
+}

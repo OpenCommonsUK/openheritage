@@ -1,6 +1,7 @@
 // The map, the lists of the place that is open on it, and what happens when something is tapped.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 import {
+  F,
   PLACE,
   REPOSITORY,
   setPlace,
@@ -38,7 +39,7 @@ const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 
   SUMMER = 1;
 const S = { season: SUMMER, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
 let D, map, W, opt, FE, TH;
-let wanted = PLACE; // the place that was asked for last, or null at /place
+let wanted = PLACE; // the place that was asked for last, or null at /places
 
 const step = (() => {
   let n = 0;
@@ -127,7 +128,7 @@ async function start() {
 // The map itself, with the whole country on it. There is only one, and places come and go on it.
 let begun;
 const FURTHEST = 3,
-  CLOSEST = 21,
+  CLOSEST = 23.9, // about 4 metres from the ground. Layers can only show below 24
   clamp = (n, least, most) => Math.min(most, Math.max(least, n));
 const BLANK = { type: 'FeatureCollection', features: [] };
 const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
@@ -141,7 +142,7 @@ const got = (data) => {
 const begin = () => (begun ||= makeMap()),
   live = () => !!map?.getLayer('dots'); // it is there, with every place on it
 async function makeMap() {
-  // Every place has the picture of the whole country, and worker/index.js says in the page which one's to use at /place
+  // Every place has the picture of the whole country, and worker/index.js says in the page which one's to use at /places
   const nation = document.documentElement.dataset.nation || (PLACE && file('landscape/*'));
   if (nation) await startNation(nation);
   ml.addProtocol('nation', async (r, { signal }) => {
@@ -162,6 +163,7 @@ async function makeMap() {
     maxPitch: 84,
     maxZoom: CLOSEST,
     minZoom: FURTHEST,
+    transformCameraUpdate: outside,
     // The middle of the map stays over these islands. maxBounds would keep the whole screen there, and so a wide one too
     // far in to show all of the country.
     transformConstrain: ({ lng, lat }, zoom) => ({
@@ -256,6 +258,8 @@ async function makeMap() {
   map.on('render', place);
   map.on('error', (e) => e.error?.name !== 'AbortError' && console.log('map:', e.error?.message || e));
   map.on('click', tap);
+  map.on('wheel', wheel);
+  map.on('movestart', (e) => e.aimed || (aim = null));
   map.on('dragstart', () => S.walking && stop(false));
   map.getCanvas().addEventListener('webglcontextlost', () => {
     $('load').hidden = false;
@@ -528,6 +532,87 @@ function go(v, ms = 3200, back = small.matches ? 0.75 : $('stage').clientWidth <
   if (still.matches) map.jumpTo(to);
   else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
 }
+// Keeps the camera out of buildings and above stones, however far somebody zooms in. Where it would be inside something, or
+// a wall would be less than 3 metres in front of it, it stays further back.
+function outside({ center, zoom, pitch, bearing, elevation }) {
+  if (!W || zoom < 15) return {};
+  const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
+    back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
+    away = screens() / (512 * 2 ** zoom * F.scale),
+    ground = [...lngLatToFlat(center.lng, center.lat), elevation],
+    at = (far) => ground.map((v, k) => v + back[k] * far),
+    ahead = Math.min(3, away);
+  let far = away + W.built.wayOut(at(away - ahead), back, 0);
+  far += W.built.wayOut(at(far), back, 0.4);
+  if (W.rocks)
+    for (let tries = 0; tries < 40; tries++) {
+      const [u, v, z] = at(far),
+        low = W.rocks.top(u, v) + 1 - z;
+      if (low <= 0) break;
+      far += Math.max(0.2, low / 2);
+    }
+  return far > away ? { zoom: zoom - Math.log2(far / away) } : {};
+}
+// By itself the map zooms towards the ground behind the pointer, and so past anything tall. When the wheel or trackpad starts
+// on a building, this goes straight to that spot instead, and keeps to it until the pointer or the map is moved.
+function wheel(event) {
+  const e = event.originalEvent;
+  if (!W || !view.ready || map.getZoom() < 15 || !e.deltaY || e.shiftKey) return;
+  if (!aim || Math.hypot(e.clientX - aim.x, e.clientY - aim.y) > 10) {
+    const box = map.getCanvas().getBoundingClientRect(),
+      ray = rayAt(e.clientX - box.left, e.clientY - box.top),
+      hit = W.built.pick(ray.o, ray.d, groundHit(ray)?.t ?? 1e4);
+    aim = hit && {
+      x: e.clientX,
+      y: e.clientY,
+      far: hit.t,
+      way: ray.d,
+      on: ray.o.map((v, k) => v + ray.d[k] * hit.t),
+      now: 0, // how many times the distance has been halved
+      goal: 0,
+    };
+  }
+  if (!aim) return;
+  event.preventDefault();
+  // As much for each turn of a wheel or slide on a trackpad as MapLibre does, which tells them apart like this too
+  const delta = e.deltaY * (e.deltaMode === 1 ? 40 : 1),
+    since = e.timeStamp - (aim.time ?? -1e3);
+  aim.time = e.timeStamp;
+  if (e.deltaMode === 1 || delta % 4.000244140625 === 0) aim.slide = false;
+  else if (Math.abs(delta) < 4) aim.slide = true;
+  else if (since > 400) aim.slide = null;
+  else aim.slide ??= Math.abs(since * delta) < 200;
+  const step = Math.log2(2 / (1 + Math.exp(-Math.abs(delta) * (aim.slide ? 1 / 100 : 1 / 450))));
+  aim.goal = Math.min(aim.goal - Math.sign(delta) * step, Math.log2(Math.max(1, aim.far / BESIDE)));
+  if (!aim.drawing) approach(aim, performance.now());
+}
+const BESIDE = 1.5; // metres from what the pointer is on
+let aim = null;
+function approach(to, before) {
+  to.drawing = requestAnimationFrame((time) => {
+    to.drawing = 0;
+    if (aim !== to || !W) return;
+    const left = to.goal - to.now,
+      done = still.matches || Math.abs(left) < 0.003;
+    const now = done ? to.goal : to.now + left * (1 - Math.exp(-Math.max(0, time - before) / 90)),
+      far = to.far / 2 ** now,
+      eye = to.on.map((v, k) => v - to.way[k] * far),
+      [tilt, turn] = [map.getPitch(), map.getBearing()].map((a) => (a * Math.PI) / 180),
+      ahead = [Math.sin(turn) * Math.sin(tilt), Math.cos(turn) * Math.sin(tilt), -Math.cos(tilt)],
+      ground = groundHit({ o: eye, d: ahead });
+    // What is in the middle of the view has to be on the ground for the map, and no nearer than its closest zoom
+    const zoom = ground && Math.log2(screens() / (512 * F.scale * ground.t));
+    if (!ground || zoom > map.getMaxZoom() || zoom < 14) {
+      to.goal = to.now;
+      return;
+    }
+    to.now = now;
+    map.jumpTo({ center: flatToLngLat(...ground.at), zoom, elevation: elevFlat(...ground.at) }, { aimed: true });
+    if (!done) approach(to, time);
+  });
+}
+// How far the camera is from the middle of the view, in pixels
+const screens = () => ($('stage').clientHeight * 0.5) / Math.tan((map.getVerticalFieldOfView() * Math.PI) / 360);
 // The compass faces north and looks straight down, and a second press goes back to how the map was turned before.
 function compass() {
   let before = null;
@@ -1210,11 +1295,11 @@ function open(q, move = true, replace = false) {
       el(
         'div',
         { className: 'acts' },
-        p.former ? whenButton(p) : '',
+        p.former?.drawn_as_in ? whenButton(p) : '',
         p.inside ? insideButton(p) : '',
         el('button', {
           type: 'button',
-          className: p.former || p.inside ? 'btn two' : 'btn',
+          className: p.former?.drawn_as_in || p.inside ? 'btn two' : 'btn',
           textContent: p.former ? 'Fly to the site' : 'Fly there',
           onclick: () => go(p.view),
         }),
@@ -1258,7 +1343,7 @@ function open(q, move = true, replace = false) {
           ),
         ),
       );
-    if (p.former && !S.past && (replace === false || asked('year') !== 'today')) {
+    if (p.former?.drawn_as_in && !S.past && (replace === false || asked('year') !== 'today')) {
       showPast(true);
       S.pastHere = true;
     }

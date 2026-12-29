@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "loose-leaves",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1144, 0.2051, 0.0545, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Leaves with gaps between them, for the edge of a hedge or shrub", "paint": "looseleaves", "metres_per_repeat": [1.6, 1.6]}
+    }
+  ]
+}

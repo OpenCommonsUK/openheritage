@@ -1,0 +1,58 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-east-trilithon",
+  "geometry": {"type": "Point", "coordinates": [-1.82606784, 51.17882146]},
+  "properties": {
+    "name": "South-east Trilithon",
+    "group": "Landscape",
+    "listing": ["NHLE 1010140"],
+    "historic": "archaeological_site",
+    "start_date": "-2500~",
+    "ele": 102.47,
+    "description": "One of the two trilithons that have never fallen, made of Stones 51 and 52 under Stone 152. A hollow in Stone 51 was filled with concrete, probably in the 1950s.",
+    "how": "Each stone starts from [a plan published in 1916](stevens-1916) or OpenStreetMap, and is put in place by the [laser survey of 2021](environment-agency-lidar). The standing stones and lintels are then cut to their outlines against the sky in up to thirteen photographs, such as [the group from far off](commons-69959996) and [its lintel from the side](commons-69959983), and made as thick as their [published weights](stones-of-stonehenge) need. Half of the laser points on the stones are within 13 cm of them. Large hollows and ledges are placed from photographs, and the small roughness is made up.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap", "stevens-1916"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["wikimedia-commons", "stevens-1916", "openstreetmap", "stones-of-stonehenge"],
+        "note": "Thickness is worked out from published weights"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["stones-of-stonehenge", "environment-agency-lidar", "wikimedia-commons"],
+        "note": "Published heights for most uprights, and laser points for the lintels and the fallen stones"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the large hollows and ledges. The small roughness is made up"},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "The page gives about 2500 BC for the sarsens"},
+      "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-69959996", "commons-69959983"],
+    "view": {"center": [-1.82606784, 51.17882146], "zoom": 20, "pitch": 62, "bearing": 120}
+  },
+  "model": {
+    "file": "south-east-trilithon.glb",
+    "parts": [
+      {
+        "id": "stone-51",
+        "name": "Stone 51",
+        "description": "Sarsen upright, 5.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-52",
+        "name": "Stone 52",
+        "description": "Sarsen upright, 5.1 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-152",
+        "name": "Stone 152",
+        "description": "Sarsen lintel. Its top is 6.0 m above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      }
+    ]
+  }
+}
