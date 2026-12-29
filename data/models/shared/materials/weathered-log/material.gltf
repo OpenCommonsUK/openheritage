@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "weathered-log",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2961, 0.2086, 0.1221, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "A tree trunk without its bark, bleached by the weather", "paint": "weatheredlog", "metres_per_repeat": [1.8, 1.8]}
+    }
+  ]
+}
