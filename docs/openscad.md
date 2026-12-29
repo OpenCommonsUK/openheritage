@@ -212,6 +212,7 @@ A square bar between two points in the air, each [x, y, z].
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
 | `gravel` | Fine buff gravel, for paths and forecourts |
+| `green-panels` | Smooth panels of bright blue-green |
 | `grey-boards` | Upright boards that have weathered grey, for fences |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |

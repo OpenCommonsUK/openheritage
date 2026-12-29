@@ -70,15 +70,15 @@ material("pale-granite") {
 // Long rough stones fan out round each arch, stepped into the wall behind them, and they get longer towards the piers
 function edge(a, t) = [a[0] + a[1] * cos(t), SPRING + a[2] * sin(t)];
 function away(a, t) = let (d = [cos(t) / a[1], sin(t) / a[2]]) d / norm(d);
-STONES = 45;
-sides() for (a = ARCHES, n = [0 : STONES - 1]) let (t = [n + 0.04, n + 0.96] * 180 / STONES, long = 1.45 + 2 * pow(abs(cos((t[0] + t[1]) / 2)), 2) + (n % 2) * 0.55)
-  material("pale-granite") linear_extrude(n % 2 ? 0.4 : 0.3) intersection() {
+STONES = 61;
+sides() for (a = ARCHES, n = [0 : STONES - 1]) let (t = [n + 0.015, n + 0.985] * 180 / STONES, long = 1.45 + 2 * pow(abs(cos((t[0] + t[1]) / 2)), 2) + (n % 2) * 0.35)
+  material("pale-granite") linear_extrude(n % 2 ? 0.3 : 0.26) intersection() {
     polygon([edge(a, t[0]), edge(a, t[0]) + long * away(a, t[0]), edge(a, t[1]) + long * away(a, t[1]), edge(a, t[1])]);
     translate([a[0] - a[1] - PIER / 2, SPRING]) square([2 * a[1] + PIER, 20]);
     strip(-20, -0.95);
   }
 // Dark joints show between them
-sides() for (a = ARCHES) material("granite") linear_extrude(0.08) intersection() {
+sides() for (a = ARCHES) material("granite") linear_extrude(0.2) intersection() {
   difference() { translate([a[0], SPRING]) scale([a[1] + 2.6, a[2] + 1.35]) circle(1, $fn = 72); oval(a); }
   translate([a[0] - a[1] - PIER / 2, SPRING]) square([2 * a[1] + PIER, 20]);
   strip(-20, -0.95);

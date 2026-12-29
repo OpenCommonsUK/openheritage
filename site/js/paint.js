@@ -246,6 +246,7 @@ const P = {
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
   bluegrey: [2, 2, (g, n) => plain(g, n, '#4b6878', ['#58788a', '#3f5764'])],
   aluminium: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#c1c5c7', '#a3a7a9'])],
+  greenpanel: [2, 2, (g, n) => plain(g, n, '#1c8069', ['#22907a', '#17705c'])],
   palegreen: [2, 2, (g, n) => plain(g, n, '#8fb8b4', ['#9cc2be', '#82aaa6'])],
   verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
   redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#cb5d42', '#c75a3f', '#ce6045', '#c95c41'], '#bd5339', 24, 12)],
@@ -655,7 +656,7 @@ const P = {
     (g, n) => {
       g.clearRect(0, 0, n, n);
       for (let i = 0; i < 1500; i++) {
-        g.fillStyle = shade('#8fae4c', 0.75 + rnd() * 0.6);
+        g.fillStyle = shade('#a5c455', 0.85 + rnd() * 0.6);
         g.beginPath();
         g.ellipse(rnd() * n, rnd() * n, 9, 5, rnd() * 3, 0, 7);
         g.fill();
@@ -666,7 +667,7 @@ const P = {
           y = rnd() * n,
           long = n * (0.08 + rnd() * 0.1);
         for (let k = 0; k < 26; k++) {
-          g.fillStyle = shade('#f7e04a', 0.85 + rnd() * 0.3);
+          g.fillStyle = shade('#ffe838', 0.95 + rnd() * 0.3);
           g.beginPath();
           g.arc(x + (rnd() - 0.5) * 14 * (1 - k / 30), (y + (long * k) / 26) % n, 4, 0, 7);
           g.fill();
@@ -744,7 +745,7 @@ const P = {
     1,
     1,
     (g, n) => {
-      g.fillStyle = '#464a4a';
+      g.fillStyle = '#5c6262';
       g.fillRect(0, 0, n, n);
     },
   ],

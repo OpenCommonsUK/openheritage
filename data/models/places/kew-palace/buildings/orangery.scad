@@ -113,7 +113,10 @@ front(MIDDLE[2]) scale([0.85, 1, 0.75]) arms(9.3);
 material("paving") box([LONG[0] - 1, WIDE[0] - 6, -0.5], [LONG[1] + 1, WIDE[0], 0.02]);
 // White planters stand along the front, as they do when its tables are out
 for (x = [-18 : 4 : 18]) translate([x, WIDE[0] - 5.4, 0]) { material(WALL) box([-0.7, -0.3, 0], [0.7, 0.3, 0.6]); material("hedge") box([-0.6, -0.22, 0.55], [0.6, 0.22, 0.95]); }
-material("white-paint") box([-21.4, WIDE[1] - 0.1, -0.5], [20.6, 20.6, 10.1 - SEA]);
+// Only its east end shows in a photograph: green panels between white bars, under a grey band. The rest is taken to be the same.
+material("concrete") box([-21.4, WIDE[1] - 0.1, -0.5], [20.6, 20.6, 10.1 - SEA]);
+material("green-panels") for (y = [6.4, 11.1, 15.8]) box([20.5, y, 0.35], [20.64, y + 4.4, 2.75]);
+material("white-paint") for (y = [6.4, 11.1, 15.8]) { for (k = [0 : 3]) box([20.6, y + k * 1.44 - 0.03, 0.35], [20.7, y + k * 1.44 + 0.03, 2.75]); for (z = [0.35, 1.15, 1.95, 2.75]) box([20.6, y, z - 0.03], [20.7, y + 4.4, z + 0.03]); }
 material("lead") box([-21.6, WIDE[1], 10.05 - SEA], [20.8, 20.8, 10.2 - SEA]);
 // The broad path that runs along the front. How wide it is is judged from a photograph
 material("tarmac") box([LONG[0] - 4, WIDE[0] - 10, -0.7], [LONG[1] + 26, WIDE[0] - 6, -0.2]);

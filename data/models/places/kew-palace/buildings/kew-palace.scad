@@ -255,6 +255,17 @@ material("iron") for (x = [BAYS[0], BAYS[2]]) {
   for (i = [-6 : 6]) bar([x + i * 0.12, FACE - 0.2, FLOOR], [x + i * 0.12, FACE - 0.2, FLOOR + 0.95], 0.025);
   bar([x - 0.8, FACE - 0.2, FLOOR + 0.95], [x + 0.8, FACE - 0.2, FLOOR + 0.95], 0.04);
 }
+// behind the arches the wall is painted cream, with a glazed double door in the middle and a fanlight over it
+material("cream-paint") on_back(MIDDLE, RECESS_BACK) translate([0, 0, FLOOR]) slab(0.02, 0.14) difference() {
+  translate([-3.9, 0]) square([7.8, 3.38]);
+  for (s = [-1, 1]) translate([s * 2.7 - 0.62, 0.72]) square([1.24, 2.3]);
+}
+on_back(MIDDLE, RECESS_BACK) translate([0, 0, FLOOR]) {
+  material("white-paint") slab(0.02, 0.2) difference() { union() { translate([-0.78, 0]) square([1.56, 2.3]); translate([0, 2.3]) circle(0.78, $fn = 28); } translate([-0.66, 0]) square([1.32, 2.2]); intersection() { translate([0, 2.32]) circle(0.64, $fn = 28); translate([-1, 2.32]) square([2, 1]); } }
+  material("cream-paint") for (x = [-0.64, 0.02]) slab(0.02, 0.18) translate([x, 0]) square([0.62, 2.2]);
+  material("sash-window") for (x = [-0.54, 0.12]) slab(0.02, 0.2) translate([x, 1.05]) square([0.42, 1]);
+  material("sash-window") slab(0.02, 0.17) intersection() { translate([0, 2.32]) circle(0.66, $fn = 28); translate([-1, 2.32]) square([2, 1]); }
+}
 STEPS = 10;  FOOT = 5 - SEA;
 for (i = [0 : STEPS - 1]) material(i % 2 ? "weathered-stone" : "worn-flags") box([BAYS[1] - 1.05, FACE - 0.1, -1.2], [BAYS[1] + 1.05, FACE + 0.3 * (STEPS - i), FOOT + (i + 1) * (FLOOR - FOOT) / (STEPS + 1)]);
 module cheek(up, wide) rotate([90, 0, 90]) translate([0, 0, -wide / 2]) linear_extrude(wide)

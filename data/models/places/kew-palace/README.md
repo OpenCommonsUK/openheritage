@@ -18,6 +18,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Kew Palace | [kew-palace](buildings/kew-palace.geojson) | [w19830757](https://www.openstreetmap.org/way/19830757), [NHLE 1263073](https://historicengland.org.uk/listing/the-list/list-entry/1263073), [Q1050082](https://www.wikidata.org/wiki/Q1050082) |
 | Kew Palace Flats | [palace-flats](buildings/palace-flats.geojson) | [w119092410](https://www.openstreetmap.org/way/119092410) |
 | Laburnum arch | [laburnum-arch](buildings/laburnum-arch.geojson) | [w1382614286](https://www.openstreetmap.org/way/1382614286) |
+| Long grass by the Hive | [hive-meadow](buildings/hive-meadow.geojson) |  |
 | Lower Nursery | [lower-nursery](buildings/lower-nursery.geojson) | [w4806048](https://www.openstreetmap.org/way/4806048) |
 | Nash Conservatory | [nash-conservatory](buildings/nash-conservatory.geojson) | [w19831104](https://www.openstreetmap.org/way/19831104), [NHLE 1250800](https://historicengland.org.uk/listing/the-list/list-entry/1250800), [Q17530909](https://www.wikidata.org/wiki/Q17530909) |
 | Paving of the Queen's Garden | [queens-garden-paving](buildings/queens-garden-paving.geojson) | [w119092453](https://www.openstreetmap.org/way/119092453), [w119092463](https://www.openstreetmap.org/way/119092463), [w1382614289](https://www.openstreetmap.org/way/1382614289) |
@@ -29,7 +30,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Statues of the Queen's Garden | [garden-statues](buildings/garden-statues.geojson) |  |
 | Sundial | [sundial](buildings/sundial.geojson) | [n1351168556](https://www.openstreetmap.org/node/1351168556), [NHLE 1251794](https://historicengland.org.uk/listing/the-list/list-entry/1251794), [Q27082384](https://www.wikidata.org/wiki/Q27082384) |
 | The Hive | [the-hive](buildings/the-hive.geojson) | [w491130274](https://www.openstreetmap.org/way/491130274), [Q124784386](https://www.wikidata.org/wiki/Q124784386) |
-| The Orangery | [orangery](buildings/orangery.geojson) | [w4806023](https://www.openstreetmap.org/way/4806023), [Q17528068](https://www.wikidata.org/wiki/Q17528068) |
+| The Orangery | [orangery](buildings/orangery.geojson) | [w4806023](https://www.openstreetmap.org/way/4806023), [w1583378356](https://www.openstreetmap.org/way/1583378356), [w1583378357](https://www.openstreetmap.org/way/1583378357), [w1583378358](https://www.openstreetmap.org/way/1583378358), [w1583378359](https://www.openstreetmap.org/way/1583378359), [w1583378360](https://www.openstreetmap.org/way/1583378360), [w1583378361](https://www.openstreetmap.org/way/1583378361), [Q17528068](https://www.wikidata.org/wiki/Q17528068) |
 | Wall by the river | [river-wall](buildings/river-wall.geojson) | [w944236578](https://www.openstreetmap.org/way/944236578), [w944236581](https://www.openstreetmap.org/way/944236581) |
 
 ## Former buildings
@@ -54,4 +55,4 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Kitchen garden ([kitchen-garden](gardens/kitchen-garden.geojson))
 - Queen's Garden ([queens-garden](gardens/queens-garden.geojson))
 
-Another 770 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 764 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

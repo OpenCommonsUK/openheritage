@@ -45,7 +45,8 @@ part("parterre") for (i = [0 : 3]) material("brown-brick") box([-13, 10.5, -0.3]
 
 // The sunken garden has a path along each side, one at each end and one across the middle
 part("sunken-garden") translate([-1.3, -34.55, SUNKEN - 0.2]) material("worn-flags") {
-  for (x = [[-22.9, -21.3], [-18.1, -16.65]]) box([x[0], 17.2, 0], [x[1], 43.5, 0.2]);
+  box([-22.9, 17.2, -0.1], [-21.3, 43.5, 0.16]);
+  box([-18.1, 17.2, 0], [-16.65, 43.5, 0.2]);
   for (y = [[17.2, 18.7], [29.7, 31.2], [42, 43.5]]) box([-22.9, y[0], 0], [-16.65, y[1], 0.2]);
 }
 part("statue-walks") material("worn-flags") {
