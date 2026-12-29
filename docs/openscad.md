@@ -253,6 +253,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-brown-brick` | Brown brick that soot has darkened |
 | `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
 | `dark-green-paint` | Dark green painted iron |
+| `dark-olive-paint` | Dark olive green painted sheets, as on a shed by a harbour |
 | `dark-red-brick` | Dark red-brown brick |
 | `dark-red-clay-tile` | Clay roof tiles of a dark purplish brown |
 | `dark-red-paint` | Dark red paint, as on doors |

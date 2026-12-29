@@ -670,6 +670,7 @@ export async function loadPlants(opt, library) {
   const J = await json('landscape/plants.json'),
     types = J.kinds.map((id) => ({ id, ...library[id] })),
     n = J.n,
+    step = J.step || 0.1, // metres. A landscape made before 2027 doesn't say
     x = unpack(J.x, Uint16Array),
     y = unpack(J.y, Uint16Array),
     h = unpack(J.h, Uint16Array),
@@ -721,8 +722,8 @@ export async function loadPlants(opt, library) {
     B = new Float32Array(n * 4);
   reseed(4242);
   for (let i = 0; i < n; i++) {
-    const gx = J.west + x[i] / 10,
-      gy = J.south + y[i] / 10,
+    const gx = J.west + x[i] * step,
+      gy = J.south + y[i] * step,
       [u, v] = toFlat(gx, gy);
     A[i * 4] = u;
     A[i * 4 + 1] = v;

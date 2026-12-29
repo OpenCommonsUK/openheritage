@@ -107,6 +107,20 @@ def test_plants_come_out_where_they_were_packed(place, tmp_path):
     assert (yew["properties"]["height"], yew["properties"]["spread"]) == (10, 4)
     assert [yew["properties"]["known"], oak["properties"]["known"]] == ["recorded", "guessed"]
     assert {"recorded", "guessed"} <= set(made["known"])
+    # A place as wide as Canna is counted in longer steps
+    twice = {"step": 0.2, "west": -200, "south": -100}
+    (tmp_path / "plants.json").write_text(json.dumps(plants | twice))
+    assert read(d.write_plants(tmp_path, place))["features"][0]["geometry"] == yew["geometry"]
+
+
+def test_the_far_side_of_a_wide_place_can_be_counted_to():
+    pytest.importorskip("scipy")
+    from pipeline.landscape.features import step_for
+
+    assert step_for(6000) == 0.1
+    for length in (7000, 10200, 40000):
+        assert length / step_for(length) <= 65535
+
 
 
 def test_organisations_say_where_they_work():
