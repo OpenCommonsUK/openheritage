@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "lattice-window",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0423, 0.0545, 0.0612, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Dark glass in small diamond panes, held by lead and iron bars", "paint": "lattice", "metres_per_repeat": [0.6, 0.9]}
+    }
+  ]
+}

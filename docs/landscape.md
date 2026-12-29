@@ -38,14 +38,14 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 `python3 -m pipeline basic <place>` fills in most of these, and leaves alone any that are there already. They go in its `place.json`. [Clumber Park's](../data/models/places/clumber-park/place.json) is a full example, and the [schema](../schemas/place.schema.json) describes each field.
 
 - **`extent`** is the whole area, as west, south, east and north on the place's grid, which `crs` names. **`core`** is the part drawn in most detail, around the main buildings and gardens. **`origin`** is a round number near the middle. Use whole hundreds of metres. In a place with more than 500 measured buildings, such as a town, those outside the core are drawn plainly, with flat windows, so that phones can load them all.
-- **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do. On the coast of Northern Ireland it is `{"survey": 2021}`. Leave it out in Scotland, Wales and the rest of Northern Ireland, where `fetch` finds the best survey by itself.
-- **`sentinel`** names a satellite picture for each season. `basic` takes the clearest recent one. To choose for yourself, search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place.
-- **`materials`** is what most of the buildings are made of, where OpenStreetMap doesn't say.
+- **`laser`** says which years of the Environment Agency's survey to use. To see what there is, put any year in and run `landscape <place> fetch`. If that year doesn't exist, the message lists the ones that do. On the coast of Northern Ireland it is `{"survey": 2021}`. Leave it out in Scotland, Wales and the rest of Northern Ireland, where `fetch` finds the best survey by itself. The Isles of Scilly aren't in the national programme, and have a survey of their own. `basic` finds it, and nothing else is different.
+- **`sentinel`** names a satellite picture for each season. `basic` takes the clearest recent one. To choose for yourself, search the [Earth Search catalogue](https://earth-search.aws.element84.com/v1) in its `sentinel-2-l2a` collection for days with hardly any cloud, and use the `id`, such as `S2C_30UXE_20260624_0_L2A`. All four have to come from a square that covers the whole place. Glint, haze and waves out at sea do no harm, because the sea is painted, except where sand shows through shallow water. Clouds beside the shore do.
+- **`materials`** is what most of the buildings are made of, where OpenStreetMap doesn't say. `stone` in it is what the stone looks like here, for every measured building, chimney and wall of stone. For example, `dark-stone` in a city that was darkened by smoke. It is the name of a material in [openscad.md](openscad.md).
 - **`sun`** is where the light comes from. It is the same for the ground and the buildings.
 - **`water`** lists the OpenStreetMap ids of the lakes, ponds and rivers to draw. Each has to be mapped as an area, so a stream that is only a line can't be one. The laser survey says how high the water is, and a weir on OpenStreetMap parts what is above it from what is below.
 - **`sea`** is how high to draw the sea, in metres, for a place on the coast. Use the height that the survey found it at, which `fetch` says for Northern Ireland, so that the shore is where the photograph has it. That is rarely 0, because it depends on the tide. The survey of England has waves instead of a sea bed, so a bed is made up below this height, and the ground there is painted from the satellite. The same is done in Northern Ireland where no survey of the coast is used and the national map has nothing at sea. Choose satellite pictures taken at low tide, so that they show the beach, and use the height of their shore.
 - **`walks`** are routes that are on OpenStreetMap, each with an id for its address. A long one, such as a national trail, is cut at the edge of the place.
-- **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes.
+- **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes. It leaves out trees that look wrong from space: a lime where the tree is green in winter. Ivy, or grass under bare trees, can cause that. If a source or photographs show that the pictures are wrong, add `"every": true`. `taller_than` and `shorter_than` pick out old trees, or young ones planted among them.
 
 ## Outside England
 
@@ -62,7 +62,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 
 ### Where there is no laser survey
 
-`fetch` uses a map of heights instead: Ordnance Survey's every 50 metres in Great Britain, or Land & Property Services' every 10 metres in Northern Ireland. It says how much of the core has no survey. The ground there is smooth, so banks, ditches and terraces don't show. No tree or building can be measured, so draw those from photographs, and mark their heights as a guess.
+`fetch` uses a map of heights instead: Ordnance Survey's every 50 metres in Great Britain, or Land & Property Services' every 10 metres in Northern Ireland. It says how much of the core has no survey. The ground there is smooth, so banks, ditches and terraces don't show. Railways are one exception: `fetch` cuts a level shelf for each one, and raises its platforms with the station that stands on them, from OpenStreetMap. Lakes are the other, and are levelled to their shores. No tree or building can be measured, so draw those from photographs, and mark their heights as a guess.
 
 Trees still get a height, from an estimate. Where no survey measured the tops of things, `fetch` reads the [canopy height map](https://registry.opendata.aws/dataforgood-fb-forests/) that Meta and the World Resources Institute worked out from satellite pictures, and says what share of the place it used it for. It is right to within a few metres for a wood and can't be trusted for one tree, and it is never used where a survey measured, or over a building. Name `global-canopy-height` in `datapackage.json` when `fetch` says it was used. [canopy.py](../pipeline/landscape/canopy.py) says how.
 
@@ -70,9 +70,23 @@ Northern Ireland's heights are every 10 metres on paper only. On high ground the
 
 A survey of the ground alone, or one without its points, is still worth having. Without the points there is no brightness, so the ground is painted from the satellite picture and OpenStreetMap only.
 
+## Jumps in the ground
+
+The heights come from surveys, coarse maps and guesses. A mistake where two of them meet can make a wall a hundred metres high, so the `tiles` step compares the finished ground with heights measured from space, and stops if it finds one of these:
+
+- sea that stands more than 3 metres high
+- ground far higher or lower than it is from space
+- a wall much higher than any difference from space nearby
+- a straight step 200 metres long, as at the edge of a file that doesn't match the one beside it
+- a coast, but no `sea` in `place.json`. The sea would then be painted on the ground, and look like a blue carpet from close to
+
+Real cliffs pass, because they can be seen from space too. The message says how high the jump is and where. Look there with `python3 -m pipeline around <place>`, and in `build/downloads/<place>/laser/` to see which survey the ground came from. It is nearly always a survey that stops short, is empty there or was read wrongly. Put that right, or [say so](https://github.com/OpenCommonsUK/openheritage/issues) if it is in shared code.
+
+If the jump is really there, such as a sea stack that is too thin to see from space, or land as low as the sea, say what it is and how you know in `jumps` in `place.json`. The landscape is then made as it is. [jumps.py](../pipeline/landscape/jumps.py) has the limits.
+
 ## How ordinary buildings are measured
 
-`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Where people have drawn the parts of a building on OpenStreetMap, such as the houses along a street, each part is measured for itself and keeps its own id, with the whole building's in `part_of`. Draw one part, and only that part gives way. Draw the whole building, and all of its parts do. In Great Britain, where OpenStreetMap has nothing at all, the outline is from Ordnance Survey's OpenMap Local, and the building has an `openmap_local` id instead. Walls and hedges get their height in the same way, but only from stretches that no tree or building hides. The rest are given a usual height, and say `assumed`. [measure.py](../pipeline/landscape/measure.py) says how.
+`basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Where people have drawn the parts of a building on OpenStreetMap, such as the houses along a street, each part is measured for itself and keeps its own id, with the whole building's in `part_of`. Draw one part, and only that part gives way. Draw the whole building, and all of its parts do. In Great Britain, where OpenStreetMap has nothing at all, the outline is from Ordnance Survey's OpenMap Local, and the building has an `openmap_local` id instead. Walls and hedges get their height in the same way, but only from stretches that no tree or building hides. The rest are given a usual height, and say `assumed`. A wall gives way too, if a building file with a shape has its id. [measure.py](../pipeline/landscape/measure.py) says how.
 
 - At Clumber Park, nine in ten come out within 30 cm of the heights that were measured and looked at there.
 - Where the survey shows nothing, the height comes from the `height` or `building:levels` on OpenStreetMap, or is what is usual for that kind of building. Those say `"source:height": "assumed"`.
@@ -103,6 +117,7 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 | `outline` | The edge of the garden. There has to be one |
 | `lawn`, `path` | Mown grass, or a path and what it is made of |
 | `bed` | Dug ground, with what grows in it |
+| `meadow` | Flowers in grass or under trees, where the ground isn't dug, such as a drift of snowdrops |
 | `row` | A line of plants, such as espaliers on a wall |
 | `orchard` | Trees in grass. The laser survey says where each one is |
 | `plants` | Single plants, each at a point |
@@ -110,6 +125,7 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **`plants`** lists what grows there. The names are the folders in [data/models/shared/plants](../data/models/shared/plants). `share` says how much of each there is.
 - **`layout`** says how a bed is planted: in `rows`, or in `drifts` that run into each other. `spacing` is in metres.
 - **`front`** is the side of a border that people look from. Low plants go there, and tall ones at the back.
+- **`keeps_trees`**, beside `drawn_as_in`, is for a garden in a wood or among big trees. The trees that the survey found stay, and the ground keeps its own colour outside the lawns, paths and beds. Without it, everything inside the outline is mown grass, and only the plants in the file grow there and for 14 metres around.
 - **Trained fruit** faces to the left of its row as you walk along it. So with a wall on your right, it stands against the wall and faces out.
 - **`drawn_as_in`** is the date of what you drew it from. Beds change from year to year, and nobody can work this out later.
 - **Its name and OpenStreetMap ids** are in `guide.geojson`, under the same id as the garden's file.
@@ -117,6 +133,10 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **Ids** decide how the plants fall, so changing one bed leaves the rest as they were.
 - **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
 - **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
+
+## Add woods that the survey misses
+
+Where no laser survey covers a place, tree heights come from satellite pictures, and thin or young woods can be missing. If open photographs show trees where the map has none, put the edge of the wood in `woods.geojson`, with what grows there and how far apart. The [schema](../schemas/woods.schema.json) describes each field. No trees are put on buildings, water, roads or railways, or where the survey has a tree already, so the edge can be generous. The map says that where each tree stands is a guess.
 
 ## Draw rocks and cliffs
 
@@ -127,8 +147,8 @@ The map draws the ground from a height every 2 metres, which is too coarse for a
 | `columns` | Every stone of a pavement or bank of columns. `width` is how far it is across one, on average, and decides how many there are |
 | `cliff` | Bare rock wherever the ground inside the outline is steeper than about 50 degrees, from a height every metre. Give it a `width` only where the face is tall columns, side by side, and a `height` if they stop below broken rock |
 
-- **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Columns have to be in the place's `core`.
-- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. A cliff that has weathered to another colour, such as the red mudstone of Devon, can have a `colour` taken from photographs. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.
+- **Trace the edge from open data**, such as the survey's aerial photograph. The outline of a cliff can be generous, because gentle ground inside it stays as it is. Take it right to the edge of the place where the cliff goes on, and the map lets the rock run out over the next 150 metres. Columns have to be in the place's `core`.
+- **`rock`** decides the colour of a cliff, because a photograph from above hardly shows one. A cliff that has weathered to another colour, such as the red mudstone of Devon, can have a `colour` taken from photographs. Sandstone, limestone, chalk, mudstone and conglomerate are drawn in level layers, and the others as broken rock. Stones get how light or dark they are from the photograph. Only basalt is drawn with columns.
 - **A band of another rock** in a cliff is an outline of its own, before the cliff's in the file. The red bands at the Giant's Causeway were traced between two heights in the survey.
 - **The height of each stone is measured**, from the laser points on it. On the coast of Northern Ireland that is about three points for each. Elsewhere it is from the ground every half metre, which makes for smoother steps.
 - **The sides of columns, the joints across them and the cracks in cliffs are made up.** No open survey is sharp enough to show them, so they are drawn to match photographs and what people have counted. Columns have four to eight sides, half of them six, as at the Giant's Causeway. Say so in `how`.

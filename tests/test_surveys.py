@@ -181,7 +181,9 @@ def test_a_river_survey_is_read_in_metres_and_without_a_seam(river):
     assert (surface - ground)[20, [5, 95]] == pytest.approx([9, 0])
 
 
-def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_path):
+@pytest.mark.parametrize("zipped", [False, True])
+def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_path, zipped):
+    """The points come as one file, or as a zip of several, as they do for the Isles of Scilly."""
     import laspy
 
     cloud = laspy.create(point_format=6, file_version="1.4")
@@ -192,7 +194,15 @@ def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_pa
     cloud.return_number = cloud.number_of_returns = np.ones(len(x), "u1")
     folder = tmp_path / "laser"
     (folder / "points-0-national").mkdir(parents=True)
-    cloud.write(folder / "points-0-national" / "NY2572.laz")
+    path = folder / "points-0-national" / "NY2572.laz"
+    if zipped:
+        with zipfile.ZipFile(path.with_suffix(".zip"), "w") as archive:
+            for name, half in (("west.laz", x < 100), ("east.laz", x >= 100)):
+                part = laspy.LasData(cloud.header, cloud.points[half])
+                part.write(tmp_path / name)
+                archive.write(tmp_path / name, name)
+    else:
+        cloud.write(path)
     for kind in ("ground", "surface"):
         write_tif(folder / kind / "surveys.tif", BRITISH.crs, BOX, 1, np.zeros((1, 100, 200), "f4"))
     laser.run(job(tmp_path))

@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "stone-slate",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.15, 0.1356, 0.1144, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Thick stone roof slates, grey brown and laid in wide courses", "paint": "stoneslate", "metres_per_repeat": [3.6, 3.6]}
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { toFlat, toGrid, json } from './frame.js';
 import { depthsBelow } from './terrain.js';
 import { U, GLSL } from './light.js';
 
-const FAR = 11000; // metres from the place to where the painted sea takes over
+const FAR = 40000; // metres from the place to where the painted sea takes over, which is at the horizon
 const VS = `out vec3 vP; in vec2 aAt; out vec2 vAt;
 void main(){ vP=position; vAt=aAt; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
 const FS = `precision highp float; in vec3 vP; in vec2 vAt; out vec4 o; ${GLSL}
@@ -19,7 +19,8 @@ float w(vec2 p){ return n(p*vec2(.55,.8))*.5+n(p*vec2(1.7,1.3)+7.)*.3+n(p*.06)*1
 void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.0035); vec2 e=vec2(.25,0.); float a=w(vP.xy); vec3 N=normalize(vec3((a-w(vP.xy+e))*k/.25*1.2,(a-w(vP.xy+e.yx))*k/.25*1.2,1.));
   float f=.03+.97*pow(1.-max(dot(N,v),0.),5.); vec3 r=reflect(-v,N); vec3 sky=mix(vec3(.74,.82,.87),vec3(.38,.55,.72),clamp(r.z*1.3,0.,1.)); float s=pow(max(dot(r,uSun),0.),240.)*1.6+pow(max(dot(r,uSun),0.),24.)*.10;
 #ifdef SEA
-  float deep=texture(uDepth,vAt).r*DEEPEST, near=1.-smoothstep(250.,1500.,d);
+  float past=max(abs(vAt.x-.5),abs(vAt.y-.5))-.5; // beyond the place nobody measured, and the edge would be drawn out as stripes
+  float deep=mix(texture(uDepth,vAt).r,1.,smoothstep(-.012,0.,past))*DEEPEST, near=1.-smoothstep(250.,1500.,d);
   vec3 c=mix(vec3(.13,.27,.27),vec3(.05,.14,.185),smoothstep(0.,DEEPEST,deep))+.02*n(vP.xy*.013); c=mix(c,sky,clamp(f,0.,.85))+vec3(1.,.95,.85)*s;
   float fine=smoothstep(260.,60.,d), foam=smoothstep(mix(.7,.45,near),.0,deep+.75*(n(vP.xy*.35)-.35)+.35*fine*(n(vP.xy*1.9)-.5)); foam*=mix(.75,.45+.55*n(vP.xy*5.3),fine)*mix(.3,1.,near);
   c=mix(c,vec3(.86,.90,.90),foam*.7);
