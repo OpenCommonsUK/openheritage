@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "carriage-house",
+  "geometry": {"type": "Point", "coordinates": [-2.40064933, 53.38234523]},
+  "properties": {
+    "name": "Carriage house and clock tower",
+    "group": "Buildings",
+    "osm": "w114715347",
+    "listing": ["NHLE 1067942"],
+    "building": "yes",
+    "start_date": "1721",
+    "ele": 23.45,
+    "description": "A courtyard of coach houses with an archway through the middle, under a clock turret dated 1721.",
+    "how": "Walls, ridges and the turret are measured in the [laser survey](environment-agency-lidar). The [yard side](commons-155442156), the [side towards the park, with the clock](commons-108937054), and the [end by the moat](commons-105089939) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.400649, 53.382345], "zoom": 19.2, "pitch": 62, "bearing": -70},
+    "photos": ["commons-155442156", "commons-108937054", "commons-105089939", "commons-151793007"]
+  },
+  "model": {"file": "carriage-house.scad", "turn": 22, "parts": [{"id": "range", "name": "Carriage house"}, {"id": "clock-turret", "name": "Clock turret"}]}
+}

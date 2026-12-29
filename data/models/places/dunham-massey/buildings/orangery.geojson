@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "orangery",
+  "geometry": {"type": "Point", "coordinates": [-2.39936092, 53.38380835]},
+  "properties": {
+    "name": "Orangery",
+    "group": "Gardens",
+    "osm": "w114797977",
+    "listing": ["NHLE 1067944"],
+    "building": "yes",
+    "start_date": "1720~",
+    "ele": 24.03,
+    "description": "A garden building of about 1720 for keeping orange trees through the winter. Its five tall arched windows face south over the lawn.",
+    "how": "Walls, eaves and ridge are measured in the [laser survey](environment-agency-lidar). The [tall windows and the brick](commons-139300221) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.399361, 53.383808], "zoom": 19.6, "pitch": 62, "bearing": 30},
+    "photos": ["commons-139300221"]
+  },
+  "model": {"file": "orangery.scad", "turn": 30.3}
+}

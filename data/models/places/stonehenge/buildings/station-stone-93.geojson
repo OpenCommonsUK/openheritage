@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "station-stone-93",
+  "geometry": {"type": "Point", "coordinates": [-1.82672902, 51.17902096]},
+  "properties": {
+    "name": "West Station Stone",
+    "group": "Landscape",
+    "osm": "w377367000",
+    "listing": ["NHLE 1010140"],
+    "historic": "stone",
+    "start_date": "-2500~",
+    "ele": 102.87,
+    "description": "A short sarsen, Stone 93, about 1 m high. The four Station Stones stood at the corners of a rectangle just inside the bank. Its short sides point to the midsummer sunrise and midwinter sunset. Two of the stones are left.",
+    "how": "The [laser survey of 2021](environment-agency-lidar) gives its place and height, and its lumps and blunt top follow [one photograph](commons-46649613).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From [one photograph](commons-46649613)"},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "The page gives about 2500 BC for the sarsens"},
+      "description": {"basis": "recorded", "sources": ["stones-of-stonehenge", "english-heritage-history"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-126544091", "commons-46649613"],
+    "view": {"center": [-1.82672902, 51.17902096], "zoom": 20.6, "pitch": 62, "bearing": 100}
+  },
+  "model": {"file": "station-stone-93.glb"}
+}

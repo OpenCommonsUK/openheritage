@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stables",
+  "geometry": {"type": "Point", "coordinates": [-2.40041974, 53.381928]},
+  "properties": {
+    "name": "Stables",
+    "group": "Buildings",
+    "osm": "w114795844",
+    "listing": ["NHLE 1356495"],
+    "building": "stable",
+    "start_date": "1721~",
+    "ele": 23.45,
+    "description": "Stables of about 1721 for the horses of the house, later made twice as deep. Oval windows light the hay loft, and some of the oak stalls are still inside.",
+    "how": "Walls, ridges and chimneys are measured in the [laser survey](environment-agency-lidar). The [side towards the moat and the south end](commons-108934844) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The sides towards the moat and the south are from photographs. The side towards the forecourt is from the listing"},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.40042, 53.381928], "zoom": 18.9, "pitch": 62, "bearing": -75},
+    "photos": ["commons-108934844"]
+  },
+  "model": {"file": "stables.scad", "turn": 14}
+}

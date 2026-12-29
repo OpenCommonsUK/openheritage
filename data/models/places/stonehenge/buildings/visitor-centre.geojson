@@ -1,0 +1,48 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-centre",
+  "geometry": {"type": "Point", "coordinates": [-1.85736857, 51.18434089]},
+  "properties": {
+    "name": "Visitor Centre",
+    "group": "Buildings",
+    "osm": "w256225995",
+    "building": "yes",
+    "architect": "Denton Corker Marshall",
+    "start_date": "2013",
+    "ele": 97.08,
+    "description": "Opened in December 2013, 2.4 km west of the stones, so that the old car park and the road beside them could be taken away. Two boxes stand under one thin roof that rises and falls like the downs around it, on more than 200 slender columns. The timber box holds the exhibition, and the glass one holds the café and shop. It was designed so that it could be taken away again without leaving a mark.",
+    "how": "The roof is fitted to the [laser survey of 2021](environment-agency-lidar), to within 4 cm. The [thin columns and the timber box](commons-128167497) and the [boards of mixed greys and the holes in the edge of the roof](commons-137145427) are drawn from photographs, so where each column and doorway stands is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The roof only. The sizes of the boxes under it are scaled from photographs"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The roof only"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Where each column and doorway stands, and where the holes in the edge of the roof are"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "stonehenge-visitor-centre-dezeen"]}
+    },
+    "photos": ["commons-128167497", "commons-138080901", "commons-145011002", "commons-137145427"],
+    "view": {"center": [-1.85729432, 51.18429225], "zoom": 18.6, "pitch": 64, "bearing": -70}
+  },
+  "model": {
+    "file": "visitor-centre.scad",
+    "turn": 10.25,
+    "parts": [
+      {"id": "roof", "name": "Roof"},
+      {"id": "columns", "name": "Columns"},
+      {"id": "timber-box", "name": "Exhibition"},
+      {"id": "glass-box", "name": "Café and shop"},
+      {"id": "ticket-office", "name": "Ticket office"},
+      {"id": "platform", "name": "Platform"}
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bollington-underbridge",
+  "geometry": {"type": "Point", "coordinates": [-2.41148063, 53.37981221]},
+  "properties": {
+    "name": "Bollington Underbridge",
+    "group": "Buildings",
+    "osm": "w1059591802",
+    "man_made": "bridge",
+    "ele": 20.0,
+    "description": "A narrow arch that takes the lane from Little Bollington under the Bridgewater Canal, which was cut through here in 1776. The canal is on a bank about six metres above.",
+    "how": "The heights of the lane, the canal and the walls are from the [laser survey](environment-agency-lidar). The [west side](commons-161144826) is drawn from a photograph. The survey takes bridges out of the ground, so the bank beside each arch is filled in by eye.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "One end is from a photograph, and the other is drawn like it"},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "wikimedia-commons"]}
+    },
+    "view": {"center": [-2.411481, 53.379812], "zoom": 19.4, "pitch": 68, "bearing": 95},
+    "photos": ["commons-161144826"]
+  },
+  "model": {"file": "bollington-underbridge.scad", "turn": -19.3, "holds_ground": true}
+}

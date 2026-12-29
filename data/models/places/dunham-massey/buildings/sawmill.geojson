@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sawmill",
+  "geometry": {"type": "Point", "coordinates": [-2.40050964, 53.38141535]},
+  "properties": {
+    "name": "Mill",
+    "group": "Buildings",
+    "osm": "w114795848",
+    "listing": ["NHLE 1067903"],
+    "building": "yes",
+    "start_date": "1616?",
+    "ele": 21.3,
+    "description": "The oldest building on the estate, and it still works. It was a corn mill, perhaps built in 1616 and certainly there by 1697, turned by water from the moat. In the 1800s it became the estate's sawmill. The wheel and machines were restored in 1980.",
+    "how": "Walls, eaves and ridges are measured in the [laser survey](environment-agency-lidar). The [side with two gables](commons-158283193), the [end with its blue door](commons-148056579) and the [lower doors](commons-123484826) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.40051, 53.381415], "zoom": 19.3, "pitch": 62, "bearing": 10},
+    "photos": ["commons-158283193", "commons-148056579", "commons-131424354", "commons-123484826"]
+  },
+  "model": {"file": "sawmill.scad", "turn": 5.6}
+}
