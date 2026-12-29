@@ -41,7 +41,7 @@ TOWERS = [[-6.9, -1.1], [6.6, -1.7]];
 GATE = 0.3;
 FLOOR = -0.9;
 SIDES = [-3.1, 3.55];
-material("weathered-stone") {
+material("dark-stone") {
   // The gatehouse: a block between two drum towers, with the way through under it.
   difference() {
     union() {

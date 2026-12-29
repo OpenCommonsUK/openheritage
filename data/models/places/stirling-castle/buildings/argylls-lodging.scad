@@ -27,7 +27,7 @@ module stack(from, to, base, top, stone) material(stone) {
   box([from[0] - 0.1, from[1] - 0.1, top - 0.45], [to[0] + 0.1, to[1] + 0.1, top - 0.2]);
 }
 
-STONE = "render";
+STONE = "pink-limewash";
 TRIM = "stone";
 module tower(at, r, eaves, top) translate([at[0], at[1], 0]) {
   material(STONE) cylinder(r = r, h = eaves, $fn = 24);
@@ -38,25 +38,90 @@ gabled([-1, 14.2], [7.8, 14.6], 14.6, 18.4, 1, STONE);
 gabled([-14.2, -0.9], [7.9, 13.6], 12.7, 15.8, 1, STONE, ends = [true, false]);
 gabled([-14.2, -5], [-12.4, -5.6], 13, 15.9, 1, STONE);
 gabled([-8.2, 5], [-16.4, -10.2], 12.8, 16, 1, STONE, ends = [true, false]);
-material(STONE) box([-10.4, 13.4, 1], [-3.6, 19.8, 13.4]);
 gabled([-3.8, 6], [13.4, 20], 13.8, 16.2, 1, STONE);
 tower([3.3, -8.2], 1.9, 15.6, 20.3);
 tower([7, 7.2], 1.7, 15.2, 18.6);
 tower([-12.1, 6.4], 1.8, 12.9, 16.8);
 tower([-12, -4.3], 1.8, 12.9, 17);
-stack([-14.2, 10.2], [-13, 12], 15, 17.6, STONE);
-stack([-6.3, 10], [-5.3, 13], 14, 17.7, STONE);
+stack([-14.2, 10], [-13, 12], 14.5, 18.4, "sooty-stone");
+stack([-6.3, 9.6], [-5.3, 12], 14, 18, "sooty-stone");
 stack([-1.2, 9.8], [0, 13], 14, 19.4, STONE);
 stack([13, 9.8], [14.2, 12.4], 16, 19.6, STONE);
 stack([-8.2, -14.2], [-7.2, -12.3], 14, 17.8, STONE);
 stack([-2.2, -14.2], [-1.2, -11.8], 14, 18.4, STONE);
 stack([8, -17.4], [9.8, -16.4], 15, 18.8, STONE);
 stack([12.2, 4], [13.2, 6], 13, 18.6, STONE);
-// The wall along the street
-material(STONE) difference() {
-  box([-14.2, -3.2, 1], [-12.6, 5, 9.4]);
-  translate([-14.2, 0.8, 4]) stand([0, 0], [0, -1]) slab(4, 1) arch("round", 2.7, 4);
+material("clay-pot") for (p = [[-13.6, 18.4, 4], [-5.8, 18, 4], [-0.6, 19.4, 3], [13.6, 19.6, 3]]) for (i = [1 : p[2]]) translate([p[0], 9.7 + i * 0.5, p[1]]) cylinder(r1 = 0.17, r2 = 0.13, h = 0.5, $fn = 10);
+// Crow steps on the gables
+module steps(at, half, eaves, ridge, along) {
+  n = 9;
+  for (i = [0 : n - 1]) for (s = [-1, 1]) {
+    a = half * (1 - (i + 0.5) / n) * s;
+    z = eaves + (ridge - eaves) * (i + 0.5) / n;
+    size = [0.62, half / n + 0.02, (ridge - eaves) / n + 0.45];
+    material(STONE) translate(along == "x" ? [at[0], at[1] + a, z] : [at[0] + a, at[1], z]) cube(along == "x" ? size : [size[1], size[0], size[2]], center = true);
+  }
 }
+steps([-13.95, 10.75], 2.85, 12.9, 16.2, "x");
+steps([-13.95, -9], 3.4, 13.2, 16.3, "x");
+steps([-0.75, 11.2], 3.4, 14.8, 18.8, "x");
+steps([13.95, 11.2], 3.4, 14.8, 18.8, "x");
+steps([8.9, -17.15], 4.3, 13.5, 17.5, "y");
+// The street front, from commons-110382682
+module sash(w, h) {
+  material("sash-window") translate([0, -0.03, 0]) slab(0.06) arch("flat", w, h);
+  material("dark-stone") {
+    for (s = [-1, 1]) box([s * (w / 2 + 0.08) - 0.08, -0.07, -0.05], [s * (w / 2 + 0.08) + 0.08, 0.05, h + 0.1]);
+    for (z = [-0.16, h]) box([-w / 2 - 0.18, -0.09, z], [w / 2 + 0.18, 0.05, z + 0.16]);
+  }
+}
+stand([-14.2, 13.6], [-14.2, 7.9]) for (x = [1.1, 4.6]) translate([x, 0, 10.9]) sash(0.75, 1.5);
+stand([-14.2, -5.6], [-14.2, -12.4]) for (z = [6.6, 9.4, 12]) for (x = [2, 4.9]) translate([x, 0, z]) sash(0.8, 1.6);
+// Dormers with pointed heads, on the side towards the yard
+for (x = [-8.6, -3.3]) stand([x, 13.6], [x - 1, 13.6]) {
+  translate([0, -0.1, 11.1]) sash(0.95, 1.9);
+  material(STONE) box([-0.65, -0.08, 12.4], [0.65, 1.5, 13.1]);
+  material("sooty-stone") slab(1.5, 0.16) polygon([[-0.85, 13.05], [0.85, 13.05], [0, 14.05]]);
+}
+stand([-1, 20], [-3.8, 20]) for (x = [-4.6, -1.2, 1.5]) for (z = [6.6, 10]) translate([x, 0, z]) sash(0.9, 1.9);
+stand([-3.8, 20], [-3.8, 13.6]) for (z = [6.6, 10]) translate([3.2, 0, z]) sash(0.9, 1.9);
+// The wall along the street, and its gate of deeply cut blocks, from commons-28073224
+GATE = 0.8;
+material(STONE) difference() {
+  box([-14.2, -4.2, 1], [-12.6, 6, 9.4]);
+  translate([-14.2, GATE, 4]) stand([0, 0], [0, -1]) slab(4, 1) arch("round", 2.5, 3.9);
+}
+material("sooty-stone") translate([-14.2, GATE, 4]) stand([0, 0], [0, -1]) {
+  for (s = [-1, 1]) {
+    box([s * 1.68 - 0.42, -0.2, -0.6], [s * 1.68 + 0.42, 0.5, 4.6]);
+    for (i = [0 : 7]) translate([s * 1.68, -0.2, i * 0.56]) hull() {
+      box([-0.45, -0.02, 0.03], [0.45, 0.05, 0.5]);
+      if (i % 2 == 0) box([-0.3, -0.24, 0.14], [0.3, 0.05, 0.38]);
+    }
+    box([s * 1.68 - 0.52, -0.42, 4.5], [s * 1.68 + 0.52, 0.3, 4.75]);
+  }
+  difference() {
+    slab(0.5, 0.1) translate([-1.6, 2.5]) square([3.2, 2.2]);
+    translate([0, 0, -0.1]) slab(1, 1) arch("round", 2.5, 4);
+  }
+  for (a = [-80 : 20 : 80]) translate([0, -0.1, 2.65]) rotate([0, a, 0]) hull() {
+    box([-0.2, -0.02, 1.27], [0.2, 0.05, 1.95]);
+    box([-0.1, -0.24, 1.36], [0.1, 0.05, 1.8]);
+  }
+  box([-2.3, -0.3, 4.75], [2.3, 1.2, 5.3]);
+  box([-2.45, -0.48, 5.3], [2.45, 1.35, 5.55]);
+}
+// Railings before the gate, and the wall of the yard to the north
+material("black-iron") stand([-15.9, 2.9], [-15.9, -1.3]) {
+  for (z = [0.15, 1.05]) box([0, 0, z + 3.9], [4.2, 0.04, z + 3.94]);
+  for (i = [0 : 21]) box([i * 0.2 - 0.012, 0, 3.7], [i * 0.2 + 0.012, 0.03, 5.05]);
+}
+material("dark-rubble") {
+  box([-14.2, 13.6, 4], [-13.7, 15.4, 9]);
+  box([-14.2, 15.4, 4.5], [-13.7, 17.6, 9.4]);
+  box([-14.2, 21, 5], [-13.7, 26, 9.7]);
+}
+material("dark-stone") for (y = [17.6, 20.6]) box([-14.4, y, 4.5], [-13.5, y + 0.6, 9.9]);
 // The front of the main range, at the back of the courtyard, from commons-54387142, which was taken at night.
 module strapwork(w) slab(0.05, 0.08) polygon([[-w / 2, 0], [w / 2, 0], [w / 2, 0.12], [w * 0.36, 0.2], [w * 0.4, 0.34], [w * 0.2, 0.36], [w * 0.14, 0.52], [0, 0.68],
   [-w * 0.14, 0.52], [-w * 0.2, 0.36], [-w * 0.4, 0.34], [-w * 0.36, 0.2], [-w / 2, 0.12]]);
@@ -91,7 +156,13 @@ stand([4.6, 7.8], [4.6, -6.5]) {
       }
       for (s = [-1, 1]) box([s * 1.1 - 0.17, -2.05, 0], [s * 1.1 + 0.17, -1.8, 3.1]);
       box([-1.5, -2.1, 3.1], [1.5, 0.1, 3.45]);
-      translate([0, 0.1, 3.45]) rotate([90, 0, 0]) linear_extrude(0.25) polygon([[-1.2, 0], [1.2, 0], [0.75, 1.6], [0.7, 2.8], [0.45, 3.2], [0, 3.7], [-0.45, 3.2], [-0.7, 2.8], [-0.75, 1.6]]);
+      translate([0, 0.1, 3.45]) rotate([90, 0, 0]) linear_extrude(0.25) polygon([[-1.2, 0], [1.2, 0], [0.75, 1.3], [0, 1.9], [-0.75, 1.3]]);
+      // Carved arms in a frame
+      translate([0, 0.05, 6.4]) {
+        box([-0.7, -0.22, -0.85], [0.7, 0.05, 0.85]);
+        for (a = [0 : 24 : 359]) translate([0.95 * sin(a), -0.1, 1.12 * cos(a)]) sphere(r = 0.2, $fn = 8);
+      }
+      translate([0, -0.24, 6.4]) slab(0.1, 0.05) polygon([[-0.42, 0.5], [0.42, 0.5], [0.42, -0.1], [0, -0.55], [-0.42, -0.1]]);
     }
     material("lead") hull() {
       box([-1.45, -2.05, 3.45], [1.45, 0, 3.47]);

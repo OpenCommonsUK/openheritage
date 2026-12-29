@@ -13,7 +13,7 @@ WALK = 12;
 // Walls and roofs are fitted to the laser survey. The south front is measured on commons-55042508, from where its camera must
 // have stood. No open photograph shows the east and north fronts square on. commons-153634834 and commons-132399793 show that
 // they have the same recesses, windows and cornice, so those are repeated there, and how they are spaced is a guess.
-STONE = "weathered-stone";
+STONE = "dark-stone";
 
 // A figure, about 1.45 m tall
 module figure() turned([[0.24, 0], [0.26, 0.1], [0.2, 0.5], [0.26, 0.85], [0.28, 1.05], [0.1, 1.16], [0.13, 1.25], [0.13, 1.36], [0, 1.45]], 8);

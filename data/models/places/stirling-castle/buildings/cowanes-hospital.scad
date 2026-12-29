@@ -27,14 +27,14 @@ module stack(from, to, base, top, stone) material(stone) {
   box([from[0] - 0.1, from[1] - 0.1, top - 0.45], [to[0] + 0.1, to[1] + 0.1, top - 0.2]);
 }
 
-WALLS = "render";
+WALLS = "golden-limewash";  // as in 2020, on commons-151330258. It was white in 2014
 gabled([-12.3, 11.2], [-8.5, -0.6], [9, 10.8], 14, -1, WALLS, at = -3.7);
 gabled([-12.2, -4.6], [-4, 7.4], 8.2, 12.2, -1, WALLS, along = "y", ends = [false, true]);
 gabled([4, 11.3], [-4, 7.3], 8.2, 12.1, 0, WALLS, along = "y", ends = [false, true]);
-stack([-9.1, 6.4], [-7.4, 7.4], 11, 15, "stone");
-stack([6.8, 6.4], [8.5, 7.4], 11, 14.8, "stone");
-stack([-12.3, -4.7], [-11.3, -2.7], 12, 15.6, "stone");
-stack([10.2, -5.2], [11.2, -3.4], 12, 15.4, "stone");
+stack([-9.1, 6.4], [-7.4, 7.4], 11, 15, WALLS);
+stack([6.8, 6.4], [8.5, 7.4], 11, 14.8, WALLS);
+stack([-12.3, -4.7], [-11.3, -2.7], 12, 15.6, WALLS);
+stack([10.2, -5.2], [11.2, -3.4], 12, 15.4, WALLS);
 // Crow steps on the two ends of the main range
 module steps(low, high, count, from, to) for (i = [0 : count - 1]) {
   y = from + (to - from) * (i + 0.5) / count;
@@ -71,13 +71,92 @@ for (x = DORMERS) {
 }
 // Dressed corners
 material("stone") for (x = [-12.35, 10.85]) for (i = [0 : 13]) box([x, -8.55, -0.5 + i * 0.7], [x + (i % 2 == 0 ? 0.4 : 0.4), -8.55 + (i % 2 == 0 ? 0.7 : 0.35), 0.15 + i * 0.7]);
+// Windows of the two wings and the dormer beside them, from commons-151330258, which shows them from far away, so their sizes are a guess
+module sash(w, h) {
+  material("sash-window") translate([0, -0.03, 0]) slab(0.06) arch("flat", w, h);
+  material("dark-stone") {
+    for (s = [-1, 1]) box([s * (w / 2 + 0.07) - 0.07, -0.06, -0.1], [s * (w / 2 + 0.07) + 0.07, 0.05, h + 0.12]);
+    for (z = [-0.12, h]) box([-w / 2 - 0.14, -0.07, z], [w / 2 + 0.14, 0.05, z + 0.12]);
+  }
+}
+stand([-4.6, 7.4], [-12.2, 7.4]) for (w = [[3.8, 9.4, 0.4, 0.7], [2.4, 6, 0.6, 1.3], [5.2, 6, 0.6, 1.3], [3.8, 3.7, 0.9, 1.6]]) translate([w[0], 0, w[1]]) sash(w[2], w[3]);
+stand([11.3, 7.3], [4, 7.3]) for (w = [[3.65, 9.3, 0.4, 0.7], [2.3, 6, 0.6, 1.3], [5, 6, 0.6, 1.3], [3.65, 3.7, 0.9, 1.6]]) translate([w[0], 0, w[1]]) sash(w[2], w[3]);
+stand([-12.2, 7.4], [-12.2, -0.5]) for (x = [2.2, 5.6]) translate([x, 0, 3.9]) sash(0.9, 1.6);
+stand([11.3, -0.5], [11.3, 7.3]) for (x = [2.2, 5.6]) translate([x, 0, 3.9]) sash(0.9, 1.6);
+for (f = [[[-4.6, -0.6], [-4.6, 7.4]], [[4, 7.3], [4, -0.6]]]) stand(f[0], f[1]) {
+  translate([5, 0, 3.9]) sash(0.9, 1.6);
+  translate([4, -0.05, 7.6]) sash(0.9, 1.1);
+  material(WALLS) slab(1.8) polygon([[3.3, 7], [4.7, 7], [4.7, 9], [4, 9.9], [3.3, 9]]);
+  material("slate") for (s = [-1, 1]) slab(2.2, 0.08) polygon([[4, 9.9], [4 + s * 0.85, 8.85], [4 + s * 0.85, 8.97], [4, 10.05]]);
+}
+// The front between the wings
+stand([4, -0.6], [2.2, -0.6]) translate([0.9, 0, 4]) sash(0.8, 1.6);
+stand([-2.2, -0.6], [-4.6, -0.6]) translate([1.2, 0, 4]) sash(0.8, 1.6);
+stand([2.2, 2.7], [-2.2, 2.7]) translate([2.2, 0, 2.9]) {
+  material("door") translate([0, -0.03, 0]) slab(0.06) arch("round", 1.1, 2.3);
+  material("dark-stone") slab(0.05, 0.12) difference() {
+    arch("round", 1.6, 2.6);
+    translate([0, -0.1]) arch("round", 1.1, 2.4);
+  }
+}
 // The bell tower, with its ribbed roof and weather vane
 material(WALLS) box([-2.2, -2, 0], [2.2, 2.7, 15.9]);
-material("stone") box([-2.4, -2.2, 15.7], [2.4, 2.9, 16.1]);
+material("dark-stone") {
+  box([-2.4, -2.2, 15.7], [2.4, 2.9, 16.1]);
+  box([-2.32, -2.12, 12.55], [2.32, 2.82, 12.8]);
+}
+// The front of the tower, from commons-73263182: a bell opening, and John Cowane in a niche below it
+stand([2.2, 2.7], [-2.2, 2.7]) translate([2.2, 0, 0]) {
+  material("louvres") translate([0, -0.03, 13.15]) slab(0.06) arch("round", 0.78, 1.75);
+  material("dark-stone") {
+    for (s = [-1, 1]) box([s * 0.56 - 0.15, -0.15, 13.05], [s * 0.56 + 0.15, 0.05, 15.05]);
+    box([-0.72, -0.16, 12.95], [0.72, 0.05, 13.12]);
+    slab(0.05, 0.14) difference() {
+      translate([-0.7, 14.2]) square([1.4, 0.95]);
+      translate([0, 13.1]) arch("round", 0.78, 1.8);
+    }
+    slab(0.05, 0.22) polygon([[-0.8, 15.1], [0.8, 15.1], [0.8, 15.25], [0, 15.6], [-0.8, 15.25]]);
+    // The niche
+    for (s = [-1, 1]) {
+      box([s * 1.02 - 0.17, -0.2, 9], [s * 1.02 + 0.17, 0.05, 11.3]);
+      box([s * 1.02 - 0.24, -0.28, 11.25], [s * 1.02 + 0.24, 0.05, 11.42]);
+      box([s * 1.02 - 0.2, -0.2, 11.4], [s * 1.02 + 0.2, 0.05, 12.1]);
+    }
+    box([-1.55, -0.45, 8.75], [1.55, 0.05, 9.05]);
+    slab(0.05, 0.35) polygon([[-1.4, 12.08], [1.4, 12.08], [1.4, 12.2], [0, 12.55], [-1.4, 12.2]]);
+    slab(0.05, 0.16) polygon([[-0.65, 8.75], [0.65, 8.75], [0.5, 8.3], [0, 8.1], [-0.5, 8.3]]);
+    slab(0.05, 0.16) difference() {
+      translate([-0.85, 10.5]) square([1.7, 1.6]);
+      translate([0, 9]) arch("round", 1.55, 2.8);
+    }
+  }
+  material("lead") translate([0, -0.02, 9]) slab(0.05) arch("round", 1.55, 2.8);
+  translate([0, -0.28, 9.05]) {
+    material("white-paint") for (s = [-1, 1]) translate([s * 0.13, 0, 0]) cylinder(r1 = 0.08, r2 = 0.1, h = 0.55, $fn = 8);
+    material("dark-timber") {
+      for (s = [-1, 1]) translate([s * 0.15, 0, 0.7]) sphere(r = 0.19, $fn = 10);
+      translate([0, 0, 1.92]) sphere(r = 0.19, $fn = 10);
+      translate([0.22, -0.2, 1.15]) rotate([80, 0, 0]) cylinder(r = 0.2, h = 0.08, $fn = 14);
+    }
+    material("blue-paint") {
+      turned([[0.36, 0.75], [0.32, 1], [0.27, 1.3], [0.3, 1.58], [0.1, 1.72], [0, 1.72]], 12);
+      for (s = [-1, 1]) hull() {
+        translate([s * 0.3, 0, 1.55]) sphere(r = 0.1, $fn = 8);
+        translate([s * 0.38, -0.12, 1.2]) sphere(r = 0.09, $fn = 8);
+      }
+    }
+    material("cream-paint") {
+      translate([0, -0.06, 1.9]) sphere(r = 0.155, $fn = 10);
+      box([-0.17, -0.29, 1.15], [0.17, -0.1, 1.68]);
+    }
+  }
+}
 O = [[2.15, 0], [2.2, 0.45], [2, 1], [1.6, 1.5], [1.1, 2], [0.65, 2.5], [0.35, 3], [0.18, 3.5], [0.05, 4.2]];
 translate([0, 0.35, 16.1]) {
   material("lead") for (i = [0 : 7]) hull() for (p = [O[i], O[i + 1]]) translate([0, 0, p[1]]) box([-p[0], -p[0], 0], [p[0], p[0], 0.01]);
-  material("black-iron") translate([0, 0, 4]) {
+  // Gilt cresting along the ribs, and a gilt vane
+  material("gold-paint") for (a = [45 : 90 : 359]) rotate(a) for (i = [1 : 14]) translate([0.55 + i * 0.165, 0, 3.05 - i * 0.165 - 0.02 * i * (i < 8 ? 1 : 0)]) box([-0.03, -0.03, -0.2], [0.03, 0.03, 0.22]);
+  material("gold-paint") translate([0, 0, 4]) {
     cylinder(r = 0.04, h = 1.9, $fn = 6);
     box([-0.4, -0.02, 0.8], [0.4, 0.02, 0.84]);
     box([-0.02, -0.4, 0.8], [0.02, 0.4, 0.84]);

@@ -24,7 +24,7 @@ module wall(line, tops, base, thick = 0.9) for (i = [0 : len(line) - 2]) {
 FRONT = [[70.9, -49.6], [72.2, -35], [73.4, -20], [75.3, -9.5], [77.6, 5], [79.7, 19], [80.6, 26.6]];
 
 translate([-60, 0, 0]) {
-  material("weathered-stone") {
+  material("dark-rubble") {
     // The front wall, straight up from the ditch.
     wall([FRONT[0], FRONT[1], FRONT[2], [75.2, -10]], [10.6, 10.7, 10.8, 11.6], -1, 1.4);
     // The Counterguard: the casemates behind the front, the arm that crosses to the gate, and the arm along the garden.

@@ -1,47 +1,61 @@
 use <openheritage-1.scad>
-// The front is towards -y. Heights are above 86.8 m, and the laser survey reaches 91.4 m, the king's head. What the statue
-// holds follows the listing (LB41120).
+// The front is towards -y. Heights are above 86.8 m, and the laser survey reaches 91.4 m, the king's crown. The rest is from
+// commons-55047728.
 
 module limb(a, b, r1, r2) hull() {
   translate(a) sphere(r = r1, $fn = 12);
   translate(b) sphere(r = r2, $fn = 12);
 }
-material("ashlar") {
-  box([-1.25, -1.25, -0.4], [1.25, 1.25, 0.25]);
-  box([-1, -1, 0.2], [1, 1, 0.5]);
-  box([-0.78, -0.78, 0.45], [0.78, 0.78, 1.75]);
-  box([-0.92, -0.92, 1.7], [0.92, 0.92, 1.9]);
-  translate([0, -0.78, 0]) slab(0.05, 0.06) polygon([[-0.3, 1.55], [0.3, 1.55], [0.3, 1.1], [0.18, 0.8], [0, 0.66], [-0.18, 0.8], [-0.3, 1.1]]);
+material("dark-stone") {
+  box([-0.75, -0.75, -0.3], [0.75, 0.75, 0.62]);
+  box([-0.7, -0.7, 1.98], [0.7, 0.7, 2.24]);
+  box([-0.62, -0.62, 1.86], [0.62, 0.62, 2]);
 }
-material("carved-stone") translate([0, 0, 1.9]) {
-  cylinder(r = 0.68, h = 0.12, $fn = 20);
-  // The long surcoat over his mail, and the cloak behind
-  turned([[0.42, 0.75], [0.36, 1.2], [0.3, 1.5], [0.36, 1.95], [0.3, 2.12], [0.12, 2.2], [0, 2.2]], 16);
+material("stone") {
   hull() {
-    translate([0, 0.22, 0.12]) cylinder(r = 0.34, h = 0.05, $fn = 14);
-    translate([0, 0.12, 2]) cylinder(r = 0.24, h = 0.05, $fn = 14);
+    box([-0.62, -0.62, 0.6], [0.62, 0.62, 0.62]);
+    box([-0.55, -0.55, 1.88], [0.55, 0.55, 1.9]);
   }
+  box([-2.6, -2.6, -0.3], [2.6, 2.6, 0.12]);
+}
+// The lion of Scotland on a shield
+material("weathered-stone") translate([0, -0.6, 0]) {
+  slab(0.1, 0.05) polygon([[-0.33, 1.75], [0.33, 1.75], [0.33, 1.25], [0.2, 0.98], [0, 0.82], [-0.2, 0.98], [-0.33, 1.25]]);
+  slab(0.1, 0.1) polygon([[-0.2, 0.98], [-0.05, 1.12], [0.02, 1], [0.12, 1.02], [0.06, 1.2], [0.12, 1.32], [0.24, 1.3], [0.12, 1.44], [0.1, 1.62], [-0.04, 1.68], [-0.14, 1.58],
+    [-0.04, 1.52], [-0.22, 1.5], [-0.06, 1.42], [-0.22, 1.32], [-0.06, 1.3], [-0.08, 1.16]]);
+}
+material("weathered-stone") translate([0, 0, 2.24]) {
+  box([-0.5, -0.45, 0], [0.5, 0.45, 0.1]);
   for (s = [-1, 1]) {
-    limb([s * 0.18, 0, 0.95], [s * 0.2, -0.04, 0.2], 0.17, 0.11);
-    limb([s * 0.2, -0.02, 0.18], [s * 0.24, -0.28, 0.16], 0.09, 0.07);
+    limb([s * 0.14, 0, 0.85], [s * 0.17, -0.04, 0.2], 0.14, 0.09);
+    limb([s * 0.17, -0.02, 0.16], [s * 0.21, -0.26, 0.14], 0.08, 0.06);
   }
-  // Arms: one hand on the pommel, one at his belt
-  limb([0.36, 0, 1.92], [0.52, -0.1, 1.5], 0.13, 0.1);
-  limb([0.52, -0.1, 1.5], [0.36, -0.42, 1.38], 0.1, 0.075);
-  limb([-0.36, 0, 1.92], [-0.52, 0.02, 1.48], 0.13, 0.1);
-  limb([-0.52, 0.02, 1.48], [-0.28, -0.3, 1.36], 0.1, 0.075);
-  // His head in a mail hood, with a crowned helmet
-  translate([0, -0.02, 2.36]) scale([0.9, 1, 1.15]) sphere(r = 0.17, $fn = 16);
-  translate([0, -0.02, 2.42]) cylinder(r1 = 0.18, r2 = 0.2, h = 0.12, $fn = 12);
-  // The shield behind him
-  translate([-0.45, 0.42, 0.12]) rotate([78, 0, -30]) linear_extrude(0.08) polygon([[-0.3, 0.85], [0.3, 0.85], [0.3, 0.45], [0.15, 0.12], [0, 0], [-0.15, 0.12], [-0.3, 0.45]]);
+  // A tunic to the knee, belted, with a cloak that hangs to his heels behind
+  turned([[0.36, 0.72], [0.31, 1.05], [0.26, 1.22], [0.3, 1.5], [0.34, 1.72], [0.26, 1.86], [0.11, 1.93], [0, 1.93]], 16);
+  for (a = [-70 : 28 : 70]) translate([0.32 * sin(a), 0.14 + 0.2 * cos(a), 0]) hull() {
+    translate([0, 0, 0.12]) cylinder(r = 0.12, h = 0.05, $fn = 8);
+    translate([0, -0.12 * cos(a), 1.75]) cylinder(r = 0.1, h = 0.05, $fn = 8);
+  }
+  translate([0, 0, 1.2]) cylinder(r = 0.285, h = 0.07, $fn = 16);
+  // One arm lies across him, and the other hand rests on the axe
+  limb([-0.31, 0, 1.72], [-0.44, -0.1, 1.38], 0.12, 0.1);
+  limb([-0.44, -0.1, 1.38], [0.16, -0.36, 1.46], 0.1, 0.07);
+  limb([0.31, 0, 1.72], [0.46, -0.06, 1.36], 0.12, 0.1);
+  limb([0.46, -0.06, 1.36], [0.36, -0.36, 1.12], 0.09, 0.07);
+  bar([0.38, -0.38, 0.1], [0.38, -0.36, 1.2], 0.06);
+  translate([0.38, -0.36, 1.1]) rotate([90, 0, 0]) linear_extrude(0.05, center = true) polygon([[-0.05, 0], [0.13, -0.08], [0.17, 0.07], [0.13, 0.22], [-0.05, 0.14]]);
+  // His bearded head and his crown
+  translate([0, -0.03, 2.05]) scale([0.85, 0.95, 1.2]) sphere(r = 0.145, $fn = 16);
+  translate([0, -0.13, 1.94]) scale([0.8, 0.6, 1]) sphere(r = 0.1, $fn = 10);
+  translate([0, -0.02, 2.13]) cylinder(r1 = 0.145, r2 = 0.17, h = 0.09, $fn = 14);
+  for (a = [0 : 60 : 359]) rotate(a) translate([0.155, 0, 2.2]) scale([0.5, 1, 1.4]) sphere(r = 0.045, $fn = 6);
+  // The shield that stands behind him
+  translate([-0.5, 0.2, 0.1]) rotate([84, 0, -35]) linear_extrude(0.1) polygon([[-0.28, 1.05], [0.28, 1.05], [0.28, 0.5], [0.15, 0.14], [0, 0], [-0.15, 0.14], [-0.28, 0.5]]);
 }
-material("iron") translate([0.36, -0.45, 2.02]) {
-  hull() {
-    box([-0.02, -0.01, 0], [0.02, 0.01, 0.05]);
-    box([-0.05, -0.015, 1], [0.05, 0.015, 1.05]);
+material("black-iron") for (a = [0 : 90 : 270]) rotate(a) {
+  for (z = [0.25, 1.2]) box([-2.45, -2.47, z], [2.45, -2.43, z + 0.04]);
+  for (i = [0 : 32]) translate([-2.45 + i * 4.9 / 32, -2.45, 0.1]) {
+    cylinder(r = i % 8 == 0 ? 0.03 : 0.011, h = i % 8 == 0 ? 1.35 : 1.2, $fn = 6);
+    translate([0, 0, i % 8 == 0 ? 1.35 : 1.2]) cylinder(r1 = i % 8 == 0 ? 0.05 : 0.02, r2 = 0, h = 0.12, $fn = 6);
   }
-  box([-0.2, -0.03, 1.03], [0.2, 0.03, 1.09]);
-  cylinder(r = 0.03, h = 1.35, $fn = 8);
-  translate([0, 0, 1.36]) sphere(r = 0.06, $fn = 10);
 }

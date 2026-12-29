@@ -23,13 +23,13 @@ module gabled(x, y, eaves, ridge, base, walls, along = "x", ends = [true, true],
   material("slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
     [a[1] + 0.15, high - 0.1], [a[1] + 0.15, high + 0.05], [top, ridge + 0.15], [a[0] - 0.15, low + 0.05]]);
 }
-STONE = "granite";
+STONE = "pink-rubble";
 TRIM = "stone";
 FLOORS = [4.6, 8.3, 11.6];  // sills
 
 // A window with a dressed frame. x is its middle, along a wall that `stand` has set up
-module window(x, z, w, h, kind = "segmental", bars = false) translate([x, 0, z]) {
-  material("shadow") translate([0, -0.01, 0]) slab(0.05) arch(kind, w, h);
+module window(x, z, w, h, kind = "segmental") translate([x, 0, z]) {
+  material("glass") translate([0, -0.01, 0]) slab(0.05) arch(kind, w, h);
   material(TRIM) {
     slab(0.05, 0.05) difference() {
       translate([0, -0.12]) arch(kind, w + 0.36, h + 0.3);
@@ -37,17 +37,13 @@ module window(x, z, w, h, kind = "segmental", bars = false) translate([x, 0, z])
     }
     box([-w / 2 - 0.25, -0.12, -0.2], [w / 2 + 0.25, 0.02, -0.05]);
   }
-  material("white-paint") {
-    box([-0.02, -0.05, 0], [0.02, -0.02, h - 0.1]);
-    for (i = [1 : 3]) box([-w / 2, -0.05, i * h / 4 - 0.02], [w / 2, -0.02, i * h / 4 + 0.02]);
-  }
 }
-// A parapet with battlements on corbels
+// A plain parapet with narrow gaps, from commons-61815417
 module parapet(long, base, top) material(TRIM) {
-  n = max(1, round(long / 1.7));
-  for (i = [0 : round(long / 0.6)]) box([i * long / round(long / 0.6) - 0.12, -0.25, base - 0.35], [i * long / round(long / 0.6) + 0.12, 0.05, base]);
+  n = max(1, round(long / 2.3));
+  box([-0.32, -0.38, base - 0.12], [long + 0.32, 0.25, base + 0.1]);
   box([-0.25, -0.3, base], [long + 0.25, 0.25, top - 0.55]);
-  for (i = [0 : n - 1]) box([(i + 0.2) * long / n, -0.3, top - 0.6], [(i + 0.8) * long / n, 0.25, top]);
+  for (i = [0 : n - 1]) box([i == 0 ? -0.25 : i * long / n + 0.14, -0.3, top - 0.6], [i == n - 1 ? long + 0.25 : (i + 1) * long / n - 0.14, 0.25, top]);
 }
 
 module wing() gabled([-4.4, 4.4], [-7.4, 7.4], 15.2, 17, -0.5, STONE, along = "y", ends = [false, false]);
@@ -64,6 +60,11 @@ module front_end(long) {
   parapet(long, 15.3, 16.6);
 }
 module back(long, count, advanced = false) {
+  // String-courses, and dressed corners
+  material(TRIM) {
+    for (z = [7.8, 11]) box([0, -0.07, z], [long, 0.05, z + 0.16]);
+    if (advanced) for (s = [0, 1]) for (i = [0 : 21]) translate([s * long, 0, i * 0.7 - 0.2]) box([s == 0 ? -0.04 : -0.35 - (i % 2) * 0.25, -0.04, 0], [s == 0 ? 0.35 + (i % 2) * 0.25 : 0.04, 0.3, 0.66]);
+  }
   for (i = [0 : count - 1]) {
     x = (i + 0.5) * long / count;
     window(x, 2.9, 0.6, 0.55);
@@ -153,6 +154,6 @@ translate([-0.6, -6, 0]) {
   }
 }
 translate([-0.7, -2.6, 0]) {
-  material(STONE) cylinder(r = 1.9, h = 25, $fn = 8);
+  material(TRIM) cylinder(r = 1.9, h = 25, $fn = 8);
   ring(1.75, 24.9, 26.2, 8);
 }

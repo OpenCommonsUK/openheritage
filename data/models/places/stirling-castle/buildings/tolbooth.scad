@@ -1,7 +1,7 @@
 use <openheritage-1.scad>
 // x runs along Broad Street, towards the south-east, and y out to the street. Heights are above 57 m. Broad Street is at 0,
 // and St John Street, behind, at 3. The walls are from the laser survey, and the number and kind of windows from the official
-// listing (LB41110).
+// listing (LB41110). The top of the tower is from commons-73264060, and its foot from commons-178183899.
 
 module along_x(from, to) translate([from, 0, 0]) rotate([90, 0, 90]) linear_extrude(to - from) children();
 module along_y(from, to) translate([0, to, 0]) rotate([90, 0, 0]) linear_extrude(to - from) children();
@@ -23,8 +23,8 @@ module gabled(x, y, eaves, ridge, base, walls, along = "x", ends = [true, true],
   material("slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
     [a[1] + 0.15, high - 0.1], [a[1] + 0.15, high + 0.05], [top, ridge + 0.15], [a[0] - 0.15, low + 0.05]]);
 }
-WALLS = "ashlar";
-TRIM = "stone";
+WALLS = "dark-stone";
+TRIM = "weathered-stone";
 module sash(x, z, w, h) translate([x, 0, z]) {
   material("sash-window") translate([0, -0.02, 0]) slab(0.06) arch("flat", w, h);
   material(TRIM) {
@@ -84,11 +84,30 @@ material(TRIM) {
   }
 }
 module clock() {
-  material(TRIM) slab(0.05, 0.12) translate([-1.05, 17.2]) square([2.1, 2.1]);
-  material("clock-face") translate([0, -0.14, 18.25]) rotate([90, 0, 0]) cylinder(r = 0.85, h = 0.03, $fn = 32);
+  material(TRIM) slab(0.05, 0.16) difference() {
+    translate([-1.35, 17.15]) square([2.7, 2.7]);
+    translate([-1.2, 17.3]) square([2.4, 2.4]);
+  }
+  material("cream-paint") slab(0.05, 0.06) translate([-1.2, 17.3]) square([2.4, 2.4]);
+  translate([0, -0.06, 18.5]) rotate([90, 0, 0]) {
+    material("blue-paint") cylinder(r = 1.02, h = 0.03, $fn = 40);
+    material("gold-paint") {
+      for (h = [0 : 11]) rotate(h * 30) translate([-0.035, 0.7, 0]) cube([0.07, 0.24, 0.045]);
+      for (r = [0.66, 0.97]) difference() {
+        cylinder(r = r + 0.02, h = 0.04, $fn = 40);
+        translate([0, 0, -1]) cylinder(r = r, h = 3, $fn = 40);
+      }
+      rotate(38) translate([-0.03, -0.1, 0]) cube([0.06, 0.65, 0.06]);
+      rotate(-48) translate([-0.04, -0.1, 0]) cube([0.08, 0.5, 0.06]);
+    }
+  }
+  material("lead") for (s = [-1, 1]) translate([s * 1.95, -0.1, 0]) {
+    cylinder(r = 0.06, h = 20.2, $fn = 8);
+    box([-0.17, -0.14, 20.1], [0.17, 0.12, 20.45]);
+  }
 }
 stand([1.6, 4.5], [-3.7, 4.5]) translate([2.65, 0, 0]) {
-  material("shadow") translate([0, -0.02, 0]) slab(0.05) arch("round", 1.7, 3.2);
+  material("turquoise-paint") translate([0, -0.02, 0]) slab(0.05) arch("round", 1.7, 3.2);
   material(TRIM) {
     slab(0.05, 0.16) difference() {
       arch("round", 2.3, 3.6);
@@ -109,26 +128,36 @@ stand([-3.7, 4.5], [-3.7, -0.8]) translate([2.65, 0, 0]) {
 }
 stand([-3.7, -0.8], [1.6, -0.8]) translate([2.65, 0, 0]) clock();
 stand([1.6, -0.8], [1.6, 4.5]) translate([2.65, 0, 0]) clock();
-// The belfry: louvres on each side, a swept leaded roof with four small dormers, and a weathercock
+// The belfry: painted boards, a swept leaded roof with a small dormer on each side, and a narrower stage with a gilt cock
 translate([-1.05, 1.85, 21.1]) {
-  material("black-iron") for (a = [0 : 90 : 270]) rotate(a) {
-    for (i = [-6 : 6]) box([i * 0.42 - 0.015, -2.62, 0], [i * 0.42 + 0.015, -2.58, 1]);
-    box([-2.6, -2.63, 0.95], [2.6, -2.57, 1]);
+  material("iron") for (a = [0 : 90 : 270]) rotate(a) {
+    for (i = [-7 : 7]) translate([i * 0.36, -2.6, 0]) cylinder(r = abs(i) == 7 ? 0.06 : 0.025, h = 1.05, $fn = 8);
+    box([-2.6, -2.63, 1], [2.6, -2.57, 1.06]);
   }
-  material("white-paint") {
-    box([-1.6, -1.6, 0], [1.6, 1.6, 2.5]);
-    box([-1.8, -1.8, 2.4], [1.8, 1.8, 2.65]);
+  material("turquoise-paint") {
+    box([-1.95, -1.95, 0], [1.95, 1.95, 2.3]);
+    for (a = [0 : 90 : 270]) rotate(a) for (i = [-6 : 6]) box([i * 0.32 - 0.025, -1.98, 0], [i * 0.32 + 0.025, -1.9, 2.3]);
   }
-  material("louvres") for (a = [0 : 90 : 270]) rotate(a) translate([0, -1.62, 0.4]) slab(0.05) arch("round", 1.3, 1.9);
+  material("louvres") for (a = [0 : 90 : 270]) rotate(a) translate([0, -2, 0.5]) slab(0.05) arch("flat", 0.75, 1.15);
   material("lead") {
-    O = [[1.85, 2.65], [1.8, 2.8], [1.45, 3.2], [1.15, 3.8], [0.9, 4.5], [0.6, 5.2], [0.3, 5.8], [0.1, 6.4], [0.05, 6.9]];
-    for (i = [0 : 7]) hull() for (p = [O[i], O[i + 1]]) translate([0, 0, p[1]]) box([-p[0], -p[0], 0], [p[0], p[0], 0.01]);
-    for (a = [0 : 90 : 270]) rotate(a) translate([0, -0.4, 3.5]) rotate([90, 0, 0]) linear_extrude(1.05) polygon([[-0.3, 0], [0.3, 0], [0.3, 0.45], [0, 0.85], [-0.3, 0.45]]);
+    ROOF = [[2.35, 2.25], [2.3, 2.45], [1.85, 2.75], [1.5, 3.2], [1.25, 3.8], [1.1, 4.5], [1.05, 5], [1.3, 5.05], [1.3, 5.2], [1.05, 5.25], [1, 5.9], [0.9, 6.3], [0.6, 6.65], [0.2, 6.8]];
+    for (i = [0 : 12]) hull() for (p = [ROOF[i], ROOF[i + 1]]) translate([0, 0, p[1]]) box([-p[0], -p[0], 0], [p[0], p[0], 0.01]);
+    for (a = [0 : 90 : 270]) rotate(a) {
+      translate([0, -0.9, 3.35]) rotate([90, 0, 0]) linear_extrude(0.75) polygon([[-0.32, 0], [0.32, 0], [0.32, 0.6], [0, 1.15], [-0.32, 0.6]]);
+      for (s = [-1, 1]) bar([s * 0.95, -1.12, 5.9], [s * 0.95, -1.12, 5.1], 0.06);
+    }
+    // Crests along the corners
+    for (a = [45 : 90 : 359]) rotate(a) for (i = [1 : 5]) hull() for (p = [ROOF[i], ROOF[i + 1]]) translate([p[0] * sqrt(2), 0, p[1]]) cube([0.14, 0.05, 0.14], center = true);
+    turned([[0.2, 6.75], [0.18, 7], [0.32, 7.15], [0.32, 7.4], [0.2, 7.55], [0.24, 7.75], [0.1, 7.95], [0, 7.95]], 8);
   }
-  material("black-iron") translate([0, 0, 6.8]) {
-    cylinder(r = 0.03, h = 0.9, $fn = 6);
-    box([-0.35, -0.015, 0.45], [0.3, 0.015, 0.75]);
+  material("shadow") for (a = [0 : 90 : 270]) rotate(a) translate([0, -1.66, 3.5]) slab(0.05) arch("flat", 0.32, 0.45);
+  material("black-iron") {
+    translate([0, 0, 7.8]) cylinder(r = 0.035, h = 1.7, $fn = 6);
+    box([-0.6, -0.02, 8.7], [0.6, 0.02, 8.74]);
+    box([-0.02, -0.6, 8.7], [0.02, 0.6, 8.74]);
   }
+  material("gold-paint") translate([0, 0.03, 9.4]) rotate([90, 0, 0]) linear_extrude(0.06) polygon([[-0.1, 0], [0.12, 0], [0.25, 0.25], [0.35, 0.7], [0.2, 0.55], [0.05, 0.45], [-0.08, 0.75], [-0.05, 0.95], [-0.2, 0.95],
+    [-0.3, 0.82], [-0.2, 0.8], [-0.22, 0.4]]);
 }
 // The part added between 1999 and 2001
 material("lead") {

@@ -3,7 +3,7 @@
   "materials": [
     {
       "name": "pink-limewash",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.52, 0.32, 0.26, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "pbrMetallicRoughness": {"baseColorFactor": [0.48, 0.33, 0.28, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
       "extras": {"description": "Limewash in the dusky pink of Argyll's Lodging in Stirling"}
     }
   ]
