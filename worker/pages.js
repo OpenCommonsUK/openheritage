@@ -24,7 +24,7 @@ const row = (place, without, aged) => {
   const names = inOthers(place);
   const where = [place.council, without !== 'nation' && place.country].filter(Boolean).join(', ');
   return `<li>
-  <div><b>${placeLink(place)}</b>${place.modelled ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}<p>${escaped(place.description)}</p></div>
+  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}<p>${escaped(place.description)}</p></div>
   <p class="muted">${aged ? `<span>${escaped(place.period || UNDATED)}</span>` : ''}<span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>
 </li>`;
 };
@@ -53,11 +53,11 @@ const jsonLd = (value) =>
   `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
 const data = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
 
-// `pictures` are the ids of places that have a picture of their model, in site/img/places/.
-export function home(all, bar, pictures) {
+// `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/img/places/.
+export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
   const description = `Heritage places across the UK in 3D. Search ${count(places.length)} castles, houses, gardens, churches and stretches of coast.`;
-  const modelled = places.filter((p) => p.modelled);
+  const modelled = places.filter((p) => p.modelled).length;
   const shown = nations.filter((n) => UK.includes(n.id)),
     others = nations.filter((n) => !UK.includes(n.id));
   const main = `<div class="index-layout">
@@ -75,15 +75,16 @@ export function home(all, bar, pictures) {
   </ul>
   <h2>Places in 3D</h2>
   <ul class="modelled">
-    ${modelled
+    ${picked
       .map(
         (p) => `<li>
-      ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" /></a>` : ''}
+      ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
       <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p></div>
     </li>`,
       )
       .join('\n    ')}
   </ul>
+  ${modelled > picked.length ? `<p><a href="/places/3d">See all ${many(modelled)} in 3D</a></p>` : ''}
 </div>
 <aside class="stats-column">
   <a class="small-map" href="/places">
@@ -115,6 +116,19 @@ export function home(all, bar, pictures) {
       },
     });
   return layout({ title: 'OpenHeritage', description, head, bar, main, home: true });
+}
+
+// Every place that has a 3D model. The front page only has room for a few of them.
+export function inThreeD(all, bar, url) {
+  const modelled = all.places.filter((p) => p.modelled);
+  const title = 'Places in 3D';
+  const description = `${many(modelled.length)} across the UK with a 3D model, and what each one is.`;
+  const main = `${breadcrumb([])}
+<h1>${title}</h1>
+<p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
+${paged(modelled, url, '3d')}`;
+  const head = about('/places/3d', title, description, '/places.geojson');
+  return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
 export function results(all, bar, url) {

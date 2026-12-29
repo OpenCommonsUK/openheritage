@@ -139,7 +139,7 @@ def _footprint(building):
     parts = [{key: part[key] for key in ("id", "osm", "where", "end_date") if key in part} for part in building.parts.values()]
     if building.former:
         drawn = parts = None
-    return [building.id, building.ids, building.osm, building.tags.get("ele"), building.feature["geometry"], drawn, parts]
+    return [building.id, building.ids, building.outlines, building.tags.get("ele"), building.feature["geometry"], drawn, parts]
 
 
 # What a model uses

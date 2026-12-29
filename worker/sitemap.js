@@ -18,6 +18,7 @@ export const pagesSitemap = ({ places, nations, organisations }) =>
   urls([
     '/',
     '/places',
+    '/places/3d',
     '/contribute',
     '/data',
     '/sources',

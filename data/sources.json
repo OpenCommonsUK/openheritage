@@ -134,6 +134,15 @@
       "credit": "© OpenStreetMap contributors"
     },
     {
+      "name": "os-openmap-local",
+      "title": "OS OpenMap Local",
+      "path": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+      "publisher": "Ordnance Survey",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains OS data © Crown copyright and database right {year}",
+      "on_map": "Ordnance Survey"
+    },
+    {
       "name": "os-terrain-50",
       "title": "OS Terrain 50",
       "path": "https://osdatahub.os.uk/downloads/open/Terrain50",

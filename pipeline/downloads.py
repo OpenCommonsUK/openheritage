@@ -30,7 +30,8 @@ FILES = {
 ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")
 ROUTE = "The line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground."
 MAPPED = {"outline": {"basis": "recorded", "sources": ["openstreetmap"]}}
-MEASURED = "The shape comes from an outline on OpenStreetMap and a laser survey."
+MEASURED = "The shape comes from an outline on {} and a laser survey."
+MAPS = {"osm": "OpenStreetMap", "openmap_local": "Ordnance Survey's OpenMap Local"}
 
 # How sure we are of a plant, by its number in landscape/plants.json
 KNOWN = (
@@ -53,7 +54,7 @@ def write_downloads(folder, place):
     for building in place.buildings:
         things[building.id] = feature = _with_links(place, building.id, _building(place, building))
         (former if building.former else standing).append(feature)
-    drawn = {osm for b in place.buildings for osm in b.osm}
+    drawn = {osm for b in place.buildings for osm in b.outlines}
     standing += [_surveyed(osm, parts) for osm, parts in place.surveyed.items() if osm not in drawn]
     guide = [_with_links(place, f["id"], f | {"properties": _known(f, guesses(f["properties"]))}) for f in place.guide]
     things |= {feature["id"]: feature for feature in guide}
@@ -243,8 +244,8 @@ def _building(place, building):
     properties = _known(building.feature, building.guessed)
     if building.parts:
         properties["parts"] = [*building.parts.values()]
-    if building.model or any(map(place.survey_of, building.osm)):
-        properties |= {"how": building.tags.get("how", MEASURED), "model": building.id}
+    if building.model or any(map(place.survey_of, building.outlines)):
+        properties |= {"how": building.tags.get("how", MEASURED.format(MAPS["osm"])), "model": building.id}
     return {"type": "Feature", "id": building.slug, "geometry": outline(place, building), "properties": properties}
 
 
@@ -252,7 +253,8 @@ def _surveyed(osm, parts):
     """An ordinary building, whose blocks and chimneys become one outline and a few facts."""
     blocks = [f["properties"] for f in parts if f["properties"]["building:part"] == "yes"]
     ground = min(tags["ele"] for tags in blocks)
-    facts = {"osm": osm, "ele": ground, "height": round(max(t["ele"] + t["height"] for t in blocks) - ground, 1)}
+    kind = "osm" if "osm" in blocks[0] else "openmap_local"
+    facts = {kind: osm, "ele": ground, "height": round(max(t["ele"] + t["height"] for t in blocks) - ground, 1)}
     for tag in ("building:material", "roof:material", "roof:shape"):
         facts[tag] = ";".join(dict.fromkeys(tags[tag] for tags in blocks))
     guessed = ["Height"] if any(tags.get("source:height") == "assumed" for tags in blocks) else []
@@ -260,7 +262,7 @@ def _surveyed(osm, parts):
         "type": "Feature",
         "id": osm,
         "geometry": surveyed(parts),
-        "properties": facts | {"how": MEASURED, "guessed": guessed, "model": osm},
+        "properties": facts | {"how": MEASURED.format(MAPS[kind]), "guessed": guessed, "model": osm},
     }
 
 

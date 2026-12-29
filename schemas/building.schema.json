@@ -22,6 +22,7 @@
         "name": {"type": "string", "minLength": 1, "description": "Its usual name. It comes first, so people can tell what the file is."},
         "group": {"$ref": "common.json#/$defs/group"},
         "osm": {"$ref": "common.json#/$defs/osm_ids"},
+        "openmap_local": {"$ref": "common.json#/$defs/openmap_local_ids"},
         "listing": {"$ref": "common.json#/$defs/listing"},
         "wikidata": {"$ref": "common.json#/$defs/wikidata"},
         "start_date": {
