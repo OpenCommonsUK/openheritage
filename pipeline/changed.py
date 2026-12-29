@@ -34,8 +34,9 @@ MADE_WITH = (HERE / "geo.py", HERE / "scene.py", HERE / "survey_shapes.py", ROOT
 NOT_IN_LANDSCAPE = {"$schema", "format", "view", "guide", "materials", "photos"}
 WORD = re.compile(rb"[a-z0-9]+(?:-[a-z0-9]+)*")
 MATERIALS_LIST = "materials.scad"  # names every material, so it says nothing about which are used
-# What the map is drawn with in every place, and what opens it to see that it is still drawn
-SITE = ("site/index.html", "site/js", "site/css", "site/lib", "pipeline/opens.py", "pipeline/camera.py")
+MAP = ("site/index.html", "site/lib")  # what the map of every place starts from. `map_code` finds the rest
+OPENS = ("pipeline/opens.py", "pipeline/camera.py")  # what opens it to see that it is still drawn
+SITE_FILE = re.compile(r"[\w-]+\.(?:js|css)\b")
 # What the models of every place are drawn from. A new material counts before any place uses it, because they all name it
 LIBRARY = ("data/models/shared/materials", "data/models/shared/parts", "data/models/shared/shapes")
 PLANTS = "data/models/shared/plants"
@@ -223,6 +224,21 @@ def fingerprints():
     return {"places": {slug: checked(slug) for slug in places()}, "tools": {kind: tools(kind) for kind in WRITTEN}}
 
 
+def map_code():
+    """The files that the map is drawn with, from its page on: every script and style that one of them has the name of.
+
+    So it leaves out those that only the other pages of the site use, such as page.css.
+    """
+    known = {path.name: path for folder in ("js", "css") for path in (ROOT / "site" / folder).iterdir()}
+    found, waiting = set(), [ROOT / "site/index.html"]
+    while waiting:
+        for name in SITE_FILE.findall(waiting.pop().read_text(encoding="utf-8")):
+            if name in known and known[name] not in found:
+                found.add(known[name])
+                waiting.append(known[name])
+    return sorted(path.relative_to(ROOT).as_posix() for path in found)
+
+
 def since(revision):
     """What to check again after the changes since a git revision, by working out its fingerprints too."""
     now = fingerprints()
@@ -235,7 +251,7 @@ def since(revision):
     own = {Path(name).relative_to(PLACES.relative_to(ROOT)).parts[0] for name in files} & set(places())
     builds = [path.relative_to(ROOT).as_posix() for path in code("build.py")]
     slugs = [slug for slug, each in now["places"].items() if before["places"].get(slug) != each]
-    site = bool(different(*SITE))
+    site = bool(different(*MAP, *OPENS, *map_code()))
     drawn = site or different(*LIBRARY, *builds) or different(PLANTS, only="CDMRT")  # nothing draws a plant that is new
     return {
         "own": [slug for slug in slugs if slug in own],  # its own files are different, so its ids need looking up again

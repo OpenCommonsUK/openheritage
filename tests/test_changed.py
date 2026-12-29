@@ -28,9 +28,17 @@ def copy(tmp_path_factory):
     folder = tmp_path_factory.mktemp("copy")
     for name in ("data", "pipeline", "schemas"):
         shutil.copytree(ROOT / name, folder / name, ignore=shutil.ignore_patterns("__pycache__"))
-    for name in ("requirements.txt", "requirements-publish.txt", "requirements-landscape.txt", "site/js/paint.js"):
+    for name in (
+        "requirements.txt",
+        "requirements-publish.txt",
+        "requirements-landscape.txt",
+        "site/index.html",
+        "worker/pages.js",
+    ):
         (folder / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, folder / name)
+    for name in ("site/js", "site/css"):
+        shutil.copytree(ROOT / name, folder / name)
     (folder / ".gitignore").write_text("__pycache__\n")
     git(folder, "init", "-q")
     git(folder, "add", "-A")
@@ -178,6 +186,9 @@ VARIED = changed.varied(changed.places())
         (f"{SHARED}/plants/lavender/plant.json", VARIED, False, []),
         (f"{SHARED}/materials/new-stone/material.gltf", VARIED, False, []),  # every model names it, so it can break them all
         ("site/js/paint.js", VARIED, True, []),
+        ("site/css/style.css", VARIED, True, []),
+        ("site/css/page.css", [], False, []),  # only the other pages of the site use it
+        ("worker/pages.js", [], False, []),
         ("pipeline/mesh.py", VARIED, False, []),
         ("pipeline/preview.py", [], False, []),
         ("pipeline/landscape/ground.py", [], False, ["landscape"]),
@@ -196,6 +207,12 @@ def test_only_something_that_places_share_opens_the_maps_of_others(copy, name, m
         git(copy, "reset", "-q", "--hard", "HEAD^1")
     found = json.loads(said)
     assert (found["maps"], found["site"], found["tools"]) == (maps, site, tools)
+
+
+def test_the_code_that_draws_the_map_is_found():
+    found = changed.map_code()
+    for name in ("js/main.js", "js/built.js", "js/numbers.js", "js/tile-worker.js", "css/style.css"):
+        assert f"site/{name}" in found
 
 
 def test_a_plant_that_only_the_landscape_has_counts_too():
