@@ -4,8 +4,8 @@
 
 use <openheritage-1.scad>
 
-STONE = "damp-ragstone";     // squared blocks: the west front, the buttresses and the corners
-RUBBLE = "damp-ragstone";    // the rougher walls of the other three sides
+STONE = "worn-grey-stone";     // squared blocks: the west front, the buttresses and the corners
+RUBBLE = "worn-grey-stone";    // the rougher walls of the other three sides
 TRIM = "stained-grey-stone";
 HALF = [3.05, 2.95, 2.88];   // half the tower's width in each of its three stages
 STEPS = [6.6, 12.1, 16];     // the heights where the stages end

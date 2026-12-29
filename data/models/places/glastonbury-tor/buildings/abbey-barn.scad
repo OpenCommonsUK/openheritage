@@ -5,7 +5,7 @@ use <openheritage-1.scad>
 
 RUBBLE = "golden-rubble";
 STONE = "weathered-stone";
-ROOF = "stone-slate";
+ROOF = "weathered-slate";
 LONG = 14.3;
 HALF = 5.6;
 EAVES = 5.1;

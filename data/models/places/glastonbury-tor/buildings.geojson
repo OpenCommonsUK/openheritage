@@ -24068,7 +24068,7 @@
         "height": 10.59,
         "roof:shape": "gabled",
         "roof:height": 6.71,
-        "building:material": "stone",
+        "building:material": "plaster",
         "windows": "yes",
         "roof:material": "roof_tiles",
         "door": "yes"
@@ -24088,7 +24088,7 @@
         "roof:shape": "gabled",
         "roof:height": 4.6,
         "roof:orientation": "across",
-        "building:material": "stone",
+        "building:material": "plaster",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }
@@ -24107,7 +24107,7 @@
         "roof:shape": "gabled",
         "roof:height": 2.04,
         "roof:orientation": "across",
-        "building:material": "stone",
+        "building:material": "plaster",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }
@@ -24126,7 +24126,7 @@
         "roof:shape": "gabled",
         "roof:height": 3.6,
         "roof:orientation": "across",
-        "building:material": "stone",
+        "building:material": "plaster",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }
@@ -70805,7 +70805,7 @@
         "ele": 15.2,
         "height": 5.92,
         "roof:shape": "flat",
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "lead"
       }
@@ -70822,7 +70822,7 @@
         "ele": 16.51,
         "height": 6.96,
         "roof:shape": "flat",
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "lead"
       }
@@ -70839,7 +70839,7 @@
         "ele": 14.08,
         "height": 3.45,
         "roof:shape": "flat",
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "lead"
       }
@@ -70856,7 +70856,7 @@
         "ele": 16.58,
         "height": 4.6,
         "roof:shape": "flat",
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "lead"
       }
@@ -70874,7 +70874,7 @@
         "height": 5.05,
         "roof:shape": "gabled",
         "roof:height": 2.17,
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }
@@ -70893,7 +70893,7 @@
         "roof:shape": "gabled",
         "roof:height": 2.75,
         "roof:orientation": "across",
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }
@@ -70911,7 +70911,7 @@
         "height": 3.49,
         "roof:shape": "gabled",
         "roof:height": 0.6,
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }
@@ -70929,7 +70929,7 @@
         "height": 6.76,
         "roof:shape": "hipped",
         "roof:height": 1.41,
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }
@@ -70947,7 +70947,7 @@
         "height": 6.93,
         "roof:shape": "gabled",
         "roof:height": 1.08,
-        "building:material": "stone",
+        "building:material": "brick",
         "windows": "yes",
         "roof:material": "roof_tiles"
       }

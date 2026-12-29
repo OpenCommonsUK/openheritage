@@ -12,7 +12,8 @@ ROOF_TOP = [2.35, 12.9];
 STONE = "weathered-stone";
 OLD = "stained-grey-stone"; // the north side, which never sees the sun
 TRIM = "weathered-stone";
-SLATE = "stone-slate";
+SLATE = "weathered-slate";
+LEDGES = "darkened-stone";   // the string course and the caps, which the rain has blackened
 
 // Eight-sided pieces, by half their width from side to side.
 module eight(half, high, top = undef) rotate(22.5) cylinder(r1 = half / cos(22.5), r2 = (is_undef(top) ? half : top) / cos(22.5), h = high, $fn = 8);
@@ -47,21 +48,21 @@ module butt(stone, high = true) {
   material(stone) {
     hull() {
       box([-1.05, -0.12, -0.5], [1.05, 0.1, LEDGE]);
-      box([-0.72, -0.45, -0.5], [0.72, 0.1, LEDGE]);
+      box([-0.72, -0.6, -0.5], [0.72, 0.1, LEDGE]);
     }
-    if (high) box([-0.48, -0.4, LEDGE], [0.48, 0.1, WALL - 1.05]);
+    if (high) box([-0.48, -0.55, LEDGE], [0.48, 0.1, WALL - 1.05]);
   }
-  if (high) material(TRIM) for (i = [0 : 3]) hull() {
-    box([-0.55, -0.5 + i * 0.12, WALL - 1.1 + i * 0.24], [0.55, 0.1, WALL - 1.03 + i * 0.24]);
-    box([-0.55, -0.4 + i * 0.12, WALL - 1 + i * 0.24], [0.55, 0.1, WALL - 0.87 + i * 0.24]);
+  if (high) material(LEDGES) for (i = [0 : 3]) hull() {
+    box([-0.55, -0.7 + i * 0.17, WALL - 1.1 + i * 0.24], [0.55, 0.1, WALL - 1.03 + i * 0.24]);
+    box([-0.55, -0.6 + i * 0.17, WALL - 1 + i * 0.24], [0.55, 0.1, WALL - 0.87 + i * 0.24]);
   }
 }
 
 module outside() {
   for (k = [0, 1, 3]) side(k) {
     for (x = [-5.95, -2.35, 2, 5.95]) translate([x, 0, 0]) butt(STONE);
-    material(TRIM) {
-      for (pair = [[-7.1, -1.15], [0.8, 7.1]]) box([pair[0], -0.56, LEDGE - 0.02], [pair[1], 0.02, LEDGE + 0.14]);
+    material(LEDGES) {
+      for (pair = [[-7.1, -1.15], [0.8, 7.1]]) box([pair[0], -0.72, LEDGE - 0.02], [pair[1], 0.02, LEDGE + 0.14]);
       box([-7, -0.24, WALL - 0.12], [7, 0.02, WALL + 0.1]);
       box([-7, -0.35, -0.5], [-1.5, 0, 0.25]);
       box([1.5, -0.35, -0.5], [7, 0, 0.25]);
@@ -72,8 +73,8 @@ module outside() {
     for (x = [-2.2, 2.2]) translate([x, 0, 0]) butt(OLD);
     material(OLD) for (s = [-1, 1]) for (step = [[1.6, 0.55], [1.25, 1.7], [0.95, 2.8], [0.6, 4.2], [0.35, 5.6]])
       box([s * 6.35 - 0.42, -step[0], step[1] - 1.8], [s * 6.35 + 0.42, 0.1, step[1]]);
-    material(TRIM) {
-      box([-2.9, -0.5, 4.2], [2.9, 0.02, 4.34]);
+    material(LEDGES) {
+      box([-2.9, -0.65, 4.2], [2.9, 0.02, 4.34]);
       box([-7, -0.24, WALL - 0.12], [7, 0.02, WALL + 0.1]);
     }
   }

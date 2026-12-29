@@ -22,5 +22,5 @@
     "photos": ["commons-157300188", "commons-105090810"],
     "view": {"center": [-2.70538019, 51.14426718], "zoom": 20, "pitch": 60, "bearing": -40}
   },
-  "model": {"file": "chalice-well.scad", "turn": 50}
+  "model": {"file": "chalice-well.scad", "turn": 50, "holds_ground": true}
 }

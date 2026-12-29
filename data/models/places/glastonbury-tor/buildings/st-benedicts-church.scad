@@ -7,7 +7,7 @@ use <openheritage-1.scad>
 STONE = "worn-grey-stone";   // blue lias in thin courses
 TRIM = "weathered-stone";
 GOLD = "pale-golden-stone"; // the frames of the windows and doors
-SLATE = "weathered-slate";
+SLATE = "slate";
 TILE = "mossy-clay-tile";
 LEAD = "weathered-lead";
 GLASS = "leaded-window";

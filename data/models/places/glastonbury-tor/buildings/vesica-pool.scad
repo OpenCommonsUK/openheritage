@@ -6,7 +6,7 @@ use <openheritage-1.scad>
 
 STONE = "golden-rubble";
 KERB = "tawny-stone";       // stained by the iron in the water
-WATER = "still-water";
+WATER = "carved-red-sandstone";   // the water looks orange, because iron has stained the pool under it
 LOW = [0, -1.1, 2.45];      // the middle and radius of the lower pool
 HIGH = [0, 1.05, 2.05];     // and of the upper one
 STEP = 0.42;
@@ -15,7 +15,7 @@ module ring(p, wide, low, high) translate([p[0], p[1], low]) linear_extrude(high
 module disc(p, low, high) translate([p[0], p[1], low]) cylinder(r = p[2], h = high - low, $fn = 48);
 
 material("pale-setts") difference() {
-  translate([0, 0, -0.5]) cylinder(r = 4.6, h = 0.55, $fn = 48);
+  translate([0, 0, -1.2]) cylinder(r = 4.6, h = 1.25, $fn = 48);
   disc([LOW[0], LOW[1], LOW[2] + 0.1], -0.6, 1);
 }
 material(WATER) { disc(LOW, -0.4, 0.03); disc(HIGH, -0.2, STEP - 0.05); }
