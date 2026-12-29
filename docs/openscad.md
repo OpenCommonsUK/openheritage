@@ -222,6 +222,7 @@ A square bar between two points in the air, each [x, y, z].
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
+| `dark-rock` | Dark purple-brown rock that nobody has cut |
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
 | `dark-sandstone` | Sandstone darkened by the weather, without joints |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
