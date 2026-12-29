@@ -3,8 +3,12 @@
   "materials": [
     {
       "name": "old-brick",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.4233, 0.0953, 0.0482, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
-      "extras": {"description": "Small old orange-red bricks, laid by hand, with pale mortar", "paint": "oldbrick", "metres_per_repeat": [1.8, 1.8]}
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3325, 0.1195, 0.0723, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {
+        "description": "Small old bricks in faded orange-red, sooty and uneven, with pale mortar",
+        "paint": "oldbrick",
+        "metres_per_repeat": [1.8, 1.8]
+      }
     }
   ]
 }

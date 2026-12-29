@@ -675,8 +675,9 @@ const P = {
     1.8,
     1.8,
     (g, n) => {
-      const cols = ['#b9583a', '#c4643f', '#a94d36', '#b3563c', '#cb7650', '#93453a', '#6d3b35'];
-      uneven(g, n, cols, '#b7a48c', 24, 8, { gap: 3, round: 3, vary: 0.16, wander: 0.1 });
+      const cols = ['#a5624c', '#ad6b51', '#995844', '#a26049', '#b57f63', '#8b5344', '#7b4b40', '#a0705a'];
+      uneven(g, n, cols, '#a5937d', 24, 8, { gap: 2.6, round: 3, vary: 0.2, wander: 0.14 });
+      stains(g, n, ['#5e4a42', '#6b5a50', '#c0a892'], 60, 0.07, 0.24); // soot, and where the face has gone
       speckle(g, n, 0, 0.16);
     },
   ],
@@ -686,15 +687,25 @@ const P = {
     (g, n) => {
       const cols = ['#e6decb', '#dfd5bc', '#ebe4d2', '#d8cdb2', '#e3dac3', '#cbbfa3', '#dcd1b6'];
       uneven(g, n, cols, '#b3a585', 15, 8, { gap: 2.6, round: 4 });
-      stains(g, n, ['#7f7762', '#8f8264', '#f3ecd8', '#6f6b5e'], 90, 0.05, 0.22);
+      stains(g, n, ['#7f7762', '#8f8264', '#f3ecd8', '#6f6b5e'], 130, 0.05, 0.3);
       speckle(g, n, 0, 0.14);
+    },
+  ],
+  stainedrubble: [
+    3.2,
+    3.2,
+    (g, n) => {
+      const cols = ['#d6c29b', '#c9b186', '#dccdab', '#b9a27b', '#d0bb92', '#aa957a', '#dfd3ba', '#c0ad8e', '#b8917a'];
+      uneven(g, n, cols, '#8f8267', 14, 8, { gap: 2.8, round: 5 });
+      stains(g, n, ['#5a5344', '#6d6350', '#7f6e52', '#dccfb4'], 130, 0.055, 0.26);
+      speckle(g, n, 0, 0.16);
     },
   ],
   oldtile: [
     2.4,
     2.4,
     (g, n) => {
-      const cols = ['#5b4338', '#523e36', '#664637', '#4c3d38', '#7d4c3b', '#594539', '#54443d'];
+      const cols = ['#5a463b', '#524038', '#614838', '#4c3f39', '#6d4a3c', '#59483c', '#54463f'];
       uneven(g, n, cols, '#2c211d', 20, 14, { gap: 2.4, round: 2, vary: 0.12, wander: 0.05 });
       speckle(g, n, 0, 0.16);
     },
@@ -702,13 +713,18 @@ const P = {
   headstone: [
     1.6,
     1.6,
-    (g, n) =>
-      rock(g, n, '#7f7b69', [
-        ['#5c5a4e', 80, 0.07, 0.4],
-        ['#6c7350', 60, 0.06, 0.4], // green
-        ['#97927d', 60, 0.05, 0.4],
-        ['#b9b7a2', 90, 0.014, 0.6], // lichen
-      ]),
+    (g, n) => {
+      g.fillStyle = '#c6c0a9';
+      g.fillRect(0, 0, n, n);
+      stains(g, n, ['#aaa58e', '#d4cfba', '#a5a97e', '#94986f', '#dad6c4'], 260, 0.035, 0.32); // green, and pale where it is dry
+      for (let i = 0; i < 46; i++) {
+        // where rain has run down it
+        const x = rnd() * n;
+        g.fillStyle = `rgba(70,70,56,${0.04 + rnd() * 0.12})`;
+        g.fillRect(x, 0, n * (0.006 + rnd() * 0.02), n);
+      }
+      speckle(g, n, 0, 0.2);
+    },
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],

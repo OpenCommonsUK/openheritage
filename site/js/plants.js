@@ -107,9 +107,10 @@ function ring(n, r, z, br, bz, o = 0) {
   });
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
-const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping'];
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column'];
 const ASP = {
   weeping: 1.7,
+  column: 4.8,
   round: 2.6,
   spreading: 2.2,
   birch: 3.6,
@@ -215,10 +216,10 @@ function bare(S, form, lod, wide, trunk) {
 // A small tree whose shoots all hang from a low dome, as far as the ground. It has a trunk in the middle, which hardly shows.
 function weeping(lod) {
   const S = new Shape(),
-    dome = (r) => 0.97 - 0.27 * r * r,
+    dome = (r, a) => 0.93 - 0.34 * r * r + 0.05 * Math.sin(a * 3) * r,
     shoots = lod ? 40 : 170,
     pieces = lod ? 3 : 5,
-    wide = lod ? 0.2 : 0.11;
+    wide = lod ? 0.17 : 0.085;
   if (lod < 2) S.tube([V(0, 0, -0.04), V(0.05, 0.02, 0.45), V(0, 0, 0.86)], 0.06, 0.03, lod ? 4 : 7);
   bare(S, 'weeping', lod, () => 0.9, 0.06);
   if (lod === 2) {
@@ -238,8 +239,8 @@ function weeping(lod) {
     const r = ((i + 0.5) / shoots) ** 0.4 * (0.93 + rnd() * 0.1),
       a = i * 2.4 + rnd() * 0.3,
       d = V(Math.cos(a), Math.sin(a), 0),
-      top = dome(r) + rnd() * 0.03,
-      foot = r > 0.72 ? 0.03 + rnd() * rnd() * 0.45 : top - 0.25, // those inside aren't seen, so they are short
+      top = dome(r, a) + rnd() * 0.05,
+      foot = r > 0.72 ? 0.02 + rnd() * rnd() * 0.5 : top - 0.25, // those inside aren't seen, so they are short
       half = (top - foot) / pieces / 2;
     for (let k = 0; k < pieces; k++) {
       const z = top - half * (2 * k + 1),
@@ -259,17 +260,48 @@ function weeping(lod) {
     if (i % 2 === 0)
       S.quad(
         V(d.x * r, d.y * r, top),
-        V(-d.y * wide * 1.7, d.x * wide * 1.7, 0),
-        V(d.x * wide * 1.5, d.y * wide * 1.5, -0.5 * r * wide * 1.5),
+        V(-d.y * wide * 1.5, d.x * wide * 1.5, 0),
+        V(d.x * wide * 2.4, d.y * wide * 2.4, -0.9 * r * wide * 2.4),
         V(d.x * 0.4 * r, d.y * 0.4 * r, 0.9).normalize(),
         1,
-        0.95,
+        0.55 + rnd() * 0.35,
       );
+  }
+  return S;
+}
+// A dense dark column of upright sprays from the ground to a blunt top, as an Irish yew is.
+function column(lod) {
+  const S = new Shape(),
+    wide = (z) => (z < 0.55 ? 0.8 + 0.2 * Math.sin((z / 0.55) * 1.57) : Math.sqrt(Math.max(0.03, 1 - ((z - 0.55) / 0.47) ** 2))),
+    levels = [0, 0.18, 0.4, 0.6, 0.78, 0.9, 0.97];
+  solid(
+    S,
+    levels.map((z) => [z, wide(z) * (lod === 2 ? 0.95 : 0.8)]),
+    lod ? 6 : 9,
+  );
+  if (lod === 2) return S;
+  const N = lod ? 60 : 260;
+  for (let i = 0; i < N; i++) {
+    const z = 0.02 + 0.94 * ((i + 0.5) / N),
+      a = i * 2.4 + rnd() * 0.5,
+      d = V(Math.cos(a), Math.sin(a), 0),
+      r = wide(z) * (0.84 + rnd() * 0.12),
+      turn = a + 1.57 + (rnd() - 0.5) * 0.9,
+      w = (lod ? 0.42 : 0.25) * (0.8 + rnd() * 0.4);
+    S.quad(
+      V(d.x * r, d.y * r, z),
+      V(Math.cos(turn) * w, Math.sin(turn) * w, 0),
+      V(d.x * 0.05, d.y * 0.05, w * 0.36),
+      V(d.x * 0.9, d.y * 0.9, 0.3).normalize(),
+      1,
+      Math.min(1, 0.55 + 0.4 * z) * (0.75 + rnd() * 0.25),
+    );
   }
   return S;
 }
 function tree(form, lod) {
   if (form === 'weeping') return weeping(lod);
+  if (form === 'column') return column(lod);
   const S = new Shape(),
     asp = ASP[form] || 2.5;
   if (form === 'spruce' || form === 'cedar') {

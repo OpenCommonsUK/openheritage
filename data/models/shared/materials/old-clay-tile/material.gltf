@@ -3,7 +3,7 @@
   "materials": [
     {
       "name": "old-clay-tile",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.1329, 0.0595, 0.0409, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1022, 0.0612, 0.0437, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
       "extras": {"description": "Dark brown clay tiles, old and weathered, with some redder ones", "paint": "oldtile", "metres_per_repeat": [2.4, 2.4]}
     }
   ]

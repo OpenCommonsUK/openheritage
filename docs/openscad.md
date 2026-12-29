@@ -206,7 +206,7 @@ A square bar between two points in the air, each [x, y, z].
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
-| `gravestone` | Dark grey-green stone in one piece, worn and spotted with lichen |
+| `gravestone` | Grey-green stone in one piece, worn and spotted with lichen |
 | `green-bronze` | Bronze that has turned green in the weather |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
@@ -215,7 +215,7 @@ A square bar between two points in the air, each [x, y, z].
 | `limestone-rubble` | Small worn blocks of cream limestone, no two the same size |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
-| `old-brick` | Small old orange-red bricks, laid by hand, with pale mortar |
+| `old-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
 | `old-clay-tile` | Dark brown clay tiles, old and weathered, with some redder ones |
 | `paving` | Stone paving |
 | `red-sandstone` | Red sandstone blocks |
@@ -227,6 +227,7 @@ A square bar between two points in the air, each [x, y, z].
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
 | `slate` | Grey roof slates |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
+| `stained-rubble` | Honey brown and buff stone in small worn blocks, patched and blackened with age |
 | `steetley-stone` | Cream limestone blocks |
 | `stone` | Pale building stone in courses |
 | `thatch` | Straw thatch |
