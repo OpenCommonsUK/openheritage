@@ -1,16 +1,18 @@
 """The basic version of a place: choosing its survey and pictures, and measuring its ordinary buildings."""
 
 import json
+import struct
 from datetime import date
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from shapely import STRtree
 from shapely.geometry import Polygon, box
 
 from pipeline import basic, schema, start
 from pipeline.geo import BRITISH
-from pipeline.landscape import fetch, measure, scenes
+from pipeline.landscape import fetch, measure, openmap, scenes
 from pipeline.landscape.heights import write_tif
 from pipeline.survey_shapes import building as drawn
 
@@ -304,3 +306,36 @@ def test_the_sources_that_were_used_are_credited(tmp_path):
     assert found["scottish-lidar"]["credit"] == "Crown copyright, SEPA. Scottish Water"
     assert "gaps" in found["os-terrain-50"]["used_for"]
     assert "historic-environment-scotland-list" in found and "forestry-england" not in found
+
+
+def shapefile(*shapes):
+    """A shapefile of polygons, each a list of rings."""
+    records = b""
+    for rings in shapes:
+        corners = np.concatenate(rings)
+        starts = np.cumsum([0, *map(len, rings[:-1])])
+        body = struct.pack("<i4d2i", 5, *corners.min(0), *corners.max(0), len(rings), len(corners))
+        body += starts.astype("<i4").tobytes() + corners.astype("<f8").tobytes()
+        records += struct.pack(">2i", 1, len(body) // 2) + body
+    return bytes(100) + records
+
+
+def test_an_outline_is_read_from_a_shapefile_with_its_courtyard():
+    ring = lambda *sides: np.array(outline(*sides).exterior.coords)
+    far = ring(5000, 5000, 5010, 5010)
+    (found,) = openmap.outlines(shapefile([far], [ring(10, 10, 30, 30), ring(15, 15, 20, 20)]), BOX)
+    assert found.area == 400 - 25
+    assert openmap.name_of(found) == "os-400020-300020"
+
+
+def test_only_buildings_missing_from_openstreetmap_come_from_ordnance_survey(survey, monkeypatch):
+    here = {"os-1-1": outline(40, 30, 50, 50), "os-2-2": outline(9, 9, 15, 15)}
+    monkeypatch.setattr(openmap, "buildings", lambda job: here)
+    assert [*measure._unmapped(None, STRtree([outline(0, 0, 10, 10)]))] == ["os-1-1"]
+    seen, unseen = (
+        [("os-1-1", *block) for block in measure.building(where, {"building": "yes"}, survey(house), {})]
+        for where in (here["os-1-1"], outline(70, 10, 80, 20))
+    )
+    assert measure._seen(here["os-1-1"], seen) and not measure._seen(here["os-1-1"], unseen)
+    assert not measure._seen(outline(40, 30, 43, 33), seen)  # 8 m high and 3 m wide
+    assert measure._feature(BRITISH, *seen[0])["properties"]["openmap_local"] == "os-1-1"

@@ -10,6 +10,16 @@
       "pattern": "^[nwr][1-9][0-9]*$",
       "description": "An OpenStreetMap id: n for a node, w for a way or r for a relation, then its number, such as w135475998."
     },
+    "openmap_local": {
+      "type": "string",
+      "pattern": "^os-[0-9]+-[0-9]+$",
+      "description": "For a building that isn't on OpenStreetMap: the outline that Ordnance Survey's OpenMap Local has of it. We name it after its middle on the British grid, in metres east and north, such as os-436777-322603."
+    },
+    "openmap_local_ids": {
+      "type": "string",
+      "pattern": "^os-[0-9]+-[0-9]+(;os-[0-9]+-[0-9]+)*$",
+      "description": "For a building that isn't on OpenStreetMap: its id in buildings.geojson, such as os-436777-322603, so that it isn't drawn twice. Put a semicolon between several."
+    },
     "osm_ids": {
       "type": "string",
       "pattern": "^[nwr][1-9][0-9]*(;[nwr][1-9][0-9]*)*$",

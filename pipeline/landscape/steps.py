@@ -104,15 +104,15 @@ STEPS = {
 }
 
 
-def run(slug, wanted=()):
-    """Bring a landscape up to date, or do only the steps asked for, whether or not they need it."""
+def run(slug, wanted=(), photos=True):
+    """Bring a landscape up to date, with or without its photographs, or do only the steps asked for, needed or not."""
     if missing := [name for name in ("rasterio", "scipy", "laspy", "PIL") if not find_spec(name)]:
         raise Problem(f"{' and '.join(missing)} can't be found. Run: pip install -r requirements-landscape.txt")
     job = Job(slug)
     notes = Notes(job)
-    made = _made(slug, wanted)
+    made = _made(slug, wanted, photos)
     for name in STEPS:
-        if wanted and name not in wanted:
+        if (wanted and name not in wanted) or (name == "photos" and not photos):
             continue
         step = STEPS[name]
         if waiting := [earlier for earlier in step.after if earlier not in notes.made]:
@@ -132,9 +132,9 @@ def run(slug, wanted=()):
     _say_made(slug, made)
 
 
-def _made(slug, wanted):
+def _made(slug, wanted, photos=True):
     """What this run is made from, for publish.py. Doing only some steps of a landscape can't say, but photographs are one step."""
-    kinds = ("photo",) if tuple(wanted) == ("photos",) else () if wanted else ("landscape", "photo")
+    kinds = ("photo",) if tuple(wanted) == ("photos",) else () if wanted else ("landscape", "photo") if photos else ("landscape",)
     _say_made(slug, {kind: None for kind in kinds or ("landscape",)})  # until it has finished
     return {kind: {"from": changed.WRITTEN[kind](slug), "tools": changed.tools(kind)} for kind in kinds}
 
