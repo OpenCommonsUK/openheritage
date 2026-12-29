@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "larch-boards",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3278, 0.1441, 0.0545, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Warm orange-brown timber boards, such as larch or cedar", "paint": "larch", "metres_per_repeat": [2, 2]}
+    }
+  ]
+}

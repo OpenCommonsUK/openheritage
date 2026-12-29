@@ -361,7 +361,7 @@ const P = {
     (g, n) => {
       g.fillStyle = '#2f4019';
       g.fillRect(0, 0, n, n);
-      const greens = ['#435f25', '#4f6d2a', '#5b7a31', '#678539', '#738f42', '#3a521d'];
+      const greens = ['#56772c', '#668a34', '#769a3e', '#86aa4a', '#99ba58', '#48661f'];
       for (let i = 0; i < 2600; i++) {
         const [x, y, a, r] = [rnd() * n, rnd() * n, rnd() * 6.3, n * (0.011 + rnd() * 0.01)];
         g.fillStyle = shade(greens[Math.min(5, (i / 2600) * 4 + rnd() * 2) | 0], 0.85 + rnd() * 0.3);
@@ -592,6 +592,57 @@ const P = {
         g.moveTo(x, y);
         g.lineTo(x + (rnd() - 0.5) * 5, y + 12 + rnd() * 26);
         g.stroke();
+      }
+      g.globalAlpha = 1;
+    },
+  ],
+  stillwater: [
+    5,
+    5,
+    (g, n) => {
+      g.fillStyle = '#2c3a35';
+      g.fillRect(0, 0, n, n);
+      // Broken reflections of sky and leaves, in long soft streaks that meet at the edges
+      for (let i = 0; i < 420; i++) {
+        const [x, y, long] = [rnd() * n, rnd() * n, n * (0.04 + rnd() * 0.13)];
+        g.fillStyle = ['#1f2a27', '#1f2a27', '#43584a', '#5c7480', '#7f98a6'][(rnd() * 5) | 0];
+        g.globalAlpha = 0.12 + rnd() * 0.25;
+        for (const across of [x - n, x, x + n])
+          for (const down of [y - n, y, y + n]) {
+            g.beginPath();
+            g.ellipse(across, down, long, n * (0.003 + long / n / 24), 0, 0, 6.3);
+            g.fill();
+          }
+      }
+      g.globalAlpha = 1;
+    },
+  ],
+  larch: [
+    2,
+    2,
+    (g, n) => {
+      for (let i = 0; i < 12; i++) {
+        g.fillStyle = shade('#a87247', 0.82 + rnd() * 0.32);
+        g.fillRect(0, (i * n) / 12, n, n / 12 - 2);
+      }
+    },
+  ],
+  oldwash: [
+    2.7,
+    1.8,
+    (g, n) => {
+      bricks(g, n, ['#a98c80', '#b79d91', '#9d7c70', '#c3aea3', '#a58478'], '#c8bbb0', 24, 12);
+      // What is left of the wash, in soft clouds that meet at the edges
+      for (let i = 0; i < 260; i++) {
+        const [x, y, r] = [rnd() * n, rnd() * n, n * (0.02 + rnd() * 0.07)];
+        g.fillStyle = i % 4 ? '#e2dbd2' : '#8f6a5e';
+        g.globalAlpha = 0.05 + rnd() * 0.12;
+        for (const across of [x - n, x, x + n])
+          for (const down of [y - n, y, y + n]) {
+            g.beginPath();
+            g.ellipse(across, down, r, r * 0.6, 0, 0, 6.3);
+            g.fill();
+          }
       }
       g.globalAlpha = 1;
     },

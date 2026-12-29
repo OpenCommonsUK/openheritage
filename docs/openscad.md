@@ -257,6 +257,7 @@ A square bar between two points in the air, each [x, y, z].
 | `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
+| `larch-boards` | Warm orange-brown timber boards, such as larch or cedar |
 | `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
@@ -303,6 +304,7 @@ A square bar between two points in the air, each [x, y, z].
 | `speckled-granite` | Pale granite with black specks, for carving |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
 | `steetley-stone` | Cream limestone blocks |
+| `still-water` | Still, dark water in the shade of trees, such as a stream in a wood |
 | `stone` | Pale building stone in courses |
 | `stone-slate` | Thick stone roof slates, grey brown and laid in wide courses |
 | `tarmac` | Dark grey tarmac, as on roads and platforms |
@@ -323,6 +325,7 @@ A square bar between two points in the air, each [x, y, z].
 | `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
+| `whitewashed-brick` | Brick under old whitewash that has faded and worn thin |
 | `worn-brick` | Old brown and red brick, weathered to one soft shade, with pale mortar |
 | `worn-grey-stone` | Worn grey sandstone in thin courses of long blocks, with a buff one here and there, as in the gatehouse of Stirling Castle |
 

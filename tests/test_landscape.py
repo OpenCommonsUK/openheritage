@@ -449,6 +449,21 @@ def test_no_reeds_grow_where_the_tide_comes_up_a_river(tmp_path, monkeypatch):
     assert features._reeds(job, osm, low, river)[1].min() >= 24
 
 
+def test_no_reeds_grow_along_water_that_has_none(tmp_path, monkeypatch):
+    from shapely.geometry import box
+
+    from pipeline.landscape import features
+
+    monkeypatch.setattr(features, "footprints", lambda job: np.zeros((40, 40), bool))
+    job = SimpleNamespace(extent=[0, 0, 40, 40], work=tmp_path, settings={})
+    moat = box(0, 15, 40, 25)
+    osm = SimpleNamespace(ways=[], area=lambda way: moat)
+    low = np.full((40, 40), 1.0)
+    assert len(features._reeds(job, osm, low, [moat])[1])
+    job.settings["without_reeds"] = ["w1"]
+    assert not len(features._reeds(job, osm, low, [moat])[1])
+
+
 def test_waves_that_stand_by_themselves_in_the_sea_are_not_islands():
     from pipeline.landscape import laser
 

@@ -137,6 +137,8 @@ def _reeds(job, osm, canopy, water):
     if "sea" in job.settings:  # none grow where the tide comes up a river: what the laser shows there is boulders and boats
         tidal = np.load(job.work / "laser.npz")["ground"] < job.settings["sea"] + TIDE
         solid |= ndimage.binary_dilation(tidal, iterations=4)  # with the walls and banks beside it
+    if bare := [osm.area(way).buffer(9) for way in job.settings.get("without_reeds", [])]:
+        solid |= burn(bare, job.extent, 1) > 0
     row, column = np.nonzero((out > -1.5) & (out < 7) & (canopy > 0.35) & (canopy < 2.6) & ~solid)
     random = np.random.default_rng(7)
     chosen = random.random(len(row)) < 0.3
