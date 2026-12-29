@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "langham-grove-obelisk",
+  "geometry": {"type": "Point", "coordinates": [-2.39987211, 53.37899686]},
+  "properties": {
+    "name": "Langham Grove obelisk",
+    "group": "Landscape",
+    "osm": "n1845277943",
+    "listing": ["NHLE 1121904"],
+    "historic": "monument",
+    "start_date": "1714",
+    "ele": 24.0,
+    "description": "A stone needle at the south end of Langham Grove, put up in 1714 when the trees were planted. The second Earl of Warrington raised it in memory of his mother.",
+    "how": "Its place, and a point near its tip, are from the [laser survey](environment-agency-lidar). Its [proportions](commons-155442323) are measured from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "note": "The survey found a point 5.5 m above the ground, and the tip may be higher"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings"]}
+    },
+    "view": {"center": [-2.399872, 53.378997], "zoom": 20, "pitch": 68, "bearing": 175},
+    "photos": ["commons-155442323"]
+  },
+  "model": {"file": "langham-grove-obelisk.scad", "turn": -5}
+}

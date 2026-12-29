@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rose-arbour",
+  "geometry": {"type": "Point", "coordinates": [-2.3986123, 53.38478342]},
+  "properties": {
+    "name": "Rose arbour",
+    "group": "Gardens",
+    "man_made": "pergola",
+    "ele": 24.75,
+    "description": "A dome of climbing roses over the place where the paths of the Rose Garden meet.",
+    "how": "Its width and height are measured in the [laser survey](environment-agency-lidar), and its [arches](commons-151794636) are from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.398612, 53.384783], "zoom": 20, "pitch": 66, "bearing": -45},
+    "photos": ["commons-151794636"]
+  },
+  "model": {"file": "rose-arbour.scad", "turn": -45}
+}

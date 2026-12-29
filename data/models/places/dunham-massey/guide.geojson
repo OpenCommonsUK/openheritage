@@ -1,0 +1,346 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "winter-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.397606, 53.383295]},
+      "properties": {
+        "name": "Winter Garden",
+        "group": "Gardens",
+        "start_date": "2009-11",
+        "description": "Seven acres planted to be at their best between November and March, and said to be the largest winter garden in Britain. The ground was once part of the deer park, then a paddock for the family's ponies, and had grown wild by 2007. White birches stand over snowdrops, with red-stemmed dogwoods, hydrangeas and old rhododendrons under tall oaks and beeches. More than 200,000 bulbs were planted for the opening in November 2009.",
+        "how": "The big trees and the [young birches](commons-151650382) are where the [laser survey](environment-agency-lidar) found them, at their measured heights. The paths are from OpenStreetMap. The plants are ones that visitors describe, but their places in the beds are a guess.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["leisure-opportunities", "veg-plotting", "green-bench-ramblings"]},
+          "start_date": {"basis": "recorded", "sources": ["leisure-opportunities"]}
+        },
+        "label_height": 20,
+        "view": {"center": [-2.397606, 53.383295], "zoom": 17.4, "pitch": 62, "bearing": 20},
+        "photos": ["commons-151650382", "commons-112989370"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rose-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.398588, 53.38477]},
+      "properties": {
+        "name": "Rose Garden",
+        "group": "Gardens",
+        "osm": "w558097756",
+        "description": "Wedge-shaped beds of roses round a central arbour, in the corner between the garden wall and the Moss Garden. It took over from an older rose garden next door, which the trees had grown up to shade.",
+        "how": "The paths show clearly in the [laser survey](environment-agency-lidar). The [colours of the roses](commons-151794636) are from photographs. Which sorts they are, and what grows among them, is not recorded.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["garden-ninja"]}},
+        "label_height": 6,
+        "view": {"center": [-2.398588, 53.38477], "zoom": 19, "pitch": 62, "bearing": -45},
+        "photos": ["commons-151794636", "commons-148176959"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "parterre",
+      "geometry": {"type": "Point", "coordinates": [-2.400206, 53.383217]},
+      "properties": {
+        "name": "Parterre",
+        "group": "Gardens",
+        "osm": "w114716176",
+        "start_date": "1905",
+        "description": "A formal garden laid out below the north front of the house in 1905, beside the moat. Four L-shaped beds of seasonal flowers are set in gravel round a central rectangle, with lawns on either side.",
+        "how": "The beds, paths and lawns are traced from the [laser survey](environment-agency-lidar). [The flowers](commons-156354500) change twice a year, so these are typical ones.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]},
+          "start_date": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
+        },
+        "label_height": 4,
+        "view": {"center": [-2.400206, 53.383217], "zoom": 19.3, "pitch": 62, "bearing": 200},
+        "photos": ["commons-156354500"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "moss-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.398934, 53.384576]},
+      "properties": {
+        "name": "Moss Garden",
+        "group": "Gardens",
+        "osm": "w1096129464",
+        "description": "A quiet clearing carpeted with moss, inside a ring of tall trees. This was the rose garden until the trees grew too big for roses to do well.",
+        "how": "The trees are where the [laser survey](environment-agency-lidar) found them. [The moss](commons-106548873) is drawn as short grass.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["garden-ninja"]}},
+        "label_height": 22,
+        "view": {"center": [-2.398934, 53.384576], "zoom": 18.8, "pitch": 62, "bearing": -45},
+        "photos": ["commons-106548873"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "great-lawn",
+      "geometry": {"type": "Point", "coordinates": [-2.398364, 53.383921]},
+      "properties": {
+        "name": "Great Lawn",
+        "group": "Gardens",
+        "description": "The wide lawn east of the house, with the Orangery on one side and the Winter Garden across the stream. Large old trees stand singly and in groups along its edges.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "label_height": 5,
+        "view": {"center": [-2.398364, 53.383921], "zoom": 17.8, "pitch": 62, "bearing": -60},
+        "photos": ["commons-156356891"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "moat",
+      "geometry": {"type": "Point", "coordinates": [-2.401444, 53.383686]},
+      "properties": {
+        "name": "Moat",
+        "group": "Landscape",
+        "osm": "w114717120",
+        "description": "What is left of the moat that ran right round the house in a painting of 1696. On the north and west it widens into an L-shaped lake, and a channel leads from it past the stables to the old mill.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
+        },
+        "label_height": 3,
+        "view": {"center": [-2.401444, 53.383686], "zoom": 17.3, "pitch": 62, "bearing": 150},
+        "photos": ["commons-151793007", "commons-154770124"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mount",
+      "geometry": {"type": "Point", "coordinates": [-2.401063, 53.383157]},
+      "properties": {
+        "name": "The Mount",
+        "group": "Landscape",
+        "osm": "w114716187",
+        "description": "A low round mound with trees on it, between the moat and the house. It may be what remains of the Massey family's medieval castle. A painting of 1696 shows a summer house on top, and one of 1751 shows an urn in its place. It was lowered about 200 years ago.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
+        "label_height": 8,
+        "view": {"center": [-2.401063, 53.383157], "zoom": 18.8, "pitch": 62, "bearing": 120}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "deer-park",
+      "geometry": {"type": "Point", "coordinates": [-2.392617, 53.3803]},
+      "properties": {
+        "name": "Deer park",
+        "group": "Landscape",
+        "osm": "w39558799",
+        "listing": ["NHLE 1000853"],
+        "description": "About 300 acres of grass and old trees where deer have been kept since at least 1353. Oaks, beeches, limes and sweet chestnuts from the plantings of the 1700s still stand. The park has been protected for its wildlife since 1965. A brick wall was built round it between 1748 and 1751.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
+        },
+        "label_height": 25,
+        "view": {"center": [-2.392617, 53.3803], "zoom": 16, "pitch": 62, "bearing": -30},
+        "photos": ["commons-156585877"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "forecourt",
+      "geometry": {"type": "Point", "coordinates": [-2.39955, 53.382165]},
+      "properties": {
+        "name": "Forecourt and lime rows",
+        "group": "Gardens",
+        "description": "Lawns in front of the house, with three rows of limes down each side. They were planted in the late 1900s to match a painting of 1751.",
+        "how": "Every tree is where the [laser survey](environment-agency-lidar) found it, at its measured height.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
+        "label_height": 10,
+        "view": {"center": [-2.39955, 53.382165], "zoom": 17.9, "pitch": 62, "bearing": -22},
+        "photos": ["commons-148967913"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "langham-grove",
+      "geometry": {"type": "Point", "coordinates": [-2.399758, 53.380276]},
+      "properties": {
+        "name": "Langham Grove",
+        "group": "Landscape",
+        "osm": "w173772045",
+        "description": "A grass ride that runs south from the house between old trees to an obelisk dated 1714. It is one of five avenues that fan out from the front of the house.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
+        "label_height": 22,
+        "view": {"center": [-2.399758, 53.380276], "zoom": 17, "pitch": 62, "bearing": 185},
+        "photos": ["commons-155442323"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-avenue",
+      "geometry": {"type": "Point", "coordinates": [-2.396967, 53.379207]},
+      "properties": {
+        "name": "South Avenue",
+        "group": "Landscape",
+        "description": "The central avenue of the five. It lines up with the front door of the house and cuts south through the park.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
+        "label_height": 22,
+        "view": {"center": [-2.396967, 53.379207], "zoom": 16.9, "pitch": 62, "bearing": 155},
+        "photos": ["commons-148177095"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "smithy-pool",
+      "geometry": {"type": "Point", "coordinates": [-2.395347, 53.382808]},
+      "properties": {
+        "name": "Smithy Pool",
+        "group": "Landscape",
+        "osm": "w114795841",
+        "description": "A pool among the trees just inside the park from Dunham Town, near the start of Smithy Drive.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
+        "label_height": 3,
+        "view": {"center": [-2.395347, 53.382808], "zoom": 17.5, "pitch": 62, "bearing": -120},
+        "photos": ["commons-115832207"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "old-man-pool",
+      "geometry": {"type": "Point", "coordinates": [-2.398929, 53.380099]},
+      "properties": {
+        "name": "Old Man Pool",
+        "group": "Landscape",
+        "osm": "w114795840",
+        "description": "A narrow pool in the woods south of the house, between Langham Grove and the South Avenue.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "label_height": 3,
+        "view": {"center": [-2.398929, 53.380099], "zoom": 17.5, "pitch": 62, "bearing": -20},
+        "photos": ["commons-155498303"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "island-pool",
+      "geometry": {"type": "Point", "coordinates": [-2.396222, 53.37953]},
+      "properties": {
+        "name": "Island Pool",
+        "group": "Landscape",
+        "osm": "r2320022",
+        "description": "A pool with a wooded island, among the trees south-east of the house, a short walk from Old Man Pool.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "openstreetmap"]}
+        },
+        "label_height": 3,
+        "view": {"center": [-2.396222, 53.37953], "zoom": 17, "pitch": 62, "bearing": -40},
+        "photos": ["commons-155498724"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dogs-graves",
+      "geometry": {"type": "Point", "coordinates": [-2.40063, 53.383658]},
+      "properties": {
+        "name": "Dogs' graves",
+        "group": "Gardens",
+        "osm": "w114794042",
+        "description": "Small headstones by the moat for dogs that belonged to the family.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+        },
+        "label_height": 2,
+        "view": {"center": [-2.40063, 53.383658], "zoom": 19.5, "pitch": 62, "bearing": -20},
+        "photos": ["commons-104760720"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "whiteoaks",
+      "geometry": {"type": "Point", "coordinates": [-2.403299, 53.38806098]},
+      "properties": {
+        "name": "Whiteoaks Wood",
+        "group": "Landscape",
+        "description": "A wood in the park. An obelisk of the 1700s stands hidden among its trees.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["british-listed-buildings"]}
+        },
+        "label_height": 14,
+        "view": {"center": [-2.403299, 53.38806098], "zoom": 18, "pitch": 62, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bridgewater-canal",
+      "geometry": {"type": "Point", "coordinates": [-2.40802, 53.38466]},
+      "properties": {
+        "name": "Bridgewater Canal",
+        "group": "Landscape",
+        "osm": "w249648328;w1347957572;w1347957571;w1347957570",
+        "start_date": "1776",
+        "description": "The canal passes the park on a high bank and crosses the River Bollin on an aqueduct of 1776. After very heavy rain on 1 January 2025 the bank burst beside the river, and this stretch was still closed in August 2026. The map shows it as it was before, when the survey was flown in 2021.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia", "bridgewater-canal-news"]},
+          "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]}
+        },
+        "label_height": 4,
+        "view": {"center": [-2.40802, 53.38466], "zoom": 16.6, "pitch": 62, "bearing": 40},
+        "photos": ["commons-156854223"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-bollin",
+      "geometry": {"type": "Point", "coordinates": [-2.402819, 53.378109]},
+      "properties": {
+        "name": "River Bollin",
+        "group": "Landscape",
+        "description": "The river winds through flat meadows below the park wall, and used to turn the wheel of Bollington Mill.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "label_height": 4,
+        "view": {"center": [-2.402819, 53.378109], "zoom": 16.4, "pitch": 62, "bearing": -20},
+        "photos": ["commons-110077219"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dunham-town",
+      "geometry": {"type": "Point", "coordinates": [-2.392379, 53.387132]},
+      "properties": {
+        "name": "Dunham Town",
+        "group": "Landscape",
+        "description": "The estate village at the park's north-east gate, with its church, school, pub and brick farmhouses. The two largest farmhouses date from the middle of the 1700s.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "label_height": 14,
+        "view": {"center": [-2.392379, 53.387132], "zoom": 16.6, "pitch": 62, "bearing": 10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dunham-woodhouses",
+      "geometry": {"type": "Point", "coordinates": [-2.413435, 53.38769]},
+      "properties": {
+        "name": "Dunham Woodhouses",
+        "group": "Landscape",
+        "description": "A hamlet north-west of the park, across the canal. It goes back to the 1400s and is named after an outlying lodge on the estate.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "label_height": 12,
+        "view": {"center": [-2.413435, 53.38769], "zoom": 16.4, "pitch": 62, "bearing": -40}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "little-bollington",
+      "geometry": {"type": "Point", "coordinates": [-2.411093, 53.37871]},
+      "properties": {
+        "name": "Little Bollington",
+        "group": "Landscape",
+        "description": "A small village across the River Bollin, in Cheshire. A footpath from the pub crosses the river by the old mill and goes up through the fields to the park.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"]}
+        },
+        "label_height": 12,
+        "view": {"center": [-2.411093, 53.37871], "zoom": 16.6, "pitch": 62, "bearing": 60}
+      }
+    }
+  ]
+}

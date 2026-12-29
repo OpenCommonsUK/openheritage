@@ -1,0 +1,162 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "dunham-massey",
+  "title": "Dunham Massey",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {
+      "name": "openstreetmap",
+      "used_for": "Outlines, names, roads, paths, water, garden paths and the National Trust's walks",
+      "accessed": "2026-12-28"
+    },
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, heights of trees and buildings, garden layout", "accessed": "2026-12-28"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
+    {
+      "name": "wikipedia",
+      "title": "Wikipedia: Dunham Massey Hall, Dunham Massey, Dunham Town, Little Bollington, and Listed buildings in Dunham Massey",
+      "path": "https://en.wikipedia.org/wiki/Dunham_Massey_Hall",
+      "used_for": "Facts about the house, the park, the listed buildings and the villages",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "wikimedia-commons",
+      "path": "https://commons.wikimedia.org/wiki/Category:Dunham_Massey_Hall",
+      "used_for": "Photographs, and what the buildings and gardens look like",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "parks-and-gardens-uk",
+      "title": "Dunham Massey record",
+      "path": "https://www.parksandgardens.org/places/dunham-massey",
+      "publisher": "Parks and Gardens UK",
+      "used_for": "Dates and history of the park, avenues, obelisks and garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "british-listed-buildings",
+      "title": "Dunham Massey Hall",
+      "path": "https://britishlistedbuildings.co.uk/england/dunham-massey-trafford",
+      "publisher": "British Listed Buildings",
+      "used_for": "Dates, materials and layout of the listed buildings",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "leisure-opportunities",
+      "title": "NT opens UK's largest winter garden, 9 November 2009",
+      "path": "https://www.leisureopportunities.co.uk/news/NT-opens-UKs-largest-winter-garden/158433",
+      "publisher": "Leisure Opportunities",
+      "used_for": "How the Winter Garden was made and planted",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "veg-plotting",
+      "title": "Garden Visit: Dunham Massey's Winter Garden, November 2009",
+      "path": "https://vegplotting.blogspot.com/2009/11/garden-visit-dunham-masseys-winter.html",
+      "publisher": "Veg Plotting",
+      "used_for": "What was planted in each part of the Winter Garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "green-bench-ramblings",
+      "title": "Visits to Dunham Massey in 2014 and 2015",
+      "path": "https://greenbenchramblings.com/tag/dunham-massey/",
+      "publisher": "Green Bench Ramblings",
+      "used_for": "What grows in the Winter Garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "garden-ninja",
+      "title": "Dunham Massey Winter Gardens",
+      "path": "https://www.gardenninja.co.uk/dunham-massey-winter-gardens/",
+      "publisher": "Garden Ninja",
+      "used_for": "Layout of the Winter Garden, Rose Garden and Moss Garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "altrincham-today",
+      "title": "10 years of Dunham Massey's Winter Garden, 16 January 2020",
+      "path": "https://altrincham.todaynews.co.uk/environment/2020/01/16/place-feel-refreshed-inspired-promise-nature-10-years-dunham-masseys-magical-winter-garden/",
+      "publisher": "Altrincham Today",
+      "used_for": "History of the Winter Garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "trafford-local-list",
+      "title": "St Mark's Church",
+      "path": "https://local-heritage-list.org.uk/asset/7747",
+      "publisher": "Trafford's local heritage list",
+      "used_for": "Date and founder of St Mark's Church",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "genuki",
+      "title": "Holy Trinity, Little Bollington",
+      "path": "https://www.genuki.org.uk/big/eng/CHS/bollington1/HolyTrinity",
+      "publisher": "GENUKI",
+      "used_for": "When Holy Trinity became a parish church",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "dove",
+      "title": "Little Bollington, Holy Trinity",
+      "path": "https://dove.cccbr.org.uk/tower/21636",
+      "publisher": "Dove's Guide for Church Bell Ringers",
+      "used_for": "The bells of Holy Trinity",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "bridgewater-canal-news",
+      "title": "Bridgewater Canal breach repair moves into contractor procurement, 24 August 2026",
+      "path": "https://www.newcivilengineer.com/latest/bridgewater-canal-breach-repair-moves-into-contractor-procurement-24-08-2026/",
+      "publisher": "New Civil Engineer",
+      "used_for": "The burst canal bank of 2025",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}
