@@ -188,7 +188,7 @@ If you know something about one piece of the building that isn't true of the res
 - A part can be `"where": "inside"` or `"underground"`. Draw the space in the room, not its walls. The map shows it when a visitor presses "See inside", if the building has a `group`, and so is in the guide.
 - See any of them with `preview clumber-park estate-workshops --parts forge`. That picture takes the place of the whole building's, so make the whole one again afterwards.
 
-For something carved or scanned, such as a statue, build it in Blender and save it beside the building's file as glTF Binary (`.glb`), up to 10 MB. Then use `"model": {"file": "statue.glb"}`. Name its Blender materials after the folders in `data/models/shared/materials`, and don't put pictures in it. If the building file lists parts, name each object after one. In Blender, `x` is east, `y` is north and `z` is up, as here.
+For something carved or scanned, such as a statue, build it in Blender and save it beside the building's file as glTF Binary (`.glb`), up to 10 MB. Then use `"model": {"file": "statue.glb"}`. Name its Blender materials after the folders in `data/models/shared/materials`, and don't put pictures in it. If the building file lists parts, name each object after one. Anything rounded that is shaded smooth in Blender looks smooth on the map too. In Blender, `x` is east, `y` is north and `z` is up, as here.
 
 ### 5. Say how you know
 

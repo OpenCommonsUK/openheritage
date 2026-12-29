@@ -94,6 +94,22 @@ def test_glb_comes_back_the_same(tmp_path):
     assert np.allclose(np.sort(corners.reshape(-1, 3), 0), np.sort(before.reshape(-1, 3), 0), atol=1e-3)
 
 
+def test_a_model_shaded_smooth_stays_smooth(tmp_path):
+    place = Place(PLACES / "clumber-park")
+    scene = Scene(place)
+    scene.mesh.feature("stone")
+    scene.mesh.frame(*scene.origin, 0, 90)
+    corners = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1.0]])
+    facing = np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]])
+    scene.mesh.face(corners, "bare-rock", None, facing)
+    scene.mesh.face(corners, "bare-rock")
+    write_glb(tmp_path / "stone.glb", scene, ["stone"])
+    curved, flat = read_glb(tmp_path / "stone.glb", place.library.materials)
+    assert np.allclose(curved[3], [[0.8, -0.6, 0], [0.8, 0.6, 0], [1, 0, 0]], atol=1e-6)  # turned with the stone
+    assert len(flat) == 3
+    assert np.allclose(scene.mesh.uvs[:3], [[0, 0], [1, 0], [0, 1]])  # the pattern is in metres, along the way it faces
+
+
 def test_starting_from_an_outline_fits_it():
     square = [(-1.0, 53.0), (-0.9998, 53.0), (-0.9998, 53.0001), (-1.0, 53.0001)]
     nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(square)]

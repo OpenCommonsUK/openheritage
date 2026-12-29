@@ -78,10 +78,12 @@ class Scene:
             faces = scad.draw(building.shape, self.place.library, building.parts, wanted).faces(self.place.library)
         else:
             faces = read_glb(building.shape, self.place.library.materials, building.parts, wanted)
-        for points, material, uv in faces:
+        for points, material, uv, *curve in faces:  # only a hand-made model can be a curve
+            normals = curve[0] if curve else None
             if turned_out:
                 points, uv = points[::-1], None if uv is None else uv[::-1]
-            mesh.face(points, material, uv)
+                normals = None if normals is None else -normals[::-1]
+            mesh.face(points, material, uv, normals)
 
     def barriers(self):
         """Runs that share an OpenStreetMap id, or a name, become one feature."""
