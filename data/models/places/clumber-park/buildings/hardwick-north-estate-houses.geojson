@@ -10,7 +10,7 @@
     "building": "residential",
     "ele": 42.9,
     "description": "A long row of brick estate houses with two small gables and tall chimneys.",
-    "how": "Walls, roofs, gables and chimneys come from the laser survey. The windows and doors are a guess that follows the houses beside it, because only one end shows in a photograph.",
+    "how": "Walls, roofs, gables and chimneys come from the laser survey. The windows and doors are a guess that follows the houses beside it, because only one end shows in [a photograph](commons-107804718).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

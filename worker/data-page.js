@@ -45,6 +45,7 @@ const SCHEMAS = {
   features: `/place/${EXAMPLE}/buildings.geojson`,
   feature: `/place/${EXAMPLE}/chapel.json`,
   credits: `/place/${EXAMPLE}/credits.json`,
+  history: `/place/${EXAMPLE}/history.json`,
   sources: '/sources.json',
 };
 const SECTIONS = {

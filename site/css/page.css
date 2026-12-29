@@ -749,3 +749,51 @@ footer {
     padding-top: 2rem;
   }
 }
+/* What changed in a place's model */
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.history > li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.history h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.history p {
+  margin: 0;
+}
+.history details {
+  margin-top: 0.75rem;
+}
+.history summary {
+  cursor: pointer;
+}
+.shots {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+}
+.shots.many {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  max-width: none;
+}
+.shots figure {
+  margin: 0;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.shots figcaption {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}

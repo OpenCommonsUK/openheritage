@@ -22,6 +22,7 @@ SHARED = MODELS / "shared"
 PLACE_LIST = DATA / "places.geojson"
 ORGANISATIONS = DATA / "organisations.json"
 SOURCES = DATA / "sources.json"
+HISTORY = DATA / "history.json"
 
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 OTHER_ID = re.compile(r"[nwr]\d+|q\d+|(nhle|lb|sm|cadw)-?\d+")  # what people might name a file after instead
@@ -73,6 +74,11 @@ def sources_in(value):
 def shared_sources():
     """The sources that many places use, by name."""
     return {source["name"]: source for source in read(SOURCES)["sources"]}
+
+
+def history_corrections(slug):
+    """What to say instead, or leave out, in the history of a place, by the id of the entry."""
+    return read(HISTORY)["places"].get(slug, {})
 
 
 def full_source(source):

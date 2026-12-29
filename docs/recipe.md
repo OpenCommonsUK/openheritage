@@ -69,6 +69,7 @@ For each thing on your list, with the most important first:
 4. **Preview it**, and hold it beside two photographs from different sides. For at least one, compare it from where the photographer stood. `python3 -m pipeline review` sets the two side by side, for photographs that are in the building's `photos` and have a position in `photos.csv`. That shows whether it faces the right way. The survey can't, because a symmetrical building turned half round looks the same from above.
 5. **Compare it**: `python3 -m pipeline compare <slug> <name>` sets it against the laser survey from above, and says where it is wrong.
 6. **Correct it** until nothing that a photograph shows is plainly wrong. Admitting a fault doesn't excuse it. `evidence` is for what no photograph or source can tell you, and that is a guess.
+7. **Link to what you used** in `how`, such as the photograph that each side was drawn from. [AGENTS.md](../AGENTS.md#5-say-how-you-know) says how.
 
 Draw no more than the photographs show. A plain wall is better than windows that you made up.
 

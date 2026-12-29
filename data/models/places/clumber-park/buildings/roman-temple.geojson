@@ -11,7 +11,7 @@
     "start_date": "1765~",
     "ele": 38.34,
     "description": "The second garden temple has two columns in front, round-headed windows at the ends and a coffered ceiling with a small dome.",
-    "how": "Not yet drawn in OpenStreetMap, and no openly licensed photograph was found. The position comes from the listing, the form from its description, and the size is an estimate.",
+    "how": "Not yet drawn in OpenStreetMap, and no openly licensed photograph was found. The position comes from the listing, the form from [its description](wikipedia), and the size is an estimate.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["historic-england-list"]},
       "outline": {"basis": "guess", "note": "Every size"},

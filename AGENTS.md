@@ -88,6 +88,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 data/places.geojson                    every place, one line each, in order of id
 data/organisations.json                who looks after them, in order of id
 data/sources.json                      sources that many places use, in order of name
+data/history.json                      corrections to what the history pages say
 data/models/places/<slug>/
   README.md                            which file is which building (made)
   place.json                           what the build needs to know, and the order of the guide
@@ -219,6 +220,17 @@ For something carved or scanned, such as a statue, build it in Blender and save 
 - Things in `guide.geojson` have `evidence` as well. They need `position`, and `start_date` if it is given. Give their `osm` ids whenever they are mapped, because `check --online` uses them to see that the marker is on the thing itself. Put a lake's marker well inside the water.
 - If only some of a thing is a guess, call it a guess and say which part in `note`.
 
+**Link to what you used**, so that a reader can look for themselves. `how` and each `note` in `evidence` are Markdown, and the map shows them under "How we made this model":
+
+```json
+"how": "The [arcades](commons-179557523) are drawn from photographs of 1908. The red brick chimneys follow [a colour print of about 1900](photochrom-print)."
+```
+
+- A link goes to a photograph by its id in `photos.csv`, to a source by its name in `datapackage.json`, or to a whole address that begins `https://`. `check` finds links that go nowhere.
+- Link each photograph that you measured from, or that shows a colour or a shape best. Look at it first, and see that it shows what the words say. Two or three are enough, and `photos` has the rest.
+- Put the link on the words that say what it shows, such as "the west front", and not on "here" or "this photograph".
+- Each text is one paragraph. Links, `*slanted*` and `**bold**` words are all that is read.
+
 What happened to a building after it was built goes in `events`, oldest first, such as `{"date": "1912", "what": "burned", "sources": ["wikipedia"]}`. The schema lists the words for `what`.
 
 Photo ids in `photos` say where each photo is from, such as `commons-13926973` for a page on Wikimedia Commons. List the photo in `photos.csv` first.
@@ -319,7 +331,8 @@ A new field that can be left out needs none of this. See [docs/formats.md](docs/
    ```
 
    For a change to a few buildings, add their names. Look at every picture in `build/screenshots/<slug>/` before you go on. Then push your branch, and run the same line with only `--send` after the place. That puts the pictures on GitHub without leaving them in the branch, and writes `pull-request.md` beside them. Paste what is in it under "What it looks like". If `--send` can't push, ask the person to drop the pictures into the pull request in a web browser. Never commit them.
-7. Add your best photograph beside the model too, from `beside` or `preview`, and when you change a building, take its screenshot again.
+7. **Write one plain sentence under "For its history page"**, for visitors who know nothing of the code, such as "The chapel has its spire again." It goes on `openheritage.uk/place/<slug>/history` with your screenshots.
+8. Add your best photograph beside the model too, from `beside` or `preview`, and when you change a building, take its screenshot again.
 
 ### After you send it
 

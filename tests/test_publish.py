@@ -52,6 +52,11 @@ def bucket(tmp_path, monkeypatch):
         (tmp_path / slug / "page.json").write_text(json.dumps(bucket.now[slug, "model"]))
         (tmp_path / slug / "latest.json").write_text("{}")
 
+    def remember(folder, place, before, remade):
+        bucket.told = before, remade
+        folder.mkdir(exist_ok=True)
+        (folder / "history.json").write_text('"every change"')
+
     def check(slugs, shared=True):
         return SimpleNamespace(problems=[bucket.wrong[slug] for slug in slugs if slug in bucket.wrong])
 
@@ -60,6 +65,7 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "places", lambda: PLACES)
     monkeypatch.setattr(p, "Place", lambda folder: None)
     monkeypatch.setattr(p, "served", lambda current: {})
+    monkeypatch.setattr(p.history, "write", remember)
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
     monkeypatch.setattr(p, "write_walks", lambda folder, place: None)
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
@@ -100,7 +106,7 @@ def test_the_map_is_pointed_at_a_place_only_once_it_is_all_there(bucket):
     p.publish_slow(bucket, "a-place")
     assert bucket.order[-1] == "place/a-place/latest.json"
     assert bucket.order.count("place/a-place/latest.json") == 1
-    assert set(current(bucket)["versions"]) == set(current(bucket)["made"]) == set(KINDS)
+    assert set(current(bucket)["versions"]) == {*KINDS, "history"} and set(current(bucket)["made"]) == set(KINDS)
     p.send_list(bucket)
     assert bucket.files["places.geojson"] == b'["a-place"]'
     assert bucket.order[-3:] == LISTS
@@ -212,6 +218,24 @@ def test_a_landscape_that_does_not_say_what_it_is_from_is_made_again(bucket):
     (p.BUILD / "a-place/made.json").unlink()
     p.publish_slow(bucket, "a-place")
     assert p.waiting(bucket, ["a-place"])["landscapes"] == {"a-place": SLOW}
+
+
+def test_the_history_is_told_what_a_visitor_can_see_a_difference_in(bucket, monkeypatch):
+    everything(bucket)
+    assert bucket.told == (None, [])  # there is nothing to compare a new place with
+    p.publish(bucket, ["a-place"])
+    assert bucket.told == ("every change", [])
+    bucket.now["a-place", "model"] = "two"  # only a data file, page.json, is different
+    p.publish(bucket, ["a-place"])
+    assert bucket.told == ("every change", [])
+    build = p.build
+    monkeypatch.setattr(p, "build", lambda slug: (build(slug), (p.BUILD / slug / "buildings.glb").write_bytes(b"shapes")))
+    p.publish(bucket, ["a-place"])
+    assert bucket.told == ("every change", ["model"])
+    bucket.now["a-place", "landscape"] = "two"
+    bucket.make("a-place", *SLOW)
+    p.publish_slow(bucket, "a-place")
+    assert bucket.told == ("every change", ["landscape"])
 
 
 @pytest.fixture

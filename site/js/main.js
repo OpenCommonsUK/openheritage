@@ -5,6 +5,7 @@ import {
   REPOSITORY,
   setPlace,
   findLatest,
+  hasHistory,
   setFrame,
   flatToLngLat,
   gridToLngLat,
@@ -1029,6 +1030,7 @@ function lists() {
           'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
       }),
       el('p', {}, sourcesLink()),
+      hasHistory() ? el('p', {}, link(`${HOME}/history`, 'How this model has changed')) : '',
       el('p', {}, link('https://opencommons.uk/privacy', 'Privacy')),
       el('p', {}, '👋 ', link('https://jasoncartwright.com/', 'Jason Cartwright')),
       el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),
@@ -1237,8 +1239,8 @@ function open(q, move = true, replace = false) {
         'details',
         {},
         el('summary', { textContent: 'How we made this model' }),
-        p.how ? el('p', { textContent: p.how }) : null,
-        p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
+        p.how ? el('p', { innerHTML: p.how }) : null, // markdown.py makes this HTML, and the next line's
+        p.guessed?.length ? el('p', { innerHTML: `Guessed: ${p.guessed.join('. ')}.` }) : null,
       ),
       fix(p.name),
     );

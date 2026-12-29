@@ -24,6 +24,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from .build import BUILD
+from .markdown import as_html
 from .place import PLACES, ROOT, SLUG, Place, places
 from .preview import changed_buildings, find_browser, picture, preview
 from .review_comment import WHY, comment, is_code
@@ -491,7 +492,8 @@ def _place_page(report):
         yield "<h3>In the guide</h3><dl>"
         for feature in report.guide:
             tags = feature["properties"]
-            yield f"<dt>{_text(tags['name'])}</dt><dd>{_text(tags['description'])}{_known(tags)}</dd>"
+            how = f"<p>{as_html(report.place, tags['how'])}</p>" if "how" in tags else ""
+            yield f"<dt>{_text(tags['name'])}</dt><dd>{_text(tags['description'])}{how}{_known(report.place, tags)}</dd>"
         yield "</dl>"
     if report.other:
         yield f"<p>Also changed, and not checked here: {', '.join(report.other)}.</p>"
@@ -521,10 +523,10 @@ def _building_page(report, each):
         yield "<p><strong>No photograph of it is listed</strong>, so there is nothing to hold beside the model.</p>"
     if each.sides:
         yield f'<figure><img class="sides" src="{each.sides}" alt=""><figcaption>Front, back, corner and above</figcaption></figure>'
-    yield f"<p>{_text(tags['how'])}</p>{_known(tags)}"
+    yield f"<p>{as_html(report.place, tags['how'])}</p>{_known(report.place, tags)}"
     for part in building.parts.values():
         if part.get("evidence"):
-            yield f"<p>{_text(part['name'])}:</p>{_known(part)}"
+            yield f"<p>{_text(part['name'])}:</p>{_known(report.place, part)}"
 
 
 def _photo(shot):
@@ -537,17 +539,18 @@ def _photo(shot):
     return f"<figure>{image}<figcaption>{title}, by {_text(row['creator'])}{year}, {_text(row['license'])}</figcaption></figure>"
 
 
-def _known(tags):
+def _known(place, tags):
     """How each thing is known, beginning with the guesses, and what nothing is said about."""
     lines = []
     for basis, words in BASES:
         found = [
-            what.replace("_", " ").replace(":", " ") + (f" ({evidence['note'].rstrip('.')})" if evidence.get("note") else "")
+            _text(what.replace("_", " ").replace(":", " "))
+            + (f" ({as_html(place, evidence['note'].rstrip('.'))})" if evidence.get("note") else "")
             for what, evidence in tags.get("evidence", {}).items()
             if evidence["basis"] == basis
         ]
         if found:
-            lines.append(f"<li><strong>{words}:</strong> {_text('; '.join(found))}</li>")
+            lines.append(f"<li><strong>{words}:</strong> {'; '.join(found)}</li>")
     if bare := [
         what for what in tags if what not in NEEDS_NONE | {"id", "where", "end"} and what not in tags.get("evidence", {})
     ]:
