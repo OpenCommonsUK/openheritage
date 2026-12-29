@@ -101,6 +101,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
   const example = { type: 'Feature', id, geometry: { type: 'Point', coordinates }, properties };
   const facts = chapel?.properties;
   const part = facts && {
+    model_url: chapel.model_url,
     id: chapel.id,
     properties: {
       name: facts.name,
@@ -180,8 +181,9 @@ ${part ? `<p>Part of what the chapel's file says:</p>\n${block(pretty(part))}` :
 ${heading('models')}
 <p>Models are glTF 2.0 files (<code>.glb</code>), which open in Blender and most other 3D programs. Each file has all the buildings of one place.</p>
 <ul>
+<li><b>The address</b> is <code>model_url</code> in the JSON of a place or a building. Buildings that have gone are in a file of their own, which is <code>former_model_url</code> in the place's JSON.</li>
 <li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
-<li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in <code>buildings.geojson</code>.</li>
+<li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in its own JSON, under <code>properties</code>, and in <code>buildings.geojson</code>.</li>
 <li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
 </ul>
 <p>The ground isn't in these files yet. The map draws it from files of its own, which can change without notice.</p>

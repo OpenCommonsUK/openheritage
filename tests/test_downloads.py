@@ -49,12 +49,40 @@ def test_each_page_has_its_own_data(place, files):
         alone, among = files[f"thing/{name}"], whole[thing["url"]]
         links = {key: alone[key] for key in ("url", "json_url")}
         assert links == {key: thing[key] for key in links}
+        links |= {"model_url": alone["model_url"]} if "model_url" in alone else {}
         assert (alone["id"], alone["geometry"]) == (among["id"], among["geometry"])
         assert alone["properties"] | links == among["properties"]
         assert [s["name"] for s in alone["sources"]] and {s["name"] for s in alone["sources"]} == set(
             among["properties"]["sources"]
         )
         assert [photo["id"] for photo in alone["photos"]] == among["properties"].get("photos", [])
+
+
+def test_models_are_easy_to_find(files):
+    here = "https://openheritage.uk/place/clumber-park"
+    standing, gone = f"{here}/buildings.glb", f"{here}/former-buildings.glb"
+    top = files["place.json"]
+    assert (top["model_url"], top["former_model_url"]) == (standing, gone)
+    assert {standing, gone} <= {file["url"] for file in top["files"].values()}
+    assert files["thing/chapel.json"]["model_url"] == standing
+    assert files["thing/former-clumber-house.json"]["model_url"] == gone
+    for name, thing in files.items():
+        if name.startswith("thing/"):
+            assert ("model_url" in thing) == ("model" in thing["properties"]), name
+
+
+def test_a_place_links_to_no_model_of_what_has_gone_if_none_is_drawn(place, monkeypatch):
+    drawn = [b for b in place.buildings if b.former]
+    assert "former_model_url" in d.about(place)
+    for building in drawn:
+        monkeypatch.delitem(building.feature, "model", raising=False)
+    top = d.about(place)
+    assert "former_model_url" not in top and "former-buildings.glb" not in top["files"]
+    assert "former-buildings.geojson" in top["files"]
+
+
+def test_something_added_to_what_was_not_measured_has_the_name_of_its_own_node(files):
+    assert files["thing/walled-garden-gate-piers.json"]["properties"]["model"] == "walled-garden-gate-piers/details"
 
 
 def test_walks_come_out_where_they_were_drawn(place, tmp_path):
