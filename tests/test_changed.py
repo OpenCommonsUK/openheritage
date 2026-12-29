@@ -101,7 +101,7 @@ def only(slug, *kinds):
         (f"{SHARED}/materials/brick/material.gltf", "", " ", every("model", "checked")),
         (f"{SHARED}/shapes/openheritage-1.scad", "", " ", every("model", "checked")),
         (f"{SHARED}/plants/new-tree/plant.json", "", "{}", set()),
-        (f"{SHARED}/plants/lavender/plant.json", "", " ", only("clumber-park", "model")),
+        (f"{SHARED}/plants/echinops/plant.json", "", " ", only("clumber-park", "model")),
         (f"{SHARED}/plants/corsican-pine/plant.json", "", " ", {"tools landscape"}),  # only surveys name it
         # Code
         ("pipeline/gltf.py", "", "\n", every("model", "checked")),
