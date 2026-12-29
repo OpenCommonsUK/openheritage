@@ -17,13 +17,13 @@ export const picture = (path = '/img/share/openheritage.jpg', alt = '3D model of
   `<meta property="og:image:height" content="630" /><meta property="og:image:alt" content="${escaped(alt)}" />` +
   '<meta name="twitter:card" content="summary_large_image" />';
 
-// Where a page is, and where its data is, if it has any.
-export const about = (path, title, description, data) =>
+// Where a page is, and where its data is, if it has any. `shown` is its picture.
+export const about = (path, title, description, data, shown = picture()) =>
   `<link rel="canonical" href="${SITE}${path}" />
 ${data ? `<link rel="alternate" type="application/json" href="${data}" title="JSON" />\n` : ''}<meta property="og:title" content="${escaped(title)}" />
 <meta property="og:description" content="${escaped(description)}" />
 <meta property="og:url" content="${SITE}${path}" />
-${picture()}`;
+${shown}`;
 
 // Where in the world a place is. `geo` is from its schema.org facts.
 // The two tags say the same thing, but one has a semicolon and the other a comma.

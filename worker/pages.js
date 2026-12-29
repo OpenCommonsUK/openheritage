@@ -12,6 +12,7 @@ const placeLink = (place) =>
   `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
 const icon = (id) => `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" />`; // docs/logos.md
 const BADGE = '<span class="badge">3D model</span>';
+const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
 const UK = ['england', 'scotland', 'wales', 'northern-ireland'];
 
 const inOthers = (place) =>
@@ -103,7 +104,7 @@ export function home(all, bar, picked, pictures) {
 </aside>
 </div>`;
   const head =
-    about('/', 'OpenHeritage', description, '/places.geojson') +
+    about('/', TITLE, description, '/places.geojson') +
     jsonLd({
       '@type': 'WebSite',
       '@id': `${SITE}/#website`,
@@ -118,7 +119,7 @@ export function home(all, bar, picked, pictures) {
         url: 'https://opencommons.uk/',
       },
     });
-  return layout({ title: 'OpenHeritage', description, head, bar, main, home: true });
+  return layout({ title: TITLE, description, head, bar, main, home: true });
 }
 
 // Every place that has a 3D model. The front page only has room for a few of them.

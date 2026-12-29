@@ -334,8 +334,14 @@ test('the contributors are listed with their places and changes', async () => {
   const files = { ...listed, 'contributors.json': people };
   const text = await (await ask('/contributors', files)).text();
   assert.match(text, /href="\/contributors\.json" title="JSON"/);
-  assert.match(text, /<img src="https:\/\/files\.example\/someone\.webp"[^]*<a href="https:\/\/github\.com\/someone">someone<\/a>/);
-  assert.match(text, /<a href="\/place\/d" data-no-prefetch>The &#60;d&#62;<\/a> and 2 more<\/p>[^]*>6<\/td>\n<td class="num">1,200</);
+  assert.match(
+    text,
+    /<img src="https:\/\/files\.example\/someone\.webp"[^]*<a href="https:\/\/github\.com\/someone">someone<\/a>/,
+  );
+  assert.match(
+    text,
+    /<a href="\/place\/d" data-no-prefetch>The &#60;d&#62;<\/a> and 2 more<\/p>[^]*>6<\/td>\n<td class="num">1,200</,
+  );
   assert.match(text, />other<\/a><\/b><\/div><\/div><\/td>\n<td class="num">0<\/td>\n<td class="num">1</);
   assert.match((await ask('/contributors.json', files)).headers.get('link'), /schema\/contributors\.json/);
   assert.equal((await ask('/contributors', listed)).status, 404); // until it has been published
@@ -431,11 +437,41 @@ test('each thing in a place has a page of its own', async () => {
   assert.match(text, /^title The Barn, A Place - OpenHeritage$/m);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/the-barn"/);
   assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place/the-barn.json" title="JSON">'));
-  assert.match(text, /^#detail .*<h1>The Barn<\/h1><p>Oak &#38; &#60;thatch&#62;<\/p>/m);
+  assert.match(
+    text,
+    /^#detail <a class="back" href="\/place\/a-place">Back to A Place<\/a>.*<h1>The Barn<\/h1><p>Oak &#38; &#60;thatch&#62;<\/p>/m,
+  );
   assert.match(text, /ld\+json">{"name":"barn"}/);
   assert.doesNotMatch(text, /geo.position|ICBM/); // that is where the whole place is
   for (const path of ['/place/a-place/no-barn', '/place/a-place/constructor']) assert.equal((await ask(path, files)).status, 404);
   assert.equal((await ask('/place/a-place/the-barn/', files)).headers.get('location'), '/place/a-place/the-barn');
+});
+
+test('a place lists what is in it before the map starts', async () => {
+  const guide = [
+    { id: 'old-hall', name: 'Old Hall', group: 'Former', former: { end: 'demolished', ended: '1938' } },
+    { id: 'the-barn', name: 'Barn <1>', group: 'Buildings', date: '1772', listing: ['NHLE 1'] },
+  ];
+  const files = {
+    'place/a-place/latest.json': { ...all, history: 'history' },
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': { guide, walks: [{ id: 'the-lake', osm: 'r1' }] },
+    'place/a-place/landscape/listed.json': [{ listing: 'NHLE 1', grade: 'II*' }],
+    'place/a-place/landscape/walks.json': [
+      { id: 'r1', name: 'The Lake', km: 3.2 },
+      { id: 'r2', name: 'Loop', km: 1, laps: 2 },
+    ],
+  };
+  const list = async (path = '') => (await (await ask(`/place/a-place${path}`, files)).text()).match(/^#lists .*$/m)?.[0];
+  const text = await list();
+  assert.match(text, /Buildings and gates.*href="\/place\/a-place\/the-barn".*Barn &#60;1&#62;<\/b><small>1772, Grade II\*</);
+  assert.match(text, /the-barn.*Former buildings.*old-hall.*<small>Demolished in 1938</); // what has gone is last
+  assert.match(text, /href="\/place\/a-place\/walk\/the-lake".*3\.2 km<.*href="\/place\/a-place\/r2".*1 km, 2 laps</);
+  for (const path of ['.json', '/sources', '/history']) assert.ok(text.includes(`href="/place/a-place${path}"`), path);
+  assert.doesNotMatch(text, /undefined|\[object/);
+  assert.equal(await list('/the-barn'), undefined); // it is hidden there
+  delete files['place/a-place/landscape/walks.json'];
+  assert.doesNotMatch(await list(), /Walks/);
 });
 
 test('walks have addresses of their own under walk/', async () => {
@@ -663,12 +699,18 @@ test('scripts and styles are kept for a year, but only at the address of this ve
 });
 
 test('a shared link has a picture', async () => {
-  const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const files = {
+    ...listed,
+    'place/a-place/latest.json': { ...all, history: 'history' },
+    'place/a-place/model/pages.json': page,
+    'place/a-place/history/history.json': changes,
+  };
   for (const [path, name] of [
     ['/', 'openheritage'],
     ['/place/b-place', 'openheritage'],
     ['/place/a-place', 'a-place'],
     ['/place/a-place/the-barn', 'a-place'],
+    ['/place/a-place/history', 'a-place'],
   ]) {
     const text = await (await ask(path, files)).text();
     assert.match(

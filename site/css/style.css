@@ -252,6 +252,10 @@ h2 {
   font-weight: 700;
   font-size: var(--text-base);
 }
+/* Until the pictures are there. */
+.row .no:empty {
+  background: var(--color-panel-bg);
+}
 #lists .under {
   margin: -4px 0 4px;
   font-size: var(--text-sm);

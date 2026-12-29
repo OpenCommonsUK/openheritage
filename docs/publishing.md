@@ -94,6 +94,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 
 - **Files in `site/`** are served as they are.
 - **[worker/index.js](../worker/index.js)** answers for everything else: the page of each place with a model, with its name and description filled in, and the [data files](data.md).
+- **[worker/inside.js](../worker/inside.js)** puts the list of what is in a place in its page, for search engines, agents and anyone whose map doesn't load. The map's script then draws the same list with pictures. The words of both come from [site/js/guide.js](../site/js/guide.js).
 - **[worker/pages.js](../worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson` and `organisations.json`, so a change to either list shows within about ten minutes of being published.
 - **`site/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it.
 - **`site/img/share/`** can hold a picture for links to a place that are shared in messages and on social media, 1200 by 630 pixels, as `<slug>.jpg`. A place without one uses `openheritage.jpg`.
