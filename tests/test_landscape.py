@@ -365,13 +365,14 @@ def test_a_station_is_level_where_only_a_coarse_map_has_heights(tmp_path):
     platform, house = [(80, 52), (120, 52), (120, 56), (80, 56)], [(90, 64), (110, 64), (110, 69), (90, 69)]
     hillside, cut = _coarse(
         tmp_path / "osm.json",
-        [(0, 50), (200, 50), *platform, *house],
-        [([0, 1], {"railway": "rail"}), ([2, 3, 4, 5, 2], {"railway": "platform"}), ([6, 7, 8, 9, 6], {"building": "yes"})],
+        [(0, 50), (200, 50), *platform, *house, (88, 60), (112, 60)],
+        [([0, 1], {"railway": "rail"}), ([2, 3, 4, 5, 2], {"railway": "platform"}), ([6, 7, 8, 9, 6], {"building": "yes"}), ([10, 11], {"railway": "rail"})],
     )
     rails = cut[49, 100]
     assert np.ptp(cut[48:52, 100]) < 0.1 < np.ptp(hillside[48:52, 100])
     assert cut[45, 100] == pytest.approx(rails + PLATFORM, abs=0.1)
     assert cut[33, 100] == pytest.approx(rails, abs=0.1)  # the building in the yard behind it
+    assert cut[39, 100] == pytest.approx(rails, abs=0.1)  # and a siding there
     assert np.array_equal(cut[:5], hillside[:5]) and np.array_equal(cut[-5:], hillside[-5:])
 
 

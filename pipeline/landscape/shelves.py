@@ -51,11 +51,16 @@ def shelved(ground, gaps, osm, box, size):
         return ground
     points, heights = np.concatenate(where), np.concatenate(heights)
     platforms = [osm.area(name) for name in osm.ways if osm.tags[name].get("railway") == "platform" and osm.closed(name)]
-    # The tracks through a station are level, and all at one height
+    raised, yard = _station(platforms, list(osm.buildings().values()))
+    # The tracks through a station are level, and all at one height, with the sidings in its yard
     for station in getattr(joined := unary_union([p.buffer(ACROSS) for p in platforms]), "geoms", [joined]):
         there = contains_xy(station, points[:, 0], points[:, 1])
         if there.any():
-            heights[there] = np.median(heights[there])
+            height = np.median(heights[there])
+            for pad in getattr(yard, "geoms", [yard]):
+                if pad.intersects(station):
+                    there |= contains_xy(pad, points[:, 0], points[:, 1])
+            heights[there] = height
     rows, columns = shape_of(box, size)
     row = ((box[3] - points[:, 1]) / size).astype(int).clip(0, rows - 1)
     column = ((points[:, 0] - box[0]) / size).astype(int).clip(0, columns - 1)
@@ -68,11 +73,6 @@ def shelved(ground, gaps, osm, box, size):
     found = _shelf(ground, on, track, HALF, size)
 
     if platforms:
-        buildings = list(osm.buildings().values())
-        raised = unary_union([*platforms, *(b for b in buildings if any(b.distance(p) < TOUCHING for p in platforms))])
-        beside = [b for b in buildings if YARD > b.distance(raised) > 0]
-        yard = unary_union([raised, *beside]).buffer(YARD / 2).buffer(1 - YARD / 2)  # with the ground between them
-        yard = unary_union([yard, *(b.buffer(ROOM) for b in beside)]).buffer(ROOM).buffer(-ROOM)  # without hollows in it
         away, nearest = ndimage.distance_transform_edt(~on, return_indices=True)
         raised = raised.buffer(-SET_BACK)
         yards = [(pad, 0) for pad in getattr(yard, "geoms", [yard])]
@@ -85,6 +85,14 @@ def shelved(ground, gaps, osm, box, size):
                 found[away * size <= HALF] = keep
                 found[mine] = height
     return np.where(gaps, found, ground).astype("f4")
+
+
+def _station(platforms, buildings):
+    """What stands at the height of a platform, and the yard beside it"""
+    raised = unary_union([*platforms, *(b for b in buildings if any(b.distance(p) < TOUCHING for p in platforms))])
+    beside = [b for b in buildings if YARD > b.distance(raised) > 0]
+    yard = unary_union([raised, *beside]).buffer(YARD / 2).buffer(1 - YARD / 2)  # with the ground between them
+    return raised, unary_union([yard, *(b.buffer(ROOM) for b in beside)]).buffer(ROOM).buffer(-ROOM)  # without hollows in it
 
 
 def _lakes(ground, osm, box, size):
