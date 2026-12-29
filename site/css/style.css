@@ -245,7 +245,7 @@ h2 {
   width: 64px;
   height: 48px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--color-header-bg);
   display: block;
 }
@@ -301,7 +301,7 @@ h2 {
 }
 .grid button {
   aspect-ratio: 4/3;
-  border-radius: 4px;
+  border-radius: 2px;
   overflow: hidden;
   background: var(--color-panel-bg);
 }
@@ -409,7 +409,7 @@ figure img {
 #large > div {
   position: relative;
   background: var(--color-bg);
-  border-radius: 8px;
+  border-radius: 6px;
   overflow: hidden;
 }
 /* As large as leaves room for the credit, and no larger than the picture is. */
@@ -460,7 +460,7 @@ figcaption {
 .shots button {
   flex: 0 0 72px;
   height: 54px;
-  border-radius: 4px;
+  border-radius: 2px;
   overflow: hidden;
   opacity: 0.7;
 }
