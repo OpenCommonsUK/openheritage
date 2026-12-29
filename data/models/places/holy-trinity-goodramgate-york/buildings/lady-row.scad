@@ -3,13 +3,15 @@ use <openheritage-1.scad>
 // Lady Row, 60 to 72 Goodramgate. x runs north along the street, y from the street back to the churchyard.
 // Zero is the pavement at the south end, beside the gateway to the church.
 //
-// The length, eaves and ridges are read from the points of the 2021 laser survey, and are right to about 0.2 m. The order
-// and kinds of the windows are from the listing. Where each one is along the front is from photographs.
+// The length, eaves and ridges are read from the points of the 2021 laser survey, and are right to about 0.2 m. The doors,
+// windows and dormers of 64 to 72 on the street are measured in four photographs, and are right to about 0.2 m. The back
+// is from the listing, which gives the order and kinds of the windows but not where each one is.
 
 PLASTER = "render";
 BRICK = "brick";
 TILE = "clay-tile";
 FRAME = "white-paint";
+DARK = "iron";            // the dark green windows and doors
 BASE = -0.6;
 
 // ------------------------------------------------------------------ Sizes
@@ -19,7 +21,8 @@ CORNER = 36.4;                   // the end of the front of 60
 NORTH = 39.4;                    // the end of the piece set back beside it
 BACK = 5.7;                      // the back wall
 JETTY = -0.42;                   // the front of the first floor
-JETTY_UNDER = 2.45;              // its underside
+JETTY_UNDER = 1.95;              // the lip of its underside, which curves up to the wall
+COVE = 2.35;
 SET_BACK = 2.6;                  // the front of the piece beside 60
 
 LOW_ROOF = [-0.65, 4.4, 2.4, 8.2, 5.95, 4.3];   // [y, height] of the front eaves, the ridge and the back eaves
@@ -28,12 +31,13 @@ TALL_RIDGE = [2.6, 8.9];
 TALL_FRONT = -0.15;
 
 FRONT = [[0, 0], [1, 0]];        // on the ground floor
+END = [[1.89, BACK], [0.29, 0]]; // the slanted south wall, from the back to the street
 REAR = [[0, BACK], [-1, BACK]];  // where x runs the other way
 
-// The south wall leans away from the street, so the back is a metre shorter than the front.
+// The south wall slants away from the street, so the back is 1.6 m shorter than the front.
 module slant() difference() {
   children();
-  translate([0, 0, -2]) linear_extrude(20) polygon([[-3, -3], [-0.4, -3], [1.45, 7], [-3, 7]]);
+  translate([0, 0, -2]) linear_extrude(20) polygon([[-3, -3], [-0.55, -3], [2.25, 7], [-3, 7]]);
 }
 
 module along(x0, x1) translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) children();
@@ -43,9 +47,10 @@ module rear(x, z) translate([x, BACK, z]) rotate(180) children();
 // ------------------------------------------------------------------ Windows and shopfronts
 
 // A wooden window of `across` by `up` panes. With `lights` it is in that many leaves, as a sliding sash is.
-module panes(wide, high, across, up, lights = 1) {
-  opening("flat", wide, high, depth = 0.12, fill = "shadow", sides = FRAME, sill = FRAME);
-  if (!$hole) material(FRAME) slab(0.1, 0.02) difference() {
+module panes(wide, high, across, up, lights = 1, frame = FRAME) {
+  opening("flat", wide, high, depth = 0.12, fill = "shadow", sides = frame);
+  if (!$hole && wide > 0.6) material(frame) box([-wide / 2 - 0.05, -0.08, -0.07], [wide / 2 + 0.05, 0.1, 0]);
+  if (!$hole) material(frame) slab(0.1, 0.02) difference() {
     translate([-wide / 2, 0]) square([wide, high]);
     for (i = [0 : across - 1], j = [0 : up - 1]) {
       one = wide / across;
@@ -56,7 +61,7 @@ module panes(wide, high, across, up, lights = 1) {
 }
 // A shop window, with a panelled wall below it.
 module shop_window(wide, across) front(0, 0.65) panes(wide, 1.6, across, 1);
-module door() opening("flat", 0.85, 2.05, depth = 0.15, fill = "door", sides = FRAME);
+module door() opening("flat", 0.85, 2.05, depth = 0.15, fill = "door", sides = DARK);
 module fascia(x0, x1, z = 2.35, out = 0.25) material("dark-timber") {
   box([x0, -out, z], [x1, 0.1, z + 0.35]);
   box([x0 - 0.05, -out - 0.12, z + 0.35], [x1 + 0.05, 0.1, z + 0.43]);
@@ -64,38 +69,41 @@ module fascia(x0, x1, z = 2.35, out = 0.25) material("dark-timber") {
 
 // ------------------------------------------------------------------ The two-storey row, 64 to 72
 
-module gable(r) polygon([[JETTY, JETTY_UNDER], [0, JETTY_UNDER], [0, BASE], [BACK, BASE], [BACK, r[5]], [r[2], r[3]], [JETTY, r[1] + 0.25]]);
+// The ground floor, and the storey over it, which hangs out over the street
+module lower() polygon([[0, 2.4], [0, BASE], [BACK, BASE], [BACK, 2.4]]);
+module upper(r) polygon([[JETTY, JETTY_UNDER], [JETTY * 0.35, JETTY_UNDER + 0.03], [0, COVE], [BACK, COVE], [BACK, r[5]], [r[2], r[3]], [JETTY, r[1] + 0.25]]);
 module tiles(r, thick = 0.12) polygon([[r[0], r[1] - thick], [r[2], r[3] - thick], [r[4], r[5] - thick], [r[4], r[5]], [r[2], r[3]], [r[0], r[1]]]);
 
 module row() {
   openings() {
     union() {
-      material(PLASTER) slant() along(SOUTH, STEP) gable([LOW_ROOF[0], LOW_ROOF[1] - 0.1, LOW_ROOF[2], LOW_ROOF[3] - 0.1, LOW_ROOF[4], LOW_ROOF[5] - 0.1]);
+      material(PLASTER) slant() along(SOUTH, STEP) lower();
+      material("white-paint") slant() along(SOUTH, STEP) upper([LOW_ROOF[0], LOW_ROOF[1] - 0.1, LOW_ROOF[2], LOW_ROOF[3] - 0.1, LOW_ROOF[4], LOW_ROOF[5] - 0.1]);
       material(BRICK) slant() box([SOUTH, BACK - 0.05, BASE], [STEP - 6.6, BACK + 0.03, 2.4]);   // the back is brick below, except at 64
     }
     // Ground floor, from the south: 72, the three bays of 70, 68 with 66, and 64
-    front(1.05, 0.9) panes(0.45, 1.2, 1, 1);
-    front(2.35, 0.75) panes(1.6, 1.45, 3, 1);
-    front(3.75, 0) door();
-    front(5.0, 0) door();
-    front(6.6, 0.8) panes(1.5, 1.3, 2, 1);
-    front(8.6, 0.8) panes(1.5, 1.3, 2, 1);
-    front(10.2, 0) door();
-    front(11.6, 0) door();
-    front(13.1, 0.8) panes(1.5, 1.2, 6, 2, 2);
-    front(15.7, 0.7) panes(2, 1.5, 3, 1);
-    front(17.3, 0) door();
-    front(19.4, 0.7) panes(2.1, 1.5, 4, 1);
-    front(21.2, 0) door();
-    front(22.9, 0.7) panes(2.2, 1.5, 5, 1);
+    front(1.1, 0.83) panes(0.5, 0.75, 1, 1);
+    front(4.25, 0) door();
+    for (x = [5.98, 7.65]) front(x, 0.95) panes(0.32, 0.6, 1, 1, frame = DARK);
+    front(6.68, 0) door();
+    front(9.25, 0) door();
+    front(10.55, 0.7) panes(1.6, 1.25, 2, 1, frame = DARK);
+    front(12.6, 0) door();
+    front(14.6, 0.6) panes(1.4, 1.35, 4, 2, 2);
+    front(16.6, 0) door();
+    front(18.1, 0) door();
+    front(20.6, 0.6) panes(2.2, 1.35, 5, 1, frame = DARK);
+    front(23.3, 0.6) panes(1.6, 1.35, 4, 2, 2);
     // First floor
-    front(2.5, 3.05, JETTY) panes(1.5, 0.95, 6, 2, 2);
-    front(5.6, 3.2, JETTY) panes(0.7, 0.7, 2, 2);
-    front(9.0, 3.05, JETTY) panes(1.5, 0.95, 6, 2, 2);
-    front(12.8, 3.05, JETTY) panes(1, 0.95, 4, 2);
-    front(16.2, 3.05, JETTY) panes(1.7, 0.95, 8, 2, 2);
-    front(19.6, 3.05, JETTY) panes(1.3, 0.95, 4, 2, 2);
-    front(22.7, 3.05, JETTY) panes(1.3, 0.95, 6, 2, 2);
+    front(3.2, 3, JETTY) panes(1.55, 1.05, 3, 1);
+    front(5.85, 3.1, JETTY) panes(1.3, 0.85, 2, 1, frame = DARK);
+    front(10.55, 2.85, JETTY) panes(1.6, 1.2, 4, 2, 2, frame = DARK);
+    front(14.95, 2.75, JETTY) panes(1.35, 1.25, 4, 2, 2, frame = DARK);
+    front(17.35, 2.8, JETTY) panes(1.3, 1.2, 4, 2, 2, frame = DARK);
+    front(20.95, 2.9, JETTY) panes(1.4, 1.05, 4, 2, 2);
+    front(23.5, 2.9, JETTY) panes(1.2, 1.05, 4, 2, 2);
+    // The attic, in the gable at the south end
+    stand(END[0], END[1]) translate([2.9, 0, 5.3]) panes(0.6, 1, 2, 2);
     // The back, from the south
     rear(2.4, 0.9) panes(1.5, 1.1, 4, 2, 2);
     rear(6.0, 0.9) panes(1.4, 1.1, 4, 2, 2);
@@ -108,9 +116,46 @@ module row() {
     rear(17, 3.2) panes(0.4, 0.5, 1, 1);
     rear(21, 0.9) panes(1, 1, 3, 2);
   }
-  material(TILE) slant() along(SOUTH, STEP) tiles(LOW_ROOF);
+  // The tiles at the south end are older and darker.
+  material("brown-clay-tile") slant() along(SOUTH, 3) tiles(LOW_ROOF);
+  material(TILE) along(3, STEP) tiles(LOW_ROOF);
+  // The wall beside the passage to the churchyard is of brick below, a little thicker, with lead along its top.
+  stand(END[0], END[1]) {
+    material(BRICK) box([0, -0.2, BASE], [5.5, 0.1, 2.6]);
+    material("lead") rotate([90, 0, 90]) linear_extrude(5.5) polygon([[-0.26, 2.58], [0.05, 2.58], [0.05, 2.85], [0, 2.85], [-0.26, 2.66]]);
+  }
+  shop();
+  for (x = [9.8, 13.2, 16.4]) street_dormer(x);
+  // Gutter and pipes
+  material(FRAME) box([0.15, -0.8, 4.2], [STEP, -0.66, 4.32]);
+  material("cream-paint") for (x = [8.6, 19.1]) {
+    translate([x, JETTY - 0.07, 1.9]) cylinder(d = 0.1, h = 2.35, $fn = 8);
+    translate([x, -0.07, BASE]) cylinder(d = 0.1, h = 2.6, $fn = 8);
+    hull() { translate([x, JETTY - 0.07, 1.95]) sphere(0.05, $fn = 6); translate([x, -0.07, 1.75]) sphere(0.05, $fn = 6); }
+  }
   // The chimneys, one between 70 and 72 and one on 64
   translate([5.95, 2.4, 7.4]) chimney([0.9, 0.7], 1.8, pots = 2);
+}
+
+// The shopfront of 72, which stands out from the wall over a panelled base
+module shop() {
+  material(FRAME) {
+    linear_extrude(0.72) polygon([[1.55, 0.1], [1.7, -0.32], [3.65, -0.32], [3.8, 0.1]]);
+    translate([0, 0, 0.7]) linear_extrude(0.06) polygon([[1.5, 0.1], [1.66, -0.37], [3.69, -0.37], [3.85, 0.1]]);
+    translate([0, 0, 1.92]) linear_extrude(0.2) polygon([[1.55, 0.1], [1.7, -0.32], [3.65, -0.32], [3.8, 0.1]]);
+    for (x = [1.7, 2.35, 3, 3.6]) box([x, -0.32, 0.7], [x + 0.05, -0.27, 1.95]);
+    for (i = [0 : 4]) box([1.78 + i * 0.37, -0.335, 0.1], [1.78 + i * 0.37 + 0.31, -0.3, 0.6]);
+  }
+  material("shadow") translate([0, 0, 0.7]) linear_extrude(1.25) polygon([[1.6, 0.1], [1.74, -0.28], [3.61, -0.28], [3.75, 0.1]]);
+}
+
+// A dormer on the street side, whose roof is a flatter piece of the main one
+module street_dormer(x) {
+  openings() {
+    material("lead") along(x - 0.5, x + 0.5) polygon([[0, 5], [0, 5.98], [1.15, 6.56], [1.15, 5]]);
+    translate([x, 0, 5.22]) panes(0.78, 0.68, 3, 2);
+  }
+  material(TILE) along(x - 0.56, x + 0.56) polygon([[-0.1, 5.95], [-0.1, 6.03], [1.15, 6.67], [1.15, 6.55]]);
 }
 
 // A dormer with its own small gabled roof, on the churchyard side.

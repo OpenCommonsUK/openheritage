@@ -14,7 +14,7 @@
     "start_date": "11XX",
     "ele": 16.0,
     "description": "A small medieval church, built piece by piece from the 1100s to the 1400s, with three roofs side by side and a low tower. Inside are box pews from the 1600s and 1700s, and an east window given in 1471 by the rector, John Walker. Anne Lister and Ann Walker took communion together here on 30 March 1834, and regarded it as a blessing on their marriage.",
-    "how": "The plan, roofs, ridges and tower are measured from the laser survey. Where the windows, doors and buttresses are, and how many lights each window has, is from the Royal Commission's account of 1981. Their shapes, the tracery and the materials are drawn from photographs. Tracery and carving are simplified.",
+    "how": "The plan, roofs, ridges and tower are measured from the laser survey. Where the windows and buttresses are along the walls is from the Royal Commission's account of 1981, and their sizes, tracery and stone are worked out from photographs of all four sides. Tracery and carving are simplified. The vestry is drawn from the account, because no photograph shows it well.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
@@ -33,7 +33,8 @@
       {"date": "1973/1974", "what": "restored", "sources": ["rchme-york"]}
     ],
     "view": {"center": [-1.08037, 53.96101], "zoom": 19.8, "pitch": 57, "bearing": -30},
-    "ground_view": {"center": [-1.080325, 53.96095121], "zoom": 21.14, "pitch": 84, "bearing": -33}
+    "ground_view": {"center": [-1.080325, 53.96095121], "zoom": 21.14, "pitch": 84, "bearing": -33},
+    "photos": ["commons-157531147", "commons-167221773", "commons-25787541", "commons-107699653"]
   },
   "model": {"file": "church.scad", "turn": 49.9}
 }

@@ -11,9 +11,11 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Bell beside the porch | [peace-bell](buildings/peace-bell.geojson) |  |
 | Benches by the church wall | [benches](buildings/benches.geojson) |  |
 | Churchyard gateway | [churchyard-gateway](buildings/churchyard-gateway.geojson) | [NHLE 1257695](https://historicengland.org.uk/listing/the-list/list-entry/1257695) |
+| Gate from the lane | [lane-gate](buildings/lane-gate.geojson) |  |
 | Gravestones | [gravestones](buildings/gravestones.geojson) |  |
 | Holy Trinity Church | [church](buildings/church.geojson) | [w28752946](https://www.openstreetmap.org/way/28752946), [NHLE 1257686](https://historicengland.org.uk/listing/the-list/list-entry/1257686), [Q17530619](https://www.wikidata.org/wiki/Q17530619) |
 | Lady Row | [lady-row](buildings/lady-row.geojson) | [w259373602](https://www.openstreetmap.org/way/259373602), [w468789689](https://www.openstreetmap.org/way/468789689), [w259740209](https://www.openstreetmap.org/way/259740209), [w259740213](https://www.openstreetmap.org/way/259740213), [NHLE 1257710](https://historicengland.org.uk/listing/the-list/list-entry/1257710), [Q17530622](https://www.wikidata.org/wiki/Q17530622) |
+| Plaque to Anne Lister | [lister-plaque](buildings/lister-plaque.geojson) |  |
 | York Minster | [york-minster](buildings/york-minster.geojson) | [w28750371](https://www.openstreetmap.org/way/28750371), [NHLE 1257222](https://historicengland.org.uk/listing/the-list/list-entry/1257222), [Q252575](https://www.wikidata.org/wiki/Q252575) |
 
 ## Gardens and landscape
