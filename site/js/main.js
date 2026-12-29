@@ -1139,6 +1139,9 @@ function lists() {
         { className: 'plist' },
         el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
         hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
+        REPOSITORY
+          ? el('li', {}, link(`${REPOSITORY}/tree/main/data/models/places/${PLACE}`, 'The files of this model, on GitHub'))
+          : null,
       ),
       dataLink(HOME),
     ];

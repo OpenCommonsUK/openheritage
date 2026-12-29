@@ -6,7 +6,7 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
+import { REPOSITORY, SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
 import { alone, inside } from './inside.js';
 import { addGrades } from '../site/js/guide.js';
 import { lists } from './list.js';
@@ -18,7 +18,6 @@ import { listSources, listSourcesData, sources } from './sources.js';
 
 // Answers for openheritage.uk. Files in site/ are served without this, except for site/index.html, which is the 3D map.
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
-const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
 const KINDS = ['model', 'landscape', 'photo']; // a place can be shown once all of these have been published
 // Data files for other people, and the folder that each one is in. The page at /data describes them.
 const DATA = {
