@@ -869,6 +869,7 @@ const P = {
   darkcarving: [2, 2, (g, n) => plain(g, n, '#81786a', ['#968c7c', '#6a6256', '#74705f'], 1500)],
   bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
+  brownrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#7d675b', '#8a7265', '#705c52', '#927a6b', '#85705f'], '#b0a190', 18, 7)],
   warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],
   redpaint: [2, 2, (g, n) => plain(g, n, '#a3281f', ['#b23a30', '#8f221b'])],
   pinkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a39382', '#ab998a', '#978a7c', '#9d9080', '#b0a18f'], '#b3a290', 20, 7)],

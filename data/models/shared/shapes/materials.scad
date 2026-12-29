@@ -15,6 +15,7 @@ MATERIALS = [
   ["bronze", [0.302, 0.29, 0.227]],
   ["brown-brick", [0.573, 0.437, 0.332]],
   ["brown-clay-tile", [0.49, 0.412, 0.345]],
+  ["brown-rubble", [0.541, 0.459, 0.408]],
   ["carriage-maroon", [0.431, 0.102, 0.133]],
   ["carved-dark-stone", [0.498, 0.463, 0.404]],
   ["carved-red-sandstone", [0.494, 0.42, 0.306]],
