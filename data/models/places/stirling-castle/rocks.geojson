@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "how": "The edges of the crags are where the ground in the laser survey is steep, and the castle's walls stand above them. Their height is from the same survey, every metre. The cracks and ledges in the rock are made up, and its colour is from photographs.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+    "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+    "rock": {"basis": "recorded", "sources": ["stirling-castle-statement"], "note": "The statement says dolerite, which is basalt that cooled more slowly."},
+    "colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "castle-rock",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.947461, 56.1228394], [-3.9474647, 56.1229112], [-3.948109, 56.122928], [-3.9484423, 56.1231564], [-3.948681, 56.1234223],
+            [-3.9489418, 56.12349], [-3.9492099, 56.1237015], [-3.949319, 56.1239514], [-3.9495559, 56.1241813], [-3.9497909, 56.1243753],
+            [-3.949867, 56.1246078], [-3.9500466, 56.1246589], [-3.9501834, 56.1248185], [-3.9501497, 56.1251066], [-3.9499328, 56.1252718],
+            [-3.9496774, 56.1253117], [-3.9494877, 56.1253776], [-3.9488414, 56.1253249], [-3.9487156, 56.1253808], [-3.9494489, 56.125567],
+            [-3.9503001, 56.1255356], [-3.9506066, 56.1252342], [-3.9505388, 56.1248488], [-3.9502877, 56.1246551], [-3.9502329, 56.1242066],
+            [-3.9499344, 56.1240316], [-3.9496752, 56.1236762], [-3.9493883, 56.1234111], [-3.948959, 56.1231932], [-3.9485582, 56.122903],
+            [-3.9481821, 56.1227831], [-3.947461, 56.1228394]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#665747"}
+    },
+    {
+      "type": "Feature",
+      "id": "back-walk-crag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.9485414, 56.1225707], [-3.9481522, 56.1221904], [-3.9475751, 56.1219119], [-3.9471768, 56.1219901], [-3.9475074, 56.1221646],
+            [-3.9478398, 56.1223751], [-3.9480096, 56.1225521], [-3.9485414, 56.1225707]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#665747"}
+    }
+  ]
+}

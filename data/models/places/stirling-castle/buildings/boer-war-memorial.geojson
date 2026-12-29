@@ -26,5 +26,5 @@
     "photos": ["commons-73250822"],
     "view": {"center": [-3.94649805, 56.12294802], "zoom": 19.5, "pitch": 66, "bearing": -20}
   },
-  "model": {"file": "boer-war-memorial.scad", "turn": 35}
+  "model": {"file": "boer-war-memorial.scad", "turn": 215}
 }
