@@ -10,6 +10,7 @@ import { SITE, about, escaped, inScript, picture, position, schema } from './lay
 import { alone, inside } from './inside.js';
 import { addGrades } from '../site/js/guide.js';
 import { lists } from './list.js';
+import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
 import { smallMap } from './small-map.js';
@@ -66,6 +67,8 @@ async function respond(request, env) {
   const url = new URL(request.url);
   if (url.pathname.startsWith('/v/')) return (await siteFile(request, env, url)) || missing(env, url);
   if (url.pathname === '/.well-known/security.txt') return securityTxt();
+  if (url.pathname === '/openapi.json')
+    return Response.json(openapi(), { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
   if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
