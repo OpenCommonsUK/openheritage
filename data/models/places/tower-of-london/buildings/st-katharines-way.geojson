@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-katharines-way",
+  "geometry": {"type": "Point", "coordinates": [-0.07405828, 51.50751986]},
+  "properties": {
+    "name": "St Katharine's Way",
+    "group": "Landscape",
+    "osm": "w4253457;w5930731;w5930732;w5930861;w43573619;w43575640;w44063800;w94469418;w192088170;w206417204;w206417207;w221281340;w243511670;w245703045;w245703049;w494926889;w634374869;w971616054;w971616059;w971616060;w1230519547;w1408130911;w1408510137;w1416704060",
+    "building": "yes",
+    "how": "The line is from OpenStreetMap, and the heights from the laser survey. The [road between the arches and International House](commons-117152611) is from a photograph.",
+    "photos": ["commons-117152611"],
+    "ele": 6.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How wide the road and its pavements are"},
+      "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "description": "The street under the arches of the road to Tower Bridge, between the castle and St Katharine Docks.",
+    "view": {"center": [-0.07406586, 51.50734013], "zoom": 18.6, "pitch": 60, "bearing": 0}
+  },
+  "model": {"file": "st-katharines-way.scad"}
+}

@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-benedicts-church",
+  "geometry": {"type": "Point", "coordinates": [-2.71965507, 51.14660809]},
+  "properties": {
+    "name": "St Benedict's Church",
+    "osm": "w357450699",
+    "wikidata": "Q17524668",
+    "building": "church",
+    "amenity": "place_of_worship",
+    "ele": 12.7,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The windows, gables and parapets are from photographs of [the north-east side](commons-133967117), [the south-east side](commons-139462786) and [the south side](commons-105471038).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The west side, which no photograph shows"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1057966"],
+    "start_date": "14XX~",
+    "description": "This church is mostly from the end of the Middle Ages, and its tower was added in the middle of the 15th century. Abbot Richard Beere added the north aisle and the porch, and Benjamin Ferrey, who designed the Market Cross, the chapel on the south side in 1862. It was named after St Benignus until the 17th century.",
+    "photos": ["commons-133967117", "commons-139462786", "commons-105471038", "commons-105471110"],
+    "view": {"center": [-2.71968366, 51.14660791], "zoom": 18.4, "pitch": 64, "bearing": -40}
+  },
+  "model": {"file": "st-benedicts-church.scad", "turn": 10}
+}

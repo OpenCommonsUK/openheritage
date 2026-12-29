@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "flint-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07641169, 51.50878153]},
+  "properties": {
+    "name": "Flint Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1242062"],
+    "building": "tower",
+    "osm": "w369143087",
+    "how": "Its plan and heights come from the laser survey. The [door from the wall walk, the row of brackets and the turret](commons-35368275) are from a photograph.",
+    "photos": ["commons-35368275"],
+    "ele": 7.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows are left with few windows, or follow the side that one does"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "One of three towers behind the Waterloo Block. It was first built between 1238 and 1275, and rebuilt in the middle of the 19th century.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.07658754, 51.50871247], "zoom": 19, "pitch": 62, "bearing": 175}
+  },
+  "model": {"file": "flint-tower.scad"}
+}

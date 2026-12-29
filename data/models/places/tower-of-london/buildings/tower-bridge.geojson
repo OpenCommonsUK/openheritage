@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tower-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.07536974, 51.50551717]},
+  "properties": {
+    "name": "Tower Bridge",
+    "group": "Buildings",
+    "osm": "w378541210;w367652741;w367652746;w367652787;w367652791;w934173812;w367654296;w367654912;w934173814;w367657974",
+    "wikidata": "Q83125",
+    "listing": ["NHLE 1385980", "NHLE 1357515"],
+    "building": "bridge",
+    "start_date": "1886/1894",
+    "how": "The towers, chains, walkways, road and gates follow the laser survey, point by point along the bridge. The windows, arches, bracing and colours are from photographs. Among them are [the whole bridge from the river](commons-38800229), [a tower with its chains](commons-27401710) and the [gates on the road](commons-11210084).",
+    "photos": ["commons-48114564", "commons-38800229", "commons-27401710", "commons-27412805", "commons-197496156", "commons-11210084", "commons-117152611"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The undersides are guesses"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "London's most famous bridge, opened on 30 June 1894 after eight years of work. Two halves of the road, more than 1,000 tons each, swing up to let ships through. The towers are steel inside, dressed in Cornish granite and Portland stone to go with the castle next door. Horace Jones designed it, and John Wolfe Barry finished it.",
+    "architect": "Horace Jones and John Wolfe Barry",
+    "view": {"center": [-0.07535205, 51.50554474], "zoom": 16.9, "pitch": 68, "bearing": -35}
+  },
+  "model": {
+    "file": "tower-bridge.scad",
+    "turn": -111.39,
+    "parts": [
+      {"id": "piers", "name": "Piers"},
+      {"id": "towers", "name": "Towers"},
+      {"id": "chains", "name": "Chains and side spans"},
+      {"id": "bascules", "name": "Bascules, which lift for ships"},
+      {"id": "walkways", "name": "High walkways"}
+    ]
+  }
+}

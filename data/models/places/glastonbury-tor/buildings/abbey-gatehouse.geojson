@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-gatehouse",
+  "geometry": {"type": "Point", "coordinates": [-2.71772501, 51.14697335]},
+  "properties": {
+    "name": "Abbey Gatehouse",
+    "building": "gatehouse",
+    "ele": 17.1,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The front is from [this photograph](commons-7394397).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back, which faces the abbey"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1345446"],
+    "start_date": "13XX",
+    "description": "The main way into the abbey was through this gatehouse, built in the middle of the 14th century and restored in 1810. Visitors still go in here. The big arch let carts through, and people on foot used the small door beside it.",
+    "photos": ["commons-7394397"],
+    "view": {"center": [-2.71770224, 51.14697978], "zoom": 18.9, "pitch": 64, "bearing": 80}
+  },
+  "model": {"file": "abbey-gatehouse.scad", "turn": -90}
+}

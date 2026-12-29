@@ -82,9 +82,14 @@ figure {
 }
 #main-content {
   position: relative; /* so that words only for screen readers scroll with the rest, and don't make the page taller */
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   flex: 1;
   overscroll-behavior: contain;
+}
+#main-content > * {
+  flex: none;
 }
 #grip {
   display: none;
@@ -311,32 +316,102 @@ h2 {
   object-fit: cover;
   display: block;
 }
-#lists .note {
-  color: var(--color-muted);
-  font-size: var(--text-sm);
-  margin: -4px 0 10px;
-}
 #lists .data-links {
   margin: 10px 0 14px;
 }
-#lists .grid + .acts {
+#lists .acts {
   margin-top: 12px;
 }
+/* The parts of a place, and under them the kinds of thing in the first. */
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 22px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.tabs a {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+  color: var(--color-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.tabs a:hover {
+  color: var(--color-link);
+}
+.tabs [aria-current] {
+  color: var(--color-link);
+  border-color: var(--color-link);
+}
+.kinds {
+  display: flex;
+  margin: 16px 22px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+.kinds a {
+  flex: 1 1 auto;
+  line-height: 34px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+.kinds a + a {
+  border-left: 1px solid var(--color-border);
+}
+.kinds a:hover {
+  color: var(--color-link);
+}
+.kinds [aria-current] {
+  background: var(--color-accent-bg);
+  color: var(--color-link);
+}
+#lists .kinds:not([hidden]) ~ section {
+  padding-top: 10px;
+}
+/* The switch says it already. */
+.kinds:not([hidden]) ~ section h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#lists .plist {
+  margin: 12px 0 0;
+}
+#home,
+#detail {
+  padding-bottom: 28px;
+}
+/* The site's own links, apart from what is about the place. They are at the bottom of the panel even if there is little above them. */
 footer {
-  padding: 20px 22px 34px;
-  margin-top: 18px;
+  margin-top: auto;
+  padding: 16px 22px 20px;
   background: #f5f5f5;
+  border-top: 1px solid var(--color-border);
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
-footer p + p {
-  margin-top: 10px;
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-bottom: 8px;
 }
-footer .btn {
-  font-size: var(--text-base);
-}
-#detail {
-  padding-bottom: 34px;
+#every:not([hidden]) ~ footer {
+  display: none;
 }
 .back {
   display: flex;
@@ -351,6 +426,10 @@ footer .btn {
   position: sticky;
   top: 0;
   z-index: 1;
+}
+/* It scrolls away with the name of the place, and the tabs stay. */
+#home .back {
+  position: static;
 }
 .back::before {
   content: '';
@@ -1163,6 +1242,18 @@ dd {
   }
   .back.all {
     min-height: 36px;
+  }
+  .tabs,
+  footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .kinds {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+  .kinds a {
+    line-height: 40px;
   }
   #filters {
     padding: 4px 18px 0;

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-2.7159218, 51.14786923]},
+  "properties": {
+    "name": "War Memorial",
+    "osm": "n3727951144",
+    "building": "yes",
+    "ele": 24.2,
+    "how": "Drawn from photographs of [the front](commons-68496698) and [the same side in another year](commons-157292760). Its height is judged against the church behind it.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back of the cross and most of its knotwork"},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Buildings",
+    "description": "A tall carved cross on the High Street, in front of St John's Church, in memory of the people of Glastonbury who died in war.",
+    "photos": ["commons-68496698", "commons-157292760", "commons-137144913"],
+    "view": {"center": [-2.71592912, 51.14788088], "zoom": 19.6, "pitch": 64, "bearing": 10}
+  },
+  "model": {"file": "war-memorial.scad", "turn": 8}
+}

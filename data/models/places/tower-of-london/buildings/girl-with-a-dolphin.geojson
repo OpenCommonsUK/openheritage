@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "girl-with-a-dolphin",
+  "geometry": {"type": "Point", "coordinates": [-0.07373452, 51.50624477]},
+  "properties": {
+    "name": "Girl with a Dolphin",
+    "group": "Buildings",
+    "osm": "w562335281",
+    "wikidata": "Q130238311",
+    "building": "yes",
+    "photos": ["commons-109873825"],
+    "how": "The place is from OpenStreetMap. The [figures and the round basin](commons-109873825) are from a photograph.",
+    "ele": 4.9,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The height of the statue, by eye"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The figures are simpler than the real ones"},
+      "description": {"basis": "recorded", "sources": ["wikidata"]},
+      "start_date": {"basis": "recorded", "sources": ["wikidata"]}
+    },
+    "description": "David Wynne's bronze of 1973, in a pool beside the river.",
+    "start_date": "1973",
+    "view": {"center": [-0.07373733, 51.50624661], "zoom": 20.2, "pitch": 68, "bearing": 30}
+  },
+  "model": {"file": "girl-with-a-dolphin.scad"}
+}

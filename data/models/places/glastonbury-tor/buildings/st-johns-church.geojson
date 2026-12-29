@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-johns-church",
+  "geometry": {"type": "Point", "coordinates": [-2.71613288, 51.14811343]},
+  "properties": {
+    "name": "St John's Church",
+    "osm": "w156785991",
+    "wikidata": "Q5117447",
+    "building": "church",
+    "amenity": "place_of_worship",
+    "ele": 24.6,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The windows, parapets and porch are from photographs of [the south side](commons-68496698), [the tower and porch](commons-149467125) and [the west side of the tower](commons-45956008).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north and east sides, and where most of the gravestones stand"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1345459"],
+    "start_date": "14XX",
+    "description": "The parish church of St John the Baptist was built in the 15th century, and its tower is one of the tallest in Somerset at about 41 metres. The crown of thin stone bars and pinnacles on the top is typical of the county. George Gilbert Scott restored the church in 1856 and 1857. A thorn tree from the Holy Thorn grows in the churchyard, and a sprig from it is sent to the monarch every Christmas.",
+    "photos": ["commons-149467125", "commons-68496698", "commons-137144913", "commons-45956008", "commons-105471034", "commons-157292760"],
+    "view": {"center": [-2.71617549, 51.14809518], "zoom": 18.1, "pitch": 64, "bearing": 15}
+  },
+  "model": {"file": "st-johns-church.scad", "turn": 8}
+}

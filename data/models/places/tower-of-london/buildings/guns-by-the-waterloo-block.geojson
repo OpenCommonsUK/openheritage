@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "guns-by-the-waterloo-block",
+  "geometry": {"type": "Point", "coordinates": [-0.07593342, 51.5085039]},
+  "properties": {
+    "name": "Guns by the Waterloo Block",
+    "group": "Buildings",
+    "osm": "n11071367510;n11071367511;n11071367512;n11071367513;n11071367514;n11071367515;n11071367516;n11071367517;n11071367518",
+    "building": "yes",
+    "photos": ["commons-193569427"],
+    "how": "Each stands where OpenStreetMap has it. The [green carriages and the low railing](commons-193569427) are from a photograph.",
+    "ele": 11.69,
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Sizes are by eye, and all the guns are drawn alike"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "description": "Seven guns and two mortars. Some have French names, such as L'Achille and L'Etonnant.",
+    "view": {"center": [-0.07603385, 51.50851454], "zoom": 20.6, "pitch": 68, "bearing": -15}
+  },
+  "model": {"file": "guns-by-the-waterloo-block.scad"}
+}
