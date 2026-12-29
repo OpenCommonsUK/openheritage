@@ -236,11 +236,11 @@ async function makeMap() {
       ],
       sky: {
         'sky-color': '#7fa9c9',
-        'horizon-color': '#cddce2',
-        'fog-color': '#c9d6dc',
+        'horizon-color': '#bfd2de',
+        'fog-color': '#a3b9c8',
         'sky-horizon-blend': 0.6,
         'horizon-fog-blend': 0.6,
-        'fog-ground-blend': 0.75,
+        'fog-ground-blend': 0.92,
       },
     },
   });

@@ -6,6 +6,7 @@ empty at a place, so what counts is the heights that are in it.
 
 import io
 import json
+import math
 import re
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -15,6 +16,7 @@ from functools import cache
 import numpy as np
 import rasterio
 from rasterio.transform import from_origin
+from rasterio.warp import Resampling, reproject, transform_bounds
 from scipy import ndimage
 
 from .grids import EMPTY, filled, mosaic, shape_of
@@ -27,6 +29,9 @@ COARSE, FINE = 1, 0.5  # metres to a cell, over the whole place and over its cor
 JOIN = 40  # metres over which a survey's heights run into the national map's
 SMALL = 25  # metres. Gaps that reach less far than this from the survey are left for the laser step to fill
 WORTH = 0.02  # the least of a place that a survey has to cover for its points to be worth downloading
+RADAR = "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com"
+CRAGGY = 14, 26  # degrees of slope at which radar begins to add knolls and gullies to the national map, and adds them all
+KNOLL = 15  # metres. What radar adds or takes away by more than this is a tall wood, or a mistake
 TERRAIN = "https://api.os.uk/downloads/v1/products/Terrain50/downloads?area=GB&format=ASCII+Grid+and+GML+%28Grid%29&redirect"
 HEADING = re.compile(rb"\s*(ncols|nrows|xll\w+|yll\w+|cellsize|nodata_value)\s+(\S+)", re.IGNORECASE)
 
@@ -171,7 +176,70 @@ def britain(job):
         if name.rsplit("/")[-1].split("_")[0].lower() in squares:
             with zipfile.ZipFile(io.BytesIO(country.read(name))) as tile:
                 pieces += [spots(*ascii_grid(tile.read(each))) for each in tile.namelist() if each.lower().endswith(".asc")]
-    return coarse(pieces, 50, job.extent)
+    smooth = coarse(pieces, 50, job.extent)
+    try:
+        return craggy(smooth, radar(job), job.extent)
+    except rasterio.errors.RasterioIOError as error:
+        print(f"  no radar heights, so the hills are smoother than they could be: {error}", flush=True)
+        return smooth
+
+
+def radar(job):
+    """Copernicus's heights every 30 metres, as a function like the one `coarse` returns. They include trees and roofs."""
+    west, south, east, north = transform_bounds(job.grid.crs, 4326, *job.extent)
+    names = [
+        f"Copernicus_DSM_COG_10_{'N' if lat >= 0 else 'S'}{abs(lat):02d}_00_{'E' if lon >= 0 else 'W'}{abs(lon):03d}_00_DEM"
+        for lat in range(math.floor(south), math.floor(north) + 1)
+        for lon in range(math.floor(west), math.floor(east) + 1)
+    ]
+
+    def heights(box, size):
+        rows, columns = shape_of(box, size)
+        found = np.full((rows, columns), np.nan, "f4")
+        with rasterio.Env(**REMOTE):
+            for name in names:
+                with rasterio.open(f"{RADAR}/{name}/{name}.tif") as source:
+                    part = np.full_like(found, np.nan)
+                    reproject(
+                        rasterio.band(source, 1),
+                        part,
+                        dst_transform=from_origin(box[0], box[3], size, size),
+                        dst_crs=job.grid.crs,
+                        dst_nodata=np.nan,
+                        resampling=Resampling.cubic,
+                    )
+                found = np.where(np.isnan(found), part, found)
+        return found
+
+    return heights
+
+
+def craggy(smooth, radar, extent):
+    """The national map with the knolls, crags and gullies that are too small for it, where a hill is steep.
+
+    It has a height only every 50 metres, which leaves mountains as smooth as dunes. What radar sees between those heights is
+    added to it. On gentle ground that would mostly be trees, roofs and noise, so there the national map stays as it is.
+    """
+    cell, spare = 10, 100
+    box = (extent[0] - spare, extent[1] - spare, extent[2] + spare, extent[3] + spare)
+    whole = smooth(box, cell)
+    seen = radar(box, cell)
+    apart = 50 // cell
+    rows, columns = np.indices(seen.shape) / apart
+    every = ndimage.gaussian_filter(filled(seen), 1)[::apart, ::apart]
+    known = ndimage.map_coordinates(every, [rows, columns], order=3, mode="nearest")  # as smooth as the national map
+    slope = np.degrees(np.arctan(np.hypot(*np.gradient(ndimage.gaussian_filter(filled(whole), 3), cell))))
+    share = ((slope - CRAGGY[0]) / (CRAGGY[1] - CRAGGY[0])).clip(0, 1)
+    more = np.nan_to_num(seen - known).clip(-KNOLL, KNOLL) * ndimage.gaussian_filter(share, 2)
+
+    def heights(box, size):
+        ground = smooth(box, size)
+        rows, columns = shape_of(box, size)
+        down, right = (np.mgrid[:rows, :columns] + 0.5) * size
+        at = [(extent[3] + spare - box[3] + down) / cell - 0.5, (box[0] - extent[0] + spare + right) / cell - 0.5]
+        return ground + ndimage.map_coordinates(more, at, order=1, mode="nearest")
+
+    return heights
 
 
 def square(x, y, size=10_000):

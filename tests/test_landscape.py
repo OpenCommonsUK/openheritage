@@ -840,3 +840,18 @@ def test_mistakes_in_woods(tmp_path, edit, words):
     report = Report()
     check_woods(pretend, report)
     assert words in "\n".join(report.problems) if words else not report.problems
+
+
+def test_rock_shows_on_a_steep_rough_hillside_and_not_on_level_ground_or_roads():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import ground
+
+    height = np.tile(np.maximum(np.arange(200) - 100, 0) * 0.9, (120, 1)).astype("f4")  # level, and then 42 degrees
+    green, none = np.full((3, 120, 200), 0.4, "f4"), np.zeros((120, 200), "f4")
+    green[0] = 0.3
+    road = none.copy()
+    road[50:60] = 1
+    painted, lumps = ground.rough(green, height, none, none, "schist", road, 1)
+    redder = painted[0] / painted[1] > 0.9
+    assert redder[:50, 130:].mean() > 0.4 and lumps[:50, 130:].std() > 5 * lumps[:50, :80].std()
+    assert lumps[:, :80].max() < 0.3 and painted[:, 52:58] == pytest.approx(green[:, 52:58])
