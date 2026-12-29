@@ -9,6 +9,7 @@ there and needn't ask Wikimedia.
 import csv
 import subprocess
 
+from .aside import aside
 from .place import DATA, ROOT, rows
 from .shapes import Problem
 
@@ -63,8 +64,6 @@ def pack(folder, slugs=()):
 
 def send(packed):
     """Leave them on GitHub, and write the commit that has them in the list."""
-    from .screenshots import aside
-
     commit, _ = aside(packed, MESSAGE)
     lines = rows(PHOTOS)
     with open(PHOTOS, "w", encoding="utf-8", newline="") as file:

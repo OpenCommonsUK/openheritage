@@ -51,7 +51,7 @@ def test_each_is_packed_with_a_small_copy(two):
 
 
 def test_the_list_says_which_commit_has_them(two, monkeypatch):
-    monkeypatch.setattr("pipeline.screenshots.aside", lambda files, message: ("def", "us/here"))
+    monkeypatch.setattr("pipeline.list_photos.aside", lambda files, message: ("def", "us/here"))
     list_photos.send({"commons-2.webp": None})
     assert [row["commit"] for row in list_photos.rows(list_photos.PHOTOS)] == ["abc", "def"]
 
