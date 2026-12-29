@@ -42,7 +42,14 @@ LASER = (
     ("fine-ground", "lidar_tiles_dtm", "fine", "0.5"),
     ("fine-surface", "lidar_tiles_dsm", "fine", "0.5"),
 )
-HEIGHTS = [each for each in LASER if each[2] in ("survey", "fine")]  # enough to compare a building with
+# The national programme leaves out the Isles of Scilly, which the Agency flies by themselves. Those flights have no model of
+# the crowns or picture of the brightness, which the laser step can do without, and "NaN" is how fine a cloud of points is.
+ISLANDS = (
+    ("ground", "lidar_composite_dtm", "survey", "1"),
+    ("surface", "lidar_composite_last_return_dsm", "survey", "1"),
+    ("points-{year}", "lidar_point_cloud", "flights", "NaN"),
+    *LASER[-2:],
+)
 
 
 def run(job):
@@ -155,8 +162,11 @@ def _woods(job, name):
 
 def _laser(job, points=True):
     years = job.settings.get("laser", {})
+    tiles = _tiles(job.grid, job.extent) if years else []
     wanted = []
-    for folder, product, which, fineness in LASER if points else HEIGHTS:
+    for folder, product, which, fineness in _products(tiles):
+        if which == "flights" and not points:  # the rest is enough to compare a building with
+            continue
         for year in years[which] if which == "flights" and which in years else [years.get(which)]:
             path = job.downloads / "laser" / folder.format(year=year)
             if year and all(OURS.match(file.name) for file in path.glob("*")):
@@ -164,7 +174,6 @@ def _laser(job, points=True):
     if not wanted:
         print("  place.json doesn't name a laser survey, or it was put here by hand")
         return
-    tiles = _tiles(job.grid, job.extent)
     jobs = []
     for path, product, year, fineness in wanted:
         found = [t for t in tiles if (t["product"]["id"], t["year"]["id"], t["resolution"]["id"]) == (product, year, fineness)]
@@ -183,13 +192,18 @@ def _tiles(grid, extent):
     return json.loads(ask(SURVEY, area, "application/geo+json"))["results"]
 
 
+def _products(tiles):
+    """Which files to use of the ones there are."""
+    return LASER if any(tile["product"]["id"] == LASER[1][1] for tile in tiles) else ISLANDS
+
+
 def best_years(grid, extent, core):
     """What to put under `laser` in place.json: the newest years that have every file for the place."""
-    years = {}
+    years, products = {}, _products(_tiles(grid, extent))
     for which, area in (("survey", extent), ("flights", extent), ("fine", core)):
         tiles = _tiles(grid, area)
         sets = []
-        for _, product, of, fineness in LASER:
+        for _, product, of, fineness in products:
             if of == which:
                 found = {}
                 for tile in tiles:
@@ -201,6 +215,8 @@ def best_years(grid, extent, core):
     if not years["survey"]:
         raise Problem("The Environment Agency has no laser survey of the whole place")
     chosen = {"survey": years["survey"][0]}
+    if products is ISLANDS:  # each flight covers it all, and one from after the heights were made may not fit them
+        years["flights"] = [year for year in years["flights"] if year <= chosen["survey"]][:1]
     if years["fine"] and years["fine"][0] >= OLDEST_FINE:
         chosen["fine"] = years["fine"][0]
     return chosen | ({"flights": years["flights"]} if years["flights"] else {})

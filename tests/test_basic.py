@@ -229,6 +229,24 @@ def test_the_newest_complete_survey_is_chosen(monkeypatch):
     assert fetch.best_years(BRITISH, BOX, BOX) == {"survey": 2022, "flights": [2021, 2017]}
 
 
+def test_the_isles_of_scilly_have_a_survey_of_their_own(monkeypatch, tmp_path):
+    def tile(product, year, fineness="1", name="a"):
+        return {"product": {"id": product}, "year": {"id": str(year)}, "resolution": {"id": fineness}, "tile": {"id": name}}
+
+    tiles = [tile(f"lidar_composite_{p}", 2022, name=n) for p in ("dtm", "last_return_dsm") for n in "ab"]
+    tiles += [tile("lidar_point_cloud", y, "NaN", n) for y in (2018, 2020, 2023) for n in "ab"]
+    monkeypatch.setattr(fetch, "_tiles", lambda grid, extent: tiles)
+    years = fetch.best_years(BRITISH, BOX, BOX)
+    assert years == {"survey": 2022, "flights": [2020]}  # the newest flight that the heights could have been made from
+
+    got = []
+    monkeypatch.setattr(fetch, "_tile", lambda path, tile: got.append((path.name, tile["year"]["id"], tile["tile"]["id"])))
+    job = SimpleNamespace(settings={"laser": years}, downloads=tmp_path, grid=BRITISH, extent=BOX)
+    fetch._laser(job)
+    assert {name for name, *_ in got} == {"ground", "surface", "points-2020"}
+    assert len(got) == 6
+
+
 def test_the_clearest_picture_of_each_season_is_chosen(monkeypatch):
     asked = []
 
