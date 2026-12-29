@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rock-islands",
+  "geometry": {"type": "Point", "coordinates": [-3.23981867, 50.67626957]},
+  "properties": {
+    "name": "Rock islands and groynes",
+    "natural": "stone",
+    "osm": "w141184280;w141184283;w176995435;w176995436;w176995437",
+    "ele": 0.0,
+    "description": "Banks of boulders that shelter the beach. They were built after storms in the early 1990s had washed much of it away.",
+    "how": "The outlines are from OpenStreetMap, and the heights from the laser survey of 2022. The boulders are drawn like [the pale ones on the beach](commons-125440072), but where each one lies is a guess.",
+    "photos": ["commons-125440072"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "Where each boulder lies is a guess", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "white-1850"]}
+    },
+    "view": {"center": [-3.23981867, 50.67626957], "zoom": 17, "pitch": 60, "bearing": 300}
+  },
+  "model": {"file": "rock-islands.scad"}
+}

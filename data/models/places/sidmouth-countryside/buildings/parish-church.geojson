@@ -1,0 +1,44 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "parish-church",
+  "geometry": {"type": "Point", "coordinates": [-3.23907109, 50.67941054]},
+  "properties": {
+    "name": "Church of St Giles and St Nicholas",
+    "group": "Buildings",
+    "osm": "w542780296",
+    "listing": ["NHLE 1333807"],
+    "building": "church",
+    "start_date": "1860",
+    "ele": 8.48,
+    "description": "Sidmouth's parish church, which was here by the 13th century. The architect William White rebuilt all but its 15th-century tower in 1860. Peter Orlando Hutchinson, a local historian, couldn't save the medieval chancel, so he bought it and made it part of a house nearby, the Old Chancel. Queen Victoria gave a window in 1867 in memory of her father, the Duke of Kent, who died in the town.",
+    "how": "The walls, roofs and tower are measured from the laser survey of 2022, which has a height every metre. It shows a flat roof 9 m up over the south aisle that isn't in later photographs, so that aisle is drawn like the north one. The [tower and its clock](commons-164716552), [the transept and the graves](commons-128955211) and [the windows of the aisle](commons-173118842) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "The east and west ends, and the south aisle's height, are guesses", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-3.23907109, 50.67941054], "zoom": 18.6, "pitch": 64, "bearing": 350},
+    "photos": ["commons-128955211", "commons-173118842"]
+  },
+  "model": {
+    "file": "parish-church.scad",
+    "turn": 8,
+    "parts": [
+      {"id": "nave", "name": "Nave"},
+      {"id": "north-aisle", "name": "North aisle"},
+      {"id": "south-aisle", "name": "South aisle"},
+      {"id": "transepts", "name": "Transepts"},
+      {"id": "chancel", "name": "Chancel"},
+      {"id": "tower", "name": "Tower", "start_date": "14XX", "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}},
+      {
+        "id": "churchyard",
+        "name": "Churchyard",
+        "evidence": {"position": {"basis": "guess", "note": "Photographs show about this many graves. Where each one stands, and what it looks like, is a guess"}}
+      }
+    ]
+  }
+}

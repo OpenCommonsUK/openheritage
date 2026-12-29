@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clifton-walkway",
+  "geometry": {"type": "Point", "coordinates": [-3.24578706, 50.67533712]},
+  "properties": {
+    "name": "Clifton Walkway",
+    "highway": "footway",
+    "osm": "w24436456",
+    "ele": 4.15,
+    "description": "A concrete path that runs round the foot of the cliff from the Esplanade to the beach below Jacob's Ladder. OpenStreetMap had it closed for a long time in 2026, because the cliff above was moving, so look for news before you come.",
+    "how": "Where the path goes is from OpenStreetMap. Its edges, its height and the bank of boulders below it are from the laser survey of 2022. The [wall and the boulders](commons-143454725) and [the railing](commons-154420507) are drawn from photographs.",
+    "photos": ["commons-143454725", "commons-154420507"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "Where each boulder lies, and how many posts the railing has, is a guess", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "view": {"center": [-3.24578706, 50.67533712], "zoom": 18, "pitch": 66, "bearing": 20}
+  },
+  "model": {"file": "clifton-walkway.scad"}
+}

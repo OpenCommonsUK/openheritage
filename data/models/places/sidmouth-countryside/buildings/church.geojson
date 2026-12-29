@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-3.20716005, 50.69289987]},
+  "properties": {
+    "name": "Church of St Mary and St Peter",
+    "group": "Buildings",
+    "osm": "w491638079",
+    "wikidata": "Q17547224",
+    "listing": ["NHLE 1216101"],
+    "building": "church",
+    "start_date": "11XX",
+    "ele": 122.83,
+    "description": "The parish church of Salcombe Regis, in a fold of the hills above the sea. It is mostly from the 12th to the 15th century, with a west tower of about 1430, and was restored in 1845. Two scientists are buried in the churchyard: Sir Norman Lockyer, who built the observatory on the hill, and Sir Ambrose Fleming, who invented the electronic valve in 1904.",
+    "how": "The walls, roofs and tower are measured from the laser survey of 2022, which has a height every metre, so they are right to about half a metre. The [pale west face of the tower](commons-135155120), its [grey sides and round stair turret](commons-164052550) and [the south side with its porch and yew](commons-148105801) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "The windows of the chancel and the north side are a guess", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-148105801", "commons-164052550", "commons-157513485", "commons-135155120"],
+    "view": {"center": [-3.2071597, 50.69290257], "zoom": 19, "pitch": 64, "bearing": 15}
+  },
+  "model": {
+    "file": "church.scad",
+    "turn": -30.8,
+    "parts": [
+      {"id": "nave", "name": "Nave"},
+      {"id": "north-aisle", "name": "North aisle"},
+      {"id": "south-aisle", "name": "South aisle"},
+      {"id": "chancel", "name": "Chancel"},
+      {"id": "tower", "name": "Tower", "start_date": "1430~", "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}},
+      {
+        "id": "yews",
+        "name": "Clipped yews",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "heights": {"basis": "guess", "note": "Judged from the church beside them in photographs"}
+        }
+      },
+      {
+        "id": "churchyard",
+        "name": "Churchyard",
+        "evidence": {"position": {"basis": "guess", "note": "Photographs show about this many graves. Where each one stands, and what it looks like, is a guess"}}
+      }
+    ]
+  }
+}

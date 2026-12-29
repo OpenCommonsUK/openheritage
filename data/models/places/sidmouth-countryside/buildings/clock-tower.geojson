@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clock-tower",
+  "geometry": {"type": "Point", "coordinates": [-3.24658677, 50.67528789]},
+  "properties": {
+    "name": "Clock Tower",
+    "group": "Buildings",
+    "osm": "w656573389;w364791992;w1525832152",
+    "listing": ["NHLE 1215955"],
+    "ele": 16.07,
+    "start_date": "182X~",
+    "description": "A tower with battlements at the top of Jacob's Ladder, with the gardens' tea room beside it. It was part of the boathouse of Sea View, a house from the early 19th century that was pulled down when Connaught Gardens were made. The clock and its bell stand on the roof in a white wooden turret.",
+    "how": "The walls and roofs are measured from the laser survey of 2022, which has a height every metre. The [windows, battlements and walls down the cliff](commons-143454725) and [the clock and its bell](commons-104956295) are drawn from photographs.",
+    "photos": ["commons-104956295", "commons-143454725", "commons-154420507", "commons-107083157"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "The east and south sides are a guess", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["britishlistedbuildings"], "note": "Early 19th century"},
+      "description": {"basis": "recorded", "sources": ["britishlistedbuildings"]}
+    },
+    "view": {"center": [-3.24658677, 50.67528789], "zoom": 19, "pitch": 66, "bearing": 80}
+  },
+  "model": {"file": "clock-tower.scad", "turn": 13.7}
+}
