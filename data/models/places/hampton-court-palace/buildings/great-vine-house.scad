@@ -3,7 +3,8 @@ use <openheritage-1.scad>
 // The glasshouse of the Great Vine at Hampton Court Palace.
 //
 // Metres. The glass slopes down towards minus y, and x runs along the back wall. The plan and the slope are measured from the
-// laser survey of 2017. The glazing is an estimate.
+// laser survey of 2017. The bars are an estimate. The glass over the vine is left out, because the map can't draw it clear, and what
+// people come to see is the vine that fills the roof. It was planted in 1768, and its stem stands at one end.
 
 LONG = [-9.6, 11.4];
 FRONT = -5.7;
@@ -18,15 +19,27 @@ material("brick") {
 }
 step = (LONG[1] - LONG[0]) / BAYS;
 angle = atan((HIGH - LOW) / (BACK - FRONT));
-for (i = [0 : BAYS - 1]) translate([LONG[0] + i * step, 0, 0]) {
-  material("glass") box([0.03, FRONT + 0.08, 0.6], [step - 0.03, FRONT + 0.14, LOW]);
-  material("glass") translate([0, FRONT, LOW]) rotate([angle, 0, 0]) box([0.03, 0, -0.03], [step - 0.03, (BACK - FRONT) / cos(angle), 0.03]);
+SLOPE = (BACK - FRONT) / cos(angle);
+module roof(below = 0) translate([0, FRONT, LOW - below]) rotate([angle, 0, 0]) children();
+
+// The vine: a thick stem at one end, rods that run up under the roof, and leaves over them with gaps for the light
+r = rands(-1, 1, 900, 1768);
+material("dark-timber") {
+  hull() for (p = [[10.3, -0.2, -0.3, 0.24], [10, -0.6, 1.4, 0.17]]) translate([p[0], p[1], p[2]]) sphere(p[3], $fn = 8);
+  hull() for (p = [[10, -0.6, 1.4, 0.17], [8.6, -2.4, 2.7, 0.13]]) translate([p[0], p[1], p[2]]) sphere(p[3], $fn = 8);
+  roof(0.32) for (y = [1.2, 3, 4.8]) box([LONG[0] + 0.6, y - 0.05, -0.05], [9.2, y + 0.05, 0.05]);
+  roof(0.3) for (i = [0 : 2 * BAYS - 2]) translate([LONG[0] + 0.7 + i * step / 2, 0, 0]) box([-0.025, 0.4, -0.025], [0.025, SLOPE - 0.4, 0.025]);
 }
+material("hedge") roof(0.26) for (i = [0 : 41], j = [0 : 6]) let (k = 3 * (i * 7 + j) % 880, size = 0.4 + 0.1 * r[k])
+  if (r[k + 3] > -0.8) translate([LONG[0] + 0.4 + i * 0.49 + 0.15 * r[k + 1], 0.45 + j * 0.98 * (SLOPE - 0.8) / 6 + 0.15 * r[k + 2], 0.05 * r[k + 1]])
+    rotate([18 * r[k + 2], 18 * r[k], 90 * r[k + 1]]) linear_extrude(0.03) polygon([for (a = [0 : 36 : 324]) size * (a % 72 == 0 ? 1 : 0.7) * [cos(a), sin(a)]]);
+
 material("white-paint") {
   for (i = [0 : BAYS]) translate([LONG[0] + i * step, 0, 0]) {
     box([-0.05, FRONT + 0.02, 0.5], [0.05, FRONT + 0.14, LOW]);
     translate([0, FRONT, LOW]) rotate([angle, 0, 0]) box([-0.05, 0, -0.06], [0.05, (BACK - FRONT) / cos(angle), 0.07]);
   }
+  for (y = [1.8, 3.6, 5.4]) roof() box([LONG[0], y - 0.03, -0.04], [LONG[1], y + 0.03, 0.04]);
   box([LONG[0], FRONT, LOW - 0.08], [LONG[1], FRONT + 0.18, LOW + 0.06]);
   box([LONG[0], FRONT, 0.55], [LONG[1], FRONT + 0.2, 0.65]);
 }

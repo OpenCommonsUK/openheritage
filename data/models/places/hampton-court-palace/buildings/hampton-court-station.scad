@@ -107,15 +107,15 @@ material(TRIM) {
 stand([16, 24.5], [LOW, 24.5]) {
   translate([12, 0, GROUND]) opening_dark(1.7, 2.7);
   translate([5, 0, GROUND]) opening_dark(4.5, 2.6);
-  material("clay-tile") slab(0.02, 0.06) translate([12.05, GROUND]) square([0.8, 2.2]);
+  material("red-paint") slab(0.02, 0.06) translate([12.05, GROUND]) square([0.8, 2.2]);
   // The railway's sign, red with a white mark
   translate([9, 0, 4.15]) {
-    material("clay-tile") slab(0.02, 0.1) square([0.85, 0.65]);
+    material("red-paint") slab(0.02, 0.1) square([0.85, 0.65]);
     material("white-paint") slab(0.02, 0.12) for (z = [0.2, 0.4]) translate([0.1, z]) square([0.65, 0.07]);
   }
 }
 module opening_dark(wide, high) material("shadow") slab(0.02, 0.03) arch("segmental", wide, high, 0.3);
-material("iron") box([LOW + 0.3, 24.5, 3.15], [13.5, 26.8, 3.75]);
+material("deep-blue-paint") box([LOW + 0.3, 24.5, 3.15], [13.5, 26.8, 3.75]);
 
 // The roofs over the platforms, on white columns
 canopy(8.95, 16.2, -28, 24.2);

@@ -14,7 +14,9 @@
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The folds of the cloak are simplified"}
     },
-    "photos": ["commons-109171697", "commons-154244402"]
+    "photos": ["commons-109171697", "commons-154244402"],
+    "group": "Gardens",
+    "view": {"center": [-0.337599, 51.40114], "zoom": 19.3, "pitch": 64, "bearing": -8}
   },
   "model": {"file": "apollo-statue.scad", "turn": -8.3}
 }
