@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-gazebo",
+  "geometry": {"type": "Point", "coordinates": [-0.29516906, 51.48440481]},
+  "properties": {
+    "name": "Gazebo on the mount",
+    "group": "Gardens",
+    "osm": "w1212412239",
+    "building": "yes",
+    "start_date": "1969",
+    "ele": 7.6,
+    "description": "A hornbeam walk leads to this small mount at the edge of the garden, with a wrought iron gazebo on top. From here you look over the hedges to the palace one way and the Thames the other.",
+    "how": "The mount and the place of the gazebo are measured. The ironwork is drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "The laser passed through the ironwork"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]},
+      "description": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]}
+    },
+    "view": {"center": [-0.29517271, 51.48436981], "zoom": 19.3, "pitch": 68, "bearing": -60}
+  },
+  "model": {"file": "garden-gazebo.scad", "turn": 28.45}
+}

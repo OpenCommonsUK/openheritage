@@ -1,0 +1,47 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "kew-palace",
+  "geometry": {"type": "Point", "coordinates": [-0.29505493, 51.48383173]},
+  "properties": {
+    "name": "Kew Palace",
+    "group": "Buildings",
+    "osm": "w19830757",
+    "listing": ["NHLE 1263073"],
+    "building": "palace",
+    "wikidata": "Q1050082",
+    "start_date": "1631",
+    "ele": 5.57,
+    "description": "This red brick house was built in 1631 for Samuel Fortrey, a merchant whose family came from near Lille, and was long known as the Dutch House. Queen Caroline leased it for her daughters in about 1728, George III had lessons here as a boy, and Queen Charlotte died upstairs in November 1818. It opened to visitors at the end of Victoria's reign.",
+    "how": "The walls, cornices, gables, roofs and chimneys are measured from the points of two laser surveys. Windows, doors and brickwork are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "richmond-kew-palaces"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "richmond-kew-palaces"]}
+    },
+    "events": [
+      {"date": "1881~", "what": "altered", "note": "Demolition of most of the wing on its west side", "sources": ["wikipedia"]},
+      {"date": "1898~", "what": "other", "note": "Given to Kew Gardens and opened to visitors", "sources": ["wikipedia"]},
+      {"date": "1996/2006", "what": "restored", "note": "A lift shaft was added on the west side", "sources": ["wikipedia"]}
+    ],
+    "photos": [
+      "commons-171140049",
+      "commons-171140050",
+      "commons-144578325",
+      "commons-134490158",
+      "commons-144516918",
+      "commons-142216961",
+      "commons-144156351",
+      "commons-81931659",
+      "commons-134491227",
+      "commons-71674317",
+      "commons-71674318"
+    ],
+    "view": {"center": [-0.29504868, 51.48384383], "zoom": 18.4, "pitch": 64, "bearing": -14},
+    "ground_view": {"center": [-0.29495024, 51.4837238], "zoom": 19.6, "pitch": 78, "bearing": -28}
+  },
+  "model": {"file": "kew-palace.scad", "turn": 28.45}
+}

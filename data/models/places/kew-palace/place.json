@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [518500, 177500],
+  "extent": [518000, 177100, 519200, 178000],
+  "core": [518300, 177300, 518800, 177700],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "brick", "roof": "slate"},
+  "view": {"center": [-0.295056, 51.4838], "zoom": 17.7, "pitch": 60, "bearing": -20},
+  "laser": {"survey": 2022, "fine": 2012, "flights": [2021, 2018]},
+  "sentinel": {
+    "spring": "S2B_30UXC_20260430_0_L2A",
+    "summer": "S2C_30UXC_20260624_0_L2A",
+    "autumn": "S2A_30UXC_20261031_0_L2A",
+    "winter": "S2C_30UXC_20260105_1_L2A"
+  },
+  "photos": {"most": 40},
+  "water": ["r28934", "r7220431", "w111267476", "w119092444", "w55944780", "w55945285", "w954765188"],
+  "guide": [
+    "kew-palace",
+    "queens-garden",
+    "laburnum-arch",
+    "sunken-garden",
+    "garden-gazebo",
+    "royal-kitchens",
+    "kew-cottages",
+    "sundial",
+    "orangery",
+    "nash-conservatory",
+    "the-hive",
+    "princess-of-wales-conservatory",
+    "kew-green",
+    "st-annes-church",
+    "former-white-house"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "queens-garden-hedges",
+  "geometry": {"type": "Point", "coordinates": [-0.29526503, 51.48411353]},
+  "properties": {
+    "name": "Hedges of the Queen's Garden",
+    "osm": "w1382614300;w1382614301;w1382614302;w1382614303;w1382614304;w1382614305;w1382614306;w1382614307;w1382614308;w1382614309;w1382614310;w1382614311;w1382614312;w1382614292;w1382614293;w1382431777;w1382614299;w1382534976;w1382534977;w1382534978;w1382534979",
+    "ele": 5.0,
+    "how": "The lines are OpenStreetMap's, and the laser surveys agree. The heights are measured. The trunks of the hornbeams are a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The trunks of the hornbeams"}
+    }
+  },
+  "model": {
+    "file": "queens-garden-hedges.scad",
+    "turn": 28.45,
+    "parts": [
+      {"id": "box", "name": "Box edging"},
+      {"id": "tall-hedges", "name": "Tall hedges"},
+      {"id": "hornbeam-walk", "name": "Hornbeam walk"},
+      {"id": "front-beds", "name": "Box edging in front of the palace"}
+    ]
+  }
+}

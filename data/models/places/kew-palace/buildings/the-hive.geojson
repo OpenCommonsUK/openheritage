@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-hive",
+  "geometry": {"type": "Point", "coordinates": [-0.29206908, 51.48211783]},
+  "properties": {
+    "name": "The Hive",
+    "group": "Buildings",
+    "osm": "w491130274",
+    "building": "yes",
+    "architect": "Wolfgang Buttress",
+    "wikidata": "Q124784386",
+    "start_date": "2016",
+    "ele": 6.6,
+    "description": "Wolfgang Buttress's lattice of about 170,000 pieces of aluminium was made for the UK's pavilion at the Milan Expo of 2015, and has stood in a meadow at Kew since 2016. Its thousand lights glow in time with the bees in a hive nearby.",
+    "how": "The size and height are measured from laser surveys. The lattice is much simpler than the real one, which has thousands of rods.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The number and size of the rods, which are far fewer than the real ones", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["dezeen-hive"]},
+      "architect": {"basis": "recorded", "sources": ["dezeen-hive", "kew-hive"]},
+      "description": {"basis": "recorded", "sources": ["dezeen-hive", "kew-hive"]}
+    },
+    "photos": ["commons-176452054"],
+    "view": {"center": [-0.29207213, 51.48211146], "zoom": 17.9, "pitch": 66, "bearing": 30}
+  },
+  "model": {"file": "the-hive.scad", "turn": 65.35}
+}

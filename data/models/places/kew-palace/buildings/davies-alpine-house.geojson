@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "davies-alpine-house",
+  "geometry": {"type": "Point", "coordinates": [-0.28949882, 51.48189411]},
+  "properties": {
+    "name": "Davies Alpine House",
+    "osm": "w55944786",
+    "building": "greenhouse",
+    "wikidata": "Q120490829",
+    "start_date": "2006",
+    "ele": 5.5,
+    "how": "The height and shape of the arch are measured from laser surveys, which see little of the glass. The glazing is simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The glazing"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    }
+  },
+  "model": {"file": "davies-alpine-house.scad", "turn": 80.5}
+}
