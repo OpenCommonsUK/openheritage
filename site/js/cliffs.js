@@ -62,11 +62,12 @@ void main(){
   float runnel=n3(vec3(vP.xy*.45,level*.05)), wear=n3(vP*1.7+3.);
   float bed=.62+.36*thick+.3*thin+.16*(hairline-.5)*near, slot=smoothstep(.05,.4,under-thin)*smoothstep(.3,.65,n3(vP*vec3(.12,.12,.4)+9.))*near;
   vec3 worn=normalize(n+vec3(-n.y,n.x,0.)*(runnel-.5)*.7+vec3(0.,0.,(thin-under)*1.1)*near+(large.xyz*.45+(vec3(fine,wear,hairline)-.5)*.5)*near+small.xyz*.35*close);
-  lit=mix(lit,clamp((.42+max(dot(worn,uSun),0.))/(.42+max(dot(n,uSun),0.)),.45,1.5),soft); cracks*=1.-.72*soft; pale*=1.-.8*soft;
+  lit=mix(lit,clamp((.42+max(dot(worn,uSun),0.))/(.42+max(dot(n,uSun),0.)),.45,1.5),soft); cracks*=1.-mix(.72,.35,close)*soft; pale*=1.-.8*soft;
   vec3 c=vC.rgb*mix(1.,lit,far)*mix(.62+.45*streak+.35*big,bed*(.86+.28*runnel)*(1.-.3*slot),soft);
   c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(.3,.1,close)*(large.x+small.y)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
   c=mix(c,c*vec3(1.2,.98,.82),rust*mix(.8,.3,soft)); c=mix(c,dot(vC.rgb,vec3(.42))*vec3(1.18,1.17,1.1)*lit,pale*mix(.42,.3,columns));
-  // Grass is tufted, and hangs over the rock below it with a line of shade
+  // Grass is tufted, and hangs over the rock below it with a line of shade. Soft rock with no grass on it goes on as it is
+  float green=smoothstep(-.02,.05,vE.g-vE.r); rock=mix(rock,1.,soft*(1.-green)*smoothstep(.12,.45,vC.a));
   float tuft=n3(vP*vec3(1.7,1.7,1.1))*.6+n3(vP*5.5)*.4; vec3 grass=vE*(.72+.5*tuft)*mix(1.,.72,smoothstep(.12,.32,bare)*near);
   o=vec4(haze(mix(grass,c,rock),vP),1.);
 }`;

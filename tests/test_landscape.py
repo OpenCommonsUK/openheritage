@@ -294,6 +294,22 @@ def test_notes_between_mappers_are_not_shown(tmp_path):
     assert stones["properties"] == {"id": "n1", "k": "point", "a": 0, "tourism": "attraction", "name": "The stones"}
 
 
+def test_no_reeds_grow_where_the_tide_comes_up_a_river(tmp_path, monkeypatch):
+    from shapely.geometry import box
+
+    from pipeline.landscape import features
+
+    monkeypatch.setattr(features, "footprints", lambda job: np.zeros((40, 40), bool))
+    ground = np.repeat([[0.0] * 20 + [9.0] * 20], 40, 0)  # the western half is beside the sea
+    np.savez(tmp_path / "laser.npz", ground=ground)
+    job = SimpleNamespace(extent=[0, 0, 40, 40], work=tmp_path, settings={})
+    osm = SimpleNamespace(ways=[])
+    river, low = [box(0, 15, 40, 25)], np.full((40, 40), 1.0)
+    assert features._reeds(job, osm, low, river)[1].min() < 20
+    job.settings["sea"] = -1
+    assert features._reeds(job, osm, low, river)[1].min() >= 20
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 
