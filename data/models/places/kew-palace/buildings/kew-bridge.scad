@@ -33,7 +33,7 @@ module oval(a, more = 0) translate([a[0], SPRING]) scale([a[1] + more, a[2] + mo
 module upright(half) rotate([90, 0, 0]) linear_extrude(2 * half, center = true) children();
 module sides() for (turn = [0, 1]) mirror([0, turn, 0]) translate([0, -HALF_WIDTH, 0]) rotate([90, 0, 0]) children();
 
-material("granite") {
+material("pale-granite") {
   // the walls, the arches and the approaches
   upright(HALF_WIDTH) difference() {
     polygon([[SOUTH, 2], [-RIVER - 4, 2], [-RIVER - 4, -1.5], [RIVER + 4, -1.5], [RIVER + 4, 2], [NORTH, 2],
@@ -72,7 +72,7 @@ function edge(a, t) = [a[0] + a[1] * cos(t), SPRING + a[2] * sin(t)];
 function away(a, t) = let (d = [cos(t) / a[1], sin(t) / a[2]]) d / norm(d);
 STONES = 45;
 sides() for (a = ARCHES, n = [0 : STONES - 1]) let (t = [n + 0.05, n + 0.95] * 180 / STONES, long = 1.45 + 2 * pow(abs(cos((t[0] + t[1]) / 2)), 2) + (n % 2) * 0.55)
-  material("granite") linear_extrude(n % 2 ? 0.34 : 0.26) intersection() {
+  material("pale-granite") linear_extrude(n % 2 ? 0.34 : 0.26) intersection() {
     polygon([edge(a, t[0]), edge(a, t[0]) + long * away(a, t[0]), edge(a, t[1]) + long * away(a, t[1]), edge(a, t[1])]);
     translate([a[0] - a[1] - PIER / 2, SPRING]) square([2 * a[1] + PIER, 20]);
     strip(-20, -0.95);

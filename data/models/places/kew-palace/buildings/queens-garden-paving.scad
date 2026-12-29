@@ -5,7 +5,7 @@
 use <openheritage-1.scad>
 
 LEVEL = 0.1;       // the top of the parterre's paving, just above the highest ground in it
-SUNKEN = -0.13;    // and of the sunken garden's
+SUNKEN = 0.02;     // and of the sunken garden's
 BEDS = [
   [[-7.61, -12.37], [-7.62, -17.83], [-1.32, -17.86], [-1.31, -14.97], [-6.1, -14.95], [-6.08, -12.37]],
   [[7.37, -12.43], [7.36, -17.89], [1.05, -17.86], [1.06, -14.98], [5.84, -15], [5.85, -12.42]],
@@ -24,16 +24,21 @@ module ground() difference() {
   polygon(concat([[12, -25], [-12.2, -25]], ROUND));
   for (b = BEDS) offset(delta = -0.1) polygon(b);
 }
-// Flags lie round the pool and in bands along the walks, and pebbles between them
+// Flags lie round the pool and across the walks beside it, and pebbles everywhere else
 module flags() {
   translate([-6.4, 8.1]) square([12.5, 6.8]);
-  for (x = [-9.4, 8.2]) translate([x, -18.4]) square([1.1, 28.5]);
   translate([-12, 10.3]) square([24, 1.9]);
   translate([-2, -21]) square([4, 3]);
 }
 part("parterre") {
   material("pebbles") translate([0, 0, LEVEL - 0.25]) linear_extrude(0.25) difference() { ground(); flags(); translate([-3.9, 9.9]) square([7.5, 3.2]); }
   material("worn-flags") translate([0, 0, LEVEL - 0.25]) linear_extrude(0.255) difference() { intersection() { ground(); flags(); } translate([-3.9, 9.9]) square([7.5, 3.2]); }
+}
+// The pebbles rise to the foot of the tall west hedge and round behind the pool, as the ground does
+module post(p, z) translate([p[0], p[1], LEVEL - 0.05]) cylinder(d = 0.02, h = z, $fn = 4);
+part("parterre") material("pebbles") {
+  hull() for (y = [-24.5, 12.5]) { post([-10.3, y], 0.05); post([-12.1, y], 0.45); }
+  for (i = [0 : 3]) hull() for (p = [ROUND[i], ROUND[i + 1]]) { post([p[0] * 0.86, 12 + (p[1] - 12) * 0.88], 0.05); post(p, 0.4); }
 }
 // Brick steps up through the west hedge to the walk beside the sunken garden
 part("parterre") for (i = [0 : 3]) material("brown-brick") box([-13, 10.5, -0.3], [-10.9 - i * 0.36, 12, LEVEL + (i + 1) * 0.145]);
@@ -45,10 +50,10 @@ part("sunken-garden") translate([-1.3, -34.55, SUNKEN - 0.2]) material("worn-fla
 }
 part("statue-walks") material("worn-flags") {
   // the end of the hornbeam walk, round the satyr
-  translate([0, 0, -0.2]) linear_extrude(0.27) polygon([[13.4, 8.8], [22.1, 8.8], [22.1, 12.8], [17.1, 12.8], [17.1, 11.5], [13.4, 11.5]]);
+  translate([0, 0, -0.2]) linear_extrude(0.27) polygon([[13.4, 5.5], [22.1, 5.5], [22.1, 12.8], [17.1, 12.8], [17.1, 11.5], [13.4, 11.5]]);
   box([15.2, -20.8, -0.2], [16.9, 9, 0.12]);
   // through the archway to the armillary sphere
-  box([14.5, -22.75, -0.2], [25.8, -20.5, 0.13]);
+  box([14.5, -22.75, -0.2], [25.8, -20.5, 0.27]);
   translate([29.1, -21.85, -0.2]) cylinder(r = 3.7, h = 0.36, $fn = 40);
 }
 part("mount-walk") material("setts") for (i = [0 : len(WALK) - 2]) hull() for (p = [WALK[i], WALK[i + 1]]) translate([p[0], p[1], p[2] - 0.3]) cylinder(r = 0.6, h = 0.3, $fn = 12);

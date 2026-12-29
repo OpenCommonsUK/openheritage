@@ -237,6 +237,7 @@ const P = {
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
   bluegrey: [2, 2, (g, n) => plain(g, n, '#4b6878', ['#58788a', '#3f5764'])],
   aluminium: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#c1c5c7', '#a3a7a9'])],
+  palegreen: [2, 2, (g, n) => plain(g, n, '#8fb8b4', ['#9cc2be', '#82aaa6'])],
   verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
   redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#cb5d42', '#c75a3f', '#ce6045', '#c95c41'], '#bd5339', 24, 12)],
   brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#8d6f52', '#7d6048', '#997a5a', '#866249', '#8c7560'], '#9c8d76', 24, 12)],
@@ -586,6 +587,7 @@ const P = {
     },
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
+  palegranite: [3.2, 3.2, (g, n) => ashlar(g, n, '#b3b1a8', 8, 4, 0.8)],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   oldwin: [
     'bay',
@@ -621,6 +623,31 @@ const P = {
         g.quadraticCurveTo(x + 38, n * 0.74, x + 34, n * 0.58);
         g.quadraticCurveTo(x + 12, n * 0.36, x + 17, n * 0.16);
         g.fill();
+      }
+    },
+  ],
+  laburnum: [
+    1.6,
+    1.6,
+    (g, n) => {
+      g.clearRect(0, 0, n, n);
+      for (let i = 0; i < 1500; i++) {
+        g.fillStyle = shade('#7d9a45', 0.6 + rnd() * 0.75);
+        g.beginPath();
+        g.ellipse(rnd() * n, rnd() * n, 9, 5, rnd() * 3, 0, 7);
+        g.fill();
+      }
+      // the flowers hang in long bunches
+      for (let i = 0; i < 90; i++) {
+        const x = rnd() * n,
+          y = rnd() * n,
+          long = n * (0.08 + rnd() * 0.1);
+        for (let k = 0; k < 26; k++) {
+          g.fillStyle = shade('#e6cf3e', 0.8 + rnd() * 0.35);
+          g.beginPath();
+          g.arc(x + (rnd() - 0.5) * 14 * (1 - k / 30), (y + (long * k) / 26) % n, 4, 0, 7);
+          g.fill();
+        }
       }
     },
   ],

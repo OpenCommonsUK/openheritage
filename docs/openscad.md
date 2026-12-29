@@ -211,10 +211,13 @@ A square bar between two points in the air, each [x, y, z].
 | `grass` | Rough grass, for a roof or a bank |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
+| `laburnum-flowers` | Laburnum leaves and hanging yellow flowers, with gaps that let the light through |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `pale-granite` | Pale grey granite in courses |
+| `pale-green-paint` | Pale blue-green painted boards |
 | `paving` | Stone paving |
 | `pebbles` | Rounded pebbles set on edge in mortar, for paths |
 | `red-limewash` | Brick painted all over with red limewash, so that its joints hardly show |

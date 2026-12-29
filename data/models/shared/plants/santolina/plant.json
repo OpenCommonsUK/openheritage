@@ -6,6 +6,6 @@
   "form": "mound",
   "height": 0.4,
   "leaf": "spray",
-  "colours": {"spring": "#a9b5a0", "summer": "#a4b09b", "autumn": "#9ca894", "winter": "#949f8d"},
+  "colours": {"spring": "#8f9f88", "summer": "#8a9a83", "autumn": "#84937d", "winter": "#7e8b77"},
   "bark": "#6a6455"
 }

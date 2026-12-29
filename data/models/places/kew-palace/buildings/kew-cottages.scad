@@ -12,7 +12,7 @@ COTTAGE = [[-7.9, -6.1], [1.1, -0.2]];  // the cottage with the slate roof
 TOP = 13.55 - SEA;
 
 openings() {
-  house([RANGE[0][0] + 0.1, RANGE[0][1]], [RANGE[1][0] - 0.1, RANGE[1][1]], EAVES, RIDGE, walls = "brown-brick", roof = "clay-tile", overhang = 0.05);
+  house([RANGE[0][0] + 0.1, RANGE[0][1]], [RANGE[1][0] - 0.1, RANGE[1][1]], EAVES, RIDGE, walls = "brown-brick", roof = "brown-clay-tile", overhang = 0.05);
   for (x = [3.2, 7.6]) stand(RANGE[0], [RANGE[1][0], RANGE[0][1]]) translate([x, 0, EAVES - 1.25]) opening("flat", 1, 1, fill = "sash-window", sides = "white-paint");
 }
 // The east gable has two windows upstairs and a thin band of brick under them
@@ -37,14 +37,6 @@ for (y = [MIDDLE - 1.35, MIDDLE + 0.95]) east_window(y) {
 // Red brick round the windows, and bands of it under them and under the gable
 for (y = [MIDDLE - 1.35, MIDDLE + 0.95]) east_window(y) material("brick") { slab(0.02, 0.04) difference() { translate([-0.85, -0.1]) square([1.7, 1.95]); translate([-0.6, -0.2]) square([1.2, 1.8]); } }
 material("brick") for (z = [2.1, EAVES - 0.35]) box([RANGE[1][0] - 0.1, RANGE[0][1] - 0.1, z], [RANGE[1][0] + 0.08, RANGE[1][1] + 0.1, z + 0.16]);
-// The long roof is red, with zigzag bands of darker tiles
-SLOPE = atan2(RISE, HALF);  LENGTH = norm([RISE, HALF]);
-for (s = [0, 1]) translate([(RANGE[0][0] + RANGE[1][0]) / 2, MIDDLE, 0]) rotate(s * 180) translate([-(RANGE[1][0] - RANGE[0][0]) / 2 + 0.4, -HALF, EAVES]) rotate([SLOPE, 0, 0])
-  material("brown-clay-tile") intersection() {
-    translate([0, 0.1, 0]) cube([RANGE[1][0] - RANGE[0][0] - 0.8, LENGTH - 0.25, 0.09]);
-    for (y = [-0.4 : 1.9 : 6], i = [0 : 6], d = [-1, 1]) translate([i * 2 + 1, y + 0.8, 0]) rotate(d * 40) translate([-0.72, -0.2, 0]) cube([1.44, 0.4, 0.09]);
-  }
-
 module hipped(from, to, low, high, slope) material("slate") hull() {
   box([from[0] - 0.25, from[1] - 0.25, low - 0.08], [to[0] + 0.25, to[1] + 0.25, low]);
   box([from[0] + slope, (from[1] + to[1]) / 2 - 0.05, high - 0.1], [to[0] - slope, (from[1] + to[1]) / 2 + 0.05, high]);
