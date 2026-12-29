@@ -40,6 +40,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Royal Tennis Court | [royal-tennis-court](buildings/royal-tennis-court.geojson) | [w1564160785](https://www.openstreetmap.org/way/1564160785), [NHLE 1080809](https://historicengland.org.uk/listing/the-list/list-entry/1080809) |
 | South and east fronts | [wren-ranges](buildings/wren-ranges.geojson) |  |
 | South gate to Home Park | [home-park-south-gate](buildings/home-park-south-gate.geojson) | [NHLE 1065439](https://historicengland.org.uk/listing/the-list/list-entry/1065439) |
+| Statue of Apollo | [apollo-statue](buildings/apollo-statue.geojson) |  |
 | Statues of the Great Fountain Garden | [fountain-garden-statues](buildings/fountain-garden-statues.geojson) |  |
 | Statues of the Rose Garden | [rose-garden-statues](buildings/rose-garden-statues.geojson) |  |
 | Tijou Screens | [tijou-screens](buildings/tijou-screens.geojson) | [NHLE 1065441](https://historicengland.org.uk/listing/the-list/list-entry/1065441) |

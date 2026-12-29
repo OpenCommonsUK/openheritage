@@ -13,15 +13,20 @@ TOP = 10.45;              // of the parapet
 WEST = -2.6;
 EAST = 14.9;
 FRONT = -1.7;
-BACK = 9.3;
+BACK = 12.6;
+// Behind the front the building steps in, first on the river side and then on the other
+PLAN = [[WEST, FRONT], [EAST, FRONT], [EAST, 6.6], [11.5, 6.6], [11.5, 8.7], [7.6, 8.7], [7.6, BACK], [-0.5, BACK], [-0.5, 6.7], [WEST, 6.7]];
 BAY = [[2.5, FRONT], [4, -3.4], [6.7, -3.4], [8.2, FRONT]];
 FLOORS = [[1.2, 1.95], [4.3, 2.35], [8.15, 1.5]];          // foot and height of the windows on each floor
 
 material(BRICK) {
-  box([WEST, FRONT, -0.5], [EAST, BACK, TOP]);
+  translate([0, 0, -0.5]) linear_extrude(TOP + 0.5) polygon(PLAN);
   translate([0, 0, -0.5]) linear_extrude(TOP + 0.5) polygon(concat(BAY, [[8.2, 0], [2.5, 0]]));
   box([-12.4, FRONT, -1.5], [WEST, 22.5, 8.2]);
-  box([WEST, BACK, -1], [12.2, 17.4, 8.6]);
+  box([WEST, 6.6, -1], [11.6, 17.4, 8.1]);
+  box([0.4, 12, -1], [5.6, 17.4, 9.6]);
+  box([5.5, 8.6, -1], [11.7, 17.4, 8.6]);
+  box([11.6, 6.5, -1], [EAST, 17.4, 5.15]);
 }
 material("white-paint") translate([0, 0, TOP]) linear_extrude(0.12)
   difference() {
@@ -29,17 +34,23 @@ material("white-paint") translate([0, 0, TOP]) linear_extrude(0.12)
     offset(delta = -0.35) outline();
   }
 module outline() {
-  translate([WEST, FRONT]) square([EAST - WEST, BACK - FRONT]);
+  polygon(PLAN);
   polygon(concat(BAY, [[8.2, 0], [2.5, 0]]));
 }
 material("lead") {
-  box([WEST + 0.3, FRONT + 0.3, TOP - 0.5], [EAST - 0.3, BACK - 0.3, TOP - 0.2]);
+  translate([0, 0, TOP - 0.3]) linear_extrude(0.36) offset(delta = -0.3) polygon(PLAN);
   box([-12.1, FRONT + 0.3, 8.1], [WEST, 22.2, 8.22]);
-  box([WEST, BACK, 8.5], [11.9, 17.1, 8.62]);
+  box([WEST, 6.8, 8.05], [-0.4, 17.1, 8.16]);
+  box([0.7, BACK, 9.55], [5.3, 17.1, 9.66]);
+  box([5.7, BACK, 8.5], [11.4, 17.1, 8.66]);
+  box([7.7, 8.8, 8.5], [11.4, BACK + 0.1, 8.66]);
+  box([11.7, 6.7, 5.05], [EAST - 0.3, 17.1, 5.2]);
 }
 house([WEST + 0.4, FRONT + 0.5], [EAST - 0.4, 2.7], 10.3, 12, "brown-brick", "brown-clay-tile", hip = 3, overhang = 0, base = 9.6);
 house([WEST + 0.4, 2.9], [EAST - 0.4, 6.6], 10.3, 11.4, "brown-brick", "brown-clay-tile", hip = 2, overhang = 0, base = 9.6);
-house([-35.6, -10.4], [-12.3, -3], 2.4, 4.6, BRICK, "brown-clay-tile", base = -3.5);
+material(BRICK) box([-34.4, -11.4, -3.5], [-12.3, 0.8, 4.1]);      // the restaurant beside the river
+material("lead") box([-34.1, -11.1, 4], [-12.4, 0.5, 4.2]);
+house([-18.6, -6.6], [-11.4, -1], 4.4, 7, BRICK, "brown-clay-tile", base = 0);
 
 stand([WEST, FRONT], [EAST, FRONT]) for (f = [0 : 2]) for (x = [1.25, 3.65, 12.35, 14.5, 16.5])
   if (f > 0 || (x > 2 && x < 16)) sash(x, FLOORS[f][0], 1.12, FLOORS[f][1], RED);
@@ -79,7 +90,10 @@ for (c = [[0, 2.6, 13.2], [8.7, 2, 13.4], [14.2, 1.8, 12.2]]) translate([c[0], c
 // The newer parts
 stand([-12.4, FRONT], [WEST, FRONT]) for (x = [1.6, 4.2, 6.8, 9]) for (z = [1, 3.7, 6]) sash(x, z, 1, 1.5);
 stand([-12.4, 22.5], [-12.4, FRONT]) for (x = [2 : 3 : 23]) for (z = [1, 3.7, 6]) sash(x, z, 1, 1.5);
-stand([-35.6, -10.4], [-12.3, -10.4]) for (x = [1.6 : 2.5 : 23]) sash(x, -0.6, 1.3, 1.9);
+stand([-34.4, -11.4], [-12.3, -11.4]) for (x = [1.6 : 2.7 : 21]) sash(x, 1, 1.4, 2);
+stand([-34.4, 0.8], [-34.4, -11.4]) for (x = [1.6 : 2.25 : 11]) for (z = [-2.2, 1]) sash(x, z, 1.4, 2);
+stand([11.6, 17.4], [-2.6, 17.4]) for (x = [1.6 : 2.6 : 13]) for (z = [1, 3.7, 6]) sash(x, z, 1, 1.5);
+stand([-2.6, 22.5], [-12.4, 22.5]) for (x = [1.8, 4.9, 8]) for (z = [1, 3.7, 6]) sash(x, z, 1, 1.5);
 
 // A word in plain capitals, centred on 0
 module letters(word, high) material("gold-paint") slab(0.02, 0.06) for (i = [0 : len(word) - 1])

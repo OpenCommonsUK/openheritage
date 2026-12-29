@@ -20,7 +20,7 @@
     "listing": ["NHLE 1065441"],
     "start_date": "1690~",
     "view": {"center": [-0.337491, 51.401031], "zoom": 18.6, "pitch": 62, "bearing": 170},
-    "photos": ["commons-109171697", "commons-114375331", "commons-110270544", "commons-154244402"]
+    "photos": ["commons-114375331", "commons-110270544"]
   },
   "model": {"file": "tijou-screens.scad", "turn": -8.3}
 }

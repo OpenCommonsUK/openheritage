@@ -15,15 +15,7 @@ for (s = STATUES) translate(s) {
   pedestal(0.42, 1.6);
   material("cream-paint") translate([0, 0, 1.58]) {
     box([-0.34, -0.34, 0], [0.34, 0.34, 0.14]);
-    translate([0, 0, 0.12]) rotate(180) figure(1.75);
-    // A long dress, and a cloak behind
-    turned([[0, 0.12], [0.3, 0.12], [0.24, 0.45], [0.2, 0.85], [0.17, 1.12], [0, 1.15]], 11);
-    hull() {
-      translate([0, -0.12, 1.45]) scale([0.22, 0.08, 0.06]) sphere(1, $fn = 8);
-      translate([0, -0.2, 0.2]) scale([0.3, 0.12, 0.08]) sphere(1, $fn = 8);
-    }
-    // A garland of flowers held across the front
-    for (k = [-2 : 2]) translate([k * 0.09, 0.2, 1.1 + k * k * 0.018]) sphere(0.075, $fn = 7);
+    translate([0, 0, 0.12]) rotate(180) flora();
   }
 }
 // In the middle, a seated figure with another beside it
@@ -76,38 +68,36 @@ module arbour(r, high) {
   translate([0, 0, high + r]) sphere(0.09, $fn = 8);
 }
 
-// A standing marble figure about `high` tall. `raised` lifts the right arm.
-module figure(high, raised = false) scale(high / 1.9) {
-  turned([[0.36, 0], [0.36, 0.08], [0.3, 0.1]], 10);
-  limb([-0.1, 0, 0.1], [-0.12, -0.05, 0.55], 0.075, 0.1);
-  limb([-0.12, -0.05, 0.52], [-0.09, 0, 0.98], 0.09, 0.14);
-  limb([0.14, 0.08, 0.1], [0.12, 0, 0.55], 0.07, 0.1);
-  limb([0.12, 0, 0.52], [0.09, 0, 0.98], 0.09, 0.14);
-  limb([0.22, 0.14, 0.05], [0.24, 0.1, 0.95], 0.13, 0.09);         // the stump that holds it up
-  hull() {
-    translate([0, 0, 0.95]) scale([0.21, 0.15, 0.13]) sphere(1, $fn = 10);
-    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
+// A standing nude or draped figure is built from chains of rounded parts. Each part is [x, y, z, radius]. It looks towards -y.
+module chain(p, n = 9) for (i = [0 : len(p) - 2]) hull() for (q = [p[i], p[i + 1]]) translate([q[0], q[1], q[2]]) sphere(q[3], $fn = n);
+module head(at, tilt = 0) translate(at) rotate([0, tilt, 0]) {
+  scale([0.095, 0.11, 0.14]) sphere(1, $fn = 12);
+  translate([0, -0.105, -0.015]) scale([0.018, 0.03, 0.04]) sphere(1, $fn = 6);            // the nose
+  for (a = [20 : 40 : 340]) rotate(a) translate([0, 0.085, 0.05 - 0.035 * (a % 80 == 20 ? 1 : 0)]) if (a < 130 || a > 230) sphere(0.05, $fn = 6);     // curls
+  for (a = [0 : 60 : 300]) rotate(a) translate([0.06, 0, 0.115]) sphere(0.048, $fn = 6);
+}
+
+// Flora: a long dress in folds, a cloak blowing out behind, one hand at the shoulder and the other holding a garland
+module flora() {
+  translate([0, 0, -0.02]) cylinder(r = 0.36, h = 0.12, $fn = 14);
+  translate([0, 0, 0.08]) {
+    for (s = [-1, 1]) chain([[s * 0.09, 0, 0.05, 0.05], [s * 0.09, -0.15, 0.03, 0.035]]);
+    hull() { translate([0, 0, 0.98]) scale([0.21, 0.15, 0.12]) sphere(1, $fn = 12); translate([0, 0, 1.17]) scale([0.15, 0.11, 0.1]) sphere(1, $fn = 12); }
+    hull() { translate([0, 0, 1.17]) scale([0.15, 0.11, 0.1]) sphere(1, $fn = 12); translate([0, 0, 1.41]) scale([0.2, 0.13, 0.12]) sphere(1, $fn = 12); }
+    for (s = [-1, 1]) translate([s * 0.08, -0.1, 1.36]) sphere(0.07, $fn = 8);
+    turned([[0, 0.1], [0.2, 0.1], [0.2, 0.5], [0.19, 0.95], [0, 1.05]], 11);
+    chain([[-0.07, -0.08, 0.95, 0.12], [-0.08, -0.14, 0.55, 0.095], [-0.09, -0.04, 0.16, 0.07]]);
+    for (a = [0 : 24 : 336]) let (x = cos(a), y = sin(a))
+      chain([[0.18 * x, 0.13 * y, 1, 0.045], [0.21 * x, 0.18 * y, 0.6, 0.05], [0.27 * x, 0.23 * y, 0.16 + 0.04 * sin(a * 3), 0.05]], 6);
+    for (k = [0 : 5]) let (t = k / 5)
+      chain([[-0.16 + t * 0.32, 0.1, 1.44, 0.05], [-0.26 + t * 0.44, 0.2, 0.95, 0.06], [-0.42 + t * 0.56, 0.24 - 0.04 * (k % 2), 0.32 - 0.1 * t, 0.055]], 6);
+    chain([[0, 0, 1.46, 0.075], [0, -0.01, 1.6, 0.055]]);
+    head([-0.01, -0.02, 1.72], -8);
+    chain([[-0.19, 0, 1.44, 0.07], [-0.33, -0.04, 1.2, 0.055], [-0.2, -0.17, 1.33, 0.04]]);
+    chain([[0.19, 0, 1.44, 0.07], [0.33, 0, 1.2, 0.055], [0.24, -0.18, 1.02, 0.04]]);
+    for (k = [0 : 7]) let (t = k / 7) translate([-0.2 + t * 0.44, -0.2, 1.32 - 0.3 * t - 0.16 * sin(t * 180)]) sphere(0.055 + 0.012 * (k % 2), $fn = 6);
+    chain([[0.26, 0.05, 0.05, 0.11], [0.27, 0.03, 0.26, 0.1]], 7);
   }
-  hull() {
-    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
-    translate([0, 0, 1.45]) scale([0.23, 0.14, 0.1]) sphere(1, $fn = 10);
-  }
-  hull() {                                                            // the cloak over one shoulder
-    translate([0.17, 0.09, 1.45]) sphere(0.1, $fn = 8);
-    translate([-0.18, 0.08, 1]) sphere(0.11, $fn = 8);
-    translate([0.22, 0.14, 0.75]) sphere(0.1, $fn = 8);
-  }
-  limb([0, 0, 1.5], [0, 0, 1.62], 0.07, 0.06);
-  translate([0, -0.02, 1.73]) scale([0.1, 0.12, 0.14]) sphere(1, $fn = 10);
-  if (raised) {
-    limb([-0.2, 0, 1.48], [-0.33, -0.05, 1.78], 0.065, 0.055);
-    limb([-0.33, -0.05, 1.76], [-0.25, -0.12, 2.12], 0.055, 0.035);
-  } else {
-    limb([-0.22, 0, 1.46], [-0.33, -0.02, 1.15], 0.065, 0.055);
-    limb([-0.33, -0.02, 1.17], [-0.14, -0.16, 1], 0.05, 0.035);
-  }
-  limb([0.22, 0, 1.46], [0.33, 0, 1.17], 0.065, 0.055);
-  limb([0.33, 0, 1.18], [0.28, 0.02, 0.88], 0.05, 0.035);
 }
 
 // A rounded limb between two points

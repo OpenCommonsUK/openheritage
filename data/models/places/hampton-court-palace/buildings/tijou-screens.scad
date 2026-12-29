@@ -1,6 +1,6 @@
 use <openheritage-1.scad>
 
-// Jean Tijou's screens at the river end of the Privy Garden at Hampton Court Palace, with the statue of Apollo that they stand round.
+// Jean Tijou's screens at the river end of the Privy Garden at Hampton Court Palace.
 //
 // These are the six on the west side. The other six are in tijou-screens-east.scad, which is this turned over.
 //
@@ -10,7 +10,6 @@ use <openheritage-1.scad>
 IRON = "lead";           // painted pale grey
 GOLD = "gold-paint";
 STONE = "weathered-stone";
-MARBLE = "marble";
 ROUND = 21.6;            // the radius of the half circle
 PANEL = 2.4;             // the width of each gilded panel
 POST = 0.62;             // and of the open iron posts beside it
@@ -84,57 +83,8 @@ module post() {
 // One curling leaf of beaten iron, `long` from its foot at 0 to its tip
 module leaf_spray(long) scale(long) polygon([[0, 0], [0.3, 0.12], [0.16, 0.24], [0.36, 0.4], [0.16, 0.5], [0.26, 0.72], [0.02, 1], [-0.26, 0.7], [-0.14, 0.5], [-0.34, 0.38], [-0.14, 0.24], [-0.28, 0.1]]);
 
-// Apollo with one arm raised, on a grey stone pedestal
-material(STONE) {
-  box([-0.95, -0.95, -0.4], [0.95, 0.95, 0.12]);
-  box([-0.82, -0.82, 0.1], [0.82, 0.82, 0.28]);
-  box([-0.68, -0.68, 0.26], [0.68, 0.68, 1.62]);
-  box([-0.8, -0.8, 1.6], [0.8, 0.8, 1.78]);
-}
-material(MARBLE) translate([0, 0, 1.76]) rotate(180) figure(2.15, raised = true);
-
 // A flat scroll with fewer sides than usual, because there are so many here
 module curl(r, w = 0.045) {
   at = function (i, more) let (a = -90 + i * 52, k = r * (1 - 0.09 * i) + more) [k * cos(a), k * sin(a)];
   polygon(concat([for (i = [0 : 9]) at(i, w / 2)], [for (i = [9 : -1 : 0]) at(i, -w / 2)]));
-}
-
-// A standing marble figure about `high` tall. `raised` lifts the right arm.
-module figure(high, raised = false) scale(high / 1.9) {
-  turned([[0.36, 0], [0.36, 0.08], [0.3, 0.1]], 10);
-  limb([-0.1, 0, 0.1], [-0.12, -0.05, 0.55], 0.075, 0.1);
-  limb([-0.12, -0.05, 0.52], [-0.09, 0, 0.98], 0.09, 0.14);
-  limb([0.14, 0.08, 0.1], [0.12, 0, 0.55], 0.07, 0.1);
-  limb([0.12, 0, 0.52], [0.09, 0, 0.98], 0.09, 0.14);
-  limb([0.22, 0.14, 0.05], [0.24, 0.1, 0.95], 0.13, 0.09);         // the stump that holds it up
-  hull() {
-    translate([0, 0, 0.95]) scale([0.21, 0.15, 0.13]) sphere(1, $fn = 10);
-    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
-  }
-  hull() {
-    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
-    translate([0, 0, 1.45]) scale([0.23, 0.14, 0.1]) sphere(1, $fn = 10);
-  }
-  hull() {                                                            // the cloak over one shoulder
-    translate([0.17, 0.09, 1.45]) sphere(0.1, $fn = 8);
-    translate([-0.18, 0.08, 1]) sphere(0.11, $fn = 8);
-    translate([0.22, 0.14, 0.75]) sphere(0.1, $fn = 8);
-  }
-  limb([0, 0, 1.5], [0, 0, 1.62], 0.07, 0.06);
-  translate([0, -0.02, 1.73]) scale([0.1, 0.12, 0.14]) sphere(1, $fn = 10);
-  if (raised) {
-    limb([-0.2, 0, 1.48], [-0.33, -0.05, 1.78], 0.065, 0.055);
-    limb([-0.33, -0.05, 1.76], [-0.25, -0.12, 2.12], 0.055, 0.035);
-  } else {
-    limb([-0.22, 0, 1.46], [-0.33, -0.02, 1.15], 0.065, 0.055);
-    limb([-0.33, -0.02, 1.17], [-0.14, -0.16, 1], 0.05, 0.035);
-  }
-  limb([0.22, 0, 1.46], [0.33, 0, 1.17], 0.065, 0.055);
-  limb([0.33, 0, 1.18], [0.28, 0.02, 0.88], 0.05, 0.035);
-}
-
-// A rounded limb between two points
-module limb(from, to, low, high) hull() {
-  translate(from) sphere(low, $fn = 7);
-  translate(to) sphere(high, $fn = 7);
 }

@@ -123,6 +123,11 @@ module lion() material(CARVED) {
   translate([-1.05, 0.3, 0.2]) scale([0.12, 0.35, 0.1]) sphere(1, $fn = 8);
 }
 
+// Evergreen bushes on the garden side, which the survey shows on each side of the gate
+material("hedge") for (b = [[7.6, -3.4, 2.1, 6.6], [10.4, -3.2, 2.2, 6.4], [6.2, -5.4, 1.5, 3.4], [-8.2, -4.6, 1.2, 1.7], [-12.4, -4.4, 1.7, 3.2], [-15, -4.2, 1.6, 2.7]])
+  translate([b[0], b[1], -0.2]) for (k = [0 : 4]) rotate(k * 72 + b[0] * 40) translate([k == 0 ? 0 : b[2] * 0.42, 0, 0])
+    turned([[b[2] * 0.62, 0], [b[2] * 0.74, b[3] * 0.3], [b[2] * 0.66, b[3] * 0.58], [b[2] * 0.4, b[3] * (0.82 - k * 0.03)], [0.02, b[3] * (1 - k * 0.05)]], 9);
+
 // A flat iron scroll, `r` across from its middle, uncurling at the foot
 module scroll(r, w = 0.045) {
   n = r > 0.14 ? 10 : 5;

@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "apollo-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.33759879, 51.4011397]},
+  "properties": {
+    "name": "Statue of Apollo",
+    "ele": 7.15,
+    "description": "A marble statue with one arm raised, on a stone pedestal at the river end of the Privy Garden.",
+    "how": "From the laser survey: the place and the height. From photographs: the shape.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The folds of the cloak are simplified"}
+    },
+    "photos": ["commons-109171697", "commons-154244402"]
+  },
+  "model": {"file": "apollo-statue.scad", "turn": -8.3}
+}

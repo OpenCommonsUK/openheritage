@@ -235,14 +235,14 @@ module east_centre() let (bay = EAST / 23, long = 7 * bay) east_wall() translate
 // The middle of the south front, in paler stone, with lead statues of Mars and Hercules in front of its outer piers
 module south_centre() let (bay = 61.9 / 17, from = 41.1 + 7 * bay, long = 3 * bay) stand([from, S], [from + long, S]) {
   openings() {
-    material("cream-paint") box([-0.5, -0.35, -0.4], [long + 0.5, 0.1, 15.5]);
+    material("portland-stone") box([-0.5, -0.35, -0.4], [long + 0.5, 0.1, 15.5]);
     for (i = [0 : 2]) translate([(i + 0.5) * bay, -0.35, 0]) {
       translate([0, 0, 0.2]) opening("flat", 1.5, 3.4, depth = 0.3, fill = SASH, ring = STONE);
-      translate([0, 0, FIRST[0]]) opening("flat", WIDE + 0.1, FIRST[1], depth = 0.3, fill = SASH, ring = "cream-paint", ring_width = 0.3, proud = 0.15);
-      translate([0, 0, ATTIC[0] + 0.3]) opening("flat", WIDE, ATTIC[1] - 0.2, depth = 0.3, fill = SASH, ring = "cream-paint", ring_width = 0.26, proud = 0.1);
+      translate([0, 0, FIRST[0]]) opening("flat", WIDE + 0.1, FIRST[1], depth = 0.3, fill = SASH, ring = "portland-stone", ring_width = 0.3, proud = 0.15);
+      translate([0, 0, ATTIC[0] + 0.3]) opening("flat", WIDE, ATTIC[1] - 0.2, depth = 0.3, fill = SASH, ring = "portland-stone", ring_width = 0.26, proud = 0.1);
     }
   }
-  for (i = [0 : 3]) translate([i * bay, -0.95, 4.6]) column(7.75, "cream-paint");
+  for (i = [0 : 3]) translate([i * bay, -0.95, 4.6]) column(7.75, "portland-stone");
   material(STONE) {
     for (i = [0 : 3]) {
       box([i * bay - 0.68, -1.6, -0.4], [i * bay + 0.68, -0.3, 4.4]);
@@ -250,7 +250,7 @@ module south_centre() let (bay = 61.9 / 17, from = 41.1 + 7 * bay, long = 3 * ba
       box([i * bay - 0.85, -1.78, 4.35], [i * bay + 0.85, -0.3, 4.62]);
     }
   }
-  material("cream-paint") {
+  material("portland-stone") {
     box([-0.8, -1.65, 12.3], [long + 0.8, -0.3, 13.05]);
     box([-1, -1.95, 13.0], [long + 1, -0.3, 13.25]);
     for (i = [0, 2]) translate([(i + 0.5) * bay, -0.35, FIRST[0] + FIRST[1] + 0.32]) slab(0, 0.3) polygon([[-1.3, 0], [1.3, 0], [1.3, 0.15], [0, 0.8], [-1.3, 0.15]]);
@@ -308,4 +308,44 @@ module court_openings() for (side = [0 : 3]) {
       translate([0, 0, ATTIC[0]]) opening("flat", WIDE, ATTIC[1], fill = SASH, ring = STONE, sill = STONE);
     } else translate([0, 0, 4.85]) opening("flat", 1.4, 3.35, fill = SASH, ring = STONE, ring_width = 0.26);
   }
+}
+
+// A standing marble figure about `high` tall. `raised` lifts the right arm.
+module figure(high, raised = false) scale(high / 1.9) {
+  turned([[0.36, 0], [0.36, 0.08], [0.3, 0.1]], 10);
+  limb([-0.1, 0, 0.1], [-0.12, -0.05, 0.55], 0.075, 0.1);
+  limb([-0.12, -0.05, 0.52], [-0.09, 0, 0.98], 0.09, 0.14);
+  limb([0.14, 0.08, 0.1], [0.12, 0, 0.55], 0.07, 0.1);
+  limb([0.12, 0, 0.52], [0.09, 0, 0.98], 0.09, 0.14);
+  limb([0.22, 0.14, 0.05], [0.24, 0.1, 0.95], 0.13, 0.09);         // the stump that holds it up
+  hull() {
+    translate([0, 0, 0.95]) scale([0.21, 0.15, 0.13]) sphere(1, $fn = 10);
+    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
+  }
+  hull() {
+    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
+    translate([0, 0, 1.45]) scale([0.23, 0.14, 0.1]) sphere(1, $fn = 10);
+  }
+  hull() {                                                            // the cloak over one shoulder
+    translate([0.17, 0.09, 1.45]) sphere(0.1, $fn = 8);
+    translate([-0.18, 0.08, 1]) sphere(0.11, $fn = 8);
+    translate([0.22, 0.14, 0.75]) sphere(0.1, $fn = 8);
+  }
+  limb([0, 0, 1.5], [0, 0, 1.62], 0.07, 0.06);
+  translate([0, -0.02, 1.73]) scale([0.1, 0.12, 0.14]) sphere(1, $fn = 10);
+  if (raised) {
+    limb([-0.2, 0, 1.48], [-0.33, -0.05, 1.78], 0.065, 0.055);
+    limb([-0.33, -0.05, 1.76], [-0.25, -0.12, 2.12], 0.055, 0.035);
+  } else {
+    limb([-0.22, 0, 1.46], [-0.33, -0.02, 1.15], 0.065, 0.055);
+    limb([-0.33, -0.02, 1.17], [-0.14, -0.16, 1], 0.05, 0.035);
+  }
+  limb([0.22, 0, 1.46], [0.33, 0, 1.17], 0.065, 0.055);
+  limb([0.33, 0, 1.18], [0.28, 0.02, 0.88], 0.05, 0.035);
+}
+
+// A rounded limb between two points
+module limb(from, to, low, high) hull() {
+  translate(from) sphere(low, $fn = 7);
+  translate(to) sphere(high, $fn = 7);
 }
