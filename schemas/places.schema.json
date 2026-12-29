@@ -7,7 +7,7 @@
   "type": "object",
   "properties": {
     "type": {"const": "FeatureCollection"},
-    "format": {"const": 2, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
+    "format": {"const": 3, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "features": {
       "type": "array",
       "items": {
@@ -191,9 +191,13 @@
                 "uniqueItems": true,
                 "description": "Its own pages on the official websites of whoever runs it, the main one for visitors first. One page for each organisation, and not a home page or a page about a whole region. Leave out anything after a question mark."
               },
-              "listing": {"$ref": "common.json#/$defs/listing"},
-              "wikidata": {"$ref": "common.json#/$defs/wikidata"},
-              "osm": {"$ref": "common.json#/$defs/osm"},
+              "identifiers": {
+                "type": "array",
+                "items": {"$ref": "common.json#/$defs/identifier"},
+                "minItems": 1,
+                "uniqueItems": true,
+                "description": "Its ids in other lists: official registers first, then Wikidata and OpenStreetMap. Each says whose id it is in scheme, and official ones say what kind of entry it is in type."
+              },
               "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "Its Wikipedia article, tagged as in OpenStreetMap, such as en:Clumber Park."},
               "part_of": {
                 "$ref": "common.json#/$defs/slug",

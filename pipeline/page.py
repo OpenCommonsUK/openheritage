@@ -7,6 +7,7 @@ from shapely.geometry import shape
 
 from .dates import in_words
 from .markdown import as_html
+from .identifiers import as_tags
 from .outline import outline
 from .place import guesses, organisations
 from .scene import INSIDE
@@ -28,7 +29,7 @@ def make_page(place, scene):
         "other_names": facts.get("other_names", {}),
         "description": facts.get("description", ""),
         "websites": facts.get("websites", []),
-        "wikidata": facts.get("wikidata", ""),
+        "wikidata": as_tags(facts).get("wikidata", ""),
         "organisations": _organisations(facts),
         "location": place.facts["geometry"]["coordinates"],
         "extent": place.settings["extent"],

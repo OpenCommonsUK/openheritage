@@ -10,6 +10,7 @@ import shutil
 
 import numpy as np
 
+from .identifiers import with_urls
 from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
 from .place import DATA, guesses, organisations, place_list, read, read_package, sources_in
@@ -186,7 +187,7 @@ def _record(entry):
 
 def _with_names(facts):
     """A place's facts, with the names of who looks after it as well as their ids, so it can be read by itself."""
-    return facts | {"operator": [organisations()[slug]["name"] for slug in facts["organisations"]]}
+    return with_urls(facts) | {"operator": [organisations()[slug]["name"] for slug in facts["organisations"]]}
 
 
 def about(place):
