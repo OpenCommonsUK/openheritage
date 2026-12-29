@@ -12,6 +12,13 @@ from pipeline.place import PLACES, Place
 from pipeline.scene import Scene
 
 
+def pytest_collection_modifyitems(items):
+    """Side by side, the tests that need all of Clumber Park go to one computer core, so that it is only drawn once."""
+    for item in items:
+        if "clumber" in item.fixturenames and item.config.pluginmanager.hasplugin("xdist"):
+            item.add_marker(pytest.mark.xdist_group("clumber"))
+
+
 @pytest.fixture
 def zipped():
     """A function that makes a zip, as bytes, from names and what is in them."""

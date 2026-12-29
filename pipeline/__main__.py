@@ -593,8 +593,9 @@ def run_changed(options):
     found = changed.since(options.revision)
     print(f"Its own files: {', '.join(found['own']) or 'none'}")
     print(f"Something that it shares: {', '.join(found['others']) or 'none'}")
-    if found["landscape"]:
-        print(f"The code that makes landscapes: tried on {found['landscape']}")
+    smallest = changed.smallest() if found["tools"] else ""
+    if smallest:
+        print(f"The code that makes the {' and '.join(found['tools'])}: tried on {smallest}")
     print(f"To open on the map: {', '.join(found['maps']) or 'none'}")
     if options.outputs:
         groups = [
@@ -605,7 +606,9 @@ def run_changed(options):
         _output(
             options.outputs,
             shares=groups,
-            landscape=found["landscape"],
+            landscape=smallest,
+            steps={"landscape": "--no-photos", "photo": "photos"}[found["tools"][0]] if len(found["tools"]) == 1 else "",
+            site="yes" if found["site"] else "",
             maps=[" ".join(group) for group in changed.in_turn(found["maps"])],
         )
     return 0

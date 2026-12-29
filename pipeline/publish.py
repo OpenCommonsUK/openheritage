@@ -136,9 +136,9 @@ def waiting(source, slugs=None):
         made = about.get("made", {})
         if kinds := [kind for kind, written in changed.WRITTEN.items() if made.get(kind, {}).get("from") != written(slug)]:
             landscapes[slug] = kinds
-        elif made.get("model", {}).get("from") != changed.model(slug):
+        elif (model := made.get("model", {})).get("from") != changed.model(slug, model.get("plants", ())):
             models.append(slug)
-        if any(kind in made and made[kind]["tools"] != changed.tools(kind) for kind in SLOW):
+        if any(kind in made and made[kind]["tools"] != changed.tools(kind, slug) for kind in SLOW):
             old.append(slug)
     return {"landscapes": landscapes, "models": models, "old": old}
 
@@ -184,13 +184,23 @@ def publish_slow(bucket, slug):
 
 def _models(bucket, slug, found, made):
     """Build a place's models, and send them with whatever else was found."""
-    made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug)}}
+    plants = _plants(bucket, slug, found)
+    made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug, plants), "plants": plants}}
     build(slug)
     found = {**found, "model": models(slug)}
     folder = BUILD / slug / HISTORY
     before, _ = bucket.read(f"place/{slug}/{HISTORY}/{history.NAME}")
     history.write(folder, Place(PLACES / slug), before, _remade(bucket, slug, found) if before else [])
     return send(bucket, slug, {**found, HISTORY: files(folder)}, made)
+
+
+def _plants(bucket, slug, found):
+    """The kinds of plant in its landscape: the one that is sent now, or else the one that is already there."""
+    if "landscape" in found:
+        packed = json.loads((BUILD / slug / "landscape" / "plants.json").read_text(encoding="utf-8"))
+    else:
+        packed = bucket.read(f"place/{slug}/landscape/plants.json")[0]
+    return packed["kinds"] if packed else []
 
 
 def _remade(bucket, slug, found):
