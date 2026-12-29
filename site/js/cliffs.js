@@ -1,5 +1,6 @@
 // Cliffs, drawn from a height every metre over ground that is kept below them. The survey has nothing smaller, so the columns,
 // the broken rock between them, the stains and the ledges of grass are made up, to look like photographs of basalt.
+// So are the layers of mudstone, sandstone and the like, which look like photographs of the red cliffs of Devon.
 import * as THREE from '../lib/three.js';
 import { toFlat, unpack, json } from './frame.js';
 import { U, GLSL } from './light.js';
@@ -7,7 +8,8 @@ import { U, GLSL } from './light.js';
 const VS = `in vec4 aN,aC; in vec3 aE; uniform float uReach; out vec3 vP,vN,vE; out vec4 vC; out float vSplit,vBelow;
 void main(){ vP=position; vN=vec3(aN.xy,sqrt(max(.02,1.-dot(aN.xy,aN.xy)))); vC=aC; vE=aE; vSplit=aN.z; vBelow=aN.w*uReach; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
 // `vC` is the colour of the rock with sunlight already on it, and how much of the ground is rock. `vE` is the colour of the earth
-// and grass there. `vSplit` is 1 where the rock is all upright columns, about a half where some layers are, and 0 where none are.
+// and grass there. `vSplit` is 1 where the rock is all upright columns, about a half where some layers are,
+// a tenth where the rock lies in level beds and has no columns, and 0 where it is only broken.
 // `vBelow` is how many metres it is up to the top of a row of tall columns.
 const FS = `precision highp float; uniform float uWide; uniform vec2 uLean; in vec3 vP,vN,vE; in vec4 vC; in float vSplit,vBelow; out vec4 o;
 ${GLSL}
@@ -54,9 +56,16 @@ void main(){
   float lit=clamp((.42+max(dot(t,uSun),0.))/(.42+max(dot(n,uSun),0.)),.35,1.7);
   // Weather: dark and rusty streaks run down the face, and pale lichen grows in spots
   float streak=n3(vP*vec3(.7,.7,.05)), rust=smoothstep(.5,.85,n3(vP*vec3(.5,.5,.05)+11.))*smoothstep(.45,.75,n3(vP*.045+3.)), pale=smoothstep(.55,.75,fine*.55+mid*.45+(n3(vP*7.)-.5)*.3*close);
-  vec3 c=vC.rgb*mix(1.,lit,far)*(.62+.45*streak+.35*big);
+  // Mud and sand settled in level layers. Soft ones wear back and leave a line of shade below the hard ones
+  float soft=smoothstep(.04,.08,vSplit)*(1.-smoothstep(.12,.2,vSplit)), level=vP.z+2.5*n3(vec3(vP.xy*.015,3.))+.35*(mid-.5);
+  float thick=n3(vec3(vP.xy*.012,level*.75)), thin=n3(vec3(vP.xy*.03,level*2.6+20.)), under=n3(vec3(vP.xy*.03,level*2.6+20.45)), hairline=n3(vec3(vP.xy*.05,level*9.));
+  float runnel=n3(vec3(vP.xy*.45,level*.05)), wear=n3(vP*1.7+3.);
+  float bed=.62+.36*thick+.3*thin+.16*(hairline-.5)*near, slot=smoothstep(.05,.4,under-thin)*smoothstep(.3,.65,n3(vP*vec3(.12,.12,.4)+9.))*near;
+  vec3 worn=normalize(n+vec3(-n.y,n.x,0.)*(runnel-.5)*.7+vec3(0.,0.,(thin-under)*1.1)*near+(large.xyz*.45+(vec3(fine,wear,hairline)-.5)*.5)*near+small.xyz*.35*close);
+  lit=mix(lit,clamp((.42+max(dot(worn,uSun),0.))/(.42+max(dot(n,uSun),0.)),.45,1.5),soft); cracks*=1.-.72*soft; pale*=1.-.8*soft;
+  vec3 c=vC.rgb*mix(1.,lit,far)*mix(.62+.45*streak+.35*big,bed*(.86+.28*runnel)*(1.-.3*slot),soft);
   c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(.3,.1,close)*(large.x+small.y)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
-  c=mix(c,c*vec3(1.2,.98,.82),rust*.8); c=mix(c,dot(vC.rgb,vec3(.42))*vec3(1.18,1.17,1.1)*lit,pale*mix(.42,.3,columns));
+  c=mix(c,c*vec3(1.2,.98,.82),rust*mix(.8,.3,soft)); c=mix(c,dot(vC.rgb,vec3(.42))*vec3(1.18,1.17,1.1)*lit,pale*mix(.42,.3,columns));
   // Grass is tufted, and hangs over the rock below it with a line of shade
   float tuft=n3(vP*vec3(1.7,1.7,1.1))*.6+n3(vP*5.5)*.4; vec3 grass=vE*(.72+.5*tuft)*mix(1.,.72,smoothstep(.12,.32,bare)*near);
   o=vec4(haze(mix(grass,c,rock),vP),1.);

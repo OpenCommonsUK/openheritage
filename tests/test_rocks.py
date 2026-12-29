@@ -122,7 +122,10 @@ def test_a_band_of_another_rock_goes_before_the_cliff_that_it_is_in(cliff):
     cliff.place.rocks.insert(0, band)
     whose = cliffs.whose(cliff.place, cliff.box, 1)
     assert (whose[100, 20], whose[100, 80], whose[100, 150]) == (0, 1, -1)
-    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, [20, 80, 150]].tolist() == [0.5, 0, 0], "only basalt has columns"
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, [20, 80, 150]]== pytest.approx([0.5, 0.1, 0]), "chalk has layers"
+    cliff.place.rocks[1]["properties"]["rock"] = "residualMaterial"
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, 80] == 0, "and what is left of weathered rock has neither"
+    cliff.place.rocks[1]["properties"]["rock"] = "chalk"
     band["properties"]["width"] = 0.5
     assert cliffs.columnar(cliff.place, cliff.box, 1)[100, 20] == 1, "and here it is nothing else"
     painted = cliffs.paint(cliff.place, np.full((3, 200, 200), 0.5, "f4"), cliff.ground, cliff.box, 1)

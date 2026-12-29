@@ -26,16 +26,19 @@ COLOURS = {
 }  # fmt: skip
 REACH = 64  # metres above and below the top of a row of columns that the map is told of
 COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they cool
+LAYERS = {"sandstone", "limestone", "chalk", "mudstone", "conglomerate"}  # the ones that settled in level layers
+# How much of a cliff splits into columns, from 0 to 1. A little means that it is in layers instead
+SPLIT = dict.fromkeys(COLUMNS, 0.5) | dict.fromkeys(LAYERS, 0.1)
 
 
 def of(place):
-    """The outline of each cliff on the grid, with its colour, and how much of it splits into columns, from 0 to 1."""
+    """The outline of each cliff on the grid, with its colour, and its `SPLIT`."""
     cliffs = [rock["properties"] | {"shape": rock["geometry"]} for rock in place.rocks if rock["properties"]["kind"] == "cliff"]
     return [
         (
             transform(shape(cliff["shape"]), place.grid.to_grid),
             cliff.get("colour", COLOURS[cliff["rock"]]),
-            1 if "width" in cliff else 0.5 * (cliff["rock"] in COLUMNS),
+            1 if "width" in cliff else SPLIT.get(cliff["rock"], 0),
         )
         for cliff in cliffs
     ]
@@ -109,7 +112,7 @@ def write(job):
 
 
 def columnar(place, box, size):
-    """How much of the rock in each cell splits into columns, from 0 to 1."""
+    """How much of the rock in each cell splits into columns, from 0 to 1, or `SPLIT` for layers."""
     splits = np.array([split for *_, split in of(place)] + [0], "f4")  # the last one is for -1, outside them all
     return splits[whose(place, box, size)]
 

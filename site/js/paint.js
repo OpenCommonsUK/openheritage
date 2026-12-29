@@ -314,6 +314,28 @@ const P = {
       g.globalAlpha = 1;
     },
   ],
+  flint: [
+    1.6,
+    1.6,
+    (g, n) => {
+      g.fillStyle = '#75654f'; // the mortar, in the shade between them
+      g.fillRect(0, 0, n, n);
+      const rows = 17,
+        high = n / rows;
+      for (let row = 0; row < rows; row++)
+        for (let x = rnd() * high; x < n; ) {
+          const wide = high * (0.8 + rnd() * 0.8),
+            stone = rnd();
+          g.fillStyle = shade(stone < 0.6 ? '#a08a6c' : stone < 0.85 ? '#8d7f6b' : '#c3b496', 0.8 + rnd() * 0.35);
+          for (const left of [0, -n, n]) {
+            g.beginPath();
+            g.ellipse(left + x + wide / 2, (row + 0.5) * high, wide * 0.44, high * 0.41, (rnd() - 0.5) * 0.5, 0, 7);
+            g.fill();
+          }
+          x += wide;
+        }
+    },
+  ],
   thatch: [
     3,
     3,

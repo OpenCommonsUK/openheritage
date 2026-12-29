@@ -202,6 +202,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-timber` | Dark stained timber |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
+| `flint` | Flint cobbles laid in rows in brown mortar |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
