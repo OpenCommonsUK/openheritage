@@ -95,7 +95,12 @@ const CROWN = {
     ...ring(3, 0.3, 0.9, 0.34, 0.09, 0.4),
     ...ring(2, 0.6, 0.56, 0.28, 0.06, 0.9),
   ],
-  shrub: () => [[0, 0, 0.52, 0.66, 0.42], ...ring(5, 0.55, 0.42, 0.44, 0.34), ...ring(3, 0.3, 0.7, 0.4, 0.28)],
+  shrub: () => [
+    [0, 0, 0.52, 0.66, 0.42],
+    ...ring(5, 0.55, 0.42, 0.44, 0.34),
+    ...ring(3, 0.3, 0.7, 0.4, 0.28),
+    ...ring(7, 0.55, 0.06, 0.4, 0.2), // leaves down to the grass, or the bush hangs in the air
+  ],
   // A weeping willow: a round head, and long curtains that hang nearly to the ground
   willow: () => [[0, 0, 0.76, 0.6, 0.22], ...ring(6, 0.42, 0.72, 0.42, 0.2), ...ring(11, 0.76, 0.42, 0.22, 0.34)],
   goblet: () => [[0, 0, 0.72, 0.4, 0.18], ...ring(6, 0.62, 0.66, 0.36, 0.18)],
@@ -651,6 +656,7 @@ const LEAVES = [
     'bare-tall',
     'bare-round',
     'bare-shrub',
+    'sward',
   ],
   SEASONS = ['spring', 'summer', 'autumn', 'winter'],
   LEAF = Object.fromEntries(LEAVES.map((name, i) => [name, i])),

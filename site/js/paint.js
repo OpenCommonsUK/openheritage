@@ -2666,6 +2666,11 @@ const LEAVES = [
     const inside = (x, y) => Math.hypot((x - n / 2) / 0.48, (y - n * 0.55) / 0.53) < n || y > n * 0.8;
     for (let i = 0; i < 7; i++) twigs(g, n * (0.44 + rnd() * 0.12), n, -Math.PI / 2 + (i - 3) * 0.3, n * 0.2, 7, 0.02, inside);
   },
+  (g, n) => {
+    // rough grass: thin blades that lean out from the bottom
+    const greys = ['#8c8c8c', '#a8a8a8', '#c4c4c4', '#7c7c7c', '#dadada'];
+    tuft(g, n, greys, 0.3);
+  },
 ];
 export const leaves = (n) => {
   reseed(5);

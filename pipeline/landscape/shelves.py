@@ -27,11 +27,16 @@ ROOM = 12  # metres of the yard on every side of them
 YARD = 12  # metres. A building this close to those stands beside them, in a yard at the height of the rails
 LAKE = 2000  # square metres. Smaller pools are left as they are
 SHORE = 60  # metres from a lake over which the land comes back to the height that the map gives it
+STEEPEST = 1 / 50  # how much a railway falls for each metre along it, on the banks at the ends of a bridge
+REACH = 400  # metres from a bridge that its banks can go on
 UP, DOWN = 1.0, 0.7  # metres that a cutting rises, and a bank falls, for each metre out
 
 
-def shelved(ground, gaps, osm, box, size):
-    """The ground with lakes levelled, and shelves cut or banked up, wherever `gaps` says that no survey measured it."""
+def shelved(ground, gaps, osm, box, size, bridges=()):
+    """The ground with lakes levelled, and shelves cut or banked up, wherever `gaps` says that no survey measured it.
+
+    `bridges` are those of railways whose height is known: the line comes to them on banks.
+    """
     natural = ground
     ground = np.where(gaps, _lakes(ground, osm, box, size), ground).astype("f4")
     where, heights = [], []
@@ -61,6 +66,10 @@ def shelved(ground, gaps, osm, box, size):
                 if pad.intersects(station):
                     there |= contains_xy(pad, points[:, 0], points[:, 1])
             heights[there] = height
+    for bridge in bridges:
+        ends = np.array(osm.line(bridge["osm"]))[[0, -1]]
+        away = np.hypot(*(points[:, None] - ends).transpose(2, 0, 1)).min(axis=1)
+        heights = np.where(away < REACH, np.maximum(heights, bridge["height"] - away * STEEPEST), heights)
     rows, columns = shape_of(box, size)
     row = ((box[3] - points[:, 1]) / size).astype(int).clip(0, rows - 1)
     column = ((points[:, 0] - box[0]) / size).astype(int).clip(0, columns - 1)

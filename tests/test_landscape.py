@@ -341,7 +341,7 @@ def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(t
     assert east < 190103 and 3 < north - south < 5
 
 
-def _coarse(path, places, ways):
+def _coarse(path, places, ways, **more):
     """What `shelved` makes of a hillside that rises 30 m to the north, with these ways on it."""
     from pipeline.geo import BRITISH
     from pipeline.landscape.osm import Osm
@@ -355,7 +355,20 @@ def _coarse(path, places, ways):
     box = 190000, 780000, 190200, 780100
     nowhere = np.zeros(hillside.shape, bool)
     assert np.array_equal(shelved(hillside, nowhere, Osm(path, BRITISH), box, 1), hillside)  # a survey is left alone
-    return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1)
+    return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1, **more)
+
+
+def test_the_ground_is_banked_up_to_a_railway_bridge_whose_height_is_known(tmp_path):
+    pytest.importorskip("scipy")
+    line = [(5, 50), (100, 50), (150, 50), (195, 50)]
+    ways = [((0, 1), {"railway": "rail"}), ((1, 2), {"railway": "rail", "bridge": "viaduct"}), ((2, 3), {"railway": "rail"})]
+    natural, plain = _coarse(tmp_path / "osm.json", line, ways)
+    _, banked = _coarse(tmp_path / "osm.json", line, ways, bridges=[{"osm": "w2", "height": 25}])
+    assert plain[50, 98] == pytest.approx(natural[50, 98], abs=1)
+    assert banked[50, 98] == pytest.approx(25, abs=0.5)
+    assert banked[50, 20] == pytest.approx(25 - 80 / 50, abs=0.5)  # it falls away gently along the line
+    assert banked[50, 125] == natural[50, 125]  # and not under the middle of the bridge
+
 
 
 def test_a_station_is_level_where_only_a_coarse_map_has_heights(tmp_path):
