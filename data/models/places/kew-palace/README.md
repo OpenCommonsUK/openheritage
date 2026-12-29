@@ -9,7 +9,6 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Name | File | Ids |
 | --- | --- | --- |
 | 1 and 2 Kew Cottages | [kew-cottages](buildings/kew-cottages.geojson) | [w1212388338](https://www.openstreetmap.org/way/1212388338), [w119092409](https://www.openstreetmap.org/way/119092409), [NHLE 1251793](https://historicengland.org.uk/listing/the-list/list-entry/1251793), [Q27082383](https://www.wikidata.org/wiki/Q27082383) |
-| Churchyard wall | [churchyard-wall](buildings/churchyard-wall.geojson) | [w864162388](https://www.openstreetmap.org/way/864162388) |
 | Davies Alpine House | [davies-alpine-house](buildings/davies-alpine-house.geojson) | [w55944786](https://www.openstreetmap.org/way/55944786), [Q120490829](https://www.wikidata.org/wiki/Q120490829) |
 | Garden house | [garden-house](buildings/garden-house.geojson) | [w119092415](https://www.openstreetmap.org/way/119092415) |
 | Gazebo on the mount | [garden-gazebo](buildings/garden-gazebo.geojson) | [w1212412239](https://www.openstreetmap.org/way/1212412239) |
@@ -23,6 +22,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Princess of Wales Conservatory | [princess-of-wales-conservatory](buildings/princess-of-wales-conservatory.geojson) | [w4805797](https://www.openstreetmap.org/way/4805797), [Q126428116](https://www.wikidata.org/wiki/Q126428116) |
 | Royal Kitchens | [royal-kitchens](buildings/royal-kitchens.geojson) | [w119092417](https://www.openstreetmap.org/way/119092417), [NHLE 1263074](https://historicengland.org.uk/listing/the-list/list-entry/1263074), [Q17528054](https://www.wikidata.org/wiki/Q17528054) |
 | St Anne's Church | [st-annes-church](buildings/st-annes-church.geojson) | [w56046748](https://www.openstreetmap.org/way/56046748), [NHLE 1194022](https://historicengland.org.uk/listing/the-list/list-entry/1194022), [Q7586996](https://www.wikidata.org/wiki/Q7586996) |
+| St Anne's churchyard | [churchyard](buildings/churchyard.geojson) | [w942150887](https://www.openstreetmap.org/way/942150887) |
 | Statues of the Queen's Garden | [garden-statues](buildings/garden-statues.geojson) |  |
 | Sundial | [sundial](buildings/sundial.geojson) | [n1351168556](https://www.openstreetmap.org/node/1351168556), [NHLE 1251794](https://historicengland.org.uk/listing/the-list/list-entry/1251794), [Q27082384](https://www.wikidata.org/wiki/Q27082384) |
 | The Hive | [the-hive](buildings/the-hive.geojson) | [w491130274](https://www.openstreetmap.org/way/491130274), [Q124784386](https://www.wikidata.org/wiki/Q124784386) |

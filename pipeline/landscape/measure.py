@@ -56,7 +56,7 @@ ROOFS = {
     "glass": "glass",
     "thatch": "thatch",
 }
-SHEDS = ("shed", "garage", "garages", "hut", "cabin", "carport", "boathouse", "stable")
+SHEDS = ("shed", "garage", "garages", "hut", "cabin", "carport", "boathouse", "houseboat", "stable")
 FACTORIES = ("industrial", "warehouse", "farm_auxiliary", "barn", "hangar", "retail", "supermarket")
 SHOPS = ("retail", "supermarket")  # sheds too, but not where they touch others or have courtyards, as in a town
 WORSHIP = ("church", "chapel", "cathedral", "religious", "temple", "mosque", "synagogue")  # bellcotes, but rarely chimneys
@@ -513,7 +513,8 @@ def _chimneys(block, back):
 def _materials(outline, tags, usual):
     """What the walls and roof are made of: from OpenStreetMap, or what is usual at the place."""
     big = tags["building"] in FACTORIES and outline.area > 250
-    walls = "metal" if big else "wood" if outline.area < 25 else usual.get("walls", "brick")
+    small = outline.area < 25 or tags["building"] == "houseboat"
+    walls = "metal" if big else "wood" if small else usual.get("walls", "brick")
     roof = "metal" if big else usual.get("roof", "slate")
     return WALLS.get(tags.get("building:material"), walls), ROOFS.get(tags.get("roof:material"), roof)
 

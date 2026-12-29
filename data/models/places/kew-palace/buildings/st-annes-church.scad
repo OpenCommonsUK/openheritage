@@ -1,6 +1,6 @@
 // St Anne's Church. Lengths are in metres, and zero is 5.7 m above sea level. x runs along the church towards the altar.
 // The plan and every height are from the points of the laser surveys of 2018 and 2021. The windows, the portico, the turret and
-// the east end are drawn from photographs of the south-west corner and the east end. No photograph shows the north side, which
+// the east end are drawn from photographs of the north-west corner and the east end. No photograph shows the south side, which
 // is taken to have the same windows.
 
 use <openheritage-1.scad>
@@ -24,7 +24,9 @@ module west(y) translate([ENDS[0], y, 0]) rotate(-90) children();
 module east(y, x = ENDS[1]) translate([x, y, 0]) rotate(90) children();
 
 // A tall window with a red brick surround and pieces of stone
-module tall(blind = false) translate([0, 0, 0.75]) opening("round", 1.5, 3.75, depth = blind ? 0.12 : 0.3, fill = blind ? BRICK : "leaded-window", sides = RED, sill = STONE);
+module tall(blind = false) translate([0, 0, 0.75]) opening("round", 1.5, 3.75, depth = blind ? 0.12 : 0.3, fill = blind ? BRICK : "black-iron", sides = RED, sill = STONE);
+// Glazing bars, in front of glass that looks dark from outside
+module bars() material("lead") translate([0, 0.26, 0.75]) slab(0.03) intersection() { arch("round", 1.5, 3.75); union() { for (x = [-0.5 : 0.25 : 0.5]) translate([x - 0.015, 0]) square([0.03, 4]); for (z = [0.3 : 0.3 : 3.6]) translate([-1, z]) square([2, 0.03]); } }
 module dressing(low = 0.65) {
   material(RED) slab(0.02, 0.05) difference() { translate([0, low]) arch("round", 2.3, 4.9 - low); translate([0, 0.4]) arch("round", 1.5, 4.1); }
   material(STONE) { box([-0.13, -0.1, 4.45], [0.13, 0, 5.05]); for (s = [-1, 1]) box([s * 0.98 - 0.25, -0.08, 3.65], [s * 0.98 + 0.25, 0, 3.82]); }
@@ -40,10 +42,10 @@ openings() {
   for (y = [MIDDLE - 6.5, MIDDLE + 6.5]) west(y) tall(true);
   for (y = [-7.6, 4.9]) east(y) tall();
 }
-for (x = WINDOWS) south(x) dressing();
-for (x = [for (w = WINDOWS) if (w < 5) w]) north(x) dressing();
+for (x = WINDOWS) south(x) { dressing(); bars(); }
+for (x = [for (w = WINDOWS) if (w < 5) w]) north(x) { dressing(); bars(); }
 for (y = [MIDDLE - 6.5, MIDDLE + 6.5]) west(y) dressing();
-for (y = [-7.6, 4.9]) east(y) dressing();
+for (y = [-7.6, 4.9]) east(y) { dressing(); bars(); }
 // Red strips at the corners, and a stone string and coping
 module strip_of(x) for (s = [0, 1]) translate([x, s ? SIDES[1] : SIDES[0], 0]) box([-0.35, -0.06, -0.5], [0.35, 0.06, PARAPET - 0.1]);
 material(RED) {
@@ -65,8 +67,8 @@ material("slate") translate([ENDS[0] + 0.3, MIDDLE, 0]) rotate([90, 0, 90]) line
 module middle_front() translate([0, 0, 0]) children();
 openings() {
   translate([ENDS[0] - 0.05, MIDDLE, 0]) house([0, -FRONT_HALF], [FRONT_END - ENDS[0], FRONT_HALF], FRONT_EAVES, FRONT_RIDGE, walls = BRICK, roof = "slate", overhang = 0.1);
-  translate([-0.05, 0, 0]) west(MIDDLE) translate([0, 0, 5]) opening("round", 1.1, 2.6, depth = 0.3, fill = "leaded-window", sides = STONE, ring = STONE, ring_width = 0.22);
-  for (s = [-1, 1]) translate([-0.05, 0, 0]) west(MIDDLE + s * 2.3) translate([0, 0, 5]) opening("flat", 0.8, 2.1, depth = 0.3, fill = "leaded-window", sides = STONE, ring = STONE, ring_width = 0.18);
+  translate([-0.05, 0, 0]) west(MIDDLE) translate([0, 0, 5]) opening("round", 1.1, 2.6, depth = 0.3, fill = "black-iron", sides = STONE, ring = STONE, ring_width = 0.22);
+  for (s = [-1, 1]) translate([-0.05, 0, 0]) west(MIDDLE + s * 2.3) translate([0, 0, 5]) opening("flat", 0.8, 2.1, depth = 0.3, fill = "black-iron", sides = STONE, ring = STONE, ring_width = 0.18);
   for (y = [-2.4, 0, 2.4]) translate([-0.05, 0, 0]) west(MIDDLE + y) opening("flat", 1.2, 2.9, depth = 0.25, fill = "blue-grey-paint", sides = STONE, ring = STONE, ring_width = 0.2);
 }
 translate([ENDS[0] - 0.05, MIDDLE, 0]) {
@@ -110,8 +112,13 @@ translate([TURRET[0], TURRET[1], 0]) {
       for (a = [0 : 45 : 315]) material(STONE) rotate(a + 22.5) translate([1.6, 0, 19.75 - SEA]) rotate(90) translate([0, -0.05, 0]) slab(0.35, 0.3) arch("round", 0.55, 2.05);
     }
   }
-  material("louvres") translate([0, 0, 19.6 - SEA]) rotate(22.5) cylinder(r = 1.33, h = 2.3, $fn = 8);
-  for (a = [0 : 90 : 270]) rotate(a) translate([0, -1.5, 18.35 - SEA]) material("clock-face") slab(0.02, 0.05) circle(0.68, $fn = 28);
+  material("louvres") translate([0, 0, 19.6 - SEA]) rotate(22.5) cylinder(r = 1.41, h = 2.3, $fn = 8);
+  for (a = [0 : 90 : 270]) rotate(a) translate([0, -1.5, 18.35 - SEA]) {
+    material("black-iron") slab(0.02, 0.05) circle(0.68, $fn = 28);
+    material("gold-paint") { slab(0.02, 0.07) difference() { circle(0.66, $fn = 28); circle(0.6, $fn = 28); }
+      for (h = [0 : 30 : 330]) slab(0.02, 0.07) rotate(h) translate([-0.03, 0.42]) square([0.06, 0.15]);
+      slab(0.02, 0.08) { rotate(-50) translate([-0.03, 0]) square([0.06, 0.32]); rotate(60) translate([-0.02, 0]) square([0.04, 0.48]); } }
+  }
   translate([0, 0, 22.35 - SEA]) {
     material(COPPER) turned([[1.6, 0], [1.42, 0.12], [1.36, 0.6], [1.15, 1.15], [0.75, 1.65], [0.25, 2], [0.12, 2.15], [0.12, 2.3]], 16);
     material(COPPER) translate([0, 0, 2.45]) sphere(0.25, $fn = 14);
@@ -130,31 +137,56 @@ translate([APSE[0], APSE[1], 0]) {
   material("lead") translate([0, 0, 11.9]) rotate(22.5) cylinder(r1 = 4.6, r2 = 0.4, h = 1.45, $fn = 8);
   for (a = [0 : 45 : 315]) rotate(a) translate([0, -4.45 * cos(22.5), 0]) {
     material(RED) slab(0.02, 0.06) translate([0, 9.75]) arch("round", 2.6, 1.3);
-    material("leaded-window") slab(0.02, 0.09) translate([0, 9.75]) arch("round", 1.8, 0.9);
+    material("black-iron") slab(0.02, 0.09) translate([0, 9.75]) arch("round", 1.8, 0.9);
     material(RED) for (s = [-1, 1]) box([s * 1.55 - 0.2, -0.05, 9.4], [s * 1.55 + 0.2, 0.05, 11.6]);
   }
   rotate(90) translate([0, -4.45 * cos(22.5) - 0.1, 0]) material(STONE) slab(1.5, 0.35) polygon([[-1.9, 11.85], [1.9, 11.85], [0, 12.75]]);
+  rotate(90) translate([0, -4.45 * cos(22.5) - 0.44, 0]) material("carved-stone") slab(0.02, 0.05) polygon([[-1.3, 11.95], [1.3, 11.95], [0, 12.55]]);
   material(COPPER) translate([4.2, 0, 12.7]) { box([-0.05, -0.05, 0], [0.05, 0.05, 1.5]); box([-0.05, -0.4, 0.9], [0.05, 0.4, 1]); }
 }
 material(BRICK) box([ENDS[1] - 0.2, -5.6, -0.6], [22.4, 1.6, 13.4 - SEA]);
 material(RED) for (y = [-5.4, 1.4]) box([22, y - 0.3, -0.5], [22.47, y + 0.3, 13.3 - SEA]);
 material(STONE) { box([ENDS[1] - 0.1, -5.75, 13.4 - SEA], [22.6, 1.75, 13.6 - SEA]);
-  translate([22.4, -2, 13.6 - SEA]) rotate(90) slab(0.6, 0.15) intersection() { scale([1, 0.45]) circle(3.1, $fn = 32); translate([-4, 0]) square([8, 3]); } }
+}
+// A low curved gable over it, brick inside a stone edge, and a red arch in the wall below
+module low_arch(r) intersection() { translate([0, -0.2]) scale([1, 0.42]) circle(r, $fn = 40); translate([-4, 0]) square([8, 3]); }
+translate([22.4, -2, 13.6 - SEA]) rotate(90) {
+  material(STONE) slab(0.6, 0.18) difference() { low_arch(3.2); low_arch(2.75); }
+  material(BRICK) slab(0.6, 0.05) low_arch(2.8);
+  material(RED) translate([0, 0, -1.9]) slab(0.02, 0.07) difference() { scale([1, 0.55]) circle(2.6, $fn = 40); scale([1, 0.5]) circle(2, $fn = 40); translate([-4, -4]) square([8, 4]); }
+}
+// Stone scrolls where the high middle meets the lower walls
+for (s = [-1, 1]) translate([ENDS[1] + 0.05, -2 + s * 4.05, PARAPET + 0.12]) rotate(90) material(STONE) slab(0.35) {
+  translate([s * 0.35, 0.3]) circle(0.3, $fn = 16);
+  polygon([[-s * 0.45, 0], [s * 0.4, 0], [s * 0.05, 0.6], [-s * 0.45, 1.3]]);
+}
 material("lead") box([ENDS[1], -5.6, 13.55 - SEA], [22, 1.6, 13.7 - SEA]);
 translate([24.3, -2, 0]) {
   material(STONE) translate([0, 0, -0.6]) cylinder(r = 2.75, h = 1.4, $fn = 32);
   material(RED) translate([0, 0, 0.7]) cylinder(r = 2.6, h = 2.7, $fn = 32);
   material(STONE) translate([0, 0, 3.15]) turned([[2.65, 0], [2.68, 0.5], [2.9, 0.62], [2.9, 0.75], [2.6, 0.8]], 32);
-  material("lead") translate([0, 0, 3.9]) dome(2.6, 1.6, sides = 24);
-  material("lead") for (a = [0 : 45 : 315]) rotate(a) for (i = [0 : 5]) let (t = 6 + i * 13) translate([2.6 * cos(t), 0, 3.9 + 1.6 * sin(t)]) sphere(0.11, $fn = 6);
-  material("gold-paint") translate([0, 0, 5.45]) { turned([[0.12, 0], [0.2, 0.2], [0.08, 0.35], [0.14, 0.5], [0.04, 0.65], [0.03, 1.1]], 10); box([-0.03, -0.2, 0.85], [0.03, 0.2, 0.92]); }
+  material("lead") translate([0, 0, 3.9]) dome(2.6, 2.3, sides = 32);
+  material("lead") for (a = [0 : 45 : 315]) rotate(a) for (i = [0 : 12]) let (t = 5 + i * 6) translate([2.6 * cos(t), 0, 3.9 + 2.3 * sin(t)]) sphere(0.09, $fn = 6);
+  material("gold-paint") translate([0, 0, 6.15]) { turned([[0.12, 0], [0.2, 0.2], [0.08, 0.35], [0.14, 0.5], [0.04, 0.65], [0.03, 1.1]], 10); box([-0.03, -0.2, 0.85], [0.03, 0.2, 0.92]); }
   for (a = [30, 90, 150]) rotate(a) translate([0, -2.6, 0.8]) material(STONE) {
     slab(0.1, 0.12) difference() { arch("round", 1.05, 2.4); translate([0, 0.1]) arch("round", 0.65, 2.05); }
     slab(0.1, 0.03) arch("round", 0.8, 2.2);
+    for (s = [-1, 1]) box([s * 0.44 - 0.1, -0.18, 0], [s * 0.44 + 0.1, 0, 1.8]);
+    box([-0.62, -0.2, 1.75], [-0.28, 0, 1.9]); box([0.28, -0.2, 1.75], [0.62, 0, 1.9]);
+    translate([0, -0.04, 1.85]) scale([1, 0.4, 0.8]) sphere(0.26, $fn = 12);
   }
 }
 
 // The hall on the north side, and the south porch
-house([7.4, SIDES[1] - 0.1], [19.1, 19.2], 10 - SEA, 11.75 - SEA, walls = BRICK, roof = "slate", along = "y");
+HALL_WINDOWS = [9.4, 12.6, 15.8];
+openings() {
+  house([7.4, SIDES[1] - 0.1], [19.1, 19.2], 10 - SEA, 11.75 - SEA, walls = BRICK, roof = "slate", along = "y");
+  for (y = HALL_WINDOWS) { translate([7.4, y, 0.9]) rotate(-90) opening("round", 1.15, 2.2, fill = "sash-window", sides = RED); translate([19.1, y, 0.9]) rotate(90) opening("round", 1.15, 2.2, fill = "sash-window", sides = RED); }
+}
+for (y = HALL_WINDOWS, s = [0, 1]) translate([s ? 19.1 : 7.4, y, 0.9]) rotate(s ? 90 : -90) {
+  material(RED) slab(0.02, 0.05) difference() { translate([0, 1.25]) arch("round", 1.8, 1.3); arch("round", 1.15, 2.2); }
+  material(STONE) box([-0.1, -0.09, 2.15], [0.1, 0, 2.6]);
+}
+material(RED) for (x = [7.4, 19.1], y = [18.9, 11, 14.2, 7.6]) box([x - 0.05, y - 0.25, -0.5], [x + 0.05, y + 0.25, 10 - SEA - 0.1]);
 material(BRICK) box([8.6, -13, -0.6], [11.8, SIDES[0] + 0.1, 9.8 - SEA]);
 material("lead") box([8.5, -13.1, 9.75 - SEA], [11.9, SIDES[0] + 0.1, 9.9 - SEA]);

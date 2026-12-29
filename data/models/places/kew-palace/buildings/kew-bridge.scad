@@ -3,7 +3,8 @@
 // The line, the width and the curve of the road are from the laser survey. The three spans are the ones that Structurae gives,
 // 35.36, 40.54 and 35.36 m, and the list entry says that they are half ellipses of granite, with rusticated stones round them
 // and a bracketed cornice under the parapet. The ends of the piers, the carved shields, the lamps, the parapet and the ribs of the
-// approach walls are drawn from four photographs, one of which shows an arched green door under the approach at Kew.
+// approach walls are drawn from four photographs, one of which shows an arched door under the approach at Kew. It is left out, because the ground of the map
+// is too high there.
 
 use <openheritage-1.scad>
 
@@ -20,7 +21,6 @@ SIDE = 35.36 / 2;
 SPRING = 0.6;              // the arches begin just above the water
 ARCHES = [[-MIDDLE - PIER - SIDE, SIDE, 6.9], [0, MIDDLE, 7.8], [MIDDLE + PIER + SIDE, SIDE, 6.9]];  // middle, half its width, and rise
 PIERS = [-MIDDLE - PIER / 2, MIDDLE + PIER / 2];
-DOOR = -116;  DOOR_SIDE = -1;
 CORNICE = 0.45;
 PARAPET = 1.15;
 
@@ -78,10 +78,10 @@ material("granite") {
 }
 // The carved shields over the piers, much simpler than the carving
 for (x = PIERS, turn = [0, 180]) rotate(turn) translate([turn ? -x : x, -HALF_WIDTH, 5.4]) material("granite") {
-  translate([0, -0.1, 0]) scale([0.95, 0.4, 1.35]) sphere(1, $fn = 16);
+  translate([0, -0.1, 0]) scale([1.25, 0.4, 1.3]) sphere(1, $fn = 16);
   translate([0, -0.1, 1.55]) scale([0.8, 0.45, 0.45]) sphere(1, $fn = 12);
-  for (s = [-1, 1]) translate([s * 0.95, -0.05, -0.1]) scale([0.4, 0.35, 1.1]) sphere(1, $fn = 10);
-  translate([0, -0.05, -1.5]) scale([0.5, 0.35, 0.6]) sphere(1, $fn = 10);
+  for (s = [-1, 1]) translate([s * 1.4, -0.05, 0]) scale([0.4, 0.35, 1.15]) sphere(1, $fn = 10);
+  translate([0, -0.05, -1.35]) scale([0.9, 0.35, 0.4]) sphere(1, $fn = 10);
 }
 // The lamps over the middle of each arch: three lanterns on an iron column
 module lantern() {
@@ -95,11 +95,6 @@ for (a = ARCHES, s = [-1, 1]) translate([a[0], s * (HALF_WIDTH - 0.1), road(a[0]
   }
   translate([0, 0, 3.55]) lantern();
   for (t = [-0.62, 0.62]) translate([t, 0, 2.85]) lantern();
-}
-// The door under the approach at Kew
-translate([DOOR, DOOR_SIDE * HALF_WIDTH, 3.3]) rotate(DOOR_SIDE > 0 ? 180 : 0) {
-  material("granite") slab(0.02, 0.12) difference() { arch("round", 2.9, 3.3); arch("round", 2.1, 2.9); }
-  material("verdigris") slab(0.02, 0.06) arch("round", 2.1, 2.9);
 }
 material("paving") for (s = [-1, 1]) translate([0, s * (HALF_WIDTH - 2), 0]) upright(1.65) strip(-0.1, 0.2);
 material("concrete") upright(HALF_WIDTH - 3.6) strip(-0.1, 0.08);

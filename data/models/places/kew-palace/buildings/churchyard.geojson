@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard",
+  "geometry": {"type": "Point", "coordinates": [-0.28787536, 51.48380389]},
+  "properties": {
+    "name": "St Anne's churchyard",
+    "osm": "w942150887",
+    "building": "wall",
+    "ele": 5.7,
+    "how": "The wall follows the edge of the churchyard on OpenStreetMap. Its height, the brown brick and the kinds of grave are drawn from two photographs. The places of the headstones are a guess.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "Where each headstone stands"}
+    },
+    "photos": ["commons-118107156", "commons-115649603"]
+  },
+  "model": {
+    "file": "churchyard.scad",
+    "turn": 12,
+    "parts": [{"id": "wall", "name": "Wall"}, {"id": "graves", "name": "Headstones"}, {"id": "tombs", "name": "Tombs"}]
+  }
+}

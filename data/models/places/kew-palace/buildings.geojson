@@ -22316,8 +22316,7 @@
         "ele": 1.91,
         "height": 4.35,
         "roof:shape": "flat",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "lead"
       }
     },
@@ -23343,10 +23342,8 @@
         "roof:shape": "skillion",
         "roof:height": 1.12,
         "roof:direction": 34.7,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23362,16 +23359,9 @@
         "height": 3.22,
         "roof:shape": "gabled",
         "roof:height": 1.1,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29968903, 51.48459729]},
-      "properties": {"osm": "w878873164", "building:part": "chimney", "ele": 2.02, "min_height": 1.63, "height": 3.98}
     },
     {
       "type": "Feature",
@@ -23383,14 +23373,12 @@
         "osm": "w878873165",
         "building:part": "yes",
         "ele": 3.57,
-        "height": 6.4,
+        "height": 4.0,
         "roof:shape": "gabled",
         "roof:height": 1.6,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23403,14 +23391,12 @@
         "osm": "w880547352",
         "building:part": "yes",
         "ele": 3.64,
-        "height": 6.4,
+        "height": 4.0,
         "roof:shape": "gabled",
         "roof:height": 1.6,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23423,12 +23409,11 @@
         "osm": "w880547352",
         "building:part": "yes",
         "ele": 3.91,
-        "height": 5.52,
+        "height": 3.12,
         "roof:shape": "gabled",
         "roof:height": 0.72,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
     },
@@ -23586,14 +23571,12 @@
         "osm": "w880811738",
         "building:part": "yes",
         "ele": 3.14,
-        "height": 6.24,
+        "height": 3.84,
         "roof:shape": "gabled",
         "roof:height": 1.44,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23606,12 +23589,11 @@
         "osm": "w880811738",
         "building:part": "yes",
         "ele": 3.15,
-        "height": 5.52,
+        "height": 3.12,
         "roof:shape": "gabled",
         "roof:height": 0.72,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
     },
@@ -23625,14 +23607,12 @@
         "osm": "w880811739",
         "building:part": "yes",
         "ele": 3.44,
-        "height": 6.4,
+        "height": 4.0,
         "roof:shape": "gabled",
         "roof:height": 1.6,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23645,12 +23625,11 @@
         "osm": "w880811739",
         "building:part": "yes",
         "ele": 3.47,
-        "height": 5.52,
+        "height": 3.12,
         "roof:shape": "gabled",
         "roof:height": 0.72,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
     },
@@ -23664,14 +23643,12 @@
         "osm": "w880811740",
         "building:part": "yes",
         "ele": 3.52,
-        "height": 6.32,
+        "height": 3.92,
         "roof:shape": "gabled",
         "roof:height": 1.52,
         "source:height": "assumed",
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23688,16 +23665,9 @@
         "roof:shape": "skillion",
         "roof:height": 1.06,
         "roof:direction": 215.7,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29923384, 51.48420809]},
-      "properties": {"osm": "w880811741", "building:part": "chimney", "ele": 2.74, "min_height": 1.5, "height": 3.81}
     },
     {
       "type": "Feature",
@@ -23713,10 +23683,8 @@
         "roof:shape": "skillion",
         "roof:height": 1.53,
         "roof:direction": 209.0,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23732,15 +23700,9 @@
         "height": 3.45,
         "roof:shape": "gabled",
         "roof:height": 0.87,
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29911206, 51.4841924]},
-      "properties": {"osm": "w880811742", "building:part": "chimney", "ele": 2.07, "min_height": 2.27, "height": 5.05}
     },
     {
       "type": "Feature",
@@ -23754,10 +23716,8 @@
         "ele": 2.42,
         "height": 2.37,
         "roof:shape": "flat",
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "lead",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "lead"
       }
     },
     {
@@ -23774,20 +23734,9 @@
         "roof:shape": "skillion",
         "roof:height": 0.67,
         "roof:direction": 225.7,
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29898009, 51.48468325]},
-      "properties": {"osm": "w880811743", "building:part": "chimney", "ele": 2.42, "min_height": 1.87, "height": 4.19}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29894869, 51.4846622]},
-      "properties": {"osm": "w880811743", "building:part": "chimney", "ele": 2.42, "min_height": 1.87, "height": 3.57}
     },
     {
       "type": "Feature",
@@ -23807,8 +23756,7 @@
         "ele": 2.39,
         "height": 2.68,
         "roof:shape": "flat",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "lead"
       }
     },
@@ -23825,10 +23773,8 @@
         "height": 3.18,
         "roof:shape": "gabled",
         "roof:height": 0.72,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23843,8 +23789,7 @@
         "ele": 2.57,
         "height": 2.41,
         "roof:shape": "flat",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "lead"
       }
     },
@@ -23865,8 +23810,7 @@
         "ele": 2.52,
         "height": 2.05,
         "roof:shape": "flat",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "lead"
       }
     },
@@ -23883,10 +23827,8 @@
         "height": 2.55,
         "roof:shape": "gabled",
         "roof:height": 0.85,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23903,20 +23845,9 @@
         "roof:shape": "skillion",
         "roof:height": 1.23,
         "roof:direction": 41.4,
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29854845, 51.48475814]},
-      "properties": {"osm": "w880811747", "building:part": "chimney", "ele": 2.39, "min_height": 1.2, "height": 3.3}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29855964, 51.48477371]},
-      "properties": {"osm": "w880811747", "building:part": "chimney", "ele": 2.39, "min_height": 1.2, "height": 3.3}
     },
     {
       "type": "Feature",
@@ -23931,10 +23862,8 @@
         "height": 2.58,
         "roof:shape": "gabled",
         "roof:height": 0.69,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -23951,20 +23880,9 @@
         "roof:shape": "gabled",
         "roof:height": 0.81,
         "roof:orientation": "across",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29851842, 51.48472934]},
-      "properties": {"osm": "w880811748", "building:part": "chimney", "ele": 2.37, "min_height": 1.38, "height": 3.33}
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29856081, 51.48477469]},
-      "properties": {"osm": "w880811748", "building:part": "chimney", "ele": 2.37, "min_height": 1.38, "height": 3.33}
     },
     {
       "type": "Feature",
@@ -23980,10 +23898,8 @@
         "roof:shape": "skillion",
         "roof:height": 1.8,
         "roof:direction": 311.1,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {
@@ -24000,15 +23916,9 @@
         "roof:shape": "skillion",
         "roof:height": 1.79,
         "roof:direction": 131.1,
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "slate"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {"type": "Point", "coordinates": [-0.29836005, 51.48479939]},
-      "properties": {"osm": "w880811749", "building:part": "chimney", "ele": 2.36, "min_height": 1.08, "height": 4.13}
     },
     {
       "type": "Feature",
@@ -24028,8 +23938,7 @@
         "ele": 2.23,
         "height": 2.6,
         "roof:shape": "flat",
-        "building:material": "brick",
-        "windows": "yes",
+        "building:material": "wood",
         "roof:material": "lead"
       }
     },
@@ -24046,10 +23955,8 @@
         "height": 5.38,
         "roof:shape": "gabled",
         "roof:height": 0.51,
-        "building:material": "brick",
-        "windows": "yes",
-        "roof:material": "slate",
-        "door": "yes"
+        "building:material": "wood",
+        "roof:material": "slate"
       }
     },
     {

@@ -50,3 +50,6 @@ material("white-paint") for (bay = BAYS) {
   for (r = bay[4]) translate([bay[0], r[0] - 0.12, r[1] - SEA - 0.1]) cube([bay[1] - bay[0], 0.24, 0.12]);
 }
 material("concrete") for (bay = BAYS) translate([bay[0] - 0.05, bay[2] - 0.05, -0.8]) cube([bay[1] - bay[0] + 0.1, bay[3] - bay[2] + 0.1, 1]);
+
+// Three silver flues behind the tallest roof. A photograph gives their height and how far apart they are; how far back they stand is a guess.
+for (x = [31.4, 30.15, 28.85]) translate([x, -12.2, 12 - SEA]) material("aluminium") cylinder(r = 0.22, h = 21.8 - 12, $fn = 14);
