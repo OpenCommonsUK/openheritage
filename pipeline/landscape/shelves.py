@@ -22,6 +22,7 @@ BESIDE = 6  # metres over which tracks side by side come to the same height
 PLATFORM = 1.2  # metres above the ground that the ballast lies on
 ACROSS = 6  # metres. Platforms and tracks this close are one station
 TOUCHING = 2  # metres. A building this close to a platform stands on it
+ROOM = 12  # metres of the yard on every side of them
 YARD = 12  # metres. A building this close to those stands beside them, in a yard at the height of the rails
 LAKE = 2000  # square metres. Smaller pools are left as they are
 SHORE = 60  # metres from a lake over which the land comes back to the height that the map gives it
@@ -68,8 +69,9 @@ def shelved(ground, gaps, osm, box, size):
     if platforms:
         buildings = list(osm.buildings().values())
         raised = unary_union([*platforms, *(b for b in buildings if any(b.distance(p) < TOUCHING for p in platforms))])
-        beside = unary_union([raised, *(b for b in buildings if b.distance(raised) < YARD)])
-        yard = beside.buffer(YARD / 2).buffer(1 - YARD / 2)  # with the ground between them
+        beside = [b for b in buildings if YARD > b.distance(raised) > 0]
+        yard = unary_union([raised, *beside]).buffer(YARD / 2).buffer(1 - YARD / 2)  # with the ground between them
+        yard = unary_union([yard, *(b.buffer(ROOM) for b in beside)]).buffer(ROOM).buffer(-ROOM)  # without hollows in it
         away, nearest = ndimage.distance_transform_edt(~on, return_indices=True)
         raised = raised.buffer(0.1)
         yards = [(pad, 0) for pad in getattr(yard, "geoms", [yard])]
