@@ -599,7 +599,7 @@ const P = {
     },
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
-  graniterubble: [4.6, 4.6, (g, n) => rubble(g, n, ['#b8ad95', '#b1a792', '#bdb198', '#aea692', '#b9ac90', '#b4a98f'], '#cbc3b0', 17, 8)],
+  graniterubble: [4.6, 4.6, (g, n) => rubble(g, n, ['#bdae90', '#b3a689', '#c3b494', '#b0a58e', '#bfad86', '#b7a98a'], '#cdc3ac', 17, 8)],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   oldwin: [
     'bay',
