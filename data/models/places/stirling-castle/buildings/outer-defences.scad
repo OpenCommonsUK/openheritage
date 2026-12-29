@@ -161,3 +161,13 @@ translate([-60, 0, 0]) {
   turf(4.02, [[71.5, -48.9], [80.4, -48.9], [80.4, -51.5], [73.6, -48.8]]);
   turf(5, [[73.4, -48.6], [72.2, -51.3], [82.3, -54.9], [93.6, -59], [93.2, -55.6], [84.2, -52.6]]);
 }
+
+// The long wall along the esplanade's north side. A point is [x, y, top of the wall, ground outside], from the National Grid.
+module low_wall(line, thick) for (i = [0 : len(line) - 2]) {
+  a = line[i];
+  b = line[i + 1];
+  long = norm([b[0] - a[0], b[1] - a[1]]);
+  stand([a[0], a[1]], [b[0], b[1]]) slab(thick)
+    polygon([[-0.05, a[3]], [long + 0.05, b[3]], [long + 0.05, b[2]], [-0.05, a[2]]]);
+}
+translate([-60, 0, 0]) material("whinstone") low_wall([[112.4, 3.4, 3.3, -3], [98.2, 20.3, 4.4, -3], [92, 26, 4.4, -4]], 0.7);

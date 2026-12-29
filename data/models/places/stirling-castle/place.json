@@ -6,7 +6,7 @@
   "extent": [278300, 693050, 279900, 694650],
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate", "stone": "dark-stone"},
-  "view": {"center": [-3.947262, 56.123568], "zoom": 15.7, "pitch": 60, "bearing": -20},
+  "view": {"center": [-3.9476, 56.1237], "zoom": 16.9, "pitch": 68, "bearing": 32},
   "sentinel": {
     "spring": "S2B_30VVH_20260429_0_L2A",
     "summer": "S2A_30VVH_20260715_1_L2A",

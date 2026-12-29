@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "esplanade",
+  "geometry": {"type": "Point", "coordinates": [-3.94569143, 56.12284031]},
+  "properties": {
+    "name": "Castle Esplanade",
+    "ele": 80,
+    "osm": "w166152475",
+    "description": "The open ground in front of the castle, where cars and coaches park.",
+    "how": "The outline is from OpenStreetMap, and the heights are measured, every 4 m.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "That all of it is tarmac"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    }
+  },
+  "model": {"file": "esplanade.scad", "turn": 0, "lies_on_ground": true}
+}

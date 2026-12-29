@@ -2,11 +2,11 @@
   "type": "Feature",
   "format": 2,
   "id": "curtain-walls",
-  "geometry": {"type": "Point", "coordinates": [-3.94834506, 56.1244161]},
+  "geometry": {"type": "Point", "coordinates": [-3.94839212, 56.12407386]},
   "properties": {
     "name": "Curtain walls",
     "group": "Buildings",
-    "osm": "w1514738970;w1514738971;w1514738975;w1514738978;w1514738973;w68956495;w68956499;w125181014;w125181032",
+    "osm": "w1514738970;w1514738971;w1514738975;w1514738978;w68956495;w68956499;w125181014;w125181032",
     "listing": ["HES SM90291"],
     "historic": "citywalls",
     "ele": 84.0,
