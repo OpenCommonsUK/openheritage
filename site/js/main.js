@@ -1307,17 +1307,7 @@ function open(q, move = true, replace = false) {
     head(p.name, [p.date, !p.former && p.grade && 'Listed Grade ' + p.grade].filter(Boolean).join('. '));
     if (p.former) inn.append(formerNote(p));
     para(p.description);
-    const acts = [
-      p.former?.drawn_as_in && whenButton(p),
-      p.inside && insideButton(p),
-      p.ground_view &&
-        el('button', {
-          type: 'button',
-          className: 'btn two',
-          textContent: 'Stand here',
-          onclick: () => go(p.ground_view, 2600),
-        }),
-    ].filter(Boolean);
+    const acts = [p.former?.drawn_as_in && whenButton(p), p.inside && insideButton(p)].filter(Boolean);
     if (acts.length) inn.append(el('div', { className: 'acts' }, ...acts));
     inn.append(
       table([
