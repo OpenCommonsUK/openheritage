@@ -8,7 +8,9 @@ from .gltf import read_glb
 from .markdown import as_html
 from .mesh import Mesh
 
-TOWN = 500  # with more measured buildings than this, those outside the core are drawn plainly, or phones couldn't load them
+# With more square metres of measured walls than this, buildings outside the core are drawn plainly, or phones couldn't load them.
+# It is about 500 houses, or a few dozen office blocks.
+TOWN = 100_000
 INSIDE = "inside-"  # what the rooms of a building are called, before its id
 
 
@@ -22,6 +24,7 @@ class Scene:
         self.mesh = Mesh(self.origin, self.materials)
         self.mesh.stack = "brick" if self.stone == "stone" or usual.get("walls") == "brick" else self.stone
         self.info = {}  # how each model was made, shown on the map
+        self.town = _walls(place) > TOWN
         self.names = {
             osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.outlines
         }  # surveyed shapes with a file
@@ -46,7 +49,7 @@ class Scene:
         self.mesh.frame(x, y, 0, turn)
         self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
         west, south, east, north = self.place.settings["core"]
-        self.mesh.plain = len(self.place.surveyed) > TOWN and not (west <= x <= east and south <= y <= north)
+        self.mesh.plain = self.town and not (west <= x <= east and south <= y <= north)
         self.mesh.looks = {"stone": self.stone, "brick": self.brick, "clay-tile": self.tiles}
         shapes.draw_joined(self.mesh, parts)
         self.mesh.door = self.mesh.plain = False
@@ -135,3 +138,16 @@ class Scene:
         """How many triangles one feature takes."""
         _, _, _, features = self.mesh.arrays()
         return int(np.isin(features, [i for i, k in enumerate(self.mesh.ids) if k == name]).sum())
+
+
+def _walls(place):
+    """How many square metres of wall the measured buildings have, which is what their windows go by."""
+    area = 0
+    for parts in place.surveyed.values():
+        for part in parts:
+            tags, shape = part["properties"], part["geometry"]
+            if tags["building:part"] == "yes":
+                for rings in [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]:
+                    around = place.grid.to_grid([corner[:2] for corner in rings[0]])
+                    area += np.hypot(*np.diff(around, axis=0).T).sum() * (tags["height"] - tags.get("roof:height", 0))
+    return area

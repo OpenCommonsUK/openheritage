@@ -113,6 +113,10 @@
         }
       ]
     },
+    "tide": {
+      "type": "number",
+      "description": "How high to draw the rivers and docks that are tidal=yes on OpenStreetMap, in metres from the same zero as the laser survey. Leave it out to draw them where the survey found them."
+    },
     "no_tree": {
       "type": "array",
       "items": {

@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "vernacularName": "London plane",
+  "scientificName": "Platanus × hispanica",
+  "group": "tree",
+  "form": "spreading",
+  "leaf": "broad",
+  "colours": {"spring": "#8da64c", "summer": "#567535", "autumn": "#a98a3c", "winter": null},
+  "bark": "#a79f86"
+}

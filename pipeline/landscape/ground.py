@@ -21,7 +21,8 @@ WIDTHS = {
 }  # fmt: skip
 # Drawn in this order. Grass paths are left as the satellite shows them.
 SURFACES = {
-    "dirt": "#94805f", "gravel": "#b3a588", "sett": "#8d8880", "ballast": "#7f7a73", "wood": "#8d7a5f", "asphalt": "#74736f",
+    "lawn": "#74854f", "dirt": "#94805f", "gravel": "#b3a588", "sett": "#8d8880", "ballast": "#7f7a73", "wood": "#8d7a5f",
+    "asphalt": "#74736f",
 }  # fmt: skip
 MEANING = {
     "asphalt": ("asphalt", "paved", "chipseal", "concrete"),
@@ -31,8 +32,11 @@ MEANING = {
     "wood": ("wood",),
     "grass": ("grass",),
 }
+SMALL = 15000  # square metres. A satellite mixes a lawn below this size with the streets round it, so it comes out too brown
+HOW_MUCH = {"lawn": 0.8, "dirt": 0.55}  # of its colour each surface takes over the ground. Others take 0.86
 USUAL = {"cycleway": "gravel", "footway": "gravel", "track": "gravel", "path": "dirt", "bridleway": "dirt", "steps": "dirt"}
 WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
+TOWN = 0.05, 0.1  # how much of the land is under buildings where a town begins, and how much more there is well inside it
 LITTER, MOSS = "#5d5236", "#56642f"
 RAILWAYS = {"rail": 3.6, "light_rail": 3.4, "preserved": 3.4, "narrow_gauge": 2.4}  # how wide the ballast of one track is
 ROADS = [road for road, width in WIDTHS.items() if width >= 5]
@@ -167,6 +171,13 @@ def natural_colour(bands):
     return (np.maximum(bands[:3] - dark, 0) / bright).clip(0, 1.15) ** 0.56
 
 
+def town(built):
+    """How much each 10 m cell is in a town, from the buildings within about 100 m of it. A satellite's picture of a street is
+    mostly roofs and shadows, so it says little about the colour of the ground there."""
+    share = ndimage.gaussian_filter(ndimage.uniform_filter(built.astype("f4"), 10)[5::10, 5::10], 6)
+    return ((share - TOWN[0]) / TOWN[1]).clip(0, 1)
+
+
 def smooth_canopy(canopy):
     return ndimage.gaussian_filter(ndimage.grey_closing(canopy.clip(0, 42), size=(3, 3)), 0.8)
 
@@ -187,6 +198,12 @@ def _painted(job, osm, surfaces, satellite, survey, box, size):
     growing = 0.35 * ((leaf - 0.25) / 0.3).clip(0, 1)
     picture = picture * (1 - growing) + picture.mean(0) * np.array([1, 1.06, 0.66], "f4")[:, None, None] * growing
 
+    # Between the buildings of a town, whatever isn't growing is paved, and as light as the satellite saw it.
+    streets = ndimage.zoom(town(burn(osm.buildings().values(), extent, 1)), 2, order=1)[part]
+    streets = ndimage.zoom(streets, 5 / size, order=1, mode="nearest", grid_mode=True)
+    paved = 0.85 * streets * (1 - (leaf - 0.12) / 0.2).clip(0, 1)
+    light = (0.7 + 0.3 * picture.mean(0) / max(float(picture.mean()), 1e-3)).clip(0.75, 1.2)
+    picture = picture * (1 - paved) + colour(SURFACES["sett"]) * light * paved
     bright = _against_surroundings(survey, size)
     picture = picture * (1 + (bright - 1) * 0.3)
     small, large = noise(shape, 1.6 / size, 2), noise(shape, 6 / size, 1)
@@ -202,7 +219,7 @@ def _painted(job, osm, surfaces, satellite, survey, box, size):
     here = rectangle(*box)
     for surface, shapes in surfaces.items():
         drawn = burn([s for s in shapes if s.intersects(here)], box, size).astype("f4")
-        drawn = ndimage.gaussian_filter(drawn, 0.45 / size) * (0.55 if surface == "dirt" else 0.86)
+        drawn = ndimage.gaussian_filter(drawn, 0.45 / size) * HOW_MUCH.get(surface, 0.86)
         picture = picture * (1 - drawn) + colour(SURFACES[surface]) * (1 + 0.05 * small) * drawn
     wet = burn([s for s in osm.water().values() if s.intersects(here)], box, size).astype("f4")
     wet = ndimage.gaussian_filter(wet, 0.6 / size)
@@ -280,6 +297,9 @@ def surfaces(osm, moved):
         elif area and (road or "area:highway" in tags):
             usual = "asphalt" if (road or tags["area:highway"]) in ROADS else "gravel"
             found.get(_made_of(tags, usual), []).append(osm.area(way))
+        elif osm.closed(way) and (tags.get("landuse") == "grass" or tags.get("leisure") in ("park", "garden")):
+            if osm.area(way).area < SMALL:
+                found["lawn"].append(osm.area(way))
         elif tags.get("railway") in RAILWAYS and not tags.get("bridge") and not tags.get("tunnel"):
             found["ballast"].append(LineString(osm.line(way)).buffer(RAILWAYS[tags["railway"]] / 2))
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":

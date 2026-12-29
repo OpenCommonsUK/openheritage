@@ -32,7 +32,7 @@ CELL = 64  # metres along the squares that the map draws plants in
 # The shapes that site/js/plants.js can draw. New ones go at the end, because the order decides how each plant varies.
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
          "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open",
-         "willow")  # fmt: skip
+         "willow", "pollard")  # fmt: skip
 VARIATIONS = 3  # of each shape
 TIDE = 5  # metres above the sea in the survey that a high tide can reach
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py
@@ -84,8 +84,8 @@ def _plants(job, osm, canopy):
         if planted := garden.planting(core, job.core):
             kind, u, v, height, spread, known, turn = (np.array(column) for column in zip(*planted))
             groups.append((kind, *garden.grid(u, v).T, height, spread, known, turn))
-    if water := osm.drawn_water(job.settings, job.extent):
-        groups.append(_reeds(job, osm, canopy, water))
+    if reedy := osm.drawn_water(job.settings, job.extent, quays=False):
+        groups.append(_reeds(job, osm, canopy, reedy))
     names, x, y, height, spread, known, turn = (np.concatenate(column) for column in zip(*groups))
 
     kinds = [name for name in library if name in set(names.tolist())]
@@ -323,19 +323,24 @@ def _water(job, osm, ground):
     """Lakes and rivers as sheets of triangles, at the heights that the laser found them, and how high the sea is.
 
     A weir cuts the water in two, and each side has its own height. A lake is flat. A river falls along its length, so it is
-    cut into small pieces and every corner has the height of the water around it.
+    cut into small pieces and every corner has the height of the water around it. Between quays water is flat, even if the
+    laser found the tide at two heights.
     """
     sea = {"sea": job.settings["sea"]} if "sea" in job.settings else {}
     water = osm.water_levels(job.settings, job.extent) if "water" in job.settings else []
+    quays = unary_union(osm.drawn_water(job.settings, job.extent, quays=True)) if water else None
     if not water:
         return {"level": 0, "v": [], "i": [], **sea}
     weirs = [LineString(osm.line(way)) for way in osm.ways if osm.tags[way].get("waterway") == "weir"]
     across = unary_union([_longer(weir, WEIR_ENDS).buffer(WEIR) for weir in weirs])
+    tidal = osm.tidal_water(job.settings)
     points, levels, triangles, count = [], [], [], 0
     pools = [(pool, level) for shape, level in water for pool in _polygons(shape.difference(across))]
     everywhere, reach = unary_union([pool for pool, _ in pools]), job.settings.get("water_reach", 0)
     for pool, level in pools:
-        height = _Surface(pool, job.extent, ground, level)
+        height = _Surface(pool, job.extent, ground, level, flat=quays.contains(pool.representative_point()))
+        if "tide" in job.settings and pool.intersects(tidal):
+            height.middle = job.settings["tide"]
         if reach:  # under the banks, which hide it wherever they are higher
             cut = [_longer(weir, WEIR_ENDS + reach).buffer(WEIR) for weir in weirs]
             others = unary_union([*cut, everywhere.difference(pool.buffer(0.01))])
@@ -379,7 +384,7 @@ def _longer(line, by):
 class _Surface:
     """How high one stretch of water is. The bank is often inside its outline, so it goes by the lower part of what is there."""
 
-    def __init__(self, pool, box, ground, level=None):
+    def __init__(self, pool, box, ground, level=None, flat=False):
         if level is not None:
             self.flat, self.middle = True, level
             return
@@ -388,7 +393,7 @@ class _Surface:
         self.heights = ground[row, column]
         self.near = cKDTree(np.c_[box[0] + column + 0.5, box[3] - row - 0.5])
         low, self.middle, high = np.percentile(self.heights, [10, 40, 70])
-        self.flat = high - low < LEVEL or pool.area < POND
+        self.flat = flat or high - low < LEVEL or pool.area < POND
 
     def __call__(self, points):
         if self.flat:

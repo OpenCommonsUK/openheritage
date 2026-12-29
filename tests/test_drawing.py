@@ -89,7 +89,7 @@ def test_a_plain_house_has_the_same_size_and_windows_in_far_fewer_triangles():
 def test_only_a_town_is_drawn_plainly_and_only_outside_the_core(monkeypatch):
     place = Place(PLACES / "clumber-park")
     counts = {}
-    for most in (len(place.surveyed), 1):
+    for most in (1_000_000, 1):
         monkeypatch.setattr(scene_module, "TOWN", most)
         scene = Scene(place)
         for osm in place.surveyed:

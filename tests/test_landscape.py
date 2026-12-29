@@ -436,6 +436,53 @@ def test_a_square_is_painted_as_what_it_is_made_of(tmp_path):
     assert {surface: len(shapes) for surface, shapes in found.items() if shapes} == {"asphalt": 2, "sett": 2, "gravel": 1}
 
 
+def test_a_paved_square_and_a_small_lawn_are_painted_as_what_they_are(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.geo import BRITISH
+    from pipeline.landscape import ground
+    from pipeline.landscape.osm import Osm
+
+    nodes, ways = [], []
+    squares = [({"highway": "pedestrian", "area": "yes", "surface": "sett"}, 20), ({"landuse": "grass"}, 30)]
+    for tags, across in [*squares, ({"highway": "pedestrian", "area": "yes"}, 40), ({"leisure": "park"}, 400)]:
+        first = len(nodes)
+        ring = BRITISH.to_lonlat([(533000 + x * across, 180000 + y * across) for x, y in ((0, 0), (1, 0), (1, 1), (0, 1))])
+        nodes += [{"type": "node", "id": first + i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(ring)]
+        ways.append({"type": "way", "id": len(ways) + 1, "nodes": [first, first + 1, first + 2, first + 3, first], "tags": tags})
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [*nodes, *ways]}))
+    painted = {name: [round(s.area) for s in shapes] for name, shapes in ground.surfaces(Osm(path, BRITISH), {}).items() if shapes}
+    assert {name: [round(area, -1) for area in areas] for name, areas in painted.items()} == {
+        "sett": [400],
+        "lawn": [900],
+        "gravel": [1600],
+    }  # the satellite shows a big park well enough
+
+
+def test_a_dock_or_a_tidal_river_lies_between_quays_and_a_lake_does_not():
+    pytest.importorskip("scipy")
+    from pipeline.landscape.osm import between_quays
+
+    assert not between_quays({"natural": "water", "name": "Clumber Lake"})
+    assert all(map(between_quays, ({"tidal": "yes"}, {"water": "lock"}, {"name": "West Dock"}, {"name": "Central Basin"})))
+
+
+def test_a_tree_on_openstreetmap_is_looked_for_even_where_a_satellite_sees_only_paving(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.geo import BRITISH
+    from pipeline.landscape import trees
+    from pipeline.landscape.osm import Osm
+
+    points = BRITISH.to_lonlat([(533020, 180030), (533040, 180030)])
+    tags = {"natural": "tree"}, {"amenity": "bench"}
+    nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat, "tags": t} for i, ((lon, lat), t) in enumerate(zip(points, tags))]
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": nodes}))
+    rows, columns = trees._mapped(Osm(path, BRITISH), (533000, 180000, 533060, 180060)).nonzero()
+    assert 100 < len(rows) < 125  # a circle 12 metres across
+    assert abs(rows.mean() - 29.5) < 1 and abs(columns.mean() - 19.5) < 1
+
+
 def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
     from shapely.geometry import box
 
@@ -894,3 +941,58 @@ def test_rock_shows_on_a_steep_rough_hillside_and_not_on_level_ground_or_roads()
     redder = painted[0] / painted[1] > 0.9
     assert redder[:50, 130:].mean() > 0.4 and lumps[:50, 130:].std() > 5 * lumps[:50, :80].std()
     assert lumps[:, :80].max() < 0.3 and painted[:, 52:58] == pytest.approx(green[:, 52:58])
+
+
+def test_the_seasons_of_a_town_are_not_read_from_its_roofs_and_shadows():
+    pytest.importorskip("scipy")
+    from pipeline.landscape.ground import town
+
+    built = np.zeros((1000, 1000), bool)
+    built[300:320, 300:320] = True  # one farm on its own is still in the country
+    assert town(built).max() == 0
+    built[600:, 600:] = np.indices((400, 400)).sum(0) // 20 % 2 == 0  # half of the land there is under buildings
+    assert town(built)[80, 80] == 1 and town(built)[30, 30] == 0
+
+
+def test_a_dock_is_flat_and_deep_right_up_to_its_walls(tmp_path):
+    from pipeline.landscape.features import _water
+
+    job, osm, ground = _river(tmp_path)
+    osm.tags["w3"]["tidal"] = "yes"
+    drawn = _water(job, osm, ground)
+    x, z = np.array(drawn["v"])[::2], np.array(drawn["z"])
+    assert len(set(z[x > 100])) == 1  # the river that fell in the test above
+
+
+def test_the_ground_has_a_step_at_a_retaining_wall():
+    from shapely.geometry import LineString
+
+    from pipeline.landscape.tiles import stepped
+
+    across = np.arange(20) * 2 + 1.0
+    bank = np.tile(5 + 4 * ((across - 17) / 6).clip(0, 1), (20, 1)).astype("f4")  # from 5 m up to 9 m, within 3 m of x = 20
+    sharp = stepped(bank, [LineString([(20, 0), (20, 40)])], (0, 0, 40, 40), 2)
+    assert np.allclose(sharp[:, across < 20], 5) and np.allclose(sharp[:, across > 20], bank[:, across > 20])
+    low = stepped(bank * 0.1, [LineString([(20, 0), (20, 40)])], (0, 0, 40, 40), 2)
+    assert np.allclose(low, bank * 0.1)  # a kerb is left as it is
+
+
+def test_a_tidal_river_can_be_drawn_at_another_height_than_the_survey_found(tmp_path):
+    from pipeline.landscape.features import _water
+
+    job, osm, ground = _river(tmp_path)
+    job.settings["tide"] = -1.5
+    assert -1.5 not in _water(job, osm, ground)["z"]
+    osm.tags["w3"]["tidal"] = "yes"
+    assert -1.5 in _water(job, osm, ground)["z"]
+
+
+def test_a_passage_through_a_building_is_level_with_the_street_at_both_ends():
+    from shapely.geometry import LineString
+
+    from pipeline.landscape.tiles import through
+
+    ground = np.full((20, 20), 5.0, "f4")
+    ground[8:12] = 9  # what a survey made up under a building, with a street at 5 m on both sides
+    cleared = through(ground, [LineString([(21, 24), (21, 16)])], (0, 0, 40, 40), 2)
+    assert np.allclose(cleared[:, 10], 5) and np.allclose(cleared[8:12, 3], 9)

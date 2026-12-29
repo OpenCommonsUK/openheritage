@@ -17,12 +17,13 @@ def test_the_ground_stays_below_the_door_of_a_wall_with_a_bank_behind(tmp_path, 
     monkeypatch.setattr(tiles, "COUNTRY", tmp_path)
     np.savez(tmp_path / "laser.npz", ground=ground)
     np.savez(tmp_path / "country.npz", heights=np.zeros((64, 64), "f4"))
+    (tmp_path / "osm.json").write_text('{"elements": []}')
     monkeypatch.setattr(tiles, "outline", lambda place, building: mapping(box(1080, 2098, 1120, 2112)))
 
     def heights(holds_ground=False, lies_on_ground=False):
         building = SimpleNamespace(former=False, holds_ground=holds_ground, lies_on_ground=lies_on_ground)
         place = SimpleNamespace(grid=grid, buildings=[building], rocks=[])
-        job = SimpleNamespace(place=place, grid=grid, settings={}, extent=extent, work=tmp_path, out=tmp_path)
+        job = SimpleNamespace(place=place, grid=grid, settings={}, extent=extent, work=tmp_path, out=tmp_path, downloads=tmp_path)
         tiles._heights(job, sea=None)
         read = np.asarray(tiles.Image.open(tmp_path / "ground.png")).astype(int)
         return (read[..., 0] * 256 + read[..., 1]) / 10 - 50

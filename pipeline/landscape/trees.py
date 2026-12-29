@@ -19,6 +19,7 @@ from .osm import Osm
 RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
 OVER = 5  # metres that a crown can hang over a road from beside it
+CROWN = 6  # metres round a tree on OpenStreetMap that its crown is taken to reach at least
 SHRUB = 4  # metres. Shorter than this is a shrub
 CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is the face of a cliff, and too steep for any tree
 SLIM = 0.27  # of its height: how far a birch reaches from its trunk. A birch that stands alone doesn't grow broad
@@ -46,7 +47,7 @@ STANDS = {
     "Grand Fir": "douglas-fir",
 }
 NEAR = 9  # metres from where a tree is said to be to the top of its crown
-GENERA = {"Tilia": "common-lime", "Quercus": "oak"}
+GENERA = {"Tilia": "common-lime", "Quercus": "oak", "Platanus": "london-plane"}
 WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
 LEAN = np.array([0, 1, -1])  # towards evergreen, by the numbers in WOODLAND. 0 is outside the woods
 
@@ -57,9 +58,10 @@ def run(job):
     osm, box = Osm(job.downloads / "osm.json", job.grid), job.extent
     green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
     survey = laser["canopy"].copy()
-    closed = solid(job, osm)
-    survey[closed | (green["summer"] < 0.28) | of_a_cliff(survey, laser["ground"])] = 0
-    survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0)] = 0
+    mapped = _mapped(osm, box)
+    closed = solid(job, osm, mapped)
+    survey[closed | ((green["summer"] < 0.28) & ~mapped) | of_a_cliff(survey, laser["ground"])] = 0
+    survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0) & ~mapped] = 0
     survey = survey.clip(0, TALLEST)
     canopy = ndimage.grey_closing(survey, size=(3, 3))  # the gaps between the twigs of bare crowns
     row, column = _tops(canopy)
@@ -145,15 +147,23 @@ def keeps(winter, through, wood):
     return winter > through - 0.02 - np.where(unseen, 0.5, 0.1) * LEAN[wood]
 
 
-def solid(job, osm):
+def _mapped(osm, box):
+    """Under the trees that are on OpenStreetMap. Among buildings a satellite can't tell that one is green."""
+    trees = [Point(osm.point(node)).buffer(CROWN) for node in osm.nodes if osm.tags[node].get("natural") == "tree"]
+    return burn(trees, box, 1) > 0
+
+
+def solid(job, osm, mapped=False):
     """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens.
 
     A garden with keeps_trees keeps the ones that the survey found.
     """
-    found = [area.buffer(1.5) for area in osm.buildings().values()]
-    found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place) if not garden.keeps_trees]
+    laid_out = [garden for garden in gardens.of(job.place) if not garden.keeps_trees]
+    beside = (burn([garden.outline(osm).buffer(14) for garden in laid_out], job.extent, 1) > 0) & ~mapped
+    found = [garden.outline(osm) for garden in laid_out if any("plants" in each["properties"] for each in garden.features)]
+    found += [area.buffer(1.5) for area in osm.buildings().values()]
     found += [water.buffer(-1) for water in osm.drawn_water(job.settings, job.extent)]
-    return (burn(found, job.extent, 1) > 0) | ndimage.binary_dilation(footprints(job), iterations=1)
+    return (burn(found, job.extent, 1) > 0) | beside | ndimage.binary_dilation(footprints(job), iterations=1)
 
 
 def not_trees(survey, buildings):

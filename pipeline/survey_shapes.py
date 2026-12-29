@@ -14,9 +14,12 @@ WALLS = {
     "wood": "timber",
     "metal": "cladding",
     "concrete": "concrete",
+    "glass": "glass-wall",
+    "brown_brick": "brown-brick",
+    "yellow_brick": "yellow-brick",
 }
 ROOFS = {"slate": "slate", "roof_tiles": "clay-tile", "metal": "cladding", "lead": "lead", "thatch": "thatch", "glass": "glass"}
-BARRIERS = {"brick": "brick", "stone": "ashlar", "granite": "granite"}
+BARRIERS = {"brick": "brick", "stone": "ashlar", "granite": "granite", "ragstone": "buff-ragstone"}
 WEIR = "weathered-stone"
 USUAL = {"stone": "stone", "brick": "brick", "tiles": "clay-tile"}  # what a place can have its own kind of, and ours
 
@@ -66,8 +69,8 @@ def _block(ring, tags, turn):
     eaves = top - tags.get("roof:height", 0)
     wall, roof = WALLS[tags["building:material"]], ROOFS[tags["roof:material"]]
     windows = {}
-    if tags.get("windows") == "yes":
-        windows = {"windows": wall if wall in ("brick", "stone") else "framed"}
+    if tags.get("windows") == "yes" and wall != "glass-wall":
+        windows = {"windows": "brick" if "brick" in wall else "stone" if wall == "stone" else "framed"}
     frame = {"from": low.tolist(), "to": high.tolist(), "z": [ground - FOOTING, eaves, top], "walls": wall, "roof": roof}
     shape = tags["roof:shape"]
     if shape == "flat":

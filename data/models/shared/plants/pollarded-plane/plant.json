@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "vernacularName": "Plane tree, cut back to a high bare trunk",
+  "group": "tree",
+  "form": "pollard",
+  "leaf": "broad",
+  "colours": {"spring": "#8da64c", "summer": "#567535", "autumn": "#a98a3c", "winter": null},
+  "bark": "#b1a88f"
+}
