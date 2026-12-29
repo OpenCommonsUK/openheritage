@@ -17,6 +17,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Great Hall | [great-hall](buildings/great-hall.geojson) | [w519425546](https://www.openstreetmap.org/way/519425546) |
 | Great Vine | [great-vine-house](buildings/great-vine-house.geojson) | [w128739721](https://www.openstreetmap.org/way/128739721) |
 | Hampton Court Bridge | [hampton-court-bridge](buildings/hampton-court-bridge.geojson) | [w583428253](https://www.openstreetmap.org/way/583428253), [NHLE 1358100](https://historicengland.org.uk/listing/the-list/list-entry/1358100) |
+| Hedges and topiary of the Pond Garden | [pond-garden-hedges](buildings/pond-garden-hedges.geojson) |  |
 | Lower Orangery | [lower-orangery](buildings/lower-orangery.geojson) | [NHLE 1193195](https://historicengland.org.uk/listing/the-list/list-entry/1193195) |
 | Royal Tennis Court | [royal-tennis-court](buildings/royal-tennis-court.geojson) | [w1564160785](https://www.openstreetmap.org/way/1564160785), [NHLE 1080809](https://historicengland.org.uk/listing/the-list/list-entry/1080809) |
 | South and east fronts and Fountain Court | [wren-ranges](buildings/wren-ranges.geojson) |  |

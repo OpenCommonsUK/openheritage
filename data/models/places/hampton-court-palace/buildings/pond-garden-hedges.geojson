@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pond-garden-hedges",
+  "geometry": {"type": "Point", "coordinates": [-0.3385521, 51.40269218]},
+  "properties": {
+    "name": "Hedges and topiary of the Pond Garden",
+    "ele": 8.6,
+    "description": "Hedges shelter the two sunken gardens, and a leafy arbour looks down the length of the larger one.",
+    "how": "From the laser survey: the place and height of each hedge and clipped bush.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The shapes that the bushes are clipped to"}
+    }
+  },
+  "model": {"file": "pond-garden-hedges.scad", "turn": -8.3}
+}
