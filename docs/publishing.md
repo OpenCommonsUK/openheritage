@@ -54,6 +54,16 @@ If a run says that a place was sent but visitors don't get it, the files are on 
 
 What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. Leave out what nobody could see on the map.
 
+## The contributors
+
+`openheritage.uk/contributors` ranks people by the places they added, then by their changes, and the same address with `.json` after it has the data. Nobody keeps it by hand. [pipeline/contributors.py](../pipeline/contributors.py) works it out from the start whenever the lists are sent, which is after each merge that publishes something and once a day:
+
+- **A place** counts for whoever sent the pull request that added its `place.json`.
+- **A change** is any pull request that was merged into `main`, also one that is only about the site. Commits without one don't count.
+- **Bots** are left out, and so are the accounts in `AGENTS`, which GitHub counts as people.
+
+It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.
+
 ## Undo a change
 
 Revert the pull request. The place is made again as it was before, and sent. Files that are no longer made stay where they are until somebody deletes them.
@@ -95,7 +105,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
 
 ```sh
-for list in places.geojson organisations.json; do
+for list in places.geojson organisations.json contributors.json; do
   curl -s --compressed "https://openheritage.uk/$list" -o "/tmp/$list"
   npx wrangler r2 object put --local "openheritage-builds/$list" --file "/tmp/$list"
 done

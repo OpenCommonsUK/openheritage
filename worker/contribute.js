@@ -70,7 +70,7 @@ ${place || !asked ? `<p>Copy this and paste it into your agent:</p>\n${block(pro
 <li>Your agent sends the place to GitHub as a pull request, in your name. That is public.</li>
 <li>Checks run, and make pictures of each model beside its photographs.</li>
 <li>Jason Cartwright, who runs this site, looks at it and may ask for changes. There is no set time for this, and not everything is accepted. ${link(guide('docs/reviewing.md'), 'What they look for')}</li>
-<li>Once it is accepted, it is on the map in about 15 minutes.</li>
+<li>Once it is accepted, it is on the map in about 15 minutes, and your name on GitHub is on the <a href="/contributors">list of contributors</a>.</li>
 </ol>
 
 <h2 id="correct">Correct something</h2>
