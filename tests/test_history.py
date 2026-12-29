@@ -192,3 +192,15 @@ def test_the_template_asks_for_the_sentence():
 
     template = (ROOT / ".github/pull_request_template.md").read_text(encoding="utf-8")
     assert f"## {h.HEADING}\n" in template and h.sentence(template) == ""
+
+
+def test_what_nobody_can_see_is_left_out(repo):
+    unseen = "## For its history page\n\nNothing that a visitor can see is different.\n"
+    repo.merge(1, repo.place / "a", "1", title="First")
+    before = repo.write()
+    repo.merge(2, repo.shared, "faster", unseen, "Make the checks faster")
+    repo.merge(3, repo.place / "a", "tidier", "## For its history page\n\nNothing, this is only tidier.")
+    assert [entry["id"] for entry in repo.write(before, ["model"])["entries"]] == ["pull-1"]
+    repo.merge(4, repo.shared, "redder", "## For its history page\n\nBrick is a warmer red.")
+    (rebuilt, _) = repo.write(before, ["model"])["entries"]
+    assert [each["title"] for each in rebuilt["because"]] == ["Brick is a warmer red."]

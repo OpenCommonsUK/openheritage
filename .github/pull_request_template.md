@@ -8,7 +8,7 @@
 
 ## For its history page
 
-<!-- For a place: one plain sentence for visitors on what is different, such as "The chapel has its spire again." It goes on openheritage.uk/place/<slug>/history with your screenshots. Left empty, the title of this pull request is used. -->
+<!-- For a place: one plain sentence for visitors on what is different, such as "The chapel has its spire again." It goes on openheritage.uk/place/<slug>/history with your screenshots. If nobody can see a difference, write "Nothing." and it is left out. Left empty, the title of this pull request is used. -->
 
 ## What it looks like
 
