@@ -16,7 +16,7 @@ TOWER = [[-10.2, -3.9], [-4.9, 1.3], 14.1];         // to the top of the battlem
 STAIR = [-5.7, -4.0, 1.25, 15.8];                   // a turret at the south-east corner: [x, y, radius, top]
 PARAPET = 0.9;                                      // guess, from the usual size
 
-WALL = "ragstone";         // rubble of all sizes in wide joints
+WALL = "granite-rubble";         // rubble of all sizes in wide joints
 TOWER_WALL = "lichened-stone";     // dark with lichen on every side but the west
 WEST_WALL = "portland-stone";       // squared stone, paler and patched
 

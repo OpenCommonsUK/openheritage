@@ -71,7 +71,7 @@ material("white-paint") for (side = [-1, 1])   // the little hood over it
   translate([4.5, TURRET[1].y, 10.75]) rotate([0, side * 27, 0]) box([min(0, side * 0.85), 0, -0.04], [max(0, side * 0.85), 0.3, 0.04]);
 
 // Wind vane
-material("white-paint") translate([TOWER[0].x + 0.3, TOWER[1].y - 0.3, 10]) cylinder(r = 0.06, h = 4.6, $fn = 6);
+material("white-paint") translate([TOWER[0].x + 0.3, TOWER[1].y - 0.3, 9.4]) cylinder(r = 0.06, h = 5.2, $fn = 6);
 material("iron") {
   translate([TOWER[0].x + 0.3, TOWER[1].y - 0.3, 0]) {
     for (a = [0, 90]) rotate(a - 13.7) box([-0.5, -0.02, 14.6], [0.5, 0.02, 14.65]);

@@ -94,7 +94,7 @@ material("timber") {
 }
 
 // A low stone wall round a flower bed
-material("ragstone") stand([-2.1, -16.1], [-4.6, -9.5]) box([0, 0, -3.2], [7.05, 0.35, -0.9]);
+material("brown-rubble") stand([-2.1, -16.1], [-4.6, -9.5]) box([0, 0, -3.2], [7.05, 0.35, -0.9]);
 
 // The wall of the yard beside it, which hides the river from the end of the Esplanade
-material("stone") stand([2.9, -18.7], [8.6, -20.2]) box([0, 0, -2.5], [5.9, 0.3, 0.75]);
+material("dark-rubble") stand([2.9, -18.7], [8.6, -20.2]) box([0, 0, -2.5], [5.9, 0.3, 0.75]);

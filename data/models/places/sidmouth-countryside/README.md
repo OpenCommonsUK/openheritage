@@ -21,6 +21,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Salcombe Regis Thorn stone | [thorn-stone](buildings/thorn-stone.geojson) | [NHLE 1216071](https://historicengland.org.uk/listing/the-list/list-entry/1216071) |
 | Sea wall | [esplanade-wall](buildings/esplanade-wall.geojson) |  |
 | Sidmouth War Memorial | [war-memorial](buildings/war-memorial.geojson) |  |
+| Way down to Jacob's Ladder Beach | [beach-road](buildings/beach-road.geojson) | [w37032288](https://www.openstreetmap.org/way/37032288) |
 
 ## Gardens and landscape
 

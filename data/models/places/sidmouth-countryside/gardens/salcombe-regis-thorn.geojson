@@ -25,7 +25,7 @@
       "type": "Feature",
       "id": "thorn",
       "geometry": {"type": "Point", "coordinates": [-3.20687419, 50.69541836]},
-      "properties": {"kind": "plants", "name": "The thorn", "plants": [{"plant": "hawthorn", "height": 4.2, "spread": 3.4}]}
+      "properties": {"kind": "plants", "name": "The thorn", "plants": [{"plant": "hawthorn", "height": 3.8, "spread": 2.2}]}
     }
   ]
 }
