@@ -30,6 +30,7 @@ FILES = {
     "buildings.glb": "3D model of the buildings that stand today",
     "former-buildings.glb": "3D model of the buildings that are no longer there",
 }
+STANDING, FORMER = "buildings.glb", "former-buildings.glb"
 ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")
 ROUTE = "The line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground."
 MAPPED = {"outline": {"basis": "recorded", "sources": ["openstreetmap"]}}
@@ -56,6 +57,8 @@ def write_downloads(folder, place):
     standing, former, things = [], [], {}
     for building in place.buildings:
         things[building.id] = feature = _with_links(place, building.id, _building(place, building))
+        if "model" in feature["properties"]:
+            feature["properties"]["model_url"] = _address(place, FORMER if building.former else STANDING)
         (former if building.former else standing).append(feature)
     drawn = {osm for b in place.buildings for osm in b.outlines}
     standing += [_surveyed(osm, parts) for osm, parts in place.surveyed.items() if osm not in drawn]
@@ -113,11 +116,12 @@ def alone(place, feature):
         "type": "Feature",
         "url": tags["url"],
         "json_url": tags["json_url"],
+        **({"model_url": tags["model_url"]} if "model_url" in tags else {}),
         "place": {"id": place.slug, "name": place.facts["properties"]["name"], **_links(place.slug)},
         **_licence(place),
         "id": feature["id"],
         "geometry": feature["geometry"],
-        "properties": {key: value for key, value in tags.items() if key not in ("url", "json_url")},
+        "properties": {key: value for key, value in tags.items() if key not in ("url", "json_url", "model_url")},
         "sources": [source for source in place.package["sources"] if source["name"] in tags["sources"]],
         "photos": _photos(place, tags.get("photos", [])),
     }
@@ -201,6 +205,7 @@ def about(place):
         "latitude": latitude,
         "longitude": longitude,
         **_links(place.slug),
+        **_models(place),
         "things": _list(
             place, {f["id"]: f["properties"]["name"] for f in place.guide} | {b.id: b.tags["name"] for b in place.buildings}
         ),
@@ -248,8 +253,10 @@ def _building(place, building):
     properties = _known(place, building.feature, building.guessed)
     if building.parts:
         properties["parts"] = [facts_with_addresses(place, part) for part in building.parts.values()]
-    if building.model or any(map(place.survey_of, building.outlines)):
-        properties |= {"how": properties.get("how", MEASURED.format(MAPS["osm"])), "model": building.id}
+    measured = any(map(place.survey_of, building.outlines))
+    if building.model or measured:
+        node = building.id if measured or not building.on_top else f"{building.id}/details"  # as scene.py names them
+        properties |= {"how": properties.get("how", MEASURED.format(MAPS["osm"])), "model": node}
     return {"type": "Feature", "id": building.slug, "geometry": outline(place, building), "properties": properties}
 
 
@@ -288,11 +295,20 @@ def _public(tags):
 
 
 def _has(place, name):
-    return any(b.former for b in place.buildings) if name.startswith("former") else True
+    if not name.startswith("former"):
+        return True
+    # Something that has gone can be known about without being drawn
+    return any(b.former and (b.model or name != FORMER) for b in place.buildings)
 
 
 def _links(slug):
     return {"url": f"{SITE}/place/{slug}", "json_url": f"{SITE}/place/{slug}.json"}
+
+
+def _models(place):
+    """The addresses of a place's 3D models: what stands today, and what has gone if there is any."""
+    models = {"model_url": STANDING, "former_model_url": FORMER}
+    return {key: _address(place, name) for key, name in models.items() if _has(place, name)}
 
 
 def _with_links(place, address, feature):

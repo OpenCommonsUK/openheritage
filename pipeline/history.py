@@ -187,8 +187,9 @@ def _pictures(text, name, folder, place):
 
 def _cover(commit, name, folder, place):
     """Without screenshots, the picture for the front page as it was then, if the same change made a new one."""
-    path = f"site/img/places/{place.slug}.webp"
-    if not _git("diff", "--name-only", "--diff-filter=AM", f"{commit['sha']}^", commit["sha"], "--", path):
+    paths = [f"{top}/img/places/{place.slug}.webp" for top in ("site/public", "site")]  # in site/ until December 2026
+    path = _git("diff", "--name-only", "--diff-filter=AM", f"{commit['sha']}^", commit["sha"], "--", *paths).strip()
+    if not path:
         return []
     picture = subprocess.run(["git", "show", f"{commit['sha']}:{path}"], cwd=ROOT, capture_output=True, check=True).stdout
     return [_keep(picture, f"{name}-cover", place.facts["properties"]["name"], True, folder, place)]

@@ -1,6 +1,6 @@
 // Paints a pattern as each of the first materials in a place, for test_patterns.py. A browser refuses a circle that is smaller
 // than nothing, and then the whole map stops, so this canvas does too. The numbers are random, but the same for each position.
-import { surfaces } from '../site/js/paint.js';
+import { surfaces } from '../site/public/js/paint.js';
 
 const [name, positions] = process.argv.slice(2);
 const refuse = (...sizes) => {

@@ -55,7 +55,7 @@
               "paint": {
                 "type": "string",
                 "pattern": "^[a-z]+$",
-                "description": "The pattern in site/js/paint.js that draws it. Leave it out for a plain colour."
+                "description": "The pattern in site/public/js/paint.js that draws it. Leave it out for a plain colour."
               },
               "metres_per_repeat": {
                 "type": "array",

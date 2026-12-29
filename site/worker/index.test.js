@@ -114,13 +114,28 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<form action="\/search"/);
   assert.match(text, /<a href="\/nation\/northern-ireland">Northern Ireland<\/a><span class="muted">1 place</);
-  assert.match(text, /<a href="\/organisation\/a-trust">A Trust<\/a>/);
+  assert.match(text, /<h2>Organisations<\/h2>[^]*<a href="\/organisations">See all 2 organisations<\/a>/);
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
   assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
   assert.match(text, /<footer>[^]*href="\/sources"/);
+  assert.equal(text.match(/href="https:\/\/github\.com\/OpenCommonsUK\/openheritage"/g).length, 2); // the box and the footer
   forget();
   assert.equal((await ask('/')).status, 404); // nothing has been published
+});
+
+test('the front page names the organisations with several places, and the rest are on a page of their own', async () => {
+  const more = structuredClone(listed);
+  Object.assign(more['organisations.json'].organisations[0], { places: 5, type: 'charity' });
+  Object.assign(more['organisations.json'].organisations[1], { places: 1, type: 'council' });
+  const text = async (path) => (await ask(path, more)).text();
+  const front = await text('/');
+  assert.match(front, /<a href="\/organisation\/a-trust">A Trust<\/a><span class="muted">5</);
+  assert.doesNotMatch(front, /\/organisation\/b-trust/);
+  const all = await text('/organisations');
+  assert.match(all, /<h2>Charities<\/h2>[^]*A Trust[^]*<h2>Councils<\/h2>[^]*B Trust/);
+  assert.doesNotMatch(all, /<h2>Churches/);
+  assert.doesNotMatch(all, /site-icon/); // neither has one
 });
 
 test('the front page has a few of the places with a model, at random, and a link to them all', async () => {
@@ -321,10 +336,11 @@ test('a place without a model has a page that says so', async () => {
 });
 
 test('a place links to its pages on official websites, with the icon of the organisation whose site it is', async () => {
-  const text = await (await ask('/place/c-place', listed)).text();
+  const known = JSON.parse(JSON.stringify(listed).replaceAll('b-trust', 'national-trust')); // one that has an icon
+  const text = await (await ask('/place/c-place', known)).text();
   assert.match(
     text,
-    /<dt>Official website<\/dt><dd><img class="site-icon" src="\/img\/logos\/b-trust.svg"[^>]*><a href="https:\/\/b.example\/visit\/mill">b.example<\/a><br \/><a href="https:\/\/c.example\/mill">c.example<\/a><\/dd>/,
+    /<dt>Official website<\/dt><dd><img class="site-icon" src="\/img\/logos\/national-trust.svg"[^>]*><a href="https:\/\/b.example\/visit\/mill">b.example<\/a><br \/><a href="https:\/\/c.example\/mill">c.example<\/a><\/dd>/,
   );
   assert.match(text, /"sameAs":\["https:\/\/b.example\/visit\/mill"/);
   assert.doesNotMatch(await (await ask('/place/b-place', listed)).text(), /Official website/);
@@ -462,6 +478,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/nation/wales',
     '/organisation/a-trust',
     '/organisation/b-trust',
+    '/organisations',
     '/place/a-place',
     '/place/a-place/history',
     '/place/a-place/sources',
@@ -772,7 +789,7 @@ test('nothing can be sent', async () => {
   assert.equal((await ask('/place/a-place/latest.json', {}, { method: 'PUT', body: 'x' })).status, 405);
 });
 
-const site = (path) => new URL(`../site${path}`, import.meta.url);
+const site = (path) => new URL(`../public${path}`, import.meta.url);
 
 test('every answer has the safety headers, and so do the files that are served without the Worker', async () => {
   const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };

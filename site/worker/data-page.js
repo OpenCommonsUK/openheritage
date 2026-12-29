@@ -1,15 +1,14 @@
 // /data: how to use the data. It is the only description of the published files, so docs/data.md points here.
 // Counts and examples come from what is published, and the meaning of each field from the schemas, so they stay right by themselves.
 // tests/test_data_page.py asks for every address on it, and checks what it says about Clumber Park.
-import common from '../schemas/common.schema.json' with { type: 'json' };
-import listSchema from '../schemas/places.schema.json' with { type: 'json' };
-import published from '../schemas/published-common.schema.json' with { type: 'json' };
+import common from '../../schemas/common.schema.json' with { type: 'json' };
+import listSchema from '../../schemas/places.schema.json' with { type: 'json' };
+import published from '../../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { idFrom, listed, otherNames } from './list.js';
-import { SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
+import { REPOSITORY as GIT, SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
-const GIT = 'https://github.com/OpenCommonsUK/openheritage';
 const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
 const EXAMPLE = 'clumber-park'; // the place that the examples are from
 export const NEEDS = `place/${EXAMPLE}/model/thing/chapel.json`; // what this page reads besides the lists
@@ -20,7 +19,7 @@ const long = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month:
 // JSON with short lists on one line, as a person would write it.
 const pretty = (value) =>
   JSON.stringify(value, null, 2).replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, inside) => `[${inside.replace(/\s*\n\s*/g, ' ')}]`);
-// Opens a file as a table at flatdata.app, whose icon and badge are in site/img/flatdata/.
+// Opens a file as a table at flatdata.app, whose icon and badge are in site/public/img/flatdata/.
 const ICON = '<img src="/img/flatdata/icon.svg" alt="Flat Data icon" width="16" height="16" />';
 const BADGE = '<img src="/img/flatdata/badge.svg" alt="" width="127" height="20" />';
 const flat = (path, what, picture = ICON) =>
@@ -101,6 +100,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
   const example = { type: 'Feature', id, geometry: { type: 'Point', coordinates }, properties };
   const facts = chapel?.properties;
   const part = facts && {
+    model_url: chapel.model_url,
     id: chapel.id,
     properties: {
       name: facts.name,
@@ -129,7 +129,7 @@ ${files([
 <p>If you only want some of them:</p>
 <dl class="facts">
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
-<dt>An organisation</dt><dd>${organisations.map((o) => link(`/organisation/${o.id}.json`, o.name)).join(', ')}</dd>
+<dt>An organisation</dt><dd>${code('/organisation/cadw.json')}. ${code('/organisations.json')} lists every organisation, with how many places it looks after.</dd>
 <dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
 <dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
 </dl>
@@ -180,8 +180,9 @@ ${part ? `<p>Part of what the chapel's file says:</p>\n${block(pretty(part))}` :
 ${heading('models')}
 <p>Models are glTF 2.0 files (<code>.glb</code>), which open in Blender and most other 3D programs. Each file has all the buildings of one place.</p>
 <ul>
+<li><b>The address</b> is <code>model_url</code> in the JSON of a place or a building. Buildings that have gone are in a file of their own, which is <code>former_model_url</code> in the place's JSON.</li>
 <li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
-<li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in <code>buildings.geojson</code>.</li>
+<li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in its own JSON, under <code>properties</code>, and in <code>buildings.geojson</code>.</li>
 <li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
 </ul>
 <p>The ground isn't in these files yet. The map draws it from files of its own, which can change without notice.</p>
@@ -215,7 +216,7 @@ ${table(
 ${heading('missing')}
 <ul>
 <li><b>3D models:</b> only ${count(modelled.length)} of ${count(places.length)} places have one.</li>
-<li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Most private houses and council sites aren't in it.</li>
+<li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Private homes aren't in it, and most council sites aren't yet.</li>
 <li><b>Age:</b> ${without('period')} places don't have a <code>period</code>, mostly coast and countryside. The rest are broad, and not all have been checked.</li>
 <li><b>Position:</b> ${count(holds('location_accuracy'))} are marked as approximate.</li>
 <li><b>Official list numbers:</b> ${count(places.filter((p) => !listed(p).length).length)} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>

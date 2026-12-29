@@ -1,7 +1,7 @@
 // The words of a 3D place that are in its page before the map starts: what is there, with a link to each. They are for search
-// engines, agents and anyone whose map doesn't load. site/js/main.js then draws the same list again, with pictures.
-import { addresses, chosen, howFar, inShort, links, parts, tabbed } from '../site/js/guide.js';
-import { escaped, jsonLink, link } from './layout.js';
+// engines, agents and anyone whose map doesn't load. site/public/js/main.js then draws the same list again, with pictures.
+import { addresses, chosen, howFar, inShort, links, parts, tabbed } from '../public/js/guide.js';
+import { REPOSITORY, escaped, jsonLink, link } from './layout.js';
 
 const row = (home, address, name, words) =>
   `<li><a class="row" href="${escaped(`${home}/${address}`)}"><span class="no"></span><span><b>${escaped(name)}</b><small>${escaped(words)}</small></span></a></li>`;
@@ -23,7 +23,8 @@ export function inside(home, page, routes, history, asked) {
     if (p.photos) return `<p>${link(`${home}/sources`, 'Who took them, and their licences')}</p>`;
     return (
       `<ul class="plist"><li>${link(`${home}/sources`, 'Sources, credits and licence')}</li>` +
-      `${history ? `<li>${link(`${home}/history`, 'How this model has changed')}</li>` : ''}</ul>` +
+      `${history ? `<li>${link(`${home}/history`, 'How this model has changed')}</li>` : ''}` +
+      `<li>${link(`${REPOSITORY}/tree/main/data/models/places/${home.split('/').pop()}`, 'The files of this model, on GitHub')}</li></ul>` +
       jsonLink(`${home}.json`)
     );
   };

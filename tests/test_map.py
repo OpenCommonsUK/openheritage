@@ -77,11 +77,11 @@ def test_frame_puts_the_grid_on_the_web_map(grid, origin):
 def folders(tmp_path, monkeypatch):
     """A site and a build of our own, with nothing built."""
     monkeypatch.setattr(serve, "BUILD", tmp_path / "build")
-    monkeypatch.setattr(serve, "SITE", tmp_path / "site")
+    monkeypatch.setattr(serve, "SITE", tmp_path / "site/public")
     monkeypatch.setattr(serve, "build", lambda slug: None)
     monkeypatch.setattr(serve, "write_walks", lambda folder, place: None)
-    (tmp_path / "site").mkdir()
-    (tmp_path / "site/index.html").write_text("the map")
+    (tmp_path / "site/public").mkdir(parents=True)
+    (tmp_path / "site/public/index.html").write_text("the map")
     (tmp_path / "secret").write_text("no")
     return tmp_path
 
@@ -190,8 +190,8 @@ def test_photographs_with_old_names_get_their_new_ones(tmp_path):
 def test_the_ground_is_as_measured_up_to_the_edge_of_a_place():
     """Radar heights around a place include roofs. They must not raise the ground in it, and mustn't leave a step."""
     code = """
-        import { setFrame } from './site/js/flat.js';
-        import { setTerrain, elevGrid } from './site/js/terrain.js';
+        import { setFrame } from './site/public/js/flat.js';
+        import { setTerrain, elevGrid } from './site/public/js/terrain.js';
         const flat = (w, h, metres) => ({ a: new Uint16Array(w * h).fill((metres + 50) * 10), w, h });
         setFrame({ origin: [1000, 2000] });
         setTerrain([1000, 2000, 1400, 2400], [flat(200, 200, 10), flat(344, 344, 14), flat(2, 2, 0)]);

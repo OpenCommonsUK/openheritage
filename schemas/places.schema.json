@@ -345,7 +345,7 @@
                 "items": {"type": "string", "pattern": "^https?://[^ ]+$"},
                 "minItems": 1,
                 "uniqueItems": true,
-                "description": "Its own pages on the official websites of whoever runs it, the main one for visitors first. One page for each organisation, and not a home page or a page about a whole region. Leave out anything after a question mark."
+                "description": "Its own pages on the official websites of whoever runs it, the main one for visitors first. One page for each organisation, and not a page about a whole region. Give a home page only if the whole site is about this place. Leave out anything after a question mark."
               },
               "identifiers": {
                 "type": "array",

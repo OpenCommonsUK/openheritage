@@ -32,7 +32,7 @@ NOT_MADE_WITH = {"compare.py", "measure.py", "photos.py"}  # in LANDSCAPE, but n
 MADE_WITH = (HERE / "geo.py", HERE / "scene.py", HERE / "survey_shapes.py", ROOT / "requirements-landscape.txt")
 # In place.json, and nothing to do with the ground, trees or water
 NOT_IN_LANDSCAPE = {"$schema", "format", "view", "guide", "materials", "photos"}
-MAP = ("site/index.html", "site/lib")  # what the map of every place starts from. `map_code` finds the rest
+MAP = ("site/public/index.html", "site/public/lib")  # what the map of every place starts from. `map_code` finds the rest
 OPENS = ("pipeline/opens.py", "pipeline/camera.py")  # what opens it to see that it is still drawn
 SITE_FILE = re.compile(r"[\w-]+\.(?:js|css)\b")
 PLANTS = "data/models/shared/plants"
@@ -99,7 +99,7 @@ def photo(slug):
 
 def checked(slug):
     """Everything that `check` and `build` read about a place."""
-    files = [*code("check.py", "osm.py"), *schemas(), ROOT / "site/js/paint.js"]
+    files = [*code("check.py", "osm.py"), *schemas(), ROOT / "site/public/js/paint.js"]
     return fingerprint(_model(slug), files, files_in(PLACES / slug))
 
 
@@ -184,8 +184,8 @@ def map_code():
 
     So it leaves out those that only the other pages of the site use, such as page.css.
     """
-    known = {path.name: path for folder in ("js", "css") for path in (ROOT / "site" / folder).iterdir()}
-    found, waiting = set(), [ROOT / "site/index.html"]
+    known = {path.name: path for folder in ("js", "css") for path in (ROOT / "site/public" / folder).iterdir()}
+    found, waiting = set(), [ROOT / "site/public/index.html"]
     while waiting:
         for name in SITE_FILE.findall(waiting.pop().read_text(encoding="utf-8")):
             if name in known and known[name] not in found:

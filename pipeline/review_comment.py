@@ -24,7 +24,7 @@ API = "https://api.github.com"
 
 # The code that makes the report. If a pull request changes any of it, the report can't be relied on.
 CODE = ("pipeline/", ".github/", "requirements", "site/", "schemas/")
-COVERS = "site/img/places/"  # a picture of each place for the front page, which every new place brings
+COVERS = "site/public/img/places/"  # a picture of each place for the front page, which every new place brings
 # What somebody has to look at, and in which order
 WHY = {
     "code": "This also changes code, so read that before you trust this report",

@@ -1,9 +1,8 @@
 // /contribute: how to add a place or correct one. What a contribution needs is only in the repository's guides, which this links to.
 import { search } from './list.js';
 import { versioned } from './files.js';
-import { about, block, escaped, layout, link } from './layout.js';
+import { REPOSITORY as GIT, about, block, escaped, layout, link } from './layout.js';
 
-const GIT = 'https://github.com/OpenCommonsUK/openheritage';
 const guide = (path) => `${GIT}/blob/main/${path}`;
 export const GUIDE = guide('AGENTS.md'); // the one address that people give to their agents
 const OFFERED = 10; // places to choose from, when several fit

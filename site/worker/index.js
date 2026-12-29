@@ -1,4 +1,4 @@
-import { BUILT } from '../build/site-version.js';
+import { BUILT } from '../../build/site-version.js';
 import { csv } from './csv.js';
 import { contribute } from './contribute.js';
 import { contributors } from './contributors.js';
@@ -6,9 +6,9 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
+import { REPOSITORY, SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
 import { alone, inside } from './inside.js';
-import { addGrades } from '../site/js/guide.js';
+import { addGrades } from '../public/js/guide.js';
 import { lists } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
@@ -16,9 +16,8 @@ import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
 import { smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
 
-// Answers for openheritage.uk. Files in site/ are served without this, except for site/index.html, which is the 3D map.
+// Answers for openheritage.uk. Files in site/public/ are served without this, except for site/public/index.html, which is the 3D map.
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
-const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
 const KINDS = ['model', 'landscape', 'photo']; // a place can be shown once all of these have been published
 // Data files for other people, and the folder that each one is in. The page at /data describes them.
 const DATA = {
@@ -36,7 +35,7 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json /tags /tags.json'.split(
+  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json /tags /tags.json /organisations'.split(
     ' ',
   ),
 );
@@ -44,7 +43,7 @@ const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisatio
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
 const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
 
-// Sent with every answer. The files in site/ that are served without this get the same ones from site/_headers.
+// Sent with every answer. The files in site/public/ that are served without this get the same ones from site/public/_headers.
 const SAFETY = {
   'content-security-policy': "frame-ancestors 'self'", // only our own pages can show ours in a frame
   'x-frame-options': 'SAMEORIGIN', // the same, for old browsers
@@ -125,7 +124,7 @@ function securityTxt() {
 async function listed(request, env, url) {
   const path = url.pathname;
   // The map was at /place for a morning, and /places sent people there. A browser that remembers that would go round and
-  // round, so this is an address that it hasn't seen. site/js/places.js tidies it.
+  // round, so this is an address that it hasn't seen. site/public/js/places.js tidies it.
   if (path === '/place')
     return new Response(null, {
       status: 301,
@@ -171,6 +170,7 @@ async function listed(request, env, url) {
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(links));
   if (path === '/tags') return words(pages.tags(all, links));
+  if (path === '/organisations') return words(pages.organisations(all, links));
   const page = pages.group(all, links, url, kind, id, await thumbnails(env, url, all));
   return page ? words(page) : missing(env, url);
 }
@@ -196,7 +196,7 @@ async function sitemap(env, url) {
   return xml(placeSitemap(id, latest && (await read(env, `${latest.model}/pages.json`)), !!latest?.history));
 }
 
-// The places with a model that also have a picture of it for the front page, in site/img/places/.
+// The places with a model that also have a picture of it for the front page, in site/public/img/places/.
 async function pictured(env, url, places) {
   const ids = places.map((p) => p.id);
   const there = await Promise.all(ids.map((id) => inSite(env, url, `/img/places/${id}.webp`)));
@@ -334,7 +334,7 @@ async function page(request, env, slug, latest, id) {
   return drawn(request, env, answer, headers);
 }
 
-// The page of the 3D map, site/index.html, with what every address of it needs. `mapWith` says what changes in it, and `drawn` makes
+// The page of the 3D map, site/public/index.html, with what every address of it needs. `mapWith` says what changes in it, and `drawn` makes
 // the answer.
 const mapWith = (env, { title, description, head, bar }) =>
   new HTMLRewriter()

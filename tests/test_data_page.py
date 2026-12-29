@@ -32,8 +32,8 @@ def test_every_address_on_the_page_works(files, page):
     links = set(re.findall(r'(?:href|src)="(/[^"#]*)"', page)) | set(re.findall(rf"{SITE}(/[^\s&\"'<)]+)", page))
     # The map and a place's sources are pages that Cloudflare fills in, which index.test.js covers
     pages = {link for link in map(html.unescape, links) if re.fullmatch(r"/place/clumber-park/[a-z-]+", link)}
-    # Cloudflare serves what is in site/ without the Worker
-    served = {link for link in map(html.unescape, links) if not (ROOT / "site" / link[1:]).is_file()} - pages
+    # Cloudflare serves what is in site/public/ without the Worker
+    served = {link for link in map(html.unescape, links) if not (ROOT / "site" / "public" / link[1:]).is_file()} - pages
     assert {"/places.csv", f"/{HERE}/buildings.glb", f"/{HERE}/plants.geojson", "/schema/feature.json"} <= served
     assert {link: answer["status"] for link, answer in ask(files, served).items() if answer["status"] != 200} == {}
     for link in pages - {f"/{HERE}/sources"}:
@@ -75,7 +75,7 @@ def test_the_spreadsheet_has_every_place(files):
     places = {f["id"]: f for f in files["places.geojson"]["features"]}
     assert len(rows) == len(places) and {row["id"] for row in rows} == set(places)
     listed = {field for f in places.values() for field in f["properties"]} - {"organisations", "json_url", "old_ids", "identifiers"}
-    assert listed | {"listing", "wikidata", "osm"} <= set(rows[0])  # a new field needs a column in worker/csv.js
+    assert listed | {"listing", "wikidata", "osm"} <= set(rows[0])  # a new field needs a column in site/worker/csv.js
     for row in rows:
         place = places[row["id"]]
         facts = place["properties"]

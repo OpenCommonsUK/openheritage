@@ -237,8 +237,8 @@ async function makeMap() {
       },
     },
   });
-  // Before anything is drawn, or the country would jump aside for the panel later. A new map takes no padding itself.
-  map.jumpTo({ ...country(map, pad), padding: pad() });
+  // Before anything is drawn, or the map would jump aside for the panel later. A new map takes no padding itself.
+  map.jumpTo(D ? camera(opening || D.view) : { ...country(map, pad), padding: pad() });
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
   compass();
   map.touchZoomRotate.enable();
@@ -254,7 +254,10 @@ async function makeMap() {
   map.on('error', (e) => e.error?.name !== 'AbortError' && console.log('map:', e.error?.message || e));
   map.on('click', tap);
   map.on('wheel', wheel);
-  map.on('movestart', (e) => e.aimed || (aim = null));
+  map.on('movestart', (e) => {
+    if (!e.aimed) aim = null;
+    if (e.originalEvent) touched = true;
+  });
   map.on('dragstart', () => S.walking && stop(false));
   map.getCanvas().addEventListener('webglcontextlost', () => {
     $('load').hidden = false;
@@ -262,6 +265,7 @@ async function makeMap() {
   });
   await new Promise((r) => map.once('load', r));
   addPlaces(map, enter, pad);
+  upTo();
   pace();
 }
 
@@ -286,7 +290,8 @@ async function bring(slug) {
   if (other()) return;
   setFrame(D.frame);
   whenSwitch();
-  const base = begin();
+  const direct = !begun, // the address was this place's, so the map opens on it
+    base = begin();
   await startTiles(D.extent, phone);
   const scones = D.organisations?.some((o) => o.id === 'national-trust');
   step(scones ? 'Baking the scones' : 'Loading the map');
@@ -294,6 +299,10 @@ async function bring(slug) {
   if (other()) return;
   loading = false;
   lay(slug);
+  if (direct && !touched) {
+    const { center } = opening || D.view;
+    map.jumpTo({ elevation: elevFlat(...lngLatToFlat(...center)) }); // as high as the ground there, which takes longer to load
+  }
   names();
   upTo();
   step('Planting the trees');
@@ -325,6 +334,7 @@ async function bring(slug) {
     showPast(true);
     S.pastHere = here;
   }
+  arriving = direct;
   if (S.open) {
     // again, now that there is a model to describe and somewhere to fly to
     const top = $('main-content').scrollTop;
@@ -332,6 +342,7 @@ async function bring(slug) {
     $('main-content').scrollTop = top;
   } else follows(false);
   if (!S.moved) go(D.view, 6500);
+  arriving = false;
   hint();
 }
 // The ground and hills of a place, which replace those of the place before.
@@ -524,11 +535,18 @@ function far() {
     map.triggerRepaint();
   }
 }
-// Move the camera to a view, a little further out on smaller screens.
-function go(v, ms = 3200, back = small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0) {
-  if (!map) return;
-  const to = { ...v, zoom: v.zoom - back, padding: pad() };
-  if (still.matches) map.jumpTo(to);
+let opening = null, // the view of what the address says, if that isn't the whole place, for when there is a map
+  arriving = false, // while a place that the map opened on is finished, so there is nowhere to fly from
+  touched = false; // somebody has moved the map
+// A view, a little further out on smaller screens.
+const smaller = () => (small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0),
+  camera = (v, back = smaller()) => ({ ...v, zoom: v.zoom - back, padding: pad() });
+// Move the camera to a view.
+function go(v, ms = 3200, back = smaller()) {
+  if (!map) return void (opening = v);
+  if (arriving && touched) return; // it stays where they put it
+  const to = camera(v, back);
+  if (still.matches || arriving) map.jumpTo(to);
   else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
 }
 // Keeps the camera out of buildings and above stones, however far somebody zooms in. Where it would be inside something, or
@@ -1121,6 +1139,9 @@ function lists() {
         { className: 'plist' },
         el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
         hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
+        REPOSITORY
+          ? el('li', {}, link(`${REPOSITORY}/tree/main/data/models/places/${PLACE}`, 'The files of this model, on GitHub'))
+          : null,
       ),
       dataLink(HOME),
     ];
@@ -1268,7 +1289,10 @@ function close(replace = false) {
   if (map) place();
   visit(null, '', replace);
   if (was && W) go(D.view);
-  else S.moved = false; // it goes there once everything has loaded
+  else {
+    S.moved = false; // it goes there once everything has loaded
+    opening = null;
+  }
 }
 // `replace` keeps the browser's history as it is, for when it was the address that asked for this.
 function open(q, move = true, replace = false) {

@@ -213,7 +213,7 @@ For a place that is on the map already. It takes the ground, trees and photograp
 
 ## Correct a fact
 
-1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its own pages on the websites of whoever runs it go in `websites`, the main one for visitors first. Give one page for each organisation, never a home page or a page about a whole region, and leave it out if you aren't sure. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, and its names in other languages go in `other_names`, such as `{"cy": ["Castell y Waun"]}`. Add one only if a source gives it, and never translate a name yourself. Its ids in other lists go in `identifiers`, official registers first, such as `{"scheme": "nhle", "id": "1201161", "type": "listed building"}`, `{"scheme": "wikidata", "id": "Q4664008"}` and `{"scheme": "osm", "id": "way/135475998"}`. They and `wikipedia` have to be about the place itself, and not the parish, town or protected area around it. Leave them out if nothing fits. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
+1. For a place's name, position, tags, description or who looks after it, edit its line in `data/places.geojson`. Its own pages on the websites of whoever runs it go in `websites`, the main one for visitors first. Give one page for each organisation, never a page about a whole region. Give a home page only if the whole site is about this place. Leave it out if you aren't sure. Search for its slug, because the file is long. Keep it on one line. `name` is the English name, and its names in other languages go in `other_names`, such as `{"cy": ["Castell y Waun"]}`. Add one only if a source gives it, and never translate a name yourself. Its ids in other lists go in `identifiers`, official registers first, such as `{"scheme": "nhle", "id": "1201161", "type": "listed building"}`, `{"scheme": "wikidata", "id": "Q4664008"}` and `{"scheme": "osm", "id": "way/135475998"}`. They and `wikipedia` have to be about the place itself, and not the parish, town or protected area around it. Leave them out if nothing fits. `part_of` is the id of the bigger place that it stands inside. If its `id` has to change, put the old one in `old_ids`.
 2. For a building, find its file in the place's `README.md` and edit `properties`.
 3. If the fact comes from a source that isn't in the place's `datapackage.json`, add it to `sources` there, then name it in the building's `evidence`, beside the fact. If it is in `data/sources.json`, give only its `name`, what it was `used_for` and when you `accessed` it. If not, give its `title`, `license` and the rest too.
 4. Run `tidy`, then `check`.
@@ -358,7 +358,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 
 [docs/recipe.md](docs/recipe.md) is the whole way from an empty place to a finished one, with what to check before you send it.
 
-1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
+1. Check that it is in `data/places.geojson`. If it isn't, check that [it can go in](docs/places.md), then add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
 2. Run `python3 -m pipeline basic <slug> --across 600 --walls stone --roof slate`. Say how many metres wide the area should be, and what most buildings there are made of. It chooses the survey and the satellite pictures, measures every ordinary building, and lists its sources. It needs `requirements-landscape.txt`, and takes from two minutes to about fifteen. To begin with an empty place instead, use `start`.
 3. Add any other sources you use to `datapackage.json`, with the date you `accessed` each one. The date can't be worked out later.
 4. Choose photographs, as below.
@@ -390,7 +390,7 @@ A place needs only its `place.json` for this. It gets 12 photographs, or 40 if v
 A new material, part or plant goes in its own folder in `data/models/shared/`. The shape library is in `data/models/shared/shapes/`.
 
 - Add a **material** or **part** only when a second place needs it, or when nothing there comes close.
-- A **material** is a glTF file. Without `paint` it is a plain colour, which is enough to begin with. A pattern has to be added to `site/js/paint.js` too.
+- A **material** is a glTF file. Without `paint` it is a plain colour, which is enough to begin with. A pattern has to be added to `site/public/js/paint.js` too.
 - A **part** is a `part.scad` with a module in it, and a `part.json` with its description. The [urn](data/models/shared/parts/stone-urn/part.scad) is an example.
 - The **shape library** can have new modules, each with a comment above it. Never change what an old one draws, because buildings depend on it. That needs a new version, such as `openheritage-2.scad`, beside the old one.
 - Say in the pull request which buildings use it. The check makes previews of a few of them.

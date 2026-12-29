@@ -1,5 +1,5 @@
 // Gives evergreens their shapes, for test_drawing.py. Prints the form of each plant and the runs that say it, in a short list.
-import { reshape } from '../site/js/evergreens.js';
+import { reshape } from '../site/public/js/evergreens.js';
 
 const J = { cols: 100, kinds: ['conifer', 'scots-pine', 'oak'], forms: ['round', 'pine'] },
   each = {

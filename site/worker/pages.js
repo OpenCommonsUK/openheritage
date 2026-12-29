@@ -1,9 +1,9 @@
 // The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
-import { licence } from '../site/js/credits.js';
-import { tagId, tagName } from '../site/js/tags.js';
+import { licence } from '../public/js/credits.js';
+import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -13,7 +13,15 @@ const placeLink = (place) =>
   `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
 const capital = (text) => text.replace(/^./, (c) => c.toUpperCase());
 export const tagLinks = (tags) => tags.map((tag) => link(`/tag/${tagId(tag)}`, tagName(tag))).join(', ');
-const icon = (id) => `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" />`; // docs/logos.md
+// The organisations that have an icon in site/img/logos/, which docs/logos.md is about. tests/test_pages.py checks that these are the files there.
+const LOGOS = new Set(
+  'cadw churches-conservation-trust department-for-communities english-heritage friends-of-friendless-churches historic-environment-scotland historic-royal-palaces landmark-trust national-trust national-trust-for-scotland'.split(
+    ' ',
+  ),
+);
+const icon = (id) =>
+  LOGOS.has(id) ? `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" />` : '';
+const FEW = 5; // places that an organisation needs before the front page and the nations' pages name it
 const BADGE = '<span class="badge">3D model</span>';
 const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
 const UK = ['england', 'scotland', 'wales', 'northern-ireland'];
@@ -69,7 +77,7 @@ function paged(places, url, shown, without, aged) {
 const jsonLd = (value) =>
   `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
 
-// Places with a model, and the pictures of those that have one in site/img/places/, whose ids are in `pictures`.
+// Places with a model, and the pictures of those that have one in site/public/img/places/, whose ids are in `pictures`.
 const models = (places, pictures) => `<ul class="modelled">
     ${places
       .map(
@@ -84,7 +92,16 @@ const models = (places, pictures) => `<ul class="modelled">
 const TOP_TAGS = 15; // on the front page
 const mostUsed = (tags) => [...tags].sort((a, b) => b.places - a.places);
 
-// `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/img/places/.
+// Organisations in a list, with how many places each one looks after.
+const bodies = (some) =>
+  some
+    .map(
+      (o) =>
+        `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${count(o.places)}</span></li>`,
+    )
+    .join('\n    ');
+
+// `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/public/img/places/.
 export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
   const description = `Heritage places across the UK in 3D. Search ${count(places.length)} castles, houses, gardens, churches and stretches of coast.`;
@@ -92,6 +109,7 @@ export function home(all, bar, picked, pictures) {
   const shown = nations.filter((n) => UK.includes(n.id)),
     others = nations.filter((n) => !UK.includes(n.id));
   const common = mostUsed(all.tags).slice(0, TOP_TAGS);
+  const larger = organisations.filter((o) => o.places >= FEW);
   const main = `<div class="index-layout">
 <div>
   <p class="lede">The UK's castles, historic houses, gardens and coast, modelled publicly and reusably in 3D.</p>
@@ -103,8 +121,9 @@ export function home(all, bar, picked, pictures) {
   ${others.length ? `<p class="muted">Also ${others.map((n) => link(`/nation/${n.id}`, n.name)).join(' and ')}.</p>` : ''}
   <h2>Organisations</h2>
   <ul class="organisations">
-    ${organisations.map((o) => `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${count(o.places)}</span></li>`).join('\n    ')}
+    ${bodies(larger)}
   </ul>
+  ${larger.length < organisations.length ? `<p><a href="/organisations">See all ${count(organisations.length)} organisations</a></p>` : ''}
   <h2>Tags</h2>
   <ul class="top-tags">
     ${common.map((t) => `<li><a href="/tag/${t.id}">${escaped(capital(tagName(t.name)))}</a> <span class="muted">${count(t.places)}</span></li>`).join('\n    ')}
@@ -124,6 +143,7 @@ export function home(all, bar, picked, pictures) {
     <h2>Add a place</h2>
     <p>Most places have no 3D model yet. You can make one with an AI agent, or correct what is here.</p>
     <p><a href="/contribute">How to contribute</a></p>
+    <p>${githubLink('OpenHeritage on GitHub')}</p>
   </div>
   <p class="under-invite"><a href="/contributors">Contributors</a></p>
 </aside>
@@ -219,6 +239,36 @@ ${offered}`;
   });
 }
 
+const KINDS = {
+  charity: 'Charities',
+  'public-body': 'Public bodies',
+  government: 'Government',
+  council: 'Councils',
+  church: 'Churches',
+  university: 'Universities and colleges',
+  company: 'Companies and estates',
+};
+
+// Every organisation, under what kind it is, in order of name.
+export function organisations(all, bar) {
+  const title = 'Organisations';
+  const description = `The ${count(all.organisations.length)} organisations that look after the UK's heritage places in the list, and how many each one has.`;
+  const lists = Object.entries(KINDS)
+    .map(([type, name]) => [name, all.organisations.filter((o) => o.type === type).sort((a, b) => byName(a.name, b.name))])
+    .filter(([, some]) => some.length)
+    .map(
+      ([name, some]) => `<h2>${name}</h2>
+  <ul class="organisations">
+    ${bodies(some)}
+  </ul>`,
+    );
+  const main = `<h1>${title}</h1>
+${lists.join('\n')}
+${jsonLink('/organisations.json')}`;
+  const head = about('/organisations', title, description, '/organisations.json');
+  return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
+}
+
 // Every tag, in order of name, and the bigger the more places have it. The biggest has hundreds of times as many as the smallest, so
 // sizes go by how many times it doubles.
 export function tags(all, bar) {
@@ -275,9 +325,11 @@ export function group(all, bar, url, kind, id, shown) {
   };
   const choice = (href, name, n, on) =>
     `<a href="${href}"${on ? ' aria-current="true"' : ''}>${escaped(name)} <span>${count(n)}</span></a>`;
+  // England has more than a hundred organisations, and most look after one place.
+  const named = kind === 'nation' ? parts.filter((o) => o.places.length >= FEW || o === part) : parts;
   const choices = [
     choice(to(null, sort), 'All', every.length, !part),
-    ...parts.map((o) => choice(to(o, sort), o.name, o.places.length, o === part)),
+    ...named.map((o) => choice(to(o, sort), o.name, o.places.length, o === part)),
   ];
   const description = {
     nation: `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`,
@@ -296,14 +348,14 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : ''}
+  const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : kind === 'organisation' ? breadcrumb([['/organisations', 'Organisations']]) : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}.${kind === 'tag' ? '' : ` <a href="/places?${escaped(seen)}">See them on the map</a>`}</p>
 ${showing.length > 1 ? sortForm : ''}
 </div>
-${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
+${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}${named.length < parts.length ? '<a href="/organisations">All organisations</a>' : ''}</nav>` : ''}
 ${paged([...showing].sort(SORTS[sort][1]), url, shown, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${jsonLink(`${path}.json`)}`;
   return layout({
@@ -324,13 +376,13 @@ const wikipediaLink = (page) => {
 };
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
-// A place's page on an official website, with the icon of the organisation whose site it is. site/js/main.js does the same on the map.
+// A place's page on an official website, with the icon of the organisation whose site it is. site/public/js/main.js does the same on the map.
 const website = (url, organisations) => {
   const whose = organisations.find((o) => host(o.website) === host(url));
   return `${whose ? icon(whose.id) : ''}${link(url, host(url))}`;
 };
 
-// Photos of a place, the first one the largest. site/js/photos.js opens them larger, and without it they are links to the whole photo.
+// Photos of a place, the first one the largest. site/public/js/photos.js opens them larger, and without it they are links to the whole photo.
 // `files` is where the pictures come from.
 const gallery = ({ id, photos }, files) => {
   const figure = (p, i) => {
@@ -415,7 +467,7 @@ ${jsonLink(`${path}.json`)}`;
   return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main });
 }
 
-// What is in the panel of the 3D map while it shows every place. site/js/places.js gets it from here too.
+// What is in the panel of the 3D map while it shows every place. site/public/js/places.js gets it from here too.
 // `pictures` are the ids of the places that have a picture of their model.
 export function map(all, url, pictures) {
   const menu = (name, every, groups) => {
@@ -434,7 +486,7 @@ ${searchBox('Search places')}
 </div>
 <form id="filters">
 ${menu('nation', 'All nations', all.nations)}
-${menu('organisation', 'All organisations', all.organisations)}
+${menu('organisation', 'All organisations', [...all.organisations].sort((a, b) => byName(a.name, b.name)))}
 <p class="key"><span id="shown" role="status">${many(all.places.length)}</span><span><i class="dot modelled-dot"></i>3D model</span><span><i class="dot pale-dot"></i>No model yet</span></p>
 </form>
 <section id="in3d"${modelled.length ? '' : ' hidden'}>

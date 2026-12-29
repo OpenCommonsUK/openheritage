@@ -299,7 +299,7 @@ let goTo; // moves the map to a camera
 // Makes the panel say what the address does, and returns where the map should go for that, if anywhere.
 export async function showPlaces(go) {
   goTo = go;
-  // worker/index.js sends people here from /place with a ? or & at the end
+  // site/worker/index.js sends people here from /place with a ? or & at the end
   if (/[?&]$/.test(location.href)) history.replaceState(history.state, '', location.href.slice(0, -1));
   await Promise.all([fill(), loadPlaces()]);
   const asked = new URLSearchParams(location.search);

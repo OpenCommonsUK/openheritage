@@ -24,6 +24,7 @@
       "pattern": "^https://openheritage\\.uk/",
       "description": "The address of its data."
     },
+    "model_url": {"$ref": "common.json#/$defs/model_url"},
     "place": {
       "type": "object",
       "description": "The place it is in.",

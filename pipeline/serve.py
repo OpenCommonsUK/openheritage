@@ -12,7 +12,7 @@ from .downloads import write_walks
 from .place import PLACES, ROOT, Place
 from .shapes import Problem
 
-SITE = ROOT / "site"
+SITE = ROOT / "site" / "public"
 PACK = ("landscape", "photos")  # what the buildings stand in: too big for git, and made by pipeline/landscape
 PUBLISHED = {"landscape": "landscape", "photos": "photo"}  # what the public map calls the folders in PACK
 
