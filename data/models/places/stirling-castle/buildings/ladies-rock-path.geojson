@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ladies-rock-path",
+  "geometry": {"type": "Point", "coordinates": [-3.9463088, 56.12136573]},
+  "properties": {
+    "name": "Path over Ladies' Rock",
+    "ele": 75,
+    "description": "A cobbled way over the bare top of Ladies' Rock, between the cemetery and the Back Walk.",
+    "how": "The line of the path is from OpenStreetMap, and the heights are measured. Bare rock is drawn where the laser survey found the ground steep. Its cracks and small steps are made up.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "How wide the path is, and which parts are bare rock and which are grass", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-151330258"],
+    "osm": "w136841143"
+  },
+  "model": {"file": "ladies-rock-path.scad", "turn": 0, "lies_on_ground": true}
+}

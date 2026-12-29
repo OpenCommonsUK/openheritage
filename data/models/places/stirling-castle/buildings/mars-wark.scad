@@ -119,33 +119,50 @@ material("setts") {
   box([0, -7.3, -1], [5.5, -3.5, 1.6]);
   box([-0.8, 3.4, -1], [3.1, 10.7, 2.1]);
 }
-// Coats of arms on the towers and above the gate, between small columns: a shield with a figure on each side and a crest
+// A coat of arms carved on a square stone, between small columns: a shield with a lion on each side, a helmet and a crest
+module line2(points, r) for (i = [0 : len(points) - 2]) hull() for (p = [points[i], points[i + 1]]) translate(p) circle(r = r, $fn = 6);
+module supporter() {
+  line2([[0.62, 0.1], [0.72, 0.3], [0.62, 0.5]], 0.07);
+  line2([[0.62, 0.5], [0.56, 0.78]], 0.1);
+  line2([[0.56, 0.7], [0.36, 0.76]], 0.045);
+  line2([[0.58, 0.58], [0.38, 0.56]], 0.045);
+  line2([[0.66, 0.4], [0.84, 0.5], [0.8, 0.72], [0.9, 0.82]], 0.03);
+  translate([0.52, 0.95]) circle(r = 0.11, $fn = 8);
+}
+module arms_back(w, h) slab(0.1, 0.04) arch("flat", w, h);
 module arms(w, h) {
-  slab(0.1, 0.04) translate([0, 0]) arch("flat", w, h);
-  for (s = [-1, 1]) {
-    translate([s * w * 0.52, -0.08, 0]) cylinder(r = 0.07, h = h, $fn = 8);
-    hull() {
-      translate([s * w * 0.31, -0.06, h * 0.16]) sphere(r = 0.07, $fn = 7);
-      translate([s * w * 0.33, -0.07, h * 0.5]) sphere(r = 0.1, $fn = 7);
-      translate([s * w * 0.27, -0.09, h * 0.62]) sphere(r = 0.07, $fn = 7);
+  scale([w / 2, 1, h / 1.65]) {
+    slab(0.1, 0.13) {
+      for (s = [0, 1]) mirror([s, 0]) supporter();
+      // the edge of the shield, and a cross of four fields on it
+      difference() {
+        polygon([[-0.34, 0.95], [0.34, 0.95], [0.34, 0.45], [0, 0.12], [-0.34, 0.45]]);
+        polygon([[-0.27, 0.88], [0.27, 0.88], [0.27, 0.48], [0, 0.21], [-0.27, 0.48]]);
+      }
+      translate([-0.03, 0.2]) square([0.06, 0.7]);
+      translate([-0.3, 0.58]) square([0.6, 0.06]);
+      translate([0, 1.15]) circle(r = 0.13, $fn = 8);
+      line2([[-0.32, 1.02], [-0.2, 1.22], [-0.34, 1.34]], 0.04);
+      line2([[0.32, 1.02], [0.2, 1.22], [0.34, 1.34]], 0.04);
+      line2([[-0.1, 1.3], [0, 1.46], [0.1, 1.3]], 0.05);
+      translate([-0.85, 0.02]) square([1.7, 0.07]);
     }
-    translate([s * w * 0.3, -0.1, h * 0.72]) sphere(r = 0.08, $fn = 7);
-    translate([s * w * 0.4, -0.05, h * 0.86]) sphere(r = 0.09, $fn = 6);
+    for (s = [-1, 1]) translate([s * 0.98, -0.06, 0]) cylinder(r = 0.07, h = 1.65, $fn = 8);
+    for (z = [-0.06, 1.62]) box([-1.1, -0.2, z], [1.1, 0.1, z + 0.1]);
   }
-  slab(0.1, 0.12) translate([0, h * 0.2]) polygon([[-w * 0.17, h * 0.42], [w * 0.17, h * 0.42], [w * 0.17, h * 0.14], [0, 0], [-w * 0.17, h * 0.14]]);
-  translate([0, -0.09, h * 0.74]) scale([1.3, 0.8, 1]) sphere(r = 0.11, $fn = 8);
-  translate([0, -0.07, h * 0.89]) sphere(r = 0.09, $fn = 7);
-  slab(0.1, 0.09) translate([0, 0.03]) arch("flat", w * 0.8, h * 0.1);
-  for (z = [-0.06, h]) box([-w * 0.6, -0.17, z], [w * 0.6, 0.1, z + 0.09]);
 }
 // What is left of a carved bracket or a statue
 module stub(z, big = 1) translate([0, 0, z]) scale(big) hull() {
   translate([0, 0.05, 0]) sphere(r = 0.16, $fn = 7);
   translate([0, -0.42, 0.18]) sphere(r = 0.15, $fn = 7);
 }
-material("carved-dark-stone") {
+material("darkened-stone") {
   for (t = TOWERS) face(t) translate([0, -0.02, 7.3]) arms(0.95, 1.15);
   front() translate([GATE, 0, 8.45]) arms(1.5, 1.6);
+}
+material("carved-dark-stone") {
+  for (t = TOWERS) face(t) translate([0, -0.02, 7.3]) arms_back(0.95, 1.15);
+  front() translate([GATE, 0, 8.45]) arms_back(1.5, 1.6);
   for (t = TOWERS) tower(t) for (a = [-45, 45]) rotate(a + 90) translate([0, -1.75, 0]) for (z = [6.2, 7.9, 9.8]) stub(z, 0.9);
 }
 // Paving over the vaults
@@ -155,7 +172,7 @@ material("darkened-stone") {
   box([0.2, -1, BACK - 0.05], [6.9, 3.4, BACK + 0.05]);
   box([-0.3, -14.5, BACK - 0.05], [7.1, -7.3, BACK + 0.05]);
 }
-material("timber") {
+material("silvered-timber") {
   front() for (y = DOORS) translate([y, 0.3, street(y) - 0.1]) slab(0.06) arch("flat", 0.95, 1.9);
   for (t = TOWERS) face(t) translate([0, 0.25, STREET - 0.1]) slab(0.06) arch("flat", 1.1, 2.1);
 }

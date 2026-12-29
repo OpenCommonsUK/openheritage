@@ -2,6 +2,37 @@ use <openheritage-1.scad>
 // x is roughly east and y roughly north, round a courtyard that opens to the street on the west. Heights are above 65 m, and
 // the courtyard is at 3.2.
 
+// A coat of arms carved on a square stone, between small columns: a shield with a lion on each side, a helmet and a crest
+module line2(points, r) for (i = [0 : len(points) - 2]) hull() for (p = [points[i], points[i + 1]]) translate(p) circle(r = r, $fn = 6);
+module supporter() {
+  line2([[0.62, 0.1], [0.72, 0.3], [0.62, 0.5]], 0.07);
+  line2([[0.62, 0.5], [0.56, 0.78]], 0.1);
+  line2([[0.56, 0.7], [0.36, 0.76]], 0.045);
+  line2([[0.58, 0.58], [0.38, 0.56]], 0.045);
+  line2([[0.66, 0.4], [0.84, 0.5], [0.8, 0.72], [0.9, 0.82]], 0.03);
+  translate([0.52, 0.95]) circle(r = 0.11, $fn = 8);
+}
+module arms(w, h) {
+  scale([w / 2, 1, h / 1.65]) {
+    slab(0.1, 0.13) {
+      for (s = [0, 1]) mirror([s, 0]) supporter();
+      // the edge of the shield, and a cross of four fields on it
+      difference() {
+        polygon([[-0.34, 0.95], [0.34, 0.95], [0.34, 0.45], [0, 0.12], [-0.34, 0.45]]);
+        polygon([[-0.27, 0.88], [0.27, 0.88], [0.27, 0.48], [0, 0.21], [-0.27, 0.48]]);
+      }
+      translate([-0.03, 0.2]) square([0.06, 0.7]);
+      translate([-0.3, 0.58]) square([0.6, 0.06]);
+      translate([0, 1.15]) circle(r = 0.13, $fn = 8);
+      line2([[-0.32, 1.02], [-0.2, 1.22], [-0.34, 1.34]], 0.04);
+      line2([[0.32, 1.02], [0.2, 1.22], [0.34, 1.34]], 0.04);
+      line2([[-0.1, 1.3], [0, 1.46], [0.1, 1.3]], 0.05);
+      translate([-0.85, 0.02]) square([1.7, 0.07]);
+    }
+    for (s = [-1, 1]) translate([s * 0.98, -0.06, 0]) cylinder(r = 0.07, h = 1.65, $fn = 8);
+    for (z = [-0.06, 1.62]) box([-1.1, -0.2, z], [1.1, 0.1, z + 0.1]);
+  }
+}
 module along_x(from, to) translate([from, 0, 0]) rotate([90, 0, 90]) linear_extrude(to - from) children();
 module along_y(from, to) translate([0, to, 0]) rotate([90, 0, 0]) linear_extrude(to - from) children();
 
@@ -19,7 +50,7 @@ module gabled(x, y, eaves, ridge, base, walls, along = "x", ends = [true, true],
     for (i = [0, 1]) if (ends[i]) run(i == 0 ? l[0] : l[1] - 0.5, i == 0 ? l[0] + 0.5 : l[1])
       polygon([[a[0], low - 0.1], [a[0], low + up], [top - 0.25, ridge + up], [top + 0.25, ridge + up], [a[1], high + up], [a[1], high - 0.1]]);
   }
-  material("slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
+  material("dark-slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
     [a[1] + 0.15, high - 0.1], [a[1] + 0.15, high + 0.05], [top, ridge + 0.15], [a[0] - 0.15, low + 0.05]]);
 }
 module stack(from, to, base, top, stone) material(stone) {
@@ -31,7 +62,7 @@ STONE = "pink-limewash";
 TRIM = "carved-dark-stone";
 module tower(at, r, eaves, top) translate([at[0], at[1], 0]) {
   material(STONE) cylinder(r = r, h = eaves, $fn = 24);
-  material("slate") translate([0, 0, eaves - 0.05]) cylinder(r1 = r + 0.2, r2 = 0.05, h = top - eaves, $fn = 24);
+  material("dark-slate") translate([0, 0, eaves - 0.05]) cylinder(r1 = r + 0.2, r2 = 0.05, h = top - eaves, $fn = 24);
 }
 gabled([4.6, 13.2], [-17.4, 9], 13.3, 17.1, 1, STONE, along = "y", ends = [true, false]);
 gabled([-1, 14.2], [7.8, 14.6], 14.6, 18.4, 1, STONE);
@@ -177,26 +208,21 @@ stand([4.6, 7.8], [4.6, -6.5]) {
       box([-1.5, -2.1, 3.1], [1.5, 0.1, 3.45]);
       // A pointed piece of carving over the door
       translate([0, -2.02, 3.4]) slab(0.12, 0.05) polygon([[-0.8, 0], [0.8, 0], [0, 0.6]]);
-      // The coat of arms, in a frame with a round head and carving down its sides
+      // The square frame of the coat of arms, with scrolls down its sides and a pointed top
       translate([0, 0, 5.4]) {
-        slab(0.1, 0.12) difference() {
-          arch("round", 1.4, 2);
-          translate([0, 0.15]) arch("round", 1.05, 1.68);
+        slab(0.1, 0.14) difference() {
+          translate([-0.85, -0.1]) square([1.7, 1.9]);
+          translate([-0.67, 0.08]) square([1.34, 1.54]);
         }
-        slab(0.1, 0.04) arch("round", 1.2, 1.9);
-        slab(0.1, 0.12) translate([0, 0.45]) polygon([[-0.22, 0.62], [0.22, 0.62], [0.22, 0.2], [0, 0], [-0.22, 0.2]]);
-        for (s = [-1, 1]) {
-          hull() {
-            translate([s * 0.36, -0.08, 0.45]) sphere(r = 0.07, $fn = 7);
-            translate([s * 0.36, -0.1, 1]) sphere(r = 0.09, $fn = 7);
-          }
-          for (z = [0.1, 0.5, 0.9, 1.3]) translate([s * (0.78 - z * 0.05), -0.05, z]) scale([0.7, 0.5, 1.2]) sphere(r = 0.17, $fn = 7);
-        }
-        translate([0, -0.1, 1.28]) sphere(r = 0.12, $fn = 8);
+        box([-1, -0.22, 1.78], [1, 0.1, 1.92]);
+        slab(0.1, 0.12) polygon([[-0.8, 1.9], [0.8, 1.9], [0, 2.4]]);
+        for (s = [-1, 1]) for (z = [0.1, 0.45, 0.8, 1.15, 1.5]) translate([s * (1.0 - z * 0.05), 0, z]) rotate([90, 0, 0]) cylinder(r = 0.17, h = 0.13, $fn = 9);
       }
     }
+    material("sooty-stone") translate([0, 0, 5.4]) slab(0.1, 0.04) translate([0, 0]) arch("flat", 1.5, 1.65);
+    material("weathered-stone") translate([0, 0.01, 5.5]) arms(1.2, 1.38);
     // Its roof curves up steeply to the wall
-    material("slate") for (i = [0 : 5]) hull() {
+    material("dark-slate") for (i = [0 : 5]) hull() {
       for (k = [i, i + 1]) translate([0, 0, 3.45 + 2.05 * k / 6]) box([-1.45 + 0.8 * sqrt(k / 6), -2.08 + 1.75 * sqrt(k / 6), 0], [1.45 - 0.8 * sqrt(k / 6), 0, 0.02]);
     }
     material("door") translate([0, -0.62, 0]) slab(0.05) arch("flat", 1.2, 2.4);

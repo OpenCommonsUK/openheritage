@@ -225,6 +225,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
 | `dark-sandstone` | Sandstone darkened by the weather, without joints |
+| `dark-slate` | Dark grey roof slates, small and close in colour |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-timber` | Dark stained timber |
 | `darkened-stone` | Sandstone blocks, darkened by soot and weather |
@@ -259,6 +260,7 @@ A square bar between two points in the air, each [x, y, z].
 | `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
 | `mixed-stone` | Worn sandstone blocks in brown, grey and pink, no two the same, as in a ruined town house |
 | `navy-door` | Dark blue panelled door. Stretched once over the opening |
+| `ochre-limewash` | Limewash in a deep ochre, as on Cowane's Hospital in Stirling |
 | `old-brick` | Old dark red and brown brick with pale mortar |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
 | `paving` | Stone paving |

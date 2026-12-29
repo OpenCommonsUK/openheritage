@@ -179,7 +179,7 @@ material("whinstone") stand(SW, SE) box([-0.05, -0.06, -5.5], [9.4, 0.1, 7.6]);
 // A finial on each south-east gable
 material(STONE) for (p = [[17.8, -9.7, 18.8], [-20.3, -9.7, 17.7]]) translate(p) turned([[0.3, 0], [0.35, 0.3], [0.15, 0.45], [0.25, 0.8], [0.25, 1.3], [0.12, 1.5], [0, 1.9]], 8);
 
-material("slate") difference() {
+material("dark-slate") difference() {
   intersection() {
     linear_extrude(30) polygon([SW + [0.5, 0.3], SE + [-0.3, 0.3], NE + [-0.3, -0.3], NW + [0.5, -0.3]]);
     union() {
@@ -242,7 +242,7 @@ stand(T0, [T1[0], T0[1]]) for (w = [[3.3, 7.4, 0.75, 1.55], [5.2, 3.4, 1.65, 1.5
   material("sash-window") for (s = w[2] > 1 ? [-1, 1] : [0]) translate([s * w[2] / 4, -0.03, 0]) slab(0.1) arch("flat", w[2] > 1 ? w[2] / 2 - 0.08 : w[2], w[3]);
   material(STONE) box([-w[2] / 2 - 0.1, -0.1, -0.14], [w[2] / 2 + 0.1, 0.05, 0]);
 }
-material("slate") along_y(-23, -15.9) polygon([[-10.9, 11.9], [-10.9, 12.1], [-6.8, 15.2], [-6, 15.2], [-1.9, 12.1], [-1.9, 11.9]]);
+material("dark-slate") along_y(-23, -15.9) polygon([[-10.9, 11.9], [-10.9, 12.1], [-6.8, 15.2], [-6, 15.2], [-1.9, 12.1], [-1.9, 11.9]]);
 material(STONE) {
   along_y(-23.6, -22.6) polygon(concat([[-10.9, 11.8]], [for (i = [0 : 4]) each [[-10.9 + i * 0.75, 12.8 + i * 0.72], [-10.15 + i * 0.75, 12.8 + i * 0.72]]],
     [for (i = [4 : -1 : 0]) each [[-2.65 - i * 0.75, 12.8 + i * 0.72], [-1.9 - i * 0.75, 12.8 + i * 0.72]]], [[-1.9, 11.8]]));

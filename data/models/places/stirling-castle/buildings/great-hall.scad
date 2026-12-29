@@ -179,7 +179,7 @@ translate([E2, 1.6, 0]) {
     turned([[1.75, CORBELS - 0.1], [1.95, CORBELS + 0.3], [2.1, CORBELS + 0.8], [2.1, 14.9], [0, 14.9]], 28);
     for (z = [2, 6.9]) translate([0, 0, z]) cylinder(r = 1.86, h = 0.13, $fn = 28);
   }
-  material("slate") translate([-0.2, 0, 15.9]) cylinder(r1 = 1.75, r2 = 0.05, h = 2.8, $fn = 24);
+  material("dark-slate") translate([-0.2, 0, 15.9]) cylinder(r1 = 1.75, r2 = 0.05, h = 2.8, $fn = 24);
   material(WALLS) translate([-0.2, 0, 14]) cylinder(r = 1.5, h = 2, $fn = 24);
   material("lead") translate([-0.2, 0, 18.5]) turned([[0.1, 0], [0.1, 0.3], [0.2, 0.45], [0.1, 0.6], [0.02, 0.9]], 8);
   material("shadow") for (w = [[-50, 1.3], [-20, 4.2], [-60, 8.2], [-10, 5.9], [-55, 11.5]]) rotate(w[0]) box([1.6, -0.2, w[1]], [1.78, 0.2, w[1] + 0.65]);
@@ -191,7 +191,7 @@ module gable(y, thick) material(WALLS) stand([W, y], [E, y]) slab(thick)
     [for (i = [7 : -1 : 0]) each [[14.2 - (i + 1) * 0.83, 14.4 + i], [14.2 - i * 0.83, 14.4 + i]]], [[14.3, 12.9]]));
 gable(S + 0.9, 1);
 gable(N - 1.9, 1);
-material("slate") translate([0, N - 1.8, 0]) rotate([90, 0, 0]) linear_extrude(N - S - 3.6)
+material("dark-slate") translate([0, N - 1.8, 0]) rotate([90, 0, 0]) linear_extrude(N - S - 3.6)
   polygon([[W + 1.1, 12.9], [W + 1.1, 13.3], [3.75, 20.5], [E - 1.1, 13.3], [E - 1.1, 12.9]]);
 // Beasts and knobs along the ridge
 material("bare-rock") {
@@ -225,12 +225,12 @@ stack([2.4, N - 2.2], [5.1, N - 0.6], 21.9, 0);
 // The round turret at the north-west corner
 translate([-2.3, 16.5, 0]) {
   material("white-paint") translate([0, 0, 12.9]) cylinder(r = 1.45, h = 2.7, $fn = 24);
-  material("slate") translate([0, 0, 15.5]) cylinder(r1 = 1.65, r2 = 0.05, h = 2.9, $fn = 24);
+  material("dark-slate") translate([0, 0, 15.5]) cylinder(r1 = 1.65, r2 = 0.05, h = 2.9, $fn = 24);
   material("lead") translate([0, 0, 18.2]) turned([[0.1, 0], [0.1, 0.25], [0.18, 0.4], [0.05, 0.6], [0.02, 0.9]], 8);
 }
 // The open shelter along the west side, whose ground is at 3
 SHELTER = -8.2;
-material("slate") translate([0, 18.6, 0]) rotate([90, 0, 0]) linear_extrude(32.2) polygon([[W, 6.7], [SHELTER, 5.3], [SHELTER, 5.42], [W, 6.85]]);
+material("dark-slate") translate([0, 18.6, 0]) rotate([90, 0, 0]) linear_extrude(32.2) polygon([[W, 6.7], [SHELTER, 5.3], [SHELTER, 5.42], [W, 6.85]]);
 material("weathered-stone") for (y = [15, 11.6, 8.2, 4.8, 1.4, -2, -5.4, -8.8, -12.2]) translate([SHELTER + 0.35, y, 2.6]) box([-0.2, -0.2, 0], [0.2, 0.2, 0.75]);
 material("iron") {
   box([SHELTER + 0.2, -13.6, 5.05], [SHELTER + 0.45, 18.6, 5.3]);

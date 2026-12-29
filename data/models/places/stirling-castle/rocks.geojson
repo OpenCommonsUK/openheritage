@@ -29,7 +29,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#77716a"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
     },
     {
       "type": "Feature",
@@ -44,7 +44,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#77716a"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
     },
     {
       "type": "Feature",
@@ -58,7 +58,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#77716a"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
     },
     {
       "type": "Feature",
@@ -67,7 +67,21 @@
         "type": "Polygon",
         "coordinates": [[[-3.946736, 56.1212242], [-3.9460108, 56.1211997], [-3.9459844, 56.1216315], [-3.9467247, 56.1216378], [-3.946736, 56.1212242]]]
       },
-      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#77716a"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
+    },
+    {
+      "type": "Feature",
+      "id": "nether-bailey-outcrop",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.9491966, 56.12500991], [-3.94902271, 56.12508127], [-3.94881501, 56.12503191], [-3.94845756, 56.1249094], [-3.94840836, 56.12484484],
+            [-3.94845237, 56.12479688], [-3.94876723, 56.12488701], [-3.9491966, 56.12500991]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#7d7a75"}
     }
   ]
 }

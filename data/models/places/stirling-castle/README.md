@@ -35,6 +35,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Old Town Jail | [old-town-jail](buildings/old-town-jail.geojson) | [w136841145](https://www.openstreetmap.org/way/136841145), HES LB41104 |
 | Outer Close | [outer-close](buildings/outer-close.geojson) |  |
 | Outer defences | [outer-defences](buildings/outer-defences.geojson) | [w68955298](https://www.openstreetmap.org/way/68955298), [w748875670](https://www.openstreetmap.org/way/748875670), [w166152473](https://www.openstreetmap.org/way/166152473), [w748875653](https://www.openstreetmap.org/way/748875653), [w125181011](https://www.openstreetmap.org/way/125181011), [w125181007](https://www.openstreetmap.org/way/125181007), [w749197576](https://www.openstreetmap.org/way/749197576), [w749197577](https://www.openstreetmap.org/way/749197577), [w1514738974](https://www.openstreetmap.org/way/1514738974), [w125181008](https://www.openstreetmap.org/way/125181008), HES SM90291 |
+| Path over Ladies' Rock | [ladies-rock-path](buildings/ladies-rock-path.geojson) | [w136841143](https://www.openstreetmap.org/way/136841143) |
 | Paths of the Old Town Cemetery | [cemetery-paths](buildings/cemetery-paths.geojson) |  |
 | Royal Palace | [palace](buildings/palace.geojson) | [r1083531](https://www.openstreetmap.org/relation/1083531), [w749197575](https://www.openstreetmap.org/way/749197575), HES SM90291 |
 | Small building in the Nether Bailey | [nether-bailey-building](buildings/nether-bailey-building.geojson) | HES SM90291 |
@@ -60,7 +61,7 @@ Every bed, path and plant in these gardens has been drawn by hand.
 
 - Queen Anne Garden ([queen-anne-garden](gardens/queen-anne-garden.geojson))
 
-Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): castle-rock, castle-rock-east, back-walk-crag, ladies-rock-crag.
+Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): castle-rock, castle-rock-east, back-walk-crag, ladies-rock-crag, nether-bailey-outcrop.
 
 Woods that the survey of tree heights misses, in [woods.geojson](woods.geojson): 1.
 

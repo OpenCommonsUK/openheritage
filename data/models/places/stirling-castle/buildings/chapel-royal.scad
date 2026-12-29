@@ -24,7 +24,7 @@ module front() stand([W, S], [E, S]) children();
 module lights(more = 0) for (s = [-1, 1]) translate([s * APART, SILL - more / 2]) arch("round", LIGHT[0] + more, LIGHT[1] + more);
 
 module window() {
-  material("shadow") translate([0, 0.3, 0]) slab(0.05) lights();
+  material("shadow") translate([0, 0.27, 0]) slab(0.06) lights();
   material("iron") {
     for (s = [-1, 1]) {
       for (i = [-2 : 2]) box([s * APART + i * 0.16 - 0.012, 0.22, SILL], [s * APART + i * 0.16 + 0.012, 0.25, SILL + 3.35]);
@@ -67,7 +67,7 @@ module doorway() {
       translate([-0.48, 7.95]) square([0.96, 0.95]);
     }
   }
-  material("weathered-stone") for (s = [-1, 1]) for (x = [-0.33, 0.33]) translate([s * 1.95 + x, -0.48, 4.08]) column();
+  material("darkened-stone") for (s = [-1, 1]) for (x = [-0.33, 0.33]) translate([s * 1.95 + x, -0.48, 4.08]) column();
   material("lattice-window") translate([0, 0.45, STEP]) slab(0.05) arch("round", 1.95, 3.6);
   material("timber") for (s = [-1, 1]) {
     box([s * 0.49 - 0.47, 0.34, STEP], [s * 0.49 + 0.47, 0.42, STEP + 2.5]);
@@ -98,5 +98,5 @@ front() {
   translate([DOOR, 0, 0]) doorway();
   material("iron") translate([33.1, -0.12, 0]) cylinder(r = 0.09, h = 8.9, $fn = 8);
 }
-material("slate") along_x(W + 0.7, E - 0.7) polygon([[S - 0.2, EAVES], [S - 0.2, EAVES + 0.15], [MIDDLE, RIDGE + 0.1], [N + 0.2, EAVES + 0.15],
+material("dark-slate") along_x(W + 0.7, E - 0.7) polygon([[S - 0.2, EAVES], [S - 0.2, EAVES + 0.15], [MIDDLE, RIDGE + 0.1], [N + 0.2, EAVES + 0.15],
   [N + 0.2, EAVES]]);

@@ -21,7 +21,7 @@ module range_x(x, y, eaves, ridge, base, ends = [true, true]) {
     if (ends[0]) along_x(x[0], x[0] + 0.6) end(y[0], y[1], eaves, ridge);
     if (ends[1]) along_x(x[1] - 0.6, x[1]) end(y[0], y[1], eaves, ridge);
   }
-  material("slate") along_x(x[0] + (ends[0] ? 0.55 : 0), x[1] - (ends[1] ? 0.55 : 0)) gable(y[0], y[1], eaves, ridge);
+  material("dark-slate") along_x(x[0] + (ends[0] ? 0.55 : 0), x[1] - (ends[1] ? 0.55 : 0)) gable(y[0], y[1], eaves, ridge);
 }
 module range_y(x, y, eaves, ridge, base, ends = [true, true]) {
   material("whinstone") {
@@ -29,7 +29,7 @@ module range_y(x, y, eaves, ridge, base, ends = [true, true]) {
     if (ends[0]) along_y(y[0], y[0] + 0.5) end(x[0], x[1], eaves, ridge);
     if (ends[1]) along_y(y[1] - 0.5, y[1]) end(x[0], x[1], eaves, ridge);
   }
-  material("slate") along_y(y[0] + (ends[0] ? 0.45 : 0), y[1] - (ends[1] ? 0.45 : 0)) gable(x[0], x[1], eaves, ridge);
+  material("dark-slate") along_y(y[0] + (ends[0] ? 0.45 : 0), y[1] - (ends[1] ? 0.45 : 0)) gable(x[0], x[1], eaves, ridge);
 }
 module stack(from, to, base, top) material("whinstone") {
   box([from[0], from[1], base], [to[0], to[1], top]);
@@ -77,7 +77,7 @@ material("whinstone") {
   along_x(12.7, 22) polygon([[-8, -4], [5.9, 2], [5.9, 10.2], [-2.5, 18.2], [-8, 13]]);
   along_x(21.5, 22.1) polygon([[-8, 12.9], [-8, 13.4], [-3.2, 18.8], [-1.8, 18.8], [5.9, 10.7], [5.9, 10.1]]);
 }
-material("slate") along_x(12.7, 21.6) polygon([[-8, 13], [-2.5, 18.2], [5.9, 10.2], [5.9, 10.35], [-2.5, 18.35], [-8, 13.15]]);
+material("dark-slate") along_x(12.7, 21.6) polygon([[-8, 13], [-2.5, 18.2], [5.9, 10.2], [5.9, 10.35], [-2.5, 18.35], [-8, 13.15]]);
 range_y([10.6, 15.8], [-2, 6], 15.3, 17.3, 1, [false, true]);
 
 // The stair, and the block between it and the tower.
@@ -142,7 +142,7 @@ stand(NE, NW) {
   }
   // An older piece of wall at the corner by the cliff, with its own small roof
   material("whinstone") box([7.4, -0.6, 0], [9.9, 0.1, 14]);
-  material("slate") translate([7.5, 0, 0]) rotate([90, 0, 90]) linear_extrude(2.3) polygon([[-0.7, 13.95], [0, 15.6], [0, 13.95]]);
+  material("dark-slate") translate([7.5, 0, 0]) rotate([90, 0, 90]) linear_extrude(2.3) polygon([[-0.7, 13.95], [0, 15.6], [0, 13.95]]);
 }
 
 // The range that goes on towards the palace. It bends, so it is in two pieces.

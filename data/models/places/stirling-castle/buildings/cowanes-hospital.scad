@@ -27,7 +27,7 @@ module stack(from, to, base, top, stone) material(stone) {
   box([from[0] - 0.1, from[1] - 0.1, top - 0.45], [to[0] + 0.1, to[1] + 0.1, top - 0.2]);
 }
 
-WALLS = "golden-limewash";  // as in 2020, on commons-151330258. It was white in 2014
+WALLS = "ochre-limewash";  // as in 2020, on commons-151330258. It was white in 2014
 gabled([-12.3, 11.2], [-8.5, -0.6], [9, 10.8], 14, -1, WALLS, at = -3.7);
 gabled([-12.2, -4.6], [-4, 7.4], 8.2, 12.2, -1, WALLS, along = "y", ends = [false, true]);
 gabled([4, 11.3], [-4, 7.3], 8.2, 12.1, 0, WALLS, along = "y", ends = [false, true]);

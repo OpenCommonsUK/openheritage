@@ -8,7 +8,7 @@ module magazine(x, y, eaves, ridge, base) {
     polygon([[y[0], base], [y[1], base], [y[1], eaves], [middle, ridge], [y[0], eaves]]);
   for (e = [x[0], x[1] - 0.5]) material("dark-stone") along_x(e, e + 0.5) polygon([[y[0] - 0.1, eaves - 0.2], [y[0] - 0.1, eaves + 0.4],
     [middle, ridge + 0.45], [y[1] + 0.1, eaves + 0.4], [y[1] + 0.1, eaves - 0.2]]);
-  material("slate") along_x(x[0] + 0.45, x[1] - 0.45) polygon([[y[0] - 0.2, eaves - 0.15], [middle, ridge], [y[1] + 0.2, eaves - 0.15],
+  material("dark-slate") along_x(x[0] + 0.45, x[1] - 0.45) polygon([[y[0] - 0.2, eaves - 0.15], [middle, ridge], [y[1] + 0.2, eaves - 0.15],
     [y[1] + 0.2, eaves], [middle, ridge + 0.15], [y[0] - 0.2, eaves]]);
 }
 // The wall round a magazine, to hold an explosion in.
@@ -25,10 +25,10 @@ magazine([-61.6, -45.2], [-3.8, 4.4], 4, 8, -0.5);
 // Stone ridges across the long roof, where the magazines and the stores between them meet, and small windows on the lower side.
 // How they are spaced is a guess from commons-151330349.
 RIDGES = [-21.7, -14.7, 2.3, 9.3];
-material("dark-stone") for (x = RIDGES) along_x(x - 0.2, x + 0.2) polygon([[-3.9, 4.9], [-3.9, 5.5], [0.5, 9.45], [4.9, 5.5], [4.9, 4.9]]);
+material("sooty-stone") for (x = RIDGES) along_x(x - 0.2, x + 0.2) polygon([[-3.9, 4.9], [-3.9, 5.5], [0.5, 9.45], [4.9, 5.5], [4.9, 4.9]]);
 for (x = [-24, -18.5, -11, -7, -3, 0.5, 5.8, 13, 17, 21, 25]) stand([x, -3.7], [x + 1, -3.7]) translate([0, 0, 3.1]) {
   material("sash-window") slab(0.1, 0.02) arch("flat", 0.7, 1.1);
-  material("weathered-stone") slab(0.05, 0.06) difference() {
+  material("darkened-stone") slab(0.05, 0.06) difference() {
     translate([0, -0.2]) arch("flat", 1.1, 1.5);
     arch("flat", 0.7, 1.1);
   }

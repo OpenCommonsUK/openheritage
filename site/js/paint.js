@@ -81,7 +81,7 @@ function wild(g, n, cols, mortar, across) {
     stones = Array.from({ length: across * across }, (_, i) => ({
       x: ((i % across) + 0.05 + rnd() * 0.9) * step,
       y: (((i / across) | 0) + 0.05 + rnd() * 0.9) * step,
-      size: (rnd() ** 2 * 0.5) * step,
+      size: rnd() ** 2 * 0.75 * step,
       colour: hex(cols[(rnd() * cols.length) | 0]).map(((k) => (v) => v * k)(0.8 + rnd() * 0.35)),
     })),
     joint = hex(mortar),
@@ -90,19 +90,23 @@ function wild(g, n, cols, mortar, across) {
     for (let x = 0; x < n; x++) {
       const column = (x / step) | 0,
         row = (y / step) | 0;
+      // The sides waver, or the stones would look like a honeycomb
+      const turn = (2 * Math.PI) / n,
+        u = x + step * (0.13 * Math.sin(turn * 9 * y + 1.7 * Math.sin(turn * 5 * x)) + 0.07 * Math.sin(turn * (31 * y + 13 * x))),
+        v = y + step * (0.13 * Math.sin(turn * 8 * x + 1.7 * Math.sin(turn * 6 * y)) + 0.07 * Math.sin(turn * (29 * x - 17 * y)));
       let near = 1e9,
         next = 1e9,
         mine;
       for (let j = row - 2; j <= row + 2; j++)
         for (let i = column - 2; i <= column + 2; i++) {
           const stone = stones[((j + across) % across) * across + ((i + across) % across)],
-            dx = Math.abs(x - stone.x),
-            dy = Math.abs(y - stone.y),
+            dx = Math.abs(u - stone.x),
+            dy = Math.abs(v - stone.y),
             far = Math.hypot(Math.min(dx, n - dx) * 0.8, Math.min(dy, n - dy) * 1.25) - stone.size;
           if (far < near) [next, near, mine] = [near, far, stone];
           else if (far < next) next = far;
         }
-      const edge = Math.min(1, (next - near) / (step * 0.16)),
+      const edge = Math.min(1, ((next - near) / (step * 0.34)) ** 1.5),
         at = (y * n + x) * 4;
       for (let c = 0; c < 3; c++) d.data[at + c] = joint[c] + (mine.colour[c] - joint[c]) * edge;
       d.data[at + 3] = 255;
@@ -110,17 +114,34 @@ function wild(g, n, cols, mortar, across) {
   g.putImageData(d, 0, 0);
   speckle(g, n, 1, 0.16);
 }
-function slates(g, n, base, rows, per) {
+function slates(g, n, base, rows, per, spread = 0.34) {
   const h = n / rows,
     w = n / per;
   for (let r = 0; r < rows; r++)
     for (let c = -1; c <= per; c++) {
       const x = (c + (r % 2) * 0.5) * w;
-      g.fillStyle = shade(base, 0.8 + rnd() * 0.34);
+      g.fillStyle = shade(base, 0.97 + (rnd() - 0.5) * spread);
       g.fillRect(x, r * h, w, h);
       g.fillStyle = 'rgba(0,0,0,.28)';
       g.fillRect(x, (r + 1) * h - 1.6, w, 1.6);
       g.fillRect(x, r * h, 1, h);
+    }
+}
+// Wide soft stains over a wall. Whatever goes over one edge comes back at the other.
+function stains(g, n, list) {
+  for (const [colour, count, across, strong] of list)
+    for (let i = 0; i < count; i++) {
+      const x = rnd() * n,
+        y = rnd() * n,
+        r = n * across * (0.5 + rnd());
+      for (const a of [-n, 0, n])
+        for (const b of [-n, 0, n]) {
+          const soft = g.createRadialGradient(x + a, y + b, 0, x + a, y + b, r);
+          soft.addColorStop(0, `rgba(${colour},${strong})`);
+          soft.addColorStop(1, `rgba(${colour},0)`);
+          g.fillStyle = soft;
+          g.fillRect(x + a - r, y + b - r, 2 * r, 2 * r);
+        }
     }
 }
 // Rock without courses or joints. Whatever goes over one edge comes back at the other, so that it repeats without a seam.
@@ -528,6 +549,7 @@ const P = {
     },
   ],
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
+  darkslate: [4, 4, (g, n) => slates(g, n, '#5f6062', 20, 14, 0.14)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
   browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
   darktile: [3.2, 3.2, (g, n) => slates(g, n, '#5b514a', 20, 16)],
@@ -781,8 +803,15 @@ const P = {
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a3927a', 9, 4, 0.8)],
   darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#93846a', '#7d7060', '#a8946f', '#6f6558', '#b09a75'], '#9c8d73', 15, 8)],
-  whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#8d806e', '#978a76', '#7e7363', '#a2937b', '#857d71'], '#84796a', 21)],
-  mixedrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#b5aa98', '#a69c8c', '#c0b49f', '#b2a297', '#9f988e', '#bbac98'], '#978f82', 9, 5)],
+  whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#6f6457', '#776c5e', '#675e55', '#80725f', '#6c675f', '#736052'], '#958b7b', 17)],
+  mixedrubble: [
+    3.2,
+    3.2,
+    (g, n) => {
+      rubble(g, n, ['#a08d78', '#8f8172', '#a99680', '#93796a', '#857b70', '#a58874'], '#5f564b', 14, 7);
+      stains(g, n, [['62,56,49', 12, 0.13, 0.35], ['184,164,132', 8, 0.12, 0.25]]);
+    },
+  ],
   setts: [3.2, 3.2, (g, n) => rubble(g, n, ['#77767a', '#6c6d70', '#82807c', '#74706a'], '#5a5752', 20, 11)],
   darkcarving: [2, 2, (g, n) => plain(g, n, '#81786a', ['#968c7c', '#6a6256', '#74705f'], 1500)],
   bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
@@ -790,8 +819,22 @@ const P = {
   warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],
   redpaint: [2, 2, (g, n) => plain(g, n, '#a3281f', ['#b23a30', '#8f221b'])],
   pinkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a39382', '#ab998a', '#978a7c', '#9d9080', '#b0a18f'], '#b3a290', 20, 7)],
-  tawnystone: [3.2, 3.2, (g, n) => rubble(g, n, ['#bfa780', '#b59c75', '#c3b08b', '#b2a081', '#b89a72', '#aea088', '#c4b087'], '#a89573', 13, 4)],
-  worngreystone: [3.6, 3.6, (g, n) => rubble(g, n, ['#9b9486', '#928b7f', '#a29a8a', '#8d867a', '#9e9687', '#a3987d'], '#837c70', 13, 4)],
+  tawnystone: [
+    4.8,
+    4.8,
+    (g, n) => {
+      rubble(g, n, ['#b8a27e', '#b39d79', '#bca888', '#b09c7c', '#b7a07a', '#ada087'], '#a59475', 20, 6);
+      stains(g, n, [['120,112,98', 9, 0.2, 0.28], ['196,164,112', 9, 0.2, 0.3], ['92,84,72', 8, 0.08, 0.2]]);
+    },
+  ],
+  worngreystone: [
+    3.6,
+    3.6,
+    (g, n) => {
+      rubble(g, n, ['#928b7e', '#8c8579', '#979082', '#8a8377', '#948d80', '#99907a'], '#7f786c', 16, 5);
+      stains(g, n, [['84,80,72', 9, 0.18, 0.26], ['160,146,114', 6, 0.16, 0.22]]);
+    },
+  ],
   gravel: [2, 2, (g, n) => plain(g, n, '#978c7c', ['#aba08f', '#7f7567', '#8f877b'], 6000)],
   brownrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#7d675b', '#8a7265', '#705c52', '#927a6b', '#85705f'], '#b0a190', 18, 7)],
   verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],

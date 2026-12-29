@@ -27,12 +27,19 @@ material("mixed-stone") {
     box([-0.1, -0.12, 7.4], [3.5, 0.4, 7.6]);
   }
 }
+// Pale blocks fill the windows that were closed up
+material("weathered-stone") {
+  street(-12) translate([HIGH[2][0], 0.12, HIGH[2][1]]) slab(0.12) arch("flat", HIGH[2][2], HIGH[2][3]);
+  street(-2) for (o = [LOW[2], LOW[3]]) translate([o[0], 0.09, o[1]]) slab(0.12) arch("flat", o[2], o[3]);
+  stand([11.3, -5.3], [11.3, -1.9]) for (o = STAIR) translate([o[0], 0.07, o[1]]) slab(0.12) arch("flat", o[2], o[3]);
+}
 // The paved way in front, as high as in the laser survey
 module way(a, b, za, zb, out) hull() {
   box([8.5, a, -4.4], [8.6 + out, a + 0.05, za]);
   box([8.5, b - 0.05, -4.4], [8.6 + out, b, zb]);
 }
 material("paving") {
+  way(-11.95, -9.6, -1.1, -1.15, 4.6);
   way(-9.6, -5.3, -1.15, -1.55, 4.6);
   way(-5.3, -1.9, -1.55, -2.1, 4.6);
   way(-1.9, 8, -2.1, -3.1, 4.6);

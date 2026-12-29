@@ -7,7 +7,7 @@
       "extras": {
         "description": "Weathered sandstone in thin courses, buff, tawny and grey, block by block, as in the Chapel Royal at Stirling Castle",
         "paint": "tawnystone",
-        "metres_per_repeat": [3.2, 3.2]
+        "metres_per_repeat": [4.8, 4.8]
       }
     }
   ]

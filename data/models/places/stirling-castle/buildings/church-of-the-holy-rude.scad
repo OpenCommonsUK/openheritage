@@ -19,7 +19,7 @@ module gabled(x, y, eaves, ridge, base, walls, along = "x", ends = [true, true],
     for (i = [0, 1]) if (ends[i]) run(i == 0 ? l[0] : l[1] - 0.5, i == 0 ? l[0] + 0.5 : l[1])
       polygon([[a[0], low - 0.1], [a[0], low + up], [top - 0.25, ridge + up], [top + 0.25, ridge + up], [a[1], high + up], [a[1], high - 0.1]]);
   }
-  material("slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
+  material("dark-slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
     [a[1] + 0.15, high - 0.1], [a[1] + 0.15, high + 0.05], [top, ridge + 0.15], [a[0] - 0.15, low + 0.05]]);
 }
 module stack(from, to, base, top, stone) material(stone) {
@@ -27,7 +27,7 @@ module stack(from, to, base, top, stone) material(stone) {
   box([from[0] - 0.1, from[1] - 0.1, top - 0.45], [to[0] + 0.1, to[1] + 0.1, top - 0.2]);
 }
 
-STONE = "dark-stone";
+STONE = "worn-grey-stone";
 PINK = "pink-stone";  // the crossing, which was rebuilt in the 1930s
 // Openings of the body of the church are from commons-151330261, commons-113277623 and commons-151330258. Those of the north
 // side of the choir can't be seen on any of them, and are drawn like the south side's.
@@ -134,7 +134,7 @@ for (x = NAVE_SOUTH) stand([x, -12], [x + 1, -12]) translate([0, 0, 7.6]) window
 stand([-25.9, -8.2], [-25.9, -9.2]) translate([0, 0, 8]) window(1.9, 4.2);
 // Small round-headed windows over the south aisle
 material("shadow") for (x = [-23.5, -20.6, -17.7, -14.8, -11.9, -9, -6.1]) stand([x, -6.8], [x + 1, -6.8]) translate([0, 0, 14.75]) slab(0.1, 0.03) arch("round", 0.8, 1.5);
-material("slate") {
+material("dark-slate") {
   along_x(-25.8, -1.8) polygon([[3.4, 15.3], [8.9, 13.45], [8.9, 13.55], [3.4, 15.45]]);
   along_x(-25.8, -1.8) polygon([[-6.6, 14.2], [-11.8, 13.2], [-11.8, 13.35], [-6.6, 14.4]]);
 }
@@ -145,7 +145,7 @@ material(PINK) difference() {
   stand([-2.1, -14], [6.9, -14]) translate([4.5, 0, 8.3]) hole(1.8, 5.8);
   stand([6.9, 16.8], [-2.1, 16.8]) translate([4.5, 0, 8.8]) hole(1.8, 5.8);
 }
-material("slate") along_y(-13.4, 16.2) polygon([[-2.2, 16.8], [2.2, 20.3], [7, 17.2], [7, 17.35], [2.2, 20.45], [-2.2, 16.95]]);
+material("dark-slate") along_y(-13.4, 16.2) polygon([[-2.2, 16.8], [2.2, 20.3], [7, 17.2], [7, 17.35], [2.2, 20.45], [-2.2, 16.95]]);
 for (e = [[[-2.1, -14], [6.9, -14], 8.3], [[6.9, 16.8], [-2.1, 16.8], 8.8]]) stand(e[0], e[1]) {
   translate([4.5, 0, e[2]]) window(1.8, 5.8);
   material(STONE) {
@@ -189,7 +189,7 @@ material(STONE) {
   for (i = [0 : 4]) stand(APSE[i], APSE[i + 1]) box([-0.1, -0.15, 19.4], [norm(APSE[i + 1] - APSE[i]) + 0.1, 0.4, 20.7]);
 }
 for (i = [1 : 3]) stand(APSE[i], APSE[i + 1]) translate([norm(APSE[i + 1] - APSE[i]) / 2, -0.35, 6]) window(i == 2 ? 2.6 : 2, 10.5);
-material("slate") hull() {
+material("dark-slate") hull() {
   translate([0, 0, 20]) linear_extrude(0.1) polygon(APSE);
   box([24.9, -1.3, 23.6], [27, -1.1, 23.7]);
 }
