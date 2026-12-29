@@ -230,6 +230,19 @@ def test_the_face_of_a_cliff_is_not_a_tree():
     assert trees.slivers(ground, np.full(3, 9), columns, np.full(3, 12), spreads).tolist() == [True, False, False]
 
 
+def test_the_sharp_ground_ends_without_a_straight_line():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import tiles
+
+    place = (450000, 250000, 450400, 250400)  # a small one, whose finest picture goes right to its edge
+    along = np.arange(0.5, 400)
+    shown = tiles._fade(*np.meshgrid(place[0] + along, place[1] + along), place, tiles._edge(place))
+    assert shown[[0, -1]].max() < 0.01 and shown[:, [0, -1]].max() < 0.01 and shown[120:280, 120:280].min() == 1
+    halfway = (shown[:200] > 0.5).argmax(axis=0)[100:300]
+    assert np.ptp(halfway) > 15, "it wavers"
+    assert np.abs(np.diff(shown, axis=0)).max() < 0.06, "and nowhere is it sudden"
+
+
 def test_walls_and_poles_are_not_trees():
     pytest.importorskip("scipy")
     from pipeline.landscape import trees

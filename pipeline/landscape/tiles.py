@@ -234,15 +234,16 @@ class Cutter:
         metres = float(np.hypot(*(mesh[32, 33] - mesh[32, 32]))) * 64 / TILE  # to a pixel
         land = 1 - self.painted(east_of, north_of)
         picture = self._far(west, north, span, east_of, north_of, metres, land)
+        inside = _fade(east_of, north_of, self.extent, _edge(self.extent))
         for layer, box, size, fade in (
-            (self.ground if under else self.above, self.extent, 1, 150),
+            (self.ground if under else self.above, self.extent, 1, 1),
             (self.fine_ground if under else self.fine_above, self.core, 0.5, 20),
         ):
-            if size == 1 or zoom >= 14:
-                picture = _over(picture, layer, box, size, fade, east_of, north_of, metres, land)
+            if size == 1 or zoom >= 14:  # the finer one can reach the edge of the place too
+                picture = _over(picture, layer, box, size, fade, east_of, north_of, metres, land * inside)
         if self.rock is not None and zoom >= 14:  # the picture of the place fades out at its edge, where a cliff can run on
             bare = 0.85 * sample([self.rock], (box := grown(self.extent, cliffs.JOIN)), cliffs.SIZE, east_of, north_of)[0]
-            bare *= 1 - _fade(east_of, north_of, self.extent, 150)
+            bare *= 1 - inside
             picture = _over(picture, self.stone, box, cliffs.SIZE, 1, east_of, north_of, metres, land * bare)
         if under:  # a little more light on the woodland floor
             dark = (1 - picture.mean(0) / 255 / 0.3).clip(0, 1) * 0.085 * 255
@@ -311,9 +312,20 @@ def _averaged(layers, step):
     return np.stack([ndimage.uniform_filter(layer, step) for layer in layers]) if step > 1 else layers
 
 
+def _edge(extent):
+    """How many metres the picture of a place takes to fade into its surroundings, which are far less sharp."""
+    return min(150, min(extent[2] - extent[0], extent[3] - extent[1]) / 4)
+
+
 def _fade(x, y, box, over):
-    inside = np.minimum(np.minimum(x - box[0], box[2] - x), np.minimum(y - box[1], box[3] - y))
-    return (inside / over).clip(0, 1).astype("f4")
+    """From 0 at the edge of a box to 1 so many metres inside it. It has round corners and wavers, or the eye finds the line."""
+    left, down = (
+        np.maximum(over - np.minimum(at - low, high - at), 0) for at, low, high in ((x, box[0], box[2]), (y, box[1], box[3]))
+    )
+    inside = (1 - np.hypot(left, down) / over).clip(0, 1)
+    waves = np.sin(x / over * 5.3 + 1.7 * np.sin(y / over * 3.1)) * np.sin(y / over * 4.7 + 1.7 * np.sin(x / over * 2.9))
+    inside = (inside * (1.25 + waves * (1 - inside))).clip(0, 1)
+    return (inside * inside * (3 - 2 * inside)).astype("f4")
 
 
 def _calmer(picture):
@@ -381,7 +393,7 @@ def _seasons(job, osm, painted):
             if name == "wide":
                 wide[season] = change.astype("f4")
             else:  # it is drawn over the other, so they have to be the same at its edge, or a line shows across the fields
-                shown = _fade(x, y, box, 150)
+                shown = _fade(x, y, box, _edge(box))
                 change = change * shown + sample(wide[season], around, 4 * FAR, x, y) * (1 - shown)
             _save_change(folder / f"{season}_{name}.png", change)
             if name == "near":
