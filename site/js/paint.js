@@ -268,18 +268,18 @@ const P = {
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
   // each diamond is one repeat wide, so the dark headers meet at its edges
   oldbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#8d5546', '#7d4b41', '#9a604e', '#74473f', '#87574c', '#6a4540'], '#a5968a', 24, 12)],
-  brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#7c6149', '#6c533f', '#88694f', '#604a3b', '#785a42', '#8a5f48'], '#a5988a', 24, 12)],
+  brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#957558', '#84664d', '#a17e60', '#765c49', '#927053', '#a47359'], '#a5988a', 24, 12)],
   tudorbrick: [
     2.7,
     1.8,
     (g, n) => {
-      bricks(g, n, ['#8d5546', '#7d4b41', '#9a604e', '#74473f', '#87574c', '#6a4540'], '#a5968a', 24, 12);
+      bricks(g, n, ['#9c6450', '#8b5747', '#a87159', '#80524a', '#95624f', '#754c45'], '#b3a497', 24, 12);
       const h = n / 24,
         w = n / 12;
       for (let r = 0; r < 24; r++) {
         const x = Math.abs(12 - r) / 2;
         for (const at of [x, 12 - x]) {
-          g.fillStyle = 'rgba(52,40,44,.5)';
+          g.fillStyle = 'rgba(52,40,44,.36)';
           for (const side of [-n, 0, n]) g.fillRect(at * w - w * 0.25 + side, r * h + 0.7, w * 0.5, h - 1.4);
         }
       }
@@ -743,8 +743,8 @@ const P = {
     },
   ],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
-  darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a19580', 9, 4, 0.8)],
-  darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#8f8778', '#7c766b', '#a29580', '#6e6a62', '#aa997f'], '#9a917f', 15, 8)],
+  darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a3927a', 9, 4, 0.8)],
+  darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#93846a', '#7d7060', '#a8946f', '#6f6558', '#b09a75'], '#9c8d73', 15, 8)],
   bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
   warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],

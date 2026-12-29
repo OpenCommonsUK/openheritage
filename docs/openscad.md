@@ -274,6 +274,7 @@ A square bar between two points in the air, each [x, y, z].
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
 | `silvered-timber` | Upright timber boards that the weather has turned grey |
+| `sky-blue-paint` | Pale sky blue paint on iron, as on a river bridge |
 | `slate` | Grey roof slates |
 | `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |

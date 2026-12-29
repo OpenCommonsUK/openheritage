@@ -3,7 +3,7 @@
   "materials": [
     {
       "name": "tudor-brick",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.2159, 0.0887, 0.0648, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2622, 0.1195, 0.0844, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
       "extras": {
         "description": "Old dark red and brown brick with pale mortar, and faint diamonds of burnt bricks",
         "paint": "tudorbrick",
