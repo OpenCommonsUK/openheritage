@@ -111,40 +111,40 @@ module porch() translate([-2.4, FRONT, 0]) {
 // The older houses down the hill, given the same front
 module lower_part() {
   openings() {
-    material(WALL) box([0.4, 3.4, FOOT], [17.8, FRONT, 20.6]);
-    for (x = [2.2, 5.6]) {
+    material(WALL) box([-0.7, 3.4, FOOT], [16.1, FRONT, 20.6]);
+    for (x = [1.1, 3.7]) {
       win(x, 18.6, 2, 1.1, 1.5);
-      win(x, 15.9, x < 3 ? 3 : 2, x < 3 ? 1.8 : 1.1, 1.6);
+      win(x, 15.9, x < 3 ? 3 : 2, x < 3 ? 1.6 : 1.1, 1.6);
     }
-    win(5.6, 13, 2, 1.1, 1.8);
-    win(9.2, 18.6, 2, 1.1, 1.5);
-    win(12.4, 18.6, 2, 1.1, 1.5, cross = false);
-    win(12.4, 15.7, 2, 1.1, 1.7);
-    translate([12.4, FRONT, 11.4]) rotate(180) opening("round", 2.4, 3, depth = 4, fill = "shadow", sides = RED, ring = RED, ring_width = 0.35, rise = 0.6);
+    win(3.7, 13, 2, 1.1, 1.8);
+    win(6.4, 18.6, 2, 1.1, 1.5);
+    win(9.6, 18.6, 2, 1.1, 1.5, cross = false);
+    win(9.6, 15.7, 2, 1.1, 1.7);
+    translate([9.6, FRONT, 11.4]) rotate(180) opening("round", 2.4, 3, depth = 4, fill = "shadow", sides = RED, ring = RED, ring_width = 0.35, rise = 0.6);
     // The public house at the bottom
-    translate([16, FRONT, 18.4]) rotate(180) lights(4, 2, 1.3, glass = "sash-window");
-    stand([17.8, FRONT], [17.8, 3.4]) translate([6, 0, 17]) opening("flat", 1, 1.4, depth = 0.12, fill = "sash-window", sides = "white-paint");
-    stand([0.4, 3.4], [17.8, 3.4]) for (x = [10, 14], z = [15.6, 18.4]) translate([x, 0, z]) opening("flat", 1, 1.4, depth = 0.12, fill = "sash-window", sides = "white-paint");
+    translate([14, FRONT, 18.4]) rotate(180) lights(4, 2, 1.3, glass = "sash-window");
+    stand([16.1, FRONT], [16.1, 3.4]) translate([6, 0, 17]) opening("flat", 1, 1.4, depth = 0.12, fill = "sash-window", sides = "white-paint");
+    stand([-0.7, 3.4], [16.1, 3.4]) for (x = [10, 14], z = [15.6, 18.4]) translate([x, 0, z]) opening("flat", 1, 1.4, depth = 0.12, fill = "sash-window", sides = "white-paint");
   }
-  material("slate") translate([0.3, 0, 0]) rotate([90, 0, 90]) linear_extrude(17.6)
+  material("slate") translate([0.3, 0, 0]) rotate([90, 0, 90]) linear_extrude(15.9)
     polygon([[3.1, 20.4], [FRONT + 0.3, 20.4], [FRONT + 0.3, 20.6], [7.8, 23.5], [3.1, 20.7]]);
-  material(FRAME) for (z = [15.2, 18]) box([0.4, FRONT, z], [13.9, FRONT + 0.06, z + 0.2]);
-  material(FRAME) box([0.4, FRONT, FOOT], [11, FRONT + 0.05, 12.8]);
-  bay(9.2, 3.4, FOOT, 18.2);
-  for (z = [12.9, 15.6]) bay_window(9.2, 3.4, z, z < 13 ? 1.9 : 1.5);
-  bay(2.2, 2.8, FOOT, 15.6, 0.7);
-  bay_window(2.2, 2.8, 13.1, 1.7, 0.7);
+  material(FRAME) for (z = [15.2, 18]) box([0.4, FRONT, z], [11.9, FRONT + 0.06, z + 0.2]);
+  material(FRAME) box([0.4, FRONT, FOOT], [8.2, FRONT + 0.05, 12.8]);
+  bay(6.4, 3.4, FOOT, 18.2);
+  for (z = [12.9, 15.6]) bay_window(6.4, 3.4, z, z < 13 ? 1.9 : 1.5);
+  bay(1.1, 2.4, FOOT, 15.6, 0.7);
+  bay_window(1.1, 2.4, 13.1, 1.7, 0.7);
   // The black shopfront and the timbered gable of the public house
-  material("black-boards") box([14, FRONT, 11], [17.8, FRONT + 0.2, 14.3]);
-  material("window-glass") for (x = [14.8, 16, 17.2]) box([x - 0.5, FRONT + 0.18, 11.8], [x + 0.5, FRONT + 0.24, 13.6]);
+  material("black-boards") box([12, FRONT, 11], [16.1, FRONT + 0.2, 14.3]);
+  material("window-glass") for (x = [12.8, 14, 15.2]) box([x - 0.5, FRONT + 0.18, 11.8], [x + 0.5, FRONT + 0.24, 13.6]);
   material("white-paint") {
-    box([14.8, FRONT, 15.3], [17.2, FRONT + 0.6, 17.2]);
-    translate([16, FRONT + 0.35, 0]) rotate([90, 0, 0]) linear_extrude(0.4) polygon([[-1.7, 19.8], [1.7, 19.8], [0, 22]]);
+    box([12.8, FRONT, 15.3], [15.2, FRONT + 0.6, 17.2]);
+    translate([14, FRONT + 0.35, 0]) rotate([90, 0, 0]) linear_extrude(0.4) polygon([[-1.7, 19.8], [1.7, 19.8], [0, 22]]);
   }
-  material("sash-window") box([14.9, FRONT + 0.55, 15.6], [17.1, FRONT + 0.63, 17]);
-  material("dark-timber") for (s = [-1, 1]) bar([16 + s * 1.9, FRONT + 0.4, 19.6], [16, FRONT + 0.4, 22.15], 0.12);
-  material("slate") translate([16, FRONT + 0.4, 0]) rotate([90, 0, 0]) linear_extrude(4) polygon([[-1.9, 19.7], [1.9, 19.7], [0, 22.05]]);
-  for (x = [13.9, 0.9]) translate([x, 7.8, 22.8]) chimney([0.9, 1.6], 2.4, stone = FRAME, pots = 3);
+  material("sash-window") box([12.9, FRONT + 0.55, 15.6], [15.1, FRONT + 0.63, 17]);
+  material("dark-timber") for (s = [-1, 1]) bar([14 + s * 1.9, FRONT + 0.4, 19.6], [14, FRONT + 0.4, 22.15], 0.12);
+  material("slate") translate([14, FRONT + 0.4, 0]) rotate([90, 0, 0]) linear_extrude(4) polygon([[-1.9, 19.7], [1.9, 19.7], [0, 22.05]]);
+  for (x = [11.8, 7.9]) translate([x, 7.8, 22.8]) chimney([0.9, 1.6], 2.4, stone = FRAME, pots = 3);
 }
 
 // Rougher buildings round the yard behind

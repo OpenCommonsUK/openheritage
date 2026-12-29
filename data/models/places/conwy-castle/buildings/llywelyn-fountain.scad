@@ -3,7 +3,7 @@ use <openheritage-1.scad>
 // photograph and Cadw's description, and its height is worked out from the size of the figure in the photograph.
 
 PALE = "carved-grey-stone";
-RED = "weathered-sandstone";
+RED = "worn-red-sandstone";
 DARK = "dark-bronze";
 
 // The eight-sided basin, on a step

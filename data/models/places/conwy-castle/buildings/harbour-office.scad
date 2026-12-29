@@ -17,7 +17,7 @@ module oriel(z, h) translate([4.6, 0.3, z]) {
 translate([0, 0, -7.6]) {
   openings() {
     material(WALL) {
-      box([-4.6, -2.6, 6], [4.6, 3.2, 12.2]);
+      box([-4.6, -2.6, 6], [4.6, 2.8, 12.2]);
       for (x = [-4.6, 4.2]) translate([x, 0.3, 0]) rotate([90, 0, 90]) linear_extrude(0.4) polygon([[-2.9, 12.1], [2.9, 12.1], [0, 13.8]]);
     }
     // Towards the little gate

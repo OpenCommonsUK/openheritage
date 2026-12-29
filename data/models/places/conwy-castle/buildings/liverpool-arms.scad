@@ -4,7 +4,7 @@ use <openheritage-1.scad>
 // them. The walls and roof are measured from the laser survey of 2021, and the windows are from photographs.
 
 WALL = "cream-paint";
-FRAME = "blue-grey-paint";
+FRAME = "pale-blue-render";
 FRONT = -4.4;
 
 module sash(w = 1.1, h = 1.7) opening("flat", w, h, depth = 0.12, fill = "sash-window", sides = "white-paint", ring = FRAME, ring_width = 0.2, proud = 0.03, sill = FRAME);

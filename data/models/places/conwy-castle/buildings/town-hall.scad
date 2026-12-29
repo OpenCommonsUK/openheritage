@@ -41,27 +41,27 @@ translate([0, 0, -6]) {
   // The front that was left after the fire
   openings() {
     material(STONE_) {
-      box([-22.6, 4.2, FOOT], [-18, 19, 14.6]);
-      box([-18.1, 4.2, FOOT], [-14, 18.4, 13.6]);
+      box([-22.6, 10.9, FOOT], [-18, 19, 14.6]);
+      box([-18.1, 10.9, FOOT], [-14, 18.4, 13.6]);
       box([-23, 16.4, 11.4], [-20, 19.4, 17]);
-      translate([-22.6, 10.4, 0]) rotate([90, 0, 90]) linear_extrude(0.4) polygon([[-1.5, 14.5], [1.5, 14.5], [1.5, 16], [0, 17.4], [-1.5, 16]]);
+      translate([-22.6, 13.6, 0]) rotate([90, 0, 90]) linear_extrude(0.4) polygon([[-1, 14.5], [1, 14.5], [1, 15.8], [0, 17], [-1, 15.8]]);
     }
-    stand([-22.6, 19], [-22.6, 4.2]) {
-      translate([8.6, 0, 7.6]) opening("pointed", 2.6, 3.6, depth = 0.5, fill = "window-glass", sides = FRAME, ring = FRAME, ring_width = 0.35);
-      translate([5.2, 0, 8.4]) lights(1, 0.7, 1.9, "round");
-      translate([12.4, 0, 8.4]) lights(2, 1.4, 1.9, "round");
-      translate([8.6, 0, 12]) lights(5, 3.4, 2.2, "round", cross = true);
+    stand([-22.6, 19], [-22.6, 10.9]) {
+      translate([4.6, 0, 7.6]) opening("pointed", 2.4, 3.4, depth = 0.5, fill = "window-glass", sides = FRAME, ring = FRAME, ring_width = 0.35);
+      translate([1.7, 0, 8.4]) lights(1, 0.6, 1.9, "round");
+      translate([7.1, 0, 8.4]) lights(2, 1, 1.9, "round");
+      translate([5.2, 0, 12]) lights(5, 3.2, 2.2, "round", cross = true);
     }
     stand([-18, 19], [-22.6, 19]) translate([1, 0, 11.8]) lights(1, 0.7, 1.7, "round");
   }
   material(FRAME) {
-    box([-22.75, 4.1, 14.5], [-17.9, 19.1, 14.8]);
+    box([-22.75, 10.9, 14.5], [-17.9, 19.1, 14.8]);
     box([-23.1, 16.3, 11.1], [-19.9, 19.5, 11.4]);
     box([-23.1, 16.3, 16.9], [-19.9, 19.5, 17.1]);
   }
   material("slate") {
-    hull() { box([-22.7, 4, 14.8], [-17.9, 19.1, 14.85]); box([-20.4, 6.6, 17.6], [-20.2, 16.6, 17.7]); }
+    hull() { box([-22.7, 10.9, 14.8], [-17.9, 19.1, 14.85]); box([-20.4, 13, 17.6], [-20.2, 17, 17.7]); }
     translate([-21.5, 17.9, 17.1]) rotate(45) cylinder(r1 = 2.35, r2 = 0.05, h = 3.6, $fn = 4);
-    translate([-22.7, 10.4, 0]) rotate([90, 0, 90]) linear_extrude(2.4) polygon([[-1.65, 15.9], [1.65, 15.9], [0, 17.45]]);
+    translate([-22.7, 13.6, 0]) rotate([90, 0, 90]) linear_extrude(2.4) polygon([[-1.15, 15.7], [1.15, 15.7], [0, 17.05]]);
   }
 }
