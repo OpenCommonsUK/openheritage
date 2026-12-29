@@ -182,7 +182,7 @@ translate([E2, 1.6, 0]) {
   material("slate") translate([-0.2, 0, 15.9]) cylinder(r1 = 1.75, r2 = 0.05, h = 2.8, $fn = 24);
   material(WALLS) translate([-0.2, 0, 14]) cylinder(r = 1.5, h = 2, $fn = 24);
   material("lead") translate([-0.2, 0, 18.5]) turned([[0.1, 0], [0.1, 0.3], [0.2, 0.45], [0.1, 0.6], [0.02, 0.9]], 8);
-  material("glass") for (w = [[-50, 1.3], [-20, 4.2], [-60, 8.2], [-10, 5.9], [-55, 11.5]]) rotate(w[0]) box([1.6, -0.2, w[1]], [1.78, 0.2, w[1] + 0.65]);
+  material("shadow") for (w = [[-50, 1.3], [-20, 4.2], [-60, 8.2], [-10, 5.9], [-55, 11.5]]) rotate(w[0]) box([1.6, -0.2, w[1]], [1.78, 0.2, w[1] + 0.65]);
 }
 
 // The gables, with steps above the slates

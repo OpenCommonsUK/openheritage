@@ -17,5 +17,5 @@
     },
     "photos": ["commons-54664260"]
   },
-  "model": {"file": "outer-close.scad", "turn": 0, "holds_ground": true}
+  "model": {"file": "outer-close.scad", "turn": 0, "lies_on_ground": true}
 }

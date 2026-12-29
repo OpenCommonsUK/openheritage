@@ -17,5 +17,5 @@
     },
     "photos": ["commons-73263529", "commons-178183899"]
   },
-  "model": {"file": "town-streets.scad", "turn": 0, "holds_ground": true}
+  "model": {"file": "town-streets.scad", "turn": 0, "lies_on_ground": true}
 }

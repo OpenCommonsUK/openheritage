@@ -41,6 +41,25 @@
         },
         "view": {"center": [-3.9463637, 56.1214097], "zoom": 18, "pitch": 62, "bearing": -20}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "queen-anne-garden",
+      "geometry": {"type": "Point", "coordinates": [-3.94761593, 56.12335817]},
+      "properties": {
+        "name": "Queen Anne Garden",
+        "group": "Gardens",
+        "label_height": 3,
+        "photos": ["commons-153634834", "commons-55042508"],
+        "description": "A lawn with flower borders inside the castle walls, below the south front of the palace.",
+        "how": "The lawn and borders are traced from the laser survey. What grows in the borders is typical planting, and not a record.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "details": {"basis": "guess", "note": "What grows in the borders"}
+        },
+        "view": {"center": [-3.94761593, 56.12335817], "zoom": 18.3, "pitch": 62, "bearing": -10}
+      }
     }
   ]
 }

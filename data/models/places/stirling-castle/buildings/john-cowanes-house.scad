@@ -27,6 +27,16 @@ material("weathered-stone") {
     box([-0.1, -0.12, 7.4], [3.5, 0.4, 7.6]);
   }
 }
+// The paved way in front, which is cut into the bank at its south end
+module way(a, b, za, zb, out) hull() {
+  box([8.5, a, -4.4], [8.6 + out, a + 0.05, za]);
+  box([8.5, b - 0.05, -4.4], [8.6 + out, b, zb]);
+}
+material("paving") {
+  way(-12.6, -5.3, -1.2, -1.5, 3.4);
+  way(-5.3, -1.9, -1.5, -2.15, 4.2);
+  way(-1.9, 8, -2.15, -3, 2.4);
+}
 material("black-iron") street(-12) for (o = [HIGH[4], HIGH[5]]) for (i = [1 : floor(o[2] / 0.15) - 1]) box([o[0] - o[2] / 2 + i * 0.15 - 0.012, 0.3, o[1]], [o[0] - o[2] / 2 + i * 0.15 + 0.012, 0.33, o[1] + o[3]]);
 material("whinstone") {
   // Along the back, against higher ground

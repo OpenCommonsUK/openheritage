@@ -22,7 +22,7 @@
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-148818468", "commons-47040477", "commons-61084386", "commons-178957031"],
+    "photos": ["commons-47040477", "commons-61084386", "commons-178957031"],
     "view": {"center": [-3.94851891, 56.12403592], "zoom": 18.2, "pitch": 64, "bearing": -60}
   },
   "model": {"file": "kings-old-building.scad", "turn": -64.7}

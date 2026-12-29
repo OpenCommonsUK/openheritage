@@ -70,23 +70,6 @@ material("dark-stone") {
   for (i = [0 : 4]) box([-4.45 + i * 1.8, 0.03, 7.62], [-3.15 + i * 1.8, 0.65, 7.76]);
   battlement([6.7, 7.8], [-5.8, 7.8], 0.4, 5.6, 7, 7.7);
 }
-// The curtain wall between the gatehouse and the Prince's Tower, which has a walk along its western half. Its lower part is paler.
-material("steetley-stone") stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 9.6]);
-material("dark-stone") {
-  stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, 5.05]) square([21, 1.15]);
-  battlement([-39.4, 8.9], [-18.5, 7.9], 0.6, 5, 7.25, 7.75, 2.7, 2.5);
-  // Its string of corbels, from commons-55042508
-  stand([-39.4, 8.9], [-18.5, 7.9]) {
-    box([0, -0.25, 5.65], [20.9, 0.1, 5.8]);
-    for (i = [0 : 34]) box([i * 0.6, -0.2, 5.35], [i * 0.6 + 0.32, 0.1, 5.7]);
-    for (i = [0 : 34]) box([i * 0.6 + 0.3, -0.12, 5.1], [i * 0.6 + 0.62, 0.1, 5.4]);
-  }
-}
-material("whinstone") {
-  battlement([-18.5, 7.9], [-5.4, 7.2], 1, -4, 6, 6.7, 1.3, 0.7);
-  // What is left of the round tower between them
-  translate([-15.6, 8, -4]) cylinder(r = 4.2, h = 4.4, $fn = 32);
-}
 material("shadow") {
   for (t = TOWERS) for (a = [-125, -80, -35]) for (z = [0.9, 3.9]) translate([t[0], t[1], 0]) rotate(a) {
     box([2.42, -0.12, z - 0.05], [2.55, 0.12, z + 1.25]);

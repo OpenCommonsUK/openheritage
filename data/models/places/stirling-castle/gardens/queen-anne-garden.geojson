@@ -1,0 +1,126 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "queen-anne-garden",
+  "drawn_as_in": "[2011..2024]",
+  "how": "The lawn and the borders are traced from the brightness of the laser survey. Photographs show flowers of many kinds in the borders, but not which, so the plants are typical ones.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "typical"},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.94818219, 56.12342114], [-3.94807961, 56.12330143], [-3.94795961, 56.12315504], [-3.94790993, 56.12312707],
+            [-3.94760428, 56.12312739], [-3.94741941, 56.12328937], [-3.94728821, 56.12339928], [-3.94734246, 56.12351795],
+            [-3.94744636, 56.12350463], [-3.94765321, 56.12345913], [-3.94796336, 56.12338864], [-3.94818219, 56.12342114]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.94792113, 56.12334886], [-3.94784008, 56.12333666], [-3.94777627, 56.12328375], [-3.94777264, 56.12321191], [-3.9477826, 56.12315424],
+            [-3.94764132, 56.12316006], [-3.94747175, 56.12330652], [-3.9473452, 56.12341276], [-3.94731092, 56.12343487], [-3.94733945, 56.12349014],
+            [-3.94743696, 56.12347782], [-3.94763582, 56.12343335], [-3.94794119, 56.12336383], [-3.94792113, 56.12334886]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "palace-border",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.94794119, 56.12336383], [-3.94763582, 56.12343335], [-3.94743696, 56.12347782], [-3.94733945, 56.12349014],
+            [-3.94735027, 56.12351334], [-3.94744618, 56.12350104], [-3.94765303, 56.12345554], [-3.94795514, 56.12338517],
+            [-3.94794119, 56.12336383]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Border below the palace",
+        "plants": [
+          {"plant": "delphinium"},
+          {"plant": "helenium"},
+          {"plant": "phlox"},
+          {"plant": "geranium"},
+          {"plant": "achillea"},
+          {"plant": "salvia"},
+          {"plant": "aster"},
+          {"plant": "rudbeckia"},
+          {"plant": "peony"},
+          {"plant": "sedum"},
+          {"plant": "echinops"},
+          {"plant": "shrub", "height": 1.1}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.8, "front": 160}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-border",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.94731092, 56.12343487], [-3.9473452, 56.12341276], [-3.94747175, 56.12330652], [-3.94764132, 56.12316006], [-3.94759541, 56.12314281],
+            [-3.94741959, 56.12329297], [-3.94729303, 56.12339921], [-3.94731092, 56.12343487]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Border below the Counterguard",
+        "plants": [
+          {"plant": "shrub", "height": 1.1},
+          {"plant": "rose"},
+          {"plant": "geranium"},
+          {"plant": "achillea"},
+          {"plant": "salvia"},
+          {"plant": "sedum"},
+          {"plant": "grass"},
+          {"plant": "peony"}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.8, "front": 305}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-border",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.94791011, 56.12313066], [-3.94761089, 56.12313088], [-3.94763793, 56.12315652], [-3.9477826, 56.12315424], [-3.94790334, 56.12315593],
+            [-3.94791011, 56.12313066]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "name": "Border along the south wall",
+        "plants": [{"plant": "shrub", "height": 1.1}, {"plant": "rose"}, {"plant": "geranium"}, {"plant": "salvia"}, {"plant": "aster"}, {"plant": "grass"}],
+        "layout": {"pattern": "drifts", "spacing": 0.8, "front": 0}
+      }
+    }
+  ]
+}
