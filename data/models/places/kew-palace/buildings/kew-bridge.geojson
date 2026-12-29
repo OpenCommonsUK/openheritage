@@ -13,16 +13,17 @@
     "start_date": "1903",
     "ele": 1.5,
     "description": "King Edward VII and Queen Alexandra opened this granite bridge in 1903. It is the third on the site: the first, mostly of timber, opened in 1759, and the second, of stone, in 1789.",
-    "how": "The line, the width and the curve of the road are measured from a laser survey. The spans are recorded. The piers, cornice and parapet are a guess, because we had no good photograph when it was drawn.",
+    "how": "The line, the width and the curve of the road are measured from a laser survey. The spans are recorded. The piers, shields, lamps and parapet are drawn from photographs, and the carving is much simpler than the real one.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap", "structurae"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The piers, the cornice, the parapet and the walls of the approaches"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["wikipedia"]},
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },
+    "photos": ["commons-136076331", "commons-136076389", "commons-144050455", "commons-129449900"],
     "view": {"center": [-0.28773003, 51.48698473], "zoom": 16.9, "pitch": 62, "bearing": 60}
   },
   "model": {"file": "kew-bridge.scad", "turn": 92.35}

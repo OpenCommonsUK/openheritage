@@ -2,7 +2,8 @@
 // in the laser survey, 1.5 m above sea level. x runs along the bridge from Kew to Brentford.
 // The line, the width and the curve of the road are from the laser survey. The three spans are the ones that Structurae gives,
 // 35.36, 40.54 and 35.36 m, and the list entry says that they are half ellipses of granite, with rusticated stones round them
-// and a bracketed cornice under the parapet. How thick the piers are is a guess.
+// and a bracketed cornice under the parapet. The ends of the piers, the carved shields, the lamps, the parapet and the ribs of the
+// approach walls are drawn from four photographs, one of which shows an arched green door under the approach at Kew.
 
 use <openheritage-1.scad>
 
@@ -18,6 +19,8 @@ MIDDLE = 40.54 / 2;
 SIDE = 35.36 / 2;
 SPRING = 0.6;              // the arches begin just above the water
 ARCHES = [[-MIDDLE - PIER - SIDE, SIDE, 6.9], [0, MIDDLE, 7.8], [MIDDLE + PIER + SIDE, SIDE, 6.9]];  // middle, half its width, and rise
+PIERS = [-MIDDLE - PIER / 2, MIDDLE + PIER / 2];
+DOOR = -116;  DOOR_SIDE = -1;
 CORNICE = 0.45;
 PARAPET = 1.15;
 
@@ -40,8 +43,12 @@ material("granite") {
   }
   // the ring of stones round each arch, the cornice with its brackets, and the parapet
   sides() {
-    linear_extrude(0.22) for (a = ARCHES) difference() {
-      intersection() { oval(a, 1.15); translate([a[0] - 40, SPRING]) square([80, 20]); }
+    // the stones get longer towards the piers
+    linear_extrude(0.25) for (a = ARCHES) difference() {
+      intersection() {
+        translate([a[0], SPRING]) scale([a[1] + 2.9, a[2] + 1.35]) circle(1, $fn = 58);
+        for (s = [-1, 1]) translate([a[0] + (s < 0 ? -a[1] - PIER / 2 : 0), SPRING]) square([a[1] + PIER / 2, 20]);
+      }
       oval(a);
       for (n = [1 : 28]) translate([a[0], SPRING]) polygon([[0, 0], 60 * [cos(n * 180 / 29 - 0.16), sin(n * 180 / 29 - 0.16)], 60 * [cos(n * 180 / 29 + 0.16), sin(n * 180 / 29 + 0.16)]]);
     }
@@ -53,11 +60,46 @@ material("granite") {
     upright(0.2) strip(-0.1, PARAPET);
     upright(0.32) strip(PARAPET - 0.02, PARAPET + 0.18);
   }
-  // the piers, with rounded ends that part the water
-  for (x = [-MIDDLE - PIER / 2, MIDDLE + PIER / 2]) {
-    translate([x, 0, -1.5]) linear_extrude(4.2) hull() for (s = [-1, 1]) translate([0, s * HALF_WIDTH]) circle(PIER / 2 - 0.1, $fn = 24);
-    for (s = [-1, 1]) translate([x, s * HALF_WIDTH, 2.7]) cylinder(r1 = PIER / 2 - 0.1, r2 = 1.2, h = 0.7, $fn = 24);
+  // the piers, with rounded ends that part the water, each with a band and a domed top
+  for (x = PIERS) {
+    translate([x, 0, -1.5]) linear_extrude(2.6) hull() for (s = [-1, 1]) translate([0, s * (HALF_WIDTH + 0.8)]) circle(PIER / 2, $fn = 28);
+    translate([x, 0, 0.9]) linear_extrude(0.35) hull() for (s = [-1, 1]) translate([0, s * (HALF_WIDTH + 0.8)]) circle(PIER / 2 + 0.12, $fn = 28);
+    for (s = [-1, 1]) translate([x, s * (HALF_WIDTH + 0.8), 1.2]) scale([1, 1, 0.55]) sphere(PIER / 2 - 0.05, $fn = 28);
   }
+  // the blocks in the parapet that carry the lamps
+  for (a = ARCHES, s = [-1, 1]) translate([a[0], s * (HALF_WIDTH - 0.1), road(a[0])]) { box([-0.8, -0.45, -0.3], [0.8, 0.45, PARAPET + 0.25]); box([-0.9, -0.52, PARAPET + 0.2], [0.9, 0.52, PARAPET + 0.4]); }
+  // the approach walls have flat ribs, and a block over each in the parapet
+  for (x = [for (x = [-168 : 9 : -72]) x, for (x = [74 : 9 : 122]) x], s = [-1, 1]) translate([x, s * HALF_WIDTH, 0]) {
+    box([-0.55, -0.14, 2], [0.55, 0.14, road(x) + 0.05]);
+    box([-0.65, -0.3, road(x) + PARAPET - 0.2], [0.65, 0.2, road(x) + PARAPET + 0.3]);
+  }
+  // and square ends where the bridge meets the bank
+  for (x = [-RIVER - 1.5, RIVER + 1.5], s = [-1, 1]) translate([x, s * HALF_WIDTH, 0]) box([-1.6, -0.35, -1], [1.6, 0.35, road(x) + PARAPET + 0.3]);
+}
+// The carved shields over the piers, much simpler than the carving
+for (x = PIERS, turn = [0, 180]) rotate(turn) translate([turn ? -x : x, -HALF_WIDTH, 5.4]) material("granite") {
+  translate([0, -0.1, 0]) scale([0.95, 0.4, 1.35]) sphere(1, $fn = 16);
+  translate([0, -0.1, 1.55]) scale([0.8, 0.45, 0.45]) sphere(1, $fn = 12);
+  for (s = [-1, 1]) translate([s * 0.95, -0.05, -0.1]) scale([0.4, 0.35, 1.1]) sphere(1, $fn = 10);
+  translate([0, -0.05, -1.5]) scale([0.5, 0.35, 0.6]) sphere(1, $fn = 10);
+}
+// The lamps over the middle of each arch: three lanterns on an iron column
+module lantern() {
+  material("glass") cylinder(r1 = 0.14, r2 = 0.24, h = 0.55, $fn = 6);
+  material("verdigris") { translate([0, 0, 0.55]) cylinder(r1 = 0.29, r2 = 0.05, h = 0.28, $fn = 6); translate([0, 0, 0.8]) cylinder(r = 0.03, h = 0.2, $fn = 5); translate([0, 0, -0.08]) cylinder(r = 0.15, h = 0.09, $fn = 6); }
+}
+for (a = ARCHES, s = [-1, 1]) translate([a[0], s * (HALF_WIDTH - 0.1), road(a[0]) + PARAPET + 0.4]) {
+  material("verdigris") {
+    turned([[0.42, 0], [0.42, 0.12], [0.22, 0.4], [0.2, 0.9], [0.13, 1], [0.1, 2.6], [0.13, 2.7], [0.06, 2.8], [0.05, 3.5]], 12);
+    bar([-0.62, 0, 2.75], [0.62, 0, 2.75], 0.07);
+  }
+  translate([0, 0, 3.55]) lantern();
+  for (t = [-0.62, 0.62]) translate([t, 0, 2.85]) lantern();
+}
+// The door under the approach at Kew
+translate([DOOR, DOOR_SIDE * HALF_WIDTH, 3.3]) rotate(DOOR_SIDE > 0 ? 180 : 0) {
+  material("granite") slab(0.02, 0.12) difference() { arch("round", 2.9, 3.3); arch("round", 2.1, 2.9); }
+  material("verdigris") slab(0.02, 0.06) arch("round", 2.1, 2.9);
 }
 material("paving") for (s = [-1, 1]) translate([0, s * (HALF_WIDTH - 2), 0]) upright(1.65) strip(-0.1, 0.2);
 material("concrete") upright(HALF_WIDTH - 3.6) strip(-0.1, 0.08);
