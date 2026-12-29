@@ -1,7 +1,7 @@
 use <openheritage-1.scad>
 // The cemetery between the church and the castle. x is east and y north, and heights are above 72 m.
 // Each stone was found in the laser survey, which hits one between once and a few times: where it stands east and north of the
-// marker, its foot, its height, and which way its row runs. Its width and pattern are a guess.
+// marker, its foot, its height, and which way its row runs. Its width and pattern are a guess, and so is 0.85 m for the lowest, whose tops the laser missed.
 STONES = [
   [-110.8, 132.9, 0.42, 0.74, 13], [-109, 103.5, 0.78, 1.64, 21], [-109.5, 106.1, 0.76, 1.58, 150],
   [-108.4, 127.7, 0.96, 1.22, 12], [-108.1, 100.6, 0.91, 1.61, 107], [-108.5, 101.9, 0.9, 1.61, 107],
@@ -279,7 +279,7 @@ module monument(h, kind) {
 // Three kinds of stone, so that a row isn't all of one colour
 LOOKS = ["carved-dark-stone", "bare-rock", "carved-stone"];
 for (look = [0 : 2]) material(LOOKS[look]) for (i = [0 : len(STONES) - 1]) let (s = STONES[i], pick = (i * 7 + floor(s[0] * 13)) % 5) if ((pick < 3 ? 0 : pick - 2) == look)
-  translate([s[0], s[1], s[2]]) rotate(s[4]) if (s[3] < 1.75) headstone(s[3], 0.62 + (abs(s[1] * 10) % 5) * 0.06, i % 3 != 0); else monument(s[3], floor(abs(s[0] * 10)) % 3);
+  translate([s[0], s[1], s[2]]) rotate(s[4]) if (s[3] < 1.75) headstone(max(0.85, s[3]), 0.62 + (abs(s[1] * 10) % 5) * 0.06, i % 3 != 0); else monument(s[3], floor(abs(s[0] * 10)) % 3);
 
 // The statues of the heroes of the Scottish church, all by Alexander Handyside Ritchie. Where they stand is from OpenStreetMap, and
 // their heights from the laser survey. Their dress is a guess: a gown and a cap.

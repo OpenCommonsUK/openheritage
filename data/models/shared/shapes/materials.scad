@@ -110,7 +110,7 @@ MATERIALS = [
   ["weathered-concrete", [0.537, 0.514, 0.478]],
   ["weathered-sandstone", [0.733, 0.627, 0.506]],
   ["weathered-stone", [0.766, 0.727, 0.625]],
-  ["whinstone", [0.449, 0.41, 0.366]],
+  ["whinstone", [0.527, 0.485, 0.437]],
   ["white-paint", [0.928, 0.912, 0.866]],
   ["white-water", [0.816, 0.851, 0.843]],
   ["worn-grey-stone", [0.634, 0.61, 0.556]],

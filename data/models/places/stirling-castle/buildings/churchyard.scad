@@ -1,7 +1,7 @@
 use <openheritage-1.scad>
 // The old churchyard round the Church of the Holy Rude. x is east and y north, and heights are above 71 m.
 // Each stone was found in the laser survey, which hits one between once and a few times: where it stands east and north of the
-// marker, its foot, its height, and which way its row runs. Its width and pattern are a guess.
+// marker, its foot, its height, and which way its row runs. Its width and pattern are a guess, and so is 0.85 m for the lowest.
 STONES = [
   [-52.1, 18.1, 5.85, 1.34, 76], [-51.7, 20, 5.89, 0.84, 95], [-51, 23.9, 6.19, 1.74, 133], [-50.3, 14.3, 5.84, 1.92, 89],
   [-50.3, 16.6, 5.84, 1.48, 89], [-48, 8.5, 6, 1.55, 128], [-48.1, 21.6, 5.94, 3.14, 88], [-48.1, 24.1, 6.01, 3.66, 78],
@@ -150,4 +150,4 @@ module monument(h, kind) {
 // Three kinds of stone, so that a row isn't all of one colour
 LOOKS = ["carved-dark-stone", "bare-rock", "carved-stone"];
 for (look = [0 : 2]) material(LOOKS[look]) for (i = [0 : len(STONES) - 1]) let (s = STONES[i], pick = (i * 7 + floor(s[0] * 13)) % 5) if ((pick < 3 ? 0 : pick - 2) == look)
-  translate([s[0], s[1], s[2]]) rotate(s[4]) if (s[3] < 1.75) headstone(s[3], 0.62 + (abs(s[1] * 10) % 5) * 0.06, i % 3 != 0); else monument(s[3], floor(abs(s[0] * 10)) % 3);
+  translate([s[0], s[1], s[2]]) rotate(s[4]) if (s[3] < 1.75) headstone(max(0.85, s[3]), 0.62 + (abs(s[1] * 10) % 5) * 0.06, i % 3 != 0); else monument(s[3], floor(abs(s[0] * 10)) % 3);
