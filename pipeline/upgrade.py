@@ -11,6 +11,7 @@ Adding a field that can be left out doesn't break anything, so it needs none of 
 """
 
 from . import schema
+from .identifiers import from_tags
 from .place import (
     DATA,
     HISTORY,
@@ -62,9 +63,27 @@ def places_1_to_2(value):
     return {**value, "features": features}
 
 
+def places_2_to_3(value):
+    """One list of `identifiers` in place of `listing`, `wikidata` and `osm`.
+
+    England's numbers don't say what kind of entry they are, so this leaves `type` out of them.
+    """
+
+    def gathered(facts):
+        kept, ids = {}, from_tags(facts)
+        for key, text in facts.items():
+            if key not in ("listing", "wikidata", "osm"):
+                kept[key] = text
+            elif ids:
+                kept["identifiers"] = ids
+        return kept
+
+    return {**value, "features": [{**f, "properties": gathered(f["properties"])} for f in value["features"]]}
+
+
 # For each kind of file, the format to upgrade from and the function that does it. A function is given the whole file
 # and returns it in the next format. A building's model counts as part of its file.
-UPGRADES = {"datapackage": {1: datapackage_1_to_2}, "places": {1: places_1_to_2}}
+UPGRADES = {"datapackage": {1: datapackage_1_to_2}, "places": {1: places_1_to_2, 2: places_2_to_3}}
 
 
 def _upgrades(*kinds):
