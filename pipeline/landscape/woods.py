@@ -32,20 +32,25 @@ def places(wood, grid):
     return x[inside], y[inside], which[inside], size[inside]
 
 
-def planted(job, osm, closed, canopy):
-    """Every tree to add: kind, x, y, height and spread. None is on `closed` ground, a road or a railway, or in a mapped tree."""
+def planted(job, osm, closed, canopy, crowns=None):
+    """Every tree to add: kind, x, y, height and spread. None is on `closed` ground, a road or a railway, or in a mapped tree.
+
+    `crowns` is where the trees that the survey found are drawn. A wood that `fills_gaps` gets trees between them, wherever the
+    survey measured leaves, and as high as it measured.
+    """
     found = []
-    closed = closed | (burn(_ways(osm), job.extent, 1) > 0) | (canopy > LOW)
+    closed = closed | (burn(_ways(osm), job.extent, 1) > 0)
     plants = job.place.library.plants
     for wood in job.place.woods:
-        lines = wood["properties"]["plants"]
+        lines, fills = wood["properties"]["plants"], wood["properties"].get("fills_gaps", False)
+        taken = closed | (crowns | (canopy <= LOW) if fills else canopy > LOW)
         for x, y, which, size in zip(*places(wood, job.grid)):
             row, column = cells([(x, y)], job.extent, 1)
             row, column = row[0], column[0]
-            if not (0 <= row < closed.shape[0] and 0 <= column < closed.shape[1]) or closed[row, column]:
+            if not (0 <= row < closed.shape[0] and 0 <= column < closed.shape[1]) or taken[row, column]:
                 continue
             line = lines[which]
-            height = line.get("height") or plants[line["plant"]]["height"]
+            height = canopy[row, column] / size if fills else line.get("height") or plants[line["plant"]]["height"]
             spread = min(height * 0.32, wood["properties"]["spacing"] * 0.75)
             found.append((line["plant"], x, y, height * size, max(spread * size, 0.5)))
     return found

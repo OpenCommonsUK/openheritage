@@ -239,7 +239,9 @@ def test_a_tree_over_a_road_has_its_trunk_beside_it():
     column, row = trees._trunks(np.array([10, 10, 30]), np.array([5, 19, 22]), roads)
     assert column.tolist() == [5, 17, 24] and row.tolist() == [10, 10, 30]
     roads[:, 10:40] = True
-    assert trees._trunks(np.array([10]), np.array([25]), roads)[0].tolist() == [25], "a tree in the middle of a square stays there"
+    assert trees._trunks(np.array([10]), np.array([25]), roads)[0].tolist() == [25], (
+        "a tree in the middle of a square stays there"
+    )
 
 
 def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
@@ -669,6 +671,16 @@ def test_a_wood_that_the_survey_misses_keeps_off_roads_and_mapped_trees(tmp_path
     assert np.abs(x - 190100).min() > 1.4
     assert 2 < (kind == "silver-birch").sum() / (kind == "scots-pine").sum() < 5
     assert 6 <= height.min() and height.max() <= 14.4
+
+    # A wood that fills gaps adds trees only among the leaves, away from the crowns that are drawn, as high as was measured
+    tags["fills_gaps"] = True
+    crowns = np.zeros((100, 200), bool)
+    crowns[:, 170:] = True
+    _, x, _, height, _ = (
+        np.array(column) for column in zip(*woods.planted(job, Osm(tmp_path / "osm.json", BRITISH), closed, canopy, crowns))
+    )
+    assert x.min() >= 190150 and x.max() < 190170
+    assert np.allclose(height, 9)
 
 
 @pytest.mark.parametrize(

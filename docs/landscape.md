@@ -138,6 +138,8 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 
 Where no laser survey covers a place, tree heights come from satellite pictures, and thin or young woods can be missing. If open photographs show trees where the map has none, put the edge of the wood in `woods.geojson`, with what grows there and how far apart. The [schema](../schemas/woods.schema.json) describes each field. No trees are put on buildings, water, roads or railways, or where the survey has a tree already, so the edge can be generous. The map says that where each tree stands is a guess.
 
+Where a laser survey found a thick wood, but its trees stand too far apart on the map, draw the wood's edge in the same file with `"fills_gaps": true`. More trees are then put between them, as high as the survey measured there.
+
 ## Keep the ground off a building
 
 The ground is a height every 2 metres, so where it is higher behind a wall than in front, it slopes through the wall and buries the doors. A ruin cut into a slope and a monument on steps have the same trouble. Put `"holds_ground": true` in the building's `model`, and the ground under it and at its edge stays below the lowest ground beside it. Then draw the walls, the steps and any floor down that far, because nothing else fills the space.
