@@ -6,7 +6,7 @@ import shutil
 import pytest
 
 from pipeline import schema
-from pipeline.check import Report, check_place, check_place_links
+from pipeline.check import Report, check_place, check_place_links, check_visits
 from pipeline.downloads import _building
 from pipeline.page import make_page
 from pipeline.place import PLACES, Place, full_source, place_list
@@ -190,6 +190,13 @@ def test_good_links_between_places_pass():
     features = [place("lighthouse", part_of="lundy"), place("lundy", old_ids=["lundy-island"])]
     check_place_links(features, {"lighthouse", "lundy"}, report)
     assert report.problems == []
+
+
+def test_visits_name_a_source_that_we_have():
+    report = Report()
+    places = [{"id": name, "properties": {"visits": {"count": 5, "year": "2019", "source": name}}} for name in ("hes", "elsewhere")]
+    check_visits([*places, {"id": "uncounted", "properties": {}}], ["hes"], report)
+    assert len(report.problems) == 1 and "elsewhere: visits: 'elsewhere' isn't in data/datapackage.json" in report.problems[0]
 
 
 @pytest.mark.parametrize(

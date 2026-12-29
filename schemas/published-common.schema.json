@@ -65,6 +65,7 @@
           "description": "Its ids in other lists: official registers first, then Wikidata and OpenStreetMap. Each says whose id it is in scheme, and official ones say what kind of entry it is in type."
         },
         "wikipedia": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/wikipedia"},
+        "visits": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/visits"},
         "part_of": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/part_of"},
         "old_ids": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/old_ids"},
         "location_accuracy": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/location_accuracy"},

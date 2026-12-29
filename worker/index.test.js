@@ -74,7 +74,7 @@ const listed = {
         "Saint Mary's <Abbey>",
         'England',
         ['a-trust'],
-        { json_url: 'https://openheritage.uk/place/a-place.json', period: 'Georgian', tags: ['church', "hadrian's wall"] },
+        { json_url: 'https://openheritage.uk/place/a-place.json', period: 'Georgian', tags: ['church', "hadrian's wall"], visits: { count: 98765, year: '2019', source: 'counters' } },
       ],
       [
         'b-place',
@@ -233,6 +233,9 @@ test('the places of a nation or an organisation can be sorted, and the choice is
   assert.equal(await order('/organisation/b-trust?sort=oldest'), 'bc'); // the one with no period is last both ways
   assert.equal(await order('/organisation/b-trust?sort=newest'), 'bc');
   assert.match(await text('/organisation/b-trust?sort=newest'), /<span>Medieval<\/span>[^]*<span>Undated<\/span>/);
+  assert.equal(await order('/organisation/a-trust?sort=visited'), 'ab'); // the one with no figure is last
+  assert.doesNotMatch(await text('/organisation/b-trust?sort=visited'), /Most visited|visitor figures/); // it has none
+  for (const path of ['/organisation/a-trust?sort=visited', '/place/a-place']) assert.doesNotMatch(await text(path), /98,?765/); // never shown
   assert.match(await text('/organisation/a-trust?nation=wales'), /1 place in Wales/);
 });
 

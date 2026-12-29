@@ -225,6 +225,7 @@ const SORTS = {
   area: ['Area', (a, b) => byName(a.council || a.country, b.council || b.country)],
   oldest: ['Oldest first', byAge(1)],
   newest: ['Newest first', byAge(-1)],
+  visited: ['Most visited', (a, b) => (b.visits?.count || 0) - (a.visits?.count || 0)], // the figures themselves aren't shown
   '3d': ['3D models first', (a, b) => b.modelled - a.modelled],
 };
 
@@ -245,7 +246,7 @@ export function group(all, bar, url, kind, id) {
   const part = parts.find((o) => o.id === url.searchParams.get(other)); // anything else in the address is taken no notice of
   const path = `/${kind}/${id}`;
   const showing = part?.places || every;
-  const offered = { oldest: 'period', newest: 'period', '3d': 'modelled' }; // only where a place here has one
+  const offered = { oldest: 'period', newest: 'period', visited: 'visits', '3d': 'modelled' }; // only where a place here has one
   const sorts = Object.keys(SORTS).filter((key) => !offered[key] || showing.some((p) => p[offered[key]]));
   const asked = url.searchParams.get('sort');
   const sort = sorts.includes(asked) ? asked : 'name';
@@ -283,6 +284,7 @@ ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}.${kind === 'tag' ? '' : ` <a href="/places?${escaped(seen)}">See them on the map</a>`}</p>
 ${showing.length > 1 ? sortForm : ''}
 </div>
+${sort === 'visited' ? `<p class="muted">Places with no published visitor figures come last. Figures are from different years.</p>` : ''}
 ${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
 ${paged([...showing].sort(SORTS[sort][1]), url, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${jsonLink(`${path}.json`)}`;

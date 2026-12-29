@@ -144,7 +144,7 @@ ${table(
     .sort((a, b) => b[2] - a[2])
     .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
 )}
-<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>.</p></details>
+<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>. <code>visits</code> is three too: <code>visits</code>, <code>visits_year</code> and <code>visits_source</code>, which is a name in ${link('/sources.json', 'the list of sources')}.</p></details>
 
 ${heading('place')}
 <p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>

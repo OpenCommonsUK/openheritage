@@ -16,7 +16,11 @@ const COLUMNS = {
   listing: (p) => listed(p).map(written),
   wikidata: (p) => idFrom(p, 'wikidata')?.id,
   osm: (p) => idFrom(p, 'osm')?.id.replace(/^(.).*\//, '$1'), // w135475998, as buildings have it
-  ...facts('wikipedia', 'part_of'),
+  wikipedia: (p) => p.wikipedia,
+  visits: (p) => p.visits?.count,
+  visits_year: (p) => p.visits?.year,
+  visits_source: (p) => p.visits?.source,
+  part_of: (p) => p.part_of,
   location_source: (p) => p.location_source,
   location_accuracy: (p) => p.location_accuracy,
   has_model: (p) => (p.modelled ? 'yes' : 'no'),

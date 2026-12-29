@@ -199,6 +199,21 @@
                 "description": "Its ids in other lists: official registers first, then Wikidata and OpenStreetMap. Each says whose id it is in scheme, and official ones say what kind of entry it is in type."
               },
               "wikipedia": {"type": "string", "pattern": "^[a-z]{2,3}:.+", "description": "Its Wikipedia article, tagged as in OpenStreetMap, such as en:Clumber Park."},
+              "visits": {
+                "type": "object",
+                "properties": {
+                  "count": {"type": "integer", "minimum": 1, "description": "How many visits were counted or estimated, as the source gives it."},
+                  "year": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}(-[0-9]{2})?$",
+                    "description": "The year it is for, such as 2019, or 2024-25 for one that runs from spring to spring."
+                  },
+                  "source": {"$ref": "common.json#/$defs/slug", "description": "Who published it, as the name of a source in data/datapackage.json."}
+                },
+                "required": ["count", "year", "source"],
+                "additionalProperties": false,
+                "description": "How many visits it had in the latest year with a published figure, and where that is from. Lists are sorted by it. Leave out 2020 and 2021, when most places were closed for months, and never estimate one."
+              },
               "part_of": {
                 "$ref": "common.json#/$defs/slug",
                 "description": "The id of the bigger place in this list that it stands inside, such as lundy for its lighthouse. Leave it out if it is only nearby."

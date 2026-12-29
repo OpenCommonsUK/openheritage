@@ -160,6 +160,16 @@ def check_place_list(report):
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
         check_list_photos(package, report)
+    if value and package:
+        check_visits(value["features"], [source["name"] for source in package["sources"]], report)
+
+
+def check_visits(features, sources, report):
+    for feature in features:
+        visits = feature["properties"].get("visits", {})
+        if visits and visits["source"] not in sources:
+            hint = schema.nearest(visits["source"], sources)
+            report.problem(PLACE_LIST, f"visits: {visits['source']!r} isn't in data/datapackage.json. {hint}", feature["id"])
 
 
 def check_list_photos(package, report):

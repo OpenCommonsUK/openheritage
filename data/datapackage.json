@@ -47,7 +47,11 @@
       "accessed": "2026-12"
     },
     {"name": "openstreetmap", "used_for": "Locations, OpenStreetMap ids, names in other languages and some website addresses", "accessed": "2026-12"},
-    {"name": "wikidata", "used_for": "Locations, ids, facts and some website addresses", "accessed": "2026-12"},
+    {
+      "name": "wikidata",
+      "used_for": "Locations, ids, facts, some website addresses and annual visits to a few places in England",
+      "accessed": "2026-12"
+    },
     {
       "name": "wikipedia-and-dbpedia",
       "title": "Wikipedia and DBpedia",
@@ -78,6 +82,42 @@
       "license": "facts-only",
       "path": "https://opencharities.uk",
       "accessed": "2026-12"
+    },
+    {
+      "name": "welsh-visitor-attractions-2019",
+      "title": "Visits to Tourist Attractions in Wales 2019 and 2020",
+      "used_for": "Annual visits in Wales",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.gov.wales/sites/default/files/statistics-and-research/2022-01/visits-to-tourist-attractions-in-wales-2019-2020.pdf",
+      "credit": "© Crown copyright 2022, Welsh Government. Licensed under the Open Government Licence v3.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "cadw-castle-visits",
+      "title": "Visits to Beaumaris, Caernarfon, Conwy and Harlech castles, 2022 to 2025 (ATISN 24872)",
+      "used_for": "Annual visits to four castles in Wales",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.gov.wales/sites/default/files/publications/2025-07/atisn24872.pdf",
+      "credit": "© Crown copyright 2025, Welsh Government. Licensed under the Open Government Licence v3.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "historic-environment-scotland-properties-in-care",
+      "title": "Properties in the Care of Scottish Ministers, annual report 2024-25",
+      "used_for": "Annual visits in Scotland",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.historicenvironment.scot/about-us/news/statutory-report-on-properties-in-care-2024-25-published/",
+      "credit": "© Historic Environment Scotland. Licensed under the Open Government Licence v3.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "northern-ireland-visitor-attractions",
+      "title": "Northern Ireland Visitor Attraction Survey, 2018 to 2022",
+      "used_for": "Annual visits in Northern Ireland",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.nisra.gov.uk/publications/archive-northern-ireland-visitor-attraction-survey-publications",
+      "credit": "Source: NISRA, www.nisra.gov.uk. Licensed under the Open Government Licence v3.0",
+      "accessed": "2026-12-29"
     }
   ],
   "resources": [
