@@ -21,7 +21,7 @@
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-151330349", "commons-151330360"],
+    "photos": ["commons-151330349"],
     "view": {"center": [-3.948569, 56.12470914], "zoom": 18.3, "pitch": 58, "bearing": 30}
   },
   "model": {"file": "magazines.scad", "turn": -28.75}

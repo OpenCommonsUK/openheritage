@@ -4,7 +4,7 @@ use <openheritage-1.scad>
 module along_x(from, to) translate([from, 0, 0]) rotate([90, 0, 90]) linear_extrude(to - from) children();
 module magazine(x, y, eaves, ridge, base) {
   middle = (y[0] + y[1]) / 2;
-  material("stone") along_x(x[0], x[1])
+  material("whinstone") along_x(x[0], x[1])
     polygon([[y[0], base], [y[1], base], [y[1], eaves], [middle, ridge], [y[0], eaves]]);
   for (e = [x[0], x[1] - 0.5]) material("dark-stone") along_x(e, e + 0.5) polygon([[y[0] - 0.1, eaves - 0.2], [y[0] - 0.1, eaves + 0.4],
     [middle, ridge + 0.45], [y[1] + 0.1, eaves + 0.4], [y[1] + 0.1, eaves - 0.2]]);
