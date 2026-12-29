@@ -74,13 +74,13 @@ module fascia(x0, x1, z = 2.35, out = 0.25) material("dark-timber") {
 module lower() polygon([[0, 2.4], [0, BASE], [BACK, BASE], [BACK, 2.4]]);
 module upper(r) polygon([[JETTY + 0.15, COVE + 0.3], [JETTY + 0.15, COVE], [BACK, COVE], [BACK, r[5]], [r[2], r[3]], [JETTY + 0.15, r[1] + 0.25]]);
 // Its front has moved in 700 years: it bulges, and its lower edge sags between the posts. How much is judged by eye.
-function bulge(x) = 0.055 * sin(x * 47) + 0.03 * sin(x * 113 + 40);
-function sag(x) = 0.07 * sin(x * 62 + 20) + 0.04 * sin(x * 140);
+function bulge(x) = 0.05 * sin(x * 31) + 0.02 * sin(x * 73 + 40);
+function sag(x) = 0.06 * sin(x * 36 + 20) + 0.02 * sin(x * 80);
 module face(x) translate([x, 0, 0]) rotate([90, 0, 90]) linear_extrude(0.01) polygon([
   [JETTY - bulge(x) * 0.3, LOW_ROOF[1] + 0.05], [JETTY - bulge(x) * 0.5, 3.3], [JETTY - bulge(x) - 0.03, 2.5],
-  [JETTY - bulge(x) - 0.01, JETTY_UNDER + sag(x) + 0.14], [JETTY + 0.08, JETTY_UNDER + sag(x) + 0.02], [JETTY + 0.25, JETTY_UNDER + sag(x) - 0.01],
-  [0.05, JETTY_UNDER + sag(x) + 0.05], [0.2, 2.4], [0.2, LOW_ROOF[1] + 0.3]]);
-module jetty() for (x = [SOUTH : 0.7 : STEP - 0.7]) hull() { face(x); face(min(x + 0.7, STEP - 0.01)); }
+  [JETTY - bulge(x) - 0.02, JETTY_UNDER + sag(x) + 0.24], [JETTY - bulge(x) + 0.03, JETTY_UNDER + sag(x) + 0.12], [JETTY + 0.12, JETTY_UNDER + sag(x) + 0.04], [JETTY + 0.24, JETTY_UNDER + sag(x) + 0.02],
+  [0.05, JETTY_UNDER + sag(x) + 0.1], [0.2, 2.4], [0.2, LOW_ROOF[1] + 0.3]]);
+module jetty() for (x = [SOUTH : 0.5 : STEP - 0.5]) hull() { face(x); face(min(x + 0.5, STEP - 0.01)); }
 module tiles(r, thick = 0.12) polygon([[r[0], r[1] - thick], [r[2], r[3] - thick], [r[4], r[5] - thick], [r[4], r[5]], [r[2], r[3]], [r[0], r[1]]]);
 
 // Pantiles, whose rolls run down both slopes of a roof given as [y, height] of its low edge, its ridge and its far edge.
@@ -155,12 +155,12 @@ module row() {
     hull() { translate([x, JETTY - 0.07, 1.95]) sphere(0.05, $fn = 6); translate([x, -0.07, 1.75]) sphere(0.05, $fn = 6); }
   }
   // Hanging signs, each on an iron bracket. Shops come and go: these are the ones in photographs of about 2010.
-  hanging_sign(5.05, 3.0, "cream-paint", 0.55, 0.75);
+  hanging_sign(4.62, 3.0, "cream-paint", 0.55, 0.75);
   hanging_sign(12.7, 2.75, "iron", 0.5, 0.65);
   hanging_sign(22.4, 3.0, "door", 0.6, 0.6);
   for (x = [20.6, 23.3]) bow(x);
   // The post at the corner by the gateway, and the plaster boards over the shop windows
-  material("timber") stand(END[0], END[1]) box([5.75, -0.06, 0], [5.93, 0.1, 1.95]);
+  material("clay-pot") stand(END[0], END[1]) slab(0.12, 0.05) polygon([[5.68, 0], [5.85, 0], [5.93, 0.9], [5.97, 1.95], [5.78, 1.95], [5.74, 0.8]]);
   material("iron") { box([9.7, -0.06, 0.05], [11.5, 0.02, 0.7]); box([9.65, -0.1, 1.95], [11.5, 0.04, 2.08]); }
   material("steetley-stone") box([1.75, -0.36, 1.94], [3.6, -0.3, 2.1]);
   // The chimneys, one between 70 and 72 and one on 64
@@ -174,10 +174,15 @@ module hanging_sign(x, z, colour, wide, high) {
     for (y = [-0.3, -0.7]) box([x - 0.008, JETTY + y, z + high - 0.02], [x + 0.008, JETTY + y + 0.016, z + high + 0.12]);
   }
   material(colour) box([x - 0.025, JETTY - 0.25 - wide, z], [x + 0.025, JETTY - 0.25, z + high]);
-  // three lines of lettering, too small to read from the street
-  for (s = [-1, 1]) material(colour == "cream-paint" ? "shadow" : "cream-paint") for (row = [0 : 2]) for (i = [0 : 7 - row])
-    box([x + s * 0.026 - 0.004, JETTY - 0.25 - wide * (0.17 + i * 0.085 + 0.055), z + high * (0.7 - row * 0.22)], [x + s * 0.026 + 0.004, JETTY - 0.25 - wide * (0.17 + i * 0.085), z + high * ((i * 5 + row * 3) % 4 == 0 ? 0.81 : 0.78) - high * row * 0.22]);
+  if (colour == "cream-paint") for (s = [-1, 1]) translate([x + s * 0.026, JETTY - 0.25 - wide / 2, z]) rotate([90, 0, s * 90]) material("shadow")
+    for (line = [["MAKE", 0.72], ["YOUR", 0.45], ["MARK", 0.18]]) translate([-wide * 0.38, high * line[1]]) linear_extrude(0.006, center = true) words(line[0], wide * 0.76 / 11);
 }
+// Capital letters in plain strokes, on a grid 2 wide and 3 high
+STROKES = [["M", [[[0, 0], [0, 3], [1, 1.4], [2, 3], [2, 0]]]], ["A", [[[0, 0], [1, 3], [2, 0]], [[0.4, 1], [1.6, 1]]]], ["K", [[[0, 0], [0, 3]], [[2, 3], [0, 1.4], [2, 0]]]],
+  ["E", [[[2, 3], [0, 3], [0, 0], [2, 0]], [[0, 1.5], [1.6, 1.5]]]], ["Y", [[[0, 3], [1, 1.5], [2, 3]], [[1, 1.5], [1, 0]]]], ["O", [[[0, 0], [0, 3], [2, 3], [2, 0], [0, 0]]]],
+  ["U", [[[0, 3], [0, 0], [2, 0], [2, 3]]]], ["R", [[[0, 0], [0, 3], [2, 3], [2, 1.5], [0, 1.5], [2, 0]]]]];
+module words(text, unit) for (i = [0 : len(text) - 1]) for (known = STROKES) if (known[0] == text[i]) for (stroke = known[1]) for (k = [0 : len(stroke) - 2])
+  hull() for (p = [stroke[k], stroke[k + 1]]) translate([(i * 3 + p[0]) * unit, p[1] * unit]) circle(unit * 0.28, $fn = 6);
 // A shallow bow window in green, with a sill and a hood
 module bow(x) {
   material("iron") {
@@ -253,7 +258,7 @@ module tall() {
     rear(29.5, 0.9) panes(1.1, 1.1, 2, 2);
     rear(33, 0) opening("flat", 0.9, 2, depth = 0.12, fill = "door", sides = BRICK);
   }
-  material(TILE) {
+  material("old-clay-tile") {
     difference() {
       translate([STEP - 0.05, 0, 0]) pitched(CORNER + 0.65 - STEP);
       box([0, -9, 0], [STEP - 0.05, 9, 30]);
@@ -285,3 +290,5 @@ row();
 dormer(16.6);
 dormer(20.6);
 tall();
+// The gable of 62 stands over the lower roof beside it.
+material("cream-paint") along(STEP - 0.12, STEP + 0.1) polygon([[TALL_FRONT - 0.1, 5], [BACK + 0.1, 5], [BACK + 0.1, TALL_EAVES], [TALL_RIDGE[0], TALL_RIDGE[1] + 0.06], [TALL_FRONT - 0.1, TALL_EAVES]]);

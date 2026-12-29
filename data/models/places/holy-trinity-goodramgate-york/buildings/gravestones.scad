@@ -8,14 +8,17 @@ STONE = "gravestone";
 module stone(at, wide, high, face = 0, lean = 0, top = "shoulders") translate([at[0], at[1], 0]) rotate(face) rotate([0, lean, 0])
   material(STONE) translate([0, 0, -0.3]) slab(0.09) {
     if (top == "shoulders") {
-      polygon([[-wide / 2, 0], [wide / 2, 0], [wide / 2, high - 0.06], [wide * 0.42, high], [wide * 0.31, high + 0.1],
-        [-wide * 0.31, high + 0.1], [-wide * 0.42, high], [-wide / 2, high - 0.06]]);
-      translate([0, high]) circle(d = wide * 0.66, $fn = 24);
+      // a round head between two scooped shoulders
+      difference() {
+        translate([-wide / 2, 0]) square([wide, high + 0.12]);
+        for (s = [-1, 1]) translate([s * wide * 0.44, high + 0.16]) circle(wide * 0.17, $fn = 24);
+      }
+      translate([0, high + 0.02]) circle(d = wide * 0.62, $fn = 32);
     } else arch(top, wide, high + 0.3, wide * 0.2);
   }
 
-stone([-5.2, -25.3], 0.88, 1.3, face = -25, lean = 3);
-stone([-2.4, -16.4], 0.62, 1.4, face = -20, lean = 13, top = "segmental");
+stone([-5.2, -25.3], 0.88, 1.3, face = -25, lean = 6);
+stone([-2.4, -16.4], 0.62, 1.4, face = -20, lean = 17, top = "segmental");
 // beside the south-east chapel
 stone([7.7, -10.9], 0.75, 0.75, face = 10, top = "segmental");
 stone([9.1, -10.1], 0.7, 0.8, face = 5);

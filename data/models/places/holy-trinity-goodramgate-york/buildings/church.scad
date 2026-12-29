@@ -8,8 +8,9 @@ use <openheritage-1.scad>
 // is from photographs.
 
 STONE = "limestone-rubble";  // cream magnesian limestone
+LOW = "stained-rubble";       // the walls of the aisles, chapel and porch, which are browner and more patched than the tower
 TRIM = "carved-stone";     // windows and doorways, in smoother stone
-PIN = "weathered-stone";   // the pinnacles
+PIN = "gravestone";       // the pinnacles, dark with age
 DARK = "weathered-stone";  // copings and the bands round the tower, which are greyer than the walls
 BRICK = "old-brick";
 TILE = "old-clay-tile";    // flat tiles, on the south roof and the porch
@@ -94,14 +95,21 @@ module west_window(wide = 4, high = 4.9, rise = 2.3) {
 
 // ------------------------------------------------------------------ Walls and roofs
 
-// A square pinnacle that ends in a small gable on each side, with a pierced panel under it.
-module gablet(wide, high) difference() {
-  material(PIN) {
-    box([-wide / 2, -wide / 2, 0], [wide / 2, wide / 2, high - wide * 0.8]);
-    for (turn = [0, 90]) rotate(turn) translate([0, wide * 0.58, 0]) rotate([90, 0, 0]) linear_extrude(wide * 1.16)
-      polygon([[-wide * 0.58, high - wide * 0.85], [wide * 0.58, high - wide * 0.85], [0, high]]);
+// A square pinnacle, dark with age, with a pointed niche on each side of its head and a steep small gable over it.
+module gablet(wide, high) {
+  head = wide * 1.12;
+  difference() {
+    union() {
+      material(LOW) box([-wide / 2, -wide / 2, 0], [wide / 2, wide / 2, high - wide * 2.1]);
+      material(PIN) {
+        box([-head / 2, -head / 2, high - wide * 2.15], [head / 2, head / 2, high - wide * 2]);
+        box([-wide / 2, -wide / 2, high - wide * 2.05], [wide / 2, wide / 2, high - wide * 0.85]);
+        for (turn = [0, 90]) rotate(turn) translate([0, head / 2, 0]) rotate([90, 0, 0]) linear_extrude(head)
+          polygon([[-head / 2, high - wide * 0.95], [head / 2, high - wide * 0.95], [head * 0.1, high - 0.04], [0, high], [-head * 0.1, high - 0.04]]);
+      }
+    }
+    material("shadow") for (turn = [0 : 90 : 270]) rotate(turn) translate([0, -wide / 2 + 0.07, high - wide * 1.9]) rotate([90, 0, 0]) linear_extrude(0.3) arch("pointed", wide * 0.46, wide * 1.2, wide * 0.5);
   }
-  material("shadow") for (turn = [0 : 90 : 270]) rotate(turn) translate([0, -wide * 0.6, high - wide * 0.72]) rotate([-90, 0, 0]) cylinder(d = wide * 0.45, h = wide * 0.2, $fn = 8);
 }
 
 // The outline of one gable under its tiles, down to `low`.
@@ -132,7 +140,7 @@ module on_west(x) stand([x, 0], [x, -1]) children();          // x is -y
 module body() {
   openings() {
     union() {
-      material(STONE) {
+      material(LOW) {
         along(W, E) {
           intersection() { gable(S_ROOF); translate([SOUTH, -9]) square(40); }
           intersection() { gable(N_ROOF); translate([-20, -9]) square([20 + NORTH, 40]); }
@@ -255,7 +263,7 @@ module st_james() {
   low = JAMES[0];
   high = JAMES[1];
   openings() {
-    material(STONE) box([low[0], low[1], BASE], [high[0], high[1] + 0.2, JAMES_TOP]);
+    material(LOW) box([low[0], low[1], BASE], [high[0], high[1] + 0.2, JAMES_TOP]);
     on_south(low[1]) for (x = [-1.4, 2.05]) translate([x, 0, 1.4]) window(3, 1.9, 2.55, above = 0.8, hood = false);
     on_east(high[0]) translate([-8.65, 0, 1.5]) window(3, 2.25, 2.7, "segmental", rise = 0.45, hood = false);
   }
@@ -263,7 +271,7 @@ module st_james() {
   material("lead") box([low[0] + 0.3, low[1] + 0.3, JAMES_TOP], [high[0] - 0.3, high[1] + 0.2, JAMES_TOP + 0.09]);
   // Buttresses with gabled pinnacles
   for (x = [-3.75, 0.28, 4.2]) {
-    material(STONE) on_south(low[1]) translate([x, 0, 0]) buttress(0.48, [[0.75, 1.7], [0.5, 3.8]], base = BASE);
+    material(LOW) on_south(low[1]) translate([x, 0, 0]) buttress(0.48, [[0.75, 1.7], [0.5, 3.8]], base = BASE);
     translate([x, low[1] - 0.05, 3.7]) gablet(0.42, 2.6);
   }
 }
@@ -271,14 +279,14 @@ module st_james() {
 module porch() {
   mid = (PORCH[0][0] + PORCH[1][0]) / 2;
   openings() {
-    house(PORCH[0], PORCH[1], PORCH_EAVES, PORCH_RIDGE, walls = STONE, roof = TILE, along = "y", overhang = 0.12, base = BASE);
-    on_south(PORCH[0][1]) translate([mid, 0, 0]) opening("pointed", 1.42, 2.8, depth = 2.6, fill = "shadow", sides = STONE, ring = TRIM, ring_width = 0.16, rise = 1.1);
+    house(PORCH[0], PORCH[1], PORCH_EAVES, PORCH_RIDGE, walls = LOW, roof = TILE, along = "y", overhang = 0.12, base = BASE);
+    on_south(PORCH[0][1]) translate([mid, 0, 0]) opening("pointed", 1.42, 2.8, depth = 2.6, fill = "shadow", sides = LOW, ring = TRIM, ring_width = 0.16, rise = 1.1);
   }
   // A thin coping along the gable, and what is left of its cross
   material("weathered-stone") on_south(PORCH[0][1]) translate([mid, 0, 0]) {
     slab(0.25, 0.08) polygon([[-1.7, 2.3], [0, 4.05], [1.7, 2.3], [1.7, 2.45], [0, 4.2], [-1.7, 2.45]]);
-    box([-0.07, -0.08, 4.1], [0.07, 0.1, 4.45]);
-    box([-0.17, -0.06, 4.22], [0.17, 0.08, 4.33]);
+    box([-0.05, -0.06, 4.1], [0.05, 0.06, 4.38]);
+    box([-0.12, -0.05, 4.22], [0.12, 0.05, 4.3]);
   }
 }
 

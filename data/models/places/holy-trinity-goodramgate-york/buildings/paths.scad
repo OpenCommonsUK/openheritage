@@ -12,7 +12,7 @@ function far(p, i) = i == 0 ? 0 : far(p, i - 1) + norm([p[i][0] - p[i - 1][0], p
 function at(p, d, i = 1) = i == len(p) - 1 || d <= far(p, i) ?
   let (a = p[i - 1], b = p[i], t = (d - far(p, i - 1)) / (far(p, i) - far(p, i - 1))) concat(a + (b - a) * t, atan2(b[1] - a[1], b[0] - a[0])) : at(p, d, i + 1);
 
-module flag(p, long, wide, top) translate([p[0], p[1], p[2]]) rotate(p[3]) translate([-long / 2 + 0.02, -wide / 2 + 0.02, -0.3]) cube([long - 0.04, wide - 0.04, 0.3 + top]);
+module flag(p, long, wide, top) translate([p[0], p[1], p[2]]) rotate(p[3]) translate([-long / 2 + 0.01, -wide / 2 + 0.01, -0.3]) cube([long - 0.02, wide - 0.02, 0.3 + top]);
 module path(line, wide, kind) for (i = [0 : floor(far(line, len(line) - 1) / 0.72) - 1]) if ((i * 7) % 5 % 2 == kind) {
   p = at(line, i * 0.72 + 0.36);
   split = i % 3 == 1 ? 0.5 : i % 3 == 2 ? 0.36 : 0;        // some rows are of two flags
@@ -24,7 +24,7 @@ module path(line, wide, kind) for (i = [0 : floor(far(line, len(line) - 1) / 0.7
   }
 }
 
-for (kind = [0, 1]) material(["weathered-sandstone", "carved-stone"][kind]) {
+for (kind = [0, 1]) material(["bare-rock", "bare-rock"][kind]) {
   path(FROM_GATE, 1.15, kind);
   path(TO_LANE, 1.1, kind);
   // in front of the porch
@@ -32,3 +32,7 @@ for (kind = [0, 1]) material(["weathered-sandstone", "carved-stone"][kind]) {
 }
 // Between the walls of the passage from the street
 material("paving") for (i = [0 : 5]) for (s = [-1, 1]) flag([-9.25 + s * 0.85, -36.2 + i * 0.9, -0.24 + i * 0.033, 90], 0.9, 0.55, 0.035);
+// What fills the joints
+material("gravestone") {
+  for (line = [[FROM_GATE, 1.1], [TO_LANE, 1.05]]) for (i = [1 : len(line[0]) - 2]) hull() for (p = [line[0][i], line[0][i + 1]]) translate([p[0], p[1], p[2] - 0.1]) cylinder(d = line[1], h = 0.125, $fn = 12);
+}

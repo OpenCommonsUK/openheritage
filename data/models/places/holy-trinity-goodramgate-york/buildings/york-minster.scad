@@ -2,9 +2,10 @@ use <openheritage-1.scad>
 
 // The mass of York Minster, for the view from the churchyard. x runs along the nave to the east, and zero is on the ground
 // south of the central tower. Every size is read from the laser survey, every metre, so edges are right to about 0.5 m.
-// Windows, buttresses, pinnacles and carving are left out, not guessed.
+// The tall windows, battlements and pinnacles of its towers show over the roofs, so they are drawn in outline from
+// photographs taken in the churchyard. Everything else is left plain, not guessed.
 
-STONE = "steetley-stone";
+STONE = "weathered-stone";
 LEAD = "lead";
 BASE = -1;
 
@@ -55,6 +56,34 @@ arm(SOUTH_END, 0, 24.3, 34.2, 13.6);
 arm(-5, NORTH_END, 24.6, 35.4, 14);
 flat_tower(CROSSING[0], CROSSING[1], TOWER_TOP);
 for (t = WEST_TOWERS) flat_tower(t[0], t[1], WEST_TOWERS_TOP);
+tower_top(CROSSING[0], CROSSING[1], TOWER_TOP, 40, 56, 2.6, 0);
+for (t = WEST_TOWERS) tower_top(t[0], t[1], WEST_TOWERS_TOP, 38, 50, 1.6, 6.5);
+
+// Two tall windows on each side of a tower from `low` to `head`, a pierced parapet, and pinnacles `spire` high.
+module tower_top(from, to, top, low, head, wide, spire) {
+  size = [to[0] - from[0], to[1] - from[1]];
+  mid = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  for (turn = [0 : 90 : 270]) {
+    long = turn % 180 == 0 ? size[0] : size[1];
+    deep = turn % 180 == 0 ? size[1] : size[0];
+    translate([mid[0], mid[1], 0]) rotate(turn) {
+      material("shadow") for (x = [-long * 0.21, long * 0.21]) translate([x, -deep / 2, low]) slab(0.05, 0.05) arch("pointed", wide, head - low, wide * 0.8);
+      material(STONE) {
+        for (x = [-long * 0.21, long * 0.21]) translate([x, -deep / 2, low]) {
+          for (i = [-1, 1]) translate([i * wide / 6, 0, 0]) box([-0.12, -0.2, 0], [0.12, 0.05, head - low - wide * 0.4]);
+          box([-wide / 2, -0.2, (head - low) * 0.45], [wide / 2, 0.05, (head - low) * 0.45 + 0.4]);
+        }
+        for (x = [-long / 2 + 0.6, 0, long / 2 - 0.6]) translate([x, -deep / 2, 0]) box([-0.6, -0.7, 20], [0.6, 0.1, top + 1]);
+        n = floor(long / 1.6);
+        for (i = [0 : n - 1]) translate([-long / 2 + (i + 0.5) * long / n, -deep / 2 + 0.4, top + 0.9]) box([-0.45, -0.4, 0], [0.45, 0.3, 1.4]);
+        if (spire > 0) for (x = [-long / 2 + 0.6, 0]) translate([x, -deep / 2 + 0.2, top]) {
+          box([-0.5, -0.5, 0], [0.5, 0.5, spire * 0.45]);
+          translate([0, 0, spire * 0.45]) rotate(45) cylinder(d1 = 1.5, d2 = 0.1, h = spire * 0.55, $fn = 4);
+        }
+      }
+    }
+  }
+}
 // The small transept of the choir, no higher than its walls
 material(STONE) box([29, -26, BASE], [39.5, 11, 31.4]);
 material(LEAD) box([29.3, -25.7, 31.3], [39.2, 10.7, 31.5]);

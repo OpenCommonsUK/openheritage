@@ -12,12 +12,16 @@
     "historic": "cathedral",
     "amenity": "place_of_worship",
     "ele": 15.95,
-    "how": "Only the mass of the building, drawn plainly so that the churchyard has the right skyline. The walls, roofs and towers are measured from the laser survey, a point every metre. Windows, buttresses, pinnacles and carving are left out.",
+    "how": "Only the mass of the building, so that the churchyard has the right skyline. The walls, roofs and towers are measured from the laser survey, a point every metre. The windows, battlements and pinnacles of the three towers are drawn in outline from photographs taken in the churchyard, and their sizes are a guess. Everything else is left plain.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The materials. No windows or carving are drawn"}
+      "details": {
+        "basis": "guess",
+        "note": "The materials, and the sizes of the windows, battlements and pinnacles on the towers",
+        "sources": ["wikimedia-commons"]
+      }
     }
   },
   "model": {"file": "york-minster.scad", "turn": 1.9}

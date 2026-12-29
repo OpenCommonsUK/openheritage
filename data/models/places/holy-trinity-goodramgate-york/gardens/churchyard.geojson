@@ -135,11 +135,7 @@
           ]
         ]
       },
-      "properties": {
-        "kind": "bed",
-        "plants": [{"plant": "sage", "height": 0.45}, {"plant": "lavender", "height": 0.4}, {"plant": "evergreen-shrub", "height": 0.4}],
-        "layout": {"pattern": "drifts", "spacing": 1.15}
-      }
+      "properties": {"kind": "bed", "plants": [{"plant": "sage", "height": 0.5}, {"plant": "sage", "height": 0.3}], "layout": {"pattern": "drifts", "spacing": 1.5}}
     },
     {
       "type": "Feature",
@@ -158,7 +154,7 @@
       "type": "Feature",
       "id": "hawthorn",
       "geometry": {"type": "Point", "coordinates": [-1.08028395, 53.96094475]},
-      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 7.9, "spread": 6.5}]}
+      "properties": {"kind": "plants", "plants": [{"plant": "hawthorn", "height": 7.9, "spread": 6.5}]}
     },
     {
       "type": "Feature",
@@ -176,13 +172,13 @@
       "type": "Feature",
       "id": "weeping-tree",
       "geometry": {"type": "Point", "coordinates": [-1.08034683, 53.96086751]},
-      "properties": {"kind": "plants", "plants": [{"plant": "weeping-birch", "height": 3.9, "spread": 5}]}
+      "properties": {"kind": "plants", "plants": [{"plant": "weeping-birch", "height": 3.8, "spread": 4.6}]}
     },
     {
       "type": "Feature",
       "id": "yew-by-passage",
       "geometry": {"type": "Point", "coordinates": [-1.08029653, 53.96082761]},
-      "properties": {"kind": "plants", "plants": [{"plant": "yew", "height": 7.9, "spread": 3.2}]}
+      "properties": {"kind": "plants", "plants": [{"plant": "irish-yew", "height": 7.9, "spread": 3.2}]}
     },
     {
       "type": "Feature",

@@ -9,7 +9,7 @@ use <openheritage-1.scad>
 HALF = 1.38;             // from the middle to the house on each side
 THICK = 0.55;
 BRICK = "old-brick";
-STONE = "weathered-stone";
+STONE = "weathered-sandstone";          // worn, and green with age
 GATE = 1.74;             // the width of the arch
 SPRING = 2.16;
 ARCH = SPRING + GATE / 2;
@@ -26,14 +26,14 @@ openings() {
 }
 // The arch, a ring of bricks on edge with pale joints between them
 material("weathered-sandstone") translate([0, FRONT, SPRING]) slab(0.1, 0.006) intersection() {
-  difference() { circle(GATE / 2 + 0.21, $fn = 48); circle(GATE / 2, $fn = 48); }
+  difference() { circle(GATE / 2 + 0.16, $fn = 48); circle(GATE / 2, $fn = 48); }
   translate([-2, 0]) square([4, 2]);
 }
 RING = 38;
 module ring_brick(i) translate([0, FRONT, SPRING]) rotate([0, -(i + 0.5) * 180 / RING, 0]) rotate([90, 0, 0]) translate([0, 0, -0.1]) linear_extrude(0.122)
-  polygon([[GATE / 2, -0.032], [GATE / 2 + 0.215, -0.041], [GATE / 2 + 0.215, 0.041], [GATE / 2, 0.032]]);
-material("clay-pot") for (i = [0 : RING - 1]) if (i % 3 != 1) ring_brick(i);
-material("red-sandstone") for (i = [0 : RING - 1]) if (i % 3 == 1) ring_brick(i);
+  polygon([[GATE / 2, -0.032], [GATE / 2 + 0.165, -0.041], [GATE / 2 + 0.165, 0.041], [GATE / 2, 0.032]]);
+material("red-sandstone") for (i = [0 : RING - 1]) if (i % 3 != 1) ring_brick(i);
+material("clay-tile") for (i = [0 : RING - 1]) if (i % 3 == 1) ring_brick(i);
 both() {
   material(BRICK) box([PIER - 0.18, FRONT - 0.12, -0.6], [PIER + 0.18, FRONT + 0.1, 3.30]);
   material(STONE) {
