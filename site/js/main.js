@@ -1,6 +1,7 @@
 // The map, the lists of the place that is open on it, and what happens when something is tapped.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 import {
+  F,
   PLACE,
   REPOSITORY,
   setPlace,
@@ -127,7 +128,7 @@ async function start() {
 // The map itself, with the whole country on it. There is only one, and places come and go on it.
 let begun;
 const FURTHEST = 3,
-  CLOSEST = 21,
+  CLOSEST = 23.9, // about 4 metres from the ground. Layers can only show below 24
   clamp = (n, least, most) => Math.min(most, Math.max(least, n));
 const BLANK = { type: 'FeatureCollection', features: [] };
 const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
@@ -162,6 +163,7 @@ async function makeMap() {
     maxPitch: 84,
     maxZoom: CLOSEST,
     minZoom: FURTHEST,
+    transformCameraUpdate: outside,
     // The middle of the map stays over these islands. maxBounds would keep the whole screen there, and so a wide one too
     // far in to show all of the country.
     transformConstrain: ({ lng, lat }, zoom) => ({
@@ -527,6 +529,28 @@ function go(v, ms = 3200, back = small.matches ? 0.75 : $('stage').clientWidth <
   const to = { ...v, zoom: v.zoom - back, padding: pad() };
   if (still.matches) map.jumpTo(to);
   else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
+}
+// Keeps the camera out of buildings and above stones, however far somebody zooms in. Where it would be inside something, or
+// a wall would be less than 3 metres in front of it, it stays further back.
+function outside({ center, zoom, pitch, bearing, elevation }) {
+  if (!W || zoom < 15) return {};
+  const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
+    back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
+    screens = 0.5 / Math.tan((map.getVerticalFieldOfView() * Math.PI) / 360),
+    away = (screens * $('stage').clientHeight) / (512 * 2 ** zoom * F.scale),
+    ground = [...lngLatToFlat(center.lng, center.lat), elevation],
+    at = (far) => ground.map((v, k) => v + back[k] * far),
+    ahead = Math.min(3, away);
+  let far = away + W.built.wayOut(at(away - ahead), back, 0);
+  far += W.built.wayOut(at(far), back, 0.4);
+  if (W.rocks)
+    for (let tries = 0; tries < 40; tries++) {
+      const [u, v, z] = at(far),
+        low = W.rocks.top(u, v) + 1 - z;
+      if (low <= 0) break;
+      far += Math.max(0.2, low / 2);
+    }
+  return far > away ? { zoom: zoom - Math.log2(far / away) } : {};
 }
 // The compass faces north and looks straight down, and a second press goes back to how the map was turned before.
 function compass() {
@@ -1210,11 +1234,11 @@ function open(q, move = true, replace = false) {
       el(
         'div',
         { className: 'acts' },
-        p.former ? whenButton(p) : '',
+        p.former?.drawn_as_in ? whenButton(p) : '',
         p.inside ? insideButton(p) : '',
         el('button', {
           type: 'button',
-          className: p.former || p.inside ? 'btn two' : 'btn',
+          className: p.former?.drawn_as_in || p.inside ? 'btn two' : 'btn',
           textContent: p.former ? 'Fly to the site' : 'Fly there',
           onclick: () => go(p.view),
         }),
@@ -1258,7 +1282,7 @@ function open(q, move = true, replace = false) {
           ),
         ),
       );
-    if (p.former && !S.past && (replace === false || asked('year') !== 'today')) {
+    if (p.former?.drawn_as_in && !S.past && (replace === false || asked('year') !== 'today')) {
       showPast(true);
       S.pastHere = true;
     }

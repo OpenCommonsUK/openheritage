@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard-walls",
+  "geometry": {"type": "Point", "coordinates": [-3.94527254, 56.12091475]},
+  "properties": {
+    "name": "Walls of the churchyard",
+    "barrier": "retaining_wall",
+    "ele": 67.5,
+    "description": "The walls that hold up the old churchyard, which is up to 5 m higher than the path beside it.",
+    "how": "Where they run, and the ground on both sides of them, are measured from the [laser survey](scottish-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The stonework, drawn like that of the castle's walls", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["scottish-lidar"]}
+    }
+  },
+  "model": {"file": "churchyard-walls.scad", "turn": 0, "holds_ground": true}
+}

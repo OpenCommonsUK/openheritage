@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "magazines",
+  "geometry": {"type": "Point", "coordinates": [-3.948569, 56.12470914]},
+  "properties": {
+    "name": "Nether Bailey magazines",
+    "group": "Buildings",
+    "osm": "w68955282;w68955312;w124803462;w125181018;w125181030;w125181015;w125181016;w748875677;w748875684;w748875685",
+    "listing": ["HES SM90291"],
+    "building": "military",
+    "start_date": "1810",
+    "ele": 84.0,
+    "description": "The army built three powder magazines here in 1810, well away from everything else, and joined them together in 1908 as stores. The one at the north end was added for the Volunteers in 1860.",
+    "how": "Walls and roofs are measured from the [laser survey](scottish-lidar). What they look like is from photographs of [the long roofs](commons-151330349) and [the whole Nether Bailey](commons-151330360).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "How the ridges on the roof and the windows are spaced", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
+      "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
+    },
+    "photos": ["commons-151330349"],
+    "view": {"center": [-3.948569, 56.12470914], "zoom": 18.3, "pitch": 58, "bearing": 30}
+  },
+  "model": {"file": "magazines.scad", "turn": -28.75}
+}

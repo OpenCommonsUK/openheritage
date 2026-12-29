@@ -1,7 +1,7 @@
 // Rocks stone by stone. The file has the middle, height and colour of each column. A side stands halfway between two middles,
 // and shows only as far as one column is higher than the next.
 import * as THREE from '../lib/three.js';
-import { toFlat, unpack, json } from './frame.js';
+import { toFlat, toGrid, unpack, json } from './frame.js';
 import { elevGrid } from './terrain.js';
 import { U, GLSL } from './light.js';
 import { SHADOW, SHADE } from './built.js';
@@ -327,6 +327,17 @@ export async function loadRocks(opt) {
     group,
     n,
     casters: squares.map((q) => q.far.geometry),
+    // How high the highest stone is within a stone's width of a point, or less than anything where there are none
+    top(u, v) {
+      const [e, s] = toGrid(u, v),
+        c = Math.floor((e - J.west) / wide),
+        r = Math.floor((s - J.south) / wide);
+      let high = -Infinity;
+      for (let j = Math.max(0, r - 1); j <= Math.min(rows - 1, r + 1); j++)
+        for (let i = Math.max(0, c - 1); i <= Math.min(across - 1, c + 1); i++)
+          for (let k = starts[j * across + i]; k < starts[j * across + i + 1]; k++) high = Math.max(high, z[listed[k]]);
+      return high;
+    },
     // Chooses what to draw. Returns true if there are squares close by that are still to be made.
     update(planes, eye) {
       let waiting = null,

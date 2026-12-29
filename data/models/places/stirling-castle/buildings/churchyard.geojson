@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "churchyard",
+  "geometry": {"type": "Point", "coordinates": [-3.94527254, 56.12091475]},
+  "properties": {
+    "name": "Churchyard of the Holy Rude",
+    "listing": ["HES LB41126"],
+    "historic": "memorial",
+    "ele": 71.0,
+    "description": "The old burial ground beside the church, which was here long before the cemeteries of the 19th century.",
+    "how": "Every gravestone that the [laser survey](scottish-lidar) hit is drawn where it stands, and as tall as it is. [These stones beside the church](commons-109103679) show what they are like.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The shapes of the stones, and stones under trees, which are missing", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-151330258", "commons-109103679"]
+  },
+  "model": {"file": "churchyard.scad", "turn": 0}
+}

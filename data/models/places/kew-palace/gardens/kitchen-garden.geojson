@@ -1,0 +1,87 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "kitchen-garden",
+  "drawn_as_in": "[2010..2021]",
+  "how": "The path, the lavender, the fruit bushes and the tall artichokes are what a photograph taken towards the kitchen door shows. The size of each bed is a guess, and so is all that grows out of the picture. Kale stands in for artichokes, which we have no plant for yet.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "guess"},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29544718, 51.48296698], [-0.29522771, 51.48300766], [-0.29528673, 51.48313177], [-0.2955062, 51.48309108], [-0.29544718, 51.48296698]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29529466, 51.48299525], [-0.29527257, 51.48299935], [-0.29532872, 51.48311742], [-0.2953508, 51.48311333], [-0.29529466, 51.48299525]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "lavender",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29534198, 51.48305213], [-0.29532403, 51.48305545], [-0.29534658, 51.48310286], [-0.29536452, 51.48309953], [-0.29534198, 51.48305213]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "lavender", "height": 0.7}], "layout": {"pattern": "drifts", "spacing": 0.5, "front": 28}}
+    },
+    {
+      "type": "Feature",
+      "id": "artichokes",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29537331, 51.48298536], [-0.2953181, 51.48299559], [-0.29536728, 51.48309902], [-0.29542249, 51.48308878], [-0.29537331, 51.48298536]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "kale", "height": 1.2, "share": 2}, {"plant": "sage", "height": 0.5}],
+        "layout": {"pattern": "drifts", "spacing": 0.8, "front": 28}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-bed",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29544371, 51.48297231], [-0.29538435, 51.48298331], [-0.29543353, 51.48308673], [-0.29549289, 51.48307573], [-0.29544371, 51.48297231]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "cabbage", "height": 0.4}, {"plant": "chard", "height": 0.45}, {"plant": "leek", "height": 0.5}],
+        "layout": {"pattern": "drifts", "spacing": 0.6, "front": 28}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fruit-bushes",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29528551, 51.48303446], [-0.29524687, 51.48304163], [-0.29528457, 51.48312092], [-0.29532322, 51.48311375], [-0.29528551, 51.48303446]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "currant", "height": 1.4}], "layout": {"pattern": "drifts", "spacing": 1.1, "front": 28}}
+    },
+    {
+      "type": "Feature",
+      "id": "cotton-lavender",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29527734, 51.48301253], [-0.29526699, 51.48301445], [-0.29527518, 51.48303169], [-0.29528554, 51.48302977], [-0.29527734, 51.48301253]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "santolina", "height": 0.35}], "layout": {"pattern": "drifts", "spacing": 0.5, "front": 28}}
+    }
+  ]
+}

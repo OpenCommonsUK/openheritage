@@ -20,7 +20,7 @@ AROUND = 6  # metres painted outside the outline
 DRIFT = 5  # plants in a group
 DESCRIBED, GUESSED = 3, 4  # how sure we are, as in pipeline/downloads.py
 SURFACES = {
-    "lawn": "#6f8450", "bed": "#4f3d2c", "gravel": "#b9a988", "paving_stones": "#a8a294", "brick": "#8f5f4a", "sett": "#7d7a74",
+    "lawn": "#6f8450", "bed": "#4f3d2c", "gravel": "#b9a988", "pebblestone": "#b2aea5", "paving_stones": "#a8a294", "brick": "#8f5f4a", "sett": "#7d7a74",
     "asphalt": "#6c6a66", "earth": "#7a6248", "woodchips": "#8b6f4e", "wood": "#8a7355",
 }  # fmt: skip
 TRAINED = {"espalier", "cordon", "raspberry"}  # grown flat along a wall or wires, so they face the way the row runs

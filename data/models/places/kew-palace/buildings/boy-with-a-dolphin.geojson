@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "boy-with-a-dolphin",
+  "geometry": {"type": "Point", "coordinates": [-0.29526504, 51.48411353]},
+  "properties": {
+    "name": "Boy with a dolphin",
+    "ele": 5.0,
+    "how": "Sculpted by a program from one photograph of its front, whose proportions it follows. It is much simpler than the bronze.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Its height, judged from the pool and the bench"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back, which no photograph shows"}
+    },
+    "photos": ["commons-142216961"]
+  },
+  "model": {"file": "boy-with-a-dolphin.glb", "turn": 28.45}
+}
