@@ -13,6 +13,7 @@ Adding a field that can be left out doesn't break anything, so it needs none of 
 from . import schema
 from .place import (
     DATA,
+    HISTORY,
     ORGANISATIONS,
     PLACE_LIST,
     PLACES,
@@ -194,6 +195,7 @@ def every_file():
     yield ORGANISATIONS, "organisations"
     yield DATA / "datapackage.json", "datapackage"
     yield SOURCES, "sources"
+    yield HISTORY, "history"
     for folder, (name, kind) in SHARED_FILES.items():
         yield from ((path, kind) for path in sorted((SHARED / folder).glob(f"*/{name}")))
     for place in sorted(PLACES.iterdir()):

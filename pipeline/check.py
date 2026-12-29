@@ -16,6 +16,7 @@ from .markdown import faults
 from .outline import outline
 from .place import (
     DATA,
+    HISTORY,
     ORGANISATIONS,
     OTHER_ID,
     PICTURES,
@@ -41,6 +42,7 @@ from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
 TAKEN = {
     "credits",
+    "history",
     "landscape",
     "model",
     "photo",
@@ -93,6 +95,7 @@ def check(slugs=None, shared=True):
     if shared:
         check_shared_sources(report)
         check_place_list(report)
+        check_history(report)
         check_shared(report)
     if not report.problems:  # a place can't be drawn while a shared file is broken
         for slug in slugs:
@@ -154,6 +157,14 @@ def check_place_list(report):
                     )
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
+
+
+def check_history(report):
+    value = load(HISTORY, "history", report)
+    known = places()
+    for slug in value["places"] if value else []:
+        if slug not in known:
+            report.problem(HISTORY, f"{slug!r} has no folder in data/models/places. {schema.nearest(slug, known)}")
 
 
 def check_place_links(features, ids, report):

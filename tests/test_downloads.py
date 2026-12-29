@@ -35,7 +35,7 @@ def test_every_file_follows_its_schema(files):
 def test_a_place_links_to_files_that_exist(files):
     named = set(files["place.json"]["files"])
     assert {name for name in files if "/" not in name} - {"place.json"} <= named
-    assert named - set(files) == {"plants.geojson", "buildings.glb", "former-buildings.glb"}  # made elsewhere
+    assert named - set(files) == {"plants.geojson", "history.json", "buildings.glb", "former-buildings.glb"}  # made elsewhere
 
 
 def test_each_page_has_its_own_data(place, files):

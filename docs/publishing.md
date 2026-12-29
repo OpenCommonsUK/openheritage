@@ -19,7 +19,7 @@ A map that somebody already has open could still mix the two until they reload i
 
 | A change to | Builds again |
 | --- | --- |
-| A place's files, or its line in `data/places.geojson` | That place |
+| A place's files, its line in `data/places.geojson` or its part of `data/history.json` | That place |
 | Its gardens, rocks, walks, area, settings or measured buildings, or the shape or position of a building | Its ground and trees too |
 | Which photographs it has | Its photographs too |
 | A shared material or part | The places whose files, or the code that draws, have its name in them. A new one affects none |
@@ -42,6 +42,15 @@ The run is marked as failed, GitHub emails whoever merged the change, and the to
 Merges can come as close together as you like. Only one job sends at a time, and the others queue. Two runs never make the same place's landscape at once: the second waits, then looks whether there is anything left to do. If a place changes again while its landscape is being made, the older one isn't sent.
 
 If a run says that a place was sent but visitors don't get it, the files are on R2 and something between them and the visitor is wrong, so look at Cloudflare.
+
+## The history of each place
+
+`openheritage.uk/place/<slug>/history` lists every change to a place's model, and the same address with `.json` after it has the data. Nobody keeps it by hand. Each time a place is published, [pipeline/history.py](../pipeline/history.py) looks in git for what was merged since the last time and adds it:
+
+- **A pull request that changed the place's files** says what is under "For its history page" in it, or its title if that is empty. Its screenshots are copied to `place/<slug>/history/`, because GitHub doesn't promise to keep them. Without any, the picture for the front page is used, if the same pull request made a new one.
+- **A change to something shared**, such as a material, is only listed if the models, or the ground and trees, came out different.
+
+What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. Leave out what nobody could see on the map.
 
 ## Undo a change
 
