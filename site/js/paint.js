@@ -222,6 +222,24 @@ function tracery(g, n, lights) {
 const P = {
   // [metres per repeat across, up] or 'bay' when the mesh supplies whole window bays
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
+  // each diamond is one repeat wide, so the dark headers meet at its edges
+  oldbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#8d5546', '#7d4b41', '#9a604e', '#74473f', '#87574c', '#6a4540'], '#a5968a', 24, 12)],
+  tudorbrick: [
+    2.7,
+    1.8,
+    (g, n) => {
+      bricks(g, n, ['#8d5546', '#7d4b41', '#9a604e', '#74473f', '#87574c', '#6a4540'], '#a5968a', 24, 12);
+      const h = n / 24,
+        w = n / 12;
+      for (let r = 0; r < 24; r++) {
+        const x = Math.abs(12 - r) / 2;
+        for (const at of [x, 12 - x]) {
+          g.fillStyle = 'rgba(52,40,44,.5)';
+          for (const side of [-n, 0, n]) g.fillRect(at * w - w * 0.25 + side, r * h + 0.7, w * 0.5, h - 1.4);
+        }
+      }
+    },
+  ],
   brickwin: [
     'bay',
     0,
@@ -822,6 +840,48 @@ const P = {
         g.fillStyle = shade('#4a3524', 0.8 + rnd() * 0.4);
         g.fillRect((i * n) / 10, 0, n / 10 - 3, n);
       }
+    },
+  ],
+  gilding: [
+    1,
+    1,
+    (g, n) => {
+      g.fillStyle = '#c9a040';
+      g.fillRect(0, 0, n, n);
+      speckle(g, n, 1, 0.08);
+    },
+  ],
+  lattice: [
+    0.6,
+    0.9,
+    (g, n) => {
+      const w = n / 5,
+        h = n / 6;
+      g.fillStyle = '#39434a';
+      g.fillRect(0, 0, n, n);
+      for (let r = -1; r <= 12; r++)
+        for (let c = -1; c <= 5; c++) {
+          const x = (c + (r % 2 ? 0.5 : 0)) * w,
+            y = (r * h) / 2;
+          g.fillStyle = ['#414d54', '#353e45', '#4b5860', '#2f383e'][(((c + 5) % 5) + ((r + 12) % 12) * 3) % 4];
+          g.beginPath();
+          g.moveTo(x + w / 2, y);
+          g.lineTo(x + w, y + h / 2);
+          g.lineTo(x + w / 2, y + h);
+          g.lineTo(x, y + h / 2);
+          g.fill();
+        }
+      g.strokeStyle = '#8d9396';
+      g.lineWidth = 4;
+      for (let i = -12; i <= 12; i++)
+        for (const way of [-1, 1]) {
+          g.beginPath();
+          g.moveTo(i * w, way < 0 ? 0 : n);
+          g.lineTo((i + 6) * w, way < 0 ? n : 0);
+          g.stroke();
+        }
+      g.fillStyle = '#23282b';
+      for (let y = n / 6; y < n; y += n / 3) g.fillRect(0, y - 5, n, 10);
     },
   ],
   leaded: [

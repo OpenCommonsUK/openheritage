@@ -162,7 +162,7 @@ def review(base):
     REVIEW.mkdir(parents=True, exist_ok=True)
     until = time.monotonic() + PHOTO_TIME
     reports = [_place(slug, wanted[slug], names, base, until) for slug in sorted(wanted)]
-    code = [name for name in names if name.startswith(CODE)]
+    code = [name for name in names if name.startswith(CODE) and not name.startswith(COVERS)]
     facts = _facts(reports)
     (REVIEW / "review.json").write_text(json.dumps(facts, indent=1), encoding="utf-8")
     page = REVIEW / "report.html"

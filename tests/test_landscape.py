@@ -1,6 +1,7 @@
 """The landscape: which steps are done again, and how a garden is planted."""
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
@@ -383,3 +384,83 @@ def test_shade_falls_away_from_the_sun():
     up = skyline(ground, 10)
     assert up[17, 20] > SHADY[1] and up[2, 20] < SHADY[1], "it shades the ground close to it on the north"
     assert (up[26:] < 1).all(), "and none on the south"
+
+
+@pytest.fixture
+def coast():
+    """A hill that falls to the sea in a cliff, as we have it and as it is from space, 1 km by 1 km."""
+    from pipeline.landscape import jumps
+
+    from_west, down = np.arange(500) * 2.0 + 1, np.arange(500)[:, None]
+    ground = np.where(from_west < 600 + 15 * np.sin(down / 9), 80 + from_west / 50, -1).astype("f4")
+    space = np.zeros((350, 350), "f4")
+    space[:, :176], space[:, 176] = 85, 40
+    return jumps, ground, space
+
+
+def test_a_real_cliff_is_not_a_jump(coast):
+    jumps, ground, space = coast
+    assert jumps.find(ground, space, (0, 0, 1000, 1000)) == []
+
+
+def test_a_wall_of_sea_is_found(coast):
+    jumps, ground, space = coast
+    ground[300:, 400:] = 93  # as in the Mournes, where the sea took the height of a hillside
+    found = {what: (metres, at) for what, metres, at in jumps.find(ground, space, (0, 0, 1000, 1000))}
+    metres, (x, y) = found["The sea is too high"]
+    assert metres == 93 and x > 800 and y < 400
+    assert "There is a wall that can't be seen from space" in found
+
+
+def test_a_pit_and_a_step_between_two_files_are_found(coast):
+    jumps, ground, space = coast
+    pit = ground.copy()
+    pit[100:200, 100:200] -= 60
+    assert "The ground is lower than it is from space" in [what for what, _, _ in jumps.find(pit, space, (0, 0, 1000, 1000))]
+    ground[250:, :300] += 2
+    [(what, metres, (x, y))] = jumps.find(ground, space, (0, 0, 1000, 1000))
+    assert "straight step" in what and metres == pytest.approx(2) and y == 500
+
+
+def test_a_landscape_with_a_jump_is_not_made_unless_somebody_says_why(coast, monkeypatch):
+    from pipeline.landscape import tiles
+
+    jumps = coast[0]
+    job = SimpleNamespace(place=Place(PLACES / "clumber-park"), out=Path(), settings={})
+    monkeypatch.setattr(jumps, "read", lambda _: None)
+    monkeypatch.setattr(jumps, "no_sea", lambda *_: [])
+    monkeypatch.setattr(jumps, "find", lambda *_: [("The sea is too high", 93.2, (462000, 374000))])
+    with pytest.raises(Problem, match=r"The sea is too high: 93 m, near 53\.\d+, -1\.\d+"):
+        tiles._no_jumps(job)
+    job.settings["jumps"] = "A sea stack, in commons-1"
+    tiles._no_jumps(job)
+
+
+def test_a_place_on_the_coast_has_to_have_a_sea(coast):
+    jumps, _, space = coast
+    place = SimpleNamespace(settings={"extent": [0, 0, 1000, 1000]})
+    assert "place.json has no `sea`" in jumps.no_sea(place, space)[0], "as in the Mournes, where it looked like a carpet"
+    place.settings["sea"] = -0.3
+    assert jumps.no_sea(place, space) == []
+    del place.settings["sea"]
+    space[:] = 85
+    assert jumps.no_sea(place, space) == []
+
+
+def test_the_pictures_of_a_place_take_in_its_edges_and_its_coast(coast):
+    from pipeline.around import views
+
+    jumps, ground, space = coast
+    place, extent = Place(PLACES / "clumber-park"), (460000, 373000, 461000, 374000)
+    groups = views(place, ground, space, extent)
+    assert [len(groups[name]) for name in ("above", "edges", "outwards")] == [4, 4, 4]
+    assert len(groups["coast from the sea"]) == len(groups["coast from the land"]) == 4
+    for (_, shot), _ in zip(groups["coast from the sea"], range(4)):
+        assert place.grid.to_grid(shot["eye"])[0] > place.grid.to_grid(shot["at"][:2])[0]  # the sea is to the east
+    for _, shot in groups["coast from the land"]:
+        east, north = place.grid.to_grid(shot["at"][:2])
+        assert abs(east - 460600) < 25, "at the foot of the cliff, though space knows it only to 100 metres"
+    ground[:] = 90  # a wall of sea, which has no shore
+    assert len(views(place, ground, space, extent)["coast from the land"]) == 4
+    space[:] = 85
+    assert "coast from the sea" not in views(place, ground, space, extent)

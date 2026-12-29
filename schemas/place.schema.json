@@ -69,6 +69,10 @@
       "type": "number",
       "description": "How high to draw the sea, in metres from the same zero as the laser survey. Use the height that the survey found it at, so that the shore is where the aerial photograph has it. In England that is the shore in the satellite pictures. Leave it out inland."
     },
+    "jumps": {
+      "type": "string",
+      "description": "Only for a place where the check of its heights finds a jump that is really there, such as a sea stack. Says what it is and how you know, such as which photograph shows it. The check then lets the landscape be made."
+    },
     "photos": {
       "type": "object",
       "description": "What the photos command should know about this place.",

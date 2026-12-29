@@ -16,7 +16,8 @@ from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 
-from . import COUNTRY, cliffs, country, gardens, rocks
+from ..shapes import Problem
+from . import COUNTRY, cliffs, country, gardens, jumps, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour
 from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
@@ -39,6 +40,7 @@ def run(job):
     osm = Osm(job.downloads / "osm.json", job.grid)
     _seasons(job, osm)
     _heights(job)
+    _no_jumps(job)
     cutter = Cutter(job, osm)
     folder = job.out / "tiles"
     shutil.rmtree(folder, ignore_errors=True)
@@ -313,6 +315,20 @@ def _heights(job):
     _save_heights(job.out / "ground-around.png", around)
     rows, columns = heights.shape
     _save_heights(job.out / "ground-nation.png", heights.reshape(rows // 8, 8, columns // 8, 8).mean((1, 3)))
+
+
+def _no_jumps(job):
+    """Stop before a wall of sea, or any other jump in the ground that isn't really there, can get to the map."""
+    found = jumps.wrong(job.place, *(jumps.read(job.out / name) for name in ("ground.png", "ground-around.png")))
+    if not found:
+        return
+    if reason := job.settings.get("jumps"):
+        print(f"  {'. '.join(found)}. place.json says why: {reason}")
+        return
+    raise Problem(
+        f"{'. '.join(found)}. This is nearly always a mistake in the heights. "
+        "docs/landscape.md says what to do, under 'Jumps in the ground'"
+    )
 
 
 def _under_sea(ground, size, level):

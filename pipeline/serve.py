@@ -69,8 +69,8 @@ def name_photos(folder, place):
         thumbs.write_text(json.dumps({ids.get(name, name): picture for name, picture in small.items()}), encoding="utf-8")
 
 
-def server(slug, port, pack=None, handler=Handler):
-    """Build a place, and return a server that shows it."""
+def server(slug, port, pack=None, handler=Handler, built=False):
+    """Build a place, unless it is `built` already, and return a server that shows it."""
     if pack:
         unpack(slug, pack)
     thumbs = BUILD / slug / "photos" / "thumbs.json"
@@ -82,6 +82,7 @@ def server(slug, port, pack=None, handler=Handler):
             f"The map needs the ground, trees and photographs of {slug}, and build/{slug}/ has no {' or '.join(missing)} folder. "
             f"Give a file that holds them with --landscape, or make them with: python3 -m pipeline landscape {slug}"
         )
-    build(slug)
+    if not built:
+        build(slug)
     write_walks(BUILD / slug / "landscape", Place(PLACES / slug))
     return http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)

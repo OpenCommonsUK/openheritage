@@ -203,14 +203,17 @@ A square bar between two points in the air, each [x, y, z].
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
+| `gold-leaf` | Gilded metal or carving |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
+| `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `old-brick` | Old dark red and brown brick with pale mortar |
 | `paving` | Stone paving |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
@@ -226,6 +229,7 @@ A square bar between two points in the air, each [x, y, z].
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
+| `tudor-brick` | Old dark red and brown brick with pale mortar, and faint diamonds of burnt bricks |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |

@@ -126,18 +126,18 @@ def from_the_web(address):
         return answer.read(), answer.headers.get("Content-Type", "application/octet-stream")
 
 
-def pictures(slug, shots, thing=None, live=False, window=WINDOW, wait=WAIT):
+def pictures(slug, shots, thing=None, live=False, window=WINDOW, wait=WAIT, built=False):
     """Pictures of the map of a place, one for each shot, as wide and high as the window or nearly.
 
     A shot is empty for the map as it opens, or as it opens on `thing`. It can have a `view`, as in the guide, or an `eye`
     at a longitude and latitude, that looks `at` something with a height above the sea too. Then it needs the height of the
     `ground` where that stands, and the `angle` in degrees that the window shows from bottom to top. `up` is how many metres
     the eye is above the ground, if it isn't a person's. `live` is for the map on the public site. Each has to
-    arrive within `wait` seconds of the last.
+    arrive within `wait` seconds of the last. `built` is for a place that was built a moment ago.
     """
     from PIL import Image
 
-    maps = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Live) if live else server(slug, 0, handler=Sends)
+    maps = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Live) if live else server(slug, 0, handler=Sends, built=built)
     maps.shots, maps.pictures, maps.arrived = shots, {}, [threading.Event() for _ in shots]
     with showing(maps, f"/place/{slug}{f'/{thing}' if thing else ''}?{ASK}", window):
         for number, arrived in enumerate(maps.arrived):

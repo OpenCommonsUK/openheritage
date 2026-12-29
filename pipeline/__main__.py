@@ -106,6 +106,10 @@ def main():
     beside.add_argument("place", help="a slug, such as clumber-park")
     beside.add_argument("things", nargs="*", help="names in its guide, such as chapel. All of them if left out")
 
+    around = commands.add_parser("around", help="take pictures of a whole place from every side, to see that nothing is wrong")
+    around.add_argument("place", help="a slug, such as clumber-park")
+    around.add_argument("--live", action="store_true", help="of the map on openheritage.uk, as visitors see it now")
+
     cover = commands.add_parser("cover", help="take the picture of a place that the front page shows")
     cover.add_argument("place", help="a slug, such as clumber-park")
     cover.add_argument("thing", nargs="?", help="something in its guide to look at, such as chapel. The whole place if left out")
@@ -155,6 +159,7 @@ def main():
         "photos": run_photos,
         "map": run_map,
         "beside": run_beside,
+        "around": run_around,
         "cover": run_cover,
         "opens": run_opens,
         "publish": run_publish,
@@ -394,6 +399,23 @@ def run_beside(options):
     for line in missing:
         print(f"✗ {line}")
     return 1 if missing else 0
+
+
+def run_around(options):
+    from .around import around
+    from .shapes import Problem
+
+    try:
+        sheets, wrong = around(options.place, options.live)
+    except (Problem, OSError) as problem:
+        print(f"✗ {problem}")
+        return 1
+    for path, words in sheets:
+        print(f"{path}\n  " + "\n  ".join(words))
+    for each in wrong:
+        print(f"✗ {each}")
+    print("\nNow look at every one, and give them to somebody who hasn't seen the place. docs/recipe.md says what to ask")
+    return 1 if wrong else 0
 
 
 def run_cover(options):

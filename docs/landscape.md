@@ -70,6 +70,20 @@ Northern Ireland's heights are every 10 metres on paper only. On high ground the
 
 A survey of the ground alone, or one without its points, is still worth having. Without the points there is no brightness, so the ground is painted from the satellite picture and OpenStreetMap only.
 
+## Jumps in the ground
+
+The heights come from surveys, coarse maps and guesses. A mistake where two of them meet can make a wall a hundred metres high, so the `tiles` step compares the finished ground with heights measured from space, and stops if it finds one of these:
+
+- sea that stands more than 3 metres high
+- ground far higher or lower than it is from space
+- a wall much higher than any difference from space nearby
+- a straight step 200 metres long, as at the edge of a file that doesn't match the one beside it
+- a coast, but no `sea` in `place.json`. The sea would then be painted on the ground, and look like a blue carpet from close to
+
+Real cliffs pass, because they can be seen from space too. The message says how high the jump is and where. Look there with `python3 -m pipeline around <place>`, and in `build/downloads/<place>/laser/` to see which survey the ground came from. It is nearly always a survey that stops short, is empty there or was read wrongly. Put that right, or [say so](https://github.com/OpenCommonsUK/openheritage/issues) if it is in shared code.
+
+If the jump is really there, such as a sea stack that is too thin to see from space, or land as low as the sea, say what it is and how you know in `jumps` in `place.json`. The landscape is then made as it is. [jumps.py](../pipeline/landscape/jumps.py) has the limits.
+
 ## How ordinary buildings are measured
 
 `basic` takes every building outline on OpenStreetMap, slides it by up to 3 metres until it sits on the building that the survey saw, splits it into rectangles, and fits a flat, gabled, hipped or lean-to roof to each. Where people have drawn the parts of a building on OpenStreetMap, such as the houses along a street, each part is measured for itself and keeps its own id, with the whole building's in `part_of`. Draw one part, and only that part gives way. Draw the whole building, and all of its parts do. In Great Britain, where OpenStreetMap has nothing at all, the outline is from Ordnance Survey's OpenMap Local, and the building has an `openmap_local` id instead. Walls and hedges get their height in the same way, but only from stretches that no tree or building hides. The rest are given a usual height, and say `assumed`. [measure.py](../pipeline/landscape/measure.py) says how.

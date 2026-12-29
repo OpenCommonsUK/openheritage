@@ -161,6 +161,18 @@ def test_walls_get_their_height_and_say_when_it_is_assumed(survey):
     assert (hedge["height"], hedge["source:height"]) == (measure.USUAL["hedge"], "assumed")
 
 
+def test_a_wall_without_a_material_is_built_like_the_houses_there(survey):
+    line, heights = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 60, BOX[1] + 40.0)]), survey(house)
+
+    def made_of(tags, usual):
+        ((_, found),) = measure._barrier(line, {"barrier": "wall"} | tags, heights, walls=usual)
+        return found["material"]
+
+    assert made_of({}, "brick") == "brick"
+    assert made_of({"material": "stone"}, "brick") == "stone"
+    assert made_of({}, "stone") == made_of({}, None) == "stone"
+
+
 def test_a_tree_or_a_house_beside_a_wall_does_not_make_it_higher(survey):
     line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 90, BOX[1] + 40.0)])
     wall = lambda x, y: np.where(abs(y - 40) < 1, 2, 0)
