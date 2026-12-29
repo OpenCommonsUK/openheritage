@@ -131,8 +131,7 @@ export function inThreeD(all, bar, url) {
   const modelled = all.places.filter((p) => p.modelled);
   const title = 'Places in 3D';
   const description = `${many(modelled.length)} across the UK with a 3D model, and what each one is.`;
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
 ${paged(modelled, url, '3d')}`;
   const head = about('/places/3d', title, description, '/places.geojson');
@@ -143,8 +142,7 @@ export function results(all, bar, url) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 200);
   const found = search(all, query);
   const said = found.length ? `${many(found.length)} found` : 'No places match. Try fewer words, or part of a name.';
-  const main = `${breadcrumb([])}
-<h1>Search</h1>
+  const main = `<h1>Search</h1>
 ${searchBox('Search places', query)}
 ${query ? `<p class="muted">${said}</p>` : ''}
 ${found.length ? paged(found, url) : ''}`;
@@ -184,8 +182,7 @@ ${places.length ? rows(places) : ''}`
 ${models(picked, pictures)}`
       : '';
   const title = 'Page not found';
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">Nothing stands at this address. The link may be wrong, or the page may have moved.</p>
 ${searchBox('Search places')}
 <p>Or see <a href="/places">every place on the map</a>, or go to the <a href="/">front page</a>.</p>
@@ -211,8 +208,7 @@ export function tags(all, bar) {
     .slice(0, 3)
     .map((t) => tagName(t.name))
     .join(', ')} to the rarest.`;
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <ul class="tags">
 ${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}" title="${many(t.places)}">${escaped(tagName(t.name))}</a></li>`).join('\n')}
 </ul>
@@ -280,7 +276,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const main = `${breadcrumb(kind === 'tag' ? [['/tags', 'Tags']] : [])}
+  const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">

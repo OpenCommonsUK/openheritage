@@ -6,7 +6,7 @@ import listSchema from '../schemas/places.schema.json' with { type: 'json' };
 import published from '../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { otherNames } from './list.js';
-import { SITE, about, block, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
+import { SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
 const GIT = 'https://github.com/OpenCommonsUK/openheritage';
@@ -250,8 +250,7 @@ ${table(
 ${heading('mistake')}
 <p>${link('/contribute#correct', 'Contribute')} says how to tell us, how to correct it yourself, and what you can do without a GitHub account.</p>`;
 
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">The data on this site is free to download and use, including commercially. There is no key and nothing to sign up for.</p>
 <p class="muted">${count(places.length)} places, ${count(modelled.length)} of them with a 3D model so far.${at ? ` Published ${long(at)}.` : ''}</p>
 <div class="ways">
