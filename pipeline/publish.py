@@ -145,6 +145,12 @@ def waiting(source, slugs=None):
     return {"landscapes": landscapes, "models": models, "old": old}
 
 
+def same_models(slug):
+    """Whether the models on the public map were made from just what is here, so that building them would change nothing."""
+    made = (Public().read(f"place/{slug}/latest.json")[0] or {}).get("made", {}).get("model", {})
+    return made.get("from") == changed.model(slug, made.get("plants", ()))
+
+
 def _latest(source, slugs):
     with ThreadPoolExecutor(16) as pool:
         return dict(zip(slugs, pool.map(lambda slug: source.read(f"place/{slug}/latest.json")[0] or {}, slugs)))

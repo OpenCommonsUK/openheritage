@@ -179,6 +179,15 @@ def test_a_plant_that_is_different_reaches_the_places_where_it_grows(bucket):
     assert p.waiting(bucket)["models"] == ["b-place"]
 
 
+def test_models_that_are_public_already_are_the_same_until_something_is_different(bucket, monkeypatch):
+    monkeypatch.setattr(p, "Public", lambda: bucket)
+    assert not p.same_models("a-place")  # it isn't there yet
+    everything(bucket)
+    assert p.same_models("a-place")
+    bucket.now["oak"] = "two"
+    assert not p.same_models("a-place")
+
+
 def test_newer_code_only_says_which_landscapes_are_old(bucket):
     everything(bucket)
     bucket.now["tools", "landscape"] = "two"

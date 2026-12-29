@@ -5,7 +5,7 @@ import json
 
 import numpy as np
 
-from .changed import shared
+from .uses import shared
 from .downloads import MEASURED, SITE, attribution, write_downloads
 from .gltf import write_glb
 from .markdown import with_addresses
@@ -54,7 +54,7 @@ def build(slug):
 
 
 def _check_named(slug, scene):
-    """changed.py finds what a place uses by looking for its name, so a material can't be drawn without being named somewhere."""
+    """uses.py finds what a place uses by looking for its name, so a material can't be drawn without being named somewhere."""
     drawn = {scene.materials[i] for i in np.unique(scene.mesh.arrays()[2])}
     if missed := sorted(drawn - {path.parent.name for path in shared(slug)}):
         raise Problem(f"{slug} uses {', '.join(missed)}, but none of its files has that name written in full")
