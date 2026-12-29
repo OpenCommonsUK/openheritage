@@ -1301,7 +1301,7 @@ const P = {
     8,
     (g, n) => {
       // the level marks of the boards it was cast in, darkened by rain, with lime that has run out of the joints
-      g.fillStyle = '#7f7c75';
+      g.fillStyle = '#9a968c';
       g.fillRect(0, 0, n, n);
       const boards = 36,
         high = n / boards;
