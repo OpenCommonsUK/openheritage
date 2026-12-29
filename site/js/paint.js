@@ -763,6 +763,52 @@ const P = {
       g.fillRect(0, 0, n, n);
     },
   ],
+  // Squared chalk with dark flint nodules among it.
+  chalkflint: [
+    2.2,
+    2.2,
+    (g, n) => {
+      g.fillStyle = '#a79f8f'; // mortar
+      g.fillRect(0, 0, n, n);
+      const rows = 16,
+        high = n / rows;
+      for (let row = 0; row < rows; row++)
+        for (let x = rnd() * high; x < n; ) {
+          const wide = high * (0.7 + rnd() * 0.9),
+            stone = rnd(),
+            lift = (rnd() - 0.5) * high * 0.3,
+            turn = (rnd() - 0.5) * 0.25;
+          g.fillStyle = shade(stone < 0.66 ? '#cdc7b8' : stone < 0.82 ? '#8f8a80' : '#4d4a48', 0.88 + rnd() * 0.24);
+          for (const left of [0, -n, n]) {
+            // Chalk is squared, and flint is a round nodule.
+            g.beginPath();
+            if (stone < 0.66) {
+              const w = wide * 0.45,
+                h = high * (0.36 + rnd() * 0.08);
+              const y = (row + 0.5) * high + lift;
+              g.moveTo(left + x + wide / 2 - w, y - h * 0.8);
+              g.lineTo(left + x + wide / 2 + w * 0.8, y - h);
+              g.lineTo(left + x + wide / 2 + w, y + h * 0.7);
+              g.lineTo(left + x + wide / 2 - w * 0.8, y + h);
+            } else g.ellipse(left + x + wide / 2, (row + 0.5) * high + lift, wide * 0.42, high * 0.36, turn, 0, 7);
+            g.fill();
+          }
+          x += wide;
+        }
+      speckle(g, n, 1500, 0.1);
+    },
+  ],
+  // Pale carved granite with black specks.
+  speckledgranite: [
+    0.45,
+    0.45,
+    (g, n) =>
+      rock(g, n, '#cfcfcb', [
+        ['#e2e2df', 500, 0.012, 0.6],
+        ['#8d8f90', 700, 0.007, 0.8],
+        ['#3a3c3f', 520, 0.006, 1],
+      ]),
+  ],
   // Flint nodules of every grey, set close in pale mortar.
   greyflint: [
     1.8,

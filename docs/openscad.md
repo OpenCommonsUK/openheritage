@@ -213,6 +213,7 @@ A square bar between two points in the air, each [x, y, z].
 | `carved-dark-stone` | Grey-brown sandstone carved in one piece, darkened by smoke, such as a statue |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
+| `chalk-and-flint` | Old church walls of rough chalk blocks with dark flints among them |
 | `cladding` | Grey metal cladding |
 | `clay-pot` | Clay chimney pot |
 | `clay-tile` | Red clay roof tiles |
@@ -288,6 +289,7 @@ A square bar between two points in the air, each [x, y, z].
 | `sky-blue-paint` | Pale sky blue paint on iron, as on a river bridge |
 | `slate` | Grey roof slates |
 | `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
+| `speckled-granite` | Pale granite with black specks, for carving |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
 | `steetley-stone` | Cream limestone blocks |
 | `stone` | Pale building stone in courses |

@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "speckled-granite",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.5149, 0.5149, 0.4969, 1], "metallicFactor": 0, "roughnessFactor": 0.7},
+      "extras": {"description": "Pale granite with black specks, for carving", "paint": "speckledgranite", "metres_per_repeat": [0.45, 0.45]}
+    }
+  ]
+}
