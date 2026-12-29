@@ -350,16 +350,17 @@ function refresh() {
   for (const a of rows) a.parentNode.hidden = !ids.has(a.dataset.place);
   $('in3d').hidden = !rows.some((a) => ids.has(a.dataset.place));
 }
-export const country = () => fitting(WHOLE);
+// The whole country, in the part of the map that the panel leaves free. The map asks before it has places too.
+export const country = (on = map, pad = room) => fitting(WHOLE, on, pad);
 function bounds() {
   const box = new ml.LngLatBounds();
   for (const p of wanted()) box.extend(p.at);
   return box.isEmpty() || !narrowed() ? null : fitting(box);
 }
 const MARGIN = { top: 32, right: 60, bottom: 56, left: 60 }; // for the picture of a place at the edge, and its name
-function fitting(box) {
-  const around = Object.fromEntries(Object.entries(room()).map(([side, covered]) => [side, covered + MARGIN[side]]));
-  const { center, zoom } = map.cameraForBounds(box, {
+function fitting(box, on = map, pad = room) {
+  const around = Object.fromEntries(Object.entries(pad()).map(([side, covered]) => [side, covered + MARGIN[side]]));
+  const { center, zoom } = on.cameraForBounds(box, {
     padding: around,
     absolutePadding: true,
     maxZoom: 11,

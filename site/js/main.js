@@ -36,8 +36,7 @@ const $ = (id) => document.getElementById(id),
 const small = matchMedia('(max-width:760px)'),
   still = matchMedia('(prefers-reduced-motion:reduce)');
 const phone = small.matches || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
-const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 0, bearing: 0 },
-  SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'],
+const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'],
   SUMMER = 1;
 const S = { season: SUMMER, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
 let D, map, W, opt, FE, TH;
@@ -121,7 +120,6 @@ async function start() {
   $('tools').hidden = true;
   $('credits').href = '/sources';
   await begin();
-  map.jumpTo({ ...country(), padding: pad() });
   await everywhere(false);
 }
 
@@ -172,8 +170,6 @@ async function makeMap() {
     fadeDuration: 0,
     canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' },
     pixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.6 : 2),
-    ...NATION,
-    padding: pad(),
     style: {
       version: 8,
       glyphs: 'https://maptiles.opencommons.uk/fonts/{fontstack}/{range}.pbf',
@@ -240,6 +236,8 @@ async function makeMap() {
       },
     },
   });
+  // Before anything is drawn, or the country would jump aside for the panel later. A new map takes no padding itself.
+  map.jumpTo({ ...country(map, pad), padding: pad() });
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
   compass();
   map.touchZoomRotate.enable();
