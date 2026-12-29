@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "bright-gold-paint",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.9647, 0.6654, 0.1274, 1], "metallicFactor": 0, "roughnessFactor": 0.5},
+      "extras": {"description": "Bright gold letters, as on the front of an inn"}
+    }
+  ]
+}

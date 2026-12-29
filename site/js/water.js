@@ -7,7 +7,7 @@ import { U, GLSL } from './light.js';
 const FAR = 40000; // metres from the place to where the painted sea takes over, which is at the horizon
 const VS = `out vec3 vP; in vec2 aAt; out vec2 vAt;
 void main(){ vP=position; vAt=aAt; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
-const FS = `precision highp float; in vec3 vP; in vec2 vAt; out vec4 o; ${GLSL}
+const FS = `precision highp float; uniform vec3 uDeep; in vec3 vP; in vec2 vAt; out vec4 o; ${GLSL}
 float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 #ifdef SEA
@@ -16,8 +16,10 @@ float w(vec2 p){ return n(p*vec2(.55,.8))*.5+n(p*vec2(1.7,1.3)+7.)*.3+n(p*.06)*1
 #else
 float w(vec2 p){ return n(p*vec2(.55,.8))*.5+n(p*vec2(1.7,1.3)+7.)*.3+n(p*.06)*1.2; }
 #endif
-void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.0035); vec2 e=vec2(.25,0.); float a=w(vP.xy); vec3 N=normalize(vec3((a-w(vP.xy+e))*k/.25*1.2,(a-w(vP.xy+e.yx))*k/.25*1.2,1.));
-  float f=.03+.97*pow(1.-max(dot(N,v),0.),5.); vec3 r=reflect(-v,N); vec3 sky=mix(vec3(.74,.82,.87),vec3(.38,.55,.72),clamp(r.z*1.3,0.,1.)); float s=pow(max(dot(r,uSun),0.),240.)*1.6+pow(max(dot(r,uSun),0.),24.)*.10;
+void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.0035)*(1.-.8*smoothstep(400.,1800.,d)); vec2 e=vec2(.25,0.); float a=w(vP.xy); vec3 N=normalize(vec3((a-w(vP.xy+e))*k/.25*1.2,(a-w(vP.xy+e.yx))*k/.25*1.2,1.));
+  float f=.03+.97*pow(1.-max(dot(N,v),0.),5.); vec3 r=reflect(-v,N); vec3 sky=mix(vec3(.74,.82,.87),vec3(.38,.55,.72),clamp(r.z*1.3,0.,1.)); 
+  // From far off each ripple is smaller than a pixel, so the sun is a soft sheen. A sharp one was a white disc, or a lake like snow.
+  float far=smoothstep(250.,1100.,d), up=max(dot(r,uSun),0.), s=pow(up,mix(240.,60.,far))*mix(1.6,.22,far)+pow(up,24.)*.10;
 #ifdef SEA
   float past=max(abs(vAt.x-.5),abs(vAt.y-.5))-.5; // beyond the place nobody measured, and the edge would be drawn out as stripes
   float deep=mix(texture(uDepth,vAt).r,1.,smoothstep(-.012,0.,past))*DEEPEST, near=1.-smoothstep(250.,1500.,d);
@@ -27,7 +29,7 @@ void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.
   float there=mix(.55,.97,smoothstep(.0,1.4,deep)); there=max(there,foam)*(1.-smoothstep(FAR*.5,FAR,length(vP.xy)))*(1.-smoothstep(5000.,11000.,uEye.z));
   o=vec4(haze(c,vP),there); }
 #else
-  vec3 deep=vec3(.085,.135,.125)+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93); }
+  vec3 deep=uDeep+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93); }
 #endif`;
 
 function sheet(geometry, defines, uniforms) {
@@ -50,13 +52,15 @@ function sheet(geometry, defines, uniforms) {
 }
 
 // Older landscapes have one `level` for all their water, and newer ones have the height of every point in `z`.
-function lake({ v, z, i, level }) {
+// `colour` is what a muddy or peaty river looks like where it doesn't reflect the sky.
+function lake({ v, z, i, level, colour }) {
   const g = new THREE.BufferGeometry(),
     p = new Float32Array((v.length / 2) * 3);
   for (let k = 0; k < v.length / 2; k++) p.set([...toFlat(v[k * 2], v[k * 2 + 1]), z ? z[k] : level], k * 3);
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   g.setIndex(i);
-  return sheet(g, {}, {});
+  const deep = colour ? [1, 3, 5].map((k) => parseInt(colour.slice(k, k + 2), 16) / 255) : [0.085, 0.135, 0.125];
+  return sheet(g, {}, { uDeep: { value: deep } });
 }
 
 // One flat sheet, which shows wherever the ground is lower. How deep it is there decides its colour and where it breaks.
@@ -74,7 +78,7 @@ function sea(level) {
     p.setZ(k, level);
   }
   g.setAttribute('aAt', new THREE.BufferAttribute(where, 2));
-  return sheet(g, { SEA: 1, FAR: `${FAR}.`, DEEPEST: deepest.toFixed(1) }, { uDepth: { value: depths } });
+  return sheet(g, { SEA: 1, FAR: `${FAR}.`, DEEPEST: deepest.toFixed(1) }, { uDepth: { value: depths }, uDeep: { value: [0, 0, 0] } });
 }
 
 export async function loadWater() {

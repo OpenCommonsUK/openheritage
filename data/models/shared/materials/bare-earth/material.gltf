@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "bare-earth",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1274, 0.0865, 0.0497, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Trodden earth with dead leaves on it", "paint": "bareearth", "metres_per_repeat": [2.4, 2.4]}
+    }
+  ]
+}

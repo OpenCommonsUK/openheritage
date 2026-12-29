@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "red-brown-clay-tile",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2346, 0.0953, 0.0561, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Old red clay roof tiles that have weathered towards brown", "paint": "redbrowntile", "metres_per_repeat": [3.2, 3.2]}
+    }
+  ]
+}

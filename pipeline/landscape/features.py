@@ -31,7 +31,8 @@ SLIVER = 0.5  # square metres
 CELL = 64  # metres along the squares that the map draws plants in
 # The shapes that site/js/plants.js can draw. New ones go at the end, because the order decides how each plant varies.
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
-         "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open")  # fmt: skip
+         "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open",
+         "willow")  # fmt: skip
 VARIATIONS = 3  # of each shape
 TIDE = 5  # metres above the sea in the survey that a high tide can reach
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py
@@ -137,6 +138,8 @@ def _reeds(job, osm, canopy, water):
     if "sea" in job.settings:  # none grow where the tide comes up a river: what the laser shows there is boulders and boats
         tidal = np.load(job.work / "laser.npz")["ground"] < job.settings["sea"] + TIDE
         solid |= ndimage.binary_dilation(tidal, iterations=4)  # with the walls and banks beside it
+    if bare := [osm.area(way).buffer(9) for way in job.settings.get("without_reeds", [])]:
+        solid |= burn(bare, job.extent, 1) > 0
     row, column = np.nonzero((out > -1.5) & (out < 7) & (canopy > 0.35) & (canopy < 2.6) & ~solid)
     random = np.random.default_rng(7)
     chosen = random.random(len(row)) < 0.3
@@ -322,14 +325,20 @@ def _water(job, osm, ground):
     cut into small pieces and every corner has the height of the water around it.
     """
     sea = {"sea": job.settings["sea"]} if "sea" in job.settings else {}
-    water = osm.drawn_water(job.settings, job.extent) if "water" in job.settings else []
+    water = osm.water_levels(job.settings, job.extent) if "water" in job.settings else []
     if not water:
         return {"level": 0, "v": [], "i": [], **sea}
     weirs = [LineString(osm.line(way)) for way in osm.ways if osm.tags[way].get("waterway") == "weir"]
     across = unary_union([_longer(weir, WEIR_ENDS).buffer(WEIR) for weir in weirs])
     points, levels, triangles, count = [], [], [], 0
-    for pool in (pool for shape in water for pool in _polygons(shape.difference(across))):
-        height = _Surface(pool, job.extent, ground)
+    pools = [(pool, level) for shape, level in water for pool in _polygons(shape.difference(across))]
+    everywhere, reach = unary_union([pool for pool, _ in pools]), job.settings.get("water_reach", 0)
+    for pool, level in pools:
+        height = _Surface(pool, job.extent, ground, level)
+        if reach:  # under the banks, which hide it wherever they are higher
+            cut = [_longer(weir, WEIR_ENDS + reach).buffer(WEIR) for weir in weirs]
+            others = unary_union([*cut, everywhere.difference(pool.buffer(0.01))])
+            pool = max(_polygons(pool.buffer(reach).difference(others)), key=lambda part: part.area)
         for piece in [pool] if height.flat else _squares(pool):
             rings = [np.array(ring.coords)[:-1] for ring in (piece.exterior, *piece.interiors)]
             flat = np.vstack(rings)
@@ -343,6 +352,7 @@ def _water(job, osm, ground):
         "v": np.round(np.vstack(points) - job.origin, 1).ravel().tolist(),
         "z": np.round(heights, 2).tolist(),
         "i": triangles,
+        **({"colour": job.settings["water_colour"]} if "water_colour" in job.settings else {}),
         **sea,
     }
 
@@ -368,7 +378,10 @@ def _longer(line, by):
 class _Surface:
     """How high one stretch of water is. The bank is often inside its outline, so it goes by the lower part of what is there."""
 
-    def __init__(self, pool, box, ground):
+    def __init__(self, pool, box, ground, level=None):
+        if level is not None:
+            self.flat, self.middle = True, level
+            return
         found = burn([pool], box, 1) > 0
         row, column = np.nonzero(found if found.any() else burn([pool.buffer(1)], box, 1) > 0)
         self.heights = ground[row, column]

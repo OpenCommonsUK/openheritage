@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "setts",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1683, 0.162, 0.1559, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Dark grey stone setts, as in a Scottish street", "paint": "setts", "metres_per_repeat": [3.2, 3.2]}
+    }
+  ]
+}
