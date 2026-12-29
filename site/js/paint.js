@@ -961,13 +961,25 @@ function stack(list, n, draw) {
   t.needsUpdate = true;
   return t;
 }
+// A material without a pattern comes as its colour, such as #4d8fb8. A name that isn't known is grey, because a place's files can
+// be newer than this page, and one strange material shouldn't stop the whole map.
+const pattern = (name) =>
+  P[name] ?? [
+    1,
+    1,
+    (g, n) => {
+      g.fillStyle = name[0] === '#' ? name : '#8c8c8c';
+      g.fillRect(0, 0, n, n);
+      speckle(g, n, 1, 0.05);
+    },
+  ];
 export function surfaces(names, n) {
   reseed(77);
   return {
     map: stack(names, n, (k, g, s) => {
-      P[k][2](g, s);
+      pattern(k)[2](g, s);
     }),
-    scale: names.map((k) => (P[k][0] === 'bay' ? [1, 1] : [1 / P[k][0], 1 / P[k][1]])),
+    scale: names.map(pattern).map(([w, h]) => (w === 'bay' ? [1, 1] : [1 / w, 1 / h])),
   };
 }
 // ---- leaves, flowers and twigs: white-ish shapes with alpha, coloured later by the plant library
