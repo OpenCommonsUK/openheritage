@@ -7,7 +7,7 @@
     "name": "Statues of the Queen's Garden",
     "group": "Gardens",
     "ele": 5.0,
-    "description": "The five stone figures round the end of the garden are its oldest statues. Peter Scheemakers carved them for Frederick, Prince of Wales, in the 1730s. With them are a satyr playing a pipe, a copy of Verrocchio's boy with a dolphin in the pool, and an old Venetian well head.",
+    "description": "The five stone figures round the end of the garden are its oldest statues. Peter Scheemakers carved them for Frederick, Prince of Wales, in the 1730s. With them are a satyr playing a pipe, a copy of Verrocchio's boy with a dolphin in the pool, and an old Venetian well head. An archway in the hedge leads to an armillary sphere, a model of the heavens in iron rings.",
     "how": "The positions are OpenStreetMap's. The figures are drawn from photographs, and are much simpler than the carving.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
@@ -25,7 +25,8 @@
       "commons-171140050",
       "commons-95914618",
       "commons-141924655",
-      "commons-122992924"
+      "commons-122992924",
+      "commons-71674317"
     ],
     "view": {"center": [-0.29534017, 51.48420516], "zoom": 19.3, "pitch": 66, "bearing": -10}
   },
@@ -39,7 +40,8 @@
       {"id": "terms", "name": "Five terms"},
       {"id": "satyr", "name": "Piping satyr"},
       {"id": "vase", "name": "Medici vase"},
-      {"id": "pillar", "name": "Iron pillar"}
+      {"id": "pillar", "name": "Iron pillar"},
+      {"id": "armillary-sphere", "name": "Armillary sphere"}
     ]
   }
 }

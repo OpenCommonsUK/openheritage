@@ -1,6 +1,7 @@
 // The hedges of the Queen's Garden. Lengths are in metres. Zero is the Venetian well head in the middle of the parterre,
 // 5.0 m above sea level. y runs away from the palace, towards the river.
-// The lines are OpenStreetMap's, which the laser surveys of 2018 and 2021 bear out. The heights are from those surveys.
+// The lines are OpenStreetMap's, which the laser surveys of 2018 and 2021 bear out. The heights are from those surveys,
+// but photographs show the archway and the box in the sunken garden, which are too small for the laser.
 
 use <openheritage-1.scad>
 
@@ -31,7 +32,8 @@ LINES = [
 ROUND = [[-12.05, 12.53], [-11.7, 17.62], [-10.27, 20.65], [-8.08, 23.35], [-5.26, 25.67], [-2.18, 26.82], [1.13, 27.15], [5.19, 26.12], [8.61, 23.49], [10.87, 20.66], [12.13, 17], [12.14, 12.36]];
 WEST = [[-11.99, 9.94], [-12.24, -19.7]];
 EAST = [[12.05, 10], [11.8, -18.99]];
-OUTER = [[20.14, 10.05], [19.89, -18.94], [22.73, -18.93]];
+OUTER = [[20.14, 10.05], [19.89, -18.94], [22.73, -18.93], [22.5, -20]];
+SOUTH = [[14.5, -25.2], [16.2, -24.4], [21.2, -24.3], [22.2, -23.4]];   // the hedge on the other side of the archway
 ROWS = [[[14.08, 10.24], [13.7, -19.39]], [[18.13, 10.09], [17.75, -19.54]]];
 
 FRONT = [
@@ -51,7 +53,13 @@ part("box") material("hedge") translate([0, 0, -0.3]) linear_extrude(BOX + 0.3) 
 }
 part("tall-hedges") material("hedge") {
   translate([0, 0, -0.4]) linear_extrude(TALL + 0.4) for (l = [ROUND, WEST, EAST]) along(l, TALL_WIDE);
-  translate([0, 0, -0.4]) linear_extrude(1.9) along(OUTER, 1);
+  translate([0, 0, -0.4]) linear_extrude(2.45) { along(OUTER, 1); along(SOUTH, 1.1); }
+  box([15, -22.1, -0.4], [16.4, -21, 2.35]);
+  // The leafy archway that leads to the armillary sphere. The laser didn't see its top, so its height is from a photograph.
+  translate([22.3, -21.65, 0]) rotate(90) translate([0, -0.6, 0]) difference() {
+    slab(1.2) polygon([[-1.95, -0.4], [1.95, -0.4], [1.95, 2.1], [1.2, 2.6], [0, 2.8], [-1.2, 2.6], [-1.95, 2.1]]);
+    translate([0, -0.5, 0]) slab(2.2) translate([0, -1]) arch("round", 2.1, 3.35);
+  }
 }
 part("hornbeam-walk") for (row = ROWS) {
   material("hedge") translate([0, 0, STILTS[0]]) linear_extrude(STILTS[1] - STILTS[0]) along(row, STILTS_WIDE);
@@ -62,6 +70,16 @@ part("front-beds") material("hedge") translate([0, 0, FRONT_GROUND - 0.3]) linea
 // A yew clipped into a spiral stands in the middle of each bed in front of the palace, as photographs show
 part("front-beds") for (c = [[-6.95, -53.1], [6.93, -53.45]]) translate([c[0], c[1], FRONT_GROUND]) material("hedge")
   for (i = [0 : 7]) translate([0, 0, 0.1 + i * 0.3]) rotate([4, 0, i * 45]) cylinder(r1 = 0.85 - i * 0.095, r2 = 0.72 - i * 0.095, h = 0.26, $fn = 10);
+
+// Low box round the beds on the floor of the sunken garden, with a clipped ball at each corner where the paths cross
+SUNKEN = -0.35;
+part("sunken-box") translate([-1.3, -34.55, SUNKEN]) material("hedge") {
+  for (b = [[19, 29.6], [31.4, 41.8]]) linear_extrude(0.42) difference() {
+    translate([-21, b[0] - 0.1]) square([3.3, b[1] - b[0] + 0.2]);
+    translate([-20.7, b[0] + 0.2]) square([2.7, b[1] - b[0] - 0.4]);
+  }
+  for (x = [-20.8, -17.9], y = [29.5, 31.5]) translate([x, y, 0.55]) sphere(0.4, $fn = 12);
+}
 
 // ---- The mount: a mound carpeted in clipped hedging, with a spiral walk paved in setts up to the gazebo.
 // The laser gives the edge of the hedging, a step of about 0.7 m, and the curve of its top. The walk is OpenStreetMap's.

@@ -230,6 +230,7 @@ A square bar between two points in the air, each [x, y, z].
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
+| `verdigris` | Copper that has turned green |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |

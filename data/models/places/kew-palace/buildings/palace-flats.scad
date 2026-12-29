@@ -1,0 +1,35 @@
+// Kew Palace Flats, the brown brick house with pantiled roofs beside the sunken garden, and the low sheds behind it.
+// Lengths are in metres, and zero is 5.1 m above sea level. The axes and the point are the same as the palace's.
+// Every roof is from the points of the laser surveys of 2018 and 2021. The big window, the gable and the colours are from a
+// photograph of the south-east corner. No photograph shows the other sides, so they have no windows here.
+
+use <openheritage-1.scad>
+
+SEA = 5.1;
+BRICK = "brown-brick";  TILES = "clay-tile";
+
+openings() {
+  house([-30.4, 0.2], [-24.3, 7.4], 11.1 - SEA, 12.9 - SEA, walls = BRICK, roof = TILES, overhang = 0.12);
+  // three sashes side by side
+  for (x = [-0.78, 0.78]) translate([-27.45 + x, 0.2, 8.55 - SEA]) opening("flat", 0.55, 1.75, fill = "sash-window", sides = "white-paint");
+  translate([-27.45, 0.2, 8.55 - SEA]) opening("flat", 0.9, 1.75, fill = "sash-window", sides = "white-paint");
+  translate([-24.3, 5.9, 7.75 - SEA]) rotate(90) opening("flat", 0.9, 1.9, fill = "sash-window", sides = "white-paint", sill = "ashlar");
+}
+material("white-paint") translate([-27.45, 0.2, 0]) for (z = [8.45, 10.28]) box([-1.15, -0.08, z - SEA], [1.15, 0.02, z + 0.12 - SEA]);
+material("blue-grey-paint") box([-30.5, -0.05, 10.95 - SEA], [-24.2, 0.15, 11.1 - SEA]);
+house([-34.5, 7.2], [-28, 13.4], 11 - SEA, 13.2 - SEA, walls = BRICK, roof = TILES, along = "y", overhang = 0.12);
+lean_to([-36.4, 0.2], [-30.3, 7.4], 8.9 - SEA, 12.1 - SEA, walls = BRICK, roof = TILES);
+translate([-30.6, 5.6, 11.8 - SEA]) chimney([0.8, 0.6], 2, BRICK, pots = 2);
+// the lower range to the west, with a flat piece in the middle
+lean_to([-44.4, 6.8], [-36.3, 12.4], 7.7 - SEA, 10.5 - SEA, walls = BRICK, roof = "slate", up = "-y");
+lean_to([-44.4, 0.3], [-36.3, 3], 7.2 - SEA, 8.9 - SEA, walls = BRICK, roof = "slate");
+material(BRICK) box([-44.4, 2.8, -0.5], [-36.3, 6.9, 8.7 - SEA]);
+material("lead") box([-44.3, 2.9, 8.6 - SEA], [-36.4, 6.8, 8.75 - SEA]);
+// lean-tos on the garden side, and the walled porch in front
+material(BRICK) box([-28.1, 7.3, -0.5], [-24.9, 12.3, 7.65 - SEA]);
+material("lead") box([-28.1, 7.3, 7.6 - SEA], [-24.8, 12.4, 7.8 - SEA]);
+material(BRICK) box([-29.6, -4, -0.5], [-24.6, 0.3, 7.75 - SEA]);
+material("lead") box([-29.7, -4.1, 7.7 - SEA], [-24.5, 0.3, 7.9 - SEA]);
+lean_to([-38.2, 13.3], [-29.6, 35.5], 8.2 - SEA, 8.5 - SEA, walls = BRICK, roof = "lead", up = "x");
+lean_to([-34.4, 35.5], [-30.4, 51.7], 7.15 - SEA, 7.35 - SEA, walls = BRICK, roof = "lead", up = "x");
+lean_to([-41.3, 45.7], [-35.6, 50.8], 7.3 - SEA, 7.5 - SEA, walls = BRICK, roof = "lead", up = "y");

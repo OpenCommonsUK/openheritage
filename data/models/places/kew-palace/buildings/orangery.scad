@@ -1,5 +1,7 @@
 // The Orangery. Lengths are in metres, and zero is 6.45 m above sea level. x runs along the front, which faces -y.
-// Sizes are from the points of the laser surveys of 2018 and 2021, which put the walls a little west of OpenStreetMap's.
+// The walls, roof and pediments are from the points of the laser surveys of 2018 and 2021, which put the walls a little west
+// of OpenStreetMap's. The windows, the joints in the plaster and the arms are measured from photographs of the front and the
+// east end. The west end is taken to be the same as the east end, and no photograph shows the back.
 
 use <openheritage-1.scad>
 
@@ -8,18 +10,93 @@ LONG = [-22.6, 21.6];
 WIDE = [-5.5, 5.6];
 EAVES = 14.2 - SEA;
 RIDGE = 16.45 - SEA;
-ENDS = [-17.4, 16.4];     // the middle of each pediment
-PEDIMENT = 6.2;           // half its width
+ENDS = [-17.2, 16.2];     // the middle of each pediment
+PEDIMENT = 5.4;           // half its width
+FORWARD = 0.25;           // how far the ends stand forward
+MIDDLE = [for (i = [-2 : 2]) -0.5 + i * 4.5];
+WALL = "white-paint";  BARS = "white-paint";
+COURSE = 0.52;            // from one joint in the plaster to the next
 
-material("render") box([LONG[0], WIDE[0], -0.5], [LONG[1], WIDE[1], EAVES]);
-material("render") box([LONG[0] - 0.4, WIDE[0] - 0.4, EAVES - 0.45], [LONG[1] + 0.4, WIDE[1] + 0.4, EAVES]);
+WIDTH = 3.2;  HEAD = 6.45;  SPRING = HEAD - WIDTH / 2;
+
+module front(x) translate([x, WIDE[0] - (abs(x + 0.5) > 11.3 ? FORWARD : 0), 0]) children();
+module end(side) translate([side < 0 ? LONG[0] : LONG[1], 0.05, 0]) rotate(side < 0 ? -90 : 90) children();
+
+// A great arched window: two leaves of small panes with a fan over them
+module great_window() {
+  opening("round", WIDTH, HEAD, depth = 0.4, fill = "shadow", sides = WALL);
+}
+module great_bars() material(BARS) translate([0, 0.22, 0]) {
+  slab(0.02, 0.08) { square([0.24, 2 * SPRING], center = true); translate([-WIDTH / 2, SPRING - 0.12]) square([WIDTH, 0.24]); translate([-WIDTH / 2, 2.2]) square([WIDTH, 0.1]); }
+  slab(0.02, 0.04) {
+    for (s = [-1, 1], i = [1 : 3]) translate([s * (0.12 + i * 0.37) - 0.025, 0]) square([0.05, SPRING]);
+    for (i = [1 : 9]) translate([-WIDTH / 2, i * SPRING / 10 - 0.025]) square([WIDTH, 0.05]);
+    intersection() {
+      translate([0, SPRING]) union() {
+        for (a = [18 : 18 : 162]) rotate(a) translate([0, -0.025]) square([WIDTH, 0.05]);
+        for (r = [0.55, 1.1]) difference() { circle(r + 0.03, $fn = 32); circle(r - 0.03, $fn = 32); }
+      }
+      translate([0, 0]) arch("round", WIDTH, HEAD);
+    }
+  }
+}
+module small_round() translate([0, 0, 4.85]) opening("round", 1.1, 1.75, depth = 0.2, fill = "sash-window", sides = WALL, sill = WALL);
+module small_square() translate([0, 0, 0.8]) opening("flat", 1.1, 2.65, depth = 0.2, fill = "sash-window", sides = WALL, sill = WALL);
+
+openings() {
+  union() {
+    material(WALL) {
+      box([LONG[0], WIDE[0], -0.5], [LONG[1], WIDE[1], EAVES]);
+      for (x = ENDS) box([x - PEDIMENT, WIDE[0] - FORWARD, -0.5], [x + PEDIMENT, WIDE[0] + 1, EAVES]);
+    }
+    // the jointed plaster stands out in courses
+    material(WALL) for (i = [0 : 12]) let (z = 0.25 + i * COURSE) if (z < 6.7) {
+      box([LONG[0] - 0.05, WIDE[0] - 0.05, z], [LONG[1] + 0.05, WIDE[1] - 0.5, z + COURSE - 0.07]);
+      for (x = ENDS) box([x - PEDIMENT - 0.05, WIDE[0] - FORWARD - 0.05, z], [x + PEDIMENT + 0.05, WIDE[0], z + COURSE - 0.07]);
+    }
+  }
+  for (x = concat(MIDDLE, ENDS)) front(x) great_window();
+  for (s = [-1, 1]) end(s) translate([0, 0, 0.6]) great_window();
+  for (x = ENDS, s = [-1, 1]) front(x + s * 3.45) small_round();
+  for (x = ENDS, s = [-1, 1]) front(x + s * 3.45) small_square();
+}
+for (x = concat(MIDDLE, ENDS)) front(x) great_bars();
+for (s = [-1, 1]) end(s) translate([0, 0, 0.6]) great_bars();
+
+// The cornice with its row of blocks
+module cornice(from, to, y) material(WALL) {
+  box([from, y - 0.45, EAVES - 0.22], [to, y + 0.2, EAVES]);
+  box([from, y - 0.1, EAVES - 0.55], [to, y + 0.2, EAVES - 0.4]);
+  n = round((to - from) / 0.42);
+  for (i = [0 : n - 1]) translate([from + (i + 0.5) * (to - from) / n, y, EAVES]) box([-0.1, -0.3, -0.4], [0.1, 0, -0.2]);
+}
+cornice(LONG[0] - 0.3, LONG[1] + 0.3, WIDE[0]);
+for (x = ENDS) cornice(x - PEDIMENT - 0.2, x + PEDIMENT + 0.2, WIDE[0] - FORWARD);
+for (s = [0, 1]) translate([s ? LONG[1] : LONG[0], 0, 0]) rotate(s ? 90 : -90) cornice(s ? WIDE[0] : -WIDE[1], s ? WIDE[1] : -WIDE[0], 0);
+
 material("slate") hull() {
-  box([LONG[0] - 0.4, WIDE[0] - 0.4, EAVES - 0.01], [LONG[1] + 0.4, WIDE[1] + 0.4, EAVES + 0.05]);
-  box([LONG[0] - 0.4, -0.05, RIDGE - 0.1], [LONG[1] + 0.4, 0.05, RIDGE]);
+  box([LONG[0] - 0.35, WIDE[0] - 0.4, EAVES - 0.01], [LONG[1] + 0.35, WIDE[1] + 0.4, EAVES + 0.05]);
+  box([LONG[0] - 0.35, -0.05, RIDGE - 0.1], [LONG[1] + 0.35, 0.05, RIDGE]);
 }
-for (x = ENDS) translate([x, WIDE[0] - 0.4, 0]) {
-  material("render") slab(0.6) polygon([[-PEDIMENT, EAVES - 0.1], [PEDIMENT, EAVES - 0.1], [0, RIDGE + 0.1]]);
-  material("slate") slab(6) polygon([[-PEDIMENT, EAVES - 0.1], [PEDIMENT, EAVES - 0.1], [0, RIDGE]]);
+RISE = RIDGE - EAVES;
+for (x = ENDS) translate([x, WIDE[0] - FORWARD, 0]) {
+  material(WALL) slab(0.5, 0.05) polygon([[-PEDIMENT, EAVES - 0.1], [PEDIMENT, EAVES - 0.1], [0, RIDGE]]);
+  material("slate") slab(6, 0.05) polygon([[-PEDIMENT - 0.3, EAVES], [PEDIMENT + 0.3, EAVES], [0, RIDGE + 0.12]]);
+  // the sloping mouldings, with blocks under them
+  material(WALL) for (s = [-1, 1]) mirror([s < 0 ? 1 : 0, 0]) {
+    slab(0.1, 0.45) polygon([[PEDIMENT + 0.25, EAVES - 0.02], [PEDIMENT + 0.25, EAVES + 0.2], [0, RIDGE + 0.2], [0, RIDGE - 0.02]]);
+    for (i = [0 : 11]) let (t = (i + 0.7) / 12.5) translate([PEDIMENT * t, -0.15, RIDGE - RISE * t - 0.14]) box([-0.09, -0.15, -0.09], [0.09, 0.2, 0.09]);
+  }
+  arms(EAVES + 0.95);
 }
-// The lower building behind it
-material("render") box([-21.4, WIDE[1] - 0.1, -0.5], [20.6, 20.6, 10.1 - SEA]);
+// The arms of Princess Augusta in the pediments, and a wreath over the middle window, are drawn as plain shapes
+module arms(z, y = -0.02) material("ashlar") translate([0, y, z]) {
+  scale([0.5, 0.18, 0.62]) sphere(1, $fn = 14);
+  box([-0.22, -0.14, 0.5], [0.22, 0, 0.8]);
+}
+front(MIDDLE[2]) scale([0.85, 1, 0.75]) arms(9.3);
+
+// The terrace in front, and the lower building behind
+material("paving") box([LONG[0] - 1, WIDE[0] - 6, -0.5], [LONG[1] + 1, WIDE[0], 0.02]);
+material("white-paint") box([-21.4, WIDE[1] - 0.1, -0.5], [20.6, 20.6, 10.1 - SEA]);
+material("lead") box([-21.6, WIDE[1], 10.05 - SEA], [20.8, 20.8, 10.2 - SEA]);

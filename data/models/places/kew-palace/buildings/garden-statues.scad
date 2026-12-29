@@ -98,11 +98,33 @@ part("vase") translate([14.4, -20.15, 0]) material(STONE) {
   }
 }
 
-// ---- The iron pillar from Hampton Court in the sunken garden. Only a small, distant picture shows it, so it is very plain.
-part("pillar") translate([-22.2, -3.85, -0.3]) material("blue-grey-paint") {
-  box([-0.25, -0.25, -0.2], [0.25, 0.25, 0.3]);
-  for (x = [-0.17, 0.17], y = [-0.17, 0.17]) bar([x, y, 0.2], [x, y, 2.2], 0.04);
-  for (z = [0.7, 1.2, 1.7, 2.2]) box([-0.2, -0.2, z], [0.2, 0.2, z + 0.04]);
-  for (x = [-0.17, 0.17], y = [-0.17, 0.17]) bar([x, y, 2.2], [0, 0, 2.6], 0.035);
-  ball([0, 0, 2.65], 0.07);
+// ---- The iron pillar from Hampton Court in the sunken garden: openwork on a stone block, with a curved top
+part("pillar") translate([-22.2, -3.85, -0.35]) {
+  material("weathered-stone") { box([-0.42, -0.42, -0.2], [0.42, 0.42, 0.14]); box([-0.3, -0.3, 0.1], [0.3, 0.3, 0.45]); }
+  material("blue-grey-paint") {
+    for (x = [-0.18, 0.18], y = [-0.18, 0.18]) bar([x, y, 0.4], [x, y, 2.4], 0.045);
+    for (z = [0.45, 0.95, 1.65, 2.35]) box([-0.22, -0.22, z], [0.22, 0.22, z + 0.05]);
+    for (a = [0 : 90 : 270]) rotate(a) translate([0, -0.18, 0]) {
+      for (z = [0.5, 1, 1.35, 1.7, 2.02]) { bar([-0.16, 0, z], [0.16, 0, z + 0.3], 0.02); bar([0.16, 0, z], [-0.16, 0, z + 0.3], 0.02); }
+      for (s = [-1, 1]) { bar([s * 0.18, 0, 2.4], [s * 0.13, 0.05, 2.62], 0.035); bar([s * 0.13, 0.05, 2.62], [0, 0.18, 2.82], 0.035); }
+    }
+  }
+  material("gold-paint") { ball([0, 0, 2.88], 0.08); for (a = [0 : 90 : 270]) rotate(a) translate([0, -0.2, 0]) for (z = [1.3, 1.98]) scale([1, 0.3, 1]) sphere(0.07, $fn = 8); }
+}
+
+// ---- The armillary sphere: iron rings on a stone block, with a curved bench behind it
+part("armillary-sphere") translate([29.1, -21.85, 0.1]) {
+  material("weathered-stone") { box([-0.42, -0.42, -0.4], [0.42, 0.42, 0.08]); box([-0.34, -0.34, 0], [0.34, 0.34, 0.75]); box([-0.4, -0.4, 0.72], [0.4, 0.4, 0.84]); }
+  material("black-iron") {
+    bar([0, 0, 0.8], [0, 0, 1.0], 0.06);
+    translate([0, 0, 1.32]) {
+      for (t = [[90, 0, 0], [90, 0, 90], [38, 0, 20], [14, 0, 70], [62, 0, 130]]) rotate([t[0], 0, t[2]]) for (i = [0 : 15])
+        bar([0.36 * cos(i * 22.5), 0.36 * sin(i * 22.5), 0], [0.36 * cos(i * 22.5 + 22.5), 0.36 * sin(i * 22.5 + 22.5), 0], 0.03);
+      bar([-0.26, 0, -0.32], [0.26, 0, 0.32], 0.02);
+    }
+  }
+  material("weathered-stone") {
+    translate([0, 0, 0.36]) linear_extrude(0.12) difference() { circle(4.1, $fn = 48); circle(3.65, $fn = 48); translate([-10, -5]) square([10.2, 10]); }
+    for (a = [-80 : 32 : 80]) rotate(a) box([3.7, -0.13, -0.4], [4.05, 0.13, 0.4]);
+  }
 }

@@ -12,8 +12,9 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The trunks of the hornbeams"}
-    }
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The trunks of the hornbeams and the size of the archway"}
+    },
+    "photos": ["commons-71674317", "commons-134491227", "commons-203346200"]
   },
   "model": {
     "file": "queens-garden-hedges.scad",
@@ -23,6 +24,7 @@
       {"id": "tall-hedges", "name": "Tall hedges"},
       {"id": "hornbeam-walk", "name": "Hornbeam walk"},
       {"id": "mount", "name": "Hedging on the mount"},
+      {"id": "sunken-box", "name": "Box in the sunken garden"},
       {"id": "front-beds", "name": "Box edging in front of the palace"}
     ]
   }

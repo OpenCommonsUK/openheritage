@@ -13,7 +13,7 @@
     "start_date": "1761",
     "ele": 6.45,
     "description": "Sir William Chambers designed the Orangery for Princess Augusta, and it was finished in 1761. It was too dark for oranges, which were moved out in 1841. It is now a restaurant.",
-    "how": "The walls, roof and pediments are measured from laser surveys. The arches and mouldings are drawn from photographs.",
+    "how": "The walls, roof and pediments are measured from laser surveys. The windows and mouldings are drawn from photographs of the front and the east end.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

@@ -1,6 +1,7 @@
 // The Hive. Lengths are in metres, and zero is 6.6 m above sea level, the floor under it.
-// The laser surveys of 2018 and 2021 give the outside, 14.4 m wide and 17 m high. The layers and the round room inside are
-// drawn from photographs.
+// The laser surveys of 2018 and 2021 give the outside, 14.4 m wide and 17 m high. The real one has about 170,000 pieces of
+// aluminium in 32 layers. Here it is six-sided meshes, on the outside and at two depths behind it, with a round room left empty in the
+// middle. That is enough to look like the photograph and small enough to download.
 
 use <openheritage-1.scad>
 
@@ -8,25 +9,30 @@ SEA = 6.6;
 HALF = 7.2;
 BOTTOM = 3.2;
 TOP = 23.6 - SEA;
-LAYERS = 24;
-SPACE = 1.6;       // between one rod and the next
-ROD = 0.07;
 ROOM = 4.9;        // radius of the round room
-ROOM_AT = 7.6;     // height of its middle
+ROOM_AT = 8.6;     // height of its middle
+SIZE = 0.66;       // length of one side of a cell
+ROD = 0.055;
+METAL = "lead";
 
-// A rod from one side to the other, with a gap where it would cross the room
-module rod(across, z) {
-  r2 = ROOM * ROOM - pow((z - ROOM_AT) * 0.8, 2) - across * across;
-  gap = r2 > 0 ? sqrt(r2) : 0;
-  if (gap == 0) box([-HALF, across - ROD, z - ROD], [HALF, across + ROD, z + ROD]);
-  else for (s = [0, 180]) rotate(s) translate([0, s == 0 ? across : -across, 0]) box([gap, -ROD, z - ROD], [HALF, ROD, z + ROD]);
+function stir(a, b, c) = let (s = sin(a * 127.1 + b * 311.7 + c * 74.7) * 437.58) s - floor(s) - 0.5;
+function node(c, r, k) = [-HALF + c * SIZE * 0.866 + stir(c, r, k) * 0.25,
+  stir(r, c, k + 5) * 0.7,
+  min(TOP, BOTTOM + r * SIZE * 1.5 + ((c + r) % 2 == 0 ? 0.25 : -0.25) * SIZE + stir(c + 9, r, k) * 0.2)];
+COLUMNS = floor(2 * HALF / (SIZE * 0.866));
+ROWS = floor((TOP - BOTTOM) / (SIZE * 1.5));
+// a three-sided bar that stops just short of its neighbours, which keeps the file small
+module thin(a, b) { d = b - a; translate(a + d * 0.05 / norm(d)) rotate([0, acos(d[2] / norm(d)), atan2(d[1], d[0])]) cylinder(d = ROD * 1.5, h = norm(d) - 0.1, $fn = 3); }
+module rod(a, b, y) { m = (a + b) / 2; if (norm([m[0], y, (m[2] - ROOM_AT) * 0.85]) > ROOM) thin(a, b); }
+module mesh(k, y) translate([0, y, 0]) for (r = [0 : ROWS], c = [0 : COLUMNS]) {
+  if (c < COLUMNS) rod(node(c, r, k), node(c + 1, r, k), y);
+  if (r < ROWS && (c + r) % 2 == 0) rod(node(c, r, k), node(c, r + 1, k), y);
 }
-step = (TOP - BOTTOM) / LAYERS;
-material("cladding") {
-  for (i = [0 : LAYERS]) let (z = BOTTOM + i * step, shift = (i % 4 < 2) ? 0 : SPACE / 2) rotate(i % 2 * 90)
-    for (across = [-HALF + shift : SPACE : HALF]) rod(across, z);
-  // Upright pieces that join the layers
-  for (x = [-HALF : SPACE : HALF], y = [-HALF : SPACE : HALF]) if (max(abs(x), abs(y)) > HALF - 0.1)
-    box([x - ROD, y - ROD, BOTTOM], [x + ROD, y + ROD, TOP]);
-  for (i = [0 : 17]) rotate(i * 20) translate([5.3, 0, -0.4]) cylinder(d = 0.16, h = BOTTOM + 0.5, $fn = 8);
+material(METAL) {
+  for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 10, -HALF + 1.2); mesh(a + 20, -HALF + 2.6); }
+  // the floor of the mesh, and rods that join the meshes
+  for (x = [-6 : 1.5 : 6], y = [-6 : 1.5 : 6]) { thin([x - 0.75, y, BOTTOM], [x + 0.75, y + 0.4, BOTTOM + 0.1]); thin([x, y - 0.75, BOTTOM], [x + 0.4, y + 0.75, BOTTOM + 0.1]); }
+  // the slender legs lean in groups of three
+  for (a = [22.5 : 45 : 337.5]) rotate(a) for (s = [-0.5, 0, 0.5]) bar([5 + abs(s) * 0.5, s * 0.5, -0.5], [5.2, s * 2.2, BOTTOM + 0.3], 0.16);
+  translate([0, 0, BOTTOM + 0.35]) cylinder(r = ROOM, h = 0.12, $fn = 32);
 }
