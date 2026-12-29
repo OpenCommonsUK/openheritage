@@ -16,7 +16,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | --- | --- |
 | `fetch` | Downloads the laser survey, OpenStreetMap, official listings and Forestry England's woods |
 | `satellite` | Downloads a satellite picture for each season |
-| `country` | Makes the picture of the whole country. Every place shares it |
+| `country` | Makes a picture of the whole country, whose colours the ground around the place runs into. The map has [another one](publishing.md#the-site) beyond that |
 | `laser` | Turns the survey into heights, and the brightness of the ground |
 | `trees` | Finds each tree, measures it and gives it a kind |
 | `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with roads, paths and railways, light and shadow |

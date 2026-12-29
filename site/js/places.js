@@ -35,9 +35,9 @@ const KINDS = [
 ];
 const KIND = Object.fromEntries(KINDS.flatMap(([kind, , ...tags]) => tags.map((tag) => [tag, kind])));
 const kindOf = (tags = []) => KIND[tags.find((tag) => KIND[tag])] || 'column';
-const DOTS = ['modelled', 'modelled-names', 'names', 'dots']; // what can be tapped, the first ones first
+const DOTS = ['modelled', 'pictures', 'modelled-names', 'names', 'dots']; // what can be tapped, the first ones first
 const AROUND = ['roads', 'towns', ...DOTS]; // what shows where nothing has been modelled
-// The country's own towns, because the map has no ground for the others.
+// The country's own towns and roads, because the map has no ground for the others.
 const HERE = {
   type: 'Polygon',
   coordinates: [
@@ -55,10 +55,6 @@ const HERE = {
     ],
   ],
 };
-// prettier-ignore
-const EDGE = [[-11.4, 61.4], [2.6, 61.4], [2.6, 51.4], [1.7, 51.02], [0.5, 50.45], [-1.2, 50.15], [-1.85, 49.8], [-1.8, 49.3], [-1.8, 48.95], [-11.4, 48.95], [-11.4, 61.4]];
-// prettier-ignore
-const AWAY = [[-60, 30], [50, 30], [50, 75], [-60, 75], [-60, 30]];
 const WHOLE = [
   [-8.7, 49.15], // with Jersey
   [2, 60.9],
@@ -89,7 +85,7 @@ export function addPlaces(to, opens, pad) {
       'text-size': size,
       'text-max-width': 9,
     },
-    paint: { 'text-color': '#fff', 'text-halo-color': 'rgba(0,0,0,0.75)', 'text-halo-width': 1.4, ...paint },
+    paint: { 'text-color': '#fff', 'text-halo-color': 'rgba(8,24,34,0.8)', 'text-halo-width': 1.3, ...paint },
   });
   const named = (offset, ...rest) => {
     const { layout, ...others } = text(...rest);
@@ -98,15 +94,6 @@ export function addPlaces(to, opens, pad) {
   const byZoom = (...stops) => ['interpolate', ['linear'], ['zoom'], ...stops];
   const modelled = ['get', 'modelled'];
   for (const [name, path] of KINDS) map.addImage(name, badge(path), { pixelRatio: SHARP });
-  // The ground of the country ends in straight edges, across France and out at sea. This fades them into the sea.
-  const SEA = '#102c3a';
-  map.addSource('beyond', { type: 'geojson', buffer: 512, data: { type: 'Polygon', coordinates: [AWAY, EDGE] } });
-  map.addLayer({ id: 'beyond', type: 'fill', source: 'beyond', paint: { 'fill-color': SEA } }, 'former-fill');
-  // The blur has to be half of the width, or the fill inside it shows its edge. From nearer it gets too wide for the map's
-  // tiles, which then show.
-  const onGround = (pixels) => ['interpolate', ['exponential', 2], ['zoom'], 3, pixels, 9, pixels * 64];
-  const soft = { 'line-color': SEA, 'line-width': onGround(9), 'line-blur': onGround(4.5) };
-  map.addLayer({ id: 'beyond-edge', type: 'line', source: 'beyond', maxzoom: 9, paint: soft }, 'former-fill');
   map.addSource('around', { type: 'vector', url: 'https://maptiles.opencommons.uk/planet' });
   map.addSource('places', { type: 'geojson', data: chosen() });
   map.addLayer(
@@ -116,7 +103,11 @@ export function addPlaces(to, opens, pad) {
       source: 'around',
       'source-layer': 'transportation',
       minzoom: 7,
-      filter: ['match', ['get', 'class'], ['motorway', 'trunk', 'primary', 'secondary', 'tertiary'], true, false],
+      filter: [
+        'all',
+        ['match', ['get', 'class'], ['motorway', 'trunk', 'primary', 'secondary', 'tertiary'], true, false],
+        ['within', HERE],
+      ],
       layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: {
         'line-color': '#fff',
@@ -124,7 +115,7 @@ export function addPlaces(to, opens, pad) {
         'line-width': byZoom(7, 0.6, 12, ['match', ['get', 'class'], ['motorway', 'trunk'], 3, 'primary', 2, 1.2]),
       },
     },
-    'beyond',
+    'former-fill',
   );
   map.addLayer({
     id: 'dots',
@@ -133,9 +124,10 @@ export function addPlaces(to, opens, pad) {
     filter: ['!', modelled],
     paint: {
       'circle-color': PALE,
-      'circle-radius': byZoom(4, 1.3, 6, 2.4, 9, 4),
-      'circle-stroke-color': 'rgba(0,0,0,0.45)',
-      'circle-stroke-width': byZoom(4, 0.4, 8, 1),
+      'circle-opacity': byZoom(4, 0.8, 7, 1),
+      'circle-radius': byZoom(4, 1, 5.3, 1.5, 7, 2.6, 9, 4),
+      'circle-stroke-color': 'rgba(0,0,0,0.5)',
+      'circle-stroke-width': byZoom(4, 0.3, 8, 1),
     },
   });
   // From nearer, a drawing of what each one is and then its name, where there is room. The others stay dots.
@@ -174,21 +166,30 @@ export function addPlaces(to, opens, pad) {
     filter: modelled,
     paint: {
       'circle-color': ORANGE,
-      'circle-radius': byZoom(4, 5, 12, 9),
+      'circle-radius': byZoom(4, 3.5, 5.3, 4.5, 12, 9),
       'circle-stroke-color': '#fff',
-      'circle-stroke-width': 2,
+      'circle-stroke-width': 1.5,
     },
   });
-  // Its picture covers the orange dot, unless another one is in the way
-  const pictured = named(0, 14, {}, 'Noto Sans Bold');
-  Object.assign(pictured.layout, {
-    'icon-image': ['case', ['get', 'pictured'], ['get', 'id'], ''],
-    'icon-size': byZoom(4, 0.62, 8, 1),
-    'text-offset': byZoom(4, ['literal', [0, 1.25]], 8, ['literal', [0, 1.95]]),
-    'icon-padding': 0,
-    'text-optional': true,
+  // Its name goes on whichever side has room. The pictures are in a layer above, because the map finds room for those first.
+  const beside = text(byZoom(5, 12, 8, 14), {}, 'Noto Sans Bold');
+  Object.assign(beside.layout, {
+    'text-field': ['get', 'name'],
+    'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+    // The map only works this out at whole zooms, so each has to clear the picture as it is just before the next
+    'text-radial-offset': ['step', ['zoom'], 1.32, 5, 1.52, 6, 1.75, 7, 1.97],
+    'text-justify': 'auto',
+    'text-padding': 1,
   });
-  map.addLayer({ ...pictured, id: 'modelled-names', source: 'places', filter: modelled });
+  map.addLayer({ ...beside, id: 'modelled-names', source: 'places', filter: modelled });
+  // Its picture covers the orange dot, unless another one is in the way
+  map.addLayer({
+    id: 'pictures',
+    type: 'symbol',
+    source: 'places',
+    filter: ['get', 'pictured'],
+    layout: { 'icon-image': ['get', 'id'], 'icon-size': byZoom(4, 0.44, 5.3, 0.56, 8, 1), 'icon-padding': 0 },
+  });
   let over = false;
   map.on('mousemove', (e) => {
     const now = !!under(e.point);
@@ -228,13 +229,12 @@ async function picture(place) {
   await image.decode();
   const g = drawing(52),
     side = image.naturalHeight;
-  disc(g, 26, 26, 'rgba(0,0,0,0.35)');
-  disc(g, 26, 25, '#fff');
-  disc(g, 26, 22.5, ORANGE);
+  disc(g, 26, 26, 'rgba(0,0,0,0.25)');
+  disc(g, 26, 25.2, ORANGE);
   g.beginPath();
-  g.arc(26, 26, 20.5, 0, FULL);
+  g.arc(26, 26, 22.2, 0, FULL);
   g.clip();
-  g.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 5, 5, 42, 42);
+  g.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 3.5, 3.5, 45, 45);
   map.addImage(place.id, finished(g), { pixelRatio: SHARP });
   place.pictured = true;
 }
