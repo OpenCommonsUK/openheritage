@@ -19,9 +19,10 @@
         "type": "Polygon",
         "coordinates": [
           [
-            [-0.29546957, 51.48378501], [-0.29466215, 51.48404317], [-0.29471925, 51.48411279], [-0.29485382, 51.48406976], [-0.2950494, 51.48430823],
-            [-0.29522191, 51.48430357], [-0.29525961, 51.48432586], [-0.29530874, 51.48433843], [-0.29537198, 51.4843465], [-0.29543109, 51.4843377],
-            [-0.29547141, 51.48432177], [-0.29550583, 51.48429865], [-0.29557213, 51.48425523], [-0.29576163, 51.4841411], [-0.29546957, 51.48378501]
+            [-0.29546957, 51.48378501], [-0.29466215, 51.48404317], [-0.29471925, 51.48411279], [-0.29485382, 51.48406976],
+            [-0.29499907, 51.48438493], [-0.29508439, 51.48448895], [-0.29530867, 51.48441724], [-0.29534025, 51.48437684], [-0.29537198, 51.4843465],
+            [-0.29543109, 51.4843377], [-0.29547141, 51.48432177], [-0.29550583, 51.48429865], [-0.29557213, 51.48425523], [-0.29576163, 51.4841411],
+            [-0.29546957, 51.48378501]
           ]
         ]
       },
@@ -41,7 +42,7 @@
           ]
         ]
       },
-      "properties": {"kind": "path", "surface": "gravel"}
+      "properties": {"kind": "path", "surface": "pebblestone"}
     },
     {
       "type": "Feature",
@@ -55,7 +56,12 @@
           ]
         ]
       },
-      "properties": {"kind": "bed", "osm": "w1382614300", "plants": [{"plant": "santolina"}], "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}}
+      "properties": {
+        "kind": "bed",
+        "osm": "w1382614300",
+        "plants": [{"plant": "santolina", "height": 0.3}],
+        "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
+      }
     },
     {
       "type": "Feature",
@@ -69,7 +75,12 @@
           ]
         ]
       },
-      "properties": {"kind": "bed", "osm": "w1382614301", "plants": [{"plant": "santolina"}], "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}}
+      "properties": {
+        "kind": "bed",
+        "osm": "w1382614301",
+        "plants": [{"plant": "santolina", "height": 0.3}],
+        "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
+      }
     },
     {
       "type": "Feature",
@@ -81,7 +92,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614302",
-        "plants": [{"plant": "lavender", "share": 3, "height": 0.6}, {"plant": "sage"}],
+        "plants": [{"plant": "lavender", "share": 3, "height": 0.45}, {"plant": "santolina", "height": 0.3}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
       }
     },
@@ -101,7 +112,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614303",
-        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
+        "plants": [{"plant": "santolina", "height": 0.3, "share": 4}, {"plant": "lavender", "height": 0.42}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 28}
       }
     },
@@ -121,7 +132,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614304",
-        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
+        "plants": [{"plant": "santolina", "height": 0.3, "share": 4}, {"plant": "lavender", "height": 0.42}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -141,7 +152,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614305",
-        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
+        "plants": [{"plant": "santolina", "height": 0.3, "share": 4}, {"plant": "lavender", "height": 0.42}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -160,7 +171,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614306",
-        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
+        "plants": [{"plant": "santolina", "height": 0.3, "share": 4}, {"plant": "lavender", "height": 0.42}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -183,7 +194,7 @@
       "properties": {
         "kind": "bed",
         "osm": "w1382614311",
-        "plants": [{"plant": "sage", "share": 2}, {"plant": "lavender", "height": 0.5}],
+        "plants": [{"plant": "santolina", "height": 0.3, "share": 4}, {"plant": "lavender", "height": 0.42}],
         "layout": {"pattern": "drifts", "spacing": 0.45, "front": 208}
       }
     },
@@ -234,12 +245,93 @@
     },
     {
       "type": "Feature",
+      "id": "mount-top",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29518681, 51.48442843], [-0.29520791, 51.48441865], [-0.2952277, 51.48440727], [-0.29523195, 51.48439076], [-0.29522598, 51.48437954],
+            [-0.29521298, 51.48437158], [-0.29518913, 51.48437011], [-0.29516666, 51.48437427], [-0.29513015, 51.48438695],
+            [-0.29510095, 51.48441447], [-0.29518681, 51.48442843]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "sett"}
+    },
+    {
+      "type": "Feature",
+      "id": "mount-walk",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29515119, 51.48433582], [-0.29518796, 51.4843356], [-0.29518876, 51.48433561], [-0.29518955, 51.48433568], [-0.29519033, 51.48433578],
+            [-0.2951911, 51.48433593], [-0.29524279, 51.48434768], [-0.29524359, 51.48434789], [-0.29524434, 51.48434815], [-0.29524506, 51.48434844],
+            [-0.29524572, 51.48434878], [-0.29524633, 51.48434916], [-0.29524688, 51.48434957], [-0.29527232, 51.48437073],
+            [-0.29527279, 51.48437116], [-0.29527319, 51.48437162], [-0.29527352, 51.48437209], [-0.29527378, 51.48437259],
+            [-0.29527397, 51.48437309], [-0.29528009, 51.48439437], [-0.29528021, 51.48439493], [-0.29528023, 51.48439549],
+            [-0.29528016, 51.48439605], [-0.29528, 51.48439661], [-0.29527976, 51.48439715], [-0.29527942, 51.48439767], [-0.29526492, 51.48441746],
+            [-0.29526453, 51.48441793], [-0.29526406, 51.48441838], [-0.29526354, 51.4844188], [-0.29526295, 51.48441918], [-0.2952623, 51.48441953],
+            [-0.29526161, 51.48441984], [-0.29526087, 51.4844201], [-0.29523652, 51.48442789], [-0.29523571, 51.48442812], [-0.29523486, 51.48442829],
+            [-0.295234, 51.48442842], [-0.29523312, 51.48442849], [-0.29520351, 51.48442987], [-0.29520218, 51.48441875], [-0.29522998, 51.48441745],
+            [-0.29524997, 51.48441106], [-0.29526202, 51.48439462], [-0.29525677, 51.48437637], [-0.29523419, 51.48435759],
+            [-0.29518651, 51.48434675], [-0.29514949, 51.48434698], [-0.29514857, 51.48434695], [-0.29514766, 51.48434687],
+            [-0.29514677, 51.48434673], [-0.29514591, 51.48434653], [-0.29512522, 51.48434103], [-0.29513221, 51.48433077],
+            [-0.29515119, 51.48433582]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "sett"}
+    },
+    {
+      "type": "Feature",
+      "id": "under-hornbeams",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29496811, 51.48400595], [-0.29488609, 51.48403218], [-0.29508954, 51.48428024], [-0.29517156, 51.48425402], [-0.29496811, 51.48400595]]]
+      },
+      "properties": {"kind": "path", "surface": "earth"}
+    },
+    {
+      "type": "Feature",
       "id": "hornbeam-walk",
       "geometry": {
         "type": "Polygon",
         "coordinates": [[[-0.29493394, 51.48400374], [-0.29490831, 51.48401194], [-0.29512358, 51.48427441], [-0.29514921, 51.48426621], [-0.29493394, 51.48400374]]]
       },
-      "properties": {"kind": "path", "surface": "gravel"}
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "satyr-paving",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29515266, 51.48423885], [-0.29503987, 51.48427491], [-0.29506547, 51.48430612], [-0.29512955, 51.48428563],
+            [-0.29512102, 51.48427523], [-0.29516972, 51.48425966], [-0.29515266, 51.48423885]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "mount-path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29515652, 51.48428273], [-0.29515695, 51.48428315], [-0.29515731, 51.4842836], [-0.29515761, 51.48428406], [-0.29515785, 51.48428454],
+            [-0.29516588, 51.48430419], [-0.29516604, 51.48430469], [-0.29516613, 51.4843052], [-0.29516615, 51.48430572], [-0.29516609, 51.48430623],
+            [-0.29516596, 51.48430674], [-0.29516575, 51.48430723], [-0.29516547, 51.48430771], [-0.29516512, 51.48430818],
+            [-0.29514867, 51.48432758], [-0.29514813, 51.48432813], [-0.29513606, 51.48433906], [-0.29512136, 51.48433273],
+            [-0.29513314, 51.48432207], [-0.29514772, 51.48430486], [-0.29514095, 51.48428827], [-0.29512359, 51.48427273],
+            [-0.29513823, 51.48426635], [-0.29515652, 51.48428273]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "sett"}
     },
     {
       "type": "Feature",
@@ -276,8 +368,8 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "sage"}, {"plant": "geranium"}, {"plant": "lavender"}],
-        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+        "plants": [{"plant": "geranium", "height": 0.35}, {"plant": "sage", "height": 0.44999999999999996}, {"plant": "peony", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.85, "front": 298}
       }
     },
     {
@@ -289,8 +381,8 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "sage"}, {"plant": "peony"}, {"plant": "geranium"}],
-        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+        "plants": [{"plant": "sage", "height": 0.35}, {"plant": "peony", "height": 0.44999999999999996}, {"plant": "geranium", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.85, "front": 298}
       }
     },
     {
@@ -302,8 +394,8 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "geranium"}, {"plant": "sage"}, {"plant": "achillea"}],
-        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 118}
+        "plants": [{"plant": "geranium", "height": 0.35}, {"plant": "sage", "height": 0.44999999999999996}, {"plant": "achillea", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.85, "front": 118}
       }
     },
     {
@@ -315,8 +407,8 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "peony"}, {"plant": "sage"}, {"plant": "salvia"}],
-        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 118}
+        "plants": [{"plant": "peony", "height": 0.35}, {"plant": "sage", "height": 0.44999999999999996}, {"plant": "geranium", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.85, "front": 118}
       }
     },
     {
@@ -328,8 +420,8 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "sage"}, {"plant": "peony"}, {"plant": "geranium"}],
-        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+        "plants": [{"plant": "sage", "height": 0.35}, {"plant": "peony", "height": 0.44999999999999996}, {"plant": "geranium", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.85, "front": 298}
       }
     },
     {
@@ -341,8 +433,8 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "sage"}, {"plant": "geranium"}, {"plant": "lavender"}],
-        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 298}
+        "plants": [{"plant": "geranium", "height": 0.35}, {"plant": "sage", "height": 0.44999999999999996}, {"plant": "peony", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.85, "front": 298}
       }
     },
     {

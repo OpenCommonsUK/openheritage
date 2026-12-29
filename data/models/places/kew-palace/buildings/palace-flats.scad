@@ -10,12 +10,12 @@ BRICK = "brown-brick";  TILES = "clay-tile";
 
 openings() {
   house([-30.4, 0.2], [-24.3, 7.4], 11.1 - SEA, 12.9 - SEA, walls = BRICK, roof = TILES, overhang = 0.12);
-  // three sashes side by side
-  for (x = [-0.78, 0.78]) translate([-27.45 + x, 0.2, 8.55 - SEA]) opening("flat", 0.55, 1.75, fill = "sash-window", sides = "white-paint");
-  translate([-27.45, 0.2, 8.55 - SEA]) opening("flat", 0.9, 1.75, fill = "sash-window", sides = "white-paint");
+  // a wide window of three sashes
+  translate([-27.45, 0.2, 8.45 - SEA]) opening("flat", 2.7, 2, depth = 0.15, fill = "white-paint", sides = "white-paint");
   translate([-24.3, 5.9, 7.75 - SEA]) rotate(90) opening("flat", 0.9, 1.9, fill = "sash-window", sides = "white-paint", sill = "ashlar");
 }
-material("white-paint") translate([-27.45, 0.2, 0]) for (z = [8.45, 10.28]) box([-1.15, -0.08, z - SEA], [1.15, 0.02, z + 0.12 - SEA]);
+material("white-paint") translate([-27.45, 0.2, 0]) { box([-1.45, -0.1, 8.33 - SEA], [1.45, 0.1, 8.47 - SEA]); for (x = [-1.33, -0.5, 0.5, 1.33]) box([x - 0.07, -0.03, 8.4 - SEA], [x + 0.07, 0.1, 10.5 - SEA]); box([-1.4, -0.03, 10.4 - SEA], [1.4, 0.1, 10.52 - SEA]); }
+material("sash-window") for (w = [[-1.24, -0.6], [-0.4, 0.4], [0.6, 1.24]]) translate([-27.45, 0.3, 8.45 - SEA]) slab(0.02) translate([w[0], 0.05]) square([w[1] - w[0], 1.9]);
 material("blue-grey-paint") box([-30.5, -0.05, 10.95 - SEA], [-24.2, 0.15, 11.1 - SEA]);
 house([-34.5, 7.2], [-28, 13.4], 11 - SEA, 13.2 - SEA, walls = BRICK, roof = TILES, along = "y", overhang = 0.12);
 lean_to([-36.4, 0.2], [-30.3, 7.4], 8.9 - SEA, 12.1 - SEA, walls = BRICK, roof = TILES);

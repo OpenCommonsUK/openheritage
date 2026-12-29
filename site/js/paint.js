@@ -236,8 +236,9 @@ const P = {
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
   bluegrey: [2, 2, (g, n) => plain(g, n, '#4b6878', ['#58788a', '#3f5764'])],
-  verdigris: [2, 2, (g, n) => plain(g, n, '#6fae98', ['#83bfa9', '#5c9a86'])],
-  redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#b64c31', '#ae472d', '#bb5136', '#b24a30'], '#9c3f29', 24, 12)],
+  aluminium: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#c1c5c7', '#a3a7a9'])],
+  verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
+  redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#c9583b', '#c05136', '#ce5d40', '#c4553a'], '#af4a32', 24, 12)],
   brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#7d5f4b', '#6e5241', '#876752', '#74503f', '#80695a'], '#94846f', 24, 12)],
   brickwin: [
     'bay',

@@ -18,12 +18,12 @@ COLUMNS = [-5.8, -3.48, -1.16, 1.16, 3.48, 5.8];
 module west() translate([LONG[0], MIDDLE, 0]) rotate(-90) children();
 module east() translate([LONG[1], MIDDLE, 0]) rotate(90) children();
 module side(s) translate([(LONG[0] + LONG[1]) / 2, s < 0 ? WIDE[0] : WIDE[1], 0]) rotate(s < 0 ? 0 : 180) children();
-function under(x) = EAVES + (RIDGE - EAVES) * (1 - abs(x) / HALF) - 0.55;
+function under(x) = EAVES + (RIDGE - EAVES) * (1 - abs(x) / HALF) - 0.32;
 
 // The four windows and the door between the columns, and the windows in the gable
 module holes(gable = true) {
-  for (i = [0 : 4]) let (x = (COLUMNS[i] + COLUMNS[i + 1]) / 2) translate([x - 0.98, i == 2 ? 0 : 0.95]) square([1.96, i == 2 ? 4.65 : 3.7]);
-  if (gable) for (w = [[-0.8, 0.8], [1.35, 2.9], [-2.9, -1.35], [3.4, 4.6], [-4.6, -3.4]])
+  for (i = [0 : 4]) let (x = (COLUMNS[i] + COLUMNS[i + 1]) / 2) translate([x - 1.05, i == 2 ? 0 : 0.95]) square([2.1, i == 2 ? 5.6 : 4.65]);
+  if (gable) for (w = [[-0.9, 0.9], [1.3, 3.1], [-3.1, -1.3], [3.55, 5], [-5, -3.55]])
     polygon(concat([[w[0], EAVES + 0.15], [w[1], EAVES + 0.15], [w[1], max(EAVES + 0.2, under(w[1]))]], w[0] < 0 && w[1] > 0 ? [[0, under(0)]] : [], [[w[0], max(EAVES + 0.2, under(w[0]))]]));
 }
 module panes(wide, low, high, across, up) {
@@ -63,18 +63,23 @@ west() material(STONE) {
   box([-HALF - 0.2, -0.5, -0.5], [-0.95, 0.1, 0.6]);  box([0.95, -0.5, -0.5], [HALF + 0.2, 0.1, 0.6]);
   for (x = COLUMNS) translate([x, -0.12, 0]) {
     box([-0.42, -0.42, 0.55], [0.42, 0.42, 0.95]);
-    translate([0, 0, 0.95]) turned([[0.4, 0], [0.4, 0.12], [0.33, 0.2], [0.33, 1.6], [0.28, 3.3]], 18);
-    box([-0.42, -0.33, 4.22], [0.42, 0.33, 4.36]);
-    for (s = [-1, 1]) translate([s * 0.34, 0.33, 4.14]) rotate([90, 0, 0]) cylinder(r = 0.17, h = 0.66, $fn = 14);
+    translate([0, 0, 0.95]) turned([[0.4, 0], [0.4, 0.12], [0.33, 0.2], [0.33, 1.9], [0.28, 4.25]], 24);
+    box([-0.42, -0.33, 5.16], [0.42, 0.33, 5.3]);
+    for (s = [-1, 1]) translate([s * 0.34, 0.33, 5.08]) rotate([90, 0, 0]) cylinder(r = 0.17, h = 0.66, $fn = 14);
   }
-  box([-HALF - 0.05, -0.5, 4.36 + 0.24], [HALF + 0.05, 0.1, EAVES - 0.28]);
-  for (s = [-1, 1]) box([s * 6.75 - 0.42, -0.35, 0.5], [s * 6.75 + 0.42, 0.1, 4.7]);
+  box([-HALF - 0.05, -0.55, 5.3], [HALF + 0.05, 0.1, EAVES - 0.28]);
+  for (s = [-1, 1]) box([s * 6.75 - 0.42, -0.35, 0.5], [s * 6.75 + 0.42, 0.1, 5.35]);
 }
 for (e = [0, 1]) translate([e ? LONG[1] : LONG[0], MIDDLE, 0]) rotate(e ? 90 : -90) material(STONE) {
   box([-HALF - 0.4, -0.7, EAVES - 0.28], [HALF + 0.4, 0.1, EAVES - 0.02]);
   for (s = [-1, 1]) mirror([s < 0 ? 1 : 0, 0]) slab(0.1, 0.7) polygon([[HALF + 0.4, EAVES - 0.05], [HALF + 0.4, EAVES + 0.22], [0, RIDGE + 0.27], [0, RIDGE]]);
 }
-material("timber") west() box([-0.55, 0.25, 0], [0.55, 0.34, 0.9]);
+// The door in the middle, and two boxes of plants in front
+west() translate([0, 0.2, 0]) {
+  material("timber") slab(0.02, 0.1) difference() { translate([-0.75, 0]) square([1.5, 3.1]); for (x = [-0.6, 0.06]) { translate([x, 0.75]) square([0.54, 1.55]); translate([x, 2.5]) square([0.54, 0.45]); } }
+  material("timber") slab(0.02, 0.06) for (x = [-0.34, 0.32]) translate([x, 0.75]) square([0.03, 1.55]);
+}
+west() for (s = [-1, 1]) translate([s * 2.35, -1.6, 0]) { material("dark-timber") box([-1.2, -0.45, -0.2], [1.2, 0.45, 0.75]); material("hedge") hull() { box([-1.05, -0.35, 0.7], [1.05, 0.35, 0.95]); box([-0.6, -0.15, 1], [0.6, 0.15, 1.3]); } }
 material("paving") translate([LONG[0], WIDE[0], 0]) box([0.3, 0.3, -0.1], [26.9, 14, 0.03]);
 
 // The roof is glass on white bars

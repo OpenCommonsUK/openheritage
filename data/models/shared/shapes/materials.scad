@@ -1,5 +1,6 @@
 // The colour of each material. This file is written by `python3 -m pipeline tidy`.
 MATERIALS = [
+  ["aluminium", [0.701, 0.715, 0.722]],
   ["ashlar", [0.816, 0.774, 0.665]],
   ["balustrade", [0.816, 0.774, 0.665]],
   ["bare-rock", [0.561, 0.549, 0.518]],
@@ -49,7 +50,7 @@ MATERIALS = [
   ["thatch", [0.494, 0.441, 0.351]],
   ["timber", [0.506, 0.409, 0.293]],
   ["tracery-window", [0.347, 0.376, 0.417]],
-  ["verdigris", [0.396, 0.665, 0.593]],
+  ["verdigris", [0.435, 0.58, 0.518]],
   ["weathered-sandstone", [0.733, 0.627, 0.506]],
   ["weathered-stone", [0.766, 0.727, 0.625]],
   ["white-paint", [0.928, 0.912, 0.866]],

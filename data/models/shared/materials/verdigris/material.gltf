@@ -3,8 +3,8 @@
   "materials": [
     {
       "name": "verdigris",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.13, 0.4, 0.31, 1], "metallicFactor": 0, "roughnessFactor": 0.6},
-      "extras": {"description": "Copper that has turned green", "paint": "verdigris", "metres_per_repeat": [2, 2]}
+      "pbrMetallicRoughness": {"baseColorFactor": [0.159, 0.2961, 0.2307, 1], "metallicFactor": 0, "roughnessFactor": 0.7},
+      "extras": {"description": "Bronze or copper that has gone green in the weather, for statues and domes", "paint": "verdigris", "metres_per_repeat": [2, 2]}
     }
   ]
 }

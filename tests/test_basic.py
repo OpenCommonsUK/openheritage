@@ -333,6 +333,12 @@ def test_a_wall_that_openstreetmap_calls_brick_is_brick(survey):
     assert [made(wall="brick"), made(material="brick"), made(wall="dry_stone"), made()] == ["brick", "brick", "stone", "stone"]
 
 
+def test_a_wall_that_nobody_describes_is_made_like_the_buildings_round_it(survey):
+    line, heights = np.array([[10.0, 40], [90, 40]]), survey(lambda x, y: np.where(abs(y - 40) < 1, 2, 0))
+    made = lambda usual, **tags: measure._barrier(line, {"barrier": "wall", **tags}, heights, None, usual)[0][1]["material"]
+    assert [made("brick"), made("stone"), made("brick", wall="dry_stone")] == ["brick", "stone", "stone"]
+
+
 def test_a_building_that_is_not_on_openstreetmap_stands_where_it_is_told_to(clumber, tmp_path):
     folder = tmp_path / "clumber-park"
     shutil.copytree(clumber[0].folder, folder)

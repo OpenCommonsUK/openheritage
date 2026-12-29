@@ -12,8 +12,9 @@ TOP = 23.6 - SEA;
 ROOM = 4.9;        // radius of the round room
 ROOM_AT = 8.6;     // height of its middle
 SIZE = 0.66;       // length of one side of a cell
-ROD = 0.055;
-METAL = "lead";
+ROD = 0.045;
+GAP = 0.032;
+METAL = "aluminium";
 
 function stir(a, b, c) = let (s = sin(a * 127.1 + b * 311.7 + c * 74.7) * 437.58) s - floor(s) - 0.5;
 function node(c, r, k) = [-HALF + c * SIZE * 0.866 + stir(c, r, k) * 0.25,
@@ -22,16 +23,20 @@ function node(c, r, k) = [-HALF + c * SIZE * 0.866 + stir(c, r, k) * 0.25,
 COLUMNS = floor(2 * HALF / (SIZE * 0.866));
 ROWS = floor((TOP - BOTTOM) / (SIZE * 1.5));
 // a three-sided bar that stops just short of its neighbours, which keeps the file small
-module thin(a, b) { d = b - a; translate(a + d * 0.05 / norm(d)) rotate([0, acos(d[2] / norm(d)), atan2(d[1], d[0])]) cylinder(d = ROD * 1.5, h = norm(d) - 0.1, $fn = 3); }
+module thin(a, b) { d = b - a; translate(a + d * GAP / norm(d)) rotate([0, acos(d[2] / norm(d)), atan2(d[1], d[0])]) cylinder(d = ROD * 1.5, h = norm(d) - 2 * GAP, $fn = 3); }
 module rod(a, b, y) { m = (a + b) / 2; if (norm([m[0], y, (m[2] - ROOM_AT) * 0.85]) > ROOM) thin(a, b); }
+function flat(c, r) = let (n = node(c, r, 30)) [n[0], n[2] - BOTTOM - 6.6, n[1] * 0.3];
 module mesh(k, y) translate([0, y, 0]) for (r = [0 : ROWS], c = [0 : COLUMNS]) {
   if (c < COLUMNS) rod(node(c, r, k), node(c + 1, r, k), y);
   if (r < ROWS && (c + r) % 2 == 0) rod(node(c, r, k), node(c, r + 1, k), y);
 }
 material(METAL) {
   for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 10, -HALF + 1.2); mesh(a + 20, -HALF + 2.6); }
-  // the floor of the mesh, and rods that join the meshes
-  for (x = [-6 : 1.5 : 6], y = [-6 : 1.5 : 6]) { thin([x - 0.75, y, BOTTOM], [x + 0.75, y + 0.4, BOTTOM + 0.1]); thin([x, y - 0.75, BOTTOM], [x + 0.4, y + 0.75, BOTTOM + 0.1]); }
+  // the mesh under the floor, lying flat
+  for (r = [0 : 13], c = [0 : COLUMNS]) translate([0, 0, BOTTOM + 0.05]) {
+    if (c < COLUMNS) thin(flat(c, r), flat(c + 1, r));
+    if (r < 13 && (c + r) % 2 == 0) thin(flat(c, r), flat(c, r + 1));
+  }
   // the slender legs lean in groups of three
   for (a = [22.5 : 45 : 337.5]) rotate(a) for (s = [-0.5, 0, 0.5]) bar([5 + abs(s) * 0.5, s * 0.5, -0.5], [5.2, s * 2.2, BOTTOM + 0.3], 0.16);
   translate([0, 0, BOTTOM + 0.35]) cylinder(r = ROOM, h = 0.12, $fn = 32);

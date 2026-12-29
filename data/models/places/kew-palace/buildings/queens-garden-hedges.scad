@@ -71,30 +71,31 @@ part("front-beds") material("hedge") translate([0, 0, FRONT_GROUND - 0.3]) linea
 part("front-beds") for (c = [[-6.95, -53.1], [6.93, -53.45]]) translate([c[0], c[1], FRONT_GROUND]) material("hedge")
   for (i = [0 : 7]) translate([0, 0, 0.1 + i * 0.3]) rotate([4, 0, i * 45]) cylinder(r1 = 0.85 - i * 0.095, r2 = 0.72 - i * 0.095, h = 0.26, $fn = 10);
 
-// Low box round the beds on the floor of the sunken garden, with a clipped ball at each corner where the paths cross
+// Low box along the outer sides of the sunken garden's floor, with clipped balls where the paths cross
 SUNKEN = -0.35;
 part("sunken-box") translate([-1.3, -34.55, SUNKEN]) material("hedge") {
-  for (b = [[19, 29.6], [31.4, 41.8]]) linear_extrude(0.42) difference() {
-    translate([-21, b[0] - 0.1]) square([3.3, b[1] - b[0] + 0.2]);
-    translate([-20.7, b[0] + 0.2]) square([2.7, b[1] - b[0] - 0.4]);
-  }
-  for (x = [-20.8, -17.9], y = [29.5, 31.5]) translate([x, y, 0.55]) sphere(0.4, $fn = 12);
+  for (x = [-23.15, -15.65], y = [[15.8, 29.2], [31.6, 44]]) box([x - 0.2, y[0], -0.2], [x + 0.2, y[1], 0.42]);
+  for (x = [-22.9, -20.8, -17.9, -15.9], y = [29.1, 31.7]) translate([x, y, 0.33]) sphere(0.36, $fn = 14);
 }
 
 // ---- The mount: a mound carpeted in clipped hedging, with a spiral walk paved in setts up to the gazebo.
 // The laser gives the edge of the hedging, a step of about 0.7 m, and the curve of its top. The walk is OpenStreetMap's.
 MOUNT = [20.7, 25.95];
 MOUNT_TOP = 2.9;       // the top of the hedging in the middle
-MOUNT_EDGE = [[12.1, 20.6], [14.6, 18.4], [18.2, 17.2], [23, 17.6], [27, 19.4], [29.2, 22.4], [29.4, 26], [27.6, 29.4], [24, 32.2], [19.6, 32.4], [15.2, 31], [12.4, 27.6], [11.6, 24]];
-SPIRAL = [[20.6, 16.5], [20.6, 17.9], [18.7, 18.9], [16.3, 20.1], [13.7, 22.9], [13.2, 25.8], [13.9, 28.1], [15.8, 29.6], [17.7, 29.6], [19.6, 28.8]];
+MOUNT_EDGE = [[13.2, 11.7], [15.5, 11.5], [16.4, 12.6], [18, 12.9], [24, 12.2], [28.4, 14.6], [29.4, 19], [29.2, 22.4], [29.4, 26], [27.6, 29.4], [24, 32.2], [19.6, 32.4], [15.2, 31], [12.4, 27.6], [11.6, 24], [12.1, 20.6], [13.2, 18]];
+SPIRAL = [[16.2, 11.2], [15.9, 13.4], [16.4, 15.6], [18.4, 17], [19.7, 17.7], [18.7, 18.9], [16.3, 20.1], [13.7, 22.9], [13.2, 25.8], [13.9, 28.1], [15.8, 29.6], [17.7, 29.6], [19.6, 28.8]];
 EAST_WALK = [[21.1, 23.3], [23.5, 24.1], [27.6, 27], [31.4, 28.5]];
 SUMMIT = [[20.8, 28.7], [19, 28.4], [17.2, 27.9], [16.1, 26.4], [15.9, 25.1], [16.3, 23.9], [17.7, 23], [19.3, 22.7], [22.2, 22.8], [25.4, 24.6]];
-part("mount") material("hedge") intersection() {
-  translate([0, 0, -0.5]) linear_extrude(4) difference() {
-    polygon(MOUNT_EDGE);
-    polygon(SUMMIT);
-    along(SPIRAL, 1.3);
-    along(EAST_WALK, 1.3);
+module carpet() difference() {
+  polygon(MOUNT_EDGE);
+  polygon(SUMMIT);
+  along(SPIRAL, 1.3);
+  along(EAST_WALK, 1.3);
+}
+part("mount") material("hedge") {
+  intersection() {
+    translate([0, 0, -0.5]) linear_extrude(4) carpet();
+    translate([MOUNT[0], MOUNT[1], MOUNT_TOP - 5]) scale([22, 13, 5]) sphere(1, $fn = 96);
   }
-  translate([MOUNT[0], MOUNT[1], MOUNT_TOP - 5]) scale([22, 16, 5]) sphere(1, $fn = 96);
+  translate([0, 0, -0.5]) linear_extrude(1.05) carpet();
 }

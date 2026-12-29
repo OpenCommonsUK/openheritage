@@ -9,6 +9,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Name | File | Ids |
 | --- | --- | --- |
 | 1 and 2 Kew Cottages | [kew-cottages](buildings/kew-cottages.geojson) | [w1212388338](https://www.openstreetmap.org/way/1212388338), [w119092409](https://www.openstreetmap.org/way/119092409), [NHLE 1251793](https://historicengland.org.uk/listing/the-list/list-entry/1251793), [Q27082383](https://www.wikidata.org/wiki/Q27082383) |
+| Churchyard wall | [churchyard-wall](buildings/churchyard-wall.geojson) | [w864162388](https://www.openstreetmap.org/way/864162388) |
 | Davies Alpine House | [davies-alpine-house](buildings/davies-alpine-house.geojson) | [w55944786](https://www.openstreetmap.org/way/55944786), [Q120490829](https://www.wikidata.org/wiki/Q120490829) |
 | Garden house | [garden-house](buildings/garden-house.geojson) | [w119092415](https://www.openstreetmap.org/way/119092415) |
 | Gazebo on the mount | [garden-gazebo](buildings/garden-gazebo.geojson) | [w1212412239](https://www.openstreetmap.org/way/1212412239) |
@@ -26,6 +27,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Sundial | [sundial](buildings/sundial.geojson) | [n1351168556](https://www.openstreetmap.org/node/1351168556), [NHLE 1251794](https://historicengland.org.uk/listing/the-list/list-entry/1251794), [Q27082384](https://www.wikidata.org/wiki/Q27082384) |
 | The Hive | [the-hive](buildings/the-hive.geojson) | [w491130274](https://www.openstreetmap.org/way/491130274), [Q124784386](https://www.wikidata.org/wiki/Q124784386) |
 | The Orangery | [orangery](buildings/orangery.geojson) | [w4806023](https://www.openstreetmap.org/way/4806023), [Q17528068](https://www.wikidata.org/wiki/Q17528068) |
+| Wall by the river | [river-wall](buildings/river-wall.geojson) | [w944236578](https://www.openstreetmap.org/way/944236578), [w944236581](https://www.openstreetmap.org/way/944236581) |
 
 ## Former buildings
 

@@ -76,7 +76,7 @@
                 "$ref": "common.json#/$defs/osm"
               },
               "surface": {
-                "enum": ["gravel", "paving_stones", "brick", "sett", "asphalt", "earth", "woodchips", "wood"],
+                "enum": ["gravel", "pebblestone", "paving_stones", "brick", "sett", "asphalt", "earth", "woodchips", "wood"],
                 "description": "What a path is made of, in OpenStreetMap's words."
               },
               "plants": {

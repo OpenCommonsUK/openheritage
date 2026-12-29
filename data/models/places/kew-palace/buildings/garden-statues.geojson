@@ -41,7 +41,8 @@
       {"id": "satyr", "name": "Piping satyr"},
       {"id": "vase", "name": "Medici vase"},
       {"id": "pillar", "name": "Iron pillar"},
-      {"id": "armillary-sphere", "name": "Armillary sphere"}
+      {"id": "armillary-sphere", "name": "Armillary sphere"},
+      {"id": "sunken-steps", "name": "Steps to the sunken garden"}
     ]
   }
 }
