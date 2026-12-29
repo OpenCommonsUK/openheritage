@@ -16,8 +16,10 @@ float w(vec2 p){ return n(p*vec2(.55,.8))*.5+n(p*vec2(1.7,1.3)+7.)*.3+n(p*.06)*1
 #else
 float w(vec2 p){ return n(p*vec2(.55,.8))*.5+n(p*vec2(1.7,1.3)+7.)*.3+n(p*.06)*1.2; }
 #endif
-void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.0035); vec2 e=vec2(.25,0.); float a=w(vP.xy); vec3 N=normalize(vec3((a-w(vP.xy+e))*k/.25*1.2,(a-w(vP.xy+e.yx))*k/.25*1.2,1.));
-  float f=.03+.97*pow(1.-max(dot(N,v),0.),5.); vec3 r=reflect(-v,N); vec3 sky=mix(vec3(.74,.82,.87),vec3(.38,.55,.72),clamp(r.z*1.3,0.,1.)); float s=pow(max(dot(r,uSun),0.),240.)*1.6+pow(max(dot(r,uSun),0.),24.)*.10;
+void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.0035)*(1.-.8*smoothstep(400.,1800.,d)); vec2 e=vec2(.25,0.); float a=w(vP.xy); vec3 N=normalize(vec3((a-w(vP.xy+e))*k/.25*1.2,(a-w(vP.xy+e.yx))*k/.25*1.2,1.));
+  float f=.03+.97*pow(1.-max(dot(N,v),0.),5.); vec3 r=reflect(-v,N); vec3 sky=mix(vec3(.74,.82,.87),vec3(.38,.55,.72),clamp(r.z*1.3,0.,1.)); 
+  // From far off each ripple is smaller than a pixel, so the sun is a soft sheen. A sharp one was a white disc, or a lake like snow.
+  float far=smoothstep(250.,1100.,d), up=max(dot(r,uSun),0.), s=pow(up,mix(240.,60.,far))*mix(1.6,.22,far)+pow(up,24.)*.10;
 #ifdef SEA
   float past=max(abs(vAt.x-.5),abs(vAt.y-.5))-.5; // beyond the place nobody measured, and the edge would be drawn out as stripes
   float deep=mix(texture(uDepth,vAt).r,1.,smoothstep(-.012,0.,past))*DEEPEST, near=1.-smoothstep(250.,1500.,d);
