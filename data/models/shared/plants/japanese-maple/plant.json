@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "vernacularName": "Japanese maple, with red leaves",
+  "scientificName": "Acer palmatum",
+  "group": "tree",
+  "form": "shrub",
+  "leaf": "broad",
+  "colours": {"spring": "#a04a38", "summer": "#7d3a31", "autumn": "#c4452a", "winter": null},
+  "bark": "#6a5a50"
+}

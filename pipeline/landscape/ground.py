@@ -27,7 +27,7 @@ MEANING = {
     "asphalt": ("asphalt", "paved", "chipseal", "concrete"),
     "gravel": ("compacted", "gravel", "fine_gravel", "unpaved", "pebblestone"),
     "dirt": ("dirt", "ground", "earth", "mud"),
-    "sett": ("sett", "paving_stones", "cobblestone"),
+    "sett": ("sett", "paving_stones", "cobblestone", "stone"),
     "wood": ("wood",),
     "grass": ("grass",),
 }
@@ -52,10 +52,10 @@ def run(job):
         np.load(job.work / "trees.npz"),
     )
     satellite = seasons["spring"] * 0.5 + seasons["summer"] * 0.5
-    surfaces = _surfaces(osm, straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent))
+    laid = surfaces(osm, straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent))
     for name, box, size, laser in (("whole", job.extent, 1, "laser.npz"), ("core", job.core, 0.5, "laser-core.npz")):
         survey = dict(np.load(job.work / laser))
-        painted, wood, water = _painted(job, osm, surfaces, satellite, survey, box, size)
+        painted, wood, water = _painted(job, osm, laid, satellite, survey, box, size)
         if (path := job.downloads / "aerial" / f"{name}.tif").exists():
             photo, shown = _photo(path, size, painted, survey["ground"])
             if "sea" in job.settings:
@@ -222,27 +222,34 @@ def straightened(osm, brightness, box):
     return found
 
 
-def _surfaces(osm, moved):
+def surfaces(osm, moved):
     """Roads, paths and car parks as shapes, by what they are made of. `moved` has better lines for some roads."""
     found = {surface: [] for surface in SURFACES}
+    for square in (name for name, tags in osm.tags.items() if name[0] == "r" and tags.get("highway") in WIDTHS):
+        found.get(_made_of(osm.tags[square], "gravel"), []).append(osm.area(square))
     for way in osm.ways:
         tags = osm.tags[way]
         road, area = tags.get("highway"), osm.closed(way) and (tags.get("area") == "yes" or "area:highway" in tags)
         if tags.get("amenity") == "parking" and osm.closed(way):
-            made_of = next((name for name, words in MEANING.items() if tags.get("surface") in words), "gravel")
-            found.get(made_of, []).append(osm.area(way))  # one of grass is left as it is
+            found.get(_made_of(tags, "gravel"), []).append(osm.area(way))  # one of grass is left as it is
         elif area and (road or "area:highway" in tags):
-            found["gravel"].append(osm.area(way))
+            usual = "asphalt" if (road or tags["area:highway"]) in ROADS else "gravel"
+            found.get(_made_of(tags, usual), []).append(osm.area(way))
         elif tags.get("railway") in RAILWAYS and not tags.get("bridge") and not tags.get("tunnel"):
             found["ballast"].append(LineString(osm.line(way)).buffer(RAILWAYS[tags["railway"]] / 2))
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":
-            surface = next((name for name, words in MEANING.items() if tags.get("surface") in words), USUAL.get(road, "asphalt"))
+            surface = _made_of(tags, USUAL.get(road, "asphalt"))
             if surface in found:
                 line = moved.get(way, osm.line(way))
                 # A lane that met the road where it was drawn is taken on to where it is.
                 ends = [line] + [[drawn, now] for drawn, now in _joints(osm, way, moved) if way not in moved]
                 found[surface] += [LineString(part).buffer(_width(tags) / 2, cap_style="round") for part in ends]
     return found
+
+
+def _made_of(tags, usual):
+    """The surface that OpenStreetMap gives, or the usual one if it gives none that is known."""
+    return next((name for name, words in MEANING.items() if tags.get("surface") in words), usual)
 
 
 def _joints(osm, way, moved):
@@ -300,7 +307,9 @@ def _crowns(job, picture, ground, crowns, water, trees, box, size):
     near = (trees["x"] > box[0] - 10) & (trees["x"] < box[2] + 10) & (trees["y"] > box[1] - 10) & (trees["y"] < box[3] + 10)
     if not near.any():  # such as a core on an open headland
         return picture
-    leaves = np.array([colour(plants[kind]["colours"]["summer"] or plants[kind]["bark"]).ravel() for kind in trees["kinds"].tolist()], "f4")
+    leaves = np.array(
+        [colour(plants[kind]["colours"]["summer"] or plants[kind]["bark"]).ravel() for kind in trees["kinds"].tolist()], "f4"
+    )
     tint = 1 + 0.09 * np.random.default_rng(4).normal(0, 1, (near.sum(), 1)).astype("f4")
     colours = leaves[trees["kind"][near]] * tint
     high = crowns > 1.6

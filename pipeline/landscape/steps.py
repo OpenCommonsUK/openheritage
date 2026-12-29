@@ -66,10 +66,10 @@ STEPS = {
     "trees": Step(
         "find every tree and give it a kind",
         after=("fetch", "satellite", "laser"),
-        settings=("water", "planting"),
+        settings=("water", "planting", "no_tree"),
         files=("gardens/*", "woods.geojson", *DRAWN),
         shared=("plants", "parts", "materials"),
-        code=("gardens", "woods", "../scene", "../mesh", "../shapes"),
+        code=("gardens", "ground", "woods", "../scene", "../mesh", "../shapes"),
     ),
     "ground": Step(
         "paint the ground",
@@ -83,8 +83,8 @@ STEPS = {
         "cut the ground into tiles for the map",
         after=("fetch", "satellite", "country", "laser", "ground"),
         settings=("water", "sea", "jumps"),
-        files=("gardens/*", "rocks.geojson"),
-        code=("gardens", "ground", "rocks", "cliffs", "jumps"),
+        files=("gardens/*", "rocks.geojson", "buildings/*"),
+        code=("gardens", "ground", "rocks", "cliffs", "jumps", "../outline"),
     ),
     "rocks": Step(
         "find the height and colour of every stone, and of the cliffs",
@@ -95,7 +95,7 @@ STEPS = {
     "features": Step(
         "write the plants, water, paths, walks and listings",
         after=("fetch", "laser", "trees"),
-        settings=("walks", "water", "sea"),
+        settings=("walks", "water", "water_reach", "water_colour", "without_reeds", "sea"),
         files=("gardens/*", *DRAWN),
         shared=("plants",),
         code=("gardens", "trees"),

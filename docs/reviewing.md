@@ -21,13 +21,14 @@ The report is made without any key, by [review.yml](../.github/workflows/review.
 
 The check covers the format, licences, sizes and ids. These need a person.
 
-1. **Does it look like the building?** The pull request should have a picture of each thing on the map beside its photograph, as [the recipe](recipe.md#6-set-it-beside-its-photographs) asks. If you can see at once what is wrong, send it back, even if the pull request admits it. Compare the pictures in the report too. To turn a model round, download `preview` from the same run and open its page.
-2. **Is it honest?** `how` and `evidence` should match what the sources could really show. A neat model with no guesses and no survey deserves a question.
-3. **Are the sources real and open?** Open one or two of them.
-4. **Are the words fit to publish?** They should be in the contributor's own words, plain, and in British English.
-5. **Does it agree with the survey?** For a place with a laser survey, the pull request should explain every ✗ in the report.
-6. **Is it one place?** Shared materials, parts, schemas and code should come separately.
-7. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
+1. **Is everything shown?** The pull request should have a screenshot of the whole place and one of each building that it draws or changes. Ask for any that is missing before you read on.
+2. **Does it look like the building?** The pull request should have a picture of each thing on the map beside its photograph, as [the recipe](recipe.md#6-set-it-beside-its-photographs) asks. If you can see at once what is wrong, send it back, even if the pull request admits it. Compare the pictures in the report too. To turn a model round, download `preview` from the same run and open its page.
+3. **Is it honest?** `how` and `evidence` should match what the sources could really show. A neat model with no guesses and no survey deserves a question.
+4. **Are the sources real and open?** Open one or two of them.
+5. **Are the words fit to publish?** They should be in the contributor's own words, plain, and in British English.
+6. **Does it agree with the survey?** For a place with a laser survey, the pull request should explain every ✗ in the report.
+7. **Is it one place?** Shared materials, parts, schemas and code should come separately.
+8. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
 
 ## After merging a new place
 

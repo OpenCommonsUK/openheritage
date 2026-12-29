@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "dark-brick",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.117, 0.0723, 0.0561, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Old brick darkened to a dull brown", "paint": "darkbrick", "metres_per_repeat": [2.7, 1.8]}
+    }
+  ]
+}

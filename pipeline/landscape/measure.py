@@ -379,6 +379,10 @@ def _roof(corners, back, read):
     _, shape, along, eaves, rise, off = best
     if not LOWEST <= min(eaves, eaves + rise) - level or max(eaves, eaves + rise) - level > TALLEST:
         return None
+    climbs = {"x": wide, "y": long} if shape == "gabled" else {"x": long, "y": wide}
+    run = climbs.get(along, min(long, wide))
+    if _is_a_tree(shape, abs(rise), run, off):
+        return None
     return {
         "shape": shape,
         "along": along,
@@ -388,6 +392,14 @@ def _roof(corners, back, read):
         "rise": rise,
         "over": (x, y, off, surface),
     }
+
+
+def _is_a_tree(shape, rise, across, off):
+    """Whether a roof is too steep for its shape and few of the heights lie on it, as when a tree hangs over the building."""
+    on_it = float((abs(off) < 0.6).mean())
+    if shape == "skillion":
+        return rise > 5 or (rise > 2.5 and (rise > across or on_it < 0.4))
+    return rise > 0.95 * across and on_it < 0.5
 
 
 def _fitted(up, surface, built):

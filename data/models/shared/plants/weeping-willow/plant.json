@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "vernacularName": "Weeping willow",
+  "scientificName": "Salix × sepulcralis",
+  "group": "tree",
+  "form": "willow",
+  "leaf": "spray",
+  "colours": {"spring": "#a8a83e", "summer": "#7d9440", "autumn": "#a99b3f", "winter": null},
+  "bark": "#645748"
+}

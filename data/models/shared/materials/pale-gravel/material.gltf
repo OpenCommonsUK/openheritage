@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "pale-gravel",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4851, 0.3968, 0.2623, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Fine pale gravel, for paths", "paint": "palegravel", "metres_per_repeat": [2, 2]}
+    }
+  ]
+}

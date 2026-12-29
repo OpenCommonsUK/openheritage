@@ -128,7 +128,7 @@ print("\\n".join(names))
     opened = set()
     for name in run(ROOT, "-c", watch).splitlines():
         name = re.sub(r"__pycache__/(\w+)\.cpython.*", r"\1.py", str(ROOT / name))
-        if name.startswith(f"{ROOT}/") and not name.startswith((f"{ROOT}/build/", f"{ROOT}/.git/")):
+        if name.startswith(f"{ROOT}/") and not name.startswith((f"{ROOT}/build/", f"{ROOT}/.git/", f"{ROOT}/.venv/")):
             opened.add(ROOT / name)
     counted = {*changed.code("build.py"), *changed.shared("giants-causeway"), *(PLACES / "giants-causeway").rglob("*")}
     lists = {ROOT / "data" / name for name in ("places.geojson", "organisations.json", "sources.json")}  # only its own lines

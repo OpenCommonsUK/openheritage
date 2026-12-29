@@ -82,9 +82,20 @@ class Osm:
 
     def drawn_water(self, settings, box):
         """The lakes and rivers that a place's settings name, each cut off at the edge of the box."""
+        return [shape for shape, _ in self.water_levels(settings, box)]
+
+    def water_levels(self, settings, box):
+        """The same shapes, each with its height where the settings give one. A river that is only mapped as a line comes with
+        its width. Where a line runs over other water, that is what is drawn, because water can be seen through."""
         names = settings.get("water", [])
-        shapes = [self.area(name).intersection(rectangle(*box)) for name in ([names] if isinstance(names, str) else names)]
-        return [shape for shape in shapes if not shape.is_empty]
+        names = [{"osm": name} if isinstance(name, str) else name for name in ([names] if isinstance(names, str) else names)]
+        found = [(self.area(name["osm"]), name.get("level")) for name in names if "width" not in name]
+        for name in names:
+            if "width" in name:
+                line = LineString(self.line(name["osm"])).buffer(name["width"] / 2)
+                found.append((line.difference(unary_union([shape for shape, _ in found])), name.get("level")))
+        found = [(shape.intersection(rectangle(*box)), level) for shape, level in found]
+        return [(shape, level) for shape, level in found if not shape.is_empty]
 
     def water(self):
         """Lakes, ponds and rivers. A river that is only mapped as a line is drawn 4.4 m wide."""
