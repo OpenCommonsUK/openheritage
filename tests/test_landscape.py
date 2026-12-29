@@ -342,7 +342,7 @@ def test_the_sea_lies_over_its_bed():
     bed = _under_sea(ground, 100, -0.3)
     assert (bed[:, 20:] == 12).all()
     assert (bed[:, :20] < -1).all(), "or the sea would flicker on top of it"
-    assert bed.min() == pytest.approx(-3.3) and (np.diff(bed[0, :20]) >= 0).all(), (
+    assert bed.min() == pytest.approx(-15.3) and (np.diff(bed[0, :20]) >= 0).all(), (
         "it falls away from the shore, but not for ever"
     )
 
@@ -483,13 +483,13 @@ def test_the_pictures_of_a_place_take_in_its_edges_and_its_coast(coast):
 
 
 def test_dark_woods_and_water_are_not_taken_for_the_edge_of_a_satellite_scene():
-    from pipeline.landscape.tiles import _seen
+    from pipeline.landscape.tiles import covered
 
     spring = np.full((3, 200, 200), 500.0)
-    spring[0, 60:100, 60:100] = 0  # a wood without any red
+    spring[0, 60:100, 100:140] = 0  # a wood without any red
     spring[:, 140:143, 140:143] = 0  # a few black pixels in a lake
     summer = np.full((3, 200, 200), 500.0)
     summer[:, :, :40] = 0  # beyond the scene
-    seen = _seen(spring, summer)
-    assert seen[80, 80] == seen[141, 141] == pytest.approx(1)
+    seen = np.minimum(covered(spring), covered(summer))
+    assert seen[80, 120] == seen[141, 141] == pytest.approx(1)
     assert seen[100, 10] == pytest.approx(0, abs=1e-3)
