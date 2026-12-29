@@ -44,7 +44,7 @@ export function contribute(all, bar, url) {
 <ol class="steps">
 <li>
 <h3>Choose a place</h3>
-<p>Pick one that you know, and a small one if it's your first. No idea? Skip this, and your agent will suggest something, or look through ${link(`${GIT}/issues?q=is%3Aissue+state%3Aopen`, 'what needs doing')}.</p>
+<p>Pick one that you know, and a small one if it's your first. No idea? Skip this, and your agent will suggest something, or see <a href="#issues">what needs doing</a>.</p>
 <form action="/contribute" class="search" role="search">
   <input type="search" name="place" value="${escaped(place?.name || asked)}" placeholder="Which place?" aria-label="Which place?" autocomplete="off" />
   <button type="submit">Choose</button>
@@ -79,6 +79,14 @@ ${place || !asked ? block(prompt(place), 'wrap') : '<p>Choose a place first, or 
 <li>“Which photograph shows that?”</li>
 <li>“Get a fresh agent to compare it with the photographs.”</li>
 <li>“Read the review on my pull request and put it right.”</li>
+</ul>
+
+<h2 id="issues">Help with what needs doing</h2>
+<p>Our ${link(`${GIT}/issues?q=is%3Aissue+state%3Aopen`, 'open issues on GitHub')} list what still looks wrong or is missing, place by place.</p>
+<ul>
+<li><b>Fix one thing.</b> Pick a line from an issue, and give your agent the prompt above with a link to the issue. One line makes a good first pull request.</li>
+<li><b>Tell us what you know.</b> If you've been to the place, comment on its issue with what you saw.</li>
+<li><b>Add a photograph.</b> Many faults are guesses that one good photograph would settle. Put it on ${link('https://commons.wikimedia.org/wiki/Special:UploadWizard', 'Wikimedia Commons')} and link to it from the issue.</li>
 </ul>
 
 <h2 id="correct">Tell us about a mistake</h2>
