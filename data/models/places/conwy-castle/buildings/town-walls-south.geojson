@@ -17,7 +17,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the slits are, and the sizes of the arches", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8306572, 53.2799706], "zoom": 17.4, "pitch": 63, "bearing": 15}
+    "view": {"center": [-3.8306572, 53.2799706], "zoom": 17.4, "pitch": 63, "bearing": 15},
+    "photos": ["commons-136085582", "commons-168348348"]
   },
   "model": {"file": "town-walls-south.scad", "turn": 0}
 }

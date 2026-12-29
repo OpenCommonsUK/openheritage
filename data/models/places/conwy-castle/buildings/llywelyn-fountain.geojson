@@ -20,7 +20,7 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8305668, 53.2806642], "zoom": 20.5, "pitch": 70, "bearing": -150},
+    "view": {"center": [-3.8305668, 53.2806642], "zoom": 20.6, "pitch": 50, "bearing": -110},
     "photos": ["commons-72248667"]
   },
   "model": {"file": "llywelyn-fountain.scad", "turn": 0}

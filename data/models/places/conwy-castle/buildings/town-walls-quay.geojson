@@ -18,7 +18,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the slits are, and the sizes of the arches", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.828126, 53.282167], "zoom": 17.7, "pitch": 66, "bearing": 215}
+    "view": {"center": [-3.828126, 53.282167], "zoom": 17.7, "pitch": 66, "bearing": 215},
+    "photos": ["commons-14221275", "commons-156581909"]
   },
   "model": {"file": "town-walls-quay.scad", "turn": 0}
 }

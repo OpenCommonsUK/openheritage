@@ -17,7 +17,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the slits are, and the size of the arch", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.832705, 53.2801549], "zoom": 18.9, "pitch": 66, "bearing": 70}
+    "view": {"center": [-3.832705, 53.2801549], "zoom": 18.9, "pitch": 66, "bearing": 70},
+    "photos": ["commons-124897834", "commons-121336341"]
   },
   "model": {"file": "upper-gate.scad", "turn": 0}
 }

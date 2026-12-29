@@ -18,7 +18,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the windows and doorways are", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8251886, 53.2801174], "zoom": 18.4, "pitch": 62, "bearing": -70}
+    "view": {"center": [-3.8251886, 53.2801174], "zoom": 18.4, "pitch": 62, "bearing": -70},
+    "photos": ["commons-14229490", "commons-14229497"]
   },
   "model": {"file": "inner-ward.scad", "turn": 0}
 }

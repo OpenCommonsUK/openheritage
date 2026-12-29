@@ -19,7 +19,7 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is plain, because no photograph shows it"}
     },
-    "view": {"center": [-3.8284608, 53.2815776], "zoom": 19.8, "pitch": 66, "bearing": 225},
+    "view": {"center": [-3.8284916, 53.281595], "zoom": 20.1, "pitch": 50, "bearing": 225},
     "photos": ["commons-130779787", "commons-72937633"]
   },
   "model": {"file": "aberconwy-house.scad", "turn": 129}

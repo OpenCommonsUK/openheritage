@@ -19,7 +19,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the windows and doorways are", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8259362, 53.280061], "zoom": 18.2, "pitch": 60, "bearing": -15}
+    "view": {"center": [-3.8259362, 53.280061], "zoom": 18.2, "pitch": 60, "bearing": -15},
+    "photos": ["commons-14567895", "commons-133976025"]
   },
   "model": {"file": "outer-ward.scad", "turn": 0}
 }

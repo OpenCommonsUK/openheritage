@@ -5,17 +5,23 @@ use <openheritage-1.scad>
 WIDE = 1.85;
 DEEP = 3;
 
+EAVES = 3.5;
+
+module hole(x, z, w, h, fill) translate([x, 0, z]) opening("flat", w, h, depth = 0.12, fill = fill, sides = "red-paint");
+
 openings() {
   material("red-paint") {
-    box([-WIDE / 2, 0, -0.5], [WIDE / 2, DEEP, 3.3]);
-    translate([-WIDE / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(WIDE) polygon([[0, 3.2], [DEEP, 3.2], [DEEP, 4.5]]);
+    box([-WIDE / 2, 0, -0.5], [WIDE / 2, DEEP, EAVES]);
+    translate([-WIDE / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(WIDE) polygon([[0, EAVES], [DEEP, EAVES], [DEEP, EAVES + 1.3]]);
   }
-  translate([-0.38, 0, 0.05]) opening("flat", 0.72, 1.75, depth = 0.1, fill = "red-paint", sides = "white-paint", ring = "white-paint", ring_width = 0.07);
-  translate([0.48, 0, 0.75]) opening("flat", 0.6, 0.85, depth = 0.08, fill = "window-glass", sides = "white-paint", ring = "white-paint", ring_width = 0.06, sill = "white-paint");
-  translate([0.05, 0, 2.25]) opening("flat", 0.85, 0.65, depth = 0.08, fill = "window-glass", sides = "white-paint", ring = "white-paint", ring_width = 0.06, sill = "white-paint");
+  hole(-0.28, 0.05, 0.65, 1.7, "dark-timber");
+  hole(0.47, 1.2, 0.32, 0.52, "sash-window");
+  hole(0, 2.6, 0.55, 0.72, "sash-window");
 }
-material("slate") translate([-WIDE / 2 - 0.05, 0, 0]) rotate([90, 0, 90]) linear_extrude(WIDE + 0.1)
-  polygon([[-0.15, 3.15], [-0.15, 3.25], [DEEP, 4.65], [DEEP, 4.5]]);
-translate([0.65, DEEP - 0.5, 4]) chimney([0.55, 0.55], 1.5, stone = "brick", pots = 1);
+// The sign with its name
+material("white-paint") box([-0.25, -0.04, 1.88], [0.5, 0, 2.45]);
+material("slate") translate([-WIDE / 2 - 0.05, 0, 0]) rotate([90, 0, 90]) linear_extrude(WIDE + 0.05)
+  polygon([[-0.15, EAVES - 0.05], [-0.15, EAVES + 0.05], [DEEP, EAVES + 1.45], [DEEP, EAVES + 1.3]]);
+translate([0.6, DEEP - 0.5, EAVES + 0.8]) chimney([0.55, 0.55], 1.5, stone = "brick", pots = 1);
 // The wall of a cottage that used to stand next door
-material("rubble") box([-WIDE / 2 - 0.5, -0.05, -0.5], [-WIDE / 2, DEEP, 3.9]);
+material("rubble") box([-WIDE / 2 - 0.5, -0.05, -0.5], [-WIDE / 2, DEEP, 4.2]);

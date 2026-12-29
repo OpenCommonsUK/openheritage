@@ -18,7 +18,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "How the gate looks", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8264927, 53.2800974], "zoom": 19, "pitch": 60, "bearing": 70}
+    "view": {"center": [-3.8264927, 53.2800974], "zoom": 19, "pitch": 60, "bearing": 70},
+    "photos": ["commons-108195831", "commons-14219613"]
   },
   "model": {"file": "west-barbican.scad", "turn": 0}
 }

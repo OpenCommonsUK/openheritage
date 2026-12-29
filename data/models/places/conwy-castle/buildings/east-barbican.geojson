@@ -18,7 +18,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "How the wall looks", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8247862, 53.2801775], "zoom": 19, "pitch": 60, "bearing": -95}
+    "view": {"center": [-3.8247862, 53.2801775], "zoom": 19, "pitch": 60, "bearing": -95},
+    "photos": ["commons-138073785"]
   },
   "model": {"file": "east-barbican.scad", "turn": 0}
 }

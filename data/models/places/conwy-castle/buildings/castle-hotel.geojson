@@ -22,7 +22,7 @@
       "start_date": {"basis": "recorded", "sources": ["cadw-list"]},
       "architect": {"basis": "recorded", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8289617, 53.2813631], "zoom": 19.3, "pitch": 60, "bearing": 216},
+    "view": {"center": [-3.8289605, 53.2813361], "zoom": 19.5, "pitch": 42, "bearing": 140},
     "photos": ["commons-126605911", "commons-72245532", "commons-140857336"]
   },
   "model": {"file": "castle-hotel.scad", "turn": 36.4}

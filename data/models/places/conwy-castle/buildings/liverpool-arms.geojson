@@ -18,7 +18,7 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "view": {"center": [-3.8280741, 53.282006], "zoom": 19.6, "pitch": 62, "bearing": -50},
+    "view": {"center": [-3.8280741, 53.282006], "zoom": 19.8, "pitch": 60, "bearing": 220},
     "photos": ["commons-191811889", "commons-177963953"]
   },
   "model": {"file": "liverpool-arms.scad", "turn": 129.8}
