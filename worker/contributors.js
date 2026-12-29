@@ -1,5 +1,5 @@
 // /contributors: who has added places or changed the site, most places first. pipeline/contributors.py makes the data.
-import { about, breadcrumb, escaped, jsonLink, layout, link } from './layout.js';
+import { about, escaped, jsonLink, layout, link } from './layout.js';
 
 const NAMED = 4; // the most places to name for each person. Their number is beside it
 const count = (n) => n.toLocaleString('en-GB');
@@ -19,8 +19,7 @@ export function contributors({ contributors: people }, bar) {
   const path = '/contributors';
   const title = 'Contributors';
   const description = 'The people who have added places to OpenHeritage or changed the site, with how much each has done.';
-  const main = `${breadcrumb([])}
-<div class="index-layout">
+  const main = `<div class="index-layout">
 <div>
 <h1>${title}</h1>
 <p class="lede">The people who have added places to OpenHeritage or changed the site.</p>

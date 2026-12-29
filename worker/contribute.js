@@ -1,7 +1,7 @@
 // /contribute: how to add a place or correct one. What a contribution needs is only in the repository's guides, which this links to.
 import { search } from './list.js';
 import { versioned } from './files.js';
-import { about, block, breadcrumb, escaped, layout, link } from './layout.js';
+import { about, block, escaped, layout, link } from './layout.js';
 
 const GIT = 'https://github.com/OpenCommonsUK/openheritage';
 const guide = (path) => `${GIT}/blob/main/${path}`;
@@ -36,8 +36,7 @@ export function contribute(all, bar, url) {
 
   const title = 'Contribute';
   const description = 'Help to put heritage places on the map in 3D. You choose and look, and your AI agent does the drawing.';
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">Help to put heritage places on the map in 3D. You choose a place and say what looks wrong. Your AI agent does the drawing.</p>
 <div class="reference contribute">
 <h2 id="agent">Make something with your agent</h2>
