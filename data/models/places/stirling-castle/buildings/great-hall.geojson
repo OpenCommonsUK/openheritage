@@ -26,7 +26,7 @@
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-54664260", "commons-153602178", "commons-109103679"],
+    "photos": ["commons-54664260", "commons-153602178"],
     "view": {"center": [-3.94777945, 56.12404758], "zoom": 18.2, "pitch": 66, "bearing": -60}
   },
   "model": {"file": "great-hall.scad", "turn": 11.82}
