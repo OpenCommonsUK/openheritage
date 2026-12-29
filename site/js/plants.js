@@ -96,6 +96,8 @@ const CROWN = {
     ...ring(2, 0.6, 0.56, 0.28, 0.06, 0.9),
   ],
   shrub: () => [[0, 0, 0.52, 0.66, 0.42], ...ring(5, 0.55, 0.42, 0.44, 0.34), ...ring(3, 0.3, 0.7, 0.4, 0.28)],
+  // A weeping willow: a round head, and long curtains that hang nearly to the ground
+  willow: () => [[0, 0, 0.76, 0.6, 0.22], ...ring(6, 0.42, 0.72, 0.42, 0.2), ...ring(11, 0.76, 0.42, 0.22, 0.34)],
   goblet: () => [[0, 0, 0.72, 0.4, 0.18], ...ring(6, 0.62, 0.66, 0.36, 0.18)],
   yew: () => [
     [0, 0, 0.34, 0.92, 0.32],
@@ -116,7 +118,7 @@ function ring(n, r, z, br, bz, o = 0) {
   });
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
-const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open'];
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow'];
 const ASP = {
   weeping: 1.7,
   column: 4.8,
@@ -128,6 +130,7 @@ const ASP = {
   pine: 4,
   shrub: 1.6,
   goblet: 1.8,
+  willow: 2,
   yew: 2,
   spruce: 4.4,
   cedar: 1.8,
@@ -140,6 +143,7 @@ const BARE = {
   birch: { first: 0.26, leader: 0.88, limbs: 13, rise: 0.6, far: 'bare-tall' },
   open: { first: 0.2, leader: 0.7, limbs: 13, rise: 0.45, far: 'bare-round' },
   lime: { first: 0.27, leader: 0.9, limbs: 17, rise: 0.72, far: 'bare-tall', burr: true },
+  willow: { first: 0.28, leader: 0.7, limbs: 13, rise: 0.5, far: 'bare-round' },
   goblet: { first: 0.3, leader: 0.42, limbs: 7, rise: 0.5, far: 'bare-round' },
   shrub: { first: 0, leader: 0.06, limbs: 9, rise: 0.7, far: 'bare-shrub' },
   weeping: { first: 0.5, leader: 0.8, limbs: 12, rise: 0.12, far: 'bare-round' },
@@ -379,16 +383,17 @@ function tree(form, lod) {
           return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
         }),
       ),
-    girth = { goblet: 0.09, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
+    girth = { goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
   if (BARE[form]) bare(S, form, lod, wide, girth);
+  const fork = form === 'willow' ? 0.36 : low; // where its limbs begin
   if (lod < 2 && woody) {
     const r = girth,
       bend = (rnd() - 0.5) * (form === 'open' ? 0.3 : 0.08),
-      top = V(bend, bend * 0.6, low + 0.22);
-    S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, low * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * 0.22, lod ? 4 : 7);
+      top = V(bend, bend * 0.6, fork + 0.22);
+    S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, fork * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * 0.22, lod ? 4 : 7);
     if (!lod)
       for (const b of B.slice(1)) {
-        const s = V(bend * 0.6, 0, low * (0.75 + rnd() * 0.3) + 0.02);
+        const s = V(bend * 0.6, 0, fork * (0.75 + rnd() * 0.3) + 0.02);
         S.tube(
           [s, V(((s.x + b[0]) / 2) * 0.8, ((s.y + b[1]) / 2) * 0.8, (s.z + b[2]) / 2 + 0.02), V(b[0], b[1], b[2] + 0.03)],
           r * 0.42,
@@ -404,7 +409,14 @@ function tree(form, lod) {
     solid(S, pr, 6);
     return S;
   }
-  const N = lod ? 40 : 130,
+  // A yew is so dense that no light comes through, so it has a dark middle behind its leaves.
+  if (form === 'yew')
+    solid(
+      S,
+      [0.02, 0.3, 0.62, 0.88].map((z) => [z, wide(Math.max(z, low + 0.04)) * (z > 0.8 ? 0.4 : 0.62)]),
+      8,
+    );
+  const N = lod ? 40 : form === 'yew' ? 260 : 130,
     sz = (lod ? 0.4 : 0.245) * (form === 'pine' ? 0.9 : form === 'goblet' ? 0.85 : 1),
     area = B.map((b) => b[3] * (b[3] + b[4] * asp)),
     tot = area.reduce((a, b) => a + b);
@@ -434,6 +446,11 @@ function tree(form, lod) {
           .add(y.clone().multiplyScalar(Math.sin(a))),
         Y = y.multiplyScalar(Math.cos(a)).sub(x.multiplyScalar(Math.sin(a))),
         s = sz * (0.8 + rnd() * 0.45);
+      if (form === 'willow' && c.z < 0.78) {
+        // its thin branches hang straight down
+        X.set(-c.y, c.x, 0).normalize().multiplyScalar(0.6);
+        Y.set(d.x * 0.1, d.y * 0.1, -1.7);
+      }
       X.multiplyScalar(s);
       Y.multiplyScalar(s);
       X.z /= asp;

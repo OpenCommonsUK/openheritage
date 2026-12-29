@@ -18,6 +18,7 @@ HELP = """commands:
   review    make a page that helps somebody review a change: survey, pictures beside photographs, and guesses
   beside    set what people come to see beside its photographs, as it is on the map
   cover     take the picture of a place that the front page shows, from the map
+  screenshots  take the pictures that a pull request shows: the whole place, and each building
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
@@ -49,7 +50,9 @@ def main():
     basic = commands.add_parser("basic", help="make a place with everything that needs no drawing")
     basic.add_argument("place", help="a slug from data/places.geojson, such as merkland-cross")
     basic.add_argument("--across", type=int, metavar="METRES", help="how wide its area is. 3000 if left out")
-    basic.add_argument("--walls", choices=("brick", "stone", "granite", "plaster", "wood"), help="what most buildings there are made of")
+    basic.add_argument(
+        "--walls", choices=("brick", "stone", "granite", "plaster", "wood"), help="what most buildings there are made of"
+    )
     basic.add_argument("--roof", choices=("slate", "roof_tiles", "thatch", "lead"), help="what most roofs there are made of")
 
     check = commands.add_parser("check", help="find mistakes and say how to fix them")
@@ -114,6 +117,15 @@ def main():
     cover.add_argument("place", help="a slug, such as clumber-park")
     cover.add_argument("thing", nargs="?", help="something in its guide to look at, such as chapel. The whole place if left out")
 
+    screenshots = commands.add_parser(
+        "screenshots", help="take the pictures that a pull request shows: the place, and each building"
+    )
+    screenshots.add_argument("place", help="a slug, such as clumber-park")
+    screenshots.add_argument("buildings", nargs="*", help="names of its files, such as chapel. Every building if left out")
+    screenshots.add_argument(
+        "--send", action="store_true", help="put those that you took on GitHub, and write the lines that show them"
+    )
+
     opens = commands.add_parser("opens", help="see that places on the public map still open and are drawn, with the code here")
     opens.add_argument("places", nargs="*", help="slugs. Every place if left out")
     opens.add_argument("--built", action="store_true", help="with the models in build/, not the ones on the public map")
@@ -161,6 +173,7 @@ def main():
         "beside": run_beside,
         "around": run_around,
         "cover": run_cover,
+        "screenshots": run_screenshots,
         "opens": run_opens,
         "publish": run_publish,
         "waiting": run_waiting,
@@ -416,6 +429,26 @@ def run_around(options):
         print(f"✗ {each}")
     print("\nNow look at every one, and give them to somebody who hasn't seen the place. docs/recipe.md says what to ask")
     return 1 if wrong else 0
+
+
+def run_screenshots(options):
+    from .screenshots import screenshots, send
+    from .shapes import Problem
+
+    try:
+        if options.send:
+            page = send(options.place)
+            print(f'Now put what is in {page.relative_to(ROOT)} under "What it looks like" in the pull request')
+            return 0
+        page, taken = screenshots(options.place, options.buildings)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    for path in taken:
+        print(path.relative_to(ROOT))
+    print("\nLook at every one. Then put them on GitHub, and get the lines that show them in the pull request, with:")
+    print(f"python3 -m pipeline screenshots {options.place} --send")
+    return 0
 
 
 def run_cover(options):

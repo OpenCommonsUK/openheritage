@@ -7,6 +7,9 @@ from dataclasses import dataclass, field
 from functools import cache, cached_property
 from pathlib import Path
 
+from shapely import transform, union_all
+from shapely.geometry import shape
+
 from .dates import in_words
 from .geo import GRIDS
 
@@ -275,6 +278,16 @@ class Place:
         """The measured buildings that are drawn as they were measured."""
         whole = lambda parts: parts[0]["properties"].get("part_of")
         return {osm: parts for osm, parts in self.measured.items() if self.replaced.isdisjoint((osm, whole(parts)))}
+
+    @cached_property
+    def plans(self):
+        """The ground under each of those, on the grid."""
+        found = {}
+        for name, parts in self.surveyed.items():
+            blocks = [shape(f["geometry"]) for f in parts if f["geometry"]["type"] == "Polygon"]
+            if blocks:
+                found[name] = transform(union_all(blocks), self.grid.to_grid)
+        return found
 
     def survey_of(self, osm):
         """What the survey measured of a building, with any of its parts that have ids of their own."""

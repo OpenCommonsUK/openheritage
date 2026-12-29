@@ -29,7 +29,7 @@ def shape_of(box, size):
 
 def filled(grid, reach=2):
     """Gaps filled from what is around them, looking further out each time."""
-    if not np.isnan(grid).any():
+    if not np.isnan(grid).any() or np.isnan(grid).all():
         return grid
     known = ~np.isnan(grid)
     values, weight = np.where(known, grid, 0), known.astype("f4")
@@ -39,7 +39,9 @@ def filled(grid, reach=2):
         if not np.isnan(grid).any():
             return grid
         reach *= 3
-    return np.nan_to_num(grid, nan=float(np.nanmedian(grid)))
+    # Further out than that, the nearest height there is. A survey often stops short at sea, where the usual height of the
+    # place would stand as a wall.
+    return grid[tuple(ndimage.distance_transform_edt(np.isnan(grid), return_indices=True)[1])]
 
 
 def crop(grid, box, size, to):

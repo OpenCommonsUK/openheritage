@@ -12,13 +12,15 @@ from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Point, shape
 
 from ..scene import Scene
-from . import gardens, woods
+from . import gardens, ground, woods
 from .grids import burn, cells
 from .osm import Osm
 
 RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
+OVER = 5  # metres that a crown can hang over a road from beside it
 SHRUB = 4  # metres. Shorter than this is a shrub
+CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is the face of a cliff, and too steep for any tree
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
 # What Forestry England and OpenStreetMap call the plants in data/models/shared/plants.
@@ -42,6 +44,7 @@ STANDS = {
     "Small-leaved lime": "common-lime",
     "Grand Fir": "douglas-fir",
 }
+NEAR = 9  # metres from where a tree is said to be to the top of its crown
 GENERA = {"Tilia": "common-lime", "Quercus": "oak"}
 WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
 LEAN = np.array([0, 1, -1])  # towards evergreen, by the numbers in WOODLAND. 0 is outside the woods
@@ -54,14 +57,17 @@ def run(job):
     green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
     survey = laser["canopy"].copy()
     closed = solid(job, osm)
-    survey[closed | (green["summer"] < 0.28)] = 0
+    survey[closed | (green["summer"] < 0.28) | of_a_cliff(survey, laser["ground"])] = 0
     survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0)] = 0
     survey = survey.clip(0, TALLEST)
     canopy = ndimage.grey_closing(survey, size=(3, 3))  # the gaps between the twigs of bare crowns
     row, column = _tops(canopy)
     height = ndimage.maximum_filter(canopy, 3)[row, column]
     spread = _spread(canopy, row, column, height)
-    x, y = box[0] + column + 0.5, box[3] - row - 0.5
+    real = ~slivers(laser["ground"], row, column, height, spread)
+    row, column, height, spread = (each[real] for each in (row, column, height, spread))
+    x, y = _trunks(row, column, _roads(job, osm, laser["brightness"]))
+    x, y = box[0] + x + 0.5, box[3] - y - 0.5
 
     kinds = list(job.place.library.plants)
     number = {name: i for i, name in enumerate(kinds)}
@@ -92,12 +98,20 @@ def run(job):
     stand = burn(stands, box, 1)[row, column]
     for plant in sorted(set(STANDS.values())):
         name(plant, (stand == number[plant] + 1) & (height >= SHRUB), WOOD)
-    _single(osm, job.place.library.plants, number, cKDTree(np.c_[x, y]), kind, known)
+    trunks = cKDTree(np.c_[x, y])
+    _single(osm, job.place.library.plants, number, trunks, kind, known)
     for rule in job.settings.get("planting", []):
+        pick(rule, job.grid, trunks, number, kind, known)
+        if "osm" not in rule:
+            continue
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
         chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
         name(rule["plant"], chosen, RECORDED, rule.get("every", False))
-    crowns = burn([Point(*at).buffer(size) for *at, size in zip(x, y, spread)], box, 1) > 0
+    stands_there = ~_mistaken(job.settings.get("no_tree", []), job.grid, trunks, len(x))
+    x, y, height, spread, kind, known = (each[stands_there] for each in (x, y, height, spread, kind, known))
+    crowns = None
+    if any(wood["properties"].get("fills_gaps") for wood in job.place.woods):
+        crowns = burn([Point(*at).buffer(size) for *at, size in zip(x, y, spread)], box, 1) > 0
     if added := woods.planted(job, osm, closed, canopy, crowns):
         names, *more = (np.array(column) for column in zip(*added))
         x, y, height, spread = (np.r_[one, other] for one, other in zip((x, y, height, spread), more))
@@ -119,9 +133,13 @@ def keeps(winter, through, wood):
     are green too. So a tree has to be greener, the more of a winter laser gets `through` it. What the National Forest
     Inventory says about the `wood` only tips the balance. The numbers fit the woods at Clumber Park where Forestry
     England recorded what was planted: they are right for about 19 in 20 evergreen trees and 18 in 20 bare ones.
+
+    Without a laser survey, the shade of a hill in winter makes half of a spruce plantation look bare, so there the
+    inventory nearly decides it.
     """
-    through = np.where(np.isnan(through), 0.8, through)  # between a bare tree and a pine
-    return winter > through - 0.02 - 0.1 * LEAN[wood]
+    unseen = np.isnan(through)
+    through = np.where(unseen, 0.8, through)  # between a bare tree and a pine
+    return winter > through - 0.02 - np.where(unseen, 0.5, 0.1) * LEAN[wood]
 
 
 def solid(job, osm):
@@ -148,13 +166,29 @@ def not_trees(survey, buildings):
     return tall & (wall | lone)
 
 
+def of_a_cliff(survey, ground):
+    """Where the laser hit the face or the edge of a cliff, which is as high above the ground at its foot as a tree is.
+
+    The surface has the top of the face and the ground has the bottom, within the same metre. A tree on a steep slope is
+    higher than the slope climbs beside it, so it stays.
+    """
+    climbs = ndimage.maximum_filter(ground, 5) - ground
+    return (climbs > SHEER) | (climbs > CLIFF) & (survey < climbs + 1)
+
+
+def slivers(ground, row, column, height, spread):
+    """What is left at the foot of a cliff: a strip of its face that would be drawn as a tree with hardly any crown."""
+    climbs = ndimage.maximum_filter(ground, 9) - ground
+    return (climbs[row, column] > CLIFF) & (height > SHRUB) & (height > 5 * spread)
+
+
 def footprints(job):
-    """The ground under every building that stands today, from the models themselves."""
+    """The ground under every building that stands today, from the models themselves. Trees hang over paving, so not that."""
     scene = Scene(job.place)
     for osm in job.place.surveyed:
         scene.surveyed(osm)
     for building in job.place.buildings:
-        if building.model and not building.former:
+        if building.model and not building.former and not building.lies_on_ground:
             scene.building(building)
     points, *_ = scene.mesh.arrays()
     corners = np.asarray(points)[..., :2] + job.origin
@@ -171,6 +205,24 @@ def footprints(job):
         inside = (row >= 0) & (column >= 0) & (row < under.shape[0]) & (column < under.shape[1])
         under[row[inside], column[inside]] = True
     return under
+
+
+def _roads(job, osm, brightness):
+    """The cells that a road, a drive or a path covers, where the ground will be painted as one."""
+    found = ground.surfaces(osm, ground.straightened(osm, brightness, job.extent))
+    return burn([shape for shapes in found.values() for shape in shapes], job.extent, 1) > 0
+
+
+def _trunks(row, column, roads):
+    """Column and row of each trunk. The top of a crown can hang over a road, but its trunk is at the side of it.
+
+    A tree further in than that stands in a square or a car park, and stays there.
+    """
+    if not roads.any() or roads.all():
+        return column, row
+    away, (beside_row, beside_column) = ndimage.distance_transform_edt(roads, return_indices=True)
+    over = away[row, column] <= OVER
+    return np.where(over, beside_column[row, column], column), np.where(over, beside_row[row, column], row)
 
 
 def _features(job, name):
@@ -207,6 +259,28 @@ def _spread(canopy, row, column, height):
     return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, 8.5)
 
 
+def pick(rule, grid, trunks, number, kind, known):
+    """Trees that a `planting` line points `at`. Somebody has looked at them, so it doesn't matter what the satellite made of them."""
+    for point in rule.get("at", []):
+        far, tree = trunks.query(grid.to_grid([point])[0], distance_upper_bound=NEAR)
+        if np.isfinite(far):
+            kind[tree], known[tree] = number[rule["plant"]], RECORDED
+        else:
+            print(f"  no tree at {point} to call {rule['plant']}")
+
+
+def _mistaken(points, grid, trunks, count):
+    """Trees that the survey seems to show, where a photograph shows none, such as a branch of a great oak that hangs over a road."""
+    wrong = np.zeros(count, bool)
+    for point in points:
+        far, tree = trunks.query(grid.to_grid([point])[0], distance_upper_bound=NEAR / 3)
+        if np.isfinite(far):
+            wrong[tree] = True
+        else:
+            print(f"  no tree at {point} to leave out")
+    return wrong
+
+
 def _single(osm, plants, number, trees, kind, known):
     """Trees that OpenStreetMap maps one by one, with a species or genus."""
     latin = {plant["scientificName"]: name for name, plant in plants.items() if plant.get("scientificName")}
@@ -216,6 +290,6 @@ def _single(osm, plants, number, trees, kind, known):
             continue
         species = tags.get("species") or tags.get("taxon") or ""
         plant = latin.get(species) or GENERA.get(tags.get("genus") or species.split(" ")[0])
-        far, tree = trees.query(osm.point(node), distance_upper_bound=9)
+        far, tree = trees.query(osm.point(node), distance_upper_bound=NEAR)
         if plant and np.isfinite(far):
             kind[tree], known[tree] = number[plant], RECORDED
