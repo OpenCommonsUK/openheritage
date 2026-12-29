@@ -188,6 +188,7 @@ A square bar between two points in the air, each [x, y, z].
 | `black-iron` | Black painted iron, for railings |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
+| `brown-brick` | Old brown stock brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |

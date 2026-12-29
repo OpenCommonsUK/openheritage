@@ -224,6 +224,7 @@ const P = {
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
   // each diamond is one repeat wide, so the dark headers meet at its edges
   oldbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#8d5546', '#7d4b41', '#9a604e', '#74473f', '#87574c', '#6a4540'], '#a5968a', 24, 12)],
+  brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#7c6149', '#6c533f', '#88694f', '#604a3b', '#785a42', '#8a5f48'], '#a5988a', 24, 12)],
   tudorbrick: [
     2.7,
     1.8,

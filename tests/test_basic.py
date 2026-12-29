@@ -171,6 +171,12 @@ def test_a_wall_without_a_material_is_built_like_the_houses_there(survey):
     assert made_of({}, "brick") == "brick"
     assert made_of({"material": "stone"}, "brick") == "stone"
     assert made_of({}, "stone") == made_of({}, None) == "stone"
+    assert (made_of({"wall": "brick"}, "stone"), made_of({"wall": "dry_stone"}, "brick")) == ("brick", "stone")
+
+
+def test_a_houseboat_is_not_a_brick_house():
+    walls, _ = measure._materials(box(0, 0, 20, 4), {"building": "houseboat"}, {"walls": "brick"})
+    assert walls == "wood" and "houseboat" in measure.SHEDS, "which have no sash windows, and are low if nothing measured them"
 
 
 def test_a_tree_or_a_house_beside_a_wall_does_not_make_it_higher(survey):

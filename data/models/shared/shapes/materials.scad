@@ -7,6 +7,7 @@ MATERIALS = [
   ["black-iron", [0.137, 0.149, 0.153]],
   ["brick", [0.649, 0.339, 0.229]],
   ["brick-lintel", [0.704, 0.343, 0.217]],
+  ["brown-brick", [0.476, 0.358, 0.271]],
   ["brown-clay-tile", [0.49, 0.412, 0.345]],
   ["carved-red-sandstone", [0.494, 0.42, 0.306]],
   ["carved-stone", [0.761, 0.69, 0.549]],
