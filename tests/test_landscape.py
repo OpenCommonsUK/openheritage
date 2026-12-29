@@ -281,6 +281,22 @@ def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
     assert shape(*river).area == pytest.approx(1000 * 200, rel=0.01)
 
 
+def test_lochs_around_a_place_are_told_from_the_edge_of_the_scene():
+    pytest.importorskip("rasterio")
+    from pipeline.landscape.tiles import lakes
+
+    colours = np.full((3, 300, 300), 600, "f4")
+    colours[:, 100:120, :200] = 1  # a loch
+    colours[:, 105:110, 50:60] = 0  # so dark that it is nothing at all
+    colours[:, 240:] = 0  # beyond the scene
+    colours[:, 20:60, 250:] = 120  # weed in the sea, or a dark wood
+    colours[:, 200:203, 200:203] = 1  # a shadow
+    found = lakes(colours)
+    assert found[110, 20] > 0.9 and found[107, 55] > 0.9
+    assert found[60, 60] == 0 and found[236:].max() == 0
+    assert found[40, 280] == 0 and found[201, 201] == 0
+
+
 def test_notes_between_mappers_are_not_shown(tmp_path):
     from pipeline.geo import BRITISH
     from pipeline.landscape.features import _features

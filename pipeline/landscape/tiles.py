@@ -27,6 +27,7 @@ from .satellite import AROUND, FAR, SEASONS
 SEABED = 0.02, 3  # how steeply the ground around a place is taken to fall away under the sea, and the most it falls in metres
 UNDER_ROCKS = 0.5  # metres that the ground is kept below the lowest stones
 UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
+LAKE = "#46575d"  # water around the place, close to how the map draws the water inside it, seen at a slant
 ROOFS = {"greenhouse": "#a9bcbc", "industrial": "#9a9d9e", "warehouse": "#a3a6a8", "farm_auxiliary": "#8f9293"}
 SMALL_ROOF, LARGE_ROOF = "#8a6250", "#8b8d90"  # tiles and slates
 PASS = 160  # degrees round from north that the sun is when the satellite passes, late in the morning
@@ -83,6 +84,16 @@ def listing(job):
     return tiles + [(*tile, True) for tile in sorted(closest)]
 
 
+def lakes(colours):
+    """Where the surroundings are water, from 0 to 1. A satellite sees next to no light from it, and none beyond its edge."""
+    black = (colours <= 0).all(0)
+    nothing = ndimage.binary_propagation(ndimage.binary_erosion(black, iterations=20, border_value=1), mask=black)
+    dark = ndimage.binary_opening((colours.max(0) < 160) & ~ndimage.binary_dilation(nothing, iterations=8))
+    # Only what is black for 100 m across and more, with the dark round it, so that shadows, weed and cloudy water stay as they are.
+    water = ndimage.binary_propagation(ndimage.binary_erosion(dark & (colours.max(0) < 60), iterations=2), mask=dark)
+    return ndimage.gaussian_filter(water.astype("f4"), 0.6)
+
+
 class Cutter:
     """Holds every picture that tiles are cut from. Each one fades into the coarser one around it."""
 
@@ -94,14 +105,16 @@ class Cutter:
             _calmer(_roofs(np.load(job.work / f"{name}-above.npy"), osm, box, size))
             for name, box, size in (("whole", job.extent, 1), ("core", job.core, 0.5))
         )
-        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"))
+        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job)
         self.country = self._country(np.load(COUNTRY / "country.npz")["picture"])
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
 
-    def _surroundings(self, seasons):
+    def _surroundings(self, seasons, job):
         """Satellite colour for 17 km around, matched to the picture of the place."""
         # Beyond the edge of a satellite scene there is nothing, and the picture of the country shows through instead.
+        # By the sea the drawn sea lies over this, and dark weed along the shore would come out as pale patches.
+        water = lakes(seasons["summer-around"]) * ("sea" not in job.settings)
         self.seen = _seen(seasons["spring-around"], seasons["summer-around"])
         wide = natural_colour(seasons["spring-around"] * 0.5 + seasons["summer-around"] * 0.5)
         place = np.stack([ndimage.uniform_filter(layer.astype("f4") / 255, FAR)[10::FAR, 10::FAR] for layer in self.above])
@@ -109,7 +122,7 @@ class Cutter:
         same = wide[:, edge : edge + place.shape[1], edge : edge + place.shape[2]]
         for layer, mine, theirs in zip(wide, same.copy(), place):
             layer[:] = (layer - mine.mean()) / mine.std() * theirs.std() * 0.95 + theirs.mean()
-        return as_bytes(wide)
+        return as_bytes(wide * (1 - water) + colour(LAKE) * water)
 
     def _country(self, picture):
         """The whole country in the same colours as the surroundings, fading into open sea at its edges and at France."""
