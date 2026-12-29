@@ -307,7 +307,7 @@ def test_no_reeds_grow_where_the_tide_comes_up_a_river(tmp_path, monkeypatch):
     river, low = [box(0, 15, 40, 25)], np.full((40, 40), 1.0)
     assert features._reeds(job, osm, low, river)[1].min() < 20
     job.settings["sea"] = -1
-    assert features._reeds(job, osm, low, river)[1].min() >= 20
+    assert features._reeds(job, osm, low, river)[1].min() >= 24
 
 
 def test_waves_in_the_survey_become_a_sea_bed():
