@@ -57,7 +57,7 @@ async function respond(request, env) {
   if (request.method !== 'GET' && request.method !== 'HEAD')
     return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
   const url = new URL(request.url);
-  if (url.pathname.startsWith('/v/')) return (await siteFile(request, env, url)) || missing(url);
+  if (url.pathname.startsWith('/v/')) return (await siteFile(request, env, url)) || missing(env, url);
   if (url.pathname === '/.well-known/security.txt') return securityTxt();
   if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
@@ -70,7 +70,7 @@ async function respond(request, env) {
     if (all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
     if (rest === '/') return moved(url, `/place/${slug}`, 301);
     const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
-    if (!place || (rest && rest !== '.json')) return missing(url);
+    if (!place || (rest && rest !== '.json')) return missing(env, url);
     return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
@@ -87,7 +87,7 @@ async function respond(request, env) {
   if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR, 'credits');
   if (/^walk\/[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.landscape}/${name}`, HOUR, 'feature');
   if (/^[a-z0-9-]+\.json$/.test(name)) return stored(request, env, `${latest.model}/thing/${name}`, HOUR, 'feature');
-  return missing(url);
+  return missing(env, url);
 }
 
 // https://securitytxt.org. It has to say when it runs out, so each deploy gives it another year.
@@ -111,9 +111,9 @@ async function listed(env, url) {
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
-  if (!kind && !PAGES.has(path)) return missing(url);
+  if (!kind && !PAGES.has(path)) return missing(env, url);
   const all = await lists(env);
-  if (!all) return missing(url);
+  if (!all) return missing(env, url);
   if (path === '/places.svg')
     return new Response(smallMap(all.places), { headers: { 'content-type': 'image/svg+xml', 'cache-control': MINUTES } });
   if (path === '/places.csv')
@@ -129,7 +129,7 @@ async function listed(env, url) {
   if (path === '/sources.json') return json(listSourcesData(all));
   if (ending) {
     const found = data.group(all, kind, id);
-    return found ? json(found) : missing(url);
+    return found ? json(found) : missing(env, url);
   }
   const links = await bar();
   if (path === '/') {
@@ -143,7 +143,7 @@ async function listed(env, url) {
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(all, links));
   const page = pages.group(all, links, url, kind, id);
-  return page ? words(page) : missing(url);
+  return page ? words(page) : missing(env, url);
 }
 
 // What the page about the data shows of a place: its own file, how big the others are to download, and one building.
@@ -158,11 +158,11 @@ async function examples(env, place) {
 
 async function sitemap(env, url) {
   const all = await lists(env);
-  if (!all) return missing(url);
+  if (!all) return missing(env, url);
   if (url.pathname === '/sitemap.xml') return xml(sitemapIndex(all));
   if (url.pathname === '/sitemap-pages.xml') return xml(pagesSitemap(all));
   const id = url.pathname.match(/^\/sitemap-place-(.+)\.xml$/)?.[1];
-  if (!all.byId.get(id)?.modelled) return missing(url);
+  if (!all.byId.get(id)?.modelled) return missing(env, url);
   const latest = await current(env, id);
   return xml(placeSitemap(id, latest && (await read(env, `${latest.model}/pages.json`))));
 }
@@ -175,9 +175,9 @@ async function pictured(env, url, places) {
 }
 
 // A few places at random, in a random order. The front page is kept for five minutes, so that is how often they change.
-function pick(places) {
+function pick(places, most = PICKED) {
   const left = [...places];
-  return Array.from({ length: Math.min(PICKED, left.length) }, () => left.splice(Math.floor(Math.random() * left.length), 1)[0]);
+  return Array.from({ length: Math.min(most, left.length) }, () => left.splice(Math.floor(Math.random() * left.length), 1)[0]);
 }
 
 const inSite = async (env, url, path) => (await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'HEAD' }))).ok;
@@ -216,7 +216,7 @@ async function page(request, env, slug, latest, id) {
   } = (await built('pages.json')) || { place: await built('page.json'), things: {}, walks: {} };
   const [of, key] = id?.startsWith('walk/') ? [walks, id.slice(5)] : [things, id];
   const thing = id === 'sources' ? about : key && Object.hasOwn(of, key) ? of[key] : null;
-  if (id && !thing && !UNNAMED.test(id)) return missing(new URL(request.url));
+  if (id && !thing && !UNNAMED.test(id)) return missing(env, new URL(request.url));
   const { name, description, schema_org } = thing || place;
   const home = `https://openheritage.uk/place/${slug}`,
     url = thing ? `${home}/${id}` : home, // what is only known by its OpenStreetMap id counts as part of the place
@@ -299,7 +299,7 @@ async function bar() {
 // A file that the pipeline published. It was stored with its own type, encoding and cache-control.
 async function stored(request, env, key, cache, follows) {
   const object = await env.BUILDS.get(key, { onlyIf: request.headers });
-  if (!object) return missing(new URL(request.url));
+  if (!object) return missing(env, new URL(request.url));
   const headers = new Headers({ etag: object.httpEtag });
   object.writeHttpMetadata(headers);
   headers.set('access-control-allow-origin', '*');
@@ -313,23 +313,15 @@ function moved(url, path, status) {
   return new Response(null, { status, headers: { location: path + url.search, 'cache-control': 'public, max-age=300' } });
 }
 
-function missing(url) {
+// Programs that ask for a file get a short answer, and people get a page that helps them to find what they wanted.
+async function missing(env, url) {
   if (/\.(geo)?json$/.test(url.pathname))
     return Response.json({ error: 'Not found' }, { status: 404, headers: { 'access-control-allow-origin': '*' } });
-  return new Response(
-    `<!doctype html>
-<html lang="en-GB">
-<meta charset="utf-8" />
-<title>Page not found - OpenHeritage</title>
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="stylesheet" href="${versioned('/css/style.css')}" />
-<script async data-domain="openheritage.uk" data-status="404" src="https://fiveb.ar/js/tally.js"></script>
-<main style="padding: 24px">
-  <h1>Page not found</h1>
-  <p>There is nothing at this address. <a href="/">Go to the front page</a></p>
-</main>
-</html>
-`,
-    { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } },
-  );
+  const headers = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' };
+  if (url.pathname.startsWith('/v/') || /\.(?!html?$)[a-z0-9]+$/i.test(url.pathname))
+    return new Response('Not found\n', { status: 404, headers });
+  const [all, links] = await Promise.all([lists(env), bar()]);
+  const picked = pick(all?.places.filter((p) => p.modelled) || [], 2);
+  const html = pages.notFound(all, links, url, picked, await pictured(env, url, picked));
+  return new Response(html, { status: 404, headers: { ...headers, 'content-type': 'text/html; charset=utf-8' } });
 }
