@@ -50,6 +50,8 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Trophy Gates | [trophy-gates](buildings/trophy-gates.geojson) | [NHLE 1065444](https://historicengland.org.uk/listing/the-list/list-entry/1065444) |
 | Tudor kitchens | [tudor-kitchens](buildings/tudor-kitchens.geojson) |  |
 | Wall beside the Trophy Gates | [trophy-gates-wall](buildings/trophy-gates-wall.geojson) | [w234183644](https://www.openstreetmap.org/way/234183644) |
+| Walls beside the Flowerpot Gate | [flowerpot-gate-walls](buildings/flowerpot-gate-walls.geojson) |  |
+| Wine fountain | [wine-fountain](buildings/wine-fountain.geojson) |  |
 | Yews of the Great Fountain Garden | [great-fountain-garden-yews](buildings/great-fountain-garden-yews.geojson) |  |
 
 ## Gardens and landscape

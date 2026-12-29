@@ -262,12 +262,12 @@ module south_centre() let (bay = 61.9 / 17, from = 41.1 + 7 * bay, long = 3 * ba
   }
   for (i = [0, 3]) translate([i * bay, -2.6, 0]) {
     material("black-iron") box([-0.55, -0.55, -0.3], [0.55, 0.55, 0.5]);
-    material("black-iron") translate([0, 0, 0.5]) figure();
+    material("black-iron") translate([0, 0, 0.5]) guardian();
   }
 }
 
 // A standing figure, a little larger than life, with a shield
-module figure() {
+module guardian() {
   for (x = [-0.14, 0.14]) translate([x, 0, 0]) turned([[0.13, 0], [0.09, 0.15], [0.12, 0.45], [0.09, 0.6], [0.16, 1.0]], 7);
   translate([0, 0, 0.9]) scale([1, 0.7, 1]) turned([[0.32, 0], [0.26, 0.25], [0.32, 0.65], [0.22, 0.82], [0.08, 0.9]], 8);
   translate([0, 0, 2.0]) sphere(0.15, $fn = 8);
@@ -308,44 +308,4 @@ module court_openings() for (side = [0 : 3]) {
       translate([0, 0, ATTIC[0]]) opening("flat", WIDE, ATTIC[1], fill = SASH, ring = STONE, sill = STONE);
     } else translate([0, 0, 4.85]) opening("flat", 1.4, 3.35, fill = SASH, ring = STONE, ring_width = 0.26);
   }
-}
-
-// A standing marble figure about `high` tall. `raised` lifts the right arm.
-module figure(high, raised = false) scale(high / 1.9) {
-  turned([[0.36, 0], [0.36, 0.08], [0.3, 0.1]], 10);
-  limb([-0.1, 0, 0.1], [-0.12, -0.05, 0.55], 0.075, 0.1);
-  limb([-0.12, -0.05, 0.52], [-0.09, 0, 0.98], 0.09, 0.14);
-  limb([0.14, 0.08, 0.1], [0.12, 0, 0.55], 0.07, 0.1);
-  limb([0.12, 0, 0.52], [0.09, 0, 0.98], 0.09, 0.14);
-  limb([0.22, 0.14, 0.05], [0.24, 0.1, 0.95], 0.13, 0.09);         // the stump that holds it up
-  hull() {
-    translate([0, 0, 0.95]) scale([0.21, 0.15, 0.13]) sphere(1, $fn = 10);
-    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
-  }
-  hull() {
-    translate([0.01, 0, 1.15]) scale([0.16, 0.12, 0.1]) sphere(1, $fn = 10);
-    translate([0, 0, 1.45]) scale([0.23, 0.14, 0.1]) sphere(1, $fn = 10);
-  }
-  hull() {                                                            // the cloak over one shoulder
-    translate([0.17, 0.09, 1.45]) sphere(0.1, $fn = 8);
-    translate([-0.18, 0.08, 1]) sphere(0.11, $fn = 8);
-    translate([0.22, 0.14, 0.75]) sphere(0.1, $fn = 8);
-  }
-  limb([0, 0, 1.5], [0, 0, 1.62], 0.07, 0.06);
-  translate([0, -0.02, 1.73]) scale([0.1, 0.12, 0.14]) sphere(1, $fn = 10);
-  if (raised) {
-    limb([-0.2, 0, 1.48], [-0.33, -0.05, 1.78], 0.065, 0.055);
-    limb([-0.33, -0.05, 1.76], [-0.25, -0.12, 2.12], 0.055, 0.035);
-  } else {
-    limb([-0.22, 0, 1.46], [-0.33, -0.02, 1.15], 0.065, 0.055);
-    limb([-0.33, -0.02, 1.17], [-0.14, -0.16, 1], 0.05, 0.035);
-  }
-  limb([0.22, 0, 1.46], [0.33, 0, 1.17], 0.065, 0.055);
-  limb([0.33, 0, 1.18], [0.28, 0.02, 0.88], 0.05, 0.035);
-}
-
-// A rounded limb between two points
-module limb(from, to, low, high) hull() {
-  translate(from) sphere(low, $fn = 7);
-  translate(to) sphere(high, $fn = 7);
 }

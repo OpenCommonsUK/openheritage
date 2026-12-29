@@ -8,7 +8,7 @@ use <openheritage-1.scad>
 BRICK = "old-brick";
 STONE = "ashlar";
 TILE = "brown-clay-tile";
-TIMBER = "dark-timber";      // dark red painted boards and posts
+TIMBER = "maroon-paint";      // dark red painted boards and posts
 SOUTH = -22.6; NORTH = 14.2; WEST = -6.7; EAST = 7.3;
 EAVES = 9.6;
 BALCONY = 6.2;               // its floor, just under the windows

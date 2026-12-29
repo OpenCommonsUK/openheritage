@@ -20,7 +20,7 @@
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
     },
     "view": {"center": [-0.33782226, 51.40339228], "zoom": 18.6, "pitch": 52, "bearing": 60},
-    "photos": ["commons-193337328", "commons-193337333"]
+    "photos": ["commons-193337333"]
   },
   "model": {"file": "clock-court.scad", "turn": -8.6}
 }
