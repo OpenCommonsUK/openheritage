@@ -3,8 +3,8 @@
   "materials": [
     {
       "name": "mixed-sandstone",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.3419, 0.1779, 0.1221, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
-      "extras": {"description": "Brownish red and grey sandstone blocks, mixed together and weathered", "paint": "mixedstone", "metres_per_repeat": [3.2, 2.4]}
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2747, 0.147, 0.0976, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Brownish red and grey sandstone blocks, mixed together and weathered", "paint": "mixedstone", "metres_per_repeat": [4.8, 4.8]}
     }
   ]
 }

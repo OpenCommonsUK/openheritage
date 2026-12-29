@@ -181,7 +181,7 @@ export async function groundTile(z, x, y, season) {
     r = h.getImageData(0, 0, px, px).data,
     soft = z > 12,
     near = z > 14,
-    smooth = z >= 16 ? new Uint8Array(px * px) : null; // how grey each pixel is
+    smooth = z >= 16 ? new Uint8Array(px * px) : null; // how much less grain each pixel has: none on water
   for (let i = 0; i < d.length; i += 4) {
     let R = TINT[r[i]],
       G = TINT[r[i + 1]],
@@ -195,7 +195,7 @@ export async function groundTile(z, x, y, season) {
       R += (mean - R) * grey;
       G += (mean - G) * grey;
       B += (mean - B) * grey;
-      if (smooth) smooth[i >> 2] = grey * 255;
+      if (smooth) smooth[i >> 2] = d[i + 2] > d[i + 1] && d[i + 2] > d[i] * 1.1 ? 255 : grey * PAVED * 255; // what is bluest is water
     }
     const a = d[i] * R,
       b = d[i + 1] * G,
@@ -212,7 +212,7 @@ export async function groundTile(z, x, y, season) {
     for (let j = 0, i = 0; j < px; j++)
       for (let c = 0; c < px; c++, i += 4) {
         const t = ((j & (m - 1)) * m + (c & (m - 1))) * 4,
-          keep = 1 - PAVED * (smooth[i >> 2] / 255); // tarmac and paving have no blades of grass in them
+          keep = 1 - smooth[i >> 2] / 255; // tarmac, paving and water have no blades of grass in them
         d[i] += (mix[(f[t] << 8) | d[i]] - d[i]) * keep;
         d[i + 1] += (mix[(f[t + 1] << 8) | d[i + 1]] - d[i + 1]) * keep;
         d[i + 2] += (mix[(f[t + 2] << 8) | d[i + 2]] - d[i + 2]) * keep;

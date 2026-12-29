@@ -201,7 +201,7 @@ function around(points) {
 }
 // Worn stone has no flat faces, and nor has a model that was shaded smooth (`rounded`), so light runs smoothly over every edge
 // but a sharp one. Long grass is lit from above, or half of every tuft would be black.
-const WORN = ['carved', 'carvedred', 'weathered'],
+const WORN = ['carved', 'carvedred', 'weathered', 'palegranite', 'wetrock'],
   BLADES = ['longgrass', 'drygrass'],
   SHARP = Math.cos((50 * Math.PI) / 180);
 function soften(mats, mat, fid, rounded, pos, nor, n) {

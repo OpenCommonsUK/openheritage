@@ -18,6 +18,7 @@ WALLS = {
 ROOFS = {"slate": "slate", "roof_tiles": "clay-tile", "metal": "cladding", "lead": "lead", "thatch": "thatch", "glass": "glass"}
 BARRIERS = {"brick": "brick", "stone": "ashlar", "granite": "granite"}
 WEIR = "weathered-stone"
+USUAL = {"stone": "stone", "brick": "brick", "tiles": "clay-tile"}  # what a place can have its own kind of, and ours
 
 FURNITURE = {
     ("amenity", "bench"): "bench",
