@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "worn-brick",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2307, 0.1274, 0.1022, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Old brown and red brick, weathered to one soft shade, with pale mortar", "paint": "wornbrick", "metres_per_repeat": [2.7, 1.8]}
+    }
+  ]
+}

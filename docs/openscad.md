@@ -197,6 +197,7 @@ A square bar between two points in the air, each [x, y, z].
 | `ballast` | Broken stone under a railway, reddish grey |
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
+| `bark` | Grey-brown bark, on the trunks and branches of a rustic shelter |
 | `basalt` | Sawn basalt, dark grey |
 | `black-boards` | Upright boards stained black, for walls |
 | `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
@@ -209,6 +210,8 @@ A square bar between two points in the air, each [x, y, z].
 | `brown-brick` | Old brown stock brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `brown-rubble` | Rough reddish brown stones in thin courses with pale joints, as in the old jail at Stirling |
+| `brown-sandstone` | Warm brown sandstone in narrow, even courses |
+| `buff-sandstone` | Buff brown sandstone in narrow, even courses, darkened by the weather |
 | `carriage-maroon` | Dark red paint, as on railway carriages |
 | `carved-dark-stone` | Grey-brown sandstone carved in one piece, darkened by smoke, such as a statue |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
@@ -217,11 +220,14 @@ A square bar between two points in the air, each [x, y, z].
 | `cladding` | Grey metal cladding |
 | `clay-pot` | Clay chimney pot |
 | `clay-tile` | Red clay roof tiles |
+| `climbing-leaves` | Small fresh green leaves, one over the other, as of ivy or a climbing rose on a wall |
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
+| `cobbles` | Small rounded cobbles, grey and brown, as in a stable yard |
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |
 | `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
+| `dark-brick` | Old brick darkened to a dull brown |
 | `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-rock` | Dark purple-brown rock that nobody has cut |
@@ -254,6 +260,7 @@ A square bar between two points in the air, each [x, y, z].
 | `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
+| `lichened-stone` | Grey-green stone blocks, stained and grown with lichen |
 | `limewashed-brick` | Old brick with worn white limewash on it |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
@@ -316,6 +323,7 @@ A square bar between two points in the air, each [x, y, z].
 | `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
+| `worn-brick` | Old brown and red brick, weathered to one soft shade, with pale mortar |
 | `worn-grey-stone` | Worn grey sandstone in thin courses of long blocks, with a buff one here and there, as in the gatehouse of Stirling Castle |
 
 ## Shared parts

@@ -322,14 +322,14 @@ def _water(job, osm, ground):
     cut into small pieces and every corner has the height of the water around it.
     """
     sea = {"sea": job.settings["sea"]} if "sea" in job.settings else {}
-    water = osm.drawn_water(job.settings, job.extent) if "water" in job.settings else []
+    water = osm.water_levels(job.settings, job.extent) if "water" in job.settings else []
     if not water:
         return {"level": 0, "v": [], "i": [], **sea}
     weirs = [LineString(osm.line(way)) for way in osm.ways if osm.tags[way].get("waterway") == "weir"]
     across = unary_union([_longer(weir, WEIR_ENDS).buffer(WEIR) for weir in weirs])
     points, levels, triangles, count = [], [], [], 0
-    for pool in (pool for shape in water for pool in _polygons(shape.difference(across))):
-        height = _Surface(pool, job.extent, ground)
+    for pool, level in ((pool, level) for shape, level in water for pool in _polygons(shape.difference(across))):
+        height = _Surface(pool, job.extent, ground, level)
         for piece in [pool] if height.flat else _squares(pool):
             rings = [np.array(ring.coords)[:-1] for ring in (piece.exterior, *piece.interiors)]
             flat = np.vstack(rings)
@@ -368,7 +368,10 @@ def _longer(line, by):
 class _Surface:
     """How high one stretch of water is. The bank is often inside its outline, so it goes by the lower part of what is there."""
 
-    def __init__(self, pool, box, ground):
+    def __init__(self, pool, box, ground, level=None):
+        if level is not None:
+            self.flat, self.middle = True, level
+            return
         found = burn([pool], box, 1) > 0
         row, column = np.nonzero(found if found.any() else burn([pool.buffer(1)], box, 1) > 0)
         self.heights = ground[row, column]

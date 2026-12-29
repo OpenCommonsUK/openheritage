@@ -353,6 +353,62 @@ const P = {
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
   // each diamond is one repeat wide, so the dark headers meet at its edges
   oldbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#8d5546', '#7d4b41', '#9a604e', '#74473f', '#87574c', '#6a4540'], '#a5968a', 24, 12)],
+  wornbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#866455', '#7d5c4f', '#8f6d5d', '#7a5e53', '#8a6858'], '#978a7c', 24, 12)],
+  darkbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#604b41', '#57443c', '#69534a', '#544540', '#645048'], '#7a6f65', 24, 12)],
+  climbingleaves: [
+    1.6,
+    1.6,
+    (g, n) => {
+      g.fillStyle = '#2f4019';
+      g.fillRect(0, 0, n, n);
+      const greens = ['#435f25', '#4f6d2a', '#5b7a31', '#678539', '#738f42', '#3a521d'];
+      for (let i = 0; i < 2600; i++) {
+        const [x, y, a, r] = [rnd() * n, rnd() * n, rnd() * 6.3, n * (0.011 + rnd() * 0.01)];
+        g.fillStyle = shade(greens[Math.min(5, (i / 2600) * 4 + rnd() * 2) | 0], 0.85 + rnd() * 0.3);
+        for (const across of [x, x < r * 2 ? x + n : x - n])
+          for (const down of [y, y < r * 2 ? y + n : y - n]) {
+            g.beginPath();
+            g.ellipse(across, down, r * 1.25, r * 0.8, a, 0, 6.3);
+            g.fill();
+          }
+      }
+    },
+  ],
+  bark: [
+    1.2,
+    1.6,
+    (g, n) => {
+      plain(g, n, '#93866f', ['#a89b84', '#776b57'], 900);
+      for (let i = 0; i < 260; i++) {
+        g.fillStyle = i % 3 ? '#6d614f' : '#b3a78f';
+        g.globalAlpha = 0.15 + rnd() * 0.3;
+        g.fillRect(rnd() * n, rnd() * n, 1 + rnd() * 3, n * (0.04 + rnd() * 0.14));
+      }
+      g.globalAlpha = 1;
+    },
+  ],
+  brownsandstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#85705b', 15, 6, 0.8)],
+  buffsandstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#94876a', 14, 5, 0.78)],
+  lichenedstone: [
+    3.2,
+    3.2,
+    (g, n) => {
+      ashlar(g, n, '#8f8e80', 8, 3, 0.7);
+      for (const [colour, count, size] of [
+        ['#6d7060', 260, 0.05],
+        ['#a5a594', 240, 0.04],
+        ['#55564e', 160, 0.03],
+      ])
+        for (let i = 0; i < count; i++) {
+          g.fillStyle = colour;
+          g.globalAlpha = 0.04 + rnd() * 0.09;
+          g.beginPath();
+          g.ellipse(rnd() * n, rnd() * n, n * size * (0.3 + rnd()), n * size * (0.5 + rnd() * 1.3), 0, 0, 6.3);
+          g.fill();
+        }
+      g.globalAlpha = 1;
+    },
+  ],
   brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#957558', '#84664d', '#a17e60', '#765c49', '#927053', '#a47359'], '#a5988a', 24, 12)],
   tudorbrick: [
     2.7,
@@ -941,6 +997,7 @@ const P = {
       stains(g, n, [['70,64,56', 12, 0.13, 0.28], ['184,164,132', 8, 0.12, 0.25]]);
     },
   ],
+  cobbles: [2, 2, (g, n) => rubble(g, n, ['#8f8775', '#7f7766', '#9c9380', '#877e6c', '#776f60'], '#5f5848', 28, 24)],
   setts: [3.2, 3.2, (g, n) => rubble(g, n, ['#77767a', '#6c6d70', '#82807c', '#74706a'], '#5a5752', 20, 11)],
   darkcarving: [2, 2, (g, n) => plain(g, n, '#81786a', ['#968c7c', '#6a6256', '#74705f'], 1500)],
   bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],

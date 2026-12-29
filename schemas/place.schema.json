@@ -62,7 +62,7 @@
       "additionalProperties": false
     },
     "water": {
-      "description": "The OpenStreetMap ids of the lakes, ponds and rivers to draw. One that is mapped as an area needs only its id, and one id can go without a list. One that is mapped as a line needs its width too.",
+      "description": "The OpenStreetMap ids of the lakes, ponds and rivers to draw. One that is mapped as an area needs only its id, and one id can go without a list. One that is mapped as a line needs its width too. One on a bridge needs its level, because the survey has the ground below.",
       "anyOf": [
         {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
         {
@@ -72,15 +72,20 @@
               {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
               {
                 "type": "object",
-                "required": ["osm", "width"],
+                "required": ["osm"],
+                "minProperties": 2,
                 "additionalProperties": false,
                 "properties": {
-                  "osm": {"type": "string", "pattern": "^w[1-9][0-9]*$", "description": "The line along the middle of a river or canal."},
+                  "osm": {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
                   "width": {
                     "type": "number",
                     "exclusiveMinimum": 0,
                     "maximum": 200,
-                    "description": "How wide the water is, in metres, measured from the laser survey."
+                    "description": "For a line along the middle of a river or canal: how wide the water is, in metres, measured from the laser survey."
+                  },
+                  "level": {
+                    "type": "number",
+                    "description": "How high the water is, in metres from the same zero as the laser survey. Only for water that the survey can't see, such as a canal on an aqueduct: give it the level of the canal beside it."
                   }
                 }
               }

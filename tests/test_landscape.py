@@ -551,6 +551,8 @@ def test_water_that_is_only_a_line_has_a_width(tmp_path):
     (alone,) = osm.drawn_water({"water": [line]}, (-1000, -1000, 1000, 1000))
     assert abs(alone.area - (4 * length + 4 * np.pi)) < 0.5
     pond, beside = osm.drawn_water({"water": [line, "w1"]}, (-1000, -1000, 1000, 1000))
+    given = {"water": ["w1", {"osm": "w3", "level": 25.2}]}
+    assert [level for _, level in osm.water_levels(given, (0, 0, 150, 100))] == [None, 25.2]
     assert pond.area == 2000 and pond.intersection(beside).area < 1e-6 and beside.area < alone.area
 
 
