@@ -1,6 +1,7 @@
 // Buildings, walls, bridge, benches: one mesh, every face knows which feature it belongs to.
 import * as THREE from '../lib/three.js';
 import { toFlat, unpack, json } from './frame.js';
+import { numbered } from './numbers.js';
 import { surfaces } from './paint.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
@@ -13,6 +14,7 @@ const VS = `
 in vec2 aUv; in float aMat; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec3 aN; out vec3 vS;
 uniform float uLift; uniform mat4 uShM;
 void main(){ vP=position; vUv=aUv; vMat=aMat; vN=aN; vS=(uShM*vec4(position+aN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
+// Words in capitals such as GLASS are materials, listed in numbers.js.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
 ${SHADE}
@@ -326,8 +328,6 @@ export async function loadBuilt(size) {
     aN: new THREE.BufferAttribute(nor, 3),
     aMat: new THREE.BufferAttribute(mm, 1),
   };
-  // In brackets, because it is -1 when the place has none of the material, and the shader can't read vMat--1.
-  const number = (material) => `(${J.mats.indexOf(material)}.)`;
   const group = new THREE.Group(),
     mk = (ix, o, name) => {
       const g = new THREE.BufferGeometry();
@@ -336,13 +336,7 @@ export async function loadBuilt(size) {
       const m = new THREE.ShaderMaterial({
         glslVersion: THREE.GLSL3,
         vertexShader: VS,
-        fragmentShader: FS.replace('GLASS', number('glass'))
-          .replace('SASH', number('sash'))
-          .replace('GRASS', number('grass'))
-          .replaceAll('LONG', number('longgrass'))
-          .replaceAll('DRY', number('drygrass'))
-          .replace('LEADED', number('leaded'))
-          .replace('TRACERY', number('tracery')),
+        fragmentShader: numbered(FS, J.mats),
         side: o.side ?? THREE.FrontSide,
         transparent: !!o.t,
         depthWrite: !o.t || !!o.w,
