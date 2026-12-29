@@ -18,6 +18,12 @@ material("black-iron") {
   }
 }
 
+// The brick wall on both sides
+material("old-brick") for (run = [[[-8.9, 0.35], [-3.4, 0]], [[3.4, 0.3], [18, 1.2], [36, 2.6]]]) for (i = [0 : len(run) - 2]) stand(run[i], run[i + 1])
+  box([0, -0.2, -0.6], [norm(run[i + 1] - run[i]) + 0.05, 0.2, 2.95]);
+material("ashlar") for (run = [[[-8.9, 0.35], [-3.4, 0]], [[3.4, 0.3], [18, 1.2], [36, 2.6]]]) for (i = [0 : len(run) - 2]) stand(run[i], run[i + 1])
+  box([0, -0.26, 2.93], [norm(run[i + 1] - run[i]) + 0.05, 0.26, 3.05]);
+
 module pier() {
   material(STONE) {
     difference() {
@@ -41,7 +47,7 @@ module pier() {
     }
   }
   for (turn = [0, 180]) rotate(turn) translate([0, -0.72, 0.97]) {
-    material(STONE) translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);
+    material("sooty-stone") translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);   // the back of the niche is dark
     material(STONE) slab(0.05, 0.14) difference() {          // a ring of long blocks round the arch
       translate([0, 1.49]) for (a = [0 : 20 : 180]) rotate(a) translate([0.36, -0.05]) square([a % 40 == 0 ? 0.24 : 0.19, 0.1]);
       square([0.6, 0.1], center = true);

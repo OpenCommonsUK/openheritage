@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "home-park-south-railings",
+  "geometry": {"type": "Point", "coordinates": [-0.33399173, 51.40186321]},
+  "properties": {
+    "name": "Railings beside the South Gate to Home Park",
+    "ele": 9.7,
+    "description": "Iron railings between the Great Fountain Garden and Home Park.",
+    "how": "From OpenStreetMap: the line. The pattern and the height are guesses.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "guess"}
+    }
+  },
+  "model": {"file": "home-park-south-railings.scad", "turn": -8.6}
+}

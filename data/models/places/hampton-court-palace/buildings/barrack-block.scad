@@ -8,7 +8,7 @@ use <openheritage-1.scad>
 
 BRICK = "old-brick";
 DRESSING = "brick";
-TILE = "clay-tile";
+TILE = "brown-clay-tile";
 WHITE = "white-paint";
 WEST = [[-64.2, -9.6], [-13.4, 0.1]];
 EAST = [[-13.5, -8.6], [63.6, -0.2]];

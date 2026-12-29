@@ -87,7 +87,7 @@ module gable_top() {
       translate([0, 0, 3.4]) turned([[0.5, 0], [0.5, 0.25], [0.28, 0.4], [0.24, 0.9], [0.32, 1.2], [0.14, 1.7], [0.05, 1.9]], 6);
     }
   }
-  material("gold-leaf") translate([0, 0.1, 24.2]) {
+  material("gold-paint") translate([0, 0.1, 24.2]) {
     cylinder(r = 0.04, h = 5.2, $fn = 5);
     translate([0, -0.02, 4.4]) cube([0.75, 0.05, 0.5]);
   }
@@ -101,7 +101,7 @@ module hall_buttress(side, at, x, foot) on_wall(side, at, x) {
     translate([0, -0.35, 13.2]) rotate(45) cylinder(r = 0.4, h = 5.3, $fn = 4);
     translate([0, -0.35, 18.4]) turned([[0.42, 0], [0.42, 0.15], [0.2, 0.25], [0.28, 0.6], [0.18, 0.95], [0.2, 1.15], [0.04, 1.4]], 6);
   }
-  material("gold-leaf") translate([0, -0.35, 19.3]) {
+  material("gold-paint") translate([0, -0.35, 19.3]) {
     cylinder(r = 0.03, h = 1.5, $fn = 4);
     translate([0, -0.02, 1.0]) cube([0.4, 0.04, 0.3]);
   }

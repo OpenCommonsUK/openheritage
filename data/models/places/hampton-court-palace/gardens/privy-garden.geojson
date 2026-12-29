@@ -660,7 +660,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -679,7 +680,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -706,7 +708,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -733,7 +736,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -752,7 +756,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -771,7 +776,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -795,7 +801,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -814,7 +821,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -842,7 +850,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -861,7 +870,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -885,7 +895,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -909,7 +920,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -928,7 +940,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -955,7 +968,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -974,7 +988,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -998,7 +1013,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1017,7 +1033,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1036,7 +1053,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1060,7 +1078,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1087,7 +1106,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1106,7 +1126,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1125,7 +1146,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1144,7 +1166,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1163,7 +1186,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1187,7 +1211,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1213,7 +1238,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1232,7 +1258,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1256,7 +1283,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1275,7 +1303,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1303,7 +1332,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1322,7 +1352,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1346,7 +1377,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1370,7 +1402,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1389,7 +1422,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1416,7 +1450,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1435,7 +1470,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1459,7 +1495,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1478,7 +1515,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1505,7 +1543,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1532,7 +1571,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1551,7 +1591,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1570,7 +1611,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1589,7 +1631,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1617,7 +1660,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1645,7 +1689,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1664,7 +1709,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1683,7 +1729,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1707,7 +1754,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1726,7 +1774,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1753,7 +1802,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1772,7 +1822,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1796,7 +1847,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1820,7 +1872,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1839,7 +1892,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1867,7 +1921,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1886,7 +1941,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1910,7 +1966,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1929,7 +1986,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1948,7 +2006,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1972,7 +2031,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -1999,7 +2059,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2018,7 +2079,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2037,7 +2099,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2056,7 +2119,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2075,7 +2139,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2099,7 +2164,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2125,7 +2191,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2144,7 +2211,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2168,7 +2236,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2187,7 +2256,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2214,7 +2284,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2233,7 +2304,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2257,7 +2329,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2281,7 +2354,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2300,7 +2374,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2327,7 +2402,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2346,7 +2422,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2370,7 +2447,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2389,7 +2467,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2417,7 +2496,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2444,7 +2524,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
@@ -2463,7 +2544,8 @@
           {"plant": "lavender", "share": 2, "height": 0.45},
           {"plant": "dianthus"},
           {"plant": "rose", "height": 0.7},
-          {"plant": "geranium"},
+          {"plant": "orange-rose", "height": 0.6},
+          {"plant": "achillea", "height": 0.6},
           {"plant": "sage"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}

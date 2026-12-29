@@ -1,27 +1,16 @@
 use <openheritage-1.scad>
 
-// The northern of two wrought-iron gates between the Great Fountain Garden at Hampton Court Palace and Home Park, with the railings each
-// side of it.
+// The northern of two wrought-iron gates between the Great Fountain Garden at Hampton Court Palace and Home Park.
 //
-// Metres. Zero is the middle of the gate. x runs east and y runs north. Its place and the line of the railings are from
-// OpenStreetMap. The gate follows a
-// photograph. The height of the railings is an estimate.
+// Metres. Zero is the middle of the gate. x runs east and y runs north. Its place is from OpenStreetMap. The gate follows a
+// photograph.
 
 IRON = "cladding";     // painted grey-blue
 GATE = 1.65;           // half the wide gateway
 POST = 0.52;
 SIDE = 1.1;            // each small gate
 HALF = GATE + 2 * POST + SIDE;
-RAIL = 1.75;
-// The railings, from the gate outwards
-LINES = [
-  [[-2.6, 2.7], [-18.2, 18.6], [-31.5, 29.9], [-49.0, 40.9], [-67.1, 49.2], [-88.9, 57.0]],
-  [[2.6, -2.7], [13.2, -19.3], [23.0, -36.3], [29.9, -51.7], [33.9, -65.0], [38.4, -79.2], [41.7, -95.7]],
-];
-material(IRON) {
-  rotate(-46) gates();
-  for (line = LINES) for (i = [0 : len(line) - 2]) railings(line[i], line[i + 1], RAIL, 0.48, 3.6);
-}
+material(IRON) rotate(-46) gates();
 module gates() {
   for (s = [-1, 1]) {
     translate([s * (GATE + POST / 2), 0, 0]) iron_post(POST, 3.7, 0.95);
@@ -136,15 +125,5 @@ module leaf(wide, high) slab(0.045) {
       translate([0, wide * 0.62]) scrolls(wide * 0.1, 0.045);
     }
     for (m = [0, 1]) mirror([m, 0]) translate([wide * 0.32, 0]) scroll(wide * 0.12, 0.045);
-  }
-}
-
-// Plain iron railings along the ground, with a taller spike at each post
-module railings(from, to, high, step = 0.17, post = 2.4) stand(from, to) let (long = norm(to - from), n = max(1, round(long / step)), m = max(1, round(long / post))) {
-  for (z = [0.12, high - 0.2]) box([0, 0, z], [long, 0.04, z + 0.045]);
-  for (i = [0 : n]) translate([i * long / n, 0.02, 0]) rotate(45) cylinder(r1 = 0.018, r2 = 0.012, h = high, $fn = 4);
-  for (i = [0 : m]) translate([i * long / m, 0.02, 0]) {
-    rotate(45) cylinder(r = 0.05, h = high + 0.1, $fn = 4);
-    translate([0, 0, high + 0.08]) turned([[0.03, 0], [0.07, 0.06], [0.01, 0.28]], 6);
   }
 }

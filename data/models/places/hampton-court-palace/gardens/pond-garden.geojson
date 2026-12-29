@@ -75,7 +75,13 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "pelargonium", "share": 2},
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.6}
       }
     },
@@ -88,7 +94,13 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "pelargonium", "share": 2},
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.6}
       }
     },
@@ -101,7 +113,13 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "pelargonium", "share": 2},
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.6}
       }
     },
@@ -114,7 +132,13 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "pelargonium", "share": 2},
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.6}
       }
     },
@@ -233,7 +257,12 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "pelargonium", "share": 2, "height": 0.4}, {"plant": "salvia"}, {"plant": "cosmos", "height": 0.6}],
+        "plants": [
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "dianthus"},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.45}
       }
     },
@@ -246,7 +275,12 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "pelargonium", "share": 2, "height": 0.4}, {"plant": "salvia"}, {"plant": "cosmos", "height": 0.6}],
+        "plants": [
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "dianthus"},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.45}
       }
     },
@@ -259,7 +293,12 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "pelargonium", "share": 2, "height": 0.4}, {"plant": "salvia"}, {"plant": "cosmos", "height": 0.6}],
+        "plants": [
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "dianthus"},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.45}
       }
     },
@@ -272,7 +311,12 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "pelargonium", "share": 2, "height": 0.4}, {"plant": "salvia"}, {"plant": "cosmos", "height": 0.6}],
+        "plants": [
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "dianthus"},
+          {"plant": "sage", "height": 0.35}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.45}
       }
     },

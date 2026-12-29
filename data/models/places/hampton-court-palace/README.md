@@ -13,6 +13,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Base Court | [base-court](buildings/base-court.geojson) | [r21104](https://www.openstreetmap.org/relation/21104), [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
 | Chapel Royal and Chapel Court | [chapel-royal](buildings/chapel-royal.geojson) | [w519425547](https://www.openstreetmap.org/way/519425547), [w128739747](https://www.openstreetmap.org/way/128739747) |
 | Clock Court | [clock-court](buildings/clock-court.geojson) |  |
+| Diana Fountain | [diana-fountain](buildings/diana-fountain.geojson) | [w895171595](https://www.openstreetmap.org/way/895171595), [n16960853](https://www.openstreetmap.org/node/16960853), [NHLE 1080871](https://historicengland.org.uk/listing/the-list/list-entry/1080871), [Q5271155](https://www.wikidata.org/wiki/Q5271155) |
 | Flowerpot Gate | [flowerpot-gate](buildings/flowerpot-gate.geojson) | [NHLE 1358067](https://historicengland.org.uk/listing/the-list/list-entry/1358067) |
 | Fountain Court | [fountain-court](buildings/fountain-court.geojson) |  |
 | Garden in Chapel Court | [chapel-court-garden](buildings/chapel-court-garden.geojson) |  |
@@ -32,6 +33,9 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | North gate to Home Park | [home-park-north-gate](buildings/home-park-north-gate.geojson) | [NHLE 1357713](https://historicengland.org.uk/listing/the-list/list-entry/1357713) |
 | Old Court House | [old-court-house](buildings/old-court-house.geojson) | [w491094534](https://www.openstreetmap.org/way/491094534), [w491094535](https://www.openstreetmap.org/way/491094535), [NHLE 1080796](https://historicengland.org.uk/listing/the-list/list-entry/1080796) |
 | Queen Mary's Bower | [queen-marys-bower](buildings/queen-marys-bower.geojson) |  |
+| Railings beside the North Gate to Home Park | [home-park-north-railings](buildings/home-park-north-railings.geojson) |  |
+| Railings beside the South Gate to Home Park | [home-park-south-railings](buildings/home-park-south-railings.geojson) |  |
+| Railings between the Tijou Screens | [tijou-railings](buildings/tijou-railings.geojson) |  |
 | Royal Mews | [royal-mews](buildings/royal-mews.geojson) | [w841802025](https://www.openstreetmap.org/way/841802025), [w841802026](https://www.openstreetmap.org/way/841802026), [w841802027](https://www.openstreetmap.org/way/841802027), [NHLE 1192945](https://historicengland.org.uk/listing/the-list/list-entry/1192945) |
 | Royal Tennis Court | [royal-tennis-court](buildings/royal-tennis-court.geojson) | [w1564160785](https://www.openstreetmap.org/way/1564160785), [NHLE 1080809](https://historicengland.org.uk/listing/the-list/list-entry/1080809) |
 | South and east fronts | [wren-ranges](buildings/wren-ranges.geojson) |  |
@@ -39,6 +43,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Statues of the Great Fountain Garden | [fountain-garden-statues](buildings/fountain-garden-statues.geojson) |  |
 | Statues of the Rose Garden | [rose-garden-statues](buildings/rose-garden-statues.geojson) |  |
 | Tijou Screens | [tijou-screens](buildings/tijou-screens.geojson) | [NHLE 1065441](https://historicengland.org.uk/listing/the-list/list-entry/1065441) |
+| Tijou Screens, east side | [tijou-screens-east](buildings/tijou-screens-east.geojson) |  |
 | Tiltyard Tower | [tiltyard-tower](buildings/tiltyard-tower.geojson) | [NHLE 1065440](https://historicengland.org.uk/listing/the-list/list-entry/1065440) |
 | Topiary and statues of the Privy Garden | [privy-garden-topiary](buildings/privy-garden-topiary.geojson) |  |
 | Trophy Gates | [trophy-gates](buildings/trophy-gates.geojson) | [NHLE 1065444](https://historicengland.org.uk/listing/the-list/list-entry/1065444) |
@@ -73,4 +78,4 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Privy Garden ([privy-garden](gardens/privy-garden.geojson))
 - Rose Garden ([rose-garden](gardens/rose-garden.geojson))
 
-Another 742 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 741 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

@@ -212,6 +212,15 @@ module bridge() {
     for (i = [0 : 3]) translate([-82.4 + i * 4.1, 0, MOAT - 0.4]) stand([0, 1], [1, 1]) slab(9) arch("round", 3.0, 3.3);
   }
   material("paving") box([-85.5, 2.3, -0.1], [-67.4, 8.7, 0.02]);
+  // The far side of the moat, with a low battlemented wall along the top
+  for (run = [[-27.6, 1.95], [9.05, 38]]) {
+    material(BRICK) box([-83.45, run[0], MOAT - 0.4], [-83.05, run[1], 0.62]);
+    material(BRICK) for (y = [run[0] + 0.5 : 1.9 : run[1] - 0.8]) box([-83.45, y, 0.6], [-83.05, y + 1.05, 0.95]);
+    material(STONE) {
+      for (y = [run[0] + 0.5 : 1.9 : run[1] - 0.8]) box([-83.52, y - 0.05, 0.93], [-82.98, y + 1.1, 1.05]);
+      box([-83.5, run[0], 0.55], [-83, run[1], 0.65]);
+    }
+  }
   for (y = [1.9, 8.7]) {
     material(STONE) {
       box([-85.5, y, -0.2], [-69.6, y + 0.4, 0.75]);

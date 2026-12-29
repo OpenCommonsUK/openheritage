@@ -30,6 +30,14 @@ translate([0, -LONG, 0]) {
   }
   material("hedge") for (x = [-HALF - 0.8, HALF + 0.25]) box([x, 0.1, -0.2], [x + 0.5, long - 0.1, SPRING + 0.4]);
 }
+// The old brick wall along the west side, above the lower gardens
+translate([-2.75, 0, 0]) {
+  material("old-brick") box([-0.18, -92, -3.2], [0.18, 1.2, 2.45]);
+  material("ashlar") hull() {
+    box([-0.26, -92, 2.45], [0.26, 1.25, 2.52]);
+    box([-0.05, -92, 2.52], [0.05, 1.25, 2.72]);
+  }
+}
 module tunnel(r, up = 0) {
   translate([-r, -0.2]) square([2 * r, SPRING + 0.2]);
   translate([0, SPRING]) scale([1, 1 + up / r]) circle(r, $fn = 24);
@@ -58,7 +66,7 @@ translate([0, 0.3, 0]) {
     translate([0, 0, 6.98]) finial();
   }
   // A gilt shield under the point of the pediment
-  material("gold-leaf") {
+  material("gold-paint") {
     translate([0, 0.4, 5.85]) scale([0.34, 0.07, 0.42]) sphere(1, $fn = 12);
     translate([0, 0.4, 6.35]) scale([0.2, 0.06, 0.14]) sphere(1, $fn = 8);
     translate([0, 0.4, 5.38]) scale([0.12, 0.06, 0.16]) sphere(1, $fn = 8);

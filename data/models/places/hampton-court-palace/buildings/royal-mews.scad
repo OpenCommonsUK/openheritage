@@ -23,12 +23,12 @@ difference() {
 gabled(-3.2, 3.2, 0.9, 38.7, 9.4, 6.4);
 gabled(25.8, 32.9, 0.4, 37.6, 10.1, 6.6);
 house([2.9, 30.2], [26, 38.7], 6.6, 10.2, BRICK, TILE);
-house([32.9, -0.4], [90.2, 8.9], 6.8, 11.3, BRICK, "clay-tile", overhang = 0.3);
+house([32.9, -0.4], [90.2, 8.9], 6.8, 11.3, BRICK, "brown-clay-tile", overhang = 0.3);
 house([32.9, 24], [40, 37], 3, 5, BRICK, TILE, along = "y");
 
 module gabled(west, east, front, back, ridge, eaves) {
   house([west, front], [east, back], eaves, ridge, BRICK, TILE, along = "y", overhang = 0);
-  material("clay-tile") for (s = [0, 1]) let (mid = (west + east) / 2, low = s == 0 ? west : east)
+  material("brown-clay-tile") for (s = [0, 1]) let (mid = (west + east) / 2, low = s == 0 ? west : east)
     bar([low, front - 0.03, eaves], [mid, front - 0.03, ridge + 0.05], 0.14);
 }
 

@@ -82,7 +82,7 @@ stand([-12.4, 22.5], [-12.4, FRONT]) for (x = [2 : 3 : 23]) for (z = [1, 3.7, 6]
 stand([-35.6, -10.4], [-12.3, -10.4]) for (x = [1.6 : 2.5 : 23]) sash(x, -0.6, 1.3, 1.9);
 
 // A word in plain capitals, centred on 0
-module letters(word, high) material("gold-leaf") slab(0.02, 0.06) for (i = [0 : len(word) - 1])
+module letters(word, high) material("gold-paint") slab(0.02, 0.06) for (i = [0 : len(word) - 1])
   translate([(i - (len(word) - 1) / 2) * high * 0.86, 0]) scale(high) letter(word[i]);
 module letter(c) {
   b = 0.17;

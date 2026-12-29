@@ -72,7 +72,7 @@ module gateway() {
     }
     material("iron") translate([0, 0, 1.1]) turned([[0.55, 0], [0.42, 0.35], [0.3, 0.8], [0.05, 0.95]], 10);
     material(LEAD) translate([0, 0, 3.74]) turned([[1.7, 0], [1.6, 0.5], [1.3, 1.05], [0.8, 1.5], [0.3, 1.75], [0.08, 1.9], [0.06, 2.4]], 16);
-    material("gold-leaf") translate([0, 0, 6.2]) sphere(0.2, $fn = 8);
+    material("gold-paint") translate([0, 0, 6.2]) sphere(0.2, $fn = 8);
   }
 }
 
@@ -87,23 +87,23 @@ module cross_slit() {
 module clock(size) {
   material(STONE) slab(0.05, 0.12) translate([-size / 2, 0]) square(size);
   material("shadow") slab(0.05, 0.16) translate([0, size / 2]) circle(size * 0.42, $fn = 24);
-  material("gold-leaf") slab(0.05, 0.18) translate([0, size / 2]) {
+  material("gold-paint") slab(0.05, 0.18) translate([0, size / 2]) {
     for (i = [0 : 11]) rotate(i * 30) translate([size * 0.3, -0.03]) square([size * 0.09, 0.06]);
     for (h = [[40, 0.3], [-75, 0.2]]) rotate(h[0]) translate([-0.03, -0.03]) square([size * h[1], 0.06]);
   }
-  material("gold-leaf") slab(0.05, 0.14) translate([0, size / 2]) circle(size * 0.46, $fn = 24);
+  material("gold-paint") slab(0.05, 0.14) translate([0, size / 2]) circle(size * 0.46, $fn = 24);
 }
 
 // Henry VIII's clock: three discs in a square stone frame, with the sun going round them
 module astronomical_clock() {
   material(STONE) slab(0.05, 0.16) translate([-1.6, 0]) square(3.2);
-  material("gold-leaf") slab(0.05, 0.19) translate([0, 1.6]) difference() {
+  material("gold-paint") slab(0.05, 0.19) translate([0, 1.6]) difference() {
     circle(1.42, $fn = 32);
     circle(1.28, $fn = 32);
   }
   material("shadow") slab(0.05, 0.18) translate([0, 1.6]) circle(1.3, $fn = 32);
   material("clock-face") slab(0.05, 0.2) translate([0, 1.6]) circle(0.82, $fn = 24);
-  material("gold-leaf") slab(0.05, 0.24) translate([0, 1.6]) {
+  material("gold-paint") slab(0.05, 0.24) translate([0, 1.6]) {
     circle(0.16, $fn = 12);
     rotate(-60) translate([-0.03, 0]) square([0.06, 1.2]);
     rotate(-60) translate([0, 1.1]) circle(0.15, $fn = 10);
@@ -297,13 +297,13 @@ module wine_fountain() translate([14, -4.5, 0]) {
   }
   material("lead") translate([0, 0, 4.7]) turned([[0.62, 0], [0.5, 0.18], [0.2, 0.3], [0.05, 0.35]], 6);
   for (i = [0 : 5]) rotate(i * 60 + 30) {
-    material("clay-pot") {
+    material("red-paint") {
       translate([1.7 * cos(30) - 0.02, -0.62, 1.15]) cube([0.06, 1.24, 0.85]);
       translate([1.2 * cos(30) - 0.02, -0.42, 2.4]) cube([0.06, 0.84, 1.15]);
     }
-    material("gold-leaf") for (h = [[1.7, 1.6, 0.16], [1.2, 3.1, 0.13], [0.85, 4.05, 0.09]]) translate([h[0] * cos(30) + 0.03, 0, h[1]]) sphere(h[2], $fn = 8);
+    material("gold-paint") for (h = [[1.7, 1.6, 0.16], [1.2, 3.1, 0.13], [0.85, 4.05, 0.09]]) translate([h[0] * cos(30) + 0.03, 0, h[1]]) sphere(h[2], $fn = 8);
   }
-  material("gold-leaf") translate([0, 0, 5]) turned([[0.1, 0], [0.16, 0.2], [0.08, 0.38], [0.1, 0.5], [0.02, 0.62]], 6);
+  material("gold-paint") translate([0, 0, 5]) turned([[0.1, 0], [0.16, 0.2], [0.08, 0.38], [0.1, 0.5], [0.02, 0.62]], 6);
 }
 
 // A wall top with battlements, along the way from `from` to `to`, with the outside on the right. `low` is the bottom of

@@ -30,7 +30,7 @@ for (s = [-1, 1]) {
 }
 module gilded(wide, high) {
   material(IRON) leaf(wide, high);
-  material("gold-leaf") for (x = [0.2, 0.5, 0.8], z = [0.16, 0.42, 0.55, 0.7, 0.86]) translate([x * wide, 0, z * high]) rotate([0, 45, 0]) box([-0.045, -0.035, -0.045], [0.045, 0.035, 0.045]);
+  material("gold-paint") for (x = [0.2, 0.5, 0.8], z = [0.16, 0.42, 0.55, 0.7, 0.86]) translate([x * wide, 0, z * high]) rotate([0, 45, 0]) box([-0.045, -0.035, -0.045], [0.045, 0.035, 0.045]);
 }
 module pier(h, high, sides) {
   material(BRICK) {
@@ -58,7 +58,7 @@ module lantern() translate([0, 0.98, 2.35]) {
     translate([0, 0, 0.6]) cylinder(r1 = 0.24, r2 = 0.07, h = 0.2, $fn = 6);
   }
   material("glass") translate([0, 0, 0.1]) cylinder(r1 = 0.11, r2 = 0.18, h = 0.5, $fn = 6);
-  material("gold-leaf") translate([0, 0, 0.78]) closed_crown(0.09);
+  material("gold-paint") translate([0, 0, 0.78]) closed_crown(0.09);
 }
 module closed_crown(r) {
   cylinder(r = r, h = r * 0.45, $fn = 10);

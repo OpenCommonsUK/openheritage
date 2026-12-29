@@ -76,13 +76,14 @@ material("lead") for (x = [WEST - 0.1, EAST + 0.1]) for (y = [2.2, -1.8]) transl
   translate([0, 0, 5.9]) box([-0.16, -0.2, 0], [0.16, 0.2, 0.5]);
 }
 
-house([WEST + 1.3, -4.4], [EAST - 1.2, 1], 7.6, 8.5, "lead", "lead", hip = 2.7);
-house([WEST + 1.3, 3.6], [EAST - 1.2, 8.6], 7.6, 8.5, "lead", "lead", hip = 2.5);
+house([WEST + 1.3, -4.4], [EAST - 1.2, 1], 7.6, 8.85, "lead", "lead", hip = 2.7);
+house([WEST + 1.3, 3.6], [EAST - 1.2, 8.6], 7.6, 8.85, "lead", "lead", hip = 2.5);
 material("lead") box([WEST + 0.3, RIVER + 0.3, ROOF - 0.1], [EAST - 0.3, GARDEN - 0.3, ROOF + 0.06]);
 material(DRESSING) for (y = [1.35, 2.75]) {      // two tall chimneys, one behind the other
-  box([0.35, y - 0.5, 7], [1.55, y + 0.5, 11]);
-  for (k = [0 : 2]) box([0.35 - 0.08 * (k + 1), y - 0.5 - 0.08 * (k + 1), 10.95 + k * 0.17], [1.55 + 0.08 * (k + 1), y + 0.5 + 0.08 * (k + 1), 11.13 + k * 0.17]);
+  box([0.35, y - 0.5, 7], [1.55, y + 0.5, 11.7]);
+  for (k = [0 : 2]) box([0.35 - 0.08 * (k + 1), y - 0.5 - 0.08 * (k + 1), 11.65 + k * 0.17], [1.55 + 0.08 * (k + 1), y + 0.5 + 0.08 * (k + 1), 11.83 + k * 0.17]);
 }
+material("lead") box([2.3, 3.3, 7.5], [4.75, 6.2, 9.4]);      // a lead box over the stairs
 material("white-paint") translate([1, -1.5, 8]) cylinder(r1 = 0.06, r2 = 0.03, h = 6.5, $fn = 6);      // a flagpole
 material(BRICK) {
   box([EAST - 0.2, 4.5, -0.5], [14.5, 9.3, 3.3]);            // the low wing downstream

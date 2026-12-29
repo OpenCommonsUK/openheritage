@@ -5,8 +5,8 @@ use <openheritage-1.scad>
 // Metres. x runs along the gate from west to east and y runs north, to the road. The places of the two piers and their height are
 // measured from the laser survey of 2017. Everything else follows photographs, most of them from the south.
 
-STONE = "cream-paint";     // the Portland stone is nearly white
-CARVED = "cream-paint";
+STONE = "portland-stone";
+CARVED = "portland-stone";
 IRON = "black-iron";
 APART = 5.55;         // from the middle of the gateway to the middle of each pier
 PIER = [1.3, 1.05];   // half its width and depth
