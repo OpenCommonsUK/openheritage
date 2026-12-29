@@ -7,7 +7,7 @@ import { U, GLSL } from './light.js';
 const FAR = 40000; // metres from the place to where the painted sea takes over, which is at the horizon
 const VS = `out vec3 vP; in vec2 aAt; out vec2 vAt;
 void main(){ vP=position; vAt=aAt; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
-const FS = `precision highp float; in vec3 vP; in vec2 vAt; out vec4 o; ${GLSL}
+const FS = `precision highp float; uniform vec3 uDeep; in vec3 vP; in vec2 vAt; out vec4 o; ${GLSL}
 float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 #ifdef SEA
@@ -29,7 +29,7 @@ void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.
   float there=mix(.55,.97,smoothstep(.0,1.4,deep)); there=max(there,foam)*(1.-smoothstep(FAR*.5,FAR,length(vP.xy)))*(1.-smoothstep(5000.,11000.,uEye.z));
   o=vec4(haze(c,vP),there); }
 #else
-  vec3 deep=vec3(.085,.135,.125)+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93); }
+  vec3 deep=uDeep+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93); }
 #endif`;
 
 function sheet(geometry, defines, uniforms) {
@@ -52,13 +52,15 @@ function sheet(geometry, defines, uniforms) {
 }
 
 // Older landscapes have one `level` for all their water, and newer ones have the height of every point in `z`.
-function lake({ v, z, i, level }) {
+// `colour` is what a muddy or peaty river looks like where it doesn't reflect the sky.
+function lake({ v, z, i, level, colour }) {
   const g = new THREE.BufferGeometry(),
     p = new Float32Array((v.length / 2) * 3);
   for (let k = 0; k < v.length / 2; k++) p.set([...toFlat(v[k * 2], v[k * 2 + 1]), z ? z[k] : level], k * 3);
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   g.setIndex(i);
-  return sheet(g, {}, {});
+  const deep = colour ? [1, 3, 5].map((k) => parseInt(colour.slice(k, k + 2), 16) / 255) : [0.085, 0.135, 0.125];
+  return sheet(g, {}, { uDeep: { value: deep } });
 }
 
 // One flat sheet, which shows wherever the ground is lower. How deep it is there decides its colour and where it breaks.
@@ -76,7 +78,7 @@ function sea(level) {
     p.setZ(k, level);
   }
   g.setAttribute('aAt', new THREE.BufferAttribute(where, 2));
-  return sheet(g, { SEA: 1, FAR: `${FAR}.`, DEEPEST: deepest.toFixed(1) }, { uDepth: { value: depths } });
+  return sheet(g, { SEA: 1, FAR: `${FAR}.`, DEEPEST: deepest.toFixed(1) }, { uDepth: { value: depths }, uDeep: { value: [0, 0, 0] } });
 }
 
 export async function loadWater() {

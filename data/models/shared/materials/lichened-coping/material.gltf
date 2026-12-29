@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "lichened-coping",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4342, 0.3231, 0.2874, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Pinkish grey coping stones with pale lichen", "paint": "lichenedcoping", "metres_per_repeat": [1.8, 1.8]}
+    }
+  ]
+}

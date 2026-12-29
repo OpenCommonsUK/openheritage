@@ -30,8 +30,8 @@ POND = 3000  # square metres. Smaller water than this is flat
 SLIVER = 0.5  # square metres
 CELL = 64  # metres along the squares that the map draws plants in
 # The shapes that site/js/plants.js can draw. Those before `mound` are trees and shrubs, and have a trunk.
-FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
-         "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed")  # fmt: skip
+FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "willow", "mound", "spike",
+         "daisy", "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed")  # fmt: skip
 VARIATIONS = 3  # of each shape
 TIDE = 5  # metres above the sea in the survey that a high tide can reach
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py
@@ -330,8 +330,14 @@ def _water(job, osm, ground):
     weirs = [LineString(osm.line(way)) for way in osm.ways if osm.tags[way].get("waterway") == "weir"]
     across = unary_union([_longer(weir, WEIR_ENDS).buffer(WEIR) for weir in weirs])
     points, levels, triangles, count = [], [], [], 0
-    for pool, level in ((pool, level) for shape, level in water for pool in _polygons(shape.difference(across))):
+    pools = [(pool, level) for shape, level in water for pool in _polygons(shape.difference(across))]
+    everywhere, reach = unary_union([pool for pool, _ in pools]), job.settings.get("water_reach", 0)
+    for pool, level in pools:
         height = _Surface(pool, job.extent, ground, level)
+        if reach:  # under the banks, which hide it wherever they are higher
+            cut = [_longer(weir, WEIR_ENDS + reach).buffer(WEIR) for weir in weirs]
+            others = unary_union([*cut, everywhere.difference(pool.buffer(0.01))])
+            pool = max(_polygons(pool.buffer(reach).difference(others)), key=lambda part: part.area)
         for piece in [pool] if height.flat else _squares(pool):
             rings = [np.array(ring.coords)[:-1] for ring in (piece.exterior, *piece.interiors)]
             flat = np.vstack(rings)
@@ -345,6 +351,7 @@ def _water(job, osm, ground):
         "v": np.round(np.vstack(points) - job.origin, 1).ravel().tolist(),
         "z": np.round(heights, 2).tolist(),
         "i": triangles,
+        **({"colour": job.settings["water_colour"]} if "water_colour" in job.settings else {}),
         **sea,
     }
 

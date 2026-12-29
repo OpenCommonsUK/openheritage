@@ -243,6 +243,34 @@ def test_the_sharp_ground_ends_without_a_straight_line():
     assert np.abs(np.diff(shown, axis=0)).max() < 0.06, "and nowhere is it sudden"
 
 
+def test_a_tree_that_a_photograph_shows_is_named(capsys):
+    pytest.importorskip("scipy")
+    from scipy.spatial import cKDTree
+
+    from pipeline.geo import grid_of
+    from pipeline.landscape.trees import pick
+
+    grid = grid_of("England")
+    trunks = cKDTree([[355148.0, 309902.0], [355160.0, 309902.0]])
+    near, far = grid.to_lonlat([[355150.0, 309904.0], [355300.0, 309904.0]])
+    kind, known = np.array([0, 0]), np.array([0, 0])
+    pick({"plant": "oak", "at": [near, far]}, grid, trunks, {"conifer": 0, "oak": 1}, kind, known)
+    assert kind.tolist() == [1, 0]
+    assert "no tree at" in capsys.readouterr().out
+
+
+def test_a_tree_that_no_photograph_shows_can_be_left_out(capsys):
+    cKDTree = pytest.importorskip("scipy.spatial").cKDTree
+    from pipeline.geo import grid_of
+    from pipeline.landscape.trees import _mistaken
+
+    grid = grid_of("England")
+    trunks = cKDTree([[355148.0, 309902.0], [355160.0, 309902.0]])
+    points = grid.to_lonlat([[355149.0, 309903.0], [355165.0, 309902.0]])  # the second is too far from any
+    assert _mistaken(points, grid, trunks, 2).tolist() == [True, False]
+    assert "no tree at" in capsys.readouterr().out
+
+
 def test_walls_and_poles_are_not_trees():
     pytest.importorskip("scipy")
     from pipeline.landscape import trees
@@ -562,6 +590,27 @@ def test_a_weir_parts_the_water_and_a_river_falls(tmp_path):
     along, height = x[count:], z[count:]
     assert np.ptp(height) > 3.3
     assert np.abs(height - (9 - (along - 100) / 50)).max() < 0.4
+
+
+def test_water_can_reach_under_its_banks(tmp_path):
+    from pipeline.landscape.features import _water
+
+    job, osm, ground = _river(tmp_path)
+    job.settings["water_reach"] = 5
+    drawn = _water(job, osm, ground)
+    x, y, z = np.array(drawn["v"])[::2], np.array(drawn["v"])[1::2], np.array(drawn["z"])
+    assert y.min() == 35 and y.max() == 65  # it was 40 to 60
+    assert z[x < 49].max() == z[x < 49].min() == 10  # and what is above the weir stays above it
+    assert z[(x > 50) & (x < 95)].max() == 9
+
+
+def test_a_place_can_say_that_its_river_is_brown(tmp_path):
+    from pipeline.landscape.features import _water
+
+    job, osm, ground = _river(tmp_path)
+    assert "colour" not in _water(job, osm, ground)
+    job.settings["water_colour"] = "#42351f"
+    assert _water(job, osm, ground)["colour"] == "#42351f"
 
 
 def test_water_can_be_one_id_or_a_list(tmp_path):

@@ -44,6 +44,7 @@ STANDS = {
     "Small-leaved lime": "common-lime",
     "Grand Fir": "douglas-fir",
 }
+NEAR = 9  # metres from where a tree is said to be to the top of its crown
 GENERA = {"Tilia": "common-lime", "Quercus": "oak"}
 WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
 LEAN = np.array([0, 1, -1])  # towards evergreen, by the numbers in WOODLAND. 0 is outside the woods
@@ -97,11 +98,17 @@ def run(job):
     stand = burn(stands, box, 1)[row, column]
     for plant in sorted(set(STANDS.values())):
         name(plant, (stand == number[plant] + 1) & (height >= SHRUB), WOOD)
-    _single(osm, job.place.library.plants, number, cKDTree(np.c_[x, y]), kind, known)
+    trunks = cKDTree(np.c_[x, y])
+    _single(osm, job.place.library.plants, number, trunks, kind, known)
     for rule in job.settings.get("planting", []):
+        pick(rule, job.grid, trunks, number, kind, known)
+        if "osm" not in rule:
+            continue
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
         chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
         name(rule["plant"], chosen, RECORDED, rule.get("every", False))
+    stands_there = ~_mistaken(job.settings.get("no_tree", []), job.grid, trunks, len(x))
+    x, y, height, spread, kind, known = (each[stands_there] for each in (x, y, height, spread, kind, known))
     crowns = None
     if any(wood["properties"].get("fills_gaps") for wood in job.place.woods):
         crowns = burn([Point(*at).buffer(size) for *at, size in zip(x, y, spread)], box, 1) > 0
@@ -252,6 +259,28 @@ def _spread(canopy, row, column, height):
     return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, 8.5)
 
 
+def pick(rule, grid, trunks, number, kind, known):
+    """Trees that a `planting` line points `at`. Somebody has looked at them, so it doesn't matter what the satellite made of them."""
+    for point in rule.get("at", []):
+        far, tree = trunks.query(grid.to_grid([point])[0], distance_upper_bound=NEAR)
+        if np.isfinite(far):
+            kind[tree], known[tree] = number[rule["plant"]], RECORDED
+        else:
+            print(f"  no tree at {point} to call {rule['plant']}")
+
+
+def _mistaken(points, grid, trunks, count):
+    """Trees that the survey seems to show, where a photograph shows none, such as a branch of a great oak that hangs over a road."""
+    wrong = np.zeros(count, bool)
+    for point in points:
+        far, tree = trunks.query(grid.to_grid([point])[0], distance_upper_bound=NEAR / 3)
+        if np.isfinite(far):
+            wrong[tree] = True
+        else:
+            print(f"  no tree at {point} to leave out")
+    return wrong
+
+
 def _single(osm, plants, number, trees, kind, known):
     """Trees that OpenStreetMap maps one by one, with a species or genus."""
     latin = {plant["scientificName"]: name for name, plant in plants.items() if plant.get("scientificName")}
@@ -261,6 +290,6 @@ def _single(osm, plants, number, trees, kind, known):
             continue
         species = tags.get("species") or tags.get("taxon") or ""
         plant = latin.get(species) or GENERA.get(tags.get("genus") or species.split(" ")[0])
-        far, tree = trees.query(osm.point(node), distance_upper_bound=9)
+        far, tree = trees.query(osm.point(node), distance_upper_bound=NEAR)
         if plant and np.isfinite(far):
             kind[tree], known[tree] = number[plant], RECORDED
