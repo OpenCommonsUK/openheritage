@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "inner-ward",
+  "geometry": {"type": "Point", "coordinates": [-0.07614184, 51.50800373]},
+  "properties": {
+    "name": "Roads and paving of the inner ward",
+    "group": "Landscape",
+    "osm": "w1002587186;w338316122;w1287664131;w338315618;w1222917596;w1287664129;w1287664163",
+    "building": "yes",
+    "how": "The lines are from OpenStreetMap, and the heights from the laser survey. The [setts and slabs before the Waterloo Block](commons-186472355) are from a photograph.",
+    "photos": ["commons-186472355", "commons-193569427"],
+    "ele": 4.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far each kind of paving reaches"},
+      "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "description": "The open ground in the middle of the castle, with the parade in front of the Waterloo Block, where people queue for the Crown Jewels.",
+    "view": {"center": [-0.07626881, 51.50841048], "zoom": 18.6, "pitch": 60, "bearing": 0}
+  },
+  "model": {"file": "inner-ward.scad"}
+}

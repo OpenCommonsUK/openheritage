@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "inner-curtain-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.07627828, 51.50818582]},
+  "properties": {
+    "name": "Inner curtain wall",
+    "group": "Buildings",
+    "osm": "w369143427;w369143089;w369143069;w369142727;w369142729;w369139031;w369139034;w369139035;w369135042;w369143426;w369135032",
+    "listing": ["NHLE 1242062"],
+    "building": "castle_wall",
+    "how": "Every stretch follows the laser survey: the line of its outer face, its walks and its parapets. The battlements stand where the survey found them, but their spacing is typical. The [paved walk and its railing](commons-193571500) and the [low wall by the steps](commons-193568800) are from photographs.",
+    "photos": ["commons-193568800", "commons-197495767", "commons-193571500"],
+    "ele": 6.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The exact number and places of the slits and arches"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The wall that joins the thirteen inner towers. Most of it was built for Henry III between 1238 and 1275. The stretch between the Bell Tower and the Bloody Tower is older, from about 1170.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.0754218, 51.5079919], "zoom": 17.6, "pitch": 58, "bearing": -60}
+  },
+  "model": {"file": "inner-curtain-wall.scad"}
+}

@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "middle-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07843498, 51.50796042]},
+  "properties": {
+    "name": "Middle Tower",
+    "group": "Buildings",
+    "photos": ["commons-138045471", "commons-138044796"],
+    "osm": "w160628252;w933458087",
+    "listing": ["NHLE 1065766"],
+    "building": "gatehouse",
+    "how": "Its plan and heights come from the laser survey. The [two round towers of pale stone](commons-138045471) are from a photograph.",
+    "ele": 4.3,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows follow the sides that one does, or are left plain"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The outer of the two gates that visitors still walk through, built between 1275 and 1281 for Edward I. Its upper floors were rebuilt and faced in Portland stone in 1717 to 1719, with the arms of George I over the arch. The Lion Tower, home of the royal menagerie, stood just outside.",
+    "start_date": "1275/1281",
+    "view": {"center": [-0.07842701, 51.50780741], "zoom": 19, "pitch": 64, "bearing": 75}
+  },
+  "model": {"file": "middle-tower.scad"}
+}

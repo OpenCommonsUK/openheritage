@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "merchant-navy-memorial",
+  "geometry": {"type": "Point", "coordinates": [-0.07765269, 51.50956358]},
+  "properties": {
+    "name": "Tower Hill Memorial, First World War",
+    "group": "Buildings",
+    "osm": "w54949420",
+    "wikidata": "Q26263477",
+    "building": "pavilion",
+    "photos": ["commons-28279403"],
+    "how": "The size, the place and the height follow the laser survey. The [words, wreaths and stepped top](commons-28279403) are from a photograph.",
+    "ele": 12.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How many columns there are, because the photograph shows only the top"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "Edwin Lutyens's open temple of Portland stone for the merchant sailors of the First World War. Bronze panels carry about 12,000 names. Queen Mary unveiled it in 1928.",
+    "start_date": "1928",
+    "architect": "Edwin Lutyens",
+    "listing": ["NHLE 1260087"],
+    "view": {"center": [-0.07763242, 51.50956594], "zoom": 19.5, "pitch": 66, "bearing": 0}
+  },
+  "model": {"file": "merchant-navy-memorial.scad", "turn": 5.9}
+}

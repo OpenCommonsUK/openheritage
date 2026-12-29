@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tower-hill-scaffold-memorial",
+  "geometry": {"type": "Point", "coordinates": [-0.07789063, 51.50973115]},
+  "properties": {
+    "name": "Tower Hill execution memorial",
+    "group": "Buildings",
+    "osm": "w1482275789",
+    "building": "yes",
+    "how": "The outline is from OpenStreetMap.",
+    "ele": 12.9,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Low enough to step over. No photograph of it was found"},
+      "details": {"basis": "guess", "note": "No photograph of it was found"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "description": "A small square of paving that marks where many prisoners from the Tower were beheaded in public.",
+    "view": {"center": [-0.07788483, 51.50973195], "zoom": 20, "pitch": 58, "bearing": -10}
+  },
+  "model": {"file": "tower-hill-scaffold-memorial.scad"}
+}
