@@ -1,12 +1,16 @@
+import json
+import subprocess
+
 import numpy as np
 import pytest
 
 from pipeline import scad, shapes, start
 from pipeline import scene as scene_module
+from pipeline.build import paint
 from pipeline.geo import BRITISH
 from pipeline.gltf import read_glb, write_glb
 from pipeline.mesh import Mesh
-from pipeline.place import PLACES, Library, Place
+from pipeline.place import PLACES, ROOT, Library, Place
 from pipeline.scene import Scene
 from pipeline.survey_shapes import FURNITURE
 
@@ -113,3 +117,32 @@ def test_starting_from_an_outline_fits_it():
     part = model["parts"][0]
     assert part["shape"] == "house" and part["z"][1] == 9
     assert part["to"][0] - part["from"][0] == pytest.approx(13.4, abs=0.2)
+
+
+# Stands in for the browser: a drawing that takes every order and does nothing
+CANVAS = """
+const getImageData = (x, y, w, h) => ({ data: new Uint8ClampedArray(4 * w * h) });
+const context = new Proxy({ getImageData }, {
+  get: (kept, name) => kept[name] ?? (() => ({ addColorStop() {} })),
+  set: (kept, name, value) => ((kept[name] = value), true),
+});
+globalThis.OffscreenCanvas = class { getContext() { return context; } };
+const { surfaces } = await import(process.argv[1]);
+console.log(JSON.stringify(surfaces(JSON.parse(process.argv[2]), 8).scale));
+"""
+
+
+def test_the_map_can_draw_every_material():
+    """One that it can't would stop the map of every place, because each place's model lists them all."""
+    names = [paint(material) for material in Library().materials.values()] + ["not-made-yet"]
+    script = (ROOT / "site/js/paint.js").as_uri()
+    run = subprocess.run(
+        ["node", "--input-type=module", "-e", CANVAS, script, json.dumps(names)], capture_output=True, text=True, timeout=60
+    )
+    assert run.returncode == 0, run.stderr
+    assert len(json.loads(run.stdout)) == len(names)
+
+
+def test_a_material_without_a_pattern_is_its_colour():
+    blue = {"pbrMetallicRoughness": {"baseColorFactor": [0, 0, 1, 1]}, "extras": {}}
+    assert paint(blue) == "#0000ff"

@@ -43,6 +43,37 @@ function ashlar(g, n, base, rows, per, line = 0.86) {
       g.fillRect((c + (r % 2) * 0.5) * w + 1, r * h + 1, w - 1.5, h - 1.5);
     }
 }
+// Rubble: rough stones of all sizes in uneven courses, with wide pale joints. Its rows and edges meet, so that it repeats.
+function rubble(g, n, cols, mortar, rows, per) {
+  g.fillStyle = mortar;
+  g.fillRect(0, 0, n, n);
+  const cuts = (parts) => {
+    const wide = Array.from({ length: parts }, () => 0.6 + rnd() * 0.8);
+    const all = wide.reduce((a, b) => a + b);
+    return wide.map((w) => (w / all) * n);
+  };
+  let y = 0;
+  for (const h of cuts(rows)) {
+    let x = rnd() * n;
+    for (const w of cuts(per)) {
+      g.fillStyle = shade(cols[(rnd() * cols.length) | 0], 0.86 + rnd() * 0.24);
+      const [a, b, c, d] = [0, 0, 0, 0].map(() => rnd() * h * 0.22);
+      for (const left of [x, x - n]) {
+        g.beginPath();
+        g.moveTo(left + 1.2 + a, y + 1);
+        g.lineTo(left + w - 1.2 - b, y + 1 + b * 0.4);
+        g.lineTo(left + w - 1, y + h - 1 - c);
+        g.lineTo(left + w - 1.5 - c, y + h - 1);
+        g.lineTo(left + 1 + d, y + h - 1 - d * 0.3);
+        g.lineTo(left + 1, y + 1 + a);
+        g.fill();
+      }
+      x = (x + w) % n;
+    }
+    y += h;
+  }
+  speckle(g, n, 1, 0.1);
+}
 function slates(g, n, base, rows, per) {
   const h = n / rows,
     w = n / per;
@@ -587,6 +618,7 @@ const P = {
     },
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
+  ragstone: [3.2, 3.2, (g, n) => rubble(g, n, ['#afa893', '#a29c8a', '#bab29c', '#97928a', '#b1a78f'], '#c1b9a6', 15, 8)],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   oldwin: [
     'bay',
@@ -990,13 +1022,25 @@ function stack(list, n, draw) {
   t.needsUpdate = true;
   return t;
 }
+// A material without a pattern comes as its colour, such as #4d8fb8. A name that isn't known is grey, because a place's files can
+// be newer than this page, and one strange material shouldn't stop the whole map.
+const pattern = (name) =>
+  P[name] ?? [
+    1,
+    1,
+    (g, n) => {
+      g.fillStyle = name[0] === '#' ? name : '#8c8c8c';
+      g.fillRect(0, 0, n, n);
+      speckle(g, n, 1, 0.05);
+    },
+  ];
 export function surfaces(names, n) {
   reseed(77);
   return {
     map: stack(names, n, (k, g, s) => {
-      P[k][2](g, s);
+      pattern(k)[2](g, s);
     }),
-    scale: names.map((k) => (P[k][0] === 'bay' ? [1, 1] : [1 / P[k][0], 1 / P[k][1]])),
+    scale: names.map(pattern).map(([w, h]) => (w === 'bay' ? [1, 1] : [1 / w, 1 / h])),
   };
 }
 // ---- leaves, flowers and twigs: white-ish shapes with alpha, coloured later by the plant library

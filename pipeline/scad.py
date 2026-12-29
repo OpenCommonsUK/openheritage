@@ -119,13 +119,17 @@ def library_files():
     return files
 
 
+def shown_colour(material):
+    """The red, green and blue of a material as a screen shows them, from 0 to 1. glTF gives the amounts of light."""
+    colour = material["pbrMetallicRoughness"]["baseColorFactor"][:3]
+    return [c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055 for c in colour]
+
+
 def materials_file(materials):
     """The materials.scad that is kept in the repository, so that files look right in the OpenSCAD app too."""
     lines = []
     for name, material in materials.items():
-        colour = material["pbrMetallicRoughness"]["baseColorFactor"][:3]
-        shown = [round(c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055, 3) for c in colour]
-        lines.append(f"  [{json.dumps(name)}, {shown}],")
+        lines.append(f"  [{json.dumps(name)}, {[round(c, 3) for c in shown_colour(material)]}],")
     return "\n".join(
         [
             "// The colour of each material. This file is written by `python3 -m pipeline tidy`.",
