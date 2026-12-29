@@ -228,6 +228,7 @@ A square bar between two points in the air, each [x, y, z].
 | `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-brick` | Old brick darkened to a dull brown |
+| `dark-bronze` | Bronze that is nearly black, for statues that are waxed |
 | `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-rock` | Dark purple-brown rock that nobody has cut |
@@ -252,6 +253,7 @@ A square bar between two points in the air, each [x, y, z].
 | `grass` | Rough grass, for a roof or a bank |
 | `gravel` | Rolled gravel of a path, greyish brown |
 | `green-paint` | Dark green paint |
+| `green-slate` | Grey-green roof slates |
 | `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
 | `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
 | `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
@@ -273,6 +275,7 @@ A square bar between two points in the air, each [x, y, z].
 | `ochre-limewash` | Limewash in a deep ochre, as on Cowane's Hospital in Stirling |
 | `old-brick` | Old dark red and brown brick with pale mortar |
 | `pale-granite` | Bare granite, pale grey with lichen, and without joints |
+| `pale-gravel` | Fine pale gravel, for paths |
 | `pale-green-paint` | Pale green paint on wood |
 | `pale-lime-paint` | Pale yellowish green paint on a plastered wall |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
@@ -318,6 +321,7 @@ A square bar between two points in the air, each [x, y, z].
 | `verdigris` | Bronze or copper that has gone green in the weather, for statues and domes |
 | `warm-cream-paint` | Warm cream paint on boards or rough plaster |
 | `warm-rubble` | Rough golden brown stones in uneven courses, as in the gatehouse of Edinburgh Castle |
+| `weathered-clay-tile` | Clay roof tiles that have weathered from red to a dark red-brown |
 | `weathered-concrete` | Old concrete with the marks of boards, stained and streaked with lime |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |

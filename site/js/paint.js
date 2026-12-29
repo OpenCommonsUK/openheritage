@@ -723,6 +723,7 @@ const P = {
   darkslate: [4, 4, (g, n) => slates(g, n, '#5f6062', 20, 14, 0.14)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
   browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
+  weatheredtile: [3.2, 3.2, (g, n) => slates(g, n, '#7c4a3a', 20, 16)],
   redbrowntile: [3.2, 3.2, (g, n) => slates(g, n, '#855745', 20, 16)],
   darktile: [3.2, 3.2, (g, n) => slates(g, n, '#5b514a', 20, 16)],
   lead: [
@@ -934,9 +935,9 @@ const P = {
     0.45,
     (g, n) =>
       rock(g, n, '#cfcfcb', [
-        ['#e2e2df', 500, 0.012, 0.6],
-        ['#8d8f90', 700, 0.007, 0.8],
-        ['#3a3c3f', 520, 0.006, 1],
+        ['#e2e2df', 900, 0.009, 0.5],
+        ['#a3a5a5', 1500, 0.0045, 0.7],
+        ['#6d6f71', 900, 0.0035, 0.8],
       ]),
   ],
   // Flint nodules of every grey, set close in pale mortar.
@@ -1072,6 +1073,9 @@ const P = {
       stains(g, n, [['84,80,72', 9, 0.18, 0.26], ['160,146,114', 6, 0.16, 0.22]]);
     },
   ],
+  palegravel: [2, 2, (g, n) => plain(g, n, '#b9a98c', ['#cdbfa4', '#9d8d72', '#aa9c84'], 6000)],
+  greenslate: [4, 4, (g, n) => slates(g, n, '#8b948a', 18, 13)],
+  darkbronze: [2, 2, (g, n) => plain(g, n, '#2d2c30', ['#3b3a40', '#222124'])],
   gravel: [2, 2, (g, n) => plain(g, n, '#978c7c', ['#aba08f', '#7f7567', '#8f877b'], 6000)],
   brownrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#7d675b', '#8a7265', '#705c52', '#927a6b', '#85705f'], '#b0a190', 18, 7)],
   verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],

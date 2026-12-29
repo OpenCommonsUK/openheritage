@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "dark-bronze",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0262, 0.0252, 0.0296, 1], "metallicFactor": 0, "roughnessFactor": 0.6},
+      "extras": {"description": "Bronze that is nearly black, for statues that are waxed", "paint": "darkbronze", "metres_per_repeat": [2, 2]}
+    }
+  ]
+}
