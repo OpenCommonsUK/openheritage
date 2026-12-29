@@ -12,6 +12,8 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/history/         every change to the place, with pictures. history.py makes it
     places.geojson                the list of every place
     organisations.json            who looks after them
+    contributors.json             who has added places or changed the site. contributors.py makes it
+    contributor/<name>.webp       their pictures
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -29,7 +31,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from . import changed, history
+from . import changed, contributors, history
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
@@ -252,6 +254,19 @@ def send_list(bucket):
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
+    _send_contributors(bucket)
+
+
+def _send_contributors(bucket):
+    """Send the list of contributors. If GitHub doesn't answer, the one that is there stays until the next run."""
+    try:
+        listed, pictures = contributors.contributors()
+    except Problem as problem:
+        print(f"The list of contributors wasn't sent. {problem}", flush=True)
+        return
+    for name, picture in pictures.items():
+        bucket.write(name, picture, HOUR)
+    bucket.write(contributors.NAME, listed, BRIEFLY)
 
 
 def models(slug):

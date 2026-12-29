@@ -315,6 +315,32 @@ test('a place that was published before there were histories still has its map, 
     assert.equal((await ask(path, { ...listed, ...files })).status, 404, path);
 });
 
+const person = (rank, name, places, changes, more = {}) => ({
+  rank,
+  name,
+  url: `https://github.com/${name}`,
+  places_added: places.map((id) => ({ id, name: `The <${id}>`, url: `https://openheritage.uk/place/${id}` })),
+  changes,
+  ...more,
+});
+const people = {
+  contributors: [
+    person(1, 'someone', ['a', 'b', 'c', 'd', 'e', 'f'], 1200, { picture: 'https://files.example/someone.webp' }),
+    person(2, 'other', [], 1),
+  ],
+};
+
+test('the contributors are listed with their places and changes', async () => {
+  const files = { ...listed, 'contributors.json': people };
+  const text = await (await ask('/contributors', files)).text();
+  assert.match(text, /href="\/contributors\.json" title="JSON"/);
+  assert.match(text, /<img src="https:\/\/files\.example\/someone\.webp"[^]*<a href="https:\/\/github\.com\/someone">someone<\/a>/);
+  assert.match(text, /<a href="\/place\/d" data-no-prefetch>The &#60;d&#62;<\/a> and 2 more<\/p>[^]*>6<\/td>\n<td class="num">1,200</);
+  assert.match(text, />other<\/a><\/b><\/div><\/div><\/td>\n<td class="num">0<\/td>\n<td class="num">1</);
+  assert.match((await ask('/contributors.json', files)).headers.get('link'), /schema\/contributors\.json/);
+  assert.equal((await ask('/contributors', listed)).status, 404); // until it has been published
+});
+
 test('the sitemaps list every page once, at the address it says is its own', async () => {
   const files = {
     ...listed,
@@ -322,6 +348,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     'place/a-place/history/history.json': changes,
     'place/a-place/model/pages.json': page,
     'place/a-place/model/page.json': { sources: [], photos: {} },
+    'contributors.json': people,
   };
   const locs = async (path, from = files) => {
     const answer = await ask(path, from);
@@ -334,6 +361,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
   assert.deepEqual(pages.toSorted(), [
     '/',
     '/contribute',
+    '/contributors',
     '/data',
     '/nation/england',
     '/nation/northern-ireland',

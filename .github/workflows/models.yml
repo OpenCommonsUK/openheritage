@@ -94,6 +94,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.send.outputs.commit }}
+          fetch-depth: 0 # git knows who added each place
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -101,8 +102,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-publish.txt
-      - name: Send the lists of places
+      - name: Send the lists of places and contributors
         env:
+          GITHUB_TOKEN: ${{ github.token }} # to read who sent each pull request
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: python3 -m pipeline publish --lists

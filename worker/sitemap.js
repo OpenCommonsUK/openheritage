@@ -20,6 +20,7 @@ export const pagesSitemap = ({ places, nations, organisations }) =>
     '/places',
     '/places/3d',
     '/contribute',
+    '/contributors',
     '/data',
     '/sources',
     ...nations.map((n) => `/nation/${n.id}`),
