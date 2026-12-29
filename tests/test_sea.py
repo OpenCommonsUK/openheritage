@@ -1,0 +1,90 @@
+"""The sea around a place on the coast: where it starts, and what is drawn there."""
+
+from types import SimpleNamespace
+
+import numpy as np
+import pytest
+
+from pipeline.landscape import tiles
+
+ROUGH, SHORE, SCENE_END = 125, 135, 225  # columns of 20 m: the coast by the heights, the real one, and where the scene ends
+SEA, LAND, SAND, ROCK = (110, 235, 280), (600, 900, 500), (300, 620, 520), (800, 800, 700)
+
+
+@pytest.fixture
+def job(tmp_path, monkeypatch):
+    """A straight shore with land in the west, in two satellite pictures that end before the surroundings do."""
+    monkeypatch.setattr(tiles, "AROUND", 2000)
+    monkeypatch.setattr(tiles, "COUNTRY", tmp_path)
+    np.savez(tmp_path / "country.npz", heights=np.zeros((8, 8), "f4"))
+    rough = np.zeros((250, 250), "f4")
+    rough[:, ROUGH:] = 1
+    monkeypatch.setattr(tiles, "_from_country", lambda *_: rough)
+    picture = np.empty((3, 250, 250), "f4")
+    picture[:] = np.array(SEA)[:, None, None]
+    picture[:, :, :SHORE] = np.array(LAND)[:, None, None]
+    picture[0, 5::10, SHORE + 2 :: 10] *= 1.25  # waves
+    picture[2, 5::10, SHORE + 2 :: 10] *= 0.5
+    picture[:, 60:62, SHORE + 5 : SHORE + 7] = np.array(ROCK)[:, None, None]
+    picture[:, 150:170, SHORE:160] = np.array(SAND)[:, None, None]
+    spring, summer = picture.copy(), picture.copy()
+    spring[:, 200:220, 170:200] = np.array(SAND)[:, None, None]  # weed or mud, which is gone in the summer
+    for colours in (spring, summer):
+        colours[:, :, SCENE_END:] = 0
+    np.savez(tmp_path / "satellite.npz", **{"spring-around": spring, "summer-around": summer})
+    return SimpleNamespace(extent=(2000, 2000, 3000, 3000), grid=SimpleNamespace(crs=None), downloads=tmp_path)
+
+
+def test_the_satellite_says_where_the_shore_is(job):
+    sea = tiles.coast(job)
+    assert not sea[:, :SHORE].any(), "the heights put the sea 200 m too far in"
+    assert not sea[60:62, SHORE + 5 : SHORE + 7].any(), "a rock is land"
+    sea[60:62, SHORE + 5 : SHORE + 7] = True
+    assert sea[:, SHORE:].all(), "waves are not specks of land, and the sea goes on where the picture ends"
+
+
+def test_a_place_inland_has_no_sea(job, monkeypatch):
+    monkeypatch.setattr(tiles, "_from_country", lambda *_: np.zeros((250, 250), "f4"))
+    sea = tiles.coast(job)
+    assert not sea.any() and not tiles.offshore(job, sea)(np.array([2500.0]), np.array([2500.0])).any()
+
+
+def test_the_sea_is_painted_except_over_sand(job):
+    shown = tiles.offshore(job, tiles.coast(job))
+
+    def at(row, column):
+        return shown(np.array([column * 20.0 + 10]), np.array([5000 - row * 20.0 - 10]))[0]
+
+    assert at(100, SHORE - 3) == 0 < at(100, SHORE + 2) < 1, "it starts at the shore, bit by bit"
+    assert at(100, 180) == pytest.approx(1) and at(100, 235) == pytest.approx(1), "with no line where the scene ends"
+    assert at(160, 150) < 0.05, "sand shows through shallow water"
+    assert at(210, 185) == pytest.approx(1), "but only if it does in both pictures"
+
+
+def test_a_scene_fades_before_its_edge():
+    colours = np.full((3, 200, 200), 300, "f4")
+    assert (tiles.covered(colours) == 1).all()
+    colours[:, :, 150:] = 0
+    shown = tiles.covered(colours)[100]
+    assert (shown[150:] == 0).all() and shown[149] < 0.05 and (shown[:100] == 1).all() and (np.diff(shown) <= 0).all()
+
+
+def test_the_sea_bed_is_under_the_sea_everywhere():
+    ground = np.full((4, 25), 12.0)  # heights that put a cliff out at sea, where the satellite knows better
+    known = np.zeros(ground.shape, bool)
+    known[:, :10] = True
+    bed = tiles._under_sea(ground, 100, -0.3, known)
+    assert (bed[:, :10] < -0.3).all() and (bed[:, 10:] == 12).all()
+
+    heights = np.zeros((16, 24), "f4")
+    heights[:8, :8] = 80
+    heights[8:, 7] = 8
+    assert tiles._nation(heights, True).tolist() == [[80, -15, -15], [1, -15, -15]]
+    assert tiles._nation(heights, False).tolist() == [[80, 0, 0], [1, 0, 0]]
+
+
+def test_the_bed_that_was_made_up_goes_on_falling():
+    ground = np.tile(np.r_[np.full(5, 10.0), -0.3 - np.linspace(0.5, 3, 5), np.full(590, -3.3)], (4, 1))
+    bed = tiles._deeper(ground, 2, -0.3)
+    assert (bed[:, :9] == ground[:, :9]).all(), "the shore stays as it was"
+    assert (np.diff(bed[0, 9:]) <= 0).all() and bed.min() == pytest.approx(-15.3)

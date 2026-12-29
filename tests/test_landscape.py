@@ -341,7 +341,7 @@ def test_the_sea_lies_over_its_bed():
     bed = _under_sea(ground, 100, -0.3)
     assert (bed[:, 20:] == 12).all()
     assert (bed[:, :20] < -1).all(), "or the sea would flicker on top of it"
-    assert bed.min() == pytest.approx(-3.3) and (np.diff(bed[0, :20]) >= 0).all(), (
+    assert bed.min() == pytest.approx(-15.3) and (np.diff(bed[0, :20]) >= 0).all(), (
         "it falls away from the shore, but not for ever"
     )
 
