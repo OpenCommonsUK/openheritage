@@ -21,7 +21,7 @@
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-151330299", "commons-55047728", "commons-73250822", "commons-47040472", "commons-178957031"],
+    "photos": ["commons-151330299", "commons-55047728", "commons-73250822", "commons-47040472"],
     "view": {"center": [-3.94683482, 56.12318176], "zoom": 17.7, "pitch": 64, "bearing": -40}
   },
   "model": {"file": "outer-defences.scad", "turn": 0}

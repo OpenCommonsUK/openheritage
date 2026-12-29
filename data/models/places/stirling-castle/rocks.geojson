@@ -26,7 +26,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#665747"}
+      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#57493c"}
     },
     {
       "type": "Feature",
@@ -40,7 +40,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#665747"}
+      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#57493c"}
     }
   ]
 }

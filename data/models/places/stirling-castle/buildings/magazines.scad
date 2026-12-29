@@ -6,7 +6,7 @@ module magazine(x, y, eaves, ridge, base) {
   middle = (y[0] + y[1]) / 2;
   material("stone") along_x(x[0], x[1])
     polygon([[y[0], base], [y[1], base], [y[1], eaves], [middle, ridge], [y[0], eaves]]);
-  for (e = [x[0], x[1] - 0.5]) material("stone") along_x(e, e + 0.5) polygon([[y[0] - 0.1, eaves - 0.2], [y[0] - 0.1, eaves + 0.4],
+  for (e = [x[0], x[1] - 0.5]) material("dark-stone") along_x(e, e + 0.5) polygon([[y[0] - 0.1, eaves - 0.2], [y[0] - 0.1, eaves + 0.4],
     [middle, ridge + 0.45], [y[1] + 0.1, eaves + 0.4], [y[1] + 0.1, eaves - 0.2]]);
   material("slate") along_x(x[0] + 0.45, x[1] - 0.45) polygon([[y[0] - 0.2, eaves - 0.15], [middle, ridge], [y[1] + 0.2, eaves - 0.15],
     [y[1] + 0.2, eaves], [middle, ridge + 0.15], [y[0] - 0.2, eaves]]);

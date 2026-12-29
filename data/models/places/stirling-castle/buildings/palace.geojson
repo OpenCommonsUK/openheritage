@@ -25,7 +25,7 @@
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-55042508", "commons-153634834", "commons-114301670", "commons-132399793", "commons-73251604", "commons-47040506"],
+    "photos": ["commons-55042508", "commons-153634834", "commons-114301670", "commons-73251604", "commons-47040506"],
     "view": {"center": [-3.94796666, 56.12361326], "zoom": 18.2, "pitch": 66, "bearing": -20}
   },
   "model": {"file": "palace.scad", "turn": 15.5}

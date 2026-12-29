@@ -70,7 +70,7 @@ material("dark-stone") {
   battlement([6.7, 7.8], [-5.8, 7.8], 0.4, 5.6, 7, 7.7);
 }
 // The curtain wall between the gatehouse and the Prince's Tower, which has a walk along its western half. Its lower part is paler.
-material("ragstone") stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 9.6]);
+material("weathered-stone") stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 9.6]);
 material("dark-stone") {
   stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, 5.05]) square([21, 1.15]);
   battlement([-39.4, 8.9], [-18.5, 7.9], 0.6, 5, 7.9, 8.7, 2.7, 2.5);

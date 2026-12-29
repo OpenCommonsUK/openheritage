@@ -76,7 +76,8 @@ material(WALLS) difference() {
   for (d = DOORS) on(d[0]) translate([d[1], 0, d[2]]) slab(0.5, 0.1) arch("flat", 1.15, 2.2);
 }
 for (d = DEEP) on(d[0]) translate([d[1], 0, 0]) {
-  material("leaded-window") translate([0, 1.02, 7.5]) slab(0.2) arch("flat", d[2] - 0.8, 2.75);
+  material("shadow") translate([0, 1.02, 7.5]) slab(0.2) arch("flat", d[2] - 0.8, 2.75);
+  material("lead") for (z = [0.45 : 0.45 : 2.5]) box([0.4 - d[2] / 2, 0.98, 7.5 + z], [d[2] / 2 - 0.4, 1.03, 7.53 + z]);
   material(WALLS) {
     translate([0, 1, 7.5]) box([-0.08, -0.1, 0], [0.08, 0.1, 2.75]);
     translate([0, 0, 6.42]) box([-d[2] / 2 - 0.15, -0.12, 0], [d[2] / 2 + 0.15, 0.1, 0.18]);
@@ -88,7 +89,7 @@ for (d = DEEP) on(d[0]) translate([d[1], 0, 0]) {
   }
 }
 for (d = SMALL) on(d[0]) translate([d[1], 0, d[2]]) {
-  material("leaded-window") translate([0, 0.28, 0]) slab(0.15) arch("flat", 0.75, 1.15);
+  material("shadow") translate([0, 0.28, 0]) slab(0.15) arch("flat", 0.75, 1.15);
   material(WALLS) box([-0.75, -0.14, 1.45], [0.75, 0.1, 1.62]);
   material(WALLS) for (s = [-1, 1]) box([s * 0.65 - 0.1, -0.14, 1.2], [s * 0.65 + 0.1, 0.1, 1.5]);
 }
@@ -108,10 +109,11 @@ module bay(rings) {
     for (x = [1.85, 5.45]) translate([x, -deep, 3.6]) slab(0.45, 0.1) arch("flat", 2.45, 5.9);
     translate([3.75, -deep, 0.35]) slab(0.35, 0.1) arch("flat", 0.95, 1.15);
   }
-  material("leaded-window") {
+  material("shadow") {
     for (x = [1.85, 5.45]) translate([x, -deep + 0.35, 3.6]) slab(0.2) arch("flat", 2.45, 5.9);
     translate([3.75, -deep + 0.28, 0.35]) slab(0.2) arch("flat", 0.95, 1.15);
   }
+  material("lead") for (x = [1.85, 5.45]) for (z = [4.1 : 0.55 : 9.3]) box([x - 1.2, -deep + 0.31, z], [x + 1.2, -deep + 0.36, z + 0.035]);
   material("ashlar") {
     translate([0, -deep, 0]) {
       for (x = [1.85, 5.45]) {
@@ -220,7 +222,7 @@ translate([-2.3, 16.5, 0]) {
 SHELTER = -8.2;
 material("slate") translate([0, 18.6, 0]) rotate([90, 0, 0]) linear_extrude(32.2) polygon([[W, 6.7], [SHELTER, 5.3], [SHELTER, 5.42], [W, 6.85]]);
 material("weathered-stone") for (y = [15, 11.6, 8.2, 4.8, 1.4, -2, -5.4, -8.8, -12.2]) translate([SHELTER + 0.35, y, 2.6]) box([-0.2, -0.2, 0], [0.2, 0.2, 0.75]);
-material("timber") {
+material("iron") {
   box([SHELTER + 0.2, -13.6, 5.05], [SHELTER + 0.45, 18.6, 5.3]);
   for (y = [15, 11.6, 8.2, 4.8, 1.4, -2, -5.4, -8.8, -12.2]) translate([SHELTER + 0.35, y, 0]) {
     box([-0.1, -0.1, 2.7], [0.1, 0.1, 5.1]);

@@ -31,8 +31,27 @@ STONE = "dark-stone";
 PINK = "pink-rubble";  // the crossing, which was rebuilt in the 1930s
 // Openings of the body of the church are from commons-151330261, commons-113277623 and commons-151330258. Those of the north
 // side of the choir can't be seen on any of them, and are drawn like the south side's.
+// Dark glass behind stone bars, which cross each other in the head of the window
+module lights(w, h) {
+  n = max(2, round(w / 0.8));
+  spring = h - w * 0.866;
+  material("shadow") translate([0, 0.1, 0]) slab(0.06) arch("pointed", w, h);
+  material("stone") slab(0.12, 0.05) intersection() {
+    arch("pointed", w, h);
+    union() for (i = [1 : n - 1]) {
+      x = -w / 2 + i * w / n;
+      translate([x - 0.055, 0]) square([0.11, spring]);
+      for (s = [-1, 1]) translate([x + s * w, spring]) difference() {
+        circle(r = w + 0.05, $fn = 64);
+        circle(r = w - 0.05, $fn = 64);
+        translate([-2 * w, -2 * w - 0.01]) square([4 * w, 2 * w]);
+      }
+    }
+  }
+  material("lead") translate([0, 0.06, 0]) for (z = [0.7 : 0.7 : spring]) box([-w / 2, 0, z], [w / 2, 0.05, z + 0.035]);
+}
 module window(w, h, hood = true) {
-  material("tracery-window") translate([0, 0.28, 0]) slab(0.06) arch("pointed", w, h);
+  translate([0, 0.1, 0]) lights(w, h);
   material("stone") slab(0.1, 0.02) difference() {
     arch("pointed", w + 0.5, h + 0.3);
     translate([0, -0.1]) arch("pointed", w, h + 0.1);
@@ -73,7 +92,10 @@ material(STONE) {
   translate([-32.3, 2, 4]) cylinder(r = 1.9, h = 32.3, $fn = 8);
   for (a = [22.5 : 45 : 359]) translate([-32.3, 2, 36.2]) rotate(a) translate([1.7, 0, 0]) turned([[0.16, 0], [0.16, 0.5], [0.22, 0.6], [0, 1.4]], 4);
 }
-for (o = WEST) tower_opening(o) translate([0, 0.65, 0]) material(o[0] < 10 ? "tracery-window" : o[0] < 20 ? "leaded-window" : "louvres") slab(0.06) arch("pointed", o[1], o[2]);
+for (o = WEST) tower_opening(o) translate([0, 0.65, 0]) {
+  if (o[0] < 20) translate([0, -0.15, 0]) lights(o[1], o[2]);
+  else material("louvres") slab(0.06) arch("pointed", o[1], o[2]);
+}
 material("lead") {
   translate([-29.9, -1.1, 32.9]) rotate(45) cylinder(d1 = 10.6, d2 = 0.1, h = 1, $fn = 4);
   translate([-32.3, 2, 36.3]) cylinder(r1 = 1.75, r2 = 0.05, h = 3, $fn = 8);
@@ -199,5 +221,5 @@ stand([-21.6, -15.6], [-16, -15.6]) translate([2.8, 0, 6]) {
     translate([0, -0.1]) arch("pointed", 1.7, 3);
   }
 }
-stand([-21.6, -11.9], [-21.6, -15.6]) translate([1.8, 0, 7.4]) material("leaded-window") slab(0.1, 0.03) arch("pointed", 0.6, 1.5);
+stand([-21.6, -11.9], [-21.6, -15.6]) translate([1.8, 0, 7.4]) material("shadow") slab(0.1, 0.03) arch("pointed", 0.6, 1.5);
 gabled([-8.4, -2], [8.9, 13.8], 9.6, 12.4, 2, STONE, along = "y", ends = [false, true]);

@@ -35,8 +35,8 @@ material("granite") {
 }
 material("bronze") {
   for (a = [0, 90, 180, 270]) rotate(a) translate([0, -0.57, 1.42]) rotate([-2, 0, 0]) cube([0.84, 0.05, 1], center = true);
-  // A Highland soldier in a kilt, with his rifle held up across his chest and a pack behind
-  translate([0, 0, 2.4]) {
+  // A Highland soldier in a kilt, half turned, with his rifle held up across his chest and a pack behind
+  translate([0, 0, 2.4]) rotate(45) {
     hull() {
       box([-0.42, -0.4, 0], [0.42, 0.4, 0.05]);
       translate([-0.2, -0.1, 0.12]) sphere(r = 0.16, $fn = 8);
