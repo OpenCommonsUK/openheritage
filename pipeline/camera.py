@@ -1,10 +1,14 @@
 """Takes pictures of the finished map, in a browser on this computer that nobody sees."""
 
+import http.server
 import io
 import json
+import re
 import subprocess
 import tempfile
 import threading
+import urllib.request
+from contextlib import contextmanager
 from urllib.parse import parse_qs, urlsplit
 
 from .preview import find_browser
@@ -13,6 +17,8 @@ from .shapes import Problem
 
 WINDOW = 1600, 900
 WAIT = 240  # seconds for each picture. A computer without a graphics card is slow
+PUBLIC, FILES = "https://openheritage.uk", "https://files.openheritage.uk"
+COUNTS = re.compile(r"tally\.js|cloudflareinsights")  # scripts that count visitors, and this isn't one
 ASK = "pictures"  # an address with this in it gets the map alone, which sends its pictures back
 SENDS = """<style>
   body > *:not(#stage), #stage > *:not(#map) { display: none !important }
@@ -20,7 +26,7 @@ SENDS = """<style>
 </style>
 <script type="module">
   const SHOTS = [];
-  const EYE = 1.6; // metres from the ground to a camera
+  const EYE = 1.6; // metres from the ground to a camera, if the shot doesn't say
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   while (!window.heritage) await wait(200);
   await wait(1500); // for it to go to the thing in the address
@@ -46,7 +52,7 @@ SENDS = """<style>
       await settled();
       // How much higher or lower the ground is there than where the thing stands
       const up = (map.queryTerrainElevation(shot.eye) ?? 0) - (map.queryTerrainElevation([x, y]) ?? 0);
-      map.jumpTo({ ...map.calculateCameraOptionsFromTo(shot.eye, shot.ground + up + EYE, [x, y], high), ...still });
+      map.jumpTo({ ...map.calculateCameraOptionsFromTo(shot.eye, shot.ground + up + (shot.up ?? EYE), [x, y], high), ...still });
     } else map.jumpTo(still);
     await settled();
     // What has been drawn can only be read before the browser shows it
@@ -67,51 +73,93 @@ class Sends(Handler):
         if urlsplit(self.path).query != ASK:
             return super().do_GET()
         script = SENDS.replace("SHOTS = []", f"SHOTS = {json.dumps(self.server.shots)}")
-        lines = (SITE / "index.html").read_text(encoding="utf-8").splitlines()
-        page = "\n".join(line for line in lines if "tally.js" not in line).replace("</head>", script, 1).encode()
+        lines = self.page().splitlines()
+        page = "\n".join(line for line in lines if not COUNTS.search(line)).replace("</head>", script, 1).encode()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(page)))
         self.end_headers()
         self.wfile.write(page)
 
+    def page(self):
+        return (SITE / "index.html").read_text(encoding="utf-8")
+
     def do_POST(self):
-        number = int(parse_qs(urlsplit(self.path).query)["number"][0])
-        self.server.pictures[number] = self.rfile.read(int(self.headers["Content-Length"]))
+        sent = self.rfile.read(int(self.headers["Content-Length"]))
         self.send_response(204)
         self.end_headers()
-        self.server.arrived[number].set()
+        if number := parse_qs(urlsplit(self.path).query).get("number"):  # the public site sends some figures of its own
+            self.server.pictures[int(number[0])] = sent
+            self.server.arrived[int(number[0])].set()
 
     def log_error(self, *_):
         pass
 
 
-def pictures(slug, shots, thing=None):
+class Live(Sends):
+    """The same, but with everything from the public site, as visitors get it now."""
+
+    def page(self):
+        # Its files are asked for here too, because their own site only lets the public one read them
+        return re.sub(r'data-files="[^"]*"', "", from_the_web(f"{PUBLIC}{urlsplit(self.path).path}")[0].decode())
+
+    def do_GET(self):
+        parts = urlsplit(self.path)
+        if parts.query == ASK:
+            return super().do_GET()
+        stored = re.match(r"/place/[^/]+/(model|landscape|photo)/", parts.path)
+        try:
+            data, kind = from_the_web(f"{FILES if stored else PUBLIC}{self.path}")
+        except OSError as error:
+            return self.send_error(getattr(error, "code", 502))
+        self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def from_the_web(address):
+    """What is at an address on the public site, and which kind of file it is."""
+    asked = urllib.request.Request(address, headers={"User-Agent": "openheritage-check/1.0"})
+    with urllib.request.urlopen(asked, timeout=120) as answer:
+        return answer.read(), answer.headers.get("Content-Type", "application/octet-stream")
+
+
+def pictures(slug, shots, thing=None, live=False, window=WINDOW, wait=WAIT, built=False):
     """Pictures of the map of a place, one for each shot, as wide and high as the window or nearly.
 
     A shot is empty for the map as it opens, or as it opens on `thing`. It can have a `view`, as in the guide, or an `eye`
     at a longitude and latitude, that looks `at` something with a height above the sea too. Then it needs the height of the
-    `ground` where that stands, and the `angle` in degrees that the window shows from bottom to top.
+    `ground` where that stands, and the `angle` in degrees that the window shows from bottom to top. `up` is how many metres
+    the eye is above the ground, if it isn't a person's. `live` is for the map on the public site. Each has to
+    arrive within `wait` seconds of the last. `built` is for a place that was built a moment ago.
     """
     from PIL import Image
 
+    maps = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Live) if live else server(slug, 0, handler=Sends, built=built)
+    maps.shots, maps.pictures, maps.arrived = shots, {}, [threading.Event() for _ in shots]
+    with showing(maps, f"/place/{slug}{f'/{thing}' if thing else ''}?{ASK}", window):
+        for number, arrived in enumerate(maps.arrived):
+            if not arrived.wait(wait):
+                raise Problem(f"The map of {slug} didn't finish loading. Look at it with: python3 -m pipeline map {slug}")
+            yield Image.open(io.BytesIO(maps.pictures[number])).convert("RGB")
+
+
+@contextmanager
+def showing(maps, path, window=WINDOW):
+    """Run a server, with a browser that has one of its pages open."""
     browser = find_browser()
     if not browser:
         raise Problem("Install Chrome or Chromium first, or set the CHROME variable to where it is")
-    maps = server(slug, 0, handler=Sends)
-    maps.shots, maps.pictures, maps.arrived = shots, {}, [threading.Event() for _ in shots]
     threading.Thread(target=maps.serve_forever, daemon=True).start()
-    address = f"http://127.0.0.1:{maps.server_port}/place/{slug}{f'/{thing}' if thing else ''}?{ASK}"
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         command = [browser, "--headless", "--no-sandbox", "--force-prefers-reduced-motion", "--remote-debugging-port=0"]
         command += ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", f"--user-data-dir={folder}"]
-        command += [f"--window-size={WINDOW[0]},{WINDOW[1]}", address]
+        command += [f"--window-size={window[0]},{window[1]}", f"http://127.0.0.1:{maps.server_port}{path}"]
         running = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
-            for number, arrived in enumerate(maps.arrived):
-                if not arrived.wait(WAIT):
-                    raise Problem(f"The map of {slug} didn't finish loading. Look at it with: python3 -m pipeline map {slug}")
-                yield Image.open(io.BytesIO(maps.pictures[number])).convert("RGB")
+            yield
         finally:
             running.terminate()
             running.wait(20)

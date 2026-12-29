@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Slender vervain",
+  "scientificName": "Verbena rigida",
+  "group": "flower",
+  "form": "spike",
+  "height": 0.5,
+  "leaf": "spire",
+  "colours": {"spring": "#7d9860", "summer": "#647f4c", "autumn": "#6f7a4c", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#7f4fb0", "season": "summer", "amount": 0.9}
+}

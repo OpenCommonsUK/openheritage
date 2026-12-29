@@ -1,12 +1,13 @@
 """The landscape: which steps are done again, and how a garden is planted."""
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
-from pipeline.check import Report, check_garden_files, check_planting
+from pipeline.check import Report, check_garden_files, check_planting, check_woods
 from pipeline.landscape import steps
 from pipeline.place import PLACES, Place
 from pipeline.shapes import Problem
@@ -157,6 +158,15 @@ def garden():
     return garden
 
 
+def test_flowers_in_a_meadow_stand_in_groups_and_the_ground_is_not_dug(garden):
+    bed = next(f for f in garden.features if f["properties"].get("layout", {}).get("pattern") == "drifts")
+    meadow = bed | {"id": "snowdrops", "properties": bed["properties"] | {"kind": "meadow", "plants": [{"plant": "snowdrop"}]}}
+    garden.features = [garden.of_kind("outline")[0], meadow]
+    plants = garden.planting(None, None)
+    assert {plant[0] for plant in plants} == {"snowdrop"} and len(plants) > 10
+    assert not garden.of_kind("bed")
+
+
 def test_plants_stand_in_their_beds(garden):
     plants = garden.planting(None, None)
     left, top, right, bottom = garden.box(garden.of_kind("outline")[0])
@@ -253,6 +263,53 @@ def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(t
     assert east < 190103 and 3 < north - south < 5
 
 
+def _coarse(path, places, ways):
+    """What `shelved` makes of a hillside that rises 30 m to the north, with these ways on it."""
+    from pipeline.geo import BRITISH
+    from pipeline.landscape.osm import Osm
+    from pipeline.landscape.shelves import shelved
+
+    corners = BRITISH.to_lonlat([(190000 + x, 780000 + y) for x, y in places])
+    nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(corners)]
+    ways = [{"type": "way", "id": i + 1, "nodes": each, "tags": tags} for i, (each, tags) in enumerate(ways)]
+    path.write_text(json.dumps({"elements": [*nodes, *ways]}))
+    hillside = np.repeat(np.linspace(30, 0, 100, dtype="f4")[:, None], 200, axis=1)
+    box = 190000, 780000, 190200, 780100
+    nowhere = np.zeros(hillside.shape, bool)
+    assert np.array_equal(shelved(hillside, nowhere, Osm(path, BRITISH), box, 1), hillside)  # a survey is left alone
+    return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1)
+
+
+def test_a_station_is_level_where_only_a_coarse_map_has_heights(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.landscape.shelves import PLATFORM
+
+    platform, house = [(80, 52), (120, 52), (120, 56), (80, 56)], [(90, 64), (110, 64), (110, 69), (90, 69)]
+    hillside, cut = _coarse(
+        tmp_path / "osm.json",
+        [(0, 50), (200, 50), *platform, *house],
+        [([0, 1], {"railway": "rail"}), ([2, 3, 4, 5, 2], {"railway": "platform"}), ([6, 7, 8, 9, 6], {"building": "yes"})],
+    )
+    rails = cut[49, 100]
+    assert np.ptp(cut[48:52, 100]) < 0.1 < np.ptp(hillside[48:52, 100])
+    assert cut[45, 100] == pytest.approx(rails + PLATFORM, abs=0.1)
+    assert cut[33, 100] == pytest.approx(rails, abs=0.1)  # the building in the yard behind it
+    assert np.array_equal(cut[:5], hillside[:5]) and np.array_equal(cut[-5:], hillside[-5:])
+
+
+def test_a_lake_is_level_to_its_shore_where_only_a_coarse_map_has_heights(tmp_path):
+    pytest.importorskip("scipy")
+    hillside, cut = _coarse(
+        tmp_path / "osm.json",
+        [(20, 5), (180, 5), (180, 30), (20, 30)],
+        [([0, 1, 2, 3, 0], {"natural": "water"})],
+    )
+    assert cut[72, 100] == pytest.approx(cut[80, 100])
+    assert np.all(np.diff(cut[:70, 100]) < 0)  # the land rises from it all the way
+    assert cut[65, 100] < cut[72, 100] + 1 < hillside[65, 100]
+    assert np.allclose(cut[:5], hillside[:5])
+
+
 def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
     from shapely.geometry import box
 
@@ -280,6 +337,22 @@ def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
     assert shape(*river).area == pytest.approx(1000 * 200, rel=0.01)
 
 
+def test_lochs_around_a_place_are_told_from_the_edge_of_the_scene():
+    pytest.importorskip("rasterio")
+    from pipeline.landscape.tiles import lakes
+
+    colours = np.full((3, 300, 300), 600, "f4")
+    colours[:, 100:120, :200] = 1  # a loch
+    colours[:, 105:110, 50:60] = 0  # so dark that it is nothing at all
+    colours[:, 240:] = 0  # beyond the scene
+    colours[:, 20:60, 250:] = 120  # weed in the sea, or a dark wood
+    colours[:, 200:203, 200:203] = 1  # a shadow
+    found = lakes(colours)
+    assert found[110, 20] > 0.9 and found[107, 55] > 0.9
+    assert found[60, 60] == 0 and found[236:].max() == 0
+    assert found[40, 280] == 0 and found[201, 201] == 0
+
+
 def test_notes_between_mappers_are_not_shown(tmp_path):
     from pipeline.geo import BRITISH
     from pipeline.landscape.features import _features
@@ -292,6 +365,35 @@ def test_notes_between_mappers_are_not_shown(tmp_path):
     job = SimpleNamespace(extent=(190000, 780000, 191000, 781000), grid=BRITISH)
     (stones,) = _features(job, Osm(path, BRITISH))
     assert stones["properties"] == {"id": "n1", "k": "point", "a": 0, "tourism": "attraction", "name": "The stones"}
+
+
+def test_no_reeds_grow_where_the_tide_comes_up_a_river(tmp_path, monkeypatch):
+    from shapely.geometry import box
+
+    from pipeline.landscape import features
+
+    monkeypatch.setattr(features, "footprints", lambda job: np.zeros((40, 40), bool))
+    ground = np.repeat([[0.0] * 20 + [9.0] * 20], 40, 0)  # the western half is beside the sea
+    np.savez(tmp_path / "laser.npz", ground=ground)
+    job = SimpleNamespace(extent=[0, 0, 40, 40], work=tmp_path, settings={})
+    osm = SimpleNamespace(ways=[])
+    river, low = [box(0, 15, 40, 25)], np.full((40, 40), 1.0)
+    assert features._reeds(job, osm, low, river)[1].min() < 20
+    job.settings["sea"] = -1
+    assert features._reeds(job, osm, low, river)[1].min() >= 24
+
+
+def test_waves_that_stand_by_themselves_in_the_sea_are_not_islands():
+    from pipeline.landscape import laser
+
+    ground = np.full((200, 200), -2.0, "f4")  # the sea, 0.5 m lower than the shore in the pictures
+    ground[:, :40] = 10  # land
+    ground[95:105, 95:105] = -1.2  # a wave
+    ground[150:, 80:] = 0.1  # another flight, at high tide
+    ground[20:30, 100:110] = 4  # a breakwater
+    bed, _ = laser.under_the_sea(ground, ground, -1.5, 1)
+    assert bed[100, 100] < -3 and bed[190, 150] < -3
+    assert bed[25, 105] == 4 and (bed[:, :40] == 10).all()
 
 
 def test_waves_in_the_survey_become_a_sea_bed():
@@ -325,7 +427,7 @@ def test_the_sea_lies_over_its_bed():
     bed = _under_sea(ground, 100, -0.3)
     assert (bed[:, 20:] == 12).all()
     assert (bed[:, :20] < -1).all(), "or the sea would flicker on top of it"
-    assert bed.min() == pytest.approx(-3.3) and (np.diff(bed[0, :20]) >= 0).all(), (
+    assert bed.min() == pytest.approx(-15.3) and (np.diff(bed[0, :20]) >= 0).all(), (
         "it falls away from the shore, but not for ever"
     )
 
@@ -383,3 +485,169 @@ def test_shade_falls_away_from_the_sun():
     up = skyline(ground, 10)
     assert up[17, 20] > SHADY[1] and up[2, 20] < SHADY[1], "it shades the ground close to it on the north"
     assert (up[26:] < 1).all(), "and none on the south"
+
+
+@pytest.fixture
+def coast():
+    """A hill that falls to the sea in a cliff, as we have it and as it is from space, 1 km by 1 km."""
+    from pipeline.landscape import jumps
+
+    from_west, down = np.arange(500) * 2.0 + 1, np.arange(500)[:, None]
+    ground = np.where(from_west < 600 + 15 * np.sin(down / 9), 80 + from_west / 50, -1).astype("f4")
+    space = np.zeros((350, 350), "f4")
+    space[:, :176], space[:, 176] = 85, 40
+    return jumps, ground, space
+
+
+def test_a_real_cliff_is_not_a_jump(coast):
+    jumps, ground, space = coast
+    assert jumps.find(ground, space, (0, 0, 1000, 1000)) == []
+
+
+def test_a_wall_of_sea_is_found(coast):
+    jumps, ground, space = coast
+    ground[300:, 400:] = 93  # as in the Mournes, where the sea took the height of a hillside
+    found = {what: (metres, at) for what, metres, at in jumps.find(ground, space, (0, 0, 1000, 1000))}
+    metres, (x, y) = found["The sea is too high"]
+    assert metres == 93 and x > 800 and y < 400
+    assert "There is a wall that can't be seen from space" in found
+
+
+def test_a_pit_and_a_step_between_two_files_are_found(coast):
+    jumps, ground, space = coast
+    pit = ground.copy()
+    pit[100:200, 100:200] -= 60
+    assert "The ground is lower than it is from space" in [what for what, _, _ in jumps.find(pit, space, (0, 0, 1000, 1000))]
+    ground[250:, :300] += 2
+    [(what, metres, (x, y))] = jumps.find(ground, space, (0, 0, 1000, 1000))
+    assert "straight step" in what and metres == pytest.approx(2) and y == 500
+
+
+def test_a_landscape_with_a_jump_is_not_made_unless_somebody_says_why(coast, monkeypatch):
+    from pipeline.landscape import tiles
+
+    jumps = coast[0]
+    job = SimpleNamespace(place=Place(PLACES / "clumber-park"), out=Path(), settings={})
+    monkeypatch.setattr(jumps, "read", lambda _: None)
+    monkeypatch.setattr(jumps, "no_sea", lambda *_: [])
+    monkeypatch.setattr(jumps, "find", lambda *_: [("The sea is too high", 93.2, (462000, 374000))])
+    with pytest.raises(Problem, match=r"The sea is too high: 93 m, near 53\.\d+, -1\.\d+"):
+        tiles._no_jumps(job)
+    job.settings["jumps"] = "A sea stack, in commons-1"
+    tiles._no_jumps(job)
+
+
+def test_a_place_on_the_coast_has_to_have_a_sea(coast):
+    jumps, _, space = coast
+    place = SimpleNamespace(settings={"extent": [0, 0, 1000, 1000]})
+    assert "place.json has no `sea`" in jumps.no_sea(place, space)[0], "as in the Mournes, where it looked like a carpet"
+    place.settings["sea"] = -0.3
+    assert jumps.no_sea(place, space) == []
+    del place.settings["sea"]
+    space[:] = 85
+    assert jumps.no_sea(place, space) == []
+
+
+def test_the_pictures_of_a_place_take_in_its_edges_and_its_coast(coast):
+    from pipeline.around import views
+
+    jumps, ground, space = coast
+    place, extent = Place(PLACES / "clumber-park"), (460000, 373000, 461000, 374000)
+    groups = views(place, ground, space, extent)
+    assert [len(groups[name]) for name in ("above", "edges", "outwards")] == [4, 4, 4]
+    assert len(groups["coast from the sea"]) == len(groups["coast from the land"]) == 4
+    for (_, shot), _ in zip(groups["coast from the sea"], range(4)):
+        assert place.grid.to_grid(shot["eye"])[0] > place.grid.to_grid(shot["at"][:2])[0]  # the sea is to the east
+    for _, shot in groups["coast from the land"]:
+        east, north = place.grid.to_grid(shot["at"][:2])
+        assert abs(east - 460600) < 25, "at the foot of the cliff, though space knows it only to 100 metres"
+    ground[:] = 90  # a wall of sea, which has no shore
+    assert len(views(place, ground, space, extent)["coast from the land"]) == 4
+    space[:] = 85
+    assert "coast from the sea" not in views(place, ground, space, extent)
+
+
+def test_dark_woods_and_water_are_not_taken_for_the_edge_of_a_satellite_scene():
+    from pipeline.landscape.tiles import covered
+
+    spring = np.full((3, 200, 200), 500.0)
+    spring[0, 60:100, 100:140] = 0  # a wood without any red
+    spring[:, 140:143, 140:143] = 0  # a few black pixels in a lake
+    summer = np.full((3, 200, 200), 500.0)
+    summer[:, :, :40] = 0  # beyond the scene
+    seen = np.minimum(covered(spring), covered(summer))
+    assert seen[80, 120] == seen[141, 141] == pytest.approx(1)
+    assert seen[100, 10] == pytest.approx(0, abs=1e-3)
+
+
+def test_a_core_without_trees_is_left_as_it_is():
+    from pipeline.landscape import ground
+
+    none = {name: np.zeros(0) for name in ("x", "y", "kind")} | {"kinds": np.array([], str)}
+    job = SimpleNamespace(
+        place=SimpleNamespace(library=SimpleNamespace(plants={})), settings={"sun": {"azimuth": 180, "altitude": 40}}
+    )
+    picture, flat = np.full((3, 8, 8), 0.4, "f4"), np.zeros((8, 8), "f4")
+    assert ground._crowns(job, picture, flat, flat + 3, flat, none, (0, 0, 4, 4), 0.5) is picture
+
+
+def test_a_wood_that_the_survey_misses_keeps_off_roads_and_mapped_trees(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.geo import BRITISH
+    from pipeline.landscape import woods
+    from pipeline.landscape.osm import Osm
+
+    ring = [(190020, 780020), (190180, 780020), (190180, 780080), (190020, 780080), (190020, 780020)]
+    tags = {"spacing": 5, "plants": [{"plant": "silver-birch", "height": 8, "share": 3}, {"plant": "scots-pine", "height": 12}]}
+    outline = {"type": "Polygon", "coordinates": [BRITISH.to_lonlat(ring)]}
+    wood = {"type": "Feature", "id": "a-wood", "geometry": outline, "properties": tags}
+    ends = BRITISH.to_lonlat([(190100, 780000), (190100, 780100)])
+    road = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(ends)]
+    way = {"type": "way", "id": 1, "nodes": [0, 1], "tags": {"highway": "path"}}
+    (tmp_path / "osm.json").write_text(json.dumps({"elements": [*road, way]}))
+    place = SimpleNamespace(woods=[wood], library=SimpleNamespace(plants={}))
+    job = SimpleNamespace(place=place, grid=BRITISH, extent=(190000, 780000, 190200, 780100))
+    canopy, closed = np.full((100, 200), 0.3), np.zeros((100, 200), bool)
+    canopy[:, 150:], closed[:, :50] = 9, True  # trees that the survey has, and a building
+
+    def trees():
+        return woods.planted(job, Osm(tmp_path / "osm.json", BRITISH), closed, canopy)
+
+    kind, x, y, height, _ = (np.array(column) for column in zip(*trees()))
+    assert trees() == trees()
+    assert 150 < len(x) < 260  # 100 by 60 metres, 5 metres apart, without the road
+    assert x.min() >= 190050 and x.max() < 190150 and y.min() >= 780020 and y.max() <= 780080
+    assert np.abs(x - 190100).min() > 1.4
+    assert 2 < (kind == "silver-birch").sum() / (kind == "scots-pine").sum() < 5
+    assert 6 <= height.min() and height.max() <= 14.4
+
+
+@pytest.mark.parametrize(
+    "edit, words",
+    [
+        (lambda f: None, ""),
+        (lambda f: f["evidence"].pop("plants"), "needs to say how 'plants' is known"),
+        (lambda f: f["evidence"]["outline"].update(sources=["a-book"]), "source 'a-book' isn't in this place's datapackage.json"),
+        (lambda f: f.update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
+        (lambda f: f["features"].append(f["features"][0]), "two woods have the id 'a-wood'"),
+        (lambda f: f["features"][0]["properties"]["plants"][0].update(plant="silver-brich"), "silver-birch"),
+        (lambda f: [point.reverse() for point in f["features"][0]["geometry"]["coordinates"][0]], "Longitude comes before latitude"),
+    ],
+)
+def test_mistakes_in_woods(tmp_path, edit, words):
+    place = Place(PLACES / "clumber-park")
+    west, south, *_ = place.settings["extent"]
+    ring = [(west + x, south + y) for x, y in ((500, 500), (600, 500), (600, 600), (500, 500))]
+    tags = {"spacing": 5, "plants": [{"plant": "silver-birch", "height": 8}]}
+    outline = {"type": "Polygon", "coordinates": [place.grid.to_lonlat(ring)]}
+    content = {
+        "evidence": {name: {"basis": "guess"} for name in ("outline", "heights", "plants")},
+        "features": [{"type": "Feature", "id": "a-wood", "geometry": outline, "properties": tags}],
+    }
+    edit(content)
+    (tmp_path / "woods.geojson").write_text(json.dumps(content))
+    same = {name: getattr(place, name) for name in ("package", "library", "settings", "grid")}
+    pretend = SimpleNamespace(folder=tmp_path, woods=content["features"], **same)
+    report = Report()
+    check_woods(pretend, report)
+    assert words in "\n".join(report.problems) if words else not report.problems

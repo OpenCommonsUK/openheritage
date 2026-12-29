@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bloody-bridge",
+  "geometry": {"type": "Point", "coordinates": [-5.87554875, 54.17312214]},
+  "properties": {
+    "name": "Bloody Bridge",
+    "osm": "w1395740943",
+    "man_made": "bridge",
+    "ele": 22.1,
+    "how": "The old bridge is drawn from one photograph on Wikimedia Commons: a single stone arch with a low wall along each side and a grass track over it. Its length and width are from OpenStreetMap, and every height is judged by eye. The ground here is from heights every 10 metres, which smooth the river's rocky bed into a shallow dip, so the bridge stands on banks of stone that run down to that ground at each end. The road bridge downstream isn't drawn.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged by eye from one photograph. The arch could be a metre out"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "One photograph, from upstream. The other side is taken to be the same"},
+      "description": {
+        "basis": "recorded",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The old bridge and the path are from the titles of photographs. The sculpture is from OpenStreetMap"
+      }
+    },
+    "group": "Landscape",
+    "description": "Where the Bloody Bridge River reaches the sea, 4 km south of Newcastle. The National Trust's path up the river starts at the car park here and becomes the Brandy Pad, the quiet way up Slieve Donard. An old stone bridge stands just upstream of the road. A stone head by Ralf Sander, the Smuggler's Head, looks out from the car park.",
+    "photos": ["commons-130826942", "commons-131795807", "commons-121633261"],
+    "view": {"center": [-5.876, 54.1733], "zoom": 16.2, "pitch": 64, "bearing": 290},
+    "label_height": 8
+  },
+  "model": {"file": "bloody-bridge.scad", "turn": 78.54}
+}

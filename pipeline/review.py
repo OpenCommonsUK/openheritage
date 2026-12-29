@@ -26,7 +26,7 @@ import numpy as np
 from .build import BUILD
 from .place import PLACES, ROOT, SLUG, Place, places
 from .preview import changed_buildings, find_browser, picture, preview
-from .review_comment import CODE, WHY, comment
+from .review_comment import WHY, comment, is_code
 from .shapes import Problem
 
 REVIEW = BUILD / "review"
@@ -67,6 +67,7 @@ KINDS = (
     ("wildlife.csv", "the wildlife"),
     ("gardens/", "a garden"),
     ("rocks.geojson", "the rocks"),
+    ("woods.geojson", "the woods"),
     ("buildings.geojson", "the buildings measured by laser"),
     ("barriers.geojson", "the walls and hedges measured by laser"),
     ("furniture.geojson", "benches, gates and signs"),
@@ -162,7 +163,7 @@ def review(base):
     REVIEW.mkdir(parents=True, exist_ok=True)
     until = time.monotonic() + PHOTO_TIME
     reports = [_place(slug, wanted[slug], names, base, until) for slug in sorted(wanted)]
-    code = [name for name in names if name.startswith(CODE)]
+    code = [name for name in names if is_code(name)]
     facts = _facts(reports)
     (REVIEW / "review.json").write_text(json.dumps(facts, indent=1), encoding="utf-8")
     page = REVIEW / "report.html"

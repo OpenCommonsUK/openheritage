@@ -1,0 +1,103 @@
+"""Level lakes, and level shelves for railways and their platforms, where the ground is from a coarse map.
+
+A map with a height every 50 metres knows nothing of a cutting or a bank, so on a hillside a railway came out tilted, and a
+station stood half in the hill. OpenStreetMap says where they are, and a railway is nearly level across and along. A lake is
+level too, but the map's slopes begin inside its shore.
+"""
+
+import numpy as np
+from scipy import ndimage
+from shapely import contains_xy
+from shapely.geometry import LineString
+from shapely.ops import unary_union
+
+from .grids import burn, sample, shape_of
+
+RUNNING = {"river", "stream", "canal", "rapids"}  # water that falls along its length
+RAILS = {"rail", "preserved", "narrow_gauge", "light_rail"}
+HALF = 2.8  # metres from the middle of a track to where its shelf begins to slope
+STEP = 2  # metres between the points along a track where its height is worked out
+EVEN = 40  # metres along a track that its height is averaged over
+BESIDE = 6  # metres over which tracks side by side come to the same height
+PLATFORM = 1.2  # metres above the ground that the ballast lies on
+ACROSS = 6  # metres. Platforms and tracks this close are one station
+TOUCHING = 2  # metres. A building this close to a platform stands on it
+YARD = 12  # metres. A building this close to those stands beside them, in a yard at the height of the rails
+LAKE = 2000  # square metres. Smaller pools are left as they are
+SHORE = 60  # metres from a lake over which the land comes back to the height that the map gives it
+UP, DOWN = 1.0, 0.7  # metres that a cutting rises, and a bank falls, for each metre out
+
+
+def shelved(ground, gaps, osm, box, size):
+    """The ground with lakes levelled, and shelves cut or banked up, wherever `gaps` says that no survey measured it."""
+    natural = ground
+    ground = np.where(gaps, _lakes(ground, osm, box, size), ground).astype("f4")
+    where, heights = [], []
+    for name in osm.ways:
+        tags = osm.tags[name]
+        if tags.get("railway") not in RAILS or tags.get("bridge", "no") != "no" or tags.get("tunnel", "no") != "no":
+            continue
+        line = LineString(osm.line(name))
+        points = np.array([line.interpolate(d).coords[0] for d in np.arange(0, line.length + STEP, STEP)])
+        inside = (points[:, 0] > box[0]) & (points[:, 0] < box[2]) & (points[:, 1] > box[1]) & (points[:, 1] < box[3])
+        points = points[inside]
+        if len(points) > 1:
+            along = sample((natural,), box, size, points[:, 0], points[:, 1])[0]
+            where.append(points)
+            heights.append(ndimage.gaussian_filter1d(along, EVEN / STEP, mode="nearest"))
+    if not where:
+        return ground
+    points, heights = np.concatenate(where), np.concatenate(heights)
+    platforms = [osm.area(name) for name in osm.ways if osm.tags[name].get("railway") == "platform" and osm.closed(name)]
+    # The tracks through a station are level, and all at one height
+    for station in getattr(joined := unary_union([p.buffer(ACROSS) for p in platforms]), "geoms", [joined]):
+        there = contains_xy(station, points[:, 0], points[:, 1])
+        if there.any():
+            heights[there] = np.median(heights[there])
+    rows, columns = shape_of(box, size)
+    row = ((box[3] - points[:, 1]) / size).astype(int).clip(0, rows - 1)
+    column = ((points[:, 0] - box[0]) / size).astype(int).clip(0, columns - 1)
+    total, count = np.zeros((rows, columns)), np.zeros((rows, columns))
+    np.add.at(total, (row, column), heights)
+    np.add.at(count, (row, column), 1)
+    on = count > 0
+    with np.errstate(invalid="ignore", divide="ignore"):
+        track = ndimage.gaussian_filter(total, BESIDE / size) / ndimage.gaussian_filter(count, BESIDE / size)
+    found = _shelf(ground, on, track, HALF, size)
+
+    if platforms:
+        buildings = list(osm.buildings().values())
+        raised = unary_union([*platforms, *(b for b in buildings if any(b.distance(p) < TOUCHING for p in platforms))])
+        beside = unary_union([raised, *(b for b in buildings if b.distance(raised) < YARD)])
+        yard = beside.buffer(YARD / 2).buffer(1 - YARD / 2)  # with the ground between them
+        away, nearest = ndimage.distance_transform_edt(~on, return_indices=True)
+        raised = raised.buffer(0.1)
+        yards = [(pad, 0) for pad in getattr(yard, "geoms", [yard])]
+        for pad, above in yards + [(pad, PLATFORM) for pad in getattr(raised, "geoms", [raised])]:
+            mine = (burn([pad.buffer(-size / 2)], box, size) > 0) & (away * size > 1.5)
+            if mine.any():
+                height = float(np.median(track[tuple(nearest[:, mine])])) + above
+                keep = found[away * size <= HALF].copy()
+                found = _shelf(found, mine, np.where(mine, height, 0), 0, size)
+                found[away * size <= HALF] = keep
+                found[mine] = height
+    return np.where(gaps, found, ground).astype("f4")
+
+
+def _lakes(ground, osm, box, size):
+    for name, lake in osm.water().items():
+        if osm.tags[name].get("natural") != "water" or osm.tags[name].get("water") in RUNNING:
+            continue
+        wet = burn([lake], box, size) > 0
+        if wet.sum() * size**2 >= LAKE:
+            level = float(np.percentile(ground[wet], 40))
+            back = (ndimage.distance_transform_edt(~wet) * size / SHORE).clip(0, 1)
+            ground = np.where(ground > level, level + (ground - level) * back, ground)
+    return ground
+
+
+def _shelf(ground, on, heights, half, size):
+    away, nearest = ndimage.distance_transform_edt(~on, return_indices=True)
+    out = (away * size - half).clip(0)
+    level = heights[tuple(nearest)]
+    return np.where(out < 60, np.clip(ground, level - out * DOWN, level + out * UP), ground)

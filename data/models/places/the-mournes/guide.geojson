@@ -46,27 +46,6 @@
     },
     {
       "type": "Feature",
-      "id": "lesser-cairn",
-      "geometry": {"type": "Point", "coordinates": [-5.9183474, 54.1820214]},
-      "properties": {
-        "name": "The Lesser Cairn",
-        "group": "Landscape",
-        "osm": "n1886210689",
-        "start_date": "-2299/-1949",
-        "label_height": 6,
-        "photos": ["commons-107656115", "commons-125722466"],
-        "description": "A second cairn 210 m north-east of the summit, looking down on Newcastle. It is about 4.5 m high and 17 m across, and seems to be a burial cairn of the Early Bronze Age, 2300 to 1950 BC. Saint Donard is said to have used it as an oratory.",
-        "how": "It isn't drawn, because nothing open has measured it.",
-        "evidence": {
-          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-          "description": {"basis": "recorded", "sources": ["wikipedia"]},
-          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
-        },
-        "view": {"center": [-5.9183474, 54.1820214], "zoom": 16.8, "pitch": 62, "bearing": 215}
-      }
-    },
-    {
-      "type": "Feature",
       "id": "mourne-wall",
       "geometry": {"type": "Point", "coordinates": [-5.9328, 54.182613]},
       "properties": {
@@ -101,7 +80,7 @@
         "label_height": 12,
         "photos": ["commons-128921827", "commons-195005732", "commons-14599326", "commons-150451850"],
         "description": "The second highest of the Mournes at 767 m, across the saddle from Slieve Donard. The Mourne Wall crosses its shoulder, where a second stone tower stands. Its north side falls into the Pot of Pulgarve, a hollow that ice scooped out.",
-        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. The tower on its shoulder is a plain block from its outline on OpenStreetMap, with a height that is usual and not measured.",
+        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. The tower on its shoulder has a page of its own.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {
@@ -169,29 +148,6 @@
           "description": {"basis": "recorded", "sources": ["wikipedia"]}
         },
         "view": {"center": [-5.91859, 54.193497], "zoom": 14.6, "pitch": 66, "bearing": 215}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "ice-house",
-      "geometry": {"type": "Point", "coordinates": [-5.910382, 54.19665]},
-      "properties": {
-        "name": "Ice house",
-        "group": "Buildings",
-        "osm": "w315898614",
-        "start_date": "183X",
-        "label_height": 5,
-        "photos": ["commons-121633849", "commons-125754500", "commons-102737571"],
-        "description": "A domed ice house beside the Glen River where it leaves the forest. The third Earl Annesley built it in the 1830s for Donard Lodge, his house below. In winter, ice was gathered from the river and the Black Stairs waterfall and packed inside, to keep fish and game through the year.",
-        "how": "It is a plain block from its outline on OpenStreetMap, with a height that is usual and not measured. Its dome isn't drawn yet.",
-        "evidence": {
-          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-          "description": {"basis": "recorded", "sources": ["wikipedia"]},
-          "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-          "heights": {"basis": "guess", "note": "A usual height. No laser survey measured it"},
-          "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "It says the 1830s"}
-        },
-        "view": {"center": [-5.910382, 54.19665], "zoom": 17.6, "pitch": 64, "bearing": 200}
       }
     },
     {
@@ -264,30 +220,6 @@
           }
         },
         "view": {"center": [-5.932934, 54.179051], "zoom": 14.6, "pitch": 66, "bearing": 300}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "bloody-bridge",
-      "geometry": {"type": "Point", "coordinates": [-5.875547, 54.173137]},
-      "properties": {
-        "name": "Bloody Bridge",
-        "group": "Landscape",
-        "osm": "w1395740943;n11457804962",
-        "label_height": 8,
-        "photos": ["commons-130826942", "commons-131795807", "commons-121633261"],
-        "description": "Where the Bloody Bridge River reaches the sea, 4 km south of Newcastle. The National Trust's path up the river starts at the car park here and becomes the Brandy Pad, the quiet way up Slieve Donard. An old stone bridge stands just upstream of the road. A stone head by Ralf Sander, the Smuggler's Head, looks out from the car park.",
-        "how": "The ground is from the national survey's heights every 10 metres, rounded, and its colour from satellite pictures. A laser survey of 2010 covers a strip along the river, so the ground is sharper there.",
-        "evidence": {
-          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-          "heights": {"basis": "measured", "sources": ["northern-ireland-river-surveys", "northern-ireland-heights"]},
-          "description": {
-            "basis": "recorded",
-            "sources": ["openstreetmap", "wikimedia-commons"],
-            "note": "The old bridge and the path are from the titles of photographs. The sculpture is from OpenStreetMap"
-          }
-        },
-        "view": {"center": [-5.876, 54.1733], "zoom": 16.2, "pitch": 64, "bearing": 290}
       }
     },
     {

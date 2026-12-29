@@ -24,6 +24,7 @@ API = "https://api.github.com"
 
 # The code that makes the report. If a pull request changes any of it, the report can't be relied on.
 CODE = ("pipeline/", ".github/", "requirements", "site/", "schemas/")
+COVERS = "site/img/places/"  # a picture of each place for the front page, which every new place brings
 # What somebody has to look at, and in which order
 WHY = {
     "code": "This also changes code, so read that before you trust this report",
@@ -144,6 +145,10 @@ def _one_of(value, words):
 # GitHub
 
 
+def is_code(name):
+    return name.startswith(CODE) and not name.startswith(COVERS)
+
+
 def main():
     """Comment on the pull request that a finished run was for. The run is named by GitHub, and not by anything in it."""
     repository, run = os.environ["GITHUB_REPOSITORY"], int(os.environ["RUN"])
@@ -153,7 +158,7 @@ def main():
         print("The pull request is closed, or has something newer in it")
         return
     changed = _every(f"{here}/pulls/{number}/files")
-    code = any(each[kind].startswith(CODE) for each in changed for kind in ("filename", "previous_filename") if kind in each)
+    code = any(is_code(each[kind]) for each in changed for kind in ("filename", "previous_filename") if kind in each)
     files = {each["name"]: each["id"] for each in _ask(f"{here}/actions/runs/{run}/artifacts?per_page=100")["artifacts"]}
     try:
         facts = _findings(_ask(f"{here}/actions/artifacts/{files['review-findings']}/zip", raw=True))

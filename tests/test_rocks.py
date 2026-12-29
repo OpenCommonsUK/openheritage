@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from PIL import Image
 from scipy.spatial import Voronoi, cKDTree
 from shapely import transform
 from shapely.geometry import box, mapping
@@ -122,7 +123,10 @@ def test_a_band_of_another_rock_goes_before_the_cliff_that_it_is_in(cliff):
     cliff.place.rocks.insert(0, band)
     whose = cliffs.whose(cliff.place, cliff.box, 1)
     assert (whose[100, 20], whose[100, 80], whose[100, 150]) == (0, 1, -1)
-    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, [20, 80, 150]].tolist() == [0.5, 0, 0], "only basalt has columns"
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, [20, 80, 150]]== pytest.approx([0.5, 0.1, 0]), "chalk has layers"
+    cliff.place.rocks[1]["properties"]["rock"] = "residualMaterial"
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, 80] == 0, "and what is left of weathered rock has neither"
+    cliff.place.rocks[1]["properties"]["rock"] = "chalk"
     band["properties"]["width"] = 0.5
     assert cliffs.columnar(cliff.place, cliff.box, 1)[100, 20] == 1, "and here it is nothing else"
     painted = cliffs.paint(cliff.place, np.full((3, 200, 200), 0.5, "f4"), cliff.ground, cliff.box, 1)
@@ -162,12 +166,13 @@ def test_every_rock_has_a_colour():
 
 
 def test_the_map_can_put_a_cliff_back(cliff):
-    job = SimpleNamespace(extent=cliff.box, origin=[1100, 2100])
     bare = cliffs.bare(cliff.place, cliff.ground, cliff.box, 1)
     found = cliffs.heights(cliff.box, cliff.ground, bare)
     x, y, height, _, north, _, drawn = found
     stone, earth = np.full((3, 200, 200), 90, "u1"), np.full((3, 200, 200), 30, "u1")
-    packed = cliffs.packed(job, *found, cliffs.columnar(cliff.place, cliff.box, 1), np.full((200, 200), 9), 0.7, stone, earth)
+    packed = cliffs.packed(
+        cliff.box, [1100, 2100], *found, cliffs.columnar(cliff.place, cliff.box, 1), np.full((200, 200), 9), 0.7, stone, earth
+    )
     assert set(base64.b64decode(packed["colour"])) == {90} and set(base64.b64decode(packed["earth"])) == {30}
     at = np.frombuffer(base64.b64decode(packed["at"]), "u1").reshape(-1, 2)
     high = packed["low"] + np.frombuffer(base64.b64decode(packed["height"]), "<u2") / 100
@@ -179,6 +184,28 @@ def test_the_map_can_put_a_cliff_back(cliff):
     assert (~np.isnan(back) == drawn).all() and np.abs(back - height)[drawn].max() < 0.01
     assert (x[0, 0], y[0, 0]) == (packed["west"] + 1100, packed["north"] + 2100)
     assert north[100, 50] < -1, "it faces south"
+
+
+def test_a_cliff_runs_on_past_the_edge_of_the_place(cliff, tmp_path):
+    cliff.place.rocks[0]["geometry"] = mapping(box(1100, 2000, 1198, 2200))  # drawn by hand, so not quite to the edge
+    job = SimpleNamespace(place=cliff.place, extent=cliff.box, origin=[1100, 2100], work=tmp_path, out=tmp_path)
+    around = np.full((343, 343), 900, "u2")  # flat, and 40 m high
+    Image.fromarray(np.dstack([around >> 8, around & 255, around * 0]).astype("u1")).save(tmp_path / "ground-around.png")
+    np.savez(tmp_path / "laser.npz", ground=cliff.ground)
+    np.savez(tmp_path / "cliffs.npz", stone=np.full((3, 200, 200), 90, "u1"), earth=np.full((3, 200, 200), 30, "u1"))
+    cliffs.write(job)
+    packed = json.loads((tmp_path / "cliffs.json").read_text())
+    rock, at = (np.frombuffer(base64.b64decode(packed[name]), "u1") for name in ("rock", "at"))
+    height = packed["low"] + np.frombuffer(base64.b64decode(packed["height"]), "<u2") / 100
+    left = np.concatenate([np.full(count, left) for left, _, _, count in packed["squares"]])
+    east = packed["west"] + 1100 + left + at[::2]
+    assert (rock[(abs(east - 1190) < 1)].max(), rock[abs(east - 1210) < 1].max()) == (255, 255), "on both sides of the edge"
+    assert np.ptp(height[abs(east - 1210) < 1]) > 25 and east.max() < 1350 and rock[east > 1300].max(initial=0) == 0
+    assert east.min() > 1090, "nothing outside the other side of the outline"
+
+
+def test_the_map_joins_the_ground_as_far_out_as_the_cliffs_run_on():
+    assert f"const JOIN = {cliffs.JOIN};" in (ROOT / "site/js/terrain.js").read_text()
 
 
 @pytest.fixture

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "commedagh-tower",
+  "geometry": {"type": "Point", "coordinates": [-5.94176511, 54.18720511]},
+  "properties": {
+    "name": "Commedagh tower",
+    "osm": "w681685697",
+    "building": "tower",
+    "amenity": "shelter",
+    "ele": 753.43,
+    "how": "The outline is from OpenStreetMap. Its shape is drawn from two photographs on Wikimedia Commons: walls that lean in, a slab that sticks out, a stone roof in two steps and a doorway with a small slot above it. Heights are judged against the Mourne Wall beside it, taken to be 1.7 m high here, so they could be half a metre out. Which wall has the doorway is worked out from where the photographer stood.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"], "note": "Drawn 0.3 m narrower than the outline, which looks like the roof"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged from photographs against the wall beside it"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Drawn from two photographs. The side of the doorway is worked out, not recorded"},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons", "openstreetmap"], "note": "From photographs. OpenStreetMap maps it as a shelter"}
+    },
+    "group": "Buildings",
+    "label_height": 7,
+    "description": "A granite tower on the shoulder of Slieve Commedagh, where the Mourne Wall turns. It has a stone roof that comes to a point and a doorway up two steps, and walkers shelter in it.",
+    "photos": ["commons-150451850", "commons-195005732"],
+    "view": {"center": [-5.94176511, 54.18720511], "zoom": 19.0, "pitch": 66, "bearing": 40}
+  },
+  "model": {"file": "commedagh-tower.scad", "turn": 32.06}
+}
