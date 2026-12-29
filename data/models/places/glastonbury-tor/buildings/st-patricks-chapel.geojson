@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-patricks-chapel",
+  "geometry": {"type": "Point", "coordinates": [-2.71678254, 51.14713649]},
+  "properties": {
+    "name": "St Patrick's Chapel",
+    "osm": "n1874859846;w234155175",
+    "wikidata": "Q26310067",
+    "building": "chapel",
+    "amenity": "place_of_worship",
+    "ele": 19.9,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). No photograph that could be used shows the outside, only [the inside](commons-182091513), so most of the windows and the door are a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The windows on the sides, the door and the colour of the walls"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1057903"],
+    "start_date": "1517",
+    "description": "This small chapel stands just inside the abbey's gate. Abbot Richard Beere built it between 1512 and 1517, beside almshouses for women that have gone. It is still used for services. New wall paintings and stained glass were added in 2009 and 2010.",
+    "photos": ["commons-182091513"],
+    "view": {"center": [-2.71678972, 51.14713825], "zoom": 19.4, "pitch": 62, "bearing": 30}
+  },
+  "model": {"file": "st-patricks-chapel.scad", "turn": 2}
+}

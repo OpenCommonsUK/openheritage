@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "white-spring",
+  "geometry": {"type": "Point", "coordinates": [-2.70563875, 51.14369281]},
+  "properties": {
+    "name": "White Spring",
+    "osm": "n10243478272",
+    "building": "yes",
+    "ele": 45.4,
+    "how": "The [laser survey](environment-agency-lidar) gives the size and the flat roof. The front is from photographs of [the door](commons-115752867), [the basin](commons-166048033) and [the tap](commons-166048040).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the basin and the tap are along the wall"},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "white-spring"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "white-spring"]}
+    },
+    "group": "Buildings",
+    "start_date": "1872",
+    "description": "This stone well house was built in 1872 to store water from the spring for the town. The water has a lot of chalk in it, which blocked the pipes, so the town soon found its water elsewhere. Volunteers now look after it as a temple, with candles and pools inside. The water is white, and that of the Chalice Well across the lane is red.",
+    "photos": ["commons-115752867", "commons-166048033", "commons-166048040"],
+    "view": {"center": [-2.70565757, 51.14370799], "zoom": 19.4, "pitch": 58, "bearing": 150}
+  },
+  "model": {"file": "white-spring.scad", "turn": 234}
+}

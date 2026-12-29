@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "king-arthurs-tomb",
+  "geometry": {"type": "Point", "coordinates": [-2.71486728, 51.1467049]},
+  "properties": {
+    "name": "King Arthur's tomb",
+    "osm": "n10243478274",
+    "building": "yes",
+    "ele": 22.27,
+    "how": "Drawn from [this photograph](commons-154256435). OpenStreetMap gives its place, and the ground is from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Exactly where the paving beside it is"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "In 1191 the monks said that they had dug up King Arthur and Queen Guinevere in their graveyard. In 1278 the bones were put in a black marble tomb here, in front of the high altar, with Edward I watching. The tomb was lost after the abbey closed in 1539. Most historians think that the monks made up the story to raise money after their fire.",
+    "photos": ["commons-154256435"],
+    "view": {"center": [-2.71486721, 51.1467004], "zoom": 20, "pitch": 60, "bearing": 20}
+  },
+  "model": {"file": "king-arthurs-tomb.scad", "turn": 3}
+}

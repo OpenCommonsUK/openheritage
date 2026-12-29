@@ -13,5 +13,35 @@
     "summer": "S2B_30UWB_20240719_0_L2A",
     "autumn": "S2B_30UWB_20261017_0_L2A",
     "winter": "S2B_30UWB_20260103_0_L2A"
-  }
+  },
+  "walks": [{"id": "samaritans-way", "name": "Samaritans Way South West", "osm": "r1464584"}],
+  "guide": [
+    "the-tor",
+    "st-michaels-tower",
+    "viewpoint-table",
+    "terraces",
+    "bell-stone",
+    "chalice-well",
+    "chalice-well-gardens",
+    "vesica-pool",
+    "white-spring",
+    "chalice-hill",
+    "abbey-gatehouse",
+    "st-patricks-chapel",
+    "lady-chapel",
+    "glastonbury-abbey",
+    "king-arthurs-tomb",
+    "abbots-kitchen",
+    "market-cross",
+    "george-and-pilgrims",
+    "tribunal",
+    "town-hall",
+    "st-johns-church",
+    "glastonbury-thorn",
+    "war-memorial",
+    "st-benedicts-church",
+    "abbey-barn",
+    "wearyall-hill",
+    "gog-and-magog"
+  ]
 }

@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tribunal",
+  "geometry": {"type": "Point", "coordinates": [-2.71712615, 51.14762941]},
+  "properties": {
+    "name": "Glastonbury Tribunal",
+    "osm": "n691442310",
+    "wikidata": "Q7770190",
+    "building": "house",
+    "ele": 20,
+    "how": "Heights and width from the [laser survey](environment-agency-lidar). The front is from [this photograph](commons-134033358).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the roof"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1345457"],
+    "start_date": "14XX",
+    "description": "This was the house of a 15th-century merchant, and its stone front was added in the 16th century. It was once thought to be the abbey's courthouse, which is how it got its name. It is now a museum. Over the door are a Tudor rose and the royal arms.",
+    "photos": ["commons-134033358", "commons-68496797", "commons-27492507"],
+    "view": {"center": [-2.71712631, 51.14763975], "zoom": 19.4, "pitch": 62, "bearing": 0}
+  },
+  "model": {"file": "tribunal.scad", "turn": 14}
+}

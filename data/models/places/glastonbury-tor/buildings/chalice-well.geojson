@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chalice-well",
+  "geometry": {"type": "Point", "coordinates": [-2.70537452, 51.14427081]},
+  "properties": {
+    "name": "Chalice Well",
+    "wikidata": "Q1059625",
+    "building": "yes",
+    "ele": 53.7,
+    "how": "Drawn from [this photograph](commons-157300188). OpenStreetMap gives its place, and the ground is from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The walls and steps round it, and which way the lid opens"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1167594"],
+    "description": "About 110,000 litres of water a day flow from this spring, and it has never been known to fail. Iron in the water stains everything it touches red. Frederick Bligh Bond, who dug at the abbey, designed the lid of the well in 1919. Its two crossing circles are a sign that you will see all over Glastonbury.",
+    "photos": ["commons-157300188", "commons-105090810"],
+    "view": {"center": [-2.70538019, 51.14426718], "zoom": 20, "pitch": 60, "bearing": -40}
+  },
+  "model": {"file": "chalice-well.scad", "turn": 50}
+}

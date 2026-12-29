@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "vesica-pool",
+  "geometry": {"type": "Point", "coordinates": [-2.70620761, 51.14359226]},
+  "properties": {
+    "name": "Vesica Pool",
+    "building": "yes",
+    "ele": 42,
+    "how": "Drawn from photographs taken [from the front](commons-157300011) and [from the lawn](commons-13641237). The [laser survey](environment-agency-lidar) shows where the water is.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The shrubs on the bank"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Water from the Chalice Well runs down the garden and ends in this pool, whose two crossing circles are the same shape as the ones on the lid of the well. The bowls at the back make the water swing from side to side as it falls.",
+    "photos": ["commons-157300011", "commons-13641237", "commons-109509482", "commons-53773618"],
+    "view": {"center": [-2.70621325, 51.14358773], "zoom": 19.8, "pitch": 58, "bearing": 0}
+  },
+  "model": {"file": "vesica-pool.scad", "turn": 0}
+}

@@ -1,0 +1,42 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "glastonbury-abbey",
+  "geometry": {"type": "Point", "coordinates": [-2.71496686, 51.14667282]},
+  "properties": {
+    "name": "Glastonbury Abbey",
+    "osm": "w119916405",
+    "wikidata": "Q544113",
+    "building": "church",
+    "ele": 22.2,
+    "how": "Every piece stands where the [laser survey](environment-agency-lidar) found it, and is as high. The arches and windows are from photographs of [the two piers of the crossing](commons-133967398), [the choir's south aisle](commons-133976201), [the nave's south wall](commons-133976261) and [the view from the east end](commons-133976517).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The outer sides of the walls and the chapel behind the north aisle. The rest is from [photographs](commons-133976517)"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1345447"],
+    "start_date": "1184~",
+    "description": "These are the ruins of the great church, which was rebuilt after a fire in 1184 and took over a century to finish. By then the abbey was one of the richest in England. Monks said that they had found the grave of King Arthur here in 1191. Henry VIII's men closed the abbey in 1539, and its last abbot, Richard Whiting, was hanged on the Tor. The two tall piers held up one side of the central tower.",
+    "photos": [
+      "commons-133967398",
+      "commons-7360222",
+      "commons-133976517",
+      "commons-133976261",
+      "commons-133976201",
+      "commons-7360301",
+      "commons-141556555",
+      "commons-137145623"
+    ],
+    "view": {"center": [-2.71518129, 51.14667151], "zoom": 17.5, "pitch": 62, "bearing": 25}
+  },
+  "model": {"file": "glastonbury-abbey.scad", "turn": 3}
+}
