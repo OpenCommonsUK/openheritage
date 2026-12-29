@@ -19,8 +19,8 @@ def test_the_ground_stays_below_the_door_of_a_wall_with_a_bank_behind(tmp_path, 
     np.savez(tmp_path / "country.npz", heights=np.zeros((64, 64), "f4"))
     monkeypatch.setattr(tiles, "outline", lambda place, building: mapping(box(1080, 2098, 1120, 2112)))
 
-    def heights(**model):
-        building = SimpleNamespace(former=False, holds_ground=model.get("holds_ground", False))
+    def heights(holds_ground=False, lies_on_ground=False):
+        building = SimpleNamespace(former=False, holds_ground=holds_ground, lies_on_ground=lies_on_ground)
         place = SimpleNamespace(grid=grid, buildings=[building], rocks=[])
         job = SimpleNamespace(place=place, grid=grid, settings={}, extent=extent, work=tmp_path, out=tmp_path)
         tiles._heights(job)
@@ -33,3 +33,7 @@ def test_the_ground_stays_below_the_door_of_a_wall_with_a_bank_behind(tmp_path, 
     assert after[row, column] < 10
     assert (after[51:] <= 10).all() and (after[52:] == 10).all(), "the street stays as it was"
     assert (after[:40] == 14).all(), "and so does the bank behind"
+
+    paved = heights(lies_on_ground=True)
+    assert paved[49, 50] < before[49, 50], "the ground stays out of paving"
+    assert (paved[45:50, 40] == before[45:50, 40]).all(), "but meets it at its edge"

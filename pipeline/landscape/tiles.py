@@ -293,9 +293,11 @@ def _heights(job):
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
     if columns := rocks.shapes(job.place):
         ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
-    if held := [building for building in job.place.buildings if building.holds_ground and not building.former]:
-        shapes = [transform(shape(outline(job.place, building)), job.place.grid.to_grid) for building in held]
-        ground = _under_rocks(ground, burn(shapes, job.extent, 2) > 0)
+    standing = [building for building in job.place.buildings if not building.former]
+    if held := [building for building in standing if building.holds_ground]:
+        ground = _under_rocks(ground, _covered(job, held))
+    if paving := [building for building in standing if building.lies_on_ground]:
+        ground = np.where(ndimage.binary_erosion(_covered(job, paving)), ground - UNDER_ROCKS, ground)
     if cliffs.of(job.place):
         ground = np.where(
             cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground
@@ -319,6 +321,12 @@ def _heights(job):
     _save_heights(job.out / "ground-around.png", around)
     rows, columns = heights.shape
     _save_heights(job.out / "ground-nation.png", heights.reshape(rows // 8, 8, columns // 8, 8).mean((1, 3)))
+
+
+def _covered(job, buildings):
+    """Which squares of 2 m are under these buildings."""
+    shapes = [transform(shape(outline(job.place, building)), job.place.grid.to_grid) for building in buildings]
+    return burn(shapes, job.extent, 2) > 0
 
 
 def _under_sea(ground, size, level):

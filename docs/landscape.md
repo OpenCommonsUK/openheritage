@@ -122,6 +122,8 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 
 The ground is a height every 2 metres, so where it is higher behind a wall than in front, it slopes through the wall and buries the doors. A ruin cut into a slope and a monument on steps have the same trouble. Put `"holds_ground": true` in the building's `model`, and the ground under it and at its edge stays below the lowest ground beside it. Then draw the walls, the steps and any floor down that far, because nothing else fills the space.
 
+Setts, slabs and other paving that people see close up can be drawn as a thin sheet in `buildings/`, whose top is about 10 cm above the ground. Give it `"lies_on_ground": true`, and the ground stays out of it.
+
 ## Draw rocks and cliffs
 
 The map draws the ground from a height every 2 metres, which is too coarse for a place like the Giant's Causeway. Put the edge of such a rock in `rocks.geojson`, and the map draws it more finely. The [schema](../schemas/rocks.schema.json) describes each field. There are two kinds:

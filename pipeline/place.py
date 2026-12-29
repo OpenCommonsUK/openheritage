@@ -210,6 +210,11 @@ class Building:
         """Whether higher ground stands against it, which the map has to keep out of its lower side."""
         return self.model.get("holds_ground", False)
 
+    @property
+    def lies_on_ground(self):
+        """Whether it is paving, which the ground must not come through."""
+        return self.model.get("lies_on_ground", False)
+
 
 @dataclass
 class Place:

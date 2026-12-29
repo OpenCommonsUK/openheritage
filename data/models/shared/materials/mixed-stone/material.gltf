@@ -3,7 +3,7 @@
   "materials": [
     {
       "name": "mixed-stone",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.314, 0.2582, 0.1946, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3968, 0.3419, 0.2664, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
       "extras": {
         "description": "Worn sandstone blocks in brown, grey and pink, no two the same, as in a ruined town house",
         "paint": "mixedstone",
