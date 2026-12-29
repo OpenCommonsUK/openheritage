@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "steps-to-tower-green",
+  "geometry": {"type": "Point", "coordinates": [-0.07672166, 51.50792332]},
+  "properties": {
+    "name": "Steps and wall by Tower Green",
+    "group": "Buildings",
+    "osm": "w932882382;w932882380;w932882381;w338315617;w1287664153",
+    "building": "yes",
+    "how": "The line and the heights of the wall, the lane and the steps follow the laser survey.",
+    "photos": ["commons-193574400", "commons-193568800"],
+    "ele": 4.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The number of steps, and the places of the lamps, benches and rails, which are by eye"
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "description": "The lane from the Bloody Tower climbs beside a high stone wall, and broad steps at its top lead to the White Tower and Tower Green.",
+    "view": {"center": [-0.07666557, 51.50788643], "zoom": 18.9, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "steps-to-tower-green.scad"}
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-wall-of-the-moat",
+  "geometry": {"type": "Point", "coordinates": [-0.07581312, 51.50937564]},
+  "properties": {
+    "name": "North wall of the moat",
+    "group": "Buildings",
+    "osm": "w237302812",
+    "building": "yes",
+    "photos": ["commons-197563060"],
+    "how": "The line and heights are from the laser survey.",
+    "ele": 3.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far apart the bars of the railings are"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "description": "The stone edge of the moat on the side of Tower Hill, with railings on top.",
+    "listing": ["NHLE 1065764", "NHLE 1242007"],
+    "view": {"center": [-0.0770969, 51.50927838], "zoom": 18.4, "pitch": 62, "bearing": 0}
+  },
+  "model": {"file": "north-wall-of-the-moat.scad"}
+}

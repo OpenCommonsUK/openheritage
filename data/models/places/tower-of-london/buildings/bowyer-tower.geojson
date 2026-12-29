@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bowyer-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07584816, 51.50881724]},
+  "properties": {
+    "name": "Bowyer Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1242062"],
+    "building": "tower",
+    "osm": "w369143068",
+    "how": "Its plan and heights come from the laser survey.",
+    "photos": ["commons-193571500"],
+    "ele": 7.1,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows are left with few windows, or follow the side that one does"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "Built between 1238 and 1275, and refaced in the 19th century. The royal bow maker had a workshop here, and that is where the name comes from.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.07613883, 51.50875906], "zoom": 19, "pitch": 62, "bearing": 180}
+  },
+  "model": {"file": "bowyer-tower.scad"}
+}

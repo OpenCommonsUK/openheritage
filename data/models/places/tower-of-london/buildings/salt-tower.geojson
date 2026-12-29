@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "salt-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07501365, 51.50741866]},
+  "properties": {
+    "name": "Salt Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1242062"],
+    "building": "tower",
+    "osm": "w369139030",
+    "wikidata": "Q2215336",
+    "how": "Its plan and heights come from the laser survey.",
+    "photos": ["commons-186474702", "commons-35349530", "commons-193431670"],
+    "ele": 5.7,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows are left with few windows, or follow the side that one does"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The round tower at the south-east corner of the inner wall, built between 1238 and 1275 for Henry III.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.07507087, 51.50742859], "zoom": 19, "pitch": 62, "bearing": -50}
+  },
+  "model": {"file": "salt-tower.scad"}
+}

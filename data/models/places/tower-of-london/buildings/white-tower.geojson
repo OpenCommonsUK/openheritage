@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "white-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07605241, 51.5080742]},
+  "properties": {
+    "name": "White Tower",
+    "group": "Buildings",
+    "osm": "w369135772;w369135775",
+    "wikidata": "Q1528473",
+    "listing": ["NHLE 1260258"],
+    "building": "keep",
+    "how": "The walls, turrets and roofs follow the laser survey. The windows of the south, west and east fronts and the wooden stair were placed from photographs.",
+    "photos": ["commons-52448481", "commons-113662749", "commons-186487208", "commons-197496159"],
+    "ele": 10.3,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The windows of the north side follow the west front"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "The great stone keep that gives the castle its name, begun by William the Conqueror about 1078 in the care of Gundulf, Bishop of Rochester. It is 36 m by 32 m at its foot and 27 m high to the battlements. Chroniclers and prisoners knew it white: Henry III had it whitewashed in 1240. The Chapel of St John fills the south-east corner, where the round end bulges out.",
+    "start_date": "1078~",
+    "view": {"center": [-0.07614563, 51.50791386], "zoom": 17.9, "pitch": 66, "bearing": -28}
+  },
+  "model": {"file": "white-tower.scad", "turn": -4.5}
+}

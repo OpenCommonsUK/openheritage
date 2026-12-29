@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "brass-mount",
+  "geometry": {"type": "Point", "coordinates": [-0.07464771, 51.50874896]},
+  "properties": {
+    "name": "Brass Mount",
+    "group": "Buildings",
+    "osm": "w925643342",
+    "building": "bastion",
+    "photos": ["commons-193431658"],
+    "how": "Its plan and heights come from the laser survey.",
+    "ele": 3.7,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows follow the sides that one does, or are left plain"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The bastion at the north-east corner of the outer wall. It is a little later than the rest, from about 1300.",
+    "start_date": "1300~",
+    "listing": ["NHLE 1242026"],
+    "view": {"center": [-0.0746396, 51.50877041], "zoom": 18.7, "pitch": 62, "bearing": 215}
+  },
+  "model": {"file": "brass-mount.scad"}
+}

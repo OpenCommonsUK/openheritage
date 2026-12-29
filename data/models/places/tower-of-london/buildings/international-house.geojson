@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "international-house",
+  "geometry": {"type": "Point", "coordinates": [-0.07373229, 51.50759544]},
+  "properties": {
+    "name": "International House",
+    "group": "Buildings",
+    "osm": "w145634829",
+    "building": "office",
+    "photos": ["commons-163833442", "commons-117152611"],
+    "how": "The outline is from OpenStreetMap, and the heights from the laser survey.",
+    "ele": 5.7,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The side towards the dock, and the number of windows"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "description": "A long brick office block beside St Katharine Docks, with arches at street level like those of an old warehouse.",
+    "view": {"center": [-0.07373767, 51.50760452], "zoom": 17.4, "pitch": 60, "bearing": 70}
+  },
+  "model": {"file": "international-house.scad"}
+}

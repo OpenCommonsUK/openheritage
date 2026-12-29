@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "innermost-ward-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.07656181, 51.50774983]},
+  "properties": {
+    "name": "Wall of the Innermost Ward and Coldharbour Gate",
+    "group": "Buildings",
+    "osm": "w369135035;w1002587185",
+    "building": "ruins",
+    "photos": ["commons-186487208", "commons-35361295", "commons-129582951"],
+    "how": "The wall follows the laser survey. Of the gate only the footings are left, too low for the survey, so its outline is from OpenStreetMap and its height from a photograph.",
+    "ele": 6.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The number of arches, and the heights of the gate's footings. The wall is measured"
+      },
+      "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "description": "What is left of the wall round the White Tower, with the two round stumps of the Coldharbour Gate that led through it.",
+    "view": {"center": [-0.07660721, 51.50790345], "zoom": 19, "pitch": 60, "bearing": 40}
+  },
+  "model": {
+    "file": "innermost-ward-wall.scad",
+    "parts": [{"id": "ward-wall", "name": "Wall of the innermost ward"}, {"id": "coldharbour-gate", "name": "Coldharbour Gate"}]
+  }
+}

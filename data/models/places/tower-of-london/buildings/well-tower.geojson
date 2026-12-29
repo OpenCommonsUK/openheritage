@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "well-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07498068, 51.50717531]},
+  "properties": {
+    "name": "Well Tower",
+    "group": "Buildings",
+    "osm": "w370868077",
+    "photos": ["commons-35367679"],
+    "how": "Its plan and heights come from the laser survey.",
+    "building": "tower",
+    "ele": 2.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows follow the sides that one does, or are left plain"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "One of Edward I's towers of 1275 to 1285 on the river side. The part above the wall walk is of the 19th century.",
+    "start_date": "1275/1285",
+    "listing": ["NHLE 1242026"],
+    "view": {"center": [-0.07542786, 51.50716467], "zoom": 19.2, "pitch": 64, "bearing": -10}
+  },
+  "model": {"file": "well-tower.scad"}
+}

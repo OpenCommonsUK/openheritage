@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "beauchamp-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07731136, 51.5082927]},
+  "properties": {
+    "name": "Beauchamp Tower",
+    "group": "Buildings",
+    "photos": ["commons-163807607", "commons-193571854"],
+    "osm": "w369135026",
+    "wikidata": "Q813349",
+    "listing": ["NHLE 1242062"],
+    "how": "Its plan and heights come from the laser survey.",
+    "building": "tower",
+    "ele": 7.2,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows follow the sides that one does, or are left plain"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "Built about 1281 for Edward I in the middle of the west wall, in place of an older gate. It is among the first big works in brick in Britain since the Romans. Prisoners of the 16th and 17th centuries carved names and arms into its walls, and Salvin restored it in 1851 to 1853.",
+    "start_date": "1281~",
+    "view": {"center": [-0.07743338, 51.50813284], "zoom": 18.9, "pitch": 62, "bearing": 75}
+  },
+  "model": {"file": "beauchamp-tower.scad"}
+}

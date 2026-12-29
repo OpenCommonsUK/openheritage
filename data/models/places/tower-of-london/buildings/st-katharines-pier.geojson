@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-katharines-pier",
+  "geometry": {"type": "Point", "coordinates": [-0.07376954, 51.50616621]},
+  "properties": {
+    "name": "St Katharine's Pier",
+    "group": "Buildings",
+    "osm": "w203818671;w386196470",
+    "wikidata": "Q7589421",
+    "building": "yes",
+    "photos": ["commons-129746394"],
+    "how": "The outlines are from OpenStreetMap, and the look from a photograph.",
+    "ele": 1.0,
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The number of piles, and the end of the pier"},
+      "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "description": "A floating pier for river boats beside the Tower Hotel. Two white gangways slope down to it, and move with the tide.",
+    "view": {"center": [-0.07369754, 51.50616503], "zoom": 18.4, "pitch": 62, "bearing": 30}
+  },
+  "model": {"file": "st-katharines-pier.scad"}
+}

@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "second-world-war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-0.07766768, 51.50975537]},
+  "properties": {
+    "name": "Tower Hill Memorial, Second World War",
+    "group": "Buildings",
+    "osm": "w625341129;w1482275781;w1182291254;w1182291252;w1182291253",
+    "wikidata": "Q17531620",
+    "building": "yes",
+    "photos": ["commons-173006559", "commons-104886155"],
+    "how": "Lines and heights are from the survey and OpenStreetMap.",
+    "ele": 12.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The height of the garden wall"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "A sunken garden behind the older memorial, designed by Edward Maufe and opened in 1955. Its walls carry the names of almost 24,000 merchant sailors, and two stone seamen by Charles Wheeler stand at the entrance.",
+    "start_date": "1955",
+    "architect": "Edward Maufe",
+    "listing": ["NHLE 1031597"],
+    "view": {"center": [-0.07766768, 51.50975537], "zoom": 19.3, "pitch": 58, "bearing": -15}
+  },
+  "model": {"file": "second-world-war-memorial.scad"}
+}

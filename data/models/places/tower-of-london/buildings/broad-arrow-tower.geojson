@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "broad-arrow-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07499281, 51.50791291]},
+  "properties": {
+    "name": "Broad Arrow Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1242062"],
+    "building": "tower",
+    "osm": "w369139028",
+    "how": "Its plan and heights come from the laser survey.",
+    "photos": ["commons-193431668"],
+    "ele": 6.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows are left with few windows, or follow the side that one does"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "One of Henry III's towers of 1238 to 1275. Salvin restored it in 1855 to 1857, and it gained another floor later in the century.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.07502047, 51.50794035], "zoom": 19, "pitch": 62, "bearing": 270}
+  },
+  "model": {"file": "broad-arrow-tower.scad"}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "outer-curtain-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.07627828, 51.50818582]},
+  "properties": {
+    "name": "Outer curtain wall",
+    "group": "Buildings",
+    "osm": "w509001534;w936720730;w936720731;w936720739;w936720740;w936720741;w936720732;w936720733;w936720734;w936720735;w936720736;w936720738;w370868090;w933937192;w933937193;w370868091;w370868078;w370868092;w933937189;w370870742;w370870743;w370870747;w370870749;w933942623;w933942624",
+    "listing": ["NHLE 1242026"],
+    "building": "castle_wall",
+    "how": "Every stretch follows the laser survey: the line of its outer face, its walks and its parapets.",
+    "photos": ["commons-197563060", "commons-197563065", "commons-193431661", "commons-163833442"],
+    "ele": 3.2,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The exact number and places of the slits and arches"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "Edward I put a second wall round the castle between about 1275 and 1285, which made it a fortress of two rings. The part by the Cradle Tower is of 1348 to 1355.",
+    "start_date": "1275~/1285~",
+    "view": {"center": [-0.07627828, 51.50818582], "zoom": 17.4, "pitch": 60, "bearing": 160}
+  },
+  "model": {"file": "outer-curtain-wall.scad"}
+}

@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tower-hotel",
+  "geometry": {"type": "Point", "coordinates": [-0.07345878, 51.50670066]},
+  "properties": {
+    "name": "Tower Hotel",
+    "group": "Buildings",
+    "osm": "w288320597;w1408130871;w1408130872;w1408130873;w1408130875;w1408130878;w1408130879;w1408130881;w1408130884;w1408130885;w1408130887;w1408130888;w1408130889;w1408130890;w1408130891;w1408130892;w1408130893;w1408130894;w1408130895;w1408130896;w1408130897;w1408130898;w1408130899;w1408130901;w1408130902;w1408130903;w1408130904;w1408130905;w1408130906;w1408130907;w1408130909;w1408130910;w1408130912;w1408130913;w1408130914;w1408130915;w1408130916;w1408130920;w1408130921;w1408130922;w1408130923;w1408130924;w1408130925;w1408130926;w1408130927;w1408130930;w1408130931;w1408130932;w1408130933;w1408130934;w1408130935;w1408130936;w1408130939;w1408130940;w1408130941;w1408130943;w1408130944;w1408130945;w1408130946;w1408130947;w1408130948;w1408130949;w1408130950;w1408130951;w1408130952;w1408130953;w1408130956;w1408130959;w1408130961;w1408130963;w1408130964;w1408130967;w1408130968;w1408130969;w1408510140;w1408512397",
+    "wikidata": "Q13529168",
+    "building": "hotel",
+    "start_date": "1973",
+    "photos": ["commons-129746394", "commons-109873825"],
+    "how": "The outlines are from OpenStreetMap, and the height of each piece from the laser survey.",
+    "ele": 5.7,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The number of windows, and the ground floor, which the trees hide"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "A stepped block of concrete by the Renton Howard Wood Partnership, opened in 1973. In a BBC poll in 2006 it was voted the second most hated building in London.",
+    "architect": "Renton Howard Wood Partnership",
+    "view": {"center": [-0.07338488, 51.50674441], "zoom": 17.8, "pitch": 64, "bearing": 20}
+  },
+  "model": {"file": "tower-hotel.scad"}
+}

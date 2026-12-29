@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "legges-mount",
+  "geometry": {"type": "Point", "coordinates": [-0.07714145, 51.50890502]},
+  "properties": {
+    "name": "Legge's Mount",
+    "group": "Buildings",
+    "osm": "w193463786",
+    "building": "bastion",
+    "photos": ["commons-197563065", "commons-127363264"],
+    "how": "Its plan and heights come from the laser survey.",
+    "ele": 3.1,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows follow the sides that one does, or are left plain"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The round bastion at the north-west corner of the outer wall, built between 1275 and 1285. It was raised for guns in 1682 to 1683, but keeps the only medieval battlements left in the castle.",
+    "start_date": "1275/1285",
+    "listing": ["NHLE 1242026"],
+    "view": {"center": [-0.07729926, 51.508922], "zoom": 18.9, "pitch": 62, "bearing": 145}
+  },
+  "model": {"file": "legges-mount.scad"}
+}

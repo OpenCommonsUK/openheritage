@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "anchor-brewhouse",
+  "geometry": {"type": "Point", "coordinates": [-0.07533801, 51.50416862]},
+  "properties": {
+    "name": "Anchor Brewhouse",
+    "group": "Buildings",
+    "osm": "w93612974",
+    "building": "apartments",
+    "photos": ["commons-106192218", "commons-38800229"],
+    "how": "The outline is from OpenStreetMap, and the heights from the laser survey.",
+    "ele": 3.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sides towards the street and away from the river"},
+      "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "description": "An old riverside brewery with a white boiler house tower and a dome, now flats.",
+    "view": {"center": [-0.07532361, 51.50416839], "zoom": 18.4, "pitch": 64, "bearing": 150}
+  },
+  "model": {"file": "anchor-brewhouse.scad"}
+}

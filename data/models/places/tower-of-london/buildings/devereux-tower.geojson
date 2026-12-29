@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "devereux-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07700289, 51.50877325]},
+  "properties": {
+    "name": "Devereux Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1242062"],
+    "building": "tower",
+    "osm": "w369143424",
+    "how": "Its plan and heights come from the laser survey.",
+    "photos": ["commons-35367813"],
+    "ele": 6.3,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows are left with few windows, or follow the side that one does"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The tower at the north-west corner of the inner wall, built between 1238 and 1275 for Henry III. Much of it was rebuilt in brick from the middle of the 18th century.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.0771541, 51.50860487], "zoom": 18.9, "pitch": 62, "bearing": 150}
+  },
+  "model": {"file": "devereux-tower.scad"}
+}

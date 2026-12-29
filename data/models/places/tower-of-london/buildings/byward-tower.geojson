@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "byward-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07786538, 51.5077982]},
+  "properties": {
+    "name": "Byward Tower",
+    "group": "Buildings",
+    "photos": ["commons-153635435"],
+    "osm": "w59213567",
+    "wikidata": "Q1018727",
+    "building": "gatehouse",
+    "how": "Its plan and heights come from the laser survey.",
+    "ele": 4.2,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows follow the sides that one does, or are left plain"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The gate at the far end of the causeway, with two round towers of 1275 to 1285. The brick on top of them is of about 1800.",
+    "start_date": "1275/1285",
+    "listing": ["NHLE 1242026"],
+    "view": {"center": [-0.07786538, 51.5077982], "zoom": 19, "pitch": 64, "bearing": 60}
+  },
+  "model": {"file": "byward-tower.scad"}
+}

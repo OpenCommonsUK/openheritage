@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "moat-paths",
+  "geometry": {"type": "Point", "coordinates": [-0.07599026, 51.50818109]},
+  "properties": {
+    "name": "Paths in the moat",
+    "group": "Landscape",
+    "building": "yes",
+    "how": "The lines are from OpenStreetMap, and the heights from the laser survey.",
+    "osm": "w193460067;w1287664107;w1287664108;w1287664109;w1287664110;w1287664111;w1287664113;w1287664114;w1287664115;w1287664116;w1287664117",
+    "photos": ["commons-193431658", "commons-163833442"],
+    "ele": 4.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How wide the paths are"},
+      "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "description": "Gravel paths wind through the garden that was sown in the drained moat.",
+    "view": {"center": [-0.07463884, 51.50878838], "zoom": 18.4, "pitch": 60, "bearing": 215}
+  },
+  "model": {"file": "moat-paths.scad"}
+}
