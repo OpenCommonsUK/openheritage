@@ -16,8 +16,8 @@ module round_tower(at, r) translate([at[0], at[1], 0]) {
   difference() {
     union() {
       cylinder(r = r, h = 14, center = true, $fn = 40);
-      translate([0, 0, 5.5]) cylinder(r = r + 0.12, h = 0.2, $fn = 40);
       translate([0, 0, -7]) cylinder(r1 = r + 0.5, r2 = r, h = 6.4, $fn = 40);
+      for (z = [-1.4, -2.4]) translate([0, 0, -7]) cylinder(r = r + (z > -2 ? 0.22 : 0.42), h = 7 + z, $fn = 40);
     }
     translate([0, 0, 6.3]) cylinder(r = r - 0.5, h = 3, $fn = 40);
     // the slits towards the approach
@@ -42,7 +42,7 @@ TOWERS = [[-6.9, -1.1], [6.6, -1.7]];
 GATE = 0.3;
 FLOOR = -0.9;
 SIDES = [-3.1, 3.55];
-material("dark-stone") {
+material("worn-grey-stone") {
   // The gatehouse: a block between two drum towers, with the way through under it.
   difference() {
     union() {

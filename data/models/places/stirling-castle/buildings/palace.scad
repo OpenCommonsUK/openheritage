@@ -16,33 +16,36 @@ WALK = 12;
 STONE = "dark-stone";
 CARVED = "carved-dark-stone";
 
-// A figure, about 1.45 m tall, in a long coat, with one arm bent and one leg forward
-module figure() scale([1.35, 1.25, 1.12]) {
-  turned([[0.25, 0], [0.27, 0.1], [0.22, 0.2], [0.23, 0.55], [0.27, 0.68], [0.19, 0.84], [0.26, 1.06], [0.1, 1.17], [0, 1.17]], 12);
-  translate([0, 0, 1.3]) scale([0.85, 0.95, 1.2]) sphere(r = 0.125, $fn = 12);
-  translate([0, 0.02, 1.4]) cylinder(r1 = 0.16, r2 = 0.11, h = 0.09, $fn = 10);  // a flat cap
-  for (s = [-1, 1]) {
-    hull() {
-      translate([s * 0.23, 0, 1.04]) sphere(r = 0.09, $fn = 8);
-      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.075, $fn = 8);
-    }
-    hull() {
-      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.075, $fn = 8);
-      translate([s * (s > 0 ? 0.1 : 0.34), -0.24, s > 0 ? 0.88 : 0.56]) sphere(r = 0.06, $fn = 8);
-    }
+// A figure, about 1.6 m tall: legs apart, a kilted coat, broad shoulders, one hand at the hip and the other raised
+module figure() scale([1.15, 1.15, 1.05]) {
+  for (s = [-1, 1]) hull() {
+    translate([s * 0.13, s * 0.06, 0]) cylinder(r = 0.085, h = 0.05, $fn = 8);
+    translate([s * 0.1, 0, 0.6]) sphere(r = 0.12, $fn = 8);
+  }
+  turned([[0.29, 0.5], [0.18, 0.82], [0, 0.86]], 10);
+  hull() {
+    translate([0, 0, 0.82]) scale([1, 0.8, 1]) sphere(r = 0.17, $fn = 8);
+    for (s = [-1, 1]) translate([s * 0.21, 0, 1.14]) sphere(r = 0.09, $fn = 8);
+  }
+  translate([0, 0, 1.18]) cylinder(r = 0.07, h = 0.12, $fn = 8);
+  translate([0, -0.02, 1.38]) scale([0.85, 0.95, 1.15]) sphere(r = 0.13, $fn = 10);
+  translate([0, 0, 1.46]) cylinder(r1 = 0.19, r2 = 0.12, h = 0.08, $fn = 10);  // a flat cap
+  for (a = [[[-0.27, 0, 1.14], [-0.45, 0, 0.92], [-0.2, -0.14, 0.78]], [[0.27, 0, 1.14], [0.42, -0.1, 0.96], [0.34, -0.26, 1.2]]]) {
+    hull() for (k = [0, 1]) translate(a[k]) sphere(r = 0.07, $fn = 6);
+    hull() for (k = [1, 2]) translate(a[k]) sphere(r = 0.06, $fn = 6);
   }
 }
-// A twisted baluster that carries a figure
+// A carved column that carries a figure
 module baluster(high) {
-  turned([[0.4, 0], [0.4, 0.12], [0.24, 0.2], [0.34, high * 0.28], [0.18, high * 0.48], [0.38, high * 0.55], [0.22, high * 0.64],
-    [0.3, high * 0.82], [0.42, high * 0.94], [0.42, high], [0, high]], 12);
+  turned([[0.34, 0], [0.34, 0.1], [0.17, 0.2], [0.2, high * 0.45], [0.26, high * 0.5], [0.17, high * 0.56], [0.17, high * 0.82],
+    [0.36, high * 0.95], [0.36, high], [0, high]], 10);
 }
 
 SILL = 5.6;
 // A recess with a statue on a baluster, under an arch of many cusps that stands out like a hood
 module recess() {
-  translate([0, 0.05, 6.5]) baluster(2.25);
-  translate([0, 0.05, 8.7]) figure();
+  translate([0, -0.1, 6.5]) baluster(1.75);
+  translate([0, -0.12, 8.25]) scale(1.12) figure();
   translate([0, 0, 9.35]) difference() {
     slab(0.3, 0.5) arch("round", 2.5, 1.45);
     translate([0, -0.05, -0.1]) slab(0.6, 0.8) for (a = [0 : 5]) rotate(15 + a * 30) translate([0.72, 0]) circle(r = 0.24, $fn = 10);
@@ -78,7 +81,7 @@ module front(from, to, recesses, windows, dormers = []) {
     material(CARVED) for (x = recesses) {
       translate([x, 0, 0]) recess();
       translate([x, -0.2, 11.7]) baluster(1);
-      translate([x, -0.2, 12.7]) figure();
+      translate([x, -0.2, 12.7]) scale(0.9) figure();
     }
     material(STONE) {
       difference() {
@@ -222,9 +225,9 @@ T0 = [-11.4, -24.2];
 T1 = [-1.4, -16];
 material(STONE) {
   box([T0[0], T0[1], -7], [T1[0], T1[1], 12]);
-  for (x = [T0[0], T1[0]]) translate([x, T0[1], 0]) turned([[0.2, 9.8], [0.45, 10.2], [0.45, 10.4], [0.65, 10.7], [0.65, 10.95], [0.85, 11.2], [0.85, 12.75], [0, 12.75]], 24);
+  // A parapet round the top, with corners that are rounded out over the corbels
   difference() {
-    box([T0[0] - 0.35, T0[1] - 0.35, 11.2], [T1[0] + 0.35, T1[1], 12.75]);
+    translate([0, 0, 11.2]) linear_extrude(1.55) offset(r = 0.75, $fn = 32) polygon([[T0[0] + 0.4, T0[1] + 0.4], [T1[0] - 0.4, T0[1] + 0.4], [T1[0] - 0.4, T1[1]], [T0[0] + 0.4, T1[1]]]);
     box([T0[0] + 0.2, T0[1] + 0.2, 11.9], [T1[0] - 0.2, T1[1] + 1, 14]);
   }
   for (f = [[[T0[0], T0[1]], [T1[0], T0[1]], 10], [[T1[0], T0[1]], [T1[0], T1[1]], 8.2], [[T0[0], T1[1]], [T0[0], T0[1]], 8.2]]) stand(f[0], f[1]) {

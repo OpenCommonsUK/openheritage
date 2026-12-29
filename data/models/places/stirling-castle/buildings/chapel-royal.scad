@@ -68,12 +68,15 @@ module doorway() {
     }
   }
   material("weathered-stone") for (s = [-1, 1]) for (x = [-0.33, 0.33]) translate([s * 1.95 + x, -0.48, 4.08]) column();
-  material("shadow") translate([0, 0.5, STEP]) slab(0.05) arch("round", 1.95, 3.6);
-  material("timber") box([-0.5, 0.35, STEP], [0.45, 0.42, STEP + 2.5]);
+  material("lattice-window") translate([0, 0.45, STEP]) slab(0.05) arch("round", 1.95, 3.6);
+  material("timber") for (s = [-1, 1]) {
+    box([s * 0.49 - 0.47, 0.34, STEP], [s * 0.49 + 0.47, 0.42, STEP + 2.5]);
+    for (z = [0.25, 1.4]) box([s * 0.49 - 0.33, 0.3, STEP + z], [s * 0.49 + 0.33, 0.36, STEP + z + 0.9]);
+  }
   material("iron") for (i = [-3 : 3]) box([i * 0.25 - 0.015, 0.3, 5.35], [i * 0.25 + 0.015, 0.33, 6.1]);
 }
 
-material("stone") {
+material("tawny-stone") {
   difference() {
     box([W, S, -1], [E, N, EAVES]);
     front() {

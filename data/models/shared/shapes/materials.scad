@@ -48,6 +48,7 @@ MATERIALS = [
   ["granite", [0.545, 0.541, 0.518]],
   ["granite-rubble", [0.714, 0.667, 0.57]],
   ["grass", [0.545, 0.596, 0.384]],
+  ["gravel", [0.593, 0.556, 0.501]],
   ["green-paint", [0.184, 0.353, 0.227]],
   ["grey-flint", [0.545, 0.525, 0.49]],
   ["grey-sandstone", [0.659, 0.624, 0.553]],
@@ -95,6 +96,7 @@ MATERIALS = [
   ["stone", [0.832, 0.782, 0.657]],
   ["stone-slate", [0.424, 0.404, 0.372]],
   ["tarmac", [0.323, 0.323, 0.335]],
+  ["tawny-stone", [0.701, 0.618, 0.485]],
   ["thatch", [0.494, 0.441, 0.351]],
   ["timber", [0.506, 0.409, 0.293]],
   ["tracery-window", [0.347, 0.376, 0.417]],
@@ -109,6 +111,7 @@ MATERIALS = [
   ["whinstone", [0.545, 0.498, 0.427]],
   ["white-paint", [0.928, 0.912, 0.866]],
   ["white-water", [0.816, 0.851, 0.843]],
+  ["worn-grey-stone", [0.634, 0.61, 0.556]],
 ];
 PARTS = [];  // the build lists the building's parts here, and in DRAW those it wants
 DRAW = [];

@@ -15,6 +15,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Chapel Royal | [chapel-royal](buildings/chapel-royal.geojson) | [w68955287](https://www.openstreetmap.org/way/68955287), HES SM90291, [Q17572176](https://www.wikidata.org/wiki/Q17572176) |
 | Church of the Holy Rude | [church-of-the-holy-rude](buildings/church-of-the-holy-rude.geojson) | [w147216778](https://www.openstreetmap.org/way/147216778), HES LB41083, [Q1783051](https://www.wikidata.org/wiki/Q1783051) |
 | Churchyard of the Holy Rude | [churchyard](buildings/churchyard.geojson) | HES LB41126 |
+| Cottage beside John Cowane's House | [cottage-beside-john-cowanes-house](buildings/cottage-beside-john-cowanes-house.geojson) | [w147216852](https://www.openstreetmap.org/way/147216852) |
 | Cowane's Hospital | [cowanes-hospital](buildings/cowanes-hospital.geojson) | [w68955256](https://www.openstreetmap.org/way/68955256), HES LB41101, [Q16828278](https://www.wikidata.org/wiki/Q16828278) |
 | Curtain walls | [curtain-walls](buildings/curtain-walls.geojson) | [w1514738970](https://www.openstreetmap.org/way/1514738970), [w1514738971](https://www.openstreetmap.org/way/1514738971), [w1514738975](https://www.openstreetmap.org/way/1514738975), [w1514738978](https://www.openstreetmap.org/way/1514738978), [w1514738973](https://www.openstreetmap.org/way/1514738973), [w68956495](https://www.openstreetmap.org/way/68956495), [w68956499](https://www.openstreetmap.org/way/68956499), [w125181014](https://www.openstreetmap.org/way/125181014), [w125181032](https://www.openstreetmap.org/way/125181032), HES SM90291 |
 | Fort Major's House | [fort-majors-house](buildings/fort-majors-house.geojson) | [w748875706](https://www.openstreetmap.org/way/748875706), [w748875669](https://www.openstreetmap.org/way/748875669), [w749197585](https://www.openstreetmap.org/way/749197585), HES SM90291 |
@@ -34,6 +35,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Old Town Jail | [old-town-jail](buildings/old-town-jail.geojson) | [w136841145](https://www.openstreetmap.org/way/136841145), HES LB41104 |
 | Outer Close | [outer-close](buildings/outer-close.geojson) |  |
 | Outer defences | [outer-defences](buildings/outer-defences.geojson) | [w68955298](https://www.openstreetmap.org/way/68955298), [w748875670](https://www.openstreetmap.org/way/748875670), [w166152473](https://www.openstreetmap.org/way/166152473), [w748875653](https://www.openstreetmap.org/way/748875653), [w125181011](https://www.openstreetmap.org/way/125181011), [w125181007](https://www.openstreetmap.org/way/125181007), [w749197576](https://www.openstreetmap.org/way/749197576), [w749197577](https://www.openstreetmap.org/way/749197577), [w1514738974](https://www.openstreetmap.org/way/1514738974), [w125181008](https://www.openstreetmap.org/way/125181008), HES SM90291 |
+| Paths of the Old Town Cemetery | [cemetery-paths](buildings/cemetery-paths.geojson) |  |
 | Royal Palace | [palace](buildings/palace.geojson) | [r1083531](https://www.openstreetmap.org/relation/1083531), [w749197575](https://www.openstreetmap.org/way/749197575), HES SM90291 |
 | Small building in the Nether Bailey | [nether-bailey-building](buildings/nether-bailey-building.geojson) | HES SM90291 |
 | Star Pyramid | [star-pyramid](buildings/star-pyramid.geojson) | [w147995925](https://www.openstreetmap.org/way/147995925), HES LB41126 |
@@ -62,4 +64,4 @@ Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geo
 
 Woods that the survey of tree heights misses, in [woods.geojson](woods.geojson): 1.
 
-Another 983 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 982 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

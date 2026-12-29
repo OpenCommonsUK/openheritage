@@ -241,6 +241,7 @@ A square bar between two points in the air, each [x, y, z].
 | `granite` | Grey granite in courses, darkened by the weather |
 | `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
 | `grass` | Rough grass, for a roof or a bank |
+| `gravel` | Rolled gravel of a path, greyish brown |
 | `green-paint` | Dark green paint |
 | `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
 | `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
@@ -288,6 +289,7 @@ A square bar between two points in the air, each [x, y, z].
 | `stone` | Pale building stone in courses |
 | `stone-slate` | Thick stone roof slates, grey brown and laid in wide courses |
 | `tarmac` | Dark grey tarmac, as on roads and platforms |
+| `tawny-stone` | Weathered sandstone in thin courses, buff, tawny and grey, block by block, as in the Chapel Royal at Stirling Castle |
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
@@ -302,6 +304,7 @@ A square bar between two points in the air, each [x, y, z].
 | `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
+| `worn-grey-stone` | Worn grey sandstone in thin courses of long blocks, with a buff one here and there, as in the gatehouse of Stirling Castle |
 
 ## Shared parts
 

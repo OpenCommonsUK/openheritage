@@ -14,7 +14,7 @@ module battlement(from, to, thick, base, low, top, merlon = 1.0, gap = 0.6) {
 }
 
 // The curtain wall between the gatehouse and the Prince's Tower, which has a walk along its western half. Its lower part is paler.
-material("stone") stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 9.6]);
+material("tawny-stone") stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 9.6]);
 material("dark-stone") {
   stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, 5.05]) square([21, 1.15]);
   battlement([-39.4, 8.9], [-18.5, 7.9], 0.6, 5, 7.25, 7.75, 2.7, 2.5);

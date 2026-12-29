@@ -59,18 +59,15 @@
         "kind": "bed",
         "name": "Border below the palace",
         "plants": [
-          {"plant": "delphinium"},
-          {"plant": "helenium"},
-          {"plant": "phlox"},
+          {"plant": "shrub", "height": 0.9},
           {"plant": "geranium"},
-          {"plant": "achillea"},
-          {"plant": "salvia"},
-          {"plant": "aster"},
+          {"plant": "ladys-mantle"},
           {"plant": "rudbeckia"},
-          {"plant": "peony"},
-          {"plant": "sedum"},
-          {"plant": "echinops"},
-          {"plant": "shrub", "height": 1.1}
+          {"plant": "shrub", "height": 0.6},
+          {"plant": "phlox"},
+          {"plant": "ladys-mantle"},
+          {"plant": "aster"},
+          {"plant": "shrub", "height": 1.2}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.8, "front": 160}
       }
@@ -94,10 +91,10 @@
           {"plant": "shrub", "height": 1.1},
           {"plant": "rose"},
           {"plant": "geranium"},
-          {"plant": "achillea"},
-          {"plant": "salvia"},
-          {"plant": "sedum"},
-          {"plant": "grass"},
+          {"plant": "ladys-mantle"},
+          {"plant": "shrub", "height": 0.7},
+          {"plant": "phlox"},
+          {"plant": "geranium"},
           {"plant": "peony"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.8, "front": 305}
@@ -118,7 +115,14 @@
       "properties": {
         "kind": "bed",
         "name": "Border along the south wall",
-        "plants": [{"plant": "shrub", "height": 1.1}, {"plant": "rose"}, {"plant": "geranium"}, {"plant": "salvia"}, {"plant": "aster"}, {"plant": "grass"}],
+        "plants": [
+          {"plant": "shrub", "height": 1.1},
+          {"plant": "rose"},
+          {"plant": "geranium"},
+          {"plant": "ladys-mantle"},
+          {"plant": "shrub", "height": 0.7},
+          {"plant": "aster"}
+        ],
         "layout": {"pattern": "drifts", "spacing": 0.8, "front": 0}
       }
     }

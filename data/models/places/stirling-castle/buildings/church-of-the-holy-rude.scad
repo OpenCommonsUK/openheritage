@@ -71,21 +71,21 @@ module tower_opening(o) stand([-34, 3.6], [-34, -5.8]) translate([3.6 - o[3], 0,
 material(STONE) {
   difference() {
     union() {
-      box([-34.1, -5.9, 4], [-25.7, 3.7, 24.6]);
-      box([-33.9, -5.7, 24], [-25.9, 3.5, 33]);
-      box([-34.3, -6.1, 24.1], [-25.6, 3.9, 24.6]);
-      box([-34.2, -6, 16.2], [-25.6, 3.8, 16.4]);
-      box([-34.2, -6, 27.8], [-25.8, 3.8, 28]);
+      box([-34.1, -6.5, 4], [-25.7, 4.3, 24.6]);
+      box([-33.9, -5.4, 24], [-25.9, 3.4, 33]);
+      box([-34.4, -6.8, 24.1], [-25.4, 4.6, 24.6]);
+      box([-34.2, -6.6, 16.2], [-25.6, 4.4, 16.4]);
+      box([-34, -5.5, 28.3], [-25.8, 3.5, 28.45]);
     }
     for (o = WEST) tower_opening(o) slab(0.7, 1) arch("pointed", o[1], o[2]);
   }
   difference() {
-    box([-34.3, -6.1, 24.5], [-25.6, 3.9, 25.3]);
-    box([-33.95, -5.75, 24], [-25.95, 3.55, 26]);
+    box([-34.4, -6.8, 24.5], [-25.4, 4.6, 25.5]);
+    box([-34.05, -6.45, 24.6], [-25.75, 4.25, 26]);
   }
   difference() {
-    box([-34.2, -6, 32.6], [-25.6, 3.8, 34.2]);
-    box([-33.7, -5.5, 32], [-26.1, 3.3, 35]);
+    box([-34.1, -5.6, 32.6], [-25.7, 3.6, 34.2]);
+    box([-33.6, -5.1, 32], [-26.2, 3.1, 35]);
     for (y = [-5.2 : 1.7 : 3]) box([-35, y, 33.4], [-25, y + 0.7, 35]);
     for (x = [-33.2 : 1.7 : -26.2]) box([x, -7, 33.4], [x + 0.7, 5, 35]);
   }
@@ -98,12 +98,15 @@ for (o = WEST) tower_opening(o) translate([0, 0.65, 0]) {
 }
 material("lead") {
   translate([-29.9, -1.1, 32.9]) rotate(45) cylinder(d1 = 10.6, d2 = 0.1, h = 1, $fn = 4);
-  translate([-32.3, 2, 36.3]) cylinder(r1 = 1.75, r2 = 0.05, h = 3, $fn = 8);
+}
+material("weathered-stone") translate([-32.3, 2, 36.2]) {
+  cylinder(r1 = 1.4, r2 = 0.06, h = 4.6, $fn = 8);
+  translate([0, 0, 4.5]) turned([[0.05, 0], [0.16, 0.12], [0.05, 0.3], [0.03, 0.9], [0, 0.9]], 8);
 }
 // Openings in the south and north sides of the tower
-material("louvres") for (f = [[[-33.9, -5.7], [-25.9, -5.7]], [[-25.9, 3.5], [-33.9, 3.5]]]) stand(f[0], f[1]) translate([4, 0, 28.8]) slab(0.1, 0.03) arch("flat", 0.85, 2.3);
+material("louvres") for (f = [[[-33.9, -5.4], [-25.9, -5.4]], [[-25.9, 3.4], [-33.9, 3.4]]]) stand(f[0], f[1]) translate([4, 0, 28.8]) slab(0.1, 0.03) arch("flat", 0.85, 2.3);
 material("shadow") {
-  stand([-34.1, -5.9], [-25.7, -5.9]) translate([4.2, 0, 17]) slab(0.1, 0.03) arch("pointed", 1.1, 5);
+  stand([-34.1, -6.5], [-25.7, -6.5]) translate([4.2, 0, 17]) slab(0.1, 0.03) arch("pointed", 1.1, 5);
   for (a = [135, 112.5]) for (z = [12, 17.5, 21, 25.5, 29.5]) translate([-32.3, 2, z]) rotate(a) translate([1.77, 0, 0]) box([-0.05, -0.1, 0], [0.03, 0.1, 1]);
 }
 // The nave, whose aisles are lower
@@ -152,7 +155,7 @@ for (e = [[[-2.1, -14], [6.9, -14], 8.3], [[6.9, 16.8], [-2.1, 16.8], 8.8]]) sta
     for (i = [0 : 8]) box([1.2 + i * 0.36, 0.5, 17], [7.8 - i * 0.36, 1, 18.2 + i * 0.36]);
     box([4.4, 0.45, 19], [4.6, 0.55, 20]);
   }
-  material("sooty-stone") {
+  material("darkened-stone") {
     for (x = [0, 9]) translate([x, 0.3, 0]) {
       for (t = [[1.05, 5], [0.95, 10], [0.85, 14.5], [0.75, 18.4], [0.9, 18.6]]) box([-t[0], -t[0], t[1] > 18.5 ? 18.3 : 0], [t[0], t[0], t[1]]);
       translate([0, 0, 18.5]) finial(2.1);
@@ -201,8 +204,8 @@ material(STONE) {
     translate([0, 0, 14.7]) finial(1.9);
   }
 }
-// Those of the choir have gone nearly black
-material("sooty-stone") {
+// Those of the choir are darker
+material("darkened-stone") {
   for (x = [7.6, 12.1, 17.4, 23.2]) for (side = [0, 1]) stand([x, side == 0 ? -11.9 : 9], [x + (side == 0 ? 1 : -1), side == 0 ? -11.9 : 9]) {
     buttress(1.2, [[2.1, 4.9], [1.6, 9.6], [1.1, 15.2]], base = -1);
     for (z = [4.9, 9.6]) box([-0.72, z < 5 ? -2.1 : -1.6, z - 0.12], [0.72, 0, z + 0.06]);

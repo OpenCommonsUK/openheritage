@@ -39,9 +39,9 @@ stack([10.2, -5.2], [11.2, -3.4], 12, 15.4, WALLS);
 module steps(low, high, count, from, to) for (i = [0 : count - 1]) {
   y = from + (to - from) * (i + 0.5) / count;
   z = low + (high - low) * (i + 0.5) / count;
-  translate([0, y, z]) cube([0.6, abs(to - from) / count, (high - low) / count + 0.35], center = true);
+  translate([0, y, z]) cube([0.54, abs(to - from) / count, (high - low) / count + 0.35], center = true);
 }
-material("stone") for (x = [-12.05, 10.95]) translate([x, 0, 0]) {
+material("weathered-stone") for (x = [-12.05, 10.95]) translate([x, 0, 0]) {
   steps(9.1, 14.1, 11, -8.5, -3.7);
   steps(10.9, 14.1, 7, -0.6, -3.7);
 }
@@ -49,9 +49,9 @@ material("stone") for (x = [-12.05, 10.95]) translate([x, 0, 0]) {
 CHIMNEYS = [-8.5, -2.5, 2.5];
 DORMERS = [-5.5, -0.4, 4.8];
 for (x = CHIMNEYS) {
-  material(WALLS) box([x - 1, -8.6, 5], [x + 1, -7, 11]);
+  material(WALLS) box([x - 1, -8.72, 5], [x + 1, -7, 11]);
   material("weathered-stone") {
-    along_y(-8.65, -7) polygon([[x - 1.05, 10.9], [x + 1.05, 10.9], [x + 0.85, 11.4], [x - 0.85, 11.4]]);
+    along_y(-8.76, -7) polygon([[x - 1.05, 10.9], [x + 1.05, 10.9], [x + 0.85, 11.4], [x - 0.85, 11.4]]);
     box([x - 0.8, -8.55, 11.3], [x + 0.8, -7.4, 15]);
     box([x - 0.92, -8.67, 14.6], [x + 0.92, -7.28, 14.8]);
   }
@@ -59,18 +59,22 @@ for (x = CHIMNEYS) {
 for (x = DORMERS) {
   material("weathered-stone") {
     difference() {
-      along_y(-8.65, -8.1) polygon([[x - 0.85, 6.7], [x + 0.85, 6.7], [x + 0.85, 10.5], [x + 0.95, 10.6], [x + 0.12, 12.1], [x + 0.12, 12.4], [x - 0.12, 12.4],
+      along_y(-8.74, -8.1) polygon([[x - 0.85, 6.7], [x + 0.85, 6.7], [x + 0.85, 10.5], [x + 0.95, 10.6], [x + 0.12, 12.1], [x + 0.12, 12.4], [x - 0.12, 12.4],
         [x - 0.12, 12.1], [x - 0.95, 10.6], [x - 0.85, 10.5]]);
       box([x - 0.6, -9, 6.9], [x + 0.6, -8, 10.3]);
     }
-    box([x - 0.07, -8.6, 6.9], [x + 0.07, -8.3, 10.3]);
+    box([x - 0.07, -8.7, 6.9], [x + 0.07, -8.5, 10.3]);
     along_y(-8.3, -6.6) polygon([[x - 0.8, 8.5], [x + 0.8, 8.5], [x + 0.8, 10.5], [x, 11.9], [x - 0.8, 10.5]]);
   }
-  material("shadow") box([x - 0.6, -8.35, 6.9], [x + 0.6, -8.25, 10.3]);
+  material("lattice-window") box([x - 0.6, -8.68, 6.9], [x + 0.6, -8.45, 10.3]);
   material("slate") for (s = [-1, 1]) along_y(-8.1, -5.6) polygon([[x, 12], [x + s * 0.95, 10.45], [x + s * 0.95, 10.55], [x, 12.1]]);
 }
 // Dressed corners
-material("stone") for (x = [-12.35, 10.85]) for (i = [0 : 13]) box([x, -8.55, -0.5 + i * 0.7], [x + (i % 2 == 0 ? 0.4 : 0.4), -8.55 + (i % 2 == 0 ? 0.7 : 0.35), 0.15 + i * 0.7]);
+material("weathered-stone") for (side = [-1, 1]) for (i = [0 : 25]) {
+  x = side < 0 ? -12.31 : 11.21;
+  long = i % 2 == 0;
+  box([min(x, x - side * (long ? 0.35 : 0.62)), -8.51, -0.5 + i * 0.36], [max(x, x - side * (long ? 0.35 : 0.62)), -8.51 + (long ? 0.62 : 0.35), -0.14 + i * 0.36]);
+}
 // Windows of the two wings and the dormer beside them, from commons-151330258, which shows them from far away, so their sizes are a guess
 module sash(w, h) {
   material("sash-window") translate([0, -0.03, 0]) slab(0.06) arch("flat", w, h);

@@ -6,8 +6,8 @@
   "properties": {
     "name": "Broad Street and the top of the town",
     "ele": 62,
-    "description": "Broad Street, where the town's market was, and the street in front of Mar's Wark.",
-    "how": "The outline and the heights are measured, every 2 m. The setts are from photographs. Of the pavements, only the one round the Mercat Cross is drawn.",
+    "description": "Broad Street, where the town's market was, the street in front of Mar's Wark, and Castle Wynd, which goes on up to the castle.",
+    "how": "The outline and the heights are measured, every 2 m. The setts are from photographs. Of the pavements, only those round the Mercat Cross and beside Argyll's Lodging are drawn.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
@@ -15,7 +15,7 @@
       "details": {"basis": "guess", "note": "How the setts are laid, and how far they go", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["scottish-lidar"]}
     },
-    "photos": ["commons-73263529", "commons-178183899"]
+    "photos": ["commons-73263529", "commons-178183899", "commons-110382682"]
   },
   "model": {"file": "town-streets.scad", "turn": 0, "lies_on_ground": true}
 }
