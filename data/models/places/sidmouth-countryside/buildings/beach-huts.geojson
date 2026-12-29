@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "beach-huts",
+  "geometry": {"type": "Point", "coordinates": [-3.24698522, 50.67542303]},
+  "properties": {
+    "name": "Beach huts",
+    "building": "beach_hut",
+    "osm": "w1183640847",
+    "ele": 5.75,
+    "description": "A row of wooden beach huts below Connaught Gardens. They are taken away for the winter.",
+    "how": "The outline is from OpenStreetMap, and how high they and their ledge stand from the laser survey of 2022, which also puts them a metre further east. The coloured doors are drawn from [a photograph of the end of the row beside the steps](commons-143454725) and [one of the whole row](commons-134499515).",
+    "photos": ["commons-143454725"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "How many there are, and the order of the colours, is a guess", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.24698522, 50.67542303], "zoom": 19, "pitch": 66, "bearing": 0}
+  },
+  "model": {"file": "beach-huts.scad", "turn": -2.8}
+}

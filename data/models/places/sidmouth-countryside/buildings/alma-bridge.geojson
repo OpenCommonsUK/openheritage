@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "alma-bridge",
+  "geometry": {"type": "Point", "coordinates": [-3.23449611, 50.67939971]},
+  "properties": {
+    "name": "Alma Bridge",
+    "group": "Buildings",
+    "osm": "w1337776385",
+    "man_made": "bridge",
+    "ele": 5.7,
+    "description": "The footbridge that carries the coast path over the River Sid, from the end of the Esplanade to the foot of Salcombe Hill. It climbs to a platform over the river bank, turns, and crosses to the cliff.",
+    "how": "Where it runs is from OpenStreetMap, and the height of the ground at each end from the laser survey of 2022. The ramps, the railings and the round stone end are from [a photograph taken at the end of the Esplanade](commons-152432451).",
+    "photos": ["commons-152432451"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The platform and the railings, judged from a photograph. The ends are from the laser survey"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "view": {"center": [-3.23449611, 50.67939971], "zoom": 19.2, "pitch": 68, "bearing": 30}
+  },
+  "model": {"file": "alma-bridge.scad", "turn": 0}
+}

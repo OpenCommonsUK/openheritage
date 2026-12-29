@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "thorn-stone",
+  "geometry": {"type": "Point", "coordinates": [-3.20688037, 50.69542359]},
+  "properties": {
+    "name": "Salcombe Regis Thorn stone",
+    "listing": ["NHLE 1216071"],
+    "historic": "boundary_stone",
+    "ele": 156.95,
+    "description": "The stone of 1939 beside the Salcombe Regis Thorn, in a small garden with a rough wall round it. It says why a thorn has always stood here.",
+    "how": "The stone stands where the official list has it, to within a few metres, moved into the grass between the lanes that the laser survey shows. Its shape, and the size of its little walled garden, are from [a photograph of 2014](commons-124812738).",
+    "photos": ["commons-124812738"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list", "environment-agency-lidar"]},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The walls round it, judged from the size of the stone"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The stone and the walls, from a photograph"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}
+    },
+    "view": {"center": [-3.20688037, 50.69542359], "zoom": 19.3, "pitch": 66, "bearing": 255}
+  },
+  "model": {"file": "thorn-stone.scad", "turn": 110}
+}

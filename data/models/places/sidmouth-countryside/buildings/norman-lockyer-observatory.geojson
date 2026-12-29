@@ -1,0 +1,47 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "norman-lockyer-observatory",
+  "geometry": {"type": "Point", "coordinates": [-3.21958627, 50.68781792]},
+  "properties": {
+    "name": "Norman Lockyer Observatory",
+    "group": "Buildings",
+    "osm": "w70655471;w115729081;w115729089;w254627556;w287247631",
+    "wikidata": "Q6665917",
+    "listing": ["NHLE 1228625", "NHLE 1228628", "NHLE 1228629", "NHLE 1228630"],
+    "building": "observatory",
+    "start_date": "1912",
+    "ele": 169.0,
+    "description": "Domes on top of Salcombe Hill, built from 1912 for the astronomer Sir Norman Lockyer, who found helium in the light of the sun before anyone had found it on Earth. It was the Hill Observatory until he died in 1920, and then took his name. The University of Exeter ran it from 1948 to 1984. Volunteers look after it now, and open it on some days and evenings.",
+    "how": "The position, width and height of each dome and room are measured from the laser survey of 2019. OpenStreetMap has them up to 8 m from there. The [long building with its two domes and the mast](commons-143572753) and [the dome that stands by itself](commons-126966838), with [the lean-to on its other side](commons-126966851), are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "The windows and doors on the sides that no photograph shows are left out", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-200334800", "commons-110931637", "commons-126966838", "commons-126966851", "commons-143572753", "commons-123806824"],
+    "view": {"center": [-3.2196624, 50.68802397], "zoom": 18, "pitch": 62, "bearing": 10}
+  },
+  "model": {
+    "file": "norman-lockyer-observatory.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "main-building", "name": "Main building"},
+      {"id": "mond-dome", "name": "Mond Dome"},
+      {"id": "small-dome", "name": "Small dome"},
+      {"id": "mcclean-dome", "name": "McClean Dome"},
+      {"id": "kensington-dome", "name": "Kensington Dome"},
+      {
+        "id": "connaught-dome",
+        "name": "Connaught Dome",
+        "start_date": "2012",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["wikipedia"]}}
+      },
+      {"id": "victoria-dome", "name": "Victoria Dome"},
+      {"id": "fence", "name": "Fence beside the drive"}
+    ]
+  }
+}

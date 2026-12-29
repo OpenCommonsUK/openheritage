@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-3.23911256, 50.67910432]},
+  "properties": {
+    "name": "Sidmouth War Memorial",
+    "historic": "memorial",
+    "ele": 7.16,
+    "description": "A granite Celtic cross in the churchyard, to the people of Sidmouth who fell in the war.",
+    "how": "Its place and its height are from the laser survey of 2022. [The cross, its shaft and its steps](commons-173118842) are drawn from a photograph.",
+    "photos": ["commons-173118842"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "note": "To about half a metre", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.23911256, 50.67910432], "zoom": 19.9, "pitch": 62, "bearing": 165}
+  },
+  "model": {"file": "war-memorial.scad", "turn": 8}
+}

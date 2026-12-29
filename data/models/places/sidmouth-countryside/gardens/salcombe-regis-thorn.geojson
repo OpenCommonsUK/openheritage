@@ -1,0 +1,31 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "salcombe-regis-thorn",
+  "drawn_as_in": "2014-04",
+  "how": "The young thorn and the grass round it are drawn from [a photograph of April 2014](commons-124812738).",
+  "keeps_trees": true,
+  "evidence": {
+    "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged from the size of the stone in a photograph"},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged from the size of the stone in a photograph"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "edge",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-3.20684182, 50.69539734], [-3.20687925, 50.69545949], [-3.20691375, 50.69544629], [-3.20688137, 50.69539254], [-3.20684182, 50.69539734]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "thorn",
+      "geometry": {"type": "Point", "coordinates": [-3.20687419, 50.69541836]},
+      "properties": {"kind": "plants", "name": "The thorn", "plants": [{"plant": "hawthorn", "height": 3.8, "spread": 2.2}]}
+    }
+  ]
+}
