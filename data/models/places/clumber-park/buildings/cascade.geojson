@@ -11,7 +11,7 @@
     "start_date": "1763~/1765~",
     "ele": 32.71,
     "description": "A stone weir near the bridge, listed Grade II*, drops water between the two parts of the lake.",
-    "how": "The two lines of the weir are from OpenStreetMap, and the laser survey found the upper lake 0.9 m higher than the lower one. The falling water and boulders are drawn from photographs, though not stone by stone.",
+    "how": "The two lines of the weir are from OpenStreetMap, and the laser survey found the upper lake 0.9 m higher than the lower one. The [falling water](commons-109848463) and [boulders](commons-13378585) are drawn from photographs, though not stone by stone.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

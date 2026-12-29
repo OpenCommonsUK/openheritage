@@ -9,6 +9,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/model/           what `build` makes
     place/<slug>/landscape/       the ground, trees and water
     place/<slug>/photo/           the photographs
+    place/<slug>/history/         every change to the place, with pictures. history.py makes it
     places.geojson                the list of every place
     organisations.json            who looks after them
     renamed.json                  the ids that places used to have, and what they are now
@@ -28,7 +29,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from . import changed
+from . import changed, history
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
@@ -54,6 +55,7 @@ KINDS = {
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 # Made by pipeline/landscape, because they need the laser survey. Beside each is its folder in build/<slug>/.
 SLOW = {"landscape": "landscape", "photo": "photos"}
+HISTORY = "history"  # a kind of its own, because it has pictures that are only here
 MADE = "made.json"  # in build/<slug>/: what the last landscape and photographs were made from
 MOST_PLACES = 250  # landscapes in one run. GitHub allows 256
 PATIENCE = 240  # seconds for a new version to reach the public addresses. Copies of latest.json are kept for 60
@@ -184,7 +186,26 @@ def _models(bucket, slug, found, made):
     """Build a place's models, and send them with whatever else was found."""
     made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug)}}
     build(slug)
-    return send(bucket, slug, {**found, "model": models(slug)}, made)
+    found = {**found, "model": models(slug)}
+    folder = BUILD / slug / HISTORY
+    before, _ = bucket.read(f"place/{slug}/{HISTORY}/{history.NAME}")
+    history.write(folder, Place(PLACES / slug), before, _remade(bucket, slug, found) if before else [])
+    return send(bucket, slug, {**found, HISTORY: files(folder)}, made)
+
+
+def _remade(bucket, slug, found):
+    """Which of its models and landscape a visitor will see a difference in. Data files don't count."""
+    seen = {
+        "model": lambda name: name.endswith(".glb"),
+        "landscape": lambda name: not name.startswith("walk/") and name != "plants.geojson",
+    }
+    remade = []
+    for kind in seen.keys() & found.keys():
+        there = bucket.names(f"place/{slug}/{kind}/")
+        tags = _tags({name: path for name, path in found[kind].items() if seen[kind](name)})
+        if any(there.get(f"place/{slug}/{kind}/{name}") != tag for name, tag in tags.items()):
+            remade.append(kind)
+    return remade
 
 
 def _each(bucket, slugs, do):
@@ -225,12 +246,17 @@ def send_list(bucket):
 
 def models(slug):
     """What `build` made, without the slow files and what is only for this computer."""
-    ours = (*SLOW.values(), "latest.json", MADE)
+    ours = (*SLOW.values(), HISTORY, "latest.json", MADE)
     return {name: path for name, path in files(BUILD / slug).items() if name.split("/")[0] not in ours}
 
 
 def files(folder):
     return {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob("*")) if path.is_file()}
+
+
+def _tags(theirs):
+    """The tag that R2 gives each file, once it has it."""
+    return {name: hashlib.md5(squeezed(name, path.read_bytes())).hexdigest() for name, path in theirs.items()}
 
 
 def send(bucket, slug, found, made):
@@ -241,7 +267,7 @@ def send(bucket, slug, found, made):
         if not theirs:
             raise Problem(f"There are no {kind} files to send")
         there = bucket.names(f"{place}/{kind}/")
-        tags = {name: hashlib.md5(squeezed(name, path.read_bytes())).hexdigest() for name, path in theirs.items()}
+        tags = _tags(theirs)
         wanted = [name for name, tag in tags.items() if there.get(f"{place}/{kind}/{name}") != tag]
         with ThreadPoolExecutor(16) as pool:
             list(pool.map(lambda name: bucket.write(f"{place}/{kind}/{name}", theirs[name].read_bytes(), HOUR), wanted))

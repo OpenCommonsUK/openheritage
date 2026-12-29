@@ -6,6 +6,7 @@ import numpy as np
 from shapely.geometry import shape
 
 from .dates import in_words
+from .markdown import as_html
 from .outline import outline
 from .place import guesses, organisations
 from .scene import INSIDE
@@ -106,14 +107,14 @@ def _guide(place, scene):
     found = {}
     for feature in place.guide:
         tags = feature["properties"]
-        entry = _entry(feature["id"], tags) | {"guessed": guesses(tags)}
+        entry = _entry(place, feature["id"], tags, guesses(tags))
         found[entry["id"]] = entry | {"at": feature["geometry"]["coordinates"], "height": tags.get("label_height", 3)}
     boxes = _boxes(scene)
     for building in place.buildings:
         tags = building.tags
         if "group" not in tags:
             continue
-        entry = _entry(building.id, tags) | {"guessed": building.guessed}
+        entry = _entry(place, building.id, tags, building.guessed)
         if building.id in boxes:
             low, high = boxes[building.id]
             ground = tags.get("ele", low[2])
@@ -152,11 +153,11 @@ def _others(place):
     ]
 
 
-def _entry(name, tags):
-    entry = {"id": name}
+def _entry(place, name, tags, guessed):
+    entry = {"id": name, "guessed": [as_html(place, guess) for guess in guessed]}
     for kept in ("name", "group", "osm", "listing", "description", "how", "view", "ground_view"):
         if kept in tags:
-            entry[kept] = tags[kept]
+            entry[kept] = as_html(place, tags[kept]) if kept == "how" else tags[kept]
     entry["photos"] = tags.get("photos", [])
     if start := tags.get("start_date"):
         end = tags.get("end_date")

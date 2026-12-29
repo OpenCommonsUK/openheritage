@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/repository/history.json",
+  "title": "Corrections to histories",
+  "description": "What the history page of a place gets wrong when it goes by GitHub alone. The rest of a history isn't in git: it is made from the pull requests when a place is published.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": 1,
+      "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."
+    },
+    "places": {
+      "type": "object",
+      "description": "By the id of the place, and then by the id of the entry, such as pull-88 or commit-b7773d0a1c2e.",
+      "propertyNames": {
+        "$ref": "common.json#/$defs/slug"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^(pull-[1-9][0-9]*|commit-[0-9a-f]{12})$"
+        },
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "What to say instead of the title of the pull request."
+            },
+            "hidden": {
+              "const": true,
+              "description": "Leave it out, because nobody could see a difference in the model."
+            }
+          },
+          "minProperties": 1,
+          "maxProperties": 1,
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "required": [
+    "format",
+    "places"
+  ],
+  "additionalProperties": false
+}

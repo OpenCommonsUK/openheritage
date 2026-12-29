@@ -19,7 +19,7 @@
     "description": "Clumber House, seat of the Dukes of Newcastle, faced the lake from here. Work began in 1759, with Stephen Wright as architect. After a fire in 1879 Charles Barry rebuilt much of it.",
     "today": "There is no house to see here. What you can visit is the lawn where it stood and the duke's study, now part of the café.",
     "drawn_as_in": "1908",
-    "how": "The laser scan still shows the edges of the south, east and west fronts in the grass, so the ground plan is partly real. The arcades, towers, roofs and terrace are drawn from photographs of 1908, with heights estimated. The north side is a guess. The stone has the colour of the duke's study, which is still there. The grey slate and the red brick chimneys follow a colour print of about 1900, whose colours were added by hand.",
+    "how": "The laser scan still shows the edges of the south, east and west fronts in the grass, so the ground plan is partly real. The [arcades](commons-179557523), [towers, roofs](commons-179557533) and [terrace](commons-179557514) are drawn from photographs of 1908, with heights estimated. The north side is a guess. The stone has the colour of [the duke's study](commons-109733291), which is still there. The grey slate and the red brick chimneys follow [a colour print of about 1900](photochrom-print), whose colours were added by hand.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The edges of three fronts still show in the grass"},
       "outline": {"basis": "guess", "note": "The north side. The edges of the other three fronts are measured", "sources": ["environment-agency-lidar"]},
@@ -43,7 +43,11 @@
         "sources": ["historic-england-list"],
         "note": "The duke's study has a slate roof. No description of the main roof was found"
       },
-      "roof:colour": {"basis": "guess", "sources": ["photochrom-print"], "note": "The grey of the roofs, from a print whose colours were added by hand"}
+      "roof:colour": {
+        "basis": "guess",
+        "sources": ["photochrom-print"],
+        "note": "The grey of the roofs, from [a print](photochrom-print) whose colours were added by hand"
+      }
     },
     "events": [
       {"date": "1814", "what": "altered", "note": "By Benjamin Dean Wyatt", "sources": ["parks-and-gardens-uk"]},
@@ -85,7 +89,7 @@
           "details": {
             "basis": "guess",
             "sources": ["photochrom-print", "wikimedia-commons"],
-            "note": "The red brick of the chimneys. A print coloured by hand shows them red, and the chimneys behind the duke's study are red brick today, but a tinted postcard shows them the colour of the stone"
+            "note": "The red brick of the chimneys. [A print coloured by hand](photochrom-print) shows them red, and [the chimneys behind the duke's study](commons-109733291) are red brick today, but a tinted postcard shows them the colour of the stone"
           }
         }
       }

@@ -1,11 +1,23 @@
-// The map of one place, its lists, and what happens when something is tapped.
+// The map, the lists of the place that is open on it, and what happens when something is tapped.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
-import { PLACE, REPOSITORY, findLatest, setFrame, flatToLngLat, gridToLngLat, lngLatToFlat, file, json } from './frame.js';
+import {
+  PLACE,
+  REPOSITORY,
+  setPlace,
+  findLatest,
+  hasHistory,
+  setFrame,
+  flatToLngLat,
+  gridToLngLat,
+  lngLatToFlat,
+  file,
+  json,
+} from './frame.js';
 import { elevFlat, elevGrid } from './terrain.js';
-import { startTiles, prepareTiles, groundTile, hillTile, UNDER } from './tiles.js';
-import { layer, loadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
+import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
+import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
-import { TOWNS } from './towns.js';
+import { EVERY, addPlaces, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
 
 const $ = (id) => document.getElementById(id),
@@ -26,6 +38,7 @@ const NATION = { center: [-2.6, 54.6], zoom: small.matches ? 4.15 : 4.9, pitch: 
   SUMMER = 1;
 const S = { season: SUMMER, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
 let D, map, W, opt, FE, TH;
+let wanted = PLACE; // the place that was asked for last, or null at /place
 
 const step = (() => {
   let n = 0;
@@ -34,6 +47,11 @@ const step = (() => {
   const next = (t) => {
     show(++n);
     $('loadtext').textContent = t;
+  };
+  next.start = () => {
+    n = 0;
+    show(0);
+    $('loadtext').textContent = 'Loading the ground';
   };
   next.part = (tiles) => show(n + tiles / (tiles + 12)); // nobody knows how many there will be
   return next;
@@ -62,7 +80,7 @@ async function words() {
   for (const id in D.photos) D.photos[id].id = id;
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
   for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
-  takeOptions();
+  if (!S.all) takeOptions();
   $('name').textContent = D.name;
   const others = Object.entries(D.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   $('names').replaceChildren(...others.map(([lang, textContent]) => el('span', { lang, textContent })));
@@ -71,56 +89,86 @@ async function words() {
   const official = (D.websites || []).map(website);
   if (official.length) $('websites').replaceChildren(many(official));
   $('websites').hidden = !official.length;
-  $('map').setAttribute('aria-label', `3D map of ${D.name}`);
-  $('ground-credit').textContent = [...new Set(D.sources.map((s) => s.on_map).filter(Boolean))]
-    .map((name) => `, ${name}`)
-    .join('');
+  if (!S.all) credit3D();
   lists();
   if (location.pathname !== HOME) $('detail').before($('load')); // the loading bar is in the part that is hidden
   follows(false);
 }
+// Who to thank, and what the map is called, while a place is open.
+function credit3D() {
+  $('credits').href = `${HOME}/sources`;
+  $('map').setAttribute('aria-label', `3D map of ${D.name}`);
+  $('ground-credit').textContent = [...new Set(D.sources.map((s) => s.on_map).filter(Boolean))]
+    .map((name) => `, ${name}`)
+    .join('');
+}
 
 async function start() {
+  if (!PLACE && location.pathname !== EVERY) throw new Error('There is no place in the address');
   if (!lockWebgl()) {
-    $('loadtext').textContent =
-      'This browser cannot draw 3D (WebGL 2 is switched off or missing), so only the lists below will work.';
-    await words();
+    const why = 'This browser cannot draw 3D (WebGL 2 is switched off or missing)';
+    if (!PLACE) $('shown').textContent = `${why}, so there is no map.`;
+    else {
+      $('loadtext').textContent = `${why}, so only the lists below will work.`;
+      await words();
+    }
     return;
   }
-  await words();
-  setFrame(D.frame);
-  whenSwitch();
-  await startTiles(D.extent, phone);
-  const scones = D.organisations?.some((o) => o.id === 'national-trust');
-  step(scones ? 'Baking the scones' : 'Loading the map');
-  const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
-    blank = () => createImageBitmap(new ImageData(1, 1));
-  let count = 0,
-    loading = true;
-  const got = (data) => {
-    if (loading) step.part(++count);
-    return { data };
-  };
+  if (PLACE) return load(PLACE);
+  S.all = true;
+  $('map').setAttribute('aria-label', 'Map of places');
+  $('tools').hidden = true;
+  $('credits').href = '/sources';
+  await begin();
+  map.jumpTo({ ...country(), padding: pad() });
+  await everywhere(false);
+}
+
+// The map itself, with the whole country on it. There is only one, and places come and go on it.
+let begun;
+const FURTHEST = 3,
+  CLOSEST = 21,
+  clamp = (n, least, most) => Math.min(most, Math.max(least, n));
+const BLANK = { type: 'FeatureCollection', features: [] };
+const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
+  blank = () => createImageBitmap(new ImageData(1, 1));
+let count = 0,
+  loading = false;
+const got = (data) => {
+  if (loading) step.part(++count);
+  return { data };
+};
+const begin = () => (begun ||= makeMap()),
+  live = () => !!map?.getLayer('dots'); // it is there, with every place on it
+async function makeMap() {
+  // Every place has the picture of the whole country, and worker/index.js says in the page which one's to use at /place
+  const nation = document.documentElement.dataset.nation || (PLACE && file('landscape/*'));
+  if (nation) await startNation(nation);
+  ml.addProtocol('nation', async (r, { signal }) => {
+    const [z, x, y] = part(r.url);
+    return got((await nationTile(+z, +x, +y, signal)) ?? (await blank()));
+  });
   ml.addProtocol('ground', async (r, { signal }) => {
-    const [z, x, y, s] = part(r.url);
+    const [, z, x, y, s] = part(r.url);
     return got((await groundTile(+z, +x, +y, s, signal)) ?? (await blank()));
   });
   ml.addProtocol('hills', async (r, { signal }) => {
-    const [z, x, y] = part(r.url);
+    const [, z, x, y] = part(r.url);
     return got(await hillTile(+z, +x, +y, signal));
   });
-  const empty = { type: 'FeatureCollection', features: [] };
   map = new ml.Map({
     container: 'map',
     attributionControl: false,
     maxPitch: 84,
-    maxZoom: 21,
-    minZoom: 4,
-    maxBounds: [
-      [-16, 48.5],
-      [9, 61.8],
-    ],
-    clickTolerance: 8, // as in places.js, so that a click that slips a little isn't taken as a drag
+    maxZoom: CLOSEST,
+    minZoom: FURTHEST,
+    // The middle of the map stays over these islands. maxBounds would keep the whole screen there, and so a wide one too
+    // far in to show all of the country.
+    transformConstrain: ({ lng, lat }, zoom) => ({
+      center: new ml.LngLat(clamp(lng, -11, 4), clamp(lat, 49, 61.5)),
+      zoom: clamp(zoom, FURTHEST, CLOSEST),
+    }),
+    clickTolerance: 8, // pixels. With the usual 3, a click that slips a little is taken as a drag and nothing opens
     fadeDuration: 0,
     canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' },
     pixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.6 : 2),
@@ -128,18 +176,24 @@ async function start() {
     padding: pad(),
     style: {
       version: 8,
+      glyphs: 'https://maptiles.opencommons.uk/fonts/{fontstack}/{range}.pbf',
       sources: {
-        ground: { type: 'raster', tiles: [tiles()], tileSize: phone ? 1024 : 512, minzoom: phone ? 3 : 5, maxzoom: 19 },
-        under: { type: 'raster', tiles: [tiles()], tileSize: phone ? 1024 : 512, minzoom: UNDER, maxzoom: UNDER },
-        hills: { type: 'raster-dem', tiles: ['hills://{z}/{x}/{y}'], tileSize: 256, maxzoom: 15, encoding: 'terrarium' },
-        walk: { type: 'geojson', data: empty },
-        sel: { type: 'geojson', data: empty },
-        former: { type: 'geojson', data: formerPlan() },
+        ...(nation && {
+          nation: {
+            type: 'raster',
+            tiles: ['nation://{z}/{x}/{y}'],
+            tileSize: phone ? 1024 : 512,
+            minzoom: 2, // ground.js makes those below 5 from four sharper ones
+            maxzoom: COUNTRY,
+          },
+        }),
+        walk: { type: 'geojson', data: BLANK },
+        sel: { type: 'geojson', data: BLANK },
+        former: { type: 'geojson', data: BLANK },
       },
       layers: [
         { id: 'sea', type: 'background', paint: { 'background-color': '#102c3a' } },
-        { id: 'under', type: 'raster', source: 'under', paint: { 'raster-fade-duration': 0 } }, // seen until sharper ground is ready
-        { id: 'ground', type: 'raster', source: 'ground', paint: { 'raster-fade-duration': 0 } },
+        ...(nation ? [{ id: 'nation', type: 'raster', source: 'nation', paint: { 'raster-fade-duration': 0 } }] : []),
         { id: 'former-fill', type: 'fill', source: 'former', paint: { 'fill-color': '#fff7e0', 'fill-opacity': 0.2 } },
         {
           id: 'former-line',
@@ -178,7 +232,6 @@ async function start() {
           paint: { 'line-color': '#1a5fb4', 'line-width': 5 },
         },
       ],
-      terrain: { source: 'hills', exaggeration: 1 },
       sky: {
         'sky-color': '#7fa9c9',
         'horizon-color': '#cddce2',
@@ -198,9 +251,10 @@ async function start() {
     fit();
     far();
   });
-  labels();
+  box = el('div', { className: 'labels' });
+  map.getCanvasContainer().append(box);
   map.on('render', place);
-  map.on('error', (e) => console.log('map:', e.error?.message || e));
+  map.on('error', (e) => e.error?.name !== 'AbortError' && console.log('map:', e.error?.message || e));
   map.on('click', tap);
   map.on('dragstart', () => S.walking && stop(false));
   map.getCanvas().addEventListener('webglcontextlost', () => {
@@ -208,28 +262,65 @@ async function start() {
     $('loadtext').textContent = 'The graphics card ran out of room. Reload the page to carry on.';
   });
   await new Promise((r) => map.once('load', r));
+  addPlaces(map, enter, pad);
+  pace();
+}
+
+// Puts a place on the map, in place of the one before.
+async function load(slug) {
+  busy = true;
+  try {
+    await bring(slug);
+  } finally {
+    busy = false;
+  }
+}
+async function bring(slug) {
+  const other = () => wanted && wanted !== slug; // somebody has chosen another one since
+  clear();
+  setPlace(slug);
+  HOME = homeOf(slug);
+  step.start();
+  count = 0;
+  loading = true;
+  await words();
+  if (other()) return;
+  setFrame(D.frame);
+  whenSwitch();
+  const base = begin();
+  await startTiles(D.extent, phone);
+  const scones = D.organisations?.some((o) => o.id === 'national-trust');
+  step(scones ? 'Baking the scones' : 'Loading the map');
+  await base;
+  if (other()) return;
   loading = false;
+  lay(slug);
+  names();
+  upTo();
   step('Planting the trees');
-  opt = phone
+  opt ||= phone
     ? { shadow: 1024, texture: 256, leafSize: 128, near: 65, mid: 290, far: 1200, herb: 130 }
     : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260 };
   far();
-  map.addLayer(layer);
+  if (!map.getLayer(layer.id)) map.addLayer(layer, 'dots');
   const [w, fe, tags] = await Promise.all([
     loadScene(opt, D, () => step('Putting up the buildings')),
     json('landscape/features.json'),
     json('landscape/buildings.json'),
   ]);
+  if (other()) return;
   W = w;
   FE = fe;
   prepare(FE, tags, D, W.built);
+  W.plants.visible = $('t-trees').checked;
   seasonFrom(S.season, S.season); // it can be in the address, or chosen while this was loading
   seasonFade(1);
   far();
   $('load').hidden = true;
   ready();
-  pace();
   window.heritage = { map, W, S, go, open, view, D };
+  loadPlaces().catch((e) => console.log(e)); // the others, for when somebody looks further out
+  if (S.all) return; // and it is there if somebody comes back to it
   if (S.past) {
     const here = S.pastHere;
     showPast(true);
@@ -244,8 +335,173 @@ async function start() {
   if (!S.moved) go(D.view, 6500);
   hint();
 }
-const ready = () => prepareTiles(D.extent, SEASONS[S.season].toLowerCase(), phone);
-const tiles = () => `ground://{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
+// The ground and hills of a place, which replace those of the place before.
+let hills;
+function lay(slug) {
+  for (const id of ['under', 'ground'])
+    if (map.getLayer(id)) {
+      map.removeLayer(id);
+      map.removeSource(id);
+    }
+  const picture = { type: 'raster', tiles: [tiles()], tileSize: phone ? 1024 : 512 },
+    paint = { 'raster-fade-duration': 0 };
+  map.addSource('under', { ...picture, minzoom: UNDER, maxzoom: UNDER });
+  map.addSource('ground', { ...picture, minzoom: phone ? COUNTRY : COUNTRY + 1, maxzoom: 19 });
+  map.addLayer({ id: 'under', type: 'raster', source: 'under', paint }, 'roads'); // seen until sharper ground is ready
+  map.addLayer({ id: 'ground', type: 'raster', source: 'ground', paint }, 'roads');
+  const before = hills;
+  hills = `hills-${slug}`;
+  if (before !== hills) {
+    const heights = {
+      type: 'raster-dem',
+      tiles: [`hills://${slug}/{z}/{x}/{y}`],
+      tileSize: 256,
+      maxzoom: 15,
+      encoding: 'terrarium',
+    };
+    map.addSource(hills, heights);
+    map.setTerrain({ source: hills, exaggeration: 1 });
+    if (before) map.removeSource(before);
+  }
+  map.getSource('former').setData(formerPlan());
+}
+// Takes the place that was open off the map.
+function clear() {
+  if (S.past) showPast(false);
+  if (map) {
+    if (S.walking) stop();
+    mark(null);
+    walk(null);
+    map.getSource('former').setData(BLANK);
+  }
+  for (const l of L.splice(0)) l.n.remove();
+  pin.uv = null;
+  unloadScene();
+  D = W = FE = TH = whenMenu = null;
+  Object.assign(S, { sel: null, walk: null, open: null, inside: null, moved: false, top: 0 });
+  const when = $('when').cloneNode(false); // without its menu, and what that listens for
+  when.hidden = true;
+  $('when').replaceWith(when);
+}
+
+// ---------- going between places, and to the map of them all
+let queue = Promise.resolve(), // places load one at a time, because they share the map and everything on it
+  busy = false, // while one of them does
+  from = null; // how the map of them all was left, to go back to
+const failed = (e) => {
+  console.error(e);
+  $('load').hidden = false;
+  $('loadtext').textContent = PLACE
+    ? 'Something did not load, so the 3D map cannot be shown. Reload the page to try again.'
+    : 'No place was chosen. Add one to the end of the address, such as /clumber-park';
+};
+// The dots, roads and towns only show from further out than a place opens, or everywhere on the map of them all.
+function upTo() {
+  if (S.all) showUpTo();
+  else if (D) showUpTo(Math.min(OUT, D.view.zoom - 1.2));
+}
+// Opens a place that has a model. `address` is whether it needs a step in the browser's history, or has one already.
+function enter(slug, address = true) {
+  const path = homeOf(slug);
+  if (!live()) return location.assign(path);
+  if (S.all) {
+    from = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+    S.all = false;
+    $('every').hidden = true;
+    $('tools').hidden = false;
+    hidePlaces();
+  }
+  wanted = slug;
+  if (address && location.pathname !== path) {
+    const season = OPTIONS.season.say();
+    history.pushState(null, '', season ? `${path}?season=${season}` : path);
+  }
+  if (slug === PLACE && D && (W || busy)) {
+    // it is still there
+    credit3D();
+    upTo();
+    takeOptions();
+    S.moved = false;
+    follows(true);
+    if (W && !S.moved) go(D.view);
+    if (W) hint();
+    return;
+  }
+  const it = placeOf(slug);
+  $('detail').hidden = true;
+  $('home').hidden = false;
+  $('home').querySelector('.about').after($('load'));
+  $('load').hidden = false;
+  $('main-content').scrollTop = 0;
+  for (const id of ['names', 'websites']) $(id).hidden = true;
+  $('lists').replaceChildren();
+  $('name').textContent = it?.name || '';
+  $('lead').textContent = it?.description || '';
+  document.title = it ? `${it.name} - OpenHeritage` : 'OpenHeritage';
+  step.start();
+  if (it) go({ center: it.at, zoom: 9, pitch: 0, bearing: 0 }, 2500); // nearer, while it loads
+  $('main-content').focus({ preventScroll: true });
+  queue = queue
+    .then(() => wanted === slug && !(W && PLACE === slug) && load(slug)) // it can have been loading already
+    .catch((e) => wanted === slug && failed(e));
+}
+// The map of every place. The place that was open stays on it, further in.
+async function everywhere(address = true) {
+  const back = !S.all;
+  if (back) {
+    if (S.walking) stop();
+    if (S.past) showPast(false);
+    showInside(null);
+    S.sel = S.open = null;
+    mark(null);
+    if (S.walk) walk(null);
+    S.all = true;
+    if (address) history.pushState(null, '', EVERY);
+  }
+  wanted = null;
+  at = spot();
+  shown = thing();
+  $('home').hidden = $('detail').hidden = $('tools').hidden = $('hint').hidden = true;
+  $('every').hidden = false;
+  $('main-content').scrollTop = 0;
+  $('map').setAttribute('aria-label', 'Map of places');
+  $('ground-credit').textContent = '';
+  $('credits').href = '/sources';
+  document.querySelector('link[type="application/json"]')?.setAttribute('href', '/places.geojson');
+  document.title = 'Map of places - OpenHeritage';
+  upTo();
+  if (small.matches && $('panel').classList.contains('down')) sheetTo('');
+  const flat = { pitch: 0, bearing: 0 },
+    fly = (v, ms = 2500) => go({ ...flat, ...v }, ms, 0);
+  try {
+    const view = await showPlaces(fly);
+    if (!S.all) return; // a place was chosen meanwhile
+    if (view || back) fly(view || from || country(), back ? 2500 : 0);
+    if (back) $('every').querySelector('h1').focus({ preventScroll: true });
+  } catch (e) {
+    console.log(e);
+    if (back) return location.assign(EVERY + location.search);
+    $('shown').textContent = 'The places could not be loaded. Reload the page to try again.';
+  }
+}
+// Shows what the address says, after Back or Forward.
+function arrive() {
+  if (location.pathname === EVERY) return everywhere(false);
+  const slug = decodeURIComponent(location.pathname.split('/')[2]);
+  if (S.all || slug !== wanted) return enter(slug, false);
+  if (!D) return; // it is loading, and looks at the address when it can
+  takeOptions();
+  if (thing() !== shown) return follows(true);
+  at = spot(); // only the options changed, so the panel and the camera stay as they are
+  freshen();
+}
+document.querySelector('.back.all').onclick = (e) => {
+  if (!live() || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  everywhere();
+};
+const ready = () => W && prepareTiles(D.extent, SEASONS[S.season].toLowerCase(), phone);
+const tiles = () => `ground://${PLACE}/{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
 function pad() {
   return small.matches ? { left: 0, top: 0, right: 0, bottom: sheet() } : { left: 368, top: 0, right: 0, bottom: 0 };
 }
@@ -266,10 +522,9 @@ function far() {
   }
 }
 // Move the camera to a view, a little further out on smaller screens.
-function go(v, ms = 3200) {
+function go(v, ms = 3200, back = small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0) {
   if (!map) return;
-  const back = small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0,
-    to = { ...v, zoom: v.zoom - back, padding: pad() };
+  const to = { ...v, zoom: v.zoom - back, padding: pad() };
   if (still.matches) map.jumpTo(to);
   else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
 }
@@ -279,7 +534,7 @@ function compass() {
   map.resetNorthPitch = () => {
     const now = { bearing: map.getBearing(), pitch: map.getPitch() },
       flat = Math.abs(now.bearing) < 0.5 && now.pitch < 0.5,
-      to = before || (flat ? { bearing: D.view.bearing, pitch: D.view.pitch } : { bearing: 0, pitch: 0 });
+      to = before || (flat && D && !S.all ? { bearing: D.view.bearing, pitch: D.view.pitch } : { bearing: 0, pitch: 0 });
     before = before || flat ? null : now;
     map.easeTo({ ...to, duration: 1000 }, { compass: true });
   };
@@ -307,7 +562,8 @@ function hint() {
   try {
     times = +localStorage.getItem(kept) || 0;
   } catch {}
-  if (times >= ENOUGH) return;
+  if (times >= ENOUGH || hint.said) return;
+  hint.said = true;
   const key = (textContent) => el('kbd', { textContent }),
     mac = /mac/i.test(navigator.userAgentData?.platform || navigator.platform),
     words = matchMedia('(pointer: coarse)').matches
@@ -331,7 +587,7 @@ function hint() {
       if (e.originalEvent) end(); // and not when the map was flown somewhere
     },
     show = () => {
-      if (done) return;
+      if (done || S.all) return;
       box.hidden = false;
       keep(times + 1);
       map.triggerRepaint();
@@ -372,40 +628,21 @@ function pace() {
 
 // ---------- names on the map
 const L = [];
+let box; // that they are in
+const OUT = 12.4; // the zoom from which the names in a place show, and the other places don't
 // Where a name can go to keep clear of the others: how many pixels up, and how far along the name its line is.
 const SPOTS = [0, 24, 48, 72, 96].flatMap((up) => [0.5, 0.12, 0.88].map((along) => [up, along]));
 const pin = { z0: 0, z1: 30, p: 0, uv: null }; // where a photograph was taken
-function labels() {
-  const box = el('div', { className: 'labels' });
-  map.getCanvasContainer().append(box);
+function names() {
   const add = (n, o) => {
     box.append(n);
     L.push({ n, w: 0, ...o });
   };
-  add(
-    el('button', {
-      className: 'lab here',
-      type: 'button',
-      textContent: D.name,
-      onclick: (e) => {
-        e.stopPropagation();
-        go(D.view, 6000);
-      },
-    }),
-    { ll: D.location, z0: 0, z1: 12.4, p: 0 },
-  );
   const icon =
     '<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31C12 31 23 19 23 12a11 11 0 0 0-22 0c0 7 11 19 11 19z"/></svg>';
   pin.n = el('span', { className: 'lab pin', innerHTML: `Taken here${icon}` });
   box.append(pin.n);
   L.push(pin);
-  for (const [t, x, y, k] of TOWNS)
-    add(el('span', { className: 'lab town', textContent: t }), {
-      ll: [x, y],
-      z0: [0, 0, 5.4, 6.9, 8.6][k],
-      z1: [0, 7.5, 9, 11, 13.2][k],
-      p: 10 + k,
-    });
   // Where there isn't room for every name, what people take the most photographs of is named first.
   const known = [...D.guide].sort((a, b) => b.photos.length - a.photos.length);
   for (const p of D.guide) {
@@ -423,7 +660,7 @@ function labels() {
         },
         ...(p.former ? [el('i', { textContent: 'Site of ' }), p.name, el('small', { textContent: ending(p) })] : [p.name]),
       ),
-      { place: p, uv: lngLatToFlat(...p.at), z0: 12.4, z1: 30, p: 20 + known.indexOf(p) },
+      { place: p, uv: lngLatToFlat(...p.at), z0: OUT, z1: 30, p: 20 + known.indexOf(p) },
     );
   }
   L.sort((a, b) => a.p - b.p);
@@ -434,7 +671,15 @@ function labels() {
 }
 // The parts of the map that buttons cover. They are only measured again when something could have moved.
 function controls() {
-  const key = [innerWidth, $('stage').clientHeight, $('panel').className, $('tools').className, S.past, S.season, $('hint').hidden].join();
+  const key = [
+    innerWidth,
+    $('stage').clientHeight,
+    $('panel').className,
+    $('tools').className,
+    S.past,
+    S.season,
+    $('hint').hidden,
+  ].join();
   if (controls.key !== key || controls.until > performance.now()) {
     if (controls.key !== key) controls.until = performance.now() + 500; // the panel slides
     controls.key = key;
@@ -457,7 +702,7 @@ function place() {
   for (const l of L) {
     let s = null;
     const sel = l.place && S.sel === 'p:' + l.place.id;
-    if ((S.names || l.p < 20 || sel) && z >= l.z0 && z < l.z1 && !(l.place?.former && !S.past && z < 14)) {
+    if (!S.all && (S.names || l === pin || sel) && z >= l.z0 && z < l.z1 && !(l.place?.former && !S.past && z < 14)) {
       if (l.ll) {
         const q = map.project(l.ll);
         s = [q.x, q.y];
@@ -513,7 +758,8 @@ function place() {
 }
 
 // ---------- addresses: /place/clumber-park/chapel opens the chapel, and Back closes it again
-const HOME = `/place/${encodeURIComponent(PLACE)}`;
+const homeOf = (slug) => `/place/${encodeURIComponent(slug)}`;
+let HOME = homeOf(PLACE);
 const UNNAMED = /^([nwr]\d+|os-\d+-\d+)$/; // an id on OpenStreetMap, or our own for an outline from Ordnance Survey
 // What something is called in the address, or nothing if it doesn't have one of its own.
 function slugOf(q) {
@@ -629,6 +875,7 @@ function visit(q, title, replace = false) {
 }
 // Shows what the address says.
 function follows(focus) {
+  if (S.all) return;
   const slug = decodeURIComponent(location.pathname.slice(HOME.length + 1)),
     s = history.state,
     q = slug ? named(slug) : s?.photo || (s?.id && W) ? s : null;
@@ -640,11 +887,7 @@ function follows(focus) {
 }
 addEventListener('popstate', () => {
   $('large').close();
-  if (!D || spot() === at) return; // it also happens when the skip link is used
-  takeOptions();
-  if (thing() !== shown) return follows(true);
-  at = spot(); // only the options changed, so the panel and the camera stay as they are
-  freshen();
+  if (spot() !== at) arrive(); // it also happens when the skip link is used
 });
 // The sources are a page of their own, which opens in a new window so that the map stays as it is.
 function sourcesLink() {
@@ -787,6 +1030,7 @@ function lists() {
           'The model and its data are free to use under the Open Database Licence. Photos keep their own licences and are credited one by one.',
       }),
       el('p', {}, sourcesLink()),
+      hasHistory() ? el('p', {}, link(`${HOME}/history`, 'How this model has changed')) : '',
       el('p', {}, link('https://opencommons.uk/privacy', 'Privacy')),
       el('p', {}, '👋 ', link('https://jasoncartwright.com/', 'Jason Cartwright')),
       el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),
@@ -995,8 +1239,8 @@ function open(q, move = true, replace = false) {
         'details',
         {},
         el('summary', { textContent: 'How we made this model' }),
-        p.how ? el('p', { textContent: p.how }) : null,
-        p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
+        p.how ? el('p', { innerHTML: p.how }) : null, // markdown.py makes this HTML, and the next line's
+        p.guessed?.length ? el('p', { innerHTML: `Guessed: ${p.guessed.join('. ')}.` }) : null,
       ),
       fix(p.name),
     );
@@ -1237,7 +1481,7 @@ function profile(line) {
 
 // ---------- tapping the map
 function tap(e) {
-  if (!W || map.getZoom() < 12.4) return;
+  if (tapPlace(e.point) || !W || S.all || map.getZoom() < OUT) return;
   const ray = rayAt(e.point.x, e.point.y),
     g = groundHit(ray),
     max = g ? g.t + 1 : 1e4,
@@ -1333,7 +1577,7 @@ function setSeason(i) {
   S.season = i;
   seasonMenu.show(i);
   if (!map) return;
-  for (const source of ['ground', 'under']) map.getSource(source).setTiles([tiles()]);
+  for (const source of ['ground', 'under']) map.getSource(source)?.setTiles([tiles()]);
   ready();
   seasonFrom(from, i);
   if (still.matches) return seasonFade(1);
@@ -1583,7 +1827,6 @@ function whenSwitch() {
 }
 $('pastback').onclick = () => choosePast(false);
 $('stop').onclick = () => stop();
-$('credits').href = `${HOME}/sources`;
 function sheetTo(c) {
   $('panel').className = c;
   $('grip').setAttribute('aria-expanded', c === 'up');
@@ -1618,10 +1861,4 @@ document.addEventListener('keydown', (e) => {
   else if (!$('detail').hidden) close();
 });
 fit();
-start().catch((e) => {
-  console.error(e);
-  $('load').hidden = false;
-  $('loadtext').textContent = PLACE
-    ? 'Something did not load, so the 3D map cannot be shown. Reload the page to try again.'
-    : 'No place was chosen. Add one to the end of the address, such as /clumber-park';
-});
+queue = start().catch(failed);

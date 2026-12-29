@@ -49,13 +49,31 @@ function hire(kind, setup) {
     spare.splice(0, spare.length, ...whats.map((what) => ({ what: { ...what, ahead: true }, yes: none, no: none })));
     next();
   };
-  return { ask, prepare, started: ask({ setup }) };
+  const quit = () => {
+    worker.terminate();
+    for (const job of [...busy.values(), ...waiting.splice(0)])
+      job.no(new DOMException('Another place was chosen', 'AbortError'));
+    busy.clear();
+    spare.length = 0;
+  };
+  return { ask, prepare, quit, started: ask({ setup }) };
 }
 
-let painters, surveyor;
+// The picture of the whole country, which stays when the place changes. Every place has the same one, so `folder` can be any's.
+let nation;
+export const COUNTRY = 7; // the sharpest zoom that it has
+export function startNation(folder) {
+  nation = hire('ground', { frame: { origin: [0, 0] }, extent: [0, 0, 0, 0], folder, packs: PACKS });
+  return nation.started;
+}
+export const nationTile = (z, x, y, signal) => nation.ask({ tile: [z, x, y] }, signal);
+
+let painters = [],
+  surveyor;
 export async function startTiles(extent, phone) {
   const n = phone ? 2 : Math.min(3, Math.max(1, (navigator.hardwareConcurrency || 2) - 1)),
     setup = { frame: { ...F }, extent, folder: file('landscape/*') };
+  for (const worker of [surveyor, ...painters]) worker?.quit(); // those of the place before
   surveyor = hire('hills', setup);
   painters = Array.from({ length: n }, () => hire('ground', { ...setup, packs: Math.ceil(PACKS / n) }));
   const [heights] = await Promise.all([surveyor, ...painters].map((w) => w.started));

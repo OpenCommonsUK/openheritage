@@ -11,7 +11,7 @@
     "start_date": "1789",
     "ele": 37.12,
     "description": "A matching pair of single-storey stone lodges with gate piers, where the avenue enters the park from the south-west.",
-    "how": "Plan and heights come from the laser survey. The blind arches, windows, niched gate piers and ball finials are drawn from photographs. The backs are left plain, because no photograph shows them.",
+    "how": "Plan and heights come from the laser survey. The blind arches, windows, niched gate piers and ball finials are drawn from photographs of [the front](commons-64670524). The backs are left plain, because no photograph shows them.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
