@@ -141,7 +141,7 @@
     {
       "type": "Feature",
       "id": "coombe-wood",
-      "geometry": {"type": "Point", "coordinates": [-3.2125, 50.6885]},
+      "geometry": {"type": "Point", "coordinates": [-3.208296, 50.688813]},
       "properties": {
         "name": "Coombe Wood",
         "group": "Landscape",
@@ -155,13 +155,13 @@
           "description": {"basis": "recorded", "sources": ["national-trust"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
         },
-        "view": {"center": [-3.2125, 50.6885], "zoom": 16, "pitch": 62, "bearing": 300}
+        "view": {"center": [-3.208296, 50.688813], "zoom": 16, "pitch": 62, "bearing": 300}
       }
     },
     {
       "type": "Feature",
       "id": "soldiers-hill",
-      "geometry": {"type": "Point", "coordinates": [-3.2129, 50.691]},
+      "geometry": {"type": "Point", "coordinates": [-3.213918, 50.693194]},
       "properties": {
         "name": "Soldier's Hill",
         "group": "Landscape",
@@ -175,7 +175,7 @@
           "description": {"basis": "recorded", "sources": ["national-trust", "openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
         },
-        "view": {"center": [-3.2125, 50.6905], "zoom": 15.8, "pitch": 68, "bearing": 165}
+        "view": {"center": [-3.213918, 50.693194], "zoom": 15.8, "pitch": 68, "bearing": 165}
       }
     },
     {
@@ -240,7 +240,7 @@
     {
       "type": "Feature",
       "id": "esplanade",
-      "geometry": {"type": "Point", "coordinates": [-3.2385, 50.6776]},
+      "geometry": {"type": "Point", "coordinates": [-3.238648, 50.677901]},
       "properties": {
         "name": "The Esplanade",
         "group": "Landscape",
@@ -260,7 +260,7 @@
     {
       "type": "Feature",
       "id": "connaught-gardens",
-      "geometry": {"type": "Point", "coordinates": [-3.2448, 50.6765]},
+      "geometry": {"type": "Point", "coordinates": [-3.245371, 50.675951]},
       "properties": {
         "name": "Connaught Gardens",
         "group": "Landscape",

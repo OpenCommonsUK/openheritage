@@ -6,10 +6,10 @@
   "properties": {
     "name": "Rock islands and groynes",
     "natural": "stone",
-    "osm": "w141184280;w141184283;w176995435;w176995436;w176995437",
+    "osm": "w176995435",
     "ele": 0.0,
     "description": "Banks of boulders that shelter the beach. They were built after storms in the early 1990s had washed much of it away.",
-    "how": "The outlines are from OpenStreetMap, and the heights from the laser survey of 2022. The boulders are drawn like [the pale ones on the beach](commons-125440072), but where each one lies is a guess.",
+    "how": "The outlines are from OpenStreetMap, which has them as [one island](https://www.openstreetmap.org/way/141184280), [the other](https://www.openstreetmap.org/way/141184283), [East Pier Groyne](https://www.openstreetmap.org/way/176995436) and [York Steps Groyne](https://www.openstreetmap.org/way/176995437), and the heights from the laser survey of 2022. The boulders are drawn like [the pale ones on the beach](commons-125440072), but where each one lies is a guess.",
     "photos": ["commons-125440072"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap"]},
