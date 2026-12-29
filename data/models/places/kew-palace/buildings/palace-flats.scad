@@ -33,3 +33,12 @@ material("lead") box([-29.7, -4.1, 7.7 - SEA], [-24.5, 0.3, 7.9 - SEA]);
 lean_to([-38.2, 13.3], [-29.6, 35.5], 8.2 - SEA, 8.5 - SEA, walls = BRICK, roof = "lead", up = "x");
 lean_to([-34.4, 35.5], [-30.4, 51.7], 7.15 - SEA, 7.35 - SEA, walls = BRICK, roof = "lead", up = "x");
 lean_to([-41.3, 45.7], [-35.6, 50.8], 7.3 - SEA, 7.5 - SEA, walls = BRICK, roof = "lead", up = "y");
+
+// The garden front of the house: a long low range with a flat roof, a clipped hedge before it, and a low red wall round the lawn
+// with lavender along it. The laser gives their lines and heights, and a photograph the brick.
+material(BRICK) box([-29.9, -18, -0.5], [-27.1, -4, 7.95 - SEA]);
+material("brick") box([-30, -18.1, 7.93 - SEA], [-27, -4, 8.07 - SEA]);
+material("hedge") box([-25.4, -17.6, -0.3], [-24.3, -6.4, 7.5 - SEA]);
+module low_wall(from, to) { material("brick") box([from[0], from[1], -0.5], [to[0], to[1], 6.62 - SEA]); material("brown-brick") box([from[0] - 0.05, from[1] - 0.05, 6.6 - SEA], [to[0] + 0.05, to[1] + 0.05, 6.7 - SEA]); }
+low_wall([-24.4, -5.2], [-14.3, -4.85]);  low_wall([-14.65, -11.8], [-14.3, -4.85]);
+material("hedge") for (i = [0 : 21]) translate([-23.8 + i * 0.42, -5.75, 6.2 - SEA]) scale([0.3, 0.32, 0.36 + 0.05 * (i % 3)]) sphere(1, $fn = 8);

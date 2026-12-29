@@ -1,6 +1,6 @@
 // The laburnum arch round the sunken garden. Lengths are in metres, and zero is its walk, 5.6 m above sea level.
 // x runs along the garden front of the palace, and y away from it. The laser surveys of 2018 and 2021 show the hoops to be
-// 3 m wide and 3 m high. The line of the walk is OpenStreetMap's.
+// 3 m wide and 3 m high. The line of the walk is OpenStreetMap's. The trees on it are from a photograph.
 
 use <openheritage-1.scad>
 
@@ -15,6 +15,20 @@ module outline(more = 0) hull() {
   translate([0, SPRING]) scale([1, (TOP - SPRING + more) / (HALF + more)]) circle(HALF + more, $fn = 20);
 }
 module hoop(wide) translate([0, 0, 0]) rotate([90, 0, 90]) linear_extrude(wide, center = true) difference() { outline(0.03); outline(-0.04); }
+// The trees are trained up the hoops: slim, leaning stems on both sides, and leaves that meet overhead. How many there are is a guess.
+function noise(a, b) = let (s = sin(a * 127.1 + b * 311.7) * 437.58) s - floor(s);
+module laburnums(long) {
+  n = round(long / 1.9);
+  material("dark-timber") for (i = [0 : n - 1], s = [-1, 1]) let (x = (i + 0.3 + noise(i, s) * 0.4) * long / n, lean = noise(i, s + 5) - 0.5) {
+    bar([x, s * (HALF + 0.12), -0.4], [x + lean * 0.4, s * (HALF + 0.05), SPRING], 0.1);
+    bar([x + lean * 0.4, s * (HALF + 0.05), SPRING], [x + lean, s * HALF * 0.75, TOP - 0.38], 0.07);
+    bar([x + lean, s * HALF * 0.75, TOP - 0.38], [x + lean * 1.4, s * 0.2, TOP + 0.02], 0.045);
+  }
+  m = round(long * 1.5);
+  material("hedge") for (i = [0 : m - 1], k = [0 : 8]) let (a = 4 + k * 21.5 + noise(i, k) * 12, x = (i + noise(i, k + 20)) * long / m, up = noise(i + 7, k))
+    if (noise(i, k + 40) > 0.1) translate([x, (HALF + 0.1) * cos(a), SPRING + (TOP - SPRING + 0.12) * sin(a) - (k < 1 || k > 7 ? up * 0.35 : 0)])
+      rotate([0, noise(i, k + 9) * 40 - 20, noise(k, i) * 90]) scale([0.5 + up * 0.16, 0.36, 0.17 + 0.07 * up]) sphere(1, $fn = 6);
+}
 module side(from, to) {
   long = norm(to - from);
   n = round(long / HOOP);
@@ -22,9 +36,8 @@ module side(from, to) {
     material("black-iron") {
       for (i = [0 : n]) translate([long * i / n, 0, 0]) hoop(0.06);
       for (a = [0 : 30 : 180]) translate([long / 2, HALF * cos(a), SPRING + (TOP - SPRING) * sin(a)]) cube([long, 0.03, 0.03], center = true);
-      for (s = [-HALF, HALF], z = [0.5, 1.05]) translate([long / 2, s, z]) cube([long, 0.03, 0.03], center = true);
     }
-    children();
+    laburnums(long);
   }
 }
 for (i = [0 : 2]) side(LINE[i], LINE[i + 1]);

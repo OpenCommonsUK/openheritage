@@ -5,7 +5,7 @@
 
 use <openheritage-1.scad>
 
-BOX = 0.42;         // height of the low hedges that edge the beds
+BOX = 0.55;         // height of the low hedges that edge the beds
 BOX_WIDE = 0.35;
 TALL = 2.4;         // height of the clipped hedge round the parterre
 TALL_WIDE = 1.2;
@@ -56,15 +56,21 @@ part("tall-hedges") material("hedge") {
   translate([0, 0, -0.4]) linear_extrude(2.45) { along(OUTER, 1); along(SOUTH, 1.1); }
   box([15, -22.1, -0.4], [16.4, -21, 2.35]);
   // The leafy archway that leads to the armillary sphere. The laser didn't see its top, so its height is from a photograph.
-  translate([22.3, -21.65, 0]) rotate(90) translate([0, -0.6, 0]) difference() {
-    slab(1.2) polygon([[-1.95, -0.4], [1.95, -0.4], [1.95, 2.1], [1.2, 2.6], [0, 2.8], [-1.2, 2.6], [-1.95, 2.1]]);
-    translate([0, -0.5, 0]) slab(2.2) translate([0, -1]) arch("round", 2.1, 3.35);
+  translate([22.35, -21.65, 0]) rotate(90) translate([0, -0.5, 0]) difference() {
+    slab(1) polygon([[-2.2, -0.4], [2.2, -0.4], [2.2, 2.1], [1.75, 2.45], [1, 2.75], [0, 2.88], [-1, 2.75], [-1.75, 2.45], [-2.2, 2.1]]);
+    translate([0, -0.5, 0]) slab(2) translate([0, -1]) arch("round", 2.2, 3.4);
+  }
+  // an arch of leaves over the steps up to the sunken garden
+  translate([-12.1, 11.25, 0]) rotate(90) translate([0, -0.6, 0]) difference() {
+    slab(1.2) polygon([[-1.6, -0.4], [1.6, -0.4], [1.6, 2.7], [0.9, 3.2], [0, 3.35], [-0.9, 3.2], [-1.6, 2.7]]);
+    translate([0, -0.5, 0]) slab(2.2) translate([0, -1]) arch("round", 1.7, 3.7);
   }
 }
+part("tall-hedges") material("black-iron") translate([22.35, -21.65, 0]) for (x = [-0.45, 0.45], i = [0 : 11]) let (a = i * 15, b = a + 15) bar([x, 1.06 * cos(a), 1.3 + 1.06 * sin(a)], [x, 1.06 * cos(b), 1.3 + 1.06 * sin(b)], 0.04);
 part("hornbeam-walk") for (row = ROWS) {
   material("hedge") translate([0, 0, STILTS[0]]) linear_extrude(STILTS[1] - STILTS[0]) along(row, STILTS_WIDE);
   away = row[1] - row[0];
-  material("timber") for (i = [0 : 10]) translate(row[0] + away * (i + 0.5) / 11) translate([0, 0, -0.4]) cylinder(d = 0.14, h = STILTS[0] + 0.6, $fn = 6);
+  material("dark-timber") for (i = [0 : 10]) translate(row[0] + away * (i + 0.5) / 11) translate([0, 0, -0.4]) cylinder(d = 0.16, h = STILTS[0] + 0.6, $fn = 6);
 }
 part("front-beds") material("hedge") translate([0, 0, FRONT_GROUND - 0.3]) linear_extrude(0.85) for (b = FRONT) difference() { polygon(b); offset(delta = -BOX_WIDE) polygon(b); }
 // A yew clipped into a spiral stands in the middle of each bed in front of the palace, as photographs show
@@ -72,10 +78,11 @@ part("front-beds") for (c = [[-6.95, -53.1], [6.93, -53.45]]) translate([c[0], c
   for (i = [0 : 7]) translate([0, 0, 0.1 + i * 0.3]) rotate([4, 0, i * 45]) cylinder(r1 = 0.85 - i * 0.095, r2 = 0.72 - i * 0.095, h = 0.26, $fn = 10);
 
 // Low box along the outer sides of the sunken garden's floor, with clipped balls where the paths cross
-SUNKEN = -0.35;
+SUNKEN = -0.33;
 part("sunken-box") translate([-1.3, -34.55, SUNKEN]) material("hedge") {
-  for (x = [-23.15, -15.65], y = [[15.8, 29.2], [31.6, 44]]) box([x - 0.2, y[0], -0.2], [x + 0.2, y[1], 0.42]);
-  for (x = [-22.9, -20.8, -17.9, -15.9], y = [29.1, 31.7]) translate([x, y, 0.33]) sphere(0.36, $fn = 14);
+  for (x = [-23.08, -16.45], y = [[17.2, 29.2], [31.6, 43.5]]) box([x - 0.19, y[0], -0.2], [x + 0.19, y[1], 0.62]);
+  for (x = [-20.9, -18.45], y = [29.2, 31.7]) translate([x, y, 0.42]) sphere(0.38, $fn = 16);
+  for (x = [-23.35, -16.15], y = [28.8, 32.1]) translate([x, y, 0.85]) sphere(0.36, $fn = 16);
 }
 
 // ---- The mount: a mound carpeted in clipped hedging, with a spiral walk paved in setts up to the gazebo.

@@ -238,8 +238,8 @@ const P = {
   bluegrey: [2, 2, (g, n) => plain(g, n, '#4b6878', ['#58788a', '#3f5764'])],
   aluminium: [2, 2, (g, n) => plain(g, n, '#b3b7b9', ['#c1c5c7', '#a3a7a9'])],
   verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
-  redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#c9583b', '#c05136', '#ce5d40', '#c4553a'], '#af4a32', 24, 12)],
-  brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#7d5f4b', '#6e5241', '#876752', '#74503f', '#80695a'], '#94846f', 24, 12)],
+  redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#cb5d42', '#c75a3f', '#ce6045', '#c95c41'], '#bd5339', 24, 12)],
+  brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#8d6f52', '#7d6048', '#997a5a', '#866249', '#8c7560'], '#9c8d76', 24, 12)],
   brickwin: [
     'bay',
     0,
@@ -919,6 +919,50 @@ const P = {
   ],
   paving: [3, 3, (g, n) => ashlar(g, n, '#a8a294', 5, 4, 0.9)],
   basalt: [4, 4, (g, n) => ashlar(g, n, '#464a50', 5, 3, 0.94)],
+  setts: [1.6, 1.6, (g, n) => bricks(g, n, ['#857a6a', '#93866f', '#776e62', '#8b7d73'], '#4d463b', 14, 12)],
+  wornflags: [
+    3.2,
+    3.2,
+    (g, n) => {
+      const rows = 5,
+        h = n / rows;
+      g.fillStyle = '#5b4f41';
+      g.fillRect(0, 0, n, n);
+      for (let r = 0; r < rows; r++)
+        for (let x = 0, end; x < n; x = end) {
+          end = x + n * (0.16 + rnd() * 0.17);
+          if (n - end < n * 0.12) end = n;
+          g.fillStyle = shade('#8f7f69', 0.86 + rnd() * 0.28);
+          g.fillRect(x + 1.2, r * h + 1.2, end - x - 2.4, h - 2.4);
+        }
+    },
+  ],
+  pebbles: [
+    1.6,
+    1.6,
+    (g, n) => {
+      const across = 26,
+        w = n / across;
+      g.fillStyle = '#5f584c';
+      g.fillRect(0, 0, n, n);
+      for (let r = 0; r < across; r++)
+        for (let c = 0; c < across; c++) {
+          const x = (c + 0.5 + (rnd() - 0.5) * 0.3) * w,
+            y = (r + 0.5 + (rnd() - 0.5) * 0.3) * w,
+            colour = shade(['#a8a298', '#958e82', '#bcb5a8', '#8a8076'][(rnd() * 4) | 0], 0.9 + rnd() * 0.2),
+            long = w * (0.42 + rnd() * 0.12),
+            turn = rnd() * 3;
+          for (const dx of [-n, 0, n])
+            for (const dy of [-n, 0, n]) {
+              if (Math.abs(x + dx - n / 2) > n / 2 + w || Math.abs(y + dy - n / 2) > n / 2 + w) continue;
+              g.fillStyle = colour;
+              g.beginPath();
+              g.ellipse(x + dx, y + dy, long, long * 0.72, turn, 0, 7);
+              g.fill();
+            }
+        }
+    },
+  ],
 };
 function stack(list, n, draw) {
   const data = new Uint8Array(n * n * 4 * list.length),

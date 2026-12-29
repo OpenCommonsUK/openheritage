@@ -43,15 +43,6 @@ material("granite") {
   }
   // the ring of stones round each arch, the cornice with its brackets, and the parapet
   sides() {
-    // the stones get longer towards the piers
-    linear_extrude(0.25) for (a = ARCHES) difference() {
-      intersection() {
-        translate([a[0], SPRING]) scale([a[1] + 2.9, a[2] + 1.35]) circle(1, $fn = 58);
-        for (s = [-1, 1]) translate([a[0] + (s < 0 ? -a[1] - PIER / 2 : 0), SPRING]) square([a[1] + PIER / 2, 20]);
-      }
-      oval(a);
-      for (n = [1 : 28]) translate([a[0], SPRING]) polygon([[0, 0], 60 * [cos(n * 180 / 29 - 0.16), sin(n * 180 / 29 - 0.16)], 60 * [cos(n * 180 / 29 + 0.16), sin(n * 180 / 29 + 0.16)]]);
-    }
     linear_extrude(CORNICE) strip(-0.35, 0.05);
     linear_extrude(0.12) strip(-0.95, -0.3);
     linear_extrude(0.34) for (x = [-RIVER : 1.3 : RIVER]) translate([x - 0.22, road(x) - 0.8]) square([0.44, 0.5]);
@@ -64,7 +55,7 @@ material("granite") {
   for (x = PIERS) {
     translate([x, 0, -1.5]) linear_extrude(2.6) hull() for (s = [-1, 1]) translate([0, s * (HALF_WIDTH + 0.8)]) circle(PIER / 2, $fn = 28);
     translate([x, 0, 0.9]) linear_extrude(0.35) hull() for (s = [-1, 1]) translate([0, s * (HALF_WIDTH + 0.8)]) circle(PIER / 2 + 0.12, $fn = 28);
-    for (s = [-1, 1]) translate([x, s * (HALF_WIDTH + 0.8), 1.2]) scale([1, 1, 0.55]) sphere(PIER / 2 - 0.05, $fn = 28);
+    for (s = [-1, 1]) translate([x, s * (HALF_WIDTH + 0.8), 1.2]) { cylinder(r1 = PIER / 2 - 0.1, r2 = PIER / 2 - 0.75, h = 0.65, $fn = 14); translate([0, 0, 0.62]) cylinder(r1 = PIER / 2 - 0.85, r2 = 0.5, h = 0.85, $fn = 14); }
   }
   // the blocks in the parapet that carry the lamps
   for (a = ARCHES, s = [-1, 1]) translate([a[0], s * (HALF_WIDTH - 0.1), road(a[0])]) { box([-0.8, -0.45, -0.3], [0.8, 0.45, PARAPET + 0.25]); box([-0.9, -0.52, PARAPET + 0.2], [0.9, 0.52, PARAPET + 0.4]); }
@@ -76,12 +67,25 @@ material("granite") {
   // and square ends where the bridge meets the bank
   for (x = [-RIVER - 1.5, RIVER + 1.5], s = [-1, 1]) translate([x, s * HALF_WIDTH, 0]) box([-1.6, -0.35, -1], [1.6, 0.35, road(x) + PARAPET + 0.3]);
 }
+// Long rough stones fan out round each arch, stepped into the wall behind them, and they get longer towards the piers
+function edge(a, t) = [a[0] + a[1] * cos(t), SPRING + a[2] * sin(t)];
+function away(a, t) = let (d = [cos(t) / a[1], sin(t) / a[2]]) d / norm(d);
+STONES = 45;
+sides() for (a = ARCHES, n = [0 : STONES - 1]) let (t = [n + 0.05, n + 0.95] * 180 / STONES, long = 1.45 + 2 * pow(abs(cos((t[0] + t[1]) / 2)), 2) + (n % 2) * 0.55)
+  material("granite") linear_extrude(n % 2 ? 0.34 : 0.26) intersection() {
+    polygon([edge(a, t[0]), edge(a, t[0]) + long * away(a, t[0]), edge(a, t[1]) + long * away(a, t[1]), edge(a, t[1])]);
+    translate([a[0] - a[1] - PIER / 2, SPRING]) square([2 * a[1] + PIER, 20]);
+    strip(-20, -0.95);
+  }
 // The carved shields over the piers, much simpler than the carving
-for (x = PIERS, turn = [0, 180]) rotate(turn) translate([turn ? -x : x, -HALF_WIDTH, 5.4]) material("granite") {
-  translate([0, -0.1, 0]) scale([1.25, 0.4, 1.3]) sphere(1, $fn = 16);
-  translate([0, -0.1, 1.55]) scale([0.8, 0.45, 0.45]) sphere(1, $fn = 12);
-  for (s = [-1, 1]) translate([s * 1.4, -0.05, 0]) scale([0.4, 0.35, 1.15]) sphere(1, $fn = 10);
-  translate([0, -0.05, -1.35]) scale([0.9, 0.35, 0.4]) sphere(1, $fn = 10);
+for (x = PIERS, turn = [0, 180]) rotate(turn) translate([turn ? -x : x, -HALF_WIDTH, 5.5]) material("weathered-stone") {
+  slab(0.05, 0.28) polygon([[-0.95, 1.2], [-0.7, 1.05], [0, 1.25], [0.7, 1.05], [0.95, 1.2], [0.9, 0.1], [0.65, -0.65], [0, -1.25], [-0.65, -0.65], [-0.9, 0.1]]);
+  slab(0.05, 0.4) difference() { offset(delta = 0.02) polygon([[-0.95, 1.2], [0, 1.25], [0.95, 1.2], [0.9, 0.1], [0, -1.25], [-0.9, 0.1]]); polygon([[-0.78, 1], [0.78, 1], [0.72, 0.12], [0, -0.98], [-0.72, 0.12]]); }
+  slab(0.05, 0.36) { translate([-0.045, -0.9]) square([0.09, 1.9]); translate([-0.75, 0.2]) square([1.5, 0.09]); }
+  // a scroll at each side, a crest, and a garland hanging below
+  for (s = [-1, 1]) { translate([s * 1.12, -0.15, 0.85]) sphere(0.26, $fn = 12); translate([s * 1.05, -0.12, 0.2]) scale([0.6, 0.6, 1.8]) sphere(0.26, $fn = 12); translate([s * 0.8, -0.12, -0.75]) scale([1, 0.7, 1]) sphere(0.24, $fn = 12); }
+  translate([0, -0.2, 1.5]) scale([1.4, 0.7, 0.8]) sphere(0.38, $fn = 14);
+  for (i = [-4 : 4]) translate([i * 0.23, -0.16, -1.75 + 0.032 * i * i]) sphere(0.19, $fn = 10);
 }
 // The lamps over the middle of each arch: three lanterns on an iron column
 module lantern() {

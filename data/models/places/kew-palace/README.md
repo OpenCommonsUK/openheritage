@@ -19,6 +19,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Laburnum arch | [laburnum-arch](buildings/laburnum-arch.geojson) | [w1382614286](https://www.openstreetmap.org/way/1382614286) |
 | Lower Nursery | [lower-nursery](buildings/lower-nursery.geojson) | [w4806048](https://www.openstreetmap.org/way/4806048) |
 | Nash Conservatory | [nash-conservatory](buildings/nash-conservatory.geojson) | [w19831104](https://www.openstreetmap.org/way/19831104), [NHLE 1250800](https://historicengland.org.uk/listing/the-list/list-entry/1250800), [Q17530909](https://www.wikidata.org/wiki/Q17530909) |
+| Paving of the Queen's Garden | [queens-garden-paving](buildings/queens-garden-paving.geojson) | [w119092453](https://www.openstreetmap.org/way/119092453), [w119092463](https://www.openstreetmap.org/way/119092463), [w1382614289](https://www.openstreetmap.org/way/1382614289) |
 | Princess of Wales Conservatory | [princess-of-wales-conservatory](buildings/princess-of-wales-conservatory.geojson) | [w4805797](https://www.openstreetmap.org/way/4805797), [Q126428116](https://www.wikidata.org/wiki/Q126428116) |
 | Royal Kitchens | [royal-kitchens](buildings/royal-kitchens.geojson) | [w119092417](https://www.openstreetmap.org/way/119092417), [NHLE 1263074](https://historicengland.org.uk/listing/the-list/list-entry/1263074), [Q17528054](https://www.wikidata.org/wiki/Q17528054) |
 | St Anne's Church | [st-annes-church](buildings/st-annes-church.geojson) | [w56046748](https://www.openstreetmap.org/way/56046748), [NHLE 1194022](https://historicengland.org.uk/listing/the-list/list-entry/1194022), [Q7586996](https://www.wikidata.org/wiki/Q7586996) |
@@ -41,12 +42,14 @@ These are in [guide.geojson](guide.geojson).
 
 - Queen's Garden (`queens-garden`)
 - Sunken garden (`sunken-garden`)
+- Kitchen garden (`kitchen-garden`)
 - Kew Green (`kew-green`)
 
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
 
+- Kitchen garden ([kitchen-garden](gardens/kitchen-garden.geojson))
 - Queen's Garden ([queens-garden](gardens/queens-garden.geojson))
 
 Another 770 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

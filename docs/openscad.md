@@ -216,12 +216,14 @@ A square bar between two points in the air, each [x, y, z].
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
 | `paving` | Stone paving |
+| `pebbles` | Rounded pebbles set on edge in mortar, for paths |
 | `red-limewash` | Brick painted all over with red limewash, so that its joints hardly show |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |
 | `rough-turf` | Dark, matted grass, for the ground under tufts of long grass |
 | `sash-window` | White sash window. Stretched once over the opening |
+| `setts` | Small square setts of brown and grey stone |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
 | `slate` | Grey roof slates |
@@ -236,6 +238,7 @@ A square bar between two points in the air, each [x, y, z].
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
+| `worn-flags` | Large, worn paving stones of brown sandstone |
 
 ## Shared parts
 

@@ -36,13 +36,19 @@ module great_bars() material(BARS) translate([0, 0.22, 0]) {
         for (a = [18 : 18 : 162]) rotate(a) translate([0, -0.025]) square([WIDTH, 0.05]);
         for (r = [0.55, 1.1]) difference() { circle(r + 0.03, $fn = 32); circle(r - 0.03, $fn = 32); }
       }
-      translate([0, 0]) arch("round", WIDTH, HEAD);
+      intersection() { arch("round", WIDTH, HEAD); translate([-3, SPRING]) square([6, 4]); }
     }
   }
 }
 module small_round() translate([0, 0, 4.85]) opening("round", 1.1, 1.75, depth = 0.2, fill = "sash-window", sides = WALL, sill = WALL);
 module small_square() translate([0, 0, 0.8]) opening("flat", 1.1, 2.65, depth = 0.2, fill = "sash-window", sides = WALL, sill = WALL);
 
+// One course of the plaster, jointed like great blocks of stone, with each joint half a block along from the last
+BLOCK = 1.15;
+module blocks(from, to, y, course, z) if (to - from > 0.2) material(WALL) for (k = [0 : ceil((to - from) / BLOCK)]) let (a = max(from, from + (k - (course % 2) / 2) * BLOCK), b = min(to, from + (k + 1 - (course % 2) / 2) * BLOCK))
+  if (b - a > 0.12) box([a + 0.035, y - 0.09, z], [b - 0.035, y + 0.1, z + COURSE - 0.075]);
+// Wedges fan round the head of each great window
+module fan() translate([0, 0, SPRING]) for (a = [-90 : 18 : 90]) material(WALL) slab(0.05, 0.12) rotate(a) polygon([[-0.21, 1.62], [0.21, 1.62], [0.3, 2.3], [-0.3, 2.3]]);
 openings() {
   union() {
     material(WALL) {
@@ -50,9 +56,10 @@ openings() {
       for (x = ENDS) box([x - PEDIMENT, WIDE[0] - FORWARD, -0.5], [x + PEDIMENT, WIDE[0] + 1, EAVES]);
     }
     // the jointed plaster stands out in courses
-    material(WALL) for (i = [0 : 12]) let (z = 0.25 + i * COURSE) if (z < 6.7) {
-      box([LONG[0] - 0.05, WIDE[0] - 0.05, z], [LONG[1] + 0.05, WIDE[1] - 0.5, z + COURSE - 0.07]);
-      for (x = ENDS) box([x - PEDIMENT - 0.05, WIDE[0] - FORWARD - 0.05, z], [x + PEDIMENT + 0.05, WIDE[0], z + COURSE - 0.07]);
+    for (i = [0 : 12]) let (z = 0.25 + i * COURSE) if (z < 6.7) {
+      blocks(LONG[0] - 0.09, ENDS[0] - PEDIMENT, WIDE[0], i, z);  blocks(ENDS[0] + PEDIMENT, ENDS[1] - PEDIMENT, WIDE[0], i, z);  blocks(ENDS[1] + PEDIMENT, LONG[1] + 0.09, WIDE[0], i, z);
+      for (x = ENDS) blocks(x - PEDIMENT - 0.09, x + PEDIMENT + 0.09, WIDE[0] - FORWARD, i, z);
+      for (s = [-1, 1]) end(s) blocks(-5.55, 5.55, 0, i, z);
     }
   }
   for (x = concat(MIDDLE, ENDS)) front(x) great_window();
@@ -60,8 +67,8 @@ openings() {
   for (x = ENDS, s = [-1, 1]) front(x + s * 3.45) small_round();
   for (x = ENDS, s = [-1, 1]) front(x + s * 3.45) small_square();
 }
-for (x = concat(MIDDLE, ENDS)) front(x) great_bars();
-for (s = [-1, 1]) end(s) translate([0, 0, 0.6]) great_bars();
+for (x = concat(MIDDLE, ENDS)) front(x) { great_bars(); fan(); }
+for (s = [-1, 1]) end(s) translate([0, 0, 0.6]) { great_bars(); fan(); }
 
 // The cornice with its row of blocks
 module cornice(from, to, y) material(WALL) {
@@ -89,6 +96,12 @@ for (x = ENDS) translate([x, WIDE[0] - FORWARD, 0]) {
   }
   arms(EAVES + 0.95);
 }
+// Each end wall has a pediment of its own
+for (s = [-1, 1]) end(s) translate([0, -0.3, 0]) {
+  material(WALL) slab(0.6, 0.05) polygon([[-5.6, EAVES - 0.1], [5.6, EAVES - 0.1], [0, RIDGE]]);
+  material(WALL) for (m = [0, 1]) mirror([m, 0, 0]) { slab(0.1, 0.4) polygon([[5.85, EAVES - 0.02], [5.85, EAVES + 0.2], [0, RIDGE + 0.2], [0, RIDGE - 0.02]]);
+    for (i = [0 : 11]) let (t = (i + 0.7) / 12.5) translate([5.6 * t, -0.15, RIDGE - RISE * t - 0.14]) box([-0.09, -0.15, -0.09], [0.09, 0.2, 0.09]); }
+}
 // The arms of Princess Augusta in the pediments, and a wreath over the middle window, are drawn as plain shapes
 module arms(z, y = -0.02) material("ashlar") translate([0, y, z]) {
   scale([0.5, 0.18, 0.62]) sphere(1, $fn = 14);
@@ -98,5 +111,7 @@ front(MIDDLE[2]) scale([0.85, 1, 0.75]) arms(9.3);
 
 // The terrace in front, and the lower building behind
 material("paving") box([LONG[0] - 1, WIDE[0] - 6, -0.5], [LONG[1] + 1, WIDE[0], 0.02]);
+// White planters stand along the front, as they do when its tables are out
+for (x = [-18 : 4 : 18]) translate([x, WIDE[0] - 5.4, 0]) { material(WALL) box([-0.7, -0.3, 0], [0.7, 0.3, 0.6]); material("hedge") box([-0.6, -0.22, 0.55], [0.6, 0.22, 0.95]); }
 material("white-paint") box([-21.4, WIDE[1] - 0.1, -0.5], [20.6, 20.6, 10.1 - SEA]);
 material("lead") box([-21.6, WIDE[1], 10.05 - SEA], [20.8, 20.8, 10.2 - SEA]);

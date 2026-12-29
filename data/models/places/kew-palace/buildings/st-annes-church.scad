@@ -69,7 +69,7 @@ openings() {
   translate([ENDS[0] - 0.05, MIDDLE, 0]) house([0, -FRONT_HALF], [FRONT_END - ENDS[0], FRONT_HALF], FRONT_EAVES, FRONT_RIDGE, walls = BRICK, roof = "slate", overhang = 0.1);
   translate([-0.05, 0, 0]) west(MIDDLE) translate([0, 0, 5]) opening("round", 1.1, 2.6, depth = 0.3, fill = "black-iron", sides = STONE, ring = STONE, ring_width = 0.22);
   for (s = [-1, 1]) translate([-0.05, 0, 0]) west(MIDDLE + s * 2.3) translate([0, 0, 5]) opening("flat", 0.8, 2.1, depth = 0.3, fill = "black-iron", sides = STONE, ring = STONE, ring_width = 0.18);
-  for (y = [-2.4, 0, 2.4]) translate([-0.05, 0, 0]) west(MIDDLE + y) opening("flat", 1.2, 2.9, depth = 0.25, fill = "blue-grey-paint", sides = STONE, ring = STONE, ring_width = 0.2);
+  for (y = [-2.4, 0, 2.4]) translate([-0.05, 0, 0]) west(MIDDLE + y) opening("flat", 1.2, 2.9, depth = 0.06, fill = "blue-grey-paint", sides = STONE, ring = STONE, ring_width = 0.2);
 }
 translate([ENDS[0] - 0.05, MIDDLE, 0]) {
   material(RED) for (s = [-1, 1]) box([-0.07, s * (FRONT_HALF - 0.3) - 0.3, -0.5], [0.3, s * (FRONT_HALF - 0.3) + 0.3, FRONT_EAVES - 0.3]);
@@ -81,6 +81,15 @@ translate([ENDS[0] - 0.05, MIDDLE, 0]) {
   rotate(-90) for (s = [0, 1]) mirror([s, 0]) {
     material(BRICK) slab(0.4) polygon([[FRONT_HALF, 5], [8.4, 5], [8.4, PARAPET - 1], [FRONT_HALF, 8.1]]);
     material(STONE) slab(0.45, 0.08) polygon([[FRONT_HALF, 8.05], [8.1, PARAPET - 1.05], [8.1, PARAPET - 0.8], [FRONT_HALF, 8.35]]);
+  }
+}
+// Under the portico the wall is pale, with three grey-green doors
+west(MIDDLE) translate([0, -0.06, 0]) {
+  material("render") slab(0.02, 0.05) translate([-FRONT_HALF + 0.6, -0.3]) square([2 * FRONT_HALF - 1.2, PORTICO_ROOF - 0.5]);
+  for (x = [-2.4, 0, 2.4]) translate([x, -0.06, 0]) {
+    material(STONE) slab(0.02, 0.08) difference() { translate([-0.8, 0]) square([1.6, 3.15]); translate([-0.6, -0.1]) square([1.2, 3]); }
+    material("blue-grey-paint") slab(0.02, 0.03) translate([-0.6, 0]) square([1.2, 2.9]);
+    material("iron") slab(0.02, 0.04) translate([-0.012, 0]) square([0.024, 2.9]);
   }
 }
 // The portico: four Tuscan columns under a balcony

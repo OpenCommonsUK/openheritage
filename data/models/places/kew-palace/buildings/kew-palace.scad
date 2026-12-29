@@ -26,7 +26,7 @@ WIDE = 1.2;                            // a window inside its frame
 
 // Each floor's windows: [sill, height], from above the ground
 FLOORS = [[7.9 - SEA, 2.15], [11.7 - SEA, 1.95], [15.45 - SEA, 1.4]];
-ATTIC = [18.5 - SEA, 0.8];
+ATTIC = [18.36 - SEA, 1];
 
 module plan() {
   translate([WEST, SOUTH]) square([EAST - WEST, NORTH - SOUTH]);
@@ -48,9 +48,12 @@ module surround(height) material(RED) {
     translate([-0.95, -0.16]) square([1.9, height + 0.62]);
     translate([-0.72, -0.13]) square([1.44, height + 0.26]);
   }
-  for (side = [-1, 1], i = [0 : floor(height / 0.42)]) translate([side * 0.86, 0, i * 0.42 - 0.05]) box([-0.13, -0.09, 0], [0.13, 0, 0.3]);
-  for (i = [-3 : 3]) translate([i * 0.27, 0, height + 0.15]) box([-0.1, -0.09, 0], [0.1, 0, 0.31]);
+  for (side = [-1, 1], i = [0 : floor(height / 0.42)]) translate([side * 0.86, 0, i * 0.42 - 0.05]) box([-0.13, -0.1, 0], [0.13, 0, 0.3]);
+  for (i = [-3 : 3]) translate([i * 0.27, 0, height + 0.15]) box([-0.1, -0.11, 0], [0.1, 0, 0.31]);
 }
+
+// The attic windows have only the flat arch
+module lintel(height) material(RED) { for (i = [-3 : 3]) translate([i * 0.25, 0, height + 0.17]) box([-0.1, -0.1, 0], [0.1, 0, 0.3]); translate([0, 0, height + 0.47]) box([-0.95, -0.14, 0], [0.95, 0, 0.09]); }
 
 FRONT_AT = [[-7.55, FORWARD], [-5.3, FORWARD], [-2.35, SOUTH], [4.15, SOUTH], [7, FORWARD], [9.3, FORWARD]];
 BACK_WINGS = [-7.95, -5.05, 7.5, 10.1];
@@ -84,7 +87,7 @@ module gable(round = false) {
     slab(0.45) translate([0, top + 0.1]) cap(neck, peak, round);
     slab(0.5, 0.2) translate([0, top + 0.1]) difference() { cap(neck + 0.2, peak + 0.1, round); translate([0, -0.05]) cap(neck - 0.15, peak - 0.18, round); }
   }
-  translate([0, 0, ATTIC[0]]) { let ($hole = false) window(height = ATTIC[1]); surround(ATTIC[1]); }
+  translate([0, 0, ATTIC[0]]) { let ($hole = false) window(height = ATTIC[1]); lintel(ATTIC[1]); }
 }
 module cap(half, up, round) if (round) intersection() {
   scale([1, up / half]) circle(half, $fn = 32);
@@ -124,9 +127,19 @@ for (y = WEST_AT, f = [FLOORS[1], FLOORS[2]]) on_west(y) translate([0, 0, f[0]])
 for (f = [FLOORS[1], FLOORS[2]]) on_west(-5.9) translate([0, 0, f[0]]) surround(f[1]);
 for (y = ALONG) on_west(y) translate([0, 0, 17.4 - SEA]) pediment(2.2, 0.75);
 for (y = EAST_AT, f = FLOORS) on_east(y) translate([0, 0, f[0]]) surround(f[1]);
-// The open door, seen from outside: one leaf of it
-material("dark-timber") on_front(MIDDLE) box([-0.72, 0.18, DOOR], [-0.05, 0.25, DOOR + 2.3]);
-material("paving") for (i = [0, 1]) on_front(MIDDLE) box([-1.6 - i * 0.4, -1 - i * 0.4, -0.3], [1.6 + i * 0.4, 0.1, DOOR - 0.12 - i * 0.2]);
+// The front door: a fanlight over two dark doors with panels, one of them open, and two broad steps
+on_front(MIDDLE) translate([0, 0.2, DOOR]) {
+  material("dark-timber") { box([-0.75, 0, 0], [-0.02, 0.08, 2.25]); box([0.62, 0, 0], [0.75, 0.08, 2.25]); for (z = [0.2, 0.95, 1.6]) box([-0.62, -0.03, z], [-0.15, 0.02, z + 0.5]); }
+  material(FRAME) box([-0.75, -0.06, 2.22], [0.75, 0.1, 2.36]);
+  material("sash-window") translate([0, 0.05, 2.36]) slab(0.02) intersection() { circle(0.75, $fn = 32); translate([-1, 0]) square([2, 1]); }
+  material("white-paint") translate([0, 0.03, 2.36]) slab(0.03) intersection() {
+    union() { for (a = [0 : 30 : 180]) rotate(a) translate([0, -0.02]) square([0.8, 0.04]); difference() { circle(0.36, $fn = 24); circle(0.31, $fn = 24); } }
+    circle(0.75, $fn = 32);
+  }
+}
+// the moulded surround: a keystone, and flat strips with small brackets at each side
+on_front(MIDDLE) material(FRAME) { box([-0.14, -0.26, DOOR + 3.05], [0.14, 0, DOOR + 3.5]); for (s = [-1, 1]) box([s * 0.98 - 0.24, -0.24, DOOR + 2.16], [s * 0.98 + 0.24, 0, DOOR + 2.4]); }
+material("weathered-stone") for (i = [0 : 2]) on_front(MIDDLE) box([-1.5 - i * 0.3, -0.55 - i * 0.38, -0.3], [1.5 + i * 0.3, 0.3, DOOR - 0.03 - i * 0.17]);
 
 // The entrance front has a deep cornice at each floor: a plinth, a frieze and a moulding under it. They go round the ends.
 module band(top, deep, out) material(RED) difference() {
@@ -140,15 +153,19 @@ for (z = BANDS) { band(z, 0.42, 0.32); band(z - 0.78, 0.1, 0.12); }
 band(CORNICE, 0.42, 0.42);  band(CORNICE - 0.8, 0.1, 0.12);
 band(6.75 - SEA, 0.1, 0.08);
 // Only thin bands on the other sides
-material(RED) for (z = BANDS) translate([0, 0, z - 0.14]) linear_extrude(0.14) outline(0.07);
+material(RED) for (z = BANDS) { translate([0, 0, z - 0.14]) linear_extrude(0.14) outline(0.16); translate([0, 0, z - 0.6]) linear_extrude(0.08) outline(0.07); }
+material("brown-brick") for (z = BANDS) translate([0, 0, z]) linear_extrude(0.025) outline(0.13);
+material(RED) translate([0, 0, -1.4]) linear_extrude(1.4 + 0.75) outline(0.1);
 material(RED) translate([0, 0, PARAPET - 0.12]) linear_extrude(0.12) outline(0.08);
 
 // Columns in pairs of storeys each side of the middle bay. On the ground floor they are flat and jointed.
 for (x = [-0.72, 2.56]) on_front(x) material(RED) {
-  for (i = [0 : 7]) box([-0.42, -0.12, 0.9 + i * 0.5], [0.42, 0, 1.33 + i * 0.5]);
+  box([-0.4, -0.08, 0], [0.4, 0, 4.9]);
+  for (i = [0 : 7]) box([-0.46, -0.2, 0.9 + i * 0.5], [0.46, 0, 1.31 + i * 0.5]);
   for (f = [[BANDS[0], BANDS[1] - 0.9], [BANDS[1], CORNICE - 0.9]]) {
-    box([-0.36, -0.1, f[0]], [0.36, 0, f[1]]);
-    translate([0, -0.12, f[0]]) turned([[0.26, 0], [0.26, 0.15], [0.19, 0.2], [0.17, f[1] - f[0] - 0.3], [0.27, f[1] - f[0] - 0.05], [0.27, f[1] - f[0]]], 12);
+    box([-0.42, -0.1, f[0]], [0.42, 0, f[1]]);
+    translate([0, -0.12, f[0]]) turned([[0.36, 0], [0.36, 0.2], [0.29, 0.26], [0.25, f[1] - f[0] - 0.35], [0.36, f[1] - f[0] - 0.08], [0.36, f[1] - f[0]]], 14);
+    if (f[0] == BANDS[0]) for (i = [0 : 5]) translate([0, 0, f[0] + 0.32 + i * 0.42]) box([-0.34, -0.42, 0], [0.34, 0, 0.26]);
     box([-0.38, -0.4, f[1] ], [0.38, 0, f[1] + 0.12]);
     box([-0.36, -0.45, f[1] + 0.5], [0.36, 0, f[1] + 0.9]);
   }
@@ -161,12 +178,16 @@ for (f = [FLOORS[1], FLOORS[2]]) on_front(MIDDLE) material(RED) translate([0, 0,
 
 // Pediments over the top windows of the garden front
 module pediment(half, up, round = false) material(RED) {
-  slab(0.02, 0.28) translate([-half, 0]) square([2 * half, 0.12]);
-  slab(0.02, 0.24) translate([0, 0.1]) difference() { cap(half, up, round); translate([0, -0.05]) cap(half * 0.82, up * 0.72, round); }
+  slab(0.02, 0.36) translate([-half, 0]) square([2 * half, 0.13]);
+  slab(0.02, 0.2) translate([-half * 0.94, -0.14]) square([2 * half * 0.94, 0.14]);
+  slab(0.02, 0.34) translate([0, 0.1]) difference() { cap(half, up, round); translate([0, -0.05]) cap(half * 0.82, up * 0.72, round); }
+  slab(0.02, 0.05) translate([0, 0.1]) cap(half * 0.85, up * 0.8, round);
 }
-for (x = [(BACK_WINGS[0] + BACK_WINGS[1]) / 2, (BACK_WINGS[2] + BACK_WINGS[3]) / 2]) on_back(x) translate([0, 0, 17.4 - SEA]) pediment(2.55, 0.75);
-for (x = BACK_MIDDLE) on_back(x, RECESS_BACK) translate([0, 0, 17.4 - SEA]) pediment(1.12, 0.55);
-on_back(MIDDLE, RECESS_BACK) translate([0, 0, 17.4 - SEA]) pediment(1.12, 0.65, true);
+// their tops are dark with moss
+module moss(half, up, round = false) material("brown-brick") slab(0.02, 0.35) translate([0, 0.1]) difference() { cap(half + 0.02, up + 0.05, round); translate([0, -0.06]) cap(half + 0.02, up + 0.05, round); }
+for (x = [(BACK_WINGS[0] + BACK_WINGS[1]) / 2, (BACK_WINGS[2] + BACK_WINGS[3]) / 2]) on_back(x) translate([0, 0, 17.4 - SEA]) { pediment(2.55, 0.75); moss(2.55, 0.75); }
+for (x = BACK_MIDDLE) on_back(x, RECESS_BACK) translate([0, 0, 17.4 - SEA]) { pediment(1.12, 0.55); moss(1.12, 0.55); }
+on_back(MIDDLE, RECESS_BACK) translate([0, 0, 17.4 - SEA]) { pediment(1.12, 0.65, true); moss(1.12, 0.65, true); }
 
 // ---- Roofs, gables and chimneys
 
@@ -232,7 +253,7 @@ material("iron") for (x = [BAYS[0], BAYS[2]]) {
   bar([x - 0.8, FACE - 0.2, FLOOR + 0.95], [x + 0.8, FACE - 0.2, FLOOR + 0.95], 0.04);
 }
 STEPS = 10;  FOOT = 5 - SEA;
-for (i = [0 : STEPS - 1]) material("paving") box([BAYS[1] - 1.05, FACE - 0.1, -1.2], [BAYS[1] + 1.05, FACE + 0.3 * (STEPS - i), FOOT + (i + 1) * (FLOOR - FOOT) / (STEPS + 1)]);
+for (i = [0 : STEPS - 1]) material(i % 2 ? "weathered-stone" : "worn-flags") box([BAYS[1] - 1.05, FACE - 0.1, -1.2], [BAYS[1] + 1.05, FACE + 0.3 * (STEPS - i), FOOT + (i + 1) * (FLOOR - FOOT) / (STEPS + 1)]);
 module cheek(up, wide) rotate([90, 0, 90]) translate([0, 0, -wide / 2]) linear_extrude(wide)
   polygon([[FACE, -1.2], [FACE + 3.3, -1.2], [FACE + 3.3, FOOT + 0.35 + up], [FACE, FLOOR + 0.05 + up]]);
 for (side = [-1, 1]) translate([BAYS[1] + side * 1.2, 0, 0]) {
@@ -240,6 +261,8 @@ for (side = [-1, 1]) translate([BAYS[1] + side * 1.2, 0, 0]) {
   material(WHITE) difference() { cheek(0.02, 0.4); translate([0, 0, -0.12]) cheek(0, 1); }
 }
 
-// The lift tower on the west side, clad in boards
-material("timber") { box([-12.7, -3, -1.4], [WEST + 0.2, 0, 17.1 - SEA]); }
+// The lift tower on the west side, clad in narrow boards that have gone grey, and two drainpipes
+material("concrete") box([-12.66, -2.96, -1.4], [WEST + 0.2, -0.04, 17.1 - SEA]);
+material("timber") for (i = [0 : 63]) translate([0, 0, -0.9 + i * 0.195]) box([-12.72, -3.02, 0], [WEST + 0.2, 0.02, 0.13]);
+material("lead") for (x = [RECESS[0] - 0.25, RECESS[1] + 0.25]) translate([x, NORTH + 0.08, 0]) cylinder(d = 0.12, h = CORNICE - 0.6, $fn = 8);
 material("lead") box([-12.8, -3.1, 17.1 - SEA], [WEST + 0.1, 0.1, 17.4 - SEA]);

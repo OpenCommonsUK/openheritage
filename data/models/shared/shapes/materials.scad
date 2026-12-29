@@ -9,7 +9,7 @@ MATERIALS = [
   ["blue-grey-paint", [0.274, 0.377, 0.431]],
   ["brick", [0.649, 0.339, 0.229]],
   ["brick-lintel", [0.704, 0.343, 0.217]],
-  ["brown-brick", [0.478, 0.365, 0.29]],
+  ["brown-brick", [0.533, 0.416, 0.314]],
   ["brown-clay-tile", [0.49, 0.412, 0.345]],
   ["carved-red-sandstone", [0.494, 0.42, 0.306]],
   ["carved-stone", [0.761, 0.69, 0.549]],
@@ -35,12 +35,14 @@ MATERIALS = [
   ["long-grass", [0.392, 0.463, 0.247]],
   ["louvres", [0.217, 0.169, 0.147]],
   ["paving", [0.665, 0.641, 0.586]],
+  ["pebbles", [0.639, 0.616, 0.573]],
   ["red-limewash", [0.698, 0.286, 0.184]],
   ["red-sandstone", [0.645, 0.388, 0.285]],
   ["render", [0.855, 0.816, 0.735]],
   ["rock-faced-stone", [0.566, 0.534, 0.461]],
   ["rough-turf", [0.333, 0.404, 0.184]],
   ["sash-window", [0.285, 0.326, 0.359]],
+  ["setts", [0.522, 0.478, 0.416]],
   ["shadow", [0.16, 0.147, 0.134]],
   ["short-grass", [0.427, 0.494, 0.294]],
   ["slate", [0.453, 0.461, 0.47]],
@@ -55,6 +57,7 @@ MATERIALS = [
   ["weathered-stone", [0.766, 0.727, 0.625]],
   ["white-paint", [0.928, 0.912, 0.866]],
   ["white-water", [0.816, 0.851, 0.843]],
+  ["worn-flags", [0.561, 0.498, 0.412]],
 ];
 PARTS = [];  // the build lists the building's parts here, and in DRAW those it wants
 DRAW = [];

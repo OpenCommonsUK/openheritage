@@ -12,7 +12,7 @@ COTTAGE = [[-7.9, -6.1], [1.1, -0.2]];  // the cottage with the slate roof
 TOP = 13.55 - SEA;
 
 openings() {
-  house([RANGE[0][0] + 0.1, RANGE[0][1]], [RANGE[1][0] - 0.1, RANGE[1][1]], EAVES, RIDGE, walls = "brown-brick", roof = "brown-clay-tile", overhang = 0.05);
+  house([RANGE[0][0] + 0.1, RANGE[0][1]], [RANGE[1][0] - 0.1, RANGE[1][1]], EAVES, RIDGE, walls = "brown-brick", roof = "clay-tile", overhang = 0.05);
   for (x = [3.2, 7.6]) stand(RANGE[0], [RANGE[1][0], RANGE[0][1]]) translate([x, 0, EAVES - 1.25]) opening("flat", 1, 1, fill = "sash-window", sides = "white-paint");
 }
 // The east gable has two windows upstairs and a thin band of brick under them
@@ -21,7 +21,10 @@ material("brown-brick") box([RANGE[1][0] - 0.1, RANGE[0][1], 2.1], [RANGE[1][0] 
 translate([RANGE[1][0] - 0.9, RANGE[1][1] - 0.6, EAVES]) chimney([0.6, 0.6], 1.7, "brown-brick", pots = 1);
 // The gables at its two ends stand above the roof, with curved shoulders and a small point on top
 MIDDLE = (RANGE[0][1] + RANGE[1][1]) / 2;  HALF = (RANGE[1][1] - RANGE[0][1]) / 2;  RISE = RIDGE - EAVES;
-SIDE = concat([[HALF + 0.1, 0], [HALF + 0.1, EAVES + 0.35]], [for (i = [0 : 6]) let (t = i * 15) [0.75 + (HALF - 0.65) * (1 - sin(t)) * 0.95, EAVES + 0.35 + (RISE - 0.35) * (1 - cos(t))]], [[0.75, RIDGE + 0.1], [0, RIDGE + 0.6]]);
+// from the shoulder, a hollow curve, a step, another hollow curve, a short upright and the point
+function hollow(out, in, low, high) = [for (i = [0 : 6]) let (t = i * 15) [in + (out - in) * (1 - sin(t)), low + (high - low) * (1 - cos(t))]];
+SIDE = concat([[HALF + 0.1, 0], [HALF + 0.1, EAVES + 0.75]], hollow(HALF - 0.3, 2.85, EAVES + 0.75, EAVES + 2), [[2.85, EAVES + 2.25], [2.45, EAVES + 2.25]],
+  hollow(2.4, 1.2, EAVES + 2.45, EAVES + 3.45), [[1.2, EAVES + 3.85], [0, RIDGE + 0.45]]);
 {
   for (x = [RANGE[0][0], RANGE[1][0] - 0.35]) material("brown-brick") translate([x, MIDDLE, 0]) rotate([90, 0, 90]) linear_extrude(0.35)
   polygon(concat(SIDE, [for (i = [len(SIDE) - 2 : -1 : 0]) [-SIDE[i][0], SIDE[i][1]]]));
@@ -30,6 +33,17 @@ for (y = [MIDDLE - 1.35, MIDDLE + 0.95]) east_window(y) {
   material("white-paint") slab(0.02, 0.05) translate([-0.6, -0.08]) square([1.2, 1.6]);
   material("sash-window") slab(0.02, 0.06) translate([-0.5, 0]) square([1, 1.45]);
 }
+
+// Red brick round the windows, and bands of it under them and under the gable
+for (y = [MIDDLE - 1.35, MIDDLE + 0.95]) east_window(y) material("brick") { slab(0.02, 0.04) difference() { translate([-0.85, -0.1]) square([1.7, 1.95]); translate([-0.6, -0.2]) square([1.2, 1.8]); } }
+material("brick") for (z = [2.1, EAVES - 0.35]) box([RANGE[1][0] - 0.1, RANGE[0][1] - 0.1, z], [RANGE[1][0] + 0.08, RANGE[1][1] + 0.1, z + 0.16]);
+// The long roof is red, with zigzag bands of darker tiles
+SLOPE = atan2(RISE, HALF);  LENGTH = norm([RISE, HALF]);
+for (s = [0, 1]) translate([(RANGE[0][0] + RANGE[1][0]) / 2, MIDDLE, 0]) rotate(s * 180) translate([-(RANGE[1][0] - RANGE[0][0]) / 2 + 0.4, -HALF, EAVES]) rotate([SLOPE, 0, 0])
+  material("brown-clay-tile") intersection() {
+    translate([0, 0.1, 0]) cube([RANGE[1][0] - RANGE[0][0] - 0.8, LENGTH - 0.25, 0.09]);
+    for (y = [-0.4 : 1.9 : 6], i = [0 : 6], d = [-1, 1]) translate([i * 2 + 1, y + 0.8, 0]) rotate(d * 40) translate([-0.72, -0.2, 0]) cube([1.44, 0.4, 0.09]);
+  }
 
 module hipped(from, to, low, high, slope) material("slate") hull() {
   box([from[0] - 0.25, from[1] - 0.25, low - 0.08], [to[0] + 0.25, to[1] + 0.25, low]);
@@ -40,7 +54,17 @@ openings() {
   for (x = [1.95, 4.85, 7.45]) stand(COTTAGE[0], [COTTAGE[1][0], COTTAGE[0][1]]) translate([x, 0, 9.65 - SEA]) opening("flat", 1.05, 1.45, fill = "sash-window", sides = "white-paint", sill = "ashlar");
 }
 hipped(COTTAGE[0], COTTAGE[1], EAVES, TOP, 2.6);
-translate([-4.9, -3.1, TOP - 0.6]) chimney([1, 0.8], 2.9, "brick", pots = 1);
+translate([-4.9, -3.1, TOP - 0.6]) chimney([0.9, 0.75], 3.1, "brown-brick", pots = 1);
 // Behind it is one long slope, and in front of the palace's side a low outhouse
 lean_to([-7.9, -0.3], [1.1, 4], 12 - SEA, 13.95 - SEA, walls = "brown-brick", roof = "slate");
 lean_to([3.5, 4], [10.5, 6], 8.7 - SEA, 9.35 - SEA, walls = "brown-brick", roof = "slate", up = "-y");
+
+// A tall board fence stands in front of both, with a border before it, and a small brick outhouse at its west end.
+// How far it stands from the houses is a guess.
+FENCE = [[-8.3, -8.6], [4.6, -9.4], [14.6, -10.6]];
+for (i = [0, 1]) let (d = FENCE[i + 1] - FENCE[i], long = norm(d), n = round(long / 0.16)) translate([FENCE[i][0], FENCE[i][1], 0]) rotate(atan2(d[1], d[0])) material("timber") {
+  for (k = [0 : n - 1]) translate([k * long / n, 0, -0.3]) box([0.012, k % 2 ? -0.012 : 0, 0], [long / n, 0.02, 2.25]);
+  for (k = [0 : round(long / 2.4)]) translate([k * long / round(long / 2.4), -0.06, -0.3]) box([-0.07, -0.05, 0], [0.07, 0.1, 2.4]);
+}
+lean_to([-10.8, -7.2], [-8, -4.6], 2.2, 2.8, walls = "brick", roof = "slate");
+translate([-9.4, -7.2, 0]) material("cladding") slab(0.02, 0.05) arch("flat", 0.9, 1.95);

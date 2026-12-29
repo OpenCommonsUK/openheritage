@@ -49,6 +49,10 @@ material("white-paint") for (bay = BAYS) {
   }
   for (r = bay[4]) translate([bay[0], r[0] - 0.12, r[1] - SEA - 0.1]) cube([bay[1] - bay[0], 0.24, 0.12]);
 }
+// Rows of white bars run along every slope, where the roof lights open
+function top_of(bay, y) = max([for (r = bay[4]) r[1] - SLOPE * abs(y - r[0])]);
+material("white-paint") for (bay = BAYS, r = bay[4], s = [-1, 1], d = [1.4 : 1.4 : 16]) let (y = r[0] + s * d, z = r[1] - SLOPE * d)
+  if (y > bay[2] + 0.3 && y < bay[3] - 0.3 && z >= top_of(bay, y) - 0.001 && z > SEA + 0.3) translate([bay[0], y - 0.05, z - SEA - 0.06]) cube([bay[1] - bay[0], 0.1, 0.09]);
 material("concrete") for (bay = BAYS) translate([bay[0] - 0.05, bay[2] - 0.05, -0.8]) cube([bay[1] - bay[0] + 0.1, bay[3] - bay[2] + 0.1, 1]);
 
 // Three silver flues behind the tallest roof. A photograph gives their height and how far apart they are; how far back they stand is a guess.

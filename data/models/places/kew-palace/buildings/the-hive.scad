@@ -1,6 +1,6 @@
 // The Hive. Lengths are in metres, and zero is 6.6 m above sea level, the floor under it.
 // The laser surveys of 2018 and 2021 give the outside, 14.4 m wide and 17 m high. The real one has about 170,000 pieces of
-// aluminium in 32 layers. Here it is six-sided meshes, on the outside and at two depths behind it, with a round room left empty in the
+// aluminium in 32 layers. Here it is six-sided meshes, on the outside and at one depth behind it, with a round room left empty in the
 // middle. That is enough to look like the photograph and small enough to download.
 
 use <openheritage-1.scad>
@@ -11,17 +11,18 @@ BOTTOM = 3.2;
 TOP = 23.6 - SEA;
 ROOM = 4.9;        // radius of the round room
 ROOM_AT = 8.6;     // height of its middle
-SIZE = 0.66;       // length of one side of a cell
-ROD = 0.045;
+SIZE = 0.68;       // length of one side of a cell
+LOW = 0.62;        // the cells are pressed flat, so that the layers show
+ROD = 0.036;
 GAP = 0.032;
 METAL = "aluminium";
 
 function stir(a, b, c) = let (s = sin(a * 127.1 + b * 311.7 + c * 74.7) * 437.58) s - floor(s) - 0.5;
 function node(c, r, k) = [-HALF + c * SIZE * 0.866 + stir(c, r, k) * 0.25,
   stir(r, c, k + 5) * 0.7,
-  min(TOP, BOTTOM + r * SIZE * 1.5 + ((c + r) % 2 == 0 ? 0.25 : -0.25) * SIZE + stir(c + 9, r, k) * 0.2)];
+  min(TOP, BOTTOM + r * SIZE * 1.5 * LOW + ((c + r) % 2 == 0 ? 0.25 : -0.25) * SIZE * LOW + stir(c + 9, r, k) * 0.12)];
 COLUMNS = floor(2 * HALF / (SIZE * 0.866));
-ROWS = floor((TOP - BOTTOM) / (SIZE * 1.5));
+ROWS = floor((TOP - BOTTOM) / (SIZE * 1.5 * LOW));
 // a three-sided bar that stops just short of its neighbours, which keeps the file small
 module thin(a, b) { d = b - a; translate(a + d * GAP / norm(d)) rotate([0, acos(d[2] / norm(d)), atan2(d[1], d[0])]) cylinder(d = ROD * 1.5, h = norm(d) - 2 * GAP, $fn = 3); }
 module rod(a, b, y) { m = (a + b) / 2; if (norm([m[0], y, (m[2] - ROOM_AT) * 0.85]) > ROOM) thin(a, b); }
@@ -31,7 +32,7 @@ module mesh(k, y) translate([0, y, 0]) for (r = [0 : ROWS], c = [0 : COLUMNS]) {
   if (r < ROWS && (c + r) % 2 == 0) rod(node(c, r, k), node(c, r + 1, k), y);
 }
 material(METAL) {
-  for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 10, -HALF + 1.2); mesh(a + 20, -HALF + 2.6); }
+  for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 10, -HALF + 1.7); }
   // the mesh under the floor, lying flat
   for (r = [0 : 13], c = [0 : COLUMNS]) translate([0, 0, BOTTOM + 0.05]) {
     if (c < COLUMNS) thin(flat(c, r), flat(c + 1, r));
@@ -40,4 +41,10 @@ material(METAL) {
   // the slender legs lean in groups of three
   for (a = [22.5 : 45 : 337.5]) rotate(a) for (s = [-0.5, 0, 0.5]) bar([5 + abs(s) * 0.5, s * 0.5, -0.5], [5.2, s * 2.2, BOTTOM + 0.3], 0.16);
   translate([0, 0, BOTTOM + 0.35]) cylinder(r = ROOM, h = 0.12, $fn = 32);
+}
+
+// Black posts and chains line the way in from Ginkgo Lane
+material("black-iron") for (s = [-1, 1], i = [0 : 6]) translate([-0.4 + s * 1.9, -26 + i * 2, 0]) {
+  translate([0, 0, -0.5]) cylinder(d = 0.07, h = 1.35, $fn = 8);
+  if (i < 6) for (k = [0 : 3]) let (z = [0.75, 0.58, 0.52, 0.58, 0.75]) bar([0, k * 0.5, z[k]], [0, k * 0.5 + 0.5, z[k + 1]], 0.025);
 }

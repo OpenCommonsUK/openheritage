@@ -26,3 +26,12 @@ material("slate") hull() {
   box([A[0] + SLOPE_ALONG, A[1] + SLOPE_ALONG, FLAT - 0.1], [Z[0] - SLOPE_ALONG, Z[1] - SLOPE_ALONG, FLAT]);
 }
 for (s = STACKS) translate([s[0], s[1], EAVES]) chimney([2.4, 0.8], STACK_TOP - EAVES, "brown-brick", pots = 6);
+
+// The kitchen garden before the door, with two worn steps, and a small brick outhouse on its east side. The laser gives the
+// outhouse's place and height, and the photograph its shape.
+material("weathered-stone") for (i = [0, 1]) box([-1 - i * 0.12, A[1] - 1.5 - i * 0.4, -0.5], [0.6 + i * 0.12, A[1] - 0.9, 0.18 - i * 0.12]);
+openings() {
+  house([4.2, -16.2], [7.7, -11.2], 8.35 - SEA, 9.65 - SEA, walls = "brick", roof = "slate", along = "y");
+  translate([4.2, -13.6, 0]) rotate(-90) opening("flat", 0.85, 1.85, fill = "dark-timber", sides = "white-paint");
+}
+material("timber") box([-12.3, -24, -0.4], [-12.2, -9.3, 1.9]);

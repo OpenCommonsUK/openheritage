@@ -62,6 +62,24 @@
     },
     {
       "type": "Feature",
+      "id": "kitchen-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.29533989, 51.4830572]},
+      "properties": {
+        "name": "Kitchen garden",
+        "group": "Gardens",
+        "description": "Beds of herbs, artichokes and lavender on both sides of the path to the kitchen door.",
+        "how": "The space is measured by laser, and a photograph shows the path and what grows beside it. The size of each bed is a guess.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "details": {"basis": "guess", "note": "The size of each bed"}
+        },
+        "photos": ["commons-144579136"],
+        "view": {"center": [-0.29533989, 51.4830572], "zoom": 19.2, "pitch": 60, "bearing": 18}
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kew-green",
       "geometry": {"type": "Point", "coordinates": [-0.28928929, 51.48450796]},
       "properties": {
