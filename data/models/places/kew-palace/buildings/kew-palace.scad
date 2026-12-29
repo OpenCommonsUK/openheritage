@@ -137,7 +137,8 @@ on_front(MIDDLE) translate([0, 0.2, DOOR]) {
     intersection() { circle(0.75, $fn = 32); translate([-1, 0]) square([2, 1]); }
   }
 }
-material("weathered-stone") on_front(MIDDLE) box([-0.75, -0.02, DOOR - 0.05], [0.75, 0.4, DOOR + 0.02]);
+material("weathered-stone") on_front(MIDDLE) box([-0.75, -0.14, DOOR - 0.05], [0.75, 0.4, DOOR + 0.02]);
+on_front(MIDDLE) { material("dark-timber") box([-0.75, -0.12, DOOR + 0.02], [-0.02, 0, DOOR + 0.42]); material("shadow") box([-0.02, -0.12, DOOR + 0.02], [0.75, 0, DOOR + 0.42]); }
 // the moulded surround: a keystone, and flat strips with small brackets at each side
 on_front(MIDDLE) material(FRAME) { box([-0.14, -0.26, DOOR + 3.05], [0.14, 0, DOOR + 3.5]); for (s = [-1, 1]) box([s * 0.98 - 0.24, -0.24, DOOR + 2.16], [s * 0.98 + 0.24, 0, DOOR + 2.4]); }
 material("weathered-stone") for (i = [0 : 2]) on_front(MIDDLE) box([-1.5 - i * 0.3, -0.55 - i * 0.38, -0.3], [1.5 + i * 0.3, 0.3, DOOR - 0.03 - i * 0.17]);

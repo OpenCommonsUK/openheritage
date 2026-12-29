@@ -116,5 +116,5 @@ for (x = [-18 : 4 : 18]) translate([x, WIDE[0] - 5.4, 0]) { material(WALL) box([
 material("white-paint") box([-21.4, WIDE[1] - 0.1, -0.5], [20.6, 20.6, 10.1 - SEA]);
 material("lead") box([-21.6, WIDE[1], 10.05 - SEA], [20.8, 20.8, 10.2 - SEA]);
 // The broad path that runs along the front. How wide it is is judged from a photograph
-material("tarmac") box([LONG[0] - 4, WIDE[0] - 10, -0.7], [LONG[1] + 26, WIDE[0] - 6, -0.27]);
-material("tarmac") box([LONG[1] + 1, WIDE[0] - 6.1, -0.7], [LONG[1] + 26, WIDE[0] - 4.5, -0.27]);
+material("tarmac") box([LONG[0] - 4, WIDE[0] - 10, -0.7], [LONG[1] + 26, WIDE[0] - 6, -0.2]);
+material("tarmac") box([LONG[1] + 1, WIDE[0] - 6.1, -0.7], [LONG[1] + 26, WIDE[0] - 4.5, -0.2]);

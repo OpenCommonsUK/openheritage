@@ -996,12 +996,12 @@ const P = {
       g.clearRect(0, 0, n, n);
       const w = n / 4,
         h = n / 5;
-      g.lineWidth = 9;
+      g.lineWidth = 7;
       for (let r = -1; r < 11; r++)
         for (let c = -1; c < 5; c++) {
           const x = (c + (r % 2 ? 0.5 : 0)) * w,
             y = (r * h) / 2;
-          g.strokeStyle = shade('#b3b7b9', 0.72 + rnd() * 0.4);
+          g.strokeStyle = shade('#c9cdcf', 0.8 + rnd() * 0.35);
           g.beginPath();
           g.moveTo(x, y + h * 0.16);
           g.lineTo(x + w / 2, y - h * 0.16);

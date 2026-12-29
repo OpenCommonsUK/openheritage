@@ -37,7 +37,7 @@ part("parterre") {
 // The pebbles rise to the foot of the tall west hedge and round behind the pool, as the ground does
 module post(p, z) translate([p[0], p[1], LEVEL - 0.05]) cylinder(d = 0.02, h = z, $fn = 4);
 part("parterre") material("pebbles") {
-  hull() for (y = [-24.5, 12.5]) { post([-10.2, y], 0.05); post([-10.8, y], 0.2); post([-12.1, y], 0.6); }
+  hull() for (y = [-24.5, 12.5]) { post([-9.9, y], 0.05); post([-10.7, y], 0.3); post([-12.1, y], 0.6); }
   for (i = [0 : 3]) hull() for (p = [ROUND[i], ROUND[i + 1]]) { post([p[0] * 0.86, 12 + (p[1] - 12) * 0.88], 0.05); post(p, 0.5); }
 }
 // Brick steps up through the west hedge to the walk beside the sunken garden
