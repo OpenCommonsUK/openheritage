@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mute-swan",
+  "geometry": {"type": "Point", "coordinates": [-0.34227791, 51.40459813]},
+  "properties": {
+    "name": "Mute Swan",
+    "ele": 8.4,
+    "description": "A white painted pub between the Mitre and the Old Court House.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan and the roof. From a photograph: [the front](commons-62155392).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The right-hand end is taken to match the left"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "osm": "w491094529",
+    "photos": ["commons-62155392"]
+  },
+  "model": {"file": "mute-swan.scad", "turn": 45.0}
+}

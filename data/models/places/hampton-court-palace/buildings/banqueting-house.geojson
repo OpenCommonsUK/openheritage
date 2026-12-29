@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "banqueting-house",
+  "geometry": {"type": "Point", "coordinates": [-0.33871044, 51.40228975]},
+  "properties": {
+    "name": "Banqueting House",
+    "group": "Buildings",
+    "osm": "w128739752",
+    "listing": ["NHLE 1357714"],
+    "start_date": "1700~",
+    "ele": 8.0,
+    "description": "A small brick house with battlements above the Thames, built for William III in about 1700 for suppers after an evening in the gardens.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapet, the roof and the chimneys. From photographs: the windows and [the doorway towards the garden](commons-35694987), and [the river front](commons-50044621).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The river front is seen in only one photograph"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "view": {"center": [-0.33871044, 51.40228975], "zoom": 19, "pitch": 62, "bearing": 30},
+    "photos": ["commons-35694987", "commons-50044621", "commons-62715499"]
+  },
+  "model": {"file": "banqueting-house.scad", "turn": -50}
+}

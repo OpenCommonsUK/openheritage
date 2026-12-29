@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "home-park-north-gate",
+  "geometry": {"type": "Point", "coordinates": [-0.33348618, 51.40389977]},
+  "properties": {
+    "name": "North gate to Home Park",
+    "group": "Gardens",
+    "ele": 9.6,
+    "description": "One of a pair of iron gates between the Great Fountain Garden and Home Park, at the end of a walk that runs out from the palace.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From a photograph: [the ironwork](commons-128851361).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The ironwork is simplified"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "listing": ["NHLE 1357713"],
+    "view": {"center": [-0.333593, 51.403854], "zoom": 18.8, "pitch": 62, "bearing": 65},
+    "photos": ["commons-128851361"]
+  },
+  "model": {"file": "home-park-north-gate.scad", "turn": -8.6}
+}

@@ -1,0 +1,415 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "kitchen-garden",
+  "drawn_as_in": "2017",
+  "how": "The paths and the way the beds run are traced from the [laser survey](environment-agency-lidar). The beds are simplified, and what grows in each is a likely choice, because it changes every year.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "typical"},
+    "layout": {"basis": "typical"},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34030587, 51.40608814], [-0.33958683, 51.40593067], [-0.3399716, 51.40524334], [-0.34074896, 51.40543264], [-0.34030587, 51.40608814]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34030147, 51.40608241], [-0.34026281, 51.40604537], [-0.34064755, 51.40543424], [-0.34071403, 51.40542975], [-0.34030147, 51.40608241]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33960536, 51.40589758], [-0.33958921, 51.40592643], [-0.34029468, 51.40608093], [-0.34031083, 51.40605208], [-0.33960536, 51.40589758]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33997465, 51.40524877], [-0.33959463, 51.40592762], [-0.33965976, 51.40594188], [-0.34003977, 51.40526304], [-0.33997465, 51.40524877]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34069991, 51.40544952], [-0.34002565, 51.40528281], [-0.340038, 51.40526074], [-0.3407204, 51.40542924], [-0.34069991, 51.40544952]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34030567, 51.40535937], [-0.33996081, 51.40597542], [-0.33999337, 51.40598255], [-0.34033823, 51.4053665], [-0.34030567, 51.40535937]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33985227, 51.40559253], [-0.3398423, 51.40561035], [-0.34044738, 51.40574286], [-0.34045735, 51.40572504], [-0.33985227, 51.40559253]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34016339, 51.40568972], [-0.34014877, 51.40571583], [-0.34040819, 51.40577265], [-0.34042281, 51.40574653], [-0.34016339, 51.40568972]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "cabbage"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34014544, 51.40572177], [-0.34013082, 51.40574789], [-0.34038856, 51.40580433], [-0.34040318, 51.40577822], [-0.34014544, 51.40572177]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "kale"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.3401275, 51.40575383], [-0.34011288, 51.40577995], [-0.34036892, 51.40583602], [-0.34038354, 51.4058099], [-0.3401275, 51.40575383]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "currant"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34010955, 51.40578589], [-0.34009493, 51.405812], [-0.34034928, 51.40586771], [-0.3403639, 51.40584159], [-0.34010955, 51.40578589]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "lettuce"}, {"plant": "beetroot"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34009161, 51.40581794], [-0.34007699, 51.40584406], [-0.34032965, 51.40589939], [-0.34034427, 51.40587328], [-0.34009161, 51.40581794]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "squash"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34007366, 51.40585], [-0.34005904, 51.40587612], [-0.34031001, 51.40593108], [-0.34032463, 51.40590496], [-0.34007366, 51.40585]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "leek"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34005572, 51.40588206], [-0.3400411, 51.40590817], [-0.34029038, 51.40596276], [-0.34030499, 51.40593665], [-0.34005572, 51.40588206]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "chard"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34003777, 51.40591411], [-0.34002315, 51.40594023], [-0.34027074, 51.40599445], [-0.34028536, 51.40596833], [-0.34003777, 51.40591411]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "beetroot"}, {"plant": "leek"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a9",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34001983, 51.40594617], [-0.34000521, 51.40597229], [-0.3402511, 51.40602614], [-0.34026572, 51.40600002], [-0.34001983, 51.40594617]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "potato"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33985135, 51.40562138], [-0.33983673, 51.4056475], [-0.34010535, 51.40570633], [-0.34011997, 51.40568021], [-0.33985135, 51.40562138]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "currant"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33983341, 51.40565344], [-0.33981879, 51.40567955], [-0.34008741, 51.40573838], [-0.34010203, 51.40571227], [-0.33983341, 51.40565344]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "lettuce"}, {"plant": "beetroot"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33981546, 51.40568549], [-0.33980084, 51.40571161], [-0.34006946, 51.40577044], [-0.34008408, 51.40574432], [-0.33981546, 51.40568549]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "squash"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33979752, 51.40571755], [-0.3397829, 51.40574367], [-0.34005152, 51.4058025], [-0.34006614, 51.40577638], [-0.33979752, 51.40571755]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "leek"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33977957, 51.40574961], [-0.33976495, 51.40577572], [-0.34003357, 51.40583455], [-0.34004819, 51.40580844], [-0.33977957, 51.40574961]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "chard"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33976163, 51.40578166], [-0.33974701, 51.40580778], [-0.34001563, 51.40586661], [-0.34003025, 51.40584049], [-0.33976163, 51.40578166]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "beetroot"}, {"plant": "leek"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33974368, 51.40581372], [-0.33972906, 51.40583984], [-0.33999768, 51.40589866], [-0.3400123, 51.40587255], [-0.33974368, 51.40581372]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "potato"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33972574, 51.40584578], [-0.33971112, 51.40587189], [-0.33997974, 51.40593072], [-0.33999436, 51.4059046], [-0.33972574, 51.40584578]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "strawberry", "height": 0.2}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-b9",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33970779, 51.40587783], [-0.33969317, 51.40590395], [-0.33996179, 51.40596278], [-0.33997641, 51.40593666], [-0.33970779, 51.40587783]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "beans"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34033534, 51.40538254], [-0.34032125, 51.40540771], [-0.34061858, 51.40547283], [-0.34063268, 51.40544766], [-0.34033534, 51.40538254]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "squash"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34031792, 51.40541365], [-0.34030383, 51.40543883], [-0.34059953, 51.40550359], [-0.34061362, 51.40547841], [-0.34031792, 51.40541365]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "leek"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34030051, 51.40544477], [-0.34028641, 51.40546994], [-0.34058047, 51.40553434], [-0.34059456, 51.40550917], [-0.34030051, 51.40544477]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "chard"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34028309, 51.40547588], [-0.340269, 51.40550106], [-0.34056141, 51.40556509], [-0.3405755, 51.40553992], [-0.34028309, 51.40547588]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "beetroot"}, {"plant": "leek"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34026567, 51.405507], [-0.34025158, 51.40553217], [-0.34054235, 51.40559585], [-0.34055644, 51.40557067], [-0.34026567, 51.405507]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "potato"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34024826, 51.40553811], [-0.34023416, 51.40556328], [-0.34052329, 51.4056266], [-0.34053738, 51.40560143], [-0.34024826, 51.40553811]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "strawberry", "height": 0.2}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34023084, 51.40556922], [-0.34021675, 51.4055944], [-0.34050423, 51.40565736], [-0.34051833, 51.40563218], [-0.34023084, 51.40556922]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "beans"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34021342, 51.40560034], [-0.34019933, 51.40562551], [-0.34048518, 51.40568811], [-0.34049927, 51.40566294], [-0.34021342, 51.40560034]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "rhubarb"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-c9",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.340196, 51.40563145], [-0.34018191, 51.40565662], [-0.34046612, 51.40571886], [-0.34048021, 51.40569369], [-0.340196, 51.40563145]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "cabbage"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34002806, 51.40530572], [-0.34001344, 51.40533184], [-0.34028206, 51.40539066], [-0.34029668, 51.40536455], [-0.34002806, 51.40530572]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "chard"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.34001011, 51.40533778], [-0.33999549, 51.40536389], [-0.34026411, 51.40542272], [-0.34027873, 51.4053966], [-0.34001011, 51.40533778]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "beetroot"}, {"plant": "leek"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33999217, 51.40536983], [-0.33997755, 51.40539595], [-0.34024617, 51.40545478], [-0.34026079, 51.40542866], [-0.33999217, 51.40536983]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "potato"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33997422, 51.40540189], [-0.3399596, 51.405428], [-0.34022822, 51.40548683], [-0.34024284, 51.40546072], [-0.33997422, 51.40540189]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "strawberry", "height": 0.2}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33995628, 51.40543394], [-0.33994166, 51.40546006], [-0.34021028, 51.40551889], [-0.3402249, 51.40549277], [-0.33995628, 51.40543394]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "beans"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33993833, 51.405466], [-0.33992371, 51.40549212], [-0.34019233, 51.40555095], [-0.34020695, 51.40552483], [-0.33993833, 51.405466]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "rhubarb"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33992039, 51.40549806], [-0.33990577, 51.40552417], [-0.34017439, 51.405583], [-0.34018901, 51.40555689], [-0.33992039, 51.40549806]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "cabbage"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33990244, 51.40553011], [-0.33988782, 51.40555623], [-0.34015644, 51.40561506], [-0.34017106, 51.40558894], [-0.33990244, 51.40553011]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "kale"}], "layout": {"pattern": "rows", "spacing": 0.55, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-d9",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.3398845, 51.40556217], [-0.33986988, 51.40558829], [-0.3401385, 51.40564712], [-0.34015312, 51.405621], [-0.3398845, 51.40556217]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "currant"}], "layout": {"pattern": "rows", "spacing": 1.0, "bearing": 108}}
+    },
+    {
+      "type": "Feature",
+      "id": "low-fruit-east",
+      "geometry": {"type": "LineString", "coordinates": [[-0.34001466, 51.40528612], [-0.3396679, 51.40590556]]},
+      "properties": {"kind": "row", "plants": [{"plant": "cordon", "height": 1}], "layout": {"spacing": 1.6}}
+    },
+    {
+      "type": "Feature",
+      "id": "low-fruit-west",
+      "geometry": {"type": "LineString", "coordinates": [[-0.34026484, 51.40603629], [-0.34063737, 51.40544154]]},
+      "properties": {"kind": "row", "plants": [{"plant": "cordon", "height": 1}], "layout": {"spacing": 1.6}}
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lion-gate",
+  "geometry": {"type": "Point", "coordinates": [-0.33709702, 51.40634472]},
+  "properties": {
+    "name": "Lion Gates",
+    "group": "Buildings",
+    "ele": 10.6,
+    "description": "The way in from the north, beside the maze: two great stone piers with resting lions on top. They carry the letters A.R. for Queen Anne, but the iron gates between them are marked G.R., for a King George.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From photographs: [the piers and the lions](commons-14418977), and [the ironwork](commons-155193500).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The carving and the ironwork are simplified"},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "listing": ["NHLE 1065442"],
+    "start_date": "1700/1714",
+    "view": {"center": [-0.337099, 51.406296], "zoom": 18.6, "pitch": 62, "bearing": -8},
+    "photos": ["commons-14418977", "commons-155193500"]
+  },
+  "model": {"file": "lion-gate.scad", "turn": -7.8}
+}
