@@ -106,7 +106,10 @@ function ring(n, r, z, br, bz, o = 0) {
     ];
   });
 }
+// Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping'];
 const ASP = {
+  weeping: 1.7,
   round: 2.6,
   spreading: 2.2,
   birch: 3.6,
@@ -127,6 +130,7 @@ const BARE = {
   lime: { first: 0.27, leader: 0.9, limbs: 17, rise: 0.72, far: 'bare-tall', burr: true },
   goblet: { first: 0.3, leader: 0.42, limbs: 7, rise: 0.5, far: 'bare-round' },
   shrub: { first: 0, leader: 0.06, limbs: 9, rise: 0.7, far: 'bare-shrub' },
+  weeping: { first: 0.5, leader: 0.8, limbs: 12, rise: 0.12, far: 'bare-round' },
   spruce: { first: 0.12, leader: 0.94, limbs: 24, rise: 0.12, far: 'bare-tall' },
 };
 // The branches of a tree without its leaves. `wide` says how far the crown reaches at a height, from 0 to 1.
@@ -208,7 +212,64 @@ function bare(S, form, lod, wide, trunk) {
       spray(V(d.x * trunk * 0.7, d.y * trunk * 0.7, (first - 0.05 + rnd() * 0.13) * asp), d, 0.3 + rnd() * 0.14, 1.5);
     }
 }
+// A small tree whose shoots all hang from a low dome, as far as the ground. It has a trunk in the middle, which hardly shows.
+function weeping(lod) {
+  const S = new Shape(),
+    dome = (r) => 0.97 - 0.27 * r * r,
+    shoots = lod ? 40 : 170,
+    pieces = lod ? 3 : 5,
+    wide = lod ? 0.2 : 0.11;
+  if (lod < 2) S.tube([V(0, 0, -0.04), V(0.05, 0.02, 0.45), V(0, 0, 0.86)], 0.06, 0.03, lod ? 4 : 7);
+  bare(S, 'weeping', lod, () => 0.9, 0.06);
+  if (lod === 2) {
+    solid(
+      S,
+      [
+        [0.08, 0.95],
+        [0.45, 1],
+        [0.8, 0.8],
+        [0.96, 0.35],
+      ],
+      7,
+    );
+    return S;
+  }
+  for (let i = 0; i < shoots; i++) {
+    const r = ((i + 0.5) / shoots) ** 0.4 * (0.93 + rnd() * 0.1),
+      a = i * 2.4 + rnd() * 0.3,
+      d = V(Math.cos(a), Math.sin(a), 0),
+      top = dome(r) + rnd() * 0.03,
+      foot = r > 0.72 ? 0.03 + rnd() * rnd() * 0.45 : top - 0.25, // those inside aren't seen, so they are short
+      half = (top - foot) / pieces / 2;
+    for (let k = 0; k < pieces; k++) {
+      const z = top - half * (2 * k + 1),
+        out = r * (1 + 0.05 * Math.sin(k + i)),
+        turn = a + 1.57 + (rnd() - 0.5) * 1.4,
+        lean = k === 0 ? 0.5 : 0.1;
+      S.quad(
+        V(d.x * out, d.y * out, z),
+        V(Math.cos(turn) * wide, Math.sin(turn) * wide, 0),
+        V(-d.x * half * lean, -d.y * half * lean, half * 1.35),
+        V(d.x * 0.8, d.y * 0.8, 0.35 + 0.5 * (1 - r)).normalize(),
+        1,
+        Math.min(1, 0.45 + 0.6 * z) * (0.8 + rnd() * 0.2),
+      );
+    }
+    // The top is closed over with sprays that lie flat.
+    if (i % 2 === 0)
+      S.quad(
+        V(d.x * r, d.y * r, top),
+        V(-d.y * wide * 1.7, d.x * wide * 1.7, 0),
+        V(d.x * wide * 1.5, d.y * wide * 1.5, -0.5 * r * wide * 1.5),
+        V(d.x * 0.4 * r, d.y * 0.4 * r, 0.9).normalize(),
+        1,
+        0.95,
+      );
+  }
+  return S;
+}
 function tree(form, lod) {
+  if (form === 'weeping') return weeping(lod);
   const S = new Shape(),
     asp = ASP[form] || 2.5;
   if (form === 'spruce' || form === 'cedar') {
@@ -568,9 +629,9 @@ export async function loadPlants(opt, library) {
     }
     put(i, 8, t.bark || BARK, 255);
     const m = (9 * NT + i) * 4,
-      fi = J.forms.indexOf(t.form);
+      tall = TREES.includes(t.form);
     pal[m] = LEAF[t.leaf];
-    pal[m + 1] = fi < 10 || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : 0;
+    pal[m + 1] = tall || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : 0;
     pal[m + 2] =
       t.form === 'spike' || t.leaf === 'spire'
         ? t.id === 'echinops'
@@ -614,10 +675,10 @@ export async function loadPlants(opt, library) {
   for (let f = 0; f < NF; f++)
     for (let v = 0; v < 3; v++) {
       reseed(100 + f * 31 + v * 7);
-      const ls = f < 10 ? [0, 1, 2] : [0, 1];
+      const ls = TREES.includes(J.forms[f]) ? [0, 1, 2] : [0, 1];
       for (const l of ls) {
         reseed(100 + f * 31 + v * 7);
-        slots.push({ f, v, l, geo: (f < 10 ? tree : herb)(J.forms[f], l).geo(), n: 0, cap: 0 });
+        slots.push({ f, v, l, geo: (TREES.includes(J.forms[f]) ? tree : herb)(J.forms[f], l).geo(), n: 0, cap: 0 });
       }
     }
   const slot = new Map(slots.map((s) => [(s.f * 3 + s.v) * 3 + s.l, s]));
@@ -722,8 +783,8 @@ export async function loadPlants(opt, library) {
         for (const i of q.runs) {
           const fv = runs[i * 4 + 1],
             f = (fv / 3) | 0;
-          if (f >= 10 && e > opt.herb) continue;
-          const L_ = f >= 10 ? (e < opt.near * 1.1 ? 0 : 1) : l,
+          if (!TREES.includes(J.forms[f]) && e > opt.herb) continue;
+          const L_ = !TREES.includes(J.forms[f]) ? (e < opt.near * 1.1 ? 0 : 1) : l,
             k = fv * 3 + L_;
           take.push(k, i);
           want.set(k, (want.get(k) || 0) + runs[i * 4 + 3]);

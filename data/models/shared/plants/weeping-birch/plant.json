@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "vernacularName": "Weeping birch",
+  "scientificName": "Betula pendula 'Youngii'",
+  "group": "tree",
+  "form": "weeping",
+  "leaf": "fine",
+  "colours": {"spring": "#9cb052", "summer": "#74903f", "autumn": "#d6ae3e", "winter": null},
+  "bark": "#a59c8c"
+}
