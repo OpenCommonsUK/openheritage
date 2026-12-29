@@ -666,7 +666,7 @@ const P = {
       ]);
     },
   ],
-  fadedbrick: [
+  gardenbrick: [
     2.7,
     1.8,
     (g, n) => bricks(g, n, ['#9c6a52', '#8a5847', '#a67a62', '#79554a', '#93705e', '#a08672', '#a45c44'], '#a4937e', 24, 12),
@@ -1089,6 +1089,94 @@ const P = {
           g.beginPath();
           g.arc(n * 0.5 + a * n * 0.062, n * 0.16 + b * n * 0.042, n * 0.052, 0, 7);
         });
+    },
+  ],
+  limewashed: [2.7, 1.8, (g, n) => bricks(g, n, ['#a08070', '#957363', '#ad9484', '#8d6859', '#b5a192'], '#a99a8b', 24, 12)],
+  silvered: [
+    2,
+    2,
+    (g, n) => {
+      for (let i = 0; i < 10; i++) {
+        g.fillStyle = shade('#958b7b', 0.78 + rnd() * 0.38);
+        g.fillRect((i * n) / 10, 0, n / 10 + 1, n);
+        g.strokeStyle = 'rgba(60,52,42,.3)';
+        g.lineWidth = Math.max(1, n * 0.002);
+        for (let k = 0; k < 4; k++) {
+          const x = ((i + rnd()) * n) / 10;
+          g.beginPath();
+          g.moveTo(x, 0);
+          g.lineTo(x + (rnd() - 0.5) * n * 0.01, n);
+          g.stroke();
+        }
+        g.fillStyle = 'rgba(45,38,30,.55)';
+        g.fillRect((i * n) / 10, 0, n * 0.006, n);
+      }
+    },
+  ],
+  stoneslate: [3.6, 3.6, (g, n) => slates(g, n, '#6c675f', 10, 7)],
+  darkenedstone: [2.8, 2.8, (g, n) => blocks(g, n, ['#8d8370', '#7e7565', '#978b75', '#6f685b', '#8a7d69'], 8, 4)],
+  navydoor: [
+    'bay',
+    0,
+    (g, n) => {
+      g.fillStyle = '#26384a';
+      g.fillRect(0, 0, n, n);
+      for (const [x, y, w, h] of [
+        [0.12, 0.06, 0.32, 0.22],
+        [0.56, 0.06, 0.32, 0.22],
+        [0.12, 0.34, 0.32, 0.3],
+        [0.56, 0.34, 0.32, 0.3],
+        [0.12, 0.7, 0.32, 0.22],
+        [0.56, 0.7, 0.32, 0.22],
+      ]) {
+        g.fillStyle = '#1f2f3f';
+        g.fillRect(x * n, y * n, w * n, h * n);
+        g.strokeStyle = 'rgba(255,255,255,.16)';
+        g.lineWidth = 4;
+        g.strokeRect(x * n, y * n, w * n, h * n);
+      }
+      g.fillStyle = '#c9b46a';
+      g.beginPath();
+      g.arc(n * 0.9, n * 0.55, 9, 0, 7);
+      g.fill();
+    },
+  ],
+  blackclock: [
+    'bay',
+    0,
+    (g, n) => {
+      g.fillStyle = '#efece2';
+      g.fillRect(0, 0, n, n);
+      g.save();
+      g.translate(n / 2, n / 2);
+      g.fillStyle = '#17191b';
+      g.beginPath();
+      g.arc(0, 0, n * 0.49, 0, 7);
+      g.fill();
+      g.strokeStyle = '#efece2';
+      g.lineWidth = n * 0.17;
+      g.beginPath();
+      g.arc(0, 0, n * 0.375, 0, 7);
+      g.stroke();
+      g.fillStyle = '#17191b';
+      for (let i = 0; i < 12; i++) {
+        g.rotate(Math.PI / 6);
+        // The hours in Roman numerals, too small to read, as strokes
+        for (const x of i % 3 === 2 ? [-0.036, 0, 0.036] : [-0.02, 0.02]) g.fillRect((x - 0.009) * n, -0.445 * n, 0.018 * n, 0.14 * n);
+      }
+      g.strokeStyle = '#d9b64a';
+      g.lineCap = 'round';
+      for (const [a, l, w] of [
+        [-1.05, 0.22, 0.03],
+        [0.55, 0.36, 0.022],
+      ]) {
+        g.lineWidth = w * n;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(Math.sin(a) * l * n, -Math.cos(a) * l * n);
+        g.stroke();
+      }
+      g.restore();
     },
   ],
   paving: [3, 3, (g, n) => ashlar(g, n, '#a8a294', 5, 4, 0.9)],

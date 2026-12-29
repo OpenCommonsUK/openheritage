@@ -467,7 +467,7 @@ class Mesh:
         return (
             np.array(self.points, "f8").reshape(-1, 3, 3),
             np.array(self.uvs, "f8").reshape(-1, 3, 2),
-            np.array(self.materials, "u1"),
+            np.array(self.materials, "u2"),
             np.array(self.features, "u2"),
         )
 

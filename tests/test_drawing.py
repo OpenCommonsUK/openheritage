@@ -1,3 +1,4 @@
+import base64
 import json
 import subprocess
 from itertools import pairwise
@@ -157,6 +158,9 @@ def test_the_map_is_told_which_features_are_rounded(tmp_path):
     scene.mesh.face(corners, "bare-rock", None, np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]]))
     model = json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
     assert [model["ids"][i] for i in model["rounded"]] == ["stone"]
+    materials = scene.place.library.materials
+    assert model["mats"] == [paint(materials[name]) for name in ("ashlar", "bare-rock")], "and only gets what is drawn"
+    assert list(base64.b64decode(model["mat"])) == [0, 1]
 
 
 def test_starting_from_an_outline_fits_it():

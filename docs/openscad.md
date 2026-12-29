@@ -197,6 +197,7 @@ A square bar between two points in the air, each [x, y, z].
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `basalt` | Sawn basalt, dark grey |
+| `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |
 | `blue-paint` | Light blue painted iron |
 | `brick` | Red brick with pale mortar |
@@ -218,11 +219,12 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-timber` | Dark stained timber |
+| `darkened-stone` | Sandstone blocks, darkened by soot and weather |
 | `deep-blue-paint` | Deep blue painted wood or iron |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
-| `faded-brick` | Old brick, faded and stained, as in a garden wall |
 | `flint` | Flint cobbles laid in rows in brown mortar |
+| `garden-brick` | Old brick, faded and stained, as in a garden wall |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `gold-leaf` | Gilded metal or carving |
 | `gold-paint` | Gold leaf or gold paint, for details |
@@ -238,11 +240,13 @@ A square bar between two points in the air, each [x, y, z].
 | `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
+| `limewashed-brick` | Old brick with worn white limewash on it |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
 | `marble` | White marble that has been outdoors, for a statue or a fountain |
 | `maroon-paint` | Dark red painted timber |
 | `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
+| `navy-door` | Dark blue panelled door. Stretched once over the opening |
 | `old-brick` | Old dark red and brown brick with pale mortar |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
@@ -257,11 +261,13 @@ A square bar between two points in the air, each [x, y, z].
 | `sash-window` | White sash window. Stretched once over the opening |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
+| `silvered-timber` | Upright timber boards that the weather has turned grey |
 | `slate` | Grey roof slates |
 | `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
 | `steetley-stone` | Cream limestone blocks |
 | `stone` | Pale building stone in courses |
+| `stone-slate` | Thick stone roof slates, grey brown and laid in wide courses |
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
