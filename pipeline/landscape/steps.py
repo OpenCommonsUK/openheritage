@@ -84,7 +84,7 @@ STEPS = {
         after=("fetch", "satellite", "country", "laser", "ground"),
         settings=("water", "sea", "jumps"),
         files=("gardens/*", "rocks.geojson", "buildings/*"),
-        code=("gardens", "ground", "rocks", "cliffs", "jumps", "../outline"),
+        code=("gardens", "ground", "rocks", "cliffs", "jumps", "roads", "../outline"),
     ),
     "rocks": Step(
         "find the height and colour of every stone, and of the cliffs",
