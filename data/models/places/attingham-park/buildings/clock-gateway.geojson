@@ -9,7 +9,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "ele": 48.6,

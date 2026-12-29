@@ -205,12 +205,14 @@ A square bar between two points in the air, each [x, y, z].
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
+| `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `mixed-sandstone` | Purplish red and grey sandstone blocks, mixed together and weathered |
 | `paving` | Stone paving |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |

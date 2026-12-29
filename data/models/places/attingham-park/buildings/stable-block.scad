@@ -17,11 +17,12 @@ CORNERS = [[[-24.9, -34.1], [-17.3, -26]], [[15.2, -34.1], [22.9, -26]], [[-24.4
 CORNER_WALL = 7.3;
 CORNER_TOP = 8.8;
 // The pavilion in the middle of the south front.
-GATE = [[-6.3, -34.3], [4.9, -25.4]];
+GATE = [[-5.6, -34.3], [4.9, -25.4]];
 GATE_WALL = 8;
+GATE_ARCH = [-0.35, 3.1, 5.1];   // its middle, width and height, from a photograph
 GATE_ROOF = 6.6;
 // The higher house in the middle of the east range, facing the drive.
-HOUSE = [[15, -12.6], [23.5, 12.4]];
+HOUSE = [[15, -12.6], [23.5, 15.2]];
 HOUSE_EAVES = 6.6;
 HOUSE_RIDGE = 8.35;
 HOUSE_PORCH = [[21, -5.2], [25.9, 5.2]];
@@ -33,13 +34,16 @@ COACH_RIDGE = 6.4;
 COACH_MIDDLE = [[22, 13.9], [28.5, 20.5]];
 COACH_MIDDLE_WALL = 8;
 COACH_MIDDLE_ROOF = 6.8;
-// The low modern room against the east side, and the glazed one in the yard.
+// The low modern room against the east side, and the parasols in the yard.
 LOW = [[22.4, -26.8], [34.2, -9]];
 LOW_TOP = 3.5;
-GLAZED = [[7.9, 3], [15.2, 14.2]];
-GLAZED_LOW = 2.3;
-GLAZED_TOP = 3;
-STONE = "ashlar";
+PARASOLS = [[7.9, 3], [15.2, 14.2]];
+PARASOL_LOW = 2.3;
+PARASOL_TOP = 3;
+STONE = "grinshill-stone";
+// The house's front to the yard, from a photograph: four arches and windows on each side of a stone middle with a gable.
+ARCADE = 2.7;                    // from one arch to the next
+MIDDLE_HALF = 2.9;
 
 function middle(a, b) = (a + b) / 2;
 
@@ -58,11 +62,31 @@ module parapet(from, to, low, high, thick = 0.4) difference() {
   box([from[0] + thick, from[1] + thick, low - 1], [to[0] - thick, to[1] - thick, high + 1]);
 }
 
+// Windows of the yard, seen from a wall that `stand` has turned.
+module yard_window(x, sill, size) translate([x, 0, sill]) opening("flat", size[0], size[1], fill = "sash-window", sides = "brick", sill = STONE);
+
 module ranges() {
-  house([WEST + 0.3, SOUTH], [EAST, YARD[0][1]], EAVES, RIDGE, "brick", "slate", along = "x", overhang = 0.12);
-  house([WEST + 0.3, YARD[1][1]], [EAST, NORTH], EAVES, RIDGE - 0.1, "brick", "slate", along = "x", overhang = 0.12);
-  house([WEST + 0.3, SOUTH + 3], [YARD[0][0], NORTH - 3], EAVES, RIDGE, "brick", "slate", along = "y", overhang = 0.12);
-  house([YARD[1][0], SOUTH + 3], [EAST, NORTH - 3], EAVES, RIDGE, "brick", "slate", along = "y", overhang = 0.12);
+  openings() {
+    union() {
+      house([WEST + 0.3, SOUTH], [EAST, YARD[0][1]], EAVES, RIDGE, "brick", "slate", along = "x", overhang = 0.12);
+      house([WEST + 0.3, YARD[1][1]], [EAST, NORTH], EAVES, RIDGE - 0.1, "brick", "slate", along = "x", overhang = 0.12);
+      house([WEST + 0.3, SOUTH + 3], [YARD[0][0], NORTH - 3], EAVES, RIDGE, "brick", "slate", along = "y", overhang = 0.12);
+      house([YARD[1][0], SOUTH + 3], [EAST, NORTH - 3], EAVES, RIDGE, "brick", "slate", along = "y", overhang = 0.12);
+    }
+    translate([GATE_ARCH[0], GATE[1][1], -0.02]) rotate(180) opening("round", GATE_ARCH[1], GATE_ARCH[2], depth = 12, sides = STONE);
+    // The south side of the yard has two rows of windows, and the west side one row of tall ones.
+    for (x = [7.4, 10.7, 14, -8.1, -11.4, -14.7]) translate([x, YARD[0][1], 0]) rotate(180) {
+      yard_window(0, 1.2, [1.1, 1.6]);
+      yard_window(0, 3.85, [1.1, 1]);
+    }
+    for (i = [0 : 15]) translate([YARD[0][0], -24.4 + 3.3 * i, 0]) rotate(90) yard_window(0, 1.1, [0.95, 2.6]);
+    for (y = [-14.8, -18.1, -21.4, -24.7]) translate([YARD[1][0], y, 0]) rotate(-90) {
+      yard_window(0, 1.2, [1.1, 1.6]);
+      yard_window(0, 3.85, [1.1, 1]);
+    }
+  }
+  material(STONE) box([WEST + 2, YARD[0][1] - 0.1, 3.45], [EAST - 2, YARD[0][1] + 0.05, 3.6]);
+  material(STONE) box([YARD[1][0] - 0.05, YARD[0][1], 3.45], [YARD[1][0] + 0.1, HOUSE[0][1], 3.6]);
   // The middle of the west side stands up in a parapet.
   material("brick") box([WEST - 0.1, -3.3, -0.5], [WEST + 1.2, 5, RIDGE + 0.05]);
   material("slate") box([WEST + 1, -3.1, EAVES], [WEST + 4.2, 4.8, RIDGE - 0.1]);
@@ -73,16 +97,59 @@ module corners() for (c = CORNERS) {
   hipped(c[0], c[1], CORNER_WALL, CORNER_TOP);
 }
 module gate() {
-  material("brick") box([GATE[0][0], GATE[0][1], -0.5], [GATE[1][0], GATE[1][1], GATE_ROOF]);
+  openings() {
+    material("brick") box([GATE[0][0], GATE[0][1], -0.5], [GATE[1][0], GATE[1][1], GATE_ROOF]);
+    translate([GATE_ARCH[0], GATE[1][1], -0.02]) rotate(180) opening("round", GATE_ARCH[1], GATE_ARCH[2], depth = 12, sides = STONE, ring = STONE, ring_width = 0.4);
+    for (x = [-3.9, 3.2]) translate([x, GATE[1][1], 0]) rotate(180) {
+      yard_window(0, 1.2, [1.1, 1.6]);
+      yard_window(0, 4.4, [1.1, 1.2]);
+    }
+  }
+  // Ironwork in the head of the arch, like the ribs of a fan.
+  material("black-iron") translate([GATE_ARCH[0], GATE[1][1] - 1, GATE_ARCH[2] - GATE_ARCH[1] / 2]) {
+    bar([-GATE_ARCH[1] / 2, 0, 0], [GATE_ARCH[1] / 2, 0, 0], 0.1);
+    for (a = [15 : 15 : 165]) bar([0.35 * cos(a), 0, 0.35 * sin(a)], [1.55 * cos(a), 0, 1.55 * sin(a)], 0.035);
+    for (q = [0.35, 0.95], a = [0 : 15 : 165]) bar(q * [cos(a), 0, sin(a)], q * [cos(a + 15), 0, sin(a + 15)], 0.035);
+  }
+  material(STONE) {
+    box([GATE[0][0] - 0.05, GATE[1][1] - 0.1, 3.45], [GATE_ARCH[0] - 1.9, GATE[1][1] + 0.05, 3.6]);
+    box([GATE_ARCH[0] + 1.9, GATE[1][1] - 0.1, 3.45], [GATE[1][0] + 0.05, GATE[1][1] + 0.05, 3.6]);
+    box([GATE[0][0] - 0.2, GATE[0][1] - 0.2, GATE_ROOF - 0.15], [GATE[1][0] + 0.2, GATE[1][1] + 0.2, GATE_ROOF + 0.1]);
+  }
   material("lead") box([GATE[0][0] + 0.2, GATE[0][1] + 0.2, GATE_ROOF - 0.1], [GATE[1][0] - 0.2, GATE[1][1] - 0.2, GATE_ROOF + 0.02]);
   material(STONE) parapet(GATE[0], GATE[1], GATE_ROOF - 0.8, GATE_WALL);
 }
 module east_house() {
-  material("brick") box([HOUSE[0][0], HOUSE[0][1], -0.5], [HOUSE[1][0], HOUSE[1][1], HOUSE_EAVES]);
+  middle = middle(HOUSE[0][1], HOUSE[1][1]);
+  bays = [for (side = [-1, 1], i = [0.5 : 3.5]) side * (MIDDLE_HALF + 0.05 + i * ARCADE)];
+  openings() {
+    union() {
+      material("brick") box([HOUSE[0][0], HOUSE[0][1], -0.5], [HOUSE[1][0], HOUSE[1][1], HOUSE_EAVES]);
+      material(STONE) box([HOUSE[0][0] - 0.06, HOUSE[0][1], -0.5], [HOUSE[0][0] + 1.5, HOUSE[1][1], 4.45]);
+      material(STONE) translate([HOUSE[0][0], middle, 0]) rotate(-90) slab(2, 0.3)
+        polygon([[-MIDDLE_HALF, -0.5], [MIDDLE_HALF, -0.5], [MIDDLE_HALF, 6.45], [0, 7.75], [-MIDDLE_HALF, 6.45]]);
+    }
+    for (y = bays) translate([HOUSE[0][0] - 0.06, middle + y, 0]) rotate(-90) {
+      opening("round", 1.95, 3.95, depth = 0.35, fill = "weathered-sandstone", sides = STONE);
+      translate([0, 0, 4.85]) opening("flat", 1, 1.3, fill = "sash-window", sides = "brick", sill = STONE);
+    }
+    translate([HOUSE[0][0] - 0.3, middle, 0]) rotate(-90) opening("round", 3.7, 5.2, depth = 0.6, fill = "weathered-sandstone", sides = STONE);
+  }
+  // Each arch is glazed below, up to where it begins to curve.
+  for (y = bays) material("shadow") box([HOUSE[0][0] + 0.1, middle + y - 0.97, -0.3], [HOUSE[0][0] + 0.4, middle + y + 0.97, 2.75]);
+  material("shadow") box([HOUSE[0][0] + 0.1, middle - 1.1, -0.3], [HOUSE[0][0] + 0.4, middle + 1.1, 2.6]);
+  material(STONE) {
+    for (y = [-MIDDLE_HALF - 0.05, 1.85]) box([HOUSE[0][0] - 0.36, middle + y, 2.95], [HOUSE[0][0], middle + y + MIDDLE_HALF - 1.8, 3.2]);
+    box([HOUSE[0][0] - 0.14, HOUSE[0][1], 4.4], [HOUSE[0][0] + 0.1, HOUSE[1][1], 4.6]);
+    // The edges of the gable.
+    translate([HOUSE[0][0], middle, 0]) rotate(-90) slab(3.5, 0.5) polygon([[-MIDDLE_HALF - 0.35, 6.4], [-MIDDLE_HALF - 0.35, 6.65], [0, 8.1], [MIDDLE_HALF + 0.35, 6.65], [MIDDLE_HALF + 0.35, 6.4],
+      [MIDDLE_HALF - 0.5, 6.4], [0, 7.7], [-MIDDLE_HALF + 0.5, 6.4]]);
+    box([HOUSE[0][0] - 0.25, HOUSE[0][1] - 0.1, HOUSE_EAVES - 0.25], [HOUSE[0][0] + 0.1, HOUSE[1][1] + 0.1, HOUSE_EAVES]);
+  }
   hipped([HOUSE[0][0] - 0.1, HOUSE[0][1] - 0.1], [HOUSE[1][0] + 0.1, HOUSE[1][1] + 0.1], HOUSE_EAVES, HOUSE_RIDGE, "y");
   material("brick") box([HOUSE_PORCH[0][0], HOUSE_PORCH[0][1], -0.5], [HOUSE_PORCH[1][0], HOUSE_PORCH[1][1], HOUSE_PORCH_TOP]);
   material("lead") box([HOUSE_PORCH[0][0], HOUSE_PORCH[0][1] + 0.2, HOUSE_PORCH_TOP - 0.1], [HOUSE_PORCH[1][0] - 0.2, HOUSE_PORCH[1][1] - 0.2, HOUSE_PORCH_TOP + 0.03]);
-  for (c = [[19.2, -1.5], [19.2, 2.4], [19.2, -12.7], [19.2, 14.5]]) translate([c[0], c[1], HOUSE_EAVES]) chimney([1.7, 0.8], abs(c[1]) < 5 ? 3 : 2.4, pots = 2);
+  for (c = [[19.2, -1.5], [19.2, 2.4], [19.2, -12.7], [19.2, 14.5]]) translate([c[0], c[1], HOUSE_EAVES]) chimney([1.7, 0.8], abs(c[1]) < 5 ? 3 : 2.4, stone = STONE, pots = 0);
 }
 module coach_house() {
   house(COACH[0], COACH[1], COACH_EAVES, COACH_RIDGE, "brick", "slate", along = "y", overhang = 0.1);
@@ -94,9 +161,13 @@ module coach_house() {
 module low_rooms() {
   material("brick") box([LOW[0][0], LOW[0][1], -0.5], [LOW[1][0], LOW[1][1], LOW_TOP - 0.1]);
   material("lead") box([LOW[0][0], LOW[0][1] - 0.1, LOW_TOP - 0.2], [LOW[1][0] + 0.1, LOW[1][1] + 0.1, LOW_TOP]);
-  material("glass") hull() {
-    box([GLAZED[0][0], GLAZED[0][1], -0.8], [GLAZED[1][0], GLAZED[1][1], GLAZED_LOW]);
-    box([11.2, GLAZED[0][1], 0], [11.6, GLAZED[1][1], GLAZED_TOP]);
+  // Two big square parasols over the cafe's tables.
+  for (y = [PARASOLS[0][1] + 2.8, PARASOLS[1][1] - 2.8]) translate([11.4, y, 0]) {
+    material("cladding") hull() {
+      box([-3.1, -2.7, PARASOL_LOW], [3.1, 2.7, PARASOL_LOW + 0.05]);
+      box([-0.1, -0.1, PARASOL_TOP], [0.1, 0.1, PARASOL_TOP + 0.05]);
+    }
+    material("black-iron") box([-0.05, -0.05, -0.5], [0.05, 0.05, PARASOL_LOW]);
   }
 }
 

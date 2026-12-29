@@ -26,6 +26,21 @@
     },
     {
       "type": "Feature",
+      "id": "mansion-lawns",
+      "geometry": {"type": "Point", "coordinates": [-2.66712942, 52.68463902]},
+      "properties": {
+        "name": "Lawns and Drives",
+        "group": "Gardens",
+        "description": "Gravel drives meet in a round forecourt at the front steps, with mown grass between them. Behind the house, the drive goes round an oval lawn.",
+        "how": "The drives and the oval lawn are from OpenStreetMap, and their widths from an aerial photograph.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "photos": ["commons-5037311"],
+        "label_height": 2,
+        "view": {"center": [-2.66712942, 52.68463902], "zoom": 17.6, "pitch": 55, "bearing": 358}
+      }
+    },
+    {
+      "type": "Feature",
       "id": "walled-garden",
       "geometry": {"type": "Point", "coordinates": [-2.67302866, 52.68923543]},
       "properties": {

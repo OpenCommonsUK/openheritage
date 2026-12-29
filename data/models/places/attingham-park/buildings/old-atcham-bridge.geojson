@@ -10,7 +10,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side, drawn like the south. The rest is from photographs"},
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },

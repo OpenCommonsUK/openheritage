@@ -6,16 +6,17 @@
 use <openheritage-1.scad>
 
 // The main house, which is a U with its open side to the courtyard.
-WALL_X = 20.15;
-FRONT = -18.0;
-BACK = 12.8;
+WALL_X = 19.6;
+FRONT = -17.6;
+BACK = 12.4;
+EAVES_OUT = 1.05;        // how far the cornice stands out
 COURT_X = 7.9;           // inside the U
 COURT_Y = 2.0;           // back of the picture gallery
 CORNICE = 15.5;
 PARAPET = 16.2;
 RIDGE = 17.5;            // a ring, half way over each side of the U
 // The portico.
-PORTICO_X = 6.35;
+PORTICO_X = 5.75;
 PORTICO_Y = -22.3;
 FLOOR = 1.5;             // of the portico
 PORTICO_RIDGE = 18.1;
@@ -37,7 +38,16 @@ PAVILION_CORNICE = 9.0;
 PAVILION_TOP = 9.85;
 PAVILION_RIDGE = 10.55;
 COURT_GROUND = -2.0;
-STONE = "ashlar";
+STONE = "grinshill-stone";
+// The front, from photographs. Its eleven windows and the four columns between them are evenly spaced.
+BAY = 3.44;
+SILLS = [1.55, 8, 12.25];        // the three rows of windows, and their sizes
+WINDOWS = [[1.75, 3.95], [1.5, 2.4], [1.5, 1.3]];
+PIPES = 3.5 * BAY;               // the iron rainwater pipes
+// The side towards the courtyard, from a photograph. Heights are above the courtyard.
+COURT_FRONT = 32.6;
+COURT_HALF = 15.4;
+COURT_WINDOWS = [5.3, 8.85, 12.4];
 
 module mirrored() for (side = [0, 1]) mirror([side, 0, 0]) children();
 
@@ -75,8 +85,19 @@ module column(height, r) material(STONE) {
   box([-r * 1.35, -r * 1.2, height - r * 0.5], [r * 1.35, r * 1.2, height]);
 }
 
+// Windows in a row along a wall that stands from [0, 0]: each of `at` is a distance along it.
+module windows(at, sill, size, hood = false) for (x = at) translate([x, 0, sill]) {
+  opening("flat", size[0], size[1], depth = 0.2, fill = "sash-window", sides = STONE, ring = hood ? STONE : undef, ring_width = 0.24, proud = 0.06);
+}
+module hoods(at, sill, size) material(STONE) for (x = at) {
+  box([x - size[0] / 2 - 0.42, -0.3, sill + size[1] + 0.42], [x + size[0] / 2 + 0.42, 0.1, sill + size[1] + 0.58]);
+  box([x - size[0] / 2 - 0.3, -0.16, sill + size[1] + 0.22], [x + size[0] / 2 + 0.3, 0.1, sill + size[1] + 0.43]);
+}
+
 module house_plan() difference() {
-  translate([-WALL_X, FRONT]) square([2 * WALL_X, BACK - FRONT]);
+  // Each arm of the U has its corners cut off at the end.
+  polygon([for (side = [-1, 1]) let (end = [[7.9, BACK - 2.4], [10.5, BACK], [17.2, BACK], [WALL_X, BACK - 2.4], [WALL_X, FRONT]])
+    for (i = side < 0 ? [0 : 4] : [4 : -1 : 0]) [side * end[i][0], end[i][1]]]);
   translate([-COURT_X, COURT_Y - 0.1]) square([2 * COURT_X, BACK]);
   translate([GALLERY[0][0], GALLERY[0][1]]) square([GALLERY[1][0] - GALLERY[0][0], GALLERY[1][1] - GALLERY[0][1]]);
 }
@@ -94,11 +115,42 @@ module slope(from, to, along, hip_from, hip_to) material("slate") {
 }
 
 module main_walls() {
-  material(STONE) translate([0, 0, -2.6]) linear_extrude(CORNICE + 2.6) house_plan();
+  outer = [for (side = [-1, 1], i = [2 : 5]) side * i * BAY + WALL_X];
+  inner = [WALL_X - BAY, WALL_X + BAY];
+  openings() {
+    material(STONE) translate([0, 0, -2.6]) linear_extrude(CORNICE + 2.6) house_plan();
+    translate([-WALL_X, FRONT, 0]) {
+      windows(outer, SILLS[0], WINDOWS[0], hood = true);
+      windows(inner, SILLS[0] + 0.1, [1.5, 3.1]);
+    }
+    translate([-WALL_X, FRONT, 0]) windows(concat(outer, inner, [WALL_X]), SILLS[1], WINDOWS[1]);
+    translate([-WALL_X, FRONT, 0]) windows(concat(outer, inner, [WALL_X]), SILLS[2], WINDOWS[2]);
+    translate([0, FRONT, FLOOR]) opening("round", 1.4, 4.1, depth = 0.4, fill = "shadow", sides = STONE, ring = STONE, ring_width = 0.24, proud = 0.1);
+    // The half-round windows of the basement.
+    translate([-WALL_X, FRONT, 0]) for (x = outer) translate([x, 0, 0.05])
+      opening("round", 1.35, 0.68, depth = 0.25, fill = "shadow", sides = STONE, ring = STONE, ring_width = 0.2, proud = 0.06);
+  }
+  translate([-WALL_X, FRONT, 0]) hoods(outer, SILLS[0], WINDOWS[0]);
+  // The fanlight over the door, and plain panels over the windows beside it.
+  material("white-paint") translate([0, FRONT + 0.3, FLOOR]) {
+    box([-0.7, -0.06, 2.9], [0.7, 0.1, 3.02]);
+    for (a = [30 : 30 : 150]) bar([0, 0, 3.3], [0.72 * cos(a), 0, 3.4 + 0.72 * sin(a)], 0.05);
+  }
+  material(STONE) for (side = [-1, 1]) box([side * BAY - 0.75, FRONT - 0.05, 6.1], [side * BAY + 0.75, FRONT + 0.1, 6.8]);
+  for (side = [-1, 1]) material("black-iron") {
+    translate([side * PIPES, FRONT - 0.12, 0]) cylinder(r = 0.075, h = 13.4, $fn = 8);
+    hull() {
+      box([side * PIPES - 0.24, FRONT - 0.34, 13.7], [side * PIPES + 0.24, FRONT + 0.05, 14.1]);
+      box([side * PIPES - 0.1, FRONT - 0.2, 13.3], [side * PIPES + 0.1, FRONT + 0.05, 13.4]);
+    }
+  }
   material(STONE) {
     band(FLOOR - 0.25, FLOOR, 0.1);
-    band(CORNICE - 0.5, CORNICE - 0.22, 0.25);
-    band(CORNICE - 0.23, CORNICE, 0.5);
+    band(SILLS[1] - 0.22, SILLS[1], 0.1);
+    band(SILLS[2] - 0.18, SILLS[2], 0.08);
+    band(CORNICE - 1.15, CORNICE - 0.95, 0.1);
+    band(CORNICE - 0.6, CORNICE - 0.38, 0.35);
+    band(CORNICE - 0.39, CORNICE - 0.05, EAVES_OUT);
     difference() {
       band(CORNICE - 0.1, PARAPET, 0);
       translate([0, 0, CORNICE - 0.2]) linear_extrude(3) offset(delta = -0.45) house_plan();
@@ -106,8 +158,9 @@ module main_walls() {
   }
 }
 module main_roof() {
-  slope([-WALL_X + 0.9, FRONT + 0.9], [WALL_X - 0.9, FRONT + 8.9], "x", 4, 4);
-  mirrored() slope([-WALL_X + 0.9, FRONT + 0.9], [-COURT_X - 3.4, BACK - 0.7], "y", 4, 4);
+  slope([-WALL_X + 0.55, FRONT + 0.5], [WALL_X - 0.55, FRONT + 8.5], "x", 4, 4);
+  mirrored() slope([-WALL_X + 0.55, FRONT + 0.5], [-COURT_X - 3.4, BACK - 0.5], "y", 4, 4);
+  material("lead") band(CORNICE - 0.06, CORNICE + 0.02, EAVES_OUT + 0.03);
   material("lead") translate([0, 0, CORNICE - 0.4]) linear_extrude(0.25) offset(delta = -0.4) house_plan();
   // Chimneys, where the laser found them.
   for (c = [[-14.6, -8.4, 2.6, 1], [14.6, -8.4, 2.6, 1], [-14.4, 1.3, 2.8, 1.2], [14.6, 1.3, 2.8, 1.2], [-14.4, 5, 2.8, 1.2], [14.6, 5.2, 2.8, 1.2],
@@ -115,30 +168,52 @@ module main_roof() {
     translate([c[0], c[1], PARAPET - 0.8]) chimney([c[2], c[3]], 3.6, stone = STONE, pots = 0);
 }
 
+// Railings along a line of points, each [x, y, the height of their foot].
+module railing(line) material("black-iron") for (i = [0 : len(line) - 2]) {
+  a = line[i];
+  b = line[i + 1];
+  n = max(1, round(norm(b - a) / 0.3));
+  for (up = [0.12, 0.98]) bar(a + [0, 0, up], b + [0, 0, up], 0.045);
+  for (k = [0 : n]) let (p = a + (b - a) * k / n) bar(p, p + [0, 0, 1], k == 0 ? 0.05 : 0.025);
+}
+
 module portico() {
-  // A floor on a plain base, with steps up to it from the front.
-  material(STONE) {
-    box([-PORTICO_X - 0.35, PORTICO_Y, -0.6], [PORTICO_X + 0.35, FRONT + 0.1, FLOOR]);
-    for (i = [0 : 7]) box([-PORTICO_X + 0.9, PORTICO_Y - 0.36 * (8 - i), -0.5], [PORTICO_X - 0.9, PORTICO_Y + 0.1, FLOOR * (i + 1) / 9]);
-  }
+  // A floor on a plain base, with curved steps down from both of its sides. There are none in front.
+  foot = PORTICO_X + 0.35;
+  deep = FRONT - PORTICO_Y;
+  material(STONE) box([-foot, PORTICO_Y, -0.6], [foot, FRONT + 0.1, FLOOR]);
+  material(STONE) box([-foot - 0.08, PORTICO_Y - 0.08, FLOOR - 0.2], [foot + 0.08, FRONT + 0.1, FLOOR + 0.02]);
+  STEPS = 8;
+  mirrored() material(STONE) translate([foot, FRONT, 0]) for (i = [1 : STEPS])
+    intersection() {
+      translate([0, 0, -0.5]) cylinder(r = 0.7 + (deep - 0.8) * i / STEPS, h = 0.5 + FLOOR * (STEPS + 1 - i) / (STEPS + 1), $fn = 48);
+      box([-0.1, -9, -1], [9, 0.1, 3]);
+    }
+  // Black iron railings along the front, and round the outside of the steps.
+  railing([[-foot, PORTICO_Y + 0.1, FLOOR], [foot, PORTICO_Y + 0.1, FLOOR]]);
+  mirrored() railing([for (i = [0 : 6]) let (a = 90 * i / 6) [foot + (deep - 0.15) * sin(a), FRONT - (deep - 0.15) * cos(a), FLOOR * (1 - i / 6) + 0.05]]);
   top = CORNICE - 2.1;
-  for (x = [-5.7, -1.95, 1.95, 5.7]) translate([x, PORTICO_Y + 0.75, FLOOR]) column(top - FLOOR, 0.47);
-  // Flat pillars on the wall behind the end columns.
-  material(STONE) for (x = [-5.7, 5.7]) box([x - 0.45, FRONT - 0.18, FLOOR], [x + 0.45, FRONT + 0.1, top]);
+  for (x = [-1.5, -0.5, 0.5, 1.5]) translate([x * BAY, PORTICO_Y + 0.8, FLOOR]) column(top - FLOOR, 0.47);
+  // Flat pillars on the wall, one behind each column.
+  material(STONE) for (x = [-1.5, -0.5, 0.5, 1.5] * BAY) {
+    box([x - 0.42, FRONT - 0.2, FLOOR], [x + 0.42, FRONT + 0.1, top]);
+    box([x - 0.55, FRONT - 0.3, top - 0.45], [x + 0.55, FRONT + 0.1, top]);
+    box([x - 0.52, FRONT - 0.28, FLOOR], [x + 0.52, FRONT + 0.1, FLOOR + 0.35]);
+  }
   material(STONE) {
     box([-PORTICO_X, PORTICO_Y + 0.25, top], [PORTICO_X, FRONT + 0.2, top + 0.6]);
     box([-PORTICO_X + 0.06, PORTICO_Y + 0.31, top + 0.55], [PORTICO_X - 0.06, FRONT + 0.2, top + 1.65]);
     box([-PORTICO_X - 0.25, PORTICO_Y, top + 1.6], [PORTICO_X + 0.25, FRONT + 0.2, top + 1.85]);
-    box([-PORTICO_X - 0.5, PORTICO_Y - 0.25, top + 1.84], [PORTICO_X + 0.5, FRONT + 0.2, CORNICE]);
+    box([-PORTICO_X - 0.75, PORTICO_Y - 0.55, top + 1.84], [PORTICO_X + 0.75, FRONT + 0.2, CORNICE]);
   }
   // The pediment, whose roof runs back over the front range.
-  half = PORTICO_X + 0.5;
+  half = PORTICO_X + 0.75;
   material(STONE) translate([0, PORTICO_Y + 0.3, 0]) slab(0.4) polygon([[-half, CORNICE - 0.05], [half, CORNICE - 0.05], [0, PORTICO_RIDGE - 0.3]]);
-  material(STONE) translate([0, PORTICO_Y - 0.25, 0]) slab(0.8) difference() {
+  material(STONE) translate([0, PORTICO_Y - 0.55, 0]) slab(1.1) difference() {
     polygon([[-half, CORNICE - 0.05], [half, CORNICE - 0.05], [half, CORNICE + 0.1], [0, PORTICO_RIDGE], [-half, CORNICE + 0.1]]);
-    polygon([[-half + 1.6, CORNICE - 0.1], [half - 1.6, CORNICE - 0.1], [0, PORTICO_RIDGE - 0.62]]);
+    polygon([[-half + 1.4, CORNICE - 0.1], [half - 1.4, CORNICE - 0.1], [0, PORTICO_RIDGE - 0.5]]);
   }
-  material("slate") translate([0, PORTICO_Y + 0.2, 0]) slab(8.6) polygon([[-half + 0.2, CORNICE - 0.05], [half - 0.2, CORNICE - 0.05],
+  material("lead") translate([0, PORTICO_Y + 0.4, 0]) slab(8.7) polygon([[-half + 0.2, CORNICE - 0.05], [half - 0.2, CORNICE - 0.05],
     [half - 0.2, CORNICE + 0.05], [0, PORTICO_RIDGE - 0.04], [-half + 0.2, CORNICE + 0.05]]);
 }
 
@@ -160,33 +235,108 @@ module gallery() {
   }
 }
 
+// The corner of the colonnade next to the house is a quarter of an oval, [middle, sizes].
+BEND = [[-23, 13.2], [5.4, 10]];
+function bend(a, out = 0) = BEND[0] + [(BEND[1][0] - out) * sin(a), (BEND[1][1] - out) * cos(a)];
+
 module wings() mirrored() {
   far = -PAVILION[0] - 0.1;
-  near = -19;
-  // The colonnade: a flat roof on columns, in front of a wall.
-  material(STONE) {
-    box([far, WING_WALL, -0.8], [near + 5, WING_WALL + 0.5, WING_TOP - 0.3]);
-    box([far, WING_FRONT, -0.5], [near - 4, WING_WALL + 0.1, 0.25]);
-    box([far, WING_FRONT, WING_TOP - 1.35], [near - 3, WING_FRONT + 0.7, WING_TOP - 0.35]);
-    box([far, WING_FRONT - 0.3, WING_TOP - 0.4], [near - 3, WING_FRONT + 0.8, WING_TOP - 0.15]);
-    box([far, WING_FRONT, WING_TOP - 0.2], [near - 3, WING_FRONT + 0.5, WING_TOP + 0.05]);
+  // The colonnade: a flat roof on columns, in front of a plain wall. It bends towards the house at its end.
+  curve = [for (i = [0 : 10]) bend(9 * i)];
+  floor_plan = concat([[far, WING_WALL], [far, WING_FRONT]], curve, [[-15.7, 13.2], [-15.7, WING_WALL]]);
+  material(STONE) translate([0, 0, -0.8]) linear_extrude(1.05) polygon(floor_plan);
+  material(STONE) translate([0, 0, WING_TOP - 1.2]) linear_extrude(0.85) polygon(floor_plan);
+  material(STONE) translate([0, 0, WING_TOP - 0.4]) linear_extrude(0.25) offset(delta = 0.3) polygon(floor_plan);
+  material(STONE) translate([0, 0, WING_TOP - 0.2]) linear_extrude(0.2) polygon(floor_plan);
+  material("lead") translate([0, 0, WING_TOP - 0.1]) linear_extrude(0.13) offset(delta = -0.2) polygon(floor_plan);
+  material(STONE) box([far, WING_WALL - 0.1, -0.8], [-15, WING_WALL + 0.5, WING_TOP - 0.3]);
+  material("grinshill-stone") box([-16.4, 13.1, -0.8], [-15.6, WING_WALL, WING_TOP - 0.3]);
+  for (i = [0 : 6]) translate([-39.4 + i * 2.68, WING_FRONT + 0.45, 0.25]) small_column(WING_TOP - 1.4);
+  for (a = [28, 58, 88]) translate(concat(bend(a, 0.45), 0.25)) small_column(WING_TOP - 1.4);
+  // The range behind it, of brick with stone bands, and windows to the courtyard.
+  openings() {
+    house([far, WING_WALL + 0.3], [-COURT_HALF + 0.1, WING_BACK], WING_EAVES, WING_RIDGE, walls = "brick", roof = "slate", overhang = 0.12, base = -2.6);
+    for (x = [-17.2 : -3.6 : -40]) translate([x, WING_BACK, COURT_GROUND]) rotate(180) {
+      translate([0, 0, 4]) opening("flat", 1.1, 2.35, fill = "sash-window", sides = "brick", sill = STONE);
+      translate([0, 0, 1.35]) opening("flat", 1.1, 1.3, fill = "sash-window", sides = "brick", sill = STONE);
+    }
   }
-  material("lead") box([far, WING_FRONT + 0.4, WING_TOP - 0.4], [near + 5, WING_WALL + 0.2, WING_EAVES]);
-  // The range behind it.
-  translate([0, 0, 0]) house([far, WING_WALL + 0.3], [0.1, WING_BACK], WING_EAVES, WING_RIDGE, walls = "brick", roof = "slate", overhang = 0.1, base = -2.6);
-  // The curved end of the colonnade, next to the house.
-  curve = [for (i = [0 : 8]) let (a = 90 * i / 8) [-23 + 5.4 * sin(a), 13.2 + 10 * cos(a)]];
-  material(STONE) translate([0, 0, WING_TOP - 1.35]) linear_extrude(1.4) polygon(concat(curve, [[-8, 13.2], [-8, WING_WALL], [-23, WING_WALL]]));
-  material(STONE) translate([0, 0, -0.8]) linear_extrude(1.05) polygon(concat(curve, [[-8, 13.2], [-8, WING_WALL], [-23, WING_WALL]]));
+  material(STONE) for (z = [0, 2.7, 3.8]) box([far, WING_BACK - 0.1, COURT_GROUND + z], [-COURT_HALF, WING_BACK + 0.06, COURT_GROUND + z + (z == 0 ? 0.4 : 0.16)]);
+  material(STONE) box([far, WING_BACK - 0.1, WING_EAVES - 0.5], [-COURT_HALF, WING_BACK + 0.16, WING_EAVES - 0.1]);
   // The link from the house to the range, seen from the courtyard, with a higher wall along it.
   material("brick") box([-14.1, 12.5, -2.6], [-COURT_X, WING_WALL + 1, 4.5]);
-  material("brick") box([-15.6, 12.5, -2.6], [-14, WING_BACK, 8.4]);
+  material("lead") box([-14.1, 12.6, 4.4], [-COURT_X - 0.1, WING_WALL + 0.8, 4.55]);
+  material("brick") box([-15.6, 12.5, -2.6], [-14.2, WING_BACK - 0.1, 8.2]);
+  material(STONE) box([-15.68, 12.5, 8.15], [-14.1, WING_BACK - 0.1, 8.4]);
+}
+module small_column(height) material(STONE) {
+  box([-0.34, -0.34, 0], [0.34, 0.34, 0.14]);
+  turned([[0.31, 0.13], [0.31, 0.24], [0.25, 0.3], [0.21, height - 0.3], [0.24, height - 0.28], [0.24, height - 0.2], [0.33, height - 0.1]], sides = 12);
+  box([-0.35, -0.35, height - 0.12], [0.35, 0.35, height + 0.05]);
+}
+
+// The front towards the courtyard: stone below and brick above, with a balustrade, and an arch through to the inner court.
+module court_front() {
+  base = COURT_GROUND;
+  half = COURT_HALF;
+  sides = [-1, 1];
+  // The plain wall towards the inner court, which is painted the colour of sand.
+  openings() {
+    material("weathered-sandstone") box([-COURT_X - 0.1, 23.4, base - 0.6], [COURT_X + 0.1, WING_WALL + 0.8, 5.65]);
+    for (x = [-6.2, -1.8, 1, 3.8, 6.4]) translate([x, 23.4, 2.8]) opening("flat", 1, 1.7, fill = "sash-window", sides = "weathered-sandstone");
+    translate([0, 23.4, base - 0.02]) opening("segmental", 3.35, 3.35, depth = 9, sides = STONE, rise = 0.75);
+  }
+  material("lead") box([-COURT_X - 0.1, 23.3, 5.6], [COURT_X + 0.1, WING_WALL + 0.8, 5.72]);
+  openings() {
+    union() {
+      material(STONE) box([-half, WING_WALL + 0.8, base - 0.6], [half, COURT_FRONT, base + 4.9]);
+      material("brick") box([-half, WING_BACK - 0.6, base + 4.8], [half, COURT_FRONT, base + 9.1]);
+      house([-half + 0.1, WING_WALL + 0.3], [half - 0.1, WING_BACK - 0.1], WING_EAVES, WING_RIDGE, "brick", "slate", overhang = 0, base = -2);
+    }
+    translate([0, COURT_FRONT, base - 0.02]) rotate(180) opening("segmental", 3.35, 3.35, depth = 9, sides = STONE, rise = 0.75);
+    translate([0, WING_WALL, base - 0.02]) opening("segmental", 3.35, 3.35, depth = 2, sides = STONE, rise = 0.75);
+    for (side = sides, x = COURT_WINDOWS) translate([side * x, COURT_FRONT, base]) rotate(180) {
+      translate([0, 0, 1.3]) opening("flat", 1.2, 2.2, fill = "sash-window", sides = STONE, sill = STONE);
+      translate([0, 0, 5.1]) opening("round", 1.1, 2.4, fill = "sash-window", sides = "brick", sill = STONE);
+    }
+    translate([0, COURT_FRONT, base + 5.1]) rotate(180) opening("round", 1.1, 2.4, fill = "sash-window", sides = "brick", sill = STONE);
+  }
+  material(STONE) {
+    box([-half, COURT_FRONT - 0.1, base], [-1.68, COURT_FRONT + 0.1, base + 0.3]);
+    box([1.68, COURT_FRONT - 0.1, base], [half, COURT_FRONT + 0.1, base + 0.3]);
+    box([-half - 0.04, COURT_FRONT - 0.1, base + 4.8], [half + 0.04, COURT_FRONT + 0.1, base + 5]);
+    for (side = sides) box([side * half - 0.3, COURT_FRONT - 0.3, base + 4.9], [side * half + 0.3, COURT_FRONT + 0.04, base + 8.8]);
+    box([-half - 0.1, COURT_FRONT - 0.3, base + 8.6], [half + 0.1, COURT_FRONT + 0.12, base + 8.95]);
+    box([-half - 0.35, COURT_FRONT - 0.5, base + 8.94], [half + 0.35, COURT_FRONT + 0.4, base + 9.2]);
+    // The balustrade: a rail and a foot, and solid pieces between the openings over the windows.
+    box([-half, COURT_FRONT - 0.4, base + 9.15], [half, COURT_FRONT - 0.05, base + 9.4]);
+    box([-half - 0.06, COURT_FRONT - 0.45, base + 10.2], [half + 0.06, COURT_FRONT, base + 10.42]);
+    at = [-half - 1.1, -12.4, -8.85, -5.3, 0, 5.3, 8.85, 12.4, half + 1.1];
+    for (i = [0 : 7]) box([at[i] + 1.1, COURT_FRONT - 0.38, base + 9.3], [at[i + 1] - 1.1, COURT_FRONT - 0.07, base + 10.25]);
+    for (i = [1 : 7], k = [-3 : 3]) translate([at[i] + k * 0.3, COURT_FRONT - 0.23, base + 9.38])
+      turned([[0.07, 0], [0.12, 0.28], [0.05, 0.6], [0.08, 0.84]], sides = 6);
+  }
 }
 
 module pavilion() {
   from = [PAVILION[0], PAVILION_Y[0]];
   to = [PAVILION[1], PAVILION_Y[1]];
-  material(STONE) box([from[0], from[1], -2.6], [to[0], to[1], PAVILION_CORNICE - 0.1]);
+  middle = (from[0] + to[0]) / 2;
+  openings() {
+    material(STONE) box([from[0], from[1], -2.6], [to[0], to[1], PAVILION_CORNICE - 0.1]);
+    for (x = [-4.35, -1.45, 1.45, 4.35]) translate([middle + x, from[1], 0]) {
+      translate([0, 0, 0.9]) opening("flat", 1.5, 3.6, depth = 0.2, fill = "sash-window", sides = STONE);
+      translate([0, 0, 6]) opening("flat", 1.5, 1.3, depth = 0.2, fill = "sash-window", sides = STONE);
+    }
+  }
+  // Five flat pillars the full height of the front.
+  material(STONE) for (x = [-6.2, -2.9, 0, 2.9, 6.2]) {
+    box([middle + x - 0.45, from[1] - 0.18, 0.4], [middle + x + 0.45, from[1] + 0.1, PAVILION_CORNICE - 0.8]);
+    box([middle + x - 0.52, from[1] - 0.25, 0.4], [middle + x + 0.52, from[1] + 0.1, 0.75]);
+    box([middle + x - 0.55, from[1] - 0.26, PAVILION_CORNICE - 1.15], [middle + x + 0.55, from[1] + 0.1, PAVILION_CORNICE - 0.8]);
+  }
+  material(STONE) box([from[0] - 0.22, from[1] - 0.22, PAVILION_CORNICE - 0.82], [to[0] + 0.1, to[1] + 0.1, PAVILION_CORNICE - 0.4]);
+  material(STONE) box([from[0] - 0.1, from[1] - 0.1, 0.2], [to[0] + 0.1, to[1] + 0.1, 0.45]);
   crown(from, to, PAVILION_CORNICE, PAVILION_TOP, 0.4);
   ring_roof([from[0] + 0.8, from[1] + 0.8], [to[0] - 0.8, to[1] - 0.8], PAVILION_CORNICE - 0.2, PAVILION_RIDGE, 3.7);
   for (y = [28.8, 34.5]) translate([48.5, y, PAVILION_CORNICE - 0.6]) chimney([2.9, 1.1], 3.8, stone = STONE, pots = 0);
@@ -200,6 +350,8 @@ part("portico") portico();
 part("gallery") gallery();
 part("wings") {
   wings();
+  court_front();
   material("brick") box([-14.1, 12.5, -2.6], [-COURT_X, WING_WALL + 1, 5.6]);  // higher on the west
+  material("lead") box([-14.1, 12.6, 5.5], [-COURT_X - 0.1, WING_WALL + 0.8, 5.65]);
 }
 part("pavilions") mirrored() pavilion();

@@ -27,6 +27,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 These are in [guide.geojson](guide.geojson).
 
 - Parkland (`mansion-park`)
+- Lawns and Drives (`mansion-lawns`)
 - Walled Garden (`walled-garden`)
 - Orchard (`orchard`)
 - Cedars of Lebanon (`cedars`)
@@ -41,6 +42,7 @@ These are in [guide.geojson](guide.geojson).
 
 Every bed, path and plant in these gardens has been drawn by hand.
 
+- Lawns and Drives ([mansion-lawns](gardens/mansion-lawns.geojson))
 - Walled Garden ([walled-garden](gardens/walled-garden.geojson))
 
 Another 79 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

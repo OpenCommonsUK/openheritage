@@ -242,6 +242,8 @@ const P = {
   ashlar: [2.4, 2.4, (g, n) => ashlar(g, n, '#cfc4a8', 6, 3, 0.93)],
   redstone: [2.4, 2.4, (g, n) => blocks(g, n, ['#9c5a43', '#8e4f3b', '#a7654c', '#7f4a3a', '#a86a50'], 8, 4)],
   darkred: [2.4, 2.4, (g, n) => blocks(g, n, ['#76503f', '#6a4638', '#805a48', '#5e4035', '#875f4b'], 8, 4)],
+  grinshill: [3.2, 2.8, (g, n) => blocks(g, n, ['#b7a592', '#af9d8a', '#bcab99', '#ab9986', '#b4a28f'], 8, 4)],
+  mixedstone: [3.2, 2.4, (g, n) => blocks(g, n, ['#9c7a73', '#a59690', '#946e67', '#ab9c96', '#9e8079', '#a0918b'], 9, 6)],
   steetley: [3.6, 2.8, (g, n) => blocks(g, n, ['#e2d1a4', '#dac897', '#e8dab2', '#d3bf90', '#dfd0a6'], 8, 5)],
   rock: [
     2.4,

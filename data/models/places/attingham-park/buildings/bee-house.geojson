@@ -9,7 +9,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the ends. The rest is from photographs"},
       "description": {"basis": "recorded", "sources": ["wikipedia", "interview-bees-and-bras"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
