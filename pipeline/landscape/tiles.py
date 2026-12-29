@@ -390,6 +390,9 @@ def _seasons(job, osm, painted):
             change = 1 + (change - 1) * same * covered(pictures[season + suffix][:3], size)[step // 2 :: step, step // 2 :: step]
             light = change.mean(0)
             strength = STRENGTH[season] * (sunny if name == "near" else 1)
+            if "crags" in job.settings:
+                change = _even(change, wood if name == "near" else np.zeros(light.shape), lake if name == "near" else None)
+                light = change.mean(0)
             change = ((light + (change - light) * strength) * DIM[season]).clip(0.45, 1.75)
             if name == "wide":
                 wide[season] = change.astype("f4")
@@ -400,6 +403,19 @@ def _seasons(job, osm, painted):
             if name == "near":
                 leaves = np.array(WOODLAND_FLOOR[season], "f4")[:, None, None]
                 _save_change(folder / f"{season}_floor.png", change * (1 - wood) + leaves * wood)
+
+
+def _even(change, wood, lake, own=0.2):
+    """The usual change of open land and of woods, with a little of each cell's own.
+
+    On open hills a cloud, its shadow or felled trees in one of the pictures leave stains of pink, blue and green.
+    """
+    dry = np.ones(wood.shape, bool) if lake is None else ~lake
+    found = np.ones_like(change)
+    for here, share in ((dry & (wood <= 0.5), 1 - wood), (dry & (wood > 0.5), wood)):
+        if here.any():
+            found += (np.median(change[:, here], 1)[:, None, None] - 1) * share
+    return np.where(dry, found * (1 - own) + change.clip(0.7, 1.4) * own, change)
 
 
 def _save_change(path, change):

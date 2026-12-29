@@ -6,6 +6,6 @@
   "form": "grass",
   "height": 0.5,
   "leaf": "sward",
-  "colours": {"spring": "#85814e", "summer": "#6f7442", "autumn": "#a07c42", "winter": "#a08a5a"},
+  "colours": {"spring": "#85814e", "summer": "#85804c", "autumn": "#a07c42", "winter": "#a08a5a"},
   "bark": "#6a5a48"
 }

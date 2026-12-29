@@ -2286,18 +2286,18 @@ const P = {
       for (let i = 0; i < 14; i++) soft(rnd() * n, rnd() * n, n * (0.04 + rnd() * 0.1), n * (0.1 + rnd() * 0.2), '196,190,176', 0.1 + rnd() * 0.15);
       for (let i = 0; i < 9; i++) soft(rnd() * n, rnd() * n, n * 0.02, n * (0.05 + rnd() * 0.12), '150,104,60', 0.3);
       for (let i = 0; i < boards; i++) {
-        g.fillStyle = `rgba(${rnd() < 0.5 ? '40,38,34' : '190,186,176'},${rnd() * 0.05})`;
+        g.fillStyle = `rgba(${rnd() < 0.5 ? '40,38,34' : '190,186,176'},${rnd() * 0.13})`;
         g.fillRect(0, i * high, n, high);
         for (let x = 0; x < n; x += n / 8) {
-          g.fillStyle = `rgba(30,28,25,${rnd() * 0.22})`;
+          g.fillStyle = `rgba(30,28,25,${0.12 + rnd() * 0.4})`;
           g.fillRect(x, i * high, n / 8, 1);
         }
       }
-      for (let i = 0; i < 22; i++) soft(rnd() * n, rnd() * n, n * (0.006 + rnd() * 0.02), n * (0.12 + rnd() * 0.3), '34,31,28', 0.25 + rnd() * 0.35);
-      for (let i = 0; i < 84; i++) {
+      for (let i = 0; i < 12; i++) soft(rnd() * n, rnd() * n, n * (0.01 + rnd() * 0.03), n * (0.08 + rnd() * 0.2), '34,31,28', 0.15 + rnd() * 0.25);
+      for (let i = 0; i < 60; i++) {
         const x = rnd() * n,
           y = Math.floor(rnd() * boards) * high,
-          long = n * (0.05 + rnd() * rnd() * 0.5);
+          long = n * (0.03 + rnd() * rnd() * 0.3);
         soft(x, y + long * 0.5, 1.5 + rnd() * rnd() * 9, long * 0.5, '232,230,222', 0.35 + rnd() * 0.5);
         if (rnd() < 0.4) soft(x + 6, y, 6 + rnd() * 16, 2.5, '232,230,222', 0.6);
       }
