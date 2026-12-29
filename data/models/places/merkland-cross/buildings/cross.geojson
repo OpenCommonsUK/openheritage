@@ -40,7 +40,17 @@
       "listing": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
     "view": {"center": [-3.174757, 55.037878], "zoom": 21, "pitch": 62, "bearing": 55},
-    "photos": ["commons-78384964", "commons-78384809", "commons-78384515", "commons-114721368"]
+    "photos": [
+      "commons-78384964",
+      "commons-78384809",
+      "commons-150488765",
+      "commons-12428915",
+      "commons-78384515",
+      "commons-78384596",
+      "commons-136726421",
+      "commons-13999591",
+      "commons-114721368"
+    ]
   },
   "model": {
     "file": "cross.scad",
