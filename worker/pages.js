@@ -213,7 +213,6 @@ export function tags(all, bar) {
     .join(', ')} to the rarest.`;
   const main = `${breadcrumb([])}
 <h1>${title}</h1>
-<p>What each place is, or has. The bigger the tag, the more places have it.</p>
 <ul class="tags">
 ${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}">${escaped(tagName(t.name))}</a> <span class="muted">${count(t.places)}</span></li>`).join('\n')}
 </ul>
