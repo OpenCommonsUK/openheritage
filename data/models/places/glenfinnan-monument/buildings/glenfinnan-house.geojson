@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "glenfinnan-house",
+  "geometry": {"type": "Point", "coordinates": [-5.44465443, 56.86958528]},
+  "properties": {
+    "name": "Glenfinnan House Hotel",
+    "group": "Buildings",
+    "osm": "w203025217",
+    "building": "hotel",
+    "amenity": "restaurant",
+    "start_date": "1753/1755",
+    "ele": 9.14,
+    "description": "An inn and farmhouse of the 1750s on the shore of the loch, turned into a gabled mansion about 1860. It is a hotel today.",
+    "how": "The plan is from OpenStreetMap. Heights and windows are judged from photographs of [the front from close by](commons-14178852), [the front and its lawn](commons-135080829) and [the whole house across the loch](commons-131404342).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Judged from photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["canmore"]},
+      "description": {"basis": "recorded", "sources": ["canmore"]}
+    },
+    "events": [{"date": "1860~", "what": "altered", "sources": ["canmore"]}],
+    "photos": ["commons-135080829", "commons-131404342", "commons-14178852"],
+    "view": {"center": [-5.444654, 56.869585], "zoom": 18.2, "pitch": 62, "bearing": -15}
+  },
+  "model": {"file": "glenfinnan-house.scad", "turn": 80.18}
+}

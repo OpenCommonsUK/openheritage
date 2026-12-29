@@ -1,0 +1,53 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "viaduct",
+  "geometry": {"type": "Point", "coordinates": [-5.43100082, 56.87625676]},
+  "properties": {
+    "name": "Glenfinnan Viaduct",
+    "group": "Buildings",
+    "osm": "w99471691",
+    "listing": ["HES LB310"],
+    "wikidata": "Q1155735",
+    "historic": "bridge",
+    "man_made": "bridge",
+    "start_date": "1897/1898",
+    "architect": "Simpson & Wilson",
+    "ele": 14.0,
+    "description": "Twenty-one arches of plain concrete carry the railway round a curve 380 m long and 30 m above the River Finnan. Robert McAlpine & Sons built it between July 1897 and October 1898, for £18,904, and the line to Mallaig opened in 1901. The Harry Potter films sent the Hogwarts Express over it.",
+    "how": "Drawn from the sizes in [the official list](historic-environment-scotland-list): 21 spans of 50 feet, 18 feet between the parapets, 100 feet high, and two thicker piers. The curve is the one on OpenStreetMap. The parapets are from [a photograph of the top](commons-155176853), and the piers and the marks on the concrete from [the arches from the south](commons-191802366) and [the piers in the river](commons-193818907). There is no laser survey here, so the slope of the ground is from a national map with a height every 50 metres.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "note": "The height of the rails is recorded. Where each pier meets the ground, and the banks at both ends, are from a coarse map",
+        "sources": ["historic-environment-scotland-list", "os-terrain-50"]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "How much thicker [the two wide piers](commons-193818907) are",
+        "sources": ["historic-environment-scotland-list", "wikimedia-commons"]
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}
+    },
+    "photos": [
+      "commons-112678298",
+      "commons-191802366",
+      "commons-193818907",
+      "commons-117138652",
+      "commons-54113979",
+      "commons-193818655",
+      "commons-52871351",
+      "commons-155176853"
+    ],
+    "view": {"center": [-5.431001, 56.876257], "zoom": 16.2, "pitch": 62, "bearing": 19}
+  },
+  "model": {
+    "file": "viaduct.scad",
+    "turn": -11.25,
+    "parts": [{"id": "arches", "name": "Arches"}, {"id": "track", "name": "Railway track"}, {"id": "banks", "name": "Embankments"}]
+  }
+}

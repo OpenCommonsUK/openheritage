@@ -1,0 +1,51 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-5.44164281, 56.87122375]},
+  "properties": {
+    "name": "Church of St Mary and St Finnan",
+    "group": "Buildings",
+    "osm": "w203026429",
+    "listing": ["HES LB309"],
+    "wikidata": "Q17815000",
+    "building": "chapel",
+    "amenity": "place_of_worship",
+    "start_date": "1873",
+    "architect": "Edward Welby Pugin",
+    "ele": 20.69,
+    "description": "A Catholic church above the loch, designed by E. W. Pugin and opened in 1873. Its tower was never finished, so the large bell from Dublin hangs in a low belfry of its own on the grass outside.",
+    "how": "The plan is from OpenStreetMap. Heights and windows are judged from photographs of [the gable with the rose window](commons-14320367), [the porch and its side](commons-113803241) and [the long side from the hill](commons-73108624). The bell shelter is drawn from [a photograph of it](commons-106048461).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Judged from photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "others": [{"value": "1872", "sources": ["openstreetmap"]}]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-113803241", "commons-14320367", "commons-73108624", "commons-106048461"],
+    "view": {"center": [-5.441643, 56.871224], "zoom": 18.2, "pitch": 62, "bearing": -154}
+  },
+  "model": {
+    "file": "church.scad",
+    "turn": 64.12,
+    "parts": [
+      {"id": "nave", "name": "Nave"},
+      {"id": "aisles", "name": "Aisles"},
+      {"id": "chancel", "name": "Chancel"},
+      {"id": "vestry", "name": "Vestry"},
+      {"id": "porch", "name": "Porch and foot of the tower"},
+      {
+        "id": "belfry",
+        "name": "Belfry",
+        "start_date": "198X~",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+          "position": {"basis": "guess", "note": "From what can be seen behind it in a photograph", "sources": ["wikimedia-commons"]}
+        }
+      }
+    ]
+  }
+}

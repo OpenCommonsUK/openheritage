@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dragonfly-boardwalk",
+  "geometry": {"type": "Point", "coordinates": [-5.43533849, 56.86987678]},
+  "properties": {
+    "name": "Dragonfly Trail boardwalk",
+    "group": "Landscape",
+    "osm": "w696458656",
+    "man_made": "boardwalk",
+    "how": "The line and the wood are from OpenStreetMap. Its width is judged from [a photograph of the visitor centre](commons-153703736), which shows its worn planks almost level with the grass.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Its width"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Just above the ground"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 6.93,
+    "description": "A boardwalk over the wet ground between the visitor centre and the river.",
+    "view": {"center": [-5.435338, 56.869877], "zoom": 17.2, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "dragonfly-boardwalk.scad", "turn": 0}
+}

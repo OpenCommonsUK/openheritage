@@ -1,0 +1,123 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "loch-shiel",
+      "geometry": {"type": "Point", "coordinates": [-5.4405, 56.8645]},
+      "properties": {
+        "name": "Loch Shiel",
+        "group": "Landscape",
+        "osm": "r153597",
+        "wikidata": "Q1867298",
+        "description": "A freshwater loch 28 km long, only a few metres above the sea. It was an arm of the sea until the ice melted and left a bank of gravel across its mouth. In August 1745 Prince Charles Edward Stuart was rowed up it to Glenfinnan.",
+        "how": "On the map from the ground that Ordnance Survey measured every 50 metres, and OpenStreetMap.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "label_height": 8,
+        "view": {"center": [-5.4385, 56.8675], "zoom": 15, "pitch": 78, "bearing": 212},
+        "photos": ["commons-112749707", "commons-158422616", "commons-195952254", "commons-185938270"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "raising-of-the-standard",
+      "geometry": {"type": "Point", "coordinates": [-5.4402622, 56.8722758]},
+      "properties": {
+        "name": "Raising of the standard",
+        "group": "Landscape",
+        "osm": "n13318793785",
+        "description": "On 19 August 1745 the prince's standard was raised near the head of the loch, before the clans who had come to join him, and his father was proclaimed king. The rising ended eight months later at Culloden.",
+        "how": "On the map from the ground that Ordnance Survey measured every 50 metres, and OpenStreetMap.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "label_height": 8,
+        "view": {"center": [-5.4385, 56.8705], "zoom": 16, "pitch": 76, "bearing": 205},
+        "photos": ["commons-168566700"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "beinn-an-tuim",
+      "geometry": {"type": "Point", "coordinates": [-5.4016719, 56.8956996]},
+      "properties": {
+        "name": "Beinn an Tuim",
+        "group": "Landscape",
+        "osm": "n899595191",
+        "wikidata": "Q13131689",
+        "description": "The 810 m hill that stands over the viaduct from the north-east.",
+        "how": "On the map from the ground that Ordnance Survey measured every 50 metres, and OpenStreetMap.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "label_height": 30,
+        "view": {"center": [-5.4335, 56.876], "zoom": 14.6, "pitch": 79, "bearing": 12},
+        "photos": ["commons-158421342"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "fraoch-bheinn",
+      "geometry": {"type": "Point", "coordinates": [-5.4586014, 56.8968141]},
+      "properties": {
+        "name": "Fraoch-bheinn",
+        "group": "Landscape",
+        "osm": "n746951788",
+        "wikidata": "Q114871677",
+        "description": "A 790 m hill on the west side of Glen Finnan.",
+        "how": "On the map from the ground that Ordnance Survey measured every 50 metres, and OpenStreetMap.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "label_height": 30,
+        "view": {"center": [-5.444, 56.876], "zoom": 14.6, "pitch": 79, "bearing": -25},
+        "photos": ["commons-114358546"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-finnan",
+      "geometry": {"type": "Point", "coordinates": [-5.4317377, 56.8745271]},
+      "properties": {
+        "name": "River Finnan",
+        "group": "Landscape",
+        "osm": "w23587281",
+        "description": "The river comes down Glen Finnan, goes under the tallest arches of the viaduct and into the head of Loch Shiel.",
+        "how": "On the map from the ground that Ordnance Survey measured every 50 metres, and OpenStreetMap.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "label_height": 6,
+        "view": {"center": [-5.4315, 56.8735], "zoom": 15.4, "pitch": 66, "bearing": 10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "woods",
+      "geometry": {"type": "Point", "coordinates": [-5.434425, 56.870324]},
+      "properties": {
+        "name": "Birch and pine woods",
+        "group": "Landscape",
+        "description": "Birch, pine and other trees grow on the lower slopes above the visitor centre and the station, and along the River Finnan.",
+        "photos": ["commons-153703736"],
+        "how": "Trees are from a map of tree heights made from satellite pictures, and from photographs where that misses them.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"center": [-5.434425, 56.870324], "zoom": 16.6, "pitch": 65, "bearing": 50}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "glenfinnan-house-lawn",
+      "geometry": {"type": "Point", "coordinates": [-5.4442799, 56.8695386]},
+      "properties": {
+        "name": "Glenfinnan House lawn",
+        "group": "Gardens",
+        "description": "The grass slopes down from Glenfinnan House to the shore of Loch Shiel.",
+        "how": "Drawn from photographs.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "photos": ["commons-135080829"],
+        "label_height": 2,
+        "view": {"center": [-5.4442799, 56.8695386], "zoom": 18, "pitch": 68, "bearing": -80}
+      }
+    }
+  ]
+}

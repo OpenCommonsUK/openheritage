@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "main-road-east",
+  "geometry": {"type": "Point", "coordinates": [-5.43039114, 56.86825486]},
+  "properties": {
+    "name": "Road to the Isles",
+    "osm": "w23587283;w1388567370",
+    "how": "The line is from OpenStreetMap. The width and the white lines are judged from photographs of [the road through the village](commons-131715718) and [the bend by the Prince's House](commons-106177485).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Their widths"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Just above the ground"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 8.01,
+    "description": "The A830 from Fort William to Mallaig, east of the visitor centre.",
+    "view": {"center": [-5.430391, 56.868255], "zoom": 17.2, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "main-road-east.scad", "turn": 0}
+}

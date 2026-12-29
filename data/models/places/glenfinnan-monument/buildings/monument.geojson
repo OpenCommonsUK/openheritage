@@ -1,0 +1,63 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "monument",
+  "geometry": {"type": "Point", "coordinates": [-5.43704978, 56.86917425]},
+  "properties": {
+    "name": "Glenfinnan Monument",
+    "group": "Buildings",
+    "osm": "w231734966;w231734968",
+    "listing": ["HES LB308"],
+    "wikidata": "Q17574839",
+    "historic": "memorial",
+    "start_date": "1815~",
+    "architect": "James Gillespie Graham",
+    "ele": 4.7,
+    "description": "A stone tower, 18 m high, to the Highlanders who followed Prince Charles Edward Stuart. Alexander Macdonald of Glenaladale had it built about 1815, paid for partly by his family's slave plantations in Jamaica. John Greenshields carved the Highlander on top, who was added in 1835. A stair inside climbs to the statue.",
+    "how": "The tower's plan and the wall around it are from OpenStreetMap, and its height is [recorded](wikipedia). The stone is drawn from [the tower and its wall](commons-61185831), the parapet from [its railing seen from below](commons-137267329), and the Highlander from [a photograph from close by](commons-9281883). What it is built of is in [the official list](historic-environment-scotland-list).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "recorded", "sources": ["wikipedia"], "note": "The tower. The wall is judged from [a photograph](commons-153703729)"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "[The statue](commons-9281883) is simplified"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "1814", "sources": ["historic-environment-scotland-list"]}]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}
+    },
+    "events": [{"date": "1835", "what": "altered", "sources": ["historic-environment-scotland-list", "wikipedia"]}],
+    "photos": [
+      "commons-200557522",
+      "commons-61185831",
+      "commons-137267329",
+      "commons-153703732",
+      "commons-134370861",
+      "commons-114358534",
+      "commons-153703729",
+      "commons-9281883",
+      "commons-153703709"
+    ],
+    "view": {"center": [-5.43705, 56.869174], "zoom": 18.2, "pitch": 62, "bearing": -134}
+  },
+  "model": {
+    "file": "monument.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "tower", "name": "Tower"},
+      {"id": "porch", "name": "Porch"},
+      {
+        "id": "statue",
+        "name": "The Highlander",
+        "start_date": "1835",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}}
+      },
+      {
+        "id": "wall",
+        "name": "Wall and tablets",
+        "evidence": {
+          "heights": {"basis": "guess", "note": "The height of the ground inside"},
+          "position": {"basis": "guess", "note": "Where the way in is, and which tablet has the white marble on its inner side", "sources": ["wikimedia-commons"]}
+        }
+      }
+    ]
+  }
+}

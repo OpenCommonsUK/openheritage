@@ -1,0 +1,15 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-observer-corps-bunker",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [[[-5.4462591, 56.8679996], [-5.446203, 56.8679779], [-5.4462474, 56.8679437], [-5.4463034, 56.8679654], [-5.4462591, 56.8679996]]]
+  },
+  "properties": {
+    "name": "Royal Observer Corps bunker",
+    "osm": "w1512703831",
+    "description": "A locked bunker below the ground.",
+    "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}}
+  }
+}
