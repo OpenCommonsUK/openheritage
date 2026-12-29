@@ -17,6 +17,7 @@ HELP = """commands:
   compare   compare a place's drawn buildings with the laser survey, from above
   review    make a page that helps somebody review a change: survey, pictures beside photographs, and guesses
   beside    set what people come to see beside its photographs, as it is on the map
+  stood     work out where a photographer stood, from points in the photograph that you know
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
@@ -109,6 +110,13 @@ def main():
     beside.add_argument("place", help="a slug, such as clumber-park")
     beside.add_argument("things", nargs="*", help="names in its guide, such as chapel. All of them if left out")
 
+    stood = commands.add_parser("stood", help="work out where a photographer stood, from points in the photograph that you know")
+    stood.add_argument("place", help="a slug, such as clumber-park")
+    stood.add_argument("building", help="the building that the points are on, such as chapel")
+    stood.add_argument("photo", help="the photograph's id in photos.csv")
+    stood.add_argument("points", metavar="FILE", help="a .csv with a line for each point: x,y,z,across,down")
+    stood.add_argument("--numbers", action="store_true", help="only say the numbers, which takes a second, without the picture")
+
     around = commands.add_parser("around", help="take pictures of a whole place from every side, to see that nothing is wrong")
     around.add_argument("place", help="a slug, such as clumber-park")
     around.add_argument("--live", action="store_true", help="of the map on openheritage.uk, as visitors see it now")
@@ -171,6 +179,7 @@ def main():
         "photos": run_photos,
         "map": run_map,
         "beside": run_beside,
+        "stood": run_stood,
         "around": run_around,
         "cover": run_cover,
         "screenshots": run_screenshots,
@@ -412,6 +421,25 @@ def run_beside(options):
     for line in missing:
         print(f"✗ {line}")
     return 1 if missing else 0
+
+
+def run_stood(options):
+    from .shapes import Problem
+    from .stood import from_there, stood
+
+    try:
+        found = stood(options.place, options.building, options.photo, options.points)
+        print(f"longitude {found['longitude']}, latitude {found['latitude']}, give or take {found['doubt']} m")
+        print(f"{found['up']} m above the ground at the building")
+        print(f"looking towards {found['bearing']}°, tilted up by {found['tilt']}°, through a lens that sees {found['wide']}° across")
+        for x, y, z, miss, far in found["misses"]:
+            print(f"{'✗' if far else '✓'} {x:g}, {y:g}, {z:g} is off by {miss} px", flush=True)
+        if not options.numbers:
+            print(from_there(options.place, options.photo, found["shot"]).relative_to(ROOT))
+    except (Problem, OSError) as problem:
+        print(f"✗ {problem}")
+        return 1
+    return 0
 
 
 def run_around(options):
