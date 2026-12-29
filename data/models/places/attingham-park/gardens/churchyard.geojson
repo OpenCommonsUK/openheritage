@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "churchyard",
+  "keeps_trees": true,
+  "how": "The paths are from OpenStreetMap, moved up to 1.5 m to where a photograph shows them.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.68088301, 52.67819852], [-2.68039382, 52.6781277], [-2.68028007, 52.67818516], [-2.68016183, 52.67846745], [-2.68071577, 52.67854764],
+            [-2.68086414, 52.67834364], [-2.68088301, 52.67819852]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.68088301, 52.67819852], [-2.68039382, 52.6781277], [-2.68028007, 52.67818516], [-2.68016183, 52.67846745], [-2.68071577, 52.67854764],
+            [-2.68086414, 52.67834364], [-2.68088301, 52.67819852]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-to-the-church",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.68064033, 52.67818031], [-2.68058473, 52.67824826], [-2.68053646, 52.67831897], [-2.68048277, 52.67838844],
+            [-2.68041611, 52.67846175], [-2.68043553, 52.67846827], [-2.68050251, 52.67839458], [-2.68055675, 52.67832443],
+            [-2.68060492, 52.67825385], [-2.6806602, 52.67818631], [-2.68064033, 52.67818031]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-to-the-porch",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.68071845, 52.67852593], [-2.68058733, 52.6784941], [-2.68053281, 52.67847131], [-2.68042788, 52.67845792], [-2.68028428, 52.67844452],
+            [-2.68017835, 52.67842918], [-2.68017287, 52.67844317], [-2.68027987, 52.67845865], [-2.68042377, 52.67847209],
+            [-2.68052451, 52.67848478], [-2.68057701, 52.67850705], [-2.68070967, 52.67853929], [-2.68071845, 52.67852593]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-across",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.68086354, 52.67831501], [-2.68059878, 52.67824524], [-2.68037735, 52.67819284], [-2.68036984, 52.67820456],
+            [-2.68059087, 52.67825687], [-2.6808553, 52.67832655], [-2.68086354, 52.67831501]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    }
+  ]
+}

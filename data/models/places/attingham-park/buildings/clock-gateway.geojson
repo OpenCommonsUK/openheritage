@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clock-gateway",
+  "geometry": {"type": "Point", "coordinates": [-2.66755946, 52.68556993]},
+  "properties": {
+    "name": "Clock Gateway and Courtyard",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 48.6,
+    "osm": "w1111199200;w1111199201",
+    "how": "Its size and heights are measured by laser.",
+    "group": "Buildings",
+    "listing": ["NHLE 1366931"],
+    "description": "The way into the courtyard behind the mansion. A clock faces visitors above the round arch, and brick walls run from it to a square stone pavilion at each corner.",
+    "photos": ["commons-196865147", "commons-196865149", "commons-164051069"],
+    "view": {"center": [-2.66760264, 52.68559828], "zoom": 18.3, "pitch": 68, "bearing": 158}
+  },
+  "model": {"file": "clock-gateway.scad", "turn": 21.807}
+}

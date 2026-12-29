@@ -1,0 +1,108 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "attingham-park",
+  "title": "Attingham Park",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-28"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-28"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
+    {
+      "name": "wikipedia",
+      "title": "Wikipedia: Attingham Park, and Listed buildings in Atcham",
+      "path": "https://en.wikipedia.org/wiki/Attingham_Park",
+      "used_for": "Facts about the house, the park and the listed buildings",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "parks-and-gardens-uk",
+      "title": "Attingham Park record",
+      "path": "https://www.parksandgardens.org/places/attingham-park",
+      "publisher": "Parks and Gardens UK",
+      "used_for": "Dates of the park, and who laid it out",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "national-trust-pages",
+      "title": "Attingham Park pages",
+      "path": "https://www.nationaltrust.org.uk/visit/shropshire-staffordshire/attingham-park",
+      "publisher": "National Trust",
+      "used_for": "Age of the Repton Oak, and the special scientific interest of the deer park",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "shropshire-live",
+      "title": "Celebrate 10 years of the restoration of Attingham’s Walled Garden",
+      "path": "https://www.shropshirelive.com/features/2018/06/05/celebrate-10-years-of-the-restoration-of-attinghams-walled-garden/",
+      "publisher": "Shropshire Live",
+      "used_for": "Facts about the walled garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "countryfile",
+      "title": "A day out at the walled garden of Attingham Park, Shropshire",
+      "path": "https://www.countryfile.com/countryfile/attingham-park-walled-garden",
+      "publisher": "BBC Countryfile Magazine",
+      "used_for": "Facts about the walled garden",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "interview-bees-and-bras",
+      "title": "Bees and Bras at Attingham Park's Kitchen Garden",
+      "path": "https://vocal.media/interview/bees-and-bras-at-attingham-park-s-kitchen-garden",
+      "publisher": "Vocal Media",
+      "used_for": "Facts about the bee house",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-28"},
+    {
+      "name": "national-trust-heritage-records",
+      "title": "Berwick Memorial, Attingham Park",
+      "path": "https://heritagerecords.nationaltrust.org.uk/HBSMR/MonRecord.aspx?uid=MNA141629",
+      "publisher": "National Trust",
+      "used_for": "Facts about the Berwick Memorial, as a web search showed them, because the page did not open",
+      "license": "facts-only",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "stable-yard",
+  "keeps_trees": true,
+  "how": "The yard reaches to the walls that the laser survey found. Its smooth grey-brown surface is from photographs.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.67021237, 52.68562896], [-2.66975254, 52.68559602], [-2.66965884, 52.68607902], [-2.67011868, 52.68611196], [-2.67021237, 52.68562896]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "surface",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.67021237, 52.68562896], [-2.66975254, 52.68559602], [-2.66965884, 52.68607902], [-2.67011868, 52.68611196], [-2.67021237, 52.68562896]]]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}

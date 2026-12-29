@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "bothy-yard",
+  "keeps_trees": true,
+  "how": "The edges are where the laser survey shows them, because tarmac and gravel are dark to a laser and grass is bright. What they are made of is from a photograph.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67150957, 52.68957338], [-2.6714515, 52.68958117], [-2.67134377, 52.68966004], [-2.67137461, 52.68974502], [-2.67156271, 52.68971981],
+            [-2.67150957, 52.68957338]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67150957, 52.68957338], [-2.6714515, 52.68958117], [-2.67134377, 52.68966004], [-2.67137461, 52.68974502], [-2.67156271, 52.68971981],
+            [-2.67150957, 52.68957338]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "gravel",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67150957, 52.68957338], [-2.67146305, 52.68957962], [-2.67149143, 52.68964946], [-2.67148409, 52.68969187],
+            [-2.67142067, 52.68970497], [-2.67135636, 52.68969057], [-2.67137605, 52.68974482], [-2.67156271, 52.68971981],
+            [-2.67150957, 52.68957338]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    }
+  ]
+}

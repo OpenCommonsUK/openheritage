@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "hotel-front-garden",
+  "how": "A photograph shows a thick mixed border between the terrace and the road. How deep it is, and what stands where, is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The photograph shows a mix of green bushes and flowers, but not their kinds"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67924658, 52.67953762], [-2.67937983, 52.67953557], [-2.67957862, 52.67953301], [-2.67966171, 52.6795262], [-2.67974849, 52.67951686],
+            [-2.67973509, 52.67947083], [-2.67964981, 52.67948001], [-2.67957443, 52.67948633], [-2.67937808, 52.67948884],
+            [-2.67924463, 52.67949089], [-2.67924658, 52.67953762]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "shrubs-by-the-road",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67924643, 52.67953403], [-2.6793797, 52.67953198], [-2.6795783, 52.67952942], [-2.6796608, 52.67952264], [-2.67974746, 52.67951332],
+            [-2.67974308, 52.67949827], [-2.67965691, 52.67950755], [-2.67957693, 52.67951416], [-2.67937912, 52.6795167], [-2.67924579, 52.67951875],
+            [-2.67924643, 52.67953403]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 1.3}], "layout": {"pattern": "drifts", "spacing": 1.15}}
+    },
+    {
+      "type": "Feature",
+      "id": "sage",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67924571, 52.67951695], [-2.67937906, 52.6795149], [-2.67957677, 52.67951236], [-2.67965645, 52.67950577], [-2.67974256, 52.6794965],
+            [-2.6797405, 52.67948942], [-2.67965462, 52.67949866], [-2.67957612, 52.67950518], [-2.67937879, 52.67950771], [-2.67924542, 52.67950976],
+            [-2.67924571, 52.67951695]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "sage", "height": 0.7}], "layout": {"pattern": "drifts", "spacing": 0.55}}
+    },
+    {
+      "type": "Feature",
+      "id": "roses",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67924534, 52.67950797], [-2.67937872, 52.67950591], [-2.67957596, 52.67950338], [-2.67965416, 52.67949689],
+            [-2.67973999, 52.67948765], [-2.67973793, 52.67948057], [-2.67965233, 52.67948978], [-2.67957532, 52.6794962], [-2.67937845, 52.67949872],
+            [-2.67924504, 52.67950078], [-2.67924534, 52.67950797]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 0.9}], "layout": {"pattern": "drifts", "spacing": 0.8}}
+    },
+    {
+      "type": "Feature",
+      "id": "geraniums",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67924497, 52.67949898], [-2.67937838, 52.67949693], [-2.67957516, 52.67949441], [-2.67965187, 52.67948801], [-2.67973741, 52.6794788],
+            [-2.67973561, 52.6794726], [-2.67965027, 52.67948179], [-2.67957459, 52.67948813], [-2.67937814, 52.67949064], [-2.6792447, 52.67949269],
+            [-2.67924497, 52.67949898]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "geranium", "height": 0.45}], "layout": {"pattern": "drifts", "spacing": 0.5}}
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-atcham-bridge",
+  "geometry": {"type": "Point", "coordinates": [-2.68092591, 52.67953059]},
+  "properties": {
+    "name": "Old Atcham Bridge",
+    "how": "Its size and heights are measured by laser.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side, drawn like the south. The rest is from photographs"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 42.9,
+    "osm": "w5061077",
+    "bridge": "yes",
+    "group": "Buildings",
+    "listing": ["NHLE 1176588"],
+    "wikidata": "Q17541300",
+    "start_date": "1769/1776",
+    "description": "John Gwynn, who was born in Shrewsbury, designed this bridge over the Severn. The road climbs over seven arches to a little pediment in the middle. Traffic moved to the new bridge beside it in 1929, so it is now for people on foot.",
+    "photos": ["commons-201494179", "commons-123402574", "commons-144457539"],
+    "view": {"center": [-2.6809257, 52.67951711], "zoom": 17.9, "pitch": 72, "bearing": 345}
+  },
+  "model": {"file": "old-atcham-bridge.scad", "turn": 2.7}
+}

@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "stable-drive",
+  "keeps_trees": true,
+  "how": "The edges of the drive and the yard beside it are where the laser survey shows them. The pale drive and the grey tarmac are from a photograph.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67097716, 52.68620151], [-2.67055111, 52.68617099], [-2.67058748, 52.68598351], [-2.67028778, 52.68596204],
+            [-2.67024517, 52.68618167], [-2.66951545, 52.68613483], [-2.66941261, 52.68612746], [-2.66940152, 52.6861846], [-2.6709588, 52.68629614],
+            [-2.67097716, 52.68620151]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67097716, 52.68620151], [-2.67055111, 52.68617099], [-2.67058748, 52.68598351], [-2.67028778, 52.68596204],
+            [-2.67024517, 52.68618167], [-2.66951545, 52.68613483], [-2.66941261, 52.68612746], [-2.66940152, 52.6861846], [-2.6709588, 52.68629614],
+            [-2.67097716, 52.68620151]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "drive",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67096919, 52.68624258], [-2.6705428, 52.68621385], [-2.67024275, 52.68619417], [-2.66941088, 52.68613639], [-2.66940291, 52.68617746],
+            [-2.67022597, 52.6862346], [-2.67096296, 52.68627472], [-2.67096919, 52.68624258]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "forecourt",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.6705518, 52.68616742], [-2.67033143, 52.68615164], [-2.67032712, 52.68612779], [-2.67035829, 52.68596709], [-2.67029071, 52.68596225],
+            [-2.67024569, 52.68619438], [-2.6705428, 52.68621385], [-2.6705518, 52.68616742]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}

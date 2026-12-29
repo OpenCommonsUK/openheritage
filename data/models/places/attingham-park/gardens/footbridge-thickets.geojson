@@ -1,0 +1,126 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "footbridge-thickets",
+  "how": "A photograph shows thick bushes and trees on both banks beside the bridge. Where each stands is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "What kind of bushes they are"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.6633514, 52.69435696], [-2.66332215, 52.69424301], [-2.66276304, 52.6938357], [-2.66263501, 52.69387717], [-2.66252138, 52.69393475],
+            [-2.66244261, 52.69399807], [-2.66302067, 52.6944192], [-2.66323777, 52.69441454], [-2.6633514, 52.69435696]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "north-west-bank",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.66314301, 52.6943455], [-2.66304217, 52.69426783], [-2.66295821, 52.69421088], [-2.66291844, 52.69423103], [-2.66310323, 52.69436565],
+            [-2.66314301, 52.6943455]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 3}], "layout": {"pattern": "drifts", "spacing": 2.6}}
+    },
+    {
+      "type": "Feature",
+      "id": "north-west-trees",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66309755, 52.69436853], [-2.66291276, 52.69423391], [-2.66283322, 52.69427422], [-2.66301801, 52.69440884], [-2.66309755, 52.69436853]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "broadleaf", "height": 9}], "layout": {"pattern": "drifts", "spacing": 5}}
+    },
+    {
+      "type": "Feature",
+      "id": "north-west-waterside",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66309365, 52.69418322], [-2.66306048, 52.69415906], [-2.66302412, 52.69417748], [-2.66305729, 52.69420165], [-2.66309365, 52.69418322]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 1.3}], "layout": {"pattern": "drifts", "spacing": 1.2}}
+    },
+    {
+      "type": "Feature",
+      "id": "south-east-bank",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66273305, 52.69404404], [-2.66258617, 52.69393703], [-2.66254981, 52.69395546], [-2.66269669, 52.69406246], [-2.66273305, 52.69404404]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 3}], "layout": {"pattern": "drifts", "spacing": 2.6}}
+    },
+    {
+      "type": "Feature",
+      "id": "south-east-trees",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66269101, 52.69406534], [-2.66254412, 52.69395834], [-2.66247027, 52.69399576], [-2.66261715, 52.69410277], [-2.66269101, 52.69406534]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "broadleaf", "height": 9}], "layout": {"pattern": "drifts", "spacing": 5}}
+    },
+    {
+      "type": "Feature",
+      "id": "south-east-bank-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66284252, 52.69400027], [-2.66268616, 52.69388636], [-2.66265207, 52.69390364], [-2.66280843, 52.69401755], [-2.66284252, 52.69400027]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 3}], "layout": {"pattern": "drifts", "spacing": 2.6}}
+    },
+    {
+      "type": "Feature",
+      "id": "south-east-trees-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66292206, 52.69395997], [-2.6627657, 52.69384606], [-2.66269184, 52.69388348], [-2.6628482, 52.69399739], [-2.66292206, 52.69395997]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "broadleaf", "height": 8.5}], "layout": {"pattern": "drifts", "spacing": 5}}
+    },
+    {
+      "type": "Feature",
+      "id": "path-north-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.66332543, 52.69436874], [-2.66324776, 52.69432504], [-2.66316574, 52.69429621], [-2.66310287, 52.69426136],
+            [-2.66308454, 52.69427359], [-2.66314977, 52.69430961], [-2.66323147, 52.69433829], [-2.66330692, 52.69438087],
+            [-2.66332543, 52.69436874]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-south-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.6626834, 52.69395565], [-2.66264609, 52.69392859], [-2.66258584, 52.69390181], [-2.66256979, 52.69391517], [-2.66262779, 52.69394084],
+            [-2.66266249, 52.69396625], [-2.6626834, 52.69395565]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "bee-house-shrubbery",
+  "how": "The trees and bushes stand close behind the bee house in photographs. How far back they reach is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "What kind of bushes they are"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.67360153, 52.68848586], [-2.67373008, 52.68874399], [-2.67382637, 52.68872628], [-2.67369781, 52.68846815], [-2.67360153, 52.68848586]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "bushes-behind",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.67361217, 52.6884886], [-2.67373643, 52.68873812], [-2.67381856, 52.68872302], [-2.67369429, 52.6884735], [-2.67361217, 52.6884886]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 3.6}], "layout": {"pattern": "drifts", "spacing": 2.3}}
+    }
+  ]
+}
