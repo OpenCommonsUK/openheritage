@@ -16,16 +16,16 @@ function far_kerb(s) = s[2] + 1.6;
 module ribbon(low, high, top) for (i = [0 : len(STREET) - 2]) hull() for (s = [STREET[i], STREET[i + 1]]) translate([s[0], low(s), s[3] - 0.5]) cube([0.01, high(s) - low(s), 0.5 + top]);
 
 material("concrete") ribbon(function(s) far_kerb(s) - 0.1, function(s) kerb(s) + 0.05, 0.06);
-material("paving") {
+material("worn-flagstone") {
   ribbon(function(s) kerb(s) + 0.14, function(s) s[1] + 0.1, 0.17);
   ribbon(function(s) s[2] - 0.1, function(s) far_kerb(s) - 0.14, 0.17);
 }
-material("ashlar") {
+material("bare-rock") {
   ribbon(function(s) kerb(s), function(s) kerb(s) + 0.15, 0.17);
   ribbon(function(s) far_kerb(s) - 0.15, function(s) far_kerb(s), 0.17);
 }
 // Double yellow lines
-material("steetley-stone") for (d = [0.25, 0.5]) {
+material("yellow-paint") for (d = [0.25, 0.5]) {
   ribbon(function(s) kerb(s) - d, function(s) kerb(s) - d + 0.09, 0.07);
   ribbon(function(s) far_kerb(s) + d - 0.09, function(s) far_kerb(s) + d, 0.07);
 }
@@ -53,7 +53,7 @@ module front_house(x0, x1, y, eaves, ridge, deep, wall, roof, many, up, shop, hi
     }
     material(GLASS) for (i = [0 : 3]) box([-long / 2 + 0.3 + i * (long - 0.4) / 4, -0.05, 0.45], [-long / 2 + 0.1 + (i + 1) * (long - 0.4) / 4, 0.1, 2.6]);
   }
-  translate([x0 + 0.5, y + side * deep, ridge - 0.7]) chimney([0.7, 1.3], 2, stone = "old-brick", pots = 3);
+  translate([x0 + 0.5, y + side * deep, ridge - 0.7]) chimney([0.7, 1.3], 2, stone = "old-red-brick", pots = 3);
 }
 
 // Beyond Lady Row, on the same side
@@ -68,7 +68,7 @@ front_house(90, 98, 0.5, 6.4, 9, 4, "white-paint", "clay-tile", 3, [3.7], "red-s
 front_house(98, 108, 0.1, 8.2, 10.6, 4, "cream-paint", "slate", 4, [3.7, 6], "dark-timber", 1.3);
 front_house(108, 125.5, -0.9, 7.6, 9.8, 4, "white-paint", "clay-tile", 7, [3.6, 5.6], "iron", 1.2);
 // Opposite. The first one is tall, with a steep roof
-front_house(33.8, 40.4, -6.35, 14, 19.8, 6.5, "old-brick", "slate", 3, [3.9, 7.2, 10.6], "red-sandstone", 1.7, far = true);
+front_house(33.8, 40.4, -6.35, 14, 19.8, 6.5, "old-red-brick", "slate", 3, [3.9, 7.2, 10.6], "red-sandstone", 1.7, far = true);
 front_house(90, 103, -5.6, 7, 9.2, 4, "cream-paint", "clay-tile", 5, [3.7, 5.4], "dark-timber", 1, far = true);
 front_house(103, 122, -7.4, 7.2, 9.8, 4, "white-paint", "clay-tile", 7, [3.7, 5.4], "iron", 1, far = true);
 // The gable that closes the view, where the street bends

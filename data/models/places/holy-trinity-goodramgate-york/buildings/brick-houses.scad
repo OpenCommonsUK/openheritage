@@ -2,7 +2,7 @@ use <openheritage-1.scad>
 
 // The backs of the tall houses east of the church, in the church's own x and y. Outlines, eaves and ridges are from the laser
 // survey. The brick is a pale orange-brown in photographs. Its windows are mostly hidden by trees there, so they are a guess.
-BRICK = "old-brick";
+BRICK = "old-red-brick";
 
 // A gabled house from a corner, `long` by `deep`, with windows on its west side, where x = 0. The ridge runs along y.
 module back(at, turn, wide, long, eaves, ridge, rows, many) translate(at) rotate(turn) {

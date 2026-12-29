@@ -135,7 +135,11 @@
           ]
         ]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "sage", "height": 0.5}, {"plant": "sage", "height": 0.3}], "layout": {"pattern": "drifts", "spacing": 1.5}}
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage", "height": 0.45}, {"plant": "geranium", "height": 0.35}, {"plant": "sage", "height": 0.3}],
+        "layout": {"pattern": "drifts", "spacing": 0.9}
+      }
     },
     {
       "type": "Feature",
@@ -154,19 +158,19 @@
       "type": "Feature",
       "id": "hawthorn",
       "geometry": {"type": "Point", "coordinates": [-1.08028395, 53.96094475]},
-      "properties": {"kind": "plants", "plants": [{"plant": "hawthorn", "height": 7.9, "spread": 6.5}]}
+      "properties": {"kind": "plants", "plants": [{"plant": "hawthorn", "height": 7.9, "spread": 5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "yard-tree-south",
+      "geometry": {"type": "Point", "coordinates": [-1.08011787, 53.96093849]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 8, "spread": 5.8}]}
     },
     {
       "type": "Feature",
       "id": "cherry-by-lady-row",
       "geometry": {"type": "Point", "coordinates": [-1.08014274, 53.96097374]},
       "properties": {"kind": "plants", "plants": [{"plant": "cherry", "height": 9.8, "spread": 8}]}
-    },
-    {
-      "type": "Feature",
-      "id": "yard-tree-south",
-      "geometry": {"type": "Point", "coordinates": [-1.08012422, 53.96092866]},
-      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 8, "spread": 7}]}
     },
     {
       "type": "Feature",
@@ -177,8 +181,8 @@
     {
       "type": "Feature",
       "id": "yew-by-passage",
-      "geometry": {"type": "Point", "coordinates": [-1.08029653, 53.96082761]},
-      "properties": {"kind": "plants", "plants": [{"plant": "irish-yew", "height": 7.9, "spread": 3.2}]}
+      "geometry": {"type": "Point", "coordinates": [-1.08030151, 53.96082421]},
+      "properties": {"kind": "plants", "plants": [{"plant": "irish-yew", "height": 5.1, "spread": 2}]}
     },
     {
       "type": "Feature",

@@ -8,7 +8,7 @@ use <openheritage-1.scad>
 
 HALF = 1.38;             // from the middle to the house on each side
 THICK = 0.55;
-BRICK = "old-brick";
+BRICK = "old-red-brick";
 STONE = "weathered-sandstone";          // worn, and green with age
 GATE = 1.74;             // the width of the arch
 SPRING = 2.16;
@@ -58,7 +58,8 @@ material(STONE) {
   box([-0.88, FRONT - 0.07, CORNICE - 0.01], [0.88, FRONT + 0.05, CORNICE + 0.08]);
 }
 material(STONE) both() translate([0, FRONT - 0.1, 0]) slab(THICK + 0.2) polygon([[0, TOP - 0.11], [0.9, CORNICE + 0.04], [0.9, CORNICE + 0.14], [0, TOP]]);
-material("paving") box([-GATE / 2, FRONT - 0.2, -0.6], [GATE / 2, FRONT + THICK, 0.08]);
+// The worn step under the gates
+material("bare-rock") box([-GATE / 2 - 0.05, FRONT - 0.24, -0.6], [GATE / 2 + 0.05, FRONT + THICK, 0.13]);
 
 // Rainwater pipes from the shop next door
 material("black-iron") for (p = [[-HALF - 0.02, 0.09], [-HALF + 0.1, 0.05]]) translate([p[0], FRONT - 0.18, -0.6]) cylinder(d = p[1], h = 4.1, $fn = 8);
@@ -71,7 +72,7 @@ material("iron") {
       box([-0.011, -0.011, 0.14], [0.011, 0.011, 1.93]);
       if (i < 7) box([0.049 - 0.008, -0.008, 0.3], [0.049 + 0.008, 0.008, 0.72]);   // twice as many below
     }
-    box([0.005, -0.02, 0.1], [0.04, 0.02, 1.98]);
+    box([0.003, -0.02, 0.1], [0.018, 0.02, 1.98]);
   }
   for (z = [0.14, 0.28, 0.5, 0.6, 1.08, 1.17, 1.66, 1.76, SPRING - 0.1]) bar_across(z, 0.025);
   bar_across(SPRING - 0.02);

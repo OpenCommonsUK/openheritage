@@ -12,7 +12,8 @@ LOW = "stained-rubble";       // the walls of the aisles, chapel and porch, whic
 TRIM = "carved-stone";     // windows and doorways, in smoother stone
 PIN = "gravestone";       // the pinnacles, dark with age
 DARK = "weathered-stone";  // copings and the bands round the tower, which are greyer than the walls
-BRICK = "old-brick";
+BRICK = "old-red-brick";
+PALE_BRICK = "faded-brick";
 TILE = "old-clay-tile";    // flat tiles, on the south roof and the porch
 PANTILE = "clay-tile";     // redder, on all the others
 GLASS = "diamond-leads";
@@ -149,8 +150,8 @@ module body() {
         along(TOWER[0][0] + 1, CHANCEL_FROM) polygon([[-1.85, 4.5], [3.5, 4.5], [3.5, 5.45], [-1.85, 5.45]]);
       }
       // The upper part of the chancel's gable was rebuilt in brick.
-      material(BRICK) along(CHANCEL_FROM - 0.2, E) gable(CHANCEL_ROOF, 4.6);
-      material(BRICK) along(-4.5, CHANCEL_FROM) gable(NAVE_ROOF, 5.4);
+      material(PALE_BRICK) along(CHANCEL_FROM - 0.2, E) gable(CHANCEL_ROOF, 4.6);
+      material(PALE_BRICK) along(-4.5, CHANCEL_FROM) gable(NAVE_ROOF, 5.4);
     }
     // South-east chapel
     on_south(SOUTH) for (x = [5.85, 9.5]) translate([x, 0, 1.25]) window(3, 1.9, 2.65, above = 0.85, hood = false);
@@ -164,10 +165,10 @@ module body() {
     on_west(W) translate([4.85, 0, 1.5]) window(3, 1.9, 2.8, "pointed", rise = 1.2, cusp = 0.4);
   }
   // An older and larger window in the gable of the south-east chapel, walled up. Its pointed outline still shows.
-  material(DARK) on_east(E) translate([-4.25, 0, 0]) slab(0.05, 0.05) difference() {
-    arch("pointed", 3.4, 6.15, 2.5);
-    translate([0, -0.1]) arch("pointed", 3.1, 6.05, 2.3);
-    translate([-3, -1]) square([6, 3.4]);
+  material("weathered-stone") on_east(E) translate([-4.25, 0, 0]) slab(0.06, 0.06) difference() {
+    arch("pointed", 3.5, 6.2, 2.5);
+    translate([0, -0.1]) arch("pointed", 2.9, 5.95, 2.2);
+    translate([-3, -1]) square([6, 3.1]);
   }
   // Timber gutters on brackets, and the pipes from them
   material("dark-timber") {
@@ -263,7 +264,11 @@ module st_james() {
   low = JAMES[0];
   high = JAMES[1];
   openings() {
-    material(LOW) box([low[0], low[1], BASE], [high[0], high[1] + 0.2, JAMES_TOP]);
+    union() {
+      material(LOW) box([low[0] + 0.4, low[1], BASE], [high[0], high[1] + 0.2, JAMES_TOP]);
+      // the side beside the porch, which is paler
+      material(STONE) box([low[0], low[1], BASE], [low[0] + 0.4, high[1] + 0.2, JAMES_TOP]);
+    }
     on_south(low[1]) for (x = [-1.4, 2.05]) translate([x, 0, 1.4]) window(3, 1.9, 2.55, above = 0.8, hood = false);
     on_east(high[0]) translate([-8.65, 0, 1.5]) window(3, 2.25, 2.7, "segmental", rise = 0.45, hood = false);
   }
@@ -282,8 +287,9 @@ module porch() {
     house(PORCH[0], PORCH[1], PORCH_EAVES, PORCH_RIDGE, walls = LOW, roof = TILE, along = "y", overhang = 0.12, base = BASE);
     on_south(PORCH[0][1]) translate([mid, 0, 0]) opening("pointed", 1.42, 2.8, depth = 2.6, fill = "shadow", sides = LOW, ring = TRIM, ring_width = 0.16, rise = 1.1);
   }
+  material("worn-flagstone") box([PORCH[0][0] + 0.3, PORCH[0][1] - 0.1, BASE], [PORCH[1][0] - 0.2, SOUTH, 0.42]);
   // A thin coping along the gable, and what is left of its cross
-  material("weathered-stone") on_south(PORCH[0][1]) translate([mid, 0, 0]) {
+  material("bare-rock") on_south(PORCH[0][1]) translate([mid, 0, 0]) {
     slab(0.25, 0.08) polygon([[-1.7, 2.3], [0, 4.05], [1.7, 2.3], [1.7, 2.45], [0, 4.2], [-1.7, 2.45]]);
     box([-0.05, -0.06, 4.1], [0.05, 0.06, 4.38]);
     box([-0.12, -0.05, 4.22], [0.12, 0.05, 4.3]);

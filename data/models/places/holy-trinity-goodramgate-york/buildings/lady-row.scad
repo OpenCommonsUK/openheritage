@@ -7,8 +7,8 @@ use <openheritage-1.scad>
 // windows and dormers of 64 to 72 on the street are measured in four photographs, and are right to about 0.2 m. The back
 // is from the listing, which gives the order and kinds of the windows but not where each one is.
 
-PLASTER = "white-paint";      // limewash over plaster
-BRICK = "old-brick";
+PLASTER = "old-plaster";
+BRICK = "old-red-brick";
 GLASS = "window-glass";
 TILE = "clay-tile";
 FRAME = "white-paint";
@@ -155,14 +155,14 @@ module row() {
     hull() { translate([x, JETTY - 0.07, 1.95]) sphere(0.05, $fn = 6); translate([x, -0.07, 1.75]) sphere(0.05, $fn = 6); }
   }
   // Hanging signs, each on an iron bracket. Shops come and go: these are the ones in photographs of about 2010.
-  hanging_sign(4.62, 3.0, "cream-paint", 0.55, 0.75);
+  hanging_sign(4.62, 3.0, "yellow-paint", 0.55, 0.75);
   hanging_sign(12.7, 2.75, "iron", 0.5, 0.65);
   hanging_sign(22.4, 3.0, "door", 0.6, 0.6);
   for (x = [20.6, 23.3]) bow(x);
   // The post at the corner by the gateway, and the plaster boards over the shop windows
-  material("clay-pot") stand(END[0], END[1]) slab(0.12, 0.05) polygon([[5.68, 0], [5.85, 0], [5.93, 0.9], [5.97, 1.95], [5.78, 1.95], [5.74, 0.8]]);
+  material("timber") stand(END[0], END[1]) slab(0.1, 0.03) polygon([[5.66, 0.62], [5.76, 0.6], [5.8, 1.0], [5.87, 1.4], [5.86, 1.96], [5.74, 1.96], [5.75, 1.5], [5.67, 1.1]]);
   material("iron") { box([9.7, -0.06, 0.05], [11.5, 0.02, 0.7]); box([9.65, -0.1, 1.95], [11.5, 0.04, 2.08]); }
-  material("steetley-stone") box([1.75, -0.36, 1.94], [3.6, -0.3, 2.1]);
+  material("yellow-paint") box([1.75, -0.36, 1.94], [3.6, -0.3, 2.1]);
   // The chimneys, one between 70 and 72 and one on 64
   translate([5.95, 2.4, 7.4]) chimney([0.9, 0.7], 1.8, pots = 2);
 }
@@ -174,7 +174,7 @@ module hanging_sign(x, z, colour, wide, high) {
     for (y = [-0.3, -0.7]) box([x - 0.008, JETTY + y, z + high - 0.02], [x + 0.008, JETTY + y + 0.016, z + high + 0.12]);
   }
   material(colour) box([x - 0.025, JETTY - 0.25 - wide, z], [x + 0.025, JETTY - 0.25, z + high]);
-  if (colour == "cream-paint") for (s = [-1, 1]) translate([x + s * 0.026, JETTY - 0.25 - wide / 2, z]) rotate([90, 0, s * 90]) material("shadow")
+  if (colour == "yellow-paint") for (s = [-1, 1]) translate([x + s * 0.026, JETTY - 0.25 - wide / 2, z]) rotate([90, 0, s * 90]) material("shadow")
     for (line = [["MAKE", 0.72], ["YOUR", 0.45], ["MARK", 0.18]]) translate([-wide * 0.38, high * line[1]]) linear_extrude(0.006, center = true) words(line[0], wide * 0.76 / 11);
 }
 // Capital letters in plain strokes, on a grid 2 wide and 3 high
@@ -182,7 +182,7 @@ STROKES = [["M", [[[0, 0], [0, 3], [1, 1.4], [2, 3], [2, 0]]]], ["A", [[[0, 0], 
   ["E", [[[2, 3], [0, 3], [0, 0], [2, 0]], [[0, 1.5], [1.6, 1.5]]]], ["Y", [[[0, 3], [1, 1.5], [2, 3]], [[1, 1.5], [1, 0]]]], ["O", [[[0, 0], [0, 3], [2, 3], [2, 0], [0, 0]]]],
   ["U", [[[0, 3], [0, 0], [2, 0], [2, 3]]]], ["R", [[[0, 0], [0, 3], [2, 3], [2, 1.5], [0, 1.5], [2, 0]]]]];
 module words(text, unit) for (i = [0 : len(text) - 1]) for (known = STROKES) if (known[0] == text[i]) for (stroke = known[1]) for (k = [0 : len(stroke) - 2])
-  hull() for (p = [stroke[k], stroke[k + 1]]) translate([(i * 3 + p[0]) * unit, p[1] * unit]) circle(unit * 0.28, $fn = 6);
+  hull() for (p = [stroke[k], stroke[k + 1]]) translate([(i * 3 + p[0]) * unit, p[1] * unit]) circle(unit * 0.42, $fn = 10);
 // A shallow bow window in green, with a sill and a hood
 module bow(x) {
   material("iron") {
