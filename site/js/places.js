@@ -2,8 +2,38 @@
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 
 export const EVERY = '/place';
-const BLUE = '#3b8beb',
-  ORANGE = '#ff6a2b'; // a place with a model, as on the front page
+const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
+// What a place without a model is, as a small drawing in a box of 24: the first of these that has one of its tags.
+const KINDS = [
+  ['church', 'M11 2h2v2h2v2h-2v2l6 5v9h-5v-5h-4v5H5v-9l6-5V6H9V4h2z', 'church', 'abbey or priory', 'holy well'],
+  [
+    'castle',
+    'M4 4h3v2h3V4h4v2h3V4h3v7l-2 1v9h-4v-5a2 2 0 0 0-4 0v5H6v-9l-2-1z',
+    ...['castle', 'fort', 'tower house', 'town walls', 'gatehouse'],
+  ],
+  ['column', 'M12 3 3 8v2h18V8zM5 11h3v7H5zM10.5 11h3v7h-3zM16 11h3v7h-3zM3 19h18v2H3z', 'roman site'],
+  [
+    'stones',
+    'M3 5h18v4h-3v12h-4V9h-4v12H6V9H3z',
+    ...['prehistoric site', 'standing stones', 'carved stone', 'hillfort', 'burial site'],
+  ],
+  [
+    'house',
+    'M12 3 2.5 11H5v10h5v-6h4v6h5V11h2.5L18 7.2V4h-2.5v1.9z',
+    ...['palace', 'country house', 'historic house', 'public building', 'pub or inn'],
+  ],
+  [
+    'tree',
+    'M12 2a6 6 0 0 0-5.5 8.4A4.5 4.5 0 0 0 8 19h3v3h2v-3h3a4.5 4.5 0 0 0 1.5-8.6A6 6 0 0 0 12 2z',
+    ...['garden', 'parkland', 'woodland'],
+  ],
+  [
+    'hill',
+    'M2 20 9 7l4 7 2-3.5L22 20z',
+    ...['hill or mountain', 'coast', 'river or lake', 'island', 'waterfall or gorge', 'nature', 'chalk figure'],
+  ],
+];
+const kindOf = (tags = []) => KINDS.find(([, , ...any]) => any.some((tag) => tags.includes(tag)))?.[0] || 'column';
 const DOTS = ['modelled', 'modelled-names', 'names', 'dots']; // what can be tapped, the first ones first
 const AROUND = ['roads', 'towns', ...DOTS]; // what shows where nothing has been modelled
 // The country's own towns, because the map has no ground for the others.
@@ -24,6 +54,10 @@ const HERE = {
     ],
   ],
 };
+// prettier-ignore
+const EDGE = [[-11.4, 61.4], [2.6, 61.4], [2.6, 51.4], [1.7, 51.02], [0.5, 50.45], [-1.2, 50.15], [-1.85, 49.8], [-1.95, 48.95], [-11.4, 48.95], [-11.4, 61.4]];
+// prettier-ignore
+const AWAY = [[-60, 30], [50, 30], [50, 75], [-60, 75], [-60, 30]];
 const WHOLE = [
   [-8.7, 49.8],
   [2, 60.9],
@@ -36,13 +70,15 @@ const el = (tag, props, ...kids) => {
   return node;
 };
 
-let map, enter, popup, form, listing, filling;
+let map, enter, room, popup, form, listing, filling;
 let places = [],
   top = 24; // the zoom from which none of this shows, because the place itself does
 
-// Puts the dots on the map. `opens` is called with the id of a place that has a model when somebody chooses it.
-export function addPlaces(to, opens) {
+// Puts the dots on the map. `opens` is called with the id of a place that has a model when somebody chooses it, and
+// `pad` returns how much of the map the panel covers.
+export function addPlaces(to, opens, pad) {
   map = to;
+  room = pad;
   enter = opens;
   const text = (size, paint, font = 'Noto Sans Regular') => ({
     type: 'symbol',
@@ -60,6 +96,13 @@ export function addPlaces(to, opens) {
   };
   const byZoom = (...stops) => ['interpolate', ['linear'], ['zoom'], ...stops];
   const modelled = ['get', 'modelled'];
+  for (const [name, path] of KINDS) map.addImage(name, badge(path), { pixelRatio: SHARP });
+  // The ground of the country ends in straight edges, across France and out at sea. This fades them into the sea.
+  const SEA = '#102c3a';
+  map.addSource('beyond', { type: 'geojson', data: { type: 'Polygon', coordinates: [AWAY, EDGE] } });
+  map.addLayer({ id: 'beyond', type: 'fill', source: 'beyond', paint: { 'fill-color': SEA } }, 'former-fill');
+  const soft = { 'line-color': SEA, 'line-width': byZoom(3, 8, 9, 200), 'line-blur': byZoom(3, 7, 9, 180) };
+  map.addLayer({ id: 'beyond-edge', type: 'line', source: 'beyond', paint: soft }, 'former-fill');
   map.addSource('around', { type: 'vector', url: 'https://maptiles.opencommons.uk/planet' });
   map.addSource('places', { type: 'geojson', data: chosen() });
   map.addLayer(
@@ -85,14 +128,22 @@ export function addPlaces(to, opens) {
     source: 'places',
     filter: ['!', modelled],
     paint: {
-      'circle-color': BLUE,
-      'circle-opacity': 0.9,
-      'circle-radius': byZoom(5, 2.6, 12, 7),
-      'circle-stroke-color': '#fff',
-      'circle-stroke-width': byZoom(5, 0.5, 12, 1.5),
+      'circle-color': PALE,
+      'circle-radius': byZoom(4, 1.3, 6, 2.4, 9, 4),
+      'circle-stroke-color': 'rgba(0,0,0,0.45)',
+      'circle-stroke-width': byZoom(4, 0.4, 8, 1),
     },
   });
-  map.addLayer({ ...named(0.7, 13), id: 'names', source: 'places', minzoom: 9, filter: ['!', modelled] });
+  // From nearer, a drawing of what each one is and then its name, where there is room. The others stay dots.
+  const names = named(1.1, 13);
+  Object.assign(names.layout, {
+    'icon-image': ['get', 'kind'],
+    'icon-size': byZoom(6.5, 0.72, 11, 1.1),
+    'icon-padding': 1,
+    'text-field': ['step', ['zoom'], '', 9, ['get', 'name']],
+    'text-optional': true,
+  });
+  map.addLayer({ ...names, id: 'names', source: 'places', minzoom: 6.5, filter: ['!', modelled] });
   map.addLayer({
     ...text(byZoom(5, 12, 11, 16), { 'text-opacity': 0.9 }),
     id: 'towns',
@@ -119,18 +170,69 @@ export function addPlaces(to, opens) {
     filter: modelled,
     paint: {
       'circle-color': ORANGE,
-      'circle-radius': byZoom(5, 8, 12, 11),
+      'circle-radius': byZoom(4, 5, 12, 9),
       'circle-stroke-color': '#fff',
-      'circle-stroke-width': 2.5,
+      'circle-stroke-width': 2,
     },
   });
-  map.addLayer({ ...named(0.9, 14, {}, 'Noto Sans Bold'), id: 'modelled-names', source: 'places', filter: modelled });
+  // Its picture covers the orange dot, unless another one is in the way
+  const pictured = named(0, 14, {}, 'Noto Sans Bold');
+  Object.assign(pictured.layout, {
+    'icon-image': ['case', ['get', 'pictured'], ['get', 'id'], ''],
+    'icon-size': byZoom(4, 0.62, 8, 1),
+    'text-offset': byZoom(4, ['literal', [0, 1.25]], 8, ['literal', [0, 1.95]]),
+    'icon-padding': 0,
+    'text-optional': true,
+  });
+  map.addLayer({ ...pictured, id: 'modelled-names', source: 'places', filter: modelled });
   let over = false;
   map.on('mousemove', (e) => {
     const now = !!under(e.point);
     if (now !== over) map.getCanvas().style.cursor = now ? 'pointer' : '';
     over = now;
   });
+}
+
+const SHARP = 2, // pixels of a marker's picture to one of the page
+  PALE = '#fff3d6',
+  FULL = Math.PI * 2;
+function drawing(size) {
+  const g = Object.assign(document.createElement('canvas'), { width: size * SHARP, height: size * SHARP }).getContext('2d');
+  g.scale(SHARP, SHARP);
+  return g;
+}
+const finished = (g) => g.getImageData(0, 0, g.canvas.width, g.canvas.height);
+const disc = (g, middle, radius, colour) => {
+  g.fillStyle = colour;
+  g.beginPath();
+  g.arc(middle, middle, radius, 0, FULL);
+  g.fill();
+};
+function badge(path) {
+  const g = drawing(24);
+  disc(g, 12, 12, 'rgba(0,0,0,0.45)');
+  disc(g, 12, 11, PALE);
+  g.translate(5, 5);
+  g.scale(14 / 24, 14 / 24);
+  g.fillStyle = '#1b3a57';
+  g.fill(new Path2D(path));
+  return finished(g);
+}
+// The picture of a place's model, from the front page, in a ring. Without one it is an orange dot.
+async function picture(place) {
+  const image = Object.assign(new Image(), { src: `/img/places/${place.id}.webp` });
+  await image.decode();
+  const g = drawing(52),
+    side = image.naturalHeight;
+  disc(g, 26, 26, 'rgba(0,0,0,0.35)');
+  disc(g, 26, 25, '#fff');
+  disc(g, 26, 22.5, ORANGE);
+  g.beginPath();
+  g.arc(26, 26, 20.5, 0, FULL);
+  g.clip();
+  g.drawImage(image, (image.naturalWidth - side) / 2, 0, side, side, 5, 5, 42, 42);
+  map.addImage(place.id, finished(g), { pixelRatio: SHARP });
+  place.pictured = true;
 }
 
 // Which zooms the dots, roads and names of towns show at: all of them, or only from further out than a place that is open.
@@ -147,9 +249,12 @@ export function loadPlaces() {
       id,
       at: geometry.coordinates,
       modelled: 'json_url' in properties,
+      kind: kindOf(properties.tags),
       ...properties,
     }));
     map.getSource('places').setData(chosen());
+    const pictures = places.filter((p) => p.modelled).map(picture);
+    Promise.allSettled(pictures).then(() => map.getSource('places').setData(chosen()));
   })().catch((error) => {
     listing = null; // so that it is tried again
     throw error;
@@ -223,10 +328,10 @@ const wanted = () =>
 
 const chosen = () => ({
   type: 'FeatureCollection',
-  features: wanted().map(({ id, at, name, modelled }) => ({
+  features: wanted().map(({ id, at, name, modelled, kind, pictured = false }) => ({
     type: 'Feature',
     geometry: { type: 'Point', coordinates: at },
-    properties: { id, name, modelled },
+    properties: { id, name, modelled, kind, pictured },
   })),
 });
 function refresh() {
@@ -246,7 +351,14 @@ function bounds() {
   return box.isEmpty() || !narrowed() ? null : fitting(box, 40);
 }
 function fitting(box, padding) {
-  const { center, zoom } = map.cameraForBounds(box, { padding, maxZoom: 11, bearing: 0, pitch: 0 });
+  const around = Object.fromEntries(Object.entries(room()).map(([side, covered]) => [side, covered + padding]));
+  const { center, zoom } = map.cameraForBounds(box, {
+    padding: around,
+    absolutePadding: true,
+    maxZoom: 11,
+    bearing: 0,
+    pitch: 0,
+  });
   return { center, zoom };
 }
 

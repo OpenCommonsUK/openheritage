@@ -584,6 +584,10 @@ dd {
   background: #ff6a2b;
   vertical-align: -1px;
 }
+.pale-dot {
+  background: #fff3d6;
+  box-shadow: 0 0 0 1px #6b6455;
+}
 .maplibregl-popup-content {
   padding: 12px 14px;
   border-radius: 6px;

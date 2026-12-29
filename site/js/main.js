@@ -126,6 +126,9 @@ async function start() {
 
 // The map itself, with the whole country on it. There is only one, and places come and go on it.
 let begun;
+const FURTHEST = 3,
+  CLOSEST = 21,
+  clamp = (n, least, most) => Math.min(most, Math.max(least, n));
 const BLANK = { type: 'FeatureCollection', features: [] };
 const part = (u) => u.replace(/^\w+:\/\//, '').split(/[/?]/),
   blank = () => createImageBitmap(new ImageData(1, 1));
@@ -157,12 +160,14 @@ async function makeMap() {
     container: 'map',
     attributionControl: false,
     maxPitch: 84,
-    maxZoom: 21,
-    minZoom: 4,
-    maxBounds: [
-      [-16, 48.5],
-      [9, 61.8],
-    ],
+    maxZoom: CLOSEST,
+    minZoom: FURTHEST,
+    // The middle of the map stays over these islands. maxBounds would keep the whole screen there, and so a wide one too
+    // far in to show all of the country.
+    transformConstrain: ({ lng, lat }, zoom) => ({
+      center: new ml.LngLat(clamp(lng, -11, 4), clamp(lat, 49, 61.5)),
+      zoom: clamp(zoom, FURTHEST, CLOSEST),
+    }),
     clickTolerance: 8, // pixels. With the usual 3, a click that slips a little is taken as a drag and nothing opens
     fadeDuration: 0,
     canvasContextAttributes: { antialias: true, powerPreference: 'high-performance' },
@@ -178,7 +183,7 @@ async function makeMap() {
             type: 'raster',
             tiles: ['nation://{z}/{x}/{y}'],
             tileSize: phone ? 1024 : 512,
-            minzoom: 3, // ground.js makes those below 5 from four sharper ones
+            minzoom: 2, // ground.js makes those below 5 from four sharper ones
             maxzoom: COUNTRY,
           },
         }),
@@ -257,7 +262,7 @@ async function makeMap() {
     $('loadtext').textContent = 'The graphics card ran out of room. Reload the page to carry on.';
   });
   await new Promise((r) => map.once('load', r));
-  addPlaces(map, enter);
+  addPlaces(map, enter, pad);
   pace();
 }
 

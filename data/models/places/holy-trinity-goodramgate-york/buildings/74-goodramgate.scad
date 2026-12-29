@@ -15,7 +15,8 @@ module next_door() translate([-HALF - 0.12, FRONT + 0.02, 0]) mirror([1, 0, 0]) 
       opening("flat", 0.9, 1.15, depth = 0.12, fill = "sash-window", sides = "white-paint", sill = "white-paint");
     }
   }
-  material("old-red-brick") translate([0, 0.05, 0]) rotate([90, 0, 0]) translate([0, 0, -DEEP]) linear_extrude(DEEP) polygon([[0, -0.6], [long, -0.6], [long, 5], [long / 2, 7.1], [0, 5]]);
+  // The brick starts behind the glass of the windows, or it would fill them
+  material("old-red-brick") translate([0, 0.25, 0]) rotate([90, 0, 0]) translate([0, 0, -DEEP + 0.2]) linear_extrude(DEEP - 0.2) polygon([[0, -0.6], [long, -0.6], [long, 5], [long / 2, 7.1], [0, 5]]);
   material("white-paint") rotate([90, 0, 0]) linear_extrude(0.02) polygon([[0, 4.9], [long, 4.9], [long, 5], [long / 2, 7.1], [0, 5]]);
   material("clay-tile") rotate([90, 0, 0]) translate([0, 0, -DEEP - 0.1]) linear_extrude(DEEP + 0.2) polygon([[-0.2, 4.87], [long / 2, 7.13], [long + 0.2, 4.87], [long + 0.2, 5], [long / 2, 7.27], [-0.2, 5]]);
   material("black-iron") box([-0.28, 0, 4.8], [-0.18, DEEP, 4.9]);
