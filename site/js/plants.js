@@ -1,6 +1,7 @@
 // The plants. A shared library of forms (each in three variants and three levels of detail) is coloured per type and season on the graphics card.
 import * as THREE from '../lib/three.js';
 import { toFlat, unpack, json } from './frame.js';
+import { reshape } from './evergreens.js';
 import { elevGrid } from './terrain.js';
 import { leaves, rnd, reseed } from './paint.js';
 import { U, GLSL } from './light.js';
@@ -95,6 +96,24 @@ const CROWN = {
     ...ring(3, 0.3, 0.9, 0.34, 0.09, 0.4),
     ...ring(2, 0.6, 0.56, 0.28, 0.06, 0.9),
   ],
+  // An evergreen whose kind nobody has recorded, up to a small tree: full, and green to the grass, as holly and cypress are
+  evergreen: () => [
+    [0, 0, 0.36, 0.76, 0.35],
+    [0, 0, 0.62, 0.56, 0.28],
+    [0.04, 0, 0.83, 0.3, 0.15],
+    ...ring(6, 0.46, 0.26, 0.42, 0.23),
+    ...ring(5, 0.38, 0.52, 0.36, 0.2, 0.5),
+    ...ring(3, 0.2, 0.74, 0.28, 0.15, 0.2),
+  ],
+  // The same for a tall one: a deep crown that narrows a little, on a short bare trunk
+  fir: () => [
+    [0, 0, 0.44, 0.66, 0.26],
+    [0, 0, 0.66, 0.56, 0.22],
+    [0.05, 0, 0.84, 0.38, 0.15],
+    ...ring(6, 0.5, 0.36, 0.42, 0.15),
+    ...ring(5, 0.44, 0.56, 0.37, 0.14, 0.5),
+    ...ring(4, 0.3, 0.74, 0.32, 0.13, 0.2),
+  ],
   shrub: () => [
     [0, 0, 0.52, 0.66, 0.42],
     ...ring(5, 0.55, 0.42, 0.44, 0.34),
@@ -125,7 +144,7 @@ function ring(n, r, z, br, bz, o = 0) {
   });
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
-const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard'];
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard', 'evergreen', 'fir'];
 const ASP = {
   weeping: 1.7,
   column: 4.8,
@@ -135,6 +154,8 @@ const ASP = {
   birch: 3.6,
   lime: 3,
   pine: 4,
+  evergreen: 2.2,
+  fir: 3.4,
   shrub: 1.6,
   goblet: 1.8,
   willow: 2,
@@ -383,7 +404,7 @@ function tree(form, lod) {
   }
   const B = CROWN[form](),
     low = Math.min(...B.map((b) => b[2] - b[4])),
-    woody = form !== 'shrub' && form !== 'yew',
+    woody = !['shrub', 'yew', 'evergreen'].includes(form),
     wide = (z) =>
       Math.max(
         0.12,
@@ -392,7 +413,7 @@ function tree(form, lod) {
           return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
         }),
       ),
-    girth = { goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05, pollard: 0.12 }[form];
+    girth = { goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05, pollard: 0.12, fir: 0.06 }[form];
   if (BARE[form]) bare(S, form, lod, wide, girth);
   const fork = form === 'willow' ? 0.36 : low; // where its limbs begin
   if (lod < 2 && woody) {
@@ -414,19 +435,20 @@ function tree(form, lod) {
   }
   if (lod === 2) {
     const pr = [low + 0.01, low + (1 - low) * 0.32, low + (1 - low) * 0.68, 0.97].map((z) => [z, wide(z)]);
-    pr[3][1] *= 0.55;
-    if (woody && form === 'pine') S.tube([V(0, 0, -0.03), V(0, 0, low + 0.1)], 0.06, 0.05, 3);
+    pr[3][1] = form === 'fir' ? 0.24 : pr[3][1] * 0.55;
+    if (form === 'pine' || form === 'fir') S.tube([V(0, 0, -0.03), V(0, 0, low + 0.1)], 0.06, 0.05, 3);
     solid(S, pr, 6);
     return S;
   }
-  // A yew is so dense that no light comes through, so it has a dark middle behind its leaves.
-  if (form === 'yew')
+  // Some evergreens are so dense that no light comes through, so they have a dark middle behind their leaves.
+  const dense = ['yew', 'evergreen', 'fir'].includes(form);
+  if (dense)
     solid(
       S,
-      [0.02, 0.3, 0.62, 0.88].map((z) => [z, wide(Math.max(z, low + 0.04)) * (z > 0.8 ? 0.4 : 0.62)]),
+      [form === 'fir' ? low + 0.04 : 0.02, 0.3, 0.62, 0.88].map((z) => [z, wide(Math.max(z, low + 0.04)) * (z > 0.8 ? 0.4 : 0.62)]),
       8,
     );
-  const N = lod ? 40 : form === 'yew' ? 260 : 130,
+  const N = lod ? 40 : form === 'yew' ? 260 : dense ? 190 : 130,
     sz = (lod ? 0.4 : 0.245) * (form === 'pine' ? 0.9 : form === 'goblet' ? 0.85 : 1),
     area = B.map((b) => b[3] * (b[3] + b[4] * asp)),
     tot = area.reduce((a, b) => a + b);
@@ -670,6 +692,7 @@ export async function loadPlants(opt, library) {
   const J = await json('landscape/plants.json'),
     types = J.kinds.map((id) => ({ id, ...library[id] })),
     n = J.n,
+    step = J.step || 0.1, // metres. A landscape made before 2027 doesn't say
     x = unpack(J.x, Uint16Array),
     y = unpack(J.y, Uint16Array),
     h = unpack(J.h, Uint16Array),
@@ -677,7 +700,7 @@ export async function loadPlants(opt, library) {
     kind = unpack(J.kind, Uint8Array),
     basis = unpack(J.basis, Uint8Array),
     rot = unpack(J.rot, Uint8Array),
-    runs = unpack(J.runs, Int32Array);
+    runs = reshape(J, { x, y, h, r, kind, basis, rot }, unpack(J.runs, Int32Array));
   const NT = types.length,
     pal = new Uint8Array(NT * 10 * 4),
     put = (t, row, c, a) => {
@@ -721,8 +744,8 @@ export async function loadPlants(opt, library) {
     B = new Float32Array(n * 4);
   reseed(4242);
   for (let i = 0; i < n; i++) {
-    const gx = J.west + x[i] / 10,
-      gy = J.south + y[i] / 10,
+    const gx = J.west + x[i] * step,
+      gy = J.south + y[i] * step,
       [u, v] = toFlat(gx, gy);
     A[i * 4] = u;
     A[i * 4 + 1] = v;
@@ -778,7 +801,7 @@ export async function loadPlants(opt, library) {
     }
   };
   // cells: 64 m squares, runs of plants of one form inside each
-  const NR = J.nruns,
+  const NR = runs.length / 4,
     cells = new Map();
   for (let i = 0; i < NR; i++) {
     const c = runs[i * 4];

@@ -59,11 +59,11 @@ function hire(kind, setup) {
   return { ask, prepare, quit, started: ask({ setup }) };
 }
 
-// The picture of the whole country, which stays when the place changes. Every place has the same one, so `folder` can be any's.
+// The picture of the whole country, which pipeline/nation.py paints. It is under every place, and stays when the place changes.
 let nation;
 export const COUNTRY = 7; // the sharpest zoom that it has
-export function startNation(folder) {
-  nation = hire('ground', { frame: { origin: [0, 0] }, extent: [0, 0, 0, 0], folder, packs: PACKS });
+export function startNation() {
+  nation = hire('ground', { frame: { origin: [0, 0] }, folder: `${location.origin}/img/country/*`, packs: PACKS });
   return nation.started;
 }
 export const nationTile = (z, x, y, signal) => nation.ask({ tile: [z, x, y] }, signal);

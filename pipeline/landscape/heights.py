@@ -118,7 +118,8 @@ def _write(job, folder, surveys, national, kind, box, size):
     if gaps.any():
         ground = patched(ground, national()(box, size), size)
         if (streets := job.downloads / "osm.json").exists():
-            ground = shelved(ground, gaps, Osm(streets, job.grid), box, size, job.settings.get("bridges", []))
+            more = job.settings.get("bridges", []), job.settings.get("sea")
+            ground = shelved(ground, gaps, Osm(streets, job.grid), box, size, *more)
     surface = np.where(np.isnan(found[1]), ground, np.fmax(found[1], ground))
     for name, grid in (("ground", ground), ("surface", surface)):
         write_tif(folder / f"{kind}{name}" / "surveys.tif", job.grid.crs, box, size, np.nan_to_num(grid, nan=EMPTY)[None])
