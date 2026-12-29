@@ -383,3 +383,16 @@ def test_shade_falls_away_from_the_sun():
     up = skyline(ground, 10)
     assert up[17, 20] > SHADY[1] and up[2, 20] < SHADY[1], "it shades the ground close to it on the north"
     assert (up[26:] < 1).all(), "and none on the south"
+
+
+def test_dark_woods_and_water_are_not_taken_for_the_edge_of_a_satellite_scene():
+    from pipeline.landscape.tiles import _seen
+
+    spring = np.full((3, 200, 200), 500.0)
+    spring[0, 60:100, 60:100] = 0  # a wood without any red
+    spring[:, 140:143, 140:143] = 0  # a few black pixels in a lake
+    summer = np.full((3, 200, 200), 500.0)
+    summer[:, :, :40] = 0  # beyond the scene
+    seen = _seen(spring, summer)
+    assert seen[80, 80] == seen[141, 141] == pytest.approx(1)
+    assert seen[100, 10] == pytest.approx(0, abs=1e-3)

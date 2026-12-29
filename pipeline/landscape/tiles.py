@@ -100,8 +100,7 @@ class Cutter:
     def _surroundings(self, seasons):
         """Satellite colour for 17 km around, matched to the picture of the place."""
         # Beyond the edge of a satellite scene there is nothing, and the picture of the country shows through instead.
-        seen = ((seasons["spring-around"] > 0) & (seasons["summer-around"] > 0)).all(0)
-        self.seen = ndimage.gaussian_filter(ndimage.binary_erosion(seen, iterations=6).astype("f4"), 4)
+        self.seen = _seen(seasons["spring-around"], seasons["summer-around"])
         wide = natural_colour(seasons["spring-around"] * 0.5 + seasons["summer-around"] * 0.5)
         place = np.stack([ndimage.uniform_filter(layer.astype("f4") / 255, FAR)[10::FAR, 10::FAR] for layer in self.above])
         edge = AROUND // FAR
@@ -155,7 +154,8 @@ class Cutter:
         """The country, with the surroundings of the place over it."""
         picture = np.zeros((3, *x.shape), "f4")
         close = _fade(x, y, self.around, 9000)
-        if metres > 18 or close.min() < 1:
+        seen = sample([self.seen], self.around, FAR, x, y)[0]
+        if metres > 18 or close.min() < 1 or seen.min() < 1:
             size = country.SIZE
             along = np.arange(TILE) + 0.5
             column = (west + along / TILE * span - country.BOX[0]) / size - 0.5
@@ -168,10 +168,21 @@ class Cutter:
             picture = np.stack([ndimage.map_coordinates(layer, at, order=1, mode="nearest") for layer in part])
         shown = close * np.clip((260 - metres) / 120, 0, 1)
         if shown.any():
-            shown = shown * sample([self.seen], self.around, FAR, x, y)[0]
+            shown = shown * seen
             part = _averaged(self.surroundings, int(metres / FAR))
             picture = picture * (1 - shown) + sample(part, self.around, FAR, x, y) * shown
         return picture
+
+
+def _seen(*pictures):
+    """Where every one of these satellite pictures shows something, from 0 to 1, fading out towards the edge of a scene.
+
+    Woods and water can be so dark that a colour is 0, or all of them in a few pixels. Only a wide gap is the edge of a scene.
+    """
+    empty = np.any([(picture == 0).all(0) for picture in pictures], 0)
+    kept = ndimage.binary_erosion(empty, iterations=6, border_value=1)
+    empty = ndimage.binary_propagation(kept, mask=empty)
+    return ndimage.gaussian_filter(ndimage.binary_erosion(~empty, iterations=6, border_value=1).astype("f4"), 4)
 
 
 def _over(picture, layer, box, size, fade, x, y, metres):
