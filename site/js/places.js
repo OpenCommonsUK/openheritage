@@ -3,9 +3,9 @@ import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 
 export const EVERY = '/places';
 const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
-// What a place without a model is, as a small drawing in a box of 24: the first of these that has one of its tags.
+// What a place without a model is, as a small drawing in a box of 24, for the first of its tags that has one.
 const KINDS = [
-  ['church', 'M11 2h2v2h2v2h-2v2l6 5v9h-5v-5h-4v5H5v-9l6-5V6H9V4h2z', 'church', 'abbey or priory', 'holy well'],
+  ['church', 'M11 2h2v2h2v2h-2v2l6 5v9h-5v-5h-4v5H5v-9l6-5V6H9V4h2z', 'church', 'abbey or priory', 'holy well', 'round tower'],
   [
     'castle',
     'M4 4h3v2h3V4h4v2h3V4h3v7l-2 1v9h-4v-5a2 2 0 0 0-4 0v5H6v-9l-2-1z',
@@ -15,12 +15,12 @@ const KINDS = [
   [
     'stones',
     'M3 5h18v4h-3v12h-4V9h-4v12H6V9H3z',
-    ...['prehistoric site', 'standing stones', 'carved stone', 'hillfort', 'burial site'],
+    ...['prehistoric site', 'standing stones', 'carved stone', 'hillfort', 'burial site', 'souterrain'],
   ],
   [
     'house',
     'M12 3 2.5 11H5v10h5v-6h4v6h5V11h2.5L18 7.2V4h-2.5v1.9z',
-    ...['palace', 'country house', 'historic house', 'public building', 'pub or inn'],
+    ...['palace', 'country house', 'historic house', 'public building', 'pub or inn', 'farmhouse'],
   ],
   [
     'tree',
@@ -30,10 +30,11 @@ const KINDS = [
   [
     'hill',
     'M2 20 9 7l4 7 2-3.5L22 20z',
-    ...['hill or mountain', 'coast', 'river or lake', 'island', 'waterfall or gorge', 'nature', 'chalk figure'],
+    ...['hill or mountain', 'coast', 'river or lake', 'island', 'waterfall or gorge', 'nature', 'chalk figure', 'valley'],
   ],
 ];
-const kindOf = (tags = []) => KINDS.find(([, , ...any]) => any.some((tag) => tags.includes(tag)))?.[0] || 'column';
+const KIND = Object.fromEntries(KINDS.flatMap(([kind, , ...tags]) => tags.map((tag) => [tag, kind])));
+const kindOf = (tags = []) => KIND[tags.find((tag) => KIND[tag])] || 'column';
 const DOTS = ['modelled', 'modelled-names', 'names', 'dots']; // what can be tapped, the first ones first
 const AROUND = ['roads', 'towns', ...DOTS]; // what shows where nothing has been modelled
 // The country's own towns, because the map has no ground for the others.
