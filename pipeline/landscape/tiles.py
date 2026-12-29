@@ -86,7 +86,9 @@ def lakes(colours):
     """Where the surroundings are water, from 0 to 1. A satellite sees next to no light from it, and none beyond its edge."""
     black = (colours <= 0).all(0)
     nothing = ndimage.binary_propagation(ndimage.binary_erosion(black, iterations=20, border_value=1), mask=black)
-    water = ndimage.binary_opening((colours.max(0) < 160) & ~ndimage.binary_dilation(nothing, iterations=8))
+    dark = ndimage.binary_opening((colours.max(0) < 160) & ~ndimage.binary_dilation(nothing, iterations=8))
+    # Only what is black for 100 m across and more, with the dark round it, so that shadows, weed and cloudy water stay as they are.
+    water = ndimage.binary_propagation(ndimage.binary_erosion(dark & (colours.max(0) < 60), iterations=2), mask=dark)
     return ndimage.gaussian_filter(water.astype("f4"), 0.6)
 
 
@@ -101,16 +103,17 @@ class Cutter:
             _calmer(_roofs(np.load(job.work / f"{name}-above.npy"), osm, box, size))
             for name, box, size in (("whole", job.extent, 1), ("core", job.core, 0.5))
         )
-        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"))
+        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job)
         self.country = self._country(np.load(COUNTRY / "country.npz")["picture"])
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
 
-    def _surroundings(self, seasons):
+    def _surroundings(self, seasons, job):
         """Satellite colour for 17 km around, matched to the picture of the place."""
         # Beyond the edge of a satellite scene there is nothing, and the picture of the country shows through instead.
         seen = ((seasons["spring-around"] > 0) & (seasons["summer-around"] > 0)).all(0)
-        water = lakes(seasons["summer-around"])
+        # By the sea the drawn sea lies over this, and dark weed along the shore would come out as pale patches.
+        water = lakes(seasons["summer-around"]) * ("sea" not in job.settings)
         seen |= water > 0
         self.seen = ndimage.gaussian_filter(ndimage.binary_erosion(seen, iterations=6).astype("f4"), 4)
         wide = natural_colour(seasons["spring-around"] * 0.5 + seasons["summer-around"] * 0.5)

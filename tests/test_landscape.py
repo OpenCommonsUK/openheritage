@@ -288,9 +288,12 @@ def test_lochs_around_a_place_are_told_from_the_edge_of_the_scene():
     colours[:, 100:120, :200] = 1  # a loch
     colours[:, 105:110, 50:60] = 0  # so dark that it is nothing at all
     colours[:, 240:] = 0  # beyond the scene
+    colours[:, 20:60, 250:] = 120  # weed in the sea, or a dark wood
+    colours[:, 200:203, 200:203] = 1  # a shadow
     found = lakes(colours)
     assert found[110, 20] > 0.9 and found[107, 55] > 0.9
     assert found[60, 60] == 0 and found[236:].max() == 0
+    assert found[40, 280] == 0 and found[201, 201] == 0
 
 
 def test_waves_in_the_survey_become_a_sea_bed():
