@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "river-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.29505493, 51.48383173]},
+  "properties": {
+    "name": "Wall by the river",
+    "osm": "w944236578;w944236581",
+    "building": "wall",
+    "ele": 4.5,
+    "how": "The line is OpenStreetMap's, and the height is measured from laser surveys. The colour and the top are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-141924655"]
+  },
+  "model": {"file": "river-wall.scad", "turn": 28.45}
+}

@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "kew-cottages",
+  "geometry": {"type": "Point", "coordinates": [-0.29515708, 51.48338654]},
+  "properties": {
+    "name": "1 and 2 Kew Cottages",
+    "group": "Buildings",
+    "osm": "w1212388338;w119092409",
+    "listing": ["NHLE 1251793"],
+    "building": "house",
+    "historic": "building",
+    "wikidata": "Q27082383",
+    "start_date": "17XX",
+    "ele": 6.3,
+    "description": "Two brick cottages between the palace and the kitchens. They are private.",
+    "how": "Walls and roofs are measured from laser surveys. Windows and doors are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {
+        "basis": "guess",
+        "sources": ["wikipedia"],
+        "note": "Wikipedia calls the buildings beside the palace part of its 18th-century service buildings"
+      }
+    },
+    "photos": ["commons-129935170", "commons-129934569"],
+    "view": {"center": [-0.29514982, 51.48338823], "zoom": 19, "pitch": 62, "bearing": -30}
+  },
+  "model": {"file": "kew-cottages.scad", "turn": 25.9}
+}

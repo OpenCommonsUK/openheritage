@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hive-meadow",
+  "geometry": {"type": "Point", "coordinates": [-0.29206908, 51.48211783]},
+  "properties": {
+    "name": "Long grass by the Hive",
+    "ele": 6.6,
+    "how": "One photograph shows waist-high grass on both sides of the path. How far it goes, and where each tuft stands, is made up.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess"}
+    },
+    "photos": ["commons-176452054"]
+  },
+  "model": {"file": "hive-meadow.scad", "turn": 65.35}
+}
