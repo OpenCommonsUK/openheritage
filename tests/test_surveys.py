@@ -272,6 +272,16 @@ def test_the_sea_is_level_with_the_shore_when_the_survey_is_far_up_a_valley():
     assert found[:, -80:].max() < 3  # it stood as high as the survey, a wall along the coast
 
 
+def test_the_sea_is_never_above_nought_where_the_map_ends_at_a_cliff():
+    # the national map stops at the foot of a cliff 12 m up, and has nothing beyond it
+    national = np.full((200, 300), 12.0)
+    national[:, 220:] = np.nan
+    ground = np.full(national.shape, np.nan)
+    ground[90:110, 20:60] = 12
+    found = heights.patched(ground, national, 1)
+    assert found[:, 230:].max() <= 0  # it was an island 12 m high, once the sea was drawn
+
+
 def test_an_empty_zip_is_not_a_whole_download(tmp_path):
     """The survey's server sometimes answers with a zip that has nothing in it."""
     for name, inside in (("empty", []), ("whole", ["a.laz"])):

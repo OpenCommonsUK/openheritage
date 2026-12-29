@@ -31,7 +31,8 @@ def run(job):
     folder = job.downloads / "laser"
     ground = filled(_grid(folder / "ground", job.extent, COARSE))
     surface = filled(_grid(folder / "surface", job.extent, COARSE))
-    if "sea" in job.settings and job.grid is not IRISH:  # that survey has a bed of its own already
+    coast_survey = job.grid is IRISH and "laser" in job.settings  # that survey has a bed of its own already
+    if "sea" in job.settings and not coast_survey:
         ground, surface = under_the_sea(ground, surface, job.settings["sea"], COARSE)
     canopy = surface - ground
     if any((folder / "canopy").glob("*.tif")):  # the canopy model finds more of the bare crowns than the surface does

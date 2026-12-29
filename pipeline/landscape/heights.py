@@ -148,7 +148,8 @@ def patched(ground, national, size):
         # The nearest land, from whichever of the two has it. The survey alone can be a strip up a valley, far from the shore
         # and high above it, and the sea then stood as a wall along the coast.
         shore = found[tuple(ndimage.distance_transform_edt(np.isnan(found), return_indices=True)[1])]
-        found = np.where(sea, ndimage.uniform_filter(shore, round(JOIN / 2 / size)), found)
+        # Never above 0, or a shore that ends at the foot of a cliff would leave islands of that height out at sea
+        found = np.where(sea, np.minimum(ndimage.uniform_filter(shore, round(JOIN / 2 / size)), 0), found)
     return found.astype("f4")
 
 
