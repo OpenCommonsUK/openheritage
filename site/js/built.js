@@ -325,6 +325,8 @@ export async function loadBuilt(size) {
     aN: new THREE.BufferAttribute(nor, 3),
     aMat: new THREE.BufferAttribute(mm, 1),
   };
+  // In brackets, because it is -1 when the place has none of the material, and the shader can't read vMat--1.
+  const number = (material) => `(${J.mats.indexOf(material)}.)`;
   const group = new THREE.Group(),
     mk = (ix, o, name) => {
       const g = new THREE.BufferGeometry();
@@ -333,13 +335,13 @@ export async function loadBuilt(size) {
       const m = new THREE.ShaderMaterial({
         glslVersion: THREE.GLSL3,
         vertexShader: VS,
-        fragmentShader: FS.replace('GLASS', glass + '.')
-          .replace('SASH', J.mats.indexOf('sash') + '.')
-          .replace('GRASS', J.mats.indexOf('grass') + '.')
-          .replaceAll('LONG', J.mats.indexOf('longgrass') + '.')
-          .replaceAll('DRY', J.mats.indexOf('drygrass') + '.')
-          .replace('LEADED', J.mats.indexOf('leaded') + '.')
-          .replace('TRACERY', J.mats.indexOf('tracery') + '.'),
+        fragmentShader: FS.replace('GLASS', number('glass'))
+          .replace('SASH', number('sash'))
+          .replace('GRASS', number('grass'))
+          .replaceAll('LONG', number('longgrass'))
+          .replaceAll('DRY', number('drygrass'))
+          .replace('LEADED', number('leaded'))
+          .replace('TRACERY', number('tracery')),
         side: o.side ?? THREE.FrontSide,
         transparent: !!o.t,
         depthWrite: !o.t || !!o.w,
