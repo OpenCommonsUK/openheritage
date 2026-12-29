@@ -274,6 +274,7 @@ A square bar between two points in the air, each [x, y, z].
 | `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `rail` | Steel rails, brown with rust |
+| `red-brown-clay-tile` | Old red clay roof tiles that have weathered towards brown |
 | `red-paint` | Red paint, for doors and carved arms |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
