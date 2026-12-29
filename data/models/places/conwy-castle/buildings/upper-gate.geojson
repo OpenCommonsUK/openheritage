@@ -1,0 +1,54 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "upper-gate",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.83270504,
+      53.28015491
+    ]
+  },
+  "properties": {
+    "name": "Upper Gate",
+    "group": "Town walls",
+    "listing": [
+      "Cadw 3233"
+    ],
+    "historic": "citywalls",
+    "ele": 29,
+    "description": "Porth Uchaf was the main way into the town by land. It had a drawbridge, a portcullis and two round towers.",
+    "how": "The towers and the way between them are measured from the [laser survey](welsh-lidar).",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "welsh-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "welsh-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "welsh-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Where the slits are, and the size of the arch",
+        "sources": [
+          "cadw-list"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "upper-gate.scad",
+    "turn": 0
+  }
+}
