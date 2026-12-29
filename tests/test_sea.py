@@ -11,6 +11,8 @@ from pipeline.landscape.grids import filled
 ROUGH, SHORE, SCENE_END = 125, 135, 225  # columns of 20 m: the coast by the heights, the real one, and where the scene ends
 SEA, LAND, SAND, ROCK, MUD = (110, 235, 280), (600, 900, 500), (300, 620, 520), (800, 800, 700), (1100, 900, 600)
 
+SHADED = 30, 45  # a rock in the sea, as dark as water in every picture: its row and column of 20 m in the place
+
 
 @pytest.fixture
 def job(tmp_path, monkeypatch):
@@ -40,14 +42,20 @@ def job(tmp_path, monkeypatch):
     infrared[:, :, SCENE_END:] = 0
     pictures = {"spring-around": spring, "summer-around": summer, "spring-infrared": infrared, "summer-infrared": infrared}
     np.savez(tmp_path / "satellite.npz", **pictures)
-    return SimpleNamespace(extent=(2000, 2000, 3000, 3000), grid=SimpleNamespace(crs=None), downloads=tmp_path)
+    ground = np.full((1000, 1000), 1.5, "f4")  # waves
+    ground[SHADED[0] * 20 : SHADED[0] * 20 + 20, SHADED[1] * 20 : SHADED[1] * 20 + 20] = 12
+    np.savez(tmp_path / "laser.npz", ground=ground)
+    grid = SimpleNamespace(crs=None)
+    return SimpleNamespace(extent=(2000, 2000, 3000, 3000), grid=grid, downloads=tmp_path, work=tmp_path, settings={"sea": 0})
 
 
 def test_the_satellite_says_where_the_shore_is(job):
     sea = tiles.coast(job)
     assert not sea[:, :SHORE].any(), "the heights put the sea 200 m too far in"
     assert not sea[60:62, SHORE + 5 : SHORE + 7].any(), "a rock is land"
-    sea[60:62, SHORE + 5 : SHORE + 7] = True
+    rock = 100 + SHADED[0], 100 + SHADED[1]
+    assert not sea[rock], "the survey says that it stands 12 m high"
+    sea[60:62, SHORE + 5 : SHORE + 7] = sea[rock] = True
     assert sea[:, SHORE:].all(), "waves and red mud are not land, and the sea goes on where the picture ends"
 
 

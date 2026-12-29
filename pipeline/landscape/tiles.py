@@ -36,6 +36,7 @@ LAKE = "#46575d"  # water around the place, close to how the map draws the water
 ROOFS = {"greenhouse": "#a9bcbc", "industrial": "#9a9d9e", "warehouse": "#a3a6a8", "farm_auxiliary": "#8f9293"}
 SMALL_ROOF, LARGE_ROOF = "#8a6250", "#8b8d90"  # tiles and slates
 WET = 1000  # water is darker than this in infrared, even when it is red with mud, and land is over 2000
+WAVES = 3  # metres above the sea that only land can be
 UNSURE = 400  # metres either side of the coast in the coarse heights within which the satellite says what is sea
 OFFSHORE = 120  # metres from the shore over which the sea in a picture gives way to the painted sea of the whole country
 CLEAR = 120  # how much greener than the open sea, less its red light, shallow water over sand is
@@ -111,7 +112,17 @@ def coast(job):
         for season in ("spring", "summer"):
             wet |= pictures[f"{season}-infrared"][0] < WET
             seen &= ~beyond(pictures[f"{season}-around"])
-    return ndimage.binary_propagation(sea & ~unsure, mask=np.where(unsure & seen, wet, sea))
+    return ndimage.binary_propagation(sea & ~unsure, mask=np.where(unsure & seen, wet, sea)) & ~_stands_clear(job, sea.shape)
+
+
+def _stands_clear(job, shape):
+    """Which cells of FAR the survey found to be higher than any wave. A rock in the shade of a cliff is as dark as water."""
+    found, edge = np.zeros(shape, bool), AROUND // FAR
+    ground = np.load(job.work / "laser.npz")["ground"]
+    rows, columns = ground.shape[0] // FAR, ground.shape[1] // FAR
+    cells = ground[: rows * FAR, : columns * FAR].reshape(rows, FAR, columns, FAR).swapaxes(1, 2).reshape(rows, columns, -1)
+    found[edge : edge + rows, edge : edge + columns] = np.median(cells, -1) > job.settings.get("sea", 0) + WAVES
+    return found
 
 
 def offshore(job, sea):
