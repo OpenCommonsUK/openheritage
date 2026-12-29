@@ -238,6 +238,7 @@ ${block(`OpenHeritage contributors${at ? ` (${at.getUTCFullYear()})` : ''}. UK h
 
 ${heading('schemas')}
 <p>Every JSON file links to a <a href="https://json-schema.org">JSON Schema</a> that says what each of its fields can hold. The link is in <code>$schema</code> at the top of the file, and in the <code>Link</code> header.</p>
+<p>${code('/openapi.json')} describes every address here in one file, for programs that read <a href="https://www.openapis.org">OpenAPI</a>. They can write the code to ask for the data, or let an AI agent use it.</p>
 <p>New fields may be added, but existing ones keep their names and meaning. If a place's id changes, its old address goes on to the new one.</p>
 <details><summary>All ${Object.keys(SCHEMAS).length} schemas</summary>
 ${table(
@@ -262,7 +263,7 @@ ${heading('mistake')}
 <ul><li><a href="#sure">How sure we are</a></li><li><a href="#missing">What is missing</a></li><li><a href="#credit">How to credit it</a></li></ul></section>
 <section><h2>Build something</h2>
 <p>JSON, GeoJSON and 3D models, at addresses that don't change.</p>
-<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li></ul></section>
+<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li><li><a href="/openapi.json">OpenAPI definition</a></li></ul></section>
 </div>
 <div class="with-contents">
 <aside><nav aria-labelledby="contents"><b id="contents">On this page</b><ul>
@@ -296,6 +297,8 @@ ${reference}
     },
     distribution: [download('/places.csv', 'text/csv'), download('/places.geojson', 'application/geo+json')],
   };
-  const head = `${about('/data', title, description)}\n<script type="application/ld+json">${inScript(dataset)}</script>`;
+  const head = `${about('/data', title, description)}
+<link rel="service-desc" type="application/json" href="/openapi.json" title="OpenAPI" />
+<script type="application/ld+json">${inScript(dataset)}</script>`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
