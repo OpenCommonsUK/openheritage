@@ -19,6 +19,7 @@ HALF = 2.8  # metres from the middle of a track to where its shelf begins to slo
 STEP = 2  # metres between the points along a track where its height is worked out
 EVEN = 40  # metres along a track that its height is averaged over
 BESIDE = 6  # metres over which tracks side by side come to the same height
+SET_BACK = 0.8  # metres that the ground stops short of a platform's edge, so that it doesn't come through on to the tracks
 PLATFORM = 1.2  # metres above the ground that the ballast lies on
 ACROSS = 6  # metres. Platforms and tracks this close are one station
 TOUCHING = 2  # metres. A building this close to a platform stands on it
@@ -73,7 +74,7 @@ def shelved(ground, gaps, osm, box, size):
         yard = unary_union([raised, *beside]).buffer(YARD / 2).buffer(1 - YARD / 2)  # with the ground between them
         yard = unary_union([yard, *(b.buffer(ROOM) for b in beside)]).buffer(ROOM).buffer(-ROOM)  # without hollows in it
         away, nearest = ndimage.distance_transform_edt(~on, return_indices=True)
-        raised = raised.buffer(0.1)
+        raised = raised.buffer(-SET_BACK)
         yards = [(pad, 0) for pad in getattr(yard, "geoms", [yard])]
         for pad, above in yards + [(pad, PLATFORM) for pad in getattr(raised, "geoms", [raised])]:
             mine = (burn([pad.buffer(-size / 2)], box, size) > 0) & (away * size > 1.5)

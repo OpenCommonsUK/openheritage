@@ -2183,38 +2183,69 @@ const P = {
     },
   ],
   roundrubble: [
-    3.2,
-    3.2,
+    4,
+    4,
     (g, n) => {
-      // rounded stones of all sizes, close in colour, pressed into a joint that is as dark as they are
-      rubble(g, n, ['#9a9080', '#a89f8f', '#8a8072', '#a0917d'], '#7a7265', 19, 8);
-      const cols = ['#a39b8c', '#b0a999', '#8c8374', '#9f8d78', '#867f75', '#b9b3a5'];
-      for (let i = 0; i < 260; i++) {
-        const x = rnd() * n,
-          y = rnd() * n,
-          w = 8 + rnd() * rnd() * 34,
-          h = w * (0.35 + rnd() * 0.35),
-          turn = (rnd() - 0.5) * 0.3,
-          fill = shade(cols[(rnd() * cols.length) | 0], 0.88 + rnd() * 0.2);
+      // flat stones of all sizes laid roughly level, grey, buff and rusty, with pale joints and a shadow under each stone
+      g.fillStyle = '#8d8678';
+      g.fillRect(0, 0, n, n);
+      speckle(g, n, 1, 0.2);
+      const cols = ['#a29b8d', '#b1aa9c', '#8f887b', '#a3947e', '#857f76', '#bcb6a8', '#96846c', '#9d978c', '#777269'];
+      const lay = (x, y, w, h) => {
+        const fill = cols[(rnd() * cols.length) | 0],
+          k = 0.86 + rnd() * 0.22,
+          corners = [];
+        for (const [u, v] of [[0, 0.22], [0.12, 0], [0.5, 0], [0.88, 0], [1, 0.25], [1, 0.75], [0.86, 1], [0.45, 1], [0.12, 1], [0, 0.75]])
+          corners.push([x + u * w + (rnd() - 0.5) * h * 0.3, y + v * h + (rnd() - 0.5) * h * 0.26]);
+        const seed = [0, 1, 2, 3, 4, 5].map(() => rnd());
         for (const a of [-n, 0, n])
-          for (const b of [-n, 0, n])
-            for (const [more, colour] of [
-              [1.6, '#6b6458'],
-              [0, fill],
-            ]) {
-              g.fillStyle = colour;
+          for (const b of [-n, 0, n]) {
+            const path = (dx, dy) => {
               g.beginPath();
-              g.ellipse(x + a, y + b, w / 2 + more, h / 2 + more, turn, 0, 7);
+              corners.forEach(([p, q], i) => g[i ? 'lineTo' : 'moveTo'](p + a + dx, q + b + dy));
+              g.closePath();
+            };
+            path(0.6, 2.2);
+            g.fillStyle = 'rgba(42,38,32,.85)';
+            g.fill();
+            path(0, 0);
+            g.fillStyle = shade(fill, k);
+            g.fill();
+            g.save();
+            g.clip();
+            g.fillStyle = 'rgba(255,250,235,.16)';
+            g.fillRect(x + a - 4, y + b - 3, w + 8, h * 0.3 + 3);
+            for (let i = 0; i < 6; i += 2) {
+              g.fillStyle = `rgba(${seed[i] < 0.4 ? '58,52,44' : seed[i] < 0.8 ? '205,202,190' : '170,126,72'},.17)`;
+              g.beginPath();
+              g.ellipse(x + a + seed[i] * w, y + b + seed[i + 1] * h, w * 0.22, h * 0.25, 0, 0, 7);
               g.fill();
             }
+            g.restore();
+          }
+      };
+      let y = 0;
+      while (y < n) {
+        const h = Math.min(9 + rnd() * rnd() * 34, n - y < 16 ? n - y : 99);
+        let x = rnd() * 40;
+        const end = x + n;
+        while (x < end) {
+          let w = Math.min(h * (1 + rnd() * 2.6), end - x);
+          if (end - x - w < 10) w = end - x;
+          if (h > 24 && rnd() < 0.45) {
+            const cut = h * (0.35 + rnd() * 0.3);
+            lay(x + 1.5, y + 1, w - 3, cut - 2.5);
+            lay(x + 1.5, y + cut + 1, w - 3, h - cut - 3);
+          } else lay(x + 1.5, y + 1, w - 3, h - 3);
+          x += w;
+        }
+        y += h;
       }
-      for (let i = 0; i < 60; i++) {
-        g.fillStyle = `rgba(${rnd() < 0.3 ? '176,128,62' : '196,194,184'},.3)`; // lichen
-        g.beginPath();
-        g.arc(rnd() * n, rnd() * n, 1 + rnd() * 5, 0, 7);
-        g.fill();
+      for (let i = 0; i < 34; i++) {
+        const w = 34 + rnd() * 44;
+        lay(rnd() * n, rnd() * n, w, w * (0.45 + rnd() * 0.3));
       }
-      speckle(g, n, 1, 0.12);
+      speckle(g, n, 1, 0.1);
     },
   ],
   darksandstone: [
@@ -2232,37 +2263,44 @@ const P = {
     8,
     8,
     (g, n) => {
-      // the level marks of the boards it was cast in, darkened by rain, with lime that has run out of the joints
+      // the fine level marks of the boards it was cast in, soft dark stains, and lime that has run down from the joints
       g.fillStyle = '#9a968c';
       g.fillRect(0, 0, n, n);
-      const boards = 36,
+      const boards = 44,
         high = n / boards;
+      const soft = (x, y, w, h, colour, strong) => {
+        for (const a of [-n, 0, n])
+          for (const b of [-n, 0, n]) {
+            g.save();
+            g.translate(x + a, y + b);
+            g.scale(w, h);
+            const fade = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+            fade.addColorStop(0, `rgba(${colour},${strong})`);
+            fade.addColorStop(1, `rgba(${colour},0)`);
+            g.fillStyle = fade;
+            g.fillRect(-1, -1, 2, 2);
+            g.restore();
+          }
+      };
+      for (let i = 0; i < 26; i++) soft(rnd() * n, rnd() * n, n * (0.05 + rnd() * 0.12), n * (0.12 + rnd() * 0.25), '50,47,42', 0.06 + rnd() * 0.13);
+      for (let i = 0; i < 14; i++) soft(rnd() * n, rnd() * n, n * (0.04 + rnd() * 0.1), n * (0.1 + rnd() * 0.2), '196,190,176', 0.1 + rnd() * 0.15);
+      for (let i = 0; i < 5; i++) soft(rnd() * n, rnd() * n, n * 0.02, n * (0.05 + rnd() * 0.08), '150,104,60', 0.25);
       for (let i = 0; i < boards; i++) {
-        g.fillStyle = `rgba(${rnd() < 0.55 ? '38,36,33' : '176,172,162'},${0.04 + rnd() * 0.16})`;
+        g.fillStyle = `rgba(${rnd() < 0.5 ? '40,38,34' : '190,186,176'},${rnd() * 0.05})`;
         g.fillRect(0, i * high, n, high);
-        g.fillStyle = `rgba(30,28,25,${0.15 + rnd() * 0.25})`;
-        g.fillRect(0, i * high, n, 1);
-      }
-      for (const [colour, count, wide, long, strong] of [
-        ['44,41,37', 12, 60, 0.5, 0.3],
-        ['168,150,120', 5, 40, 0.5, 0.2],
-        ['226,224,216', 16, 5, 0.14, 0.75],
-      ])
-        for (let i = 0; i < count; i++) {
-          const x = rnd() * n,
-            w = 2 + rnd() * wide,
-            y = Math.floor(rnd() * boards) * high,
-            h = n * long * (0.3 + rnd() * 0.7);
-          for (const up of [0, -n])
-            for (const along of [0, -n]) {
-              const fade = g.createLinearGradient(0, y + up, 0, y + up + h);
-              fade.addColorStop(0, `rgba(${colour},${strong})`);
-              fade.addColorStop(1, `rgba(${colour},0)`);
-              g.fillStyle = fade;
-              g.fillRect(x + along, y + up, w, h);
-            }
+        for (let x = 0; x < n; x += n / 8) {
+          g.fillStyle = `rgba(30,28,25,${rnd() * 0.22})`;
+          g.fillRect(x, i * high, n / 8, 1);
         }
-      speckle(g, n, 0, 0.1);
+      }
+      for (let i = 0; i < 46; i++) {
+        const x = rnd() * n,
+          y = Math.floor(rnd() * boards) * high,
+          long = n * (0.04 + rnd() * rnd() * 0.3);
+        soft(x, y + long * 0.5, 1.5 + rnd() * 3.5, long * 0.5, '232,230,222', 0.35 + rnd() * 0.5);
+        if (rnd() < 0.4) soft(x + 6, y, 6 + rnd() * 16, 2.5, '232,230,222', 0.6);
+      }
+      speckle(g, n, 1, 0.1);
     },
   ],
   paving: [3, 3, (g, n) => ashlar(g, n, '#a8a294', 5, 4, 0.9)],
