@@ -7,8 +7,9 @@
 1. **Every place looked after by ten heritage bodies.** They are Cadw, the Churches Conservation Trust, English Heritage, the Friends of Friendless Churches, Historic Environment Scotland, Historic Royal Palaces, the Landmark Trust, the National Trust, the National Trust for Scotland, and Northern Ireland's Department for Communities.
 2. **Other places that are nationally known and regularly open to visitors**, whoever runs them: a council, a charity, a church, a university or a company.
 3. **Never anybody's private home**, even one that opens to visitors, such as Chatsworth.
+4. **Royal homes are the exception.** They can go in if they open to visitors, even though members of the Royal Family live or stay there.
 
-The second and third rules are for places that none of the ten bodies looks after.
+The last three rules are for places that none of the ten bodies looks after.
 
 ## Proposed
 
@@ -17,21 +18,21 @@ These fill the gaps in the rules above. They were used to choose the first place
 - **Nationally known** means that people from other parts of the country would have heard of it or would travel to see it. A Wikipedia article in several languages is a good sign, not a test.
 - **Open to visitors** means that anyone can go in at advertised times, on a tour, or by walking up to it. A place that shuts for the winter is fine. One that is closed for years, or with no date to reopen, waits until it opens.
 - **A private home** is one where an owner or their family lives, or keeps rooms to stay in. A place where people live as part of what it is for, such as a monastery, an almshouse, a school or a college, isn't one.
-- **When it isn't clear whether somebody lives there, leave it out.**
+- **When it isn't clear whether somebody lives there, leave it out**, unless it is a royal home.
 - **Ships and open-air museums can go in**, if they are kept as heritage and stay in one place.
-- **Part of a place can go in on its own** when the rest can't, if visitors know it by its own name.
+- **Part of a place can go in on its own**, if visitors know it by its own name.
 
 ### How the borderline ones were judged
 
 | Place | In? | Why |
 | --- | --- | --- |
-| St George's Chapel, Windsor | Yes | A church with its own name, though the castle round it is a royal home |
+| St George's Chapel, Windsor | Yes | A church that visitors know by its own name, though it is inside Windsor Castle |
 | Blair Castle | Yes | A charitable trust runs it, and the Duke of Atholl lives abroad |
 | Durham Castle, Stowe House, Herstmonceux Castle | Yes | A university, a school and a college, open to visitors |
 | The Charterhouse, the Royal Hospital Chelsea, the Lord Leycester | Yes | Almshouses, open to visitors |
 | Eilean Donan | No | The family who own it still stay there |
 | Mount Stuart | No | Still the seat of the Marquess of Bute |
-| Windsor Castle, Buckingham Palace, Holyroodhouse, Balmoral, Sandringham | No | Royal homes |
+| Windsor Castle, Buckingham Palace, Holyroodhouse, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 
 ## Before adding one
