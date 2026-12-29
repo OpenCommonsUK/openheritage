@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Orange rose",
+  "scientificName": "Rosa",
+  "group": "flower",
+  "form": "shrub",
+  "height": 1.05,
+  "leaf": "broad",
+  "colours": {"spring": "#6c8c48", "summer": "#4e6e38", "autumn": "#6f7440", "winter": null},
+  "bark": "#5d5a3c",
+  "flower": {"colour": "#e08a4a", "season": "summer", "amount": 0.34}
+}

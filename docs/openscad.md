@@ -200,18 +200,24 @@ A square bar between two points in the air, each [x, y, z].
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-timber` | Dark stained timber |
+| `deep-blue-paint` | Deep blue painted wood or iron |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
+| `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `marble` | White marble that has been outdoors, for a statue or a fountain |
+| `maroon-paint` | Dark red painted timber |
+| `old-brick` | Old brick, faded and stained, as in a garden wall |
 | `paving` | Stone paving |
+| `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |
