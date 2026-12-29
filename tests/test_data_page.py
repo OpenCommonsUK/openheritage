@@ -60,7 +60,7 @@ def test_the_examples_of_evidence_are_true(files):
 
 def test_the_counts_and_examples_are_from_the_data(files, page):
     places = [f["properties"] for f in files["places.geojson"]["features"]]
-    assert f"{len(places):,} places, 1 of them with a 3D model" in page
+    assert f"only 1 of {len(places):,} places have one" in page
     assert f"{sum('period' not in p for p in places):,} places don't have a <code>period</code>" in page
     for field in ("identifiers", "websites", "other_names"):
         assert re.search(rf"<code>{field}</code></td><td>[^<]+</td><td>{sum(field in p for p in places):,}<", page)
