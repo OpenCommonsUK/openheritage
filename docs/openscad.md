@@ -203,6 +203,7 @@ A square bar between two points in the air, each [x, y, z].
 | `brick-lintel` | Flat arch of rubbed brick over a window |
 | `bronze` | Bronze that has weathered to a dark greenish brown, for statues |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
+| `carved-dark-stone` | Grey-brown sandstone carved in one piece, darkened by smoke, such as a statue |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
 | `cladding` | Grey metal cladding |
@@ -230,6 +231,7 @@ A square bar between two points in the air, each [x, y, z].
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `mixed-stone` | Worn sandstone blocks in brown, grey and pink, no two the same, as in a ruined town house |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
 | `pink-limewash` | Limewash in the dusky pink of Argyll's Lodging in Stirling |
@@ -241,6 +243,7 @@ A square bar between two points in the air, each [x, y, z].
 | `rock-faced-stone` | Rough, rock-faced stone |
 | `rough-turf` | Dark, matted grass, for the ground under tufts of long grass |
 | `sash-window` | White sash window. Stretched once over the opening |
+| `setts` | Dark grey stone setts, as in a Scottish street |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
 | `slate` | Grey roof slates |
@@ -256,6 +259,7 @@ A square bar between two points in the air, each [x, y, z].
 | `warm-rubble` | Rough golden brown stones in uneven courses, as in the gatehouse of Edinburgh Castle |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
+| `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
 

@@ -13,6 +13,10 @@
       "type": "boolean",
       "description": "true keeps the measured shape from buildings.geojson or barriers.geojson and adds these details to it. Otherwise the model replaces the measured building."
     },
+    "holds_ground": {
+      "type": "boolean",
+      "description": "true for a building with higher ground on one side of it, or steps round its foot. The map draws the ground every 2 metres, so it would slope through the lower walls. This keeps the ground under the building, and at its edge, below the lowest ground beside it. Draw the walls and steps down that far."
+    },
     "file": {
       "type": "string",
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(scad|glb)$",

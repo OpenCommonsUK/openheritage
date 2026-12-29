@@ -15,7 +15,10 @@ from PIL import Image
 from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
+from shapely import transform
+from shapely.geometry import shape
 
+from ..outline import outline
 from . import COUNTRY, cliffs, country, gardens, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour
@@ -290,6 +293,9 @@ def _heights(job):
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
     if columns := rocks.shapes(job.place):
         ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
+    if held := [building for building in job.place.buildings if building.holds_ground and not building.former]:
+        shapes = [transform(shape(outline(job.place, building)), job.place.grid.to_grid) for building in held]
+        ground = _under_rocks(ground, burn(shapes, job.extent, 2) > 0)
     if cliffs.of(job.place):
         ground = np.where(
             cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground

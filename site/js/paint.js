@@ -74,6 +74,42 @@ function rubble(g, n, cols, mortar, rows, per) {
   }
   speckle(g, n, 1, 0.1);
 }
+// Rough stones of every size and shape, fitted together without courses. Each point is part of the stone whose middle is nearest,
+// and the joints are where two are about as near. It meets itself at the edges, so that it repeats.
+function wild(g, n, cols, mortar, across) {
+  const step = n / across,
+    stones = Array.from({ length: across * across }, (_, i) => ({
+      x: ((i % across) + 0.05 + rnd() * 0.9) * step,
+      y: (((i / across) | 0) + 0.05 + rnd() * 0.9) * step,
+      size: (rnd() ** 2 * 0.5) * step,
+      colour: hex(cols[(rnd() * cols.length) | 0]).map(((k) => (v) => v * k)(0.8 + rnd() * 0.35)),
+    })),
+    joint = hex(mortar),
+    d = g.getImageData(0, 0, n, n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const column = (x / step) | 0,
+        row = (y / step) | 0;
+      let near = 1e9,
+        next = 1e9,
+        mine;
+      for (let j = row - 2; j <= row + 2; j++)
+        for (let i = column - 2; i <= column + 2; i++) {
+          const stone = stones[((j + across) % across) * across + ((i + across) % across)],
+            dx = Math.abs(x - stone.x),
+            dy = Math.abs(y - stone.y),
+            far = Math.hypot(Math.min(dx, n - dx) * 0.8, Math.min(dy, n - dy) * 1.25) - stone.size;
+          if (far < near) [next, near, mine] = [near, far, stone];
+          else if (far < next) next = far;
+        }
+      const edge = Math.min(1, (next - near) / (step * 0.16)),
+        at = (y * n + x) * 4;
+      for (let c = 0; c < 3; c++) d.data[at + c] = joint[c] + (mine.colour[c] - joint[c]) * edge;
+      d.data[at + 3] = 255;
+    }
+  g.putImageData(d, 0, 0);
+  speckle(g, n, 1, 0.16);
+}
 function slates(g, n, base, rows, per) {
   const h = n / rows,
     w = n / per;
@@ -616,6 +652,10 @@ const P = {
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a19580', 9, 4, 0.8)],
   darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#8f8778', '#7c766b', '#a29580', '#6e6a62', '#aa997f'], '#9a917f', 15, 8)],
+  whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#72695a', '#7d7260', '#625b50', '#8a7d68', '#6b665d'], '#565046', 15)],
+  mixedstone: [3.2, 3.2, (g, n) => rubble(g, n, ['#a69c8b', '#968d7f', '#b1a692', '#a3948a', '#8f8980', '#ab9d8a'], '#878074', 9, 5)],
+  setts: [3.2, 3.2, (g, n) => rubble(g, n, ['#77767a', '#6c6d70', '#82807c', '#74706a'], '#5a5752', 20, 11)],
+  darkcarving: [2, 2, (g, n) => plain(g, n, '#81786a', ['#968c7c', '#6a6256', '#74705f'], 1500)],
   bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
   warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],

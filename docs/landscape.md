@@ -118,6 +118,10 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
 - **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
 
+## Keep the ground off a building
+
+The ground is a height every 2 metres, so where it is higher behind a wall than in front, it slopes through the wall and buries the doors. A ruin cut into a slope and a monument on steps have the same trouble. Put `"holds_ground": true` in the building's `model`, and the ground under it and at its edge stays below the lowest ground beside it. Then draw the walls, the steps and any floor down that far, because nothing else fills the space.
+
 ## Draw rocks and cliffs
 
 The map draws the ground from a height every 2 metres, which is too coarse for a place like the Giant's Causeway. Put the edge of such a rock in `rocks.geojson`, and the map draws it more finely. The [schema](../schemas/rocks.schema.json) describes each field. There are two kinds:
