@@ -1,3 +1,5 @@
+from itertools import pairwise
+
 import numpy as np
 import pytest
 
@@ -5,7 +7,7 @@ from pipeline import scad, shapes, start
 from pipeline import scene as scene_module
 from pipeline.geo import BRITISH
 from pipeline.gltf import read_glb, write_glb
-from pipeline.mesh import Mesh
+from pipeline.mesh import Mesh, flat_uv
 from pipeline.place import PLACES, Library, Place
 from pipeline.scene import Scene
 from pipeline.survey_shapes import FURNITURE
@@ -46,6 +48,20 @@ def _drawn(part, plain):
     mesh.plain = plain
     shapes.draw(mesh, part)
     return mesh
+
+
+def test_the_pattern_goes_on_round_a_round_tower():
+    angles = np.radians(np.arange(24) * 15.0)
+    at = np.stack([6 * np.cos(angles), 6 * np.sin(angles)], -1)
+    faces = [flat_uv(np.array([[*a, 0], [*b, 0], [*b, 5], [*a, 5]])) for a, b in pairwise([*at, at[0]])]
+    jumps = [abs(b[0, 0] - a[1, 0]) for a, b in pairwise(faces)]
+    assert sum(jump > 0.1 for jump in jumps) == 1  # where the two ends of it meet
+    assert all(np.ptp(face[:, 0]) == pytest.approx(12 * np.sin(np.radians(7.5))) for face in faces)
+
+
+def test_a_wall_that_faces_due_west_has_one_pattern():
+    low, high = (flat_uv(np.array([[-9, 4, 0], [-9 + lean, 0, 0], [-9, 0, 5]], float)) for lean in (-1e-9, 1e-9))
+    assert low == pytest.approx(high, abs=1e-4)
 
 
 def test_a_plain_house_has_the_same_size_and_windows_in_far_fewer_triangles():

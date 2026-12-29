@@ -12,9 +12,9 @@ from shapely.geometry import Polygon, box
 
 from pipeline import basic, schema, start
 from pipeline.geo import BRITISH
-from pipeline.survey_shapes import BARRIERS
 from pipeline.landscape import fetch, measure, openmap, scenes
 from pipeline.landscape.heights import write_tif
+from pipeline.survey_shapes import BARRIERS
 from pipeline.survey_shapes import building as drawn
 
 BOX = (400000, 300000, 400100, 300080)
