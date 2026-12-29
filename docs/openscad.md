@@ -234,6 +234,7 @@ A square bar between two points in the air, each [x, y, z].
 | `carved-grey-stone` | Grey stone, worn and without joints, for something carved from one block |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
+| `casement-window` | White casement window with two lights side by side. Stretched once over the opening |
 | `chalk-and-flint` | Old church walls of rough chalk blocks with dark flints among them |
 | `cladding` | Grey metal cladding |
 | `clay-pot` | Clay chimney pot |
@@ -332,11 +333,13 @@ A square bar between two points in the air, each [x, y, z].
 | `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
 | `orange-brick` | Orange-red brick in thin courses with pale mortar |
 | `pale-blue-paint` | Pale blue painted iron |
+| `pale-blue-render` | Render painted a pale blue-grey |
 | `pale-golden-stone` | Smooth golden sandstone, for the frames of windows and doors |
 | `pale-granite` | Bare granite, pale grey with lichen, and without joints |
 | `pale-gravel` | Fine pale gravel, for paths |
 | `pale-green-paint` | Pale green paint on wood |
 | `pale-lime-paint` | Pale yellowish green paint on a plastered wall |
+| `pale-pink-render` | Render painted a pale pink |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
 | `pale-setts` | Pale worn setts, close together, as in an old lane |
 | `pale-tarmac` | Tarmac path, worn pale |
@@ -354,6 +357,7 @@ A square bar between two points in the air, each [x, y, z].
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `rail` | Steel rails, brown with rust |
 | `red-brown-clay-tile` | Old red clay roof tiles that have weathered towards brown |
+| `red-door` | Dark red panelled door. Stretched once over the opening |
 | `red-limewash` | Brick painted all over with red limewash, so that its joints hardly show |
 | `red-paint` | Red paint, for doors and carved arms |
 | `red-sandstone` | Red sandstone blocks |
@@ -404,9 +408,12 @@ A square bar between two points in the air, each [x, y, z].
 | `weathered-stone` | Old stone, stained and worn |
 | `wet-rock` | Rock between the tides, dark with weed |
 | `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
+| `white-door` | White door with a small pane of glass at the top. Stretched once over the opening |
 | `white-paint` | White painted wood |
+| `white-render` | Render painted white, a little weathered |
 | `white-water` | Water falling over a weir or a waterfall |
 | `whitewashed-brick` | Brick under old whitewash that has faded and worn thin |
+| `wide-window` | Wide modern window in a white frame, with a small opening light. Stretched once over the opening |
 | `window-bays` | The front of a concrete block, with a wide window in each bay |
 | `window-glass` | One pane of window glass, with the sky in it. Stretched once over the opening |
 | `worn-brick` | Old brown and red brick, weathered to one soft shade, with pale mortar |
