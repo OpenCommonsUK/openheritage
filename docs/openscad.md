@@ -212,6 +212,7 @@ A square bar between two points in the air, each [x, y, z].
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |
+| `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
@@ -227,6 +228,8 @@ A square bar between two points in the air, each [x, y, z].
 | `granite` | Grey granite in courses, darkened by the weather |
 | `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
 | `grass` | Rough grass, for a roof or a bank |
+| `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
+| `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
 | `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
@@ -234,6 +237,7 @@ A square bar between two points in the air, each [x, y, z].
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
 | `old-brick` | Old dark red and brown brick with pale mortar |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |

@@ -12,6 +12,8 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
+import threading
 import urllib.error
 import urllib.request
 import zipfile
@@ -32,6 +34,7 @@ FILES = {  # what the address holds, and the SHA-256 of each file
     "openscad.wasm": "2ebd4c165582155bbf33e3ec9e90a7368ba2c9fbe5603b44d2d9007de51ed313",
 }
 TOOLS = ROOT / "build" / "tools"
+DOWNLOADING = threading.Lock()
 DRAWN = ROOT / "build" / "shapes"  # what has been drawn already, so that it isn't drawn twice
 RUNNER = Path(__file__).with_name("scad.mjs")
 LIBRARY = SHARED / "shapes"
@@ -196,9 +199,15 @@ def node():
     return found
 
 
-@cache
 def openscad():
-    """The folder that holds OpenSCAD. It is downloaded the first time, and checked every time."""
+    """The folder that holds OpenSCAD. Several buildings can be drawn at once, and only the first of them downloads it."""
+    with DOWNLOADING:
+        return _openscad()
+
+
+@cache
+def _openscad():
+    """It is downloaded the first time, and checked every time."""
     folder = TOOLS / f"openscad-{VERSION}"
     if folder.exists():
         _check_download({name: (folder / _saved_as(name)).read_bytes() for name in FILES}, folder)
@@ -211,12 +220,16 @@ def openscad():
     with zipfile.ZipFile(BytesIO(data)) as archive:
         files = {name: archive.read(name) for name in FILES}
     _check_download(files, ADDRESS)
-    part = folder.with_suffix(".part")
-    shutil.rmtree(part, ignore_errors=True)
-    part.mkdir(parents=True)
+    TOOLS.mkdir(parents=True, exist_ok=True)
+    part = Path(tempfile.mkdtemp(prefix="openscad-", dir=TOOLS))
     for name, contents in files.items():
         (part / _saved_as(name)).write_bytes(contents)
-    part.rename(folder)
+    try:
+        part.rename(folder)
+    except OSError:  # another place that is being built at the same time was first
+        shutil.rmtree(part)
+        if not folder.exists():
+            raise
     return folder
 
 
