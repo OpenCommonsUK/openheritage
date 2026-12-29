@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "dark-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3564, 0.3005, 0.2159, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Sandstone blocks darkened by smoke, as in Edinburgh", "paint": "darkstone", "metres_per_repeat": [3.2, 3.2]}
+    }
+  ]
+}

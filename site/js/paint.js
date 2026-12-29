@@ -250,6 +250,19 @@ function tracery(g, n, lights) {
     foil(n * 0.73, n * 0.3, n * 0.075);
   } else foil(n * 0.5, n * 0.17, n * 0.12);
 }
+// One colour with a scatter of soft specks in others.
+const plain = (g, n, colour, specks, count = 700) => {
+  g.fillStyle = colour;
+  g.fillRect(0, 0, n, n);
+  for (let i = 0; i < count; i++) {
+    g.globalAlpha = 0.25;
+    g.fillStyle = specks[i % specks.length];
+    const size = 1 + rnd() * (count > 2000 ? 2 : 5);
+    g.fillRect(rnd() * n, rnd() * n, size, size);
+  }
+  g.globalAlpha = 1;
+};
+
 const P = {
   // [metres per repeat across, up] or 'bay' when the mesh supplies whole window bays
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
@@ -643,6 +656,18 @@ const P = {
   ragstone: [3.2, 3.2, (g, n) => rubble(g, n, ['#afa893', '#a29c8a', '#bab29c', '#97928a', '#b1a78f'], '#c1b9a6', 15, 8)],
   graniterubble: [4.6, 4.6, (g, n) => rubble(g, n, ['#bdae90', '#b3a689', '#c3b494', '#b0a58e', '#bfad86', '#b7a98a'], '#cdc3ac', 17, 8)],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
+  darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a19580', 9, 4, 0.8)],
+  darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#8f8778', '#7c766b', '#a29580', '#6e6a62', '#aa997f'], '#9a917f', 15, 8)],
+  bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
+  gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
+  warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],
+  redpaint: [2, 2, (g, n) => plain(g, n, '#a3281f', ['#b23a30', '#8f221b'])],
+  pinkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a39382', '#ab998a', '#978a7c', '#9d9080', '#b0a18f'], '#b3a290', 20, 7)],
+  verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
+  turquoise: [2, 2, (g, n) => plain(g, n, '#4f9c94', ['#63b0a6', '#3f857f'])],
+  goldenstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a8875f', 9, 4, 0.85)],
+  sootystone: [3.2, 3.2, (g, n) => ashlar(g, n, '#5a554c', 9, 4, 0.8)],
+  pinkgranite: [2.4, 2.4, (g, n) => plain(g, n, '#a77f74', ['#c39c8f', '#7d5e57', '#8f6d64'], 5000)],
   oldwin: [
     'bay',
     0,

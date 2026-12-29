@@ -77,9 +77,9 @@ def run(job):
     kind = np.where(height < SHRUB, np.where(evergreen, number["evergreen-shrub"], number["shrub"]), kind)
     known = np.full(len(x), UNKNOWN)
 
-    def name(plant, which, how):
-        """Give these trees a kind, unless they lose their leaves in winter and it doesn't, or the reverse."""
-        which = which & (evergreen == (plant in keeps_leaves))
+    def name(plant, which, how, every=False):
+        """Give these trees a kind, unless they lose their leaves in winter and it doesn't, or the reverse. `every` gives it to all."""
+        which = which & (every | (evergreen == (plant in keeps_leaves)))
         kind[which], known[which] = number[plant], how
 
     stands = [
@@ -94,7 +94,8 @@ def run(job):
     _single(osm, job.place.library.plants, number, cKDTree(np.c_[x, y]), kind, known)
     for rule in job.settings.get("planting", []):
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
-        name(rule["plant"], (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height), RECORDED)
+        chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
+        name(rule["plant"], chosen, RECORDED, rule.get("every", False))
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
 

@@ -317,6 +317,7 @@ def check_place(folder, report):
         check_building(place, building, report)
     check_guide(place, report)
     check_planting(place, report)
+    check_stone(place, report)
     check_rocks(place, report)
 
 
@@ -363,6 +364,13 @@ def check_garden_files(folder, report):
 
 def _missing(name, known, kind):
     return f"{name!r} isn't in data/models/shared/{kind}. {schema.nearest(name, known)}"
+
+
+def check_stone(place, report):
+    """The stone of a place has to be in the shared library."""
+    stone, known = place.settings.get("materials", {}).get("stone", "stone"), place.library.materials
+    if stone not in known:
+        report.problem(place.folder / "place.json", _missing(stone, known, "materials"), "materials.stone")
 
 
 def check_planting(place, report):
