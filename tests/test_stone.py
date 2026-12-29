@@ -1,4 +1,4 @@
-"""A place can have a stone of its own."""
+"""A place can have a stone and a brick of its own."""
 
 import json
 import shutil
@@ -9,17 +9,17 @@ from pipeline.place import PLACES, Place
 from pipeline.scene import Scene
 
 
-def test_a_place_can_have_a_stone_of_its_own(tmp_path):
-    """The stone of its measured buildings, chimneys and walls looks different, and their windows stay as they were."""
+def test_a_place_can_have_a_stone_and_a_brick_of_its_own(tmp_path):
+    """Those of its measured buildings, chimneys and walls look different, and their windows stay as they were."""
 
     folder = tmp_path / "clumber-park"
     folder.mkdir()
     for name in ("place.json", "datapackage.json"):
         shutil.copy(PLACES / "clumber-park" / name, folder / name)
 
-    def drawn(stone):
+    def drawn(stone, walls="stone", **more):
         settings = json.loads((folder / "place.json").read_text())
-        settings["materials"] = {"walls": "stone"} | ({"stone": stone} if stone else {})
+        settings["materials"] = {"walls": walls} | ({"stone": stone} if stone else {}) | more
         (folder / "place.json").write_text(json.dumps(settings))
         scene = Scene(Place(folder))
         for osm in scene.place.surveyed:
@@ -45,9 +45,24 @@ def test_a_place_can_have_a_stone_of_its_own(tmp_path):
     assert usual["brick"] and not dark["brick"], "the chimney is built of it too"
     assert dark["dark-stone"] > usual["stone"], "the wall is in it too"
     assert dark["sash-window"] == usual["sash-window"] > 0
+    among_brick = drawn("dark-stone", walls="brick")
+    assert among_brick["brick"] == usual["brick"], "where most walls are brick, so are the chimneys"
+    old = drawn("dark-stone", walls="brick", brick="old-brick")
+    assert old["old-brick"] == usual["brick"] and not old["brick"]
+
+    def tiled(**more):
+        blocks[0]["properties"]["roof:material"] = "roof_tiles"
+        (folder / "buildings.geojson").write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": blocks}))
+        return drawn(None, **more)
+
+    assert tiled()["clay-tile"] == tiled(tiles="dark-clay-tile")["dark-clay-tile"] > 0
     report = Report()
     settings = json.loads((folder / "place.json").read_text())
     settings["materials"]["stone"] = "dark-ston"
     (folder / "place.json").write_text(json.dumps(settings))
     check_stone(Place(folder), report)
     assert "The nearest are: dark-stone" in report.problems[0]
+    settings["materials"] |= {"stone": "dark-stone", "brick": "old-brik", "tiles": "clay-tile"}
+    (folder / "place.json").write_text(json.dumps(settings))
+    check_stone(Place(folder), report)
+    assert "old-brick" in report.problems[1]

@@ -8,12 +8,12 @@
 
 ## What it looks like
 
-<!-- The picture from `python3 -m pipeline preview`, next to a photograph if you have one. For a whole place, a picture of the map for each main thing too. -->
+<!-- For a place: a screenshot of the whole of it, and one of each building that you drew or changed. `python3 -m pipeline screenshots <slug>` takes them, and with --send it writes the lines to paste here. For anything else that can be seen, a picture before and after. -->
 
 ## Before you send it
 
 - [ ] `python3 -m pipeline check` says everything is fine
-- [ ] I looked at the preview
+- [ ] I looked at every screenshot, and the pull request shows the whole place and each building that I drew or changed
 - [ ] For a whole place: every line of [the list in the recipe](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/recipe.md#8-see-whether-it-is-good-enough) is true, or I say above why it isn't
 - [ ] Nothing was traced, measured or copied from Google, Bing, Apple or any other closed source
 - [ ] It is my own work, and I release changes to `data/` under the ODbL and changes to code under the MIT licence

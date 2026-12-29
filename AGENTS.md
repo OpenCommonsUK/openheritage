@@ -75,6 +75,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline beside <place> [<name> ...]` | Sets each thing that people come to see beside its photographs, as it is on the map, in `build/beside/`. Every place has to pass [the test](docs/recipe.md#6-set-it-beside-its-photographs) that uses them |
 | `python3 -m pipeline around <place> [--live]` | Takes pictures of the whole place from every side, its edges, its coast and close to the ground, in `build/around/`, and says if the ground or the sea has a jump that shouldn't be there. Every place has to pass [this test](docs/recipe.md#7-look-at-the-whole-place) too. `--live` looks at the public site |
 | `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one |
+| `python3 -m pipeline screenshots <place> [<name> ...]` | Takes the pictures that a pull request has to show, from the map: the whole place, and each building drawn for it. With `--send` instead of names, puts them on GitHub and writes the lines to paste |
 | `python3 -m pipeline opens [<place> ...]` | Opens places that are on the public map, with the site's code from here, and says if a browser finds a mistake or doesn't draw the buildings. Leaves pictures in `build/opens/`. With `--built`, it uses the models that `build` left in `build/`, which is how the place will be once it is published again |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
@@ -322,7 +323,14 @@ A new field that can be left out needs none of this. See [docs/formats.md](docs/
 
    Without `gh`, push to the fork and open the link that git prints. If you can't push at all, give the person the branch and the description, and say which button to press.
 5. Fill in every heading of [the template](.github/pull_request_template.md). `gh pr create` doesn't do it for you when you give it a body. If you opened an issue, write `Closes #` and its number.
-6. Put the preview picture and your best photograph side by side. Pictures can only be added to a pull request in a web browser, so ask the person to drag them in if you can't. Don't commit them.
+6. **Show what it looks like.** Every pull request for a place has a screenshot of the whole place and one of each building that it draws or changes, all from the map:
+
+   ```sh
+   python3 -m pipeline screenshots kinwarton-dovecote
+   ```
+
+   For a change to a few buildings, add their names. Look at every picture in `build/screenshots/<slug>/` before you go on. Then push your branch, and run the same line with only `--send` after the place. That puts the pictures on GitHub without leaving them in the branch, and writes `pull-request.md` beside them. Paste what is in it under "What it looks like". If `--send` can't push, ask the person to drop the pictures into the pull request in a web browser. Never commit them.
+7. Add your best photograph beside the model too, from `beside` or `preview`, and when you change a building, take its screenshot again.
 
 ### After you send it
 

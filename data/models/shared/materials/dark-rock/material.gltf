@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "dark-rock",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1274, 0.0844, 0.0723, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Dark purple-brown rock that nobody has cut", "paint": "darkrock", "metres_per_repeat": [2.4, 2.4]}
+    }
+  ]
+}

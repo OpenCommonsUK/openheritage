@@ -74,17 +74,102 @@ function rubble(g, n, cols, mortar, rows, per) {
   }
   speckle(g, n, 1, 0.1);
 }
-function slates(g, n, base, rows, per) {
+// Rough stones of all sizes, fitted together in uneven courses. `rows` has to be even, so that the picture repeats.
+function fitted(g, n, cols, mortar, rows, per) {
+  g.fillStyle = mortar;
+  g.fillRect(0, 0, n, n);
+  const h = n / rows,
+    w = n / per / 2;
+  const corners = Array.from({ length: rows }, () =>
+    Array.from({ length: per * 2 }, () => [(rnd() - 0.5) * w * 0.9, (rnd() - 0.5) * h * 0.42]),
+  );
+  const at = (r, k) => {
+    const [x, y] = corners[r % rows][k % (per * 2)];
+    return [k * w + x, r * h + y];
+  };
+  for (let r = 0; r < rows; r++)
+    for (let k = r % 2; k < per * 2; k += 2) {
+      const shape = [at(r, k), at(r, k + 1), at(r, k + 2), at(r + 1, k + 2), at(r + 1, k + 1), at(r + 1, k)];
+      const [mx, my] = [0, 1].map((i) => shape.reduce((sum, c) => sum + c[i], 0) / 6);
+      g.fillStyle = shade(cols[(rnd() * cols.length) | 0], 0.92 + rnd() * 0.14);
+      const size = 0.86 + rnd() * 0.08;
+      for (const dx of [0, -n])
+        for (const dy of [0, -n, n]) {
+          g.beginPath();
+          for (const [x, y] of shape) g.lineTo(mx + (x - mx) * size + dx, my + (y - my) * size + dy);
+          g.fill();
+        }
+    }
+  speckle(g, n, 1, 0.1);
+}
+// Rough stones of every size and shape, fitted together without courses. Each point is part of the stone whose middle is nearest,
+// and the joints are where two are about as near. It meets itself at the edges, so that it repeats.
+function wild(g, n, cols, mortar, across) {
+  const step = n / across,
+    stones = Array.from({ length: across * across }, (_, i) => ({
+      x: ((i % across) + 0.05 + rnd() * 0.9) * step,
+      y: (((i / across) | 0) + 0.05 + rnd() * 0.9) * step,
+      size: rnd() ** 2 * 0.75 * step,
+      colour: hex(cols[(rnd() * cols.length) | 0]).map(((k) => (v) => v * k)(0.8 + rnd() * 0.35)),
+    })),
+    joint = hex(mortar),
+    d = g.getImageData(0, 0, n, n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const column = (x / step) | 0,
+        row = (y / step) | 0;
+      // The sides waver, or the stones would look like a honeycomb
+      const turn = (2 * Math.PI) / n,
+        u = x + step * (0.12 * Math.sin(turn * 9 * y + 1.7 * Math.sin(turn * 5 * x)) + 0.03 * Math.sin(turn * (23 * y + 13 * x))),
+        v = y + step * (0.12 * Math.sin(turn * 8 * x + 1.7 * Math.sin(turn * 6 * y)) + 0.03 * Math.sin(turn * (21 * x - 17 * y)));
+      let near = 1e9,
+        next = 1e9,
+        mine;
+      for (let j = row - 2; j <= row + 2; j++)
+        for (let i = column - 2; i <= column + 2; i++) {
+          const stone = stones[((j + across) % across) * across + ((i + across) % across)],
+            dx = Math.abs(u - stone.x),
+            dy = Math.abs(v - stone.y),
+            far = Math.hypot(Math.min(dx, n - dx) * 0.8, Math.min(dy, n - dy) * 1.25) - stone.size;
+          if (far < near) [next, near, mine] = [near, far, stone];
+          else if (far < next) next = far;
+        }
+      const edge = Math.min(1, (next - near) / (step * 0.2)),
+        at = (y * n + x) * 4;
+      for (let c = 0; c < 3; c++) d.data[at + c] = joint[c] + (mine.colour[c] - joint[c]) * edge;
+      d.data[at + 3] = 255;
+    }
+  g.putImageData(d, 0, 0);
+  speckle(g, n, 1, 0.16);
+}
+function slates(g, n, base, rows, per, spread = 0.34) {
   const h = n / rows,
     w = n / per;
   for (let r = 0; r < rows; r++)
     for (let c = -1; c <= per; c++) {
       const x = (c + (r % 2) * 0.5) * w;
-      g.fillStyle = shade(base, 0.8 + rnd() * 0.34);
+      g.fillStyle = shade(base, 0.97 + (rnd() - 0.5) * spread);
       g.fillRect(x, r * h, w, h);
       g.fillStyle = 'rgba(0,0,0,.28)';
       g.fillRect(x, (r + 1) * h - 1.6, w, 1.6);
       g.fillRect(x, r * h, 1, h);
+    }
+}
+// Wide soft stains over a wall. Whatever goes over one edge comes back at the other.
+function blotches(g, n, list) {
+  for (const [colour, count, across, strong] of list)
+    for (let i = 0; i < count; i++) {
+      const x = rnd() * n,
+        y = rnd() * n,
+        r = n * across * (0.5 + rnd());
+      for (const a of [-n, 0, n])
+        for (const b of [-n, 0, n]) {
+          const soft = g.createRadialGradient(x + a, y + b, 0, x + a, y + b, r);
+          soft.addColorStop(0, `rgba(${colour},${strong})`);
+          soft.addColorStop(1, `rgba(${colour},0)`);
+          g.fillStyle = soft;
+          g.fillRect(x + a - r, y + b - r, 2 * r, 2 * r);
+        }
     }
 }
 // Rock without courses or joints. Whatever goes over one edge comes back at the other, so that it repeats without a seam.
@@ -128,6 +213,41 @@ function rock(g, n, base, patches, marks) {
     }
   }
   speckle(g, n, 0, 0.14);
+}
+// Smooth stone in large blocks: the stains run across the joints, which are fine, and no block stands out from the next.
+function smooth(g, n, base, patches, rows, per, joint) {
+  rock(g, n, base, patches);
+  const h = n / rows,
+    w = n / per;
+  g.fillStyle = joint;
+  for (let r = 0; r < rows; r++) {
+    g.fillRect(0, r * h, n, n / 300);
+    for (let c = 0; c < per; c++) g.fillRect((c + (r % 2) * 0.5) * w, r * h, n / 340, h);
+  }
+}
+// Old squared stone: courses of different heights and blocks of different lengths. Its colour drifts from one patch to the
+// next, so that no block stands out.
+function squared(g, n, colours, joint, rows) {
+  const heights = Array.from({ length: rows }, () => 0.7 + rnd() * 0.75),
+    all = heights.reduce((a, b) => a + b);
+  g.fillStyle = joint;
+  g.fillRect(0, 0, n, n);
+  let y = 0;
+  for (const part of heights) {
+    const h = (part / all) * n,
+      start = rnd() * n;
+    for (let x = 0; x < n; ) {
+      let w = h * (1.1 + rnd() * 1.7);
+      if (n - x - w < h) w = n - x;
+      const drift = 0.5 + 0.28 * Math.sin((x / n) * 6.283 + y / 90) + 0.22 * Math.sin((y / n) * 6.283 + 2),
+        pick = Math.max(0, Math.min(colours.length - 1, Math.floor((drift + (rnd() - 0.5) * 0.45) * colours.length)));
+      g.fillStyle = shade(colours[pick], 0.92 + rnd() * 0.14);
+      for (const wrap of [0, -n]) g.fillRect(x + start + wrap + 1, y + 1, w - 2, h - 2);
+      x += w;
+    }
+    y += h;
+  }
+  speckle(g, n, 0, 0.16);
 }
 // A tuft of long grass, seen from the side. Its blades fan out from the bottom, and `dry` of them are bent over.
 function tuft(g, n, colours, dry) {
@@ -313,6 +433,62 @@ const P = {
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
   // each diamond is one repeat wide, so the dark headers meet at its edges
   oldbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#8d5546', '#7d4b41', '#9a604e', '#74473f', '#87574c', '#6a4540'], '#a5968a', 24, 12)],
+  wornbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#866455', '#7d5c4f', '#8f6d5d', '#7a5e53', '#8a6858'], '#978a7c', 24, 12)],
+  darkbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#604b41', '#57443c', '#69534a', '#544540', '#645048'], '#7a6f65', 24, 12)],
+  climbingleaves: [
+    1.6,
+    1.6,
+    (g, n) => {
+      g.fillStyle = '#2f4019';
+      g.fillRect(0, 0, n, n);
+      const greens = ['#56772c', '#668a34', '#769a3e', '#86aa4a', '#99ba58', '#48661f'];
+      for (let i = 0; i < 2600; i++) {
+        const [x, y, a, r] = [rnd() * n, rnd() * n, rnd() * 6.3, n * (0.011 + rnd() * 0.01)];
+        g.fillStyle = shade(greens[Math.min(5, (i / 2600) * 4 + rnd() * 2) | 0], 0.85 + rnd() * 0.3);
+        for (const across of [x, x < r * 2 ? x + n : x - n])
+          for (const down of [y, y < r * 2 ? y + n : y - n]) {
+            g.beginPath();
+            g.ellipse(across, down, r * 1.25, r * 0.8, a, 0, 6.3);
+            g.fill();
+          }
+      }
+    },
+  ],
+  bark: [
+    1.2,
+    1.6,
+    (g, n) => {
+      plain(g, n, '#93866f', ['#a89b84', '#776b57'], 900);
+      for (let i = 0; i < 260; i++) {
+        g.fillStyle = i % 3 ? '#6d614f' : '#b3a78f';
+        g.globalAlpha = 0.15 + rnd() * 0.3;
+        g.fillRect(rnd() * n, rnd() * n, 1 + rnd() * 3, n * (0.04 + rnd() * 0.14));
+      }
+      g.globalAlpha = 1;
+    },
+  ],
+  brownsandstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#85705b', 15, 6, 0.8)],
+  buffsandstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#94876a', 14, 5, 0.78)],
+  lichenedstone: [
+    3.2,
+    3.2,
+    (g, n) => {
+      ashlar(g, n, '#8f8e80', 8, 3, 0.7);
+      for (const [colour, count, size] of [
+        ['#6d7060', 260, 0.05],
+        ['#a5a594', 240, 0.04],
+        ['#55564e', 160, 0.03],
+      ])
+        for (let i = 0; i < count; i++) {
+          g.fillStyle = colour;
+          g.globalAlpha = 0.04 + rnd() * 0.09;
+          g.beginPath();
+          g.ellipse(rnd() * n, rnd() * n, n * size * (0.3 + rnd()), n * size * (0.5 + rnd() * 1.3), 0, 0, 6.3);
+          g.fill();
+        }
+      g.globalAlpha = 1;
+    },
+  ],
   brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#957558', '#84664d', '#a17e60', '#765c49', '#927053', '#a47359'], '#a5988a', 24, 12)],
   tudorbrick: [
     2.7,
@@ -348,8 +524,62 @@ const P = {
     },
   ],
   ashlar: [2.4, 2.4, (g, n) => ashlar(g, n, '#cfc4a8', 6, 3, 0.93)],
+  pinkashlar: [2.4, 2.4, (g, n) => blocks(g, n, ['#a6785d', '#986b52', '#b18469', '#8b6350', '#b58c72'], 8, 4)],
   redstone: [2.4, 2.4, (g, n) => blocks(g, n, ['#9c5a43', '#8e4f3b', '#a7654c', '#7f4a3a', '#a86a50'], 8, 4)],
   darkred: [2.4, 2.4, (g, n) => blocks(g, n, ['#76503f', '#6a4638', '#805a48', '#5e4035', '#875f4b'], 8, 4)],
+  grinshill: [
+    3.2,
+    2.8,
+    (g, n) =>
+      smooth(
+        g,
+        n,
+        '#c4ae8c',
+        [
+          ['#b19a78', 60, 0.09, 0.22],
+          ['#d0be9f', 60, 0.09, 0.25],
+          ['#8b7f6c', 30, 0.03, 0.14], // stains
+        ],
+        7,
+        3,
+        'rgba(66,50,34,.42)',
+      ),
+  ],
+  greysandstone: [
+    3.2,
+    2.8,
+    (g, n) =>
+      smooth(
+        g,
+        n,
+        '#a9a292',
+        [
+          ['#8f8878', 70, 0.08, 0.3],
+          ['#bdb7a8', 70, 0.08, 0.3],
+          ['#6f6a5d', 50, 0.03, 0.22], // stains
+          ['#c9c9bb', 40, 0.014, 0.4], // lichen
+        ],
+        8,
+        4,
+        'rgba(50,44,34,.42)',
+      ),
+  ],
+  carvedgrey: [
+    1.6,
+    1.6,
+    (g, n) =>
+      rock(g, n, '#9b958a', [
+        ['#857f75', 70, 0.09, 0.25],
+        ['#aca69b', 70, 0.08, 0.25],
+        ['#c4c3b8', 90, 0.006, 0.45], // lichen
+        ['#6d685f', 40, 0.02, 0.2],
+      ]),
+  ],
+  mixedstone: [
+    4.8,
+    4.8,
+    (g, n) => squared(g, n, ['#96604e', '#a06a56', '#985f50', '#a5735f', '#a37c6a', '#a68a78', '#a4958a'], '#836556', 15),
+  ],
   steetley: [3.6, 2.8, (g, n) => blocks(g, n, ['#e2d1a4', '#dac897', '#e8dab2', '#d3bf90', '#dfd0a6'], 8, 5)],
   rock: [
     2.4,
@@ -360,6 +590,29 @@ const P = {
         ['#aaa69b', 90, 0.06, 0.4],
         ['#c3c3b4', 70, 0.018, 0.6], // lichen
         ['#5d5c55', 60, 0.012, 0.5],
+      ]),
+  ],
+  wetrock: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#57503f', [
+        ['#3d382e', 90, 0.07, 0.4],
+        ['#6f654c', 80, 0.05, 0.4],
+        ['#7d6d3e', 60, 0.025, 0.45], // weed
+        ['#2f2b25', 60, 0.015, 0.5],
+      ]),
+  ],
+  palegranite: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#a39b8d', [
+        ['#8d877b', 80, 0.06, 0.35],
+        ['#b8b1a2', 90, 0.04, 0.4],
+        ['#b89f8c', 40, 0.05, 0.25], // pink feldspar
+        ['#8b8a74', 70, 0.02, 0.4], // lichen
+        ['#6f6b62', 50, 0.01, 0.45],
       ]),
   ],
   cutrock: [
@@ -387,6 +640,18 @@ const P = {
         ['#d3c4a3', 70, 0.07, 0.35],
         ['#8d8268', 60, 0.02, 0.4],
         ['#c9c9b6', 40, 0.016, 0.5], // lichen
+      ]),
+  ],
+  darkrock: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#64524c', [
+        ['#77605a', 80, 0.08, 0.35],
+        ['#4a3b37', 80, 0.06, 0.4],
+        ['#54604f', 40, 0.05, 0.25], // moss
+        ['#92807a', 160, 0.014, 0.35],
+        ['#2f2624', 900, 0.006, 0.45], // pits
       ]),
   ],
   carvedred: [
@@ -464,6 +729,57 @@ const P = {
       g.globalAlpha = 1;
     },
   ],
+  stillwater: [
+    5,
+    5,
+    (g, n) => {
+      g.fillStyle = '#2c3a35';
+      g.fillRect(0, 0, n, n);
+      // Broken reflections of sky and leaves, in long soft streaks that meet at the edges
+      for (let i = 0; i < 420; i++) {
+        const [x, y, long] = [rnd() * n, rnd() * n, n * (0.04 + rnd() * 0.13)];
+        g.fillStyle = ['#1f2a27', '#1f2a27', '#43584a', '#5c7480', '#7f98a6'][(rnd() * 5) | 0];
+        g.globalAlpha = 0.12 + rnd() * 0.25;
+        for (const across of [x - n, x, x + n])
+          for (const down of [y - n, y, y + n]) {
+            g.beginPath();
+            g.ellipse(across, down, long, n * (0.003 + long / n / 24), 0, 0, 6.3);
+            g.fill();
+          }
+      }
+      g.globalAlpha = 1;
+    },
+  ],
+  larch: [
+    2,
+    2,
+    (g, n) => {
+      for (let i = 0; i < 12; i++) {
+        g.fillStyle = shade('#a87247', 0.82 + rnd() * 0.32);
+        g.fillRect(0, (i * n) / 12, n, n / 12 - 2);
+      }
+    },
+  ],
+  oldwash: [
+    2.7,
+    1.8,
+    (g, n) => {
+      bricks(g, n, ['#8a6255', '#9b7768', '#7d5649', '#a98a7c', '#906a5c'], '#b7a698', 24, 12);
+      // What is left of the wash, in soft clouds that meet at the edges
+      for (let i = 0; i < 260; i++) {
+        const [x, y, r] = [rnd() * n, rnd() * n, n * (0.02 + rnd() * 0.07)];
+        g.fillStyle = i % 4 ? '#e2dbd2' : '#8f6a5e';
+        g.globalAlpha = 0.05 + rnd() * 0.12;
+        for (const across of [x - n, x, x + n])
+          for (const down of [y - n, y, y + n]) {
+            g.beginPath();
+            g.ellipse(across, down, r, r * 0.6, 0, 0, 6.3);
+            g.fill();
+          }
+      }
+      g.globalAlpha = 1;
+    },
+  ],
   whitewater: [
     3,
     3,
@@ -537,8 +853,12 @@ const P = {
     },
   ],
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
+  darkslate: [4, 4, (g, n) => slates(g, n, '#5f6062', 20, 14, 0.14)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
+  darkredtile: [3.2, 3.2, (g, n) => slates(g, n, '#67524b', 20, 16)],
   browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
+  weatheredtile: [3.2, 3.2, (g, n) => slates(g, n, '#7c4a3a', 20, 16)],
+  redbrowntile: [3.2, 3.2, (g, n) => slates(g, n, '#855745', 20, 16)],
   darktile: [3.2, 3.2, (g, n) => slates(g, n, '#5b514a', 20, 16)],
   lead: [
     3,
@@ -574,6 +894,147 @@ const P = {
     2,
     (g, n) => {
       g.fillStyle = '#ece8dc';
+      g.fillRect(0, 0, n, n);
+    },
+  ],
+  orangebrick: [
+    2.7,
+    1.8,
+    (g, n) => bricks(g, n, ['#c8734a', '#bc673f', '#d0835b', '#b26139', '#c66f47', '#d48f69', '#be6c46'], '#bfa98f', 24, 12),
+  ],
+  brightorangebrick: [
+    2.7,
+    1.8,
+    (g, n) => bricks(g, n, ['#e2824f', '#d67444', '#ea9363', '#cc6d3e', '#df7d4a', '#ec9d72', '#d87b4a'], '#d8b89a', 24, 12),
+  ],
+  smoothbuff: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#c4ae8c', [
+        ['#b19a78', 60, 0.09, 0.2],
+        ['#d0be9f', 60, 0.09, 0.22],
+        ['#8b7f6c', 26, 0.03, 0.12], // stains
+      ]),
+  ],
+  lichened: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#aa9b80', [
+        ['#93846a', 70, 0.09, 0.3],
+        ['#b5a589', 60, 0.08, 0.28],
+        ['#c6c4b2', 80, 0.011, 0.5], // lichen
+        ['#6f7048', 34, 0.03, 0.22], // moss
+        ['#5d5444', 40, 0.02, 0.22],
+      ]),
+  ],
+  fineashlar: [
+    3.2,
+    2.8,
+    (g, n) =>
+      smooth(
+        g,
+        n,
+        '#b0a08f',
+        [
+          ['#9d8c7b', 60, 0.1, 0.25],
+          ['#c0b1a0', 60, 0.09, 0.25],
+          ['#8f7768', 30, 0.05, 0.18],
+        ],
+        9,
+        4,
+        'rgba(70,56,44,.2)',
+      ),
+  ],
+  mossytile: [
+    3.2,
+    3.2,
+    (g, n) => {
+      slates(g, n, '#75685a', 20, 16);
+      for (let i = 0; i < 420; i++) {
+        g.fillStyle = ['#6d7a3a', '#5c6932', '#7f8a46', '#4f5a30'][i % 4];
+        g.globalAlpha = 0.25 + rnd() * 0.45;
+        const row = Math.floor(rnd() * 20);
+        g.fillRect(rnd() * n, ((row + 0.55) * n) / 20, 8 + rnd() * 46, (n / 20) * (0.25 + rnd() * 0.4));
+      }
+      g.globalAlpha = 1;
+    },
+  ],
+  wornred: [
+    3.2,
+    2.8,
+    (g, n) =>
+      smooth(
+        g,
+        n,
+        '#87604f',
+        [
+          ['#744f40', 70, 0.09, 0.3],
+          ['#987262', 60, 0.08, 0.28],
+          ['#5f4a3f', 40, 0.03, 0.25],
+          ['#a49587', 30, 0.014, 0.35],
+        ],
+        8,
+        4,
+        'rgba(45,28,20,.3)',
+      ),
+  ],
+  weatheredslate: [3, 3, (g, n) => slates(g, n, '#a69d8b', 24, 16)],
+  stainedgrey: [
+    4.2,
+    3.6,
+    (g, n) =>
+      smooth(
+        g,
+        n,
+        '#aaa294',
+        [
+          ['#8f897a', 60, 0.1, 0.35],
+          ['#b3aea0', 60, 0.09, 0.4],
+          ['#5d594e', 50, 0.04, 0.28], // soot and damp
+          ['#6c7350', 40, 0.03, 0.4], // moss
+          ['#a58d80', 40, 0.05, 0.3], // pinker stone
+          ['#d2d0c2', 90, 0.01, 0.55], // lichen
+        ],
+        7,
+        4,
+        'rgba(38,34,27,.55)',
+      ),
+  ],
+  lichenedcoping: [
+    1.8,
+    1.8,
+    (g, n) =>
+      rock(g, n, '#b09a92', [
+        ['#97807a', 60, 0.09, 0.3],
+        ['#c4b2aa', 60, 0.08, 0.3],
+        ['#d6cdc6', 150, 0.012, 0.65], // lichen
+        ['#75655d', 60, 0.012, 0.5],
+      ]),
+  ],
+  patchedstone: [
+    4.8,
+    4.8,
+    (g, n) => squared(g, n, ['#8d574c', '#9c675a', '#a57b6f', '#a8948b', '#a39d99', '#b0a9a2', '#98908c'], '#7b6a62', 13),
+  ],
+  worntarmac: [3, 3, (g, n) => plain(g, n, '#6c6a66', ['#7a7874', '#5e5c59', '#74716a'], 4000)],
+  bareearth: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#64533f', [
+        ['#514231', 70, 0.08, 0.25],
+        ['#766350', 70, 0.07, 0.25],
+        ['#8a633c', 50, 0.01, 0.7], // fallen leaves
+        ['#4a382a', 90, 0.012, 0.7],
+      ]),
+  ],
+  freshwhite: [
+    2,
+    2,
+    (g, n) => {
+      g.fillStyle = '#fafbf9';
       g.fillRect(0, 0, n, n);
     },
   ],
@@ -707,6 +1168,52 @@ const P = {
       g.fillStyle = '#2d2a27';
       g.fillRect(0, 0, n, n);
     },
+  ],
+  // Squared chalk with dark flint nodules among it.
+  chalkflint: [
+    2.2,
+    2.2,
+    (g, n) => {
+      g.fillStyle = '#a79f8f'; // mortar
+      g.fillRect(0, 0, n, n);
+      const rows = 16,
+        high = n / rows;
+      for (let row = 0; row < rows; row++)
+        for (let x = rnd() * high; x < n; ) {
+          const wide = high * (0.7 + rnd() * 0.9),
+            stone = rnd(),
+            lift = (rnd() - 0.5) * high * 0.3,
+            turn = (rnd() - 0.5) * 0.25;
+          g.fillStyle = shade(stone < 0.66 ? '#cdc7b8' : stone < 0.82 ? '#8f8a80' : '#4d4a48', 0.88 + rnd() * 0.24);
+          for (const left of [0, -n, n]) {
+            // Chalk is squared, and flint is a round nodule.
+            g.beginPath();
+            if (stone < 0.66) {
+              const w = wide * 0.45,
+                h = high * (0.36 + rnd() * 0.08);
+              const y = (row + 0.5) * high + lift;
+              g.moveTo(left + x + wide / 2 - w, y - h * 0.8);
+              g.lineTo(left + x + wide / 2 + w * 0.8, y - h);
+              g.lineTo(left + x + wide / 2 + w, y + h * 0.7);
+              g.lineTo(left + x + wide / 2 - w * 0.8, y + h);
+            } else g.ellipse(left + x + wide / 2, (row + 0.5) * high + lift, wide * 0.42, high * 0.36, turn, 0, 7);
+            g.fill();
+          }
+          x += wide;
+        }
+      speckle(g, n, 1500, 0.1);
+    },
+  ],
+  // Pale carved granite with black specks.
+  speckledgranite: [
+    0.45,
+    0.45,
+    (g, n) =>
+      rock(g, n, '#cfcfcb', [
+        ['#e2e2df', 900, 0.009, 0.5],
+        ['#a3a5a5', 1500, 0.0045, 0.7],
+        ['#6d6f71', 900, 0.0035, 0.8],
+      ]),
   ],
   greenbronze: [
     1.5,
@@ -931,11 +1438,26 @@ const P = {
     },
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
-  grinshill: [3.2, 2.8, (g, n) => blocks(g, n, ['#b9a58e', '#b19d86', '#bda993', '#ad9982', '#b6a28b'], 8, 4)],
-  greysandstone: [3.2, 2.8, (g, n) => blocks(g, n, ['#aca392', '#a39a88', '#b2a999', '#9d9482', '#a8a091'], 8, 4)],
-  mixedstone: [3.2, 2.4, (g, n) => blocks(g, n, ['#9a6d59', '#a17763', '#946753', '#a98876', '#9b705e', '#9f7d6c'], 10, 7)],
   ragstone: [3.2, 3.2, (g, n) => rubble(g, n, ['#afa893', '#a29c8a', '#bab29c', '#97928a', '#b1a78f'], '#c1b9a6', 15, 8)],
-  graniterubble: [4.6, 4.6, (g, n) => rubble(g, n, ['#bdae90', '#b3a689', '#c3b494', '#b0a58e', '#bfad86', '#b7a98a'], '#cdc3ac', 17, 8)],
+  graniterubble: [
+    4.6,
+    4.6,
+    (g, n) => {
+      fitted(g, n, ['#ada492', '#a29987', '#b4ab98', '#9a917f', '#afa28c', '#a69c8a'], '#aba18e', 22, 9);
+      for (const [colour, count, size] of [
+        ['#7d776a', 60, 0.03], // stains
+        ['#c9c6b6', 90, 0.014], // lichen
+      ])
+        for (let i = 0; i < count; i++) {
+          g.globalAlpha = 0.06 + rnd() * 0.12;
+          g.fillStyle = colour;
+          g.beginPath();
+          g.ellipse(rnd() * n, rnd() * n, n * size * (0.4 + rnd()), n * size * (0.3 + rnd() * 0.6), rnd() * 3.14, 0, 6.3);
+          g.fill();
+        }
+      g.globalAlpha = 1;
+    },
+  ],
   pinkstone: [
     3.2,
     3.2,
@@ -964,11 +1486,44 @@ const P = {
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a3927a', 9, 4, 0.8)],
   darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#93846a', '#7d7060', '#a8946f', '#6f6558', '#b09a75'], '#9c8d73', 15, 8)],
+  whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#7d7468', '#857a6d', '#756d63', '#8d8171', '#7b756b', '#827667'], '#9a9184', 17)],
+  mixedrubble: [
+    3.2,
+    3.2,
+    (g, n) => {
+      rubble(g, n, ['#a0917d', '#948877', '#a99984', '#998675', '#8c8375', '#a48f7b'], '#6f665a', 14, 7);
+      blotches(g, n, [['70,64,56', 12, 0.13, 0.28], ['184,164,132', 8, 0.12, 0.25]]);
+    },
+  ],
+  cobbles: [2, 2, (g, n) => rubble(g, n, ['#8f8775', '#7f7766', '#9c9380', '#877e6c', '#776f60'], '#5f5848', 28, 24)],
+  setts: [3.2, 3.2, (g, n) => rubble(g, n, ['#77767a', '#6c6d70', '#82807c', '#74706a'], '#5a5752', 20, 11)],
+  darkcarving: [2, 2, (g, n) => plain(g, n, '#81786a', ['#968c7c', '#6a6256', '#74705f'], 1500)],
   bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
   gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
   warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],
   redpaint: [2, 2, (g, n) => plain(g, n, '#a3281f', ['#b23a30', '#8f221b'])],
   pinkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a39382', '#ab998a', '#978a7c', '#9d9080', '#b0a18f'], '#b3a290', 20, 7)],
+  tawnystone: [
+    4.8,
+    4.8,
+    (g, n) => {
+      rubble(g, n, ['#b8a27e', '#b39d79', '#bca888', '#b09c7c', '#b7a07a', '#ada087'], '#a59475', 20, 6);
+      blotches(g, n, [['120,112,98', 9, 0.2, 0.28], ['196,164,112', 9, 0.2, 0.3], ['92,84,72', 8, 0.08, 0.2]]);
+    },
+  ],
+  worngreystone: [
+    3.6,
+    3.6,
+    (g, n) => {
+      rubble(g, n, ['#928b7e', '#8c8579', '#979082', '#8a8377', '#948d80', '#99907a'], '#7f786c', 16, 5);
+      blotches(g, n, [['84,80,72', 9, 0.18, 0.26], ['160,146,114', 6, 0.16, 0.22]]);
+    },
+  ],
+  palegravel: [2, 2, (g, n) => plain(g, n, '#b9a98c', ['#cdbfa4', '#9d8d72', '#aa9c84'], 6000)],
+  greenslate: [4, 4, (g, n) => slates(g, n, '#8b948a', 18, 13)],
+  darkbronze: [2, 2, (g, n) => plain(g, n, '#47454c', ['#57555e', '#37353b'])],
+  gravel: [2, 2, (g, n) => plain(g, n, '#978c7c', ['#aba08f', '#7f7567', '#8f877b'], 6000)],
+  brownrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#7d675b', '#8a7265', '#705c52', '#927a6b', '#85705f'], '#b0a190', 18, 7)],
   verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
   turquoise: [2, 2, (g, n) => plain(g, n, '#4f9c94', ['#63b0a6', '#3f857f'])],
   goldenstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a8875f', 9, 4, 0.85)],
@@ -1520,7 +2075,7 @@ const P = {
     8,
     (g, n) => {
       // the level marks of the boards it was cast in, darkened by rain, with lime that has run out of the joints
-      g.fillStyle = '#7f7c75';
+      g.fillStyle = '#9a968c';
       g.fillRect(0, 0, n, n);
       const boards = 36,
         high = n / boards;

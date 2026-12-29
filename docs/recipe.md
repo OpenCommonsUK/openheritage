@@ -63,7 +63,7 @@ If somebody else is getting the photographs for you, put `--no-photos` after eve
 
 For each thing on your list, with the most important first:
 
-1. **Measure.** Write the sizes at the top of the `.scad` file, and where each came from. The survey sees the top of the tiles, so put the roof's outside there, not its timbers. If two surveys disagree, something may have changed between them: compare their dates before you believe either.
+1. **Measure.** Write the sizes at the top of the `.scad` file, and where each came from. The survey sees the top of the tiles, so put the roof's outside there, not its timbers. If two surveys disagree, something may have changed between them: compare their dates before you believe either. An outline on OpenStreetMap can be 3 or 4 metres out, so for anything beside a road, see first where the brightness of the survey shows the road.
 2. **Say what you expect**, before you look at a picture of your own model: how many windows, how high the ridge is beside the tower, which end is nearer the road.
 3. **Draw it** with [the shape library](openscad.md). `ruined_wall()` is for ruins, `rough_stone()` for standing stones, and a part that is `inside` or `underground` for rooms.
 4. **Preview it**, and hold it beside two photographs from different sides. For at least one, compare it from where the photographer stood. `python3 -m pipeline review` sets the two side by side, for photographs that are in the building's `photos` and have a position in `photos.csv`. That shows whether it faces the right way. The survey can't, because a symmetrical building turned half round looks the same from above.
@@ -102,7 +102,7 @@ This puts each photograph in `build/beside/<slug>/` with the map next to it, fro
    - Is the surface right, or is it too clean, too smooth or too regular?
    - Does it meet the ground as it does in the photograph?
    - What would somebody who knows the place complain of first?
-2. **Ask for each fault to be called plain or small.** It is plain if somebody who has been there would see it within a few seconds.
+2. **Ask for each fault to be called plain or small.** It is plain if somebody who has been there would see it within a few seconds: something is missing, in the wrong place, or of the wrong shape, colour or material. How finely a surface is drawn from close up is small. List those in the pull request.
 3. **Put every plain fault right**, make the pictures again, and give them to another fresh reader. Don't say what you changed.
 4. **Go on until a reader finds no plain fault.** If there still is one after four rounds, don't send the place. Ask the person you work for, and show them the pictures.
 
@@ -144,6 +144,7 @@ Every one of these has to be true:
 - [ ] Nothing is called `measured` that no survey covers.
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
 - [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`. A very small thing can still come out too small to see: then give it a nearer `view` in the guide.
+- [ ] The pull request shows a screenshot of the whole place and one of each building that was drawn, from `python3 -m pipeline screenshots <slug>`, as they are now. You looked at every one.
 - [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
 - [ ] A visitor couldn't be misled. What has gone is in `former/`, and what is closed or on private land says so.
@@ -152,7 +153,7 @@ Every one of these has to be true:
 
 **If you changed anything that places share**, such as a material, a shape or the code of the map, send that first in a pull request of its own, and [look at every place on the public map](../AGENTS.md#change-something-shared) with it. A line about grass, written for one place, once stopped the buildings from being drawn in all of them.
 
-Open one pull request with the place's name. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
+Open one pull request with the place's name. Show [a screenshot of the whole place and one of each building](../AGENTS.md#open-the-pull-request), so that somebody can judge it without building it. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
 
 [Open the pull request](../AGENTS.md#open-the-pull-request) says how to send it from a fork, and what happens then. Merging publishes it, with its ground, trees and photographs, in about 15 minutes. Then look at the public page, and run `around <slug> --live`.
 

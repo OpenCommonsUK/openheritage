@@ -15,7 +15,10 @@ from PIL import Image
 from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
+from shapely import transform
+from shapely.geometry import shape
 
+from ..outline import outline
 from ..shapes import Problem
 from . import COUNTRY, cliffs, country, gardens, jumps, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
@@ -32,7 +35,8 @@ UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
 LAKE = "#46575d"  # water around the place, close to how the map draws the water inside it, seen at a slant
 ROOFS = {"greenhouse": "#a9bcbc", "industrial": "#9a9d9e", "warehouse": "#a3a6a8", "farm_auxiliary": "#8f9293"}
 SMALL_ROOF, LARGE_ROOF = "#8a6250", "#8b8d90"  # tiles and slates
-WET = 700  # the most red light from the sea, which is more on a hazy day and less than from any beach
+WET = 1000  # water is darker than this in infrared, even when it is red with mud, and land is over 2000
+WAVES = 3  # metres above the sea that only land can be
 UNSURE = 400  # metres either side of the coast in the coarse heights within which the satellite says what is sea
 OFFSHORE = 120  # metres from the shore over which the sea in a picture gives way to the painted sea of the whole country
 CLEAR = 120  # how much greener than the open sea, less its red light, shallow water over sand is
@@ -103,17 +107,22 @@ def coast(job):
     if not sea.any() or sea.all():
         return sea
     unsure = np.where(sea, *(ndimage.distance_transform_edt(side) for side in (sea, ~sea))) * FAR < UNSURE
-    wet, seen = np.ones(sea.shape, bool), np.ones(sea.shape, bool)
+    wet, seen = np.zeros(sea.shape, bool), np.ones(sea.shape, bool)
     with np.load(job.downloads / "satellite.npz") as pictures:
-        for colours in (pictures["spring-around"], pictures["summer-around"]):
-            calm = ndimage.uniform_filter(colours, (0, 5, 5))  # without the waves, which would look like specks of land
-            wet &= _is_water(colours) | (_is_water(calm) & (colours[0] < calm[0] * 1.3))
-            seen &= ~beyond(colours)
-    return ndimage.binary_propagation(sea & ~unsure, mask=np.where(unsure & seen, wet, sea))
+        for season in ("spring", "summer"):
+            wet |= pictures[f"{season}-infrared"][0] < WET
+            seen &= ~beyond(pictures[f"{season}-around"])
+    return ndimage.binary_propagation(sea & ~unsure, mask=np.where(unsure & seen, wet, sea)) & ~_stands_clear(job, sea.shape)
 
 
-def _is_water(colours):
-    return (colours[2] > colours[0] * 1.15) & (colours[0] < WET)
+def _stands_clear(job, shape):
+    """Which cells of FAR the survey found to be higher than any wave. A rock in the shade of a cliff is as dark as water."""
+    found, edge = np.zeros(shape, bool), AROUND // FAR
+    ground = np.load(job.work / "laser.npz")["ground"]
+    rows, columns = ground.shape[0] // FAR, ground.shape[1] // FAR
+    cells = ground[: rows * FAR, : columns * FAR].reshape(rows, FAR, columns, FAR).swapaxes(1, 2).reshape(rows, columns, -1)
+    found[edge : edge + rows, edge : edge + columns] = np.median(cells, -1) > job.settings.get("sea", 0) + WAVES
+    return found
 
 
 def offshore(job, sea):
@@ -175,17 +184,19 @@ class Cutter:
             _calmer(_roofs(np.load(job.work / f"{name}-above.npy"), osm, box, size))
             for name, box, size in (("whole", job.extent, 1), ("core", job.core, 0.5))
         )
-        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job)
+        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job, osm)
         self.country = self._country(np.load(COUNTRY / "country.npz")["picture"])
         self.rock, self.stone = cliffs.beyond(job)[1:] if cliffs.of(job.place) else (None, None)
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
 
-    def _surroundings(self, seasons, job):
+    def _surroundings(self, seasons, job, osm):
         """Satellite colour for 17 km around, matched to the picture of the place."""
         # Beyond the edge of a satellite scene there is nothing, and the picture of the country shows through instead.
         # By the sea the drawn sea lies over this, and dark weed along the shore would come out as pale patches.
-        water = lakes(seasons["summer-around"]) * ("sea" not in job.settings)
+        # A muddy river isn't dark enough to be found by its colour, but it is on the map of the place and runs on outside it.
+        rivers = burn(list(osm.water().values()), self.around, FAR).astype("f4")
+        water = np.maximum(lakes(seasons["summer-around"]), ndimage.gaussian_filter(rivers, 0.6)) * ("sea" not in job.settings)
         self.seen = np.minimum(covered(seasons["spring-around"]), covered(seasons["summer-around"]))
         wide = natural_colour(seasons["spring-around"] * 0.5 + seasons["summer-around"] * 0.5)
         place = np.stack([ndimage.uniform_filter(layer.astype("f4") / 255, FAR)[10::FAR, 10::FAR] for layer in self.above])
@@ -223,15 +234,16 @@ class Cutter:
         metres = float(np.hypot(*(mesh[32, 33] - mesh[32, 32]))) * 64 / TILE  # to a pixel
         land = 1 - self.painted(east_of, north_of)
         picture = self._far(west, north, span, east_of, north_of, metres, land)
+        inside = _fade(east_of, north_of, self.extent, _edge(self.extent))
         for layer, box, size, fade in (
-            (self.ground if under else self.above, self.extent, 1, 150),
+            (self.ground if under else self.above, self.extent, 1, 1),
             (self.fine_ground if under else self.fine_above, self.core, 0.5, 20),
         ):
-            if size == 1 or zoom >= 14:
-                picture = _over(picture, layer, box, size, fade, east_of, north_of, metres, land)
+            if size == 1 or zoom >= 14:  # the finer one can reach the edge of the place too
+                picture = _over(picture, layer, box, size, fade, east_of, north_of, metres, land * inside)
         if self.rock is not None and zoom >= 14:  # the picture of the place fades out at its edge, where a cliff can run on
             bare = 0.85 * sample([self.rock], (box := grown(self.extent, cliffs.JOIN)), cliffs.SIZE, east_of, north_of)[0]
-            bare *= 1 - _fade(east_of, north_of, self.extent, 150)
+            bare *= 1 - inside
             picture = _over(picture, self.stone, box, cliffs.SIZE, 1, east_of, north_of, metres, land * bare)
         if under:  # a little more light on the woodland floor
             dark = (1 - picture.mean(0) / 255 / 0.3).clip(0, 1) * 0.085 * 255
@@ -300,9 +312,20 @@ def _averaged(layers, step):
     return np.stack([ndimage.uniform_filter(layer, step) for layer in layers]) if step > 1 else layers
 
 
+def _edge(extent):
+    """How many metres the picture of a place takes to fade into its surroundings, which are far less sharp."""
+    return min(150, min(extent[2] - extent[0], extent[3] - extent[1]) / 4)
+
+
 def _fade(x, y, box, over):
-    inside = np.minimum(np.minimum(x - box[0], box[2] - x), np.minimum(y - box[1], box[3] - y))
-    return (inside / over).clip(0, 1).astype("f4")
+    """From 0 at the edge of a box to 1 so many metres inside it. It has round corners and wavers, or the eye finds the line."""
+    left, down = (
+        np.maximum(over - np.minimum(at - low, high - at), 0) for at, low, high in ((x, box[0], box[2]), (y, box[1], box[3]))
+    )
+    inside = (1 - np.hypot(left, down) / over).clip(0, 1)
+    waves = np.sin(x / over * 5.3 + 1.7 * np.sin(y / over * 3.1)) * np.sin(y / over * 4.7 + 1.7 * np.sin(x / over * 2.9))
+    inside = (inside * (1.25 + waves * (1 - inside))).clip(0, 1)
+    return (inside * inside * (3 - 2 * inside)).astype("f4")
 
 
 def _calmer(picture):
@@ -349,16 +372,15 @@ def _seasons(job, osm, painted):
         lake = burn([shape.buffer(12) for shape in water], job.extent, 10) > 0
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 10)[5::10, 5::10]
     sunny = 1 - ((skyline(ground, 10) - SHADY[0]) / (SHADY[1] - SHADY[0])).clip(0, 1)
-    for name, suffix, step, box, size in (
-        ("near", "", 2, job.extent, NEAR),
-        ("wide", "-around", 4, grown(job.extent, AROUND), FAR),
-    ):
+    around, wide = grown(job.extent, AROUND), {}
+    for name, suffix, step, box, size in (("wide", "-around", 4, around, FAR), ("near", "", 2, job.extent, NEAR)):
         small = {
             season: np.stack([ndimage.gaussian_filter(b, step / 2)[step // 2 :: step, step // 2 :: step] for b in bands[:3]])
             for season, bands in ((s, pictures[s + suffix]) for s in SEASONS)
         }
         rows, columns = (np.arange(n) * step * size + step // 2 * size for n in small["spring"].shape[1:])
-        same = 1 - painted(*np.meshgrid(box[0] + columns, box[3] - rows))  # the painted sea has no seasons
+        x, y = np.meshgrid(box[0] + columns, box[3] - rows)
+        same = 1 - painted(x, y)  # the painted sea has no seasons
         usual = natural_colour(small["spring"] * 0.5 + small["summer"] * 0.5)
         for season, bands in small.items():
             change = ((natural_colour(bands) + 0.03) / (usual + 0.03)).clip(0.35, 2.2)
@@ -368,6 +390,11 @@ def _seasons(job, osm, painted):
             light = change.mean(0)
             strength = STRENGTH[season] * (sunny if name == "near" else 1)
             change = ((light + (change - light) * strength) * DIM[season]).clip(0.45, 1.75)
+            if name == "wide":
+                wide[season] = change.astype("f4")
+            else:  # it is drawn over the other, so they have to be the same at its edge, or a line shows across the fields
+                shown = _fade(x, y, box, _edge(box))
+                change = change * shown + sample(wide[season], around, 4 * FAR, x, y) * (1 - shown)
             _save_change(folder / f"{season}_{name}.png", change)
             if name == "near":
                 leaves = np.array(WOODLAND_FLOOR[season], "f4")[:, None, None]
@@ -387,6 +414,11 @@ def _heights(job, sea):
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
     if columns := rocks.shapes(job.place):
         ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
+    standing = [building for building in job.place.buildings if not building.former]
+    if held := [building for building in standing if building.holds_ground]:
+        ground = _under_rocks(ground, _covered(job, held))
+    if paving := [building for building in standing if building.lies_on_ground]:
+        ground = np.where(ndimage.binary_erosion(_covered(job, paving)), ground - UNDER_ROCKS, ground)
     if cliffs.of(job.place):
         ground = np.where(
             cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground
@@ -424,6 +456,12 @@ def _from_country(layer, grid, box, size):
             resampling=Resampling.bilinear,
         )
     return found
+
+
+def _covered(job, buildings):
+    """Which squares of 2 m are under these buildings."""
+    shapes = [transform(shape(outline(job.place, building)), job.place.grid.to_grid) for building in buildings]
+    return burn(shapes, job.extent, 2) > 0
 
 
 def _no_jumps(job):

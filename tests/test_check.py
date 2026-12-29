@@ -292,6 +292,27 @@ def test_a_height_that_is_not_a_number_is_refused(folder):
     assert "buildings.geojson: has NaN where a number belongs" in problems(folder)
 
 
+def test_an_ordinary_building_inside_a_drawn_one_is_noticed(folder):
+    """The sundial with a house round it, then the same house beside it, and then the sundial in the house's place."""
+    east, north = Place(folder).buildings[0].anchor
+
+    def notes(moved=0):
+        west, south = east - 0.00003 + moved, north - 0.00002
+        ring = [[west, south], [west + 0.00006, south], [west + 0.00006, south + 0.00004], [west, south + 0.00004], [west, south]]
+        block = {"openmap_local": "os-462500-374500", "building:part": "yes", "ele": 37, "height": 5}
+        feature = {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ring]}, "properties": block}
+        (folder / "buildings.geojson").write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": [feature]}))
+        report = Report()
+        check_place(folder, report)
+        assert not report.problems
+        return "\n".join(report.notes)
+
+    assert "add it to 'openmap_local' here" in notes()
+    assert "only touch" not in notes(moved=0.0002)
+    change(folder / SUNDIAL, lambda f: f["properties"].update(openmap_local="os-462500-374500"))
+    assert "only touch" not in notes()
+
+
 def test_a_drawn_building_replaces_its_surveyed_parts(folder):
     """Whole w1 has a part w2, and w3 is another building. A drawing of the part leaves the rest of the whole."""
 

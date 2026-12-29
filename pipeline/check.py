@@ -5,13 +5,15 @@ import re
 from datetime import date
 
 import numpy as np
-from shapely import transform
+from shapely import box as boxes
+from shapely import intersects, polygons, transform, union_all
 from shapely.geometry import box, shape
 from shapely.validation import explain_validity
 
-from . import scad, schema, tidy
+from . import scad, schema, survey_shapes, tidy
 from .gltf import read_glb
 from .markdown import faults
+from .outline import outline
 from .place import (
     DATA,
     ORGANISATIONS,
@@ -49,6 +51,7 @@ TAKEN = {
 MOST_MEGABYTES = {".glb": 10, ".scad": 0.3}  # for one building's shape
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
+TWICE = 0.25  # of the smaller of two buildings, inside the other, from which they are likely to be the same one
 OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
 
@@ -369,10 +372,12 @@ def _missing(name, known, kind):
 
 
 def check_stone(place, report):
-    """The stone of a place has to be in the shared library."""
-    stone, known = place.settings.get("materials", {}).get("stone", "stone"), place.library.materials
-    if stone not in known:
-        report.problem(place.folder / "place.json", _missing(stone, known, "materials"), "materials.stone")
+    """The stone, the brick and the roof tiles of a place have to be in the shared library."""
+    known = place.library.materials
+    for kind, ours in survey_shapes.USUAL.items():
+        name = place.settings.get("materials", {}).get(kind, ours)
+        if name not in known:
+            report.problem(place.folder / "place.json", _missing(name, known, "materials"), f"materials.{kind}")
 
 
 def check_planting(place, report):
@@ -442,7 +447,9 @@ def check_rocks(place, report):
                 path, f"is a cliff of {tags['rock']}, so take out its 'width'. Only basalt is drawn with columns", where
             )
         if "colour" in tags and columns:
-            report.problem(path, "is made of columns, which get their colour from the picture of the ground. Take out its 'colour'", where)
+            report.problem(
+                path, "is made of columns, which get their colour from the picture of the ground. Take out its 'colour'", where
+            )
         if "height" in tags and (columns or "width" not in tags):
             report.problem(path, "has a 'height', which is only for the columns of a cliff with a 'width'", where)
         inside, name = (core, "core") if columns else (whole_place, "extent")
@@ -669,6 +676,35 @@ def check_drawing(place, building, report):
         report.problem(building.path, f"is {away[:, 2].max():.0f} m high. Lengths are in metres")
     if away[:, 2].min() > 1:
         report.problem(building.path, f"floats {away[:, 2].min():.1f} m above the ground")
+    if not (building.former or building.on_top or building.lies_on_ground):
+        check_twice(place, building, points[..., :2] + scene.origin, report)
+
+
+def check_twice(place, building, triangles, report):
+    """See that no ordinary building stands inside this one, because the maps have it under an id that this file lacks."""
+    across, along = triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]
+    triangles = triangles[np.abs(across[:, 0] * along[:, 1] - across[:, 1] * along[:, 0]) > 1e-6]  # walls are only lines here
+    if not len(triangles):
+        return
+    low, high = triangles.min(axis=1), triangles.max(axis=1)
+    bounds = boxes(*low.T, *high.T)
+    for name, plan in place.plans.items():
+        if not plan.intersects(box(*low.min(axis=0), *high.max(axis=0))):
+            continue
+        above = triangles[intersects(bounds, plan)]
+        shared = union_all(polygons(above), grid_size=0.01).intersection(plan).area if len(above) else 0
+        if shared < 1:
+            continue
+        if shared / plan.area < TWICE:  # it can still be most of this one
+            whole = transform(shape(outline(place, building)), place.grid.to_grid).area
+            if not whole or shared / whole < TWICE:
+                continue
+        kind = "openmap_local" if name.startswith("os-") else "osm"
+        report.note(
+            building.path,
+            f"{name} in buildings.geojson is drawn too, and {shared:.0f} m² of it stand inside this one. "
+            f"If this one stands in its place, add it to {kind!r} here. If not, see that the two only touch",
+        )
 
 
 def check_photos(place, path, tags, where, report):

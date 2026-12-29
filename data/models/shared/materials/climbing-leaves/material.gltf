@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "climbing-leaves",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1384, 0.2462, 0.0395, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {
+        "description": "Small fresh green leaves, one over the other, as of ivy or a climbing rose on a wall",
+        "paint": "climbingleaves",
+        "metres_per_repeat": [1.6, 1.6]
+      }
+    }
+  ]
+}
