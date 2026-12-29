@@ -21,7 +21,7 @@
     "start_date": "1186",
     "description": "This is the most complete part of the abbey church. It was built within two years of the great fire of 1184, on the site of the old church that burned, and was consecrated in 1186. Its round arches were already old-fashioned. A porch called the Galilee was added later to join it to the great church. The floor has gone, so you look down into the crypt.",
     "photos": ["commons-7360404", "commons-134044258", "commons-141556639", "commons-7360384", "commons-133983146", "commons-112963792"],
-    "view": {"center": [-2.71623912, 51.14666503], "zoom": 18.4, "pitch": 64, "bearing": 20}
+    "view": {"center": [-2.71623912, 51.14666503], "zoom": 18.4, "pitch": 64, "bearing": 335}
   },
   "model": {"file": "lady-chapel.scad", "turn": 3}
 }

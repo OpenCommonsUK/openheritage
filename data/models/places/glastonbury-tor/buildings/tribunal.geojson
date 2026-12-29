@@ -23,7 +23,7 @@
     "start_date": "14XX",
     "description": "This was the house of a 15th-century merchant, and its stone front was added in the 16th century. It was once thought to be the abbey's courthouse, which is how it got its name. It is now a museum. Over the door are a Tudor rose and the royal arms.",
     "photos": ["commons-134033358", "commons-68496797", "commons-27492507"],
-    "view": {"center": [-2.71712631, 51.14763975], "zoom": 19.4, "pitch": 62, "bearing": 0}
+    "view": {"center": [-2.71712631, 51.14763975], "zoom": 20.6, "pitch": 52, "bearing": 312}
   },
   "model": {"file": "tribunal.scad", "turn": 14}
 }

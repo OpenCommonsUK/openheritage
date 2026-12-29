@@ -21,7 +21,7 @@
     "start_date": "1872",
     "description": "This stone well house was built in 1872 to store water from the spring for the town. The water has a lot of chalk in it, which blocked the pipes, so the town soon found its water elsewhere. Volunteers now look after it as a temple, with candles and pools inside. The water is white, and that of the Chalice Well across the lane is red.",
     "photos": ["commons-115752867", "commons-166048033", "commons-166048040"],
-    "view": {"center": [-2.70565757, 51.14370799], "zoom": 19.4, "pitch": 58, "bearing": 150}
+    "view": {"center": [-2.70565757, 51.14370799], "zoom": 21, "pitch": 70, "bearing": 130}
   },
   "model": {"file": "white-spring.scad", "turn": 234}
 }

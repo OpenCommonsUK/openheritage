@@ -1,4 +1,4 @@
-// The head of the Chalice Well. Lengths are in metres, from the middle of the well, 53.7 m above the sea. The iron lid stands
+// The head of the Chalice Well. Lengths are in metres, from the middle of the well, 53.75 m above the sea. The iron lid stands
 // open behind it. It is drawn from photographs, and its size is judged from them.
 
 use <openheritage-1.scad>
@@ -37,4 +37,4 @@ material(STONE) {
   ruined_wall([-2.4, 2.2], [-2.6, -0.6], 0.4, [[0, 0.9], [1.4, 0.7], [2.8, 0.4]]);
   for (i = [0 : 5]) box([1.1, 1.6 + i * 0.32, -0.5], [2.4, 2.2 + i * 0.32, 0.15 * (i + 1)]);
 }
-material("cobbles") translate([0, 0, -1.5]) cylinder(r = 2.6, h = 1.54, $fn = 24);
+material("cobbles") translate([0, 0, -0.5]) cylinder(r = 2.6, h = 0.55, $fn = 24);

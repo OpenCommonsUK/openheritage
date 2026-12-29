@@ -24,7 +24,7 @@
     "start_date": "14XX",
     "description": "This inn was built in the late 15th century for people who came to visit the abbey, and it is still a pub and hotel. Over the door are three carved panels, with the arms of the abbey and of Edward IV.",
     "photos": ["commons-68496718", "commons-133983279", "commons-105471032", "commons-157292234"],
-    "view": {"center": [-2.71732603, 51.14761154], "zoom": 19.3, "pitch": 62, "bearing": 0}
+    "view": {"center": [-2.71732603, 51.14761154], "zoom": 20.4, "pitch": 58, "bearing": 302}
   },
   "model": {"file": "george-and-pilgrims.scad", "turn": 14}
 }

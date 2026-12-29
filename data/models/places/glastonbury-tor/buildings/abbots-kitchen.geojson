@@ -23,7 +23,7 @@
     "start_date": "13XX",
     "description": "This 14th-century kitchen is one of the best preserved medieval kitchens in Europe, and the only building of the abbey that is still whole. It cooked for the abbot and his guests. A fire burned in each of its four corners, and the smoke went out through the lantern on the roof. It survived because people went on using it, for a time as a Quaker meeting house.",
     "photos": ["commons-137145516", "commons-133976752", "commons-7360145", "commons-105406384", "commons-7360124", "commons-152050553"],
-    "view": {"center": [-2.7166131, 51.14588941], "zoom": 18.7, "pitch": 64, "bearing": 220}
+    "view": {"center": [-2.7166131, 51.14588941], "zoom": 18.7, "pitch": 64, "bearing": 40}
   },
   "model": {"file": "abbots-kitchen.scad", "turn": 1.2}
 }

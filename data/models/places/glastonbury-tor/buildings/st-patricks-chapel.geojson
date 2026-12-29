@@ -24,7 +24,7 @@
     "start_date": "1517",
     "description": "This small chapel stands just inside the abbey's gate. Abbot Richard Beere built it between 1512 and 1517, beside almshouses for women that have gone. It is still used for services. New wall paintings and stained glass were added in 2009 and 2010.",
     "photos": ["commons-182091513"],
-    "view": {"center": [-2.71678972, 51.14713825], "zoom": 19.4, "pitch": 62, "bearing": 30}
+    "view": {"center": [-2.71678972, 51.14713825], "zoom": 20.2, "pitch": 48, "bearing": 30}
   },
   "model": {"file": "st-patricks-chapel.scad", "turn": 2}
 }
