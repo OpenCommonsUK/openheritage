@@ -202,6 +202,7 @@ A square bar between two points in the air, each [x, y, z].
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
+| `dark-bronze` | Bronze weathered to a dark grey |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-timber` | Dark stained timber |
 | `door` | Dark green panelled door. Stretched once over the opening |

@@ -50,10 +50,10 @@ material("black-iron") for (s = [-1, 1], i = [0 : 6]) translate([-0.4 + s * 1.7,
   if (i < 6) for (k = [0 : 3]) let (z = [0.75, 0.58, 0.52, 0.58, 0.75]) bar([0, k * 0.5, z[k]], [0, k * 0.5 + 0.5, z[k + 1]], 0.025);
 }
 // The way in is a straight gravel path. The laser gives its height
-WAY = [[-46, 7], [-31, 6.98], [-26, 6.9], [-23, 6.88], [-19, 6.93], [-16, 7.0], [-11, 7.0], [-8, 6.93], [-5, 6.75], [2, 6.75]];
+WAY = [[-52, 7.15], [-46, 7.06], [-31, 6.98], [-26, 6.9], [-23, 6.88], [-19, 6.93], [-16, 7.0], [-11, 7.0], [-8, 6.93], [-5, 6.75], [2, 6.75]];
 material("gravel") for (i = [0 : len(WAY) - 2]) hull() for (w = [WAY[i], WAY[i + 1]]) translate([-1.75, w[0], w[1] - SEA - 0.25]) cube([2.7, 0.01, 0.31]);
 // Behind the rods, the rest of the layers are thin sheets painted with the same lattice, cut away round the room in the middle
-module sheet(y, high = TOP - 0.3) let (r = 3 + (HALF + y) * 0.5) translate([0, y, 0]) rotate([90, 0, 0]) linear_extrude(0.015) difference() {
+module sheet(y, high = TOP - 0.3) let (r = 1.9 + (HALF + y) * 0.75) translate([0, y, 0]) rotate([90, 0, 0]) linear_extrude(0.015) difference() {
   translate([-HALF + 0.15, BOTTOM + 0.3]) square([2 * HALF - 0.3, high - BOTTOM - 0.3]);
   translate([0, ROOM_AT]) scale([1, 1.18]) circle(r, $fn = 36);
 }

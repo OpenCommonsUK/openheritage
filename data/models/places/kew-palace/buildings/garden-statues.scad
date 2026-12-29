@@ -51,7 +51,7 @@ part("fountain") {
   }
   translate([FOUNTAIN[0], FOUNTAIN[1], 0]) {
     material("weathered-stone") { box([-0.27, -0.27, -0.6], [0.27, 0.27, 0.6]); box([-0.33, -0.33, 0.52], [0.33, 0.33, 0.62]); }
-    material(STONE) translate([0, 0, 0.6]) turned([[0.2, 0], [0.08, 0.08], [0.2, 0.2], [0.2, 0.26], [0.09, 0.36], [0.12, 0.4]], 14);
+    material(STONE) translate([0, 0, 0.6]) turned([[0.2, 0], [0.08, 0.08], [0.2, 0.2], [0.2, 0.26], [0.09, 0.36], [0.12, 0.4]], 36);
     material("white-water") for (i = [0 : 9]) let (f = function (t) [0.3 + t * 1.15, -0.1 - t * 0.5, 1.82 + t * 0.62 - t * t * 2.3]) bar(f(i / 10), f((i + 1) / 10), 0.018);
   }
 }

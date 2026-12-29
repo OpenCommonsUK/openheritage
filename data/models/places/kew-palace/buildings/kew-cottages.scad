@@ -40,9 +40,9 @@ material("brick") for (z = [2.1, EAVES - 0.35]) box([RANGE[1][0] - 0.1, RANGE[0]
 // The long roof is red, with a net of darker tiles worked into it
 SLOPE = atan2(RISE, HALF);  LENGTH = norm([RISE, HALF]);  WIDE = RANGE[1][0] - RANGE[0][0] - 0.75;
 for (s = [0, 1]) translate([(RANGE[0][0] + RANGE[1][0]) / 2, MIDDLE, 0]) rotate(s * 180) translate([-WIDE / 2, -HALF, EAVES]) rotate([SLOPE, 0, 0])
-  material("brown-clay-tile") translate([0, 0, 0.05]) linear_extrude(0.05) intersection() {
+  material("dark-timber") translate([0, 0, 0.03]) linear_extrude(0.05) intersection() {
     translate([0, -0.05]) square([WIDE, LENGTH]);
-    union() for (d = [-1, 1], i = [-4 : 6]) translate([i * 3.1, 0]) rotate(d * 45) translate([-0.24, -9]) square([0.48, 18]);
+    union() for (d = [-1, 1], i = [-4 : 6]) translate([i * 3.1, 0]) rotate(d * 45) translate([-0.17, -9]) square([0.34, 18]);
   }
 
 module hipped(from, to, low, high, slope) material("slate") hull() {
@@ -72,8 +72,7 @@ translate([-9.4, -7.2, 0]) material("cladding") slab(0.02, 0.05) arch("flat", 0.
 // Gravel in front, and the border of shrubs along the fence. Which shrub stands where is a guess
 material("gravel") linear_extrude(0.12) polygon([[-13, -5], [-13, -14], [0, -15.5], [15, -17], [15, -13.8], [0, -12.4], [-7.6, -11], [-8.2, -7.4], [-10.8, -7.3], [-10.8, -5]]);
 function some(i, k) = let (s = sin(i * 127.1 + k * 311.7) * 437.58) s - floor(s);
-for (i = [0 : 27]) let (x = -7 + i * 0.75, y = -9.6 - i * 0.075 - some(i, 1) * 0.7, high = 0.5 + some(i, 2) * 0.9) translate([x, y, high * 0.45]) {
-  material("hedge") scale([0.5, 0.4, high * 0.6]) sphere(1, $fn = 8);
-  if (i % 4 == 1) material("laburnum-flowers") scale([0.65, 0.5, high * 0.75]) rotate(i * 40) sphere(1, $fn = 9);
-  else material("loose-leaves") scale([0.65, 0.5, high * 0.75]) rotate(i * 40) sphere(1, $fn = 9);
-}
+module leaves(paint, at, size) translate(at) { material("hedge") scale(size * 0.72) sphere(1, $fn = 7); material(paint) scale(size) rotate([at[0] * 90, 20, at[1] * 70]) sphere(1, $fn = 9); }
+for (i = [0 : 15]) let (x = -6.6 + i * 1.3 + some(i, 3) * 0.5, y = -9.7 - i * 0.13 - some(i, 1) * 0.5, high = 0.7 + some(i, 2) * 0.9)
+  for (k = [0 : 4]) let (wide = 0.35 + some(i, k + 10) * 0.25)
+    leaves(i == 1 || i == 2 && k < 3 ? "laburnum-flowers" : "loose-leaves", [x + (some(i, k + 20) - 0.5) * 1.2, y + (some(i, k + 30) - 0.5) * 0.6, high * (0.2 + some(i, k + 40) * 0.6)], [wide, wide, wide * (0.7 + some(i, k + 50) * 0.5)]);

@@ -5,8 +5,9 @@ use <openheritage-1.scad>
 
 BASE = 0.12;  TOP = 1.3;
 
+// flags level with the grass, which slopes down by 0.1 m to the north
+material("worn-flags") hull() for (a = [22.5 : 45 : 360]) translate([2.6 * cos(a), 2.6 * sin(a), -0.3]) cylinder(d = 0.02, h = 0.265 - 0.02 * 2.6 * sin(a), $fn = 4);
 material("weathered-stone") rotate(22.5) {
-  translate([0, 0, -0.3]) cylinder(r = 2.6, h = 0.325, $fn = 8);
   translate([0, 0, -0.3]) cylinder(r = 1.1, h = 0.3 + BASE, $fn = 8);
 }
 material("basalt") translate([0, 0, BASE]) box([-0.29, -0.29, -0.05], [0.29, 0.29, 0.15]);

@@ -23,7 +23,8 @@
       {"id": "parterre", "name": "Parterre"},
       {"id": "sunken-garden", "name": "Sunken garden"},
       {"id": "statue-walks", "name": "Walks to the satyr and the armillary sphere"},
-      {"id": "mount-walk", "name": "Walk up the mount"}
+      {"id": "mount-walk", "name": "Walk up the mount"},
+      {"id": "front-walk", "name": "Path along the entrance front"}
     ]
   }
 }

@@ -436,7 +436,7 @@ const P = {
   ],
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
-  oldtile: [3.2, 3.2, (g, n) => slates(g, n, '#8a5342', 20, 16)],
+  oldtile: [3.2, 3.2, (g, n) => slates(g, n, '#77574a', 20, 16)],
   browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
   lead: [
     3,
@@ -738,6 +738,14 @@ const P = {
         g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
         g.stroke();
       }
+    },
+  ],
+  darkbronze: [
+    1,
+    1,
+    (g, n) => {
+      g.fillStyle = '#464a4a';
+      g.fillRect(0, 0, n, n);
     },
   ],
   blackiron: [
