@@ -151,6 +151,23 @@ def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
         {"places": "clumber-park", "online": False},
     ]
     assert said["landscape"] == ""
+    assert sorted(json.loads(said["maps"])) == sorted(path.name for path in PLACES.iterdir() if path.is_dir())
+
+
+def test_only_something_that_places_share_opens_the_map_of_every_one(copy):
+    (copy / CLUMBER / "README.md").write_text("words")
+    git(copy, "commit", "-qam", "after")
+    try:
+        said = run(copy, "-c", "import json; from pipeline.changed import since; print(json.dumps(since('HEAD^1')))")
+    finally:
+        git(copy, "reset", "-q", "--hard", "HEAD^1")
+    assert json.loads(said)["maps"] == ["clumber-park"]
+
+
+def test_places_are_opened_side_by_side():
+    assert changed.in_turn([]) == []
+    assert changed.in_turn(["a", "b"]) == [["a"], ["b"]]
+    assert changed.in_turn(["a", "b", "c", "d", "e"], most=2) == [["a", "c", "e"], ["b", "d"]]
 
 
 def test_work_is_shared_out_evenly(monkeypatch):

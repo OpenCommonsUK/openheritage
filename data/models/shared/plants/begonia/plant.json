@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Bedding begonia",
+  "scientificName": "Begonia",
+  "group": "flower",
+  "form": "mound",
+  "height": 0.3,
+  "leaf": "broad",
+  "colours": {"spring": null, "summer": "#4f7a3c", "autumn": "#55753c", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#efc93c", "season": "summer", "amount": 0.6}
+}

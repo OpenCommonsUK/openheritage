@@ -31,6 +31,7 @@ PLACE_FILES = {
     "furniture.geojson": "furniture",
     "guide.geojson": "guide",
     "rocks.geojson": "rocks",
+    "woods.geojson": "woods",
 }
 SHARED_FILES = {"plants": ("plant.json", "plant"), "materials": ("material.gltf", "material"), "parts": ("part.json", "part")}
 

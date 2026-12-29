@@ -12,11 +12,11 @@ from scipy.spatial import cKDTree
 from shapely.geometry import LineString, shape
 
 from ..scene import Scene
-from . import gardens
+from . import gardens, woods
 from .grids import burn, cells
 from .osm import Osm
 
-RECORDED, WOOD, UNKNOWN = 0, 1, 2
+RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
 SHRUB = 4  # metres. Shorter than this is a shrub
 # How close together trees can stand: (from this height, to this height), in metres.
@@ -53,7 +53,8 @@ def run(job):
     osm, box = Osm(job.downloads / "osm.json", job.grid), job.extent
     green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
     survey = laser["canopy"].copy()
-    survey[solid(job, osm) | (green["summer"] < 0.28)] = 0
+    closed = solid(job, osm)
+    survey[closed | (green["summer"] < 0.28)] = 0
     survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0)] = 0
     survey = survey.clip(0, TALLEST)
     canopy = ndimage.grey_closing(survey, size=(3, 3))  # the gaps between the twigs of bare crowns
@@ -66,12 +67,12 @@ def run(job):
     number = {name: i for i, name in enumerate(kinds)}
     keeps_leaves = {name for name, plant in job.place.library.plants.items() if plant["colours"]["winter"]}
     winter = green["winter"][row, column]
-    woods = [
+    inventory = [
         (shape(f["geometry"]).buffer(0), WOODLAND[f["properties"]["IFT_IOA"]])
         for f in _features(job, "woods.json")
         if f["properties"]["IFT_IOA"] in WOODLAND
     ]
-    wood = burn(woods, box, 1)[row, column]
+    wood = burn(inventory, box, 1)[row, column]
     evergreen = keeps(winter, laser["through"][row, column], wood)
     kind = np.where(evergreen, number["conifer"], number["broadleaf"])
     kind = np.where(height < SHRUB, np.where(evergreen, number["evergreen-shrub"], number["shrub"]), kind)
@@ -94,14 +95,20 @@ def run(job):
     _single(osm, job.place.library.plants, number, cKDTree(np.c_[x, y]), kind, known)
     for rule in job.settings.get("planting", []):
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
-        name(
-            rule["plant"],
-            (burn(shapes, box, 1)[row, column] > 0) & (height > rule.get("taller_than", 0)),
-            RECORDED,
-            rule.get("every", False),
-        )
+        chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
+        name(rule["plant"], chosen, RECORDED, rule.get("every", False))
+    if added := woods.planted(job, osm, closed, canopy):
+        names, *more = (np.array(column) for column in zip(*added))
+        x, y, height, spread = (np.r_[one, other] for one, other in zip((x, y, height, spread), more))
+        kind, known = np.r_[kind, [number[each] for each in names]], np.r_[known, np.full(len(names), GUESSED)]
+        print(f"  {len(names):,} trees of woods that the survey misses")
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
+
+
+def _tall(rule, height):
+    """Which trees are the height that a `planting` line asks for."""
+    return (height > rule.get("taller_than", 0)) & (height < rule.get("shorter_than", np.inf))
 
 
 def keeps(winter, through, wood):
@@ -117,9 +124,12 @@ def keeps(winter, through, wood):
 
 
 def solid(job, osm):
-    """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens."""
+    """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens.
+
+    A garden with keeps_trees keeps the ones that the survey found.
+    """
     found = [area.buffer(1.5) for area in osm.buildings().values()]
-    found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place)]
+    found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place) if not garden.keeps_trees]
     found += [water.buffer(-1) for water in osm.drawn_water(job.settings, job.extent)]
     return (burn(found, job.extent, 1) > 0) | ndimage.binary_dilation(footprints(job), iterations=1)
 
@@ -143,7 +153,7 @@ def footprints(job):
     for osm in job.place.surveyed:
         scene.surveyed(osm)
     for building in job.place.buildings:
-        if not building.former:
+        if building.model and not building.former:
             scene.building(building)
     points, *_ = scene.mesh.arrays()
     corners = np.asarray(points)[..., :2] + job.origin

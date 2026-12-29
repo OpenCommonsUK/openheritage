@@ -18,6 +18,8 @@ from rasterio.transform import from_origin
 from scipy import ndimage
 
 from .grids import EMPTY, filled, mosaic, shape_of
+from .osm import Osm
+from .shelves import shelved
 from .web import FarZip, save
 
 REMOTE = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MAX_RETRY": 4, "GDAL_HTTP_RETRY_DELAY": 2}
@@ -107,7 +109,11 @@ def _write(job, folder, surveys, national, kind, box, size):
         _say_what_is_missing(job, found[0])
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "surveys.json").write_text(json.dumps(told), encoding="utf-8")  # basic.py credits them
-    ground = patched(found[0], national()(box, size), size) if np.isnan(found[0]).any() else found[0]
+    ground, gaps = found[0], np.isnan(found[0])
+    if gaps.any():
+        ground = patched(ground, national()(box, size), size)
+        if (streets := job.downloads / "osm.json").exists():
+            ground = shelved(ground, gaps, Osm(streets, job.grid), box, size)
     surface = np.where(np.isnan(found[1]), ground, np.fmax(found[1], ground))
     for name, grid in (("ground", ground), ("surface", surface)):
         write_tif(folder / f"{kind}{name}" / "surveys.tif", job.grid.crs, box, size, np.nan_to_num(grid, nan=EMPTY)[None])

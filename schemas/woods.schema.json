@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/repository/woods.json",
+  "title": "Woods",
+  "description": "Woods that the survey of tree heights is missing or misses. The trees that it finds are drawn without this file. Names and the words for visitors go in guide.geojson, and planting that is laid out goes in gardens/.",
+  "allOf": [
+    {
+      "$ref": "https://geojson.org/schema/FeatureCollection.json"
+    }
+  ],
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "format": {
+      "const": 1,
+      "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."
+    },
+    "how": {
+      "type": "string",
+      "minLength": 1,
+      "description": "How we know that there are trees here, and what is made up."
+    },
+    "evidence": {
+      "$ref": "#/$defs/evidence",
+      "description": "How things here are known, unless a wood says something else: outline, heights and plants."
+    },
+    "features": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "id": {
+            "$ref": "common.json#/$defs/slug",
+            "description": "A plain name that nothing else here has, such as behind-the-station. It also decides where the trees stand, so changing it moves them."
+          },
+          "geometry": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "Polygon"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "description": "The edge of the wood, as a GeoJSON Polygon. It can go over buildings, water, roads and railways, because no trees are put on them, or where the survey has a tree already."
+          },
+          "properties": {
+            "type": "object",
+            "properties": {
+              "plants": {
+                "type": "array",
+                "minItems": 1,
+                "description": "What grows there, mixed together.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "plant": {
+                      "$ref": "common.json#/$defs/slug",
+                      "description": "A folder in data/models/shared/plants."
+                    },
+                    "share": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "description": "How much of it there is beside the others: 2 is twice as much as 1. 1 if left out."
+                    },
+                    "height": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 60,
+                      "description": "Metres high, if it isn't the plant's usual height. Each tree is a little more or less."
+                    }
+                  },
+                  "required": [
+                    "plant"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "spacing": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 40,
+                "description": "About how many metres there are from one tree to the next."
+              },
+              "evidence": {
+                "$ref": "#/$defs/evidence",
+                "description": "How this is known, where it isn't the same as the evidence for all the woods."
+              }
+            },
+            "required": [
+              "plants",
+              "spacing"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "geometry",
+          "properties"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "type",
+    "format",
+    "how",
+    "evidence",
+    "features"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "allOf": [
+        {
+          "$ref": "common.json#/$defs/evidence"
+        },
+        {
+          "propertyNames": {
+            "enum": [
+              "outline",
+              "heights",
+              "plants"
+            ],
+            "description": "What the evidence is for: outline, heights or plants."
+          }
+        }
+      ]
+    }
+  }
+}

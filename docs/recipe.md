@@ -36,9 +36,9 @@ python3 -m pipeline map <slug>
 - `--across` is what a visitor would walk round, with some fields or streets around it. 400 is enough for a cross or a chapel, 600 to 1000 for a castle or an abbey, and 1500 to 3000 for an estate.
 - **Take in the town or village beside it.** If a place stands in one or next to one, make `--across` wide enough to hold it, with its ordinary buildings as `basic` measures them. A castle over an empty field looks wrong when a visitor knows that there is a town there. In a place with more than 500 measured buildings, those outside the `core` are drawn plainly by themselves, so keep the core to what people come for.
 - To run `basic` again, leave out `--across`. The area is in `place.json` by then, even if the first try stopped part of the way, such as when no OpenStreetMap server answered.
-- `--roof` can be `slate`, `roof_tiles`, `thatch` or `lead`, and `--walls` can be `brick`, `stone`, `plaster` or `wood`.
+- `--roof` can be `slate`, `roof_tiles`, `thatch` or `lead`, and `--walls` can be `brick`, `stone`, `granite`, `plaster` or `wood`.
 - Look at the map before you draw anything. See that the ground isn't stepped or torn, that the trees are where the pictures show them, and that streams and roads lie on the ground.
-- See that the grass is the colour it is in photographs. `basic` can choose a day in a drought. To take another, change `sentinel` in `place.json`, delete `build/downloads/<slug>/satellite.npz` and run all of `landscape` again.
+- See that the grass is the colour it is in photographs. `basic` can choose a day in a drought, when lawns and fields come out pink or straw-coloured, or one with haze, which is dark. Neither counts as cloud. To take another, change `sentinel` in `place.json`, delete `build/downloads/<slug>/satellite.npz` and run all of `landscape` again.
 - **On a coast**:
   - Take the area far enough out that no cliff is cut off at its edge.
   - Choose satellite pictures taken at low tide as well as in a green season. `basic` looks only at cloud.
@@ -75,7 +75,7 @@ Draw no more than the photographs show. A plain wall is better than windows that
 - The ground on the map is a height every 2 metres, so a mound or a step that is smaller than about 5 metres across nearly disappears. Make it a part of the shape that stands on it.
 - For walls and roofs that matter, fit your sizes to the laser points themselves. They are in `build/downloads/<slug>/laser/`, and `laspy` reads them.
 - `carved-stone` and `carved-red-sandstone` have no joints. Use them for a cross, a font or anything else cut from one block.
-- The position that a photograph gives can be 10 metres out. If things in the picture don't line up, move the camera until they do, and then judge the model.
+- The position that a photograph gives can be 10 metres out. Don't move the camera by eye until the picture looks right, because that hides mistakes in the model. Find about ten points in the photograph that you know from the survey, such as the corners of a tower, and work out from them where the camera stood, which way it looked and how wide its lens was. If one point is far off when the rest fit, that is what's wrong. At Holy Trinity, this showed a gateway that was turned by 9 degrees.
 
 If you need a material, a part or a format that doesn't exist, make it in a pull request of its own, and wait for it. That goes for a colour too, if the thing would look wrong at first sight without it.
 
@@ -107,7 +107,29 @@ This puts each photograph in `build/beside/<slug>/` with the map next to it, fro
 
 A difference that comes from the day, such as the weather, the season or a parked car, isn't a fault. Nor is something that no photograph shows.
 
-## 7. See whether it is good enough
+## 7. Look at the whole place
+
+The Mournes once went live with the sea standing as a wall a hundred metres high along the coast. Every landmark had been looked at, and nobody had looked at the shore behind them.
+
+`landscape` now stops if the ground or the sea has a jump that can't be seen from space, or if a place on the coast has no sea. [Jumps in the ground](landscape.md#jumps-in-the-ground) says what to do about one. It only finds large ones, so look as well:
+
+```sh
+python3 -m pipeline around <slug>
+```
+
+This puts sheets of four pictures in `build/around/<slug>/`: the whole place from every side, each edge from outside, the view outwards from the middle, the coast from the sea and from the land, and the steepest ground. It lists what each picture shows.
+
+1. **Look at every picture yourself.** Then give them to a fresh reader, as in step 6, with the list of what each one shows. Ask:
+   - Is there a wall, a step, a pit or a spike in the ground or the water that couldn't be there?
+   - Does the sea or a lake look like water from close to, lie flat, and meet the shore where it should?
+   - Does anything float, sink into the ground or stand in the water?
+   - Can you see where the drawn area ends, other than by its having no buildings and trees outside it?
+   - Is any ground, water or cliff a colour that it wouldn't be?
+   - What looks most wrong?
+2. **Put every plain fault right, and look again** with another fresh reader, until one finds none. If the fault is in shared code, say so to whoever looks after it, and don't send the place before it is put right.
+3. **Do the same again when it is live**, with `around <slug> --live`. That takes the pictures from the public site. If something is wrong there, say so at once.
+
+## 8. See whether it is good enough
 
 Every one of these has to be true:
 
@@ -116,16 +138,25 @@ Every one of these has to be true:
 - [ ] You have read `build/review/report.html`, which `python3 -m pipeline review` makes, and nothing in it surprises you. It sets each model beside its photographs, and is what the reviewer gets.
 - [ ] Everything on the list from step 1 is on the map, or the pull request says why it isn't.
 - [ ] The last fresh reader of [the pictures beside the photographs](#6-set-it-beside-its-photographs) found no plain fault in anything that people come to see. A thing with no open photograph has its `details` called a guess.
+- [ ] The last fresh reader of [the pictures of the whole place](#7-look-at-the-whole-place) found no plain fault in the ground, the water, the coast or the edges.
 - [ ] Every building that was drawn faces the right way, seen on the map from where a photographer stood.
 - [ ] Nothing is called `measured` that no survey covers.
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
-- [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`.
+- [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`. A very small thing can still come out too small to see: then give it a nearer `view` in the guide.
 - [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
 - [ ] A visitor couldn't be misled. What has gone is in `former/`, and what is closed or on private land says so.
 
-## 8. Send it
+## 9. Send it
+
+**If you changed anything that places share**, such as a material, a shape or the code of the map, send that first in a pull request of its own, and [look at every place on the public map](../AGENTS.md#change-something-shared) with it. A line about grass, written for one place, once stopped the buildings from being drawn in all of them.
 
 Open one pull request with the place's name. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
 
-[Open the pull request](../AGENTS.md#open-the-pull-request) says how to send it from a fork, and what happens then. Merging publishes it, with its ground, trees and photographs, in about 15 minutes. Then look at the public page.
+[Open the pull request](../AGENTS.md#open-the-pull-request) says how to send it from a fork, and what happens then. Merging publishes it, with its ground, trees and photographs, in about 15 minutes. Then look at the public page, and run `around <slug> --live`.
+
+**Don't ask anybody to merge a pull request that clashes.** Many people work here at the same time, so:
+
+1. Bring the latest `main` into your branch, and run `tidy`, `check` and any tests of what changed again.
+2. Push it, and wait until the checks on GitHub are green. Only then ask.
+3. While it waits, look at it again whenever another pull request is merged. If it clashes, put that right without being asked.

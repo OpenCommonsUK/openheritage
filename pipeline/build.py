@@ -84,18 +84,21 @@ def write_map_model(path, scene):
         small_points[mine] = np.round((points[mine] - middle) * steps)
         small_uvs[mine] = np.round(uvs[mine] * fine)
         frames.append([*middle.tolist(), steps, fine])
+    used, materials = np.unique(materials, return_inverse=True)  # the map paints every one that it is given, which takes memory
     model = {
         "origin": scene.origin,
-        "mats": [paint(scene.place.library.materials[name]) for name in scene.materials],
+        "mats": [paint(scene.place.library.materials[scene.materials[i]]) for i in used],
         "ids": scene.mesh.ids,
         "n": len(points),
         "org": frames,
         "pos": _packed(small_points),
         "uv": _packed(small_uvs),
-        "mat": _packed(materials),
+        "mat": _packed(materials.astype("u1")),
         "fid": _packed(features),
         "info": scene.info,
     }
+    if scene.mesh.normals:  # the map works out how a smooth surface faces, so it only needs to know which features have one
+        model["rounded"] = sorted({scene.mesh.features[triangle] for triangle in scene.mesh.normals})
     path.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return path
 

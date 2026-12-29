@@ -40,6 +40,7 @@ ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
 VIVID = 1.5  # how much stronger colours are close to the ground than in a photograph taken through a kilometre of air
 FADE = 12  # metres over which a photograph runs into the painted ground
 DRY = 2  # metres above the sea, and so above the waves
+WET_ROCK = 0.62  # how light rock and sand that waves wash over are, next to the same when dry
 SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.90], [0.52, 0.58, 0.68]))
 
 
@@ -57,6 +58,8 @@ def run(job):
         painted, wood, water = _painted(job, osm, surfaces, satellite, survey, box, size)
         if (path := job.downloads / "aerial" / f"{name}.tif").exists():
             photo, shown = _photo(path, size, painted, survey["ground"])
+            if "sea" in job.settings:
+                photo = _without_waves(photo, survey["ground"], job.settings["sea"], size)
             shown = shown * (1 - wood)  # it shows the tops of trees, not what is under them
             painted = painted * (1 - shown) + photo * shown
         earth = painted
@@ -93,6 +96,24 @@ def _photo(path, size, painted, ground):
         photo *= (np.median(painted[:, dry], 1) / np.median(photo[:, dry], 1))[:, None, None]
     photo = (photo.mean(0) + (photo - photo.mean(0)) * VIVID).clip(0.01)
     return photo, shown.astype("f4")
+
+
+def _without_waves(photo, ground, sea, size):
+    """The photograph with wet rock where it shows water on ground that is above the sea.
+
+    The photograph and the survey aren't of the same moment, so waves lie on the shore in it, as a dark blue rim.
+    """
+    low = (ground > sea - 0.5) & (ground < sea + DRY)
+    waves = ndimage.binary_dilation(low & (photo[2] > photo[0]), iterations=round(1 / size))
+    land = ((ground > sea) & ~waves).astype("f4")
+    if not waves.any() or not land.any():
+        return photo
+    near = ndimage.gaussian_filter(land, 4 / size)
+    rock = np.stack([ndimage.gaussian_filter(layer * land, 4 / size) for layer in photo]) / np.maximum(near, 1e-3)
+    beside = ndimage.distance_transform_edt(near < 0.1, return_distances=False, return_indices=True)
+    rock = rock[(slice(None), *beside)]  # far from any land, that of the nearest
+    share = ndimage.gaussian_filter(waves.astype("f4"), 0.7 / size)
+    return photo * (1 - share) + rock * WET_ROCK * share
 
 
 def natural_colour(bands):
@@ -277,7 +298,9 @@ def _crowns(job, picture, ground, crowns, water, trees, box, size):
     """What a plane would see: the ground with every crown on it in the colour of its kind."""
     plants = job.place.library.plants
     near = (trees["x"] > box[0] - 10) & (trees["x"] < box[2] + 10) & (trees["y"] > box[1] - 10) & (trees["y"] < box[3] + 10)
-    leaves = np.array([colour(plants[kind]["colours"]["summer"]).ravel() for kind in trees["kinds"].tolist()], "f4")
+    if not near.any():  # such as a core on an open headland
+        return picture
+    leaves = np.array([colour(plants[kind]["colours"]["summer"] or plants[kind]["bark"]).ravel() for kind in trees["kinds"].tolist()], "f4")
     tint = 1 + 0.09 * np.random.default_rng(4).normal(0, 1, (near.sum(), 1)).astype("f4")
     colours = leaves[trees["kind"][near]] * tint
     high = crowns > 1.6

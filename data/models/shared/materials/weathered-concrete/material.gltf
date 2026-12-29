@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "weathered-concrete",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2502, 0.227, 0.1946, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Old concrete with the marks of boards, stained and streaked with lime", "paint": "oldconcrete", "metres_per_repeat": [8, 8]}
+    }
+  ]
+}

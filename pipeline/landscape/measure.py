@@ -38,7 +38,7 @@ WALLS = {
     "stone": "stone",
     "sandstone": "stone",
     "limestone": "stone",
-    "granite": "stone",
+    "granite": "granite",
     "flint": "stone",
     "plaster": "plaster",
     "render": "plaster",
@@ -56,7 +56,7 @@ ROOFS = {
     "glass": "glass",
     "thatch": "thatch",
 }
-SHEDS = ("shed", "garage", "garages", "hut", "cabin", "carport", "boathouse", "stable")
+SHEDS = ("shed", "garage", "garages", "hut", "cabin", "carport", "boathouse", "houseboat", "stable")
 FACTORIES = ("industrial", "warehouse", "farm_auxiliary", "barn", "hangar", "retail", "supermarket")
 SHOPS = ("retail", "supermarket")  # sheds too, but not where they touch others or have courtyards, as in a town
 WORSHIP = ("church", "chapel", "cathedral", "religious", "temple", "mosque", "synagogue")  # bellcotes, but rarely chimneys
@@ -132,7 +132,7 @@ def run(job):
         _line(job.grid, name, line, tags)
         for name in sorted(osm.ways)
         if osm.tags[name].get("barrier") in BARRIERS and inside.contains(osm.shape(name))
-        for line, tags in _barrier(osm.line(name), osm.tags[name], heights, solid)
+        for line, tags in _barrier(osm.line(name), osm.tags[name], heights, solid, usual.get("walls"))
     ]
     for file, features in (("buildings.geojson", buildings), ("barriers.geojson", barriers)):
         path = job.place.folder / file
@@ -513,7 +513,8 @@ def _chimneys(block, back):
 def _materials(outline, tags, usual):
     """What the walls and roof are made of: from OpenStreetMap, or what is usual at the place."""
     big = tags["building"] in FACTORIES and outline.area > 250
-    walls = "metal" if big else "wood" if outline.area < 25 else usual.get("walls", "brick")
+    small = outline.area < 25 or tags["building"] == "houseboat"
+    walls = "metal" if big else "wood" if small else usual.get("walls", "brick")
     roof = "metal" if big else usual.get("roof", "slate")
     return WALLS.get(tags.get("building:material"), walls), ROOFS.get(tags.get("roof:material"), roof)
 
@@ -521,7 +522,7 @@ def _materials(outline, tags, usual):
 # Walls and hedges
 
 
-def _barrier(line, tags, heights, solid=None):
+def _barrier(line, tags, heights, solid=None, walls=None):
     """A wall or hedge with the height of each straight stretch.
 
     A tree over a wall, or a house beside it, hides it from above. So a stretch is only measured where the survey is back on
@@ -563,7 +564,8 @@ def _barrier(line, tags, heights, solid=None):
     if not given and not enough:
         found["source:height"] = "assumed"
     if kind != "hedge":
-        found["material"] = "brick" if tags.get("material") in BRICKS else "stone"
+        made = tags.get("material") or tags.get("wall") or walls
+        found["material"] = "brick" if made in BRICKS else "granite" if made == "granite" else "stone"
         found["width"] = _number(tags.get("width")) or _number(tags.get("est_width")) or THICK[kind]
     return [(line, found)]
 
