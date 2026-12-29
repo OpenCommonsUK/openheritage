@@ -1,7 +1,8 @@
 use <openheritage-1.scad>
 // x runs across the hall, towards the east side, and y along it, towards the north. Heights are above 98 m.
 // Walls, roof and chimneys are fitted to the laser survey. Windows, corbels and battlements on the east and south sides
-// are measured on commons-54664260, from where its camera must have stood.
+// are measured on commons-54664260, and on the west side on commons-153602178, from where their cameras must have stood. The
+// survey shows scaffolding round the north end, so that gable is drawn like the other one, as the photographs show it.
 
 WALLS = "golden-limewash";
 STRING = 2.5;  // the white string course
@@ -57,7 +58,7 @@ FACES = [[[E, S], [E, 1.6]], [[E2, 1.6], [E2, N]], [[W, S], [E, S]], [[W, N], [W
 // The deep windows of the hall: [face, distance along, width]
 DEEP = [[0, 15.2, 2.7], [0, 19.9, 2.3], [0, 22.7, 2.3], [1, 3.8, 2.1], [1, 6.2, 2.1], [1, 11.3, 2.3], [1, 14.1, 2.3],
   [2, 4, 1.7], [2, 5.9, 1.7], [2, 9.2, 1.7], [2, 11.1, 1.7],
-  [3, 7, 2.1], [3, 9.4, 2.1], [3, 14.4, 2.1], [3, 16.8, 2.1], [3, 22, 2.1], [3, 24.4, 2.1], [3, 29, 2.1]];
+  [3, 4.5, 2.2], [3, 7, 2.2], [3, 10.9, 2.2], [3, 13.4, 2.2], [3, 18.8, 2.2], [3, 21.4, 2.2], [3, 25.3, 2.2], [3, 27.9, 2.2]];
 // The small windows of the basement: [face, distance along, height of the sill]
 SMALL = [[0, 2.2, -0.1], [0, 18.5, -0.7], [0, 24.1, -0.6], [1, 5.9, -0.2]];
 // The doors of the basement: [face, distance along, height of the step]
@@ -177,15 +178,30 @@ module gable(y, thick) material(WALLS) stand([W, y], [E, y]) slab(thick)
   polygon(concat([[1, 12.9]], [for (i = [0 : 7]) each [[1.1 + i * 0.83, 14.4 + i], [1.1 + (i + 1) * 0.83, 14.4 + i]]],
     [for (i = [7 : -1 : 0]) each [[14.2 - (i + 1) * 0.83, 14.4 + i], [14.2 - i * 0.83, 14.4 + i]]], [[14.3, 12.9]]));
 gable(S + 0.9, 1);
-gable(13.6, 1);
-material("slate") translate([0, 13.7, 0]) rotate([90, 0, 0]) linear_extrude(13.7 - S - 1.8)
+gable(N - 1.9, 1);
+material("slate") translate([0, N - 1.8, 0]) rotate([90, 0, 0]) linear_extrude(N - S - 3.6)
   polygon([[W + 1.1, 12.9], [W + 1.1, 13.3], [3.75, 20.5], [E - 1.1, 13.3], [E - 1.1, 12.9]]);
 // Beasts and knobs along the ridge
 material("bare-rock") {
-  translate([0, 13.6, 0]) rotate([90, 0, 0]) translate([3.65, 20.4, 0]) linear_extrude(36.6) square([0.2, 0.18]);
-  for (i = [0 : 14]) translate([3.75, S + 3.2 + i * 2.35, 20.5]) if (i % 3 == 1) {
-    turned([[0.2, 0], [0.28, 0.12], [0.14, 0.25], [0.3, 0.4], [0.3, 0.5], [0.22, 0.55], [0.26, 0.85], [0.16, 1.15], [0.2, 1.35], [0.12, 1.55], [0, 1.6]], 8);
-  } else turned([[0.08, 0], [0.08, 0.2], [0.17, 0.32], [0.17, 0.45], [0, 0.6]], 8);
+  translate([3.65, S + 1.9, 20.4]) box([0, 0, 0], [0.2, N - S - 3.8, 0.18]);
+  for (y = [15.6, 12.6, 6.7, 3.6, -2.2, -5.2, -10.6, -13.4, -19.3, -21.6]) translate([3.75, y, 20.5])
+    turned([[0.1, 0], [0.08, 0.2], [0.2, 0.35], [0.2, 0.5], [0.08, 0.62], [0.1, 0.72], [0, 0.8]], 8);
+  for (y = [9.8, 0.6, -7.9, -16.3]) translate([3.75, y, 20.5]) {
+    // A beast sits up on a round stand, and looks to the west
+    turned([[0.2, 0], [0.16, 0.15], [0.45, 0.4], [0.45, 0.55], [0, 0.55]], 12);
+    hull() {
+      translate([0.1, 0, 0.75]) sphere(r = 0.26, $fn = 10);
+      translate([-0.08, 0, 1.35]) sphere(r = 0.2, $fn = 10);
+    }
+    hull() {
+      translate([-0.1, 0, 1.65]) sphere(r = 0.19, $fn = 10);
+      translate([-0.3, 0, 1.58]) sphere(r = 0.1, $fn = 8);
+    }
+    hull() {
+      translate([-0.2, 0, 1.25]) sphere(r = 0.1, $fn = 8);
+      translate([-0.32, 0, 0.6]) sphere(r = 0.09, $fn = 8);
+    }
+  }
 }
 
 stack([2.4, S + 0.6], [5.1, S + 2.2], 21.9, 0);
@@ -193,5 +209,25 @@ stack([W + 0.3, 1.5], [W + 1.6, 4.1], 21.9);
 stack([W + 0.3, -11.2], [W + 1.6, -9.2], 21.9);
 stack([9.2, -8.7], [10.7, -6.7], 21.9);
 stack([8.8, 6.2], [11.2, 8.6], 21.9);
-// What the survey shows over the north end, with nothing yet to say what it looks like
-material(WALLS) box([0, 14.2, 12], [6.9, 17.9, 21]);
+stack([2.4, N - 2.2], [5.1, N - 0.6], 21.9, 0);
+// The round turret at the north-west corner
+translate([-2.3, 16.5, 0]) {
+  material("white-paint") translate([0, 0, 12.9]) cylinder(r = 1.45, h = 2.7, $fn = 24);
+  material("slate") translate([0, 0, 15.5]) cylinder(r1 = 1.65, r2 = 0.05, h = 2.9, $fn = 24);
+  material("lead") translate([0, 0, 18.2]) turned([[0.1, 0], [0.1, 0.25], [0.18, 0.4], [0.05, 0.6], [0.02, 0.9]], 8);
+}
+// The open shelter along the west side, whose ground is at 3
+SHELTER = -8.2;
+material("slate") translate([0, 18.6, 0]) rotate([90, 0, 0]) linear_extrude(32.2) polygon([[W, 6.7], [SHELTER, 5.3], [SHELTER, 5.42], [W, 6.85]]);
+material("weathered-stone") for (y = [15, 11.6, 8.2, 4.8, 1.4, -2, -5.4, -8.8, -12.2]) translate([SHELTER + 0.35, y, 2.6]) box([-0.2, -0.2, 0], [0.2, 0.2, 0.75]);
+material("timber") {
+  box([SHELTER + 0.2, -13.6, 5.05], [SHELTER + 0.45, 18.6, 5.3]);
+  for (y = [15, 11.6, 8.2, 4.8, 1.4, -2, -5.4, -8.8, -12.2]) translate([SHELTER + 0.35, y, 0]) {
+    box([-0.1, -0.1, 2.7], [0.1, 0.1, 5.1]);
+    for (s = [-1, 1]) hull() {
+      translate([0, s * 0.05, 4.2]) cube([0.1, 0.1, 0.1], center = true);
+      translate([0, s * 0.8, 5]) cube([0.1, 0.1, 0.1], center = true);
+    }
+  }
+}
+material("shadow") on(3) for (x = [5.4, 14, 30.5]) translate([x, -0.03, 3]) slab(0.05) arch("flat", 1.3, 2.3);
