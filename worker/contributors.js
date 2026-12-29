@@ -1,5 +1,5 @@
 // /contributors: who has added places or changed the site, most places first. pipeline/contributors.py makes the data.
-import { about, breadcrumb, escaped, layout, link } from './layout.js';
+import { about, breadcrumb, escaped, jsonLink, layout, link } from './layout.js';
 
 const NAMED = 4; // the most places to name for each person. Their number is beside it
 const count = (n) => n.toLocaleString('en-GB');
@@ -20,6 +20,8 @@ export function contributors({ contributors: people }, bar) {
   const title = 'Contributors';
   const description = 'The people who have added places to OpenHeritage or changed the site, with how much each has done.';
   const main = `${breadcrumb([])}
+<div class="index-layout">
+<div>
 <h1>${title}</h1>
 <p class="lede">The people who have added places to OpenHeritage or changed the site.</p>
 <table class="contributors">
@@ -28,11 +30,15 @@ export function contributors({ contributors: people }, bar) {
 ${people.map(row).join('\n')}
 </tbody>
 </table>
-<p class="muted">Whoever has added the most places comes first, then whoever has made the most changes. A change is a pull request on GitHub that was accepted, and it counts for the person who sent it, even if an AI agent did the work. ${link(`${path}.json`, 'This page as JSON')}</p>
+${jsonLink(`${path}.json`)}
+</div>
+<aside class="stats-column">
 <div class="stats-panel invite">
 <h2>Add your name</h2>
 <p>Most places have no 3D model yet. You can make one with an AI agent, or correct what is here.</p>
 <p>${link('/contribute', 'How to contribute')}</p>
+</div>
+</aside>
 </div>`;
   const head = about(path, title, description, `${path}.json`);
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });

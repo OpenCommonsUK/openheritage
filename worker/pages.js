@@ -2,7 +2,7 @@
 import { listing } from '../site/js/credits.js';
 import { versioned } from './files.js';
 import { PAGE, byName, inNation, lookedAfterBy, near, otherNames, search, slugOf } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, layout, link, position, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -51,7 +51,6 @@ function paged(places, url, without, aged) {
 
 const jsonLd = (value) =>
   `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
-const data = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
 
 // Places with a model, and the pictures of those that have one in site/img/places/, whose ids are in `pictures`.
 const models = (places, pictures) => `<ul class="modelled">
@@ -262,7 +261,7 @@ ${showing.length > 1 ? sortForm : ''}
 </div>
 ${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
 ${paged([...showing].sort(SORTS[sort][1]), url, part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
-${data(`${path}.json`)}`;
+${jsonLink(`${path}.json`)}`;
   return layout({
     title: `${it.name} - OpenHeritage`,
     description,
@@ -319,7 +318,7 @@ ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <dl class="facts">
   ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
 </dl>
-${data(`${path}.json`)}`;
+${jsonLink(`${path}.json`)}`;
   const [longitude, latitude] = place.at;
   const geo = { latitude, longitude };
   const head =
