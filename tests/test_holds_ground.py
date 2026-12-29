@@ -23,7 +23,7 @@ def test_the_ground_stays_below_the_door_of_a_wall_with_a_bank_behind(tmp_path, 
         building = SimpleNamespace(former=False, holds_ground=holds_ground, lies_on_ground=lies_on_ground)
         place = SimpleNamespace(grid=grid, buildings=[building], rocks=[])
         job = SimpleNamespace(place=place, grid=grid, settings={}, extent=extent, work=tmp_path, out=tmp_path)
-        tiles._heights(job)
+        tiles._heights(job, sea=None)
         read = np.asarray(tiles.Image.open(tmp_path / "ground.png")).astype(int)
         return (read[..., 0] * 256 + read[..., 1]) / 10 - 50
 
