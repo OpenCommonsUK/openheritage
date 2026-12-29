@@ -44,7 +44,7 @@ export function contribute(all, bar, url) {
 <ol class="steps">
 <li>
 <h3>Choose a place</h3>
-<p>Pick one that you know, and a small one if it's your first. No idea? Skip this, and your agent will suggest something.</p>
+<p>Pick one that you know, and a small one if it's your first. No idea? Skip this, and your agent will suggest something, or look through ${link(`${GIT}/issues?q=is%3Aissue+state%3Aopen`, 'what needs doing')}.</p>
 <form action="/contribute" class="search" role="search">
   <input type="search" name="place" value="${escaped(place?.name || asked)}" placeholder="Which place?" aria-label="Which place?" autocomplete="off" />
   <button type="submit">Choose</button>
