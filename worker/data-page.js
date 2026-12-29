@@ -5,8 +5,8 @@ import common from '../schemas/common.schema.json' with { type: 'json' };
 import listSchema from '../schemas/places.schema.json' with { type: 'json' };
 import published from '../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
-import { otherNames } from './list.js';
-import { SITE, about, block, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
+import { idFrom, listed, otherNames } from './list.js';
+import { SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
 const GIT = 'https://github.com/OpenCommonsUK/openheritage';
@@ -96,7 +96,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
   const title = 'Data';
   const description = `Download the list of ${count(places.length)} UK heritage places, their buildings and gardens, and 3D models. Free to use, with no key.`;
 
-  const one = places.find((p) => otherNames(p).length && p.listing && p.wikidata) || places[0];
+  const one = places.find((p) => otherNames(p).length && listed(p).length && idFrom(p, 'wikidata')) || places[0];
   const { at: coordinates, modelled: _, words: __, photos: ___, id, ...properties } = one;
   const example = { type: 'Feature', id, geometry: { type: 'Point', coordinates }, properties };
   const facts = chapel?.properties;
@@ -144,7 +144,7 @@ ${table(
     .sort((a, b) => b[2] - a[2])
     .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
 )}
-<p>In the spreadsheet, a cell with several answers has semicolons between them.</p></details>
+<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>.</p></details>
 
 ${heading('place')}
 <p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
@@ -218,7 +218,7 @@ ${heading('missing')}
 <li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Most private houses and council sites aren't in it.</li>
 <li><b>Age:</b> ${without('period')} places don't have a <code>period</code>, mostly coast and countryside. The rest are broad, and not all have been checked.</li>
 <li><b>Position:</b> ${count(holds('location_accuracy'))} are marked as approximate.</li>
-<li><b>Official list numbers:</b> ${without('listing')} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
+<li><b>Official list numbers:</b> ${count(places.filter((p) => !listed(p).length).length)} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
 <li><b>Opening times and prices</b> aren't included. Check the place's own website.</li>
 </ul>
 
@@ -240,6 +240,7 @@ ${heading('schemas')}
 <p>Every JSON file links to a <a href="https://json-schema.org">JSON Schema</a> that says what each of its fields can hold. The link is in <code>$schema</code> at the top of the file, and in the <code>Link</code> header.</p>
 <p>${code('/openapi.json')} describes every address here in one file, for programs that read <a href="https://www.openapis.org">OpenAPI</a>. They can write the code to ask for the data, or let an AI agent use it.</p>
 <p>New fields may be added, but existing ones keep their names and meaning. If a place's id changes, its old address goes on to the new one.</p>
+<p>One change broke that rule. In December 2026, <code>identifiers</code> took the place of <code>listing</code>, <code>wikidata</code> and <code>osm</code> in the facts about each place. Buildings and the spreadsheet still have all three.</p>
 <details><summary>All ${Object.keys(SCHEMAS).length} schemas</summary>
 ${table(
   'schemas',
@@ -250,10 +251,8 @@ ${table(
 ${heading('mistake')}
 <p>${link('/contribute#correct', 'Contribute')} says how to tell us, how to correct it yourself, and what you can do without a GitHub account.</p>`;
 
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">The data on this site is free to download and use, including commercially. There is no key and nothing to sign up for.</p>
-<p class="muted">${count(places.length)} places, ${count(modelled.length)} of them with a 3D model so far.${at ? ` Published ${long(at)}.` : ''}</p>
 <div class="ways">
 <section><h2>Get the list</h2>
 <p>Every place, with where it is, how old it is and who looks after it.</p>

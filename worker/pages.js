@@ -1,8 +1,8 @@
 // The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
-import { licence, listing } from '../site/js/credits.js';
+import { licence } from '../site/js/credits.js';
 import { tagId, tagName } from '../site/js/tags.js';
 import { versioned } from './files.js';
-import { PAGE, byName, inNation, lookedAfterBy, near, otherNames, search, slugOf, tagged } from './list.js';
+import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -131,8 +131,7 @@ export function inThreeD(all, bar, url) {
   const modelled = all.places.filter((p) => p.modelled);
   const title = 'Places in 3D';
   const description = `${many(modelled.length)} across the UK with a 3D model, and what each one is.`;
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
 ${paged(modelled, url, '3d')}`;
   const head = about('/places/3d', title, description, '/places.geojson');
@@ -143,8 +142,7 @@ export function results(all, bar, url) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 200);
   const found = search(all, query);
   const said = found.length ? `${many(found.length)} found` : 'No places match. Try fewer words, or part of a name.';
-  const main = `${breadcrumb([])}
-<h1>Search</h1>
+  const main = `<h1>Search</h1>
 ${searchBox('Search places', query)}
 ${query ? `<p class="muted">${said}</p>` : ''}
 ${found.length ? paged(found, url) : ''}`;
@@ -184,8 +182,7 @@ ${places.length ? rows(places) : ''}`
 ${models(picked, pictures)}`
       : '';
   const title = 'Page not found';
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">Nothing stands at this address. The link may be wrong, or the page may have moved.</p>
 ${searchBox('Search places')}
 <p>Or see <a href="/places">every place on the map</a>, or go to the <a href="/">front page</a>.</p>
@@ -211,8 +208,7 @@ export function tags(all, bar) {
     .slice(0, 3)
     .map((t) => tagName(t.name))
     .join(', ')} to the rarest.`;
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <ul class="tags">
 ${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}" title="${many(t.places)}">${escaped(tagName(t.name))}</a></li>`).join('\n')}
 </ul>
@@ -280,7 +276,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const main = `${breadcrumb(kind === 'tag' ? [['/tags', 'Tags']] : [])}
+  const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
@@ -299,8 +295,9 @@ ${jsonLink(`${path}.json`)}`;
   });
 }
 
-const osmLink = (id) =>
-  link(`https://www.openstreetmap.org/${{ w: 'way', r: 'relation', n: 'node' }[id[0]]}/${id.slice(1)}`, 'OpenStreetMap');
+// An entry in an official list, and what kind it is, because a house and its park can have one each.
+const listing = (entry) =>
+  `${entry.url ? link(entry.url, written(entry)) : escaped(written(entry))}${entry.type ? ` (${entry.type})` : ''}`;
 const wikipediaLink = (page) => {
   const [, lang, title] = page.match(/^([a-z-]+):(.+)$/) || [null, 'en', page];
   return link(`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`, 'Wikipedia');
@@ -348,20 +345,21 @@ export function facts(all, bar, place, files = '') {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
   const names = otherNames(place);
   const whole = all.byId.get(place.part_of);
+  const [wikidata, osm] = ['wikidata', 'osm'].map((scheme) => idFrom(place, scheme));
   const said = [
     ['Looked after by', organisations.map((o) => `${icon(o.id)}${link(`/organisation/${o.id}`, o.name)}`).join('<br />')],
     ['Where', [place.council && escaped(place.council), link(nationOf(place), place.country)].filter(Boolean).join(', ')],
     ['Part of', whole && placeLink(whole)],
     ['Period', place.period && escaped(place.period)],
     ['Tags', place.tags && tagLinks(place.tags)],
-    ['Listing', (place.listing || []).map((n) => (listing(n) ? link(listing(n), n) : escaped(n))).join(', ')],
+    ['Listing', listed(place).map(listing).join('<br />')],
     ['Official website', (place.websites || []).map((at) => website(at, organisations)).join('<br />')],
     [
       'Read more',
       [
         place.wikipedia && wikipediaLink(place.wikipedia),
-        place.wikidata && link(`https://www.wikidata.org/wiki/${place.wikidata}`, 'Wikidata'),
-        place.osm && osmLink(place.osm),
+        wikidata && link(wikidata.url, 'Wikidata'),
+        osm && link(osm.url, 'OpenStreetMap'),
       ]
         .filter(Boolean)
         .join(', '),

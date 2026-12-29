@@ -7,6 +7,7 @@ import json
 import re
 
 import pytest
+from pipeline.identifiers import as_tags
 from pipeline.place import ROOT
 from site_answers import HERE, ask
 
@@ -59,9 +60,9 @@ def test_the_examples_of_evidence_are_true(files):
 
 def test_the_counts_and_examples_are_from_the_data(files, page):
     places = [f["properties"] for f in files["places.geojson"]["features"]]
-    assert f"{len(places):,} places, 1 of them with a 3D model" in page
+    assert f"only 1 of {len(places):,} places have one" in page
     assert f"{sum('period' not in p for p in places):,} places don't have a <code>period</code>" in page
-    for field in ("listing", "websites", "other_names"):
+    for field in ("identifiers", "websites", "other_names"):
         assert re.search(rf"<code>{field}</code></td><td>[^<]+</td><td>{sum(field in p for p in places):,}<", page)
     first = json.loads(html.unescape(re.search(r"<code>({\s.*?)</code></pre>", page, re.S)[1]))
     assert first in files["places.geojson"]["features"]
@@ -73,12 +74,14 @@ def test_the_spreadsheet_has_every_place(files):
     rows = list(csv.DictReader(io.StringIO(text.removeprefix("\ufeff"), newline="")))
     places = {f["id"]: f for f in files["places.geojson"]["features"]}
     assert len(rows) == len(places) and {row["id"] for row in rows} == set(places)
-    listed = {field for f in places.values() for field in f["properties"]} - {"organisations", "json_url", "old_ids"}
-    assert listed <= set(rows[0])  # a new field needs a column in worker/csv.js
+    listed = {field for f in places.values() for field in f["properties"]} - {"organisations", "json_url", "old_ids", "identifiers"}
+    assert listed | {"listing", "wikidata", "osm"} <= set(rows[0])  # a new field needs a column in worker/csv.js
     for row in rows:
         place = places[row["id"]]
         facts = place["properties"]
         assert [float(row["longitude"]), float(row["latitude"])] == place["geometry"]["coordinates"]
         assert row["name"] == facts["name"] and row["description"] == facts["description"]
-        assert row["listing"] == "; ".join(facts.get("listing", []))
+        ids = as_tags(facts)
+        assert row["listing"] == "; ".join(ids.get("listing", []))
+        assert (row["wikidata"], row["osm"]) == (ids.get("wikidata", ""), ids.get("osm", ""))
         assert row["operator"] == "; ".join(facts["operator"])

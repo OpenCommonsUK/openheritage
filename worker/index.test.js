@@ -81,7 +81,11 @@ const listed = {
         'Bryn Castle',
         'Wales',
         ['a-trust', 'b-trust'],
-        { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'], period: 'Medieval', tags: ['church'] },
+        { other_names: { cy: ['Castell y Brŷn'] }, identifiers: [
+            { scheme: 'nhle', id: '12', type: 'listed building', url: 'https://historicengland.org.uk/12' },
+            { scheme: 'osm', id: 'way/34', url: 'https://www.openstreetmap.org/way/34' },
+          ],
+          period: 'Medieval', tags: ['church'] },
       ],
       [
         'c-place',
@@ -288,6 +292,9 @@ test('a place without a model has a page that says so', async () => {
   const text = await (await ask('/place/b-place', listed)).text();
   assert.match(text, /<h1>Bryn Castle<\/h1>[^]*lang="cy">Castell y Brŷn<[^]*doesn't have a 3D model yet/);
   assert.match(text, /<meta name="geo.position" content="53; -3" \/><meta name="ICBM" content="53, -3" \/>/);
+  assert.match(text, /<dt>Listing<\/dt><dd><a href="https:\/\/historicengland.org.uk\/12">NHLE 12<\/a> \(listed building\)<\/dd>/);
+  assert.match(text, /<a href="https:\/\/www.openstreetmap.org\/way\/34">OpenStreetMap<\/a>/);
+  assert.match(await (await ask('/places.csv', listed)).text(), /,NHLE 12,,w34,/);
   const json = await (await ask('/place/b-place.json', listed)).json();
   assert.equal(json.url, 'https://openheritage.uk/place/b-place');
   assert.deepEqual([json.latitude, json.things, json.files], [53, [], {}]);

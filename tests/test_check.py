@@ -12,6 +12,7 @@ from pipeline.page import make_page
 from pipeline.place import PLACES, Place, full_source, place_list
 from pipeline.scene import Scene
 from pipeline.tidy import data_files, tidy_text
+from pipeline.upgrade import newest
 
 SUNDIAL = "buildings/sundial.geojson"
 
@@ -243,7 +244,7 @@ def test_a_shared_source_is_filled_in():
 def test_a_place_can_have_names_in_other_languages(names, good):
     causeway = place_list()["giants-causeway"]
     facts = {**causeway["properties"], "other_names": names}
-    value = {"type": "FeatureCollection", "format": 2, "features": [{**causeway, "properties": facts}]}
+    value = {"type": "FeatureCollection", "format": newest("places"), "features": [{**causeway, "properties": facts}]}
     assert (schema.problems(value, "places") == []) == good
 
 
