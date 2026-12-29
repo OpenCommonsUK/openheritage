@@ -27,6 +27,7 @@ def make_page(place, scene):
         "other_names": facts.get("other_names", {}),
         "description": facts.get("description", ""),
         "websites": facts.get("websites", []),
+        "wikidata": facts.get("wikidata", ""),
         "organisations": _organisations(facts),
         "location": place.facts["geometry"]["coordinates"],
         "extent": place.settings["extent"],
