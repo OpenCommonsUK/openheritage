@@ -219,8 +219,8 @@ A square bar between two points in the air, each [x, y, z].
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
-| `golden-limewash` | Limewash in the golden yellow of the Great Hall at Stirling Castle |
 | `gold-paint` | Gold leaf or gold paint, for details |
+| `golden-limewash` | Limewash in the golden yellow of the Great Hall at Stirling Castle |
 | `golden-stone` | Smooth golden brown sandstone blocks, darker in places |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
@@ -231,9 +231,10 @@ A square bar between two points in the air, each [x, y, z].
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
 | `paving` | Stone paving |
-| `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `pink-granite` | Polished pink granite, for monuments |
+| `pink-limewash` | Limewash in the dusky pink of Argyll's Lodging in Stirling |
 | `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
+| `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `red-paint` | Red paint, for doors and carved arms |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
