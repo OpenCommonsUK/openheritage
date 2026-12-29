@@ -59,6 +59,11 @@ def test_a_good_place_passes(folder):
             "source 'a-book' isn't in this place's datapackage.json",
         ),
         (lambda f: f["properties"].update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
+        (lambda f: f["properties"].update(how="From [a photograph](commons-1)."), "how: links to 'commons-1', which isn't"),
+        (
+            lambda f: f["properties"]["evidence"]["details"].update(note="From [a print](a-print)"),
+            "evidence, details, note: links to 'a-print', which isn't",
+        ),
         (lambda f: f["properties"].update(photos=["own-1"]), "photo own-1 isn't in this place's photos.csv"),
         (lambda f: f["properties"].update(photos=["13926973"]), "such as commons-13926973 for a page on Wikimedia Commons"),
         (lambda f: f["properties"]["evidence"].pop("heights"), "needs to say how 'heights' is known"),

@@ -6,6 +6,10 @@
 
 <!-- Your sources, and what you had to guess. For a place with a laser survey, what `python3 -m pipeline compare` found. -->
 
+## For its history page
+
+<!-- For a place: one plain sentence for visitors on what is different, such as "The chapel has its spire again." It goes on openheritage.uk/place/<slug>/history with your screenshots. Left empty, the title of this pull request is used. -->
+
 ## What it looks like
 
 <!-- For a place: a screenshot of the whole of it, and one of each building that you drew or changed. `python3 -m pipeline screenshots <slug>` takes them, and with --send it writes the lines to paste here. For anything else that can be seen, a picture before and after. -->

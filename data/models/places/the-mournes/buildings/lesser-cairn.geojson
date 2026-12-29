@@ -19,7 +19,11 @@
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["wikipedia"], "note": "Its width. Taken to be round"},
       "heights": {"basis": "recorded", "sources": ["wikipedia"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "A smooth heap, coloured like the stones in two photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "A smooth heap, coloured like the stones in photographs of [2011](commons-107656115) and [2014](commons-125722466)"
+      },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     }

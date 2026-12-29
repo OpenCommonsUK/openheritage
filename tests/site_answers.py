@@ -4,11 +4,13 @@ import json
 import subprocess
 
 from pipeline import downloads as d
+from pipeline import history
 from pipeline.place import ROOT, read
 from pipeline.schema import SCHEMAS
 
 HERE = "place/clumber-park"
 WALK = {"id": "r1", "full": "The run", "km": 2.9, "parts": [[0, 0, 100, 50, 100, 80]]}
+CHANGE = {"id": "pull-1", "kind": "change", "date": "2026-12-28", "title": "Add it", "url": "https://github.com/"}
 
 
 def address(path):
@@ -22,7 +24,8 @@ def publish_into(folder, place):
     walks = [WALK | {"id": walk["osm"]} for walk in place.settings["walks"]]
     (folder / "walks.json").write_text(json.dumps(walks))
     files |= {f"{HERE}/landscape/walk/{path.name}": read(path) for path in d.write_walks(folder, place)}
-    files[f"{HERE}/latest.json"] = {kind: kind for kind in ("model", "landscape", "photo")}
+    files[f"{HERE}/latest.json"] = {kind: kind for kind in ("model", "landscape", "photo", "history")}
+    files[f"{HERE}/history/history.json"] = history.whole(place, "0" * 40, [CHANGE])
     files["places.geojson"] = json.loads(d.every_place({"clumber-park"}))
     files["organisations.json"] = json.loads(d.every_organisation())
     return files | {address(path).removeprefix("/"): read(path) for path in SCHEMAS.glob("*.schema.json")}

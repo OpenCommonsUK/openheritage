@@ -18,6 +18,8 @@ const source = (s) => {
   const credit = s.credit ? `<span>${escaped(s.credit)}</span>` : '';
   return `<li><b>${escaped(s.used_for)}</b><span>${title}</span><span>${by}${terms(s.license)}.</span>${credit}</li>`;
 };
+// The map's picture of the whole country, which isn't in the list's own sources.
+const COUNTRY = { ...shared.sources.find((s) => s.name === 'esa-worldcover'), used_for: 'Picture of the whole country' };
 const software = () =>
   table(
     'software',
@@ -67,7 +69,8 @@ export function listSources(all, bar) {
   <h2>Sources</h2>
   <ul class="sources">
   ${LISTED.map(source).join('\n  ')}
-  <li><b>Map of every place</b><span>${link('https://openfreemap.org/', 'OpenFreeMap')}</span><span>© ${link('https://openmaptiles.org/', 'OpenMapTiles')}. Data from ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}.</span></li>
+  ${source(COUNTRY)}
+  <li><b>Roads and towns on the map</b><span>${link('https://openfreemap.org/', 'OpenFreeMap')}</span><span>© ${link('https://openmaptiles.org/', 'OpenMapTiles')}. Data from ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}.</span></li>
   <li><b>Coast on the small map</b><span>${link('https://www.naturalearthdata.com/', 'Natural Earth')}</span><span>Public domain.</span></li>
   </ul>
   <h2>Software</h2>

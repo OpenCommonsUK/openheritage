@@ -2,7 +2,7 @@
 
 import json
 
-from .place import MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Library, Place, places, read
+from .place import HISTORY, MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Library, Place, places, read
 from .scad import LIBRARY, materials_file
 from .shape_guide import OPENSCAD_GUIDE, openscad_guide
 
@@ -57,7 +57,7 @@ def text_of(path, value):
 
 
 def data_files():
-    return [PLACE_LIST, ORGANISATIONS, PLACE_LIST.parent / "datapackage.json", SOURCES, *_written_by_people(MODELS)]
+    return [PLACE_LIST, ORGANISATIONS, PLACE_LIST.parent / "datapackage.json", SOURCES, HISTORY, *_written_by_people(MODELS)]
 
 
 def _written_by_people(folder):

@@ -7,7 +7,7 @@
     "name": "Gate from the lane",
     "ele": 16.55,
     "description": "A brick wall with an iron gate, across the lane that comes to the churchyard from the west.",
-    "how": "Where it stands is from the end of the wall on OpenStreetMap. Its size and look are worked out from one photograph taken in the lane.",
+    "how": "Where it stands is from the end of the wall on OpenStreetMap. Its size and look are worked out from [one photograph taken in the lane](commons-14359566).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},

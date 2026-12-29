@@ -13,7 +13,7 @@
         "listing": ["NHLE 1232350"],
         "start_date": "1772",
         "description": "Four acres inside high brick walls, laid out in 1772. The long double borders run the full length of the garden, about 120 m, with fruit, vegetables, roses and herbs in the squares on either side. It holds two national collections: more than 130 kinds of rhubarb and more than 70 of apple.",
-        "how": "Paths, beds, inner walls and a hundred single fruit trees are traced from the laser scan, which shows them clearly. What grows in each bed is a guess guided by published descriptions of the garden, so treat the flowers as typical planting and not a record.",
+        "how": "Paths, beds, inner walls and a hundred single fruit trees are traced from the laser scan, which shows them clearly. What grows in each bed is a guess guided by [published descriptions of the garden](national-trust-pages), so treat the flowers as typical planting and not a record.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
@@ -121,7 +121,7 @@
         "listing": ["NHLE 1045031"],
         "start_date": "17XX",
         "description": "Four brick ranges around a courtyard, 16 bays by 18, that once housed the duke's horses and now hold the visitor centre, shop and café. The former vicarage stands at one corner.",
-        "how": "Outline from OpenStreetMap and roofs fitted to the laser scan. The carriage arch, niches and dormers are drawn from photographs, and windows repeat at the listed spacing.",
+        "how": "Outline from OpenStreetMap and roofs fitted to the laser scan. The [carriage arch, niches](commons-12929085) and [dormers](commons-13602487) are drawn from photographs, and windows repeat at the listed spacing.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

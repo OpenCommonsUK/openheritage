@@ -9,7 +9,7 @@
     "building": "tower",
     "amenity": "shelter",
     "ele": 753.43,
-    "how": "The outline is from OpenStreetMap. Its shape is drawn from two photographs on Wikimedia Commons: walls that lean in, a slab that sticks out, a stone roof in two steps and a doorway with a small slot above it. Heights are judged against the Mourne Wall beside it, taken to be 1.7 m high here, so they could be half a metre out. Which wall has the doorway is worked out from where the photographer stood.",
+    "how": "The outline is from OpenStreetMap. Its shape is drawn from two photographs on Wikimedia Commons, one [close to it](commons-150451850) and one [from across the grass](commons-195005732): walls that lean in, a slab that sticks out, a stone roof in two steps and a doorway with a small slot above it. Heights are judged against the Mourne Wall beside it, taken to be 1.7 m high here, so they could be half a metre out. Which wall has the doorway is worked out from where the photographer stood.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"], "note": "Drawn 0.3 m narrower than the outline, which looks like the roof"},
