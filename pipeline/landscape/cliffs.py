@@ -7,15 +7,19 @@ ground that is kept below it, and adds cracks that are smaller than any survey c
 import json
 
 import numpy as np
+from PIL import Image
 from scipy import ndimage
 from shapely import transform
 from shapely.geometry import shape
 
-from .grids import base64_of, burn, colour, sample, shape_of
+from .grids import base64_of, burn, colour, grown, sample, shape_of
+from .satellite import AROUND
 
 SIZE = 1  # metres from one height to the next
 SQUARE = 64  # metres along the squares that the map draws or leaves out
 STEEP = 46, 60  # degrees at which rock starts to show, and at which there is nothing else
+JOIN = 150  # metres outside a place in which its ground meets the coarse heights, as in site/js/terrain.js
+CLOSE = 8  # metres by which the outline of a cliff, drawn by hand, can stop short of the edge of a place and still reach it
 FRINGE = 3  # metres that the map draws beyond the rock, so that it runs into the ground
 # How each rock usually looks once it has weathered, before the sun is put on it
 COLOURS = {
@@ -54,10 +58,13 @@ def whose(place, box, size):
 
 def bare(place, ground, box, size):
     """How much of each cell is bare rock, from 0 to 1."""
+    return _steep(ground, burn([outline for outline, *_ in of(place)], box, size) > 0, size)
+
+
+def _steep(ground, inside, size):
     down, right = np.gradient(ndimage.gaussian_filter(ground, 0.8 / size), size)
     slope = np.degrees(np.arctan(np.hypot(down, right)))
     steep = ((slope - STEEP[0]) / (STEEP[1] - STEEP[0])).clip(0, 1)
-    inside = burn([outline for outline, *_ in of(place)], box, size) > 0
     return ndimage.gaussian_filter(np.where(inside, steep, 0).astype("f4"), 0.5 / size)
 
 
@@ -98,17 +105,51 @@ def write(job):
     if not of(job.place):
         path.unlink(missing_ok=True)
         return
-    ground = np.load(job.work / "laser.npz")["ground"]
-    rock = bare(job.place, ground, job.extent, SIZE)
-    below = tops(job.place, ground, job.extent, SIZE)
+    ground, rock, stone = beyond(job)
+    inside = whose(job.place, job.extent, SIZE) >= 0
+    columns = _outwards(*_nearest(inside, columnar(job.place, job.extent, SIZE)))
+    below = _outwards(tops(job.place, np.load(job.work / "laser.npz")["ground"], job.extent, SIZE))
+    earth, box = _outwards(np.load(job.work / "cliffs.npz")["earth"]), grown(job.extent, JOIN)
     widths = [rock["properties"].get("width") for rock in job.place.rocks if rock["properties"]["kind"] == "cliff"]
     wide = float(np.mean([width for width in widths if width] or [0.7]))
-    lit = np.load(job.work / "cliffs.npz")
-    content = packed(
-        job, *heights(job.extent, ground, rock), columnar(job.place, job.extent, SIZE), below, wide, lit["stone"], lit["earth"]
-    )
+    content = packed(box, job.origin, *heights(box, ground, rock), columns, below, wide, stone, earth)
     path.write_text(json.dumps(content, separators=(",", ":")), encoding="utf-8")
     print(f"  cliffs: {content['n']:,} heights")
+
+
+def beyond(job):
+    """The ground, how much of it is bare rock and the colour of that rock, in the place and `JOIN` metres outside it.
+
+    A cliff would otherwise turn into a wall of grass at the edge of the place. The tiles step writes the heights around it.
+    """
+    around = np.asarray(Image.open(job.out / "ground-around.png")).astype("f4")
+    ground = _run_on(np.load(job.work / "laser.npz")["ground"], (around[..., 0] * 256 + around[..., 1]) / 10 - 50, job.extent)
+    inside = whose(job.place, job.extent, SIZE) >= 0
+    rock = _steep(ground, _outwards(inside, ndimage.maximum_filter(inside, 2 * CLOSE // SIZE + 1)), SIZE)
+    return ground, rock, _outwards(*_nearest(inside, np.load(job.work / "cliffs.npz")["stone"]))
+
+
+def _nearest(inside, layer):
+    """A layer, and the same with what is on the nearest cliff everywhere."""
+    return layer, layer[(..., *ndimage.distance_transform_edt(~inside, return_distances=False, return_indices=True))]
+
+
+def _outwards(layer, edge=None):
+    """A layer with what is along the edge of the place, in it or in `edge`, carried on for `JOIN` metres outside."""
+    more = JOIN // SIZE
+    found = np.pad(layer if edge is None else edge, [(0, 0)] * (layer.ndim - 2) + [(more, more)] * 2, mode="edge")
+    found[..., more:-more, more:-more] = layer
+    return found
+
+
+def _run_on(ground, around, box):
+    """The ground with what the map has for `JOIN` metres outside the place, where it runs into the heights `around` it."""
+    rows, columns = shape_of(grown(box, JOIN), SIZE)
+    x, y = np.meshgrid(box[0] - JOIN + (np.arange(columns) + 0.5) * SIZE, box[3] + JOIN - (np.arange(rows) + 0.5) * SIZE)
+    near = x.clip(box[0], box[2]), y.clip(box[1], box[3])
+    out = np.hypot(x - near[0], y - near[1])
+    here, edge = (sample([around], grown(box, AROUND), 100, *at)[0] for at in ((x, y), near))
+    return np.where(out > 0, here + (_outwards(ground) - edge) * (1 - out / JOIN).clip(0), _outwards(ground)).astype("f4")
 
 
 def columnar(place, box, size):
@@ -141,7 +182,7 @@ def heights(box, ground, rock):
     return x, y, height, -right, down, rock, drawn
 
 
-def packed(job, x, y, height, east, north, rock, drawn, columns, below, wide, stone, earth):
+def packed(box, origin, x, y, height, east, north, rock, drawn, columns, below, wide, stone, earth):
     """The heights as whole numbers, in squares. The ones along an edge are in both of the squares that it is between."""
     low, long = float(np.floor(height[drawn].min())), np.sqrt(east**2 + north**2 + 1)
     lists, squares = {name: [] for name in ("at", "height", "lean", "colour", "earth", "rock", "columns", "below")}, []
@@ -156,12 +197,10 @@ def packed(job, x, y, height, east, north, rock, drawn, columns, below, wide, st
             lists["height"].append((height[part][here] - low) * 100)
             lists["lean"].append(np.c_[(east / long)[part][here], (north / long)[part][here]] * 127)
             for name, picture in (("colour", stone), ("earth", earth)):
-                lists[name].append(sample(picture, job.extent, SIZE, x[part][here], y[part][here]).T)
+                lists[name].append(sample(picture, box, SIZE, x[part][here], y[part][here]).T)
             lists["rock"].append(rock[part][here] * 255)
-            lists["columns"].append(sample([columns], job.extent, SIZE, x[part][here], y[part][here])[0] * 255)
-            lists["below"].append(
-                np.clip(sample([below], job.extent, SIZE, x[part][here], y[part][here])[0] / REACH, -1, 1) * 127
-            )
+            lists["columns"].append(sample([columns], box, SIZE, x[part][here], y[part][here])[0] * 255)
+            lists["below"].append(np.clip(sample([below], box, SIZE, x[part][here], y[part][here])[0] / REACH, -1, 1) * 127)
             squares.append([left, -top, first, len(row)])
             first += len(row)
     kinds = {
@@ -178,8 +217,8 @@ def packed(job, x, y, height, east, north, rock, drawn, columns, below, wide, st
         "n": first,
         "size": SIZE,
         "square": SQUARE,
-        "west": job.extent[0] - job.origin[0],
-        "north": job.extent[3] - job.origin[1],
+        "west": box[0] - origin[0],
+        "north": box[3] - origin[1],
         "low": low,
         "reach": REACH,
         "wide": wide,

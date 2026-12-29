@@ -177,6 +177,7 @@ class Cutter:
         )
         self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job)
         self.country = self._country(np.load(COUNTRY / "country.npz")["picture"])
+        self.rock, self.stone = cliffs.beyond(job)[1:] if cliffs.of(job.place) else (None, None)
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
 
@@ -228,6 +229,10 @@ class Cutter:
         ):
             if size == 1 or zoom >= 14:
                 picture = _over(picture, layer, box, size, fade, east_of, north_of, metres, land)
+        if self.rock is not None and zoom >= 14:  # the picture of the place fades out at its edge, where a cliff can run on
+            bare = 0.85 * sample([self.rock], (box := grown(self.extent, cliffs.JOIN)), cliffs.SIZE, east_of, north_of)[0]
+            bare *= 1 - _fade(east_of, north_of, self.extent, 150)
+            picture = _over(picture, self.stone, box, cliffs.SIZE, 1, east_of, north_of, metres, land * bare)
         if under:  # a little more light on the woodland floor
             dark = (1 - picture.mean(0) / 255 / 0.3).clip(0, 1) * 0.085 * 255
             picture = picture + dark * np.array([1.05, 1.0, 0.72], "f4")[:, None, None]
