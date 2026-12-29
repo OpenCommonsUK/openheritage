@@ -11,11 +11,11 @@ const OFFERED = 10; // places to choose from, when several fit
 // What to paste into an agent. Every agent gets the same.
 export const prompt = (place) => {
   const task = !place
-    ? 'Help me to choose a small place that has no 3D model yet, and add it to OpenHeritage.'
+    ? 'Help me to make my first contribution to OpenHeritage.'
     : place.modelled
-      ? `Improve the 3D model of ${place.name} (${place.id}) in OpenHeritage. Ask me what is wrong with it.`
-      : `Add ${place.name} (${place.id}) to OpenHeritage.`;
-  return `${task} Read ${GUIDE} and follow it from "Begin here".`;
+      ? `Help me to improve the 3D model of ${place.name} (${place.id}) in OpenHeritage.`
+      : `Help me to add ${place.name} (${place.id}) to OpenHeritage.`;
+  return `${task} Follow the guide at ${GUIDE}`;
 };
 
 // `?place=` is an id, from a link on that place's page, or whatever somebody typed in the box.
@@ -28,62 +28,66 @@ export function contribute(all, bar, url) {
     `<li><a href="/contribute?place=${p.id}">${escaped(p.name)}</a> <span class="muted">${escaped(p.council || p.country)}</span></li>`;
   let said = '';
   if (place)
-    said = `<p>${link(`/place/${place.id}`, place.name)} ${place.modelled ? 'has a 3D model already, so this asks your agent to improve it.' : 'has no 3D model yet.'} <a href="/contribute">Choose another</a></p>`;
+    said = `<p>${link(`/place/${place.id}`, place.name)} ${place.modelled ? 'has a 3D model already, so your agent will help you to improve it.' : 'has no 3D model yet.'} <a href="/contribute">Choose another</a></p>`;
   else if (found.length)
     said = `<p>${found.length > OFFERED ? `${found.length.toLocaleString('en-GB')} places match. These are the first ${OFFERED}` : 'Which one'}:</p>
 <ul class="offered">${found.slice(0, OFFERED).map(choice).join('')}</ul>`;
   else if (asked) said = '<p>No places match. Try fewer words, or part of a name.</p>';
 
   const title = 'Contribute';
-  const description = 'Add a heritage place to OpenHeritage in 3D with your own AI agent, or correct one that is here.';
+  const description = 'Help to put heritage places on the map in 3D. You choose and look, and your AI agent does the drawing.';
   const main = `${breadcrumb([])}
 <h1>${title}</h1>
-<p class="lede">Most places here have no 3D model yet. You can make one, with an AI agent to do the drawing, or correct what is here.</p>
+<p class="lede">Help to put heritage places on the map in 3D. You choose a place and say what looks wrong. Your AI agent does the drawing.</p>
 <div class="reference contribute">
-<h2 id="agent">Add a place with an AI agent</h2>
+<h2 id="agent">Make something with your agent</h2>
+<ol class="steps">
+<li>
+<h3>Choose a place</h3>
+<p>Pick one that you know, and a small one if it's your first. No idea? Skip this, and your agent will suggest something.</p>
 <form action="/contribute" class="search" role="search">
   <input type="search" name="place" value="${escaped(place?.name || asked)}" placeholder="Which place?" aria-label="Which place?" autocomplete="off" />
   <button type="submit">Choose</button>
 </form>
 ${said}
-${place || !asked ? `<p>Copy this and paste it into your agent:</p>\n${block(prompt(place), 'wrap')}` : ''}
-<p>It points your agent to <a href="${GUIDE}">our guide</a>, and works with any agent that can run programs on a computer. A chat that can't run programs isn't enough.</p>
-
-<h3>What it takes</h3>
-<ul>
-<li><b>Time:</b> a very small place took an agent about an hour and a half in our test, much of it waiting for downloads. A castle or an estate takes far longer. Begin with something small.</li>
-<li><b>A computer</b> with 8 GB of memory and about 5 GB of free space, more for a big place.</li>
-<li><b>A GitHub account</b>, which is free, to send it.</li>
-<li><b>You:</b> your agent will ask you to agree to the licences, and to look at its pictures beside photographs before anything is sent.</li>
-</ul>
-
-<h3>What we accept</h3>
-<ul>
-<li><b>Honest work.</b> Everything says how it is known, and a guess says that it is one.</li>
-<li><b>Open sources only.</b> Nothing from Google Maps, Street View or any other closed map, not even to check. ${link(guide('docs/sources.md'), 'Sources you can use')}</li>
-<li><b>One place at a time</b>, which passes ${link(guide('docs/recipe.md#8-see-whether-it-is-good-enough'), 'this list of checks')}.</li>
-<li><b>Work that is yours to give</b>, under the ${link(guide('data/LICENSE.md'), 'Open Database License')}, so that anyone can use it.</li>
-</ul>
-
-<h3>What happens next</h3>
-<ol>
-<li>Your agent sends the place to GitHub as a pull request, in your name. That is public.</li>
-<li>Checks run, and make pictures of each model beside its photographs.</li>
-<li>Jason Cartwright, who runs this site, looks at it and may ask for changes. There is no set time for this, and not everything is accepted. ${link(guide('docs/reviewing.md'), 'What they look for')}</li>
-<li>Once it is accepted, it is on the map in about 15 minutes, and your name on GitHub is on the <a href="/contributors">list of contributors</a>.</li>
+</li>
+<li>
+<h3>Give this to your agent</h3>
+${place || !asked ? block(prompt(place), 'wrap') : '<p>Choose a place first, or <a href="/contribute">let your agent suggest something</a>.</p>'}
+<p>Our guide tells it what to do from there. It will ask you when it needs a decision.</p>
+</li>
+<li>
+<h3>Say what looks wrong</h3>
+<p>Your agent will show you its model beside photographs. Tell it what you see, in your own words, such as “the roof is too steep” or “there's a railing round it”. Go on until you're happy with it.</p>
+</li>
+<li>
+<h3>Send the pull request</h3>
+<p>Your agent opens it from your GitHub account, with pictures and sources. We review it and may ask for changes. Once it's merged, it's on the map in about 15 minutes, and you're on the <a href="/contributors">list of contributors</a>.</p>
+</li>
 </ol>
 
-<h2 id="correct">Correct something</h2>
+<h3>What you need</h3>
 <ul>
-<li><b>Tell us what is wrong</b> in ${link(`${GIT}/issues/new?template=fix.yml`, 'a short form on GitHub')}. Say how you know.</li>
-<li><b>Change it yourself.</b> Every fact is in a file that you can edit on GitHub. ${link(guide('CONTRIBUTING.md#change-some-words-or-facts'), 'How to change a file')}</li>
-<li><b>Ask your agent.</b> Give it the link to our guide and say what is wrong.</li>
+<li><b>An AI agent that can run programs</b>, such as ${link('https://claude.com/product/claude-code', 'Claude Code')} or ${link('https://openai.com/codex/', 'Codex')}. A chat alone can't do this.</li>
+<li><b>A GitHub account.</b></li>
+<li><b>Some time.</b> A very small place took an agent an hour and a half, mostly waiting. A castle takes far longer.</li>
 </ul>
 
-<h2 id="without">Without GitHub or an agent</h2>
+<h3>Worth asking your agent</h3>
 <ul>
-<li><b>Take photographs.</b> Put them on ${link('https://commons.wikimedia.org/wiki/Special:UploadWizard', 'Wikimedia Commons')}, which needs a free account there. Models are drawn from them. Every side of a building helps, and the plain back most of all.</li>
-<li><b>Correct the map.</b> Outlines, paths and trees come from ${link('https://www.openstreetmap.org', 'OpenStreetMap')}. You can leave a note there without an account.</li>
+<li>“What did you guess, and what is still wrong?”</li>
+<li>“Which photograph shows that?”</li>
+<li>“Get a fresh agent to compare it with the photographs.”</li>
+<li>“Read the review on my pull request and put it right.”</li>
+</ul>
+
+<h2 id="correct">Tell us about a mistake</h2>
+<p>Fill in ${link(`${GIT}/issues/new?template=fix.yml`, 'a short form on GitHub')}, and say how you know. You can also ${link(guide('CONTRIBUTING.md#change-some-words-or-facts'), 'change the words or facts yourself')}.</p>
+
+<h2 id="without">Help without an agent</h2>
+<ul>
+<li><b>Take photographs</b> and put them on ${link('https://commons.wikimedia.org/wiki/Special:UploadWizard', 'Wikimedia Commons')}. Models are drawn from them, and the plain back of a building is what we lack most.</li>
+<li><b>Correct the map</b> on ${link('https://www.openstreetmap.org', 'OpenStreetMap')}, where our outlines, paths and trees come from. You can leave a note there without an account.</li>
 </ul>
 </div>
 <script type="module" src="${versioned('/js/data.js')}"></script>

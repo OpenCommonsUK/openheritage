@@ -1,10 +1,10 @@
 ## What changed
 
-<!-- The place, the building, and what is different. -->
+<!-- The place, the building, what was wrong or missing, and what is different. If it is one line of an issue, write "Part of #" and its number. -->
 
 ## How you know
 
-<!-- Your sources, and what you had to guess. For a place with a laser survey, what `python3 -m pipeline compare` found. -->
+<!-- Your sources, with links, what you had to guess and what is still wrong. For a place with a laser survey, what `python3 -m pipeline compare` found. -->
 
 ## For its history page
 
@@ -12,7 +12,7 @@
 
 ## What it looks like
 
-<!-- For a place: a screenshot of the whole of it, and one of each building that you drew or changed. `python3 -m pipeline screenshots <slug>` takes them, and with --send it writes the lines to paste here. For anything else that can be seen, a picture before and after. -->
+<!-- For a place: a screenshot of the whole of it, and one of each building that you drew or changed. `python3 -m pipeline screenshots <slug>` takes them, and with --send it writes the lines to paste here. For something that was drawn already, add one from before. For anything else that can be seen, a picture before and after. -->
 
 ## Before you send it
 
@@ -21,4 +21,4 @@
 - [ ] For a whole place: every line of [the list in the recipe](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/recipe.md#8-see-whether-it-is-good-enough) is true, or I say above why it isn't
 - [ ] Nothing was traced, measured or copied from Google, Bing, Apple or any other closed source
 - [ ] It is my own work, and I release changes to `data/` under the ODbL and changes to code under the MIT licence
-- [ ] If an AI agent helped, I have read what it wrote
+- [ ] If an AI agent helped, I have looked at its pictures and read what it wrote here

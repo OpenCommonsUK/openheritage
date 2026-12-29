@@ -26,6 +26,7 @@ def asked(monkeypatch, tmp_path):
     monkeypatch.setattr(beside, "BUILD", tmp_path)
     monkeypatch.setattr(beside, "BESIDE", tmp_path / "beside")
     monkeypatch.setattr(beside, "pictures", pictures)
+    monkeypatch.setattr(beside, "_published", lambda slug, photo: None)
     return photo, shots
 
 
