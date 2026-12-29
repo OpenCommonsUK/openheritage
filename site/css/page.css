@@ -460,9 +460,32 @@ h1 .site-icon {
   margin: 1.5rem 0 0.4rem;
   font-size: var(--text-lg);
 }
-.contribute ol {
-  margin: 0 0 0.8rem;
-  padding-left: 1.4rem;
+.contribute .steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.contribute .steps > li {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding-left: 2.75rem;
+  counter-increment: step;
+}
+.contribute .steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 1.9rem;
+  line-height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-accent-bg);
+  font-weight: 600;
+  text-align: center;
+}
+.contribute .steps h3 {
+  margin: 0 0 0.4rem;
+  line-height: 1.9rem;
 }
 @media (max-width: 760px) {
   header .search {

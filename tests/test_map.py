@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 from jsonschema import Draft202012Validator
 
-from pipeline import serve
+from pipeline import camera, serve
 from pipeline.dates import in_words
 from pipeline.geo import BRITISH, IRISH
 from pipeline.page import EARTH, _mercator, _terms, frame
@@ -93,9 +93,47 @@ def pack(path, *names):
     return path
 
 
-def test_map_says_what_is_missing(folders):
+def not_there(address):
+    raise urllib.error.HTTPError(address, 404, "Not Found", {}, None)
+
+
+def test_map_says_what_is_missing(folders, monkeypatch):
+    monkeypatch.setattr(camera, "from_the_web", not_there)
     with pytest.raises(Problem, match="no landscape or photos folder.*--landscape"):
         serve.server("a-place", 0)
+
+
+def test_map_borrows_what_the_public_map_has(folders, monkeypatch, capsys):
+    """Somebody who changes one building needn't make the ground first."""
+    online = {
+        "/place/a-place/latest.json": json.dumps(
+            {"landscape": "landscape", "photo": "photo", "made": {"landscape": {"from": "old"}}}
+        ),
+        "/place/a-place/landscape/plants.json": "the plants",
+        "/place/a-place/photo/thumbs.json": "the photographs",
+    }
+
+    def from_the_web(address):
+        path = address.removeprefix(camera.FILES)
+        return (online[path].encode(), "application/json") if path in online else not_there(address)
+
+    monkeypatch.setattr(camera, "from_the_web", from_the_web)
+    monkeypatch.setattr(serve.changed, "landscape", lambda slug: "new")
+    serving = serve.server("a-place", 0)
+    said = capsys.readouterr().out
+    assert "from the public map" in said and "a garden" in said and "landscape a-place --no-photos" in said
+    threading.Thread(target=serving.serve_forever, daemon=True).start()
+    home = f"http://127.0.0.1:{serving.server_port}/place/a-place"
+    try:
+        assert urllib.request.urlopen(f"{home}/landscape/plants.json").read() == b"the plants"
+        assert urllib.request.urlopen(f"{home}/photos/thumbs.json?v=1").read() == b"the photographs"
+        for path in ("landscape/nothing.json", "nothing.json", "landscape/../../secret"):
+            with pytest.raises(urllib.error.HTTPError, match="404"):
+                urllib.request.urlopen(f"{home}/{path}")
+        assert not (folders / "build/a-place/landscape").exists()  # or the next time would think that it was made here
+    finally:
+        serving.shutdown()
+        serving.server_close()
 
 
 def test_landscape_holds_nothing_else(folders):

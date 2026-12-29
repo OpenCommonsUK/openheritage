@@ -24,7 +24,7 @@
 
 ## Contributing
 
-- [Contribute](https://openheritage.uk/contribute): how anyone can add a place with their own agent, what is accepted and what happens next. Add `?place=` and a place's id for a prompt about that place.
+- [Contribute](https://openheritage.uk/contribute): how anyone can add or improve a place with their own agent, in four steps, and how to help without one. Add `?place=` and a place's id for a prompt about that place.
 - [How to contribute](https://github.com/OpenCommonsUK/openheritage/blob/main/CONTRIBUTING.md): correcting a fact, adding a building or starting a place.
 - [Guide for agents](https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md): the rules and commands, step by step, for people's AI agents.
 - [Repository](https://github.com/OpenCommonsUK/openheritage): the data, the models' source files, the pipeline and the site.

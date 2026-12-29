@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. There are four ways, from easiest to most involved. [openheritage.uk/contribute](https://openheritage.uk/contribute) says the same in fewer words.
+Thank you for helping. If you have an AI agent, begin at [openheritage.uk/contribute](https://openheritage.uk/contribute), which gives you something to paste into it. This page is the longer version, from easiest to most involved.
 
 ## Report a mistake
 
@@ -19,7 +19,11 @@ Every file can be edited on GitHub. Open it, press the pencil, make the change a
 
 A model is a text file that describes a building as walls, roofs, windows and other shapes, in [OpenSCAD](docs/openscad.md). You can write it by hand, ask an AI agent to do it, or make a model in Blender.
 
-[AGENTS.md](AGENTS.md) has every step. It is written so that agents can follow it, and it works for people too.
+[AGENTS.md](AGENTS.md) has every step. It is written for agents, and it works for people too. We keep [lists of what still looks wrong](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3A%22good+first+issue%22), and one line of one of them makes a good first contribution.
+
+With an agent, give it this:
+
+> Help me to make my first contribution to OpenHeritage. Read https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md and follow it from "Begin here".
 
 ## Add a whole place
 
@@ -27,7 +31,7 @@ Most places have no model yet. A place is its ground, trees and ordinary buildin
 
 Most people will want an AI agent for this. Give it this, with the name of the place:
 
-> Add Kinwarton Dovecote to OpenHeritage. Read https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md and follow it from "Begin here".
+> Help me to add Kinwarton Dovecote to OpenHeritage. Read https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md and follow it from "Begin here".
 
 It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it. A very small place took an agent about an hour and a half, much of it waiting for downloads. A castle or an estate takes far longer.
 
