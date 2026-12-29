@@ -69,7 +69,7 @@ STEPS = {
         settings=("water", "planting"),
         files=("gardens/*", "woods.geojson", *DRAWN),
         shared=("plants", "parts", "materials"),
-        code=("gardens", "woods", "../scene", "../mesh", "../shapes"),
+        code=("gardens", "ground", "woods", "../scene", "../mesh", "../shapes"),
     ),
     "ground": Step(
         "paint the ground",

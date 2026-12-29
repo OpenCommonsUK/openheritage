@@ -12,12 +12,13 @@ from scipy.spatial import cKDTree
 from shapely.geometry import LineString, shape
 
 from ..scene import Scene
-from . import gardens, woods
+from . import gardens, ground, woods
 from .grids import burn, cells
 from .osm import Osm
 
 RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
+OVER = 5  # metres that a crown can hang over a road from beside it
 SHRUB = 4  # metres. Shorter than this is a shrub
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
@@ -61,7 +62,8 @@ def run(job):
     row, column = _tops(canopy)
     height = ndimage.maximum_filter(canopy, 3)[row, column]
     spread = _spread(canopy, row, column, height)
-    x, y = box[0] + column + 0.5, box[3] - row - 0.5
+    x, y = _trunks(row, column, _roads(job, osm, laser["brightness"]))
+    x, y = box[0] + x + 0.5, box[3] - y - 0.5
 
     kinds = list(job.place.library.plants)
     number = {name: i for i, name in enumerate(kinds)}
@@ -174,6 +176,24 @@ def footprints(job):
         inside = (row >= 0) & (column >= 0) & (row < under.shape[0]) & (column < under.shape[1])
         under[row[inside], column[inside]] = True
     return under
+
+
+def _roads(job, osm, brightness):
+    """The cells that a road, a drive or a path covers, where the ground will be painted as one."""
+    found = ground.surfaces(osm, ground.straightened(osm, brightness, job.extent))
+    return burn([shape for shapes in found.values() for shape in shapes], job.extent, 1) > 0
+
+
+def _trunks(row, column, roads):
+    """Column and row of each trunk. The top of a crown can hang over a road, but its trunk is at the side of it.
+
+    A tree further in than that stands in a square or a car park, and stays there.
+    """
+    if not roads.any() or roads.all():
+        return column, row
+    away, (beside_row, beside_column) = ndimage.distance_transform_edt(roads, return_indices=True)
+    over = away[row, column] <= OVER
+    return np.where(over, beside_column[row, column], column), np.where(over, beside_row[row, column], row)
 
 
 def _features(job, name):

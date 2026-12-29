@@ -52,10 +52,10 @@ def run(job):
         np.load(job.work / "trees.npz"),
     )
     satellite = seasons["spring"] * 0.5 + seasons["summer"] * 0.5
-    surfaces = _surfaces(osm, straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent))
+    laid = surfaces(osm, straightened(osm, np.load(job.work / "laser.npz")["brightness"], job.extent))
     for name, box, size, laser in (("whole", job.extent, 1, "laser.npz"), ("core", job.core, 0.5, "laser-core.npz")):
         survey = dict(np.load(job.work / laser))
-        painted, wood, water = _painted(job, osm, surfaces, satellite, survey, box, size)
+        painted, wood, water = _painted(job, osm, laid, satellite, survey, box, size)
         if (path := job.downloads / "aerial" / f"{name}.tif").exists():
             photo, shown = _photo(path, size, painted, survey["ground"])
             if "sea" in job.settings:
@@ -222,7 +222,7 @@ def straightened(osm, brightness, box):
     return found
 
 
-def _surfaces(osm, moved):
+def surfaces(osm, moved):
     """Roads, paths and car parks as shapes, by what they are made of. `moved` has better lines for some roads."""
     found = {surface: [] for surface in SURFACES}
     for square in (name for name, tags in osm.tags.items() if name[0] == "r" and tags.get("highway") in WIDTHS):
@@ -307,7 +307,9 @@ def _crowns(job, picture, ground, crowns, water, trees, box, size):
     near = (trees["x"] > box[0] - 10) & (trees["x"] < box[2] + 10) & (trees["y"] > box[1] - 10) & (trees["y"] < box[3] + 10)
     if not near.any():  # such as a core on an open headland
         return picture
-    leaves = np.array([colour(plants[kind]["colours"]["summer"] or plants[kind]["bark"]).ravel() for kind in trees["kinds"].tolist()], "f4")
+    leaves = np.array(
+        [colour(plants[kind]["colours"]["summer"] or plants[kind]["bark"]).ravel() for kind in trees["kinds"].tolist()], "f4"
+    )
     tint = 1 + 0.09 * np.random.default_rng(4).normal(0, 1, (near.sum(), 1)).astype("f4")
     colours = leaves[trees["kind"][near]] * tint
     high = crowns > 1.6

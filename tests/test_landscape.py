@@ -230,6 +230,18 @@ def test_walls_and_poles_are_not_trees():
     assert not found[13:18, 21:26].any() and not found[45:48, 6:54].any()
 
 
+def test_a_tree_over_a_road_has_its_trunk_beside_it():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import trees
+
+    roads = np.zeros((40, 40), bool)
+    roads[:, 18:24] = True
+    column, row = trees._trunks(np.array([10, 10, 30]), np.array([5, 19, 22]), roads)
+    assert column.tolist() == [5, 17, 24] and row.tolist() == [10, 10, 30]
+    roads[:, 10:40] = True
+    assert trees._trunks(np.array([10]), np.array([25]), roads)[0].tolist() == [25], "a tree in the middle of a square stays there"
+
+
 def test_a_road_is_moved_to_where_the_laser_sees_it(tmp_path):
     pytest.importorskip("scipy")
     from pipeline.geo import BRITISH
@@ -266,7 +278,7 @@ def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(t
     ways = [{"type": "way", "id": i + 1, "nodes": [i, i + 1], "tags": each} for i, each in enumerate(tags)]
     path = tmp_path / "osm.json"
     path.write_text(json.dumps({"elements": [*nodes, *ways]}))
-    [track] = ground._surfaces(Osm(path, BRITISH), {})["ballast"]
+    [track] = ground.surfaces(Osm(path, BRITISH), {})["ballast"]
     west, south, east, north = track.bounds
     assert east < 190103 and 3 < north - south < 5
 
@@ -343,7 +355,7 @@ def test_a_square_is_painted_as_what_it_is_made_of(tmp_path):
     }
     path = tmp_path / "osm.json"
     path.write_text(json.dumps({"elements": [*nodes, *ways, court]}))
-    found = ground._surfaces(Osm(path, BRITISH), {})
+    found = ground.surfaces(Osm(path, BRITISH), {})
     assert {surface: len(shapes) for surface, shapes in found.items() if shapes} == {"asphalt": 2, "sett": 2, "gravel": 1}
 
 
