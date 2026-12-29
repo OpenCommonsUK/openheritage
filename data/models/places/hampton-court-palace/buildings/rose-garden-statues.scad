@@ -34,12 +34,12 @@ for (y = YEWS) translate([y[0], y[1], y[2]]) material("hedge")
   turned([[0, -0.2], [0.42, -0.2], [0.52, 0.3], [0.52, y[3] * 0.7], [0.4, y[3] * 0.9], [0.15, y[3]], [0, y[3]]], 10);
 for (a = ARBOURS) translate(a) material("iron") arbour(1.1, 2);
 
-module pedestal(half, high) material("ashlar") {
+module pedestal(half, high) material("weathered-stone") {
   box([-half - 0.2, -half - 0.2, -0.3], [half + 0.2, half + 0.2, 0.16]);
   box([-half - 0.1, -half - 0.1, 0.14], [half + 0.1, half + 0.1, 0.3]);
   difference() {
     box([-half, -half, 0.28], [half, half, high - 0.1]);
-    for (r = [0 : 90 : 270]) rotate(r) box([-half + 0.12, -half - 0.1, 0.45], [half - 0.12, -half + 0.03, high - 0.28]);
+    for (r = [0 : 90 : 270]) rotate(r) box([-half + 0.1, -half - 0.1, 0.42], [half - 0.1, -half + 0.06, high - 0.28]);
   }
   box([-half - 0.07, -half - 0.07, high - 0.16], [half + 0.07, half + 0.07, high - 0.08]);
   box([-half - 0.13, -half - 0.13, high - 0.1], [half + 0.13, half + 0.13, high]);
@@ -84,7 +84,9 @@ module flora() {
     for (s = [-1, 1]) chain([[s * 0.09, 0, 0.05, 0.05], [s * 0.09, -0.15, 0.03, 0.035]]);
     hull() { translate([0, 0, 0.98]) scale([0.21, 0.15, 0.12]) sphere(1, $fn = 12); translate([0, 0, 1.17]) scale([0.15, 0.11, 0.1]) sphere(1, $fn = 12); }
     hull() { translate([0, 0, 1.17]) scale([0.15, 0.11, 0.1]) sphere(1, $fn = 12); translate([0, 0, 1.41]) scale([0.2, 0.13, 0.12]) sphere(1, $fn = 12); }
-    for (s = [-1, 1]) translate([s * 0.08, -0.1, 1.36]) sphere(0.07, $fn = 8);
+    hull() for (s = [-1, 1]) translate([s * 0.075, -0.065, 1.35]) sphere(0.075, $fn = 10);
+    // A sash across the front, and the skirt drawn up over one knee
+    for (k = [0 : 2]) chain([[0.17, -0.09, 1.06 - k * 0.05, 0.035], [0.02, -0.17, 0.98 - k * 0.07, 0.04], [-0.17, -0.1, 0.96 - k * 0.09, 0.035]], 6);
     turned([[0, 0.1], [0.2, 0.1], [0.2, 0.5], [0.19, 0.95], [0, 1.05]], 11);
     chain([[-0.07, -0.08, 0.95, 0.12], [-0.08, -0.14, 0.55, 0.095], [-0.09, -0.04, 0.16, 0.07]]);
     for (a = [0 : 24 : 336]) let (x = cos(a), y = sin(a))

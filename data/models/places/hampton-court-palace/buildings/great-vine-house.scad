@@ -34,13 +34,13 @@ material("dark-timber") {
 module leaf(size) linear_extrude(0.02) polygon([for (a = [0 : 60 : 300]) size * (a % 120 == 0 ? 1.1 : 0.72) * [cos(a), sin(a)]]);
 // The mass of leaves, with gaps that the light comes through. It also hangs down inside the front.
 module mass(k) linear_extrude(0.03) polygon([for (a = [0 : 36 : 324]) (0.5 + 0.16 * sin(a * 3 + k * 50) + 0.08 * sin(a * 5 + k * 91)) * [1.15 * cos(a), sin(a)]]);
-for (kind = [0, 1]) material(kind == 0 ? "hedge" : "rough-turf") {
+for (kind = [0, 1]) material(kind == 0 ? "rough-turf" : "short-grass") {
   roof(0.42) for (i = [0 : 22], j = [0 : 7]) if ((i + 2 * j) % 3 == 0 != (kind == 0)) let (k = i * 8 + j)
     translate([LONG[0] + 0.55 + i * 0.89, 0.6 + j * 0.85, 0.12 * r[k]]) rotate([14 * r[k + 1], 14 * r[k + 2], 0]) mass(k);
   for (i = [0 : 22]) if (i % 3 == 0 != (kind == 0)) translate([LONG[0] + 0.55 + i * 0.89, FRONT + 0.4, 1.25 + 0.2 * r[i]]) rotate([90 + 10 * r[i + 30], 0, 0]) mass(i);
 }
 // Single leaves over and under it
-for (kind = [0, 1]) material(kind == 0 ? "hedge" : "rough-turf") for (i = [0 : 59], j = [0 : 13]) let (k = 3 * (i * 17 + j) % 290)
+for (kind = [0, 1]) material(kind == 0 ? "rough-turf" : "short-grass") for (i = [0 : 59], j = [0 : 13]) let (k = 3 * (i * 17 + j) % 290)
   if ((i * 5 + j * 3) % 7 < 3 == (kind == 0) && r[k + 3] > -0.75) roof((i + j) % 2 == 0 ? 0.28 : 0.6)
     translate([LONG[0] + 0.45 + i * 0.335 + 0.15 * r[k + 1], 0.6 + j * (SLOPE - 1.1) / 13 + 0.15 * r[k + 2], 0.1 * r[k + 1]]) rotate([38 * r[k + 2], 38 * r[k], 90 * r[k + 1]]) leaf(0.22 + 0.05 * r[k]);
 // Bare brown rods wind along below the leaves
