@@ -20,6 +20,7 @@ import zipfile
 from functools import cache
 from io import BytesIO
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 
@@ -183,7 +184,7 @@ def _run(files, main, format="off"):
         raise Problem(f"stopped OpenSCAD: {done.stderr.decode(errors='replace').strip()[-300:]}")
     answer = json.loads(done.stdout)
     DRAWN.mkdir(parents=True, exist_ok=True)
-    part = kept.with_suffix(".part")
+    part = kept.with_suffix(f".{uuid4().hex}.part")  # two buildings can draw the same neighbour at the same time
     part.write_text(json.dumps(answer), encoding="utf-8")
     part.replace(kept)
     return answer["mesh"], answer["says"]

@@ -3,11 +3,13 @@
 import json
 import re
 import shutil
+import threading
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -161,6 +163,23 @@ def test_openscad_is_downloaded_once_when_buildings_are_drawn_together(tmp_path,
     with ThreadPoolExecutor(4) as pool:
         assert len(set(pool.map(lambda _: scad.openscad(), range(4)))) == 1
     assert len(asked) == 1
+
+
+def test_two_buildings_can_draw_the_same_neighbour_at_the_same_moment(tmp_path, monkeypatch):
+    both, move = threading.Barrier(2, timeout=60), Path.replace
+
+    def together(self, target):
+        both.wait()  # until each has written what it drew
+        return move(self, target)
+
+    monkeypatch.setattr(scad, "DRAWN", tmp_path / "shapes")
+    monkeypatch.setattr(Path, "replace", together)
+    path = tmp_path / "hall.scad"
+    path.write_text(HEAD + SHAPES["box"])
+    with ThreadPoolExecutor(2) as pool:
+        first, second = pool.map(lambda _: scad.draw(path, LIBRARY), range(2))
+    assert len(first.points) == len(second.points) > 0
+    assert [file.suffix for file in (tmp_path / "shapes").iterdir()] == [".json"]
 
 
 def test_two_places_can_download_openscad_at_the_same_moment(tmp_path, monkeypatch):
