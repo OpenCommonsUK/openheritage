@@ -151,6 +151,14 @@ test('a search finds names in any language, however they are typed, and puts the
   assert.deepEqual(await ids('rook'), []);
   assert.deepEqual(await ids(' & '), []);
   assert.match(await (await ask('/search?q=%22%3Cbx%3E', listed)).text(), /value="&#34;&#60;bx&#62;"[^]*No places match/);
+  const tagged = structuredClone(listed);
+  tagged['places.geojson'].features.find(({ id }) => id === 'b-place').properties.tags = ['ha-ha'];
+  tagged['places.geojson'].features.find(({ id }) => id === 'a-place').properties.tags = ['hall'];
+  forget();
+  for (const q of ['ha-ha', 'ha ha', 'haha']) {
+    const { results } = await (await ask(`/search.json?q=${encodeURIComponent(q)}`, tagged)).json();
+    assert.deepEqual(results.map(({ id }) => id), ['b-place']); // not everywhere a word begins with ha
+  }
 });
 
 test('a place with no model shows its photos, each with its credit', async () => {
