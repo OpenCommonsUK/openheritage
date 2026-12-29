@@ -32,7 +32,7 @@ UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
 LAKE = "#46575d"  # water around the place, close to how the map draws the water inside it, seen at a slant
 ROOFS = {"greenhouse": "#a9bcbc", "industrial": "#9a9d9e", "warehouse": "#a3a6a8", "farm_auxiliary": "#8f9293"}
 SMALL_ROOF, LARGE_ROOF = "#8a6250", "#8b8d90"  # tiles and slates
-WET = 700  # the most red light from the sea, which is more on a hazy day and less than from any beach
+WET = 1000  # water is darker than this in infrared, even when it is red with mud, and land is over 2000
 UNSURE = 400  # metres either side of the coast in the coarse heights within which the satellite says what is sea
 OFFSHORE = 120  # metres from the shore over which the sea in a picture gives way to the painted sea of the whole country
 CLEAR = 120  # how much greener than the open sea, less its red light, shallow water over sand is
@@ -103,17 +103,12 @@ def coast(job):
     if not sea.any() or sea.all():
         return sea
     unsure = np.where(sea, *(ndimage.distance_transform_edt(side) for side in (sea, ~sea))) * FAR < UNSURE
-    wet, seen = np.ones(sea.shape, bool), np.ones(sea.shape, bool)
+    wet, seen = np.zeros(sea.shape, bool), np.ones(sea.shape, bool)
     with np.load(job.downloads / "satellite.npz") as pictures:
-        for colours in (pictures["spring-around"], pictures["summer-around"]):
-            calm = ndimage.uniform_filter(colours, (0, 5, 5))  # without the waves, which would look like specks of land
-            wet &= _is_water(colours) | (_is_water(calm) & (colours[0] < calm[0] * 1.3))
-            seen &= ~beyond(colours)
+        for season in ("spring", "summer"):
+            wet |= pictures[f"{season}-infrared"][0] < WET
+            seen &= ~beyond(pictures[f"{season}-around"])
     return ndimage.binary_propagation(sea & ~unsure, mask=np.where(unsure & seen, wet, sea))
-
-
-def _is_water(colours):
-    return (colours[2] > colours[0] * 1.15) & (colours[0] < WET)
 
 
 def offshore(job, sea):

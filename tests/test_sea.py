@@ -8,7 +8,7 @@ import pytest
 from pipeline.landscape import tiles
 
 ROUGH, SHORE, SCENE_END = 125, 135, 225  # columns of 20 m: the coast by the heights, the real one, and where the scene ends
-SEA, LAND, SAND, ROCK = (110, 235, 280), (600, 900, 500), (300, 620, 520), (800, 800, 700)
+SEA, LAND, SAND, ROCK, MUD = (110, 235, 280), (600, 900, 500), (300, 620, 520), (800, 800, 700), (1100, 900, 600)
 
 
 @pytest.fixture
@@ -31,7 +31,14 @@ def job(tmp_path, monkeypatch):
     spring[:, 200:220, 170:200] = np.array(SAND)[:, None, None]  # weed or mud, which is gone in the summer
     for colours in (spring, summer):
         colours[:, :, SCENE_END:] = 0
-    np.savez(tmp_path / "satellite.npz", **{"spring-around": spring, "summer-around": summer})
+        colours[:, 100:120, SHORE : SHORE + 8] = np.array(MUD)[:, None, None]
+    infrared = np.full((1, 250, 250), 120, "f4")
+    infrared[:, :, :SHORE] = 3000
+    infrared[:, 60:62, SHORE + 5 : SHORE + 7] = 2500
+    infrared[:, 5::10, SHORE + 2 :: 10] = 700
+    infrared[:, :, SCENE_END:] = 0
+    pictures = {"spring-around": spring, "summer-around": summer, "spring-infrared": infrared, "summer-infrared": infrared}
+    np.savez(tmp_path / "satellite.npz", **pictures)
     return SimpleNamespace(extent=(2000, 2000, 3000, 3000), grid=SimpleNamespace(crs=None), downloads=tmp_path)
 
 
@@ -40,7 +47,7 @@ def test_the_satellite_says_where_the_shore_is(job):
     assert not sea[:, :SHORE].any(), "the heights put the sea 200 m too far in"
     assert not sea[60:62, SHORE + 5 : SHORE + 7].any(), "a rock is land"
     sea[60:62, SHORE + 5 : SHORE + 7] = True
-    assert sea[:, SHORE:].all(), "waves are not specks of land, and the sea goes on where the picture ends"
+    assert sea[:, SHORE:].all(), "waves and red mud are not land, and the sea goes on where the picture ends"
 
 
 def test_a_place_inland_has_no_sea(job, monkeypatch):
