@@ -43,8 +43,8 @@ def test_every_address_on_the_page_works(files, page):
 
 def test_flat_data_is_offered_for_tables_only(files, page):
     links = [html.unescape(link) for link in re.findall(r'href="https://flatdata\.app/openheritage\.uk(/[^"]*)"', page)]
-    assert {"/places.csv", "/places.geojson", "/nation/wales.json", "/organisation/cadw.json", f"/{HERE}/buildings.geojson"} <= set(links)
-    assert not [link for link in links if link.endswith(".glb") or link == f"/{HERE}.json"]
+    assert {"/places.csv", "/places.geojson", "/nation/wales.json", f"/{HERE}/buildings.geojson"} <= set(links)
+    assert not [link for link in links if link.endswith(".glb") or link == f"/{HERE}.json" or link.startswith("/organisation/")]
     assert {link: answer["status"] for link, answer in ask(files, set(links)).items() if answer["status"] != 200} == {}
 
 
