@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "main-road-west",
+  "geometry": {"type": "Point", "coordinates": [-5.44886311, 56.8715838]},
+  "properties": {
+    "name": "Road to the Isles",
+    "osm": "w96769252;w185345632",
+    "how": "The line is from OpenStreetMap. The width and the white lines are judged from photographs of [the road through the village](commons-131715718) and [the bend by the Prince's House](commons-106177485).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Their widths"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Just above the ground"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 47.61,
+    "description": "The A830 from Fort William to Mallaig, west of the viaduct road.",
+    "view": {"center": [-5.448863, 56.871584], "zoom": 17.2, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "main-road-west.scad", "turn": 0}
+}

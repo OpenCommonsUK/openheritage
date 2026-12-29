@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "steading",
+  "geometry": {"type": "Point", "coordinates": [-5.44753086, 56.86990881]},
+  "properties": {
+    "name": "Glenfinnan House steading",
+    "osm": "w203025215",
+    "listing": ["HES LB311"],
+    "building": "yes",
+    "start_date": "1861",
+    "architect": "Ross & Joass",
+    "ele": 18.0,
+    "how": "The plan is from OpenStreetMap, and the storeys are from the official list. The rest is a guess.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "From the number of storeys", "sources": ["historic-environment-scotland-list"]},
+      "details": {"basis": "guess", "note": "Windows and doors", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    }
+  },
+  "model": {"file": "steading.scad", "turn": 81.86}
+}

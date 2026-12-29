@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "railway-by-the-viaduct",
+  "geometry": {"type": "Point", "coordinates": [-5.43786711, 56.87409884]},
+  "properties": {
+    "name": "Railway west of the viaduct",
+    "how": "The line is from OpenStreetMap. Its height is that of the ground, which no laser survey covers here.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Just above the ground of the map"},
+      "details": {"basis": "typical", "note": "Rails and sleepers of the usual size"}
+    },
+    "ele": 52.56
+  },
+  "model": {"file": "railway-by-the-viaduct.scad", "turn": 0}
+}

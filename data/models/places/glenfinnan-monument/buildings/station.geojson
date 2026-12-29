@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "station",
+  "geometry": {"type": "Point", "coordinates": [-5.44946892, 56.87237546]},
+  "properties": {
+    "name": "Glenfinnan Station Museum",
+    "group": "Buildings",
+    "osm": "w95158958",
+    "listing": ["HES LB312"],
+    "wikidata": "Q113015770",
+    "building": "yes",
+    "start_date": "1901",
+    "ele": 66.1,
+    "description": "The station of 1901, still a stop on the line from Fort William to Mallaig. The old booking office has been a museum of the railway since 1991.",
+    "how": "The plan is from OpenStreetMap. Heights, windows and the canopy are judged from photographs of [the side to the platform](commons-61058149), [the end and its windows](commons-139668491) and [the roof from the hill](commons-115622171).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Judged from photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}
+    },
+    "photos": ["commons-61058149", "commons-115622171", "commons-139668491"],
+    "view": {"center": [-5.449469, 56.872375], "zoom": 18.6, "pitch": 62, "bearing": -131}
+  },
+  "model": {"file": "station.scad", "turn": 59.46}
+}

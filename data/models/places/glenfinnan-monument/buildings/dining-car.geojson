@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dining-car",
+  "geometry": {"type": "Point", "coordinates": [-5.44925393, 56.87218309]},
+  "properties": {
+    "name": "Dining Car",
+    "osm": "w404312799",
+    "building": "yes",
+    "amenity": "cafe",
+    "ele": 64.75,
+    "how": "The plan is from OpenStreetMap. The rest is drawn from [a photograph of its green and cream side](commons-134370297).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "typical", "note": "A railway carriage of the 1950s"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "photos": ["commons-134370297"],
+    "group": "Buildings",
+    "description": "A railway carriage beside the station, now a café.",
+    "view": {"center": [-5.449254, 56.872183], "zoom": 19, "pitch": 62, "bearing": 143}
+  },
+  "model": {"file": "dining-car.scad", "turn": 66.85}
+}

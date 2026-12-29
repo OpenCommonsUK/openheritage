@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "jetty-hut",
+  "geometry": {"type": "Point", "coordinates": [-5.44538976, 56.86789776]},
+  "properties": {
+    "name": "Jetty Hut",
+    "osm": "w1512704448",
+    "building": "yes",
+    "amenity": "community_centre",
+    "how": "The plan is from OpenStreetMap. No open photograph of it was found, so it is a plain hut of one storey, and its height, roof and colours are guesses.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "One storey"},
+      "details": {"basis": "guess", "note": "Everything but its plan. Windows and doors are left out"}
+    },
+    "ele": 3.1
+  },
+  "model": {"file": "jetty-hut.scad", "turn": -32.57}
+}

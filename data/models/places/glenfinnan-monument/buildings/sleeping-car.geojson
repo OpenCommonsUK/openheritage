@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sleeping-car",
+  "geometry": {"type": "Point", "coordinates": [-5.44957095, 56.87229758]},
+  "properties": {
+    "name": "Sleeping Car",
+    "osm": "w404312803",
+    "building": "yes",
+    "ele": 64.75,
+    "how": "The plan is from OpenStreetMap. The rest is drawn from [a photograph of its red side](commons-115631057).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "typical", "note": "A railway carriage of the 1950s"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "photos": ["commons-115631057"],
+    "group": "Buildings",
+    "description": "A railway carriage beside the station, now a small hostel.",
+    "view": {"center": [-5.449571, 56.872298], "zoom": 19.8, "pitch": 56, "bearing": 172}
+  },
+  "model": {"file": "sleeping-car.scad", "turn": 60.57}
+}

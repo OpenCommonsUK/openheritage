@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "field-shed",
+  "geometry": {"type": "Point", "coordinates": [-5.43324204, 56.87429275]},
+  "properties": {
+    "name": "Farm shed",
+    "osm": "w203025201",
+    "how": "The plan is from OpenStreetMap. The rest is judged from [one photograph of the viaduct](commons-52871351), taken from about 600 metres away.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Judged from a photograph"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north and west sides, and where each window is"}
+    },
+    "ele": 11.24
+  },
+  "model": {"file": "field-shed.scad", "turn": -25.7}
+}

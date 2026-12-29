@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "monument-path",
+  "geometry": {"type": "Point", "coordinates": [-5.43697889, 56.86931018]},
+  "properties": {
+    "name": "Path to the monument",
+    "osm": "w426104479;w404311367;w37003454",
+    "how": "The lines are from OpenStreetMap. Their widths, and that the path is grey and smooth, are judged from photographs of [the end by the visitor centre](commons-134370793) and [the whole path from the hill](commons-200557522).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Their widths"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Just above the ground"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 4.83,
+    "description": "The path over the rough grass from the visitor centre to the monument.",
+    "view": {"center": [-5.436979, 56.86931], "zoom": 17.2, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "monument-path.scad", "turn": 0}
+}
