@@ -61,7 +61,7 @@ def test_the_pictures_are_on_github_but_not_in_the_branch(taken, monkeypatch, tm
     for name, value in (("user.name", "A"), ("user.email", "a@example.org"), ("remote.origin.url", str(github))):
         git("config", name, value)
     git("commit", "--allow-empty", "-m", "The Nook")
-    monkeypatch.setattr(screenshots, "ROOT", here)
+    monkeypatch.setattr("pipeline.aside.ROOT", here)
     with pytest.raises(Problem, match="Take the pictures first"):
         screenshots.send("giants-causeway")
     screenshots.screenshots("giants-causeway")

@@ -6,6 +6,8 @@ export const SITE = 'https://openheritage.uk';
 export const schema = (name) => `${SITE}/schema/${name}.json`;
 export const escaped = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 export const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</a>`;
+// Our copy of a photo of a place. files.openheritage.uk has it at the same address.
+export const photoOf = (place, id) => `/place/${place}/photo/${id}.webp`;
 // To the data of a page, at the end of it.
 export const jsonLink = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
 export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // nothing in the data can end the script early
