@@ -21,3 +21,15 @@ blast_wall([-28.4, -6.4], [33.6, 7.2], 4.8, 0);
 magazine([-39.3, -31.8], [-2.4, 4.8], 5.3, 8, -0.5);
 blast_wall([-44.6, -6.6], [-27.6, 6.6], 3.9, -0.5);
 magazine([-61.6, -45.2], [-3.8, 4.4], 4, 8, -0.5);
+
+// Stone ridges across the long roof, where the magazines and the stores between them meet, and small windows on the lower side.
+// How they are spaced is a guess from commons-151330349.
+RIDGES = [-21.7, -14.7, 2.3, 9.3];
+material("dark-stone") for (x = RIDGES) along_x(x - 0.2, x + 0.2) polygon([[-3.9, 4.9], [-3.9, 5.5], [0.5, 9.45], [4.9, 5.5], [4.9, 4.9]]);
+for (x = [-24, -18.5, -11, -7, -3, 0.5, 5.8, 13, 17, 21, 25]) stand([x, -3.7], [x + 1, -3.7]) translate([0, 0, 3.1]) {
+  material("sash-window") slab(0.1, 0.02) arch("flat", 0.7, 1.1);
+  material("weathered-stone") slab(0.05, 0.06) difference() {
+    translate([0, -0.2]) arch("flat", 1.1, 1.5);
+    arch("flat", 0.7, 1.1);
+  }
+}

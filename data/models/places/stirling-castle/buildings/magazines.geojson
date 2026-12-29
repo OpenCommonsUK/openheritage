@@ -17,7 +17,7 @@
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Doors and small openings", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "How the ridges on the roof and the windows are spaced", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
