@@ -35,9 +35,9 @@ export function contribute(all, bar, url) {
   else if (asked) said = '<p>No places match. Try fewer words, or part of a name.</p>';
 
   const title = 'Contribute';
-  const description = 'Help to put heritage places on the map in 3D. You choose and look, and your AI agent does the drawing.';
+  const description = 'Help put the UK\'s heritage places on the map in 3D. You choose a place, and your AI agent does the drawing. All the data is openly licensed.';
   const main = `<h1>${title}</h1>
-<p class="lede">Help to put heritage places on the map in 3D. You choose a place and say what looks wrong. Your AI agent does the drawing.</p>
+<p class="lede">Help put the UK's heritage places on the map in 3D. You choose a place and say what looks wrong, and your AI agent does the drawing. All the data you create is ${link(guide('data/LICENSE.md'), 'openly licensed')}, so anyone can use and build on it.</p>
 <div class="reference contribute">
 <h2 id="agent">Make something with your agent</h2>
 <ol class="steps">
