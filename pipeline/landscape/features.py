@@ -36,10 +36,11 @@ VARIATIONS = 3  # of each shape
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py
 AREAS = ("natural", "landuse", "leisure", "amenity", "tourism", "golf")
 POINTS = ("amenity", "tourism", "historic", "natural", "leisure", "information", "shop", "man_made")
+# Not `description`: mappers write notes to each other in it, such as warnings and fees
 SHOWN = {
     "name", "highway", "surface", "natural", "landuse", "leisure", "waterway", "barrier", "ref", "wood", "leaf_type", "species",
     "taxon", "genus", "operator", "access", "bicycle", "horse", "foot", "amenity", "tourism", "historic", "start_date",
-    "description", "width", "bridge", "designation", "cuisine", "opening_hours", "website", "wikidata", "wikipedia", "building",
+    "width", "bridge", "designation", "cuisine", "opening_hours", "website", "wikidata", "wikipedia", "building",
     "shop", "sport", "golf", "man_made", "information", "denticles", "leaf_cycle", "addr:housename", "addr:housenumber",
     "addr:street", "memorial", "inscription", "backrest", "material",
 }  # fmt: skip
