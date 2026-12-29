@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stone-on-a-sledge",
+  "geometry": {"type": "Point", "coordinates": [-1.85692298, 51.18407599]},
+  "properties": {
+    "name": "Stone on a Sledge",
+    "group": "Landscape",
+    "tourism": "attraction",
+    "ele": 96.95,
+    "description": "A block about 6 m long, lashed with ropes to a wooden sledge on rollers. It shows one way that the great stones could have been moved. The board beside it asks, “Can you move the stone?”",
+    "how": "Its place, length and height are from the [laser survey of 2021](environment-agency-lidar). The [ropes, the sledge and the rollers](commons-137145427) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The dents in the stone are made up"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "photos": ["commons-137145427", "commons-129599714"],
+    "view": {"center": [-1.85692298, 51.18407599], "zoom": 20.4, "pitch": 64, "bearing": -30}
+  },
+  "model": {"file": "stone-on-a-sledge.glb", "parts": [{"id": "stone", "name": "Stone"}, {"id": "sledge", "name": "Sledge"}, {"id": "board", "name": "Board"}]}
+}

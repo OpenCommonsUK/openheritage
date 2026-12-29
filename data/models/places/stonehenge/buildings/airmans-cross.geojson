@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "airmans-cross",
+  "geometry": {"type": "Point", "coordinates": [-1.85782701, 51.1837842]},
+  "properties": {
+    "name": "Airman's Cross",
+    "osm": "n751577983",
+    "wikidata": "Q26535562",
+    "historic": "memorial",
+    "ele": 97.85,
+    "how": "Its place is from OpenStreetMap. Its shape is scaled from [a photograph of its front](commons-138487943), and its height is worked out from [another that shows it with the visitor centre](commons-145011002).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "About 2.2 m, from [a photograph that shows it with the visitor centre](commons-145011002)"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Which way it faces is a guess. The letters are plainer than the real ones"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "group": "Landscape",
+    "listing": ["NHLE 1242829"],
+    "start_date": "1912~",
+    "description": "A granite cross in memory of Captain Eustace Loraine and Staff Sergeant Richard Wilson, who were killed when their aeroplane crashed nearby on 5 July 1912. Their comrades put it up. It stood at the road junction known as Airman's Corner until 2012, and was put back up beside the new visitor centre.",
+    "photos": ["commons-138487943", "commons-145011002"],
+    "view": {"center": [-1.85782701, 51.1837842], "zoom": 20.6, "pitch": 66, "bearing": 135}
+  },
+  "model": {"file": "airmans-cross.scad", "turn": 45}
+}
