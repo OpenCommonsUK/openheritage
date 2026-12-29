@@ -5,8 +5,8 @@ use <openheritage-1.scad>
 // Metres. x runs east and y north. Every yew's place, width and outline is measured from the laser survey of 2017, which sees
 // them from above. The trunks, and the height at which the leaves begin, are judged from photographs.
 
-SKIRT = 1.9;    // from the ground to the underside of the leaves
-EDGE = 2.9;     // where the skirt is widest
+SKIRT = 1.4;    // from the ground to the underside of the leaves
+EDGE = 2.6;     // where the skirt is widest
 
 // Each yew: [east, north, radius, ground above or below zero, whether it is a cone that reaches the ground, and
 // its height at the middle and at each eighth of the way out]
@@ -16,7 +16,7 @@ YEWS = [
   [-47.2, 143.7, 3.7, -0.2, true, [6.5, 6.0, 5.6, 4.9, 4.4, 3.6, 2.7, 1.6]],
   [-50.2, 120.7, 4.0, -0.2, true, [6.2, 5.8, 5.3, 4.6, 3.8, 3.0, 2.1, 1.2]],
   [54.8, 100.5, 6.0, -0.2, false, [12.7, 12.6, 12.3, 11.5, 10.2, 8.3, 6.8, 4.1]],
-  [-54.7, 97.4, 3.6, -0.1, false, [9.9, 9.6, 8.4, 6.9, 6.4, 4.7, 3.2, 2.0]],
+  [-54.7, 97.4, 3.6, -0.1, true, [9.9, 9.6, 8.4, 6.9, 6.4, 4.7, 3.2, 2.0]],
   [43.6, 95.8, 5.9, -0.2, false, [9.8, 9.6, 9.1, 8.2, 7.0, 6.1, 5.1, 4.0]],
   [33.7, 91.6, 5.5, -0.2, false, [10.8, 10.5, 9.2, 8.1, 7.2, 6.4, 5.8, 4.2]],
   [23.0, 87.2, 5.0, -0.2, false, [10.9, 10.7, 9.6, 8.5, 7.0, 5.8, 4.6, 3.5]],
