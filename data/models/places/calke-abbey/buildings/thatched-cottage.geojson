@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "thatched-cottage",
+  "geometry": {"type": "Point", "coordinates": [-1.44842557, 52.79627007]},
+  "properties": {
+    "name": "Thatched cottage",
+    "osm": "w171563229",
+    "building": "house",
+    "ele": 97.69,
+    "description": "A long white cottage with a thatched roof, in the hamlet of Calke.",
+    "how": "The plan and the heights are measured from the laser survey. The [front and the north gable](commons-137011624) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back and the south end. The rest is from a photograph", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-137011624"]
+  },
+  "model": {"file": "thatched-cottage.scad", "turn": 16}
+}

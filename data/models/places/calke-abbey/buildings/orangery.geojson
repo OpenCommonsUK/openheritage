@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "orangery",
+  "geometry": {"type": "Point", "coordinates": [-1.4518035, 52.7989196]},
+  "properties": {
+    "name": "Orangery",
+    "group": "Buildings",
+    "osm": "w171631007",
+    "listing": ["NHLE 1096492"],
+    "building": "conservatory",
+    "start_date": "1777",
+    "ele": 99.4,
+    "description": "Five tall arched windows light this brick orangery, built in 1777 at the edge of the walled gardens. A glass dome stands over the middle of it.",
+    "how": "The plan and the heights are measured from the laser survey. The [front with its five arched windows](commons-164510366), the [greenhouse beside it](commons-14424413) and the [ribs of the dome](commons-153894005) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back, and the walls beside it. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-164510366", "commons-163095184", "commons-14424413", "commons-153894005"],
+    "view": {"center": [-1.4518035, 52.7989196], "zoom": 18.9, "pitch": 62, "bearing": -12},
+    "ground_view": {"center": [-1.45174586, 52.79878449], "zoom": 20, "pitch": 80, "bearing": 11}
+  },
+  "model": {"file": "orangery.scad", "turn": 11.4}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "middle-lodge",
+  "geometry": {"type": "Point", "coordinates": [-1.47145842, 52.80486074]},
+  "properties": {
+    "name": "Middle Lodge",
+    "group": "Buildings",
+    "osm": "w191638396",
+    "listing": ["NHLE 1203338"],
+    "building": "gatehouse",
+    "start_date": "1805~",
+    "ele": 112.7,
+    "description": "The drive from Ticknall passes through a round arch beside this small stone lodge of about 1805.",
+    "how": "The plan and the heights are measured from the laser survey. The [arch](commons-203158570), and the [windows and mouldings](commons-126074557), are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-126074557", "commons-203158570"],
+    "view": {"center": [-1.47145842, 52.80486074], "zoom": 20, "pitch": 72, "bearing": -100},
+    "ground_view": {"center": [-1.47151601, 52.80500483], "zoom": 20, "pitch": 72, "bearing": -100}
+  },
+  "model": {"file": "middle-lodge.scad", "turn": 30.5}
+}

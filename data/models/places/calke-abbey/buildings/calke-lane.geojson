@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "calke-lane",
+  "geometry": {"type": "Point", "coordinates": [-1.44842557, 52.79627007]},
+  "properties": {
+    "name": "Lanes in Calke village",
+    "building": "no",
+    "ele": 97.65,
+    "how": "The lines are from OpenStreetMap and the heights from the laser survey. The surface is from a photograph of [the lane by the thatched cottage](commons-137011624).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How wide the roads are, which is judged from photographs", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The surface where no photograph shows it", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "calke-lane.scad", "turn": 0, "lies_on_ground": true}
+}

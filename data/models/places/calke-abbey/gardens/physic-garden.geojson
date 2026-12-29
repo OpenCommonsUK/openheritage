@@ -1,0 +1,292 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "physic-garden",
+  "drawn_as_in": "2022",
+  "how": "The plots, grass and trees are traced from the laser survey, and the paths are from OpenStreetMap. The walled gardens grow vegetables, herbs, fruit and dahlias, but what grows in each plot is a guess, because the crops move from year to year.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "typical"},
+    "layout": {"basis": "typical"},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45184908, 52.79930636], [-1.45174489, 52.79909912], [-1.45168377, 52.79900535], [-1.45156526, 52.79899312],
+            [-1.45144658, 52.79899527], [-1.4513565, 52.79896429], [-1.45096446, 52.79900204], [-1.45073428, 52.79902435], [-1.45073273, 52.7991484],
+            [-1.45082451, 52.79939873], [-1.45121644, 52.79936997], [-1.45149854, 52.7993461], [-1.45184908, 52.79930636]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-round-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45139605, 52.79902019], [-1.45163227, 52.79903323], [-1.45167811, 52.79906043], [-1.45170865, 52.79910199],
+            [-1.45176815, 52.79925498], [-1.45167754, 52.79925878], [-1.45124618, 52.79929685], [-1.45124636, 52.7992823], [-1.45167492, 52.79924448],
+            [-1.45173864, 52.7992418], [-1.45168607, 52.79910661], [-1.45165827, 52.79906879], [-1.45162167, 52.79904707], [-1.45139545, 52.7990346],
+            [-1.45124943, 52.79903804], [-1.45124961, 52.79902364], [-1.45139605, 52.79902019]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-round-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45078552, 52.79920067], [-1.45077604, 52.79908302], [-1.45097448, 52.79904991], [-1.45120306, 52.79902474],
+            [-1.45124961, 52.79902364], [-1.45124943, 52.79903804], [-1.45120566, 52.79903907], [-1.45097976, 52.79906395],
+            [-1.45080067, 52.79909383], [-1.45080916, 52.7991992], [-1.45083978, 52.7993178], [-1.45124636, 52.7992823], [-1.45124618, 52.79929685],
+            [-1.45081996, 52.79933407], [-1.45078552, 52.79920067]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-north-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45100993, 52.79917803], [-1.45096554, 52.79905851], [-1.4509887, 52.79905535], [-1.45103326, 52.79917536], [-1.45106581, 52.79930521],
+            [-1.45104235, 52.79930738], [-1.45100993, 52.79917803]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-north-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45126055, 52.79914858], [-1.45129153, 52.79928568], [-1.45126802, 52.79928764], [-1.45123718, 52.79915117], [-1.4511928, 52.79903351],
+            [-1.45121593, 52.79903031], [-1.45126055, 52.79914858]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "path-across",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45125098, 52.79915695], [-1.45102373, 52.79918377], [-1.45079934, 52.79920702], [-1.45079534, 52.79919284],
+            [-1.45101946, 52.79916962], [-1.45124675, 52.7991428], [-1.4516954, 52.79909721], [-1.45169932, 52.79911139], [-1.45125098, 52.79915695]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.45129355, 52.79927688], [-1.45126468, 52.79915693], [-1.45143924, 52.79913919], [-1.45147934, 52.79926132], [-1.45129355, 52.79927688]]]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-south-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45122351, 52.79904278], [-1.45140025, 52.79903621], [-1.45143921, 52.79903832], [-1.45145174, 52.7991206], [-1.45126083, 52.79914],
+            [-1.45122351, 52.79904278]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-strip-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45166883, 52.79901337], [-1.45156382, 52.79902798], [-1.4513953, 52.79901886], [-1.45120371, 52.79902338], [-1.45098614, 52.79904726],
+            [-1.4509866, 52.79901023], [-1.45135674, 52.79897161], [-1.45144648, 52.79900336], [-1.45166883, 52.79901337]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "vegetable-plot-a-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.45176594, 52.7992434], [-1.45171404, 52.79910997], [-1.45173439, 52.79910806], [-1.45176978, 52.79924307], [-1.45176594, 52.7992434]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "cabbage", "share": 2},
+          {"plant": "leek", "share": 2},
+          {"plant": "beetroot", "share": 2},
+          {"plant": "kale", "share": 2},
+          {"plant": "chard", "share": 2}
+        ],
+        "layout": {"pattern": "rows", "spacing": 0.5, "row_spacing": 0.7}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vegetable-plot-a-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45146054, 52.79913702], [-1.45168667, 52.79911404], [-1.45173588, 52.79924056], [-1.45167415, 52.79924318],
+            [-1.45149324, 52.79926004], [-1.45146054, 52.79913702]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "cabbage", "share": 2},
+          {"plant": "leek", "share": 2},
+          {"plant": "beetroot", "share": 2},
+          {"plant": "kale", "share": 2},
+          {"plant": "chard", "share": 2}
+        ],
+        "layout": {"pattern": "rows", "spacing": 0.5, "row_spacing": 0.7}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vegetable-plot-b-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45144312, 52.79903853], [-1.45162068, 52.79904837], [-1.45165641, 52.79906957], [-1.45167709, 52.7990977], [-1.4514645, 52.7991193],
+            [-1.45144312, 52.79903853]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "beans", "share": 2}, {"plant": "lettuce", "share": 2}, {"plant": "potato", "share": 2}, {"plant": "squash", "share": 2}],
+        "layout": {"pattern": "rows", "spacing": 0.5, "row_spacing": 0.7}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vegetable-plot-c-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.45129378, 52.79927686], [-1.45126468, 52.79915693], [-1.45126977, 52.79915641], [-1.45129378, 52.79927686]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "potato", "share": 2}, {"plant": "cabbage", "share": 2}, {"plant": "beans", "share": 2}, {"plant": "leek", "share": 2}],
+        "layout": {"pattern": "rows", "spacing": 0.5, "row_spacing": 0.7}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vegetable-plot-c-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.45126392, 52.79927941], [-1.45106591, 52.79929664], [-1.45103756, 52.79918351], [-1.45123692, 52.79915998], [-1.45126392, 52.79927941]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "potato", "share": 2}, {"plant": "cabbage", "share": 2}, {"plant": "beans", "share": 2}, {"plant": "leek", "share": 2}],
+        "layout": {"pattern": "rows", "spacing": 0.5, "row_spacing": 0.7}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vegetable-plot-d-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.45103219, 52.79916634], [-1.45099409, 52.79906374], [-1.45119454, 52.79904419], [-1.45123188, 52.79914318], [-1.45103219, 52.79916634]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "kale", "share": 2},
+          {"plant": "beetroot", "share": 2},
+          {"plant": "lettuce", "share": 2},
+          {"plant": "chard", "share": 2},
+          {"plant": "beans", "share": 2}
+        ],
+        "layout": {"pattern": "rows", "spacing": 0.5, "row_spacing": 0.7}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "vegetable-plot-e-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.45100835, 52.79918673], [-1.45103802, 52.79929907], [-1.45084164, 52.79931628], [-1.45081341, 52.79920693], [-1.45100835, 52.79918673]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "squash", "share": 2}, {"plant": "potato", "share": 2}, {"plant": "leek", "share": 2}],
+        "layout": {"pattern": "rows", "spacing": 0.5, "row_spacing": 0.7}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flower-plot-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.45080343, 52.79909477], [-1.45096662, 52.79906754], [-1.45100459, 52.79916979], [-1.45081072, 52.79918988], [-1.45080343, 52.79909477]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "dahlia"}, {"plant": "cosmos"}, {"plant": "aster"}, {"plant": "helenium"}],
+        "layout": {"pattern": "rows", "spacing": 0.7, "row_spacing": 0.9}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "herb-border-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-1.45083652, 52.7993871], [-1.45082505, 52.79935558], [-1.45107159, 52.79932975], [-1.45127945, 52.79931273], [-1.45121653, 52.79936278],
+            [-1.45083652, 52.7993871]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage"}, {"plant": "lavender"}, {"plant": "achillea"}, {"plant": "geranium"}],
+        "layout": {"pattern": "drifts", "spacing": 0.7}
+      }
+    }
+  ]
+}

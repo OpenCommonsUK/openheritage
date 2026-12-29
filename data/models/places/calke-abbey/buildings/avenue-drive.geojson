@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "avenue-drive",
+  "geometry": {"type": "Point", "coordinates": [-1.4732882, 52.81059521]},
+  "properties": {
+    "name": "Drive along the lime avenue",
+    "building": "no",
+    "ele": 104.65,
+    "how": "The lines are from OpenStreetMap and the heights from the laser survey. The [surface and the short posts beside it](commons-134468690) are from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How wide the roads are, which is judged from photographs", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The surface where no photograph shows it. The posts are in a photograph of one stretch, and how far they go is a guess",
+        "sources": ["wikimedia-commons"]
+      }
+    }
+  },
+  "model": {"file": "avenue-drive.scad", "turn": 0, "lies_on_ground": true}
+}

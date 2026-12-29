@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt",
+  "geometry": {"type": "Point", "coordinates": [-1.45577263, 52.79938729]},
+  "properties": {
+    "name": "Drive round the front lawn",
+    "building": "no",
+    "ele": 89.05,
+    "how": "The lines are from OpenStreetMap and the heights from the laser survey. The surface is from a photograph of [the drive round the lawn](commons-43438014).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How wide the roads are, which is judged from photographs", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The surface where no photograph shows it", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "forecourt.scad", "turn": 0, "lies_on_ground": true}
+}

@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bus-shelter",
+  "geometry": {"type": "Point", "coordinates": [-1.47998523, 52.81156398]},
+  "properties": {
+    "name": "Bus shelter",
+    "osm": "w1341957305",
+    "building": "roof",
+    "ele": 99.7,
+    "description": "The stone bus shelter beside the lock-up.",
+    "how": "The size is from its outline on OpenStreetMap, and the heights are worked out from [a photograph that shows a corner of it](commons-163545199).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Worked out from a photograph", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The back, the inside and the roof, of which the photograph shows a corner", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "bus-shelter.scad", "turn": -1}
+}
