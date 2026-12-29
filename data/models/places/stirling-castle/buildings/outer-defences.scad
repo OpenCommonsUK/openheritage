@@ -1,6 +1,7 @@
 use <openheritage-1.scad>
 // The defences of 1708 to 1714, in front of the gatehouse. x is east and y north, in metres from 279000, 694000 on the
 // National Grid, and the marker is at 60, 0. Heights are metres above sea level, less 85, which is the floor of the ditch.
+// Lines and heights are from the laser survey, and openings from commons-151330299, commons-73250822 and commons-47040472.
 
 // A filled bastion: flat on top, with walls down to `base`.
 module fill(top, base, points) translate([0, 0, base]) linear_extrude(top - base) polygon(points);
@@ -21,18 +22,49 @@ module wall(line, tops, base, thick = 0.9) for (i = [0 : len(line) - 2]) {
   stand(a, b) slab(thick) polygon([[-0.05, base], [long + 0.05, base], [long + 0.05, tops[i + 1]], [-0.05, tops[i]]]);
 }
 
-FRONT = [[70.9, -49.6], [72.2, -35], [73.4, -20], [75.3, -9.5], [77.6, 5], [79.7, 19], [80.6, 26.6]];
+// Grass over a flat top, and over the slope of a parapet
+module turf(top, points) material("short-grass") translate([0, 0, top - 0.02]) linear_extrude(0.12) offset(delta = -0.45) polygon(points);
+module bank(out, thick, inner, outer) material("short-grass") for (i = [0 : len(out) - 2]) {
+  long = norm(out[i + 1] - out[i]);
+  stand(out[i], out[i + 1]) translate([-0.02, 0, 0]) rotate([90, 0, 90]) linear_extrude(long + 0.04)
+    polygon([[0.55, outer + 0.55 * (inner - outer) / thick], [0.55, outer + 0.55 * (inner - outer) / thick + 0.12], [thick - 0.4, inner + 0.08], [thick - 0.4, inner - 0.1]]);
+}
+
+FRONT = [[70.9, -49.6], [72.2, -35], [73.4, -20], [75.2, -10]];
+GATE_AT = 24;  // the way in, along the front from its south end
+CASEMATES = [[66, -9], [64.5, 0], [66, 16.4], [79.3, 16.4], [77.6, 5], [75.3, -9.5]];
+CROSS = [[46, 4], [60, 1], [66, 1], [75.3, 0], [75.3, -9.5], [60, -8.6], [50.5, -6.6], [40, -3]];
+GARDEN = [[42, 8], [41.2, 2.6], [38.5, -0.5], [21, -25.6], [31.4, -34], [50.5, -6.6], [52, -2], [46, 5]];
+LOW_END = [[21, -25.6], [31.4, -34], [20.6, -48.4], [16.4, -43.4], [24.5, -30.5]];
+CORNER = [[60.5, 18], [66, 16.3], [79.4, 16.3], [80.6, 26.6], [73.5, 31.3], [62, 30.5]];
+SPUR = [[80.4, 26.4], [90, 28], [93, 28], [101, 40], [92, 49.6], [80, 56], [73, 46], [70, 34]];
+BATTERY = [[70, 46], [75, 45.6], [84, 50.3], [77.4, 61.4], [69.5, 61.6]];
+// The far side of the ditch: where it runs, and the height of its top
+DITCH = [[82, -48, 4.2], [82.6, -42, 4.6], [84, -32, 4.9], [84.7, -28, 5.2]];
+DITCH_NORTH = [[85.2, -23.5, 5.2], [86.1, -16, 5.1], [87.6, -6, 5], [88.4, 0, 4.8], [90, 9, 4.7], [91, 14, 4.3], [93, 17, 4.1], [97, 20, 3.9]];
+module side(line) for (i = [0 : len(line) - 2]) wall([[line[i + 1][0], line[i + 1][1]], [line[i][0], line[i][1]]], [line[i + 1][2], line[i][2]], -0.6, 0.75);
 
 translate([-60, 0, 0]) {
   material("dark-rubble") {
     // The front wall, straight up from the ditch.
-    wall([FRONT[0], FRONT[1], FRONT[2], [75.2, -10]], [10.6, 10.7, 10.8, 11.6], -1, 1.4);
+    difference() {
+      wall(FRONT, [10.6, 10.7, 10.8, 11.6], -1, 1.4);
+      stand(FRONT[1], FRONT[2]) translate([GATE_AT - 14.7, 2, 4.5]) slab(3, 4) arch("round", 2.8, 3.4);
+    }
+    // The passage behind the gate
+    difference() {
+      box([66.8, -29.6, 3.5], [71.5, -20.4, 10]);
+      stand(FRONT[1], FRONT[2]) translate([GATE_AT - 14.7, 0, 4.5]) slab(12, 4) arch("round", 2.8, 3.4);
+    }
     // The Counterguard: the casemates behind the front, the arm that crosses to the gate, and the arm along the garden.
-    fill(13.2, -1, [[64.5, 0], [66, 16.4], [79.3, 16.4], [77.6, 5], [75.3, -9.5], [71, -9.6]]);
-    fill(13.3, 5, [[46, 4], [60, 1], [66, 1], [75.3, 0], [75.3, -9.5], [60, -8.6], [50.5, -6.6], [40, -3]]);
-    fill(13.4, 4, [[45.8, 4], [38, 0], [21, -25.6], [31.4, -34], [50.5, -6.6], [52, -2]]);
-    fill(11.2, 3.5, [[21, -25.6], [31.4, -34], [20.6, -48.4], [16.4, -43.4], [24.5, -30.5]]);
-    fill(9.6, -1, [[60.5, 18], [66, 16.3], [79.4, 16.3], [80.6, 26.6], [73.5, 31.3], [62, 30.5]]);
+    fill(13.2, -1, CASEMATES);
+    fill(13.3, 5, CROSS);
+    difference() {
+      fill(13.4, 4, GARDEN);
+      stand(GARDEN[2], GARDEN[3]) for (x = [2.4, 6.2]) translate([x, 0, 7.8]) slab(2.5, 1) arch("round", x < 3 ? 2.4 : 1.7, x < 3 ? 2.9 : 2.7);
+    }
+    fill(11.2, 3.5, LOW_END);
+    fill(9.6, -1, CORNER);
     // Parapets
     parapet([[75.3, -9.5], [77.6, 5], [79.7, 19], [80.6, 26.4]], 3.4, 9, 14.6, 13);
     parapet([[50.5, -6.6], [60, -8.6], [75.3, -9.7]], 3, 12, 14.6, 13.6);
@@ -41,14 +73,63 @@ translate([-60, 0, 0]) {
     parapet([[16.4, -43.4], [20.6, -48.4]], 1, 9, 11.7, 11.5);
     // The south wall, along the edge of the rock.
     wall([[31.4, -34.6], [50, -42.7], [69.4, -51.2], [82, -55.8], [94.5, -60.4]], [10.6, 10.6, 11, 7.2, 6.2], -3);
-    // The French Spur, which covers the ditch from the north.
-    fill(6.5, -4, [[80.4, 26.4], [90, 28], [93, 28], [101, 40], [92, 49.6], [80, 56], [73, 46], [70, 34]]);
-    wall([[80.2, 26.2], [90, 27.7], [93.2, 27.8], [101.8, 40], [92.3, 50.4], [78, 61.6]], [8.7, 8.7, 8.7, 8.4, 8, 8], -5);
+    // The French Spur, which covers the ditch from the north, with two guns below and two above
+    difference() {
+      union() {
+        fill(6.5, -4, SPUR);
+        wall([[80.2, 26.2], [90, 27.7], [93.2, 27.8], [101.8, 40], [92.3, 50.4], [78, 61.6]], [8.7, 8.7, 8.7, 8.4, 8, 8], -5);
+      }
+      stand([80.2, 26.2], [90, 27.7]) for (x = [3, 8]) {
+        translate([x, 0, 3.4]) slab(0.8, 1) arch("round", 1.7, 1.5);
+        translate([x, 0, 7.4]) slab(2, 1) polygon([[-0.3, 0], [0.3, 0], [0.45, 2], [-0.45, 2]]);
+      }
+      stand([93.2, 27.8], [101.8, 40]) for (x = [4, 10]) translate([x, 0, 7.4]) slab(2, 1) polygon([[-0.3, 0], [0.3, 0], [0.45, 2], [-0.45, 2]]);
+    }
     // The three-gun battery, on the stump of the Elphinstone Tower.
-    fill(12.2, 4, [[70, 46], [75, 45.6], [84, 50.3], [77.4, 61.4], [69.5, 61.6]]);
+    fill(12.2, 4, BATTERY);
     parapet([[74.6, 45.4], [84.1, 50.3], [77.4, 61.6], [69.6, 61.8]], 1.6, 6, 13.9, 13.5);
     // The sides of the ramp up to the gate.
     wall([[52.2, 23.4], [57.6, 10.4]], [12.9, 10.6], 7, 0.5);
-    wall([[44.6, 9], [41.2, 20.4]], [10.6, 12.6], 7, 0.5);
+    wall([[42.2, 7.8], [42, 16], [41.2, 20.4]], [13.2, 12.3, 12.6], 7, 0.5);
+    side(DITCH);
+    side(DITCH_NORTH);
+    // The bridge to the gate
+    difference() {
+      box([72.6, -28.4, -0.5], [85.2, -23.2, 5.7]);
+      box([70, -27.9, 4.6], [90, -23.7, 8]);
+      translate([79.2, 0, -0.6]) stand([0, 0], [1, 0]) translate([0, 40, 0]) slab(1, 80) arch("round", 6.4, 4.4);
+    }
+    // The sentry's turret on the corner over the ditch
+    translate([70.9, -50.2, 0]) turned([[0.2, 8.6], [0.5, 9.1], [0.55, 9.3], [0.95, 9.7], [0.95, 9.9]], 16);
   }
+  material("dark-stone") {
+    translate([70.9, -50.2, 0]) turned([[0, 9.8], [0.85, 9.8], [0.85, 12], [1, 12.05], [1, 12.2], [0.85, 12.25], [0.7, 12.55], [0.4, 12.85], [0.15, 13], [0.1, 13.15], [0.2, 13.3], [0.2, 13.45], [0, 13.6]], 16);
+    // Dressed stone round the gate and the lower guns
+    stand(FRONT[1], FRONT[2]) translate([GATE_AT - 14.7, 0, 4.5]) slab(0.3, 0.12) difference() {
+      arch("round", 3.8, 4);
+      translate([0, -0.1]) arch("round", 2.8, 3.5);
+    }
+    stand([80.2, 26.2], [90, 27.7]) for (x = [3, 8]) translate([x, 0, 3.4]) slab(0.2, 0.04) difference() {
+      translate([0, -0.2]) arch("round", 2.2, 1.95);
+      arch("round", 1.7, 1.5);
+    }
+    stand(GARDEN[2], GARDEN[3]) for (x = [2.4, 6.2]) translate([x, 0, 7.8]) slab(0.2, 0.05) difference() {
+      arch("round", x < 3 ? 3 : 2.3, x < 3 ? 3.2 : 3);
+      translate([0, -0.1]) arch("round", x < 3 ? 2.4 : 1.7, x < 3 ? 3 : 2.8);
+    }
+  }
+  material("shadow") {
+    stand([80.2, 26.2], [90, 27.7]) for (x = [3, 8]) translate([x, 0.7, 3.4]) slab(0.1) arch("round", 1.7, 1.5);
+    stand(GARDEN[2], GARDEN[3]) translate([2.4, 2.4, 7.8]) slab(0.1) arch("round", 2.4, 2.9);
+  }
+  material("timber") stand(GARDEN[2], GARDEN[3]) translate([6.2, 0.4, 7.8]) slab(0.1) arch("round", 1.7, 2.7);
+  material("black-iron") stand([80.2, 26.2], [90, 27.7]) for (x = [3, 8]) {
+    for (i = [-3 : 3]) box([x + i * 0.22 - 0.02, 0.3, 3.4], [x + i * 0.22 + 0.02, 0.34, 4.7 - abs(i) * 0.05]);
+    for (z = [3.8, 4.3]) box([x - 0.8, 0.3, z], [x + 0.8, 0.34, z + 0.04]);
+  }
+  for (f = [[13.2, CASEMATES], [13.3, CROSS], [13.4, GARDEN], [11.2, LOW_END], [9.6, CORNER], [6.5, SPUR]]) turf(f[0], f[1]);
+  bank([[75.3, -9.5], [77.6, 5], [79.7, 19], [80.6, 26.4]], 3.4, 14.6, 13);
+  bank([[50.5, -6.6], [60, -8.6], [75.3, -9.7]], 3, 14.6, 13.6);
+  bank([[31.4, -34], [50.5, -6.6]], 3, 14.7, 13.6);
+  bank([[20.6, -48.4], [31.4, -34]], 2.2, 11.8, 10.4);
 }

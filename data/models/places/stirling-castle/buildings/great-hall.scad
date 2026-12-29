@@ -231,3 +231,37 @@ material("timber") {
   }
 }
 material("shadow") on(3) for (x = [5.4, 14, 30.5]) translate([x, -0.03, 3]) slab(0.05) arch("flat", 1.3, 2.3);
+// The wooden stair and landing at the south end, from the laser survey and commons-54664260
+material("timber") {
+  box([-3.4, -28.1, 3.05], [1.2, -25.6, 3.2]);
+  STEPS = 16;
+  for (i = [0 : STEPS - 1]) box([1.2 + i * 0.33, -27.6, 3 - i * 0.18], [1.55 + i * 0.33, -26.3, 3.06 - i * 0.18]);
+  for (y = [-27.65, -26.3]) {
+    bar([1.2, y, 2.9], [6.5, y, 0.1], 0.2);
+    bar([1.2, y, 4.15], [6.5, y, 1.25], 0.08);
+    for (i = [0 : 13]) bar([1.4 + i * 0.38, y, 2.85 - i * 0.207], [1.4 + i * 0.38, y, 4.05 - i * 0.207], i % 5 == 0 ? 0.12 : 0.04);
+  }
+  for (x = [-3.3, -1.1, 1.1]) for (y = [-28, -25.8]) box([x - 0.09, y - 0.09, -0.3], [x + 0.09, y + 0.09, y < -27 ? 4.35 : 3.1]);
+  box([-3.4, -28.05, 4.1], [1.2, -27.95, 4.2]);
+  for (i = [0 : 22]) box([-3.3 + i * 0.2, -28.02, 3.2], [-3.26 + i * 0.2, -27.98, 4.1]);
+}
+// The bridge across the lane to the palace, from the laser survey and the edge of commons-153602178
+LINK = [[-9, -25.3], [-3.6, -21.7]];
+material("sooty-stone") {
+  difference() {
+    box([LINK[0][0], LINK[0][1], 0], [LINK[1][0], LINK[1][1], 7.6]);
+    stand([-9, LINK[1][1]], [-8, LINK[1][1]]) translate([2.6, 10, 0]) slab(1, 30) arch("segmental", 3.6, 2.9, 1.2);
+  }
+  for (f = [[[LINK[1][0], LINK[1][1]], [LINK[0][0], LINK[1][1]]], [[LINK[0][0], LINK[0][1]], [LINK[1][0], LINK[0][1]]]]) stand(f[0], f[1]) {
+    box([0, -0.15, 7.15], [5.4, 0.3, 7.35]);
+    box([0, 0, 7.5], [5.4, 0.3, 7.95]);
+    for (i = [0 : 4]) box([i * 1.15, -0.03, 7.9], [i * 1.15 + 0.7, 0.33, 8.5]);
+    for (x = [1.7, 3.4]) slab(0.05, 0.12) translate([x, 4]) difference() {
+      arch("pointed", 1.3, 2.6);
+      translate([0, -0.1]) arch("pointed", 1.05, 2.5);
+    }
+    box([0, -0.12, 3.75], [5.4, 0.05, 3.9]);
+  }
+}
+material("sash-window") for (y = [LINK[1][1], LINK[0][1]]) stand([y > -23 ? LINK[1][0] : LINK[0][0], y], [y > -23 ? LINK[0][0] : LINK[1][0], y])
+  for (x = [1.7, 3.4]) translate([x, 0, 4.1]) slab(0.1, 0.03) arch("pointed", 0.75, 2);

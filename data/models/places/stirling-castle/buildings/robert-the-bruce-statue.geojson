@@ -14,12 +14,12 @@
     "start_date": "1876/1877",
     "ele": 86.8,
     "description": "The king stands in chain mail with his hand on his sword, and looks south towards Bannockburn, where he beat the English army in 1314. Andrew Currie carved him in 1876 to 1877 from a design by George Cruikshank, who is better known for his drawings in the books of Charles Dickens.",
-    "how": "Its place and height are measured from the laser survey. ",
+    "how": "Its place and height are measured from the laser survey. The figure, the pedestal and the railing are from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The back of the figure", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "artist_name": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}

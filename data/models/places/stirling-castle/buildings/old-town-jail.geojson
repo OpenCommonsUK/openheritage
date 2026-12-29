@@ -13,12 +13,12 @@
     "start_date": "1847",
     "ele": 66.0,
     "description": "Stirling's prison of 1847, which looks like a castle. It replaced the cells in the Tolbooth, called the worst prison in Britain in 1842. All its 57 cells could be watched from one place in the middle. The army used it as a military prison from 1888 to 1935.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The back is from a photograph. The number and kind of windows on the front follow the official list.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The front, which no open photograph shows", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}

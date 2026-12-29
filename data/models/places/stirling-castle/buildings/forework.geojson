@@ -12,16 +12,16 @@
     "start_date": "1490~/1506~",
     "ele": 97.0,
     "description": "The front that James IV put across the whole width of the rock around 1500, with a tower at each end and two round ones at the gate. The gate towers were once taller. They were cut down in the 18th century, and given their battlements in the 19th.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The gate and its towers are measured on a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "Openings on the inner side", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-151330311"],
+    "photos": ["commons-151330311", "commons-47040472", "commons-73251604"],
     "view": {"center": [-3.94738252, 56.12351462], "zoom": 18.1, "pitch": 66, "bearing": -25}
   },
   "model": {"file": "forework.scad", "turn": 26}

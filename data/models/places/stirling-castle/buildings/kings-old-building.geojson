@@ -13,16 +13,16 @@
     "start_date": "1496",
     "ele": 100.0,
     "description": "James IV's own lodging, begun in 1496 along the edge of the western cliff. The stair rises in a square tower with an eight-sided top. The north end was rebuilt after a fire in 1855. It now holds the museum of the Argyll and Sutherland Highlanders.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The north end and the side over the cliff are from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The windows on the courtyard side, which no open photograph shows", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-148818468"],
+    "photos": ["commons-148818468", "commons-47040477", "commons-61084386", "commons-178957031"],
     "view": {"center": [-3.94851891, 56.12403592], "zoom": 18.2, "pitch": 64, "bearing": -60}
   },
   "model": {"file": "kings-old-building.scad", "turn": -64.7}

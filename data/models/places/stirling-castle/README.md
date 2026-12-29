@@ -16,7 +16,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Curtain walls | [curtain-walls](buildings/curtain-walls.geojson) | [w1514738970](https://www.openstreetmap.org/way/1514738970), [w1514738971](https://www.openstreetmap.org/way/1514738971), [w1514738975](https://www.openstreetmap.org/way/1514738975), [w1514738978](https://www.openstreetmap.org/way/1514738978), [w1514738973](https://www.openstreetmap.org/way/1514738973), [w68956495](https://www.openstreetmap.org/way/68956495), [w68956499](https://www.openstreetmap.org/way/68956499), [w125181014](https://www.openstreetmap.org/way/125181014), [w125181032](https://www.openstreetmap.org/way/125181032), HES SM90291 |
 | Fort Major's House | [fort-majors-house](buildings/fort-majors-house.geojson) | [w748875706](https://www.openstreetmap.org/way/748875706), [w748875669](https://www.openstreetmap.org/way/748875669), [w749197585](https://www.openstreetmap.org/way/749197585), HES SM90291 |
 | Gatehouse and Forework | [forework](buildings/forework.geojson) | [w68955277](https://www.openstreetmap.org/way/68955277), [w748875668](https://www.openstreetmap.org/way/748875668), [w748875664](https://www.openstreetmap.org/way/748875664), HES SM90291 |
-| Great Hall | [great-hall](buildings/great-hall.geojson) | [w68955265](https://www.openstreetmap.org/way/68955265), [w748875675](https://www.openstreetmap.org/way/748875675), [w748875667](https://www.openstreetmap.org/way/748875667), [w125181033](https://www.openstreetmap.org/way/125181033), HES SM90291, [Q17572172](https://www.wikidata.org/wiki/Q17572172) |
+| Great Hall | [great-hall](buildings/great-hall.geojson) | [w68955265](https://www.openstreetmap.org/way/68955265), [w748875675](https://www.openstreetmap.org/way/748875675), [w748875667](https://www.openstreetmap.org/way/748875667), [w125181033](https://www.openstreetmap.org/way/125181033), [w125181020](https://www.openstreetmap.org/way/125181020), HES SM90291, [Q17572172](https://www.wikidata.org/wiki/Q17572172) |
 | Guard house | [guard-house](buildings/guard-house.geojson) | [w68955308](https://www.openstreetmap.org/way/68955308), [w68955295](https://www.openstreetmap.org/way/68955295), HES SM90291 |
 | John Cowane's House | [john-cowanes-house](buildings/john-cowanes-house.geojson) | [w166155078](https://www.openstreetmap.org/way/166155078), HES LB41466 |
 | King's Old Building | [kings-old-building](buildings/kings-old-building.geojson) | [w68955260](https://www.openstreetmap.org/way/68955260), [w125181036](https://www.openstreetmap.org/way/125181036), HES SM90291, [Q17572187](https://www.wikidata.org/wiki/Q17572187) |
@@ -40,4 +40,4 @@ These are in [guide.geojson](guide.geojson).
 - The King's Knot (`kings-knot`)
 - Ladies' Rock (`ladies-rock`)
 
-Another 985 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 984 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

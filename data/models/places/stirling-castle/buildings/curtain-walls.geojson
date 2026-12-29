@@ -16,9 +16,10 @@
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "Height of the wall by the garden, which trees hide", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
-    }
+    },
+    "photos": ["commons-61084386", "commons-47040477", "commons-151330360"]
   },
   "model": {"file": "curtain-walls.scad", "turn": 0}
 }

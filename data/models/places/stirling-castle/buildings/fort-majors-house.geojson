@@ -12,15 +12,16 @@
     "start_date": "180X~",
     "ele": 97.0,
     "description": "The house of the officer who ran the garrison, built in the early 19th century just inside the gate.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. Windows and chimneys are from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The side towards the Outer Close", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
-    }
+    },
+    "photos": ["commons-55047728"]
   },
   "model": {"file": "fort-majors-house.scad", "turn": 29.9}
 }

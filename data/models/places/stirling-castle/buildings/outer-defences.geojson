@@ -12,16 +12,16 @@
     "start_date": "1708/1714",
     "ele": 85.0,
     "description": "With the Jacobites expected, the castle was given new walls, a deep ditch and batteries of guns from 1708 to 1714. The gate still has Queen Anne's cipher on its keystone. Inside are older walls, built for Mary of Guise in the 1550s by an Italian engineer. Vaulted rooms behind the wall now hold the café.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
+    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The gun openings, the turret and the arches on the garden are from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The arches of the gate and the bridge, and how many vaults open on the garden", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
       "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": ["commons-178957031"],
+    "photos": ["commons-151330299", "commons-55047728", "commons-73250822", "commons-47040472", "commons-178957031"],
     "view": {"center": [-3.94683482, 56.12318176], "zoom": 17.7, "pitch": 64, "bearing": -40}
   },
   "model": {"file": "outer-defences.scad", "turn": 0}
