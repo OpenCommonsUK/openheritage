@@ -32,7 +32,7 @@ These fill the gaps in the rules above. They were used to choose the first place
 | The Charterhouse, the Royal Hospital Chelsea, the Lord Leycester | Yes | Almshouses, open to visitors |
 | Eilean Donan | No | The family who own it still stay there |
 | Mount Stuart | No | Still the seat of the Marquess of Bute |
-| Windsor Castle, Buckingham Palace, Holyroodhouse, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
+| Windsor Castle, Buckingham Palace, Holyrood Palace, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 
 ## Before adding one
