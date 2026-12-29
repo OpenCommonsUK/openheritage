@@ -15,7 +15,7 @@
         "label_height": 6,
         "photos": ["commons-83614685"],
         "description": "A mound of grass in eight-sided steps, 3 m high, and what is left of a formal garden below the castle. It is generally thought to have been made in the 1620s, before Charles I came to be crowned. Old maps don't show it, so it may instead be a copy made in the 1860s. People here call it the cup and saucer.",
-        "how": "The steps are in the laser survey, which the ground is made from.",
+        "how": "[The eight-sided steps](commons-83614685) are in the [laser survey](scottish-lidar), which the ground is made from.",
         "evidence": {
           "position": {"basis": "measured", "sources": ["scottish-lidar"]},
           "description": {"basis": "recorded", "sources": ["kings-knot-statement"]},
@@ -34,7 +34,7 @@
         "osm": "n1501225422",
         "label_height": 5,
         "description": "A rocky knoll between the castle and the church, with a view over the cemetery and the valley of the Forth. Jousts are said to have been held in the hollow beside it, with people watching from the rock.",
-        "how": "The rock is in the laser survey, which the ground is made from.",
+        "how": "[The rock](commons-151330258) is in the [laser survey](scottish-lidar), which the ground is made from.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
@@ -52,7 +52,7 @@
         "label_height": 3,
         "photos": ["commons-153634834", "commons-55042508"],
         "description": "A lawn with flower borders inside the castle walls, below the south front of the palace.",
-        "how": "The lawn and borders are traced from the laser survey. What grows in the borders is typical planting, and not a record.",
+        "how": "[The lawn and borders](commons-153634834) are traced from the [laser survey](scottish-lidar). What grows in the borders is typical planting, and not a record.",
         "evidence": {
           "position": {"basis": "measured", "sources": ["scottish-lidar"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},

@@ -12,7 +12,7 @@
     "start_date": "1891",
     "ele": 57.0,
     "description": "The unicorn on top is from the 16th century. The rest was made when the cross was put back in 1891. It had been taken away in 1792 to make room for traffic.",
-    "how": "The steps are measured from the laser survey. The shaft and the unicorn are from a photograph.",
+    "how": "The steps are measured from the [laser survey](scottish-lidar). [The shaft and the unicorn](commons-178183899) are from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

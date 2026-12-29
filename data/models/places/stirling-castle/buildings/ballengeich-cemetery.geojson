@@ -9,7 +9,7 @@
     "historic": "memorial",
     "ele": 78.0,
     "description": "A cemetery below the north side of the castle rock.",
-    "how": "Every gravestone that the laser survey hit is drawn where it stands, and as tall as it is.",
+    "how": "Every gravestone that the [laser survey](scottish-lidar) hit is drawn where it stands, and as tall as it is.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

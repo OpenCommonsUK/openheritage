@@ -13,7 +13,7 @@
     "start_date": "1703/1705",
     "ele": 57.0,
     "description": "The town's council house and prison, begun in 1703 from a design by Sir William Bruce. The tower carries a clock on each side and a leaded wooden belfry. A courthouse and jail were added behind in 1806 to 1811. Since 2001 it has been a place for music.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The top of the tower is from a photograph. The number and kind of windows follow the official list.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the [laser survey](scottish-lidar). [The top of the tower](commons-73264060) is from a photograph. The number and kind of windows follow the [official list](historic-environment-scotland-list).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

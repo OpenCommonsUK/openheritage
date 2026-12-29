@@ -12,7 +12,7 @@
     "start_date": "180X~",
     "ele": 97.0,
     "description": "The house of the officer who ran the garrison, built in the early 19th century just inside the gate.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. Windows and chimneys are from a photograph.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the [laser survey](scottish-lidar). Windows, chimneys and the colour of the stone are from photographs of it [beside the gate](commons-151330311) and [from the esplanade](commons-55047728).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

@@ -13,7 +13,7 @@
     "start_date": "1632",
     "ele": 65.0,
     "description": "A great town house of the 17th century, round a courtyard closed by a wall and an arched gate. Sir William Alexander, Earl of Stirling, enlarged it about 1632, and more was added in 1674, after the Marquess of Argyll had bought it. It became an army hospital in the late 18th century.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The street front and the front to the courtyard are from photographs.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the [laser survey](scottish-lidar). [The gables and the wall along the street](commons-110382682), [the gateway](commons-28073224) and [the front to the courtyard](commons-54387142) are from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

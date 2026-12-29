@@ -3,7 +3,7 @@
   "format": 1,
   "id": "queen-anne-garden",
   "drawn_as_in": "[2011..2024]",
-  "how": "The lawn and the borders are traced from the brightness of the laser survey. Photographs show flowers of many kinds in the borders, but not which, so the plants are typical ones.",
+  "how": "The lawn and the borders are traced from the brightness of the [laser survey](scottish-lidar). Photographs show [flowers of many kinds in the borders](commons-114301670), but not which, so the plants are typical ones.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

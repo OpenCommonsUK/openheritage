@@ -10,7 +10,7 @@
     "building": "military",
     "ele": 104.8,
     "description": "A small powder store in the garden behind the King's Old Building, with a thick wall round it.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
+    "how": "Walls and roof are measured from the [laser survey](scottish-lidar).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

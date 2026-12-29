@@ -13,7 +13,7 @@
     "start_date": "1594",
     "ele": 100.0,
     "description": "James VI had this chapel built in 1594 for the baptism of his son Henry. The doorway is made like a Roman triumphal arch, with three pairs of round-headed windows on each side. It was later a dining hall and a schoolroom for soldiers.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The south front is measured on a photograph.",
+    "how": "Walls and roof are measured from the [laser survey](scottish-lidar). [The south front](commons-142393532) is measured on a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

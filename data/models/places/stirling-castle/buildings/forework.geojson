@@ -12,7 +12,7 @@
     "start_date": "1490~/1506~",
     "ele": 97.0,
     "description": "The front that James IV put across the whole width of the rock around 1500, with a tower at each end and two round ones at the gate. The gate towers were once taller. They were cut down in the 18th century, and given their battlements in the 19th.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. The gate and its towers are measured on a photograph.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the [laser survey](scottish-lidar). [The gate and its towers](commons-151330311) are measured on a photograph, and [the stone of the towers](commons-73251604) is from another.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

@@ -13,7 +13,7 @@
     "start_date": "1907",
     "ele": 87.9,
     "description": "A Highland soldier in bronze, for the men of the Argyll and Sutherland Highlanders who died in the South African War of 1899 to 1902. The castle was the regiment's home until 1964.",
-    "how": "Its place and height are measured from the laser survey. The figure and the pedestal are from a photograph.",
+    "how": "Its place and height are measured from the [laser survey](scottish-lidar). [The figure and the pedestal](commons-73250822) are from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

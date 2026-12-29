@@ -8,7 +8,7 @@
     "ele": 80,
     "osm": "w239993969",
     "description": "The wall along the south side of the esplanade, above the cemetery.",
-    "how": "The line is from OpenStreetMap, moved 0.9 m to where the laser survey finds the edge of the ground. Its top follows the esplanade, 0.75 m higher, as measured by laser.",
+    "how": "The line is from [OpenStreetMap](openstreetmap), moved 0.9 m to where the [laser survey](scottish-lidar) finds the edge of the ground. Its top follows the esplanade, 0.75 m higher, as measured by laser.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

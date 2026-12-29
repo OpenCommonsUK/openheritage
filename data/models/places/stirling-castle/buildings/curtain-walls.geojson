@@ -11,7 +11,7 @@
     "historic": "citywalls",
     "ele": 84.0,
     "description": "Walls follow the edge of the rock all the way round the castle and the Nether Bailey. They are of many dates, and the part between the gatehouse and the North Gate is from the 15th century.",
-    "how": "The lines and heights of the walls are measured from the laser survey. Trees hide the wall by the garden, so part of its height there is a guess.",
+    "how": "The lines and heights of the walls are measured from the [laser survey](scottish-lidar). What they look like is from photographs of [the wall round the Nether Bailey](commons-151330360) and [the side over the cliff](commons-61084386). Trees hide the wall by the garden, so part of its height there is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

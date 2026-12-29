@@ -9,7 +9,7 @@
     "historic": "memorial",
     "ele": 71.0,
     "description": "The old burial ground beside the church, which was here long before the cemeteries of the 19th century.",
-    "how": "Every gravestone that the laser survey hit is drawn where it stands, and as tall as it is.",
+    "how": "Every gravestone that the [laser survey](scottish-lidar) hit is drawn where it stands, and as tall as it is. [These stones beside the church](commons-109103679) show what they are like.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

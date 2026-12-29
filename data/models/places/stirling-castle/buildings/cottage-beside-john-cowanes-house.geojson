@@ -8,7 +8,7 @@
     "osm": "w147216852",
     "building": "yes",
     "ele": 47,
-    "how": "The outline and heights are measured from the laser survey. The front is drawn from a photograph of 2021.",
+    "how": "The outline and heights are measured from the [laser survey](scottish-lidar). [The front](commons-156911493) is drawn from a photograph of 2021.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

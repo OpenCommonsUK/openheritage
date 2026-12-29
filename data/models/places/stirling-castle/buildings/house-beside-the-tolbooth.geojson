@@ -9,7 +9,7 @@
     "building": "house",
     "ele": 59,
     "description": "An old house on Broad Street, beside the Tolbooth. Its end wall is rendered, with a round stair tower under a pointed roof.",
-    "how": "Walls, roof, chimneys and the stair are measured from the laser survey. The end wall is from a photograph.",
+    "how": "Walls, roof, chimneys and the stair are measured from the [laser survey](scottish-lidar). [The end wall](commons-178183899) is from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

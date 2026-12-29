@@ -8,7 +8,7 @@
     "barrier": "retaining_wall",
     "ele": 67.5,
     "description": "The walls that hold up the old churchyard, which is up to 5 m higher than the path beside it.",
-    "how": "Where they run, and the ground on both sides of them, are measured from the laser survey.",
+    "how": "Where they run, and the ground on both sides of them, are measured from the [laser survey](scottish-lidar).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

@@ -8,14 +8,15 @@
     "ele": 80,
     "osm": "w166152475",
     "description": "The open ground in front of the castle, where cars and coaches park, with paving in front of Robert the Bruce.",
-    "how": "The outline is from OpenStreetMap, and the surface is an even one fitted to the heights measured by laser.",
+    "how": "The outline is from [OpenStreetMap](openstreetmap), and the surface is an even one fitted to the heights measured by [laser](scottish-lidar). [The paving in front of Robert the Bruce](commons-55047728) is from a photograph.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "That all of the car park is tarmac, and how far the paving goes"},
+      "details": {"basis": "guess", "note": "That all of the car park is tarmac, and how far the paving goes", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["openstreetmap"]}
-    }
+    },
+    "photos": ["commons-55047728"]
   },
   "model": {"file": "esplanade.scad", "turn": 0, "lies_on_ground": true}
 }

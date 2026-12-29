@@ -7,7 +7,7 @@
     "name": "Valley Lane and its paths",
     "ele": 75,
     "description": "A tarmac lane and gravel paths, between the cemetery and the castle.",
-    "how": "The lines are from OpenStreetMap, and the heights are measured, every 2 m. What they are made of is from OpenStreetMap.",
+    "how": "The lines, and what they are made of, are from [OpenStreetMap](openstreetmap). The heights are measured by [laser](scottish-lidar), every 2 m.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

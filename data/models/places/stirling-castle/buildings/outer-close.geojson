@@ -7,7 +7,7 @@
     "name": "Outer Close",
     "ele": 98,
     "description": "The way from the gatehouse into the castle, past the palace and the Great Hall.",
-    "how": "The outline and the heights are measured, every 2 m. The setts are from a photograph.",
+    "how": "The outline and the heights are measured from the [laser survey](scottish-lidar), every 2 m. [The setts and the grass](commons-54664260) are from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

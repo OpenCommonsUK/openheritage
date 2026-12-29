@@ -12,7 +12,7 @@
     "start_date": "1862/1863",
     "ele": 79.6,
     "description": "A sandstone pyramid put up in 1862 to 1863 in a garden of its own beside the cemetery. A Bible and a Confession of Faith were sealed in a chamber inside, and marble Bibles lie at its foot. William Drummond, whose garden it was, is buried close by.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. Measured on a photograph.",
+    "how": "Its place, height and slope are measured from the [laser survey](scottish-lidar). [The steps, the books and the railing](commons-151330282) are from a photograph.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

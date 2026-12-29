@@ -12,7 +12,7 @@
     "start_date": "1810",
     "ele": 84.0,
     "description": "The army built three powder magazines here in 1810, well away from everything else, and joined them together in 1908 as stores. The one at the north end was added for the Volunteers in 1860.",
-    "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. Roofs and walls are as they look on photographs.",
+    "how": "Walls and roofs are measured from the [laser survey](scottish-lidar). What they look like is from photographs of [the long roofs](commons-151330349) and [the whole Nether Bailey](commons-151330360).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

@@ -13,7 +13,7 @@
     "start_date": "1857/1858",
     "ele": 72.0,
     "description": "Gravestones fill the slope between the church and the castle. The old churchyard was full, so the Valley Cemetery was laid out beside it in 1857 to 1858, as a garden to walk in and learn from as well as a place to bury people. Statues of heroes of the Scottish church stand among the stones, and marble figures of two women remember the Martyrs of the Solway.",
-    "how": "Every gravestone that the laser survey hit is drawn where it stands, and as tall as it is.",
+    "how": "Every gravestone that the [laser survey](scottish-lidar) hit is drawn where it stands, and as tall as it is. [The view from Ladies' Rock](commons-151330258) shows what they are like.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

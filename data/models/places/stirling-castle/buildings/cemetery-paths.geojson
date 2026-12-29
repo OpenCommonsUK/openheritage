@@ -7,7 +7,7 @@
     "name": "Paths of the Old Town Cemetery",
     "ele": 70,
     "description": "Gravel paths with stone kerbs, between the church and the Star Pyramid.",
-    "how": "The lines are from OpenStreetMap, and the heights are measured, every 2 m. The gravel and the kerbs are from photographs.",
+    "how": "The lines are from [OpenStreetMap](openstreetmap), and the heights are measured by [laser](scottish-lidar), every 2 m. The gravel and the kerbs are from photographs of [the path to the rock](commons-151330258) and [the path beside the church](commons-151330261).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
