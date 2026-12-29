@@ -15,11 +15,12 @@
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "heights": {"basis": "guess", "note": "The laser passed through the ironwork"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]},
       "description": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]}
     },
+    "photos": ["commons-203346354", "commons-71674321"],
     "view": {"center": [-0.29517271, 51.48436981], "zoom": 19.3, "pitch": 68, "bearing": -60}
   },
   "model": {"file": "garden-gazebo.scad", "turn": 28.45}

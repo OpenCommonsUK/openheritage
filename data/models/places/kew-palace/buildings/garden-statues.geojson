@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-statues",
+  "geometry": {"type": "Point", "coordinates": [-0.29526504, 51.48411353]},
+  "properties": {
+    "name": "Statues of the Queen's Garden",
+    "group": "Gardens",
+    "ele": 5.0,
+    "description": "The five stone figures round the end of the garden are its oldest statues. Peter Scheemakers carved them for Frederick, Prince of Wales, in the 1730s. With them are a satyr playing a pipe, a copy of Verrocchio's boy with a dolphin in the pool, and an old Venetian well head.",
+    "how": "The positions are OpenStreetMap's. The figures are drawn from photographs, and are much simpler than the carving.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Their heights, judged from the hedges beside them"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "landscape-notes-queens-garden"]}
+    },
+    "photos": ["commons-71674322", "commons-71674321", "commons-71674320", "commons-171140050", "commons-95914618", "commons-141924655", "commons-122992924"],
+    "view": {"center": [-0.29534017, 51.48420516], "zoom": 19.3, "pitch": 66, "bearing": -10}
+  },
+  "model": {
+    "file": "garden-statues.scad",
+    "turn": 28.45,
+    "parts": [
+      {"id": "well-head", "name": "Venetian well head"},
+      {"id": "fountain", "name": "Pool and boy with a dolphin"},
+      {"id": "bench", "name": "Stone bench"},
+      {"id": "terms", "name": "Five terms"},
+      {"id": "satyr", "name": "Piping satyr"}
+    ]
+  }
+}

@@ -59,3 +59,6 @@ part("hornbeam-walk") for (row = ROWS) {
   material("timber") for (i = [0 : 10]) translate(row[0] + away * (i + 0.5) / 11) translate([0, 0, -0.4]) cylinder(d = 0.14, h = STILTS[0] + 0.6, $fn = 6);
 }
 part("front-beds") material("hedge") translate([0, 0, FRONT_GROUND - 0.3]) linear_extrude(0.85) for (b = FRONT) difference() { polygon(b); offset(delta = -BOX_WIDE) polygon(b); }
+// A yew clipped into a spiral stands in the middle of each bed in front of the palace, as photographs show
+part("front-beds") for (c = [[-6.95, -53.1], [6.93, -53.45]]) translate([c[0], c[1], FRONT_GROUND]) material("hedge")
+  for (i = [0 : 7]) translate([0, 0, 0.1 + i * 0.3]) rotate([4, 0, i * 45]) cylinder(r1 = 0.85 - i * 0.095, r2 = 0.72 - i * 0.095, h = 0.26, $fn = 10);
