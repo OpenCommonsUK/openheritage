@@ -3,7 +3,7 @@ import * as THREE from '../lib/three.js';
 import { F, toFlat, lngLatToFlat, json } from './frame.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
-import { loadBuilt, castShadows } from './built.js';
+import { loadBuilt, castShadows, dropShadows } from './built.js';
 import { loadPlants } from './plants.js';
 import { loadRocks } from './rocks.js';
 import { loadCliffs } from './cliffs.js';
@@ -51,6 +51,22 @@ export async function loadScene(opt, place, step) {
     map.triggerRepaint();
   });
   return { built, plants, rocks, water };
+}
+// Takes everything out again, and frees what it used of the graphics card, so that another place can come.
+export function unloadScene() {
+  view.ready = false;
+  dropShadows();
+  for (const group of [...scene.children]) {
+    scene.remove(group);
+    group.traverse((mesh) => {
+      mesh.geometry?.dispose();
+      for (const { value } of Object.values(mesh.material?.uniforms || {})) if (value?.isTexture) value.dispose();
+      mesh.material?.dispose();
+      if (mesh.isInstancedMesh) mesh.dispose();
+    });
+  }
+  built = plants = rocks = cliffs = rehearsed = null;
+  last = '';
 }
 export const layer = {
   id: 'models',

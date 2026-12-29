@@ -22,6 +22,11 @@ const ASSETS = {
     return new Response(there ? readFileSync(file) : null, { status: there ? 200 : 404 });
   },
 };
+// Node has none, and what it would change in the map's page makes no difference to whether the page is there
+globalThis.HTMLRewriter = class {
+  on = () => this;
+  transform = (page) => page;
+};
 const answers = {};
 for (const path of paths) {
   const answer = await worker.fetch(new Request(`https://openheritage.uk${path}`), { ASSETS, BUILDS: { get, head } });

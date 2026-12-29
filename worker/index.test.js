@@ -113,7 +113,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<a href="\/organisation\/a-trust">A Trust<\/a>/);
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
-  assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
+  assert.match(text, /href="\/place"[^]*See all 3 places on the map/);
   assert.match(text, /<footer>[^]*href="\/sources"/);
   forget();
   assert.equal((await ask('/')).status, 404); // nothing has been published
@@ -161,7 +161,7 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
   const both = await text('/organisation/a-trust?nation=wales');
-  assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
+  assert.match(both, /1 place in Wales\. <a href="\/place\?organisation=a-trust&#38;nation=wales">/);
   assert.doesNotMatch(both, /\/place\/a-place/);
   const json = await (await ask('/organisation/b-trust.json', listed)).json();
   assert.deepEqual(
@@ -243,9 +243,12 @@ test('a place links to its pages on official websites, with the icon of the orga
 });
 
 test('the map of every place has its menus filled in, and there is a small picture of it', async () => {
-  const text = await (await ask('/places?nation=wales', listed)).text();
+  const text = await (await ask('/place?nation=wales', listed)).text();
   assert.match(text, /<option value="wales" selected>Wales<\/option>/);
   assert.match(text, /3 places/);
+  assert.match(text, /data-place="a-place"/);
+  const old = await ask('/places?nation=wales', listed);
+  assert.deepEqual([old.status, old.headers.get('location')], [301, '/place?nation=wales']);
   const picture = await ask('/places.svg', listed);
   assert.equal(picture.headers.get('content-type'), 'image/svg+xml');
   assert.match(await picture.text(), /^<svg[^]*<\/svg>\n$/);
@@ -285,13 +288,13 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/nation/wales',
     '/organisation/a-trust',
     '/organisation/b-trust',
+    '/place',
     '/place/a-place',
     '/place/a-place/sources',
     '/place/a-place/the-barn',
     '/place/a-place/walk/the-lake',
     '/place/b-place',
     '/place/c-place',
-    '/places',
     '/places/3d',
     '/sources',
   ]);
@@ -497,6 +500,35 @@ test('data that is not there says so in JSON', async () => {
   assert.match((await ask('/other', files)).headers.get('content-type'), /html/);
 });
 
+test('a page that is not there offers what its address seems to be about', async () => {
+  const offered = async (path, files = listed) => {
+    const answer = await ask(path, files);
+    assert.deepEqual([answer.status, answer.headers.get('cache-control')], [404, 'no-store'], path);
+    const text = await answer.text();
+    assert.match(text, /data-status="404"/);
+    assert.match(text, /content="noindex"/);
+    assert.match(text, /action="\/search"/);
+    const [, after = ''] = text.split('Were you looking for');
+    return [...after.split('</main>')[0].matchAll(/<b><a href="([^"]+)"/g)].map(([, href]) => href);
+  };
+  assert.equal((await offered('/place/bryn-castel'))[0], '/place/b-place'); // misspelt
+  assert.equal((await offered('/castell-y-bryn'))[0], '/place/b-place'); // its other name
+  assert.equal((await offered('/places/mill/map'))[0], '/place/c-place'); // part of its name
+  assert.equal((await offered('/place/b-place/barn'))[0], '/place/b-place');
+  assert.equal((await offered('/nations/wales'))[0], '/nation/wales');
+  assert.equal((await offered('/organisations/b-trust'))[0], '/organisation/b-trust');
+  assert.deepEqual(await offered('/%E0%A4%A'), []); // not a real address
+  assert.deepEqual(await offered('/wp-admin'), []);
+  assert.match(await (await ask('/wp-admin', listed)).text(), /Places in 3D[^]*href="\/place\/a-place"/);
+  assert.deepEqual(await offered('/anything', {}), []); // nothing has been published
+  assert.doesNotMatch(await (await ask('/%3Cscript%3Ealert(1)', listed)).text(), /alert/);
+});
+
+test('a file that is not there gets a short answer', async () => {
+  for (const path of ['/wp-login.php', '/place/a-place/photo/8.webp', '/v/0123456789ab/js/main.js'])
+    assert.equal(await (await ask(path, listed)).text(), 'Not found\n');
+});
+
 test('only what is under places/ can be read', async () => {
   assert.equal((await ask('/published.json', { 'published.json': {} })).status, 404);
   assert.equal((await ask('/places/../published.json', { 'published.json': {} })).status, 404);
@@ -542,7 +574,7 @@ test('scripts and styles are kept for a year, but only at the address of this ve
     const old = await ask(path);
     assert.deepEqual([old.status, old.headers.get('cache-control')], [404, 'no-store']);
   }
-  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
+  for (const path of ['/', '/place', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
     const text = await (await ask(path, listed)).text();
     assert.doesNotMatch(text, /(src|href)="\/(js|css|lib)\//, path);
     for (const [, file] of text.matchAll(/"\/v\/[0-9a-f]+(\/[^"]+)"/g)) assert.ok(existsSync(site(file)), file);

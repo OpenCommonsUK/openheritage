@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "worn-grey-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.36, 0.33, 0.27, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Worn grey sandstone in thin courses of long blocks, with a buff one here and there, as in the gatehouse of Stirling Castle",
+        "paint": "worngreystone",
+        "metres_per_repeat": [3.6, 3.6]
+      }
+    }
+  ]
+}

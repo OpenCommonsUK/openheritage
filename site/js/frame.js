@@ -1,11 +1,19 @@
-// Which place this is, and where its files are.
-export const PLACE = decodeURIComponent(location.pathname.split('/')[2]); // openheritage.uk/place/clumber-park
+// Which place is on the map, and where its files are. There is none at /place until one is chosen.
+const [, page, slug] = location.pathname.split('/');
+export let PLACE = page === 'place' && slug ? decodeURIComponent(slug) : null; // openheritage.uk/place/clumber-park
 // Where "Suggest a fix" goes. A copy of the site that takes no suggestions can set it to null, which leaves the link out.
 export const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
 // On openheritage.uk the built files come straight from R2 at files.openheritage.uk, which worker/index.js says in the page.
 const { files, latest: told } = document.documentElement.dataset;
-const HOME = new URL(`/place/${encodeURIComponent(PLACE)}/`, files || location.origin);
+const homeOf = (place) => new URL(`/place/${encodeURIComponent(place)}/`, files || location.origin);
+let HOME = homeOf(PLACE);
 let latest = told && JSON.parse(told); // the folder that holds each kind of file, and its version, which is also in the page
+export function setPlace(place) {
+  if (place === PLACE) return;
+  PLACE = place;
+  HOME = homeOf(place);
+  latest = null;
+}
 export async function findLatest() {
   if (latest) return;
   const r = await fetch(new URL('latest.json', HOME));

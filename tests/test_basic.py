@@ -78,6 +78,18 @@ def test_a_building_that_the_survey_missed_is_assumed(survey):
     assert seen["height"] - seen["roof:height"] == pytest.approx(9)
 
 
+def test_a_tree_over_a_building_is_not_its_roof(survey):
+    """Its heights climb like a lean-to, and would make a wedge taller than the house beside it."""
+
+    def tree(x, y):
+        inside = (abs(x - 45) < 5) & (abs(y - 40) < 10)
+        return np.where(inside, 2.5 + (x - 40) * 1.2, 0)
+
+    (found,) = blocks(measure.building(outline(40, 30, 50, 50), {"building": "yes"}, survey(tree), {}))
+    assert found["source:height"] == "assumed"
+    assert found["height"] < 9
+
+
 def test_a_wing_that_the_survey_missed_is_as_high_as_the_rest(survey):
     shape = outline(40, 30, 50, 50).union(outline(50, 30, 75, 38))
     found = measure.building(shape, {"building": "church"}, survey(house), {})

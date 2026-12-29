@@ -34,7 +34,7 @@
 
 ## Optional
 
-- [Map of places](https://openheritage.uk/places): every place on a map, which needs JavaScript.
+- [Map of places](https://openheritage.uk/place): every place on a map, which needs JavaScript.
 - [Sources](https://openheritage.uk/sources): where the list came from, who to credit and the licence.
 - [Privacy](https://opencommons.uk/privacy): one privacy page for every OpenCommons site.
 - [Sitemap](https://openheritage.uk/sitemap.xml): every page.

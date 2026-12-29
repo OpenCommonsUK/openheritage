@@ -89,6 +89,10 @@
                 "maximum": 40,
                 "description": "About how many metres there are from one tree to the next."
               },
+              "fills_gaps": {
+                "type": "boolean",
+                "description": "Set to true for a thick wood that the survey did find, but where its trees are drawn too far apart. More are put between them, only where it measured leaves, and as high as it measured. The heights of the plants aren't used."
+              },
               "evidence": {
                 "$ref": "#/$defs/evidence",
                 "description": "How this is known, where it isn't the same as the evidence for all the woods."
