@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lane-gate",
+  "geometry": {"type": "Point", "coordinates": [-1.08041343, 53.96103096]},
+  "properties": {
+    "name": "Gate from the lane",
+    "ele": 16.55,
+    "description": "A brick wall with an iron gate, across the lane that comes to the churchyard from the west.",
+    "how": "Where it stands is from the end of the wall on OpenStreetMap. Its size and look are worked out from one photograph taken in the lane.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "lane-gate.scad", "turn": 49.9}
+}

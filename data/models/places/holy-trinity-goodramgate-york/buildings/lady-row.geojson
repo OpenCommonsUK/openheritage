@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lady-row",
+  "geometry": {"type": "Point", "coordinates": [-1.08006253, 53.96076942]},
+  "properties": {
+    "name": "Lady Row",
+    "group": "Buildings",
+    "osm": "w259373602;w468789689;w259740209;w259740213",
+    "listing": ["NHLE 1257710"],
+    "building": "terrace",
+    "wikidata": "Q17530622",
+    "start_date": "1316",
+    "ele": 15.7,
+    "description": "This row of small timber-framed houses was built on the edge of the churchyard in 1316, and the rents paid for a priest to say Mass in the church. It is the oldest row of its kind left in York, and has some of the earliest jettied houses in England, whose upper floor hangs out over the street. Numbers 60 and 62, at the north end, were largely rebuilt in the late 1700s.",
+    "how": "The length, eaves, ridges and chimney are measured from the laser survey. The doors, windows, shopfront and dormers on the street, from 64 to 72, are measured in four photographs. The order and kinds of the windows at the back, and those of 60 and 62, are from the listing, and where each one is there is partly a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "The back, and numbers 60 and 62, are from the listing", "sources": ["wikimedia-commons", "york-her"]},
+      "start_date": {"basis": "recorded", "sources": ["york-conservation-trust"], "others": [{"value": "1317", "sources": ["york-her"]}]}
+    },
+    "events": [{"date": "17XX", "what": "rebuilt", "note": "Part of numbers 60 and 62, late in the century", "sources": ["york-her"]}],
+    "view": {"center": [-1.08002, 53.96091], "zoom": 20.2, "pitch": 50, "bearing": -80},
+    "ground_view": {"center": [-1.08003668, 53.96088351], "zoom": 21.14, "pitch": 84, "bearing": -12},
+    "photos": ["commons-107216502", "commons-75172208", "commons-62085682", "commons-13216723"]
+  },
+  "model": {"file": "lady-row.scad", "turn": 82.0}
+}

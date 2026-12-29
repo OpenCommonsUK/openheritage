@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "paths",
+  "geometry": {"type": "Point", "coordinates": [-1.08041343, 53.96103096]},
+  "properties": {
+    "name": "Churchyard paths",
+    "ele": 16.05,
+    "description": "Paths of worn stone flags, from the gateway to the porch and round the west end of the church.",
+    "how": "The lines of the paths are from OpenStreetMap and the brightness of the laser survey, and their heights from its ground. The size of each flag is a guess from photographs.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "The size of each flag is a guess", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "paths.scad", "turn": 49.9}
+}

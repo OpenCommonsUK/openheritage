@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "74-goodramgate",
+  "geometry": {"type": "Point", "coordinates": [-1.08007748, 53.96075941]},
+  "properties": {
+    "name": "74 Goodramgate",
+    "osm": "w259373592",
+    "ele": 15.75,
+    "description": "The shop beside the churchyard gateway, with a dark blue front. Its long brick wall runs down one side of the passage.",
+    "how": "The outline, eaves and ridge are measured from the laser survey. The shopfront is from the edge of three photographs, and most of it is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Only the end of the shopfront beside the gateway is in a photograph", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "74-goodramgate.scad", "turn": 62}
+}

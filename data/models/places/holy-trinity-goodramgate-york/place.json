@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [460400, 452100],
+  "extent": [460200, 451900, 460600, 452300],
+  "core": [460200, 451900, 460600, 452300],
+  "sun": {"azimuth": 138, "altitude": 44},
+  "materials": {"walls": "brick", "roof": "roof_tiles"},
+  "view": {"center": [-1.080389, 53.96104], "zoom": 17.7, "pitch": 60, "bearing": -20},
+  "guide": ["church", "churchyard", "churchyard-gateway", "lady-row"],
+  "laser": {"survey": 2022, "flights": [2021]},
+  "sentinel": {
+    "spring": "S2C_30UXE_20260525_0_L2A",
+    "summer": "S2C_30UXE_20260813_0_L2A",
+    "autumn": "S2A_30UXE_20261014_0_L2A",
+    "winter": "S2C_30UXE_20260214_0_L2A"
+  }
+}
