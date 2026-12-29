@@ -5,7 +5,11 @@
   "evidence": {
     "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
     "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-    "rock": {"basis": "recorded", "sources": ["stirling-castle-statement"], "note": "The statement says dolerite, which is basalt that cooled more slowly."},
+    "rock": {
+      "basis": "recorded",
+      "sources": ["stirling-castle-statement"],
+      "note": "The statement says dolerite, which is between basalt and gabbro in how slowly it cooled. Photographs show rough, broken blocks, as in gabbro, and not the neat columns of basalt."
+    },
     "colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}
   },
   "features": [
@@ -25,7 +29,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#57493c"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#57493c"}
     },
     {
       "type": "Feature",
@@ -40,7 +44,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#57493c"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#57493c"}
     },
     {
       "type": "Feature",
@@ -54,7 +58,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#57493c"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#57493c"}
     },
     {
       "type": "Feature",
@@ -63,7 +67,7 @@
         "type": "Polygon",
         "coordinates": [[[-3.946736, 56.1212242], [-3.9460108, 56.1211997], [-3.9459844, 56.1216315], [-3.9467247, 56.1216378], [-3.946736, 56.1212242]]]
       },
-      "properties": {"kind": "cliff", "rock": "basalt", "colour": "#57493c"}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#57493c"}
     }
   ]
 }

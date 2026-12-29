@@ -28,7 +28,7 @@ module stack(from, to, base, top, stone) material(stone) {
 }
 
 STONE = "pink-limewash";
-TRIM = "stone";
+TRIM = "carved-dark-stone";
 module tower(at, r, eaves, top) translate([at[0], at[1], 0]) {
   material(STONE) cylinder(r = r, h = eaves, $fn = 24);
   material("slate") translate([0, 0, eaves - 0.05]) cylinder(r1 = r + 0.2, r2 = 0.05, h = top - eaves, $fn = 24);

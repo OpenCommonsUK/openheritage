@@ -38,6 +38,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Star Pyramid | [star-pyramid](buildings/star-pyramid.geojson) | [w147995925](https://www.openstreetmap.org/way/147995925), HES LB41126 |
 | Statue of Robert the Bruce | [robert-the-bruce-statue](buildings/robert-the-bruce-statue.geojson) | [n1776333200](https://www.openstreetmap.org/node/1776333200), HES LB41120, [Q56646417](https://www.wikidata.org/wiki/Q56646417) |
 | Tolbooth | [tolbooth](buildings/tolbooth.geojson) | [w136841155](https://www.openstreetmap.org/way/136841155), HES LB41110 |
+| Town wall | [town-wall](buildings/town-wall.geojson) | [w570484108](https://www.openstreetmap.org/way/570484108), HES SM1754 |
 | Wall of the Forework | [forework-wall](buildings/forework-wall.geojson) |  |
 | Way up to the gatehouse | [gatehouse-ramp](buildings/gatehouse-ramp.geojson) |  |
 

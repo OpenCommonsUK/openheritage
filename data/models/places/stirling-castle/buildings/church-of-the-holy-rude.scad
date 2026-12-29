@@ -28,7 +28,7 @@ module stack(from, to, base, top, stone) material(stone) {
 }
 
 STONE = "dark-stone";
-PINK = "pink-rubble";  // the crossing, which was rebuilt in the 1930s
+PINK = "pink-stone";  // the crossing, which was rebuilt in the 1930s
 // Openings of the body of the church are from commons-151330261, commons-113277623 and commons-151330258. Those of the north
 // side of the choir can't be seen on any of them, and are drawn like the south side's.
 // Dark glass behind stone bars, which cross each other in the head of the window
