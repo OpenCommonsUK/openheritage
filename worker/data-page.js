@@ -253,7 +253,6 @@ ${heading('mistake')}
 
   const main = `<h1>${title}</h1>
 <p class="lede">The data on this site is free to download and use, including commercially. There is no key and nothing to sign up for.</p>
-<p class="muted">${count(places.length)} places, ${count(modelled.length)} of them with a 3D model so far.${at ? ` Published ${long(at)}.` : ''}</p>
 <div class="ways">
 <section><h2>Get the list</h2>
 <p>Every place, with where it is, how old it is and who looks after it.</p>
