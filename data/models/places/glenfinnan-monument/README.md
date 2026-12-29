@@ -23,21 +23,21 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Glenfinnan Visitor Centre | [visitor-centre](buildings/visitor-centre.geojson) | [w302862057](https://www.openstreetmap.org/way/302862057) |
 | Glenfinnan War Memorial | [war-memorial](buildings/war-memorial.geojson) | [n3651261607](https://www.openstreetmap.org/node/3651261607), [Q114169425](https://www.wikidata.org/wiki/Q114169425) |
 | Jetty Hut | [jetty-hut](buildings/jetty-hut.geojson) | [w1512704448](https://www.openstreetmap.org/way/1512704448) |
-| Path to the monument | [monument-path](buildings/monument-path.geojson) | [w426104479](https://www.openstreetmap.org/way/426104479), [w404311367](https://www.openstreetmap.org/way/404311367), [w37003454](https://www.openstreetmap.org/way/37003454) |
+| Path to the monument | [monument-path](buildings/monument-path.geojson) | [w426104479](https://www.openstreetmap.org/way/426104479), [w37003454](https://www.openstreetmap.org/way/37003454) |
 | Post Office | [post-office](buildings/post-office.geojson) |  |
 | Railway east of the station | [railway-east](buildings/railway-east.geojson) |  |
 | Railway west of the station | [railway-west](buildings/railway-west.geojson) |  |
 | Railway west of the viaduct | [railway-by-the-viaduct](buildings/railway-by-the-viaduct.geojson) |  |
 | Road to the Isles | [main-road-east-2](buildings/main-road-east-2.geojson) |  |
-| Road to the Isles | [main-road-east-3](buildings/main-road-east-3.geojson) | [w185345675](https://www.openstreetmap.org/way/185345675), [w185345696](https://www.openstreetmap.org/way/185345696), [w314597566](https://www.openstreetmap.org/way/314597566) |
+| Road to the Isles | [main-road-east-3](buildings/main-road-east-3.geojson) |  |
 | Road to the Isles | [main-road-east-4](buildings/main-road-east-4.geojson) |  |
 | Road to the Isles | [main-road-east-5](buildings/main-road-east-5.geojson) | [w469897460](https://www.openstreetmap.org/way/469897460) |
 | Road to the Isles | [main-road-east](buildings/main-road-east.geojson) | [w23587283](https://www.openstreetmap.org/way/23587283), [w1388567370](https://www.openstreetmap.org/way/1388567370) |
 | Road to the Isles | [main-road-west-2](buildings/main-road-west-2.geojson) | [w200352828](https://www.openstreetmap.org/way/200352828), [w96769247](https://www.openstreetmap.org/way/96769247) |
 | Road to the Isles | [main-road-west-3](buildings/main-road-west-3.geojson) | [w60120390](https://www.openstreetmap.org/way/60120390) |
 | Road to the Isles | [main-road-west-4](buildings/main-road-west-4.geojson) |  |
-| Road to the Isles | [main-road-west](buildings/main-road-west.geojson) | [w96769252](https://www.openstreetmap.org/way/96769252), [w185345632](https://www.openstreetmap.org/way/185345632) |
-| Road to the Isles | [main-road](buildings/main-road.geojson) | [w426104468](https://www.openstreetmap.org/way/426104468), [w34714128](https://www.openstreetmap.org/way/34714128), [w426104469](https://www.openstreetmap.org/way/426104469) |
+| Road to the Isles | [main-road-west](buildings/main-road-west.geojson) | [w96769252](https://www.openstreetmap.org/way/96769252) |
+| Road to the Isles | [main-road](buildings/main-road.geojson) | [w426104468](https://www.openstreetmap.org/way/426104468), [w34714128](https://www.openstreetmap.org/way/34714128) |
 | Royal Observer Corps bunker | [royal-observer-corps-bunker](buildings/royal-observer-corps-bunker.geojson) | [w1512703831](https://www.openstreetmap.org/way/1512703831) |
 | Sleeping Car | [sleeping-car](buildings/sleeping-car.geojson) | [w404312803](https://www.openstreetmap.org/way/404312803) |
 | Station platforms | [station-platforms](buildings/station-platforms.geojson) | [w239118648](https://www.openstreetmap.org/way/239118648), [w239118649](https://www.openstreetmap.org/way/239118649), [w404312800](https://www.openstreetmap.org/way/404312800) |

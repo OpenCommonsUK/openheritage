@@ -5,7 +5,6 @@
   "geometry": {"type": "Point", "coordinates": [-5.41080883, 56.86278146]},
   "properties": {
     "name": "Road to the Isles",
-    "osm": "w185345675;w185345696;w314597566",
     "how": "The line is from OpenStreetMap. The width and the white lines are taken to be the same as in [the village](commons-131715718).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},

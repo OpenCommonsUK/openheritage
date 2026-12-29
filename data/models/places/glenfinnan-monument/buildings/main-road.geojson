@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-5.438445, 56.87156389]},
   "properties": {
     "name": "Road to the Isles",
-    "osm": "w426104468;w34714128;w426104469",
+    "osm": "w426104468;w34714128",
     "how": "The line is from OpenStreetMap. The width and the white lines are judged from photographs of [the road through the village](commons-131715718) and [the bend by the Prince's House](commons-106177485).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},

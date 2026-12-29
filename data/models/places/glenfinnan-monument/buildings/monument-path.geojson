@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-5.43697889, 56.86931018]},
   "properties": {
     "name": "Path to the monument",
-    "osm": "w426104479;w404311367;w37003454",
+    "osm": "w426104479;w37003454",
     "how": "The lines are from OpenStreetMap. Their widths, and that the path is grey and smooth, are judged from photographs of [the end by the visitor centre](commons-134370793) and [the whole path from the hill](commons-200557522).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
