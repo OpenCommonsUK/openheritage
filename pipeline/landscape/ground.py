@@ -68,7 +68,7 @@ def run(job):
                 photo = _without_waves(photo, survey["ground"], job.settings["sea"], size)
             shown = shown * (1 - wood)  # it shows the tops of trees, not what is under them
             painted = painted * (1 - shown) + photo * shown
-        earth = painted
+        earth, bare = painted, cliffs.leafless(job.place, painted, box, size)
         if cliffs.of(job.place):
             earth = cliffs.soil(job.place, painted, box, size)
             painted = cliffs.paint(job.place, earth, survey["ground"], box, size)
@@ -77,7 +77,7 @@ def run(job):
         crowns = smooth_canopy(survey["canopy"])
         shape = survey
         if rock := job.settings.get("crags"):
-            painted, lumps = rough(painted, survey["ground"], wood, water, rock, _roads(laid, osm, box, size), size)
+            painted, lumps = rough(painted, survey["ground"], wood, water, rock, _roads(laid, osm, box, size), bare, size)
             shape = survey | {"ground": survey["ground"] + lumps}
         lit = _lit(painted, shape, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
@@ -92,11 +92,13 @@ def run(job):
         np.savez(job.work / f"garden-{garden.name}.npz", picture=as_bytes(picture), shown=as_bytes(shown))
 
 
-def rough(picture, ground, wood, water, rock, kept, size):
+def rough(picture, ground, wood, water, rock, kept, shore, size):
     """The ground of a rough hillside, and how far its lumps stand out of it in metres, for the light.
 
     From space, a hillside of crags, rushes and heather is one soft green. Rock is drawn where it is steep, broken up at
-    random, and the grass is as patchy as in photographs. So where each crag and patch is, is a guess.
+    random, and the grass is as patchy as in photographs. So where each crag and patch is, is a guess. `shore` is how much
+    of each cell is bare rock in a colour of its own, such as a shore that the tide covers. That has no grass on it, and is
+    broken up all over, apart from flat sand.
     """
     shape = ground.shape
     down, right = np.gradient(ndimage.gaussian_filter(ground, 4 / size), size)
@@ -112,15 +114,18 @@ def rough(picture, ground, wood, water, rock, kept, size):
     bright = np.maximum(picture.mean(0), 1e-3)
     hue, open_hill = picture / bright, (open_ground > 0.9) & (slope > CRAGGY[0] / 2)
     usual = np.median(hue[:, open_hill][:, ::50], 1)[:, None, None] if open_hill.any() else hue
-    drawn_in = 0.65 * open_ground
+    grassy = open_ground * (1 - shore)
+    drawn_in = 0.65 * grassy
     picture = bright * (hue * (1 - drawn_in) + usual * drawn_in)
     patches = 0.45 * large + 0.55 * middling + 0.45 * small
-    grass = picture * (1 + 0.07 * patches * open_ground)
+    grass = picture * (1 + 0.07 * patches * grassy)
     for tone, much in ((RUSHES, 0.34 * (patches - 0.3).clip(0, 1)), (HEATHER, 0.42 * (-patches - 0.4).clip(0, 1))):
-        much = much * open_ground
+        much = much * grassy
         grass = grass * (1 - much) + colour(tone) * much
     stone = colour(cliffs.COLOURS[rock]) * (0.92 + 0.13 * small + 0.08 * middling)
-    lumps = shown * (1.1 * middling + 0.45 * small) + 0.05 * small * open_ground
+    broken = shore * open_ground * ((slope - 1.5) / 4).clip(0, 1)
+    grass = grass * (1 + broken * (0.16 * middling + 0.2 * small).clip(-0.6, 0.6))
+    lumps = np.maximum(shown, 0.6 * broken) * (1.1 * middling + 0.45 * small) + 0.05 * small * open_ground
     return grass * (1 - 0.85 * shown) + stone * 0.85 * shown, lumps
 
 
