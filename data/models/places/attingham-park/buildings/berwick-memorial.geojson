@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "berwick-memorial",
+  "geometry": {"type": "Point", "coordinates": [-2.65854943, 52.6900561]},
+  "properties": {
+    "name": "Berwick Memorial",
+    "how": "Its place and height are measured by [laser](environment-agency-lidar), and its shape is from [a photograph of the memorial among its bushes](commons-126827523).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The two sides away from the camera, drawn like the others, and which way it faces. The inscriptions are left out"
+      },
+      "description": {"basis": "recorded", "sources": ["national-trust-heritage-records"]},
+      "start_date": {"basis": "recorded", "sources": ["national-trust-heritage-records"]}
+    },
+    "ele": 55.16,
+    "group": "Buildings",
+    "description": "A stone monument to Thomas, the 8th Lord Berwick, who left Attingham to the National Trust. It was put up in 1947. He was fond of the deer and fed them every day in winter. His ashes are here, with those of his wife, Teresa, who died in 1972.",
+    "photos": ["commons-126827523"],
+    "view": {"center": [-2.65854943, 52.6900561], "zoom": 20.6, "pitch": 70, "bearing": 45},
+    "osm": "n516071002",
+    "start_date": "1947"
+  },
+  "model": {"file": "berwick-memorial.scad", "turn": -15.0}
+}

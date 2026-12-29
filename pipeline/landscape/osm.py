@@ -89,7 +89,7 @@ class Osm:
         its width. Where a line runs over other water, that is what is drawn, because water can be seen through."""
         names = settings.get("water", [])
         names = [{"osm": name} if isinstance(name, str) else name for name in ([names] if isinstance(names, str) else names)]
-        found = [(self.area(name["osm"]), name.get("level")) for name in names if "width" not in name]
+        found = [(self._under_piers(self.area(name["osm"])), name.get("level")) for name in names if "width" not in name]
         for name in names:
             if "width" in name:
                 line = LineString(self.line(name["osm"])).buffer(name["width"] / 2)
@@ -97,13 +97,20 @@ class Osm:
         found = [(shape.intersection(rectangle(*box)), level) for shape, level in found]
         return [(shape, level) for shape, level in found if not shape.is_empty]
 
+    def _under_piers(self, shape):
+        """A lake with the water under its piers too, because some mappers take the shore round the outside of a pier."""
+        piers = [self.line(name) for name in self.ways if self.tags[name].get("man_made") == "pier" and not self.closed(name)]
+        piers = [LineString(line).buffer(2.5, cap_style="flat") for line in piers]
+        near = [pier for pier in piers if pier.intersects(shape)]
+        return unary_union([shape, *(pier.intersection(shape.buffer(2)) for pier in near)]) if near else shape
+
     def water(self):
         """Lakes, ponds and rivers. A river that is only mapped as a line is drawn 4.4 m wide."""
         found = {}
         for name in (*self.ways, *self.members):
             tags = self.tags[name]
             if tags.get("natural") == "water":
-                found[name] = self.area(name)
+                found[name] = self._under_piers(self.area(name))
             elif tags.get("waterway") == "river" and name[0] == "w":
                 found[name] = LineString(self.line(name)).buffer(2.2)
         return {name: shape for name, shape in found.items() if not shape.is_empty}

@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wall-by-hampton-court-green",
+  "geometry": {"type": "Point", "coordinates": [-0.34023352, 51.40727756]},
+  "properties": {
+    "name": "Wall by Hampton Court Green",
+    "ele": 9.35,
+    "description": "The old brick walls round the palace gardens. Many go back to the Tudor gardens and tiltyard, and have been repaired ever since.",
+    "how": "From OpenStreetMap: the lines. From the [laser survey](environment-agency-lidar): the ground and the heights. From photographs: the brick.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Doorways and buttresses are left out"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "osm": "w848064827"
+  },
+  "model": {"file": "wall-by-hampton-court-green.scad", "turn": -8.6}
+}

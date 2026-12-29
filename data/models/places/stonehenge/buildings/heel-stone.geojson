@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "heel-stone",
+  "geometry": {"type": "Point", "coordinates": [-1.82531141, 51.1792958]},
+  "properties": {
+    "name": "Heel Stone",
+    "group": "Landscape",
+    "osm": "w133262440",
+    "listing": ["NHLE 1010140"],
+    "historic": "stone",
+    "start_date": "-2500~",
+    "ele": 100.58,
+    "description": "A rough block of sarsen that nobody shaped, 4.7 m high, standing alone where the Avenue reaches the monument. It leans towards the circle by about 27 degrees. Seen from the centre of the circle at midsummer, the sun rises close to it. Another stone once stood beside it, on the other side of the line of the sunrise.",
+    "how": "Its outline is taken from two photographs, [from the south-east](commons-60716464) and [from the south-west](commons-47249895). It is put in place by the thirteen points of the [laser survey of 2021](environment-agency-lidar) on it, which are 12 cm from it on average, and made as tall as its published height.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikipedia"],
+        "note": "Thirteen laser points, and its published thickness and girth"
+      },
+      "heights": {"basis": "recorded", "sources": ["wikipedia", "environment-agency-lidar"], "note": "The highest laser point is 4.3 m up"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "[The crack](commons-47249895) and [the larger holes](commons-60716464) are placed from photographs. The small bumps are made up"
+      },
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "The page gives about 2500 BC for the sarsens"},
+      "description": {"basis": "recorded", "sources": ["stones-of-stonehenge", "wikipedia"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-47249895", "commons-60716464", "commons-61156940", "commons-173250749", "commons-159559567"],
+    "view": {"center": [-1.82531141, 51.1792958], "zoom": 20, "pitch": 66, "bearing": -60}
+  },
+  "model": {"file": "heel-stone.glb"}
+}

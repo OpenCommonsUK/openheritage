@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "almshouses",
+  "geometry": {"type": "Point", "coordinates": [-1.47988897, 52.81245819]},
+  "properties": {
+    "name": "Harpur Almshouses",
+    "group": "Buildings",
+    "osm": "w1431103744",
+    "listing": ["NHLE 1203341"],
+    "building": "terrace",
+    "start_date": "1772",
+    "ele": 105.0,
+    "description": "A row of seven almshouses from 1772, in brick with a small stone-edged gable in the middle.",
+    "how": "The plan and the heights are measured from the laser survey. The [front](commons-126226530), with its small gable, is drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back. The front is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-126226530"],
+    "view": {"center": [-1.47988897, 52.81245819], "zoom": 18.8, "pitch": 62, "bearing": 70}
+  },
+  "model": {"file": "almshouses.scad", "turn": -89.7}
+}

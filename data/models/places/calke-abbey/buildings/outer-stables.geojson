@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "outer-stables",
+  "geometry": {"type": "Point", "coordinates": [-1.45745, 52.80063392]},
+  "properties": {
+    "name": "Outer stables",
+    "group": "Buildings",
+    "osm": "w171562473",
+    "listing": ["NHLE 1376653"],
+    "building": "stable",
+    "start_date": "18XX",
+    "ele": 97.0,
+    "description": "A second yard of the early 19th century, with stables either side of a taller block that was a smithy below and a dovecote above.",
+    "how": "The plan and the heights are measured from the laser survey. The [doors and windows on the side of the yard](commons-201869749) and the [white lanterns](commons-131791881) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The sides that face away from the yard. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-201869749", "commons-116986104", "commons-131791881"],
+    "view": {"center": [-1.4572515, 52.80067086], "zoom": 18.4, "pitch": 60, "bearing": -10}
+  },
+  "model": {"file": "outer-stables.scad", "turn": 17.5}
+}

@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cromwells-castle",
+  "geometry": {"type": "Point", "coordinates": [-6.34953415, 49.96223694]},
+  "properties": {
+    "name": "Cromwell's Castle",
+    "group": "Buildings",
+    "osm": "w232576709",
+    "listing": ["NHLE 1013275", "NHLE 1141198"],
+    "historic": "castle",
+    "start_date": "1651/1652",
+    "description": "A round granite gun tower standing in the sea on the rocks at the foot of Castle Down. Robert Blake built it for Parliament in 1651 and 1652, just after taking Scilly from the Royalists, partly with stone from King Charles's Castle on the hill above. Its guns were low enough to hit ships in the channel, which those of the older castle were not. The way in was once a door high on the south side, up wooden stairs. The wide platform towards the sea, with its low wall, was added in about 1740 for six more guns.",
+    "how": "The tower, its parapet, the stair turret, the platform and the two guns are measured from the laser survey of 2020. The [gunports](commons-114053689), the [doorways and the outside stairs](commons-122408751), the [railing](commons-106643024), the [guns' carriages](commons-106643011) and the stones that stand out of the walls are from photographs.",
+    "events": [{"date": "1739/1740~", "what": "extended", "note": "The lower gun platform, with a guardroom and a latrine", "sources": ["english-heritage"]}],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]}
+    },
+    "photos": ["commons-122408751", "commons-138293816", "commons-138293761", "commons-115830376", "commons-106643024", "commons-106643011"],
+    "ele": 6.0,
+    "view": {"center": [-6.34953415, 49.96223694], "zoom": 18.9, "pitch": 70, "bearing": 55}
+  },
+  "model": {"file": "cromwells-castle.scad", "turn": 0}
+}

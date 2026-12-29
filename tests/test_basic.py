@@ -1,6 +1,7 @@
 """The basic version of a place: choosing its survey and pictures, and measuring its ordinary buildings."""
 
 import json
+import shutil
 import struct
 from datetime import date
 from types import SimpleNamespace
@@ -14,6 +15,8 @@ from pipeline import basic, schema, start
 from pipeline.geo import BRITISH
 from pipeline.landscape import fetch, measure, openmap, scenes
 from pipeline.landscape.heights import write_tif
+from pipeline.place import Place
+from pipeline.scene import Scene
 from pipeline.survey_shapes import BARRIERS
 from pipeline.survey_shapes import building as drawn
 
@@ -382,3 +385,21 @@ def test_only_buildings_missing_from_openstreetmap_come_from_ordnance_survey(sur
     assert measure._seen(here["os-1-1"], seen) and not measure._seen(here["os-1-1"], unseen)
     assert not measure._seen(outline(40, 30, 43, 33), seen)  # 8 m high and 3 m wide
     assert measure._feature(BRITISH, *seen[0])["properties"]["openmap_local"] == "os-1-1"
+
+
+def test_a_building_that_is_not_on_openstreetmap_stands_where_it_is_told_to(clumber, tmp_path):
+    folder = tmp_path / "clumber-park"
+    shutil.copytree(clumber[0].folder, folder)
+    start.start_building(Place(folder), "ice-house", at=(53.2650, -1.0600), ground=36)
+    made = json.loads((folder / "buildings" / "ice-house.geojson").read_text())
+    assert made["geometry"]["coordinates"] == pytest.approx([-1.06, 53.265], abs=1e-6)
+    assert made["properties"]["evidence"]["position"] == {"basis": "guess"}
+
+
+def test_a_hedge_that_a_building_file_draws_is_not_drawn_twice(clumber):
+    place = clumber[0]
+    ids = {f["properties"].get("osm") for f in place.barriers} - {None}
+    one = sorted(ids)[0]
+    drawn = Scene(SimpleNamespace(**{**vars(place), "grid": place.grid, "barriers": place.barriers, "replaced": {one}}))
+    drawn.barriers()
+    assert one not in drawn.mesh.ids and ids - {one} <= set(drawn.mesh.ids)

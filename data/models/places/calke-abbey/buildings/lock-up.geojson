@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lock-up",
+  "geometry": {"type": "Point", "coordinates": [-1.4798814, 52.81158672]},
+  "properties": {
+    "name": "Ticknall Lock-Up",
+    "group": "Buildings",
+    "osm": "w1341957304;w1341957302;w1341957303",
+    "listing": ["NHLE 1096445"],
+    "building": "prison",
+    "start_date": "1775~",
+    "ele": 100.73,
+    "description": "Somebody arrested in Ticknall spent the night in here. The village lock-up is an eight-sided brick cell of the late 18th century, under a tall brick spire.",
+    "how": "The width is from its outline on OpenStreetMap. The [spire, the door](commons-148341059) and the heights are worked out from photographs, because [a tall evergreen](commons-163545199) hides it from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Worked out from a photograph, with a door of the usual height", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The back, which ivy hides", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-163545199", "commons-148341059"],
+    "view": {"center": [-1.4798814, 52.81158672], "zoom": 21, "pitch": 74, "bearing": 22}
+  },
+  "model": {"file": "lock-up.scad", "turn": 1.5}
+}

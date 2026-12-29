@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "station-stone-91",
+  "geometry": {"type": "Point", "coordinates": [-1.82560372, 51.17866727]},
+  "properties": {
+    "name": "East Station Stone",
+    "group": "Landscape",
+    "osm": "w377365047",
+    "listing": ["NHLE 1010140"],
+    "historic": "stone",
+    "start_date": "-2500~",
+    "ele": 101.64,
+    "description": "A rough sarsen, Stone 91, that leans down against the bank. The four Station Stones stood at the corners of a rectangle just inside the bank. Its short sides point to the midsummer sunrise and midwinter sunset. Two of the stones are left.",
+    "how": "Its outline is from OpenStreetMap, moved to fit the [laser survey of 2021](environment-agency-lidar), which has three points on it. Its lumps are made up.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The surface is made up"},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "The page gives about 2500 BC for the sarsens"},
+      "description": {"basis": "recorded", "sources": ["stones-of-stonehenge", "english-heritage-history"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "view": {"center": [-1.82560372, 51.17866727], "zoom": 20.2, "pitch": 62, "bearing": -60}
+  },
+  "model": {"file": "station-stone-91.glb"}
+}

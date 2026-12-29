@@ -24,6 +24,7 @@ from functools import cache
 from pathlib import Path
 
 from .place import PLACES, ROOT, SHARED, Place, history_corrections, organisations, places, shared_sources
+from .scene import TOWN
 
 HERE = Path(__file__).parent
 LANDSCAPE = HERE / "landscape"
@@ -33,17 +34,13 @@ MADE_WITH = (HERE / "geo.py", HERE / "scene.py", HERE / "survey_shapes.py", ROOT
 NOT_IN_LANDSCAPE = {"$schema", "format", "view", "guide", "materials", "photos"}
 WORD = re.compile(rb"[a-z0-9]+(?:-[a-z0-9]+)*")
 MATERIALS_LIST = "materials.scad"  # names every material, so it says nothing about which are used
-# What the map is drawn from in every place, and what opens it to see that it is still drawn. Every shared material counts,
-# also one that no place uses yet, because the models of each place name them all
-DRAWN_WITH = (
-    "site/index.html",
-    "site/js",
-    "site/css",
-    "site/lib",
-    "data/models/shared",
-    "pipeline/opens.py",
-    "pipeline/camera.py",
-)
+MAP = ("site/index.html", "site/lib")  # what the map of every place starts from. `map_code` finds the rest
+OPENS = ("pipeline/opens.py", "pipeline/camera.py")  # what opens it to see that it is still drawn
+SITE_FILE = re.compile(r"[\w-]+\.(?:js|css)\b")
+# What the models of every place are drawn from. A new material counts before any place uses it, because they all name it
+LIBRARY = ("data/models/shared/materials", "data/models/shared/parts", "data/models/shared/shapes")
+PLANTS = "data/models/shared/plants"
+SAMPLE = 5  # places to open when something that every map is drawn with is different
 SHARE = 120  # seconds of work that are worth a computer of their own
 MOST_SHARES = 10
 
@@ -51,15 +48,18 @@ MOST_SHARES = 10
 # Fingerprints
 
 
-def model(slug):
-    """What a place's models and data files are made from: everything that `build` reads, and the code it uses."""
+def model(slug, grown=()):
+    """What a place's models and data files are made from: everything that `build` reads, and the code it uses.
+
+    `grown` names the plants in its landscape, which only publish.py knows.
+    """
     place = Place(PLACES / slug)
     known, used = shared_sources(), [source["name"] for source in _sources(place)]
     return fingerprint(
         code("build.py"),
         [ROOT / "requirements.txt"],
         [path for path in _files(place.folder) if path.suffix != ".md"],
-        sorted(shared(slug)),
+        sorted(shared(slug, grown)),
         place.facts,
         [organisations().get(name) for name in place.facts["properties"]["organisations"]],
         [known.get(name) for name in used],
@@ -111,12 +111,13 @@ def landscape_code():
 
 
 @cache
-def tools(kind):
-    """The code that makes landscapes, or photographs, and the plants that trees are drawn as."""
+def tools(kind, slug=None):
+    """The code that makes landscapes, or photographs, and the plants that the code names, or the place if there is one."""
     if kind == "photo":
         return fingerprint([LANDSCAPE / "photos.py"])
     made_with = landscape_code()
-    return fingerprint(made_with, MADE_WITH, sorted((SHARED / "plants").rglob("*.json")))
+    named = _words(*made_with) | (_words(*_files(PLACES / slug)) if slug else set())
+    return fingerprint(made_with, MADE_WITH, _named("plants", named))
 
 
 WRITTEN = {"landscape": landscape, "photo": photo}
@@ -191,26 +192,28 @@ def _words(*paths):
     return {word.decode() for path in paths for word in WORD.findall(path.read_bytes())}
 
 
-def shared(slug):
+def _named(kind, names):
+    """The files of the shared plants or materials that have one of these names."""
+    return [path for folder in sorted((SHARED / kind).iterdir()) if folder.name in names for path in _files(folder)]
+
+
+def shared(slug, grown=()):
     """The files in data/models/shared that a place uses.
 
-    A material or part counts if its name is written anywhere in the place's files, in the code that draws or in another
-    part that counts. So a new one leaves every other place alone, and a change to one reaches every place that uses it.
-    Any tree can be any plant, so they all count.
+    A material, part or plant counts if its name is written anywhere in the place's files, in the code that draws or in
+    another part that counts. So a new one leaves every other place alone, and a change to one reaches every place that uses
+    it. Trees can also be plants that nobody named, because surveys and OpenStreetMap say what many are. Those are `grown`.
     """
     library = [path for path in sorted((SHARED / "shapes").glob("*.scad")) if path.name != MATERIALS_LIST]
     named = set(_words(*(path for path in code("build.py") if path.suffix == ".py"), *library)) | _words(*_files(PLACES / slug))
-    found = {*library, *_files(SHARED / "plants")}
+    found = set(library)
     parts = {folder.name: _files(folder) for folder in (SHARED / "parts").iterdir() if folder.is_dir()}
     while used := named & set(parts):
         for name in used:
             files = parts.pop(name)
             found.update(files)
             named |= _words(*files)
-    for folder in (SHARED / "materials").iterdir():
-        if folder.name in named:
-            found.update(_files(folder))
-    return found
+    return found | {*_named("materials", named), *_named("plants", named | set(grown))}
 
 
 # What a pull request changes
@@ -221,19 +224,41 @@ def fingerprints():
     return {"places": {slug: checked(slug) for slug in places()}, "tools": {kind: tools(kind) for kind in WRITTEN}}
 
 
+def map_code():
+    """The files that the map is drawn with, from its page on: every script and style that one of them has the name of.
+
+    So it leaves out those that only the other pages of the site use, such as page.css.
+    """
+    known = {path.name: path for folder in ("js", "css") for path in (ROOT / "site" / folder).iterdir()}
+    found, waiting = set(), [ROOT / "site/index.html"]
+    while waiting:
+        for name in SITE_FILE.findall(waiting.pop().read_text(encoding="utf-8")):
+            if name in known and known[name] not in found:
+                found.add(known[name])
+                waiting.append(known[name])
+    return sorted(path.relative_to(ROOT).as_posix() for path in found)
+
+
 def since(revision):
     """What to check again after the changes since a git revision, by working out its fingerprints too."""
     now = fingerprints()
     before = _at(revision)
-    files = _git("diff", "--name-only", revision, "HEAD", "--", PLACES.relative_to(ROOT).as_posix()).splitlines()
+
+    def different(*paths, only="ACDMRT"):
+        return _git("diff", "--name-only", f"--diff-filter={only}", revision, "HEAD", "--", *paths).splitlines()
+
+    files = different(PLACES.relative_to(ROOT).as_posix())
     own = {Path(name).relative_to(PLACES.relative_to(ROOT)).parts[0] for name in files} & set(places())
     builds = [path.relative_to(ROOT).as_posix() for path in code("build.py")]
     slugs = [slug for slug, each in now["places"].items() if before["places"].get(slug) != each]
+    site = bool(different(*MAP, *OPENS, *map_code()))
+    drawn = site or different(*LIBRARY, *builds) or different(PLANTS, only="CDMRT")  # nothing draws a plant that is new
     return {
         "own": [slug for slug in slugs if slug in own],  # its own files are different, so its ids need looking up again
         "others": [slug for slug in slugs if slug not in own],  # something that it shares is different
-        "landscape": smallest() if before["tools"] != now["tools"] else "",
-        "maps": places() if _git("diff", "--name-only", revision, "HEAD", "--", *DRAWN_WITH, *builds) else sorted(own),
+        "tools": [kind for kind in WRITTEN if before["tools"].get(kind) != now["tools"][kind]],
+        "maps": sorted(own | set(varied(places()))) if drawn else sorted(own),
+        "site": site,
     }
 
 
@@ -258,6 +283,41 @@ def smallest():
         return (east - west) * (north - south)
 
     return min(places(), key=area, default="")
+
+
+def varied(slugs, most=SAMPLE):
+    """The place with the most to draw, and a few that add every other kind of thing the map can draw, or as many as fit."""
+    left = {slug: _kinds(slug) for slug in sorted(slugs)}
+    chosen, seen, best = [], set(), max(left, key=seconds, default=None)
+    while best and len(chosen) < most:
+        chosen.append(best)
+        seen |= left.pop(best)
+        more = [slug for slug in left if left[slug] - seen]
+        best = max(more, key=lambda slug: (len(left[slug] - seen), -seconds(slug)), default=None)
+    return sorted(chosen)
+
+
+def _kinds(slug):
+    """The kinds of thing that a place has, which are drawn in different ways."""
+    place = Place(PLACES / slug)
+    try:
+        has = {
+            "sea": "sea" in place.settings,
+            "water": place.settings.get("water"),
+            "walks": place.settings.get("walks"),
+            "gardens": _files(place.folder / "gardens"),
+            "former buildings": any(building.former for building in place.buildings),
+            "rooms": any(building.rooms for building in place.buildings),
+            "paving": any(building.lies_on_ground for building in place.buildings),
+            "in a slope": any(building.holds_ground for building in place.buildings),
+            "measured buildings": place.surveyed,
+            "a town": len(place.surveyed) > TOWN,
+            "wildlife": place.wildlife,
+            **{name: getattr(place, name) for name in ("barriers", "furniture", "rocks", "woods")},
+        }
+    except (ValueError, KeyError, TypeError, AttributeError, OSError):  # a file is broken, which the check explains
+        return set()
+    return {f"on {place.settings.get('crs')}", *(kind for kind, there in has.items() if there)}
 
 
 def in_turn(slugs, most=MOST_SHARES):

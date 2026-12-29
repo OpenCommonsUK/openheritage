@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stable-block",
+  "geometry": {"type": "Point", "coordinates": [-2.669929, 52.68584582]},
+  "properties": {
+    "name": "Stable Block",
+    "osm": "r385197",
+    "building": "yes",
+    "ele": 53.8,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The rest is from photographs of [the yard with its archway](commons-159593160), [the arcade in the yard](commons-164051046) and [the stone pavilion by the drive](commons-148904511).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The south, north and east outsides, which are drawn without windows, and the southern half of the west front, drawn like the northern half. The rest is from [photographs of the yard](commons-164051046)"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1176848"],
+    "start_date": "1785~",
+    "description": "Four ranges of red brick round a yard, with a square pavilion at each corner. George Steuart designed them at the same time as the house. They now hold the visitor reception, the shop and the Carriage House Cafe.",
+    "photos": ["commons-159593160", "commons-148904511", "commons-164051046"],
+    "view": {"center": [-2.66991366, 52.68580995], "zoom": 17.9, "pitch": 62, "bearing": 353}
+  },
+  "model": {"file": "stable-block.scad", "turn": -7.257}
+}

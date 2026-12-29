@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "village-road",
+  "geometry": {"type": "Point", "coordinates": [-1.47653588, 52.81195801]},
+  "properties": {
+    "name": "Roads through Ticknall",
+    "building": "no",
+    "ele": 97.1,
+    "how": "The lines are from OpenStreetMap and the heights from the laser survey. The [surface and the white dashes](commons-124802607) are from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How wide the roads are, which is judged from photographs", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The surface where no photograph shows it", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "village-road.scad", "turn": 0, "lies_on_ground": true}
+}

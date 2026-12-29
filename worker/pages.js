@@ -2,7 +2,7 @@
 import { listing } from '../site/js/credits.js';
 import { versioned } from './files.js';
 import { PAGE, byName, inNation, lookedAfterBy, near, otherNames, search, slugOf } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, layout, link, position, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -12,6 +12,7 @@ const placeLink = (place) =>
   `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
 const icon = (id) => `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" />`; // docs/logos.md
 const BADGE = '<span class="badge">3D model</span>';
+const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
 const UK = ['england', 'scotland', 'wales', 'northern-ireland'];
 
 const inOthers = (place) =>
@@ -51,7 +52,6 @@ function paged(places, url, without, aged) {
 
 const jsonLd = (value) =>
   `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
-const data = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
 
 // Places with a model, and the pictures of those that have one in site/img/places/, whose ids are in `pictures`.
 const models = (places, pictures) => `<ul class="modelled">
@@ -90,7 +90,7 @@ export function home(all, bar, picked, pictures) {
   ${modelled > picked.length ? `<p><a href="/places/3d">See all ${many(modelled)} in 3D</a></p>` : ''}
 </div>
 <aside class="stats-column">
-  <a class="small-map" href="/place">
+  <a class="small-map" href="/places">
     <img src="/places.svg" alt="Map of the UK with a dot for every place" width="362" height="700" />
     <span>See all ${many(places.length)} on the map</span>
   </a>
@@ -100,10 +100,11 @@ export function home(all, bar, picked, pictures) {
     <p>Most places have no 3D model yet. You can make one with an AI agent, or correct what is here.</p>
     <p><a href="/contribute">How to contribute</a></p>
   </div>
+  <p class="under-invite"><a href="/contributors">Contributors</a></p>
 </aside>
 </div>`;
   const head =
-    about('/', 'OpenHeritage', description, '/places.geojson') +
+    about('/', TITLE, description, '/places.geojson') +
     jsonLd({
       '@type': 'WebSite',
       '@id': `${SITE}/#website`,
@@ -118,7 +119,7 @@ export function home(all, bar, picked, pictures) {
         url: 'https://opencommons.uk/',
       },
     });
-  return layout({ title: 'OpenHeritage', description, head, bar, main, home: true });
+  return layout({ title: TITLE, description, head, bar, main, home: true });
 }
 
 // Every place that has a 3D model. The front page only has room for a few of them.
@@ -128,7 +129,7 @@ export function inThreeD(all, bar, url) {
   const description = `${many(modelled.length)} across the UK with a 3D model, and what each one is.`;
   const main = `${breadcrumb([])}
 <h1>${title}</h1>
-<p>${many(modelled.length)}. <a href="/place">See every place on the map</a></p>
+<p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
 ${paged(modelled, url, '3d')}`;
   const head = about('/places/3d', title, description, '/places.geojson');
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
@@ -183,7 +184,7 @@ ${models(picked, pictures)}`
 <h1>${title}</h1>
 <p class="lede">Nothing stands at this address. The link may be wrong, or the page may have moved.</p>
 ${searchBox('Search places')}
-<p>Or see <a href="/place">every place on the map</a>, or go to the <a href="/">front page</a>.</p>
+<p>Or see <a href="/places">every place on the map</a>, or go to the <a href="/">front page</a>.</p>
 ${offered}`;
   return layout({
     title: `${title} - OpenHeritage`,
@@ -257,12 +258,12 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
-<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/place?${escaped(seen)}">See them on the map</a></p>
+<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
 ${showing.length > 1 ? sortForm : ''}
 </div>
 ${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
 ${paged([...showing].sort(SORTS[sort][1]), url, part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
-${data(`${path}.json`)}`;
+${jsonLink(`${path}.json`)}`;
   return layout({
     title: `${it.name} - OpenHeritage`,
     description,
@@ -315,11 +316,11 @@ export function facts(all, bar, place) {
 <h1>${escaped(place.name)}</h1>
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
-<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/place?place=${place.id}">see it on the map</a></p>
+<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map</a></p>
 <dl class="facts">
   ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
 </dl>
-${data(`${path}.json`)}`;
+${jsonLink(`${path}.json`)}`;
   const [longitude, latitude] = place.at;
   const geo = { latitude, longitude };
   const head =

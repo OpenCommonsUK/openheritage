@@ -105,7 +105,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     unmapped = osm_id and osm_id.startswith("os-")
     if osm_id:
         tags, elements = _from_openstreetmap(place, osm_id)
-    if surveyed := osm_id not in place.replaced and place.survey_of(osm_id):
+    if surveyed := osm_id and osm_id not in place.replaced and place.survey_of(osm_id):
         zero, ground, model = _from_survey(surveyed, place.grid)
         how, laser = ("Shape and heights from the laser survey.", _known("measured", _survey_of(place)))
         evidence = {"position": laser, "outline": laser, "heights": laser, "details": {"basis": "guess"}}

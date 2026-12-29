@@ -33,6 +33,8 @@ API = f"https://api.github.com/repos/{REPOSITORY}"
 FILES = "https://files.openheritage.uk"
 NAME = "history.json"
 HEADING = "For its history page"  # in .github/pull_request_template.md
+# What a pull request says there when nobody could see a difference, such as "Nothing that a visitor can see is different."
+NOTHING = re.compile(r"Nothing(?:$|[.,:;]| (?:that )?(?:a )?visitors?\b)", re.IGNORECASE)
 MOST_WORDS = 300  # letters in what an entry says
 MERGED = re.compile(r"^Merge pull request #(\d+) |\(#(\d+)\)$")
 # Only pictures at an address with a commit in it, which is how `screenshots --send` puts them there. What is at such an
@@ -59,14 +61,16 @@ def write(folder, place, before, remade):
     corrections = history_corrections(place.slug)
     known = {entry["id"]: entry for entry in (before or {}).get("entries", [])}
     now = _git("rev-parse", "HEAD")
+    own = [PLACES / slug for slug in (place.slug, *place.facts["properties"].get("old_ids", []))]
     new = []
-    for commit in commits("HEAD", [PLACES / slug for slug in (place.slug, *place.facts["properties"].get("old_ids", []))]):
+    for commit in commits("HEAD", own):
         name = f"pull-{commit['pull']}" if commit["pull"] else f"commit-{commit['sha'][:12]}"
         if name not in known and not corrections.get(name, {}).get("hidden"):
-            new.append(_change(name, commit, place, folder))
+            if change := _change(name, commit, place, folder):
+                new.append(change)
     entries = new + list(known.values())
     if before and remade and not new:
-        entries = _rebuilt(entries, place, before["built_from"], remade)
+        entries = _rebuilt(entries, place, own, before["built_from"], remade)
     said = [entry for each in entries if (entry := _corrected(each, corrections))]
     text = json.dumps(whole(place, now, said), ensure_ascii=False, separators=(",", ":"))
     (folder / NAME).write_text(text, encoding="utf-8")
@@ -101,13 +105,17 @@ def commits(revisions, paths):
 
 
 def _change(name, commit, place, folder):
+    """The entry for a change to the place's own files, or None if its pull request says that nobody can see it."""
     if commit["pull"]:
         pull = _ask(f"pulls/{commit['pull']}")
         text, title, by, url = pull["body"] or "", pull["title"], pull["user"], f"{GITHUB}/pull/{commit['pull']}"
     else:
         text, title, by = "", commit["title"], _ask(f"commits/{commit['sha']}")["author"]
         url = f"{GITHUB}/commit/{commit['sha']}"
-    entry = {"id": name, "kind": "change", "date": commit["date"], "title": sentence(text) or title}
+    said = sentence(text)
+    if NOTHING.match(said):
+        return None
+    entry = {"id": name, "kind": "change", "date": commit["date"], "title": said or title}
     if by:
         entry["by"] = by["login"]
     entry["url"] = url
@@ -125,16 +133,26 @@ def sentence(text):
     return words if len(words) <= MOST_WORDS else words[:MOST_WORDS].rsplit(" ", 1)[0] + "…"
 
 
-def _rebuilt(entries, place, since, remade):
-    """Add that a place came out different though nobody changed its files, and which pull requests did it."""
+def _rebuilt(entries, place, own, since, remade):
+    """Add that a place came out different though nobody changed its files, and which pull requests did it.
+
+    Files can differ when what they show doesn't. So a pull request that says nobody can see a difference isn't named, and
+    if all of them do, nothing is added.
+    """
     shared = [*changed.shared(place.slug), *changed.code("build.py")]
     if "landscape" in remade:
         shared += changed.landscape_code()
-    because = []
+    because, unseen = [], bool(commits(f"{since}..HEAD", own))  # its own that are left out, as there would be an entry
     for commit in commits(f"{since}..HEAD", shared):
         if commit["pull"]:
             pull = _ask(f"pulls/{commit['pull']}")
-            because.append({"title": pull["title"], "url": f"{GITHUB}/pull/{commit['pull']}"})
+            said = sentence(pull["body"] or "")
+            if NOTHING.match(said):
+                unseen = True
+            else:
+                because.append({"title": said or pull["title"], "url": f"{GITHUB}/pull/{commit['pull']}"})
+    if unseen and not because and "landscape" not in remade:
+        return entries
     today = datetime.now(UTC).date().isoformat()
     last = entries[0] if entries else {}
     if last.get("kind") == "rebuild" and last["date"] == today:  # several in one day are one entry

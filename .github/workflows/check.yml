@@ -33,11 +33,16 @@ jobs:
         with:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache@v6 # shapes that OpenSCAD has drawn, each kept by everything it was drawn from
+        with:
+          path: build/shapes
+          key: shapes-${{ hashFiles('data/models/**', 'pipeline/scad.*', 'tests/**') }}
+          restore-keys: shapes-
       - run: pip install -r requirements.txt -r requirements-landscape.txt
       - name: Check the shared files
         run: python3 -m pipeline check --shared
       - name: Test the pipeline
-        run: python3 -m pytest -q
+        run: python3 -m pytest -q -n auto --dist loadgroup # side by side, on every core
       - name: Test the site's Worker
         run: npm test
 
@@ -48,6 +53,8 @@ jobs:
     outputs:
       shares: ${{ steps.look.outputs.shares }}
       landscape: ${{ steps.look.outputs.landscape }}
+      steps: ${{ steps.look.outputs.steps }}
+      site: ${{ steps.look.outputs.site }}
       maps: ${{ steps.look.outputs.maps }}
     steps:
       - uses: actions/checkout@v7 # the pull request merged into main
@@ -103,7 +110,7 @@ jobs:
           PLACES: ${{ matrix.places }}
         run: python3 -m pipeline build $PLACES
 
-  maps: # opens places in a browser: every one if something that they share is different
+  maps: # opens places in a browser: those that are different, and a varied few if something that they all share is
     name: maps of ${{ matrix.places }}
     needs: changed
     if: needs.changed.outputs.maps != '[]'
@@ -133,9 +140,10 @@ jobs:
           key: tools-${{ hashFiles('pipeline/scad.py') }}
       - run: pip install -r requirements.txt
       - name: Open them with the files that are public now # the site's code is live before any place is built again
+        if: needs.changed.outputs.site # with the same code and the same files, there is nothing new to see
         run: python3 -m pipeline opens $PLACES
       - name: Open them with models from here
-        if: always()
+        if: ${{ !cancelled() }}
         run: python3 -m pipeline build $PLACES && python3 -m pipeline opens $PLACES --built
       - uses: actions/upload-artifact@v7
         if: always()
@@ -171,7 +179,8 @@ jobs:
           path: build/downloads/country
           key: country-${{ hashFiles('pipeline/landscape/country.py') }}
       - run: pip install -r requirements-landscape.txt
-      - name: Make the ground, trees and photographs
+      - name: Make the ground and trees, the photographs or both
         env:
           PLACE: ${{ needs.changed.outputs.landscape }}
-        run: python3 -m pipeline landscape "$PLACE"
+          STEPS: ${{ needs.changed.outputs.steps }} # Wikimedia hands out photographs slowly, so only when their code is different
+        run: python3 -m pipeline landscape "$PLACE" $STEPS

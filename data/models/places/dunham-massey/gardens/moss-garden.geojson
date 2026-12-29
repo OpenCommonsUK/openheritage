@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "moss-garden",
+  "drawn_as_in": "[2021..2024]",
+  "keeps_trees": true,
+  "how": "The clearing among the trees is where the laser survey finds it.",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "surface": {"basis": "typical"},
+    "layout": {"basis": "typical"},
+    "heights": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.39894493, 53.38477407], [-2.39858494, 53.38457317], [-2.3989446, 53.3843789], [-2.39928118, 53.3846121], [-2.39894493, 53.38477407]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "moss-lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.39894037, 53.384699], [-2.39871717, 53.38457444], [-2.39894016, 53.384454], [-2.39914884, 53.38459858], [-2.39894037, 53.384699]]]
+      },
+      "properties": {"kind": "lawn"}
+    }
+  ]
+}

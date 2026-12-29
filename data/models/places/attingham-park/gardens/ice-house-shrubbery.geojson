@@ -1,0 +1,99 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "ice-house-shrubbery",
+  "keeps_trees": true,
+  "how": "[A photograph of the entrance](commons-106082441) shows laurels and other bushes all over the mound and beside the path. How far they reach is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The photograph shows laurel and rhododendron, but not everything that grows here"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.66538689, 52.68484033], [-2.66511324, 52.68484187], [-2.66507673, 52.68487354], [-2.6651076, 52.68495787], [-2.66538866, 52.68495629],
+            [-2.66538689, 52.68484033]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "laurels-behind",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66537989, 52.68486644], [-2.66520239, 52.68486744], [-2.6652028, 52.68489441], [-2.6653803, 52.68489341], [-2.66537989, 52.68486644]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 2.8}], "layout": {"pattern": "drifts", "spacing": 1.9}}
+    },
+    {
+      "type": "Feature",
+      "id": "laurels-on-the-mound",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.66533002, 52.68489459], [-2.66524127, 52.68489509], [-2.66524149, 52.68490947], [-2.66527704, 52.68491242],
+            [-2.66530662, 52.68491225], [-2.66533024, 52.68490897], [-2.66533002, 52.68489459]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 1.9}], "layout": {"pattern": "drifts", "spacing": 0.95}}
+    },
+    {
+      "type": "Feature",
+      "id": "laurels-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66524298, 52.68491036], [-2.66519987, 52.68489622], [-2.66520074, 52.68495375], [-2.66524364, 52.68495351], [-2.66524298, 52.68491036]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 2.2}], "layout": {"pattern": "drifts", "spacing": 1.4}}
+    },
+    {
+      "type": "Feature",
+      "id": "laurels-beside-the-path-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.66526891, 52.68491291], [-2.66524447, 52.68491125], [-2.66524506, 52.68494991], [-2.66526281, 52.68494981],
+            [-2.66526931, 52.68493898], [-2.66526891, 52.68491291]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 1.1}], "layout": {"pattern": "drifts", "spacing": 0.75}}
+    },
+    {
+      "type": "Feature",
+      "id": "laurels-round-the-mound",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.66519324, 52.68484951], [-2.6651281, 52.68484628], [-2.66509005, 52.68487347], [-2.66511492, 52.68495244], [-2.66515042, 52.68495224],
+            [-2.66514055, 52.68488667], [-2.66519324, 52.68484951]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 1.7}], "layout": {"pattern": "drifts", "spacing": 1.35}}
+    },
+    {
+      "type": "Feature",
+      "id": "laurels-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.66538329, 52.68489519], [-2.66533469, 52.68490985], [-2.66533535, 52.68495299], [-2.66538416, 52.68495272], [-2.66538329, 52.68489519]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 2}], "layout": {"pattern": "drifts", "spacing": 1.3}}
+    }
+  ]
+}

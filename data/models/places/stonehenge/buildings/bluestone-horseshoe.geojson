@@ -1,0 +1,161 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bluestone-horseshoe",
+  "geometry": {"type": "Point", "coordinates": [-1.82616638, 51.17885918]},
+  "properties": {
+    "name": "Bluestone Horseshoe",
+    "group": "Landscape",
+    "listing": ["NHLE 1010140"],
+    "historic": "archaeological_site",
+    "start_date": "-2200~",
+    "ele": 102.55,
+    "description": "The innermost stones, set in a horseshoe inside the trilithons. They are taller and more finely shaped than those of the Bluestone Circle. Almost all are spotted dolerite from the Preseli Hills in Wales.",
+    "how": "Each stone starts from [a plan published in 1916](stevens-1916) or OpenStreetMap, and is put in place by the [laser survey of 2021](environment-agency-lidar). The standing stones and lintels are then cut to their outlines against the sky in up to thirteen photographs, such as [a view of the whole group](commons-159559596) and [the leaning stone beside Stone 56](commons-61163992), and made as thick as their [published weights](stones-of-stonehenge) need. Half of the laser points on the stones are within 13 cm of them. Large hollows and ledges are placed from photographs, and the small roughness is made up.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap", "stevens-1916"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["wikimedia-commons", "stevens-1916", "openstreetmap", "stones-of-stonehenge"],
+        "note": "Thickness is worked out from published weights"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["stones-of-stonehenge", "environment-agency-lidar", "wikimedia-commons"],
+        "note": "Published heights for most uprights, and laser points for the lintels and the fallen stones"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the large hollows and ledges. The small roughness is made up"},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "Two or three hundred years after the sarsens"},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "english-heritage-history", "stones-of-stonehenge"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-159559596"],
+    "view": {"center": [-1.82616638, 51.17885918], "zoom": 20, "pitch": 60, "bearing": 50}
+  },
+  "model": {
+    "file": "bluestone-horseshoe.glb",
+    "parts": [
+      {
+        "id": "stone-61",
+        "name": "Stone 61",
+        "description": "Spotted dolerite upright, 1.8 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-61a",
+        "name": "Stone 61a",
+        "description": "Spotted dolerite stone, hardly above the grass.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "position": {"basis": "guess", "sources": ["stones-of-stonehenge"], "note": "Its page says which stone it lies beside, not exactly where"},
+          "outline": {"basis": "guess", "note": "Hardly any of it shows"},
+          "heights": {"basis": "guess", "note": "It is level with the grass"}
+        }
+      },
+      {
+        "id": "stone-62",
+        "name": "Stone 62",
+        "description": "Spotted dolerite upright, 2.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-63",
+        "name": "Stone 63",
+        "description": "Spotted dolerite upright, 2.1 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-64",
+        "name": "Stone 64",
+        "description": "Spotted dolerite stone, hardly above the grass.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "outline": {"basis": "measured", "sources": ["stevens-1916"]},
+          "heights": {
+            "basis": "guess",
+            "sources": ["stones-of-stonehenge"],
+            "note": "No laser point lies on it. The height is worked out from its published weight where there is one"
+          }
+        }
+      },
+      {
+        "id": "stone-65",
+        "name": "Stone 65",
+        "description": "Spotted dolerite stone, hardly above the grass.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "outline": {"basis": "measured", "sources": ["stevens-1916"]},
+          "heights": {
+            "basis": "guess",
+            "sources": ["stones-of-stonehenge"],
+            "note": "No laser point lies on it. The height is worked out from its published weight where there is one"
+          }
+        }
+      },
+      {
+        "id": "stone-66",
+        "name": "Stone 66",
+        "description": "Spotted dolerite stone, hardly above the grass. A stump under the edge of Stone 55b.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "position": {"basis": "guess", "sources": ["stones-of-stonehenge"], "note": "Its page says which stone it lies beside, not exactly where"},
+          "outline": {"basis": "guess", "note": "Hardly any of it shows"},
+          "heights": {"basis": "guess", "note": "It is level with the grass"}
+        }
+      },
+      {
+        "id": "stone-67",
+        "name": "Stone 67",
+        "description": "Spotted dolerite stone, fallen or broken, 0.6 m high.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "outline": {"basis": "guess", "sources": ["stevens-1916"], "note": "Only a part of it is on the plan of 1916, between the fallen stones"},
+          "heights": {"basis": "guess", "sources": ["stones-of-stonehenge"], "note": "Worked out from its published weight"}
+        }
+      },
+      {
+        "id": "stone-68",
+        "name": "Stone 68",
+        "description": "Spotted dolerite upright, 2.5 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-69",
+        "name": "Stone 69",
+        "description": "Spotted dolerite upright, 2.6 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-70",
+        "name": "Stone 70",
+        "description": "Spotted dolerite upright, 2.3 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-71",
+        "name": "Stone 71",
+        "description": "Spotted dolerite stone, hardly above the grass.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "position": {"basis": "guess", "sources": ["stones-of-stonehenge"], "note": "Its page says which stone it lies beside, not exactly where"},
+          "outline": {"basis": "guess", "note": "Hardly any of it shows"},
+          "heights": {"basis": "guess", "note": "It is level with the grass"}
+        }
+      },
+      {
+        "id": "stone-72",
+        "name": "Stone 72",
+        "description": "Spotted dolerite stone, fallen or broken, 0.6 m high.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "outline": {"basis": "measured", "sources": ["stevens-1916"]},
+          "heights": {
+            "basis": "guess",
+            "sources": ["stones-of-stonehenge"],
+            "note": "No laser point lies on it. The height is worked out from its published weight where there is one"
+          }
+        }
+      }
+    ]
+  }
+}

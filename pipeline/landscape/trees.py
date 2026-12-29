@@ -21,6 +21,7 @@ SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
 OVER = 5  # metres that a crown can hang over a road from beside it
 SHRUB = 4  # metres. Shorter than this is a shrub
 CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is the face of a cliff, and too steep for any tree
+SLIM = 0.27  # of its height: how far a birch reaches from its trunk. A birch that stands alone doesn't grow broad
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
 # What Forestry England and OpenStreetMap call the plants in data/models/shared/plants.
@@ -117,6 +118,8 @@ def run(job):
         x, y, height, spread = (np.r_[one, other] for one, other in zip((x, y, height, spread), more))
         kind, known = np.r_[kind, [number[each] for each in names]], np.r_[known, np.full(len(names), GUESSED)]
         print(f"  {len(names):,} trees added to woods")
+    slim = kind == number["silver-birch"]
+    spread[slim] = np.minimum(spread[slim], np.maximum(height[slim] * SLIM, 0.8))
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
 

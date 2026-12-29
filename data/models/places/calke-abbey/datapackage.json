@@ -1,0 +1,106 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "calke-abbey",
+  "title": "Calke Abbey",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-28"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-28"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "forestry-england", "used_for": "Tree species and planting years in the forestry blocks", "accessed": "2026-12-28"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2026-12-28"},
+    {
+      "name": "wikimedia-commons",
+      "path": "https://commons.wikimedia.org/wiki/Category:Calke_Abbey",
+      "used_for": "Photos of the places in the guide, and the shapes and colours of buildings",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "wikipedia",
+      "title": "Wikipedia: Calke Abbey, Ticknall, Ticknall Tramway, and Listed buildings in Calke and in Ticknall",
+      "path": "https://en.wikipedia.org/wiki/Listed_buildings_in_Calke",
+      "used_for": "Facts about the house, the listed buildings and the village",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "derbyshire-her",
+      "title": "Derbyshire Historic Environment Record: the walled gardens at Calke Abbey",
+      "path": "https://her.derbyshire.gov.uk/Monument/MDR12439",
+      "publisher": "Derbyshire County Council",
+      "used_for": "Facts about the walled gardens and the park",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "parks-and-gardens-uk",
+      "title": "Calke Abbey record",
+      "path": "https://www.parksandgardens.org/places/calke-abbey-1",
+      "publisher": "Parks and Gardens UK",
+      "used_for": "Facts about the gardens, the park and its ponds",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "ticknall-conservation-area",
+      "title": "Conservation Area Histories: Ticknall",
+      "path": "https://www.southderbyshire.gov.uk/assets/attach/363/TicknallA4complete_tcm21-85594.pdf",
+      "publisher": "South Derbyshire District Council",
+      "used_for": "Facts about the village, the lime avenue, the tramway and the limeyards",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "ancient-trees-walk",
+      "title": "Calke Park ancient trees walk",
+      "path": "https://www.southderbyshire.gov.uk/assets/attach/2204/Calke-Abbey-Ancient-Trees-Trail_tcm21-241652.pdf",
+      "publisher": "National Trust, on the website of South Derbyshire District Council",
+      "used_for": "Facts about the Old Man of Calke and the nature reserve",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "limeyards-walk",
+      "title": "Calke Park and Ticknall Limeyards walk",
+      "path": "https://www.southderbyshire.gov.uk/assets/attach/2206/Calke-Park-Ticknall-Limeyards-Walk_tcm21-241654.pdf",
+      "publisher": "National Trust, on the website of South Derbyshire District Council",
+      "used_for": "Facts about the deer and the limeyards",
+      "license": "facts-only",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

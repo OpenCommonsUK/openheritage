@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gravestones",
+  "geometry": {"type": "Point", "coordinates": [-1.48010151, 52.81280072]},
+  "properties": {
+    "name": "Gravestones at St George's",
+    "ele": 106.0,
+    "description": "Some of the many gravestones round the church.",
+    "how": "Some stand where the laser survey found a stone, at its height. The others fill the rows in photographs, [behind the old church](commons-148341125) and [in front of the new one](commons-12737746).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The shape and colour of each stone. The laser survey found some of them. The rows south and east of the church are in a photograph, but where each of those stands is a guess",
+        "sources": ["wikimedia-commons"]
+      }
+    }
+  },
+  "model": {"file": "gravestones.scad", "turn": 0}
+}

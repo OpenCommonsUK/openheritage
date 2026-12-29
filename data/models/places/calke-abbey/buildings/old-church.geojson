@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-church",
+  "geometry": {"type": "Point", "coordinates": [-1.48010151, 52.81280072]},
+  "properties": {
+    "name": "Ruins of the old church",
+    "group": "Buildings",
+    "listing": ["NHLE 1096472", "NHLE 1203345"],
+    "building": "ruins",
+    "ele": 106.0,
+    "description": "Two pieces of Ticknall's medieval church stand among the graves: a corner of its tower, and its east window with three lights. St George's Church took its place in 1842.",
+    "how": "The plan and the heights are measured from the laser survey. The stonework is drawn from photographs of [the tall piece of the tower](commons-139588022) and [the wall with a window](commons-148341125).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The far sides of both walls. The rest is from photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-139588022", "commons-148341125", "commons-12737746"],
+    "view": {"center": [-1.48010151, 52.81280072], "zoom": 19.4, "pitch": 64, "bearing": 30}
+  },
+  "model": {"file": "old-church.scad", "turn": 0}
+}

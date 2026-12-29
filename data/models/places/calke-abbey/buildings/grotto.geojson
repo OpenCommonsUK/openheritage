@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "grotto",
+  "geometry": {"type": "Point", "coordinates": [-1.45294577, 52.80056275]},
+  "properties": {
+    "name": "Grotto",
+    "group": "Buildings",
+    "osm": "w431216265",
+    "listing": ["NHLE 1031376"],
+    "ele": 81.75,
+    "description": "A curved path leads down into a hollow, to a half dome of brick covered in rough stone, with two rustic arches. New shrubs have been planted round it.",
+    "how": "The hollow and the bank are from the laser survey. The [arch, the vault and the rocks](commons-105142666) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "How far back the vault goes, and its size, which is worked out from a photograph. It stands a metre further out than it should, because the map's ground would hide it",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-105142666"],
+    "view": {"center": [-1.45294577, 52.80056275], "zoom": 21, "pitch": 76, "bearing": -113}
+  },
+  "model": {"file": "grotto.scad", "turn": 113, "holds_ground": true}
+}

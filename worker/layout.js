@@ -1,11 +1,13 @@
 // What every page of words on the site shares. The 3D map of a place has a page of its own, site/index.html.
-import { RELOAD, versioned } from './files.js';
+import { versioned } from './files.js';
 
 export const SITE = 'https://openheritage.uk';
 // The JSON Schema that a kind of data follows. They are in schemas/, and the pipeline publishes them.
 export const schema = (name) => `${SITE}/schema/${name}.json`;
 export const escaped = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 export const link = (url, name) => `<a href="${escaped(url)}">${escaped(name)}</a>`;
+// To the data of a page, at the end of it.
+export const jsonLink = (href) => `<ul class="data-links"><li><a class="format-json" href="${href}">JSON</a></li></ul>`;
 export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003c'); // nothing in the data can end the script early
 export const FAVICON = '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />';
 
@@ -15,13 +17,13 @@ export const picture = (path = '/img/share/openheritage.jpg', alt = '3D model of
   `<meta property="og:image:height" content="630" /><meta property="og:image:alt" content="${escaped(alt)}" />` +
   '<meta name="twitter:card" content="summary_large_image" />';
 
-// Where a page is, and where its data is, if it has any.
-export const about = (path, title, description, data) =>
+// Where a page is, and where its data is, if it has any. `shown` is its picture.
+export const about = (path, title, description, data, shown = picture()) =>
   `<link rel="canonical" href="${SITE}${path}" />
 ${data ? `<link rel="alternate" type="application/json" href="${data}" title="JSON" />\n` : ''}<meta property="og:title" content="${escaped(title)}" />
 <meta property="og:description" content="${escaped(description)}" />
 <meta property="og:url" content="${SITE}${path}" />
-${picture()}`;
+${shown}`;
 
 // Where in the world a place is. `geo` is from its schema.org facts.
 // The two tags say the same thing, but one has a semicolon and the other a comma.
@@ -42,7 +44,7 @@ export const breadcrumb = (trail) =>
 // Gets the next page ready when a link to it is pointed at. Not the 3D maps, which are too big to load on a guess.
 const everything = { href_matches: '/*' },
   files = { href_matches: ['/*.json', '/*.json\\?*', '/*.geojson', '/*.csv', '/*.glb'] },
-  maps = { href_matches: ['/place', '/place\\?*'] },
+  maps = { href_matches: ['/places', '/places\\?*'] },
   marked = { selector_matches: '[target=_blank], [data-no-prefetch]' };
 const rule = { where: { and: [everything, { not: files }, { not: maps }, { not: marked }] } };
 const AHEAD = inScript({
@@ -66,7 +68,7 @@ export const layout = ({ title, description, head = '', bar, main, home, ownSear
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="text-scale" content="scale" />
-${RELOAD}
+<script src="/reload.js"></script>
 <title>${escaped(title)}</title>
 <meta name="description" content="${escaped(description)}" />
 ${FAVICON}
@@ -93,7 +95,7 @@ ${main}
   <div class="footer-inner">
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
-      <a href="/place">Map</a>
+      <a href="/places">Map</a>
       <a href="/data">Data</a>
       <a href="/contribute">Contribute</a>
       <a href="/sources">Sources</a>

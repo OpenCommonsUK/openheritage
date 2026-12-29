@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitors-rope",
+  "geometry": {"type": "Point", "coordinates": [-1.82662357, 51.17908048]},
+  "properties": {
+    "name": "Visitors' rope",
+    "ele": 102.71,
+    "description": "A low rope on thin posts, on both sides of the path that takes visitors past the stones.",
+    "how": "Its line is from OpenStreetMap, and its height and the space between the posts are judged from [a photograph with the rope in front](commons-159559565).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "About 65 cm"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-173250748", "commons-159559565"]
+  },
+  "model": {"file": "visitors-rope.glb"}
+}

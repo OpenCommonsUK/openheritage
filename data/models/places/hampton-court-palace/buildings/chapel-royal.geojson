@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chapel-royal",
+  "geometry": {"type": "Point", "coordinates": [-0.33678955, 51.40366997]},
+  "properties": {
+    "name": "Chapel Royal and Chapel Court",
+    "group": "Buildings",
+    "building": "palace",
+    "osm": "w519425547;w128739747",
+    "start_date": "1514~",
+    "ele": 9.35,
+    "description": "Wolsey built the chapel and Henry VIII gave it its blue and gold ceiling. Two eight-sided turrets stand at its west end. In Chapel Court beside it is a small garden made in 2009 as one from Henry's time might have looked.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From a photograph: [the windows towards Chapel Court](commons-193326427).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"],
+        "note": "The north and west sides are partly a guess"
+      },
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
+    },
+    "view": {"center": [-0.33680561, 51.40367462], "zoom": 18.4, "pitch": 52, "bearing": 140},
+    "photos": ["commons-193326427"]
+  },
+  "model": {"file": "chapel-royal.scad", "turn": -8.6}
+}

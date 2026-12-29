@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "palace",
+  "geometry": {"type": "Point", "coordinates": [-3.94796938, 56.12366714]},
+  "properties": {
+    "name": "Royal Palace",
+    "group": "Buildings",
+    "osm": "r1083531;w749197575",
+    "listing": ["HES SM90291"],
+    "building": "palace",
+    "start_date": "1538/1542",
+    "ele": 99.0,
+    "description": "James V built this around 1540. The outside is a show of carving: statues stand on balusters under cusped arches, between tall barred windows, and smaller figures line the parapet above. The king's and queen's rooms are ranged round a small courtyard called the Lion's Den. The square tower at the corner is the older Prince's Tower.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the [laser survey](scottish-lidar). [The south front](commons-55042508) is measured on a photograph, and [its carving](commons-132399793) is from another. No open photograph shows the east and north fronts square on, so the same pattern is repeated there.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "How the windows and statues are spaced on the east and north fronts, and the small windows of the west side",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
+      "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
+    },
+    "photos": ["commons-55042508", "commons-153634834", "commons-114301670", "commons-73251604", "commons-47040506"],
+    "view": {"center": [-3.94796666, 56.12361326], "zoom": 18.2, "pitch": 66, "bearing": -20}
+  },
+  "model": {"file": "palace.scad", "turn": 15.5}
+}

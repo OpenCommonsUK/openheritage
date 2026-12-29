@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-gatehouse",
+  "geometry": {"type": "Point", "coordinates": [-0.33889911, 51.40352195]},
+  "properties": {
+    "name": "Great Gatehouse and west front",
+    "group": "Buildings",
+    "building": "palace",
+    "listing": ["NHLE 1193127"],
+    "start_date": "1514~",
+    "ele": 9.35,
+    "description": "The way in. A stone bridge over the moat, built for Henry VIII in 1536 and guarded by carved beasts holding shields, leads to Cardinal Wolsey's gatehouse. It was five storeys high until it was taken down and rebuilt lower in the 1770s.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From photographs: [the windows, the carving and the beasts](commons-123004971), and [the wings on either side](commons-156912846).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"], "note": "The carving is simplified"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
+    },
+    "view": {"center": [-0.33846565, 51.40349133], "zoom": 18, "pitch": 58, "bearing": 80},
+    "photos": ["commons-123004971", "commons-156912846", "commons-164612029", "commons-128851766"]
+  },
+  "model": {"file": "great-gatehouse.scad", "turn": -8.6}
+}

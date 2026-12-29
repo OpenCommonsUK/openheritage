@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tolbooth",
+  "geometry": {"type": "Point", "coordinates": [-3.94292952, 56.12070901]},
+  "properties": {
+    "name": "Tolbooth",
+    "group": "Buildings",
+    "osm": "w136841155",
+    "listing": ["HES LB41110"],
+    "building": "civic",
+    "architect": "William Bruce",
+    "start_date": "1703/1705",
+    "ele": 57.0,
+    "description": "The town's council house and prison, begun in 1703 from a design by Sir William Bruce. The tower carries a clock on each side and a leaded wooden belfry. A courthouse and jail were added behind in 1806 to 1811. Since 2001 it has been a place for music.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the [laser survey](scottish-lidar). [The top of the tower](commons-73264060) is from a photograph. The number and kind of windows follow the [official list](historic-environment-scotland-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The sides away from Broad Street", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-73264060"],
+    "view": {"center": [-3.94292952, 56.12070901], "zoom": 18.5, "pitch": 64, "bearing": -160}
+  },
+  "model": {"file": "tolbooth.scad", "turn": -26}
+}

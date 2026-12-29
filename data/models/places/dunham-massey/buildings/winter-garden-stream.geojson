@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "winter-garden-stream",
+  "geometry": {"type": "Point", "coordinates": [-2.39799641, 53.38373652]},
+  "properties": {
+    "name": "Winter Garden stream",
+    "group": "Gardens",
+    "osm": "w558097769",
+    "ele": 25.05,
+    "description": "The stream that runs in a channel about a metre deep through the Winter Garden, under the wooden bridge.",
+    "how": "The channel is from the [laser survey](environment-agency-lidar), a few metres from its line on OpenStreetMap. [How wide the water is](commons-155386115), is judged from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The survey shows the channel, and the photograph how much of it the water fills by the bridge"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "view": {"center": [-2.397996, 53.383737], "zoom": 18.6, "pitch": 60, "bearing": 30},
+    "waterway": "drain",
+    "photos": ["commons-155386115"]
+  },
+  "model": {"file": "winter-garden-stream.scad", "turn": -62, "holds_ground": true}
+}

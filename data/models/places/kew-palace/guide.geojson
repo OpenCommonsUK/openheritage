@@ -1,0 +1,116 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "queens-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.29522204, 51.48406112]},
+      "properties": {
+        "name": "Queen's Garden",
+        "group": "Gardens",
+        "osm": "n207113336",
+        "start_date": "1969",
+        "description": "A garden in the manner of the 17th century, behind the palace. Sir George Taylor planned it in the 1950s and the Queen opened it in May 1969. Clipped box edges the beds, and the plants are ones that grew in Britain when the palace was new.",
+        "how": "Beds, hedges, paths and levels are from OpenStreetMap and the laser surveys, which agree closely. What grows in each bed is a guess.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "details": {"basis": "guess", "note": "What grows in each bed"},
+          "start_date": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]},
+          "description": {"basis": "recorded", "sources": ["landscape-notes-queens-garden", "wikipedia"]}
+        },
+        "photos": [
+          "commons-134490158",
+          "commons-134490395",
+          "commons-71674319",
+          "commons-71674320",
+          "commons-71674321",
+          "commons-71674322",
+          "commons-71674323",
+          "commons-134490930",
+          "commons-95914618",
+          "commons-141924655",
+          "commons-122992924"
+        ],
+        "label_height": 4,
+        "view": {"center": [-0.2952587, 51.4840999], "zoom": 18.2, "pitch": 58, "bearing": 152},
+        "ground_view": {"center": [-0.29514328, 51.48396509], "zoom": 19.8, "pitch": 79, "bearing": -28}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sunken-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.29550308, 51.4839955]},
+      "properties": {
+        "name": "Sunken garden",
+        "group": "Gardens",
+        "osm": "w119092453",
+        "start_date": "1969",
+        "description": "A low, sheltered garden of plants that were used as medicines in the 17th century, with the laburnum arch round three sides.",
+        "how": "Its floor is measured to be about 0.9 m below the walks. The plants are a guess.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "details": {"basis": "guess", "note": "The plants"},
+          "start_date": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]},
+          "description": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]}
+        },
+        "photos": ["commons-147134750"],
+        "view": {"center": [-0.2955019, 51.48400194], "zoom": 19.1, "pitch": 56, "bearing": 152}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kitchen-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.29533989, 51.4830572]},
+      "properties": {
+        "name": "Kitchen garden",
+        "group": "Gardens",
+        "description": "Beds of herbs, artichokes and lavender on both sides of the path to the kitchen door.",
+        "how": "The space is measured by laser, and a photograph shows the path and what grows beside it. The size of each bed is a guess.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "details": {"basis": "guess", "note": "The size of each bed"}
+        },
+        "photos": ["commons-144579136"],
+        "view": {"center": [-0.29533989, 51.4830572], "zoom": 19.2, "pitch": 60, "bearing": 18}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "orangery-border",
+      "geometry": {"type": "Point", "coordinates": [-0.29261557, 51.48335783]},
+      "properties": {
+        "name": "Orangery border",
+        "group": "Gardens",
+        "description": "A border of purple flowers and grey-leaved shrubs at the east end of the Orangery, with a carved stone pedestal beside the path.",
+        "how": "Drawn from one photograph taken in 2010. The size of the border and most of the plants' names are guesses.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "details": {"basis": "guess", "note": "The size of the border and most of the plants' names"}
+        },
+        "photos": ["commons-71673741"],
+        "view": {"center": [-0.29261557, 51.48335783], "zoom": 19.2, "pitch": 62, "bearing": -60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kew-green",
+      "geometry": {"type": "Point", "coordinates": [-0.28928929, 51.48450796]},
+      "properties": {
+        "name": "Kew Green",
+        "group": "Landscape",
+        "description": "The village green of Kew, with St Anne's Church on it and Georgian houses round it.",
+        "how": "The houses are measured by laser and drawn as plain blocks.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "historic-england-list"]}
+        },
+        "view": {"center": [-0.28929602, 51.48432821], "zoom": 16.9, "pitch": 58, "bearing": 40}
+      }
+    }
+  ]
+}

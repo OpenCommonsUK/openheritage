@@ -17,6 +17,7 @@ SEA = 0.5  # metres. All around a cell of open sea, the heights from space are l
 # Metres that ours can be out by, well over what is found where nothing is wrong. In brackets, the most in the first four places
 SEA_HIGH = 3  # sea that stands higher than this is wrong (-1.5, but 101 in the Mournes' wall of sea)
 HIGH = 30  # above the highest height from space nearby (18, on the Causeway's cliffs)
+BLUNT = 0.1  # and this share of the climb nearby, because the map from space is too coarse for a summit in the Highlands
 LOW = 45  # below the lowest, because satellites see the tops of trees (17)
 STEEP = 25  # in 2 metres, more than the whole difference between the heights from space nearby (5)
 OPEN = 10  # cells of open sea, from which a place counts as being on the coast
@@ -58,7 +59,7 @@ def find(ground, around, extent):
             results.append((what, float(metres[row, column]), at))
 
     look("The sea is too high", sea & (typical > SEA_HIGH), typical)
-    look("The ground is higher than it is from space", ~sea & (typical - highest > HIGH), typical - highest)
+    look("The ground is higher than it is from space", ~sea & (typical - highest > HIGH + BLUNT * (highest - lowest)), typical - highest)
     look("The ground is lower than it is from space", lowest - typical > LOW, lowest - typical)
     look("There is a wall that can't be seen from space", step - (top - bottom) > STEEP, step)
     for axis, steps in ((0, down), (1, across.T)):

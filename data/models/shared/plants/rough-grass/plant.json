@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Rough grass and rushes",
+  "scientificName": "Molinia caerulea / Juncus",
+  "group": "wild",
+  "form": "grass",
+  "height": 0.4,
+  "leaf": "sward",
+  "colours": {"spring": "#85814e", "summer": "#7f824c", "autumn": "#a07c42", "winter": "#a08a5a"},
+  "bark": "#6a5a48"
+}

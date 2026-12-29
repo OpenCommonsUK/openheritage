@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-west-pier",
+  "geometry": {"type": "Point", "coordinates": [-2.40026931, 53.3823995]},
+  "properties": {
+    "name": "North-west pier",
+    "group": "Buildings",
+    "osm": "n3688867979",
+    "listing": ["NHLE 1121901"],
+    "building": "yes",
+    "ele": 23.75,
+    "description": "A stone pier with sloping sides at the north-west corner of the forecourt, by the way through to the carriage house yard.",
+    "how": "Its place and height are from the [laser survey](environment-agency-lidar), and its [proportions](commons-139299662) from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings"]}
+    },
+    "view": {"center": [-2.400269, 53.382399], "zoom": 20.8, "pitch": 66, "bearing": -30},
+    "photos": ["commons-139299662"]
+  },
+  "model": {"file": "north-west-pier.scad", "turn": 22}
+}

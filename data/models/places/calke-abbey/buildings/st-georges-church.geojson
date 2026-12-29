@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-georges-church",
+  "geometry": {"type": "Point", "coordinates": [-1.48016883, 52.81337635]},
+  "properties": {
+    "name": "St George's Church",
+    "group": "Buildings",
+    "osm": "w405335928",
+    "listing": ["NHLE 1334583"],
+    "building": "church",
+    "start_date": "1842",
+    "ele": 105.3,
+    "description": "Ticknall's parish church, built in 1842 in place of a medieval one. Two pieces of the old church stand among the graves to the south.",
+    "how": "The plan and the heights are measured from the laser survey. The [windows on the south side](commons-148341125) and the [tower and spire](commons-12737746) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The east end. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-148341125", "commons-139294724", "commons-163544697"],
+    "view": {"center": [-1.48016883, 52.81337635], "zoom": 17.9, "pitch": 66, "bearing": -20},
+    "ground_view": {"center": [-1.4803804, 52.81305365], "zoom": 19, "pitch": 80, "bearing": -10}
+  },
+  "model": {"file": "st-georges-church.scad", "turn": 8.6}
+}

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "neolithic-houses",
+  "geometry": {"type": "Point", "coordinates": [-1.85659355, 51.18419158]},
+  "properties": {
+    "name": "Neolithic Houses",
+    "group": "Buildings",
+    "osm": "w281922616;w281924617;w281925629;w281926458;w281925873",
+    "building": "hut",
+    "start_date": "2014",
+    "ele": 96.95,
+    "description": "Copies of houses that people lived in when the great stones were put up, about 2500 BC. Volunteers built them in 2014 with hazel rods, chalk daub and wheat straw. The remains of the real ones were dug up in 2006 and 2007 at Durrington Walls, a great earthwork north-east of Stonehenge. Each is one room about 5 m across.",
+    "how": "The place, size and height of each house are from the [laser survey of 2021](environment-agency-lidar). The [pale and dark thatch and the woven fences](commons-156520668) and the [white walls](commons-127960519) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-houses"]},
+      "description": {"basis": "recorded", "sources": ["english-heritage-houses"]}
+    },
+    "photos": ["commons-156520668", "commons-127960519", "commons-151422037", "commons-129599714"],
+    "view": {"center": [-1.85659354, 51.18419248], "zoom": 20, "pitch": 62, "bearing": -150}
+  },
+  "model": {"file": "neolithic-houses.scad"}
+}

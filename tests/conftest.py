@@ -12,6 +12,14 @@ from pipeline.place import PLACES, Place
 from pipeline.scene import Scene
 
 
+def pytest_collection_modifyitems(items):
+    """Side by side, the tests that need the same slow thing go to one core, so that it is only made once."""
+    for item in items:
+        slow = [name for name in ("clumber", "clumber_park") if name in item.fixturenames]
+        if slow and item.config.pluginmanager.hasplugin("xdist"):
+            item.add_marker(pytest.mark.xdist_group(slow[0]))
+
+
 @pytest.fixture
 def zipped():
     """A function that makes a zip, as bytes, from names and what is in them."""
@@ -61,13 +69,18 @@ def on_the_web(monkeypatch):
 
 
 @pytest.fixture(scope="session")
-def clumber():
-    """Clumber Park, and a scene with everything in it. Drawing it takes half a minute, so every test shares it."""
-    place = Place(PLACES / "clumber-park")
-    return place, Scene(place).everything()
+def clumber_park():
+    """Clumber Park, with nothing drawn yet."""
+    return Place(PLACES / "clumber-park")
 
 
 @pytest.fixture(scope="session")
-def published(tmp_path_factory, clumber):
-    """Every file that is published, by its name."""
-    return publish_into(tmp_path_factory.mktemp("published"), clumber[0])
+def clumber(clumber_park):
+    """Clumber Park, and a scene with everything in it. Drawing it takes half a minute, so every test shares it."""
+    return clumber_park, Scene(clumber_park).everything()
+
+
+@pytest.fixture(scope="session")
+def published(tmp_path_factory, clumber_park):
+    """Every file that is published, by its name. Working out what each building covers takes as long as drawing them."""
+    return publish_into(tmp_path_factory.mktemp("published"), clumber_park)

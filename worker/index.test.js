@@ -113,7 +113,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<a href="\/organisation\/a-trust">A Trust<\/a>/);
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
-  assert.match(text, /href="\/place"[^]*See all 3 places on the map/);
+  assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
   assert.match(text, /<footer>[^]*href="\/sources"/);
   forget();
   assert.equal((await ask('/')).status, 404); // nothing has been published
@@ -161,7 +161,7 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
   const both = await text('/organisation/a-trust?nation=wales');
-  assert.match(both, /1 place in Wales\. <a href="\/place\?organisation=a-trust&#38;nation=wales">/);
+  assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
   assert.doesNotMatch(both, /\/place\/a-place/);
   const json = await (await ask('/organisation/b-trust.json', listed)).json();
   assert.deepEqual(
@@ -243,12 +243,12 @@ test('a place links to its pages on official websites, with the icon of the orga
 });
 
 test('the map of every place has its menus filled in, and there is a small picture of it', async () => {
-  const text = await (await ask('/place?nation=wales', listed)).text();
+  const text = await (await ask('/places?nation=wales', listed)).text();
   assert.match(text, /<option value="wales" selected>Wales<\/option>/);
   assert.match(text, /3 places/);
   assert.match(text, /data-place="a-place"/);
-  const old = await ask('/places?nation=wales', listed);
-  assert.deepEqual([old.status, old.headers.get('location')], [301, '/place?nation=wales']);
+  const old = await ask('/place?nation=wales', listed);
+  assert.deepEqual([old.status, old.headers.get('location')], [301, '/places?nation=wales&']);
   const picture = await ask('/places.svg', listed);
   assert.equal(picture.headers.get('content-type'), 'image/svg+xml');
   assert.match(await picture.text(), /^<svg[^]*<\/svg>\n$/);
@@ -258,7 +258,7 @@ test('the sources of the list have a page, which every page links to', async () 
   const text = await (await ask('/sources', listed)).text();
   assert.match(text, /National Heritage List for England<\/a>/);
   assert.match(text, /© Historic England 2026\. .* obtained in December 2026\./);
-  assert.match(text, /<a href="\/place\/a-place\/sources">/);
+  assert.doesNotMatch(text, /a-place/); // each place's map links to its own
   assert.doesNotMatch(text, /undefined|\[object|{year}|{month}/);
   const json = await (await ask('/sources.json', listed)).json();
   assert.ok(json.sources.length > 5 && json.attribution);
@@ -267,7 +267,13 @@ test('the sources of the list have a page, which every page links to', async () 
 const changes = {
   place: { id: 'a-place', name: 'A <Place>' },
   entries: [
-    { id: 'rebuild-2026-12-29', kind: 'rebuild', date: '2026-12-29', title: 'Rebuilt', because: [{ title: 'Moss & lichen', url: 'https://x.example/2' }] },
+    {
+      id: 'rebuild-2026-12-29',
+      kind: 'rebuild',
+      date: '2026-12-29',
+      title: 'Rebuilt',
+      because: [{ title: 'Moss & lichen', url: 'https://x.example/2' }],
+    },
     {
       id: 'pull-1',
       kind: 'change',
@@ -275,7 +281,12 @@ const changes = {
       title: 'Drew the <script>',
       by: 'someone',
       url: 'https://x.example/1',
-      pictures: [1, 2, 3].map((n) => ({ title: `Picture ${n}`, url: `https://files.example/${n}.webp`, width: 1200, height: 675 })),
+      pictures: [1, 2, 3].map((n) => ({
+        title: `Picture ${n}`,
+        url: `https://files.example/${n}.webp`,
+        width: 1200,
+        height: 675,
+      })),
     },
   ],
 };
@@ -285,7 +296,10 @@ test('a place has a page of every change to its model', async () => {
   const text = await (await ask('/place/a-place/history', files)).text();
   assert.match(text, /<title>How this model has changed, A &#60;Place&#62; - OpenHeritage</);
   assert.match(text, /href="\/place\/a-place\/history\.json" title="JSON"/);
-  assert.match(text, /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/);
+  assert.match(
+    text,
+    /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/,
+  );
   assert.match(text, /<a href="https:\/\/x\.example\/2">Moss &#38; lichen<\/a>/);
   assert.match(text, /2 more pictures/);
   assert.equal(text.match(/<img /g).length, 3);
@@ -301,6 +315,38 @@ test('a place that was published before there were histories still has its map, 
     assert.equal((await ask(path, { ...listed, ...files })).status, 404, path);
 });
 
+const person = (rank, name, places, changes, more = {}) => ({
+  rank,
+  name,
+  url: `https://github.com/${name}`,
+  places_added: places.map((id) => ({ id, name: `The <${id}>`, url: `https://openheritage.uk/place/${id}` })),
+  changes,
+  ...more,
+});
+const people = {
+  contributors: [
+    person(1, 'someone', ['a', 'b', 'c', 'd', 'e', 'f'], 1200, { picture: 'https://files.example/someone.webp' }),
+    person(2, 'other', [], 1),
+  ],
+};
+
+test('the contributors are listed with their places and changes', async () => {
+  const files = { ...listed, 'contributors.json': people };
+  const text = await (await ask('/contributors', files)).text();
+  assert.match(text, /href="\/contributors\.json" title="JSON"/);
+  assert.match(
+    text,
+    /<img src="https:\/\/files\.example\/someone\.webp"[^]*<a href="https:\/\/github\.com\/someone">someone<\/a>/,
+  );
+  assert.match(
+    text,
+    /<a href="\/place\/d" data-no-prefetch>The &#60;d&#62;<\/a> and 2 more<\/p>[^]*>6<\/td>\n<td class="num">1,200</,
+  );
+  assert.match(text, />other<\/a><\/b><\/div><\/div><\/td>\n<td class="num">0<\/td>\n<td class="num">1</);
+  assert.match((await ask('/contributors.json', files)).headers.get('link'), /schema\/contributors\.json/);
+  assert.equal((await ask('/contributors', listed)).status, 404); // until it has been published
+});
+
 test('the sitemaps list every page once, at the address it says is its own', async () => {
   const files = {
     ...listed,
@@ -308,6 +354,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     'place/a-place/history/history.json': changes,
     'place/a-place/model/pages.json': page,
     'place/a-place/model/page.json': { sources: [], photos: {} },
+    'contributors.json': people,
   };
   const locs = async (path, from = files) => {
     const answer = await ask(path, from);
@@ -320,13 +367,13 @@ test('the sitemaps list every page once, at the address it says is its own', asy
   assert.deepEqual(pages.toSorted(), [
     '/',
     '/contribute',
+    '/contributors',
     '/data',
     '/nation/england',
     '/nation/northern-ireland',
     '/nation/wales',
     '/organisation/a-trust',
     '/organisation/b-trust',
-    '/place',
     '/place/a-place',
     '/place/a-place/history',
     '/place/a-place/sources',
@@ -334,6 +381,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/place/a-place/walk/the-lake',
     '/place/b-place',
     '/place/c-place',
+    '/places',
     '/places/3d',
     '/sources',
   ]);
@@ -389,11 +437,41 @@ test('each thing in a place has a page of its own', async () => {
   assert.match(text, /^title The Barn, A Place - OpenHeritage$/m);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place\/the-barn"/);
   assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place/the-barn.json" title="JSON">'));
-  assert.match(text, /^#detail .*<h1>The Barn<\/h1><p>Oak &#38; &#60;thatch&#62;<\/p>/m);
+  assert.match(
+    text,
+    /^#detail <a class="back" href="\/place\/a-place">Back to A Place<\/a>.*<h1>The Barn<\/h1><p>Oak &#38; &#60;thatch&#62;<\/p>/m,
+  );
   assert.match(text, /ld\+json">{"name":"barn"}/);
   assert.doesNotMatch(text, /geo.position|ICBM/); // that is where the whole place is
   for (const path of ['/place/a-place/no-barn', '/place/a-place/constructor']) assert.equal((await ask(path, files)).status, 404);
   assert.equal((await ask('/place/a-place/the-barn/', files)).headers.get('location'), '/place/a-place/the-barn');
+});
+
+test('a place lists what is in it before the map starts', async () => {
+  const guide = [
+    { id: 'old-hall', name: 'Old Hall', group: 'Former', former: { end: 'demolished', ended: '1938' } },
+    { id: 'the-barn', name: 'Barn <1>', group: 'Buildings', date: '1772', listing: ['NHLE 1'] },
+  ];
+  const files = {
+    'place/a-place/latest.json': { ...all, history: 'history' },
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': { guide, walks: [{ id: 'the-lake', osm: 'r1' }] },
+    'place/a-place/landscape/listed.json': [{ listing: 'NHLE 1', grade: 'II*' }],
+    'place/a-place/landscape/walks.json': [
+      { id: 'r1', name: 'The Lake', km: 3.2 },
+      { id: 'r2', name: 'Loop', km: 1, laps: 2 },
+    ],
+  };
+  const list = async (path = '') => (await (await ask(`/place/a-place${path}`, files)).text()).match(/^#lists .*$/m)?.[0];
+  const text = await list();
+  assert.match(text, /Buildings and gates.*href="\/place\/a-place\/the-barn".*Barn &#60;1&#62;<\/b><small>1772, Grade II\*</);
+  assert.match(text, /the-barn.*Former buildings.*old-hall.*<small>Demolished in 1938</); // what has gone is last
+  assert.match(text, /href="\/place\/a-place\/walk\/the-lake".*3\.2 km<.*href="\/place\/a-place\/r2".*1 km, 2 laps</);
+  for (const path of ['.json', '/sources', '/history']) assert.ok(text.includes(`href="/place/a-place${path}"`), path);
+  assert.doesNotMatch(text, /undefined|\[object/);
+  assert.equal(await list('/the-barn'), undefined); // it is hidden there
+  delete files['place/a-place/landscape/walks.json'];
+  assert.doesNotMatch(await list(), /Walks/);
 });
 
 test('walks have addresses of their own under walk/', async () => {
@@ -613,7 +691,7 @@ test('scripts and styles are kept for a year, but only at the address of this ve
     const old = await ask(path);
     assert.deepEqual([old.status, old.headers.get('cache-control')], [404, 'no-store']);
   }
-  for (const path of ['/', '/place', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
+  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
     const text = await (await ask(path, listed)).text();
     assert.doesNotMatch(text, /(src|href)="\/(js|css|lib)\//, path);
     for (const [, file] of text.matchAll(/"\/v\/[0-9a-f]+(\/[^"]+)"/g)) assert.ok(existsSync(site(file)), file);
@@ -621,12 +699,18 @@ test('scripts and styles are kept for a year, but only at the address of this ve
 });
 
 test('a shared link has a picture', async () => {
-  const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const files = {
+    ...listed,
+    'place/a-place/latest.json': { ...all, history: 'history' },
+    'place/a-place/model/pages.json': page,
+    'place/a-place/history/history.json': changes,
+  };
   for (const [path, name] of [
     ['/', 'openheritage'],
     ['/place/b-place', 'openheritage'],
     ['/place/a-place', 'a-place'],
     ['/place/a-place/the-barn', 'a-place'],
+    ['/place/a-place/history', 'a-place'],
   ]) {
     const text = await (await ask(path, files)).text();
     assert.match(
@@ -664,10 +748,10 @@ test('the page about contributing gives an agent one link, and the place that wa
   const guide = 'https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md';
   for (const at of ['/contribute', '/contribute?place=b-place', '/contribute?place=a-place'])
     assert.equal((await prompt(at)).split('https://').length, 2); // only the one link
-  assert.match(await prompt('/contribute'), /^Help me to choose/);
-  assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Read ${guide} and`));
-  assert.match(await prompt('/contribute?place=a-place'), /^Improve the 3D model of/);
-  assert.match(await prompt('/contribute?place=bryn+castle'), /^Add Bryn Castle \(b-place\)/); // by its name
+  assert.match(await prompt('/contribute'), /^Help me to make my first contribution/);
+  assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Follow the guide at ${guide}`));
+  assert.match(await prompt('/contribute?place=a-place'), /^Help me to improve the 3D model of/);
+  assert.match(await prompt('/contribute?place=bryn+castle'), /^Help me to add Bryn Castle \(b-place\)/); // by its name
   assert.match(await text('/contribute'), /js\/suggest\.js/);
   assert.match(await text('/contribute?place=nowhere-at-all'), /No places match/);
   assert.doesNotMatch(await text('/contribute?place=%3Cscript%3Ealert(1)'), /<script>alert/);
