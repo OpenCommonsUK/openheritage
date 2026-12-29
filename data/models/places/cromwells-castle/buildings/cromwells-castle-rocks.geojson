@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cromwells-castle-rocks",
+  "geometry": {"type": "Point", "coordinates": [-6.34953415, 49.96223694]},
+  "properties": {
+    "name": "Rocks below Cromwell's Castle",
+    "osm": "w232576838",
+    "natural": "stone",
+    "description": "The granite of the headland that the tower stands on, with the boulders on its shore, the rough wall that holds up the path, and the path itself.",
+    "how": "The bare rock has a height every 1.5 metres from the laser survey of 2020. Each boulder stands where that survey has a bump, with the width and height of that bump. Their shapes are made up, and those beside the path are placed by eye from a photograph. The line and the height of the wall are measured from the same survey. The path is drawn by eye from a photograph, on the measured ground, and so is how far up the rock is dark with weed.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess", "sources": ["environment-agency-lidar"], "note": "The survey shows how wide each stone is, but not its shape"},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-122408751"],
+    "ele": 0,
+    "view": {"center": [-6.34953415, 49.96223694], "zoom": 18.2, "pitch": 68, "bearing": -40}
+  },
+  "model": {"file": "cromwells-castle-rocks.scad", "turn": 0}
+}

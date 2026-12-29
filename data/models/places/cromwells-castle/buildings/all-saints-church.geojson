@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "all-saints-church",
+  "geometry": {"type": "Point", "coordinates": [-6.35126385, 49.95265954]},
+  "properties": {
+    "name": "All Saints' Church",
+    "group": "Buildings",
+    "osm": "w232404446",
+    "wikidata": "Q4729309",
+    "listing": ["NHLE 1141234"],
+    "building": "church",
+    "start_date": "1742",
+    "description": "Bryher's small church, close to the water at the south-east of the island. It was first built in 1742 and rebuilt in 1821 and 1822. The short tower and the porch were added in 1860 and 1861.",
+    "how": "The walls, roofs and tower are measured from the laser survey of 2020. The windows, the belfry's louvres and the crosses are drawn from photographs of the south, west and east sides. We have none of the north, so its windows are like those on the south. The photographs show many gravestones, and where each of them stands is made up.",
+    "events": [
+      {"date": "1821/1822", "what": "rebuilt", "sources": ["wikipedia", "historic-england-list"]},
+      {"date": "1860/1861", "what": "extended", "note": "The tower and the porch", "sources": ["wikipedia", "historic-england-list"]}
+    ],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["historic-england-list"],
+        "note": "The size and place of each window are judged by eye from photographs, and the north side is made up"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}
+    },
+    "photos": ["commons-63228835", "commons-104867699", "commons-137202199"],
+    "ele": 5.0,
+    "view": {"center": [-6.35126385, 49.95265954], "zoom": 18.8, "pitch": 66, "bearing": 20}
+  },
+  "model": {"file": "all-saints-church.scad", "turn": -4.5}
+}

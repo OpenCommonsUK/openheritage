@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hangman-island-gibbet",
+  "geometry": {"type": "Point", "coordinates": [-6.34999158, 49.95950205]},
+  "properties": {
+    "name": "Hangman Island gibbet",
+    "historic": "gallows",
+    "description": "A gibbet that stands beside the pile of rocks at the top of Hangman Island.",
+    "how": "Drawn from one photograph of 2010, taken from a distance. The pile of rocks is drawn from the same photograph, and the bare rock of the island from the laser survey of 2020, which didn't pick out the gibbet, so it stands where the photograph puts it.",
+    "evidence": {
+      "position": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Within a few metres"},
+      "outline": {"basis": "guess", "sources": ["environment-agency-lidar", "wikimedia-commons"], "note": "The shape of each rock in the pile"},
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The gibbet and the pile. The rock below them is measured"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-105683489"],
+    "ele": 18.0
+  },
+  "model": {"file": "hangman-island-gibbet.scad", "turn": 0}
+}

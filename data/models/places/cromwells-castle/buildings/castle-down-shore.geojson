@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle-down-shore",
+  "geometry": {"type": "Point", "coordinates": [-6.34671886, 49.96040801]},
+  "properties": {
+    "name": "Rocky shore below Castle Down",
+    "natural": "bare_rock",
+    "description": "The beach of rocks and boulders along the channel, between Cromwell's Castle and New Grimsby.",
+    "how": "The rock has a height every 3 metres from the laser survey of 2020. Where it is rock, and not sand or grass, is worked out from how rough the ground is in that survey. How far up the rock is dark with weed is drawn by eye from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess", "sources": ["environment-agency-lidar"], "note": "Where the rock ends and grass or sand begins"},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-122408751", "commons-138293761"],
+    "ele": 0,
+    "view": {"center": [-6.34671886, 49.96040801], "zoom": 18.2, "pitch": 68, "bearing": -40}
+  },
+  "model": {"file": "castle-down-shore.scad", "turn": 0}
+}

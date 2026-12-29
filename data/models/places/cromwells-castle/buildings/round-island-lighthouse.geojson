@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "round-island-lighthouse",
+  "geometry": {"type": "Point", "coordinates": [-6.32310187, 49.97898196]},
+  "properties": {
+    "name": "Round Island lighthouse",
+    "group": "Buildings",
+    "osm": "w311312411",
+    "wikidata": "Q26513741",
+    "man_made": "lighthouse",
+    "start_date": "1887",
+    "description": "The northernmost light of the Isles of Scilly, on an islet of granite with sides so steep that everything for the building had to be winched up. It was finished in 1887, and its lantern is large for its tower.",
+    "how": "The width of the tower and the heights of its gallery and lantern are measured from the laser survey of 2020. What the lantern and the railing look like is a guess from other lighthouses, because we have no open photograph taken close to it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["historic-england-list"],
+        "note": "The lantern's bars and dome, the railing, and a tower without windows. The official list says that it tapers and is painted white"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 40.0,
+    "view": {"center": [-6.32310187, 49.97898196], "zoom": 17.6, "pitch": 68, "bearing": 20}
+  },
+  "model": {"file": "round-island-lighthouse.scad", "turn": 0}
+}

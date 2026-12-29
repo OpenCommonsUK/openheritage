@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "king-charless-castle",
+  "geometry": {"type": "Point", "coordinates": [-6.34871688, 49.96358483]},
+  "properties": {
+    "name": "King Charles's Castle",
+    "group": "Buildings",
+    "osm": "w232576566;w1361433627;w1361433628;w1361433629;w1361433630;w1361433631;w1361433632;w1361433633;w1361433634",
+    "wikidata": "Q6411315",
+    "listing": ["NHLE 1013667", "NHLE 1328850"],
+    "historic": "ruins",
+    "start_date": "1548/1554",
+    "description": "The ruin of a small fort for guns, built between 1548 and 1554 to guard New Grimsby harbour. The guns stood in the half of a hexagon that looks towards the sea, with a hall and kitchen behind them and two small bedrooms at the sides. It was a poor place for a fort: the hill is so steep that the guns couldn't be pointed down far enough to hit ships. Royalist soldiers held it in the Civil War and blew up part of it as they left in 1651. Its name is from that war, not from when it was built.",
+    "how": "Each wall is drawn along the line, and to the broken height, that the laser survey of 2020 measured. The doorway, the windows and the gunport on the south are from photographs. The official list says that each side of the battery had a gunport in the middle, so the other four are drawn like that one.",
+    "events": [{"date": "1651", "what": "damaged", "note": "Blown up in part by the Royalists", "sources": ["english-heritage"]}],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]}
+    },
+    "photos": ["commons-122408777", "commons-149984596", "commons-136456560", "commons-114053735"],
+    "ele": 42.5,
+    "view": {"center": [-6.34871688, 49.96358483], "zoom": 18.8, "pitch": 60, "bearing": 60}
+  },
+  "model": {"file": "king-charless-castle.scad", "turn": 0}
+}
