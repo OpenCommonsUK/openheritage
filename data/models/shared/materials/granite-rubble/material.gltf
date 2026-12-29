@@ -3,7 +3,7 @@
   "materials": [
     {
       "name": "granite-rubble",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.468, 0.402, 0.285, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3686, 0.3297, 0.2508, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
       "extras": {
         "description": "Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar",
         "paint": "graniterubble",

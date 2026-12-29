@@ -74,6 +74,34 @@ function rubble(g, n, cols, mortar, rows, per) {
   }
   speckle(g, n, 1, 0.1);
 }
+// Stones of all shapes and sizes, fitted together without courses. `rows` has to be even, so that the picture repeats.
+function fitted(g, n, cols, mortar, rows, per) {
+  g.fillStyle = mortar;
+  g.fillRect(0, 0, n, n);
+  const h = n / rows,
+    w = n / per / 2;
+  const corners = Array.from({ length: rows }, () =>
+    Array.from({ length: per * 2 }, () => [(rnd() - 0.5) * w * 0.9, (rnd() - 0.5) * h * 0.7]),
+  );
+  const at = (r, k) => {
+    const [x, y] = corners[r % rows][k % (per * 2)];
+    return [k * w + x, r * h + y];
+  };
+  for (let r = 0; r < rows; r++)
+    for (let k = r % 2; k < per * 2; k += 2) {
+      const shape = [at(r, k), at(r, k + 1), at(r, k + 2), at(r + 1, k + 2), at(r + 1, k + 1), at(r + 1, k)];
+      const [mx, my] = [0, 1].map((i) => shape.reduce((sum, c) => sum + c[i], 0) / 6);
+      g.fillStyle = shade(cols[(rnd() * cols.length) | 0], 0.92 + rnd() * 0.14);
+      const size = 0.86 + rnd() * 0.08;
+      for (const dx of [0, -n])
+        for (const dy of [0, -n, n]) {
+          g.beginPath();
+          for (const [x, y] of shape) g.lineTo(mx + (x - mx) * size + dx, my + (y - my) * size + dy);
+          g.fill();
+        }
+    }
+  speckle(g, n, 1, 0.1);
+}
 function slates(g, n, base, rows, per) {
   const h = n / rows,
     w = n / per;
@@ -315,6 +343,17 @@ const P = {
         ['#aaa69b', 90, 0.06, 0.4],
         ['#c3c3b4', 70, 0.018, 0.6], // lichen
         ['#5d5c55', 60, 0.012, 0.5],
+      ]),
+  ],
+  wetrock: [
+    2.4,
+    2.4,
+    (g, n) =>
+      rock(g, n, '#57503f', [
+        ['#3d382e', 90, 0.07, 0.4],
+        ['#6f654c', 80, 0.05, 0.4],
+        ['#7d6d3e', 60, 0.025, 0.45], // weed
+        ['#2f2b25', 60, 0.015, 0.5],
       ]),
   ],
   cutrock: [
@@ -716,8 +755,25 @@ const P = {
   greysandstone: [3.2, 2.8, (g, n) => blocks(g, n, ['#aca392', '#a39a88', '#b2a999', '#9d9482', '#a8a091'], 8, 4)],
   mixedstone: [3.2, 2.4, (g, n) => blocks(g, n, ['#9a6d59', '#a17763', '#946753', '#a98876', '#9b705e', '#9f7d6c'], 10, 7)],
   ragstone: [3.2, 3.2, (g, n) => rubble(g, n, ['#afa893', '#a29c8a', '#bab29c', '#97928a', '#b1a78f'], '#c1b9a6', 15, 8)],
-  graniterubble: [4.6, 4.6, (g, n) => rubble(g, n, ['#bdae90', '#b3a689', '#c3b494', '#b0a58e', '#bfad86', '#b7a98a'], '#cdc3ac', 17, 8)],
-  pinkstone: [
+  graniterubble: [
+    4.6,
+    4.6,
+    (g, n) => {
+      fitted(g, n, ['#a59c8a', '#9b9282', '#ada38f', '#948c7e', '#aa9d86', '#a0978a'], '#aca490', 18, 9);
+      for (const [colour, count, size] of [
+        ['#7d776a', 60, 0.03], // stains
+        ['#c9c6b6', 90, 0.014], // lichen
+      ])
+        for (let i = 0; i < count; i++) {
+          g.globalAlpha = 0.06 + rnd() * 0.12;
+          g.fillStyle = colour;
+          g.beginPath();
+          g.ellipse(rnd() * n, rnd() * n, n * size * (0.4 + rnd()), n * size * (0.3 + rnd() * 0.6), rnd() * 3.14, 0, 6.3);
+          g.fill();
+        }
+      g.globalAlpha = 1;
+    },
+  ],  pinkstone: [
     3.2,
     3.2,
     (g, n) => {

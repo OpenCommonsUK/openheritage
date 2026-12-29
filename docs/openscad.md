@@ -293,6 +293,7 @@ A square bar between two points in the air, each [x, y, z].
 | `weathered-concrete` | Old concrete with the marks of boards, stained and streaked with lime |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
+| `wet-rock` | Rock between the tides, dark with weed |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
 
