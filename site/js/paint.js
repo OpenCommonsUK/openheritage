@@ -2187,8 +2187,8 @@ const P = {
     3.2,
     (g, n) => {
       // rounded stones of all sizes, close in colour, pressed into a joint that is as dark as they are
-      rubble(g, n, ['#857e71', '#928b7e', '#776f63', '#8b7f6f'], '#6f685c', 19, 8);
-      const cols = ['#8d877b', '#9a9488', '#7a7266', '#8a7b69', '#746e66', '#a29d92'];
+      rubble(g, n, ['#9a9080', '#a89f8f', '#8a8072', '#a0917d'], '#7a7265', 19, 8);
+      const cols = ['#a39b8c', '#b0a999', '#8c8374', '#9f8d78', '#867f75', '#b9b3a5'];
       for (let i = 0; i < 260; i++) {
         const x = rnd() * n,
           y = rnd() * n,
@@ -2199,7 +2199,7 @@ const P = {
         for (const a of [-n, 0, n])
           for (const b of [-n, 0, n])
             for (const [more, colour] of [
-              [1.6, '#5f594f'],
+              [1.6, '#6b6458'],
               [0, fill],
             ]) {
               g.fillStyle = colour;
