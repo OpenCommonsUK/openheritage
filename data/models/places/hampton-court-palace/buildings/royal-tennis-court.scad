@@ -60,7 +60,8 @@ stand([EAST, SOUTH], [EAST, NORTH]) {
   }
   material("cream-paint") box([0, -0.62, EAVES - 0.75], [NORTH - SOUTH, 0, EAVES - 0.5]);
   // The bed of tall flowers along its foot
-  material("long-grass") for (i = [0 : 30]) translate([1 + i * 1.15, -1.5 - 0.4 * sin(i * 77), 0]) scale([0.75, 0.6, 0.5 + 0.25 * sin(i * 131)]) sphere(1, $fn = 6);
+  for (i = [0 : 47]) let (m = ["long-grass", "hedge", "long-grass", "maroon-paint", "dry-grass"][floor(abs(sin(i * 131)) * 4.99)], h = 0.55 + 0.35 * abs(sin(i * 57)))
+    material(m) translate([1 + i * 0.74, -1.4 - 0.7 * abs(sin(i * 77)), 0]) scale([0.6, 0.55, m == "maroon-paint" ? 0.45 : h]) sphere(1, $fn = 7);
   material("shadow") box([18.6, -0.34, 0], [19.9, 0, 2.1]);
 }
 material(BRICK) box([-6.4, 13.9, -0.5], [7.2, 22.6, 10.3]);                 // the block at its north end

@@ -84,5 +84,6 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Pond Garden ([pond-garden](gardens/pond-garden.geojson))
 - Privy Garden ([privy-garden](gardens/privy-garden.geojson))
 - Rose Garden ([rose-garden](gardens/rose-garden.geojson))
+- Wilderness ([wilderness](gardens/wilderness.geojson))
 
 Another 737 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

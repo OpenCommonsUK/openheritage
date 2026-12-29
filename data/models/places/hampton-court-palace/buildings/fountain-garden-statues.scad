@@ -6,12 +6,12 @@ use <openheritage-1.scad>
 // drawn from photographs, and the figures are all alike, so they show that there is a statue and not which one it is.
 
 STATUES = [[-75.0, -94.0, -0.0], [108.0, -12.0, 0.2], [47.0, 18.0, -0.0], [27.0, -83.0, 0.3], [-45.0, 160.0, -0.1], [-59.0, 54.0, -0.1], [-37.0, -67.0, 0.1], [55.0, 100.0, -0.2], [-17.0, 105.0, -0.2],];
-GRACES = [109, 0, 0.2];          // the group at the head of the Long Water
+GRACES = [99.1, 0.5, 0];          // the group at the head of the Long Water, where the laser survey shows its steps
 BOWLS = [[11.4, -0.5], [24.6, -0.5], [5.6, 6.4], [30.4, 6.4], [5.6, 15.4], [30.4, 15.4], [11.4, 22.3], [24.6, 22.3],];
 WATER = -0.22;
 
 // The jet of the Great Fountain. Its height is judged from a photograph
-translate([18, 11, WATER]) material("white-water") {
+translate([18, 11, WATER]) scale([0.8, 0.8, 0.65]) material("white-water") {
   turned([[0.12, 0], [0.05, 0.5], [0.04, 3.2], [0.1, 4.4], [0.02, 4.9]], 6);
   for (a = [0 : 60 : 300]) rotate(a) translate([0.35, 0, 0]) turned([[0.05, 0], [0.03, 0.8], [0.07, 1.5], [0.01, 2]], 5);
 }
@@ -23,7 +23,7 @@ for (s = STATUES) translate(s) {
 translate(GRACES) {
   // The Three Graces: dark metal figures back to back, on an ornate foot, a stone block and three wide steps with cut corners
   material("ashlar") {
-    for (i = [0 : 2]) translate([0, 0, i * 0.27 - (i == 0 ? 0.4 : 0)]) linear_extrude(i == 0 ? 0.67 : 0.28) let (r = 2.4 - i * 0.5, k = 1.05 - i * 0.2)
+    for (i = [0 : 2]) translate([0, 0, i * 0.27 - (i == 0 ? 0.25 : 0)]) linear_extrude(i == 0 ? 0.52 : 0.28) let (r = 2.4 - i * 0.5, k = 1.05 - i * 0.2)
       polygon([[r, k - r], [r, r - k], [r - k, r], [k - r, r], [-r, r - k], [-r, k - r], [k - r, -r], [r - k, -r]]);
     translate([0, 0, 0.8]) rotate(45) cylinder(r1 = 0.8, r2 = 0.72, h = 0.27, $fn = 4);
   }

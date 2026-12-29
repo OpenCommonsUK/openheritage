@@ -30,8 +30,8 @@ material("dark-timber") {
   roof(0.32) for (y = [1.2, 3, 4.8]) box([LONG[0] + 0.6, y - 0.05, -0.05], [9.2, y + 0.05, 0.05]);
   roof(0.3) for (i = [0 : 2 * BAYS - 2]) translate([LONG[0] + 0.7 + i * step / 2, 0, 0]) box([-0.025, 0.4, -0.025], [0.025, SLOPE - 0.4, 0.025]);
 }
-material("hedge") roof(0.26) for (i = [0 : 41], j = [0 : 6]) let (k = 3 * (i * 7 + j) % 880, size = 0.4 + 0.1 * r[k])
-  if (r[k + 3] > -0.8) translate([LONG[0] + 0.4 + i * 0.49 + 0.15 * r[k + 1], 0.45 + j * 0.98 * (SLOPE - 0.8) / 6 + 0.15 * r[k + 2], 0.05 * r[k + 1]])
+material("hedge") roof(0.26) for (i = [0 : 41], j = [0 : 6]) let (k = 3 * (i * 7 + j) % 880, size = 0.6 + 0.12 * r[k])
+  if (r[k + 3] > -0.8) translate([LONG[0] + 0.4 + i * 0.49 + 0.15 * r[k + 1], 0.45 + j * 0.98 * (SLOPE - 0.8) / 6 + 0.15 * r[k + 2], 0.09 * r[k + 1]])
     rotate([18 * r[k + 2], 18 * r[k], 90 * r[k + 1]]) linear_extrude(0.03) polygon([for (a = [0 : 36 : 324]) size * (a % 72 == 0 ? 1 : 0.7) * [cos(a), sin(a)]]);
 
 material("white-paint") {

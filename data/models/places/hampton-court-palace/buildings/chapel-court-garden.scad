@@ -14,14 +14,15 @@ RAIL = 0.42;        // the height of the rails
 STRIPE = 0.17;
 
 // Gravel between the beds, which lie a step above the paving to the west
-material("weathered-stone") box([74.5, 39.2, -0.3], [92.5, 58.4, 0.12]);
+material("weathered-stone") box([74.5, 39.2, -0.3], [92.5, 58.4, 0.16]);
+// The soil takes the plain dark brown of old bronze, as no shared material is bare earth
 for (b = BEDS) translate([0, 0, 0.12]) {
   rail([b[0], b[1]], [b[2], b[1]]);
   rail([b[2], b[1]], [b[2], b[3]]);
   rail([b[2], b[3]], [b[0], b[3]]);
   rail([b[0], b[3]], [b[0], b[1]]);
-  material("dark-timber") box([b[0] + 0.1, b[1] + 0.1, -0.1], [b[2] - 0.1, b[3] - 0.1, 0.12]);
-  for (x = [b[0] + 0.4 : 0.55 : b[2] - 0.3], y = [b[1] + 0.4 : 0.55 : b[3] - 0.3]) let (s = 0.26 + 0.12 * abs(sin(x * 131 + y * 77)))
+  material("bronze") box([b[0] + 0.1, b[1] + 0.1, -0.1], [b[2] - 0.1, b[3] - 0.1, 0.2]);
+  for (x = [b[0] + 0.4 : 0.55 : b[2] - 0.3], y = [b[1] + 0.4 : 0.55 : b[3] - 0.3]) let (s = (0.26 + 0.12 * abs(sin(x * 131 + y * 77))) * (b == BEDS[2] ? 0.5 : 1))
     if (min([for (t = concat(TREES, [SPHERE])) norm([x, y] - t)]) > 0.4) material(sin(x * 57 + y * 91) > -0.3 ? "long-grass" : "hedge") translate([x, y, 0.2]) scale([s, s, s * 1.3]) sphere(1, $fn = 6);
 }
 for (t = TREES) translate([t[0], t[1], 0.2]) {

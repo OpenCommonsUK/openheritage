@@ -28,18 +28,18 @@ translate([-CX, -CY, 0]) {
 // The round pool in the lawn, with its jet
 module pool() translate([79.3, -10.6, 0]) {
   material(STONE) difference() {
-    translate([0, 0, -0.3]) cylinder(r = 6.2, h = 0.52, $fn = 40);
+    translate([0, 0, -0.3]) cylinder(r = 6.2, h = 0.68, $fn = 40);
     translate([0, 0, -0.4]) cylinder(r = 5.85, h = 1, $fn = 40);
   }
-  material("shadow") translate([0, 0, -0.1]) cylinder(r = 5.9, h = 0.26, $fn = 40);
+  material("shadow") translate([0, 0, -0.1]) cylinder(r = 5.9, h = 0.4, $fn = 40);
   material("white-water") translate([0, 0, 0]) turned([[0.05, 0], [0.03, 2.4], [0.07, 3.1], [0.01, 3.4]], 6);
 }
 
 // The lawn, with a paved walk round it
 module lawn() {
-  material("paving") for (b = [[62, -26.7, 96.7, -25.2], [62, 3.8, 96.7, 5.3], [62, -25.2, 63.5, 3.8], [95.2, -25.2, 96.7, 3.8]]) box([b[0], b[1], -0.2], [b[2], b[3], 0.17]);
+  material("paving") for (b = [[62, -26.7, 96.7, -25.2], [62, 3.8, 96.7, 5.3], [62, -25.2, 63.5, 3.8], [95.2, -25.2, 96.7, 3.8]]) box([b[0], b[1], -0.2], [b[2], b[3], 0.3]);
   material("short-grass") difference() {
-    box([63.5, -25.2, -0.2], [95.2, 3.8, 0.19]);
+    box([63.5, -25.2, -0.2], [95.2, 3.8, 0.32]);
     translate([79.3, -10.6, -1]) cylinder(r = 6.1, h = 3, $fn = 40);
   }
 }

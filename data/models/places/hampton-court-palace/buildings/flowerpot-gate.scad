@@ -41,7 +41,7 @@ module pier() {
     }
   }
   for (turn = [0, 180]) rotate(turn) translate([0, -0.72, 0.97]) {
-    material("weathered-concrete") translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);
+    material(STONE) translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);
     material(STONE) translate([0, 0.4, 1.35]) for (a = [0 : 30 : 180]) rotate([0, -a, 0]) translate([0.17, 0, 0]) scale([0.17, 0.09, 0.045]) sphere(1, $fn = 6);   // a shell in its head
     material(STONE) slab(0.05, 0.14) difference() {          // a ring of long blocks round the arch
       translate([0, 1.49]) for (a = [0 : 20 : 180]) rotate(a) translate([0.36, -0.05]) square([a % 40 == 0 ? 0.24 : 0.19, 0.1]);
