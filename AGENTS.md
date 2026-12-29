@@ -358,7 +358,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 
 [docs/recipe.md](docs/recipe.md) is the whole way from an empty place to a finished one, with what to check before you send it.
 
-1. Check that it is in `data/places.geojson`. If it isn't, add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
+1. Check that it is in `data/places.geojson`. If it isn't, check that [it can go in](docs/places.md), then add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
 2. Run `python3 -m pipeline basic <slug> --across 600 --walls stone --roof slate`. Say how many metres wide the area should be, and what most buildings there are made of. It chooses the survey and the satellite pictures, measures every ordinary building, and lists its sources. It needs `requirements-landscape.txt`, and takes from two minutes to about fifteen. To begin with an empty place instead, use `start`.
 3. Add any other sources you use to `datapackage.json`, with the date you `accessed` each one. The date can't be worked out later.
 4. Choose photographs, as below.

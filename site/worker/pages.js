@@ -3,7 +3,7 @@ import { licence } from '../public/js/credits.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
-import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -124,6 +124,7 @@ export function home(all, bar, picked, pictures) {
     <h2>Add a place</h2>
     <p>Most places have no 3D model yet. You can make one with an AI agent, or correct what is here.</p>
     <p><a href="/contribute">How to contribute</a></p>
+    <p>${githubLink('OpenHeritage on GitHub')}</p>
   </div>
   <p class="under-invite"><a href="/contributors">Contributors</a></p>
 </aside>

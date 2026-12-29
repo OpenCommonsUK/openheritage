@@ -2,7 +2,7 @@
 
 Open 3D models of the heritage places of the United Kingdom, that anyone can improve.
 
-Every place looked after by the main heritage bodies is in one list, [data/places.geojson](data/places.geojson). Some have 3D models. [Clumber Park](data/models/places/clumber-park) is the first.
+Every place looked after by the main heritage bodies is in one list, [data/places.geojson](data/places.geojson). [Which places are in the list](docs/places.md) says what else can go in. Some have 3D models. [Clumber Park](data/models/places/clumber-park) is the first.
 
 ## Help out
 

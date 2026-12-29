@@ -6,10 +6,9 @@ import listSchema from '../../schemas/places.schema.json' with { type: 'json' };
 import published from '../../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { idFrom, listed, otherNames } from './list.js';
-import { SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
+import { REPOSITORY as GIT, SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
-const GIT = 'https://github.com/OpenCommonsUK/openheritage';
 const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
 const EXAMPLE = 'clumber-park'; // the place that the examples are from
 export const NEEDS = `place/${EXAMPLE}/model/thing/chapel.json`; // what this page reads besides the lists

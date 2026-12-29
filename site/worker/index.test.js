@@ -119,6 +119,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.doesNotMatch(text, /\/place\/b-place/);
   assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
   assert.match(text, /<footer>[^]*href="\/sources"/);
+  assert.equal(text.match(/href="https:\/\/github\.com\/OpenCommonsUK\/openheritage"/g).length, 2); // the box and the footer
   forget();
   assert.equal((await ask('/')).status, 404); // nothing has been published
 });

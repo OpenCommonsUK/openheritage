@@ -143,6 +143,15 @@ td:last-child {
 .search button:hover {
   background: var(--color-link-hover);
 }
+/* GitHub's mark and a few words beside it. */
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.github svg {
+  flex: none;
+}
 header .search {
   margin: 0;
 }
@@ -611,7 +620,8 @@ footer {
   justify-content: space-between;
 }
 .footer-nav {
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
 .footer-inner p {
   margin: 0;
