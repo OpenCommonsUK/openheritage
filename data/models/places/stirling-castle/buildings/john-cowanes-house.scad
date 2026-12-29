@@ -39,13 +39,14 @@ module way(a, b, za, zb, out) hull() {
   box([8.5, b - 0.05, -4.4], [8.6 + out, b, zb]);
 }
 material("paving") {
+  way(-17, -11.95, -1, -1.1, 7.5);
   way(-11.95, -9.6, -1.1, -1.15, 7.5);
   way(-9.6, -5.3, -1.15, -1.55, 4.6);
   way(-5.3, -1.9, -1.55, -2.1, 4.6);
   way(-1.9, 8, -2.1, -3.1, 4.6);
 }
 material("black-iron") street(-12) for (o = [HIGH[4], HIGH[5]]) for (i = [1 : floor(o[2] / 0.15) - 1]) box([o[0] - o[2] / 2 + i * 0.15 - 0.012, 0.3, o[1]], [o[0] - o[2] / 2 + i * 0.15 + 0.012, 0.33, o[1] + o[3]]);
-material("whinstone") {
+material("brown-rubble") {
   // Along the back, against higher ground
   ruin([-5, 8.5], [-5, -5.6], 0.8, -4.4, [4.7, 6.2, 5.2, 6, 3.8, 3.5, 2.8, 3.9, 2.9, 3.6, 2.8, 3.6, 4.1, 3.1]);
   // The north-east side

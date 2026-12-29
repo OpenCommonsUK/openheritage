@@ -10,7 +10,7 @@ module block(x, y, eaves, ridge) {
     translate([0, 0, eaves + up]) linear_extrude(0.02) translate([x[0] - 0.25, y[0] - 0.25]) square([x[1] - x[0] + 0.5, y[1] - y[0] + 0.5]);
     translate([x[0] + hip, middle - 0.05, ridge + up]) cube([x[1] - x[0] - 2 * hip, 0.1, 0.02]);
   }
-  material("ashlar") {
+  material("dark-stone") {
     box([x[0], y[0], -6], [x[1], y[1], eaves]);
     box([x[0] - 0.12, y[0] - 0.12, eaves - 0.2], [x[1] + 0.12, y[1] + 0.12, eaves]);
   }

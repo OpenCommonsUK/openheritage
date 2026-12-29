@@ -21,7 +21,7 @@ material("paving") box([-2.6, -2.6, -4.2], [2.6, 2.6, 0.27]);
 // The lion of Scotland on a shield, carved in the same pale stone. It stands up on its back legs with its tail over its back.
 module line2(points, r) for (i = [0 : len(points) - 2]) hull() for (p = [points[i], points[i + 1]]) translate(p) circle(r = r, $fn = 8);
 translate([0, -0.6, 0.62]) {
-  material("darkened-stone") slab(0.14, 0.05) polygon([[-0.34, 0.98], [0, 1.03], [0.34, 0.98], [0.34, 0.42], [0.2, 0.17], [0, 0.02], [-0.2, 0.17], [-0.34, 0.42]]);
+  material("stone") slab(0.14, 0.05) polygon([[-0.34, 0.98], [0, 1.03], [0.34, 0.98], [0.34, 0.42], [0.2, 0.17], [0, 0.02], [-0.2, 0.17], [-0.34, 0.42]]);
   material("carved-stone") {
     slab(0.14, 0.1) difference() {
       polygon([[-0.37, 1.01], [0, 1.06], [0.37, 1.01], [0.37, 0.41], [0.22, 0.15], [0, -0.01], [-0.22, 0.15], [-0.37, 0.41]]);
@@ -91,9 +91,9 @@ material("carved-dark-stone") translate([0, 0, 2]) scale([0.9, 0.9, 1.12]) {
   translate([-0.5, 0.2, 0.1]) rotate([84, 0, -35]) linear_extrude(0.1) polygon([[-0.28, 1.05], [0.28, 1.05], [0.28, 0.5], [0.15, 0.14], [0, 0], [-0.15, 0.14], [-0.28, 0.5]]);
 }
 material("black-iron") for (a = [0 : 90 : 270]) rotate(a) {
-  for (z = [0.25, 1.2]) box([-2.45, -2.47, z], [2.45, -2.43, z + 0.04]);
+  for (z = [0.4, 0.95]) box([-2.45, -2.47, z], [2.45, -2.43, z + 0.04]);
   for (i = [0 : 32]) translate([-2.45 + i * 4.9 / 32, -2.45, 0.1]) {
-    cylinder(r = i % 8 == 0 ? 0.03 : 0.011, h = i % 8 == 0 ? 1.35 : 1.2, $fn = 6);
-    translate([0, 0, i % 8 == 0 ? 1.35 : 1.2]) cylinder(r1 = i % 8 == 0 ? 0.05 : 0.02, r2 = 0, h = 0.12, $fn = 6);
+    cylinder(r = i % 8 == 0 ? 0.025 : 0.009, h = i % 8 == 0 ? 1.05 : 0.95, $fn = 6);
+    translate([0, 0, i % 8 == 0 ? 1.05 : 0.95]) cylinder(r1 = i % 8 == 0 ? 0.045 : 0.016, r2 = 0, h = 0.1, $fn = 6);
   }
 }

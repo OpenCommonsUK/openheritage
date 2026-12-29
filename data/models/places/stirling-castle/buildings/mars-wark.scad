@@ -15,7 +15,7 @@ BARRED = [-12, -8.4, 5.5, 8.6, 12];
 UPPER = [5.3, 8.3, 11.4];                    // windows open to the sky
 
 // The broken top of a wall, stone by stone
-function ragged(from, to, top) = [for (i = [0 : floor((to - from) / 0.55)], s = [0, 1]) [min(to, from + (i + s) * 0.55), top + 0.17 * sin(i * 137) + 0.12 * sin(i * 61)]];
+function ragged(from, to, top) = [for (i = [0 : floor((to - from) / 0.55)], s = [0, 1]) [min(to, from + (i + s) * 0.55), top + 0.2 * sin(i * 17) + 0.1 * sin(i * 43 + 50) + 0.04 * sin(i * 137)]];
 
 // Here x is the place along the street, and minus y points out to it
 module front() stand([8.4, 0], [8.4, 1]) children();
