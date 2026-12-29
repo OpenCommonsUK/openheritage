@@ -38,7 +38,9 @@ def main():
     start = commands.add_parser("start", help="begin a new building or a new place")
     start.add_argument("place", help="a slug from data/places.geojson, such as clumber-park")
     start.add_argument("building", nargs="?", help="a plain name for its file, such as palm-house. Leave it out to begin a place")
-    start.add_argument("--osm", metavar="ID", help="the building's id in buildings.geojson, or on OpenStreetMap, such as w135476274")
+    start.add_argument(
+        "--osm", metavar="ID", help="the building's id in buildings.geojson, or on OpenStreetMap, such as w135476274"
+    )
     start.add_argument(
         "--at", nargs=2, type=float, metavar=("LATITUDE", "LONGITUDE"), help="where it is, if it isn't on OpenStreetMap"
     )
@@ -47,7 +49,7 @@ def main():
     basic = commands.add_parser("basic", help="make a place with everything that needs no drawing")
     basic.add_argument("place", help="a slug from data/places.geojson, such as merkland-cross")
     basic.add_argument("--across", type=int, metavar="METRES", help="how wide its area is. 3000 if left out")
-    basic.add_argument("--walls", choices=("brick", "stone", "plaster", "wood"), help="what most buildings there are made of")
+    basic.add_argument("--walls", choices=("brick", "stone", "granite", "plaster", "wood"), help="what most buildings there are made of")
     basic.add_argument("--roof", choices=("slate", "roof_tiles", "thatch", "lead"), help="what most roofs there are made of")
 
     check = commands.add_parser("check", help="find mistakes and say how to fix them")
@@ -104,9 +106,17 @@ def main():
     beside.add_argument("place", help="a slug, such as clumber-park")
     beside.add_argument("things", nargs="*", help="names in its guide, such as chapel. All of them if left out")
 
+    around = commands.add_parser("around", help="take pictures of a whole place from every side, to see that nothing is wrong")
+    around.add_argument("place", help="a slug, such as clumber-park")
+    around.add_argument("--live", action="store_true", help="of the map on openheritage.uk, as visitors see it now")
+
     cover = commands.add_parser("cover", help="take the picture of a place that the front page shows")
     cover.add_argument("place", help="a slug, such as clumber-park")
     cover.add_argument("thing", nargs="?", help="something in its guide to look at, such as chapel. The whole place if left out")
+
+    opens = commands.add_parser("opens", help="see that places on the public map still open and are drawn, with the code here")
+    opens.add_argument("places", nargs="*", help="slugs. Every place if left out")
+    opens.add_argument("--built", action="store_true", help="with the models in build/, not the ones on the public map")
 
     publish = commands.add_parser("publish", help="send finished places to the public map")
     publish.add_argument("places", nargs="*", help="slugs. The models of every place that is out of date if left out")
@@ -149,7 +159,9 @@ def main():
         "photos": run_photos,
         "map": run_map,
         "beside": run_beside,
+        "around": run_around,
         "cover": run_cover,
+        "opens": run_opens,
         "publish": run_publish,
         "waiting": run_waiting,
         "changed": run_changed,
@@ -389,6 +401,23 @@ def run_beside(options):
     return 1 if missing else 0
 
 
+def run_around(options):
+    from .around import around
+    from .shapes import Problem
+
+    try:
+        sheets, wrong = around(options.place, options.live)
+    except (Problem, OSError) as problem:
+        print(f"✗ {problem}")
+        return 1
+    for path, words in sheets:
+        print(f"{path}\n  " + "\n  ".join(words))
+    for each in wrong:
+        print(f"✗ {each}")
+    print("\nNow look at every one, and give them to somebody who hasn't seen the place. docs/recipe.md says what to ask")
+    return 1 if wrong else 0
+
+
 def run_cover(options):
     from .cover import cover
     from .shapes import Problem
@@ -400,6 +429,32 @@ def run_cover(options):
         return 1
     print(f"{path.relative_to(ROOT)} is ready. Look at it before you commit it")
     return 0
+
+
+def run_opens(options):
+    from .opens import NotOnline, opens
+    from .shapes import Problem
+
+    if missing := [slug for slug in options.places if slug not in places()]:
+        print(f"There is no {missing[0]}. Places: {', '.join(places())}")
+        return 2
+    failed = 0
+    for slug in options.places or places():
+        try:
+            wrong, pictures = opens(slug, options.built)
+        except NotOnline as problem:
+            print(f"• {problem}, so there is nothing to open")
+            continue
+        except Problem as problem:
+            wrong, pictures = [str(problem)], []
+        for words in wrong:
+            _say(f"{slug}: {words}")
+        failed += bool(wrong)
+        if not wrong:
+            print(f"✓ {slug} opens, and its buildings are drawn")
+        for path in pictures:
+            print(f"  {path.relative_to(ROOT)}")
+    return 1 if failed else 0
 
 
 def run_map(options):
@@ -507,13 +562,19 @@ def run_changed(options):
     print(f"Something that it shares: {', '.join(found['others']) or 'none'}")
     if found["landscape"]:
         print(f"The code that makes landscapes: tried on {found['landscape']}")
+    print(f"To open on the map: {', '.join(found['maps']) or 'none'}")
     if options.outputs:
         groups = [
             {"places": " ".join(group), "online": kind == "own"}
             for kind in ("own", "others")
             for group in changed.shares(found[kind])
         ]
-        _output(options.outputs, shares=groups, landscape=found["landscape"])
+        _output(
+            options.outputs,
+            shares=groups,
+            landscape=found["landscape"],
+            maps=[" ".join(group) for group in changed.in_turn(found["maps"])],
+        )
     return 0
 
 

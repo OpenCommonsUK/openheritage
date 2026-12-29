@@ -15,8 +15,10 @@ class Scene:
     def __init__(self, place):
         self.place = place
         self.materials = list(place.library.materials)
+        self.stone = place.settings.get("materials", {}).get("stone", "stone")
         self.origin, self.grid = place.settings["origin"], place.grid
         self.mesh = Mesh(self.origin, self.materials)
+        self.mesh.stack = "brick" if self.stone == "stone" else self.stone
         self.info = {}  # how each model was made, shown on the map
         self.names = {
             osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.outlines
@@ -43,8 +45,10 @@ class Scene:
         self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
         west, south, east, north = self.place.settings["core"]
         self.mesh.plain = len(self.place.surveyed) > TOWN and not (west <= x <= east and south <= y <= north)
+        self.mesh.looks = {"stone": self.stone}
         shapes.draw_joined(self.mesh, parts)
         self.mesh.door = self.mesh.plain = False
+        self.mesh.looks = {}
         blocks = [f["properties"] for f in features if f["properties"]["building:part"] == "yes"]
         self.info[name] = {
             "how": "laser",
@@ -78,16 +82,23 @@ class Scene:
             faces = scad.draw(building.shape, self.place.library, building.parts, wanted).faces(self.place.library)
         else:
             faces = read_glb(building.shape, self.place.library.materials, building.parts, wanted)
-        for points, material, uv in faces:
+        for points, material, uv, *curve in faces:  # only a hand-made model can be a curve
+            normals = curve[0] if curve else None
             if turned_out:
                 points, uv = points[::-1], None if uv is None else uv[::-1]
-            mesh.face(points, material, uv)
+                normals = None if normals is None else -normals[::-1]
+            mesh.face(points, material, uv, normals)
 
     def barriers(self):
-        """Runs that share an OpenStreetMap id, or a name, become one feature."""
+        """Runs that share an OpenStreetMap id, or a name, become one feature.
+
+        A wall or hedge gives way to a building with its id. A weir stays, because it is the bed under what is drawn on it.
+        """
         runs = {}
         for feature in self.place.barriers:
             tags = feature["properties"]
+            if "barrier" in tags and tags.get("osm") in self.place.replaced:
+                continue
             name = tags.get("osm") or tags["name"].lower().replace(" ", "-")
             runs.setdefault(name, []).append(feature)
         for name, found in runs.items():
@@ -95,8 +106,10 @@ class Scene:
             if called := found[0]["properties"].get("name"):
                 self.info[name] = {"name": called}
             self.mesh.frame(*self.origin, 0, 0)
+            self.mesh.looks = {} if self.stone == "stone" else {survey_shapes.BARRIERS["stone"]: self.stone}
             for feature in found:
                 shapes.draw(self.mesh, survey_shapes.barrier(feature, self.origin, self.grid))
+        self.mesh.looks = {}
 
     def furniture(self, near=None, within=0):
         """Benches, gates and signs: all of them, or those within so many metres of a point on the grid."""

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Hydrangea",
+  "scientificName": "Hydrangea",
+  "group": "flower",
+  "form": "mound",
+  "height": 1.3,
+  "leaf": "broad",
+  "colours": {"spring": "#7f9f4c", "summer": "#5c8040", "autumn": "#8f8a4a", "winter": null},
+  "bark": "#7a6048",
+  "flower": {"colour": "#c9c4dc", "season": "summer", "amount": 0.8}
+}

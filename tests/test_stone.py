@@ -1,0 +1,53 @@
+"""A place can have a stone of its own."""
+
+import json
+import shutil
+from collections import Counter
+
+from pipeline.check import Report, check_stone
+from pipeline.place import PLACES, Place
+from pipeline.scene import Scene
+
+
+def test_a_place_can_have_a_stone_of_its_own(tmp_path):
+    """The stone of its measured buildings, chimneys and walls looks different, and their windows stay as they were."""
+
+    folder = tmp_path / "clumber-park"
+    folder.mkdir()
+    for name in ("place.json", "datapackage.json"):
+        shutil.copy(PLACES / "clumber-park" / name, folder / name)
+
+    def drawn(stone):
+        settings = json.loads((folder / "place.json").read_text())
+        settings["materials"] = {"walls": "stone"} | ({"stone": stone} if stone else {})
+        (folder / "place.json").write_text(json.dumps(settings))
+        scene = Scene(Place(folder))
+        for osm in scene.place.surveyed:
+            scene.surveyed(osm)
+        scene.barriers()
+        return Counter(scene.materials[i] for i in scene.mesh.materials)
+
+    line = {"type": "LineString", "coordinates": [[-1.06, 53.26], [-1.05, 53.26]]}
+    wall = {"osm": "w1", "barrier": "wall", "material": "stone", "height": 2, "width": 0.4, "ele": 30}
+    ring = [[-1.06, 53.26], [-1.0598, 53.26], [-1.0598, 53.2601], [-1.06, 53.2601], [-1.06, 53.26]]
+    block = {"osm": "w2", "building:part": "yes", "ele": 30, "height": 8, "roof:shape": "flat", "windows": "yes"}
+    block |= {"building:material": "stone", "roof:material": "lead"}
+    chimney = {"osm": "w2", "building:part": "chimney", "ele": 30, "min_height": 8, "height": 10}
+    walls = [{"type": "Feature", "geometry": line, "properties": wall}]
+    blocks = [
+        {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ring]}, "properties": block},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": ring[0]}, "properties": chimney},
+    ]
+    for name, found in (("barriers", walls), ("buildings", blocks)):
+        (folder / f"{name}.geojson").write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": found}))
+    usual, dark = drawn(None), drawn("dark-stone")
+    assert usual["stone"] and not usual["dark-stone"] and not dark["stone"]
+    assert usual["brick"] and not dark["brick"], "the chimney is built of it too"
+    assert dark["dark-stone"] > usual["stone"], "the wall is in it too"
+    assert dark["sash-window"] == usual["sash-window"] > 0
+    report = Report()
+    settings = json.loads((folder / "place.json").read_text())
+    settings["materials"]["stone"] = "dark-ston"
+    (folder / "place.json").write_text(json.dumps(settings))
+    check_stone(Place(folder), report)
+    assert "The nearest are: dark-stone" in report.problems[0]

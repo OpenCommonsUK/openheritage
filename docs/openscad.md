@@ -143,6 +143,18 @@ A buttress in the middle of its place on the wall. `stages` go up from the groun
 
 A ruined wall between two points on the ground, [x, y], with its thickness to the left of the way from `from` to `to`. `tops` follows its broken top, each [distance along, height], from 0 to the far end. What follows is cut out of it, drawn flat as [distance along, height], such as an `arch()` that has been moved to its place.
 
+### battlements
+
+`battlements(path, thick, from, sill, top, merlon = 1.5, gap = 0.75, closed = false, cap = 0.12)`
+
+A parapet with battlements along a path of points on the ground, [x, y], with its thickness to the left of the way along it. It is solid from `from` up to `sill`, and the merlons stand up from there to `top`, each about `merlon` wide with about `gap` between them. A path with many short pieces makes the parapet of a round tower, and `closed` joins its end to its beginning. `cap` is the height of a coping that stands out a little round the top, and 0 leaves it out.
+
+### tower
+
+`tower(path, from, roof, sill, top, walls, floor = "lead", thick = 0.6, merlon = 1.5, gap = 0.75, batter = [0, 0], string)`
+
+A solid castle tower on an outline of points on the ground, [x, y], anticlockwise, with a flat roof behind battlements. `from` is the foot of its walls, `roof` the height of its roof, and `sill` and `top` the two heights of the battlements, which are `thick`. `batter` is how far the foot of the walls slopes out and how high the slope goes, and works only for an outline without hollows. `string` is the height of a thin band round it.
+
 ## Stones
 
 ### rough_stone
@@ -182,13 +194,21 @@ A square bar between two points in the air, each [x, y, z].
 | Name | What it is |
 | --- | --- |
 | `ashlar` | Smooth, finely jointed stone, for sills, cornices and copings |
+| `ballast` | Broken stone under a railway, reddish grey |
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `basalt` | Sawn basalt, dark grey |
+| `black-boards` | Upright boards stained black, for walls |
+| `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |
+| `blackened-stone` | Sandstone blocks that soot and weather have turned nearly black |
+| `blue-paint` | Light blue painted iron |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
+| `bronze` | Bronze that has weathered to a dark greenish brown, for statues |
+| `brown-brick` | Old brown stock brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
+| `carriage-maroon` | Dark red paint, as on railway carriages |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
 | `cladding` | Grey metal cladding |
@@ -197,45 +217,90 @@ A square bar between two points in the air, each [x, y, z].
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |
+| `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-blue-paint` | Dark blue painted wood, as on a shopfront |
+| `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
+| `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
+| `dark-sandstone` | Sandstone darkened by the weather, without joints |
+| `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-timber` | Dark stained timber |
+| `darkened-stone` | Sandstone blocks, darkened by soot and weather |
+| `deep-blue-paint` | Deep blue painted wood or iron |
 | `diamond-leads` | Small diamond panes of dark glass set in lead, as in old church windows |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `faded-brick` | Old brick that has faded to a pinkish grey, with pale mortar |
+| `flint` | Flint cobbles laid in rows in brown mortar |
+| `garden-brick` | Old brick, faded and stained, as in a garden wall |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
+| `gold-leaf` | Gilded metal or carving |
+| `gold-paint` | Gold leaf or gold paint, for details |
+| `golden-stone` | Smooth golden brown sandstone blocks, darker in places |
 | `granite` | Grey granite in courses, darkened by the weather |
+| `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
 | `grass` | Rough grass, for a roof or a bank |
 | `gravestone` | Grey-green stone in one piece, worn and spotted with lichen |
 | `green-bronze` | Bronze that has turned green in the weather |
+| `green-paint` | Dark green paint |
+| `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
+| `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
+| `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
+| `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `limestone-rubble` | Small worn blocks of cream limestone, no two the same size |
+| `limewashed-brick` | Old brick with worn white limewash on it |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `marble` | White marble that has been outdoors, for a statue or a fountain |
+| `maroon-paint` | Dark red painted timber |
+| `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
+| `navy-door` | Dark blue panelled door. Stretched once over the opening |
+| `old-brick` | Old dark red and brown brick with pale mortar |
 | `old-clay-tile` | Dark brown clay tiles, old and weathered, with some redder ones |
 | `old-plaster` | Old plaster under many coats of limewash, uneven, patched and dirty in places |
 | `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
+| `pale-sage-paint` | Pale grey green paint, as on Highland stations |
 | `paving` | Stone paving |
+| `pink-granite` | Polished pink granite, for monuments |
+| `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
+| `pink-stone` | Blocks of pinkish brown and grey sandstone |
+| `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
+| `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
+| `rail` | Steel rails, brown with rust |
+| `red-paint` | Red paint, for doors and carved arms |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |
 | `rough-turf` | Dark, matted grass, for the ground under tufts of long grass |
+| `rubble` | Grey and brown rubble with grey joints, as in the Highlands |
+| `sage-paint` | Boards painted in a pale grey green, for doors and gates |
 | `sash-window` | White sash window. Stretched once over the opening |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
+| `silvered-timber` | Upright timber boards that the weather has turned grey |
+| `sky-blue-paint` | Pale sky blue paint on iron, as on a river bridge |
 | `slate` | Grey roof slates |
+| `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
 | `stained-rubble` | Honey brown and buff stone in small worn blocks, patched and blackened with age |
 | `steetley-stone` | Cream limestone blocks |
 | `stone` | Pale building stone in courses |
+| `stone-slate` | Thick stone roof slates, grey brown and laid in wide courses |
+| `tarmac` | Dark grey tarmac, as on roads and platforms |
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
+| `tudor-brick` | Old dark red and brown brick with pale mortar, and faint diamonds of burnt bricks |
+| `turquoise-paint` | Turquoise painted iron, as on a Victorian fountain |
+| `verdigris` | Bronze or copper that has gone green in the weather, for statues and domes |
+| `warm-cream-paint` | Warm cream paint on boards or rough plaster |
+| `warm-rubble` | Rough golden brown stones in uneven courses, as in the gatehouse of Edinburgh Castle |
+| `weathered-concrete` | Old concrete with the marks of boards, stained and streaked with lime |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Catmint",
+  "scientificName": "Nepeta",
+  "group": "flower",
+  "form": "mound",
+  "height": 0.55,
+  "leaf": "spire",
+  "colours": {"spring": "#93a585", "summer": "#879a7c", "autumn": "#8b9478", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#7c74bd", "season": "summer", "amount": 0.7}
+}

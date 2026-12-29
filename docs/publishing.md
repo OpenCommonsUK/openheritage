@@ -29,7 +29,7 @@ A map that somebody already has open could still mix the two until they reload i
 
 Building the models of every place is shared out between up to ten computers. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
 
-A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's from the start.
+A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's from the start. The check also opens the map of each place in a browser, or of every place if something that they share is different. It does so twice: with the files that are public now, because the site's code goes live before any place is built again, and with models that it has just built. [pipeline/opens.py](../pipeline/opens.py) does this, and its pictures are kept with the run for a week.
 
 ### After a change to the code that makes landscapes
 
