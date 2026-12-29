@@ -2,63 +2,23 @@
   "type": "Feature",
   "format": 2,
   "id": "inner-ward",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82556258,
-      53.28009367
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82556258, 53.28009367]},
   "properties": {
     "name": "Inner ward",
     "group": "Buildings",
     "osm": "w1069672421;w1069672422;w1069672424;w204966436;w204966443;w204966446;w204968542;w204968543;w204968550;w205113974;w205113978;w205113980;w205113990;w240020707;w240020740;w240020746;w240020749;w240020750;w240020762;w240020765;w240032498;w240032817;w240032818",
-    "listing": [
-      "Cadw 3250"
-    ],
+    "listing": ["Cadw 3250"],
     "historic": "castle",
     "ele": 23.5,
     "description": "The smaller half of the castle, kept for the king and queen. Their rooms were on the upper floor, round a yard of their own, and a turret for a lookout rises from each of the four towers.",
     "how": "The towers, walls and floors are measured from the [laser survey](welsh-lidar).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Where the windows and doorways are",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "Where the windows and doorways are", "sources": ["cadw-list"]}
     },
-    "view": {
-      "center": [
-        -3.8251886,
-        53.2801174
-      ],
-      "zoom": 18.4,
-      "pitch": 62,
-      "bearing": -70
-    }
+    "view": {"center": [-3.8251886, 53.2801174], "zoom": 18.4, "pitch": 62, "bearing": -70}
   },
-  "model": {
-    "file": "inner-ward.scad",
-    "turn": 0
-  }
+  "model": {"file": "inner-ward.scad", "turn": 0}
 }

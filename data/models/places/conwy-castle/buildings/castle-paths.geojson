@@ -2,45 +2,19 @@
   "type": "Feature",
   "format": 2,
   "id": "castle-paths",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82556258,
-      53.28009367
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82556258, 53.28009367]},
   "properties": {
     "name": "Path through the outer ward",
     "ele": 25,
     "description": "A path of uneven slabs from the west gate to the well.",
     "how": "The edges are worked out from [a photograph from above](commons-150293070), and the height of the ground is from the [laser survey](welsh-lidar).",
     "evidence": {
-      "position": {
-        "basis": "photographs",
-        "sources": [
-          "wikimedia-commons"
-        ]
-      },
-      "outline": {
-        "basis": "photographs",
-        "sources": [
-          "wikimedia-commons"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      }
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "photos": [
-      "commons-150293070"
-    ]
+    "photos": ["commons-150293070"]
   },
-  "model": {
-    "file": "castle-paths.scad",
-    "turn": 0,
-    "lies_on_ground": true
-  }
+  "model": {"file": "castle-paths.scad", "turn": 0, "lies_on_ground": true}
 }

@@ -9,7 +9,7 @@ LAWNS = [[[5.4, -6.2], [-2.7, -11.4], [-7.7, -8.3], [-8.9, -1.7], [3.9, 1.1]], [
 FALL = 0.62;  // how far the steps go down for each metre along
 
 material("pale-gravel") translate([0, 0, -0.4]) linear_extrude(0.52) difference() { polygon(TERRACE); for (l = LAWNS) polygon(l); }
-material("short-grass") for (l = LAWNS) translate([0, 0, -0.4]) linear_extrude(0.58) polygon(l);
+material("grass") for (l = LAWNS) translate([0, 0, -0.4]) linear_extrude(0.58) polygon(l);
 
 // The steps, between two walls
 for (i = [0 : 38]) material("worn-flags") box([-8.1, 4.4 + i * 0.29, -0.18 * (i + 1) - 1], [-5.7, 4.7 + i * 0.29, 0.1 - 0.18 * (i + 1)]);

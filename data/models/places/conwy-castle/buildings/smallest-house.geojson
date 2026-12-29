@@ -2,64 +2,24 @@
   "type": "Feature",
   "format": 2,
   "id": "smallest-house",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.8285594,
-      53.28239367
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.8285594, 53.28239367]},
   "properties": {
     "name": "The Smallest House in Great Britain",
     "group": "Buildings",
     "osm": "w790382178",
-    "listing": [
-      "Cadw 3317"
-    ],
+    "listing": ["Cadw 3317"],
     "wikidata": "Q211480",
     "building": "house",
     "ele": 4.8,
     "description": "This red house on the quay is only 1.8 metres wide. It leans on the town wall, and has one room on each of its two floors.",
     "how": "Its place is measured from the [laser survey](welsh-lidar), and its front is from the description in [the list of historic buildings](cadw-list).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "The sizes of the door and windows",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "The sizes of the door and windows", "sources": ["cadw-list"]}
     },
-    "view": {
-      "center": [
-        -3.8285553,
-        53.2823852
-      ],
-      "zoom": 20.4,
-      "pitch": 72,
-      "bearing": 220
-    }
+    "view": {"center": [-3.8285553, 53.2823852], "zoom": 20.4, "pitch": 72, "bearing": 220}
   },
-  "model": {
-    "file": "smallest-house.scad",
-    "turn": 129.7
-  }
+  "model": {"file": "smallest-house.scad", "turn": 129.7}
 }

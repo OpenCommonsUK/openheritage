@@ -2,63 +2,23 @@
   "type": "Feature",
   "format": 2,
   "id": "east-barbican",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82478617,
-      53.28017748
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82478617, 53.28017748]},
   "properties": {
     "name": "East barbican",
     "group": "Buildings",
     "osm": "w240020732;w240032497",
-    "listing": [
-      "Cadw 3250"
-    ],
+    "listing": ["Cadw 3250"],
     "historic": "castle",
     "ele": 21,
     "description": "This terrace over the river was a garden for the king and queen, next to their rooms. A stair led down from it to a gate on the water, so that they could come and go by boat.",
     "how": "The walls and turrets are measured from the [laser survey](welsh-lidar).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "How the wall looks",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "How the wall looks", "sources": ["cadw-list"]}
     },
-    "view": {
-      "center": [
-        -3.8247862,
-        53.2801775
-      ],
-      "zoom": 19,
-      "pitch": 60,
-      "bearing": -95
-    }
+    "view": {"center": [-3.8247862, 53.2801775], "zoom": 19, "pitch": 60, "bearing": -95}
   },
-  "model": {
-    "file": "east-barbican.scad",
-    "turn": 0
-  }
+  "model": {"file": "east-barbican.scad", "turn": 0}
 }

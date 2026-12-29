@@ -2,64 +2,24 @@
   "type": "Feature",
   "format": 2,
   "id": "aberconwy-house",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82845887,
-      53.2815809
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82845887, 53.2815809]},
   "properties": {
     "name": "Aberconwy House",
     "group": "Buildings",
     "osm": "w786029839",
-    "listing": [
-      "Cadw 3262"
-    ],
+    "listing": ["Cadw 3262"],
     "wikidata": "Q13132111",
     "building": "house",
     "ele": 7.8,
     "description": "A merchant's house from the 14th century, and the only one of its age left in the town. The two lower floors are stone, and the timbered floor above stands out over the street.",
     "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The doors and windows are from the description in [the list of historic buildings](cadw-list).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "The sizes of the windows, and the pattern of the timbers",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "The sizes of the windows, and the pattern of the timbers", "sources": ["cadw-list"]}
     },
-    "view": {
-      "center": [
-        -3.8284608,
-        53.2815776
-      ],
-      "zoom": 19.8,
-      "pitch": 66,
-      "bearing": 225
-    }
+    "view": {"center": [-3.8284608, 53.2815776], "zoom": 19.8, "pitch": 66, "bearing": 225}
   },
-  "model": {
-    "file": "aberconwy-house.scad",
-    "turn": 129
-  }
+  "model": {"file": "aberconwy-house.scad", "turn": 129}
 }
