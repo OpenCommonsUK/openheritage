@@ -652,6 +652,54 @@ const P = {
       g.fillRect(0, 0, n, n);
     },
   ],
+  // Flint nodules of every grey, set close in pale mortar.
+  greyflint: [
+    1.8,
+    1.8,
+    (g, n) => {
+      rock(g, n, '#b3aa97', [
+        ['#8d8a83', 520, 0.03, 1],
+        ['#5b5a58', 420, 0.028, 1],
+        ['#c9c4b8', 260, 0.024, 1],
+        ['#3c3d40', 260, 0.024, 1],
+        ['#77736b', 260, 0.02, 1],
+      ]);
+    },
+  ],
+  fadedbrick: [
+    2.7,
+    1.8,
+    (g, n) => bricks(g, n, ['#9c6a52', '#8a5847', '#a67a62', '#79554a', '#93705e', '#a08672', '#a45c44'], '#a4937e', 24, 12),
+  ],
+  maroon: [
+    2,
+    2,
+    (g, n) => rock(g, n, '#5a2a2e', [['#66343a', 60, 0.05, 0.4], ['#4c2226', 60, 0.05, 0.4]]),
+  ],
+  deepblue: [
+    2,
+    2,
+    (g, n) => rock(g, n, '#2f4f97', [['#3b5ca6', 60, 0.05, 0.4], ['#274387', 60, 0.05, 0.4]]),
+  ],
+  marble: [
+    2,
+    2,
+    (g, n) => rock(g, n, '#dad6cc', [['#e6e3dc', 70, 0.08, 0.35], ['#bfbab0', 60, 0.07, 0.3], ['#aaa59b', 30, 0.05, 0.2]]),
+  ],
+  portland: [
+    2.4,
+    2.4,
+    (g, n) => {
+      ashlar(g, n, '#cfcbbc', 6, 3, 0.93);
+      for (let i = 0; i < 40; i++) {
+        const x = rnd() * n,
+          y = rnd() * n * 0.8,
+          h = n * (0.05 + rnd() * 0.15);
+        g.fillStyle = `rgba(96, 92, 80, ${0.03 + rnd() * 0.06})`;
+        g.fillRect(x, y, n * (0.01 + rnd() * 0.03), h);
+      }
+    },
+  ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
   grinshill: [3.2, 2.8, (g, n) => blocks(g, n, ['#b9a58e', '#b19d86', '#bda993', '#ad9982', '#b6a28b'], 8, 4)],
   greysandstone: [3.2, 2.8, (g, n) => blocks(g, n, ['#aca392', '#a39a88', '#b2a999', '#9d9482', '#a8a091'], 8, 4)],

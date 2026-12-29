@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Lady's mantle",
+  "scientificName": "Alchemilla mollis",
+  "group": "flower",
+  "form": "mound",
+  "height": 0.42,
+  "leaf": "broad",
+  "colours": {"spring": "#9ab56a", "summer": "#8ba65a", "autumn": "#94934f", "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#c9cc58", "season": "summer", "amount": 0.4}
+}

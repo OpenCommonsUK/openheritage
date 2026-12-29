@@ -218,8 +218,10 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-timber` | Dark stained timber |
+| `deep-blue-paint` | Deep blue painted wood or iron |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
+| `faded-brick` | Old brick, faded and stained, as in a garden wall |
 | `flint` | Flint cobbles laid in rows in brown mortar |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `gold-leaf` | Gilded metal or carving |
@@ -228,6 +230,7 @@ A square bar between two points in the air, each [x, y, z].
 | `granite` | Grey granite in courses, darkened by the weather |
 | `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
 | `grass` | Rough grass, for a roof or a bank |
+| `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
 | `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
 | `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
 | `hedge` | Clipped hedge |
@@ -237,11 +240,14 @@ A square bar between two points in the air, each [x, y, z].
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `marble` | White marble that has been outdoors, for a statue or a fountain |
+| `maroon-paint` | Dark red painted timber |
 | `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
 | `old-brick` | Old dark red and brown brick with pale mortar |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
 | `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
+| `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `red-paint` | Red paint, for doors and carved arms |
 | `red-sandstone` | Red sandstone blocks |
