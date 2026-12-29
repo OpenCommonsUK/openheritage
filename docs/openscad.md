@@ -206,6 +206,7 @@ A square bar between two points in the air, each [x, y, z].
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
+| `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
 | `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |

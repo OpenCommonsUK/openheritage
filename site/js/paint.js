@@ -243,6 +243,7 @@ const P = {
   redstone: [2.4, 2.4, (g, n) => blocks(g, n, ['#9c5a43', '#8e4f3b', '#a7654c', '#7f4a3a', '#a86a50'], 8, 4)],
   darkred: [2.4, 2.4, (g, n) => blocks(g, n, ['#76503f', '#6a4638', '#805a48', '#5e4035', '#875f4b'], 8, 4)],
   grinshill: [3.2, 2.8, (g, n) => blocks(g, n, ['#b9a58e', '#b19d86', '#bda993', '#ad9982', '#b6a28b'], 8, 4)],
+  greysandstone: [3.2, 2.8, (g, n) => blocks(g, n, ['#aca392', '#a39a88', '#b2a999', '#9d9482', '#a8a091'], 8, 4)],
   mixedstone: [3.2, 2.4, (g, n) => blocks(g, n, ['#9a6d59', '#a17763', '#946753', '#a98876', '#9b705e', '#9f7d6c'], 10, 7)],
   steetley: [3.6, 2.8, (g, n) => blocks(g, n, ['#e2d1a4', '#dac897', '#e8dab2', '#d3bf90', '#dfd0a6'], 8, 5)],
   rock: [
