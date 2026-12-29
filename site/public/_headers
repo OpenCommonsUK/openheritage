@@ -1,4 +1,4 @@
-# For the files in this folder. SAFETY in worker/index.js sends the same ones with everything else.
+# For the files in this folder. SAFETY in site/worker/index.js sends the same ones with everything else.
 /*
   Content-Security-Policy: frame-ancestors 'self'
   X-Frame-Options: SAMEORIGIN

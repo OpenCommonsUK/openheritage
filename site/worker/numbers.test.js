@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { numbered } from '../site/js/numbers.js';
+import { numbered } from '../public/js/numbers.js';
 
-const built = readFileSync(new URL('../site/js/built.js', import.meta.url), 'utf8'),
+const built = readFileSync(new URL('../public/js/built.js', import.meta.url), 'utf8'),
   shader = built.slice(built.indexOf('const FS = `'), built.indexOf('`;', built.indexOf('const FS = `')));
 
 test('a place without a material still gets a shader that browsers can read', () => {

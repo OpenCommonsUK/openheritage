@@ -21,8 +21,8 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [data/models/shared/](data/models/shared) | Materials, plants and small parts that every place can use |
 | [schemas/](schemas) | A JSON Schema for every kind of file |
 | [pipeline/](pipeline) | The Python that checks the files and turns them into 3D |
-| [site/](site) | The map, and the page that previews a model |
-| [worker/](worker) | The part of [openheritage.uk](https://openheritage.uk) that runs on Cloudflare |
+| [site/public/](site/public) | The map, and the page that previews a model |
+| [site/worker/](site/worker) | The part of [openheritage.uk](https://openheritage.uk) that runs on Cloudflare |
 | [docs/](docs) | [Shapes](docs/openscad.md), [file formats](docs/formats.md), [sources](docs/sources.md), [landscape](docs/landscape.md) and [reviewing](docs/reviewing.md) |
 
 To use the data in a map or program of your own, read [openheritage.uk/data](https://openheritage.uk/data).
@@ -47,7 +47,7 @@ The whole map runs on your computer too, with `python3 -m pipeline map clumber-p
 
 - **Code and schemas:** [MIT](LICENSE)
 - **Everything in data/:** [Open Database License 1.0](data/LICENSE.md). Use it for anything, credit OpenHeritage contributors with a link to [the sources](https://openheritage.uk/sources), and share improvements to the data the same way.
-- **The organisations' icons** in [site/img/logos/](site/img/logos) are their own logos and aren't covered by either licence. See [docs/logos.md](docs/logos.md).
+- **The organisations' icons** in [site/public/img/logos/](site/public/img/logos) are their own logos and aren't covered by either licence. See [docs/logos.md](docs/logos.md).
 - **Photographs** aren't kept here. Each one listed in a `photos.csv` has its own licence and credit.
 
 The way contributing works here is modelled on [OpenCities](https://github.com/william-wei-zhu/opencities).

@@ -773,7 +773,7 @@ test('nothing can be sent', async () => {
   assert.equal((await ask('/place/a-place/latest.json', {}, { method: 'PUT', body: 'x' })).status, 405);
 });
 
-const site = (path) => new URL(`../site${path}`, import.meta.url);
+const site = (path) => new URL(`../public${path}`, import.meta.url);
 
 test('every answer has the safety headers, and so do the files that are served without the Worker', async () => {
   const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };

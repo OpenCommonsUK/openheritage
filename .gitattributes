@@ -1,6 +1,6 @@
 * text=auto eol=lf
 *.glb binary
-site/lib/** linguist-vendored
+site/public/lib/** linguist-vendored
 schemas/vendor/** linguist-vendored
 docs/shapes.md linguist-generated
 data/models/places/*/README.md linguist-generated

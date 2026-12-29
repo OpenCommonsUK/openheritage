@@ -1,6 +1,6 @@
 """What search engines are told about a place, and about each thing in it that has an address of its own.
 
-It is schema.org's vocabulary, as JSON-LD. worker/index.js puts it in the page, with the name and description.
+It is schema.org's vocabulary, as JSON-LD. site/worker/index.js puts it in the page, with the name and description.
 """
 
 import json

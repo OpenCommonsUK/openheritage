@@ -205,7 +205,7 @@ def test_a_cliff_runs_on_past_the_edge_of_the_place(cliff, tmp_path):
 
 
 def test_the_map_joins_the_ground_as_far_out_as_the_cliffs_run_on():
-    assert f"const JOIN = {cliffs.JOIN};" in (ROOT / "site/js/terrain.js").read_text()
+    assert f"const JOIN = {cliffs.JOIN};" in (ROOT / "site/public/js/terrain.js").read_text()
 
 
 @pytest.fixture

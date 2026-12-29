@@ -1,7 +1,7 @@
 // The pages that say where things came from: /place/<slug>/sources for a place, and /sources for the list of them all.
-import list from '../data/datapackage.json' with { type: 'json' };
-import shared from '../data/sources.json' with { type: 'json' };
-import { licence, SOFTWARE } from '../site/js/credits.js';
+import list from '../../data/datapackage.json' with { type: 'json' };
+import shared from '../../data/sources.json' with { type: 'json' };
+import { licence, SOFTWARE } from '../public/js/credits.js';
 import { versioned } from './files.js';
 import { SITE, about, breadcrumb, escaped, layout, link, schema } from './layout.js';
 
@@ -83,7 +83,7 @@ export function listSources(bar) {
   });
 }
 
-// site/js/sources.js puts the picture in the first cell.
+// site/public/js/sources.js puts the picture in the first cell.
 const photo = (id, p) => [`<span data-photo="${id}"></span>`, link(p.url, p.title), escaped(p.by), terms(p.license)];
 
 // `head` is put in the head, `bar` links the OpenCommons sites, `home` is the place's own address, and `small` is the

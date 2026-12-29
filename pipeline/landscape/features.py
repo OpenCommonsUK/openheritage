@@ -29,7 +29,7 @@ LEVEL = 0.25  # metres that the water in a lake seems to differ by in the survey
 POND = 3000  # square metres. Smaller water than this is flat
 SLIVER = 0.5  # square metres
 CELL = 64  # metres along the squares that the map draws plants in
-# The shapes that site/js/plants.js can draw. New ones go at the end, because the order decides how each plant varies.
+# The shapes that site/public/js/plants.js can draw. New ones go at the end, because the order decides how each plant varies.
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
          "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open",
          "willow", "pollard")  # fmt: skip

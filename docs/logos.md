@@ -1,6 +1,6 @@
 # The organisations' logos
 
-[site/img/logos/](../site/img/logos) has a small square icon for each of the bodies in [data/organisations.json](../data/organisations.json). The map and the pages of places without a model put one beside a link to that body's website, to show whose site it is.
+[site/public/img/logos/](../site/public/img/logos) has a small square icon for each of the bodies in [data/organisations.json](../data/organisations.json). The map and the pages of places without a model put one beside a link to that body's website, to show whose site it is.
 
 **They aren't open.** Each is the symbol from the organisation's own logo, and belongs to the organisation. The MIT licence and the Open Database License don't cover them.
 

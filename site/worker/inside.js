@@ -1,6 +1,6 @@
 // The words of a 3D place that are in its page before the map starts: what is there, with a link to each. They are for search
-// engines, agents and anyone whose map doesn't load. site/js/main.js then draws the same list again, with pictures.
-import { addresses, chosen, howFar, inShort, links, parts, tabbed } from '../site/js/guide.js';
+// engines, agents and anyone whose map doesn't load. site/public/js/main.js then draws the same list again, with pictures.
+import { addresses, chosen, howFar, inShort, links, parts, tabbed } from '../public/js/guide.js';
 import { REPOSITORY, escaped, jsonLink, link } from './layout.js';
 
 const row = (home, address, name, words) =>

@@ -35,7 +35,7 @@ def publish_into(folder, place):
 
 def ask(files, paths):
     """What the real Worker answers at each of these addresses."""
-    subprocess.run(["node", str(ROOT / "worker" / "version.mjs")], check=True)  # the Worker is built with what this writes
+    subprocess.run(["node", str(ROOT / "site" / "worker" / "version.mjs")], check=True)  # the Worker is built with what this writes
     command = ["node", str(ROOT / "tests" / "answers.mjs")]
     asked = json.dumps({"files": files, "paths": [*paths]})
     return json.loads(subprocess.run(command, input=asked, capture_output=True, text=True, check=True, encoding="utf-8").stdout)

@@ -273,7 +273,7 @@ def _closed(name):
 
 
 def check_shared(report):
-    painted = set(re.findall(r"^  ([a-z]+): \[", (ROOT / "site/js/paint.js").read_text(encoding="utf-8"), re.MULTILINE))
+    painted = set(re.findall(r"^  ([a-z]+): \[", (ROOT / "site/public/js/paint.js").read_text(encoding="utf-8"), re.MULTILINE))
     for kind, (file, name) in SHARED_FILES.items():
         for folder in sorted((SHARED / kind).iterdir()):
             path = folder / file
@@ -288,7 +288,7 @@ def check_shared(report):
                     report.problem(path, f"is called {material['name']!r}, but its folder is {folder.name!r}. Make them the same")
                 paint = material["extras"].get("paint")
                 if paint and paint not in painted:
-                    report.problem(path, f"paint {paint!r} isn't in site/js/paint.js. Leave it out for a plain colour")
+                    report.problem(path, f"paint {paint!r} isn't in site/public/js/paint.js. Leave it out for a plain colour")
     if not report.problems:
         library = Library()
         for path in sorted((SHARED / "parts").glob("*/part.json")):

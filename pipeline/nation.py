@@ -1,7 +1,7 @@
 """Paints the picture of Great Britain and Ireland that is under every place on the map, and is the map of all of them.
 
-It is in site/img/country/, on the same kind of tiles as a place's ground. Each place's ground fades out into it, in
-site/js/ground.js. It is only made again to change how it looks.
+It is in site/public/img/country/, on the same kind of tiles as a place's ground. Each place's ground fades out into it, in
+site/public/js/ground.js. It is only made again to change how it looks.
 """
 
 import json
@@ -16,9 +16,9 @@ from .landscape.grids import as_bytes, colour
 from .landscape.mercator import EDGE, TILE
 from .place import ROOT
 
-PICTURES = ROOT / "site/img/country"
-CLOSEST, FURTHEST = 7, 5  # zooms. site/js/ground.js makes those further out from these
-SEA, SHELF = "#102c3a", "#2f6675"  # site/js/main.js has the same sea around the picture
+PICTURES = ROOT / "site/public/img/country"
+CLOSEST, FURTHEST = 7, 5  # zooms. site/public/js/ground.js makes those further out from these
+SEA, SHELF = "#102c3a", "#2f6675"  # site/public/js/main.js has the same sea around the picture
 # Colours for land by its height in metres, to go with what the satellite saw
 LAND = (0, "#7f9160"), (120, "#80905c"), (350, "#8a8660"), (700, "#90826a"), (1100, "#a39a8c")
 STEEP = 5 / 90  # hills five times as steep as they are, over cells about 90 m across

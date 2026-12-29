@@ -113,12 +113,13 @@ def test_a_pull_request_becomes_an_entry_with_its_sentence_and_pictures(repo):
     assert whole["built_from"] == repo.git("rev-parse", "HEAD")
 
 
-def test_the_title_and_the_front_page_picture_are_used_when_there_is_nothing_better(repo):
+@pytest.mark.parametrize("site", ["site/public", "site"])  # where the site's files are now, and where they were
+def test_the_title_and_the_front_page_picture_are_used_when_there_is_nothing_better(repo, site):
     repo.place.mkdir(parents=True)
     (repo.place / "chapel.scad").write_text("cube();")
     cover = io.BytesIO()
     Image.new("RGB", (800, 450), "blue").save(cover, "WEBP")
-    repo.merge(8, repo.root / "site/img/places/a-place.webp", cover.getvalue(), None, "Add A Place")
+    repo.merge(8, repo.root / site / "img/places/a-place.webp", cover.getvalue(), None, "Add A Place")
     (entry,) = repo.write()["entries"]
     assert entry["title"] == "Add A Place"
     assert [p["url"].rsplit("/")[-1] for p in entry["pictures"]] == ["pull-8-cover.webp"]

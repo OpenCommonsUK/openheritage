@@ -1,5 +1,5 @@
 // Every place and organisation, from the lists that the pipeline publishes, and how they are searched.
-import { tagId } from '../site/js/tags.js';
+import { tagId } from '../public/js/tags.js';
 
 export const PAGE = 100; // places in one page of a list
 const MINUTE = 60_000;
