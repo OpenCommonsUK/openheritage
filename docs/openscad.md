@@ -203,6 +203,7 @@ A square bar between two points in the air, each [x, y, z].
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
+| `golden-limewash` | Limewash in the golden yellow of the Great Hall at Stirling Castle |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
 | `hedge` | Clipped hedge |
