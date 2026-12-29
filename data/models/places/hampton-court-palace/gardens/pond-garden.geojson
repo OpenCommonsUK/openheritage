@@ -186,10 +186,11 @@
       "properties": {
         "kind": "bed",
         "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
           {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
       }
@@ -204,10 +205,11 @@
       "properties": {
         "kind": "bed",
         "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
           {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
       }
@@ -222,10 +224,11 @@
       "properties": {
         "kind": "bed",
         "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
           {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
       }
@@ -240,10 +243,11 @@
       "properties": {
         "kind": "bed",
         "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
           {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.5}
       }
