@@ -296,6 +296,20 @@ def test_lochs_around_a_place_are_told_from_the_edge_of_the_scene():
     assert found[40, 280] == 0 and found[201, 201] == 0
 
 
+def test_notes_between_mappers_are_not_shown(tmp_path):
+    from pipeline.geo import BRITISH
+    from pipeline.landscape.features import _features
+    from pipeline.landscape.osm import Osm
+
+    lon, lat = BRITISH.to_lonlat([(190500, 780500)])[0]
+    tags = {"tourism": "attraction", "name": "The stones", "description": "ATTENTION: entry fee"}
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [{"type": "node", "id": 1, "lon": lon, "lat": lat, "tags": tags}]}))
+    job = SimpleNamespace(extent=(190000, 780000, 191000, 781000), grid=BRITISH)
+    (stones,) = _features(job, Osm(path, BRITISH))
+    assert stones["properties"] == {"id": "n1", "k": "point", "a": 0, "tourism": "attraction", "name": "The stones"}
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 
