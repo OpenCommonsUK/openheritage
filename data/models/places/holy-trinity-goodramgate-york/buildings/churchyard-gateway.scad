@@ -53,7 +53,7 @@ material("paving") box([-GATE / 2, FRONT - 0.2, -0.6], [GATE / 2, FRONT + THICK,
 
 // The iron gates, shut, and the fan over them
 module bar_across(z, wide = 0.035) box([-GATE / 2, -0.018, z], [GATE / 2, 0.018, z + wide]);
-material("iron") {
+material("black-iron") {
   both() {
     for (i = [0 : 7]) translate([0.06 + i * 0.098, 0, 0]) {
       box([-0.011, -0.011, 0.14], [0.011, 0.011, 1.93]);
