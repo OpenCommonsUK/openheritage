@@ -1,6 +1,6 @@
 // The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
-import { licence } from '../site/js/credits.js';
-import { tagId, tagName } from '../site/js/tags.js';
+import { licence } from '../public/js/credits.js';
+import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
@@ -69,7 +69,7 @@ function paged(places, url, shown, without, aged) {
 const jsonLd = (value) =>
   `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
 
-// Places with a model, and the pictures of those that have one in site/img/places/, whose ids are in `pictures`.
+// Places with a model, and the pictures of those that have one in site/public/img/places/, whose ids are in `pictures`.
 const models = (places, pictures) => `<ul class="modelled">
     ${places
       .map(
@@ -84,7 +84,7 @@ const models = (places, pictures) => `<ul class="modelled">
 const TOP_TAGS = 15; // on the front page
 const mostUsed = (tags) => [...tags].sort((a, b) => b.places - a.places);
 
-// `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/img/places/.
+// `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/public/img/places/.
 export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
   const description = `Heritage places across the UK in 3D. Search ${count(places.length)} castles, houses, gardens, churches and stretches of coast.`;
@@ -324,13 +324,13 @@ const wikipediaLink = (page) => {
 };
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
-// A place's page on an official website, with the icon of the organisation whose site it is. site/js/main.js does the same on the map.
+// A place's page on an official website, with the icon of the organisation whose site it is. site/public/js/main.js does the same on the map.
 const website = (url, organisations) => {
   const whose = organisations.find((o) => host(o.website) === host(url));
   return `${whose ? icon(whose.id) : ''}${link(url, host(url))}`;
 };
 
-// Photos of a place, the first one the largest. site/js/photos.js opens them larger, and without it they are links to the whole photo.
+// Photos of a place, the first one the largest. site/public/js/photos.js opens them larger, and without it they are links to the whole photo.
 // `files` is where the pictures come from.
 const gallery = ({ id, photos }, files) => {
   const figure = (p, i) => {
@@ -415,7 +415,7 @@ ${jsonLink(`${path}.json`)}`;
   return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main });
 }
 
-// What is in the panel of the 3D map while it shows every place. site/js/places.js gets it from here too.
+// What is in the panel of the 3D map while it shows every place. site/public/js/places.js gets it from here too.
 // `pictures` are the ids of the places that have a picture of their model.
 export function map(all, url, pictures) {
   const menu = (name, every, groups) => {

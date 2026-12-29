@@ -15,7 +15,7 @@ SCENES = "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs"
 SEASONS = ("spring", "summer", "autumn", "winter")
 RED, GREEN, BLUE, INFRARED = "B04", "B03", "B02", "B08"
 NEAR, FAR = 5, 20  # metres to a cell
-AROUND = 17_000  # metres of surroundings on every side. site/js/ground.js has the same number
+AROUND = 17_000  # metres of surroundings on every side. site/public/js/ground.js has the same number
 REMOTE = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MAX_RETRY": 4, "GDAL_HTTP_RETRY_DELAY": 2}
 
 

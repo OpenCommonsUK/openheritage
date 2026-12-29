@@ -2,11 +2,11 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const at = (path) => new URL(`../${path}`, import.meta.url);
+const at = (path) => new URL(`../../${path}`, import.meta.url);
 const hash = createHash('sha256');
 for (const folder of ['css', 'js', 'lib'])
-  for (const name of readdirSync(at(`site/${folder}`)).sort())
-    hash.update(`${folder}/${name}\0`).update(readFileSync(at(`site/${folder}/${name}`)));
+  for (const name of readdirSync(at(`site/public/${folder}`)).sort())
+    hash.update(`${folder}/${name}\0`).update(readFileSync(at(`site/public/${folder}/${name}`)));
 mkdirSync(at('build'), { recursive: true });
 writeFileSync(
   at('build/site-version.js'),

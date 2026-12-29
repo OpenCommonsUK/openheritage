@@ -437,7 +437,7 @@ def _even(change, wood, lake, own=0.2):
 
 
 def _save_change(path, change):
-    """A change of 0 to 2.4 times, as a picture. site/js/ground.js turns it back."""
+    """A change of 0 to 2.4 times, as a picture. site/public/js/ground.js turns it back."""
     Image.fromarray(as_bytes((change / 2.4).clip(0, 1) ** 0.5).transpose(1, 2, 0)).save(path)
 
 
@@ -615,6 +615,6 @@ def _under_rocks(ground, rock):
 
 
 def _save_heights(path, heights):
-    """Tenths of a metre above 50 m below the sea, in the red and green of a picture. site/js/terrain.js turns it back."""
+    """Tenths of a metre above 50 m below the sea, in the red and green of a picture. site/public/js/terrain.js turns it back."""
     number = np.round((heights + 50) * 10).clip(0, 65535).astype("uint16")
     Image.fromarray(np.dstack([number >> 8, number & 255, number * 0]).astype("uint8")).save(path, compress_level=9)

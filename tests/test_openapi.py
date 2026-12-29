@@ -61,7 +61,7 @@ def test_every_kind_of_answer_is_in_the_definition(definition):
         if address == f"/{HERE}/sources.json":
             continue  # the same as credits.json, so that every page has its data at its own address
         path = described(definition, address)
-        assert path, f"{address} needs a line in worker/openapi.js"
+        assert path, f"{address} needs a line in site/worker/openapi.js"
         assert follows(definition, path)[1] == name.capitalize()
 
 

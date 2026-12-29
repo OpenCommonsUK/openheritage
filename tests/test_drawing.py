@@ -189,7 +189,7 @@ console.log(JSON.stringify(surfaces(JSON.parse(process.argv[2]), 8).scale));
 def test_the_map_can_draw_every_material():
     """One that it can't would stop the map of every place, because each place's model lists them all."""
     names = [paint(material) for material in Library().materials.values()] + ["not-made-yet"]
-    script = (ROOT / "site/js/paint.js").as_uri()
+    script = (ROOT / "site/public/js/paint.js").as_uri()
     run = subprocess.run(
         ["node", "--input-type=module", "-e", CANVAS, script, json.dumps(names)], capture_output=True, text=True, timeout=60
     )

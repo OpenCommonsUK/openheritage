@@ -1,9 +1,9 @@
 // /data: how to use the data. It is the only description of the published files, so docs/data.md points here.
 // Counts and examples come from what is published, and the meaning of each field from the schemas, so they stay right by themselves.
 // tests/test_data_page.py asks for every address on it, and checks what it says about Clumber Park.
-import common from '../schemas/common.schema.json' with { type: 'json' };
-import listSchema from '../schemas/places.schema.json' with { type: 'json' };
-import published from '../schemas/published-common.schema.json' with { type: 'json' };
+import common from '../../schemas/common.schema.json' with { type: 'json' };
+import listSchema from '../../schemas/places.schema.json' with { type: 'json' };
+import published from '../../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { idFrom, listed, otherNames } from './list.js';
 import { SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
@@ -20,7 +20,7 @@ const long = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month:
 // JSON with short lists on one line, as a person would write it.
 const pretty = (value) =>
   JSON.stringify(value, null, 2).replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, inside) => `[${inside.replace(/\s*\n\s*/g, ' ')}]`);
-// Opens a file as a table at flatdata.app, whose icon and badge are in site/img/flatdata/.
+// Opens a file as a table at flatdata.app, whose icon and badge are in site/public/img/flatdata/.
 const ICON = '<img src="/img/flatdata/icon.svg" alt="Flat Data icon" width="16" height="16" />';
 const BADGE = '<img src="/img/flatdata/badge.svg" alt="" width="127" height="20" />';
 const flat = (path, what, picture = ICON) =>

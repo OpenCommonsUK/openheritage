@@ -1,6 +1,6 @@
 // The site's own scripts and styles, at addresses that change whenever any of them does. A browser can then keep them for a
 // year, and never runs some old ones with some new ones. site/ has them at /js/main.js, and pages ask for /v/<version>/js/main.js.
-import { VERSION } from '../build/site-version.js';
+import { VERSION } from '../../build/site-version.js';
 
 export const versioned = (path) => `/v/${VERSION}${path}`;
 

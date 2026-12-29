@@ -17,7 +17,7 @@ from .grids import as_bytes
 from .mercator import EDGE, TILE
 
 ZOOM = 7
-WEST, EAST, NORTH, SOUTH = 60, 65, 36, 45  # tile numbers. site/js/terrain.js has the same ones
+WEST, EAST, NORTH, SOUTH = 60, 65, 36, 45  # tile numbers. site/public/js/terrain.js has the same ones
 SPAN = 2 * EDGE / 2**ZOOM
 SIZE = SPAN / TILE  # mercator metres to a cell
 BOX = (-EDGE + WEST * SPAN, EDGE - SOUTH * SPAN, -EDGE + EAST * SPAN, EDGE - NORTH * SPAN)

@@ -12,7 +12,7 @@ from pipeline import nation
 from pipeline.landscape import country, tiles
 from pipeline.place import ROOT
 
-GROUND = (ROOT / "site/js/ground.js").read_text(encoding="utf-8")
+GROUND = (ROOT / "site/public/js/ground.js").read_text(encoding="utf-8")
 
 
 def numbers(name):
@@ -37,7 +37,7 @@ def test_the_map_knows_how_far_the_surroundings_reach():
 
 def test_the_sea_round_the_picture_is_the_same():
     for name in ("main.js", "ground.js"):
-        assert nation.SEA in (ROOT / "site/js" / name).read_text(encoding="utf-8")
+        assert nation.SEA in (ROOT / "site/public/js" / name).read_text(encoding="utf-8")
 
 
 def test_a_rock_far_out_has_next_to_no_pale_sea_round_it():

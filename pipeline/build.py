@@ -66,7 +66,7 @@ def notice(place):
 
 
 def paint(material):
-    """What the map draws a material with: a pattern in site/js/paint.js, or a plain colour such as "#4d8fb8"."""
+    """What the map draws a material with: a pattern in site/public/js/paint.js, or a plain colour such as "#4d8fb8"."""
     plain = "#" + "".join(f"{round(c * 255):02x}" for c in shown_colour(material))
     return material["extras"].get("paint", plain)
 

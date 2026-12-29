@@ -1,28 +1,28 @@
 // /openapi.json: every address that has data, for programs that read OpenAPI (https://spec.openapis.org/oas/v3.1.1).
 // What each answer holds isn't written here. It is in the published schemas, which are copied in so that one file has everything.
 // tests/test_openapi.py asks for every address, and fails if one is missing or answers something else.
-import contributors from '../schemas/published-contributors.schema.json' with { type: 'json' };
-import credits from '../schemas/published-credits.schema.json' with { type: 'json' };
-import feature from '../schemas/published-feature.schema.json' with { type: 'json' };
-import features from '../schemas/published-features.schema.json' with { type: 'json' };
-import history from '../schemas/published-history.schema.json' with { type: 'json' };
-import nation from '../schemas/published-nation.schema.json' with { type: 'json' };
-import organisation from '../schemas/published-organisation.schema.json' with { type: 'json' };
-import organisations from '../schemas/published-organisations.schema.json' with { type: 'json' };
-import place from '../schemas/published-place.schema.json' with { type: 'json' };
-import places from '../schemas/published-places.schema.json' with { type: 'json' };
-import search from '../schemas/published-search.schema.json' with { type: 'json' };
-import sources from '../schemas/published-sources.schema.json' with { type: 'json' };
-import tag from '../schemas/published-tag.schema.json' with { type: 'json' };
-import tags from '../schemas/published-tags.schema.json' with { type: 'json' };
+import contributors from '../../schemas/published-contributors.schema.json' with { type: 'json' };
+import credits from '../../schemas/published-credits.schema.json' with { type: 'json' };
+import feature from '../../schemas/published-feature.schema.json' with { type: 'json' };
+import features from '../../schemas/published-features.schema.json' with { type: 'json' };
+import history from '../../schemas/published-history.schema.json' with { type: 'json' };
+import nation from '../../schemas/published-nation.schema.json' with { type: 'json' };
+import organisation from '../../schemas/published-organisation.schema.json' with { type: 'json' };
+import organisations from '../../schemas/published-organisations.schema.json' with { type: 'json' };
+import place from '../../schemas/published-place.schema.json' with { type: 'json' };
+import places from '../../schemas/published-places.schema.json' with { type: 'json' };
+import search from '../../schemas/published-search.schema.json' with { type: 'json' };
+import sources from '../../schemas/published-sources.schema.json' with { type: 'json' };
+import tag from '../../schemas/published-tag.schema.json' with { type: 'json' };
+import tags from '../../schemas/published-tags.schema.json' with { type: 'json' };
 // Pieces that those are made of
-import common from '../schemas/published-common.schema.json' with { type: 'json' };
-import inGit from '../schemas/common.schema.json' with { type: 'json' };
-import formerInGit from '../schemas/former-building.schema.json' with { type: 'json' };
-import placesInGit from '../schemas/places.schema.json' with { type: 'json' };
-import sourcesInGit from '../schemas/sources.schema.json' with { type: 'json' };
-import geoFeature from '../schemas/vendor/Feature.json' with { type: 'json' };
-import geoCollection from '../schemas/vendor/FeatureCollection.json' with { type: 'json' };
+import common from '../../schemas/published-common.schema.json' with { type: 'json' };
+import inGit from '../../schemas/common.schema.json' with { type: 'json' };
+import formerInGit from '../../schemas/former-building.schema.json' with { type: 'json' };
+import placesInGit from '../../schemas/places.schema.json' with { type: 'json' };
+import sourcesInGit from '../../schemas/sources.schema.json' with { type: 'json' };
+import geoFeature from '../../schemas/vendor/Feature.json' with { type: 'json' };
+import geoCollection from '../../schemas/vendor/FeatureCollection.json' with { type: 'json' };
 import { PAGE } from './list.js';
 import { SITE, schema } from './layout.js';
 

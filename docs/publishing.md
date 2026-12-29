@@ -107,16 +107,16 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 
 [openheritage.uk](https://openheritage.uk) is a Cloudflare Worker. Cloudflare deploys it from `main` after each merge.
 
-- **Files in `site/`** are served as they are.
-- **[worker/index.js](../worker/index.js)** answers for everything else: the page of each place with a model, with its name and description filled in, and the [data files](data.md).
-- **[worker/inside.js](../worker/inside.js)** puts the list of what is in a place in its page, for search engines, agents and anyone whose map doesn't load. The map's script then draws the same list with pictures. The words of both come from [site/js/guide.js](../site/js/guide.js).
-- **[worker/pages.js](../worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson` and `organisations.json`, so a change to either list shows within about ten minutes of being published.
-- **`site/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it.
-- **`site/img/country/`** holds the picture of the whole country, which is the map of all places and is under every one of them. `python3 -m pipeline nation` paints it, and nothing else changes it.
-- **`site/img/share/`** can hold a picture for links to a place that are shared in messages and on social media, 1200 by 630 pixels, as `<slug>.jpg`. A place without one uses `openheritage.jpg`.
-- **Scripts and styles** are at an address with a version in it, such as `/v/3b9eb4646880/js/main.js`, which browsers keep for a year. [worker/version.mjs](../worker/version.mjs) makes the version from what is in the files, so it only changes when one of them does. Only the version that is live is there. A deploy takes a few seconds to reach all of Cloudflare, so a page can ask for a version that isn't there yet, or has gone. [site/reload.js](../site/reload.js) then loads the page again until the two match, so nobody gets some old files and some new ones.
-- **Safety headers**, such as the one that stops other sites from showing ours in a frame, are in `worker/index.js` and again in `site/_headers`, for the files that are served as they are. They turn off the camera, the microphone and the visitor's location. If the map ever needs one of those, change it in both.
-- **[site/llms.txt](../site/llms.txt)** tells AI assistants what is here. Change it when an address on [the page about the data](https://openheritage.uk/data) changes. `/.well-known/security.txt` comes from the Worker and lasts a year from the last deploy.
+- **Files in `site/public/`** are served as they are.
+- **[site/worker/index.js](../site/worker/index.js)** answers for everything else: the page of each place with a model, with its name and description filled in, and the [data files](data.md).
+- **[site/worker/inside.js](../site/worker/inside.js)** puts the list of what is in a place in its page, for search engines, agents and anyone whose map doesn't load. The map's script then draws the same list with pictures. The words of both come from [site/public/js/guide.js](../site/public/js/guide.js).
+- **[site/worker/pages.js](../site/worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson` and `organisations.json`, so a change to either list shows within about ten minutes of being published.
+- **`site/public/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it.
+- **`site/public/img/country/`** holds the picture of the whole country, which is the map of all places and is under every one of them. `python3 -m pipeline nation` paints it, and nothing else changes it.
+- **`site/public/img/share/`** can hold a picture for links to a place that are shared in messages and on social media, 1200 by 630 pixels, as `<slug>.jpg`. A place without one uses `openheritage.jpg`.
+- **Scripts and styles** are at an address with a version in it, such as `/v/3b9eb4646880/js/main.js`, which browsers keep for a year. [site/worker/version.mjs](../site/worker/version.mjs) makes the version from what is in the files, so it only changes when one of them does. Only the version that is live is there. A deploy takes a few seconds to reach all of Cloudflare, so a page can ask for a version that isn't there yet, or has gone. [site/public/reload.js](../site/public/reload.js) then loads the page again until the two match, so nobody gets some old files and some new ones.
+- **Safety headers**, such as the one that stops other sites from showing ours in a frame, are in `site/worker/index.js` and again in `site/public/_headers`, for the files that are served as they are. They turn off the camera, the microphone and the visitor's location. If the map ever needs one of those, change it in both.
+- **[site/public/llms.txt](../site/public/llms.txt)** tells AI assistants what is here. Change it when an address on [the page about the data](https://openheritage.uk/data) changes. `/.well-known/security.txt` comes from the Worker and lasts a year from the last deploy.
 - **files.openheritage.uk** is the `openheritage-builds` bucket itself. The map loads its big files from there, and Cloudflare keeps copies for an hour.
 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
@@ -130,7 +130,7 @@ done
 
 `npm test` tests the Worker.
 
-The "Suggest a fix" links go to the repository named by `REPOSITORY` in [site/js/frame.js](../site/js/frame.js).
+The "Suggest a fix" links go to the repository named by `REPOSITORY` in [site/public/js/frame.js](../site/public/js/frame.js).
 
 ## Who can make something go live
 

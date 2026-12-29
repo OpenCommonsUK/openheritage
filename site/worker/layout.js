@@ -1,4 +1,4 @@
-// What every page of words on the site shares. The 3D map of a place has a page of its own, site/index.html.
+// What every page of words on the site shares. The 3D map of a place has a page of its own, site/public/index.html.
 import { versioned } from './files.js';
 
 export const SITE = 'https://openheritage.uk';
@@ -32,7 +32,7 @@ ${shown}`;
 export const position = ({ latitude, longitude }) =>
   `<meta name="geo.position" content="${latitude}; ${longitude}" /><meta name="ICBM" content="${latitude}, ${longitude}" />`;
 
-// Words to be copied, with a button for it that site/js/data.js brings to life. `copy` can be 'wrap', for words and not code.
+// Words to be copied, with a button for it that site/public/js/data.js brings to life. `copy` can be 'wrap', for words and not code.
 export const block = (text, copy) =>
   `<div class="code${copy === 'wrap' ? ' wrap' : ''}">${copy ? '<button type="button" class="copy" hidden>Copy</button>' : ''}<pre tabindex="0"><code>${escaped(text)}</code></pre></div>`;
 

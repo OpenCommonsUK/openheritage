@@ -33,12 +33,12 @@ def copy(tmp_path_factory):
         "requirements.txt",
         "requirements-publish.txt",
         "requirements-landscape.txt",
-        "site/index.html",
-        "worker/pages.js",
+        "site/public/index.html",
+        "site/worker/pages.js",
     ):
         (folder / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, folder / name)
-    for name in ("site/js", "site/css"):
+    for name in ("site/public/js", "site/public/css"):
         shutil.copytree(ROOT / name, folder / name)
     (folder / ".gitignore").write_text("__pycache__\n")
     git(folder, "init", "-q")
@@ -203,10 +203,10 @@ VARIED = changed.varied(changed.places())
         (f"{SHARED}/plants/new-tree/plant.json", [], False, []),  # nothing draws it yet
         (f"{SHARED}/plants/lavender/plant.json", VARIED, False, []),
         (f"{SHARED}/materials/new-stone/material.gltf", [], False, []),  # a model names only what it is made of
-        ("site/js/paint.js", VARIED, True, []),
-        ("site/css/style.css", VARIED, True, []),
-        ("site/css/page.css", [], False, []),  # only the other pages of the site use it
-        ("worker/pages.js", [], False, []),
+        ("site/public/js/paint.js", VARIED, True, []),
+        ("site/public/css/style.css", VARIED, True, []),
+        ("site/public/css/page.css", [], False, []),  # only the other pages of the site use it
+        ("site/worker/pages.js", [], False, []),
         ("schemas/building.schema.json", [], False, []),
         ("pipeline/mesh.py", VARIED, False, []),
         ("pipeline/preview.py", [], False, []),
@@ -231,7 +231,7 @@ def test_only_something_that_places_share_opens_the_maps_of_others(copy, name, m
 def test_the_code_that_draws_the_map_is_found():
     found = changed.map_code()
     for name in ("js/main.js", "js/built.js", "js/numbers.js", "js/tile-worker.js", "css/style.css"):
-        assert f"site/{name}" in found
+        assert f"site/public/{name}" in found
 
 
 def test_a_plant_that_only_the_landscape_has_counts_too():

@@ -18,7 +18,7 @@ from .satellite import AROUND
 SIZE = 1  # metres from one height to the next
 SQUARE = 64  # metres along the squares that the map draws or leaves out
 STEEP = 46, 60  # degrees at which rock starts to show, and at which there is nothing else
-JOIN = 150  # metres outside a place in which its ground meets the coarse heights, as in site/js/terrain.js
+JOIN = 150  # metres outside a place in which its ground meets the coarse heights, as in site/public/js/terrain.js
 CLOSE = 8  # metres by which the outline of a cliff, drawn by hand, can stop short of the edge of a place and still reach it
 FRINGE = 3  # metres that the map draws beyond the rock, so that it runs into the ground
 # How each rock usually looks once it has weathered, before the sun is put on it

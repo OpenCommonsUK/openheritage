@@ -17,7 +17,7 @@ from .markdown import as_html
 from .place import PLACES, ROOT, Place, places
 from .scene import Scene
 
-SITE = ROOT / "site"
+SITE = ROOT / "site" / "public"
 PREVIEWS = BUILD / "preview"
 AROUND = 40  # metres
 EXAMPLES = 3  # buildings to show for each changed shared thing
