@@ -383,3 +383,12 @@ def test_shade_falls_away_from_the_sun():
     up = skyline(ground, 10)
     assert up[17, 20] > SHADY[1] and up[2, 20] < SHADY[1], "it shades the ground close to it on the north"
     assert (up[26:] < 1).all(), "and none on the south"
+
+
+def test_a_core_without_trees_is_left_as_it_is():
+    from pipeline.landscape import ground
+
+    none = {name: np.zeros(0) for name in ("x", "y", "kind")} | {"kinds": np.array([], str)}
+    job = SimpleNamespace(place=SimpleNamespace(library=SimpleNamespace(plants={})), settings={"sun": {"azimuth": 180, "altitude": 40}})
+    picture, flat = np.full((3, 8, 8), 0.4, "f4"), np.zeros((8, 8), "f4")
+    assert ground._crowns(job, picture, flat, flat + 3, flat, none, (0, 0, 4, 4), 0.5) is picture
