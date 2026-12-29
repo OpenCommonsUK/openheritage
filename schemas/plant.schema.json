@@ -23,8 +23,8 @@
       "description": "Its botanical name. Leave it out if the plant stands for an unrecorded kind."
     },
     "group": {
-      "enum": ["flower", "fruit", "herb", "tree", "vegetable", "wild"],
-      "description": "What sort of plant it is."
+      "enum": ["bulb", "flower", "fruit", "herb", "tree", "vegetable", "wild"],
+      "description": "What sort of plant it is. A bulb is out of sight in the seasons when it has no leaf colour. Other plants leave dead stems."
     },
     "form": {
       "enum": [
@@ -49,7 +49,10 @@
         "fan",
         "cordon",
         "mat",
-        "reed"
+        "reed",
+        "weeping",
+        "column",
+        "open"
       ],
       "description": "Its overall shape."
     },
@@ -125,7 +128,7 @@
           "$ref": "common.json#/$defs/colour"
         },
         "season": {
-          "enum": ["spring", "summer", "autumn"],
+          "enum": ["spring", "summer", "autumn", "winter"],
           "description": "When it flowers."
         },
         "amount": {

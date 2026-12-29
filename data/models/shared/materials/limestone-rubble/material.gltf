@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "limestone-rubble",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.6724, 0.6038, 0.4621, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Small worn blocks of cream limestone, no two the same size", "paint": "limerubble", "metres_per_repeat": [3.2, 3.2]}
+    }
+  ]
+}

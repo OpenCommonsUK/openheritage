@@ -23,8 +23,8 @@ GATE = [[-41.6, 50.1], [-48, 47.4]];
 translate([GATE[0][0], GATE[0][1], 4.8 - SEA]) rotate(atan2(GATE[1][1] - GATE[0][1], GATE[1][0] - GATE[0][0])) {
   long = norm(GATE[1] - GATE[0]);
   for (x = [0, long]) translate([x, 0, 0]) { material("brick") box([-0.35, -0.35, -0.6], [0.35, 0.35, 3.15]); material("brown-brick") box([-0.42, -0.42, 3.1], [0.42, 0.42, 3.3]); }
-  material("pale-green-paint") for (i = [0 : 37]) box([0.35 + i * (long - 0.7) / 38 + 0.008, -0.05, 0.05], [0.35 + (i + 1) * (long - 0.7) / 38, 0.05, 2.7]);
-  material("pale-green-paint") box([0.35, -0.07, 2.62], [long - 0.35, 0.07, 2.76]);
+  material("blue-green-paint") for (i = [0 : 37]) box([0.35 + i * (long - 0.7) / 38 + 0.008, -0.05, 0.05], [0.35 + (i + 1) * (long - 0.7) / 38, 0.05, 2.7]);
+  material("blue-green-paint") box([0.35, -0.07, 2.62], [long - 0.35, 0.07, 2.76]);
   material("red-limewash") box([1.9, 0.05, 1.5], [2.5, 0.09, 1.95]);
   material("red-limewash") box([1.9, -0.09, 1.5], [2.5, -0.05, 1.95]);
 }

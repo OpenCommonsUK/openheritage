@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lesser-cairn",
+  "geometry": {"type": "Point", "coordinates": [-5.9183474, 54.1820214]},
+  "properties": {
+    "name": "The Lesser Cairn",
+    "group": "Landscape",
+    "osm": "n1886210689",
+    "historic": "archaeological_site",
+    "ele": 820.5,
+    "start_date": "-2299/-1949",
+    "label_height": 6,
+    "photos": ["commons-107656115", "commons-125722466"],
+    "description": "A second cairn 210 m north-east of the summit, looking down on Newcastle. It is about 4.5 m high and 17 m across, and seems to be a burial cairn of the Early Bronze Age, 2300 to 1950 BC. Saint Donard is said to have used it as an oratory.",
+    "view": {"center": [-5.9183474, 54.1820214], "zoom": 16.8, "pitch": 62, "bearing": 215},
+    "how": "A plain heap of loose stone, 4.5 m high and 17 m across as Wikipedia gives it. Nothing open has measured its shape, and its stones aren't drawn one by one.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["wikipedia"], "note": "Its width. Taken to be round"},
+      "heights": {"basis": "recorded", "sources": ["wikipedia"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "A smooth heap, coloured like the stones in two photographs"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    }
+  },
+  "model": {"file": "lesser-cairn.scad", "turn": 0}
+}

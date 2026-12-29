@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Hawthorn",
+  "scientificName": "Crataegus monogyna",
+  "group": "tree",
+  "form": "open",
+  "leaf": "fine",
+  "colours": {"spring": "#86a24a", "summer": "#5f7a38", "autumn": "#a8803a", "winter": null},
+  "bark": "#6d6355",
+  "flower": {"colour": "#f3f0e4", "season": "spring", "amount": 0.35}
+}

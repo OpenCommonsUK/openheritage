@@ -99,10 +99,7 @@ def _joined(read, squares, bands):
 
 def _painted(colours, heights):
     """Satellite colour with hills shaded from the north-west, in a sea that is lighter near the coast."""
-    flat, _ = ndimage.label(heights == 0)
-    sizes = np.bincount(flat.ravel())
-    sizes[0] = 0
-    land = ~(sizes > 4000)[flat] & ~np.isnan(colours[0])
+    land = ~open_sea(heights) & ~np.isnan(colours[0])
     picture = (np.nan_to_num(colours) / FULL).clip(0, 1.3) ** 0.62
     grey = picture.mean(0)
     picture = (grey + (picture - grey) * 1.18) * np.array([0.92, 0.94, 0.86], "f4")[:, None, None]
@@ -113,7 +110,20 @@ def _painted(colours, heights):
     light = (-right * math.sin(azimuth) + down * math.cos(azimuth)) * math.cos(altitude) + math.sin(altitude)
     light = (light / np.sqrt(right**2 + down**2 + 1) / math.sin(altitude)).clip(0.35, 1.5)
     picture = (picture * (0.45 + 0.55 * light)).clip(0, 1)
+    edge = ndimage.gaussian_filter(land.astype("f4"), 0.6)
+    return picture * edge + sea_colour(land) * (1 - edge)
+
+
+def open_sea(heights):
+    """Where the sea is. In heights measured from space it is flat and exactly 0."""
+    flat, _ = ndimage.label(heights == 0)
+    sizes = np.bincount(flat.ravel())
+    sizes[0] = 0
+    return (sizes > 4000)[flat]
+
+
+def sea_colour(land):
+    """The colour of the sea, which is lighter near the coast."""
     offshore = ndimage.zoom(ndimage.distance_transform_edt(~land[::4, ::4]), 4, order=1)[: land.shape[0], : land.shape[1]]
     shallow = np.exp(-offshore * 4 * 0.09 / 14)[None]  # in kilometres, fading over 14
-    edge = ndimage.gaussian_filter(land.astype("f4"), 0.6)
-    return picture * edge + (DEEP * (1 - shallow) + SHALLOW * shallow) * (1 - edge)
+    return DEEP * (1 - shallow) + SHALLOW * shallow

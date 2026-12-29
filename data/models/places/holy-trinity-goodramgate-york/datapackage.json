@@ -1,0 +1,76 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "holy-trinity-goodramgate-york",
+  "title": "Holy Trinity, Goodramgate, York",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-28"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-28"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "wikimedia-commons", "used_for": "Photographs, and the look of the buildings", "accessed": "2026-12-28"},
+    {"name": "wikidata", "used_for": "Ids", "accessed": "2026-12-28"},
+    {
+      "name": "rchme-york",
+      "title": "An Inventory of the Historical Monuments in City of York, Volume 5, Central: Holy Trinity, Goodramgate",
+      "path": "https://www.british-history.ac.uk/rchme/york/vol5/pp5-9",
+      "publisher": "Royal Commission on Historical Monuments (England), 1981, on British History Online",
+      "used_for": "Dates of the church, and the place and kind of its windows and buttresses",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "york-her",
+      "title": "York Historic Environment Record: MYO1447, MYO1448 and MYO1458",
+      "path": "https://her.york.gov.uk/Monument/MYO1458",
+      "publisher": "City of York Council",
+      "used_for": "Dates, materials and windows of Lady Row and the gateway",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "york-conservation-trust",
+      "title": "60 Goodramgate",
+      "path": "https://www.yorkconservationtrust.org/our-buildings/60-goodramgate",
+      "publisher": "York Conservation Trust",
+      "used_for": "Date of Lady Row, and Anne Lister and Ann Walker at the church",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {"name": "furniture", "path": "furniture.geojson", "title": "Benches, gates and signs", "format": "geojson", "mediatype": "application/geo+json"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    },
+    {"name": "guide", "path": "guide.geojson", "title": "The churchyard in the guide", "format": "geojson", "mediatype": "application/geo+json"}
+  ]
+}

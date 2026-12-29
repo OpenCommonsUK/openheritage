@@ -88,6 +88,8 @@ def place_index(place):
         names = {feature["id"]: feature["properties"]["name"] for feature in place.guide}
         rocks = ", ".join(names.get(rock["id"], rock["id"]) for rock in place.rocks)
         lines += [f"Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): {rocks}.", ""]
+    if place.woods:
+        lines += [f"Woods that the survey of tree heights misses, in [woods.geojson](woods.geojson): {len(place.woods)}.", ""]
     if place.surveyed:
         count = len(place.surveyed)
         lines += [f"Another {count} buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).", ""]

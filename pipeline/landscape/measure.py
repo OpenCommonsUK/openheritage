@@ -38,7 +38,7 @@ WALLS = {
     "stone": "stone",
     "sandstone": "stone",
     "limestone": "stone",
-    "granite": "stone",
+    "granite": "granite",
     "flint": "stone",
     "plaster": "plaster",
     "render": "plaster",
@@ -522,7 +522,7 @@ def _materials(outline, tags, usual):
 # Walls and hedges
 
 
-def _barrier(line, tags, heights, solid=None, usual_walls=None):
+def _barrier(line, tags, heights, solid=None, walls=None):
     """A wall or hedge with the height of each straight stretch.
 
     A tree over a wall, or a house beside it, hides it from above. So a stretch is only measured where the survey is back on
@@ -564,8 +564,8 @@ def _barrier(line, tags, heights, solid=None, usual_walls=None):
     if not given and not enough:
         found["source:height"] = "assumed"
     if kind != "hedge":
-        made_of = {tags.get("material"), tags.get("wall")} - {None} or {usual_walls}  # or else like most buildings there
-        found["material"] = "brick" if made_of & set(BRICKS) else "stone"
+        made = tags.get("material") or tags.get("wall") or walls
+        found["material"] = "brick" if made in BRICKS else "granite" if made == "granite" else "stone"
         found["width"] = _number(tags.get("width")) or _number(tags.get("est_width")) or THICK[kind]
     return [(line, found)]
 

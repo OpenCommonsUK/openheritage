@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "vernacularName": "White-barked Himalayan birch",
+  "scientificName": "Betula utilis var. jacquemontii",
+  "group": "tree",
+  "form": "birch",
+  "leaf": "fine",
+  "colours": {"spring": "#93ab50", "summer": "#6f8b45", "autumn": "#d9b23c", "winter": null},
+  "bark": "#f3f0e8"
+}

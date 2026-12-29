@@ -73,7 +73,9 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline build <place>` | Builds the finished models in `build/<place>/` |
 | `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
 | `python3 -m pipeline beside <place> [<name> ...]` | Sets each thing that people come to see beside its photographs, as it is on the map, in `build/beside/`. Every place has to pass [the test](docs/recipe.md#6-set-it-beside-its-photographs) that uses them |
+| `python3 -m pipeline around <place> [--live]` | Takes pictures of the whole place from every side, its edges, its coast and close to the ground, in `build/around/`, and says if the ground or the sea has a jump that shouldn't be there. Every place has to pass [this test](docs/recipe.md#7-look-at-the-whole-place) too. `--live` looks at the public site |
 | `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one |
+| `python3 -m pipeline opens [<place> ...]` | Opens places that are on the public map, with the site's code from here, and says if a browser finds a mistake or doesn't draw the buildings. Leaves pictures in `build/opens/`. With `--built`, it uses the models that `build` left in `build/`, which is how the place will be once it is published again |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
 | `python3 -m pipeline waiting` | Says which places are out of date on the public map. Merging puts that right by itself: see [docs/publishing.md](docs/publishing.md) |
@@ -94,6 +96,7 @@ data/models/places/<slug>/
   former/<name>.geojson                one building that is no longer there
   gardens/<name>.geojson               one garden, with its beds, paths and plants
   rocks.geojson                        rocks and cliffs that are drawn more finely than the ground
+  woods.geojson                        woods that the survey of tree heights misses
   guide.geojson                        gardens, avenues, lakes and views
   buildings.geojson, barriers.geojson  shapes measured by laser (made)
   furniture.geojson                    benches, gates and signs
@@ -188,7 +191,7 @@ If you know something about one piece of the building that isn't true of the res
 - A part can be `"where": "inside"` or `"underground"`. Draw the space in the room, not its walls. The map shows it when a visitor presses "See inside", if the building has a `group`, and so is in the guide.
 - See any of them with `preview clumber-park estate-workshops --parts forge`. That picture takes the place of the whole building's, so make the whole one again afterwards.
 
-For something carved or scanned, such as a statue, build it in Blender and save it beside the building's file as glTF Binary (`.glb`), up to 10 MB. Then use `"model": {"file": "statue.glb"}`. Name its Blender materials after the folders in `data/models/shared/materials`, and don't put pictures in it. If the building file lists parts, name each object after one. In Blender, `x` is east, `y` is north and `z` is up, as here.
+For something carved or scanned, such as a statue, build it in Blender and save it beside the building's file as glTF Binary (`.glb`), up to 10 MB. Then use `"model": {"file": "statue.glb"}`. Name its Blender materials after the folders in `data/models/shared/materials`, and don't put pictures in it. If the building file lists parts, name each object after one. Anything rounded that is shaded smooth in Blender looks smooth on the map too. In Blender, `x` is east, `y` is north and `z` is up, as here.
 
 ### 5. Say how you know
 
@@ -282,6 +285,7 @@ A new material, part or plant goes in its own folder in `data/models/shared/`. T
 - A **part** is a `part.scad` with a module in it, and a `part.json` with its description. The [urn](data/models/shared/parts/stone-urn/part.scad) is an example.
 - The **shape library** can have new modules, each with a comment above it. Never change what an old one draws, because buildings depend on it. That needs a new version, such as `openheritage-2.scad`, beside the old one.
 - Say in the pull request which buildings use it. The check makes previews of a few of them.
+- **Look at every place that is on the public map**, not only the one you made the change for. This is for the code in `site/` too, which is live as soon as it is merged, while the places are still as they were built before. Run `python3 -m pipeline opens`, then `build` and `opens --built` for each place, and look at the pictures in `build/opens/` beside the public page. The check opens them both ways as well, but it only sees that the buildings are drawn, and not whether they look right.
 
 ## Change a format
 

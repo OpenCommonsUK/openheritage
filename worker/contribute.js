@@ -61,7 +61,7 @@ ${place || !asked ? `<p>Copy this and paste it into your agent:</p>\n${block(pro
 <ul>
 <li><b>Honest work.</b> Everything says how it is known, and a guess says that it is one.</li>
 <li><b>Open sources only.</b> Nothing from Google Maps, Street View or any other closed map, not even to check. ${link(guide('docs/sources.md'), 'Sources you can use')}</li>
-<li><b>One place at a time</b>, which passes ${link(guide('docs/recipe.md#7-see-whether-it-is-good-enough'), 'this list of checks')}.</li>
+<li><b>One place at a time</b>, which passes ${link(guide('docs/recipe.md#8-see-whether-it-is-good-enough'), 'this list of checks')}.</li>
 <li><b>Work that is yours to give</b>, under the ${link(guide('data/LICENSE.md'), 'Open Database License')}, so that anyone can use it.</li>
 </ul>
 

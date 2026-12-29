@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "navy-door",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0194, 0.0395, 0.0685, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Dark blue panelled door. Stretched once over the opening", "paint": "navydoor"}
+    }
+  ]
+}

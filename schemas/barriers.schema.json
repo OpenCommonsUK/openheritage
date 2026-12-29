@@ -27,7 +27,7 @@
               },
               "barrier": {"enum": ["wall", "retaining_wall", "hedge"], "description": "What it is."},
               "waterway": {"enum": ["weir"], "description": "For a weir."},
-              "material": {"enum": ["brick", "stone"], "description": "What it is made of."},
+              "material": {"enum": ["brick", "stone", "granite"], "description": "What it is made of."},
               "width": {"type": "number", "exclusiveMinimum": 0, "description": "Thickness in metres."},
               "coping": {"enum": ["raised", "flush"], "description": "raised is taller than the wall, flush is only a different material."},
               "height": {"type": "number", "exclusiveMinimum": 0, "description": "Usual height in metres."},

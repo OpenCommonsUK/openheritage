@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "stained-rubble",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.5271, 0.402, 0.2307, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {
+        "description": "Honey brown and buff stone in small worn blocks, patched and blackened with age",
+        "paint": "stainedrubble",
+        "metres_per_repeat": [3.2, 3.2]
+      }
+    }
+  ]
+}

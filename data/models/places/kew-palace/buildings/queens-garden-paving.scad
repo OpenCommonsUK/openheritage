@@ -62,7 +62,7 @@ part("front-walk") material("worn-flags") {
   hull() { box([-11.2, -46.3, 0.9], [11, -46.2, 1.17]); box([-11.2, -42.9, 0.9], [11, -42.8, 1.44]); }
   box([-1.65, -58.4, 0.9], [1.45, -46.2, 1.18]);
 }
-part("mount-walk") material("setts") for (i = [0 : len(WALK) - 2]) hull() for (p = [WALK[i], WALK[i + 1]]) translate([p[0], p[1], p[2] - 0.3]) cylinder(r = 0.6, h = 0.3, $fn = 12);
+part("mount-walk") material("brown-setts") for (i = [0 : len(WALK) - 2]) hull() for (p = [WALK[i], WALK[i + 1]]) translate([p[0], p[1], p[2] - 0.3]) cylinder(r = 0.6, h = 0.3, $fn = 12);
 // The top of the mount is laid with setts round the gazebo, and the walk under the laburnum arch is gravel
-part("mount-walk") material("setts") translate([0, 0, 2.3]) linear_extrude(0.38) polygon([[20.8, 28.7], [19, 28.4], [17.2, 27.9], [16.1, 26.4], [15.9, 25.1], [16.3, 23.9], [17.7, 23], [19.3, 22.7], [22.2, 22.8], [25.4, 24.6], [25, 26.6], [23.4, 28.2]]);
-part("sunken-garden") material("gravel") translate([-1.3, -34.55, 0.3]) { box([-28, 12.1, 0], [-14.2, 15.1, 0.42]); box([-28, 12.1, 0], [-24.9, 47.4, 0.42]); box([-28, 44.6, 0], [-13.5, 47.4, 0.42]); }
+part("mount-walk") material("brown-setts") translate([0, 0, 2.3]) linear_extrude(0.38) polygon([[20.8, 28.7], [19, 28.4], [17.2, 27.9], [16.1, 26.4], [15.9, 25.1], [16.3, 23.9], [17.7, 23], [19.3, 22.7], [22.2, 22.8], [25.4, 24.6], [25, 26.6], [23.4, 28.2]]);
+part("sunken-garden") material("buff-gravel") translate([-1.3, -34.55, 0.3]) { box([-28, 12.1, 0], [-14.2, 15.1, 0.42]); box([-28, 12.1, 0], [-24.9, 47.4, 0.42]); box([-28, 44.6, 0], [-13.5, 47.4, 0.42]); }

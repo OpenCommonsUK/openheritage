@@ -11,6 +11,7 @@ from .gltf import write_glb
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
+from .scad import shown_colour
 from .scene import Scene
 from .shapes import Problem
 
@@ -57,6 +58,12 @@ def notice(place):
     return f"Open Database License 1.0. {attribution(f'{SITE}/place/{place.slug}/sources')}"
 
 
+def paint(material):
+    """What the map draws a material with: a pattern in site/js/paint.js, or a plain colour such as "#4d8fb8"."""
+    plain = "#" + "".join(f"{round(c * 255):02x}" for c in shown_colour(material))
+    return material["extras"].get("paint", plain)
+
+
 def write_map_model(path, scene):
     """The compact form the map loads: whole numbers, counted from the middle of each feature."""
     points, uvs, materials, features = scene.mesh.arrays()
@@ -77,18 +84,21 @@ def write_map_model(path, scene):
         small_points[mine] = np.round((points[mine] - middle) * steps)
         small_uvs[mine] = np.round(uvs[mine] * fine)
         frames.append([*middle.tolist(), steps, fine])
+    used, materials = np.unique(materials, return_inverse=True)  # the map paints every one that it is given, which takes memory
     model = {
         "origin": scene.origin,
-        "mats": [e.get("paint", name) for e, name in zip(extras, scene.materials)],
+        "mats": [paint(scene.place.library.materials[scene.materials[i]]) for i in used],
         "ids": scene.mesh.ids,
         "n": len(points),
         "org": frames,
         "pos": _packed(small_points),
         "uv": _packed(small_uvs),
-        "mat": _packed(materials),
+        "mat": _packed(materials.astype("u1")),
         "fid": _packed(features),
         "info": scene.info,
     }
+    if scene.mesh.normals:  # the map works out how a smooth surface faces, so it only needs to know which features have one
+        model["rounded"] = sorted({scene.mesh.features[triangle] for triangle in scene.mesh.normals})
     path.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return path
 

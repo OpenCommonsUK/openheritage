@@ -17,6 +17,7 @@ from pipeline.landscape import fetch, measure, openmap, scenes
 from pipeline.landscape.heights import write_tif
 from pipeline.place import Place
 from pipeline.scene import Scene
+from pipeline.survey_shapes import BARRIERS
 from pipeline.survey_shapes import building as drawn
 
 BOX = (400000, 300000, 400100, 300080)
@@ -164,6 +165,36 @@ def test_walls_get_their_height_and_say_when_it_is_assumed(survey):
     assert (hedge["height"], hedge["source:height"]) == (measure.USUAL["hedge"], "assumed")
 
 
+def test_a_wall_without_a_material_is_built_like_the_houses_there(survey):
+    line, heights = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 60, BOX[1] + 40.0)]), survey(house)
+
+    def made_of(tags, usual):
+        ((_, found),) = measure._barrier(line, {"barrier": "wall"} | tags, heights, walls=usual)
+        return found["material"]
+
+    assert made_of({}, "brick") == "brick"
+    assert made_of({"material": "stone"}, "brick") == "stone"
+    assert made_of({}, "stone") == made_of({}, None) == "stone"
+    assert (made_of({"wall": "brick"}, "stone"), made_of({"wall": "dry_stone"}, "brick")) == ("brick", "stone")
+
+
+def test_a_houseboat_is_not_a_brick_house():
+    walls, _ = measure._materials(box(0, 0, 20, 4), {"building": "houseboat"}, {"walls": "brick"})
+    assert walls == "wood" and "houseboat" in measure.SHEDS, "which have no sash windows, and are low if nothing measured them"
+
+
+@pytest.mark.parametrize(
+    "material, usual, drawn",
+    [(None, "granite", "granite"), ("granite", "brick", "granite"), ("dry_stone", "granite", "stone")],
+)
+def test_walls_are_granite_where_the_place_is(survey, material, usual, drawn):
+    line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 60, BOX[1] + 40.0)])
+    tags = {"barrier": "wall"} | ({"material": material} if material else {})
+    ((_, wall),) = measure._barrier(line, tags, survey(lambda x, y: np.where(abs(y - 40) < 1, 2, 0)), walls=usual)
+    assert wall["material"] == drawn
+    assert BARRIERS[drawn] == ("granite" if drawn == "granite" else "ashlar")
+
+
 def test_a_tree_or_a_house_beside_a_wall_does_not_make_it_higher(survey):
     line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 90, BOX[1] + 40.0)])
     wall = lambda x, y: np.where(abs(y - 40) < 1, 2, 0)
@@ -232,6 +263,24 @@ def test_the_newest_complete_survey_is_chosen(monkeypatch):
     tiles += [tile(f"lidar_tiles_{p}", y, "0.5") for p in ("dtm", "dsm") for y in (2005,)]
     monkeypatch.setattr(fetch, "_tiles", lambda grid, extent: tiles)
     assert fetch.best_years(BRITISH, BOX, BOX) == {"survey": 2022, "flights": [2021, 2017]}
+
+
+def test_the_isles_of_scilly_have_a_survey_of_their_own(monkeypatch, tmp_path):
+    def tile(product, year, fineness="1", name="a"):
+        return {"product": {"id": product}, "year": {"id": str(year)}, "resolution": {"id": fineness}, "tile": {"id": name}}
+
+    tiles = [tile(f"lidar_composite_{p}", 2022, name=n) for p in ("dtm", "last_return_dsm") for n in "ab"]
+    tiles += [tile("lidar_point_cloud", y, "NaN", n) for y in (2018, 2020, 2023) for n in "ab"]
+    monkeypatch.setattr(fetch, "_tiles", lambda grid, extent: tiles)
+    years = fetch.best_years(BRITISH, BOX, BOX)
+    assert years == {"survey": 2022, "flights": [2020]}  # the newest flight that the heights could have been made from
+
+    got = []
+    monkeypatch.setattr(fetch, "_tile", lambda path, tile: got.append((path.name, tile["year"]["id"], tile["tile"]["id"])))
+    job = SimpleNamespace(settings={"laser": years}, downloads=tmp_path, grid=BRITISH, extent=BOX)
+    fetch._laser(job)
+    assert {name for name, *_ in got} == {"ground", "surface", "points-2020"}
+    assert len(got) == 6
 
 
 def test_the_clearest_picture_of_each_season_is_chosen(monkeypatch):
@@ -324,19 +373,6 @@ def test_only_buildings_missing_from_openstreetmap_come_from_ordnance_survey(sur
     assert measure._seen(here["os-1-1"], seen) and not measure._seen(here["os-1-1"], unseen)
     assert not measure._seen(outline(40, 30, 43, 33), seen)  # 8 m high and 3 m wide
     assert measure._feature(BRITISH, *seen[0])["properties"]["openmap_local"] == "os-1-1"
-
-
-def test_a_wall_that_openstreetmap_calls_brick_is_brick(survey):
-    line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 90, BOX[1] + 40.0)])
-    heights = survey(lambda x, y: np.where(abs(y - 40) < 1, 2, 0))
-    made = lambda **tags: measure._barrier(line, {"barrier": "wall", **tags}, heights)[0][1]["material"]
-    assert [made(wall="brick"), made(material="brick"), made(wall="dry_stone"), made()] == ["brick", "brick", "stone", "stone"]
-
-
-def test_a_wall_that_nobody_describes_is_made_like_the_buildings_round_it(survey):
-    line, heights = np.array([[10.0, 40], [90, 40]]), survey(lambda x, y: np.where(abs(y - 40) < 1, 2, 0))
-    made = lambda usual, **tags: measure._barrier(line, {"barrier": "wall", **tags}, heights, None, usual)[0][1]["material"]
-    assert [made("brick"), made("stone"), made("brick", wall="dry_stone")] == ["brick", "stone", "stone"]
 
 
 def test_a_building_that_is_not_on_openstreetmap_stands_where_it_is_told_to(clumber, tmp_path):

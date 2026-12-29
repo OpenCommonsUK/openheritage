@@ -41,6 +41,7 @@ class Garden:
         self.file = read(path)
         self.features = features(path)
         self.library, self.national = library, national
+        self.keeps_trees = self.file.get("keeps_trees", False)
         edge = Polygon(self.national.to_grid(self.of_kind("outline")[0]["geometry"]["coordinates"][0]))
         x, y = _side(edge)
         self.along = np.array(max(((x, y), (-x, -y), (y, -x), (-y, x))))
@@ -116,19 +117,22 @@ class Garden:
         inside = self.mask([self.corners(f) for f in self.of_kind("outline")], 0.1)
         grass = colour(SURFACES["lawn"]) * np.array([1, 1, 0.95], "f4")[:, None, None]
         grass = grass * (1 + 0.04 * small + 0.05 * large + 0.03 * broad + 0.1 * (laser - 0.9))
-        picture = picture * (1 - inside) + grass * inside
+        lawn = self.mask([self.corners(f) for f in self.of_kind("lawn")], 0.1) if self.keeps_trees else inside
+        picture = picture * (1 - lawn) + grass * lawn
         stripes = np.sign(np.sin(self.cells()[1] * np.pi / 0.9))
         picture *= 1 + 0.022 * stripes * self.mask([self.corners(f) for f in self.of_kind("lawn")], 0.1)
         laid = [(name, 0.035, 0.08, 0.5, f) for f in self.of_kind("path") for name in [f["properties"].get("surface", "gravel")]]
         dug = [("bed", 0.1, 0.35, 0.35, f) for f in self.of_kind("bed")]
+        shown = lawn
         for look in dict.fromkeys(item[:4] for item in laid + dug):
             name, rough, lift, middle = look
             here = self.mask([self.corners(item[4]) for item in laid + dug if item[:4] == look], 0.06)
             texture = colour(SURFACES[name]) * (1 + rough * (grain + 0.8 * small + 0.8 * large)) * (1 + lift * (laser - middle))
             picture = picture * (1 - here) + texture * here
             picture *= 1 - here * (1 - here)  # a dark line along the edge
+            shown = np.maximum(shown, here)
         picture *= 1 - 0.42 * self.mask(self._shadows(job), 0.15) * inside
-        return picture.clip(0, 1), ndimage.gaussian_filter(inside, 0.1 * FINE)
+        return picture.clip(0, 1), ndimage.gaussian_filter(shown, 0.1 * FINE)
 
     def _shadows(self, job):
         """What the garden's walls shade, on the side away from the sun."""
@@ -158,9 +162,8 @@ class Garden:
             if tags["kind"] == "bed":
                 plants = getattr(self, "_" + tags["layout"]["pattern"])(feature, random)
             else:
-                plants = {"row": self._row, "orchard": self._orchard, "plants": self._singles}[tags["kind"]](
-                    feature, trees, random
-                )
+                ways = {"row": self._row, "orchard": self._orchard, "plants": self._singles, "meadow": self._meadow}
+                plants = ways[tags["kind"]](feature, trees, random)
             basis = (self.file["evidence"] | tags.get("evidence", {}))["plants"]["basis"]
             sure = GUESSED if basis in ("typical", "guess") else DESCRIBED
             for line, u, v, facing in plants:
@@ -185,6 +188,12 @@ class Garden:
             for i in range(count):
                 yield lines[number % len(lines)], *(start + (end - start) * (i + 0.5) / count), facing
                 number += 1
+
+    def _meadow(self, feature, _, random):
+        """Flowers in grass or under trees: the groups of a border, but scattered, never in rows."""
+        stray = feature["properties"]["layout"]["spacing"] * 0.7
+        for line, u, v, facing in self._drifts(feature, random):
+            yield line, u + random.uniform(-stray, stray), v + random.uniform(-stray, stray), facing
 
     def _singles(self, feature, _, random):
         points = feature["geometry"]["coordinates"]

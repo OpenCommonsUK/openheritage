@@ -33,7 +33,7 @@ module oval(a, more = 0) translate([a[0], SPRING]) scale([a[1] + more, a[2] + mo
 module upright(half) rotate([90, 0, 0]) linear_extrude(2 * half, center = true) children();
 module sides() for (turn = [0, 1]) mirror([0, turn, 0]) translate([0, -HALF_WIDTH, 0]) rotate([90, 0, 0]) children();
 
-material("pale-granite") {
+material("granite-courses") {
   // the walls, the arches and the approaches
   upright(HALF_WIDTH) difference() {
     polygon([[SOUTH, 2], [-RIVER - 4, 2], [-RIVER - 4, -1.5], [RIVER + 4, -1.5], [RIVER + 4, 2], [NORTH, 2],
@@ -72,7 +72,7 @@ function edge(a, t) = [a[0] + a[1] * cos(t), SPRING + a[2] * sin(t)];
 function away(a, t) = let (d = [cos(t) / a[1], sin(t) / a[2]]) d / norm(d);
 STONES = 61;
 sides() for (a = ARCHES, n = [0 : STONES - 1]) let (t = [n + 0.015, n + 0.985] * 180 / STONES, long = 1.45 + 2 * pow(abs(cos((t[0] + t[1]) / 2)), 2) + (n % 2) * 0.35)
-  material("pale-granite") linear_extrude(n % 2 ? 0.3 : 0.26) intersection() {
+  material("granite-courses") linear_extrude(n % 2 ? 0.3 : 0.26) intersection() {
     polygon([edge(a, t[0]), edge(a, t[0]) + long * away(a, t[0]), edge(a, t[1]) + long * away(a, t[1]), edge(a, t[1])]);
     translate([a[0] - a[1] - PIER / 2, SPRING]) square([2 * a[1] + PIER, 20]);
     strip(-20, -0.95);
@@ -84,7 +84,7 @@ sides() for (a = ARCHES) material("granite") linear_extrude(0.2) intersection() 
   strip(-20, -0.95);
 }
 // The carved shields over the piers, much simpler than the carving
-for (x = PIERS, turn = [0, 180]) rotate(turn) translate([turn ? -x : x, -HALF_WIDTH - 0.4, 5.7]) material("pale-granite") {
+for (x = PIERS, turn = [0, 180]) rotate(turn) translate([turn ? -x : x, -HALF_WIDTH - 0.4, 5.7]) material("granite-courses") {
   slab(0.05, 0.28) polygon([[-0.95, 1.2], [-0.7, 1.05], [0, 1.25], [0.7, 1.05], [0.95, 1.2], [0.9, 0.1], [0.65, -0.65], [0, -1.25], [-0.65, -0.65], [-0.9, 0.1]]);
   slab(0.05, 0.4) difference() { offset(delta = 0.02) polygon([[-0.95, 1.2], [0, 1.25], [0.95, 1.2], [0.9, 0.1], [0, -1.25], [-0.9, 0.1]]); polygon([[-0.78, 1], [0.78, 1], [0.72, 0.12], [0, -0.98], [-0.72, 0.12]]); }
   slab(0.05, 0.36) { translate([-0.045, -0.9]) square([0.09, 1.9]); translate([-0.75, 0.2]) square([1.5, 0.09]); }

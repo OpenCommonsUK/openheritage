@@ -6,6 +6,8 @@ Each triangle remembers its material and the feature (building, hedge, bench)
 it belongs to.
 """
 
+from math import atan2, pi
+
 import mapbox_earcut as earcut
 import numpy as np
 from shapely.geometry import Polygon
@@ -32,11 +34,14 @@ class Mesh:
         self.origin = np.array([*origin, 0.0])
         self.material_index = {name: i for i, name in enumerate(materials)}
         self.points, self.uvs, self.materials, self.features = [], [], [], []
+        self.normals = {}  # for the triangles of a rounded shape, the way its surface faces at each corner
         self.ids = []
         self.blocks = None  # the blocks of a joined building, see `hidden`
         self.block = 0
         self.door = False  # the next long wall with windows gets a door
         self.plain = False  # draw only what shows from a distance: flat windows, and no sills, gutters or chimney shoulders
+        self.looks = {}  # the material to draw in place of another, where a place has a stone of its own
+        self.stack = "brick"  # what chimneys are built of, unless they say
         self.frame(*origin, 0.0, 0.0)
 
     # Where things go
@@ -55,8 +60,8 @@ class Mesh:
 
     # Triangles
 
-    def face(self, points, material, uv=None):
-        """A flat convex polygon, counter-clockwise seen from outside."""
+    def face(self, points, material, uv=None, normals=None):
+        """A flat convex polygon, counter-clockwise seen from outside. `normals` make it look like a piece of a curve."""
         p = np.asarray(points, float)
         steps = p - p[np.arange(len(p)) - 1]
         keep = np.sqrt((steps * steps).sum(1)) > 1e-5
@@ -66,13 +71,15 @@ class Mesh:
         if len(p) < 3:
             return
         if uv is None:
-            uv = flat_uv(p)
+            uv = flat_uv(p) if normals is None else curved_uv(p, normals)
         uv = np.asarray(uv, float)
         world = p @ self.turn.T + self.offset
+        if normals is not None:
+            self.normals[len(self.materials)] = np.asarray(normals, float) @ self.turn.T
         for i in range(1, len(p) - 1):
             self.points += [world[0], world[i], world[i + 1]]
             self.uvs += [uv[0], uv[i], uv[i + 1]]
-            self.materials.append(self.material_index[material])
+            self.materials.append(self.material_index[self.looks.get(material, material)])
             self.features.append(len(self.ids) - 1)
 
     def sheet(self, outlines, at, material, uv=None):
@@ -404,8 +411,8 @@ class Mesh:
         if cap:
             self.face([(x + r1 * c[i], y + r1 * s[i], z1) for i in range(sides)], cap)
 
-    def chimney(self, x, y, z0, z1, half_x=0.45, half_y=0.35, material="brick", pots=2):
-        w, d = half_x, half_y
+    def chimney(self, x, y, z0, z1, half_x=0.45, half_y=0.35, material=None, pots=2):
+        w, d, material = half_x, half_y, material or self.stack
         if self.plain:
             self.box(x - w, y - d, x + w, y + d, z0, z1, material, "shadow")
             for i in range(pots):
@@ -460,7 +467,7 @@ class Mesh:
         return (
             np.array(self.points, "f8").reshape(-1, 3, 3),
             np.array(self.uvs, "f8").reshape(-1, 3, 2),
-            np.array(self.materials, "u1"),
+            np.array(self.materials, "u2"),
             np.array(self.features, "u2"),
         )
 
@@ -477,8 +484,21 @@ def _opening_at(centre, width, sill, head):
     return [(left, sill), (right, sill), (right, head), (left, head)]
 
 
+def curved_uv(p, normals):
+    """Texture positions in metres for a piece of a curve, seen along whichever axis it faces most.
+
+    Its neighbours nearly always face the same way, so the pattern runs on from one to the next.
+    """
+    axis = np.abs(np.sum(normals, 0)).argmax()
+    return p[:, [(1, 2), (0, 2), (0, 1)][axis]]
+
+
 def flat_uv(p):
-    """Texture positions in metres on the plane of a face, level with the ground."""
+    """Texture positions in metres on the plane of a face, level with the ground.
+
+    A round tower is many narrow faces, which would all show the same strip of the pattern. So an upright face begins as far
+    along as the way round to it from the east, which carries the pattern on from face to face round the middle of a building.
+    """
     corners = p.tolist()  # written out, because this runs for every face and np.cross is slow for so few numbers
     n = [0.0, 0.0, 0.0]
     for (ax, ay, az), (bx, by, bz) in zip(corners, corners[1:] + corners[:1]):
@@ -492,7 +512,11 @@ def flat_uv(p):
     across /= np.sqrt(across.dot(across))
     (ax, ay, az), (bx, by, bz) = n.tolist(), across.tolist()
     up = np.array([ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx])
-    return np.stack([p @ across, p @ up], -1)
+    round_to_it = 0.0
+    if abs(az) < 0.2:
+        angle = atan2(ay, ax)
+        round_to_it = (p @ n).mean() * (angle if angle > 0.01 - pi else angle + 2 * pi)  # due west is one angle, not two
+    return np.stack([p @ across + round_to_it, p @ up], -1)
 
 
 class _Turned:

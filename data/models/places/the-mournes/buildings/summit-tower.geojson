@@ -10,7 +10,7 @@
     "building": "tower",
     "ele": 846.5,
     "description": "A small granite tower on the very top of Slieve Donard, where the Mourne Wall turns a corner from the western slope to the southern one. Walkers use it as a shelter from the wind.",
-    "how": "The outline is from OpenStreetMap, which gives a tower about 3 m square. Its shape is drawn from four photographs on Wikimedia Commons: walls that lean in a little, a flat stone slab that sticks out over them, and a short tapering pillar on top. The heights are judged against the Mourne Wall beside it, taken to be 1.5 m high, so they could be half a metre out. No doorway is drawn, because none of the photographs shows which side it is on.",
+    "how": "The outline is from OpenStreetMap, which gives a tower about 3 m square. Its shape is drawn from five photographs on Wikimedia Commons: grey granite walls that lean in a little, a flat stone slab that sticks out over them, and a short tapering pillar on top. One photograph shows a doorway in the south wall, half hidden by the Mourne Wall, and a small window slot high in the east wall. The heights are judged against the wall beside it, taken to be 1.5 m high, so they could be half a metre out.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
@@ -19,11 +19,7 @@
         "sources": ["wikimedia-commons"],
         "note": "Worked out from photographs, with the Mourne Wall beside it taken to be 1.5 m high"
       },
-      "details": {
-        "basis": "guess",
-        "sources": ["wikimedia-commons"],
-        "note": "Drawn from photographs. How far the walls lean in and the size of the pillar are judged by eye, and no doorway is drawn"
-      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Drawn from photographs. The doorway's size and the pillar's are judged by eye"},
       "description": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"], "note": "OpenStreetMap maps it as a shelter"}
     },
     "view": {"center": [-5.92098516, 54.18020535], "zoom": 19.0, "pitch": 66, "bearing": 215},

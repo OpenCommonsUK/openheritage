@@ -18,6 +18,8 @@ from rasterio.transform import from_origin
 from scipy import ndimage
 
 from .grids import EMPTY, filled, mosaic, shape_of
+from .osm import Osm
+from .shelves import shelved
 from .web import FarZip, save
 
 REMOTE = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MAX_RETRY": 4, "GDAL_HTTP_RETRY_DELAY": 2}
@@ -107,7 +109,11 @@ def _write(job, folder, surveys, national, kind, box, size):
         _say_what_is_missing(job, found[0])
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "surveys.json").write_text(json.dumps(told), encoding="utf-8")  # basic.py credits them
-    ground = patched(found[0], national()(box, size), size) if np.isnan(found[0]).any() else found[0]
+    ground, gaps = found[0], np.isnan(found[0])
+    if gaps.any():
+        ground = patched(ground, national()(box, size), size)
+        if (streets := job.downloads / "osm.json").exists():
+            ground = shelved(ground, gaps, Osm(streets, job.grid), box, size)
     surface = np.where(np.isnan(found[1]), ground, np.fmax(found[1], ground))
     for name, grid in (("ground", ground), ("surface", surface)):
         write_tif(folder / f"{kind}{name}" / "surveys.tif", job.grid.crs, box, size, np.nan_to_num(grid, nan=EMPTY)[None])
@@ -142,7 +148,8 @@ def patched(ground, national, size):
         # The nearest land, from whichever of the two has it. The survey alone can be a strip up a valley, far from the shore
         # and high above it, and the sea then stood as a wall along the coast.
         shore = found[tuple(ndimage.distance_transform_edt(np.isnan(found), return_indices=True)[1])]
-        found = np.where(sea, ndimage.uniform_filter(shore, round(JOIN / 2 / size)), found)
+        # Never above 0, or a shore that ends at the foot of a cliff would leave islands of that height out at sea
+        found = np.where(sea, np.minimum(ndimage.uniform_filter(shore, round(JOIN / 2 / size)), 0), found)
     return found.astype("f4")
 
 

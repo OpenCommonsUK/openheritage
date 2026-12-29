@@ -29,10 +29,11 @@ LEVEL = 0.25  # metres that the water in a lake seems to differ by in the survey
 POND = 3000  # square metres. Smaller water than this is flat
 SLIVER = 0.5  # square metres
 CELL = 64  # metres along the squares that the map draws plants in
-# The shapes that site/js/plants.js can draw. Those before `mound` are trees and shrubs, and have a trunk.
+# The shapes that site/js/plants.js can draw. New ones go at the end, because the order decides how each plant varies.
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
-         "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed")  # fmt: skip
+         "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open")  # fmt: skip
 VARIATIONS = 3  # of each shape
+TIDE = 5  # metres above the sea in the survey that a high tide can reach
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py
 AREAS = ("natural", "landuse", "leisure", "amenity", "tourism", "golf")
 POINTS = ("amenity", "tourism", "historic", "natural", "leisure", "information", "shop", "man_made")
@@ -133,6 +134,9 @@ def _reeds(job, osm, canopy, water):
     out = ndimage.distance_transform_edt(lake) - ndimage.distance_transform_edt(~lake)
     bridges = [LineString(osm.line(way)).buffer(9) for way in osm.ways if "bridge" in osm.tags[way]]
     solid = ndimage.binary_dilation(footprints(job), iterations=2) | (burn(bridges, job.extent, 1) > 0)
+    if "sea" in job.settings:  # none grow where the tide comes up a river: what the laser shows there is boulders and boats
+        tidal = np.load(job.work / "laser.npz")["ground"] < job.settings["sea"] + TIDE
+        solid |= ndimage.binary_dilation(tidal, iterations=4)  # with the walls and banks beside it
     row, column = np.nonzero((out > -1.5) & (out < 7) & (canopy > 0.35) & (canopy < 2.6) & ~solid)
     random = np.random.default_rng(7)
     chosen = random.random(len(row)) < 0.3
