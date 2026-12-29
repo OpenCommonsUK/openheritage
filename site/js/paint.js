@@ -631,7 +631,7 @@ const P = {
     2.7,
     1.8,
     (g, n) => {
-      bricks(g, n, ['#a98c80', '#b79d91', '#9d7c70', '#c3aea3', '#a58478'], '#c8bbb0', 24, 12);
+      bricks(g, n, ['#8a6255', '#9b7768', '#7d5649', '#a98a7c', '#906a5c'], '#b7a698', 24, 12);
       // What is left of the wash, in soft clouds that meet at the edges
       for (let i = 0; i < 260; i++) {
         const [x, y, r] = [rnd() * n, rnd() * n, n * (0.02 + rnd() * 0.07)];
