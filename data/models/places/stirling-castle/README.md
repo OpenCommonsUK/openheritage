@@ -41,6 +41,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Tolbooth | [tolbooth](buildings/tolbooth.geojson) | [w136841155](https://www.openstreetmap.org/way/136841155), HES LB41110 |
 | Town wall | [town-wall](buildings/town-wall.geojson) | [w570484108](https://www.openstreetmap.org/way/570484108), HES SM1754 |
 | Wall of the Forework | [forework-wall](buildings/forework-wall.geojson) |  |
+| Walls of the churchyard | [churchyard-walls](buildings/churchyard-walls.geojson) |  |
 | Way up to the gatehouse | [gatehouse-ramp](buildings/gatehouse-ramp.geojson) |  |
 
 ## Gardens and landscape

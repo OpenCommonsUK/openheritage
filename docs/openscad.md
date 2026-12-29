@@ -208,6 +208,7 @@ A square bar between two points in the air, each [x, y, z].
 | `bronze` | Bronze that has weathered to a dark greenish brown, for statues |
 | `brown-brick` | Old brown stock brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
+| `brown-rubble` | Rough reddish brown stones in thin courses with pale joints, as in the old jail at Stirling |
 | `carriage-maroon` | Dark red paint, as on railway carriages |
 | `carved-dark-stone` | Grey-brown sandstone carved in one piece, darkened by smoke, such as a statue |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |

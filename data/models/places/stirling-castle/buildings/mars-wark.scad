@@ -101,10 +101,6 @@ material(STONE) {
     }
     // The gate, with a pointed moulding over its arch
     translate([GATE, 0, 0]) {
-      slab(0.1, 0.2) difference() {
-        translate([0, STREET - 0.3]) arch("round", 2.9, 4.2);
-        translate([0, STREET - 0.5]) arch("round", 2.1, 4);
-      }
       slab(0.1, 0.24) polygon([[-1.45, 4.55], [0, 5.55], [1.45, 4.55], [1.45, 4.75], [0, 5.8], [-1.45, 4.75]]);
     }
   }
@@ -153,7 +149,7 @@ material("carved-dark-stone") {
   for (t = TOWERS) tower(t) for (a = [-45, 45]) rotate(a + 90) translate([0, -1.75, 0]) for (z = [6.2, 7.9, 9.8]) stub(z, 0.9);
 }
 // Paving over the vaults
-material("dark-stone") {
+material("darkened-stone") {
   box([-0.7, 10.7, BACK - 0.05], [6.9, 14.7, BACK + 0.05]);
   box([3.1, 3.4, BACK - 0.05], [6.9, 10.7, BACK + 0.05]);
   box([0.2, -1, BACK - 0.05], [6.9, 3.4, BACK + 0.05]);
@@ -170,17 +166,24 @@ material("shadow") {
 }
 material("black-iron") {
   front() for (y = BARRED) translate([y, 0.1, street(y)]) for (i = [-2 : 2]) box([i * 0.15 - 0.012, 0, 0.95], [i * 0.15 + 0.012, 0.024, 1.9]);
-  // The gate, from commons-178178712: bars below and a ring of scrolls above
+  // The gate, from commons-178178712: bars below, a ring of scrolls and leaves above, and a tall point in the middle
   front() translate([GATE, 0.25, STREET - 0.2]) {
-    for (i = [-4 : 4]) box([i * 0.25 - 0.015, 0, 0], [i * 0.25 + 0.015, 0.03, 1.1]);
-    for (z = [0.1, 1.1]) box([-1.04, -0.01, z], [1.04, 0.04, z + 0.05]);
-    for (s = [-1, 1]) box([s * 1.02 - 0.025, 0, 0], [s * 1.02 + 0.025, 0.04, 2]);
-    translate([0, 0.03, 1.75]) rotate([90, 0, 0]) for (r = [0.8, 0.45]) difference() {
-      cylinder(r = r, h = 0.03, $fn = 28);
-      translate([0, 0, -1]) cylinder(r = r - 0.045, h = 3, $fn = 28);
+    for (i = [-3 : 3]) box([i * 0.29 - 0.018, 0, 0], [i * 0.29 + 0.018, 0.035, i == 0 ? 3.1 : 0.95]);
+    for (z = [0.08, 1.05]) box([-1.04, -0.01, z], [1.04, 0.045, z + 0.06]);
+    for (s = [-1, 1]) {
+      box([s * 1.01 - 0.035, -0.015, 0], [s * 1.01 + 0.035, 0.055, 2.1]);
+      translate([s * 1.01, 0.02, 2.1]) cylinder(r1 = 0.07, r2 = 0.005, h = 0.3, $fn = 6);
+      translate([s * 0.82, 0.03, 1.3]) hoop(0.17);
+      translate([s * 0.85, 0.03, 0.8]) hoop(0.13);
+      translate([s * 0.42, 0.03, 1.55]) hoop(0.36);
+      translate([s * 0.32, 0.03, 2.2]) hoop(0.27);
+      // Leaves that bend out from the middle bar
+      for (l = [[1.2, 35], [1.55, 50], [1.95, 40], [2.3, 30]]) translate([0, 0.03, l[0]]) rotate([0, s * l[1], 0]) scale([1, 0.35, 1]) translate([0, 0, 0.22]) sphere(r = 0.07 + 0.1 * (l[1] > 45 ? 0.3 : 0), $fn = 6);
+      for (l = [[1.2, 35], [1.55, 50], [1.95, 40], [2.3, 30]]) translate([0, 0.015, l[0]]) rotate([0, s * l[1], 0]) box([-0.012, 0, 0], [0.012, 0.03, 0.5]);
     }
-    box([-0.02, 0, 1.1], [0.02, 0.03, 2.9]);
-    for (a = [-60, -30, 30, 60]) translate([0, 0.015, 1.15]) rotate([0, a, 0]) box([-0.012, -0.01, 0], [0.012, 0.01, a * a > 1000 ? 0.85 : 1.25]);
+    translate([0, 0.03, 1.85]) hoop(0.82, 0.055);
+    translate([0, 0.02, 2.72]) sphere(r = 0.07, $fn = 8);
+    translate([0, 0.02, 3.08]) cylinder(r1 = 0.06, r2 = 0.005, h = 0.4, $fn = 6);
   }
   // The railing round the opening behind the front
   for (r = [[[0, -7.3], [5.4, -7.3]], [[5.5, -7.2], [5.5, -3.3]], [[-0.3, -14.5], [8, -14.5]], [[8, -14.5], [8, -11.3]], [[0.4, -1], [6.8, -1]],
@@ -190,5 +193,21 @@ material("black-iron") {
       box([0, 0, BACK + 0.95], [long, 0.04, BACK + 1]);
       for (i = [0 : round(long / 0.25)]) box([i * 0.25 - 0.01, 0, BACK - 0.05], [i * 0.25 + 0.01, 0.02, BACK + 1.05]);
     }
+  }
+}
+
+module hoop(r, thick = 0.03) rotate([90, 0, 0]) difference() {
+  cylinder(r = r, h = 0.03, $fn = 28);
+  translate([0, 0, -1]) cylinder(r = r - thick, h = 3, $fn = 28);
+}
+// The arch of the gate, of paler stone cut in three steps, with its joints
+front() translate([GATE, 0, STREET - 0.3]) {
+  material("weathered-stone") for (k = [0 : 2]) slab(0.3, 0.05 + k * 0.07) difference() {
+    arch("round", 2.45 + k * 0.32, 3.95 + k * 0.16);
+    translate([0, -0.2]) arch("round", 2.1 + k * 0.32, 4 + k * 0.16);
+  }
+  material("carved-dark-stone") {
+    for (a = [-80 : 16 : 80]) translate([0, 0, 2.75]) rotate([0, a, 0]) box([-0.02, -0.21, 1.1], [0.02, 0, 1.56]);
+    for (s = [-1, 1]) for (z = [0.5 : 0.5 : 2.6]) box([s * 1.32 - 0.24, -0.205, z], [s * 1.32 + 0.24, 0, z + 0.025]);
   }
 }

@@ -23,7 +23,7 @@ module gabled(x, y, eaves, ridge, base, walls, along = "x", ends = [true, true],
   material("slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
     [a[1] + 0.15, high - 0.1], [a[1] + 0.15, high + 0.05], [top, ridge + 0.15], [a[0] - 0.15, low + 0.05]]);
 }
-STONE = "mixed-sandstone";
+STONE = "brown-rubble";
 TRIM = "dark-stone";
 FLOORS = [4.6, 8.3, 11.6];  // sills
 

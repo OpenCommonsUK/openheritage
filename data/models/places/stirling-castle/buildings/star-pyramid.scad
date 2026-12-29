@@ -12,7 +12,7 @@ module square_block(half, from, to) box([-half, -half, from], [half, half, to]);
 FENCE = [[6.6, 6.6, 0.25], [-6.6, 6.6, -0.35], [-6.6, -6.6, -1.5], [6.6, -6.6, -0.5]];
 
 translate([MIDDLE[0], MIDDLE[1], 0]) rotate(45) {
-  material("blackened-stone") {
+  material("sooty-stone") {
     for (i = [0 : 4]) square_block(5.45 - i * 0.38, -2.6, -0.7 + i * 0.35);
     square_block(3.75, 0.6, FOOT - 0.15);
     square_block(3.85, FOOT - 0.18, FOOT);
