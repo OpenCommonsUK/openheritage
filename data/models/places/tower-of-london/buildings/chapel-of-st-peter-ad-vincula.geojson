@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chapel-of-st-peter-ad-vincula",
+  "geometry": {"type": "Point", "coordinates": [-0.07683955, 51.50854575]},
+  "properties": {
+    "name": "Chapel Royal of St Peter ad Vincula",
+    "group": "Buildings",
+    "osm": "w369136658;w629768767;w932882384",
+    "wikidata": "Q1938714",
+    "listing": ["NHLE 1357540"],
+    "building": "chapel",
+    "photos": ["commons-51937278"],
+    "how": "The walls and roof follow the laser survey. The [bell tower and the wide arched windows](commons-51937278) are from a photograph.",
+    "ele": 11.3,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The north and east sides are guesses"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "description": "The parish church of the castle, on the edge of the green where prisoners were beheaded. There was a chapel here before the castle took in this ground. Edward I rebuilt it, and Henry VIII rebuilt it again in 1519.",
+    "start_date": "1519~",
+    "view": {"center": [-0.07686986, 51.50851028], "zoom": 19.1, "pitch": 62, "bearing": 0}
+  },
+  "model": {"file": "chapel-of-st-peter-ad-vincula.scad"}
+}

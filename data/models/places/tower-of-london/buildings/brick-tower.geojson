@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "brick-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07538959, 51.50875575]},
+  "properties": {
+    "name": "Brick Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1242062"],
+    "building": "tower",
+    "osm": "w369142725",
+    "how": "Its plan and heights come from the laser survey.",
+    "ele": 7.1,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "No photograph shows its windows close to, so they follow those of the Flint Tower along the wall"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The third of the towers on the north side, first built between 1238 and 1275 and rebuilt in the middle of the 19th century.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.07570793, 51.50872501], "zoom": 19, "pitch": 62, "bearing": 190}
+  },
+  "model": {"file": "brick-tower.scad"}
+}

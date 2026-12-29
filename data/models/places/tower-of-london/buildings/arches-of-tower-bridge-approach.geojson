@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "arches-of-tower-bridge-approach",
+  "geometry": {"type": "Point", "coordinates": [-0.07402511, 51.50779359]},
+  "properties": {
+    "name": "Arches of Tower Bridge Approach",
+    "group": "Buildings",
+    "building": "bridge",
+    "photos": ["commons-117152611"],
+    "how": "The line and heights are from the laser survey. The [brick arches and the blue railing](commons-117152611) are from a photograph.",
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How many arches there are, and where they stop"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "description": "The road to Tower Bridge stands on a row of arches along St Katharine's Way.",
+    "view": {"center": [-0.07411588, 51.50752081], "zoom": 20.4, "pitch": 64, "bearing": -4}
+  },
+  "model": {"file": "arches-of-tower-bridge-approach.scad"}
+}

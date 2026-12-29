@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fusilier-museum",
+  "geometry": {"type": "Point", "coordinates": [-0.07523728, 51.50830092]},
+  "properties": {
+    "name": "Royal Regiment of Fusiliers' Headquarters and Museum",
+    "group": "Buildings",
+    "osm": "w193463784",
+    "listing": ["NHLE 1065732"],
+    "building": "yes",
+    "photos": ["commons-129583049"],
+    "how": "The blocks, their roofs and the turrets follow the laser survey. The [grey stone and the windows with pale frames](commons-129583049) are from a photograph.",
+    "ele": 11.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Only part of the north side is in a photograph. The other fronts, and the door, are guesses in the same style"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The officers' mess of 1845, in the same castle style as the barracks beside it. The museum of the Royal Regiment of Fusiliers is inside.",
+    "start_date": "1845",
+    "view": {"center": [-0.07520579, 51.50833008], "zoom": 19.4, "pitch": 58, "bearing": 92}
+  },
+  "model": {"file": "fusilier-museum.scad"}
+}

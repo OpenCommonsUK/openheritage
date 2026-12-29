@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bloody-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07679801, 51.50765029]},
+  "properties": {
+    "name": "Bloody Tower",
+    "group": "Buildings",
+    "photos": ["commons-193574400", "commons-193568800"],
+    "osm": "w369135025",
+    "wikidata": "Q885290",
+    "listing": ["NHLE 1242062"],
+    "building": "gatehouse",
+    "how": "Its plan and heights come from the laser survey. The [gate at the bottom of the lane](commons-193568800) and [its battlements](commons-193574400) are from photographs.",
+    "ele": 4.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows follow the sides that one does, or are left plain"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "Built in the 1220s as the gate from the river into the inner castle, and raised in 1360 to 1362. After St Thomas's Tower was built in front of it, this was the way from Water Lane to the green. It had its grim name by the 16th century.",
+    "start_date": "122X",
+    "view": {"center": [-0.07680502, 51.50765491], "zoom": 19.6, "pitch": 60, "bearing": 195}
+  },
+  "model": {"file": "bloody-tower.scad"}
+}
