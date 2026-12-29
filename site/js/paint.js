@@ -156,7 +156,7 @@ function slates(g, n, base, rows, per, spread = 0.34) {
     }
 }
 // Wide soft stains over a wall. Whatever goes over one edge comes back at the other.
-function stains(g, n, list) {
+function blotches(g, n, list) {
   for (const [colour, count, across, strong] of list)
     for (let i = 0; i < count; i++) {
       const x = rnd() * n,
@@ -1492,7 +1492,7 @@ const P = {
     3.2,
     (g, n) => {
       rubble(g, n, ['#a0917d', '#948877', '#a99984', '#998675', '#8c8375', '#a48f7b'], '#6f665a', 14, 7);
-      stains(g, n, [['70,64,56', 12, 0.13, 0.28], ['184,164,132', 8, 0.12, 0.25]]);
+      blotches(g, n, [['70,64,56', 12, 0.13, 0.28], ['184,164,132', 8, 0.12, 0.25]]);
     },
   ],
   cobbles: [2, 2, (g, n) => rubble(g, n, ['#8f8775', '#7f7766', '#9c9380', '#877e6c', '#776f60'], '#5f5848', 28, 24)],
@@ -1508,7 +1508,7 @@ const P = {
     4.8,
     (g, n) => {
       rubble(g, n, ['#b8a27e', '#b39d79', '#bca888', '#b09c7c', '#b7a07a', '#ada087'], '#a59475', 20, 6);
-      stains(g, n, [['120,112,98', 9, 0.2, 0.28], ['196,164,112', 9, 0.2, 0.3], ['92,84,72', 8, 0.08, 0.2]]);
+      blotches(g, n, [['120,112,98', 9, 0.2, 0.28], ['196,164,112', 9, 0.2, 0.3], ['92,84,72', 8, 0.08, 0.2]]);
     },
   ],
   worngreystone: [
@@ -1516,7 +1516,7 @@ const P = {
     3.6,
     (g, n) => {
       rubble(g, n, ['#928b7e', '#8c8579', '#979082', '#8a8377', '#948d80', '#99907a'], '#7f786c', 16, 5);
-      stains(g, n, [['84,80,72', 9, 0.18, 0.26], ['160,146,114', 6, 0.16, 0.22]]);
+      blotches(g, n, [['84,80,72', 9, 0.18, 0.26], ['160,146,114', 6, 0.16, 0.22]]);
     },
   ],
   palegravel: [2, 2, (g, n) => plain(g, n, '#b9a98c', ['#cdbfa4', '#9d8d72', '#aa9c84'], 6000)],
