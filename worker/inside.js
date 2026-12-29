@@ -1,31 +1,42 @@
 // The words of a 3D place that are in its page before the map starts: what is there, with a link to each. They are for search
 // engines, agents and anyone whose map doesn't load. site/js/main.js then draws the same list again, with pictures.
-import { WALKS, addresses, howFar, inShort, sections } from '../site/js/guide.js';
+import { addresses, chosen, howFar, inShort, links, parts, tabbed } from '../site/js/guide.js';
 import { escaped, jsonLink, link } from './layout.js';
 
 const row = (home, address, name, words) =>
   `<li><a class="row" href="${escaped(`${home}/${address}`)}"><span class="no"></span><span><b>${escaped(name)}</b><small>${escaped(words)}</small></span></a></li>`;
-const section = (title, rows, under) =>
-  rows.length
-    ? `<section><h2>${escaped(title)}</h2>${under ? `<p class="under">${under}</p>` : ''}<ul>${rows.join('')}</ul></section>`
+const nav = (label, name, to) =>
+  to.length
+    ? `<nav class="${name}" aria-label="${label}">${to.map((l) => `<a href="${l.href}"${l.on ? ' aria-current="true"' : ''}>${l.name}</a>`).join('')}</nav>`
     : '';
 
-export const inside = (home, { guide = [], walks: known }, walks, history) =>
-  sections(guide)
-    .map(([title, things]) =>
-      section(
-        title,
-        things.map((p) => row(home, p.id, p.name, inShort(p))),
-      ),
-    )
-    .join('') +
-  section(
-    WALKS[0],
-    addresses(walks, known).map((w) => row(home, w.address, w.name, howFar(w))),
-    WALKS[1],
-  ) +
-  `<section><h2>Data</h2>${jsonLink(`${home}.json`)}<p>${link('/data', 'How to use the data')}</p></section>` +
-  `<footer><p>${link(`${home}/sources`, 'Sources, photos and licences')}</p>${history ? `<p>${link(`${home}/history`, 'How this model has changed')}</p>` : ''}</footer>`;
+// `asked` is the part that the address asks for. The others are in the page too, but hidden.
+export function inside(home, page, routes, history, asked) {
+  const all = parts(page, addresses(routes, page.walks)),
+    now = chosen(all, asked),
+    tabs = tabbed(all),
+    { tabs: first, kinds } = links(all, now),
+    to = (list) => list.map((l) => ({ ...l, href: l.to === all[0] ? home : `${home}?list=${l.to.id}` }));
+  const words = (p) => {
+    if (p.things) return `<ul>${p.things.map((t) => row(home, t.id, t.name, inShort(t))).join('')}</ul>`;
+    if (p.walks) return `<ul>${p.walks.map((w) => row(home, w.address, w.name, howFar(w))).join('')}</ul>`;
+    if (p.photos) return `<p>${link(`${home}/sources`, 'Who took them, and their licences')}</p>`;
+    return (
+      `<ul class="plist"><li>${link(`${home}/sources`, 'Sources, credits and licence')}</li>` +
+      `${history ? `<li>${link(`${home}/history`, 'How this model has changed')}</li>` : ''}<li>${link('/data', 'How to use the data')}</li></ul>` +
+      jsonLink(`${home}.json`)
+    );
+  };
+  return (
+    (tabs ? nav('Parts of this page', 'tabs', to(first)) + nav('Kinds of thing', 'kinds', to(kinds)) : '') +
+    all
+      .map(
+        (p) =>
+          `<section${tabs && p !== now ? ' hidden' : ''}><h2>${escaped(p.title)}</h2>${p.under ? `<p class="under">${p.under}</p>` : ''}${words(p)}</section>`,
+      )
+      .join('')
+  );
+}
 
 // One thing or walk in the place.
 export const alone = (home, place, { name, description }) =>
