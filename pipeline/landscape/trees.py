@@ -157,12 +157,12 @@ def not_trees(survey, buildings):
 
 
 def footprints(job):
-    """The ground under every building that stands today, from the models themselves."""
+    """The ground under every building that stands today, from the models themselves. Trees hang over paving, so not that."""
     scene = Scene(job.place)
     for osm in job.place.surveyed:
         scene.surveyed(osm)
     for building in job.place.buildings:
-        if building.model and not building.former:
+        if building.model and not building.former and not building.lies_on_ground:
             scene.building(building)
     points, *_ = scene.mesh.arrays()
     corners = np.asarray(points)[..., :2] + job.origin

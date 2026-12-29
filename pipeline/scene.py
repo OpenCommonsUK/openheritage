@@ -16,7 +16,7 @@ class Scene:
         self.place = place
         self.materials = list(place.library.materials)
         usual = place.settings.get("materials", {})
-        self.stone, self.brick = usual.get("stone", "stone"), usual.get("brick", "brick")
+        self.stone, self.brick, self.tiles = (usual.get(*each) for each in survey_shapes.USUAL.items())
         self.origin, self.grid = place.settings["origin"], place.grid
         self.mesh = Mesh(self.origin, self.materials)
         self.mesh.stack = "brick" if self.stone == "stone" or usual.get("walls") == "brick" else self.stone
@@ -46,7 +46,7 @@ class Scene:
         self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
         west, south, east, north = self.place.settings["core"]
         self.mesh.plain = len(self.place.surveyed) > TOWN and not (west <= x <= east and south <= y <= north)
-        self.mesh.looks = {"stone": self.stone, "brick": self.brick}
+        self.mesh.looks = {"stone": self.stone, "brick": self.brick, "clay-tile": self.tiles}
         shapes.draw_joined(self.mesh, parts)
         self.mesh.door = self.mesh.plain = False
         self.mesh.looks = {}

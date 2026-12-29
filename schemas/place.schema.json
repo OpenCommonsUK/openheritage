@@ -54,6 +54,7 @@
       "properties": {
         "stone": {"type": "string", "description": "What the stone of the measured buildings and walls looks like: a folder in data/models/shared/materials, such as dark-stone. Their chimneys are built of it too, unless `walls` is brick. stone if left out, with brick chimneys."},
         "brick": {"type": "string", "description": "What the brick of the measured buildings, their chimneys and the walls looks like: a folder in data/models/shared/materials, such as old-brick. brick if left out, which is new and orange."},
+        "tiles": {"type": "string", "description": "What the roof tiles of the measured buildings look like: a folder in data/models/shared/materials, such as dark-clay-tile. clay-tile if left out, which is orange."},
         "walls": {"enum": ["brick", "stone", "granite", "plaster", "wood"], "description": "Their walls. brick if left out."},
         "roof": {"enum": ["slate", "roof_tiles", "thatch", "lead"], "description": "Their roofs. slate if left out."}
       },

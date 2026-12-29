@@ -9,7 +9,7 @@ from shapely import transform
 from shapely.geometry import box, shape
 from shapely.validation import explain_validity
 
-from . import scad, schema, tidy
+from . import scad, schema, survey_shapes, tidy
 from .gltf import read_glb
 from .place import (
     DATA,
@@ -368,10 +368,10 @@ def _missing(name, known, kind):
 
 
 def check_stone(place, report):
-    """The stone and the brick of a place have to be in the shared library."""
+    """The stone, the brick and the roof tiles of a place have to be in the shared library."""
     known = place.library.materials
-    for kind in ("stone", "brick"):
-        name = place.settings.get("materials", {}).get(kind, kind)
+    for kind, ours in survey_shapes.USUAL.items():
+        name = place.settings.get("materials", {}).get(kind, ours)
         if name not in known:
             report.problem(place.folder / "place.json", _missing(name, known, "materials"), f"materials.{kind}")
 

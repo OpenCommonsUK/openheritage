@@ -49,13 +49,20 @@ def test_a_place_can_have_a_stone_and_a_brick_of_its_own(tmp_path):
     assert among_brick["brick"] == usual["brick"], "where most walls are brick, so are the chimneys"
     old = drawn("dark-stone", walls="brick", brick="old-brick")
     assert old["old-brick"] == usual["brick"] and not old["brick"]
+
+    def tiled(**more):
+        blocks[0]["properties"]["roof:material"] = "roof_tiles"
+        (folder / "buildings.geojson").write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": blocks}))
+        return drawn(None, **more)
+
+    assert tiled()["clay-tile"] == tiled(tiles="dark-clay-tile")["dark-clay-tile"] > 0
     report = Report()
     settings = json.loads((folder / "place.json").read_text())
     settings["materials"]["stone"] = "dark-ston"
     (folder / "place.json").write_text(json.dumps(settings))
     check_stone(Place(folder), report)
     assert "The nearest are: dark-stone" in report.problems[0]
-    settings["materials"] |= {"stone": "dark-stone", "brick": "old-brik"}
+    settings["materials"] |= {"stone": "dark-stone", "brick": "old-brik", "tiles": "clay-tile"}
     (folder / "place.json").write_text(json.dumps(settings))
     check_stone(Place(folder), report)
     assert "old-brick" in report.problems[1]
