@@ -8,6 +8,7 @@ import numpy as np
 from .changed import shared
 from .downloads import MEASURED, SITE, attribution, write_downloads
 from .gltf import write_glb
+from .markdown import with_addresses
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
@@ -34,7 +35,13 @@ def build(slug):
     written.append(write_map_model(folder / "built.json", scene))
     written += write_downloads(folder, place)
     extras = {
-        b.id: {"name": b.tags["name"], "how": b.tags.get("how", MEASURED), "guessed": b.guessed, **b.ids} for b in place.buildings
+        b.id: {
+            "name": b.tags["name"],
+            "how": with_addresses(place, b.tags.get("how", MEASURED)),
+            "guessed": [with_addresses(place, guess) for guess in b.guessed],
+            **b.ids,
+        }
+        for b in place.buildings
     }
     standing = [name for name in dict.fromkeys(scene.mesh.ids) if not name.startswith("former-")]
     former = [name for name in dict.fromkeys(scene.mesh.ids) if name.startswith("former-")]

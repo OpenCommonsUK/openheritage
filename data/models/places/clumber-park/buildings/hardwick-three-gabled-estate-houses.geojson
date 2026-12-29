@@ -10,7 +10,7 @@
     "building": "residential",
     "ele": 41.93,
     "description": "A row of brick estate houses with three gables and four tall chimneys, looking over the green.",
-    "how": "Walls and roofs come from the laser survey. The front is drawn from a photograph taken from across the green, so its small details are approximate. The back is a guess.",
+    "how": "Walls and roofs come from the laser survey. The front is drawn from [a photograph taken from across the green](commons-107804718), so its small details are approximate. The back is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

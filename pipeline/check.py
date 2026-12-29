@@ -12,9 +12,11 @@ from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
 from .gltf import read_glb
+from .markdown import faults
 from .outline import outline
 from .place import (
     DATA,
+    HISTORY,
     ORGANISATIONS,
     OTHER_ID,
     PICTURES,
@@ -40,6 +42,7 @@ from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
 TAKEN = {
     "credits",
+    "history",
     "landscape",
     "model",
     "photo",
@@ -92,6 +95,7 @@ def check(slugs=None, shared=True):
     if shared:
         check_shared_sources(report)
         check_place_list(report)
+        check_history(report)
         check_shared(report)
     if not report.problems:  # a place can't be drawn while a shared file is broken
         for slug in slugs:
@@ -153,6 +157,14 @@ def check_place_list(report):
                     )
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
+
+
+def check_history(report):
+    value = load(HISTORY, "history", report)
+    known = places()
+    for slug in value["places"] if value else []:
+        if slug not in known:
+            report.problem(HISTORY, f"{slug!r} has no folder in data/models/places. {schema.nearest(slug, known)}")
 
 
 def check_place_links(features, ids, report):
@@ -557,6 +569,7 @@ def check_building(place, building, report):
     for part in building.parts.values():
         if closed := CLOSED_SOURCES.search(json.dumps(part)):
             report.problem(path, _closed(closed[0]), f"part {part['id']}")
+        check_words(place, path, part, f"part {part['id']}, ", report)
     for tag in ("ref:GB:nhle", "HE_ref"):
         if tag in tags:
             report.problem(path, f'write it as "listing": ["NHLE {tags[tag]}"] instead', tag)
@@ -596,6 +609,15 @@ def check_facts(place, path, feature, drawn, where, report):
     for field in ("how", "description"):
         if closed := CLOSED_SOURCES.search(tags.get(field, "")):
             report.problem(path, _closed(closed[0]), f"{inside}{field}")
+    check_words(place, path, tags, inside, report)
+
+
+def check_words(place, path, tags, inside, report):
+    """The words that the map shows as "How we made this model" are Markdown, and each link has to go somewhere."""
+    notes = {f"evidence, {what}, note": known["note"] for what, known in tags.get("evidence", {}).items() if "note" in known}
+    for field, text in ({key: tags[key] for key in ("how",) if key in tags} | notes).items():
+        for fault in faults(place, text):
+            report.problem(path, fault, inside + field)
 
 
 def check_evidence(path, tags, drawn, where, report):

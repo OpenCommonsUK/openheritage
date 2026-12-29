@@ -105,7 +105,7 @@
           "description": "measured: by a survey. recorded: a list, a book or a map says so. photographs: worked out from pictures. typical: usual for its kind and date. guess: nothing says so."
         },
         "sources": {"$ref": "#/$defs/sources"},
-        "note": {"type": "string", "minLength": 1, "description": "Anything a reader should know, such as which side can't be seen."},
+        "note": {"type": "string", "minLength": 1, "description": "Anything a reader should know, such as which side can't be seen. Markdown, with links as in how."},
         "others": {
           "type": "array",
           "items": {

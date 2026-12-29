@@ -5,6 +5,7 @@ import numpy as np
 from . import scad, shapes, survey_shapes
 from .geo import compass
 from .gltf import read_glb
+from .markdown import as_html
 from .mesh import Mesh
 
 TOWN = 500  # with more measured buildings than this, those outside the core are drawn plainly, or phones couldn't load them
@@ -72,7 +73,7 @@ class Scene:
             self._draw(building, INSIDE + building.id, rooms, turned_out=True)
             self.info[INSIDE + building.id] = {"name": f"{building.tags['name']}, inside"}
         self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "name": building.tags["name"]}
-        self.info[building.id] |= {"note": building.tags["how"], **building.ids}
+        self.info[building.id] |= {"note": as_html(self.place, building.tags["how"]), **building.ids}
 
     def _draw(self, building, name, wanted, turned_out=False):
         """A room is drawn as the space in it. Turned inside out, its walls face whoever is in it."""

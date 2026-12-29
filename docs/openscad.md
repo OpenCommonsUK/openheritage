@@ -200,6 +200,7 @@ A square bar between two points in the air, each [x, y, z].
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-earth` | Trodden earth with dead leaves on it |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
+| `bare-sarsen` | Pale grey sandstone or granite in one piece, rough but without lichen |
 | `bark` | Grey-brown bark, on the trunks and branches of a rustic shelter |
 | `basalt` | Sawn basalt, dark grey |
 | `black-boards` | Upright boards stained black, for walls |
@@ -249,6 +250,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-sandstone` | Sandstone darkened by the weather, without joints |
 | `dark-slate` | Dark grey roof slates, small and close in colour |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
+| `dark-thatch` | Straw thatch that has weathered to dark brown |
 | `dark-timber` | Dark stained timber |
 | `darkened-stone` | Sandstone blocks, darkened by soot and weather |
 | `deep-blue-paint` | Deep blue painted wood or iron |
@@ -276,7 +278,7 @@ A square bar between two points in the air, each [x, y, z].
 | `green-paint` | Dark green paint |
 | `green-panels` | Smooth panels of bright blue-green |
 | `green-slate` | Grey-green roof slates |
-| `grey-boards` | Upright boards that have weathered grey, for fences |
+| `grey-boards` | Upright boards of bare wood that has weathered to grey |
 | `grey-bronze` | Bronze weathered to a dark grey |
 | `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
 | `grey-paint` | Wood or iron painted a dark blue grey |
@@ -291,6 +293,7 @@ A square bar between two points in the air, each [x, y, z].
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `lichened-coping` | Pinkish grey coping stones with pale lichen |
 | `lichened-sandstone` | Warm brown sandstone with lichen and moss, in pieces too large to show a joint |
+| `lichened-sarsen` | Sarsen under a thick, dark crust of lichen, such as the tops of the great stones of Stonehenge |
 | `lichened-stone` | Grey-green stone blocks, stained and grown with lichen |
 | `limestone-rubble` | Small worn blocks of cream limestone, no two the same size |
 | `limewashed-brick` | Old brick with worn white limewash on it |
@@ -315,6 +318,7 @@ A square bar between two points in the air, each [x, y, z].
 | `pale-lime-paint` | Pale yellowish green paint on a plastered wall |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
 | `pale-tarmac` | Tarmac path, worn pale |
+| `pale-thatch` | Straw thatch that is still golden |
 | `patched-sandstone` | Large worn blocks of red and grey sandstone in patches, as in a church wall mended many times |
 | `paving` | Stone paving |
 | `pebbles` | Rounded pebbles set on edge in mortar, for paths |
@@ -331,10 +335,12 @@ A square bar between two points in the air, each [x, y, z].
 | `red-paint` | Red paint, for doors and carved arms |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
+| `rippled-sandstone` | Brown sandstone with a rippled bed and a little green, such as the Altar Stone at Stonehenge |
 | `rock-faced-stone` | Rough, rock-faced stone |
 | `rough-turf` | Dark, matted grass, for the ground under tufts of long grass |
 | `rubble` | Grey and brown rubble with grey joints, as in the Highlands |
 | `sage-paint` | Boards painted in a pale grey green, for doors and gates |
+| `sarsen` | Pale grey sandstone in rough blocks, patched with dark lichen, such as the great stones of Stonehenge |
 | `sash-window` | White sash window. Stretched once over the opening |
 | `setts` | Dark grey stone setts, as in a Scottish street |
 | `shadow` | Near black, for the inside of dark openings |
@@ -346,6 +352,7 @@ A square bar between two points in the air, each [x, y, z].
 | `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `speckled-granite` | Pale granite with black specks, for carving |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
+| `stained-concrete` | Smooth concrete stained dark brown, such as the foot of an old repair |
 | `stained-grey-stone` | Large grey sandstone blocks with dark stains, moss and lichen, as on an old bridge |
 | `stained-rubble` | Honey brown and buff stone in small worn blocks, patched and blackened with age |
 | `steetley-stone` | Cream limestone blocks |
@@ -365,6 +372,7 @@ A square bar between two points in the air, each [x, y, z].
 | `warm-rubble` | Rough golden brown stones in uneven courses, as in the gatehouse of Edinburgh Castle |
 | `weathered-clay-tile` | Clay roof tiles that have weathered from red to a dark red-brown |
 | `weathered-concrete` | Old concrete with the marks of boards, stained and streaked with lime |
+| `weathered-log` | A tree trunk without its bark, bleached by the weather |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-slate` | Small pale slates, weathered grey-brown |
 | `weathered-stone` | Old stone, stained and worn |

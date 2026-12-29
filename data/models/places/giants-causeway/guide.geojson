@@ -10,7 +10,7 @@
         "name": "Grand Causeway",
         "group": "Landscape",
         "description": "The largest of the three causeways, a tongue of rock about 200 m long that slopes down into the sea. About 60 million years ago a lake of lava some 90 m deep lay here. As it cooled it shrank and cracked into columns, most of them with six sides, and the sea has since worn them down into stepping stones.",
-        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that [sources give](encyclopaedia-britannica-1860).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
@@ -48,7 +48,7 @@
         "name": "Middle Causeway",
         "group": "Landscape",
         "description": "The second of the three causeways, about 90 m long. Its stones stand 4 to 7 m above the sea.",
-        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that [sources give](encyclopaedia-britannica-1860).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
@@ -69,7 +69,7 @@
         "name": "Little Causeway",
         "group": "Landscape",
         "description": "The smallest and lowest of the three causeways, and the first that visitors reach by the path from the visitor centre.",
-        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that [sources give](encyclopaedia-britannica-1860).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
@@ -91,7 +91,7 @@
         "group": "Landscape",
         "osm": "n7924126352",
         "description": "A gap between tall columns, where the path from the first bay passes through to the next one.",
-        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that sources give.",
+        "how": "Heights and edges are from the laser survey. The survey can't tell one stone from the next, so where each one stands is made up, with the width that [sources give](encyclopaedia-britannica-1860).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
           "outline": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
@@ -113,7 +113,7 @@
         "group": "Landscape",
         "osm": "n692182593",
         "description": "A boulder on the shore of Port Noffer, worn into the shape of a huge boot. In the story it was lost by the giant Finn McCool.",
-        "how": "The boulder isn't drawn on its own yet, only as part of the shore in the laser survey.",
+        "how": "[The boulder](commons-168057526) isn't drawn on its own yet, only as part of the shore in the laser survey.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["wikipedia", "national-trust-pages"]}
@@ -139,7 +139,7 @@
           "details": {
             "basis": "guess",
             "sources": ["wikimedia-commons", "queens-belfast-causeway-scan"],
-            "note": "Where each column stands. How tall they are is from photographs, and how wide they are and how much they lean is what is usual in a laser scan from the path."
+            "note": "Where each column stands. How tall they are is from photographs, and how wide they are and how much they lean is what is usual in [a laser scan from the path](queens-belfast-causeway-scan)."
           },
           "description": {"basis": "recorded", "sources": ["wikipedia", "earth-science-conservation-review"]}
         },

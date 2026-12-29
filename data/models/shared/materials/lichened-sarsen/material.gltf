@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "lichened-sarsen",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.27, 0.25, 0.19, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Sarsen under a thick, dark crust of lichen, such as the tops of the great stones of Stonehenge",
+        "paint": "lichenedsarsen",
+        "metres_per_repeat": [3.6, 3.6]
+      }
+    }
+  ]
+}
