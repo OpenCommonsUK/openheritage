@@ -216,6 +216,17 @@ def test_the_inventory_decides_what_is_evergreen_where_no_laser_saw_it():
     assert trees.keeps(shaded, unseen, wood).tolist() == [True, False, False, True]
 
 
+def test_the_face_of_a_cliff_is_not_a_tree():
+    trees = pytest.importorskip("pipeline.landscape.trees")
+    ground = np.zeros((20, 40), "f4")
+    ground[:, 20:] = 30
+    ground[:, 30:] += np.arange(10) * 0.8  # a steep slope above it
+    survey = np.zeros_like(ground)
+    survey[5, 19], survey[5, 18], survey[5, 10], survey[5, 35] = 30, 34, 12, 7  # the face, twice, and two trees
+    kept = np.where(trees.of_a_cliff(survey, ground), 0, survey)
+    assert sorted(kept[kept > 0]) == [7, 12]
+
+
 def test_walls_and_poles_are_not_trees():
     pytest.importorskip("scipy")
     from pipeline.landscape import trees

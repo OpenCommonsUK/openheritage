@@ -20,6 +20,7 @@ RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
 OVER = 5  # metres that a crown can hang over a road from beside it
 SHRUB = 4  # metres. Shorter than this is a shrub
+CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is the face of a cliff, and too steep for any tree
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
 # What Forestry England and OpenStreetMap call the plants in data/models/shared/plants.
@@ -55,7 +56,7 @@ def run(job):
     green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
     survey = laser["canopy"].copy()
     closed = solid(job, osm)
-    survey[closed | (green["summer"] < 0.28)] = 0
+    survey[closed | (green["summer"] < 0.28) | of_a_cliff(survey, laser["ground"])] = 0
     survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0)] = 0
     survey = survey.clip(0, TALLEST)
     canopy = ndimage.grey_closing(survey, size=(3, 3))  # the gaps between the twigs of bare crowns
@@ -154,6 +155,16 @@ def not_trees(survey, buildings):
     wall = ~wide & (ndimage.distance_transform_edt(~buildings) < 5)
     lone = ndimage.uniform_filter((survey > SHORTEST).astype("f4"), 5) < 2.5 / 25
     return tall & (wall | lone)
+
+
+def of_a_cliff(survey, ground):
+    """Where the laser hit the face or the edge of a cliff, which is as high above the ground at its foot as a tree is.
+
+    The surface has the top of the face and the ground has the bottom, within the same metre. A tree on a steep slope is
+    higher than the slope climbs beside it, so it stays.
+    """
+    climbs = ndimage.maximum_filter(ground, 5) - ground
+    return (climbs > SHEER) | (climbs > CLIFF) & (survey < climbs + 1)
 
 
 def footprints(job):
