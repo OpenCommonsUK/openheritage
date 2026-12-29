@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [88200, 16000],
+  "extent": [86200, 13200, 91500, 18100],
+  "core": [87900, 15700, 88600, 16400],
+  "view": {"center": [-6.34935, 49.96225], "zoom": 17, "pitch": 65, "bearing": 35},
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "granite", "roof": "slate"},
+  "laser": {"survey": 2022, "flights": [2020]},
+  "sentinel": {
+    "spring": "S2B_29UPR_20230522_0_L2A",
+    "summer": "S2A_29UPR_20240710_0_L2A",
+    "autumn": "S2B_29UPR_20251107_0_L2A",
+    "winter": "S2A_29UPR_20260103_1_L2A"
+  },
+  "sea": 0,
+  "jumps": "The stacks of Men-a-vaur, north of Tresco, stand up to 38 metres straight out of the sea",
+  "water": ["w33458861", "w33458871", "w33458843", "w307855181"],
+  "planting": [{"osm": ["w33459021", "w232238432", "w232302210", "w232450797"], "within": 440, "plant": "evergreen-shrub"}],
+  "guide": [
+    "cromwells-castle",
+    "king-charless-castle",
+    "castle-down",
+    "new-grimsby-sound",
+    "new-grimsby",
+    "dolphin-town",
+    "st-nicholas-church",
+    "the-town",
+    "all-saints-church",
+    "shipman-head",
+    "round-island-lighthouse"
+  ],
+  "photos": {"most": 53}
+}

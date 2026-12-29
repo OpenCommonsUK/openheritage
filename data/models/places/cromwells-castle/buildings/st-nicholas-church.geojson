@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-nicholas-church",
+  "geometry": {"type": "Point", "coordinates": [-6.33462788, 49.95783747]},
+  "properties": {
+    "name": "St Nicholas' Church",
+    "group": "Buildings",
+    "osm": "w232610260",
+    "wikidata": "Q7594943",
+    "listing": ["NHLE 1328849"],
+    "building": "church",
+    "start_date": "1877/1879",
+    "description": "The parish church of Tresco, in the shape of a cross, with a tower in one corner. It was built of the island's granite between 1877 and 1879 in memory of Augustus Smith, who had leased and run the Isles of Scilly for nearly forty years. The stained glass is by Charles Eamer Kempe.",
+    "how": "The walls, roofs and tower are measured from the laser survey of 2020. The rose window, the cross and the windows of the nave and the south transept are drawn from photographs of the [west end and the south transept](commons-122408840). We have none of the north and east sides, so their windows are like the others, and those of the tower are a guess. There are [many old gravestones](commons-137202215), and where each of them stands is made up.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The windows on the north and east and in the tower, and the porch door. The rest are from [the photograph of the south](commons-122408840)"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}
+    },
+    "photos": ["commons-122408840", "commons-137202215"],
+    "ele": 4.65,
+    "view": {"center": [-6.33462788, 49.95783747], "zoom": 18.6, "pitch": 66, "bearing": 330}
+  },
+  "model": {"file": "st-nicholas-church.scad", "turn": -17.5}
+}
