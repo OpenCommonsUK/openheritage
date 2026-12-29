@@ -60,6 +60,7 @@ MATERIALS = [
   ["dark-brown-brick", [0.359, 0.289, 0.221]],
   ["dark-clay-tile", [0.357, 0.318, 0.29]],
   ["dark-green-paint", [0.113, 0.302, 0.216]],
+  ["dark-olive-paint", [0.253, 0.262, 0.19]],
   ["dark-red-brick", [0.486, 0.301, 0.212]],
   ["dark-red-clay-tile", [0.404, 0.322, 0.294]],
   ["dark-red-paint", [0.566, 0.151, 0.138]],

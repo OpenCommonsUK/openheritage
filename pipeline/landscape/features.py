@@ -92,8 +92,9 @@ def _plants(job, osm, canopy):
     kind = np.array([kinds.index(name) for name in names.tolist()])
     form = np.array([FORMS.index(library[name]["form"]) for name in kinds])[kind]
     variation = np.arange(len(kind)) * 7919 % VARIATIONS
-    west, south, east, _ = job.extent
+    west, south, east, north = job.extent
     x, y = x - west, y - south
+    step = step_for(max(east - west, north - south))
     columns = int(np.ceil((east - west) / CELL))
     square = np.floor(y / CELL).astype(int) * columns + np.floor(x / CELL).astype(int)
     order = np.lexsort((kind, variation, form, square))
@@ -112,8 +113,9 @@ def _plants(job, osm, canopy):
         "cols": columns,
         "west": west - job.origin[0],
         "south": south - job.origin[1],
-        "x": _packed(x * 10, "<u2"),
-        "y": _packed(y * 10, "<u2"),
+        "step": step,
+        "x": _packed(x / step, "<u2"),
+        "y": _packed(y / step, "<u2"),
         "h": _packed(height * 20, "<u2"),
         "r": _packed(spread * 40, "<u2"),
         "kind": _packed(kind, "u1"),
@@ -122,6 +124,11 @@ def _plants(job, osm, canopy):
         "runs": _packed(runs, "<i4"),
         "nruns": len(runs),
     }
+
+
+def step_for(length):
+    """The metres that one step of a packed position is, so that the far side of a wide place can still be counted to."""
+    return max(0.1, float(np.ceil(length / 65535 * 100) / 100))
 
 
 def _packed(numbers, kind):

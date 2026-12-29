@@ -56,7 +56,7 @@ SENDS = """<style>
       const [x, y, high] = shot.at;
       map.jumpTo({ center: [x, y], zoom: 18, pitch: 0, ...still });
       await settled();
-      const there = map.queryTerrainElevation(shot.eye) ?? shot.ground; // where the photographer stood
+      const there = Math.max(map.queryTerrainElevation(shot.eye) ?? shot.ground, shot.sea ?? -Infinity); // where the photographer stood, or sailed
       map.jumpTo({ ...map.calculateCameraOptionsFromTo(shot.eye, shot.high ?? there + (shot.up ?? EYE), [x, y], high), ...still });
     } else map.jumpTo(still);
     await settled();
@@ -136,7 +136,7 @@ def pictures(slug, shots, thing=None, live=False, window=WINDOW, wait=WAIT, buil
 
     A shot is empty for the map as it opens, or as it opens on `thing`. It can have a `view`, as in the guide, or an `eye`
     at a longitude and latitude, that looks `at` something with a height above the sea too. Then it needs the height of the
-    `ground` where that stands, in case the map has none, and the `angle` in degrees that the window shows from bottom to top.
+    `ground` where that stands, in case the map has none, that of the `sea` if there is one, and the `angle` in degrees that the window shows from bottom to top.
     `up` is how many metres the eye is above the ground, if it isn't a person's, or `high` is its height above the sea. `live` is for the map on the public site. Each has to
     arrive within `wait` seconds of the last. `built` is for a place that was built a moment ago.
     """

@@ -27,18 +27,22 @@ ROOM = 12  # metres of the yard on every side of them
 YARD = 12  # metres. A building this close to those stands beside them, in a yard at the height of the rails
 LAKE = 2000  # square metres. Smaller pools are left as they are
 SHORE = 60  # metres from a lake over which the land comes back to the height that the map gives it
+UNDER = 0.5  # metres under the sea that the ground beyond the coast is at least
 STEEPEST = 1 / 50  # how much a railway falls for each metre along it, on the banks at the ends of a bridge
 REACH = 400  # metres from a bridge that its banks can go on
 UP, DOWN = 1.0, 0.7  # metres that a cutting rises, and a bank falls, for each metre out
 
 
-def shelved(ground, gaps, osm, box, size, bridges=()):
+def shelved(ground, gaps, osm, box, size, bridges=(), sea=None):
     """The ground with lakes levelled, and shelves cut or banked up, wherever `gaps` says that no survey measured it.
 
-    `bridges` are those of railways whose height is known: the line comes to them on banks.
+    `bridges` are those of railways whose height is known: the line comes to them on banks. `sea` is the level of the sea at
+    a place that has some.
     """
     natural = ground
     ground = np.where(gaps, _lakes(ground, osm, box, size), ground).astype("f4")
+    if sea is not None and gaps.any():
+        ground = np.where(gaps & _beyond_the_coast(osm, box, size), np.minimum(ground, sea - UNDER), ground).astype("f4")
     where, heights = [], []
     for name in osm.ways:
         tags = osm.tags[name]
@@ -114,6 +118,35 @@ def _lakes(ground, osm, box, size):
             back = (ndimage.distance_transform_edt(~wet) * size / SHORE).clip(0, 1)
             ground = np.where(ground > level, level + (ground - level) * back, ground)
     return ground
+
+
+def _beyond_the_coast(osm, box, size):
+    """Where the sea is by OpenStreetMap, in which a coast is drawn with the land on its left.
+
+    The national map gives the flats that dry out in a harbour a height of their own, and a survey has nothing over water, so
+    a bank ran out from the end of every quay.
+    """
+    rows, columns = shape_of(box, size)
+    beside = {-1: np.zeros((rows, columns), bool), 1: np.zeros((rows, columns), bool)}
+    for name in osm.ways:
+        if osm.tags[name].get("natural") != "coastline":
+            continue
+        line = np.array(osm.line(name))
+        steps = np.diff(line, axis=0)
+        for start, step, long in zip(line, steps, np.hypot(*steps.T)):
+            along = np.arange(size / 4, long, size / 2)
+            if not len(along):
+                continue
+            across = np.array([step[1], -step[0]]) / long  # to its right
+            for side, cells in beside.items():
+                at = start + along[:, None] * step / long + side * size * across
+                row, column = ((box[3] - at[:, 1]) // size).astype(int), ((at[:, 0] - box[0]) // size).astype(int)
+                inside = (row >= 0) & (row < rows) & (column >= 0) & (column < columns)
+                cells[row[inside], column[inside]] = True
+    land, sea = beside[-1], beside[1]
+    if not sea.any():
+        return sea
+    return ndimage.distance_transform_edt(~sea) < ndimage.distance_transform_edt(~land)
 
 
 def _shelf(ground, on, heights, half, size):
