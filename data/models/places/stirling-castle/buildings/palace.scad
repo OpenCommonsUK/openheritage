@@ -10,6 +10,79 @@ NW = [-19.4, 17.9];
 YARD = [[-13.9, -4.4], [2.9, 3.9]];
 WALK = 12;
 
+// Walls and roofs are fitted to the laser survey. The south front is measured on commons-55042508, from where its camera must
+// have stood.
+STONE = "weathered-stone";
+
+// A figure, about 1.45 m tall
+module figure() turned([[0.24, 0], [0.26, 0.1], [0.2, 0.5], [0.26, 0.85], [0.28, 1.05], [0.1, 1.16], [0.13, 1.25], [0.13, 1.36], [0, 1.45]], 8);
+// A twisted baluster that carries a figure
+module baluster(high) turned([[0.26, 0], [0.26, 0.12], [0.15, 0.2], [0.2, high * 0.3], [0.13, high * 0.5], [0.24, high * 0.56], [0.15, high * 0.65],
+  [0.2, high * 0.85], [0.28, high * 0.95], [0.28, high], [0, high]], 8);
+
+SILL = 5.6;
+// A recess with a statue on a baluster, under an arch of many cusps that stands out like a hood
+module recess() {
+  translate([0, 0.05, 6.5]) baluster(2.25);
+  translate([0, 0.05, 8.7]) figure();
+  translate([0, 0, 9.35]) difference() {
+    slab(0.3, 0.5) arch("round", 2.5, 1.45);
+    translate([0, -0.05, -0.1]) slab(0.6, 0.8) for (a = [0 : 5]) rotate(15 + a * 30) translate([0.72, 0]) circle(r = 0.24, $fn = 10);
+    translate([0, 0, -0.1]) slab(0.6, 0.8) translate([0, 0]) circle(r = 0.68, $fn = 20);
+  }
+  for (s = [-1, 1]) {
+    translate([s * 1.18, -0.3, 9.1]) cylinder(r = 0.14, h = 0.5, $fn = 8);
+    box([s * 1.02 - 0.09, -0.14, 6], [s * 1.02 + 0.09, 0.1, 9.4]);
+  }
+}
+// The barred windows of the main floor, below a segmental head
+module great_window() {
+  material(STONE) {
+    difference() {
+      translate([0, 0, 8.15]) slab(0.1, 0.16) arch("segmental", 2.3, 0.85, 0.7);
+      translate([0, 0, 8.05]) slab(0.3, 0.3) arch("segmental", 1.9, 0.78, 0.6);
+    }
+    for (s = [-1, 1]) box([s * 1.05 - 0.1, -0.1, SILL], [s * 1.05 + 0.1, 0.1, 8.2]);
+    box([-1.15, -0.14, 8.05], [1.15, 0.1, 8.2]);
+  }
+  material("shadow") translate([0, 0.22, SILL]) slab(0.2) arch("flat", 1.9, 2.5);
+  material("iron") {
+    for (x = [-0.6 : 0.3 : 0.6]) box([x - 0.02, -0.06, SILL], [x + 0.02, -0.02, 8.05]);
+    for (z = [SILL + 0.35 : 0.42 : 8]) box([-0.9, -0.07, z - 0.02], [0.9, -0.03, z + 0.02]);
+  }
+}
+// One front between two points, with its outside on the right. `recesses` and `windows` are distances along it, and
+// `dormers` are the later windows that cut through the parapet.
+module front(from, to, recesses, windows, dormers = []) {
+  long = norm(to - from);
+  stand(from, to) {
+    for (x = windows) translate([x, 0, 0]) great_window();
+    material(STONE) {
+      for (x = recesses) translate([x, 0, 0]) recess();
+      difference() {
+        union() {
+          box([-0.1, -0.12, 11], [long + 0.1, 0.1, 11.2]);  // the cornice of angels' heads
+          for (i = [0 : floor(long / 0.55) - 1]) translate([(i + 0.5) * long / floor(long / 0.55), -0.12, 11.38]) box([-0.14, -0.14, -0.16], [0.14, 0.1, 0.16]);
+          box([-0.2, -0.3, 11.55], [long + 0.2, 0.1, 11.78]);
+          box([0, 0, 11.7], [long, 0.45, 12.9]);
+          for (x = recesses) box([max(0, x - 1.9), 0, 12.85], [min(long, x + 1.9), 0.45, 13.55]);
+          for (x = recesses) box([max(0, x - 1.95), -0.06, 13.5], [min(long, x + 1.95), 0.5, 13.65]);
+        }
+        for (x = dormers) box([x - 0.75, -1, 10.9], [x + 0.75, 1, 14]);
+      }
+      for (x = recesses) translate([x, -0.2, 0]) {
+        translate([0, 0, 11.7]) baluster(1);
+        translate([0, 0, 12.7]) scale(0.95) figure();
+      }
+      for (x = dormers) {
+        for (s = [-1, 1]) box([x + s * 0.8 - 0.15, -0.05, 10.8], [x + s * 0.8 + 0.15, 1.6, 13.3]);
+        box([x - 0.95, -0.05, 13.1], [x + 0.95, 1.6, 13.35]);
+      }
+    }
+    material("sash-window") for (x = dormers) box([x - 0.7, 0.2, 10.95], [x + 0.7, 0.3, 13.1]);
+  }
+}
+
 module stack(from, to, base, top) {
   box([from[0], from[1], base], [to[0], to[1], top]);
   box([from[0] - 0.1, from[1] - 0.1, top - 0.5], [to[0] + 0.1, to[1] + 0.1, top - 0.25]);
@@ -20,17 +93,30 @@ module along_x(from, to) translate([from, 0, 0]) rotate([90, 0, 90]) linear_extr
 module along_y(from, to) translate([0, to, 0]) rotate([90, 0, 0]) linear_extrude(to - from) children();
 
 // The walls.
-material("ashlar") difference() {
-  union() {
-    translate([0, 0, -5.5]) linear_extrude(WALK + 5.5) polygon([SW, SE, NE, NW]);
-    // Parapet
-    translate([0, 0, WALK - 0.1]) linear_extrude(1.2) difference() {
-      polygon([SW, SE, NE, NW]);
-      offset(delta = -0.5) polygon([SW, SE, NE, NW]);
-    }
-  }
+module recesses(from, to, at) stand(from, to) for (x = at) translate([x, 0, 6.4]) slab(0.5, 0.2) arch("round", 1.75, 4.1);
+module holes(from, to, at) stand(from, to) for (x = at) translate([x, 0, SILL]) slab(0.22, 0.2) arch("flat", 1.9, 2.5);
+SOUTH_RECESSES = [19.4, 24.6, 29.7, 34.8];
+SOUTH_WINDOWS = [22.1, 27, 32.2];
+material(STONE) difference() {
+  translate([0, 0, -5.5]) linear_extrude(WALK + 5.5) polygon([SW, SE, NE, NW]);
   box([YARD[0][0], YARD[0][1], 0.4], [YARD[1][0], YARD[1][1], 30]);
+  recesses(SW, SE, SOUTH_RECESSES);
+  holes(SW, SE, SOUTH_WINDOWS);
 }
+front(SW, SE, SOUTH_RECESSES, SOUTH_WINDOWS, [22.1]);
+EAST_RECESSES = [2, 7.6, 13.2, 18.8, 24.4, 30, 33];
+front(SE, NE, [], []);
+front(NE, NW, [], []);
+// The end of the west range on the south front, whose windows are plainer
+stand(SW, SE) {
+  material("sash-window") translate([3.2, -0.02, 10.8]) slab(0.1) arch("flat", 0.95, 1.8);
+  material(STONE) difference() {
+    translate([4.3, 0, 4.7]) slab(0.1, 0.08) arch("flat", 1.9, 2.5);
+    translate([4.3, 0, 4.8]) slab(0.4, 0.3) arch("flat", 1.5, 2.2);
+  }
+}
+// A finial on each south-east gable
+material(STONE) for (p = [[17.8, -9.7, 18.8], [-20.3, -9.7, 17.7]]) translate(p) turned([[0.3, 0], [0.35, 0.3], [0.15, 0.45], [0.25, 0.8], [0.25, 1.3], [0.12, 1.5], [0, 1.9]], 8);
 
 material("slate") difference() {
   union() {
@@ -43,7 +129,7 @@ material("slate") difference() {
 }
 
 // Gables at the ends of the ranges, and the high west wall, which was left when the front of that range fell.
-material("ashlar") {
+material(STONE) {
   along_x(-20.8, -19.9) polygon([[-15.8, 11.9], [-15.8, 12.8], [-10.5, 17.8], [-8.9, 17.8], [-6, 17], [10, 16.8], [11.2, 18.2],
     [12.8, 18.2], [17.4, 13.2], [17.4, 11.9]]);
   along_x(17.4, 18.2) polygon([[-15.8, 11.9], [-15.8, 12.8], [-10.4, 17.8], [-10.4, 18.9], [-9, 18.9], [-8.9, 17.8], [-4.4, 13.2],
@@ -52,7 +138,7 @@ material("ashlar") {
 }
 
 // What rises above the roofs: stairs, attics and chimneys, from the laser survey.
-material("ashlar") {
+material(STONE) {
   box([-12.2, 5.6, 11.8], [-2.2, 10.1, 17]);
   box([3.3, -4, 11.8], [10.4, 4.1, 17]);
   box([4, -3.9, 16.9], [7, 3.9, 19.4]);
@@ -70,16 +156,31 @@ material("ashlar") {
   stack([-11, 6.6], [-9, 7.4], 16.9, 19.9);
 }
 
-// Prince's Tower, at the corner of the older wall.
-material("weathered-stone") {
-  box([-11.4, -24.2, -5.5], [-1.4, -16, 12]);
+// Prince's Tower, at the corner of the older wall. Its corners are rounded out on corbels.
+T0 = [-11.4, -24.2];
+T1 = [-1.4, -16];
+material(STONE) {
+  box([T0[0], T0[1], -7], [T1[0], T1[1], 12]);
+  for (x = [T0[0], T1[0]]) translate([x, T0[1], 0]) turned([[0.2, 9.8], [0.7, 10.2], [0.7, 10.4], [1.1, 10.7], [1.1, 10.95], [1.4, 11.2], [1.4, 12.75], [0, 12.75]], 24);
   difference() {
-    box([-11.5, -24.3, 11.9], [-1.3, -16, 12.6]);
-    box([-11, -23.8, 11], [-1.8, -15, 14]);
+    box([T0[0] - 0.35, T0[1] - 0.35, 11.2], [T1[0] + 0.35, T1[1], 12.75]);
+    box([T0[0] + 0.2, T0[1] + 0.2, 11.9], [T1[0] - 0.2, T1[1] + 1, 14]);
+  }
+  for (f = [[[T0[0], T0[1]], [T1[0], T0[1]], 10], [[T1[0], T0[1]], [T1[0], T1[1]], 8.2], [[T0[0], T1[1]], [T0[0], T0[1]], 8.2]]) stand(f[0], f[1]) {
+    for (i = [0 : floor(f[2] / 0.7) - 1]) {
+      box([i * 0.7 + 0.1, -0.18, 10.35], [i * 0.7 + 0.45, 0.1, 10.7]);
+      box([i * 0.7 + 0.42, -0.33, 10.85], [i * 0.7 + 0.8, 0.1, 11.25]);
+    }
+    box([0, -0.2, 10.68], [f[2], 0.1, 10.86]);
   }
 }
+stand(T0, [T1[0], T0[1]]) for (w = [[3.3, 7.4, 0.75, 1.55], [5.2, 3.4, 1.65, 1.5], [5.4, -0.2, 1.4, 1.3]]) translate([w[0], 0, w[1]]) {
+  material("sash-window") for (s = w[2] > 1 ? [-1, 1] : [0]) translate([s * w[2] / 4, -0.03, 0]) slab(0.1) arch("flat", w[2] > 1 ? w[2] / 2 - 0.08 : w[2], w[3]);
+  material(STONE) box([-w[2] / 2 - 0.1, -0.1, -0.14], [w[2] / 2 + 0.1, 0.05, 0]);
+}
 material("slate") along_y(-23, -15.9) polygon([[-10.9, 11.9], [-10.9, 12.1], [-6.8, 15.2], [-6, 15.2], [-1.9, 12.1], [-1.9, 11.9]]);
-material("weathered-stone") {
-  along_y(-23.6, -22.6) polygon([[-10.9, 11.9], [-10.9, 12.3], [-7.4, 15.9], [-7.4, 17.4], [-5.6, 17.4], [-5.6, 15.9], [-1.9, 12.3],
-    [-1.9, 11.9]]);
+material(STONE) {
+  along_y(-23.6, -22.6) polygon(concat([[-10.9, 11.8]], [for (i = [0 : 4]) each [[-10.9 + i * 0.75, 12.8 + i * 0.72], [-10.15 + i * 0.75, 12.8 + i * 0.72]]],
+    [for (i = [4 : -1 : 0]) each [[-2.65 - i * 0.75, 12.8 + i * 0.72], [-1.9 - i * 0.75, 12.8 + i * 0.72]]], [[-1.9, 11.8]]));
+  stack([-7.6, -23.9], [-6.1, -22.6], 12, 18.4);
 }

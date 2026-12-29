@@ -2,59 +2,22 @@
   "type": "Feature",
   "format": 2,
   "id": "garden-magazine",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.94901977,
-      56.12439647
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.94901977, 56.12439647]},
   "properties": {
     "name": "Magazine in the Douglas Garden",
     "osm": "w68955271",
-    "listing": [
-      "HES SM90291"
-    ],
+    "listing": ["HES SM90291"],
     "building": "military",
     "ele": 104.8,
     "description": "A small powder store in the garden behind the King's Old Building, with a thick wall round it.",
     "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Details",
-        "sources": [
-          "wikimedia-commons"
-        ]
-      },
-      "description": {
-        "basis": "recorded",
-        "sources": [
-          "stirling-castle-statement"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     }
   },
-  "model": {
-    "file": "garden-magazine.scad",
-    "turn": 10
-  }
+  "model": {"file": "garden-magazine.scad", "turn": 10}
 }

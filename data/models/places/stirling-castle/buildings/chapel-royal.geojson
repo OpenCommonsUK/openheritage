@@ -2,20 +2,12 @@
   "type": "Feature",
   "format": 2,
   "id": "chapel-royal",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.94825379,
-      56.12420186
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.94825379, 56.12420186]},
   "properties": {
     "name": "Chapel Royal",
     "group": "Buildings",
     "osm": "w68955287",
-    "listing": [
-      "HES SM90291"
-    ],
+    "listing": ["HES SM90291"],
     "building": "chapel",
     "wikidata": "Q17572176",
     "start_date": "1594",
@@ -23,59 +15,15 @@
     "description": "James VI had this chapel built in 1594 for the baptism of his son Henry. The doorway is made like a Roman triumphal arch, with three pairs of round-headed windows on each side. It was later a dining hall and a schoolroom for soldiers.",
     "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Details",
-        "sources": [
-          "wikimedia-commons"
-        ]
-      },
-      "description": {
-        "basis": "recorded",
-        "sources": [
-          "stirling-castle-statement"
-        ]
-      },
-      "start_date": {
-        "basis": "recorded",
-        "sources": [
-          "stirling-castle-statement"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["stirling-castle-statement"]},
+      "start_date": {"basis": "recorded", "sources": ["stirling-castle-statement"]}
     },
-    "photos": [
-      "commons-142393532"
-    ],
-    "view": {
-      "center": [
-        -3.94825107,
-        56.12414798
-      ],
-      "zoom": 18.5,
-      "pitch": 64,
-      "bearing": 10
-    }
+    "photos": ["commons-142393532"],
+    "view": {"center": [-3.94825107, 56.12414798], "zoom": 18.5, "pitch": 64, "bearing": 10}
   },
-  "model": {
-    "file": "chapel-royal.scad",
-    "turn": 9.45
-  }
+  "model": {"file": "chapel-royal.scad", "turn": 9.45}
 }

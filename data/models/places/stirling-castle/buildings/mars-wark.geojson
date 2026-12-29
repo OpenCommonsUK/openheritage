@@ -2,20 +2,12 @@
   "type": "Feature",
   "format": 2,
   "id": "mars-wark",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.9442372,
-      56.12111978
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.9442372, 56.12111978]},
   "properties": {
     "name": "Mar's Wark",
     "group": "Buildings",
     "osm": "w136841160",
-    "listing": [
-      "HES SM90289"
-    ],
+    "listing": ["HES SM90289"],
     "building": "ruins",
     "wikidata": "Q3917638",
     "start_date": "1570",
@@ -23,59 +15,15 @@
     "description": "The front of a splendid house that the Earl of Mar, regent of Scotland, began in 1570 and may never have finished. An arch between two eight-sided towers led to its courtyard, and carvings and coats of arms cover the wall. It was a workhouse by 1733, and guns in the castle damaged it in the rising of 1745, when Jacobite soldiers were inside.",
     "how": "Walls, roofs, chimneys and turrets are measured from the laser survey. ",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "scottish-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Details",
-        "sources": [
-          "wikimedia-commons"
-        ]
-      },
-      "description": {
-        "basis": "recorded",
-        "sources": [
-          "mars-wark-statement"
-        ]
-      },
-      "start_date": {
-        "basis": "recorded",
-        "sources": [
-          "mars-wark-statement"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Details", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["mars-wark-statement"]},
+      "start_date": {"basis": "recorded", "sources": ["mars-wark-statement"]}
     },
-    "photos": [
-      "commons-56889831"
-    ],
-    "view": {
-      "center": [
-        -3.9442372,
-        56.12111978
-      ],
-      "zoom": 18.8,
-      "pitch": 68,
-      "bearing": -95
-    }
+    "photos": ["commons-56889831"],
+    "view": {"center": [-3.9442372, 56.12111978], "zoom": 18.8, "pitch": 68, "bearing": -95}
   },
-  "model": {
-    "file": "mars-wark.scad",
-    "turn": -3
-  }
+  "model": {"file": "mars-wark.scad", "turn": -3}
 }

@@ -1,66 +1,197 @@
 use <openheritage-1.scad>
 // x runs across the hall, towards the east side, and y along it, towards the north. Heights are above 98 m.
+// Walls, roof and chimneys are fitted to the laser survey. Windows, corbels and battlements on the east and south sides
+// are measured on commons-54664260, from where its camera must have stood.
 
-// A parapet between two points, with its outside on the right: solid up to `low`, then merlons up to `top`.
-module battlement(from, to, thick, base, low, top, merlon = 1.25, gap = 0.75) {
+WALLS = "golden-limewash";
+STRING = 2.5;  // the white string course
+CORBELS = 12.1;
+WALK = 13;
+LOW = 14.1;
+TOP = 14.75;
+
+// A wall head between two points, with its outside on the right: two rows of corbels, spouts and battlements.
+module head(from, to, merlon = 1.75, gap = 0.85) {
   long = norm(to - from);
+  many = max(1, round(long / 0.62));
   count = max(1, round((long - merlon) / (merlon + gap)));
   step = (long - merlon) / count;
-  stand(from, to) slab(thick) {
-    translate([0, base]) square([long, low - base]);
-    for (i = [0 : count]) translate([i * step, low - 0.01]) square([merlon, top - low]);
+  stand(from, to) {
+    material(WALLS) {
+      for (i = [0 : many - 1]) {
+        translate([(i + 0.25) * long / many, 0, 0]) box([0, -0.16, CORBELS], [0.3, 0.1, CORBELS + 0.35]);
+        translate([(i + 0.55) * long / many, 0, 0]) box([0, -0.32, CORBELS + 0.42], [0.3, 0.1, CORBELS + 0.8]);
+      }
+      box([0, -0.16, CORBELS + 0.33], [long, 0.1, CORBELS + 0.45]);
+      box([0, -0.36, CORBELS + 0.78], [long, 0.15, WALK + 0.05]);
+      translate([0, -0.34, 0]) slab(0.4) {
+        translate([0, WALK]) square([long, LOW - WALK]);
+        for (i = [0 : count]) translate([i * step, LOW - 0.01]) square([merlon, TOP - LOW]);
+      }
+      for (i = [0 : count]) translate([i * step, 0, 0]) box([-0.05, -0.4, TOP - 0.06], [merlon + 0.05, 0.12, TOP + 0.06]);
+    }
+    material("basalt") for (i = [0 : floor(long / 1.05) - 1]) translate([(i + 0.5) * long / floor(long / 1.05), 0, 0])
+      box([-0.09, -0.85, WALK + 0.12], [0.09, -0.3, WALK + 0.32]);
   }
 }
-
-// A stack on a wall head.
-module stack(from, to, top) {
-  box([from[0], from[1], 12], [to[0], to[1], top]);
-  box([from[0] - 0.12, from[1] - 0.12, top - 0.45], [to[0] + 0.12, to[1] + 0.12, top - 0.2]);
+// The round corner of the battlements, on corbels
+module corner(at, r = 0.85) material(WALLS) translate([at[0], at[1], 0]) {
+  turned([[0.35, CORBELS - 0.55], [0.5, CORBELS - 0.3], [0.5, CORBELS - 0.15], [r - 0.2, CORBELS + 0.1], [r - 0.2, CORBELS + 0.4], [r, CORBELS + 0.6],
+    [r, TOP + 0.1], [0, TOP + 0.1]], 16);
 }
 
-W = -3.7;
+// A stack on a wall head, broad below and with a cap
+module stack(from, to, top, foot = 0.25) material(WALLS) {
+  box([from[0], from[1], 12], [to[0], to[1], top]);
+  box([from[0] - foot, from[1] - foot, 12], [to[0] + foot, to[1] + foot, 16.6]);
+  box([from[0] - 0.12, from[1] - 0.12, top - 3], [to[0] + 0.12, to[1] + 0.12, top - 2.85]);
+  box([from[0] - 0.18, from[1] - 0.18, top - 0.4], [to[0] + 0.18, to[1] + 0.18, top - 0.1]);
+}
+
+W = -3.9;
 E = 11.4;
+E2 = 12.4;  // the east wall stands further out beyond the stair
 S = -24.9;
 N = 18.9;
+FACES = [[[E, S], [E, 1.6]], [[E2, 1.6], [E2, N]], [[W, S], [E, S]], [[W, N], [W, S]]];  // east, east beyond the stair, south, west
+// The deep windows of the hall: [face, distance along, width]
+DEEP = [[0, 15.2, 2.7], [0, 19.9, 2.3], [0, 22.7, 2.3], [1, 3.8, 2.1], [1, 6.2, 2.1], [1, 11.3, 2.3], [1, 14.1, 2.3],
+  [2, 4, 1.7], [2, 5.9, 1.7], [2, 9.2, 1.7], [2, 11.1, 1.7],
+  [3, 7, 2.1], [3, 9.4, 2.1], [3, 14.4, 2.1], [3, 16.8, 2.1], [3, 22, 2.1], [3, 24.4, 2.1], [3, 29, 2.1]];
+// The small windows of the basement: [face, distance along, height of the sill]
+SMALL = [[0, 2.2, -0.1], [0, 18.5, -0.7], [0, 24.1, -0.6], [1, 5.9, -0.2]];
+// The doors of the basement: [face, distance along, height of the step]
+DOORS = [[0, 14.7, -2.3], [1, 7.9, -1.9]];
 
-material("render") {
-  box([W, S, -2], [E, N, 13]);
-  // The gables, a step above the slates.
-  for (y = [[S + 0.9, S + 1.9], [13.6, 14.6]]) stand([W, y[0]], [E, y[0]]) slab(y[1] - y[0])
-    polygon(concat([[1, 13]], [for (i = [0 : 7]) each [[1 + i * 0.82, 14.4 + i * 1.0], [1 + (i + 1) * 0.82, 14.4 + i * 1.0]]],
-      [for (i = [7 : -1 : 0]) each [[14.1 - (i + 1) * 0.82, 14.4 + i * 1.0], [14.1 - i * 0.82, 14.4 + i * 1.0]]], [[14.1, 13]]));
-  // The cap-houses over the stairs, at the north end and on the east side.
-  box([0, 14.2, 12], [6.9, 17.9, 21]);
-  box([7.8, 5.5, 12], [E + 0.3, 11, 21]);
-  stack([W + 0.1, 1.5], [W + 1.4, 4.1], 21.9);
-  stack([W + 0.1, -11.2], [W + 1.4, -9.2], 21.9);
-  stack([9.2, -8.7], [10.7, -6.7], 21.9);
-  // The two bay windows beside the dais.
-  box([-6.3, -21, -2], [W + 0.1, -13.7, 13]);
-  box([E - 0.1, -21, -2], [13.3, -13.7, 13]);
+module on(face) stand(FACES[face][0], FACES[face][1]) children();
+
+material(WALLS) difference() {
+  union() {
+    box([W, S, -4], [E, N, WALK]);
+    box([E - 1, 1.6, -4], [E2, N, WALK]);
+  }
+  for (d = DEEP) on(d[0]) translate([d[1], 0, 6.6]) slab(1.1, 0.1) arch("segmental", d[2], 4.4, 0.4);
+  for (d = SMALL) on(d[0]) translate([d[1], 0, d[2]]) slab(0.35, 0.1) arch("flat", 0.75, 1.15);
+  for (d = DOORS) on(d[0]) translate([d[1], 0, d[2]]) slab(0.5, 0.1) arch("flat", 1.15, 2.2);
 }
-material("slate") translate([0, 13.7, 0]) rotate([90, 0, 0]) linear_extrude(13.7 - S - 1.8)
-  polygon([[W + 1.1, 12.9], [W + 1.1, 13.4], [3.85, 20.5], [E - 1.1, 13.4], [E - 1.1, 12.9]]);
-material("render") {
-  o = 0.3;
-  battlement([W - o, N + o], [W - o, -13.7], 0.45, 12.7, 13.9, 14.8);
-  battlement([W - o, -21], [W - o, S - o], 0.45, 12.7, 13.9, 14.8);
-  battlement([W - o, S - o], [E + o, S - o], 0.45, 12.7, 13.9, 14.8);
-  battlement([E + o, S - o], [E + o, -21], 0.45, 12.7, 13.9, 14.8);
-  battlement([E + o, -13.7], [E + o, N + o], 0.45, 12.7, 13.9, 14.8);
-  battlement([E + o, N + o], [W - o, N + o], 0.45, 12.7, 13.9, 14.8);
-  battlement([-6.6, -13.4], [-6.6, -21.3], 0.45, 12.7, 13.9, 14.8);
-  battlement([-6.6, -21.3], [W, -21.3], 0.45, 12.7, 13.9, 14.8);
-  battlement([W, -13.4], [-6.6, -13.4], 0.45, 12.7, 13.9, 14.8);
-  battlement([13.6, -21.3], [13.6, -13.4], 0.45, 12.7, 13.9, 14.8);
-  battlement([E, -21.3], [13.6, -21.3], 0.45, 12.7, 13.9, 14.8);
-  battlement([13.6, -13.4], [E, -13.4], 0.45, 12.7, 13.9, 14.8);
-  for (c = [[[0, 14.2], [6.9, 17.9]], [[7.8, 5.5], [E + 0.3, 11]]]) {
-    a = c[0];
-    b = c[1];
-    battlement(a, [b[0], a[1]], 0.35, 20.9, 21.5, 22, 0.8, 0.5);
-    battlement([b[0], a[1]], b, 0.35, 20.9, 21.5, 22, 0.8, 0.5);
-    battlement(b, [a[0], b[1]], 0.35, 20.9, 21.5, 22, 0.8, 0.5);
-    battlement([a[0], b[1]], a, 0.35, 20.9, 21.5, 22, 0.8, 0.5);
+for (d = DEEP) on(d[0]) translate([d[1], 0, 0]) {
+  material("leaded-window") translate([0, 1.02, 7.5]) slab(0.2) arch("flat", d[2] - 0.8, 2.75);
+  material(WALLS) {
+    translate([0, 1, 7.5]) box([-0.08, -0.1, 0], [0.08, 0.1, 2.75]);
+    translate([0, 0, 6.42]) box([-d[2] / 2 - 0.15, -0.12, 0], [d[2] / 2 + 0.15, 0.1, 0.18]);
+    difference() {  // the hood
+      translate([0, 0, 6.6]) slab(0.1, 0.1) arch("segmental", d[2] + 0.35, 4.58, 0.42);
+      translate([0, 0, 6]) slab(0.3, 0.3) arch("segmental", d[2] + 0.05, 5, 0.4);
+      box([-3, -0.5, 6], [3, 0.5, 10.3]);
+    }
   }
 }
+for (d = SMALL) on(d[0]) translate([d[1], 0, d[2]]) {
+  material("leaded-window") translate([0, 0.28, 0]) slab(0.15) arch("flat", 0.75, 1.15);
+  material(WALLS) box([-0.75, -0.14, 1.45], [0.75, 0.1, 1.62]);
+  material(WALLS) for (s = [-1, 1]) box([s * 0.65 - 0.1, -0.14, 1.2], [s * 0.65 + 0.1, 0.1, 1.5]);
+}
+for (d = DOORS) on(d[0]) translate([d[1], 0.4, d[2]]) material("dark-timber") slab(0.2) arch("flat", 1.15, 2.2);
+material("ashlar") {
+  on(0) translate([0, 0, STRING]) box([0, -0.1, 0], [26.5, 0.1, 0.14]);
+  on(1) translate([0, 0, STRING]) box([0, -0.1, 0], [N - 1.6, 0.1, 0.14]);
+  on(2) translate([0, 0, STRING]) box([0, -0.1, 0], [E - W, 0.1, 0.14]);
+}
+
+// The two bay windows beside the high table. The east one has transoms like linked rings.
+module bay(rings) {
+  long = 7.3;
+  deep = 2;
+  material(WALLS) difference() {
+    box([0, -deep, -4], [long, 0.2, WALK]);
+    for (x = [1.85, 5.45]) translate([x, -deep, 3.6]) slab(0.45, 0.1) arch("flat", 2.45, 5.9);
+    translate([3.75, -deep, 0.35]) slab(0.35, 0.1) arch("flat", 0.95, 1.15);
+  }
+  material("leaded-window") {
+    for (x = [1.85, 5.45]) translate([x, -deep + 0.35, 3.6]) slab(0.2) arch("flat", 2.45, 5.9);
+    translate([3.75, -deep + 0.28, 0.35]) slab(0.2) arch("flat", 0.95, 1.15);
+  }
+  material("ashlar") {
+    translate([0, -deep, 0]) {
+      for (x = [1.85, 5.45]) {
+        box([x - 1.35, -0.12, 3.4], [x + 1.35, 0.3, 3.6]);
+        box([x - 0.14, 0.05, 3.6], [x + 0.14, 0.4, 9.5]);
+      }
+      box([-0.12, -0.12, STRING], [long + 0.12, 0.1, STRING + 0.15]);
+    }
+  }
+  material(WALLS) translate([0, -deep, 0]) {
+    for (x = [1.85, 5.45]) {
+      for (s = [-1, 1]) box([x + s * 1.33 - 0.1, -0.1, 3.6], [x + s * 1.33 + 0.1, 0.1, 9.65]);
+      box([x - 1.43, -0.12, 9.5], [x + 1.43, 0.1, 9.72]);
+      if (rings) for (s = [-1, 1]) translate([x + s * 0.62, 0.1, 6.55]) rotate([90, 0, 0]) difference() {
+        scale([1, 0.5]) cylinder(r = 0.66, h = 0.2, $fn = 20, center = true);
+        scale([1, 0.5]) cylinder(r = 0.46, h = 0.4, $fn = 20, center = true);
+      } else box([x - 1.2, 0.05, 6.45], [x + 1.2, 0.35, 6.65]);
+    }
+    box([-0.12, -0.12, 10.2], [long + 0.12, 0.1, 10.36]);
+    // Slim pinnacled buttresses between and beside the windows
+    for (x = [0.25, 3.65, 7.05]) {
+      box([x - 0.18, -0.28, 2.6], [x + 0.18, 0.1, 6.2]);
+      box([x - 0.12, -0.2, 6.2], [x + 0.12, 0.1, 7.6]);
+    }
+    box([2.9, -0.14, 1.95], [4.6, 0.1, 2.1]);
+    for (x = [2.95, 4.45]) box([x, -0.14, 1.5], [x + 0.1, 0.1, 2]);
+    translate([0, 0, -4]) box([-0.15, -0.15, 0], [long + 0.15, 0.1, 3.4]);
+    box([-0.08, -0.08, -0.7], [long + 0.08, 0.1, -0.1]);
+  }
+  head([0.3, -deep], [long - 0.3, -deep], 1.35, 0.75);
+  head([long, -deep], [long, 0], 1.2, 0.5);
+  head([0, 0], [0, -deep], 1.2, 0.5);
+  corner([0.1, -deep + 0.1]);
+  corner([long - 0.1, -deep + 0.1]);
+}
+stand([E, -21], [E, -13.7]) bay(true);
+stand([W, -13.7], [W, -21]) bay(false);
+
+head([E, S], [E, -21]);
+head([E, -13.7], [E, 0]);
+head([E2, 3], [E2, N]);
+head([E2, N], [W, N]);
+head([W, N], [W, -13.7]);
+head([W, -21], [W, S]);
+head([W, S], [E, S]);
+for (c = [[E - 0.1, S + 0.1], [W + 0.1, S + 0.1], [E2 - 0.1, N - 0.1], [W + 0.1, N - 0.1]]) corner(c, 1);
+
+// The stair turret on the east side
+translate([E2, 1.6, 0]) {
+  material(WALLS) {
+    cylinder(r = 1.75, h = 12.6 + 4, $fn = 28);
+    translate([0, 0, -4]) cylinder(r = 1.75, h = 5, $fn = 28);
+    turned([[1.75, CORBELS - 0.1], [1.95, CORBELS + 0.3], [2.1, CORBELS + 0.8], [2.1, 14.9], [0, 14.9]], 28);
+    for (z = [2, 6.9]) translate([0, 0, z]) cylinder(r = 1.86, h = 0.13, $fn = 28);
+  }
+  material("slate") translate([-0.2, 0, 15.9]) cylinder(r1 = 1.75, r2 = 0.05, h = 2.8, $fn = 24);
+  material(WALLS) translate([-0.2, 0, 14]) cylinder(r = 1.5, h = 2, $fn = 24);
+  material("lead") translate([-0.2, 0, 18.5]) turned([[0.1, 0], [0.1, 0.3], [0.2, 0.45], [0.1, 0.6], [0.02, 0.9]], 8);
+  material("glass") for (w = [[-50, 1.3], [-20, 4.2], [-60, 8.2], [-10, 5.9], [-55, 11.5]]) rotate(w[0]) box([1.6, -0.2, w[1]], [1.78, 0.2, w[1] + 0.65]);
+}
+
+// The gables, with steps above the slates
+module gable(y, thick) material(WALLS) stand([W, y], [E, y]) slab(thick)
+  polygon(concat([[1, 12.9]], [for (i = [0 : 7]) each [[1.1 + i * 0.83, 14.4 + i], [1.1 + (i + 1) * 0.83, 14.4 + i]]],
+    [for (i = [7 : -1 : 0]) each [[14.2 - (i + 1) * 0.83, 14.4 + i], [14.2 - i * 0.83, 14.4 + i]]], [[14.3, 12.9]]));
+gable(S + 0.9, 1);
+gable(13.6, 1);
+material("slate") translate([0, 13.7, 0]) rotate([90, 0, 0]) linear_extrude(13.7 - S - 1.8)
+  polygon([[W + 1.1, 12.9], [W + 1.1, 13.3], [3.75, 20.5], [E - 1.1, 13.3], [E - 1.1, 12.9]]);
+// Beasts and knobs along the ridge
+material("bare-rock") {
+  translate([0, 13.6, 0]) rotate([90, 0, 0]) translate([3.65, 20.4, 0]) linear_extrude(36.6) square([0.2, 0.18]);
+  for (i = [0 : 14]) translate([3.75, S + 3.2 + i * 2.35, 20.5]) if (i % 3 == 1) {
+    turned([[0.2, 0], [0.28, 0.12], [0.14, 0.25], [0.3, 0.4], [0.3, 0.5], [0.22, 0.55], [0.26, 0.85], [0.16, 1.15], [0.2, 1.35], [0.12, 1.55], [0, 1.6]], 8);
+  } else turned([[0.08, 0], [0.08, 0.2], [0.17, 0.32], [0.17, 0.45], [0, 0.6]], 8);
+}
+
+stack([2.4, S + 0.6], [5.1, S + 2.2], 21.9, 0);
+stack([W + 0.3, 1.5], [W + 1.6, 4.1], 21.9);
+stack([W + 0.3, -11.2], [W + 1.6, -9.2], 21.9);
+stack([9.2, -8.7], [10.7, -6.7], 21.9);
+stack([8.8, 6.2], [11.2, 8.6], 21.9);
+// What the survey shows over the north end, with nothing yet to say what it looks like
+material(WALLS) box([0, 14.2, 12], [6.9, 17.9, 21]);
