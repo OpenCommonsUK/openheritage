@@ -22,7 +22,7 @@
     "osm": "w52502179",
     "description": "A small brick house beside the walled garden, with a mossy tiled roof and little dormer windows.",
     "photos": ["commons-182381482"],
-    "view": {"center": [-2.67157046, 52.68965728], "zoom": 20, "pitch": 66, "bearing": 285}
+    "view": {"center": [-2.67157046, 52.68965728], "zoom": 20, "pitch": 50, "bearing": 330}
   },
   "model": {"file": "garden-bothy.scad", "turn": 11.9}
 }

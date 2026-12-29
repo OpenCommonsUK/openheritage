@@ -90,15 +90,14 @@ material(STONE) {
   box([WALL_X - 0.45, WALL_END - 0.05, 0.94], [WALL_X + 0.06, -HALF_WIDTH + 0.1, 1.06]);
 }
 material("rough-turf") {
+  // Rounded at its edges, so that it runs into the map's own ground without a step
   hull() {
-    box([-10.5, WALL_END - 0.1, -1], [WALL_X - 0.35, -HALF_WIDTH + 0.1, 0.96]);
-    box([-11, WALL_END, 0.5], [-10.4, -HALF_WIDTH, 2.2]);
+    box([WALL_X - 0.45, WALL_END + 0.1, -1], [WALL_X - 0.35, -HALF_WIDTH + 0.1, 0.94]);
+    for (p = [[-8, WALL_END + 0.4, 0.55], [-9.5, WALL_END + 1, 0.8], [-9.5, -HALF_WIDTH - 0.6, 1.1]]) translate(p) scale([1.2, 1.2, 0.4]) sphere(r = 1, $fn = 20);
   }
-  // The bank slopes down round the end of the wall
-  hull() {
-    box([-10.8, WALL_END - 0.2, -1], [WALL_X - 0.1, WALL_END + 0.1, 0.8]);
-    box([-10.5, WALL_END - 3, -1], [-8.2, WALL_END - 2.8, -0.02]);
-  }
+  // The bank slopes down round the end of the wall, in low humps
+  for (i = [0 : 13]) let (r = ROCKS[i + 100], q = ROCKS[i + 130], t = i / 13)
+    lump([WALL_X - 0.2 - 2.2 * t + 0.3 * r, WALL_END - 0.1 - 1.3 * q * (1 - 0.5 * t), 0.1 + 0.35 * (1 - q) + 0.25 * t], [0.5 + 0.3 * r, 0.45 + 0.3 * q, 0.3 + 0.2 * r]);
   hull() {
     box([WALL_X - 0.1, WALL_END - 0.6, -1], [WALL_X + 0.1, -HALF_WIDTH, 0.3]);
     box([WALL_X + 0.7, WALL_END - 0.9, -1], [WALL_X + 0.9, -HALF_WIDTH, -0.04]);

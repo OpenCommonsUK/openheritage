@@ -23,7 +23,7 @@
     "start_date": "1780~",
     "description": "A small stone bridge of one arch, which carries the path from the mansion over the River Tern to the deer park.",
     "photos": ["commons-52542439", "commons-161059306", "commons-107102173"],
-    "view": {"center": [-2.66484022, 52.68488566], "zoom": 19.4, "pitch": 68, "bearing": 19}
+    "view": {"center": [-2.66484022, 52.68488566], "zoom": 19.6, "pitch": 55, "bearing": 340}
   },
   "model": {"file": "estate-bridge.scad", "turn": 19.0}
 }

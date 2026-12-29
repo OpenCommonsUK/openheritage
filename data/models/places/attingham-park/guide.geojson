@@ -219,7 +219,7 @@
         },
         "photos": ["commons-126827523"],
         "label_height": 2,
-        "view": {"center": [-2.65855734, 52.69009022], "zoom": 19.6, "pitch": 64, "bearing": 45}
+        "view": {"center": [-2.65855734, 52.69009022], "zoom": 19.4, "pitch": 40, "bearing": 45}
       }
     },
     {
@@ -257,7 +257,7 @@
         },
         "photos": ["commons-106082441"],
         "label_height": 2,
-        "view": {"center": [-2.66529149, 52.68489031], "zoom": 20, "pitch": 62, "bearing": 180}
+        "view": {"center": [-2.66529149, 52.68489031], "zoom": 20, "pitch": 40, "bearing": 180}
       }
     },
     {
@@ -314,7 +314,7 @@
         },
         "photos": ["commons-66262458"],
         "label_height": 2,
-        "view": {"center": [-2.67948475, 52.68197959], "zoom": 19.3, "pitch": 60, "bearing": 320}
+        "view": {"center": [-2.67948475, 52.68197959], "zoom": 19.4, "pitch": 45, "bearing": 40}
       }
     },
     {
@@ -371,7 +371,7 @@
         },
         "photos": ["commons-196865147"],
         "label_height": 2,
-        "view": {"center": [-2.6676778, 52.68577316], "zoom": 19, "pitch": 62, "bearing": 195}
+        "view": {"center": [-2.6676778, 52.68577316], "zoom": 19, "pitch": 45, "bearing": 15}
       }
     },
     {
@@ -428,7 +428,7 @@
         },
         "photos": ["commons-66262458"],
         "label_height": 2,
-        "view": {"center": [-2.67950345, 52.68185003], "zoom": 19, "pitch": 62, "bearing": 320}
+        "view": {"center": [-2.67950345, 52.68185003], "zoom": 19, "pitch": 45, "bearing": 20}
       }
     },
     {
@@ -447,7 +447,7 @@
         },
         "photos": ["commons-182381482"],
         "label_height": 2,
-        "view": {"center": [-2.67151049, 52.68970257], "zoom": 19.8, "pitch": 62, "bearing": 250}
+        "view": {"center": [-2.67151049, 52.68970257], "zoom": 19.8, "pitch": 35, "bearing": 250}
       }
     },
     {

@@ -10,7 +10,7 @@
     "description": "A small brick lodge with pointed windows and tall stone finials, at the start of the drive to Longner Hall. Its garden walls curve in to a stone pier on each side of the drive.",
     "how": "The roofs, chimney, gate piers and garden walls are measured by laser. The gables, windows and door are from a photograph.",
     "photos": ["commons-66262458"],
-    "view": {"center": [-2.67955871, 52.68197917], "zoom": 19.3, "pitch": 68, "bearing": 320},
+    "view": {"center": [-2.67955871, 52.68197917], "zoom": 19.4, "pitch": 45, "bearing": 40},
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
