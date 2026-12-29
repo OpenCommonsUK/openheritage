@@ -18,7 +18,7 @@
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "description": "The road to Tower Bridge stands on a row of arches along St Katharine's Way.",
-    "view": {"center": [-0.07402189, 51.50769912], "zoom": 18.2, "pitch": 60, "bearing": -80}
+    "view": {"center": [-0.07408708, 51.50752034], "zoom": 20.4, "pitch": 62, "bearing": -20}
   },
   "model": {"file": "arches-of-tower-bridge-approach.scad"}
 }

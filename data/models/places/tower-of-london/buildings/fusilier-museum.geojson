@@ -26,7 +26,7 @@
     },
     "description": "The officers' mess of 1845, in the same castle style as the barracks beside it. The museum of the Royal Regiment of Fusiliers is inside.",
     "start_date": "1845",
-    "view": {"center": [-0.07523573, 51.50830359], "zoom": 18.9, "pitch": 62, "bearing": 75}
+    "view": {"center": [-0.07520579, 51.50833008], "zoom": 19.4, "pitch": 58, "bearing": 92}
   },
   "model": {"file": "fusilier-museum.scad"}
 }

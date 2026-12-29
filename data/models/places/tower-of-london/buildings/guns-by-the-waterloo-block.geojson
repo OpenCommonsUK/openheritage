@@ -19,7 +19,7 @@
       "description": {"basis": "recorded", "sources": ["openstreetmap"]}
     },
     "description": "Seven guns and two mortars. Some have French names, such as L'Achille and L'Etonnant.",
-    "view": {"center": [-0.07593304, 51.50851288], "zoom": 19.4, "pitch": 66, "bearing": -15}
+    "view": {"center": [-0.07603385, 51.50851454], "zoom": 20.3, "pitch": 68, "bearing": 30}
   },
   "model": {"file": "guns-by-the-waterloo-block.scad"}
 }

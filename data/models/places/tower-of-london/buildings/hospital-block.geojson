@@ -22,7 +22,7 @@
     },
     "description": "A pair of brick houses put up in 1718 for clerks of the Ordnance, on a terrace with iron railings. Each house has six windows across, and they are now flats.",
     "start_date": "1718",
-    "view": {"center": [-0.07521791, 51.50804251], "zoom": 18.9, "pitch": 62, "bearing": 80}
+    "view": {"center": [-0.07524672, 51.50804298], "zoom": 20.2, "pitch": 62, "bearing": 105}
   },
   "model": {"file": "hospital-block.scad"}
 }

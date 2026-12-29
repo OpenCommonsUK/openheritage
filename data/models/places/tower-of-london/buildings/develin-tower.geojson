@@ -26,7 +26,7 @@
     "description": "The south-east corner of the outer wall, built between 1275 and 1285 as a small gate. A causeway led from it to another gate, now gone. Part of it was rebuilt in 1679.",
     "start_date": "1275/1285",
     "listing": ["NHLE 1242026"],
-    "view": {"center": [-0.07479347, 51.50717224], "zoom": 19.2, "pitch": 64, "bearing": -45}
+    "view": {"center": [-0.07479347, 51.50717224], "zoom": 19.7, "pitch": 52, "bearing": -125}
   },
   "model": {"file": "develin-tower.scad"}
 }

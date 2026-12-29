@@ -27,7 +27,7 @@
     },
     "description": "Built in the 1220s as the gate from the river into the inner castle, and raised in 1360 to 1362. After St Thomas's Tower was built in front of it, this was the way from Water Lane to the green. It had its grim name by the 16th century.",
     "start_date": "122X",
-    "view": {"center": [-0.0768054, 51.50764592], "zoom": 19.2, "pitch": 64, "bearing": 20}
+    "view": {"center": [-0.07680502, 51.50765491], "zoom": 19.6, "pitch": 60, "bearing": 195}
   },
   "model": {"file": "bloody-tower.scad"}
 }

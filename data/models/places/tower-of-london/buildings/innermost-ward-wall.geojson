@@ -23,7 +23,7 @@
       "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
     },
     "description": "What is left of the wall round the White Tower, with the two round stumps of the Coldharbour Gate that led through it.",
-    "view": {"center": [-0.07660721, 51.50790345], "zoom": 19, "pitch": 60, "bearing": 40}
+    "view": {"center": [-0.07658144, 51.50783109], "zoom": 19.4, "pitch": 58, "bearing": 95}
   },
   "model": {
     "file": "innermost-ward-wall.scad",

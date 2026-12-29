@@ -48,7 +48,7 @@ on([-6.36, 0.57], 185, 0.3) edge(15.6);
 on([-5.81, -1.29], 208, 0.3) edge(15.6);
 on([-4.5, -2.85], 232, 0.3) edge(15.6);
 // The upright bands of paler stone round the front
-module edge(high) material("caen-stone") for (i = [0 : floor(high / 1.1)]) translate([i % 2 == 0 ? -0.35 : -0.22, -0.05, i * 1.1]) cube([i % 2 == 0 ? 0.7 : 0.44, 0.1, 1.1]);
+module edge(high) material("pale-golden-stone") for (i = [0 : floor(high / 1.1)]) translate([i % 2 == 0 ? -0.35 : -0.22, -0.05, i * 1.1]) cube([i % 2 == 0 ? 0.7 : 0.44, 0.1, 1.1]);
 on([-1.9, -6.6], 166, 7.1) slit();
 on([-1.9, -6.6], 166, 10.3) slit();
 on([-1.9, -6.6], 166, 15.4) slit();
