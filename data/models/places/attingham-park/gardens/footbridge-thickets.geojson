@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "format": 1,
   "id": "footbridge-thickets",
-  "how": "A photograph shows thick bushes and trees on both banks beside the bridge. Where each stands is a guess.",
+  "how": "[A photograph of the bridge](commons-126827236) shows thick bushes and trees on both banks beside the bridge. Where each stands is a guess.",
   "evidence": {
     "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

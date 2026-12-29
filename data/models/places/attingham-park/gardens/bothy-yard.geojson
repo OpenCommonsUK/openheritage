@@ -3,7 +3,7 @@
   "format": 1,
   "id": "bothy-yard",
   "keeps_trees": true,
-  "how": "The edges are where the laser survey shows them, because tarmac and gravel are dark to a laser and grass is bright. What they are made of is from a photograph.",
+  "how": "The edges are where the [laser survey](environment-agency-lidar) shows them, because tarmac and gravel are dark to a laser and grass is bright. What they are made of is from [a photograph of the yard](commons-182381482).",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

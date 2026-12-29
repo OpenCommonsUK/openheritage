@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "format": 1,
   "id": "hotel-front-garden",
-  "how": "A photograph shows a thick mixed border between the terrace and the road. How deep it is, and what stands where, is a guess.",
+  "how": "[A photograph from the road](commons-163540034) shows a thick mixed border between the terrace and the road. How deep it is, and what stands where, is a guess.",
   "evidence": {
     "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

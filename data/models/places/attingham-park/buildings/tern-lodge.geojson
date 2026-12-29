@@ -7,7 +7,7 @@
     "name": "Tern Lodge",
     "building": "house",
     "ele": 47.5,
-    "how": "Shape and heights from the laser survey, openings from photographs.",
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The porch, windows and doors are from photographs of [the front from the road](commons-145051070) and [the porch](commons-177895034).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -15,7 +15,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The two sides away from the road, and the low rooms behind the brick wall. The rest is from photographs"
+        "note": "The two sides away from the road, and the low rooms behind the brick wall. The rest is from [photographs of the front](commons-145051070)"
       },
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },

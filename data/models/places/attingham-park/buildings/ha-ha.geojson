@@ -9,7 +9,7 @@
     "listing": ["NHLE 1176834"],
     "start_date": "1798~",
     "description": "A sunk wall that keeps the cattle off the lawn without a fence to spoil the view. From the house, the grass seems to go on without a break.",
-    "how": "The line of the wall, the lawn and the ditch are measured by laser. The stones along the top are from a photograph.",
+    "how": "The line of the wall, the lawn and the ditch are measured by [laser](environment-agency-lidar). The stones along the top are from [a photograph along the wall](commons-163120135).",
     "photos": ["commons-163120135"],
     "view": {"center": [-2.66772668, 52.68403333], "zoom": 19.2, "pitch": 70, "bearing": 20},
     "evidence": {

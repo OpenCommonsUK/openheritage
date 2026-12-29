@@ -5,12 +5,16 @@
   "geometry": {"type": "Point", "coordinates": [-2.66483694, 52.68489345]},
   "properties": {
     "name": "Estate Bridge",
-    "how": "Its size and heights are measured by laser.",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The arch, the pillars and the little weir are from [a photograph of the south side](commons-52542439), and the slabs of the parapet from [one on the bridge](commons-107102173).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side, drawn like the south. The rest is from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The north side, drawn like the south. The rest is from [photographs of the south side](commons-52542439)"
+      },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },

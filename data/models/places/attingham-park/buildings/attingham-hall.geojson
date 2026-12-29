@@ -11,7 +11,7 @@
     "building": "yes",
     "historic": "building",
     "ele": 50.6,
-    "how": "Shape and heights from the laser survey.",
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The rest is from photographs of [the entrance front](commons-196865155), [the brick side in the courtyard](commons-196865148) and [the west colonnade](commons-106081120), and [one from the air](commons-5037311).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -19,7 +19,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The windows of the sides, and those of the low ranges behind. The rest is from photographs"
+        "note": "The windows of the sides, and those of the low ranges behind. The rest is from [photographs of the front](commons-196865155)"
       },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}

@@ -5,12 +5,16 @@
   "geometry": {"type": "Point", "coordinates": [-2.68092591, 52.67953059]},
   "properties": {
     "name": "Old Atcham Bridge",
-    "how": "Its size and heights are measured by laser.",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The arches, the piers and the stone are from photographs of [the bridge in sunshine](commons-123402574) and [its whole length across the river](commons-144457539), and the shape of the piers from [one close beside it](commons-201494179).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side, drawn like the south. The rest is from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The north side, drawn like the south. The rest is from [photographs of the south side](commons-123402574)"
+      },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },

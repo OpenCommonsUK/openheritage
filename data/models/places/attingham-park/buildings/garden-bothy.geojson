@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-2.67158448, 52.6896554]},
   "properties": {
     "name": "The Bothy",
-    "how": "Its size and heights are measured by laser.",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The door, windows, dormer and mossy roof are from a photograph of [the side in its yard](commons-182381482).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -13,7 +13,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The southern half, the back and the ends, which are drawn without windows. The rest is from photographs"
+        "note": "The southern half, the back and the ends, which are drawn without windows. The rest is from [a photograph of the side in its yard](commons-182381482)"
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },

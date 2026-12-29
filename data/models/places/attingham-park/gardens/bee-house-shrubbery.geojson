@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "format": 1,
   "id": "bee-house-shrubbery",
-  "how": "The trees and bushes stand close behind the bee house in photographs. How far back they reach is a guess.",
+  "how": "The trees and bushes stand close behind the bee house in [a photograph of the lawn](commons-133655778). How far back they reach is a guess.",
   "evidence": {
     "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

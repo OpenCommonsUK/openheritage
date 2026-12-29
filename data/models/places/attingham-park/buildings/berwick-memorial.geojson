@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-2.65854943, 52.6900561]},
   "properties": {
     "name": "Berwick Memorial",
-    "how": "Its place and height are measured by laser, and its shape from a photograph.",
+    "how": "Its place and height are measured by [laser](environment-agency-lidar), and its shape is from [a photograph of the memorial among its bushes](commons-126827523).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},

@@ -4,7 +4,7 @@
   "id": "mansion-lawns",
   "drawn_as_in": "2008",
   "keeps_trees": true,
-  "how": "The middle of each drive is from OpenStreetMap. The oval lawn is where the laser survey shows it. How wide the drives are, the round forecourt and the shrubs in the courtyard are from an aerial photograph.",
+  "how": "The middle of each drive is from OpenStreetMap. The oval lawn is where the [laser survey](environment-agency-lidar) shows it. How wide the drives are, the round forecourt and the shrubs in the courtyard are from [a photograph from the air](commons-5037311).",
   "evidence": {
     "outline": {"basis": "guess", "note": "The lawns run on into the park, so the edge is only where the drawing ends"},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]},

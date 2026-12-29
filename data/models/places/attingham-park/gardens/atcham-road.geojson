@@ -3,7 +3,7 @@
   "format": 1,
   "id": "atcham-road",
   "keeps_trees": true,
-  "how": "The edges of the road, the drive and the grass between them are where the laser survey shows them, because tarmac is dark to a laser and grass is bright. What they are made of is from photographs.",
+  "how": "The edges of the road, the drive and the grass between them are where the [laser survey](environment-agency-lidar) shows them, because tarmac is dark to a laser and grass is bright. What they are made of is from photographs of [the road in front of the gateway](commons-196865112) and [the verge](commons-148906122).",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

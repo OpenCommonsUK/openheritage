@@ -12,7 +12,7 @@
         "listing": ["NHLE 1001114"],
         "start_date": "1769",
         "description": "Humphry Repton came in 1797, and his Red Book for Attingham shows the park as it was and as it might be. He let the River Tern be seen from the house, so that the lawn seems to run down to the water among great trees. Thomas Leggett had laid out the first park for the old house in 1769 to 1774.",
-        "how": "The ground and the trees are measured by laser.",
+        "how": "The ground and the trees are measured by [laser](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -32,7 +32,7 @@
         "name": "Lawns and Drives",
         "group": "Gardens",
         "description": "Gravel drives meet in a round forecourt at the front steps, with mown grass between them. Behind the house, the drive goes round an oval lawn.",
-        "how": "The drives and the oval lawn are from OpenStreetMap, and their widths from an aerial photograph.",
+        "how": "The drives and the oval lawn are from OpenStreetMap, and their widths from [a photograph from the air](commons-5037311).",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
         "photos": ["commons-5037311"],
         "label_height": 2,
@@ -50,7 +50,7 @@
         "listing": ["NHLE 1366932"],
         "start_date": "1783/1785~",
         "description": "The kitchen garden was walled in brick when the house was built, and still grows food for the cafe. Paths cross at a round dipping pool, where gardeners filled their cans. After the war it was a football pitch and a plantation of Christmas trees, and it has been brought back since 2008.",
-        "how": "Beds, paths, grass and trained fruit are traced from the laser survey, which shows them clearly. What grows in each bed is a guess, so treat it as typical planting and not a record.",
+        "how": "Beds, paths, grass and trained fruit are traced from the [laser survey](environment-agency-lidar), which shows them clearly. What grows in each bed is a guess, so treat it as typical planting and not a record.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
@@ -71,7 +71,7 @@
         "name": "Greenhouse Yard",
         "group": "Gardens",
         "description": "A sheltered yard on the east side of the walled garden, with the greenhouse in the middle, flower beds round it and a lawn.",
-        "how": "The beds, the lawn and the gravel are traced from the laser survey. The flower bed and the peonies are from a photograph, and what grows in the other beds is typical.",
+        "how": "The beds, the lawn and the gravel are traced from the [laser survey](environment-agency-lidar). The flower bed and the peonies are from [a photograph of the greenhouse](commons-144455886), and what grows in the other beds is typical.",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -91,7 +91,7 @@
         "group": "Gardens",
         "osm": "w48502016",
         "description": "About 160 apple trees of 37 kinds, for cooking and for eating, stand in the grass on the north side of the walled garden. The cafe uses the fruit.",
-        "how": "Where each tree stands is from OpenStreetMap, and its height from the laser survey.",
+        "how": "Where each tree stands is from OpenStreetMap, and its height from the [laser survey](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -111,7 +111,7 @@
         "group": "Gardens",
         "osm": "w52502460",
         "description": "A group of tall cedars beside the River Tern, on the Mile Walk north of the mansion.",
-        "how": "Heights and spreads are measured by laser.",
+        "how": "Heights and spreads are measured by [laser](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -131,7 +131,7 @@
         "group": "Gardens",
         "osm": "w56699695",
         "description": "A line of trees on the walk to the walled garden.",
-        "how": "Heights and spreads are measured by laser.",
+        "how": "Heights and spreads are measured by [laser](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -151,7 +151,7 @@
         "group": "Landscape",
         "osm": "w53357797",
         "description": "About 180 fallow deer live in the park on the far side of the River Tern, among oaks that were old when the house was built. The park is a Site of Special Scientific Interest for the insects that live in its ancient trees.",
-        "how": "The ground and the trees are measured by laser. The deer are not drawn.",
+        "how": "The ground and the trees are measured by [laser](environment-agency-lidar). The deer are not drawn.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -171,7 +171,7 @@
         "group": "Landscape",
         "osm": "n14395910073",
         "description": "An oak of about 650 years, which was already ancient when Humphry Repton planned the park.",
-        "how": "Its height and spread are measured by laser.",
+        "how": "Its height and spread are measured by [laser](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -192,7 +192,7 @@
         "osm": "r3671728",
         "wikidata": "Q3321333",
         "description": "The river runs through the middle of the park, over a weir below the mansion, and joins the Severn just south of the main road.",
-        "how": "The banks and the levels of the water are measured by laser.",
+        "how": "The banks and the levels of the water are measured by [laser](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -211,7 +211,7 @@
         "name": "Memorial Clearing",
         "group": "Gardens",
         "description": "A small lawn in the woods, with rhododendrons round the Berwick Memorial.",
-        "how": "The place and height of the bushes are measured by laser. A photograph shows what most of them are.",
+        "how": "The place and height of the bushes are measured by [laser](environment-agency-lidar). [A photograph of the memorial](commons-126827523) shows what most of them are.",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -230,7 +230,7 @@
         "name": "Bee House shrubbery",
         "group": "Gardens",
         "description": "The tall bushes that shelter the back of the bee house.",
-        "how": "Photographs show the bushes close behind the bee house. What kind they are, and how far they reach, is a guess.",
+        "how": "[A photograph of the lawn](commons-133655778) shows the bushes close behind the bee house. What kind they are, and how far they reach, is a guess.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How far the bushes reach"},
@@ -249,7 +249,7 @@
         "name": "Ice House laurels",
         "group": "Gardens",
         "description": "Evergreen bushes that cover the mound of the ice house and hide its door from the lawn.",
-        "how": "A photograph shows laurels and other bushes on the mound. How far they reach is a guess.",
+        "how": "[A photograph of the entrance](commons-106082441) shows laurels and other bushes on the mound. How far they reach is a guess.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How far the bushes reach"},
@@ -268,7 +268,7 @@
         "name": "Mytton and Mermaid front garden",
         "group": "Gardens",
         "description": "A mixed border of bushes and flowers between the hotel's terrace and the road.",
-        "how": "A photograph shows the border. How deep it is, and what stands where, is a guess.",
+        "how": "[A photograph from the road](commons-163540034) shows the border. How deep it is, and what stands where, is a guess.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How deep the border is"},
@@ -287,7 +287,7 @@
         "name": "Footbridge thickets",
         "group": "Gardens",
         "description": "The bushes along both banks of the Tern, beside the footbridge.",
-        "how": "A photograph shows thick bushes on both banks. Where each stands is a guess.",
+        "how": "[A photograph of the bridge](commons-126827236) shows thick bushes on both banks. Where each stands is a guess.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the bushes stand"},
@@ -306,7 +306,7 @@
         "name": "Longner Lodge garden",
         "group": "Gardens",
         "description": "The small garden between the lodge and its curved wall, seen from the drive.",
-        "how": "A photograph shows the bushes. Where exactly they stand, and what kind they are, is a guess.",
+        "how": "[A photograph from the road](commons-66262458) shows the bushes. Where exactly they stand, and what kind they are, is a guess.",
         "evidence": {
           "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
           "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the bushes stand"},
@@ -325,7 +325,7 @@
         "name": "Stable Yard",
         "group": "Buildings",
         "description": "The yard in the middle of the stable block, where the cafe's tables stand.",
-        "how": "Its size is measured by laser, and its smooth surface is from photographs.",
+        "how": "Its size is measured by [laser](environment-agency-lidar), and its smooth surface is from photographs of [the archway](commons-159593160) and [the arcade](commons-164051046).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -344,7 +344,7 @@
         "name": "Road through Atcham",
         "group": "Landscape",
         "description": "The road from Shrewsbury, which runs past the Mytton and Mermaid to the great gateway of the park.",
-        "how": "The edges of the road and the drive are where the laser survey shows them. What they are made of is from photographs.",
+        "how": "The edges of the road and the drive are where the [laser survey](environment-agency-lidar) shows them. What they are made of is from photographs of [the road in front of the gateway](commons-196865112) and [the verge](commons-148906122).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -363,7 +363,7 @@
         "name": "Courtyard drive",
         "group": "Landscape",
         "description": "The drive that comes through the trees to the clock gateway, at the back of the mansion.",
-        "how": "Its edges are where the laser survey shows them, and its dark surface is from a photograph.",
+        "how": "Its edges are where the [laser survey](environment-agency-lidar) shows them, and its dark surface is from [a photograph of the gateway](commons-196865147).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -382,7 +382,7 @@
         "name": "Stables drive",
         "group": "Landscape",
         "description": "The wide drive along the north side of the stables.",
-        "how": "Its edges are where the laser survey shows them, and what it is made of is from a photograph.",
+        "how": "Its edges are where the [laser survey](environment-agency-lidar) shows them, and what it is made of is from [a photograph of the drive](commons-148904511).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -401,7 +401,7 @@
         "name": "Road past Tern Lodge",
         "group": "Landscape",
         "description": "The road from Shrewsbury to Atcham, where it passes the park's old entrance.",
-        "how": "Beside the lodge its edges are where the laser survey shows them. Beyond, its width is a guess. Its surface is from a photograph.",
+        "how": "Beside the lodge its edges are where the [laser survey](environment-agency-lidar) shows them. Beyond, its width is a guess. Its surface is from [a photograph of the lodge](commons-145051070).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -420,7 +420,7 @@
         "name": "Longner Lodge drive",
         "group": "Landscape",
         "description": "The start of the drive to Longner Hall, between two stone piers.",
-        "how": "Its edges are where the laser survey shows them, and its surface is from a photograph.",
+        "how": "Its edges are where the [laser survey](environment-agency-lidar) shows them, and its surface is from [a photograph from the road](commons-66262458).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -439,7 +439,7 @@
         "name": "Bothy yard",
         "group": "Landscape",
         "description": "The gravel yard between the bothy and the garden wall.",
-        "how": "Its edges are where the laser survey shows them, and its surface is from a photograph.",
+        "how": "Its edges are where the [laser survey](environment-agency-lidar) shows them, and its surface is from [a photograph of the yard](commons-182381482).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -458,7 +458,7 @@
         "name": "St Eata's churchyard",
         "group": "Gardens",
         "description": "Old gravestones, yews and a carved tomb stand round the paths to the church.",
-        "how": "The paths are from OpenStreetMap, moved up to 1.5 m to where a photograph shows them. Most of the headstones are a guess.",
+        "how": "The paths are from OpenStreetMap, moved up to 1.5 m to where [a photograph of the side with the porch](commons-132813792) shows them. Most of the headstones are a guess.",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

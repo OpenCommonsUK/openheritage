@@ -8,7 +8,7 @@
     "group": "Gardens",
     "listing": ["NHLE 1055095"],
     "description": "A brick chamber under a mound beside the river, where ice cut in winter kept into the summer. A sunk path leads to its arched door.",
-    "how": "The place of the entrance and the mound are measured by laser. The arch, gate and walls are from a photograph. The chamber isn't drawn. The path in front is deeper than the map's ground can show, so the entrance is set 1.25 m higher than it is, with banks of earth drawn round it.",
+    "how": "The place of the entrance and the mound are measured by [laser](environment-agency-lidar). The arch, gate and walls are from [a photograph of the entrance](commons-106082441). The chamber isn't drawn. The path in front is deeper than the map's ground can show, so the entrance is set 1.25 m higher than it is, with banks of earth drawn round it.",
     "photos": ["commons-106082441"],
     "view": {"center": [-2.6652844, 52.68491013], "zoom": 20.6, "pitch": 66, "bearing": 172},
     "evidence": {
@@ -22,7 +22,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "Which way the entrance faces, worked out from the dip in the ground. The rest is from the photograph"
+        "note": "Which way the entrance faces, worked out from the dip in the ground. The rest is from [the photograph of the entrance](commons-106082441)"
       },
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },

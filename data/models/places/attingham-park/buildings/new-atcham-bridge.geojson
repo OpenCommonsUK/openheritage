@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-2.68124035, 52.679776]},
   "properties": {
     "name": "New Atcham Bridge",
-    "how": "Its size and heights are measured by laser.",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The arches, the balustrade and the coat of arms are from [a black and white photograph](commons-126918172).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -13,7 +13,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The solid ends on the banks, and the shapes in the coat of arms. The rest is from photographs"
+        "note": "The solid ends on the banks, and the shapes in the coat of arms. The rest is from [the photograph of the middle](commons-126918172)"
       },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}

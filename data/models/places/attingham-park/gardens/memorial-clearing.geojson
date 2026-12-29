@@ -3,7 +3,7 @@
   "format": 1,
   "id": "memorial-clearing",
   "drawn_as_in": "2019",
-  "how": "Where the bushes stand, and how high they are, is from the laser survey. A photograph shows that most are rhododendrons.",
+  "how": "Where the bushes stand, and how high they are, is from the [laser survey](environment-agency-lidar). [A photograph of the memorial](commons-126827523) shows that most are rhododendrons.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

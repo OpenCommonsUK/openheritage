@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-2.66288333, 52.69411421]},
   "properties": {
     "name": "Suspension Footbridge",
-    "how": "The walkway's line, width and curve are measured by laser. The towers, cables and railings are measured from a photograph.",
+    "how": "The walkway's line, width and curve are measured by [laser](environment-agency-lidar). The towers, cables and railings are measured from [a photograph of the near end](commons-126827236).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -13,7 +13,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The far end, drawn like the near one, and where the cables meet the walkway. The rest is from photographs"
+        "note": "The far end, drawn like the near one, and where the cables meet the walkway. The rest is from [a photograph of the near end](commons-126827236)"
       },
       "description": {"basis": "recorded", "sources": ["openstreetmap"]}
     },

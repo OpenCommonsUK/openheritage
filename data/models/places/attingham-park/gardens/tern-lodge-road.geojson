@@ -3,7 +3,7 @@
   "format": 1,
   "id": "tern-lodge-road",
   "keeps_trees": true,
-  "how": "Beside Tern Lodge, the edges are where the laser survey shows them, because tarmac is dark to a laser and grass is bright. From there to the Tern Bridge and beyond it, the middle of the road is from OpenStreetMap, and its width is a guess. The surface is from a photograph.",
+  "how": "Beside Tern Lodge, the edges are where the [laser survey](environment-agency-lidar) shows them, because tarmac is dark to a laser and grass is bright. From there to the Tern Bridge and beyond it, the middle of the road is from OpenStreetMap, and its width is a guess. The surface is from [a photograph of the lodge](commons-145051070).",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

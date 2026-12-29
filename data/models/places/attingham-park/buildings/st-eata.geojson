@@ -10,7 +10,7 @@
     "building": "church",
     "amenity": "place_of_worship",
     "ele": 48.0,
-    "how": "Shape and heights from the laser survey.",
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The windows, the porch and the red stone are from photographs of [the side with the porch](commons-132813792), [the tower](commons-153160645) and [the other side, with the clock](commons-134472744).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -18,7 +18,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The east end, and where most of the gravestones stand. The rest is from photographs"
+        "note": "The east end, and where most of the gravestones stand. The rest is from [photographs of its sides](commons-132813792)"
       },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}

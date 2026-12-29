@@ -3,7 +3,7 @@
   "format": 1,
   "id": "greenhouse-yard",
   "drawn_as_in": "2019",
-  "how": "The beds, the lawn and the gravel are traced from the brightness of the laser survey, which shows them clearly. The flower bed and the peonies are planted from a photograph.",
+  "how": "The beds, the lawn and the gravel are traced from the brightness of the [laser survey](environment-agency-lidar), which shows them clearly. The flower bed and the peonies are planted from [a photograph of the greenhouse](commons-144455886).",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

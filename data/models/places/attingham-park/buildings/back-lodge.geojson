@@ -12,13 +12,13 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The back and the sides, and where the garden wall stands. The rest is from photographs"
+        "note": "The back and the sides, and where the garden wall stands. The rest is from [a photograph of the front](commons-133660759)"
       },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "ele": 53.2,
-    "how": "Its size and heights are measured by laser.",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The door, windows, battlements and garden wall are from a photograph of [its front](commons-133660759).",
     "group": "Buildings",
     "listing": ["NHLE 1176888"],
     "start_date": "1796/1799",

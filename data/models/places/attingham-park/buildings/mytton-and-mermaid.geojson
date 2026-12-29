@@ -9,12 +9,16 @@
     "building": "retail",
     "amenity": "restaurant",
     "ele": 47.4,
-    "how": "Shape and heights from the laser survey.",
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The windows, door and brick are from photographs of [the front from the road](commons-163540034) and [the front from its lawn](commons-66304126).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sides and the back. The rest is from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides and the back. The rest is from [photographs of the front](commons-163540034)"
+      },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },

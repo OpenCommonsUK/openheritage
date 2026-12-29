@@ -8,7 +8,7 @@
     "osm": "r385197",
     "building": "yes",
     "ele": 53.8,
-    "how": "Shape and heights from the laser survey.",
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The rest is from photographs of [the yard with its archway](commons-159593160), [the arcade in the yard](commons-164051046) and [the stone pavilion by the drive](commons-148904511).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -16,7 +16,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The south, north and east outsides, which are drawn without windows, and the southern half of the west front, drawn like the northern half. The rest is from photographs"
+        "note": "The south, north and east outsides, which are drawn without windows, and the southern half of the west front, drawn like the northern half. The rest is from [photographs of the yard](commons-164051046)"
       },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}

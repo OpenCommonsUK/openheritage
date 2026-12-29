@@ -9,12 +9,16 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the ends. The rest is from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The back and the ends. The rest is from [photographs of the front](commons-156588082)"
+      },
       "description": {"basis": "recorded", "sources": ["wikipedia", "interview-bees-and-bras"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "ele": 57.2,
-    "how": "Its size and heights are measured by laser.",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The lattice and the slate roof are from photographs of [its front in winter](commons-156588082) and [the lawn with its two benches](commons-133655778).",
     "group": "Gardens",
     "listing": ["NHLE 1176873"],
     "start_date": "1805~",

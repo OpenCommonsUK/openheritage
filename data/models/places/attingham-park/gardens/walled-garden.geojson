@@ -3,7 +3,7 @@
   "format": 1,
   "id": "walled-garden",
   "drawn_as_in": "2019",
-  "how": "Beds, paths, grass and rows of trained fruit are traced from the brightness and heights of the laser survey, which shows them clearly. What grows in each bed is typical of a kitchen garden, and not a record.",
+  "how": "Beds, paths, grass and rows of trained fruit are traced from the brightness and heights of the [laser survey](environment-agency-lidar), which shows them clearly. What grows in each bed is typical of a kitchen garden, and not a record.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "typical"},

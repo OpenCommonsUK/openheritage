@@ -3,7 +3,7 @@
   "format": 1,
   "id": "churchyard",
   "keeps_trees": true,
-  "how": "The paths are from OpenStreetMap, moved up to 1.5 m to where a photograph shows them.",
+  "how": "The paths are from OpenStreetMap, moved up to 1.5 m to where [a photograph of the side with the porch](commons-132813792) shows them.",
   "evidence": {
     "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

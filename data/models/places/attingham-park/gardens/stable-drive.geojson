@@ -3,7 +3,7 @@
   "format": 1,
   "id": "stable-drive",
   "keeps_trees": true,
-  "how": "The edges of the drive and the yard beside it are where the laser survey shows them. The pale drive and the grey tarmac are from a photograph.",
+  "how": "The edges of the drive and the yard beside it are where the [laser survey](environment-agency-lidar) shows them. The pale drive and the grey tarmac are from [a photograph of the drive](commons-148904511).",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},

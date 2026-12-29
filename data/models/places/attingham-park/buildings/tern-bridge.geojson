@@ -5,12 +5,16 @@
   "geometry": {"type": "Point", "coordinates": [-2.66334088, 52.67966919]},
   "properties": {
     "name": "Tern Bridge",
-    "how": "Its size and heights are measured by laser.",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The arch, the balustrade and the stone are from photographs [from the river](commons-105345119) and [from under the arch](commons-163352802).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side, drawn like the south. The rest is from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The north side, drawn like the south. The rest is from [photographs of the south side](commons-105345119)"
+      },
       "description": {"basis": "recorded", "sources": ["wikipedia"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },

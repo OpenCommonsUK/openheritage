@@ -3,7 +3,7 @@
   "format": 1,
   "id": "north-drive",
   "keeps_trees": true,
-  "how": "The edges of the drive are where the laser survey shows them. Its dark surface is from a photograph.",
+  "how": "The edges of the drive are where the [laser survey](environment-agency-lidar) shows them. Its dark surface is from [a photograph of the gateway](commons-196865147).",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
