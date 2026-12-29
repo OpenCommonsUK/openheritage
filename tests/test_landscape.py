@@ -367,6 +367,16 @@ def _coarse(path, places, ways, **more):
     return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1, **more)
 
 
+def test_beyond_the_coast_the_gaps_in_a_survey_are_under_the_sea(tmp_path):
+    pytest.importorskip("scipy")
+    coast = [((0, 1, 2), {"natural": "coastline"})]  # land is on the left of a coast, so to the north of this one
+    natural, plain = _coarse(tmp_path / "osm.json", [(-5, 50), (120, 40), (205, 50)], coast)
+    assert np.array_equal(plain, natural)  # a place that has no sea
+    _, wet = _coarse(tmp_path / "osm.json", [(-5, 50), (120, 40), (205, 50)], coast, sea=1.2)
+    assert np.array_equal(wet[:47], natural[:47]) and natural[63].min() > 8
+    assert wet[63:].max() < 1.2
+
+
 def test_the_ground_is_banked_up_to_a_railway_bridge_whose_height_is_known(tmp_path):
     pytest.importorskip("scipy")
     line = [(5, 50), (100, 50), (150, 50), (195, 50)]
