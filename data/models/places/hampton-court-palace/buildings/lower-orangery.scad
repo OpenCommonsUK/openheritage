@@ -42,8 +42,6 @@ material("paving") hull() {
 for (i = [0 : 38]) let (x = -26.2 + i * 1.38, s = 0.62 + 0.2 * sin(i * 131)) if (i % 5 == 2)
   material("hedge") translate([x, -17.1, 0]) turned([[0.5, 0], [0.52, 0.3], [0.3, 1.2], [0.05, 1.9]], 8);
   else for (k = [0 : 2]) material((i + k) % 3 == 0 ? "hedge" : "rough-turf") translate([x + 0.35 * cos(k * 120 + i * 40), -17 + 0.3 * sin(k * 120 + i * 40), 0.45 + 0.15 * k]) rotate(i * 37) scale([s, s, s * 0.85]) sphere(1, $fn = 7);
-// Climbers cover the walls at the west end
-material("hedge") for (i = [0 : 8]) translate([-30.6 + 0.2 * sin(i * 90), -20 + i * 2.1, 0]) scale([0.9, 1.5, 1]) turned([[0.9, -0.3], [1, 1.2], [0.85, 3 + 0.5 * sin(i * 77)], [0.3, 3.9 + 0.5 * sin(i * 77)]], 8);
 material("lead") {
   box([-14.1, 3.7, 8.1], [14.7, 5.9, 8.3]);
   for (i = [2 : 4 : 18]) translate([-HALF[0] + i * step + 0.2, -HALF[1] - 0.08, 0]) cylinder(r = 0.06, h = EAVES - 0.4, $fn = 6);

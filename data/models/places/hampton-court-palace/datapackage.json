@@ -64,7 +64,8 @@
       "used_for": "The Royal Kitchen Garden",
       "license": "facts-only",
       "accessed": "2026-12-28"
-    }
+    },
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2026-12-29"}
   ],
   "resources": [
     {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},

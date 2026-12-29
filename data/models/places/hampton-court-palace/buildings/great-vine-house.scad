@@ -17,6 +17,7 @@ material("brick") {
   box([LONG[0], FRONT, -0.5], [LONG[1], FRONT + 0.25, 0.6]);
   box([LONG[0], BACK - 0.3, -0.5], [LONG[1], BACK, HIGH + 0.1]);
 }
+material("cream-paint") box([LONG[0], BACK - 0.34, -0.3], [LONG[1], BACK - 0.29, HIGH - 0.1]);
 step = (LONG[1] - LONG[0]) / BAYS;
 angle = atan((HIGH - LOW) / (BACK - FRONT));
 SLOPE = (BACK - FRONT) / cos(angle);
@@ -31,12 +32,20 @@ material("dark-timber") {
   roof(0.3) for (i = [0 : 2 * BAYS - 2]) translate([LONG[0] + 0.7 + i * step / 2, 0, 0]) box([-0.025, 0.4, -0.025], [0.025, SLOPE - 0.4, 0.025]);
 }
 module leaf(size) linear_extrude(0.02) polygon([for (a = [0 : 60 : 300]) size * (a % 120 == 0 ? 1.1 : 0.72) * [cos(a), sin(a)]]);
-// The mass of leaves and rods behind them
-material("hedge") roof(0.5) for (i = [0 : 13], j = [0 : 4]) translate([LONG[0] + 0.4 + i * 1.45, 0.45 + j * 1.3, 0.05 * sin(i * 90 + j * 130)]) rotate([5 * sin(i * 77 + j * 50), 5 * cos(i * 60), 0])
-  linear_extrude(0.03) polygon([[0, 0.1], [0.5, 0], [0.9, 0.12], [1.4, 0], [1.5, 0.5], [1.38, 0.8], [1.45, 1.25], [0.9, 1.3], [0.6, 1.15], [0.2, 1.28], [0, 0.9], [0.1, 0.5]]);
-for (kind = [0, 1]) material(kind == 0 ? "hedge" : "rough-turf") roof(0.3) for (i = [0 : 63], j = [0 : 15]) let (k = 3 * (i * 17 + j) % 290)
-  if ((i * 5 + j * 3) % 7 < 4 == (kind == 0) && r[k + 3] > -0.75)
-    translate([LONG[0] + 0.45 + i * 0.315 + 0.15 * r[k + 1], 0.75 + j * (SLOPE - 1.3) / 15 + 0.15 * r[k + 2], 0.1 * r[k + 1]]) rotate([34 * r[k + 2], 34 * r[k], 90 * r[k + 1]]) leaf(0.23 + 0.06 * r[k]);
+// The mass of leaves, with gaps that the light comes through. It also hangs down inside the front.
+module mass(k) linear_extrude(0.03) polygon([for (a = [0 : 36 : 324]) (0.5 + 0.16 * sin(a * 3 + k * 50) + 0.08 * sin(a * 5 + k * 91)) * [1.15 * cos(a), sin(a)]]);
+for (kind = [0, 1]) material(kind == 0 ? "hedge" : "rough-turf") {
+  roof(0.42) for (i = [0 : 22], j = [0 : 7]) if ((i + 2 * j) % 3 == 0 != (kind == 0)) let (k = i * 8 + j)
+    translate([LONG[0] + 0.55 + i * 0.89, 0.6 + j * 0.85, 0.12 * r[k]]) rotate([14 * r[k + 1], 14 * r[k + 2], 0]) mass(k);
+  for (i = [0 : 22]) if (i % 3 == 0 != (kind == 0)) translate([LONG[0] + 0.55 + i * 0.89, FRONT + 0.4, 1.25 + 0.2 * r[i]]) rotate([90 + 10 * r[i + 30], 0, 0]) mass(i);
+}
+// Single leaves over and under it
+for (kind = [0, 1]) material(kind == 0 ? "hedge" : "rough-turf") for (i = [0 : 59], j = [0 : 13]) let (k = 3 * (i * 17 + j) % 290)
+  if ((i * 5 + j * 3) % 7 < 3 == (kind == 0) && r[k + 3] > -0.75) roof((i + j) % 2 == 0 ? 0.28 : 0.6)
+    translate([LONG[0] + 0.45 + i * 0.335 + 0.15 * r[k + 1], 0.6 + j * (SLOPE - 1.1) / 13 + 0.15 * r[k + 2], 0.1 * r[k + 1]]) rotate([38 * r[k + 2], 38 * r[k], 90 * r[k + 1]]) leaf(0.22 + 0.05 * r[k]);
+// Bare brown rods wind along below the leaves
+material("dark-timber") roof(0.72) for (m = [0 : 6], i = [0 : 8]) let (y = 0.8 + m * 0.85) hull() for (e = [0, 1])
+  translate([LONG[0] + 0.8 + (i + e) * 2.1, y + 0.3 * sin((i + e) * 113 + m * 70), 0.1 * sin((i + e) * 83 + m * 50)]) cube(0.035 + 0.005 * i);
 // Black grapes hang below them
 material("maroon-paint") for (i = [0 : 25], j = [0 : 3]) let (k = (i * 13 + j * 5) % 880, y = FRONT + 1.4 + j * 1.35 + 0.4 * r[k])
   translate([LONG[0] + 0.9 + i * 0.75 + 0.3 * r[k + 1], y, LOW + (y - FRONT) * tan(angle) - 0.6]) turned([[0.01, 0], [0.05, 0.11], [0.07, 0.2], [0.03, 0.26]], 5);

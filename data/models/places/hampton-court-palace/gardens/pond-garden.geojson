@@ -178,10 +178,10 @@
     },
     {
       "type": "Feature",
-      "id": "large-bed-1",
+      "id": "large-bed-1-a",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33816851, 51.40277379], [-0.33816612, 51.40278266], [-0.33849491, 51.40281744], [-0.33849731, 51.40280857], [-0.33816851, 51.40277379]]]
+        "coordinates": [[[-0.33816851, 51.40277379], [-0.33816612, 51.40278266], [-0.33831346, 51.40279825], [-0.33831585, 51.40278938], [-0.33816851, 51.40277379]]]
       },
       "properties": {
         "kind": "bed",
@@ -197,10 +197,48 @@
     },
     {
       "type": "Feature",
-      "id": "large-bed-2",
+      "id": "large-bed-1-b",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33825, 51.40247239], [-0.33824281, 51.40249898], [-0.3385716, 51.40253376], [-0.33857879, 51.40250717], [-0.33825, 51.40247239]]]
+        "coordinates": [[[-0.33834566, 51.40279253], [-0.33834327, 51.4028014], [-0.33849492, 51.40281744], [-0.3384973, 51.40280857], [-0.33834566, 51.40279253]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "large-bed-2-a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33825, 51.40247239], [-0.33824281, 51.40249898], [-0.33839026, 51.40251458], [-0.33839745, 51.40248799], [-0.33825, 51.40247239]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "dianthus"},
+          {"plant": "canna", "height": 0.9},
+          {"plant": "sage", "height": 0.35}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "large-bed-2-b",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33842727, 51.40249114], [-0.33842008, 51.40251773], [-0.3385716, 51.40253376], [-0.33857879, 51.40250717], [-0.33842727, 51.40249114]]]
       },
       "properties": {
         "kind": "bed",
@@ -254,10 +292,10 @@
     },
     {
       "type": "Feature",
-      "id": "large-inner-bed-1",
+      "id": "large-inner-bed-1-a",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33825908, 51.40275693], [-0.33825644, 51.40276668], [-0.33841659, 51.40278362], [-0.33841923, 51.40277387], [-0.33825908, 51.40275693]]]
+        "coordinates": [[[-0.33825908, 51.40275693], [-0.33825644, 51.40276668], [-0.3383202, 51.40277342], [-0.33832284, 51.40276367], [-0.33825908, 51.40275693]]]
       },
       "properties": {
         "kind": "bed",
@@ -272,10 +310,46 @@
     },
     {
       "type": "Feature",
-      "id": "large-inner-bed-2",
+      "id": "large-inner-bed-1-b",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33831995, 51.40253176], [-0.33831732, 51.40254152], [-0.33847746, 51.40255846], [-0.3384801, 51.4025487], [-0.33831995, 51.40253176]]]
+        "coordinates": [[[-0.33835265, 51.40276683], [-0.33835001, 51.40277658], [-0.33841659, 51.40278362], [-0.33841923, 51.40277387], [-0.33835265, 51.40276683]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "dianthus"},
+          {"plant": "sage", "height": 0.35}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.45}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "large-inner-bed-2-a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33831995, 51.40253176], [-0.33831732, 51.40254152], [-0.3383811, 51.40254827], [-0.33838373, 51.40253851], [-0.33831995, 51.40253176]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "pelargonium", "share": 2, "height": 0.4},
+          {"plant": "begonia", "share": 2, "height": 0.35},
+          {"plant": "dianthus"},
+          {"plant": "sage", "height": 0.35}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.45}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "large-inner-bed-2-b",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33841354, 51.40254166], [-0.33841091, 51.40255142], [-0.33847747, 51.40255846], [-0.3384801, 51.4025487], [-0.33841354, 51.40254166]]]
       },
       "properties": {
         "kind": "bed",
