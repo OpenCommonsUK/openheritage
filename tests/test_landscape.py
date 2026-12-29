@@ -310,6 +310,19 @@ def test_no_reeds_grow_where_the_tide_comes_up_a_river(tmp_path, monkeypatch):
     assert features._reeds(job, osm, low, river)[1].min() >= 24
 
 
+def test_waves_that_stand_by_themselves_in_the_sea_are_not_islands():
+    from pipeline.landscape import laser
+
+    ground = np.full((200, 200), -2.0, "f4")  # the sea, 0.5 m lower than the shore in the pictures
+    ground[:, :40] = 10  # land
+    ground[95:105, 95:105] = -1.2  # a wave
+    ground[150:, 80:] = 0.1  # another flight, at high tide
+    ground[20:30, 100:110] = 4  # a breakwater
+    bed, _ = laser.under_the_sea(ground, ground, -1.5, 1)
+    assert bed[100, 100] < -3 and bed[190, 150] < -3
+    assert bed[25, 105] == 4 and (bed[:, :40] == 10).all()
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 
