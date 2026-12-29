@@ -5,15 +5,15 @@ use <openheritage-1.scad>
 // Metres. y runs north along the court and x runs east. The plan and the roofs are measured from the laser survey of 2017. The side
 // towards the garden follows a photograph. The west side is taken to have the same windows, which is an estimate.
 
-BRICK = "tudor-brick";
+BRICK = "old-brick";
 STONE = "ashlar";
-TILE = "clay-tile";
-TIMBER = "black-iron";       // black painted boards and posts
+TILE = "brown-clay-tile";
+TIMBER = "dark-timber";      // dark red painted boards and posts
 SOUTH = -22.6; NORTH = 14.2; WEST = -6.7; EAST = 7.3;
 EAVES = 9.6;
 BALCONY = 6.2;               // its floor, just under the windows
 BAYS = 11;
-BOARDS = 2.2;                // black boarding at the south end of the windows
+BOARDS = 2.2;                // boarding at the south end of the windows
 bay = (NORTH - SOUTH - BOARDS) / BAYS;
 
 house([WEST, SOUTH], [EAST, NORTH], EAVES, 14.3, BRICK, TILE, "y", hip = 6.5, overhang = 0.5);    // the court
@@ -54,9 +54,33 @@ house([-6.4, 14.4], [7.2, 22.6], 10.2, 11.4, BRICK, "lead", hip = 3);
 windows("e", 7.2, [[16, 1, 1, 0.9, 1.7, 1], [16, 3.9, 1, 0.9, 1.7, 1], [20.5, 1, 2, 1.5, 1.7, 1], [20.5, 3.9, 2, 1.5, 1.7, 1]]);
 house([-1.6, 22], [3.6, 24.8], 10, 10.8, BRICK, "lead", "y");
 material(BRICK) box([-0.5, 19, 9], [0.9, 20.7, 14.4]);
-house([-7.2, -28.4], [7.2, -22.4], 7.6, 8.7, BRICK, "lead");                // the lower block towards the palace
+block([-7.2, -28.4], [7.2, -22.4], 8.7, 7.6, "se");                       // the lower block towards the palace, with battlements
 house([1.8, -33], [6.4, -28], 7.2, 7.8, BRICK, "lead", "y");
 stand([7.2, -28.4], [7.2, -22.4]) for (x = [1.7, 4.3]) for (z = [0.9, 4.4]) translate([x, 0, z]) material("sash-window") box([-0.55, -0.03, 0], [0.55, 0.1, 1.9]);
+
+// A wall top with battlements, along the way from `from` to `to`, with the outside on the right. `low` is the bottom of
+// the parapet and `high` the top of its merlons.
+module battlements(from, to, low, high, thick = 0.45, merlon = 1.0, gap = 0.7, drop = 0.6, brick = BRICK) {
+  long = norm(to - from);
+  n = max(1, round((long - merlon) / (merlon + gap)));
+  step = (long - merlon) / n;
+  stand(from, to) {
+    material(brick) slab(thick) polygon([[0, low], [long, low], each [for (i = [n : -1 : 0]) let (a = i * step) each concat(
+      [[a + merlon, high]], [[a, high]], i > 0 ? [[a, high - drop], [a - step + merlon, high - drop]] : [])]]);
+    material(STONE) {
+      for (i = [0 : n]) box([i * step - 0.04, -0.06, high - 0.02], [i * step + merlon + 0.04, thick + 0.06, high + 0.1]);
+      box([0, -0.08, low - 0.02], [long, 0.02, low + 0.14]);
+    }
+  }
+}
+
+// A flat-topped brick block with battlements.
+module block(from, to, parapet, roof, sides = "senw", base = -0.5, brick = BRICK) {
+  material(brick) box([from[0], from[1], base], [to[0], to[1], roof - 0.05]);
+  material("lead") box([from[0] + 0.2, from[1] + 0.2, roof - 0.1], [to[0] - 0.2, to[1] - 0.2, roof]);
+  c = [[from[0], from[1]], [to[0], from[1]], [to[0], to[1]], [from[0], to[1]]];
+  for (i = [0 : 3]) if (len(search("senw"[i], sides)) > 0) battlements(c[i], c[(i + 1) % 4], roof - 0.1, parapet, brick = brick);
+}
 
 // What is on one wall. `side` is the way the wall faces and `at` where it stands. Each thing in `things` begins with its
 // middle along x or y and the height of its foot.

@@ -17,7 +17,8 @@
       "details": {"basis": "guess", "note": "The frame of the glasshouse", "sources": ["parks-and-gardens-uk", "wikipedia"]},
       "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
     },
-    "view": {"center": [-0.33922064, 51.40289051], "zoom": 19.2, "pitch": 58, "bearing": 15}
+    "view": {"center": [-0.33922064, 51.40289051], "zoom": 19.2, "pitch": 58, "bearing": 15},
+    "photos": ["commons-154243449"]
   },
   "model": {"file": "great-vine-house.scad", "turn": 37}
 }

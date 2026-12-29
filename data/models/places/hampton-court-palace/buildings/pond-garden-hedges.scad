@@ -31,6 +31,44 @@ KERBS = [
 STEPS = [[14.5, 1, -0.5, -0.95], [11.2, 1, -0.95, -1.4], [-14.4, -1, -0.95, -1.5], [-17.7, -1, -0.4, -0.95]];   // [y, which way they go down, top, foot]
 POTS = [[6.3, 9.5, -1], [20.3, 9.5, -1], [6.3, -4, -1], [20.3, -4, -1]];
 
+// The smaller garden: a yew hedge round a sunken floor of gravel, with low box round two beds of flowers and a lily pond
+SMALL = [[-17.1, -4.9], [-6.9, 17.9]];                // the middle of the yew hedge
+FLOOR = -1;
+BED = [[-2.88, -2.47], [-1.58, -2.47], [-1.01, -1.80], [1.01, -1.80], [1.58, -2.47], [2.88, -2.47], [2.88, -1.14], [2.30, 0.00], [2.88, 1.14], [2.88, 2.47], [1.58, 2.47], [1.01, 1.80], [-1.01, 1.80], [-1.58, 2.47], [-2.88, 2.47], [-2.88, 1.14], [-2.30, 0.00], [-2.88, -1.14]];
+LILIES = [-12, 6.6];
+material("hedge") {
+  translate([0, 0, FLOOR - 0.3]) linear_extrude(1.5) difference() {
+    translate(SMALL[0] - [0.45, 0.45]) square(SMALL[1] - SMALL[0] + [0.9, 0.9]);
+    translate(SMALL[0] + [0.45, 0.45]) square(SMALL[1] - SMALL[0] - [0.9, 0.9]);
+  }
+  for (x = [-15.7, -8.3], y = [[-3.9, 5.6], [7.6, 16.9]]) box([x - 0.35, y[0], FLOOR - 0.2], [x + 0.35, y[1], FLOOR + 0.42]);
+  for (y = [-0.2, 13.4]) translate([-12, y, FLOOR - 0.2]) linear_extrude(0.55) difference() {
+    offset(delta = 0.35) polygon(BED);
+    polygon(BED);
+  }
+}
+// Low brick walls in front of the outer hedges, and the way through at the south end between two brick piers
+material("old-brick") {
+  for (x = [-20.55, -2.95]) box([x, -9.5, -0.6], [x + 0.25, 18.6, 1]);
+  for (x = [[-20.5, -13.2], [-11, -2.8]]) box([x[0], -9.55, -0.6], [x[1], -9.3, 0.95]);
+  for (x = [-13.15, -11.05]) box([x - 0.25, -9.75, -0.6], [x + 0.25, -9.25, 1.35]);
+}
+material("weathered-stone") for (x = [-13.15, -11.05]) box([x - 0.3, -9.8, 1.33], [x + 0.3, -9.2, 1.43]);
+material("black-iron") {
+  for (x = [-12.85 : 0.14 : -11.3]) box([x, -9.52, 0], [x + 0.025, -9.48, 1.2]);
+  for (z = [0.1, 1.05]) box([-12.9, -9.53, z], [-11.3, -9.47, z + 0.05]);
+}
+translate([LILIES[0], LILIES[1], FLOOR]) {
+  material("weathered-stone") translate([0, 0, -0.3]) linear_extrude(0.36) difference() {
+    scale([2.5, 1.9]) circle(1, $fn = 28);
+    scale([2.2, 1.6]) circle(1, $fn = 28);
+  }
+  material("glass") translate([0, 0, -0.1]) linear_extrude(0.13) scale([2.25, 1.65]) circle(1, $fn = 28);
+  material("long-grass") for (a = [20 : 40 : 340]) translate([2.35 * cos(a), 1.75 * sin(a), 0]) scale([0.32, 0.32, 0.55]) sphere(1, $fn = 7);
+  material("iron") cylinder(r = 0.04, h = 0.75, $fn = 6);
+  material("white-water") translate([0, 0, 0.7]) cylinder(r1 = 0.02, r2 = 0.1, h = 0.55, $fn = 6);
+}
+
 for (h = HEDGES) translate([0, 0, h[3]]) material("hedge") hull() for (p = [h[0], h[1]]) {
   translate([p[0], p[1], -0.4]) rotate(22.5) cylinder(d = HEDGE, h = h[2] + 0.25, $fn = 8);
   translate([p[0], p[1], -0.4]) rotate(22.5) cylinder(d = HEDGE - 0.25, h = h[2] + 0.4, $fn = 8);

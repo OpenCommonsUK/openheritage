@@ -15,8 +15,21 @@ for (s = STATUES) translate(s) {
   material("cream-paint") translate([0, 0, 1.03]) rotate(90) figure(1.5);
 }
 translate(GRACES) {
-  pedestal(0.8, 1.2);
-  material("cream-paint") for (a = [0, 120, 240]) rotate(a) translate([0, -0.32, 1.18]) figure(1.75, a == 0);
+  // The Three Graces: dark metal figures back to back, on an ornate foot, a stone block and three wide steps with cut corners
+  material("ashlar") {
+    for (i = [0 : 2]) translate([0, 0, i * 0.27 - (i == 0 ? 0.4 : 0)]) linear_extrude(i == 0 ? 0.67 : 0.28) let (r = 2.4 - i * 0.5, k = 1.05 - i * 0.2)
+      polygon([[r, k - r], [r, r - k], [r - k, r], [k - r, r], [-r, r - k], [-r, k - r], [k - r, -r], [r - k, -r]]);
+    translate([0, 0, 0.8]) rotate(45) cylinder(r1 = 0.8, r2 = 0.72, h = 0.27, $fn = 4);
+  }
+  material("black-iron") translate([0, 0, 1.06]) {
+    rotate(22.5) turned([[0, 0], [0.6, 0], [0.62, 0.12], [0.45, 0.24], [0.4, 0.5], [0.52, 0.72], [0.54, 0.86], [0.6, 0.98], [0.6, 1.08], [0, 1.08]], 8);
+    for (a = [0 : 90 : 270]) rotate(a) {
+      limb([0.55, 0, 0.1], [0.42, 0, 0.45], 0.11, 0.07);
+      limb([0.42, 0, 0.45], [0.55, 0, 0.8], 0.07, 0.12);
+    }
+    translate([0, 0, 1.06]) turned([[0, 0], [0.44, 0], [0.42, 0.1], [0, 0.12]], 14);
+    for (a = [0, 120, 240]) rotate(a) translate([0, -0.24, 1.16]) figure(1.75);
+  }
 }
 for (b = BOWLS) translate([b[0], b[1], WATER]) {
   material("iron") turned([[0, -0.3], [0.3, -0.3], [0.62, 0], [0.8, 0.45], [0.74, 0.45], [0.55, 0.3], [0, 0.3]], 16);

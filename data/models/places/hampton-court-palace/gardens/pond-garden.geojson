@@ -3,7 +3,7 @@
   "format": 1,
   "id": "pond-garden",
   "drawn_as_in": "2017",
-  "how": "The beds, lawns and paths are traced from the height and brightness of the laser survey. The flowers are a likely mixture for summer bedding.",
+  "how": "The beds, lawns and paths are traced from the height and brightness of the laser survey. In the smaller half, a photograph gives the shapes of the beds and what grows in them. The flowers in the larger half are a likely mixture for summer bedding.",
   "evidence": {
     "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
     "surface": {"basis": "typical"},
@@ -23,56 +23,120 @@
     },
     {
       "type": "Feature",
-      "id": "small-path-1",
+      "id": "small-gravel",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33854413, 51.40286185], [-0.33853287, 51.40290352], [-0.33878514, 51.4029302], [-0.3387964, 51.40288854], [-0.33854413, 51.40286185]]]
+        "coordinates": [[[-0.33866752, 51.40266427], [-0.33861528, 51.40285752], [-0.33874566, 51.40287132], [-0.3387979, 51.40267806], [-0.33866752, 51.40266427]]]
       },
-      "properties": {"kind": "path", "surface": "paving_stones"}
+      "properties": {"kind": "path", "surface": "gravel"}
     },
     {
       "type": "Feature",
-      "id": "small-path-2",
+      "id": "small-terrace",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33861243, 51.40260921], [-0.33860141, 51.40264998], [-0.33885367, 51.40267667], [-0.3388647, 51.40263589], [-0.33861243, 51.40260921]]]
+        "coordinates": [[[-0.33854697, 51.40286215], [-0.33853666, 51.40290027], [-0.33878609, 51.40292666], [-0.3387964, 51.40288854], [-0.33854697, 51.40286215]]]
       },
-      "properties": {"kind": "path", "surface": "paving_stones"}
+      "properties": {"kind": "path", "surface": "gravel"}
     },
     {
       "type": "Feature",
-      "id": "small-path-3",
+      "id": "small-walk-west",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33881399, 51.40267247], [-0.33875672, 51.40288434], [-0.3387964, 51.40288854], [-0.33885367, 51.40267667], [-0.33881399, 51.40267247]]]
+        "coordinates": [[[-0.33882256, 51.40265696], [-0.33876097, 51.40288479], [-0.33877514, 51.40288629], [-0.33883673, 51.40265846], [-0.33882256, 51.40265696]]]
       },
-      "properties": {"kind": "path", "surface": "paving_stones"}
+      "properties": {"kind": "path", "surface": "gravel"}
     },
     {
       "type": "Feature",
-      "id": "small-path-4",
+      "id": "small-walk-east",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33860141, 51.40264998], [-0.33854413, 51.40286185], [-0.33860082, 51.40286785], [-0.3386581, 51.40265598], [-0.33860141, 51.40264998]]]
+        "coordinates": [[[-0.33864115, 51.40263778], [-0.33857956, 51.4028656], [-0.33859374, 51.4028671], [-0.33865532, 51.40263927], [-0.33864115, 51.40263778]]]
       },
-      "properties": {"kind": "path", "surface": "paving_stones"}
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "small-walk-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33865532, 51.40263927], [-0.33865293, 51.40264814], [-0.33882016, 51.40266583], [-0.33882256, 51.40265696], [-0.33865532, 51.40263927]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "small-border-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33884791, 51.40263867], [-0.33878081, 51.40288689], [-0.33879782, 51.40288869], [-0.33886492, 51.40264047], [-0.33884791, 51.40263867]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "small-border-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33861832, 51.40261439], [-0.33855122, 51.4028626], [-0.33857248, 51.40286485], [-0.33863958, 51.40261664], [-0.33861832, 51.40261439]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "small-border-south-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33876429, 51.40262983], [-0.3387607, 51.40264313], [-0.33884432, 51.40265197], [-0.33884791, 51.40263867], [-0.33876429, 51.40262983]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "small-border-south-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.33863958, 51.40261664], [-0.33863598, 51.40262993], [-0.33872385, 51.40263923], [-0.33872745, 51.40262593], [-0.33863958, 51.40261664]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "geranium"}, {"plant": "lavender"}, {"plant": "cosmos"}, {"plant": "canna"}, {"plant": "salvia"}],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
       "id": "small-bed-1",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33861532, 51.40284659], [-0.33861076, 51.40286343], [-0.33874965, 51.40287812], [-0.3387542, 51.40286128], [-0.33861532, 51.40284659]]]
+        "coordinates": [
+          [
+            [-0.33873679, 51.40281138], [-0.33871842, 51.40280944], [-0.33870866, 51.40281447], [-0.33868009, 51.40281145],
+            [-0.33867352, 51.40280469], [-0.33865516, 51.40280275], [-0.33865197, 51.40281454], [-0.3386574, 51.40282551], [-0.33864651, 51.40283475],
+            [-0.33864332, 51.40284654], [-0.33866169, 51.40284848], [-0.33867144, 51.40284345], [-0.33870001, 51.40284647],
+            [-0.33870658, 51.40285323], [-0.33872495, 51.40285517], [-0.33872814, 51.40284338], [-0.33872271, 51.40283242], [-0.3387336, 51.40282317],
+            [-0.33873679, 51.40281138]
+          ]
+        ]
       },
       "properties": {
         "kind": "bed",
-        "plants": [
-          {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
-        ],
-        "layout": {"pattern": "drifts", "spacing": 0.45}
+        "plants": [{"plant": "pelargonium", "share": 3, "height": 0.35}, {"plant": "salvia", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.32}
       }
     },
     {
@@ -80,90 +144,21 @@
       "id": "small-bed-2",
       "geometry": {
         "type": "Polygon",
-        "coordinates": [[[-0.33866516, 51.4026622], [-0.33866085, 51.40267816], [-0.33879974, 51.40269285], [-0.33880405, 51.40267689], [-0.33866516, 51.4026622]]]
-      },
-      "properties": {
-        "kind": "bed",
-        "plants": [
-          {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
-        ],
-        "layout": {"pattern": "drifts", "spacing": 0.45}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "small-bed-3",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-0.33877139, 51.40268985], [-0.33872586, 51.40285828], [-0.3387542, 51.40286128], [-0.33879974, 51.40269285], [-0.33877139, 51.40268985]]]
-      },
-      "properties": {
-        "kind": "bed",
-        "plants": [
-          {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
-        ],
-        "layout": {"pattern": "drifts", "spacing": 0.45}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "small-bed-4",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-0.33866085, 51.40267816], [-0.33861532, 51.40284659], [-0.33864366, 51.40284959], [-0.33868919, 51.40268115], [-0.33866085, 51.40267816]]]
-      },
-      "properties": {
-        "kind": "bed",
-        "plants": [
-          {"plant": "pelargonium", "share": 2, "height": 0.4},
-          {"plant": "salvia"},
-          {"plant": "cosmos", "height": 0.6},
-          {"plant": "canna", "height": 1.1}
-        ],
-        "layout": {"pattern": "drifts", "spacing": 0.45}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "small-walk-1",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-0.33867809, 51.40274381], [-0.33867617, 51.4027509], [-0.33874703, 51.40275839], [-0.33874895, 51.4027513], [-0.33867809, 51.40274381]]]
-      },
-      "properties": {"kind": "path", "surface": "paving_stones"}
-    },
-    {
-      "type": "Feature",
-      "id": "small-walk-2",
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[[-0.33866491, 51.40279256], [-0.33866323, 51.40279877], [-0.33873409, 51.40280626], [-0.33873577, 51.40280006], [-0.33866491, 51.40279256]]]
-      },
-      "properties": {"kind": "path", "surface": "paving_stones"}
-    },
-    {
-      "type": "Feature",
-      "id": "small-pond-edge",
-      "geometry": {
-        "type": "Polygon",
         "coordinates": [
           [
-            [-0.33866216, 51.40277039], [-0.33866569, 51.40276321], [-0.33867207, 51.40275685], [-0.33868086, 51.40275174],
-            [-0.33869147, 51.40274822], [-0.33870318, 51.40274654], [-0.33871517, 51.40274682], [-0.33872665, 51.40274903],
-            [-0.33873682, 51.40275302], [-0.338745, 51.40275852], [-0.33875062, 51.40276516], [-0.3387533, 51.40277248], [-0.33875286, 51.40277998],
-            [-0.33874933, 51.40278716], [-0.33874295, 51.40279352], [-0.33873415, 51.40279864], [-0.33872354, 51.40280215],
-            [-0.33871184, 51.40280383], [-0.33869984, 51.40280355], [-0.33868836, 51.40280135], [-0.33867819, 51.40279735],
-            [-0.33867002, 51.40279185], [-0.3386644, 51.40278522], [-0.33866172, 51.40277789], [-0.33866216, 51.40277039]
+            [-0.33876938, 51.40269082], [-0.33875101, 51.40268888], [-0.33874126, 51.40269391], [-0.33871268, 51.40269089],
+            [-0.33870612, 51.40268413], [-0.33868775, 51.40268219], [-0.33868456, 51.40269398], [-0.33868999, 51.40270495], [-0.3386791, 51.40271419],
+            [-0.33867591, 51.40272598], [-0.33869428, 51.40272792], [-0.33870403, 51.40272289], [-0.33873261, 51.40272591],
+            [-0.33873917, 51.40273267], [-0.33875754, 51.40273461], [-0.33876073, 51.40272282], [-0.3387553, 51.40271185], [-0.33876619, 51.40270261],
+            [-0.33876938, 51.40269082]
           ]
         ]
       },
-      "properties": {"kind": "path", "surface": "paving_stones"}
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "pelargonium", "share": 3, "height": 0.35}, {"plant": "salvia", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.32}
+      }
     },
     {
       "type": "Feature",

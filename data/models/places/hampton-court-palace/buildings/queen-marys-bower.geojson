@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "queen-marys-bower",
+  "geometry": {"type": "Point", "coordinates": [-0.33781855, 51.40276411]},
+  "properties": {
+    "name": "Queen Mary's Bower",
+    "group": "Gardens",
+    "ele": 10.85,
+    "description": "A walk under a long tunnel of wooden hoops and laths with hornbeam trained over it, on the raised terrace beside the Privy Garden. Steps lead up to a wooden gateway at the palace end, with a gilt shield marked ER 1995, the year that the work of putting the garden back was finished.",
+    "how": "From the laser survey: the line, the length and the height. From photographs: the gateway, the hoops, the laths and the steps.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far apart the hoops stand, and how much of the wood the leaves cover"}
+    },
+    "photos": ["commons-13815777", "commons-158920527", "commons-157068898", "commons-150405394"],
+    "view": {"center": [-0.337857, 51.402431], "zoom": 18.4, "pitch": 62, "bearing": -62}
+  },
+  "model": {"file": "queen-marys-bower.scad", "turn": -8.3}
+}

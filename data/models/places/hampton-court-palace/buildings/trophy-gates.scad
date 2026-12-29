@@ -3,63 +3,147 @@ use <openheritage-1.scad>
 // The Trophy Gates, the way in to Hampton Court Palace from the bridge.
 //
 // Metres. x runs along the gates from south to north and y points away from the palace. The places and heights of the four piers are
-// measured from the laser survey of 2017. What they are made of, and what stands on them, is from the listing. The shapes of the
-// sculpture and of the gates are estimates.
+// measured from the laser survey of 2017. The sculpture, stone, lanterns and gates follow photographs, so their sizes are estimates.
 
 BRICK = "old-brick";
-DRESSING = "brick";
 STONE = "ashlar";
 IRON = "black-iron";
+LEAD = "lead";
 INNER = 2.55;       // from the middle to each of the two tall piers
 OUTER = 5.85;       // and to each of the lower ones
+STEP = 0.2;         // how far the narrow brick piece stands out on the side of a pier
 
 for (s = [-1, 1]) {
-  translate([s * INNER, 0, 0]) pier(0.62, 3.35);
-  translate([s * OUTER, 0, 0]) pier(0.52, 2.75);
-  translate([s * INNER, 0, 3.67]) mirror([s > 0 ? 1 : 0, 0, 0]) beast(s < 0);
+  translate([s * INNER, 0, 0]) {
+    pier(0.62, 3.12, [-1, 1]);
+    lantern();
+  }
+  translate([s * OUTER, 0, 0]) pier(0.52, 2.52, [-s]);
+  // Seen from the bridge, the lion is on the left and the unicorn on the right. They face each other.
+  translate([s * INNER, 0, 3.67]) mirror([s > 0 ? 1 : 0, 0, 0]) if (s > 0) lion(); else unicorn();
   translate([s * OUTER, 0, 3.07]) trophy();
-  material(IRON) translate([s * INNER, 0, 0]) mirror([s > 0 ? 1 : 0, 0, 0]) translate([0.66, 0, 0]) rotate(75) leaf(1.85, 2.9);
-  material(IRON) mirror([s > 0 ? 0 : 1, 0, 0]) translate([INNER + 0.64, 0, 0]) leaf(OUTER - INNER - 1.18, 2.35);
+  // The gates stand open, towards the palace
+  mirror([s > 0 ? 1 : 0, 0, 0]) {
+    translate([-INNER + 0.66 + STEP, 0, 0]) rotate(-80) gilded(1.7, 2.9);
+    translate([-OUTER + 0.56 + STEP, 0, 0]) rotate(-80) gilded(OUTER - INNER - 1.18 - 2 * STEP, 2.35);
+  }
 }
-module pier(h, high) {
-  material(BRICK) box([-h, -h, -0.5], [h, h, high]);
-  material(DRESSING) for (x = [-1, 1], y = [-1, 1]) translate([x * (h - 0.11), y * (h - 0.11), 0]) box([-0.125, -0.125, 0], [0.125, 0.125, high]);
+module gilded(wide, high) {
+  material(IRON) leaf(wide, high);
+  material("gold-leaf") for (x = [0.2, 0.5, 0.8], z = [0.16, 0.42, 0.55, 0.7, 0.86]) translate([x * wide, 0, z * high]) rotate([0, 45, 0]) box([-0.045, -0.035, -0.045], [0.045, 0.035, 0.045]);
+}
+module pier(h, high, sides) {
+  material(BRICK) {
+    box([-h, -h, -0.5], [h, h, high]);
+    for (s = sides) mirror([s > 0 ? 0 : 1, 0, 0]) box([h - 0.02, -h * 0.62, -0.5], [h + STEP, h * 0.62, high - 0.75]);
+  }
+  material("brick") for (x = [-1, 1], y = [-1, 1]) translate([x * (h - 0.09), y * (h - 0.09), 0]) box([-0.1, -0.1, 0], [0.1, 0.1, high]);
   material(STONE) {
-    box([-h - 0.09, -h - 0.09, -0.5], [h + 0.09, h + 0.09, 0.5]);
-    for (k = [[-0.12, 0.08, 0.12], [0, 0.2, 0.14], [0.13, 0.14, 0.1], [0.22, -0.02, 0.1]])
+    box([-h - 0.09, -h - 0.09, -0.5], [h + 0.09, h + 0.09, 0.42]);
+    box([-h - 0.05, -h - 0.05, 0.42], [h + 0.05, h + 0.05, 0.52]);
+    for (k = [[-0.02, 0.05, 0.1], [0.08, 0.1, 0.1], [0.18, 0.17, 0.08], [0.26, 0.25, 0.12], [0.38, 0.2, 0.05], [0.43, -0.1, 0.12]])
       box([-h - k[1], -h - k[1], high + k[0]], [h + k[1], h + k[1], high + k[0] + k[2]]);
-    for (y = [-1, 1]) for (x = [-0.3, 0.3]) box([x - 0.08, y * h - 0.12, high - 0.4], [x + 0.08, y * h + 0.12, high]);
+    // The scroll over the narrow piece
+    for (s = sides) mirror([s > 0 ? 0 : 1, 0, 0]) translate([h - 0.02, h * 0.5, high - 0.77]) rotate([90, 0, 0]) linear_extrude(h)
+      polygon([[0, 0], [STEP + 0.08, 0], [STEP + 0.1, 0.12], [STEP + 0.03, 0.22], [0.1, 0.32], [0.07, 0.5], [0.13, 0.62], [0.1, 0.75], [0, 0.75]]);
+    for (s = sides) mirror([s > 0 ? 0 : 1, 0, 0]) box([h, -h * 0.62 - 0.07, -0.5], [h + STEP + 0.08, h * 0.62 + 0.07, 0.5]);
   }
 }
-// A lion or a unicorn sitting up, holding a shield
-module beast(lion) material("lead") {
-  box([-0.5, -0.36, 0], [0.55, 0.36, 0.08]);
+// A six-sided lantern on a bracket, with a gold crown
+module lantern() translate([0, 0.98, 2.35]) {
+  material(IRON) {
+    limb([0, -0.36, 0.3], [0, 0, 0.12], 0.025, 0.025);
+    for (a = [0 : 60 : 300]) rotate(a) limb([0.13, 0, 0.1], [0.2, 0, 0.6], 0.016, 0.016);
+    cylinder(r1 = 0.04, r2 = 0.14, h = 0.1, $fn = 6);
+    translate([0, 0, 0.6]) cylinder(r1 = 0.24, r2 = 0.07, h = 0.2, $fn = 6);
+  }
+  material("glass") translate([0, 0, 0.1]) cylinder(r1 = 0.11, r2 = 0.18, h = 0.5, $fn = 6);
+  material("gold-leaf") translate([0, 0, 0.78]) closed_crown(0.09);
+}
+module closed_crown(r) {
+  cylinder(r = r, h = r * 0.45, $fn = 10);
+  for (a = [0, 90]) rotate([90, 0, a]) translate([0, r * 0.45, -r * 0.12]) linear_extrude(r * 0.24) difference() {
+    circle(r * 1.12, $fn = 14);
+    circle(r * 0.82, $fn = 14);
+    translate([-2 * r, -4 * r]) square([4 * r, 4 * r]);
+  }
+  translate([0, 0, r * 1.6]) sphere(r * 0.2, $fn = 6);
+  translate([0, 0, r * 1.6]) cylinder(r = r * 0.08, h = r * 0.7, $fn = 5);
+}
+module string_of(p, r) for (i = [0 : len(p) - 2]) limb(p[i], p[i + 1], r[i], r[i + 1]);
+module ball(at, size, n = 10) translate(at) scale(size) sphere(1, $fn = n);
+
+// The body that both beasts share: standing on the hind legs, with the forepaws on the shield
+module body(neck) {
+  string_of([[-0.36, 0, 0.5], [-0.12, 0, 0.62], [0.12, 0, 0.82], neck], [0.17, 0.145, 0.19, 0.13]);
+  for (y = [-0.12, 0.12]) {
+    string_of([[-0.36, y, 0.48], [-0.24 - y, y * 1.1, 0.27], [-0.42 - y, y * 1.1, 0.14], [-0.38 - y, y * 1.1, 0.02]], [0.13, 0.075, 0.05, 0.045]);
+    ball([-0.32 - y, y * 1.1, 0.035], [0.1, 0.055, 0.04], 8);
+    string_of([[0.16, y, 0.86], [0.34, y * 1.2, 0.78 + y], [0.56, y * 1.1, 0.88 + y * 0.3]], [0.1, 0.06, 0.05]);
+    ball([0.57, y * 1.1, 0.9 + y * 0.3], [0.08, 0.05, 0.05], 8);
+  }
+}
+module lion() material(LEAD) {
+  body([0.2, 0, 1.02]);
+  for (k = [[0.13, 0, 1.0, 0.2], [0.14, 0.1, 1.1, 0.14], [0.14, -0.1, 1.1, 0.14], [0.2, 0, 0.9, 0.17], [0.17, 0, 1.2, 0.13]]) ball([k[0], k[1], k[2]], k[3] * [1, 1, 1], 9);
+  ball([0.3, 0, 1.13], [0.13, 0.115, 0.12]);
+  ball([0.4, 0, 1.09], [0.08, 0.075, 0.06]);
+  translate([0.22, 0, 1.26]) closed_crown(0.12);
+  string_of([[-0.48, 0, 0.52], [-0.62, 0, 0.6], [-0.63, 0, 0.7], [-0.52, 0, 0.75], [-0.34, 0, 0.78], [-0.27, 0, 0.9], [-0.32, 0, 1.0]], [0.04, 0.035, 0.03, 0.03, 0.03, 0.03, 0.035]);
+  ball([-0.4, 0, 1.0], [0.12, 0.05, 0.05], 8);
+  shield();
+}
+module unicorn() material(LEAD) {
+  body([0.17, 0, 1.03]);
+  string_of([[0.12, 0, 0.92], [0.16, 0, 1.14], [0.22, 0, 1.24]], [0.17, 0.11, 0.09]);
+  string_of([[0.2, 0, 1.26], [0.3, 0, 1.2], [0.41, 0, 1.11]], [0.095, 0.075, 0.045]);
+  string_of([[0.36, 0, 1.08], [0.34, 0, 0.97]], [0.04, 0.012]);    // the beard
+  for (y = [-0.05, 0.05]) limb([0.17, y, 1.3], [0.15, y * 1.4, 1.41], 0.035, 0.008);
+  for (k = [[0.1, 1.28], [0.04, 1.18], [0, 1.07], [-0.03, 0.95]]) ball([k[0], 0, k[1]], [0.09, 0.05, 0.08], 8);    // the mane
+  translate([0.14, 0, 1.0]) rotate([0, 12, 0]) cylinder(r = 0.155, h = 0.05, $fn = 12);    // a crown for a collar
+  limb([0.29, 0, 1.3], [0.5, 0, 1.9], 0.03, 0.006);
+  string_of([[-0.48, 0, 0.55], [-0.62, 0, 0.6], [-0.66, 0, 0.7], [-0.56, 0, 0.77], [-0.4, 0, 0.75], [-0.3, 0, 0.85], [-0.27, 0, 1.0]], [0.035, 0.03, 0.045, 0.035, 0.03, 0.045, 0.015]);
+  shield();
+}
+// The royal arms on an oval, with the Garter round it and scrolls at the sides, leaning back against the paws
+module shield() translate([0.36, 0, 0]) rotate([0, 17, 0]) {
+  translate([0.03, 0, 0.55]) scale([0.05, 0.22, 0.25]) sphere(1, $fn = 14);
+  translate([0, 0, 0.55]) rotate([90, 0, 90]) linear_extrude(0.06) difference() {
+    scale([0.36, 0.4]) circle(1, $fn = 24);
+    scale([0.27, 0.3]) circle(1, $fn = 24);
+  }
+  for (z = [0.3, 0.8]) box([0, -0.03, z - 0.03], [0.05, 0.03, z + 0.03]);
+  for (s = [-1, 1]) {
+    string_of([[0.03, s * 0.2, 0.93], [0.03, s * 0.38, 0.86], [0.03, s * 0.44, 0.66], [0.03, s * 0.42, 0.45], [0.03, s * 0.48, 0.36]], [0.05, 0.07, 0.045, 0.035, 0.045]);
+    string_of([[0.03, s * 0.38, 0.22], [0.03, s * 0.25, 0.17], [0.03, s * 0.1, 0.16], [0.03, s * 0.09, 0.02], [0.03, s * 0.2, 0.03]], [0.05, 0.045, 0.06, 0.06, 0.04]);
+  }
+  box([0, -0.12, -0.04], [0.06, 0.12, 0.2]);
+  limb([0.03, -0.18, 0.96], [0.03, 0.18, 0.96], 0.05, 0.05);
+  translate([0.03, 0, 1]) rotate([0, -17, 0]) closed_crown(0.1);
+}
+// A suit of Roman armour on a post, with flags fanned out at its feet and a round shield in front
+module trophy() material(LEAD) {
+  box([-0.36, -0.3, 0], [0.36, 0.3, 0.06]);
+  string_of([[0, 0, 0.05], [0, 0, 0.5], [0, 0, 0.6]], [0.2, 0.16, 0.14]);
+  scale([1, 0.7, 1]) translate([0, 0, 0.42]) cylinder(r1 = 0.24, r2 = 0.14, h = 0.2, $fn = 14);    // the skirt
   hull() {
-    translate([-0.22, 0, 0.35]) scale([0.3, 0.26, 0.28]) sphere(1, $fn = 10);
-    translate([0.08, 0, 0.95]) scale([0.21, 0.21, 0.26]) sphere(1, $fn = 10);
+    ball([0, 0, 0.64], [0.14, 0.1, 0.06]);
+    ball([0, 0, 0.86], [0.2, 0.12, 0.08]);
   }
-  for (y = [-0.2, 0.2]) {
-    limb([-0.2, y, 0.24], [0.2, y, 0.16], 0.16, 0.1);
-    limb([0.15, y * 0.8, 0.95], [0.36, y * 0.7, 0.55], 0.1, 0.08);
+  for (s = [-1, 1]) {
+    string_of([[s * 0.18, 0, 0.9], [s * 0.28, 0, 0.82]], [0.08, 0.075]);
+    // Two flags, one behind the other, hanging from poles that lean out
+    for (k = [[52, 0.07], [30, -0.1]]) {
+      limb([s * 0.04, k[1], 0.1], [s * (0.04 + 0.85 * sin(k[0])), k[1], 0.1 + 0.85 * cos(k[0])], 0.018, 0.014);
+      translate([0, k[1] + 0.02, 0]) rotate([90, 0, 0]) linear_extrude(0.04)
+        polygon([[s * 0.08, 0.15], [s * (0.04 + 0.78 * sin(k[0])), 0.1 + 0.78 * cos(k[0])], [s * (0.78 * sin(k[0]) - 0.05), 0.24], [s * 0.36, 0.04], [s * 0.1, 0.04]]);
+    }
   }
-  translate([0.42, 0, 0.1]) rotate([0, -8, 0]) scale([0.06, 0.3, 0.4]) translate([0, 0, 1]) sphere(1, $fn = 12);    // the shield
-  if (lion) {
-    for (k = [[0.08, 0, 1.28, 0.25], [0, 0.12, 1.12, 0.2], [0, -0.12, 1.12, 0.2], [0.02, 0, 1.45, 0.17]]) translate([k[0], k[1], k[2]]) sphere(k[3], $fn = 9);
-    translate([0.28, 0, 1.28]) scale([0.16, 0.13, 0.13]) sphere(1, $fn = 8);
-  } else {
-    limb([0.05, 0, 1.1], [0.1, 0, 1.42], 0.17, 0.12);
-    limb([0.1, 0, 1.45], [0.4, 0, 1.3], 0.12, 0.07);
-    translate([0.24, 0, 1.52]) rotate([0, 22, 0]) cylinder(r1 = 0.035, r2 = 0.005, h = 0.6, $fn = 6);
-  }
-}
-// Armour, shields and flags heaped together
-module trophy() material("lead") {
-  limb([0, 0, 0.1], [0, 0, 0.62], 0.28, 0.24);
-  translate([0, 0, 0.98]) sphere(0.17, $fn = 9);
-  translate([0, 0, 1.18]) scale([0.1, 0.24, 0.12]) sphere(1, $fn = 8);
-  for (y = [-0.24, 0.24]) translate([0, y, 0.42]) scale([0.3, 0.07, 0.34]) sphere(1, $fn = 10);
-  for (a = [-50, -25, 25, 50]) rotate([0, a, 0]) translate([0, 0, 0.2]) cylinder(r = 0.03, h = 0.95, $fn = 6);
-  for (s = [-1, 1]) translate([s * 0.42, 0, 0.62]) rotate([0, s * 38, 0]) box([-0.16, -0.03, -0.15], [0.16, 0.03, 0.28]);
+  limb([0, 0, 0.9], [0, 0, 1.02], 0.06, 0.055);
+  ball([0, 0.01, 1.07], [0.08, 0.09, 0.1]);
+  translate([0, 0, 1.1]) cylinder(r1 = 0.115, r2 = 0.05, h = 0.1, $fn = 10);
+  hull() for (y = [-0.12, 0, 0.09]) ball([0, y, 1.24 - y * y * 4], [0.03, 0.05, 0.06], 8);    // the plume
+  translate([0.05, 0.24, 0.26]) rotate([75, 0, 0]) scale([1, 1, 0.3]) sphere(0.2, $fn = 14);
 }
 
 // A flat iron scroll, `r` across from its middle, uncurling at the foot

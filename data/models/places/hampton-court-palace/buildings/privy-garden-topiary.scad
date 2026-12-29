@@ -1,8 +1,8 @@
 use <openheritage-1.scad>
 
-// The clipped yews, box edging and statues of the Privy Garden at Hampton Court Palace, and Queen Mary's Bower above it.
+// The clipped yews, box edging and statues of the Privy Garden at Hampton Court Palace.
 //
-// Metres. x runs east and y north, towards the palace, along the middle path. The terraces and the bower are measured from the
+// Metres. x runs east and y north, towards the palace, along the middle path. The terraces are measured from the
 // laser survey of 2017. The survey picks out many of the clipped yews; the rest are placed from photographs, which also give
 // all the shapes, and the two halves of the garden mirror each other.
 
@@ -104,12 +104,6 @@ for (i = [0 : 3]) translate(STATUES[i]) {
     box([-0.52, -0.52, 0.98], [0.52, 0.52, 1.12]);
   }
   material("cream-paint") translate([0, 0, 1.1]) rotate(i % 2 == 0 ? 90 : -90) figure(1.75, i < 2);
-}
-
-// Queen Mary's Bower, a tunnel of clipped hornbeam
-material("hedge") translate([0, 92.8, 3.4]) rotate([90, 0, 0]) linear_extrude(89) difference() {
-  polygon([[-47.8, -0.3], [-42.1, -0.3], [-42, 5.3], [-42.7, 5.9], [-45, 5.9], [-47.4, 4.1]]);
-  translate([-44.9, -0.4]) arch("round", 3.2, 3);
 }
 
 module cone(high, half) material("hedge")

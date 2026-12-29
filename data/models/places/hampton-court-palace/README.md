@@ -29,11 +29,13 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Mute Swan | [mute-swan](buildings/mute-swan.geojson) | [w491094529](https://www.openstreetmap.org/way/491094529) |
 | North gate to Home Park | [home-park-north-gate](buildings/home-park-north-gate.geojson) | [NHLE 1357713](https://historicengland.org.uk/listing/the-list/list-entry/1357713) |
 | Old Court House | [old-court-house](buildings/old-court-house.geojson) | [w491094534](https://www.openstreetmap.org/way/491094534), [w491094535](https://www.openstreetmap.org/way/491094535), [NHLE 1080796](https://historicengland.org.uk/listing/the-list/list-entry/1080796) |
+| Queen Mary's Bower | [queen-marys-bower](buildings/queen-marys-bower.geojson) |  |
 | Royal Mews | [royal-mews](buildings/royal-mews.geojson) | [w841802025](https://www.openstreetmap.org/way/841802025), [w841802026](https://www.openstreetmap.org/way/841802026), [w841802027](https://www.openstreetmap.org/way/841802027), [NHLE 1192945](https://historicengland.org.uk/listing/the-list/list-entry/1192945) |
 | Royal Tennis Court | [royal-tennis-court](buildings/royal-tennis-court.geojson) | [w1564160785](https://www.openstreetmap.org/way/1564160785), [NHLE 1080809](https://historicengland.org.uk/listing/the-list/list-entry/1080809) |
 | South and east fronts | [wren-ranges](buildings/wren-ranges.geojson) |  |
 | South gate to Home Park | [home-park-south-gate](buildings/home-park-south-gate.geojson) | [NHLE 1065439](https://historicengland.org.uk/listing/the-list/list-entry/1065439) |
 | Statues of the Great Fountain Garden | [fountain-garden-statues](buildings/fountain-garden-statues.geojson) |  |
+| Statues of the Rose Garden | [rose-garden-statues](buildings/rose-garden-statues.geojson) |  |
 | Tijou Screens | [tijou-screens](buildings/tijou-screens.geojson) | [NHLE 1065441](https://historicengland.org.uk/listing/the-list/list-entry/1065441) |
 | Tiltyard Tower | [tiltyard-tower](buildings/tiltyard-tower.geojson) | [NHLE 1065440](https://historicengland.org.uk/listing/the-list/list-entry/1065440) |
 | Topiary and statues of the Privy Garden | [privy-garden-topiary](buildings/privy-garden-topiary.geojson) |  |
@@ -68,4 +70,4 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Privy Garden ([privy-garden](gardens/privy-garden.geojson))
 - Rose Garden ([rose-garden](gardens/rose-garden.geojson))
 
-Another 576 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 742 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
