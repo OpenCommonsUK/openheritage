@@ -34,6 +34,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Mute Swan | [mute-swan](buildings/mute-swan.geojson) | [w491094529](https://www.openstreetmap.org/way/491094529) |
 | North gate to Home Park | [home-park-north-gate](buildings/home-park-north-gate.geojson) | [NHLE 1357713](https://historicengland.org.uk/listing/the-list/list-entry/1357713) |
 | Old Court House | [old-court-house](buildings/old-court-house.geojson) | [w491094534](https://www.openstreetmap.org/way/491094534), [w491094535](https://www.openstreetmap.org/way/491094535), [NHLE 1080796](https://historicengland.org.uk/listing/the-list/list-entry/1080796) |
+| Platform of Hampton Court station | [station-platform](buildings/station-platform.geojson) | [w34262210](https://www.openstreetmap.org/way/34262210) |
 | Queen Mary's Bower | [queen-marys-bower](buildings/queen-marys-bower.geojson) |  |
 | Railings beside the North Gate to Home Park | [home-park-north-railings](buildings/home-park-north-railings.geojson) |  |
 | Railings beside the South Gate to Home Park | [home-park-south-railings](buildings/home-park-south-railings.geojson) |  |

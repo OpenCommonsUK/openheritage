@@ -23,10 +23,12 @@ translate([0, -LONG, 0]) {
     for (a = [20 : 20 : 160]) translate([(HALF + 0.09) * cos(a), 0, SPRING + (HALF + 0.09) * sin(a)]) box([-0.025, 0, -0.025], [0.025, long, 0.025]);
     for (x = [-1, 1], z = [0.7, 1.3, 1.9, 2.6, SPRING]) translate([x * (HALF + 0.06), 0, z]) box([-0.03, 0, -0.04], [0.03, long, 0.04]);
   }
-  // The leaves stop short of the hoops over the top, so light comes through
+  // The leaves climb both sides and stop above the first laths, so that the sky shows between the hoops over the top
   material("hedge") for (i = [0 : bays - 2]) translate([0, i * step + 0.35, 0]) rotate([90, 0, 0]) translate([0, 0, -step + 0.7]) linear_extrude(step - 0.7) difference() {
     tunnel(HALF + 0.85, 0.35);
     translate([0, -0.1]) tunnel(HALF + 0.2);
+    translate([-1.7, SPRING + 0.9]) square([3.4, 4]);
+    translate([-3, SPRING + 1.5]) square([6, 4]);
   }
   material("hedge") for (x = [-HALF - 0.8, HALF + 0.25]) box([x, 0.1, -0.2], [x + 0.5, long - 0.1, SPRING + 0.4]);
 }

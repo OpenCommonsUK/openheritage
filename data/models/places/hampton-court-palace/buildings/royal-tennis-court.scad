@@ -5,7 +5,7 @@ use <openheritage-1.scad>
 // Metres. y runs north along the court and x runs east. The plan and the roofs are measured from the laser survey of 2017. The side
 // towards the garden follows a photograph. The west side is taken to have the same windows, which is an estimate.
 
-BRICK = "old-brick";
+BRICK = "brown-brick";
 STONE = "ashlar";
 TILE = "brown-clay-tile";
 TIMBER = "maroon-paint";      // dark red painted boards and posts

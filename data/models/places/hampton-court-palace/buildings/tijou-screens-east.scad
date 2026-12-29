@@ -24,68 +24,136 @@ function spot(d) = d < arc ? let (a = d / ROUND * 180 / PI) [[-ROUND * sin(a), -
       i = max([for (k = [0 : len(run) - 1]) if (run[k] <= e) k]), way = (OUT[i + 1] - OUT[i]) / norm(OUT[i + 1] - OUT[i]))
     [OUT[i] + way * (e - run[i]), atan2(way[1], way[0])];
 
-mirror([1, 0, 0]) for (i = [0 : 5]) let (p = spot(FIRST + i * APART)) translate(p[0]) rotate(p[1] + 180) panel();
-// A gilded panel between two open iron posts with arched tops
-module panel() {
+mirror([1, 0, 0]) for (i = [0 : 5]) let (p = spot(FIRST + i * APART)) translate(p[0]) rotate(p[1] + 180) panel(i % 2 == 1);
+// A gilded panel between two open iron posts with arched tops. There are two patterns in the middle, one after the other.
+module panel(odd) {
   material(STONE) {
-    box([-PANEL / 2 - POST - 0.1, -0.28, -0.6], [PANEL / 2 + POST + 0.1, 0.28, 0.12]);
-    for (s = [-1, 1]) translate([s * (PANEL + POST) / 2, 0, 0]) box([-0.42, -0.42, -0.6], [0.42, 0.42, 0.2]);
+    box([-PANEL / 2 - POST - 0.1, -0.24, -0.6], [PANEL / 2 + POST + 0.1, 0.24, 0.1]);
+    box([-PANEL / 2 - POST - 0.1, -0.32, -0.6], [PANEL / 2 + POST + 0.1, 0.32, -0.06]);
+    for (s = [-1, 1]) translate([s * (PANEL + POST) / 2, 0, 0]) {
+      box([-0.42, -0.5, -0.6], [0.42, 0.5, 0.16]);
+      box([-0.48, -0.58, -0.6], [0.48, 0.58, 0]);
+    }
   }
   for (s = [-1, 1]) translate([s * (PANEL + POST) / 2, 0, 0]) post();
   material(IRON) {
-    for (z = [0.16, 0.82, 1.7]) box([z == 0.16 ? -PANEL / 2 : -0.46, -0.03, z], [z == 0.16 ? PANEL / 2 : 0.46, 0.03, z + 0.05]);
-    for (x = [-0.46, 0.42]) box([x, -0.03, 0.82], [x + 0.04, 0.03, 1.75]);
-    box([-0.42, -0.1, 2.28], [0.42, 0.1, 2.35]);                  // the shelf under the mask
+    box([-PANEL / 2, -0.04, 0.12], [PANEL / 2, 0.04, 0.2]);
+    box([-0.48, -0.04, 0.84], [0.48, 0.04, 0.9]);
+    box([-0.5, -0.06, 1.74], [0.5, 0.06, 1.8]);
+    box([-0.4, -0.12, 2.26], [0.4, 0.12, 2.33]);                  // the shelf under the mask
     slab(0.05) for (m = [0, 1]) mirror([m, 0]) {
-      for (k = [[0.78, 0.5, 0.26, 0], [0.32, 0.45, 0.2, 90], [0.86, 1.22, 0.24, 180], [0.98, 2.1, 0.16, 40]]) translate([k[0], k[1]]) rotate(k[3]) curl(k[2], 0.055);
-      translate([0.12, 0.2]) curl(0.12, 0.04);
+      translate([0.44, 0.86]) square([0.035, 0.92]);
+      translate([0.26, 1.8]) square([0.03, 0.48]);
+      // scrolls under the frame, and the outline of each side
+      for (k = [[0.17, 0.5, 0.14, 180], [0.4, 0.36, 0.13, 0], [0.13, 0.72, 0.08, 0], [0.36, 0.68, 0.1, 90], [1.04, 2.12, 0.15, 200], [0.68, 0.36, 0.14, 60], [0.42, 1.98, 0.11, 0]])
+        translate([k[0], k[1]]) rotate(k[3]) curl(k[2], 0.04);
+      translate([0.2, 2.45]) curl(0.1, 0.035);
     }
   }
   material(GOLD) {
-    // sprays of leaves that climb both sides and lean in towards the middle
-    slab(0.07) for (m = [0, 1]) mirror([m, 0]) {
-      for (k = [[0.6, 0.24, 20, 0.36], [0.95, 0.3, -30, 0.34], [0.55, 0.62, 40, 0.34], [1.02, 0.72, -10, 0.36], [0.62, 0.98, -25, 0.34], [0.64, 1.3, 25, 0.36], [1.04, 1.38, -20, 0.36],
-        [0.6, 1.62, 35, 0.34], [0.92, 1.72, 10, 0.36], [0.66, 1.92, 50, 0.36], [0.85, 2.1, -15, 0.34], [0.36, 1.9, 60, 0.3], [0.3, 0.24, -30, 0.28], [1.0, 2.32, 0, 0.24]])
+    // stems that curl up both sides, with a leaf at every step
+    slab(0.06) for (m = [0, 1]) mirror([m, 0]) {
+      for (k = [[0.86, 0.6, 0.23, -60, 0], [0.8, 1.18, 0.25, 200, 1], [0.86, 1.76, 0.22, -40, 0], [0.55, 2.06, 0.15, 190, 1]])
+        translate([k[0], k[1]]) rotate(k[3]) mirror([k[4], 0]) sprig(k[2]);
+      for (k = [[0.55, 0.3, -30, 0.24], [1.08, 0.34, 10, 0.26], [1.1, 0.92, 25, 0.32], [0.56, 0.9, -15, 0.3], [1.1, 1.46, 15, 0.32], [0.54, 1.5, -20, 0.3], [0.8, 2.08, -25, 0.3]])
         translate([k[0], k[1]]) rotate(k[2]) leaf_spray(k[3]);
+      // sprigs of small flowers over the top corners
+      for (k = [[0.74, 2.42], [0.88, 2.5]]) translate(k) circle(0.045, $fn = 5);
+      translate([0.86, 2.1]) polygon([[-0.015, 0], [0.015, 0], [0.03, 0.38], [0, 0.38]]);
     }
-    // gilded stems that curl between the leaves
-    slab(0.06) for (m = [0, 1]) mirror([m, 0]) for (k = [[0.72, 0.86, 0.2, 60], [0.98, 0.96, 0.16, 200], [0.66, 1.5, 0.2, -30], [0.96, 1.62, 0.19, 120], [0.44, 2.1, 0.17, 30], [0.72, 2.16, 0.18, 160], [0.62, 0.5, 0.16, 220]])
-      translate([k[0], k[1]]) rotate(k[3]) curl(k[2], 0.06);
-    for (x = [-1, 1]) translate([x * 0.98, 0, 1.98]) rotate([90, 0, 0]) cylinder(r = 0.15, h = 0.1, center = true, $fn = 8);
-    // a badge with rays in the frame
-    slab(0.05) translate([0, 1.28]) polygon([for (a = [0 : 15 : 345]) (a % 30 == 0 ? 0.38 : 0.16) * [cos(a), sin(a)]]);
-    translate([0, 0, 1.28]) scale([0.17, 0.09, 0.2]) sphere(1, $fn = 8);
-    // the lappet, and the mask among leaves above it
-    translate([0, 0, 2.05]) box([-0.2, -0.08, -0.1], [0.2, 0.08, 0.24]);
-    translate([0, 0, 2.6]) scale([0.16, 0.12, 0.2]) sphere(1, $fn = 9);
-    slab(0.06) translate([0, 2.6]) for (a = [-60 : 60 : 240]) rotate(a - 90) translate([0, 0.12]) leaf_spray(0.24);
+    for (x = [-1, 1]) translate([x * 1.04, 0, 1.98]) rosette(0.13);
+    if (odd) {
+      // a thistle, with its leaves
+      slab(0.06) for (a = [-125, -62, 62, 125]) translate([0, 1.28]) rotate(a) leaf_spray(0.4);
+      translate([0, 0, 1.3]) turned([[0.03, -0.3], [0.04, -0.05], [0.13, 0.05], [0.12, 0.15], [0.08, 0.2], [0.16, 0.34], [0, 0.32]], 8);
+    } else {
+      // a badge with rays
+      slab(0.05) translate([0, 1.32]) polygon([for (a = [0 : 11.25 : 348.75]) (a % 22.5 == 0 ? (a % 45 == 0 ? 0.42 : 0.36) : 0.17) * [cos(a), sin(a)]]);
+      translate([0, 0, 1.32]) scale([0.15, 0.09, 0.18]) sphere(1, $fn = 8);
+    }
+    // the lappet on the shelf, and the mask among leaves above it
+    slab(0.17) polygon([[-0.17, 2.34], [-0.19, 1.98], [-0.12, 2.06], [-0.06, 1.92], [0, 2.03], [0.06, 1.92], [0.12, 2.06], [0.19, 1.98], [0.17, 2.34]]);
+    translate([0, 0, 2.58]) scale([0.13, 0.11, 0.17]) sphere(1, $fn = 8);
+    slab(0.06) translate([0, 2.56]) for (a = [-100, -55, -16, 16, 55, 100]) rotate(a) translate([0, 0.11]) leaf_spray(abs(a) < 20 ? 0.28 : 0.24);
   }
 }
 module post() {
   h = POST / 2;
   material(IRON) {
-    slab(0.05) for (m = [0, 1], z = [0.5, 0.95, 1.5, 1.72]) mirror([m, 0]) translate([0.17, z]) rotate(z > 1.6 || z < 0.6 ? 0 : 180) curl(0.1, 0.035);
-    for (x = [-h, h - 0.06]) box([x, -0.05, 0.15], [x + 0.06, 0.05, 2.45]);
-    for (x = [-0.1, 0.07]) box([x, -0.02, 0.2], [x + 0.03, 0.02, 1.9]);
-    for (z = [0.2, 1.2, 1.9]) box([-h, -0.04, z], [h, 0.04, z + 0.05]);
-    box([-h - 0.06, -0.12, 2.42], [h + 0.06, 0.12, 2.49]);
-    translate([0, 0, 2.49]) slab(0.18, 0.09) difference() {
-      circle(h * 0.8, $fn = 10);
-      circle(h * 0.5, $fn = 8);
+    slab(0.05) for (m = [0, 1]) mirror([m, 0]) {
+      // bars that swell out like a lyre, and the scrolls in and round them
+      band([[0.02, 0.3], [0.19, 0.75], [0.06, 1.15], [0.05, 1.35], [0.16, 1.65], [0.05, 1.98], [0.03, 2.2]], 0.03);
+      band([[0.26, 0.9], [0.24, 1.12], [0.12, 1.26], [0.2, 1.42], [0.25, 1.62]], 0.025);
+      for (k = [[0.14, 0.42, 0.11, 0], [0.09, 1.64, 0.07, 0]]) translate([k[0], k[1]]) rotate(k[3]) curl(k[2], 0.028);
+    }
+    for (x = [-h, h - 0.07]) box([x, -0.06, 0.15], [x + 0.07, 0.06, 2.4]);
+    for (z = [0.18, 1.12, 2.3]) box([-h, -0.05, z], [h, 0.05, z + 0.05]);
+    // the arched top
+    for (k = [[2.4, 0.05, 0.1], [2.45, 0.09, 0.15]]) for (s = [-1, 1]) box([s > 0 ? 0.17 : -h - k[1], -k[2], k[0]], [s > 0 ? h + k[1] : -0.17, k[2], k[0] + 0.05]);
+    slab(0.26, 0.13) translate([0, 2.42]) difference() {
+      circle(0.26, $fn = 12);
+      circle(0.17, $fn = 10);
       translate([-1, -2]) square([2, 2]);
     }
-    for (s = [-1, 1]) translate([0, s * 0.05, 0.2]) rotate(s * 90) slab(0.05) translate([0.16, 0.18]) curl(0.16, 0.05);     // feet that prop it on both sides
+    // curled legs that prop it on both sides
+    for (s = [-1, 1], x = [-h + 0.04, h - 0.04]) translate([x, 0, 0]) rotate(s * 90) slab(0.05) {
+      band([[0.05, 1.05], [0.09, 0.8], [0.2, 0.62], [0.24, 0.42], [0.34, 0.24]], 0.045);
+      translate([0.35, 0.24]) circle(0.075, $fn = 7);
+    }
   }
   material(GOLD) {
-    slab(0.06) for (k = [[-0.16, 2.02, 25], [0.16, 2.02, -25], [0, 1.4, 0], [-0.22, 2.55, 40], [0.22, 2.55, -40]]) translate([k[0], k[1]]) rotate(k[2]) leaf_spray(0.26);
-    translate([0, 0, 2.66]) scale([1.45, 1.45, 1.35]) turned([[0.14, 0], [0.19, 0.12], [0.15, 0.24], [0.03, 0.32], [0.05, 0.4], [0, 0.46]], 6);     // a crown
+    for (x = [-0.17, 0.17]) translate([x, 0, 2.13]) rosette(0.085);
+    slab(0.07) {
+      for (k = [[0, 1.05, 0, 0.36], [0, 2.4, 0, 0.24]]) translate([k[0], k[1]]) rotate(k[2]) leaf_spray(k[3]);
+      // leaves on the arch, under the crown
+      for (m = [0, 1]) mirror([m, 0]) for (k = [[0.08, 2.68, -70, 0.3], [0.2, 2.6, -50, 0.26], [0.25, 2.52, -30, 0.26]]) translate([k[0], k[1]]) rotate(k[2]) leaf_spray(k[3]);
+    }
+    translate([0, 0, 2.76]) crown(0.17);
   }
 }
-// One curling leaf of beaten iron, `long` from its foot at 0 to its tip
-module leaf_spray(long) scale(long) polygon([[0, 0], [0.3, 0.12], [0.16, 0.24], [0.36, 0.4], [0.16, 0.5], [0.26, 0.72], [0.02, 1], [-0.26, 0.7], [-0.14, 0.5], [-0.34, 0.38], [-0.14, 0.24], [-0.28, 0.1]]);
+
+// An open crown with four arches, a ball and a cross, `r` across from its middle
+module crown(r) {
+  turned([[r * 0.5, -r * 0.5], [r * 0.86, 0], [r, 0.02], [r * 1.02, r * 0.4], [r * 0.9, r * 0.42]], 8);
+  for (a = [45 : 90 : 315]) rotate(a) translate([r * 0.95, 0, r * 0.35]) rotate([0, 0, 45]) cylinder(r1 = r * 0.2, r2 = 0, h = r * 0.6, $fn = 4);
+  for (a = [0, 90]) rotate(a) slab(0.035) for (m = [0, 1]) mirror([m, 0])
+    band([[r * 0.98, r * 0.4], [r * 1.2, r * 0.9], [r * 0.95, r * 1.45], [r * 0.45, r * 1.5], [0, r * 1.4]], 0.03);
+  translate([0, 0, r * 1.62]) sphere(r * 0.24, $fn = 5);
+  slab(0.03) {
+    translate([-r * 0.07, r * 1.75]) square([r * 0.14, r * 0.7]);
+    translate([-r * 0.25, r * 2.08]) square([r * 0.5, r * 0.14]);
+  }
+}
+
+// A flower of eight petals round a boss, facing both ways
+module rosette(r) {
+  slab(0.1) polygon([for (a = [0 : 22.5 : 337.5]) (a % 45 == 0 ? 1 : 0.68) * r * [cos(a), sin(a)]]);
+  rotate([90, 0, 0]) cylinder(r = r * 0.38, h = 0.16, center = true, $fn = 7);
+}
+
+// A stem that curls in on itself, `r` across from its middle, with leaves that grow from its outside and a flower at its end
+module sprig(r) {
+  at = function (a, more = 0) (r * (1 - a / 640) + more) * [cos(a), sin(a)];
+  polygon(concat([for (a = [0 : 45 : 405]) at(a, 0.02)], [for (a = [405 : -45 : 0]) at(a, -0.02)]));
+  for (a = [10 : 86 : 268]) translate(at(a)) rotate(a - 38) leaf_spray(r * 1.15);
+  translate(at(140)) rotate(205) leaf_spray(r * 0.6);
+  circle(r * 0.26, $fn = 7);
+}
+
+// One bending leaf of beaten iron, `long` from its foot at 0 to its tip
+module leaf_spray(long) scale(long)
+  polygon([for (p = [[0, 0], [0.24, 0.22], [0.15, 0.32], [0.28, 0.6], [0.12, 0.64], [0.04, 1], [-0.16, 0.66], [-0.11, 0.48], [-0.25, 0.34]])
+    [p[0] - 0.3 * p[1] * p[1], p[1]]]);
+
+// A flat bar that bends through `points`
+module band(points, w) {
+  last = len(points) - 1;
+  side = [for (i = [0 : last]) let (d = points[min(i + 1, last)] - points[max(i - 1, 0)]) [-d[1], d[0]] / norm(d) * w / 2];
+  polygon(concat([for (i = [0 : last]) points[i] + side[i]], [for (i = [last : -1 : 0]) points[i] - side[i]]));
+}
 
 // A flat scroll with fewer sides than usual, because there are so many here
 module curl(r, w = 0.045) {
-  at = function (i, more) let (a = -90 + i * 52, k = r * (1 - 0.09 * i) + more) [k * cos(a), k * sin(a)];
-  polygon(concat([for (i = [0 : 9]) at(i, w / 2)], [for (i = [9 : -1 : 0]) at(i, -w / 2)]));
+  at = function (i, more) let (a = -90 + i * 62, k = r * (1 - 0.1 * i) + more) [k * cos(a), k * sin(a)];
+  polygon(concat([for (i = [0 : 7]) at(i, w / 2)], [for (i = [7 : -1 : 0]) at(i, -w / 2)]));
 }

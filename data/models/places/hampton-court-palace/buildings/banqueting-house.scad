@@ -89,6 +89,16 @@ material(BRICK) {
   box([EAST - 0.2, 4.5, -0.5], [14.5, 9.3, 3.3]);            // the low wing downstream
   box([-10.4, -3.8, -0.5], [WEST + 0.2, -0.5, 2.7]);         // the low wing upstream
 }
+// The doors and the ivy on the upstream wing
+stand([-10.4, -0.5], [-10.4, -3.8]) {
+  material("hedge") slab(0.02, 0.12) polygon([[1.35, 0], [3.3, 0], [3.35, 2.6], [2.4, 2.75], [1.4, 2.5]]);
+  garden_door(0.75, 1);
+}
+stand([-10.4, -3.8], [WEST, -3.8]) garden_door(5.1, 0.85);
+module garden_door(x, wide) {
+  material("white-paint") slab(0.02, 0.05) translate([x - wide / 2 - 0.09, 0]) square([wide + 0.18, 2.2]);
+  material("door") slab(0.02, 0.07) translate([x - wide / 2, 0]) square([wide, 2.1]);
+}
 material("lead") {
   box([EAST, 4.4, 3.25], [14.6, 9.4, 3.45]);
   box([-10.5, -3.9, 2.65], [WEST, -0.4, 2.85]);
