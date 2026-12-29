@@ -240,7 +240,7 @@ class Mesh:
                     "outline": _opening_at(centre, width, sill, sill + height),
                     "depth": 0.11,
                     "back": "sash-window",
-                    "reveal": "brick" if style == "brick" else material,
+                    "reveal": material,
                     "sill": {"material": "ashlar", "proud": 0.07},
                 }
                 if framed:

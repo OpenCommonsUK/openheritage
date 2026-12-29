@@ -99,6 +99,8 @@ const CROWN = {
   // A weeping willow: a round head, and long curtains that hang nearly to the ground
   willow: () => [[0, 0, 0.76, 0.6, 0.22], ...ring(6, 0.42, 0.72, 0.42, 0.2), ...ring(11, 0.76, 0.42, 0.22, 0.34)],
   goblet: () => [[0, 0, 0.72, 0.4, 0.18], ...ring(6, 0.62, 0.66, 0.36, 0.18)],
+  // cut back hard at the top of a tall bare trunk, so that small round heads stand on thick knuckles
+  pollard: () => [[0, 0, 0.87, 0.46, 0.1], ...ring(6, 0.56, 0.77, 0.4, 0.12), ...ring(3, 0.3, 0.9, 0.36, 0.09, 0.4)],
   yew: () => [
     [0, 0, 0.34, 0.92, 0.32],
     [0, 0, 0.58, 0.72, 0.28],
@@ -118,7 +120,7 @@ function ring(n, r, z, br, bz, o = 0) {
   });
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
-const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow'];
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard'];
 const ASP = {
   weeping: 1.7,
   column: 4.8,
@@ -132,6 +134,7 @@ const ASP = {
   goblet: 1.8,
   willow: 2,
   yew: 2,
+  pollard: 3.4,
   spruce: 4.4,
   cedar: 1.8,
 };
@@ -144,6 +147,7 @@ const BARE = {
   open: { first: 0.2, leader: 0.7, limbs: 13, rise: 0.45, far: 'bare-round' },
   lime: { first: 0.27, leader: 0.9, limbs: 17, rise: 0.72, far: 'bare-tall', burr: true },
   willow: { first: 0.28, leader: 0.7, limbs: 13, rise: 0.5, far: 'bare-round' },
+  pollard: { first: 0.56, leader: 0.72, limbs: 10, rise: 0.45, far: 'bare-round' },
   goblet: { first: 0.3, leader: 0.42, limbs: 7, rise: 0.5, far: 'bare-round' },
   shrub: { first: 0, leader: 0.06, limbs: 9, rise: 0.7, far: 'bare-shrub' },
   weeping: { first: 0.5, leader: 0.8, limbs: 12, rise: 0.12, far: 'bare-round' },
@@ -383,21 +387,22 @@ function tree(form, lod) {
           return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
         }),
       ),
-    girth = { goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
+    girth = { goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05, pollard: 0.12 }[form];
   if (BARE[form]) bare(S, form, lod, wide, girth);
   const fork = form === 'willow' ? 0.36 : low; // where its limbs begin
   if (lod < 2 && woody) {
     const r = girth,
       bend = (rnd() - 0.5) * (form === 'open' ? 0.3 : 0.08),
-      top = V(bend, bend * 0.6, fork + 0.22);
-    S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, fork * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * 0.22, lod ? 4 : 7);
+      knobbly = form === 'pollard',
+      top = V(bend, bend * 0.6, fork + (knobbly ? 0.08 : 0.22));
+    S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, fork * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * (knobbly ? 0.55 : 0.22), lod ? 4 : 7);
     if (!lod)
       for (const b of B.slice(1)) {
         const s = V(bend * 0.6, 0, fork * (0.75 + rnd() * 0.3) + 0.02);
         S.tube(
           [s, V(((s.x + b[0]) / 2) * 0.8, ((s.y + b[1]) / 2) * 0.8, (s.z + b[2]) / 2 + 0.02), V(b[0], b[1], b[2] + 0.03)],
-          r * 0.42,
-          r * 0.08,
+          r * (knobbly ? 0.62 : 0.42),
+          r * (knobbly ? 0.4 : 0.08),
           4,
         );
       }

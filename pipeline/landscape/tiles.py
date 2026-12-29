@@ -8,6 +8,7 @@ import json
 import math
 import shutil
 from concurrent.futures import ThreadPoolExecutor
+from itertools import pairwise
 
 import numpy as np
 import rasterio
@@ -16,6 +17,7 @@ from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 from shapely import transform
+from shapely.geometry import box as rectangle
 from shapely.geometry import shape
 
 from ..geo import IRISH
@@ -23,7 +25,7 @@ from ..outline import outline
 from ..shapes import Problem
 from . import COUNTRY, cliffs, country, gardens, jumps, laser, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
-from .ground import natural_colour
+from .ground import natural_colour, town
 from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
 from .osm import Osm
 from .satellite import AROUND, FAR, NEAR, SEASONS
@@ -31,6 +33,10 @@ from .satellite import AROUND, FAR, NEAR, SEASONS
 # How steeply the ground is taken to fall away under the sea, and the most it falls in metres. A shallower bed shows through
 # the water from far away, as a dotted line where two tiles of ground meet.
 SEABED = 0.02, 15
+BANK = 3  # metres from a retaining wall in which a survey smooths the ground into a bank
+STEP = 1.2  # metres from one side of a retaining wall to the other that make it worth drawing sharply
+PASSAGE = 3, 40  # metres to each side of the middle of a way through a building, and the longest that is drawn level
+DEEP = 1.6  # metres from the water to the bed that is drawn under it
 UNDER_ROCKS = 0.5  # metres that the ground is kept below the lowest stones
 UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
 LAKE = "#46575d"  # water around the place, close to how the map draws the water inside it, seen at a slant
@@ -373,6 +379,7 @@ def _seasons(job, osm, painted):
         lake = burn([shape.buffer(12) for shape in water], job.extent, 10) > 0
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 10)[5::10, 5::10]
     sunny = 1 - ((skyline(ground, 10) - SHADY[0]) / (SHADY[1] - SHADY[0])).clip(0, 1)
+    sunny *= 1 - town(burn(osm.buildings().values(), job.extent, 1))
     around, wide = grown(job.extent, AROUND), {}
     for name, suffix, step, box, size in (("wide", "-around", 4, around, FAR), ("near", "", 2, job.extent, NEAR)):
         small = {
@@ -410,9 +417,22 @@ def _save_change(path, change):
 def _heights(job, sea):
     """The land every 2 m in the place, every 100 m around it, and about every kilometre in the rest of the country."""
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 2)[1::2, 1::2]
+    osm = Osm(job.downloads / "osm.json", job.grid)
     if "water" in job.settings:  # a bed, so that the water doesn't lie level with its own surface
-        lake = burn(Osm(job.downloads / "osm.json", job.grid).drawn_water(job.settings, job.extent), job.extent, 2) > 0
-        ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
+        lake = burn(osm.drawn_water(job.settings, job.extent, quays=False), job.extent, 2) > 0
+        ground = ground - DEEP * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
+        for dock in osm.drawn_water(job.settings, job.extent, quays=True):  # deep right up to its walls, whatever the tide was
+            wet = burn([dock], job.extent, 2) > 0
+            if wet.any():
+                low = np.percentile(ground[wet], 10)
+                if "tide" in job.settings and dock.intersects(osm.tidal_water(job.settings)):
+                    low = min(low, job.settings["tide"])
+                ground = np.where(wet, np.minimum(ground, low) - DEEP, ground)
+    walls, passages = (
+        [line for line in lines if line.intersects(rectangle(*job.extent))] for lines in (osm.retaining_walls(), osm.passages())
+    )
+    ground = stepped(ground, walls, job.extent, 2)
+    ground = through(ground, passages, job.extent, 2)
     if columns := rocks.shapes(job.place):
         ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
     standing = [building for building in job.place.buildings if not building.former]
@@ -481,6 +501,59 @@ def _no_jumps(job):
         f"{'. '.join(found)}. This is nearly always a mistake in the heights. "
         "docs/landscape.md says what to do, under 'Jumps in the ground'"
     )
+
+
+def stepped(ground, walls, box, size):
+    """The ground without the banks that a survey puts at the foot of each retaining wall, where it smooths the step."""
+    rows, columns = np.indices(ground.shape)
+    x, y = box[0] + (columns + 0.5) * size, box[3] - (rows + 0.5) * size
+    before = ground
+    ground = ground.copy()
+
+    def at(px, py):
+        return ndimage.map_coordinates(before, [(box[3] - py) / size - 0.5, (px - box[0]) / size - 0.5], order=1, mode="nearest")
+
+    for wall in walls:
+        for a, b in pairwise(np.array(wall.coords)[:, :2]):
+            long = float(np.hypot(*(b - a)))
+            if long < size:
+                continue
+            along = (b - a) / long
+            left, right = max(min(a[0], b[0]) - BANK, box[0]), min(max(a[0], b[0]) + BANK, box[2])
+            low, high = max(min(a[1], b[1]) - BANK, box[1]), min(max(a[1], b[1]) + BANK, box[3])
+            near = (x >= left) & (x <= right) & (y >= low) & (y <= high)
+            px, py = x[near], y[near]
+            s, off = (px - a[0]) * along[0] + (py - a[1]) * along[1], (py - a[1]) * along[0] - (px - a[0]) * along[1]
+            foot = a[0] + s * along[0], a[1] + s * along[1]
+            sides = [at(foot[0] - side * (BANK + 1) * along[1], foot[1] + side * (BANK + 1) * along[0]) for side in (1, -1)]
+            mine = np.where(off > 0, *sides)
+            theirs = np.where(off > 0, *sides[::-1])
+            now = ground[near]
+            foot_of_it = (s >= 0) & (s <= long) & (abs(off) < BANK) & (theirs - mine > STEP)
+            ground[near] = np.where(foot_of_it, np.minimum(now, mine), now)
+    return ground
+
+
+def through(ground, passages, box, size):
+    """The ground with a level way through each passage. A survey can't see under a building, so it guesses from either side."""
+    rows, columns = np.indices(ground.shape)
+    cells = np.stack([box[0] + (columns + 0.5) * size, box[3] - (rows + 0.5) * size], -1)
+    before = ground
+    ground = ground.copy()
+    for passage in passages:
+        a, b = np.array(passage.coords[0])[:2], np.array(passage.coords[-1])[:2]
+        long = float(np.hypot(*(b - a)))
+        if not size < long < PASSAGE[1]:
+            continue
+        along = (b - a) / long
+        outside = np.array([a - along * PASSAGE[0], b + along * PASSAGE[0]])
+        where = [(box[3] - outside[:, 1]) / size - 0.5, (outside[:, 0] - box[0]) / size - 0.5]
+        first, last = ndimage.map_coordinates(before, where, order=1, mode="nearest")
+        s = (cells - a) @ along
+        off = abs((cells - a) @ np.array([-along[1], along[0]]))
+        inside = (s > -size) & (s < long + size) & (off < PASSAGE[0])
+        ground[inside] = (first + (last - first) * (s / long).clip(0, 1))[inside]
+    return ground
 
 
 def _under_sea(ground, size, level, known=False):

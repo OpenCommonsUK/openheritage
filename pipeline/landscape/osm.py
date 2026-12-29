@@ -2,6 +2,7 @@
 
 import json
 import math
+import re
 from functools import cache
 from itertools import combinations
 
@@ -80,15 +81,30 @@ class Osm:
         found = {name: self.area(name) for name in (*self.ways, *self.members) if "building:part" in self.tags[name]}
         return {name: shape for name, shape in found.items() if "building" not in self.tags[name] and not shape.is_empty}
 
-    def drawn_water(self, settings, box):
-        """The lakes and rivers that a place's settings name, each cut off at the edge of the box."""
-        return [shape for shape, _ in self.water_levels(settings, box)]
+    def retaining_walls(self):
+        """The lines of the walls that hold up a bank, apart from those in a tunnel or a cutting under the ground."""
+        walls = [w for w in self.ways if self.tags[w].get("barrier") == "retaining_wall" and "layer" not in self.tags[w]]
+        return [LineString(self.line(w)) for w in walls]
+
+    def passages(self):
+        """The lines of the ways that go through a building at the level of the ground."""
+        kinds = ("building_passage", "yes")
+        ways = [way for way in self.ways if "highway" in self.tags[way] and self.tags[way].get("tunnel") in kinds]
+        ways = [way for way in ways if "layer" not in self.tags[way]]
+        return [LineString(self.line(way)) for way in ways]
+
+    def drawn_water(self, settings, box, quays=None):
+        """The lakes and rivers that a place's settings name, each cut off at the edge of the box.
+
+        Only those between quays if `quays` is True, and only the others if it is False.
+        """
+        names = [name for name in _named(settings) if quays in (None, between_quays(self.tags[name["osm"]]))]
+        return [shape for shape, _ in self.water_levels({"water": names}, box)]
 
     def water_levels(self, settings, box):
         """The same shapes, each with its height where the settings give one. A river that is only mapped as a line comes with
         its width. Where a line runs over other water, that is what is drawn, because water can be seen through."""
-        names = settings.get("water", [])
-        names = [{"osm": name} if isinstance(name, str) else name for name in ([names] if isinstance(names, str) else names)]
+        names = _named(settings)
         found = [(self.area(name["osm"]), name.get("level")) for name in names if "width" not in name]
         for name in names:
             if "width" in name:
@@ -96,6 +112,11 @@ class Osm:
                 found.append((line.difference(unary_union([shape for shape, _ in found])), name.get("level")))
         found = [(shape.intersection(rectangle(*box)), level) for shape, level in found]
         return [(shape, level) for shape, level in found if not shape.is_empty]
+
+    def tidal_water(self, settings):
+        """The part of the `water` in these settings that rises and falls with the tide."""
+        names = [name["osm"] for name in _named(settings) if "width" not in name]
+        return unary_union([self.area(name) for name in names if self.tags[name].get("tidal") == "yes"])
 
     def water(self):
         """Lakes, ponds and rivers. A river that is only mapped as a line is drawn 4.4 m wide."""
@@ -107,6 +128,18 @@ class Osm:
             elif tags.get("waterway") == "river" and name[0] == "w":
                 found[name] = LineString(self.line(name)).buffer(2.2)
         return {name: shape for name, shape in found.items() if not shape.is_empty}
+
+
+def _named(settings):
+    """The `water` in a place's settings, each as a dictionary with its id."""
+    names = settings.get("water", [])
+    return [{"osm": name} if isinstance(name, str) else name for name in ([names] if isinstance(names, (str, dict)) else names)]
+
+
+def between_quays(tags):
+    """Whether water lies between walls: a dock, or a river with tides. It is flat and has no reeds along it."""
+    walled = tags.get("water") in ("lock", "basin", "dock", "harbour", "canal")
+    return walled or tags.get("tidal") == "yes" or bool(re.search(r"\b(Dock|Basin|Harbour)\b", tags.get("name", "")))
 
 
 def joins(lines):

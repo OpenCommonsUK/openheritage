@@ -204,6 +204,7 @@ A square bar between two points in the air, each [x, y, z].
 | `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |
 | `blackened-stone` | Sandstone blocks that soot and weather have turned nearly black |
+| `blue-glass` | Blue tinted glass that nobody can see into |
 | `blue-paint` | Light blue painted iron |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
@@ -212,9 +213,12 @@ A square bar between two points in the air, each [x, y, z].
 | `bronze` | Bronze that has weathered to a dark greenish brown, for statues |
 | `brown-brick` | Old brown stock brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
+| `brown-concrete` | Brown-grey concrete, stained by the weather |
 | `brown-rubble` | Rough reddish brown stones in thin courses with pale joints, as in the old jail at Stirling |
 | `brown-sandstone` | Warm brown sandstone in narrow, even courses |
+| `buff-ragstone` | Rough buff and grey stones in uneven courses, as in the walls of the Tower of London |
 | `buff-sandstone` | Buff brown sandstone in narrow, even courses, darkened by the weather |
+| `caen-stone` | Pale, smooth limestone in large blocks, as at the corners of the White Tower |
 | `carriage-maroon` | Dark red paint, as on railway carriages |
 | `carved-dark-stone` | Grey-brown sandstone carved in one piece, darkened by smoke, such as a statue |
 | `carved-grey-stone` | Grey stone, worn and without joints, for something carved from one block |
@@ -231,11 +235,16 @@ A square bar between two points in the air, each [x, y, z].
 | `cream-paint` | Cream painted wood or plaster |
 | `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
+| `damp-ragstone` | Ragstone that is dark with damp, as at the foot of a wall |
 | `dark-blue-paint` | Dark blue painted wood, as on a shopfront |
 | `dark-brick` | Old brick darkened to a dull brown |
 | `dark-bronze` | Bronze that is nearly black, for statues that are waxed |
+| `dark-brown-brick` | Brown brick that soot has darkened |
 | `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
+| `dark-green-paint` | Dark green painted iron |
+| `dark-red-brick` | Dark red-brown brick |
 | `dark-red-clay-tile` | Clay roof tiles of a dark purplish brown |
+| `dark-red-paint` | Dark red paint, as on doors |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-rock` | Dark purple-brown rock that nobody has cut |
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
@@ -253,10 +262,13 @@ A square bar between two points in the air, each [x, y, z].
 | `flint` | Flint cobbles laid in rows in brown mortar |
 | `fresh-white-paint` | Wood freshly painted a clean white |
 | `garden-brick` | Old brick, faded and stained, as in a garden wall |
+| `gilding` | Gold leaf, for finials, crowns and weathervanes |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
+| `glass-wall` | The glass front of an office block, with a pale band at each floor |
 | `gold-leaf` | Gilded metal or carving |
 | `gold-paint` | Gold leaf or gold paint, for details |
 | `golden-limewash` | Limewash in the golden yellow of the Great Hall at Stirling Castle |
+| `golden-rubble` | Rough golden limestone in rounded rubble |
 | `golden-stone` | Smooth golden brown sandstone blocks, darker in places |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
@@ -264,9 +276,11 @@ A square bar between two points in the air, each [x, y, z].
 | `gravel` | Rolled gravel of a path, greyish brown |
 | `gravestone` | Grey-green stone in one piece, worn and spotted with lichen |
 | `green-bronze` | Bronze that has turned green in the weather |
+| `green-lead` | Old sheet metal roofing, weathered to pale green |
 | `green-paint` | Dark green paint |
 | `green-slate` | Grey-green roof slates |
 | `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
+| `grey-green-bronze` | Bronze with a grey-green skin, as on an old statue |
 | `grey-paint` | Wood or iron painted a dark blue grey |
 | `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
 | `grinshill-stone` | Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone |
@@ -275,6 +289,7 @@ A square bar between two points in the air, each [x, y, z].
 | `larch-boards` | Warm orange-brown timber boards, such as larch or cedar |
 | `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
 | `lead` | Sheet lead roofing |
+| `leaded-panes` | Dark window of small square panes held in lead |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
 | `lichened-coping` | Pinkish grey coping stones with pale lichen |
 | `lichened-sandstone` | Warm brown sandstone with lichen and moss, in pieces too large to show a joint |
@@ -295,11 +310,15 @@ A square bar between two points in the air, each [x, y, z].
 | `old-plaster` | Old plaster under many coats of limewash, uneven, patched and dirty in places |
 | `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
 | `orange-brick` | Orange-red brick in thin courses with pale mortar |
+| `pale-blue-paint` | Pale blue painted iron |
+| `pale-golden-stone` | Smooth golden sandstone, for the frames of windows and doors |
 | `pale-granite` | Bare granite, pale grey with lichen, and without joints |
 | `pale-gravel` | Fine pale gravel, for paths |
 | `pale-green-paint` | Pale green paint on wood |
 | `pale-lime-paint` | Pale yellowish green paint on a plastered wall |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
+| `pale-setts` | Pale worn setts, close together, as in an old lane |
+| `pale-water` | Shallow water over a pale floor, as in a fountain |
 | `patched-sandstone` | Large worn blocks of red and grey sandstone in patches, as in a church wall mended many times |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
@@ -345,9 +364,11 @@ A square bar between two points in the air, each [x, y, z].
 | `turquoise-paint` | Turquoise painted iron, as on a Victorian fountain |
 | `verdigris` | Bronze or copper that has gone green in the weather, for statues and domes |
 | `warm-cream-paint` | Warm cream paint on boards or rough plaster |
+| `warm-granite` | Grey-brown granite in rough blocks, as on Tower Bridge |
 | `warm-rubble` | Rough golden brown stones in uneven courses, as in the gatehouse of Edinburgh Castle |
 | `weathered-clay-tile` | Clay roof tiles that have weathered from red to a dark red-brown |
 | `weathered-concrete` | Old concrete with the marks of boards, stained and streaked with lime |
+| `weathered-lead` | Old lead roofing, weathered to a greenish grey |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-slate` | Small pale slates, weathered grey-brown |
 | `weathered-stone` | Old stone, stained and worn |
@@ -356,13 +377,16 @@ A square bar between two points in the air, each [x, y, z].
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
 | `whitewashed-brick` | Brick under old whitewash that has faded and worn thin |
+| `window-bays` | The front of a concrete block, with a wide window in each bay |
 | `window-glass` | One pane of window glass, with the sky in it. Stretched once over the opening |
 | `worn-brick` | Old brown and red brick, weathered to one soft shade, with pale mortar |
 | `worn-flagstone` | Grey-brown flagstone, worn and without joints, for flags that are drawn one by one |
 | `worn-grey-stone` | Worn grey sandstone in thin courses of long blocks, with a buff one here and there, as in the gatehouse of Stirling Castle |
 | `worn-red-sandstone` | Worn, dark red-brown sandstone with fine joints |
 | `worn-tarmac` | Tarmac worn to a pale grey, as on an old main road |
+| `yellow-brick` | Yellow-brown London stock brick |
 | `yellow-paint` | Yellow paint, as on a shop sign |
+| `york-stone` | Brown flagstones laid in rows, as in old London streets |
 
 ## Shared parts
 

@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "pale-golden-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.6055, 0.4647, 0.2674, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Smooth golden sandstone, for the frames of windows and doors", "paint": "palegoldenstone", "metres_per_repeat": [2.4, 2.4]}
+    }
+  ]
+}

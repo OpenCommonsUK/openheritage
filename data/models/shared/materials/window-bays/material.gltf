@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "window-bays",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1604, 0.1361, 0.1036, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "The front of a concrete block, with a wide window in each bay", "paint": "windowbays", "metres_per_repeat": [3.3, 2.9]}
+    }
+  ]
+}
