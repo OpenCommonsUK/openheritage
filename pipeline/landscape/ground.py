@@ -73,7 +73,7 @@ def run(job):
         crowns = smooth_canopy(survey["canopy"])
         shape = survey
         if rock := job.settings.get("crags"):
-            painted, lumps = rough(painted, survey["ground"], wood, water, rock, _roads(surfaces, osm, box, size), size)
+            painted, lumps = rough(painted, survey["ground"], wood, water, rock, _roads(laid, osm, box, size), size)
             shape = survey | {"ground": survey["ground"] + lumps}
         lit = _lit(painted, shape, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
@@ -120,10 +120,10 @@ def rough(picture, ground, wood, water, rock, kept, size):
     return grass * (1 - 0.85 * shown) + stone * 0.85 * shown, lumps
 
 
-def _roads(surfaces, osm, box, size):
+def _roads(laid, osm, box, size):
     """How much of each cell is a road, a path, a car park or a building, which are never rough."""
     here = rectangle(*box)
-    shapes = [shape for each in surfaces.values() for shape in each] + list(osm.buildings().values())
+    shapes = [shape for each in laid.values() for shape in each] + list(osm.buildings().values())
     return burn([shape.buffer(1.5) for shape in shapes if shape.intersects(here)], box, size).astype("f4")
 
 
