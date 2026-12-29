@@ -143,6 +143,7 @@ Every one of these has to be true:
 - [ ] Nothing is called `measured` that no survey covers.
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
 - [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`. A very small thing can still come out too small to see: then give it a nearer `view` in the guide.
+- [ ] The pull request shows a screenshot of the whole place and one of each building that was drawn, from `python3 -m pipeline screenshots <slug>`, as they are now. You looked at every one.
 - [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
 - [ ] A visitor couldn't be misled. What has gone is in `former/`, and what is closed or on private land says so.
@@ -151,7 +152,7 @@ Every one of these has to be true:
 
 **If you changed anything that places share**, such as a material, a shape or the code of the map, send that first in a pull request of its own, and [look at every place on the public map](../AGENTS.md#change-something-shared) with it. A line about grass, written for one place, once stopped the buildings from being drawn in all of them.
 
-Open one pull request with the place's name. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
+Open one pull request with the place's name. Show [a screenshot of the whole place and one of each building](../AGENTS.md#open-the-pull-request), so that somebody can judge it without building it. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
 
 [Open the pull request](../AGENTS.md#open-the-pull-request) says how to send it from a fork, and what happens then. Merging publishes it, with its ground, trees and photographs, in about 15 minutes. Then look at the public page, and run `around <slug> --live`.
 
