@@ -14,7 +14,7 @@
 
 - [ ] `python3 -m pipeline check` says everything is fine
 - [ ] I looked at the preview
-- [ ] For a whole place: every line of [the list in the recipe](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/recipe.md#7-see-whether-it-is-good-enough) is true, or I say above why it isn't
+- [ ] For a whole place: every line of [the list in the recipe](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/recipe.md#8-see-whether-it-is-good-enough) is true, or I say above why it isn't
 - [ ] Nothing was traced, measured or copied from Google, Bing, Apple or any other closed source
 - [ ] It is my own work, and I release changes to `data/` under the ODbL and changes to code under the MIT licence
 - [ ] If an AI agent helped, I have read what it wrote

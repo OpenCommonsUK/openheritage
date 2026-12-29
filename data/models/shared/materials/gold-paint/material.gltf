@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "gold-paint",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4793, 0.2918, 0.0497, 1], "metallicFactor": 0, "roughnessFactor": 0.5},
+      "extras": {"description": "Gold leaf or gold paint, for details", "paint": "gold", "metres_per_repeat": [2, 2]}
+    }
+  ]
+}

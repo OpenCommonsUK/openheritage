@@ -30,6 +30,10 @@
       "minLength": 1,
       "description": "How the layout was worked out, and who says what grows there."
     },
+    "keeps_trees": {
+      "type": "boolean",
+      "description": "True for a garden in a wood or among big trees. The trees that the survey found stay, and the ground keeps its own colour outside the lawns, paths and beds. If left out, everything inside the outline is mown grass, and only the plants in this file grow there and for 14 metres around."
+    },
     "evidence": {
       "allOf": [
         {
@@ -64,8 +68,8 @@
             "type": "object",
             "properties": {
               "kind": {
-                "enum": ["outline", "lawn", "path", "bed", "row", "orchard", "plants"],
-                "description": "outline: the edge of the garden. lawn: mown grass. path: anything people walk on. bed: dug ground. row: one line of plants. orchard: trees in grass, where the laser survey finds each one. plants: single plants, each at a point."
+                "enum": ["outline", "lawn", "path", "bed", "meadow", "row", "orchard", "plants"],
+                "description": "outline: the edge of the garden. lawn: mown grass. path: anything people walk on. bed: dug ground. meadow: flowers in grass or under trees, where the ground isn't dug, such as a drift of snowdrops. row: one line of plants. orchard: trees in grass, where the laser survey finds each one. plants: single plants, each at a point."
               },
               "name": {
                 "type": "string",
@@ -169,7 +173,7 @@
                 "if": {
                   "properties": {
                     "kind": {
-                      "enum": ["row", "orchard", "plants"]
+                      "enum": ["meadow", "row", "orchard", "plants"]
                     }
                   },
                   "required": ["kind"]
@@ -182,7 +186,7 @@
                 "if": {
                   "properties": {
                     "kind": {
-                      "enum": ["row"]
+                      "enum": ["meadow", "row"]
                     }
                   },
                   "required": ["kind"]
@@ -216,7 +220,7 @@
                 "then": {
                   "properties": {
                     "kind": {
-                      "enum": ["bed", "row"],
+                      "enum": ["bed", "meadow", "row"],
                       "description": "Only these can have 'layout'."
                     }
                   }
@@ -242,7 +246,7 @@
                 "then": {
                   "properties": {
                     "kind": {
-                      "enum": ["bed", "row", "orchard", "plants"],
+                      "enum": ["bed", "meadow", "row", "orchard", "plants"],
                       "description": "Only these can have 'plants'."
                     }
                   }

@@ -185,6 +185,55 @@ module ruined_wall(from, to, thick, tops, base = -0.5) {
   }
 }
 
+// A parapet with battlements along a path of points on the ground, [x, y], with its thickness to the left of the way along
+// it. It is solid from `from` up to `sill`, and the merlons stand up from there to `top`, each about `merlon` wide with
+// about `gap` between them. A path with many short pieces makes the parapet of a round tower, and `closed` joins its end to
+// its beginning. `cap` is the height of a coping that stands out a little round the top, and 0 leaves it out.
+module battlements(path, thick, from, sill, top, merlon = 1.5, gap = 0.75, closed = false, cap = 0.12) {
+  assert(from < sill && sill < top, "battlements() needs `from`, `sill` and `top` in order, with the lowest first");
+  line = closed ? concat(path, [path[0]]) : path;
+  ends = [for (i = 0, d = 0; i < len(line); d = d + (i + 1 < len(line) ? norm(line[i + 1] - line[i]) : 0), i = i + 1) d];
+  long = ends[len(ends) - 1];
+  count = max(1, closed ? round(long / (merlon + gap)) : round((long + gap) / (merlon + gap)));
+  wide = closed ? long / count * merlon / (merlon + gap) : (long - (count - 1) * gap) / count;
+  translate([0, 0, from]) linear_extrude(sill - from) polygon(_strip(line, ends, 0, long, 0, thick, closed));
+  for (i = [0 : count - 1]) let (start = i * (closed ? long / count : wide + gap)) {
+    translate([0, 0, sill - 0.01]) linear_extrude(top - cap - sill + 0.01) polygon(_strip(line, ends, start, start + wide, 0, thick, closed));
+    if (cap > 0) translate([0, 0, top - cap]) linear_extrude(cap) polygon(_strip(line, ends, start, start + wide, 0.05, thick + 0.05, closed));
+  }
+}
+
+// The outline of the part of a path between two distances along it, from `out` to the right of it to `thick` to the left.
+function _strip(line, ends, start, stop, out, thick, closed) = let (
+    last = len(line) - 1,
+    way = [for (i = [0 : last - 1]) (line[i + 1] - line[i]) / norm(line[i + 1] - line[i])],
+    left = [for (i = [0 : last]) let (
+        a = way[i > 0 ? i - 1 : closed ? last - 1 : 0], b = way[i < last ? i : closed ? 0 : last - 1],
+        n = [-a[1] - b[1], a[0] + b[0]] / 2) n / max(n * n, 0.25)],
+    inside = [for (i = [0 : last]) if (ends[i] > start + 0.001 && ends[i] < stop - 0.001) [line[i], left[i]]],
+    cut = [for (d = [start, stop]) let (
+        i = max([for (i = [0 : last - 1]) if (ends[i] <= d + 0.001) i]), t = (d - ends[i]) / (ends[i + 1] - ends[i]))
+        [line[i] + (line[i + 1] - line[i]) * t, t < 0.001 ? left[i] : t > 0.999 ? left[i + 1] : [-way[i][1], way[i][0]]]],
+    all = concat([cut[0]], inside, [cut[1]]))
+  concat([for (p = all) p[0] - p[1] * out], [for (i = [len(all) - 1 : -1 : 0]) all[i][0] + all[i][1] * thick]);
+
+// A solid castle tower on an outline of points on the ground, [x, y], anticlockwise, with a flat roof behind battlements.
+// `from` is the foot of its walls, `roof` the height of its roof, and `sill` and `top` the two heights of the battlements,
+// which are `thick`. `batter` is how far the foot of the walls slopes out and how high the slope goes, and works only for an
+// outline without hollows. `string` is the height of a thin band round it.
+module tower(path, from, roof, sill, top, walls, floor = "lead", thick = 0.6, merlon = 1.5, gap = 0.75, batter = [0, 0], string = undef) {
+  material(walls) {
+    translate([0, 0, from]) linear_extrude(roof - from) polygon(path);
+    battlements(path, thick, roof - 0.05, sill, top, merlon, gap, closed = true);
+    if (batter[0] > 0) hull() {
+      translate([0, 0, from]) linear_extrude(0.01) offset(delta = batter[0]) polygon(path);
+      translate([0, 0, batter[1]]) linear_extrude(0.01) polygon(path);
+    }
+    if (!is_undef(string)) translate([0, 0, string]) linear_extrude(0.22) offset(delta = 0.12) polygon(path);
+  }
+  material(floor) translate([0, 0, roof - 0.04]) linear_extrude(0.08) offset(delta = 0.05 - thick) polygon(path);
+}
+
 // # Stones
 
 // An uneven stone that stands on 0, for a stone circle, a boulder or a rough marker. `size` is [how wide, how thick, how

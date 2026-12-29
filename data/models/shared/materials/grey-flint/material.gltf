@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "grey-flint",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2582, 0.2384, 0.2051, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Flint walls: dark and grey nodules in pale mortar", "paint": "greyflint", "metres_per_repeat": [1.8, 1.8]}
+    }
+  ]
+}

@@ -12,12 +12,15 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
+import threading
 import urllib.error
 import urllib.request
 import zipfile
 from functools import cache
 from io import BytesIO
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 
@@ -32,6 +35,7 @@ FILES = {  # what the address holds, and the SHA-256 of each file
     "openscad.wasm": "2ebd4c165582155bbf33e3ec9e90a7368ba2c9fbe5603b44d2d9007de51ed313",
 }
 TOOLS = ROOT / "build" / "tools"
+DOWNLOADING = threading.Lock()
 DRAWN = ROOT / "build" / "shapes"  # what has been drawn already, so that it isn't drawn twice
 RUNNER = Path(__file__).with_name("scad.mjs")
 LIBRARY = SHARED / "shapes"
@@ -119,13 +123,17 @@ def library_files():
     return files
 
 
+def shown_colour(material):
+    """The red, green and blue of a material as a screen shows them, from 0 to 1. glTF gives the amounts of light."""
+    colour = material["pbrMetallicRoughness"]["baseColorFactor"][:3]
+    return [c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055 for c in colour]
+
+
 def materials_file(materials):
     """The materials.scad that is kept in the repository, so that files look right in the OpenSCAD app too."""
     lines = []
     for name, material in materials.items():
-        colour = material["pbrMetallicRoughness"]["baseColorFactor"][:3]
-        shown = [round(c * 12.92 if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055, 3) for c in colour]
-        lines.append(f"  [{json.dumps(name)}, {shown}],")
+        lines.append(f"  [{json.dumps(name)}, {[round(c, 3) for c in shown_colour(material)]}],")
     return "\n".join(
         [
             "// The colour of each material. This file is written by `python3 -m pipeline tidy`.",
@@ -176,7 +184,7 @@ def _run(files, main, format="off"):
         raise Problem(f"stopped OpenSCAD: {done.stderr.decode(errors='replace').strip()[-300:]}")
     answer = json.loads(done.stdout)
     DRAWN.mkdir(parents=True, exist_ok=True)
-    part = kept.with_suffix(".part")
+    part = kept.with_suffix(f".{uuid4().hex}.part")  # two buildings can draw the same neighbour at the same time
     part.write_text(json.dumps(answer), encoding="utf-8")
     part.replace(kept)
     return answer["mesh"], answer["says"]
@@ -192,9 +200,15 @@ def node():
     return found
 
 
-@cache
 def openscad():
-    """The folder that holds OpenSCAD. It is downloaded the first time, and checked every time."""
+    """The folder that holds OpenSCAD. Several buildings can be drawn at once, and only the first of them downloads it."""
+    with DOWNLOADING:
+        return _openscad()
+
+
+@cache
+def _openscad():
+    """It is downloaded the first time, and checked every time."""
     folder = TOOLS / f"openscad-{VERSION}"
     if folder.exists():
         _check_download({name: (folder / _saved_as(name)).read_bytes() for name in FILES}, folder)
@@ -207,12 +221,16 @@ def openscad():
     with zipfile.ZipFile(BytesIO(data)) as archive:
         files = {name: archive.read(name) for name in FILES}
     _check_download(files, ADDRESS)
-    part = folder.with_suffix(".part")
-    shutil.rmtree(part, ignore_errors=True)
-    part.mkdir(parents=True)
+    TOOLS.mkdir(parents=True, exist_ok=True)
+    part = Path(tempfile.mkdtemp(prefix="openscad-", dir=TOOLS))
     for name, contents in files.items():
         (part / _saved_as(name)).write_bytes(contents)
-    part.rename(folder)
+    try:
+        part.rename(folder)
+    except OSError:  # another place that is being built at the same time was first
+        shutil.rmtree(part)
+        if not folder.exists():
+            raise
     return folder
 
 

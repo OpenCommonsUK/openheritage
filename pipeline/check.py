@@ -317,7 +317,9 @@ def check_place(folder, report):
         check_building(place, building, report)
     check_guide(place, report)
     check_planting(place, report)
+    check_stone(place, report)
     check_rocks(place, report)
+    check_woods(place, report)
 
 
 def check_building_files(folder, report):
@@ -363,6 +365,13 @@ def check_garden_files(folder, report):
 
 def _missing(name, known, kind):
     return f"{name!r} isn't in data/models/shared/{kind}. {schema.nearest(name, known)}"
+
+
+def check_stone(place, report):
+    """The stone of a place has to be in the shared library."""
+    stone, known = place.settings.get("materials", {}).get("stone", "stone"), place.library.materials
+    if stone not in known:
+        report.problem(place.folder / "place.json", _missing(stone, known, "materials"), "materials.stone")
 
 
 def check_planting(place, report):
@@ -438,6 +447,35 @@ def check_rocks(place, report):
         inside, name = (core, "core") if columns else (whole_place, "extent")
         if found is not None and not inside.contains(transform(found, place.grid.to_grid)):
             report.problem(path, f"is outside the place's {name!r}. Longitude comes before latitude", where)
+
+
+def check_woods(place, report):
+    """Each wood has to say how it is known, name plants that we have, and be in the place."""
+    path = place.folder / "woods.geojson"
+    if not place.woods:
+        return
+    whole, sources = json.loads(path.read_text(encoding="utf-8")), {source["name"] for source in place.package["sources"]}
+    for name in sorted({*sources_in(whole)} - sources):
+        report.problem(path, f"source {name!r} isn't in this place's datapackage.json. {schema.nearest(name, sources)}")
+    if closed := CLOSED_SOURCES.search(json.dumps(whole)):
+        report.problem(path, _closed(closed[0]))
+    ids = [wood["id"] for wood in place.woods]
+    for name in sorted({name for name in ids if ids.count(name) > 1}):
+        report.problem(path, f"two woods have the id {name!r}. Change one")
+    known, extent = place.library.plants, box(*place.settings["extent"])
+    for wood in place.woods:
+        where, tags = f"feature {wood['id']}", wood["properties"]
+        for name in ("outline", "heights", "plants"):
+            if name not in whole["evidence"] | tags.get("evidence", {}):
+                report.problem(path, f"needs to say how {name!r} is known, here or in the evidence for all the woods", where)
+        for line in tags["plants"]:
+            if line["plant"] not in known:
+                report.problem(path, _missing(line["plant"], known, "plants"), where)
+            elif "height" not in line and "height" not in known[line["plant"]]:
+                report.problem(path, f"needs a 'height' for {line['plant']}, because its plant.json doesn't have one", where)
+        found = _drawable(path, wood, report)
+        if found is not None and not extent.contains(transform(found, place.grid.to_grid)):
+            report.problem(path, "is outside the place's 'extent'. Longitude comes before latitude", where)
 
 
 def _drawable(path, thing, report):

@@ -494,6 +494,7 @@ void main(){
   float cell=meta.r*255., woody=meta.g; bool naked=meta.a<.99&&leaf.a<.5; float rr=fract(aK.z*7.31+q*3.7); vec3 col; vSolid=0.;
   if(kd>3.5){ col=kd<4.5?bark.rgb:mix(bark.rgb,vec3(.31,.245,.19),kd<5.5?.6:.78)*.95; cell=kd<4.5?5.:kd<5.5?12.:meta.a*255.; if(aK.z>1.) col=vec3(.31,.205,.15); if(!naked) p*=0.; }
   else if(naked&&kd>.5) p*=0.;
+  else if(leaf.a<.5&&woody>.1&&woody<.4) p*=0.; // a bulb, below ground
   else if(kd<.5){ cell=5.; col=bark.rgb; if(woody<.5&&leaf.a<.5) p*=.02; }
   else { bool flower=(kd>2.5? rr<fl.a : (kd<1.5&&woody>.5&&rr<fl.a*.75));
     if(leaf.a<.5){ if(woody>.5){ cell=4.; col=mix(bark.rgb*1.05,vec3(.45,.375,.33),.7); if(kd>1.5&&kd<2.5) cell=4.; } else { col=vec3(.42,.35,.25); p.z*=.12; p.xy*=.5; } }
@@ -555,13 +556,13 @@ export async function loadPlants(opt, library) {
   types.forEach((t, i) => {
     SEASONS.forEach((name, s) => put(i, s, t.colours[name], t.colours[name] ? 255 : 0));
     const f = t.flower,
-      peak = f && SEASONS.indexOf(f.season);
+      peak = f && SEASONS.indexOf(f.season); // a bulb is only in flower for one season
     for (let s = 0; s < 4; s++) {
       const k = !f
         ? 0
         : s === peak
           ? f.amount
-          : Math.abs(s - peak) === 1 && s < 3 && t.group !== 'tree' && t.group !== 'fruit'
+          : Math.abs(s - peak) === 1 && s < 3 && !['tree', 'fruit', 'bulb'].includes(t.group)
             ? f.amount * 0.35
             : 0;
       put(i, 4 + s, f ? f.colour : null, k * 255);
@@ -570,7 +571,7 @@ export async function loadPlants(opt, library) {
     const m = (9 * NT + i) * 4,
       fi = J.forms.indexOf(t.form);
     pal[m] = LEAF[t.leaf];
-    pal[m + 1] = fi < 10 || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : 0;
+    pal[m + 1] = fi < 10 || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : t.group === 'bulb' ? 64 : 0;
     pal[m + 2] =
       t.form === 'spike' || t.leaf === 'spire'
         ? t.id === 'echinops'

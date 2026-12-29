@@ -3,6 +3,13 @@
 import json
 import re
 import shutil
+import threading
+import time
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from functools import cache
+from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -31,6 +38,8 @@ SHAPES = {
     "opening": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 0]) opening("pointed", 2, 3, depth = 2, sides = "ashlar"); }',
     "buttress": 'material("stone") buttress(0.8, [[1, 3], [0.5, 6]]);',
     "ruined_wall": 'material("stone") ruined_wall([0, 0], [6, 2], 1.2, [[0, 3], [2, 4.5], [5, 1]]) translate([2, 0]) arch("pointed", 1, 2);',
+    "battlements": 'material("stone") battlements([[0, 0], [6, 0], [6, 5]], 0.5, 2, 3, 3.8);',
+    "tower": 'tower([for (a = [0 : 30 : 330]) 4 * [cos(a), sin(a)]], -0.5, 9, 10, 10.8, "stone", batter = [0.5, 2], string = 8);',
     "rough_stone": 'material("bare-rock") rough_stone([1.2, 0.4, 3], 7, slope = 0.5);',
     "turned": 'material("ashlar") { turned([[0.2, 0], [0.4, 0.5], [0, 1]]); translate([2, 0, 0]) turned([[0.2, 0], [0, 1]], sides = 5); }',
     "dome": 'material("lead") dome(2, 2);',
@@ -133,7 +142,63 @@ def test_a_different_openscad_is_refused(tmp_path, monkeypatch):
         (folder / name).write_text("something else")
     monkeypatch.setattr(scad, "TOOLS", tmp_path)
     with pytest.raises(Problem, match="isn't the version that we use"):
-        scad.openscad.__wrapped__()
+        scad._openscad.__wrapped__()
+
+
+def test_openscad_is_downloaded_once_when_buildings_are_drawn_together(tmp_path, monkeypatch):
+    data, asked = BytesIO(), []
+    with zipfile.ZipFile(data, "w") as archive:
+        for name in scad.FILES:
+            archive.writestr(name, name)
+
+    def answer(*_, **__):
+        asked.append(1)
+        time.sleep(0.05)
+        return BytesIO(data.getvalue())
+
+    monkeypatch.setattr(scad, "TOOLS", tmp_path)
+    monkeypatch.setattr(scad, "_check_download", lambda *_: None)
+    monkeypatch.setattr(scad.urllib.request, "urlopen", answer)
+    monkeypatch.setattr(scad, "_openscad", cache(scad._openscad.__wrapped__))
+    with ThreadPoolExecutor(4) as pool:
+        assert len(set(pool.map(lambda _: scad.openscad(), range(4)))) == 1
+    assert len(asked) == 1
+
+
+def test_two_buildings_can_draw_the_same_neighbour_at_the_same_moment(tmp_path, monkeypatch):
+    both, move = threading.Barrier(2, timeout=60), Path.replace
+
+    def together(self, target):
+        both.wait()  # until each has written what it drew
+        return move(self, target)
+
+    monkeypatch.setattr(scad, "DRAWN", tmp_path / "shapes")
+    monkeypatch.setattr(Path, "replace", together)
+    path = tmp_path / "hall.scad"
+    path.write_text(HEAD + SHAPES["box"])
+    with ThreadPoolExecutor(2) as pool:
+        first, second = pool.map(lambda _: scad.draw(path, LIBRARY), range(2))
+    assert len(first.points) == len(second.points) > 0
+    assert [file.suffix for file in (tmp_path / "shapes").iterdir()] == [".json"]
+
+
+def test_two_places_can_download_openscad_at_the_same_moment(tmp_path, monkeypatch):
+    data = BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        for name in scad.FILES:
+            archive.writestr(name, name)
+    folder = tmp_path / f"openscad-{scad.VERSION}"
+
+    def answer(*_, **__):  # the other one finishes while this one is still downloading
+        folder.mkdir()
+        (folder / "scad.txt").write_text("there already")
+        return BytesIO(data.getvalue())
+
+    monkeypatch.setattr(scad, "TOOLS", tmp_path)
+    monkeypatch.setattr(scad, "_check_download", lambda *_: None)
+    monkeypatch.setattr(scad.urllib.request, "urlopen", answer)
+    assert scad._openscad.__wrapped__() == folder
+    assert [each.name for each in tmp_path.iterdir()] == [folder.name], "and nothing half finished stays"
 
 
 # In a place
@@ -189,6 +254,7 @@ def test_only_what_a_visitor_would_see_is_drawn(folder):
     assert width(place, ["cellar"]) == (6, 26)
     assert place.buildings[0].rooms == ["cellar"]
     assert len(scad.draw(place.buildings[0].shape, LIBRARY, place.buildings[0].parts, []).points) == 0
+
 
 def test_a_room_faces_whoever_is_in_it(folder):
     scene = Scene(Place(folder))

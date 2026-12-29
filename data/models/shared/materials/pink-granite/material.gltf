@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "pink-granite",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3864, 0.2122, 0.1746, 1], "metallicFactor": 0, "roughnessFactor": 0.6},
+      "extras": {"description": "Polished pink granite, for monuments", "paint": "pinkgranite", "metres_per_repeat": [2.4, 2.4]}
+    }
+  ]
+}

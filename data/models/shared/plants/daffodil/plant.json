@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Daffodil",
+  "scientificName": "Narcissus",
+  "group": "bulb",
+  "form": "upright",
+  "height": 0.38,
+  "leaf": "blade",
+  "colours": {"spring": "#6c8f4e", "summer": null, "autumn": null, "winter": "#7d9a5c"},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#f0cf3c", "season": "spring", "amount": 1}
+}

@@ -121,10 +121,14 @@ def test_a_change_is_found_and_reported(tmp_path, monkeypatch):
     monkeypatch.setattr(review, "_heights", lambda place, buildings: (None, "none"))
     monkeypatch.setattr(review, "_add_photographs", lambda place, seen, until: 0)
     monkeypatch.setattr(review, "find_browser", lambda: None)
+    changes = ["pipeline/review.py", "site/img/places/the-mournes.webp", "docs/recipe.md"]
+    monkeypatch.setattr(review, "_git", lambda *_: "\n".join(changes))
     page, summary = review.review(head)
     assert "There is no laser survey of these buildings" in page.read_text(encoding="utf-8")
     assert "| `summit-tower` | No survey |" in summary
-    assert comment(json.loads((tmp_path / "review.json").read_text(encoding="utf-8"))) == summary
+    assert comment(json.loads((tmp_path / "review.json").read_text(encoding="utf-8")), code=True) == summary
+    changes.pop(0)
+    assert "also changes code" not in review.review(head)[1], "a picture for the front page isn't code"
 
 
 # The comment
