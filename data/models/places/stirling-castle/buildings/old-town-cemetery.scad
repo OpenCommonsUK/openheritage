@@ -240,7 +240,7 @@ module monument(h, kind) {
   }
 }
 // Three kinds of stone, so that a row isn't all of one colour
-LOOKS = ["carved-red-sandstone", "concrete", "carved-stone"];
+LOOKS = ["carved-dark-stone", "bare-rock", "carved-stone"];
 for (look = [0 : 2]) material(LOOKS[look]) for (i = [0 : len(STONES) - 1]) let (s = STONES[i], pick = (i * 7 + floor(s[0] * 13)) % 5) if ((pick < 3 ? 0 : pick - 2) == look)
   translate([s[0], s[1], s[2]]) rotate(s[4]) if (s[3] < 1.75) headstone(s[3], 0.62 + (abs(s[1] * 10) % 5) * 0.06, i % 3 != 0); else monument(s[3], floor(abs(s[0] * 10)) % 3);
 

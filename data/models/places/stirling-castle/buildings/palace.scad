@@ -14,9 +14,23 @@ WALK = 12;
 // have stood. No open photograph shows the east and north fronts square on. commons-153634834 and commons-132399793 show that
 // they have the same recesses, windows and cornice, so those are repeated there, and how they are spaced is a guess.
 STONE = "dark-stone";
+CARVED = "sooty-stone";  // smoke has darkened the statues and their arches most
 
-// A figure, about 1.45 m tall
-module figure() turned([[0.24, 0], [0.26, 0.1], [0.2, 0.5], [0.26, 0.85], [0.28, 1.05], [0.1, 1.16], [0.13, 1.25], [0.13, 1.36], [0, 1.45]], 8);
+// A figure, about 1.45 m tall, in a long coat, with one arm bent and one leg forward
+module figure() {
+  turned([[0.27, 0], [0.28, 0.08], [0.18, 0.12], [0.19, 0.5], [0.24, 0.62], [0.17, 0.82], [0.24, 1.08], [0.08, 1.17], [0, 1.17]], 10);
+  translate([0, 0, 1.31]) scale([0.85, 0.95, 1.2]) sphere(r = 0.12, $fn = 10);
+  for (s = [-1, 1]) {
+    hull() {
+      translate([s * 0.23, 0, 1.05]) sphere(r = 0.075, $fn = 8);
+      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.06, $fn = 8);
+    }
+    hull() {
+      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.06, $fn = 8);
+      translate([s * (s > 0 ? 0.1 : 0.34), -0.24, s > 0 ? 0.88 : 0.56]) sphere(r = 0.05, $fn = 8);
+    }
+  }
+}
 // A twisted baluster that carries a figure
 module baluster(high) turned([[0.26, 0], [0.26, 0.12], [0.15, 0.2], [0.2, high * 0.3], [0.13, high * 0.5], [0.24, high * 0.56], [0.15, high * 0.65],
   [0.2, high * 0.85], [0.28, high * 0.95], [0.28, high], [0, high]], 8);
@@ -58,8 +72,12 @@ module front(from, to, recesses, windows, dormers = []) {
   long = norm(to - from);
   stand(from, to) {
     for (x = windows) translate([x, 0, 0]) great_window();
+    material(CARVED) for (x = recesses) {
+      translate([x, 0, 0]) recess();
+      translate([x, -0.2, 11.7]) baluster(1);
+      translate([x, -0.2, 12.7]) figure();
+    }
     material(STONE) {
-      for (x = recesses) translate([x, 0, 0]) recess();
       difference() {
         union() {
           box([-0.1, -0.12, 11], [long + 0.1, 0.1, 11.2]);  // the cornice of angels' heads
@@ -70,10 +88,6 @@ module front(from, to, recesses, windows, dormers = []) {
           for (x = recesses) box([max(0, x - 1.95), -0.06, 13.5], [min(long, x + 1.95), 0.5, 13.65]);
         }
         for (x = dormers) box([x - 0.75, -1, 10.9], [x + 0.75, 1, 14]);
-      }
-      for (x = recesses) translate([x, -0.2, 0]) {
-        translate([0, 0, 11.7]) baluster(1);
-        translate([0, 0, 12.7]) scale(0.95) figure();
       }
       for (x = dormers) {
         for (s = [-1, 1]) box([x + s * 0.8 - 0.15, -0.05, 10.8], [x + s * 0.8 + 0.15, 1.6, 13.3]);
