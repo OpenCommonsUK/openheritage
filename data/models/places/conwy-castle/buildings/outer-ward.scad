@@ -21,7 +21,11 @@ module on_tower(at, a, z, r = TOWER) translate([at[0], at[1], z]) rotate(a + 90)
 
 // To cut out: the slit that archers shot through, and a window or doorway
 module slit(h = 1.6, w = 0.16, deep = 0.8) material("shadow") slab(deep, 0.4) translate([-w / 2, 0]) square([w, h]);
-module hole(kind, w, h, deep = 1.2) material(DRESSED) slab(deep, 0.6) arch(kind, w, h);
+// with a frame of red sandstone. One that goes less than 2 m into a wall is dark inside.
+module hole(kind, w, h, deep = 1.2) {
+  material(DRESSED) slab(0.35, 0.6) arch(kind, w, h);
+  material(deep < 2 ? "shadow" : STONE) slab(deep, 0.1) translate([0, 0.1]) arch(kind, w - 0.3, h - 0.25);
+}
 
 // A round tower that is open to the sky: its wall, the walk round the top, and battlements. Children are cut out of it.
 module round_tower(at, foot, walk, top, floor_, r = TOWER, room = ROOM) {
@@ -33,7 +37,7 @@ module round_tower(at, foot, walk, top, floor_, r = TOWER, room = ROOM) {
         translate([0, 0, foot]) linear_extrude(0.1) polygon(ring(at, r + 0.45));
         translate([0, 0, foot + 6]) linear_extrude(0.1) polygon(ring(at, r));
       }
-      battlements(ring(at, r), 0.7, walk - 0.05, walk + SILL, top, 1.75, 0.75, closed = true, cap = 0.3);
+      battlements(ring(at, r), 0.7, walk - 0.05, walk + SILL, top, 2.1, 1.05, closed = true, cap = 0.3);
     }
     material(STONE) translate([0, 0, floor_]) linear_extrude(60) polygon(ring(at, room, 28));
     for (i = [0 : count - 1]) on_tower(at, (i + 0.35) * 360 / count, walk + SILL + 0.1, r) slit(1.1, 0.14, 0.9);
@@ -90,6 +94,11 @@ module walls() {
   // West, over the gate. The corbels held out a platform for dropping things on attackers.
   mass([[-46.8, 6], [-46.8, -9], [-40.6, -9], [-41, -3], [-42.2, 3], [-42.2, 6]], 18, 34)
     stand([-46.8, 6], [-46.8, -9]) translate([6.6, 0, 25.8]) hole("pointed", 2.6, 3.8, 9);
+  // Pale stones round the arch of the gate
+  stand([-46.8, 6], [-46.8, -9]) translate([6.6, 0, 25.8]) material("weathered-stone") slab(0.3, 0.06) difference() {
+    arch("pointed", 3.5, 4.3);
+    translate([0, -0.01]) arch("pointed", 2.5, 3.75);
+  }
   crest([[-46.95, 5], [-46.95, -8]], 34, 35.6);
   mass([[-46.95, 5], [-46.95, -8], [-46.2, -8], [-46.2, 5]], 33.3, 34);
   material(STONE) for (y = [-7.4 : 1.3 : 4.4]) for (i = [0 : 2])
@@ -137,16 +146,41 @@ module halls() {
   }
 }
 
-// Low walls of the kitchen and stables along the north side, and the well
+// The front of the kitchen tower towards the ward is square, up to a parapet on corbels
+module kitchen_front() {
+  front = [[-23.8, 8], [-22.2, 5.4], [-14.9, 5.2], [-14, 6.4], [-14, 10.8], [-23.8, 9]];
+  difference() {
+    material(STONE) {
+      translate([0, 0, 20]) linear_extrude(11.6) polygon(front);
+      for (x = [-21.8 : 0.95 : -15.2]) for (i = [0 : 2]) box([x - 0.17, 5.25 - 0.17 * i, 30.2 + 0.4 * i], [x + 0.17, 5.6, 30.62 + 0.4 * i]);
+      box([-22.4, 4.75, 31.4], [-14.7, 5.35, 32.9]);
+      box([-22.4, 5.3, 31.5], [-14.7, 6.5, 31.7]);
+    }
+    translate([-16.6, 5.2, 25.4]) hole("segmental", 1.2, 2.2, 1.4);
+    translate([-20.4, 5.3, 28.2]) slit(1.3);
+  }
+}
+
+// The ground falls evenly from the gate to the well
+function low(x) = 25.02 - 0.0315 * x;
+
+// Low walls of the kitchen and stables along the north side, and the well in its pit cut into the rock. Where they are is
+// worked out from a photograph taken from the bakehouse tower.
 module footings() {
   material(STONE) {
-    box([-37, 1.4, 24], [-25, 2.2, 26]);
-    box([-37, 1.4, 24], [-36.2, 8.4, 26]);
-    box([-25.8, 1.4, 24], [-25, 8.4, 26]);
+    for (w = [[[-26.5, 2.5], [-15.3, 2.2]], [[-15.3, 2.2], [-6.2, 3.4]], [[-6.2, 3.4], [0.2, 3.2]], [[-27.8, 2.6], [-27.6, 8.6]], [[-15.6, 2.3], [-15.7, 5.4]],
+        [[-32.6, 2.7], [-33.6, 6]], [[-0.1, 3.2], [-0.1, 6.2]], [[-21, 1], [-19, 0.8]]])
+      hull() for (p = w) translate([p[0], p[1], 23]) cylinder(r = 0.4, h = low(p[0]) - 22.65, $fn = 8);
   }
-  translate([3.5, 4.5, 0]) difference() {
-    material(STONE) translate([0, 0, 22]) cylinder(r = 1.7, h = 4.3, $fn = 24);
-    material("shadow") translate([0, 0, 22.5]) cylinder(r = 1.2, h = 5, $fn = 24);
+  difference() {
+    material(STONE) translate([4.3, 3.3, 17]) linear_extrude(8.1) polygon(ring([0, 0], 2.75, 20));
+    material(STONE) translate([4.3, 3.3, 18.5]) linear_extrude(9) polygon(ring([0, 0], 2.3, 20));
+  }
+  material("shadow") translate([4.3, 3.3, 18.4]) cylinder(r = 2.3, h = 0.15, $fn = 20);
+  // The railing round the well
+  material("dark-green-paint") for (i = [0 : 39]) let (p = ring([4.3, 3.3], 2.6, 40)) {
+    bar([p[i][0], p[i][1], 25], [p[i][0], p[i][1], 26.1], 0.02);
+    bar([p[i][0], p[i][1], 26.1], [p[(i + 1) % 40][0], p[(i + 1) % 40][1], 26.1], 0.035);
   }
 }
 
@@ -154,5 +188,6 @@ translate([0, 0, -25]) {
   towers();
   walls();
   halls();
+  kitchen_front();
   footings();
 }

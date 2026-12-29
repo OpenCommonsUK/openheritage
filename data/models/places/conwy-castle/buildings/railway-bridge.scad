@@ -4,8 +4,8 @@ use <openheritage-1.scad>
 // and the tops of the tubes are measured from the laser survey of 2021. The depth of the tubes is from what is written about
 // them.
 
-LIME = "portland-stone";
-TUBE = "grey-paint";
+LIME = "granite-courses";
+TUBE = "cladding";
 TRACKS = [-3.3, 3.3];  // the middle of each tube
 RAIL = 10.4;
 
@@ -47,6 +47,8 @@ module tower() {
     for (x = [-2, 2], s = [0, 180], z = [14, 20]) rotate(s) translate([x, -half[1], z]) material("shadow") slab(0.3, 0.3) translate([-0.12, 0]) square([0.24, 3]);
   }
   material("lead") box([-4.6, -8.5, 27.7], [4.6, 8.5, 28.05]);
+  // Two low roofs over the tracks, side by side inside the battlements
+  material("lead") for (y = [-4.1, 4.1]) translate([-4.4, y, 28]) rotate([90, 0, 90]) linear_extrude(8.8) polygon([[-4, 0], [4, 0], [0, 1.7]]);
   for (s = [-1, 1]) {
     corner_turret([half[0] + 1.3, s * (half[1] + 1.1)], 1.75, 0, 23.8, false);
     corner_turret([-half[0] - 0.3, s * (half[1] + 0.3)], 0.95, 13, 25, true);

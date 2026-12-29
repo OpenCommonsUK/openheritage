@@ -21,7 +21,11 @@ module on_tower(at, a, z, r = TOWER) translate([at[0], at[1], z]) rotate(a + 90)
 
 // To cut out: the slit that archers shot through, and a window or doorway
 module slit(h = 1.6, w = 0.16, deep = 0.8) material("shadow") slab(deep, 0.4) translate([-w / 2, 0]) square([w, h]);
-module hole(kind, w, h, deep = 1.2) material(DRESSED) slab(deep, 0.6) arch(kind, w, h);
+// with a frame of red sandstone. One that goes less than 2 m into a wall is dark inside.
+module hole(kind, w, h, deep = 1.2) {
+  material(DRESSED) slab(0.35, 0.6) arch(kind, w, h);
+  material(deep < 2 ? "shadow" : STONE) slab(deep, 0.1) translate([0, 0.1]) arch(kind, w - 0.3, h - 0.25);
+}
 
 // A round tower that is open to the sky: its wall, the walk round the top, and battlements. Children are cut out of it.
 module round_tower(at, foot, walk, top, floor_, r = TOWER, room = ROOM) {
@@ -33,7 +37,7 @@ module round_tower(at, foot, walk, top, floor_, r = TOWER, room = ROOM) {
         translate([0, 0, foot]) linear_extrude(0.1) polygon(ring(at, r + 0.45));
         translate([0, 0, foot + 6]) linear_extrude(0.1) polygon(ring(at, r));
       }
-      battlements(ring(at, r), 0.7, walk - 0.05, walk + SILL, top, 1.75, 0.75, closed = true, cap = 0.3);
+      battlements(ring(at, r), 0.7, walk - 0.05, walk + SILL, top, 2.1, 1.05, closed = true, cap = 0.3);
     }
     material(STONE) translate([0, 0, floor_]) linear_extrude(60) polygon(ring(at, room, 28));
     for (i = [0 : count - 1]) on_tower(at, (i + 0.35) * 360 / count, walk + SILL + 0.1, r) slit(1.1, 0.14, 0.9);
@@ -51,10 +55,15 @@ module mass(outline, foot, top) difference() {
 module crest(path, walk, top, sill = 0.9, thick = 0.6) material(STONE)
   battlements(path, thick, walk - 0.05, walk + sill, top, 1.7, 0.75, cap = 0.25);
 
-// The turret with the stairs that rises above the top of a tower
+// The turret with the stairs that rises above the top of a tower. A ring of small corbels holds up its parapet, which is worn
+// at the top but was never cut into battlements like those of the towers.
 module turret(at, from, walk, top, r = 2.35) material(STONE) {
   translate([0, 0, from]) linear_extrude(walk - from) polygon(ring(at, r, 28));
-  battlements(ring(at, r, 28), 0.4, walk - 0.05, walk + 0.45, top, 1.0, 0.55, closed = true, cap = 0.2);
+  for (a = [0 : 15 : 345]) translate([at[0], at[1], 0]) rotate(a) {
+    box([r - 0.2, -0.12, walk - 0.75], [r + 0.13, 0.12, walk - 0.45]);
+    box([r - 0.2, -0.12, walk - 0.45], [r + 0.27, 0.12, walk - 0.14]);
+  }
+  battlements(ring(at, r + 0.3, 28), 0.5, walk - 0.15, top - 0.35, top, 2.3, 0.7, closed = true, cap = 0.05);
 }
 
 module towers() {

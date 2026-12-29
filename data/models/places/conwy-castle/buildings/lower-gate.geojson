@@ -2,22 +2,62 @@
   "type": "Feature",
   "format": 2,
   "id": "lower-gate",
-  "geometry": {"type": "Point", "coordinates": [-3.82801107, 53.28193505]},
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -3.82801107,
+      53.28193505
+    ]
+  },
   "properties": {
     "name": "Lower Gate",
     "group": "Buildings",
-    "listing": ["Cadw 3233"],
+    "listing": [
+      "Cadw 3233"
+    ],
     "historic": "citywalls",
     "ele": 5.4,
     "description": "Porth Isaf opens from the High Street to the quay, where goods came into the town by boat.",
     "how": "The towers and the way between them are measured from the [laser survey](welsh-lidar).",
     "evidence": {
-      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
-      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
-      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
-      "details": {"basis": "guess", "note": "Where the slits are, and the size of the arch", "sources": ["cadw-list"]}
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "welsh-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "welsh-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "welsh-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Where the slits are, and the size of the arch",
+        "sources": [
+          "cadw-list"
+        ]
+      }
     },
-    "view": {"center": [-3.8280111, 53.2819351], "zoom": 19.1, "pitch": 68, "bearing": 215}
+    "view": {
+      "center": [
+        -3.8280111,
+        53.2819351
+      ],
+      "zoom": 19.1,
+      "pitch": 68,
+      "bearing": 215
+    }
   },
-  "model": {"file": "lower-gate.scad", "turn": 0}
+  "model": {
+    "file": "lower-gate.scad",
+    "turn": 0
+  }
 }

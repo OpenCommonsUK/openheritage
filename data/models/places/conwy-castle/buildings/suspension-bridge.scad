@@ -3,9 +3,9 @@ use <openheritage-1.scad>
 // from the middle of the deck. Heights are metres above sea level, and the last line takes 8.9 from them. The towers, the
 // deck and the curve of the chains are measured from the laser survey of 2021.
 
-LIME = "portland-stone";
+LIME = "granite-courses";
 ROCKFACED = "rock-faced-stone";
-CHAIN = "grey-paint";
+CHAIN = "white-paint";
 TOWER = 50.1;  // from the middle of the bridge to the middle of each tower
 APART = 3.4;   // from the middle of the deck to each row of chains, and to the middle of each turret
 DECK = 8.9;
