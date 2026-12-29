@@ -37,5 +37,6 @@
     {"id": "bloody-bridge-river-walk", "name": "Bloody Bridge River Walk", "osm": "r20050011"},
     {"id": "coastal-path-walk", "name": "Coastal Path Walk", "osm": "r20050012"}
   ],
-  "photos": {"most": 42}
+  "photos": {"most": 42},
+  "sea": 0.3
 }
