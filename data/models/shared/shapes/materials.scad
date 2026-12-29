@@ -70,6 +70,7 @@ MATERIALS = [
   ["pink-granite", [0.655, 0.498, 0.455]],
   ["pink-limewash", [0.722, 0.61, 0.566]],
   ["pink-rubble", [0.635, 0.576, 0.514]],
+  ["pink-sandstone", [0.651, 0.471, 0.365]],
   ["pink-stone", [0.663, 0.573, 0.525]],
   ["portland-stone", [0.796, 0.78, 0.722]],
   ["ragstone", [0.682, 0.647, 0.553]],

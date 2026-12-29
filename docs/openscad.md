@@ -263,6 +263,7 @@ A square bar between two points in the air, each [x, y, z].
 | `pink-granite` | Polished pink granite, for monuments |
 | `pink-limewash` | Limewash in the dusky pink of Argyll's Lodging in Stirling |
 | `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
+| `pink-sandstone` | Smooth brownish pink sandstone blocks, as round the gate of Edinburgh Castle |
 | `pink-stone` | Blocks of pinkish brown and grey sandstone |
 | `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
