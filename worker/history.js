@@ -1,5 +1,5 @@
 // /place/<slug>/history: every change to the model of a place, newest first. pipeline/history.py makes the data.
-import { about, breadcrumb, escaped, layout, link } from './layout.js';
+import { about, breadcrumb, escaped, jsonLink, layout, link } from './layout.js';
 
 const long = (date) =>
   new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -34,6 +34,6 @@ export function history({ place, entries }, bar, shown) {
 <ol class="history">
 ${entries.map(entry).join('\n')}
 </ol>
-<p class="muted small">Changes to data that nobody can see on the map aren't listed. ${link(`${path}.json`, 'This page as JSON')}</p>`;
+${jsonLink(`${path}.json`)}`;
   return layout({ title: `${title}, ${place.name} - OpenHeritage`, description, head, bar, main });
 }
