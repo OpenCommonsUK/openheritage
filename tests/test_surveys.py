@@ -1,13 +1,14 @@
 """Laser surveys outside England: finding them, putting them together, and doing without one."""
 
 import json
+import zipfile
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
 from pipeline.geo import BRITISH, IRISH
-from pipeline.landscape import heights, laser, openstreetmap, rivers, scotland, web
+from pipeline.landscape import fetch, heights, laser, openstreetmap, rivers, scotland, web
 from pipeline.landscape.heights import Survey, write_tif
 
 BOX = (325000, 572000, 325200, 572100)
@@ -248,3 +249,24 @@ def test_squares_meet_and_every_place_is_in_one():
     assert west <= -3.2 < east and south <= 55.0 < north
     last = 2**openstreetmap.DEPTH
     assert all(0 <= column < last and 0 <= row < last for column, row in openstreetmap.wanted())
+
+
+def test_the_sea_is_level_with_the_shore_when_the_survey_is_far_up_a_valley():
+    # a survey of a strip 100 m up a hillside, a national map that falls to the shore, and nothing at sea
+    national = np.repeat(np.linspace(160, -58, 300).clip(0)[None], 200, 0)
+    national[:, 300 - 80 :] = np.nan
+    ground = np.full(national.shape, np.nan)
+    ground[90:110, 20:60] = national[90:110, 20:60]
+    found = heights.patched(ground, national, 1)
+    assert not np.isnan(found).any()
+    assert found[:, -80:].max() < 3  # it stood as high as the survey, a wall along the coast
+
+
+def test_an_empty_zip_is_not_a_whole_download(tmp_path):
+    """The survey's server sometimes answers with a zip that has nothing in it."""
+    for name, inside in (("empty", []), ("whole", ["a.laz"])):
+        with zipfile.ZipFile(tmp_path / name, "w") as archive:
+            for each in inside:
+                archive.writestr(each, b"points")
+    (tmp_path / "cut").write_bytes((tmp_path / "whole").read_bytes()[:40])
+    assert [fetch._full(tmp_path / name) for name in ("empty", "cut", "whole")] == [False, False, True]

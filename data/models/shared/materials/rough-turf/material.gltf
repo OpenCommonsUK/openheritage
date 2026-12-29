@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "rough-turf",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0908, 0.1356, 0.0284, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Dark, matted grass, for the ground under tufts of long grass", "paint": "roughturf", "metres_per_repeat": [1.5, 1.5]}
+    }
+  ]
+}

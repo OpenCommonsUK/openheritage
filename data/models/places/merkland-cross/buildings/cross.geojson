@@ -1,0 +1,78 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cross",
+  "geometry": {"type": "Point", "coordinates": [-3.17475711, 55.03787538]},
+  "properties": {
+    "name": "Merkland Cross",
+    "group": "Landscape",
+    "osm": "n6015296487",
+    "listing": ["HES SM90217"],
+    "wikidata": "Q3025479",
+    "historic": "wayside_cross",
+    "start_date": "14XX~",
+    "ele": 80.39,
+    "description": "A cross about 3 m high, carved from one block of red sandstone. Each arm of its head ends in a fleur-de-lis, a style of the 15th century. It stood beside the old Roman road from Carlisle up Annandale, and nobody knows why it was put there. It may have been the market cross of Merkland, a village that has gone. A local story says that it marks where John, Master of Maxwell, was killed in 1484. The iron railing round it is drawn as it was in 2019.",
+    "how": "The position, the mound and the height above the sea are from the laser survey flown in October 2025. The height of the cross and the size of its foot were written down in 1906 and 1920. The rest is measured in photographs from in front and from the side, against that height. It faces the way that the photographs show, with a farm and a wood behind whose places are known.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "dumfriesshire-transactions", "rcahms-dumfries"],
+        "note": "The head comes out 70 cm across. The book of 1906 says 2 feet 4 inches high, and that of 1920 says 2 feet 1 inch across"
+      },
+      "heights": {
+        "basis": "recorded",
+        "sources": ["rcahms-dumfries", "scottish-lidar"],
+        "note": "9 feet 9 inches. The survey found its top at the same height, to within 15 cm"
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The colours are matched to photographs. Where each patch of lichen and each worn hollow lies is made up"
+      },
+      "start_date": {"basis": "recorded", "sources": ["hes-statement"], "note": "From the style of its carving"},
+      "description": {
+        "basis": "recorded",
+        "sources": ["hes-statement", "historic-environment-scotland-list", "dumfriesshire-transactions"],
+        "note": "Only the railing isn't written down. It was in photographs and in a laser survey of 2015, and not in the survey of 25 October 2025. Thin iron can be missed from the air"
+      },
+      "listing": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "view": {"center": [-3.174757, 55.037878], "zoom": 21, "pitch": 62, "bearing": 55},
+    "photos": ["commons-78384964", "commons-78384809", "commons-78384515", "commons-114721368"]
+  },
+  "model": {
+    "file": "cross.scad",
+    "turn": -30,
+    "parts": [
+      {"id": "cross", "name": "Cross"},
+      {
+        "id": "base",
+        "name": "Base",
+        "description": "A modern stone block that holds the cross.",
+        "evidence": {"outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Where its edges are chipped is made up"}}
+      },
+      {
+        "id": "mound",
+        "name": "Mound",
+        "evidence": {
+          "heights": {
+            "basis": "measured",
+            "sources": ["scottish-lidar"],
+            "note": "The rough grass is as photographs show it, but where each tuft stands is made up"
+          }
+        }
+      },
+      {
+        "id": "railing",
+        "name": "Railing",
+        "description": "A round iron railing with a sign. It is drawn as photographs up to 2019 show it. A laser survey of October 2025 didn't find it, but thin iron can be missed from the air.",
+        "evidence": {
+          "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Worked out from one photograph"},
+          "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Worked out from one photograph"}
+        }
+      }
+    ]
+  }
+}

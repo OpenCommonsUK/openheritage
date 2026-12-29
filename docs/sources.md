@@ -22,6 +22,7 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot) | Heights and the shape of the ground | Parts of Scotland | OGL-UK-3.0 for most. The surveys flown for Historic Environment Scotland and the points of phase 2 forbid commercial use, so `fetch` leaves them out |
 | [OSNI river surveys](https://www.data.gov.uk/search?q=osni+lidar) | Heights and the shape of the ground | Along rivers in Northern Ireland | OGL-UK-3.0 |
 | [OS Terrain 50](https://osdatahub.os.uk/downloads/open/Terrain50) | The shape of the ground, every 50 metres, where there is no laser survey | Great Britain | OGL-UK-3.0 |
+| [OS OpenMap Local](https://osdatahub.os.uk/downloads/open/OpenMapLocal) | Outlines of ordinary buildings that nobody has drawn on OpenStreetMap. `basic` uses it by itself | Great Britain | OGL-UK-3.0 |
 | [National Heritage List for England](https://historicengland.org.uk/listing/the-list/) | Dates, list numbers and positions | England | OGL-UK-3.0 for the open data. Check the text of an entry before you copy any of it |
 | [Cadw](https://cadw.gov.wales) and [Historic Environment Scotland](https://portal.historicenvironment.scot) records | Dates and list numbers | Wales and Scotland | OGL-UK-3.0 for the open data |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Photographs | Everywhere | Each photo has its own |

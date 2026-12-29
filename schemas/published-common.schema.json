@@ -83,6 +83,7 @@
         "name": {"type": "string", "description": "Its usual name. Ordinary buildings don't have one."},
         "full_name": {"type": "string", "description": "For walks: the name of the route on OpenStreetMap."},
         "osm": {"$ref": "repository/common.json#/$defs/osm_ids"},
+        "openmap_local": {"$ref": "repository/common.json#/$defs/openmap_local_ids"},
         "listing": {"$ref": "repository/common.json#/$defs/listing"},
         "wikidata": {"$ref": "repository/common.json#/$defs/wikidata"},
         "description": {"type": "string", "description": "A few sentences for visitors."},

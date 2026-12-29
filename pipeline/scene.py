@@ -19,7 +19,7 @@ class Scene:
         self.mesh = Mesh(self.origin, self.materials)
         self.info = {}  # how each model was made, shown on the map
         self.names = {
-            osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.osm
+            osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.outlines
         }  # surveyed shapes with a file
 
     def everything(self):
