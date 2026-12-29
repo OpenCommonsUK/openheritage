@@ -163,7 +163,15 @@ module posts() {
     bar(f(k / 6), f((k + 1) / 6), 0.03);
 }
 
+// The low clipped hedge round the front garden. OpenStreetMap has it as a wall, and photographs show a hedge.
+module front_hedge() {
+  line = [[3.4, 49.3, -0.1], [-4.1, 44.3, -0.17], [-15.3, 36.9, 0.01], [-19.6, 33.3, 0.1], [-24.0, 29.3, 0.08], [-26.1, 23.5, 0.09], [-26.1, 13.3, 0.09]];
+  material("hedge") for (i = [0 : len(line) - 2]) hull() for (p = [line[i], line[i + 1]])
+    translate([p[0], p[1], p[2] - 0.3]) cylinder(r = 0.45, h = 1.3, $fn = 8);
+}
+
 hotel();
+front_hedge();
 posts();
 stables();
 back_rooms();

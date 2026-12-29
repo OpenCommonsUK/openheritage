@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-2.67967788, 52.67917368]},
   "properties": {
     "name": "Mytton and Mermaid",
-    "osm": "w1206737824",
+    "osm": "w1206737824;w1206737823",
     "building": "retail",
     "amenity": "restaurant",
     "ele": 47.4,
