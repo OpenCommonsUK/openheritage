@@ -4,9 +4,10 @@ import { F, toGrid } from './flat.js';
 let have, ext, file, keep;
 const cache = new Map(),
   tints = {};
-// `address` says where a file is, and `packs` how many pictures of four tiles to hold on to.
+// `address` says where a file is, and `packs` how many pictures of four tiles to hold on to. The picture of the country has no
+// `extent`.
 export async function loadGround(extent, address, packs) {
-  ext = [extent[0] - F.origin[0], extent[1] - F.origin[1], extent[2] - F.origin[0], extent[3] - F.origin[1]];
+  ext = extent && [extent[0] - F.origin[0], extent[1] - F.origin[1], extent[2] - F.origin[0], extent[3] - F.origin[1]];
   file = address;
   keep = packs;
   const r = await fetch(file('tiles.json'));
@@ -136,11 +137,88 @@ function mend(g, size, there) {
   if (!there(0, -1)) g.drawImage(c, 0, SMEAR, size, 1, 0, 0, size, SMEAR);
   if (!there(0, 1)) g.drawImage(c, 0, far - 1, size, 1, 0, far, size, SMEAR);
 }
+// Each place's tiles go on far beyond what was made for it, in its own colours of the country. Those are different at each place, so
+// they fade out here, over the last of its surroundings, and the one picture of the country shows instead.
+const AROUND = 17000, // metres outside a place that its surroundings reach, as in pipeline/landscape/tiles.py
+  FADE = 9000;
+const gridAt = (z, x, y) => {
+  const k = 1 / 2 ** z;
+  return toGrid((x * k - F.mx) / F.scale, -(y * k - F.my) / F.scale);
+};
+// How much of a place's picture to keep at a point: 0 at the edge of its surroundings, and 1 further in
+function kept([x, y]) {
+  const out = Math.hypot(...[0, 1].map((i) => Math.max(0, ext[i] - [x, y][i], [x, y][i] - ext[i + 2]))),
+    t = Math.min(1, Math.max(0, (AROUND - out) / FADE));
+  return t * t * (3 - 2 * t);
+}
+// The same for a whole tile: 0, 1, or a small picture of it
+function keeping(z, x, y) {
+  const n = 64,
+    corners = [gridAt(z, x, y), gridAt(z, x + 1, y), gridAt(z, x, y + 1), gridAt(z, x + 1, y + 1)],
+    sides = [0, 1].map((i) => corners.map((c) => c[i]));
+  if (corners.every((c) => kept(c) === 1)) return 1;
+  if ([0, 1].some((i) => Math.max(...sides[i]) < ext[i] - AROUND || Math.min(...sides[i]) > ext[i + 2] + AROUND)) return 0;
+  const g = canvas(n),
+    D = g.createImageData(n, n);
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) D.data[(j * n + i) * 4 + 3] = kept(gridAt(z, x + (i + 0.5) / n, y + (j + 0.5) / n)) * 255;
+  g.putImageData(D, 0, 0);
+  return g.canvas;
+}
+// A place's painted sea gets darker so slowly that it would end as a pale patch on the sea of the country. So it is only kept
+// near the coast. Returns a small picture of how much to keep of a tile, or nothing if that is all of it.
+const DEEP = [16, 44, 58], // the two colours that pipeline/landscape/country.py paints it between
+  PALER = [42, 64, 58], // from there to the one at the coast
+  NEAR = 7, // how far from a colour between them the sea can be, once it has been saved as a picture
+  COAST = 0.98, // how pale it is where all of it is kept, beside the land
+  OPEN = 0.7; // and where none is, a few kilometres out
+function coastal(picture) {
+  const n = 128,
+    g = canvas(n);
+  g.drawImage(picture, 0, 0, n, n);
+  const D = g.getImageData(0, 0, n, n),
+    d = D.data,
+    length = PALER.reduce((sum, v) => sum + v * v, 0),
+    pale = new Float32Array(n * n).fill(1); // 1 for what isn't sea
+  for (let i = 0; i < pale.length; i++) {
+    const c = DEEP.map((v, k) => d[i * 4 + k] - v),
+      t = Math.min(1, Math.max(0, c.reduce((sum, v, k) => sum + v * PALER[k], 0) / length));
+    if (Math.hypot(...c.map((v, k) => v - t * PALER[k])) < NEAR) pale[i] = t;
+  }
+  let all = true;
+  for (let j = 0; j < n; j++)
+    for (let i = 0; i < n; i++) {
+      // Only where it is all sea around, or a dark pond could be taken for it
+      let most = pale[j * n + i];
+      for (let b = Math.max(0, j - 1); b <= Math.min(n - 1, j + 1); b++)
+        for (let a = Math.max(0, i - 1); a <= Math.min(n - 1, i + 1); a++) if (pale[b * n + a] === 1) most = 1;
+      const t = Math.min(1, Math.max(0, (most - OPEN) / (COAST - OPEN)));
+      d[(j * n + i) * 4 + 3] = t * t * (3 - 2 * t) * 255;
+      all &&= t === 1;
+    }
+  g.putImageData(D, 0, 0);
+  return all ? null : g.canvas;
+}
 export async function groundTile(z, x, y, season) {
+  if (!ext) return wholeTile(z, x, y, season);
+  const shown = keeping(z, x, y);
+  if (!shown) return null;
+  let sea;
+  const whole = await wholeTile(z, x, y, season, (picture) => (sea = coastal(picture))),
+    only = [shown !== 1 && shown, sea].filter(Boolean);
+  if (!whole || !only.length) return whole;
+  const g = canvas(whole.width);
+  g.drawImage(whole, 0, 0);
+  g.globalCompositeOperation = 'destination-in';
+  for (const part of only) g.drawImage(part, 0, 0, whole.width, whole.height);
+  return g.canvas.transferToImageBitmap();
+}
+// `look` is given the picture before the season changes its colours.
+async function wholeTile(z, x, y, season, look) {
   if (z < 5) {
     // the whole country from far out, and on phones: four tiles in one
     const g = canvas(1024, 'low'),
-      q = await Promise.all([0, 1, 2, 3].map((i) => groundTile(z + 1, x * 2 + (i & 1), y * 2 + (i >> 1), season)));
+      q = await Promise.all([0, 1, 2, 3].map((i) => wholeTile(z + 1, x * 2 + (i & 1), y * 2 + (i >> 1), season)));
     if (!q.some(Boolean)) return null;
     g.fillStyle = '#102c3a';
     g.fillRect(0, 0, 1024, 1024);
@@ -155,6 +233,7 @@ export async function groundTile(z, x, y, season) {
     T = im.width / 2,
     w = T / (1 << s.dz);
   g.drawImage(im, (s.ox + s.fx) * T, (s.oy + s.fy) * T, w, w, 0, 0, px, px);
+  look?.(g.canvas);
   if (z < 8) {
     if (!s.dz) mend(g, px, (dx, dy) => have.has(`${z}/${x + dx}_${y + dy}`));
     return g.canvas.transferToImageBitmap();
@@ -164,15 +243,9 @@ export async function groundTile(z, x, y, season) {
     q = canvas(n, 'low');
   q.fillStyle = `rgb(${NEUTRAL},${NEUTRAL},${NEUTRAL})`;
   q.fillRect(0, 0, n, n);
-  const at = (i, j) => {
-    const k = 1 / 2 ** z,
-      u = ((x + i) * k - F.mx) / F.scale,
-      v = -((y + j) * k - F.my) / F.scale;
-    return toGrid(u, v);
-  };
-  const o = at(0, 0),
-    a = at(1, 0),
-    b = at(0, 1);
+  const o = gridAt(z, x, y),
+    a = gridAt(z, x + 1, y),
+    b = gridAt(z, x, y + 1);
   const lay = (img, box) => {
     // grid-aligned tint image laid onto this tile
     const sx = img.width / (box[2] - box[0]),
@@ -186,7 +259,7 @@ export async function groundTile(z, x, y, season) {
     q.drawImage(img, 0, 0);
     q.resetTransform();
   };
-  lay(wd, [ext[0] - 17000, ext[1] - 17000, ext[2] + 17000, ext[3] + 17000]);
+  lay(wd, [ext[0] - AROUND, ext[1] - AROUND, ext[2] + AROUND, ext[3] + AROUND]);
   lay(z > 15 ? fl : nr, ext);
   const h = canvas(px, 'medium'); // takes half the time of 'high', and the tint has no detail to lose
   h.drawImage(q.canvas, 0, 0, px, px);

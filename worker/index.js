@@ -357,15 +357,6 @@ async function everywhere(request, env, all, bar, url) {
   const answer = mapWith(env, { title, description, head, bar })
     .on('#home, #tools', { element: (e) => void e.setAttribute('hidden', '') })
     .on('#every', { element: (e) => void e.removeAttribute('hidden').setInnerContent(main, { html: true }) });
-  // The picture of the whole country is with each place's files, and the same in all of them.
-  for (const { id } of modelled) {
-    const latest = await current(env, id);
-    if (!latest) continue;
-    const version = latest.versions?.landscape;
-    const folder = `${env.FILES || ''}/${latest.landscape}/*${version ? `?v=${version}` : ''}`;
-    answer.on('html', { element: (e) => void e.setAttribute('data-nation', folder) });
-    break;
-  }
   return drawn(request, env, answer, new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES }));
 }
 

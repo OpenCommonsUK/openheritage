@@ -24,6 +24,7 @@ HELP = """commands:
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
+  nation    paint the picture of the whole country that is under every place on the map
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
   waiting   say which places are out of date on the public map
@@ -105,6 +106,8 @@ def main():
     given.add_argument("folder", help="a folder that has <slug>/<id>.webp for each one")
     given.add_argument("places", nargs="*", help="slugs. All of them if left out")
     given.add_argument("--send", action="store_true", help="leave them on GitHub, which needs write access")
+
+    commands.add_parser("nation", help="paint the picture of the whole country that is under every place on the map")
 
     show = commands.add_parser("map", help="show a place on the map, on this computer")
     show.add_argument("place", help="a slug, such as clumber-park")
@@ -188,6 +191,7 @@ def main():
         "review": run_review,
         "photos": run_photos,
         "list-photos": run_list_photos,
+        "nation": run_nation,
         "map": run_map,
         "beside": run_beside,
         "stood": run_stood,
@@ -550,6 +554,13 @@ def run_opens(options):
         for path in pictures:
             print(f"  {path.relative_to(ROOT)}")
     return 1 if failed else 0
+
+
+def run_nation(options):
+    from .nation import PICTURES, draw
+
+    print(f"Painted the country in {draw()} files, in {PICTURES}. Look at them on the map before you commit them")
+    return 0
 
 
 def run_map(options):

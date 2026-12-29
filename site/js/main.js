@@ -142,9 +142,7 @@ const got = (data) => {
 const begin = () => (begun ||= makeMap()),
   live = () => !!map?.getLayer('dots'); // it is there, with every place on it
 async function makeMap() {
-  // Every place has the picture of the whole country, and worker/index.js says in the page which one's to use at /places
-  const nation = document.documentElement.dataset.nation || (PLACE && file('landscape/*'));
-  if (nation) await startNation(nation);
+  await startNation();
   ml.addProtocol('nation', async (r, { signal }) => {
     const [z, x, y] = part(r.url);
     return got((await nationTile(+z, +x, +y, signal)) ?? (await blank()));
@@ -180,22 +178,20 @@ async function makeMap() {
       version: 8,
       glyphs: 'https://maptiles.opencommons.uk/fonts/{fontstack}/{range}.pbf',
       sources: {
-        ...(nation && {
-          nation: {
-            type: 'raster',
-            tiles: ['nation://{z}/{x}/{y}'],
-            tileSize: phone ? 1024 : 512,
-            minzoom: 2, // ground.js makes those below 5 from four sharper ones
-            maxzoom: COUNTRY,
-          },
-        }),
+        nation: {
+          type: 'raster',
+          tiles: ['nation://{z}/{x}/{y}'],
+          tileSize: phone ? 1024 : 512,
+          minzoom: 2, // ground.js makes those below 5 from four sharper ones
+          maxzoom: COUNTRY,
+        },
         walk: { type: 'geojson', data: BLANK },
         sel: { type: 'geojson', data: BLANK },
         former: { type: 'geojson', data: BLANK },
       },
       layers: [
         { id: 'sea', type: 'background', paint: { 'background-color': '#102c3a' } },
-        ...(nation ? [{ id: 'nation', type: 'raster', source: 'nation', paint: { 'raster-fade-duration': 0 } }] : []),
+        { id: 'nation', type: 'raster', source: 'nation', paint: { 'raster-fade-duration': 0 } },
         { id: 'former-fill', type: 'fill', source: 'former', paint: { 'fill-color': '#fff7e0', 'fill-opacity': 0.2 } },
         {
           id: 'former-line',
