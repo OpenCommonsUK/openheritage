@@ -1,5 +1,5 @@
 // What every page of words on the site shares. The 3D map of a place has a page of its own, site/index.html.
-import { RELOAD, versioned } from './files.js';
+import { versioned } from './files.js';
 
 export const SITE = 'https://openheritage.uk';
 // The JSON Schema that a kind of data follows. They are in schemas/, and the pipeline publishes them.
@@ -17,13 +17,13 @@ export const picture = (path = '/img/share/openheritage.jpg', alt = '3D model of
   `<meta property="og:image:height" content="630" /><meta property="og:image:alt" content="${escaped(alt)}" />` +
   '<meta name="twitter:card" content="summary_large_image" />';
 
-// Where a page is, and where its data is, if it has any.
-export const about = (path, title, description, data) =>
+// Where a page is, and where its data is, if it has any. `shown` is its picture.
+export const about = (path, title, description, data, shown = picture()) =>
   `<link rel="canonical" href="${SITE}${path}" />
 ${data ? `<link rel="alternate" type="application/json" href="${data}" title="JSON" />\n` : ''}<meta property="og:title" content="${escaped(title)}" />
 <meta property="og:description" content="${escaped(description)}" />
 <meta property="og:url" content="${SITE}${path}" />
-${picture()}`;
+${shown}`;
 
 // Where in the world a place is. `geo` is from its schema.org facts.
 // The two tags say the same thing, but one has a semicolon and the other a comma.
@@ -68,7 +68,7 @@ export const layout = ({ title, description, head = '', bar, main, home, ownSear
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="text-scale" content="scale" />
-${RELOAD}
+<script src="/reload.js"></script>
 <title>${escaped(title)}</title>
 <meta name="description" content="${escaped(description)}" />
 ${FAVICON}

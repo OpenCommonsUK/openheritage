@@ -1,7 +1,8 @@
 // /place/<slug>/history: every change to the model of a place, newest first. pipeline/history.py makes the data.
 import { about, breadcrumb, escaped, layout, link } from './layout.js';
 
-const long = (date) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const long = (date) =>
+  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const picture = ({ title, url, width, height }) =>
   `<figure><a href="${escaped(url)}"><img src="${escaped(url)}" width="${width}" height="${height}" alt="3D model: ${escaped(title)}" loading="lazy" decoding="async" /></a><figcaption>${escaped(title)}</figcaption></figure>`;
@@ -22,11 +23,11 @@ ${rest.length ? `<details><summary>${rest.length === 1 ? 'One more picture' : `$
 </li>`;
 };
 
-export function history({ place, entries }, bar) {
+export function history({ place, entries }, bar, shown) {
   const path = `/place/${place.id}/history`;
   const title = 'How this model has changed';
   const description = `Every change to the 3D model of ${place.name}, with when it was made and what it looked like.`;
-  const head = about(path, `${title}, ${place.name}`, description, `${path}.json`);
+  const head = about(path, `${title}, ${place.name}`, description, `${path}.json`, shown);
   const main = `${breadcrumb([[`/place/${place.id}`, place.name]])}
 <h1>${title}</h1>
 <p class="lede">Every change to the 3D model of ${escaped(place.name)}, newest first.</p>

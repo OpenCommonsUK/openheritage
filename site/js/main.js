@@ -20,6 +20,7 @@ import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, season
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { EVERY, addPlaces, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
+import { WALKS, addGrades, addresses, ending, howFar, inShort, sections } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
   el = (tag, props = {}, ...kids) => {
@@ -71,16 +72,14 @@ async function words() {
   const [page, walks, listed, thumbs] = await Promise.all(
     ['page.json', 'landscape/walks.json', 'landscape/listed.json', 'photo/thumbs.json'].map(json),
   );
-  const known = new Map(page.walks?.map((w) => [w.osm, w])); // what we say about the walks, such as their own addresses
   D = {
     ...page,
-    walks: walks.map((w) => ({ ...known.get(w.id), ...w, address: known.has(w.id) ? `walk/${known.get(w.id).id}` : w.id })),
+    walks: addresses(walks, page.walks),
     listed,
   };
   TH = thumbs;
   for (const id in D.photos) D.photos[id].id = id;
-  const grades = new Map(listed.map((l) => [l.listing, l.grade]));
-  for (const p of D.guide) p.grade = p.listing?.map((n) => grades.get(n)).find(Boolean);
+  addGrades(D.guide, listed);
   if (!S.all) takeOptions();
   $('name').textContent = D.name;
   const others = Object.entries(D.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
@@ -1010,7 +1009,6 @@ function row(img, name, sub, q) {
     ),
   );
 }
-const howFar = (w) => `${w.distance || w.km} km${w.laps ? `, ${w.laps} laps` : ''}`;
 // A small drawing of a walk from above, with north at the top.
 function routeShape(w) {
   const [x, y] = [0, 1].map((k) => w.parts.flatMap((p) => p.filter((_, i) => i % 2 === k))),
@@ -1025,7 +1023,8 @@ function routeShape(w) {
   });
 }
 function lists() {
-  const box = $('lists');
+  const box = $('lists'),
+    on = box.contains(document.activeElement) && document.activeElement.pathname; // a link that the page came with
   box.replaceChildren();
   const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no', textContent: '3D' });
   const section = (title, rows, under) => {
@@ -1033,24 +1032,15 @@ function lists() {
     const note = under ? el('p', { className: 'under', textContent: under }) : '';
     box.append(el('section', {}, el('h2', { textContent: title }), note, el('ul', {}, ...rows)));
   };
-  const titles = { Buildings: 'Buildings and gates', Former: 'Former buildings' },
-    groups = new Set(D.guide.map((p) => p.group)); // in the order the guide first comes to each
-  if (groups.delete('Former')) groups.add('Former'); // what has gone is always last
-  for (const g of groups)
+  for (const [title, things] of sections(D.guide))
     section(
-      titles[g] || g,
-      D.guide
-        .filter((p) => p.group === g)
-        .map((p) =>
-          row(first(p), p.name, p.former ? ending(p) : [p.date, p.grade && 'Grade ' + p.grade].filter(Boolean).join(', '), {
-            place: p.id,
-          }),
-        ),
+      title,
+      things.map((p) => row(first(p), p.name, inShort(p), { place: p.id })),
     );
   section(
-    'Walks',
+    WALKS[0],
     D.walks.map((w) => row(routeShape(w), w.name, howFar(w), { walk: w.id })),
-    'Routes from OpenStreetMap',
+    WALKS[1],
   );
   const order = [...new Set(D.guide.flatMap((p) => p.photos))],
     rank = (i) => {
@@ -1121,6 +1111,7 @@ function lists() {
       el('p', {}, 'Cookieless analytics by ', link('https://fiveb.ar/?ref=openheritage.uk', 'fivebar')),
     ),
   );
+  if (on) [...box.querySelectorAll('a')].find((a) => a.pathname === on)?.focus({ preventScroll: true });
 }
 const link = (href, t) => el('a', { href, target: '_blank', rel: 'noopener', textContent: t });
 const many = (links) => (links.length ? el('span', {}, ...links.flatMap((l, i) => (i ? [', ', l] : [l]))) : null);
@@ -1143,7 +1134,6 @@ const osmLinks = (ids) =>
       .map((id) => link(`https://www.openstreetmap.org/${{ w: 'way', r: 'relation', n: 'node' }[id[0]]}/${id.slice(1)}`, id)),
   );
 const listLinks = (entries) => many((entries || []).map((n) => (listing(n) ? link(listing(n), n) : n)));
-const ending = (p) => `${p.former.end[0].toUpperCase() + p.former.end.slice(1)} in ${p.former.ended}`;
 // Opens an issue on GitHub with the name already filled in. Left out if there is no REPOSITORY.
 const fix = (name) => {
   if (!REPOSITORY) return '';

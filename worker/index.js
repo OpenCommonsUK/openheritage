@@ -4,9 +4,11 @@ import { contribute } from './contribute.js';
 import { contributors } from './contributors.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
-import { RELOAD, siteFile, versioned } from './files.js';
+import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
 import { SITE, about, escaped, inScript, picture, position, schema } from './layout.js';
+import { alone, inside } from './inside.js';
+import { addGrades } from '../site/js/guide.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
@@ -33,7 +35,9 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json'.split(' '),
+  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json'.split(
+    ' ',
+  ),
 );
 const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/contributors.json': 'contributors' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
@@ -86,7 +90,9 @@ async function respond(request, env) {
   const name = rest.slice(1);
   if (name === 'history') {
     const changes = latest.history && (await read(env, `${latest.history}/history.json`));
-    return changes ? words(history(changes, await bar())) : missing(env, url);
+    if (!changes) return missing(env, url);
+    const [links, shown] = await Promise.all([bar(), shared(env, url, slug, changes.place.name)]);
+    return words(history(changes, links, shown));
   }
   if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
   if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
@@ -200,6 +206,12 @@ function pick(places, most = PICKED) {
 
 const inSite = async (env, url, path) => (await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'HEAD' }))).ok;
 
+// The picture for links to a place, or the site's own if it has none.
+async function shared(env, url, slug, name) {
+  const path = `/img/share/${slug}.jpg`;
+  return (await inSite(env, url, path)) ? picture(path, `3D model of ${name}`) : picture();
+}
+
 const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
 const xml = (text) =>
   new Response(text, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': MINUTES } });
@@ -243,8 +255,7 @@ async function page(request, env, slug, latest, id) {
     title = thing ? `${name}, ${place.name}` : name;
   const geo = place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
-  const shared = `/img/share/${slug}.jpg`;
-  const shown = (await inSite(env, request.url, shared)) ? picture(shared, `3D model of ${place.name}`) : picture();
+  const shown = await shared(env, request.url, slug, place.name);
   const head =
     `<link rel="canonical" href="${url}" />` +
     `<link rel="alternate" type="application/json" href="${new URL(url).pathname}.json" title="JSON">` +
@@ -287,10 +298,23 @@ async function page(request, env, slug, latest, id) {
     answer.on('#names', { element: (e) => void e.removeAttribute('hidden').setInnerContent(lines, { html: true }) });
   }
   if (thing) {
-    const words = `<div class="in"><h1>${escaped(name)}</h1><p>${escaped(description)}</p></div>`;
     answer
       .on('#home', { element: (e) => void e.setAttribute('hidden', '') })
-      .on('#detail', { element: (e) => void e.removeAttribute('hidden').setInnerContent(words, { html: true }) });
+      .on('#detail', {
+        element: (e) =>
+          void e.removeAttribute('hidden').setInnerContent(alone(`/place/${slug}`, place.name, thing), { html: true }),
+      });
+  } else {
+    const [about, listed, walks] = await Promise.all([
+      built('page.json'),
+      read(env, `${latest.landscape}/listed.json`),
+      read(env, `${latest.landscape}/walks.json`),
+    ]);
+    if (about?.guide) {
+      addGrades(about.guide, listed || []);
+      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history);
+      answer.on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) });
+    }
   }
   return drawn(request, env, answer, headers);
 }
@@ -303,7 +327,7 @@ const mapWith = (env, { title, description, head, bar }) =>
     .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
     .on('.skip-link', { element: (e) => void e.after(bar, { html: true }) })
-    .on('head', { element: (e) => void e.prepend(RELOAD, { html: true }).append(head, { html: true }) })
+    .on('head', { element: (e) => void e.append(head, { html: true }) })
     .on('script[src^="/js/"]', { element: (e) => void e.setAttribute('src', versioned(e.getAttribute('src'))) })
     .on('link[href^="/js/"], link[href^="/css/"]', {
       element: (e) => void e.setAttribute('href', versioned(e.getAttribute('href'))),
