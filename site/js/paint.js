@@ -43,6 +43,15 @@ function ashlar(g, n, base, rows, per, line = 0.86) {
       g.fillRect((c + (r % 2) * 0.5) * w + 1, r * h + 1, w - 1.5, h - 1.5);
     }
 }
+// Small stones of one colour, none of them big enough to see by itself
+function grit(g, n, base) {
+  g.fillStyle = base;
+  g.fillRect(0, 0, n, n);
+  for (let i = 0; i < 9000; i++) {
+    g.fillStyle = shade(base, 0.74 + rnd() * 0.5);
+    g.fillRect(rnd() * n, rnd() * n, 2 + rnd() * 3, 2 + rnd() * 3);
+  }
+}
 function slates(g, n, base, rows, per) {
   const h = n / rows,
     w = n / per;
@@ -632,18 +641,18 @@ const P = {
     (g, n) => {
       g.clearRect(0, 0, n, n);
       for (let i = 0; i < 1500; i++) {
-        g.fillStyle = shade('#7d9a45', 0.6 + rnd() * 0.75);
+        g.fillStyle = shade('#8fae4c', 0.75 + rnd() * 0.6);
         g.beginPath();
         g.ellipse(rnd() * n, rnd() * n, 9, 5, rnd() * 3, 0, 7);
         g.fill();
       }
       // the flowers hang in long bunches
-      for (let i = 0; i < 90; i++) {
+      for (let i = 0; i < 190; i++) {
         const x = rnd() * n,
           y = rnd() * n,
           long = n * (0.08 + rnd() * 0.1);
         for (let k = 0; k < 26; k++) {
-          g.fillStyle = shade('#e6cf3e', 0.8 + rnd() * 0.35);
+          g.fillStyle = shade('#f7e04a', 0.85 + rnd() * 0.3);
           g.beginPath();
           g.arc(x + (rnd() - 0.5) * 14 * (1 - k / 30), (y + (long * k) / 26) % n, 4, 0, 7);
           g.fill();
@@ -961,6 +970,45 @@ const P = {
           if (n - end < n * 0.12) end = n;
           g.fillStyle = shade('#8f7f69', 0.86 + rnd() * 0.28);
           g.fillRect(x + 1.2, r * h + 1.2, end - x - 2.4, h - 2.4);
+        }
+    },
+  ],
+  gravel: [2.4, 2.4, (g, n) => grit(g, n, '#a8997f')],
+  tarmac: [2.4, 2.4, (g, n) => grit(g, n, '#8a8580')],
+  greyboards: [
+    1.6,
+    1.6,
+    (g, n) => {
+      const boards = 10;
+      g.fillStyle = '#4e4a45';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < boards; i++) {
+        g.fillStyle = shade('#968f86', 0.82 + rnd() * 0.32);
+        g.fillRect((i * n) / boards + 2, 0, n / boards - 5, n);
+      }
+    },
+  ],
+  lattice: [
+    2.4,
+    2.4,
+    (g, n) => {
+      // six-sided cells pressed flat, four across and ten up
+      g.clearRect(0, 0, n, n);
+      const w = n / 4,
+        h = n / 5;
+      g.lineWidth = 9;
+      for (let r = -1; r < 11; r++)
+        for (let c = -1; c < 5; c++) {
+          const x = (c + (r % 2 ? 0.5 : 0)) * w,
+            y = (r * h) / 2;
+          g.strokeStyle = shade('#b3b7b9', 0.72 + rnd() * 0.4);
+          g.beginPath();
+          g.moveTo(x, y + h * 0.16);
+          g.lineTo(x + w / 2, y - h * 0.16);
+          g.lineTo(x + w, y + h * 0.16);
+          g.moveTo(x, y + h * 0.16);
+          g.lineTo(x, y + h * 0.34);
+          g.stroke();
         }
     },
   ],

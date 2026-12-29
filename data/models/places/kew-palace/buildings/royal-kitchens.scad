@@ -35,3 +35,4 @@ openings() {
   translate([4.2, -13.6, 0]) rotate(-90) opening("flat", 0.85, 1.85, fill = "dark-timber", sides = "white-paint");
 }
 material("timber") box([-12.3, -24, -0.4], [-12.2, -9.3, 1.9]);
+material("gravel") box([-1.15, -24, -0.4], [0.75, A[1] - 1.8, 0.09]);

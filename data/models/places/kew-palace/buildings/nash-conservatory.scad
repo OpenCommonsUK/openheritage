@@ -89,3 +89,6 @@ translate([LONG[0] + 0.1, MIDDLE, 0]) material("glass") roof(0.02, 0.06);
 material("cream-paint") for (i = [0 : BAYS]) translate([LONG[0] + 0.5 + i * BAY, MIDDLE, 0]) rotate([90, 0, 90]) linear_extrude(0.1)
   for (s = [0, 1]) mirror([s, 0]) polygon([[0, RIDGE - 0.05], [HALF + 0.2, EAVES - 0.05], [HALF + 0.2, EAVES + 0.12], [0, RIDGE + 0.12]]);
 material("lead") translate([LONG[0], MIDDLE - 0.2, RIDGE]) cube([LONG[1] - LONG[0], 0.4, 0.2]);
+// Gravel in front of the doors, with an edging of stone. The shape is judged from a photograph
+material("gravel") box([LONG[0] - 13, WIDE[0] + 0.5, -0.3], [LONG[0] - 0.8, WIDE[1] - 0.5, 0.16]);
+material("weathered-stone") for (y = [WIDE[0] + 0.35, WIDE[1] - 0.5]) box([LONG[0] - 13, y, -0.3], [LONG[0] - 0.8, y + 0.15, 0.22]);

@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "aluminium-lattice",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4508, 0.4735, 0.4851, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {
+        "description": "Sheet painted with a lattice of thin aluminium rods, and clear between them",
+        "paint": "lattice",
+        "metres_per_repeat": [2.4, 2.4]
+      }
+    }
+  ]
+}

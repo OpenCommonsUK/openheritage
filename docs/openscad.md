@@ -182,6 +182,7 @@ A square bar between two points in the air, each [x, y, z].
 | Name | What it is |
 | --- | --- |
 | `aluminium` | Bare aluminium |
+| `aluminium-lattice` | Sheet painted with a lattice of thin aluminium rods, and clear between them |
 | `ashlar` | Smooth, finely jointed stone, for sills, cornices and copings |
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
@@ -209,6 +210,8 @@ A square bar between two points in the air, each [x, y, z].
 | `gold-paint` | Gold leaf or gold paint, for details |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
+| `gravel` | Fine buff gravel, for paths and forecourts |
+| `grey-boards` | Upright boards that have weathered grey, for fences |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
 | `laburnum-flowers` | Laburnum leaves and hanging yellow flowers, with gaps that let the light through |
@@ -233,6 +236,7 @@ A square bar between two points in the air, each [x, y, z].
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
 | `steetley-stone` | Cream limestone blocks |
 | `stone` | Pale building stone in courses |
+| `tarmac` | Tarmac path, worn pale |
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |

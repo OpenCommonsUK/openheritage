@@ -19,13 +19,13 @@ module hoop(wide) translate([0, 0, 0]) rotate([90, 0, 90]) linear_extrude(wide, 
 function noise(a, b) = let (s = sin(a * 127.1 + b * 311.7) * 437.58) s - floor(s);
 module laburnums(long) {
   n = round(long / 1.9);
-  material("dark-timber") for (i = [0 : n - 1], s = [-1, 1]) let (x = (i + 0.3 + noise(i, s) * 0.4) * long / n, lean = noise(i, s + 5) - 0.5) {
-    bar([x, s * (HALF + 0.12), -0.4], [x + lean * 0.4, s * (HALF + 0.05), SPRING], 0.1);
-    bar([x + lean * 0.4, s * (HALF + 0.05), SPRING], [x + lean, s * HALF * 0.75, TOP - 0.38], 0.07);
+  material("timber") for (i = [0 : n - 1], s = [-1, 1]) let (x = (i + 0.3 + noise(i, s) * 0.4) * long / n, lean = noise(i, s + 5) - 0.5) {
+    bar([x, s * (HALF + 0.12), -0.4], [x + lean * 0.4, s * (HALF + 0.05), SPRING], 0.15);
+    bar([x + lean * 0.4, s * (HALF + 0.05), SPRING], [x + lean, s * HALF * 0.75, TOP - 0.38], 0.1);
     bar([x + lean, s * HALF * 0.75, TOP - 0.38], [x + lean * 1.4, s * 0.2, TOP + 0.02], 0.045);
   }
   // The arch is drawn in flower, as it is in May. Loose sprays of leaves and hanging flowers, curved over the hoops in two layers with gaps between them
-  m = round(long * 0.9);
+  m = round(long * 0.85);
   material("laburnum-flowers") for (i = [0 : m - 1], k = [0 : 7]) let (a = -2 + k * 26 + noise(i, k) * 10, x = (i + noise(i, k + 20)) * long / m, up = noise(i + 7, k), low = k < 1 || k > 6)
     translate([x, (HALF + 0.06) * cos(a), SPRING + (TOP - SPRING + 0.08) * sin(a)]) rotate([a - 90, 0, noise(i, k + 9) * 50 - 25]) {
       scale([0.72 + up * 0.2, 0.52, 0.14 + 0.06 * up]) sphere(1, $fn = 5);

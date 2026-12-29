@@ -110,6 +110,8 @@ module rail(length) material(STONE) {
 translate([PORTICO, MIDDLE - PORTICO_HALF, PORTICO_ROOF]) { rotate(90) rail(2 * PORTICO_HALF); rail(ENDS[0] - PORTICO); }
 translate([PORTICO, MIDDLE + PORTICO_HALF, PORTICO_ROOF]) rail(ENDS[0] - PORTICO);
 
+// The three windows over the portico
+west(MIDDLE) translate([0, -0.06, 5]) material("black-iron") slab(0.02, 0.03) { arch("round", 1.05, 2.55); for (s = [-1, 1]) translate([s * 2.3, 0]) arch("flat", 0.76, 2.06); }
 // ---- The bell turret, with clocks, a belfry and a copper dome
 translate([TURRET[0], TURRET[1], 0]) {
   material(COPPER) hull() { box([-1.95, -1.95, 16 - SEA], [1.95, 1.95, 16.1 - SEA]); translate([0, 0, 17.4 - SEA]) rotate(22.5) cylinder(r = 1.65, h = 0.1, $fn = 8); }
@@ -153,29 +155,29 @@ translate([APSE[0], APSE[1], 0]) {
   rotate(90) translate([0, -4.45 * cos(22.5) - 0.44, 0]) material("carved-stone") slab(0.02, 0.05) polygon([[-1.3, 11.95], [1.3, 11.95], [0, 12.55]]);
   material(COPPER) translate([4.2, 0, 12.7]) { box([-0.05, -0.05, 0], [0.05, 0.05, 1.5]); box([-0.05, -0.4, 0.9], [0.05, 0.4, 1]); }
 }
-material(BRICK) box([ENDS[1] - 0.2, -5.6, -0.6], [22.4, 1.6, 13.4 - SEA]);
-material(RED) for (y = [-5.4, 1.4]) box([22, y - 0.3, -0.5], [22.47, y + 0.3, 13.3 - SEA]);
-material(STONE) { box([ENDS[1] - 0.1, -5.75, 13.4 - SEA], [22.6, 1.75, 13.6 - SEA]);
+material(BRICK) box([ENDS[1] - 0.2, -5.6, -0.6], [22.4, 1.6, 12.7 - SEA]);
+material(RED) for (y = [-5.4, 1.4]) box([22, y - 0.3, -0.5], [22.47, y + 0.3, 12.6 - SEA]);
+material(STONE) { box([ENDS[1] - 0.1, -5.75, 12.7 - SEA], [22.6, 1.75, 12.9 - SEA]);
 }
 // A low curved gable over it, brick inside a stone edge, and a red arch in the wall below
 module low_arch(r) intersection() { translate([0, -0.2]) scale([1, 0.42]) circle(r, $fn = 40); translate([-4, 0]) square([8, 3]); }
-translate([22.4, -2, 13.6 - SEA]) rotate(90) {
-  material(STONE) slab(0.6, 0.18) difference() { low_arch(3.2); low_arch(2.75); }
-  material(BRICK) slab(0.6, 0.05) low_arch(2.8);
-  material(RED) translate([0, 0, -1.9]) slab(0.02, 0.07) difference() { scale([1, 0.55]) circle(2.6, $fn = 40); scale([1, 0.5]) circle(2, $fn = 40); translate([-4, -4]) square([8, 4]); }
+translate([22.4, -2, 12.9 - SEA]) rotate(90) {
+  material(STONE) slab(0.6, 0.18) difference() { low_arch(2.75); low_arch(2.35); }
+  material(BRICK) slab(0.6, 0.05) low_arch(2.4);
+  material(RED) translate([0, 0, -1.6]) slab(0.02, 0.07) difference() { scale([1, 0.55]) circle(2.6, $fn = 40); scale([1, 0.5]) circle(2, $fn = 40); translate([-4, -4]) square([8, 4]); }
 }
 // Stone scrolls where the high middle meets the lower walls
 for (s = [-1, 1]) translate([ENDS[1] + 0.05, -2 + s * 4.05, PARAPET + 0.12]) rotate(90) material(STONE) slab(0.35) {
   translate([s * 0.35, 0.3]) circle(0.3, $fn = 16);
   polygon([[-s * 0.45, 0], [s * 0.4, 0], [s * 0.05, 0.6], [-s * 0.45, 1.3]]);
 }
-material("lead") box([ENDS[1], -5.6, 13.55 - SEA], [22, 1.6, 13.7 - SEA]);
+material("lead") box([ENDS[1], -5.6, 12.85 - SEA], [22, 1.6, 13 - SEA]);
 translate([24.3, -2, 0]) {
   material(STONE) translate([0, 0, -0.6]) cylinder(r = 2.75, h = 1.4, $fn = 32);
   material(RED) translate([0, 0, 0.7]) cylinder(r = 2.6, h = 2.7, $fn = 32);
   material(STONE) translate([0, 0, 3.15]) turned([[2.65, 0], [2.68, 0.5], [2.9, 0.62], [2.9, 0.75], [2.6, 0.8]], 32);
   material("lead") translate([0, 0, 3.9]) dome(2.6, 2.3, sides = 32);
-  material("lead") for (a = [0 : 45 : 315]) rotate(a) for (i = [0 : 12]) let (t = 5 + i * 6) translate([2.6 * cos(t), 0, 3.9 + 2.3 * sin(t)]) sphere(0.09, $fn = 6);
+  material("lead") for (a = [0 : 45 : 315]) rotate(a) for (i = [0 : 17]) let (t = 4 + i * 4.5) translate([2.62 * cos(t), 0, 3.9 + 2.32 * sin(t)]) sphere(0.13, $fn = 6);
   material("gold-paint") translate([0, 0, 6.15]) { turned([[0.12, 0], [0.2, 0.2], [0.08, 0.35], [0.14, 0.5], [0.04, 0.65], [0.03, 1.1]], 10); box([-0.03, -0.2, 0.85], [0.03, 0.2, 0.92]); }
   for (a = [30, 90, 150]) rotate(a) translate([0, -2.6, 0.8]) material(STONE) {
     slab(0.1, 0.12) difference() { arch("round", 1.05, 2.4); translate([0, 0.1]) arch("round", 0.65, 2.05); }

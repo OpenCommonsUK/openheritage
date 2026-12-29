@@ -26,7 +26,7 @@ WIDE = 1.2;                            // a window inside its frame
 
 // Each floor's windows: [sill, height], from above the ground
 FLOORS = [[7.9 - SEA, 2.15], [11.7 - SEA, 1.95], [15.45 - SEA, 1.4]];
-ATTIC = [18.36 - SEA, 1];
+ATTIC = [18.5 - SEA, 0.95];
 
 module plan() {
   translate([WEST, SOUTH]) square([EAST - WEST, NORTH - SOUTH]);
@@ -106,7 +106,7 @@ module plain_gable() {
 
 DOOR = 6.45 - SEA;
 openings() {
-  material(RED) translate([0, 0, -1.4]) linear_extrude(PARAPET + 1.4) outline();
+  material(RED) translate([0, 0, -1.4]) linear_extrude(CORNICE + 1.45) outline();
   for (a = FRONT_AT, f = FLOORS) on_front(a[0], a[1]) translate([0, 0, f[0]]) window(height = f[1]);
   for (f = [FLOORS[1], FLOORS[2]]) on_front(MIDDLE) translate([0, 0, f[0]]) window("round", f[1]);
   on_front(MIDDLE) translate([0, 0, DOOR]) opening("round", 1.5, 3.1, depth = 0.35, fill = "shadow", sides = FRAME, ring = FRAME, ring_width = 0.25, proud = 0.12);
@@ -133,10 +133,11 @@ on_front(MIDDLE) translate([0, 0.2, DOOR]) {
   material(FRAME) box([-0.75, -0.06, 2.22], [0.75, 0.1, 2.36]);
   material("sash-window") translate([0, 0.05, 2.36]) slab(0.02) intersection() { circle(0.75, $fn = 32); translate([-1, 0]) square([2, 1]); }
   material("white-paint") translate([0, 0.03, 2.36]) slab(0.03) intersection() {
-    union() { for (a = [0 : 30 : 180]) rotate(a) translate([0, -0.02]) square([0.8, 0.04]); difference() { circle(0.36, $fn = 24); circle(0.31, $fn = 24); } }
-    circle(0.75, $fn = 32);
+    union() { for (a = [0 : 30 : 180]) rotate(a) translate([0, -0.02]) square([0.8, 0.04]); difference() { circle(0.36, $fn = 24); circle(0.31, $fn = 24); translate([-1, -2]) square([2, 2]); } }
+    intersection() { circle(0.75, $fn = 32); translate([-1, 0]) square([2, 1]); }
   }
 }
+material("weathered-stone") on_front(MIDDLE) box([-0.75, -0.02, DOOR - 0.05], [0.75, 0.4, DOOR + 0.02]);
 // the moulded surround: a keystone, and flat strips with small brackets at each side
 on_front(MIDDLE) material(FRAME) { box([-0.14, -0.26, DOOR + 3.05], [0.14, 0, DOOR + 3.5]); for (s = [-1, 1]) box([s * 0.98 - 0.24, -0.24, DOOR + 2.16], [s * 0.98 + 0.24, 0, DOOR + 2.4]); }
 material("weathered-stone") for (i = [0 : 2]) on_front(MIDDLE) box([-1.5 - i * 0.3, -0.55 - i * 0.38, -0.3], [1.5 + i * 0.3, 0.3, DOOR - 0.03 - i * 0.17]);
@@ -156,7 +157,6 @@ band(6.75 - SEA, 0.1, 0.08);
 material(RED) for (z = BANDS) { translate([0, 0, z - 0.14]) linear_extrude(0.14) outline(0.16); translate([0, 0, z - 0.6]) linear_extrude(0.08) outline(0.07); }
 material("brown-brick") for (z = BANDS) translate([0, 0, z]) linear_extrude(0.025) outline(0.13);
 material(RED) translate([0, 0, -1.4]) linear_extrude(1.4 + 0.75) outline(0.1);
-material(RED) translate([0, 0, PARAPET - 0.12]) linear_extrude(0.12) outline(0.08);
 
 // Columns in pairs of storeys each side of the middle bay. On the ground floor they are flat and jointed.
 for (x = [-0.72, 2.56]) on_front(x) material(RED) {
@@ -178,13 +178,13 @@ for (f = [FLOORS[1], FLOORS[2]]) on_front(MIDDLE) material(RED) translate([0, 0,
 
 // Pediments over the top windows of the garden front
 module pediment(half, up, round = false) material(RED) {
-  slab(0.02, 0.36) translate([-half, 0]) square([2 * half, 0.13]);
+  slab(0.02, 0.5) translate([-half, 0]) square([2 * half, 0.17]);
   slab(0.02, 0.2) translate([-half * 0.94, -0.14]) square([2 * half * 0.94, 0.14]);
-  slab(0.02, 0.34) translate([0, 0.1]) difference() { cap(half, up, round); translate([0, -0.05]) cap(half * 0.82, up * 0.72, round); }
+  slab(0.02, 0.48) translate([0, 0.1]) difference() { cap(half, up, round); translate([0, -0.05]) cap(half * 0.82, up * 0.72, round); }
   slab(0.02, 0.05) translate([0, 0.1]) cap(half * 0.85, up * 0.8, round);
 }
 // their tops are dark with moss
-module moss(half, up, round = false) material("brown-brick") slab(0.02, 0.35) translate([0, 0.1]) difference() { cap(half + 0.02, up + 0.05, round); translate([0, -0.06]) cap(half + 0.02, up + 0.05, round); }
+module moss(half, up, round = false) material("dark-timber") slab(0.02, 0.52) translate([0, 0.1]) difference() { cap(half + 0.02, up + 0.05, round); translate([0, -0.09]) cap(half + 0.02, up + 0.05, round); }
 for (x = [(BACK_WINGS[0] + BACK_WINGS[1]) / 2, (BACK_WINGS[2] + BACK_WINGS[3]) / 2]) on_back(x) translate([0, 0, 17.4 - SEA]) { pediment(2.55, 0.75); moss(2.55, 0.75); }
 for (x = BACK_MIDDLE) on_back(x, RECESS_BACK) translate([0, 0, 17.4 - SEA]) { pediment(1.12, 0.55); moss(1.12, 0.55); }
 on_back(MIDDLE, RECESS_BACK) translate([0, 0, 17.4 - SEA]) { pediment(1.12, 0.65, true); moss(1.12, 0.65, true); }
@@ -231,16 +231,18 @@ difference() {
 material(WHITE) {
   box([LOGGIA[0], RECESS_BACK - 0.1, ENTABLATURE[0]], [LOGGIA[1], FACE, LEAD]);
   box([LOGGIA[0], FACE - 0.45, ENTABLATURE[0]], [LOGGIA[1], FACE + 0.06, ENTABLATURE[1] - 0.18]);
-  box([LOGGIA[0] - 0.12, FACE - 0.5, ENTABLATURE[1] - 0.18], [LOGGIA[1] + 0.12, FACE + 0.28, ENTABLATURE[1]]);
+  box([LOGGIA[0] - 0.12, FACE - 0.5, ENTABLATURE[1] - 0.18], [LOGGIA[1] + 0.12, FACE + 0.42, ENTABLATURE[1]]);
   // pilasters, with a ring round each arch
   for (x = [LOGGIA[0] + 0.3, -0.35, 2.35, LOGGIA[1] - 0.3]) {
-    box([x - 0.25, FACE - 0.1, FLOOR], [x + 0.25, FACE + 0.12, ENTABLATURE[0]]);
-    box([x - 0.32, FACE - 0.1, FLOOR], [x + 0.32, FACE + 0.18, FLOOR + 0.25]);
-    box([x - 0.32, FACE - 0.1, ENTABLATURE[0] - 0.18], [x + 0.32, FACE + 0.18, ENTABLATURE[0]]);
+    box([x - 0.25, FACE - 0.1, FLOOR], [x + 0.25, FACE + 0.2, ENTABLATURE[0]]);
+    box([x - 0.32, FACE - 0.1, FLOOR], [x + 0.32, FACE + 0.3, FLOOR + 0.25]);
+    box([x - 0.32, FACE - 0.1, ENTABLATURE[0] - 0.18], [x + 0.32, FACE + 0.3, ENTABLATURE[0]]);
   }
-  for (x = BAYS) on_back(x, FACE) translate([0, 0, FLOOR + 2.25]) slab(0.02, 0.07) difference() {
+  for (x = BAYS) on_back(x, FACE) translate([0, 0, FLOOR + 2.25]) slab(0.02, 0.14) difference() {
     circle(0.98, $fn = 24);  circle(0.8, $fn = 24);  translate([-2, -2]) square([4, 2]);
   }
+  // a keystone over each arch
+  for (x = BAYS) box([x - 0.12, FACE - 0.1, FLOOR + 3], [x + 0.12, FACE + 0.24, FLOOR + 3.38]);
   // the balustrade
   box([LOGGIA[0], FACE - 0.18, RAIL - 0.14], [LOGGIA[1], FACE + 0.12, RAIL]);
   box([LOGGIA[0], FACE - 0.15, ENTABLATURE[1]], [LOGGIA[1], FACE + 0.09, ENTABLATURE[1] + 0.13]);
@@ -266,3 +268,9 @@ material("concrete") box([-12.66, -2.96, -1.4], [WEST + 0.2, -0.04, 17.1 - SEA])
 material("timber") for (i = [0 : 63]) translate([0, 0, -0.9 + i * 0.195]) box([-12.72, -3.02, 0], [WEST + 0.2, 0.02, 0.13]);
 material("lead") for (x = [RECESS[0] - 0.25, RECESS[1] + 0.25]) translate([x, NORTH + 0.08, 0]) cylinder(d = 0.12, h = CORNICE - 0.6, $fn = 8);
 material("lead") box([-12.8, -3.1, 17.1 - SEA], [WEST + 0.1, 0.1, 17.4 - SEA]);
+// Joints and undersides that the shade picks out on the white arcade
+material("concrete") {
+  box([LOGGIA[0] - 0.08, FACE - 0.4, ENTABLATURE[1] - 0.22], [LOGGIA[1] + 0.08, FACE + 0.36, ENTABLATURE[1] - 0.17]);
+  box([LOGGIA[0], FACE - 0.4, ENTABLATURE[0] - 0.02], [LOGGIA[1], FACE + 0.08, ENTABLATURE[0] + 0.03]);
+  for (x = [LOGGIA[0] + 0.3, -0.35, 2.35, LOGGIA[1] - 0.3]) for (z = [FLOOR + 0.25, ENTABLATURE[0] - 0.22]) box([x - 0.27, FACE - 0.1, z], [x + 0.27, FACE + 0.22, z + 0.04]);
+}

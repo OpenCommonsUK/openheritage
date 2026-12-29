@@ -37,8 +37,8 @@ part("parterre") {
 // The pebbles rise to the foot of the tall west hedge and round behind the pool, as the ground does
 module post(p, z) translate([p[0], p[1], LEVEL - 0.05]) cylinder(d = 0.02, h = z, $fn = 4);
 part("parterre") material("pebbles") {
-  hull() for (y = [-24.5, 12.5]) { post([-10.3, y], 0.05); post([-12.1, y], 0.45); }
-  for (i = [0 : 3]) hull() for (p = [ROUND[i], ROUND[i + 1]]) { post([p[0] * 0.86, 12 + (p[1] - 12) * 0.88], 0.05); post(p, 0.4); }
+  hull() for (y = [-24.5, 12.5]) { post([-10.2, y], 0.05); post([-10.8, y], 0.2); post([-12.1, y], 0.6); }
+  for (i = [0 : 3]) hull() for (p = [ROUND[i], ROUND[i + 1]]) { post([p[0] * 0.86, 12 + (p[1] - 12) * 0.88], 0.05); post(p, 0.5); }
 }
 // Brick steps up through the west hedge to the walk beside the sunken garden
 part("parterre") for (i = [0 : 3]) material("brown-brick") box([-13, 10.5, -0.3], [-10.9 - i * 0.36, 12, LEVEL + (i + 1) * 0.145]);
@@ -57,3 +57,6 @@ part("statue-walks") material("worn-flags") {
   translate([29.1, -21.85, -0.2]) cylinder(r = 3.7, h = 0.36, $fn = 40);
 }
 part("mount-walk") material("setts") for (i = [0 : len(WALK) - 2]) hull() for (p = [WALK[i], WALK[i + 1]]) translate([p[0], p[1], p[2] - 0.3]) cylinder(r = 0.6, h = 0.3, $fn = 12);
+// The top of the mount is laid with setts round the gazebo, and the walk under the laburnum arch is gravel
+part("mount-walk") material("setts") translate([0, 0, 2.3]) linear_extrude(0.38) polygon([[20.8, 28.7], [19, 28.4], [17.2, 27.9], [16.1, 26.4], [15.9, 25.1], [16.3, 23.9], [17.7, 23], [19.3, 22.7], [22.2, 22.8], [25.4, 24.6], [25, 26.6], [23.4, 28.2]]);
+part("sunken-garden") material("gravel") translate([-1.3, -34.55, 0.3]) { box([-28, 12.1, 0], [-14.2, 15.1, 0.36]); box([-28, 12.1, 0], [-25.2, 47.4, 0.36]); box([-28, 44.6, 0], [-13.5, 47.4, 0.36]); }

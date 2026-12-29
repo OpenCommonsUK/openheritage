@@ -15,7 +15,7 @@ function beside(i, side) = corner(i) + (corner(i + side) - corner(i)) / norm(cor
 module rail(a, b, z, width = 0.04) bar([a[0], a[1], z], [b[0], b[1], z], width);
 module post(p, width = 0.045) bar([p[0], p[1], -0.3], [p[0], p[1], EAVES], width);
 module rail3(a, b) bar(a, b, 0.025);
-module ring(size) rotate([90, 0, 0]) rotate_extrude($fn = 8) translate([size, 0]) circle(0.013, $fn = 3);
+module ring(size) rotate([90, 0, 0]) rotate_extrude($fn = 14) translate([size, 0]) circle(0.013, $fn = 3);
 
 material("blue-grey-paint") {
   for (i = [0 : SIDES - 1]) {
@@ -25,7 +25,7 @@ material("blue-grey-paint") {
       for (z = [0.1, 1.4, 2.5]) rail(corner(i), beside(i, side), z, 0.03);
       // the scrolls between the two posts
       for (z = [0.3 : 0.32 : 2.3]) translate([(corner(i)[0] + beside(i, side)[0]) / 2, (corner(i)[1] + beside(i, side)[1]) / 2, z + 0.1])
-        rotate(i * 45 + side * 112.5) ring(0.12);
+        rotate(i * 45 + side * 112.5) { ring(0.12); translate([0.05, 0, 0.05]) ring(0.05); translate([-0.05, 0, -0.05]) ring(0.05); }
     }
     a = corner(i);  b = corner(i + 1);
     for (z = [2.62, EAVES]) rail(a, b, z, 0.045);
@@ -51,4 +51,4 @@ material("gold-paint") {
   translate([0, 0, EAVES + DOME - 0.05]) turned([[0.1, 0], [0.28, 0.08], [0.2, 0.2], [0.08, 0.28], [0.12, 0.38], [0.05, 0.48], [0.07, 0.58], [0.01, 0.95]], 12);
   for (i = [0 : SIDES - 1]) translate([corner(i)[0], corner(i)[1], EAVES]) turned([[0.05, 0], [0.09, 0.08], [0.05, 0.2], [0.01, 0.36]], 8);
 }
-material("paving") translate([0, 0, -0.3]) cylinder(r = 2.5, h = 0.34, $fn = 24);
+material("worn-flags") translate([0, 0, -0.3]) cylinder(r = 2.5, h = 0.34, $fn = 24);

@@ -1,7 +1,8 @@
 // The Hive. Lengths are in metres, and zero is 6.6 m above sea level, the floor under it.
 // The laser surveys of 2018 and 2021 give the outside, 14.4 m wide and 17 m high. The real one has about 170,000 pieces of
 // aluminium in 32 layers. Here it is six-sided meshes, on the outside and at one depth behind it, with a round room left empty in the
-// middle. That is enough to look like the photograph and small enough to download.
+// middle. Between them, sheets painted with the same lattice stand for the other
+// layers. That is enough to look like the photograph and small enough to download.
 
 use <openheritage-1.scad>
 
@@ -11,7 +12,7 @@ BOTTOM = 3.2;
 TOP = 23.6 - SEA;
 ROOM = 4.9;        // radius of the round room
 ROOM_AT = 8.6;     // height of its middle
-SIZE = 0.75;       // length of one side of a cell
+SIZE = 0.78;       // length of one side of a cell
 LOW = 0.62;        // the cells are pressed flat, so that the layers show
 ROD = 0.04;
 GAP = 0.032;
@@ -32,7 +33,7 @@ module mesh(k, y, rows = ROWS) translate([0, y, 0]) for (r = [0 : rows], c = [0 
   if (r < rows && (c + r) % 2 == 0) rod(node(c, r, k), node(c, r + 1, k), y);
 }
 material(METAL) {
-  for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 10, -HALF + 1.7); mesh(a + 20, -HALF + 0.9, 4); }
+  for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 20, -HALF + 0.9, 4); }
   // the mesh under the floor, lying flat
   for (r = [0 : 13], c = [0 : COLUMNS]) translate([0, 0, BOTTOM + 0.05]) {
     if (c < COLUMNS) thin(flat(c, r), flat(c + 1, r));
@@ -50,4 +51,14 @@ material("black-iron") for (s = [-1, 1], i = [0 : 6]) translate([-0.4 + s * 1.7,
 }
 // The way in is a straight gravel path. The laser gives its height
 WAY = [[-31, 6.98], [-26, 6.9], [-23, 6.88], [-19, 6.93], [-16, 7.0], [-11, 7.0], [-8, 6.93], [-5, 6.75], [2, 6.75]];
-material("concrete") for (i = [0 : len(WAY) - 2]) hull() for (w = [WAY[i], WAY[i + 1]]) translate([-1.9, w[0], w[1] - SEA - 0.25]) cube([3, 0.01, 0.31]);
+material("gravel") for (i = [0 : len(WAY) - 2]) hull() for (w = [WAY[i], WAY[i + 1]]) translate([-1.75, w[0], w[1] - SEA - 0.25]) cube([2.7, 0.01, 0.31]);
+// Behind the rods, the rest of the layers are thin sheets painted with the same lattice, cut away round the room in the middle
+module sheet(y) let (r = sqrt(max(0, ROOM * ROOM - y * y))) translate([0, y, 0]) rotate([90, 0, 0]) linear_extrude(0.015) difference() {
+  translate([-HALF + 0.15, BOTTOM + 0.3]) square([2 * HALF - 0.3, TOP - BOTTOM - 0.6]);
+  if (r > 0.5) translate([0, ROOM_AT]) scale([1, 1.18]) circle(r, $fn = 36);
+}
+material("aluminium-lattice") {
+  for (a = [0 : 3]) rotate(a * 90) for (y = [0.5, 1.3, 2.2, 3.2, 4.3]) sheet(-HALF + y);
+  // and the layers that lie flat under the floor, and over the room
+  for (z = [BOTTOM + 0.1, BOTTOM + 0.9, TOP - 0.6, TOP - 2]) translate([0, 0, z]) linear_extrude(0.015) difference() { square(2 * HALF - 0.4, center = true); if (z > 9) circle(2.6, $fn = 24); }
+}
