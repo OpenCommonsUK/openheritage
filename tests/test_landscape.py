@@ -225,6 +225,9 @@ def test_the_face_of_a_cliff_is_not_a_tree():
     survey[5, 19], survey[5, 18], survey[5, 10], survey[5, 35] = 30, 34, 12, 7  # the face, twice, and two trees
     kept = np.where(trees.of_a_cliff(survey, ground), 0, survey)
     assert sorted(kept[kept > 0]) == [7, 12]
+    foot, field = 17, 5  # a strip of the face and a tree, each with a narrow crown, and a tree with a wide one
+    columns, spreads = np.array([foot, field, foot]), np.array([1, 1, 4])
+    assert trees.slivers(ground, np.full(3, 9), columns, np.full(3, 12), spreads).tolist() == [True, False, False]
 
 
 def test_walls_and_poles_are_not_trees():

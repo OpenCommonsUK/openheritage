@@ -63,6 +63,8 @@ def run(job):
     row, column = _tops(canopy)
     height = ndimage.maximum_filter(canopy, 3)[row, column]
     spread = _spread(canopy, row, column, height)
+    real = ~slivers(laser["ground"], row, column, height, spread)
+    row, column, height, spread = (each[real] for each in (row, column, height, spread))
     x, y = _trunks(row, column, _roads(job, osm, laser["brightness"]))
     x, y = box[0] + x + 0.5, box[3] - y - 0.5
 
@@ -165,6 +167,12 @@ def of_a_cliff(survey, ground):
     """
     climbs = ndimage.maximum_filter(ground, 5) - ground
     return (climbs > SHEER) | (climbs > CLIFF) & (survey < climbs + 1)
+
+
+def slivers(ground, row, column, height, spread):
+    """What is left at the foot of a cliff: a strip of its face that would be drawn as a tree with hardly any crown."""
+    climbs = ndimage.maximum_filter(ground, 9) - ground
+    return (climbs[row, column] > CLIFF) & (height > SHRUB) & (height > 5 * spread)
 
 
 def footprints(job):
