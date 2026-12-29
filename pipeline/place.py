@@ -205,6 +205,16 @@ class Building:
         """Whether this adds to the surveyed shape instead of replacing it."""
         return self.model.get("on_top_of_survey", False)
 
+    @property
+    def holds_ground(self):
+        """Whether higher ground stands against it, which the map has to keep out of its lower side."""
+        return self.model.get("holds_ground", False)
+
+    @property
+    def lies_on_ground(self):
+        """Whether it is paving, which the ground must not come through."""
+        return self.model.get("lies_on_ground", False)
+
 
 @dataclass
 class Place:

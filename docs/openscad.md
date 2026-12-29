@@ -209,6 +209,7 @@ A square bar between two points in the air, each [x, y, z].
 | `brown-brick` | Old brown stock brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `carriage-maroon` | Dark red paint, as on railway carriages |
+| `carved-dark-stone` | Grey-brown sandstone carved in one piece, darkened by smoke, such as a statue |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
 | `cladding` | Grey metal cladding |
@@ -234,6 +235,7 @@ A square bar between two points in the air, each [x, y, z].
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `gold-leaf` | Gilded metal or carving |
 | `gold-paint` | Gold leaf or gold paint, for details |
+| `golden-limewash` | Limewash in the golden yellow of the Great Hall at Stirling Castle |
 | `golden-stone` | Smooth golden brown sandstone blocks, darker in places |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
@@ -253,11 +255,13 @@ A square bar between two points in the air, each [x, y, z].
 | `marble` | White marble that has been outdoors, for a statue or a fountain |
 | `maroon-paint` | Dark red painted timber |
 | `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
+| `mixed-stone` | Worn sandstone blocks in brown, grey and pink, no two the same, as in a ruined town house |
 | `navy-door` | Dark blue panelled door. Stretched once over the opening |
 | `old-brick` | Old dark red and brown brick with pale mortar |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
+| `pink-limewash` | Limewash in the dusky pink of Argyll's Lodging in Stirling |
 | `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
 | `pink-stone` | Blocks of pinkish brown and grey sandstone |
 | `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
@@ -271,6 +275,7 @@ A square bar between two points in the air, each [x, y, z].
 | `rubble` | Grey and brown rubble with grey joints, as in the Highlands |
 | `sage-paint` | Boards painted in a pale grey green, for doors and gates |
 | `sash-window` | White sash window. Stretched once over the opening |
+| `setts` | Dark grey stone setts, as in a Scottish street |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
 | `silvered-timber` | Upright timber boards that the weather has turned grey |
@@ -294,6 +299,7 @@ A square bar between two points in the air, each [x, y, z].
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
 | `wet-rock` | Rock between the tides, dark with weed |
+| `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
 

@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "whinstone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2582, 0.2122, 0.1529, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle",
+        "paint": "whinstone",
+        "metres_per_repeat": [3.2, 3.2]
+      }
+    }
+  ]
+}

@@ -15,7 +15,10 @@ from PIL import Image
 from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
+from shapely import transform
+from shapely.geometry import shape
 
+from ..outline import outline
 from ..shapes import Problem
 from . import COUNTRY, cliffs, country, gardens, jumps, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
@@ -382,6 +385,11 @@ def _heights(job, sea):
         ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
     if columns := rocks.shapes(job.place):
         ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
+    standing = [building for building in job.place.buildings if not building.former]
+    if held := [building for building in standing if building.holds_ground]:
+        ground = _under_rocks(ground, _covered(job, held))
+    if paving := [building for building in standing if building.lies_on_ground]:
+        ground = np.where(ndimage.binary_erosion(_covered(job, paving)), ground - UNDER_ROCKS, ground)
     if cliffs.of(job.place):
         ground = np.where(
             cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground
@@ -433,6 +441,12 @@ def _no_jumps(job):
         f"{'. '.join(found)}. This is nearly always a mistake in the heights. "
         "docs/landscape.md says what to do, under 'Jumps in the ground'"
     )
+
+
+def _covered(job, buildings):
+    """Which squares of 2 m are under these buildings."""
+    shapes = [transform(shape(outline(job.place, building)), job.place.grid.to_grid) for building in buildings]
+    return burn(shapes, job.extent, 2) > 0
 
 
 def _under_sea(ground, size, level, known=False):
