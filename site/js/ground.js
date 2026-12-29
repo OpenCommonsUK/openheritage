@@ -127,7 +127,7 @@ const canvas = (size, quality = 'high') => {
 };
 export async function groundTile(z, x, y, season) {
   if (z < 5) {
-    // whole-country view on phones: four tiles in one
+    // the whole country from far out, and on phones: four tiles in one
     const g = canvas(1024, 'low'),
       q = await Promise.all([0, 1, 2, 3].map((i) => groundTile(z + 1, x * 2 + (i & 1), y * 2 + (i >> 1), season)));
     if (!q.some(Boolean)) return null;

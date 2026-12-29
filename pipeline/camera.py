@@ -31,7 +31,9 @@ SENDS = """<style>
   while (!window.heritage) await wait(200);
   await wait(1500); // for it to go to the thing in the address
   const { map } = window.heritage;
-  for (const id of ['sel-fill', 'sel-line']) map.setLayoutProperty(id, 'visibility', 'none');
+  // What is laid over the ground, and the other places. The public site can still be one that hasn't got them all
+  for (const id of ['sel-fill', 'sel-line', 'roads', 'towns', 'dots', 'names', 'modelled', 'modelled-names'])
+    if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none');
   const settled = async () => {
     // The ground gets sharper in steps, so it has to have been ready for a while
     for (let ready = 0; ready < 12; ready++) {

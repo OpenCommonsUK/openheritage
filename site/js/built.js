@@ -63,6 +63,11 @@ function sunPicture(geometries, R, size) {
     });
   return {
     meshes,
+    drop() {
+      rt.depthTexture.dispose();
+      rt.dispose();
+      mat.dispose();
+    },
     // Draws it round a point, and puts the picture and where it is into these uniforms.
     draw(renderer, at, picture, matrix) {
       const s = U.uSun.value;
@@ -87,6 +92,11 @@ function sunPicture(geometries, R, size) {
   };
 }
 let shadow = null;
+// Lets go of the shadows when another place takes over the map.
+export function dropShadows() {
+  for (const one of [shadow, ...(built?.grounds || [])]) one?.drop();
+  shadow = SHADOW.uSh.value = null;
+}
 // One sun shadow picture of the buildings, and of anything in `others`, round the middle of the view. It is drawn again
 // only when the view has moved on.
 export function castShadows(renderer, at, size, H, others = []) {
@@ -163,13 +173,15 @@ void main(){
   mesh.frustumCulled = false;
   mesh.name = 'ground-shadow';
   mesh.visible = false;
-  let done = false;
+  let own = null;
   return {
     mesh,
     draw(renderer, size) {
-      if (!done) sunPicture([geometry], R, size).draw(renderer, middle, uniforms.uOwn, uniforms.uOwnM);
-      done = true;
+      if (own) return;
+      own = sunPicture([geometry], R, size);
+      own.draw(renderer, middle, uniforms.uOwn, uniforms.uOwnM);
     },
+    drop: () => own?.drop(),
   };
 }
 // The smallest shape without dents that goes round some points, and whether a point is in it.
