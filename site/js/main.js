@@ -240,7 +240,7 @@ async function makeMap() {
         'fog-color': '#a3b9c8',
         'sky-horizon-blend': 0.6,
         'horizon-fog-blend': 0.6,
-        'fog-ground-blend': 0.92,
+        'fog-ground-blend': 1, // scene.js sets it
       },
     },
   });
