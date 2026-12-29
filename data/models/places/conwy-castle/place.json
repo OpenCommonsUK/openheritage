@@ -7,7 +7,7 @@
   "sea": 0.8,
   "sun": {"azimuth": 218, "altitude": 40},
   "no_tree": [[-3.832312, 53.280957], [-3.824766, 53.280596], [-3.833408, 53.280283], [-3.825249, 53.279941]],
-  "materials": {"walls": "plaster", "roof": "slate", "stone": "dark-stone"},
+  "materials": {"walls": "plaster", "roof": "slate", "stone": "rubble"},
   "view": {"center": [-3.825644, 53.280109], "zoom": 16.4, "pitch": 60, "bearing": -20},
   "sentinel": {
     "spring": "S2B_30UVE_20260526_0_L2A",
@@ -34,6 +34,16 @@
     "town-walls-west",
     "upper-gate",
     "town-walls-south",
-    "mill-gate"
+    "mill-gate",
+    "guildhall",
+    "plas-fardre",
+    "castle-hotel",
+    "llywelyn-fountain",
+    "liverpool-arms",
+    "town-hall",
+    "harbour-office",
+    "lifeboat-station",
+    "mussel-sculpture",
+    "crane"
   ]
 }

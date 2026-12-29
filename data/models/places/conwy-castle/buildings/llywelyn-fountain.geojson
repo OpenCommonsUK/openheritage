@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "llywelyn-fountain",
+  "geometry": {"type": "Point", "coordinates": [-3.83056546, 53.28066694]},
+  "properties": {
+    "name": "Statue of Llywelyn the Great",
+    "group": "Buildings",
+    "osm": "n6257017216",
+    "listing": ["Cadw 3309"],
+    "historic": "memorial",
+    "start_date": "1898",
+    "ele": 17.1,
+    "description": "Llywelyn the Great, prince of Gwynedd, founded the abbey that stood where the town is now. His painted figure has stood over this fountain since 1898.",
+    "how": "Its place is where the [laser survey](welsh-lidar) finds it. The shape is from [a photograph](commons-72248667) and [the list of historic buildings](cadw-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "note": "Worked out from the size of the figure", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.8305668, 53.2806642], "zoom": 20.5, "pitch": 70, "bearing": -150},
+    "photos": ["commons-72248667"]
+  },
+  "model": {"file": "llywelyn-fountain.scad", "turn": 0}
+}

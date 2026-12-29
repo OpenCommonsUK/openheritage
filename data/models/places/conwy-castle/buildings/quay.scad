@@ -11,6 +11,9 @@ material("worn-tarmac") translate([0, 0, -0.03]) linear_extrude(0.07) polygon(WA
 // The quay rises a little towards the street
 material("worn-tarmac") translate([0, 0, -0.4]) linear_extrude(0.52) polygon(BACK);
 material("weathered-sandstone") translate([0, 0, -0.35]) linear_extrude(0.45) polygon(EDGE);
+// A low wall of pale blocks between the walk along the edge and the road
+material("concrete") for (l = [[[46, -61], [10, -20]], [[10, -20], [-15, 9]], [[-15, 9], [-46, 45]]]) hull() for (p = l) translate([p[0], p[1], -0.2]) cylinder(r = 0.24, h = 0.85, $fn = 8);
+material("paving") for (l = [[[46, -61], [10, -20]], [[10, -20], [-15, 9]], [[-15, 9], [-46, 45]]]) hull() for (p = l) translate([p[0], p[1], 0.65]) cylinder(r = 0.28, h = 0.08, $fn = 8);
 // Old iron posts for ropes, about where they are
 material("black-iron") for (p = [[-7, 5.5], [8, -11.4], [22, -27.2], [36, -43]]) translate([p[0], p[1], 0]) {
   cylinder(r = 0.16, h = 0.6, $fn = 14);

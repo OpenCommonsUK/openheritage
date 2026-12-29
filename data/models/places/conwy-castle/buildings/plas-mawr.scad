@@ -1,9 +1,9 @@
 use <openheritage-1.scad>
 // Plas Mawr. x goes downhill from the main house to the gatehouse on the High Street, and y goes towards Crown Lane, in metres
 // from the inner corner of the south wing. Heights are metres above sea level, and the last line takes 17 from them. The walls,
-// roofs, turrets and chimneys are measured from the laser survey of 2021, and the windows and doors are from Cadw's description.
+// roofs, turrets and chimneys are measured from the laser survey of 2021, and the windows and doors are from photographs and Cadw's description.
 
-WALL = "white-paint";
+WALL = "cream-paint";
 FRAME = "buff-sandstone";
 FOOT = 14;
 

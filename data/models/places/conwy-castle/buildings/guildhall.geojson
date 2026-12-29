@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "guildhall",
+  "geometry": {"type": "Point", "coordinates": [-3.82682782, 53.28046356]},
+  "properties": {
+    "name": "The Guildhall",
+    "group": "Buildings",
+    "osm": "w56203146",
+    "listing": ["Cadw 3251"],
+    "building": "public",
+    "start_date": "1863",
+    "ele": 12.4,
+    "description": "The town council's hall, built in 1863. The part with the big gable and the carved doorway was added in 1925, and the date 1284 beside the doorway is the year Conwy got its charter.",
+    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The windows and carving are from photographs of [the doorway](commons-106952220) and [the square](commons-14444133), and from [the list of historic buildings](cadw-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The side towards Rose Hill Street is from the description alone"},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.8269258, 53.2804054], "zoom": 19.4, "pitch": 62, "bearing": -25},
+    "photos": ["commons-106952220", "commons-14444133"]
+  },
+  "model": {"file": "guildhall.scad", "turn": 116.3}
+}

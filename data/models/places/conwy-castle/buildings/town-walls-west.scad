@@ -16,7 +16,7 @@ module slit(h = 1.4, w = 0.14, deep = 0.7) material("shadow") slab(deep, 0.4) tr
 module way(along, foot, kind, w, h) translate([along, 0, foot]) material(DRESSED) slab(4, 1.5) arch(kind, w, h);
 
 // A length of wall with its battlements, in level steps. It is drawn from the outside, so it runs from b to a.
-module length_(a, b, steps, end, foot) translate([a[0], a[1], 0]) rotate(atan2(b[1] - a[1], b[0] - a[0])) mirror([0, 1, 0]) {
+module length_(a, b, steps, end, foot, rail = true) translate([a[0], a[1], 0]) rotate(atan2(b[1] - a[1], b[0] - a[0])) mirror([0, 1, 0]) {
   difference() {
     material(STONE) for (i = [0 : len(steps) - 1]) {
       from = steps[i][0];
@@ -29,6 +29,11 @@ module length_(a, b, steps, end, foot) translate([a[0], a[1], 0]) rotate(atan2(b
     for (i = [0 : len(steps) - 1]) let (from = steps[i][0], to = i + 1 < len(steps) ? steps[i + 1][0] : end)
       translate([(from + to) / 2, 0, steps[i][1] - 4.6]) slit();
   }
+  if (rail) for (i = [0 : len(steps) - 1]) let (from = steps[i][0], to = i + 1 < len(steps) ? steps[i + 1][0] : end, foot = steps[i][1] - WALK, posts = round((to - from) / 2.4))
+    material("grey-paint") {
+      for (z = [0.55, 1.1]) box([from, WALL + 0.28, foot + z - 0.025], [to, WALL + 0.33, foot + z + 0.025]);
+      for (j = [0 : posts - 1]) let (x = from + (to - from) * j / posts) box([x, WALL + 0.28, foot - 0.05], [x + 0.05, WALL + 0.33, foot + 1.12]);
+    }
 }
 
 // The curve of a tower's outside, anticlockwise, from one side of the wall round to the other

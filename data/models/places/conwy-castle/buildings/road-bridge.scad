@@ -45,10 +45,12 @@ translate([0, 0, -13.8]) {
     bar([x, s * 5.6, road(x)], [x, s * 5.6, road(x) + 6], 0.07);
     bar([x, s * 5.6, road(x) + 6], [x, s * 4.6, road(x) + 6.2], 0.05);
   }
-  material("iron") for (s = [-1, 1]) {
+  // Pale railings of flat bars
+  material("cladding") for (s = [-1, 1]) {
     for (i = [0 : 19]) let (a = -47.5 + i * 4.75, b = a + 4.75) {
-      bar([a, s * 5.8, road(a) + 1.1], [b, s * 5.8, road(b) + 1.1], 0.08);
-      for (j = [0 : 9]) let (x = a + j * 0.475) box([x - 0.02, s * 5.8 - 0.02, road(x) - 0.05], [x + 0.02, s * 5.8 + 0.02, road(x) + 1.1]);
+      bar([a, s * 5.8, road(a) + 1.1], [b, s * 5.8, road(b) + 1.1], 0.09);
+      bar([a, s * 5.8, road(a) + 0.15], [b, s * 5.8, road(b) + 0.15], 0.06);
+      for (j = [0 : 14]) let (x = a + j * 4.75 / 15) box([x - 0.07, s * 5.8 - 0.03, road(x) + (j % 5 == 0 ? -0.05 : 0.15)], [x + 0.07, s * 5.8 + 0.03, road(x) + 1.1]);
     }
   }
 }

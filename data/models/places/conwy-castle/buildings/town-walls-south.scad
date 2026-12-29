@@ -16,7 +16,7 @@ module slit(h = 1.4, w = 0.14, deep = 0.7) material("shadow") slab(deep, 0.4) tr
 module way(along, foot, kind, w, h) translate([along, 0, foot]) material(DRESSED) slab(4, 1.5) arch(kind, w, h);
 
 // A length of wall with its battlements, in level steps. It is drawn from the outside, so it runs from b to a.
-module length_(a, b, steps, end, foot) translate([a[0], a[1], 0]) rotate(atan2(b[1] - a[1], b[0] - a[0])) mirror([0, 1, 0]) {
+module length_(a, b, steps, end, foot, rail = true) translate([a[0], a[1], 0]) rotate(atan2(b[1] - a[1], b[0] - a[0])) mirror([0, 1, 0]) {
   difference() {
     material(STONE) for (i = [0 : len(steps) - 1]) {
       from = steps[i][0];
@@ -29,6 +29,11 @@ module length_(a, b, steps, end, foot) translate([a[0], a[1], 0]) rotate(atan2(b
     for (i = [0 : len(steps) - 1]) let (from = steps[i][0], to = i + 1 < len(steps) ? steps[i + 1][0] : end)
       translate([(from + to) / 2, 0, steps[i][1] - 4.6]) slit();
   }
+  if (rail) for (i = [0 : len(steps) - 1]) let (from = steps[i][0], to = i + 1 < len(steps) ? steps[i + 1][0] : end, foot = steps[i][1] - WALK, posts = round((to - from) / 2.4))
+    material("grey-paint") {
+      for (z = [0.55, 1.1]) box([from, WALL + 0.28, foot + z - 0.025], [to, WALL + 0.33, foot + z + 0.025]);
+      for (j = [0 : posts - 1]) let (x = from + (to - from) * j / posts) box([x, WALL + 0.28, foot - 0.05], [x + 0.05, WALL + 0.33, foot + 1.12]);
+    }
 }
 
 // The curve of a tower's outside, anticlockwise, from one side of the wall round to the other
@@ -54,6 +59,17 @@ module turret(at, turn, r, low, high, top, thick = 1.3, closed = false) translat
   material(STONE) battlements(bow(r, back), 0.5, walk - 0.05, walk + 0.7, top, 1.6, 0.7, cap = 0.15);
 }
 
+// Twelve latrines in a row, held out from the wall on corbels. The photographs show how many there are and what they look like.
+module latrines(a, b, high, low) translate([a[0], a[1], 0]) rotate(atan2(b[1] - a[1], b[0] - a[0])) mirror([0, 1, 0])
+  for (i = [0 : 11]) let (x = 4.6 + i * 3, top = high + (low - high) * i / 11) {
+    material(STONE) difference() {
+      box([x, -0.75, top - 2.5], [x + 1.4, 0.1, top + 0.15]);
+      box([x + 0.35, -0.55, top - 3], [x + 1.05, 0, top - 1.9]);
+    }
+    material("shadow") box([x + 0.35, -0.55, top - 1.95], [x + 1.05, 0, top - 1.9]);
+    material(DRESSED) for (s = [0, 1.1]) for (k = [0, 1]) box([x + s, -0.65 + k * 0.3, top - 2.75 - k * 0.25], [x + s + 0.3, 0.1, top - 2.5 - k * 0.25]);
+  }
+
 // Each length is walked with the outside on the left. A step in its top is [distance along, height of the battlements].
 module walls() {
   length_([136.6, 3.5], [92.3, -13.6], [[4, 22.7], [14, 21.6], [23.9, 22.5], [33.9, 22.7]], 43.9, 8.2) {
@@ -63,6 +79,7 @@ module walls() {
   length_([46.6, -4.6], [0.1, 0.7], [[3.6, 22.2], [13.5, 22], [23.4, 21.9], [33.3, 22.5]], 43.2, 11.3);
   length_([0.2, 1], [-42.4, 7.7], [[3.6, 21.7], [12.6, 21.3], [21.5, 21.3], [30.5, 21.3]], 39.5, 11.6);
   length_([-46.9, -1.3], [-92.6, -0.2], [[3.6, 22.5], [13.2, 20.3], [22.9, 20.3], [32.5, 21.2]], 42.1, 9.5);
+  latrines([-46.9, -1.3], [-92.6, -0.2], 22.5, 21.2);
   length_([-92.6, -0.1], [-139.2, -0.3], [[3.6, 20.9], [13.5, 22.4], [23.3, 21.4], [33.2, 21]], 43, 9.8) {
     way(25.7, 10.9, "segmental", 12, 6.2);
   }

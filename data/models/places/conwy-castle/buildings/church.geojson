@@ -11,14 +11,15 @@
     "building": "church",
     "ele": 12.6,
     "description": "This was the church of Aberconwy Abbey, whose monks Edward I moved up the valley to make room for his town. Parts of the abbey's walls are still in it, and the tower was added when it became the parish church.",
-    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The doors and windows are from the description in [the list of historic buildings](cadw-list).",
+    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The tower's door, windows and clocks are from [a photograph](commons-72249017), and the other windows are from [the list of historic buildings](cadw-list).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["welsh-lidar"]},
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
-      "details": {"basis": "guess", "note": "The sizes of the windows", "sources": ["cadw-list"]}
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the windows away from the tower are a guess"}
     },
-    "view": {"center": [-3.8288872, 53.280672], "zoom": 18.8, "pitch": 62, "bearing": -10}
+    "view": {"center": [-3.8288872, 53.280672], "zoom": 18.8, "pitch": 62, "bearing": -10},
+    "photos": ["commons-72249017", "commons-14443900"]
   },
   "model": {"file": "church.scad", "turn": 16.5}
 }

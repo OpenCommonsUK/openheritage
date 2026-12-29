@@ -20,7 +20,7 @@ module turret() {
     translate([0, 0, DECK - 0.3]) cylinder(r = 2.3, h = 0.4, $fn = 24);
     translate([0, 0, DECK]) cylinder(r = 1.95, h = 12, $fn = 24);
     translate([0, 0, 20]) cylinder(r1 = 1.95, r2 = 2.15, h = 0.4, $fn = 24);
-    battlements(ring(2.15), 0.4, 20.4, 21.1, 22, 0.95, 0.55, closed = true, cap = 0.12);
+    battlements(ring(2.15), 0.4, 20.4, 20.9, 22.2, 0.8, 0.95, closed = true, cap = 0.12);
   }
 }
 

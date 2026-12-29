@@ -12,14 +12,15 @@
     "building": "house",
     "ele": 7.8,
     "description": "A merchant's house from the 14th century, and the only one of its age left in the town. The two lower floors are stone, and the timbered floor above stands out over the street.",
-    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The doors and windows are from the description in [the list of historic buildings](cadw-list).",
+    "how": "The walls and roof are measured from the [laser survey](welsh-lidar). The doors, windows and timbers are from photographs of [the front](commons-130779787) and [the steps](commons-72937633).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["welsh-lidar"]},
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
-      "details": {"basis": "guess", "note": "The sizes of the windows, and the pattern of the timbers", "sources": ["cadw-list"]}
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is plain, because no photograph shows it"}
     },
-    "view": {"center": [-3.8284608, 53.2815776], "zoom": 19.8, "pitch": 66, "bearing": 225}
+    "view": {"center": [-3.8284608, 53.2815776], "zoom": 19.8, "pitch": 66, "bearing": 225},
+    "photos": ["commons-130779787", "commons-72937633"]
   },
   "model": {"file": "aberconwy-house.scad", "turn": 129}
 }

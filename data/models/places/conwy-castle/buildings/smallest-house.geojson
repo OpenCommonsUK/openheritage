@@ -12,14 +12,15 @@
     "building": "house",
     "ele": 4.8,
     "description": "This red house on the quay is only 1.8 metres wide. It leans on the town wall, and has one room on each of its two floors.",
-    "how": "Its place is measured from the [laser survey](welsh-lidar), and its front is from the description in [the list of historic buildings](cadw-list).",
+    "how": "Its place is measured from the [laser survey](welsh-lidar), and its front is from [a photograph](commons-69365826).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["welsh-lidar"]},
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
-      "details": {"basis": "guess", "note": "The sizes of the door and windows", "sources": ["cadw-list"]}
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "view": {"center": [-3.8285553, 53.2823852], "zoom": 20.4, "pitch": 72, "bearing": 220}
+    "view": {"center": [-3.8285553, 53.2823852], "zoom": 20.4, "pitch": 72, "bearing": 220},
+    "photos": ["commons-69365826"]
   },
   "model": {"file": "smallest-house.scad", "turn": 129.7}
 }

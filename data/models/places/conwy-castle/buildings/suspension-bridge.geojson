@@ -13,15 +13,16 @@
     "start_date": "1826",
     "ele": 8.9,
     "description": "Thomas Telford built this for the road from London to Holyhead, and gave it towers to match the castle. It is one of the oldest suspension bridges in the world that still has its first chains. It has been closed to traffic since 1958.",
-    "how": "The towers, the deck and the curve of the chains are measured from the [laser survey](welsh-lidar). What each part is made of is from [the list of historic buildings](cadw-list).",
+    "how": "The towers, the deck and the curve of the chains are measured from the [laser survey](welsh-lidar). The stone, the battlements and the chains are from [a photograph](commons-35808459).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["welsh-lidar"]},
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
-      "details": {"basis": "guess", "note": "How far apart the chains and the rods are", "sources": ["cadw-list"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far apart the rods are is a guess"},
       "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
     },
-    "view": {"center": [-3.8238091, 53.2804801], "zoom": 18.2, "pitch": 70, "bearing": -20}
+    "view": {"center": [-3.8238091, 53.2804801], "zoom": 18.2, "pitch": 70, "bearing": -20},
+    "photos": ["commons-35808459", "commons-165854224"]
   },
   "model": {"file": "suspension-bridge.scad", "turn": 24.54}
 }

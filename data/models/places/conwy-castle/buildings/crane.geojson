@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "crane",
+  "geometry": {"type": "Point", "coordinates": [-3.8268276, 53.27968413]},
+  "properties": {
+    "name": "Railway crane",
+    "group": "Buildings",
+    "osm": "n2477883743",
+    "listing": ["Cadw 87421"],
+    "wikidata": "Q29507967",
+    "ele": 11.6,
+    "description": "This hand-worked crane was cast at the Crewe works of the London and North Western Railway. It loaded wagons in the goods yard that stood here.",
+    "how": "The length and the height of the arm are measured from the [laser survey](welsh-lidar). The rest is from [a photograph](commons-107460359).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.8268349, 53.2796786], "zoom": 20, "pitch": 68, "bearing": 60},
+    "photos": ["commons-107460359"]
+  },
+  "model": {"file": "crane.scad", "turn": 0}
+}

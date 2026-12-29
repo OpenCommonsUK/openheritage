@@ -1,10 +1,11 @@
 use <openheritage-1.scad>
 // The Church of St Mary and All Saints. x is along the church towards its east end, and y to the north side, in metres from
 // the middle of the nave. Heights are metres above sea level, and the last line takes 12.6 from them. The walls and roofs are
-// measured from the laser survey of 2021, and the windows and doors are from Cadw's description.
+// measured from the laser survey of 2021, and the windows, doors and clocks are from photographs and Cadw's description.
 
 WALL = "rubble";
 FRAME = "buff-sandstone";
+PINK = "pink-sandstone";
 FOOT = 11.6;
 
 // A window with stone bars, for `openings()`: so many lights side by side, and a bar across if `cross`
@@ -39,7 +40,7 @@ module tower() {
       box([-19.3, 3.2, FOOT], [-18.7, 4.2, 20]);
       box([-19.4, 1.9, FOOT], [-18.7, 2.7, 19]);
     }
-    stand([-18.7, 4.2], [-18.7, -5.6]) translate([4.3, 0, 12.7]) opening("pointed", 1.8, 3.2, depth = 0.7, fill = "dark-timber", sides = FRAME, ring = FRAME, ring_width = 0.5);
+    stand([-18.7, 4.2], [-18.7, -5.6]) translate([4.3, 0, 12.7]) opening("pointed", 1.8, 3.2, depth = 0.7, fill = "dark-timber", sides = PINK, ring = PINK, ring_width = 0.5);
     for (x = [-0.8, 0, 0.8]) stand([-18.7, 4.2], [-18.7, -5.6]) translate([4.3 + x, 0, 17.3]) lancet(0.5, x == 0 ? 2.6 : 2.1);
     stand([-18.7, -5.6], [-10.7, -5.6]) translate([5, 0, 16.5]) lancet();
     for (s = [[[-18.7, 4.2], [-18.7, -5.6], 4.3], [[-18.7, -5.6], [-10.7, -5.6], 5], [[-10.7, 4.2], [-18.7, 4.2], 4], [[-10.7, -5.6], [-10.7, 4.2], 4.9]]) {
@@ -54,7 +55,13 @@ module tower() {
   for (s = [[[-18.7, 4.2], [-18.7, -5.6], 4.3], [[-18.7, -5.6], [-10.7, -5.6], 5], [[-10.7, 4.2], [-18.7, 4.2], 4], [[-10.7, -5.6], [-10.7, 4.2], 4.9]])
     stand(s[0], s[1]) translate([s[2], 0, 30.45]) {
       material(FRAME) slab(0.02, 0.1) circle(r = 1, $fn = 28);
-      material("clock-face") slab(0.01, 0.14) circle(r = 0.85, $fn = 28);
+      // Blue, with gold hours and hands
+      material("sky-blue-paint") slab(0.01, 0.13) circle(r = 0.88, $fn = 28);
+      material("gold-paint") slab(0.01, 0.16) {
+        for (a = [0 : 30 : 330]) rotate(a) translate([0, 0.72]) square([0.07, 0.17], center = true);
+        rotate(-60) translate([-0.04, -0.1]) square([0.08, 0.6]);
+        translate([-0.03, -0.1]) square([0.06, 0.8]);
+      }
     }
   material("lead") box([-18.4, -5.3, 32.1], [-11, 3.9, 32.25]);
 }
