@@ -219,6 +219,17 @@ For something carved or scanned, such as a statue, build it in Blender and save 
 - Things in `guide.geojson` have `evidence` as well. They need `position`, and `start_date` if it is given. Give their `osm` ids whenever they are mapped, because `check --online` uses them to see that the marker is on the thing itself. Put a lake's marker well inside the water.
 - If only some of a thing is a guess, call it a guess and say which part in `note`.
 
+**Link to what you used**, so that a reader can look for themselves. `how` and each `note` in `evidence` are Markdown, and the map shows them under "How we made this model":
+
+```json
+"how": "The [arcades](commons-179557523) are drawn from photographs of 1908. The red brick chimneys follow [a colour print of about 1900](photochrom-print)."
+```
+
+- A link goes to a photograph by its id in `photos.csv`, to a source by its name in `datapackage.json`, or to a whole address that begins `https://`. `check` finds links that go nowhere.
+- Link each photograph that you measured from, or that shows a colour or a shape best. Look at it first, and see that it shows what the words say. Two or three are enough, and `photos` has the rest.
+- Put the link on the words that say what it shows, such as "the west front", and not on "here" or "this photograph".
+- Each text is one paragraph. Links, `*slanted*` and `**bold**` words are all that is read.
+
 What happened to a building after it was built goes in `events`, oldest first, such as `{"date": "1912", "what": "burned", "sources": ["wikipedia"]}`. The schema lists the words for `what`.
 
 Photo ids in `photos` say where each photo is from, such as `commons-13926973` for a page on Wikimedia Commons. List the photo in `photos.csv` first.

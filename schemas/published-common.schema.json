@@ -101,9 +101,9 @@
         "still_here": {"$ref": "repository/former-building.json#/properties/properties/properties/still_here"},
         "ele": {"$ref": "repository/common.json#/$defs/ele"},
         "height": {"type": "number", "description": "Height in metres."},
-        "how": {"type": "string", "description": "How its shape was worked out."},
+        "how": {"type": "string", "description": "How its shape was worked out, in Markdown. Its links go to the photographs and sources used."},
         "evidence": {"$ref": "repository/common.json#/$defs/evidence"},
-        "guessed": {"type": "array", "items": {"type": "string"}, "description": "What shouldn't be relied on. It is a summary of evidence."},
+        "guessed": {"type": "array", "items": {"type": "string"}, "description": "What shouldn't be relied on. It is a summary of evidence, in Markdown."},
         "sources": {
           "type": "array",
           "items": {"$ref": "repository/common.json#/$defs/slug"},

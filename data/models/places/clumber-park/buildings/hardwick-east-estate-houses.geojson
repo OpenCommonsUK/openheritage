@@ -10,7 +10,7 @@
     "building": "residential",
     "ele": 42.35,
     "description": "Brick estate houses with brown tiled roofs, gables and a covered way along the front.",
-    "how": "Walls and roofs come from the laser survey. The front is drawn from a photograph taken from across the green, so its small details are approximate. The two sides away from the lane and the lake are a guess.",
+    "how": "Walls and roofs come from the laser survey. The front is drawn from [a photograph taken from across the green](commons-107804718), so its small details are approximate. The two sides away from the lane and the lake are a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

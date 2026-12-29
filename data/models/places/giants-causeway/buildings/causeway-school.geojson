@@ -13,7 +13,7 @@
     "start_date": "1915",
     "ele": 52.4,
     "description": "The Macnaghten family built this school in memory of Lord Macnaghten of Runkerry, to a design by Clough Williams-Ellis, who later built the village of Portmeirion in Wales. It closed as a school in 1962, and was a museum afterwards.",
-    "how": "The outline is from OpenStreetMap and the ground from the national survey's heights. The gable, the turret and the windows are scaled from one photograph taken from the car park, so heights could be a metre out. Nothing shows the other sides, so they are plain. The windows have blue frames, which aren't drawn.",
+    "how": "The outline is from OpenStreetMap and the ground from the national survey's heights. The gable, the turret and the windows are scaled from [one photograph taken from the car park](commons-118014955), so heights could be a metre out. Nothing shows the other sides, so they are plain. The windows have blue frames, which aren't drawn.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

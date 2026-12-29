@@ -12,6 +12,7 @@ from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
 from .gltf import read_glb
+from .markdown import faults
 from .outline import outline
 from .place import (
     DATA,
@@ -557,6 +558,7 @@ def check_building(place, building, report):
     for part in building.parts.values():
         if closed := CLOSED_SOURCES.search(json.dumps(part)):
             report.problem(path, _closed(closed[0]), f"part {part['id']}")
+        check_words(place, path, part, f"part {part['id']}, ", report)
     for tag in ("ref:GB:nhle", "HE_ref"):
         if tag in tags:
             report.problem(path, f'write it as "listing": ["NHLE {tags[tag]}"] instead', tag)
@@ -596,6 +598,15 @@ def check_facts(place, path, feature, drawn, where, report):
     for field in ("how", "description"):
         if closed := CLOSED_SOURCES.search(tags.get(field, "")):
             report.problem(path, _closed(closed[0]), f"{inside}{field}")
+    check_words(place, path, tags, inside, report)
+
+
+def check_words(place, path, tags, inside, report):
+    """The words that the map shows as "How we made this model" are Markdown, and each link has to go somewhere."""
+    notes = {f"evidence, {what}, note": known["note"] for what, known in tags.get("evidence", {}).items() if "note" in known}
+    for field, text in ({key: tags[key] for key in ("how",) if key in tags} | notes).items():
+        for fault in faults(place, text):
+            report.problem(path, fault, inside + field)
 
 
 def check_evidence(path, tags, drawn, where, report):

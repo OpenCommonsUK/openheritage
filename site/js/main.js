@@ -1232,8 +1232,8 @@ function open(q, move = true, replace = false) {
         'details',
         {},
         el('summary', { textContent: 'How we made this model' }),
-        p.how ? el('p', { textContent: p.how }) : null,
-        p.guessed?.length ? el('p', { textContent: `Guessed: ${p.guessed.join('. ')}.` }) : null,
+        p.how ? el('p', { innerHTML: p.how }) : null, // markdown.py makes this HTML, and the next line's
+        p.guessed?.length ? el('p', { innerHTML: `Guessed: ${p.guessed.join('. ')}.` }) : null,
       ),
       fix(p.name),
     );

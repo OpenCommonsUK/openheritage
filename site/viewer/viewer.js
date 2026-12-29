@@ -265,10 +265,10 @@ document.querySelector('h1').textContent = page.name;
 document.getElementById('size').textContent =
   `${metres(size.x)} west to east, ${metres(size.z)} north to south, ${metres(box.max.y - page.ground)} high, ` +
   `${page.triangles.toLocaleString('en-GB')} triangles`;
-document.getElementById('how').textContent = page.how;
+document.getElementById('how').innerHTML = page.how;
 document.getElementById('guessed').hidden = !page.guessed.length;
 for (const text of page.guessed)
-  document.querySelector('#guessed ul').append(Object.assign(document.createElement('li'), { textContent: text }));
+  document.querySelector('#guessed ul').append(Object.assign(document.createElement('li'), { innerHTML: text }));
 document.body.classList.toggle('pictures', pictures);
 document.getElementById('about').hidden = Boolean(stand);
 if (stand) drawFrom(stand);
