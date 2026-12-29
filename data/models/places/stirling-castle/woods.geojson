@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "how": "The laser survey measured how high the leaves are. Where each tree stands is made up.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+    "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+    "plants": {"basis": "guess", "note": "Which kinds of tree"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "castle-slopes",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.9509003, 56.1256339], [-3.9509398, 56.1248245], [-3.9502423, 56.1237571], [-3.9488656, 56.1219815], [-3.946846, 56.120216],
+            [-3.9445413, 56.1191739], [-3.9415937, 56.1181418], [-3.9408081, 56.1185137], [-3.9445684, 56.1197126], [-3.9462483, 56.121124],
+            [-3.9467759, 56.1220144], [-3.947634, 56.1230793], [-3.9488001, 56.1238697], [-3.9493141, 56.1244907], [-3.9495157, 56.1252963],
+            [-3.9481097, 56.1261273], [-3.9439479, 56.1265523], [-3.942073, 56.1276603], [-3.9424262, 56.1282838], [-3.9449714, 56.1277045],
+            [-3.9481415, 56.1267559], [-3.9509003, 56.1256339]
+          ]
+        ]
+      },
+      "properties": {"plants": [{"plant": "broadleaf", "height": 14}], "spacing": 5, "fills_gaps": true}
+    }
+  ]
+}

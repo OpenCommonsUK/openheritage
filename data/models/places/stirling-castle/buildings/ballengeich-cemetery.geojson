@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ballengeich-cemetery",
+  "geometry": {"type": "Point", "coordinates": [-3.94626884, 56.12471843]},
+  "properties": {
+    "name": "Ballengeich Cemetery",
+    "osm": "w106311086",
+    "historic": "memorial",
+    "ele": 78.0,
+    "description": "A cemetery below the north side of the castle rock.",
+    "how": "Every gravestone that the [laser survey](scottish-lidar) hit is drawn where it stands, and as tall as it is.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The shapes of the stones, and stones under trees, which are missing", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["scottish-lidar"]}
+    }
+  },
+  "model": {"file": "ballengeich-cemetery.scad", "turn": 0}
+}

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cottage-beside-john-cowanes-house",
+  "geometry": {"type": "Point", "coordinates": [-3.94262856, 56.12207973]},
+  "properties": {
+    "name": "Cottage beside John Cowane's House",
+    "osm": "w147216852",
+    "building": "yes",
+    "ele": 47,
+    "how": "The outline and heights are measured from the [laser survey](scottish-lidar). [The front](commons-156911493) is drawn from a photograph of 2021.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the front is on the photograph"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "description": "A low white cottage with a slate roof and black doors, in St Mary's Wynd.",
+    "photos": ["commons-156911493"]
+  },
+  "model": {"file": "cottage-beside-john-cowanes-house.scad", "turn": -21}
+}
