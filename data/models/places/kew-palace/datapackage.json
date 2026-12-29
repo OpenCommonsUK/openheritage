@@ -55,6 +55,15 @@
       "used_for": "When the Hive came to Kew",
       "license": "facts-only",
       "accessed": "2026-12-29"
+    },
+    {
+      "name": "structurae",
+      "title": "Kew Bridge",
+      "path": "https://structurae.net/en/structures/kew-bridge",
+      "publisher": "Structurae",
+      "used_for": "The spans of Kew Bridge",
+      "license": "facts-only",
+      "accessed": "2026-12-29"
     }
   ],
   "resources": [
