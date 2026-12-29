@@ -9,6 +9,7 @@ import pytest
 
 from pipeline.geo import BRITISH, IRISH
 from pipeline.landscape import fetch, heights, laser, openstreetmap, rivers, scotland, web
+from pipeline.landscape.grids import shape_of
 from pipeline.landscape.heights import Survey, write_tif
 
 BOX = (325000, 572000, 325200, 572100)
@@ -140,9 +141,26 @@ def test_terrain_is_read_from_the_squares_that_are_needed(tmp_path, monkeypatch,
     monkeypatch.setattr(
         heights, "TERRAIN", on_the_web("all.zip", zipped({"data/ny/ny27_X.zip": small, "data/ny/ny99_X.zip": b""}))
     )
+    monkeypatch.setattr(heights, "radar", lambda job: lambda box, size: np.zeros(shape_of(box, size)))
     found = heights.britain(job(tmp_path))(BOX, 1)
     assert np.diff(found, axis=1) == pytest.approx(0.01, abs=0.001)
     assert found[0, 0] == pytest.approx(50, abs=0.5)
+
+
+def test_radar_adds_knolls_only_where_a_hill_is_steep():
+    def east(box, size):
+        rows, columns = shape_of(box, size)
+        return np.tile(box[0] + (np.arange(columns) + 0.5) * size, (rows, 1))
+
+    def smooth(box, size):
+        return np.maximum(east(box, size), 0)  # flat in the west, and as steep as it is far in the east
+
+    def radar(box, size):
+        return smooth(box, size) + 5 * np.sin(east(box, size) / 4)
+
+    more = heights.craggy(smooth, radar, (-600, 0, 600, 400))((-600, 0, 600, 400), 10) - smooth((-600, 0, 600, 400), 10)
+    assert np.abs(more[:, :50]).max() < 0.1  # the noise of radar is left out where it is level
+    assert 1 < np.abs(more[:, 70:]).max() <= heights.KNOLL
 
 
 def test_part_of_a_zip_is_read_without_the_rest(on_the_web, zipped):

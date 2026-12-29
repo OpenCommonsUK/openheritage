@@ -3,8 +3,8 @@ import * as THREE from '../lib/three.js';
 export const U = {
   uSun: { value: new THREE.Vector3(-0.5, -0.6, 0.64) },
   uEye: { value: new THREE.Vector3() },
-  uHaze: { value: new THREE.Color('#c9d6dc') },
-  uHazeD: { value: 9000 },
+  uHaze: { value: new THREE.Color('#b4c6d3') },
+  uHazeD: { value: 14000 },
   uS0: { value: 1 },
   uS1: { value: 1 },
   uMix: { value: 0 },

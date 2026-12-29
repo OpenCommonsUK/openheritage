@@ -21,6 +21,23 @@
     },
     "core": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "The part drawn in most detail."},
     "osm_relation": {"type": "integer", "minimum": 1, "description": "The OpenStreetMap relation with its boundary."},
+    "crags": {
+      "enum": ["basalt", "gabbro", "granite", "rhyolite", "sandstone", "limestone", "slate", "schist", "gneiss", "quartzite"],
+      "description": "The rock that shows on steep hillsides that are rough and unfenced. The ground is then drawn with crags and rushes."
+    },
+    "bridges": {
+      "type": "array",
+      "description": "Railway bridges in a place without a laser survey. The ground is banked up at both ends to meet them.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "osm": {"type": "string", "pattern": "^w[0-9]+$", "description": "The bridge on OpenStreetMap."},
+          "height": {"type": "number", "description": "Metres above sea level of the ground under its track, where it meets the banks."}
+        },
+        "required": ["osm", "height"],
+        "additionalProperties": false
+      }
+    },
     "sun": {
       "type": "object",
       "description": "Where the sun stands.",
