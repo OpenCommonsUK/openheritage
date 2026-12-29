@@ -19,6 +19,7 @@ COARSE, FINE = 1, 0.5  # metres to a cell
 GROUND_RETURN = 2  # the class that surveys give to points on the ground
 SEABED = 0.05, 3  # how steeply the ground is taken to fall away under the sea, and the most it falls in metres
 OPEN_SEA = 10_000  # square metres. Smaller water isn't the sea
+WAVES = 2  # metres above the sea. What stands by itself in the sea and is lower is waves, or water at another state of the tide
 NEAR_GROUND = 1.5  # metres. A pulse that ends lower than this got through the tree
 
 
@@ -84,6 +85,9 @@ def under_the_sea(ground, surface, level, size):
         return ground, surface
     sizes = np.bincount(wet.ravel())[1:] * size**2
     sea = np.isin(wet, 1 + np.flatnonzero(sizes >= OPEN_SEA))
+    alone, count = ndimage.label(~sea)
+    tops = np.concatenate([[np.inf], ndimage.maximum(ground, alone, np.arange(1, count + 1))])
+    sea |= tops[alone] < level + WAVES
     depth = np.minimum(ndimage.distance_transform_edt(sea) * size * SEABED[0], SEABED[1])
     bed = level - ndimage.gaussian_filter(depth, 10 / size)
     ground = np.where(sea, np.minimum(ground, bed), ground).astype("f4")
