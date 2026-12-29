@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "taggs-island-houseboats",
+  "geometry": {"type": "Point", "coordinates": [-0.35037217, 51.40822795]},
+  "properties": {
+    "name": "Houseboats at Tagg's Island",
+    "ele": 6.65,
+    "description": "Four of the houseboats moored at Tagg's Island, which are homes.",
+    "how": "From OpenStreetMap and the laser survey: where each boat lies, and how long, wide and high it is. The walls, windows and railings are guesses.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The colours, windows, roofs and railings"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "osm": "w838499386;w838499387;w838499388;w838499389"
+  },
+  "model": {"file": "taggs-island-houseboats.scad", "turn": 0}
+}
