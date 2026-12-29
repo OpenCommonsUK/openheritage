@@ -1,0 +1,263 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sarsen-circle",
+  "geometry": {"type": "Point", "coordinates": [-1.82620207, 51.1788403]},
+  "properties": {
+    "name": "Sarsen Circle",
+    "group": "Landscape",
+    "listing": ["NHLE 1010140"],
+    "historic": "archaeological_site",
+    "start_date": "-2500~",
+    "ele": 102.44,
+    "description": "The outer ring, about 30 m across, planned for 30 uprights joined at the top by a ring of lintels. Seventeen uprights and six lintels still stand in place. The stones are sarsen, a very hard sandstone. Most came from West Woods, about 25 km to the north. The lintels were carved to lock together, with knobs and holes to hold them on the uprights and a tongue and groove between one lintel and the next.",
+    "how": "Each stone starts from [a plan published in 1916](stevens-1916) or OpenStreetMap, and is put in place by the [laser survey of 2021](environment-agency-lidar). The standing stones and lintels are then cut to their outlines against the sky in up to thirteen photographs, such as [the three lintels in a row](commons-73249600), [the circle from the north](commons-11320959) and [from the north-west](commons-74178094), and made as thick as their [published weights](stones-of-stonehenge) need. Half of the laser points on the stones are within 13 cm of them. Large hollows and ledges are placed from photographs, and the small roughness is made up.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap", "stevens-1916"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["wikimedia-commons", "stevens-1916", "openstreetmap", "stones-of-stonehenge"],
+        "note": "Thickness is worked out from published weights"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["stones-of-stonehenge", "environment-agency-lidar", "wikimedia-commons"],
+        "note": "Published heights for most uprights, and laser points for the lintels and the fallen stones"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the large hollows and ledges. The small roughness is made up"},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "The page gives about 2500 BC for the sarsens"},
+      "description": {"basis": "recorded", "sources": ["english-heritage-history", "wikipedia", "stones-of-stonehenge"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "events": [
+      {"date": "1900", "what": "damaged", "note": "Stone 22 and its lintel fell on the last day of the year", "sources": ["stones-of-stonehenge"]},
+      {"date": "1919/1920", "what": "restored", "note": "Stones 1, 2, 6, 7, 29 and 30 were set upright", "sources": ["english-heritage-conservation"]},
+      {"date": "1958", "what": "restored", "note": "A fallen upright and its lintel were put back", "sources": ["english-heritage-conservation"]},
+      {"date": "1963", "what": "damaged", "note": "An upright fell in a high wind", "sources": ["english-heritage-conservation"]},
+      {
+        "date": "1964",
+        "what": "restored",
+        "note": "The upright was put back, and three others were set in concrete",
+        "sources": ["english-heritage-conservation"]
+      }
+    ],
+    "photos": ["commons-74178094", "commons-11320959", "commons-173250748", "commons-73249600", "commons-61162263", "commons-173250751"],
+    "view": {"center": [-1.82620207, 51.1788403], "zoom": 18.9, "pitch": 64, "bearing": -25}
+  },
+  "model": {
+    "file": "sarsen-circle.glb",
+    "parts": [
+      {
+        "id": "stone-1",
+        "name": "Stone 1",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-2",
+        "name": "Stone 2",
+        "description": "Sarsen upright, 4.3 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-3",
+        "name": "Stone 3",
+        "description": "Sarsen upright, 4.2 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-4",
+        "name": "Stone 4",
+        "description": "Sarsen upright, 4.3 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-5",
+        "name": "Stone 5",
+        "description": "Sarsen upright, 4.3 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-6",
+        "name": "Stone 6",
+        "description": "Sarsen upright, 4.2 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-7",
+        "name": "Stone 7",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-8",
+        "name": "Stone 8",
+        "description": "Sarsen stone, fallen, 0.6 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-9a",
+        "name": "Stone 9a",
+        "description": "Sarsen stone, fallen, 0.7 m high. One of two pieces of a fallen upright.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-9b",
+        "name": "Stone 9b",
+        "description": "Sarsen stone, fallen, 0.8 m high. One of two pieces of a fallen upright.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-10",
+        "name": "Stone 10",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-11",
+        "name": "Stone 11",
+        "description": "Sarsen upright, 2.7 m high. Shorter and thinner than the other uprights.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-12",
+        "name": "Stone 12",
+        "description": "Sarsen stone, fallen, 0.5 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-14",
+        "name": "Stone 14",
+        "description": "Sarsen stone, fallen, 0.9 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-15",
+        "name": "Stone 15",
+        "description": "Sarsen stone, fallen, 0.7 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-16",
+        "name": "Stone 16",
+        "description": "Sarsen upright, 4.3 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-19",
+        "name": "Stone 19",
+        "description": "Sarsen stone, fallen, 0.5 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-21",
+        "name": "Stone 21",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-22",
+        "name": "Stone 22",
+        "description": "Sarsen upright, 3.8 m high.",
+        "evidence": {
+          "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]},
+          "outline": {
+            "basis": "measured",
+            "sources": ["wikimedia-commons", "openstreetmap", "environment-agency-lidar"],
+            "note": "It lay on the ground in 1916, so the plan of that year only shows it fallen"
+          }
+        }
+      },
+      {
+        "id": "stone-23",
+        "name": "Stone 23",
+        "description": "Sarsen upright, 3.8 m high. It fell in 1963 and was put back in 1964.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge", "english-heritage-conservation"]}}
+      },
+      {
+        "id": "stone-25",
+        "name": "Stone 25",
+        "description": "Sarsen stone, fallen, 0.7 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-26",
+        "name": "Stone 26",
+        "description": "Sarsen stone, fallen, 0.5 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-27",
+        "name": "Stone 27",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-28",
+        "name": "Stone 28",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-29",
+        "name": "Stone 29",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-30",
+        "name": "Stone 30",
+        "description": "Sarsen upright, 4.0 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-101",
+        "name": "Stone 101",
+        "description": "Sarsen lintel. Its top is 4.9 m above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-102",
+        "name": "Stone 102",
+        "description": "Sarsen lintel. Its top is 4.9 m above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-105",
+        "name": "Stone 105",
+        "description": "Sarsen lintel. Its top is 5.0 m above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-107",
+        "name": "Stone 107",
+        "description": "Sarsen lintel. Its top is 4.8 m above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-120",
+        "name": "Stone 120",
+        "description": "Sarsen lintel, fallen or broken, 0.4 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-122",
+        "name": "Stone 122",
+        "description": "Sarsen lintel. Its top is 4.7 m above the grass. It broke when it fell in 1900, and was joined together again.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-127",
+        "name": "Stone 127",
+        "description": "Sarsen lintel, fallen or broken, 0.5 m high.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-130",
+        "name": "Stone 130",
+        "description": "Sarsen lintel. Its top is 4.8 m above the grass.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      }
+    ]
+  }
+}

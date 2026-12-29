@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-centre",
+  "geometry": {"type": "Point", "coordinates": [-2.40271942, 53.3831526]},
+  "properties": {
+    "name": "Visitor centre",
+    "group": "Buildings",
+    "osm": "w504540987",
+    "building": "yes",
+    "ele": 20.96,
+    "description": "Five long sheds joined by a low hall.",
+    "how": "Walls, eaves, ridges and flat roofs are measured in the [laser survey](environment-agency-lidar). The [porch and the brick gable](commons-151649922), and the [café and its terrace](commons-131424235) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "One gable and the porch are from a photograph. The other gables are drawn like it"},
+      "description": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]}
+    },
+    "view": {"center": [-2.402719, 53.383153], "zoom": 18.6, "pitch": 60, "bearing": 150},
+    "photos": ["commons-151649922", "commons-131424235"]
+  },
+  "model": {"file": "visitor-centre.scad", "turn": 56.9}
+}

@@ -1,0 +1,65 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-trilithon",
+  "geometry": {"type": "Point", "coordinates": [-1.82625047, 51.17882136]},
+  "properties": {
+    "name": "Great Trilithon",
+    "group": "Landscape",
+    "listing": ["NHLE 1010140"],
+    "historic": "archaeological_site",
+    "start_date": "-2500~",
+    "ele": 102.53,
+    "description": "The tallest of the five trilithons, which are pairs of uprights with a lintel across the top. They stand in a horseshoe that opens towards the midsummer sunrise. One upright still stands, about 6.6 m high, with a knob on top that once held the lintel. The other fell long ago and broke in two across the Altar Stone, with the lintel beside it.",
+    "how": "Each stone starts from [a plan published in 1916](stevens-1916) or OpenStreetMap, and is put in place by the [laser survey of 2021](environment-agency-lidar). The standing stones and lintels are then cut to their outlines against the sky in up to thirteen photographs, such as [Stone 56 with the knob on its top](commons-61163992), and made as thick as their [published weights](stones-of-stonehenge) need. Half of the laser points on the stones are within 13 cm of them. Large hollows and ledges are placed from photographs, and the small roughness is made up.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap", "stevens-1916"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["wikimedia-commons", "stevens-1916", "openstreetmap", "stones-of-stonehenge"],
+        "note": "Thickness is worked out from published weights"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["stones-of-stonehenge", "environment-agency-lidar", "wikimedia-commons"],
+        "note": "Published heights for most uprights, and laser points for the lintels and the fallen stones"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the large hollows and ledges. The small roughness is made up"},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "note": "The page gives about 2500 BC for the sarsens"},
+      "description": {"basis": "recorded", "sources": ["english-heritage-history", "stones-of-stonehenge"]},
+      "listing": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "events": [{"date": "1901", "what": "restored", "note": "The leaning upright was set straight", "sources": ["english-heritage-history"]}],
+    "photos": ["commons-61163992", "commons-159559565"],
+    "view": {"center": [-1.82625047, 51.17882136], "zoom": 20, "pitch": 62, "bearing": 55}
+  },
+  "model": {
+    "file": "great-trilithon.glb",
+    "parts": [
+      {
+        "id": "stone-55a",
+        "name": "Stone 55a",
+        "description": "Sarsen stone, fallen, 0.9 m high. The lower half of the fallen upright.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-55b",
+        "name": "Stone 55b",
+        "description": "Sarsen stone, fallen, 1.2 m high. The upper half of the fallen upright, lying on the Altar Stone.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-56",
+        "name": "Stone 56",
+        "description": "Sarsen upright, 6.5 m high. The tallest stone at Stonehenge. The knob on top held its lintel in place.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      },
+      {
+        "id": "stone-156",
+        "name": "Stone 156",
+        "description": "Sarsen lintel, fallen, 1.5 m high. It lies on its edge where it fell. The holes that took the knobs of its two uprights can be seen in it.",
+        "evidence": {"description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}}
+      }
+    ]
+  }
+}

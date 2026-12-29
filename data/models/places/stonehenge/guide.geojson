@@ -1,0 +1,160 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ditch-and-bank",
+      "geometry": {"type": "Point", "coordinates": [-1.82659724, 51.17846898]},
+      "properties": {
+        "name": "Ditch and Bank",
+        "group": "Landscape",
+        "start_date": "-2999~",
+        "description": "The first Stonehenge, dug in about 3000 BC: a round ditch about 100 m across, with banks beside it and two ways in. The great stones came some 500 years later. People were buried here after being cremated, perhaps 150 of them.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["english-heritage-history"]},
+          "description": {"basis": "recorded", "sources": ["english-heritage-history"]}
+        },
+        "view": {"center": [-1.82619523, 51.17885504], "zoom": 17.6, "pitch": 55, "bearing": -20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "aubrey-holes",
+      "geometry": {"type": "Point", "coordinates": [-1.82671533, 51.1786445]},
+      "properties": {
+        "name": "Aubrey Holes",
+        "group": "Landscape",
+        "osm": "w422721477",
+        "description": "A ring of 56 pits just inside the bank, about as old as the ditch. They may have held timber posts, or stones. Discs in the grass mark some of them. They are named after John Aubrey, who saw hollows here in the 17th century.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["english-heritage-history", "wikipedia"], "note": "The marker is on hole 30"}
+        },
+        "view": {"center": [-1.82671533, 51.1786445], "zoom": 19, "pitch": 50, "bearing": 60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-barrow",
+      "geometry": {"type": "Point", "coordinates": [-1.82636709, 51.17918621]},
+      "properties": {
+        "name": "North Barrow",
+        "group": "Landscape",
+        "osm": "n4755267122",
+        "description": "A low ring in the grass, hard to see from the ground. A Station Stone that has gone, Stone 94, once stood here, and a small marker shows where.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}},
+        "view": {"center": [-1.82636709, 51.17918621], "zoom": 19, "pitch": 55, "bearing": -20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-barrow",
+      "geometry": {"type": "Point", "coordinates": [-1.8259678, 51.17846085]},
+      "properties": {
+        "name": "South Barrow",
+        "group": "Landscape",
+        "osm": "n4755267121",
+        "description": "A low ring in the grass by the bank. A Station Stone that has gone, Stone 92, once stood here, and a small marker shows where.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}},
+        "view": {"center": [-1.8259678, 51.17846085], "zoom": 19, "pitch": 55, "bearing": 160}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-avenue",
+      "geometry": {"type": "Point", "coordinates": [-1.82157493, 51.18129579]},
+      "properties": {
+        "name": "The Avenue",
+        "group": "Landscape",
+        "osm": "w1190054181",
+        "start_date": "-2200~",
+        "description": "A way between two low banks and ditches, about 3 km long, that joined Stonehenge to the River Avon. Its last stretch runs straight at the stones, along the line of the midsummer sunrise and the midwinter sunset. It was made two or three hundred years after the great stones were put up.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "start_date": {"basis": "recorded", "sources": ["english-heritage-history"]},
+          "description": {"basis": "recorded", "sources": ["english-heritage-history", "wikipedia", "stones-of-stonehenge"]}
+        },
+        "view": {"center": [-1.82447474, 51.17984162], "zoom": 16.6, "pitch": 62, "bearing": 221}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mesolithic-posts",
+      "geometry": {"type": "Point", "coordinates": [-1.82872871, 51.18044586]},
+      "properties": {
+        "name": "Mesolithic Posts",
+        "group": "Landscape",
+        "osm": "n3807460972",
+        "start_date": "[-8499..-6999]",
+        "description": "Three discs mark where huge pine posts stood, more than 5,000 years before the first stones. They were set in pits dug between about 8500 and 7000 BC, and found under what was then the car park.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "start_date": {"basis": "recorded", "sources": ["english-heritage-history"]},
+          "description": {"basis": "recorded", "sources": ["english-heritage-history", "wikipedia", "openstreetmap"]}
+        },
+        "view": {"center": [-1.82872871, 51.18044586], "zoom": 18.6, "pitch": 50, "bearing": -40}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-cursus",
+      "geometry": {"type": "Point", "coordinates": [-1.82490743, 51.18649643]},
+      "properties": {
+        "name": "The Cursus",
+        "group": "Landscape",
+        "osm": "w38528246",
+        "start_date": "-3629/-3374",
+        "description": "Two long banks and ditches, nearly 3 km from end to end and 100 to 150 m apart, dug several hundred years before Stonehenge. In the 1700s William Stukeley took it for a Roman race track, and cursus is Latin for one. Nobody knows what it was for.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-1.83046077, 51.18605496], "zoom": 14.8, "pitch": 55, "bearing": -85}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cursus-barrows",
+      "geometry": {"type": "Point", "coordinates": [-1.82980853, 51.18443544]},
+      "properties": {
+        "name": "Cursus Barrows",
+        "group": "Landscape",
+        "osm": "n9032906102",
+        "description": "A line of round burial mounds on the ridge just south of the Cursus.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap"], "note": "The ridge and the line are seen in the laser survey"}
+        },
+        "photos": ["commons-107816401"],
+        "view": {"center": [-1.82980853, 51.18443544], "zoom": 16.6, "pitch": 62, "bearing": -30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "visitor-centre-grounds",
+      "geometry": {"type": "Point", "coordinates": [-1.85785232, 51.18429292]},
+      "properties": {
+        "name": "Visitor Centre Grounds",
+        "group": "Landscape",
+        "description": "Paths lead from the car park past Airman's Cross to the visitor centre, and on to the Neolithic houses. The stones are 2.4 km to the east.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-1.85785232, 51.18429292], "zoom": 17.4, "pitch": 50, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "visitors-path",
+      "geometry": {"type": "Point", "coordinates": [-1.826538, 51.17900841]},
+      "properties": {
+        "name": "Visitors' Path",
+        "group": "Landscape",
+        "description": "The paved path that brings visitors closest to the stones, between two low ropes. It crosses the ditch and bank on the north-west side, and the way round the other sides is on grass.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-1.826538, 51.17900841], "zoom": 19.6, "pitch": 62, "bearing": 120}
+      }
+    }
+  ]
+}

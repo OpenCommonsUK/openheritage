@@ -55,11 +55,11 @@ const HERE = {
   ],
 };
 // prettier-ignore
-const EDGE = [[-11.4, 61.4], [2.6, 61.4], [2.6, 51.4], [1.7, 51.02], [0.5, 50.45], [-1.2, 50.15], [-1.85, 49.8], [-1.95, 48.95], [-11.4, 48.95], [-11.4, 61.4]];
+const EDGE = [[-11.4, 61.4], [2.6, 61.4], [2.6, 51.4], [1.7, 51.02], [0.5, 50.45], [-1.2, 50.15], [-1.85, 49.8], [-1.8, 49.3], [-1.8, 48.95], [-11.4, 48.95], [-11.4, 61.4]];
 // prettier-ignore
 const AWAY = [[-60, 30], [50, 30], [50, 75], [-60, 75], [-60, 30]];
 const WHOLE = [
-  [-8.7, 49.8],
+  [-8.7, 49.15], // with Jersey
   [2, 60.9],
 ];
 const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
@@ -99,10 +99,13 @@ export function addPlaces(to, opens, pad) {
   for (const [name, path] of KINDS) map.addImage(name, badge(path), { pixelRatio: SHARP });
   // The ground of the country ends in straight edges, across France and out at sea. This fades them into the sea.
   const SEA = '#102c3a';
-  map.addSource('beyond', { type: 'geojson', data: { type: 'Polygon', coordinates: [AWAY, EDGE] } });
+  map.addSource('beyond', { type: 'geojson', buffer: 512, data: { type: 'Polygon', coordinates: [AWAY, EDGE] } });
   map.addLayer({ id: 'beyond', type: 'fill', source: 'beyond', paint: { 'fill-color': SEA } }, 'former-fill');
-  const soft = { 'line-color': SEA, 'line-width': byZoom(3, 8, 9, 200), 'line-blur': byZoom(3, 7, 9, 180) };
-  map.addLayer({ id: 'beyond-edge', type: 'line', source: 'beyond', paint: soft }, 'former-fill');
+  // The blur has to be half of the width, or the fill inside it shows its edge. From nearer it gets too wide for the map's
+  // tiles, which then show.
+  const onGround = (pixels) => ['interpolate', ['exponential', 2], ['zoom'], 3, pixels, 9, pixels * 64];
+  const soft = { 'line-color': SEA, 'line-width': onGround(9), 'line-blur': onGround(4.5) };
+  map.addLayer({ id: 'beyond-edge', type: 'line', source: 'beyond', maxzoom: 9, paint: soft }, 'former-fill');
   map.addSource('around', { type: 'vector', url: 'https://maptiles.opencommons.uk/planet' });
   map.addSource('places', { type: 'geojson', data: chosen() });
   map.addLayer(
@@ -120,7 +123,7 @@ export function addPlaces(to, opens, pad) {
         'line-width': byZoom(7, 0.6, 12, ['match', ['get', 'class'], ['motorway', 'trunk'], 3, 'primary', 2, 1.2]),
       },
     },
-    'former-fill',
+    'beyond',
   );
   map.addLayer({
     id: 'dots',
@@ -346,14 +349,15 @@ function refresh() {
   for (const a of rows) a.parentNode.hidden = !ids.has(a.dataset.place);
   $('in3d').hidden = !rows.some((a) => ids.has(a.dataset.place));
 }
-export const country = () => fitting(WHOLE, 16);
+export const country = () => fitting(WHOLE);
 function bounds() {
   const box = new ml.LngLatBounds();
   for (const p of wanted()) box.extend(p.at);
-  return box.isEmpty() || !narrowed() ? null : fitting(box, 40);
+  return box.isEmpty() || !narrowed() ? null : fitting(box);
 }
-function fitting(box, padding) {
-  const around = Object.fromEntries(Object.entries(room()).map(([side, covered]) => [side, covered + padding]));
+const MARGIN = { top: 32, right: 60, bottom: 56, left: 60 }; // for the picture of a place at the edge, and its name
+function fitting(box) {
+  const around = Object.fromEntries(Object.entries(room()).map(([side, covered]) => [side, covered + MARGIN[side]]));
   const { center, zoom } = map.cameraForBounds(box, {
     padding: around,
     absolutePadding: true,
