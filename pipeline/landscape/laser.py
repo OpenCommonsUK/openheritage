@@ -7,7 +7,6 @@ shows paths, beds and the marks of buildings that are gone.
 import shutil
 import tempfile
 import zipfile
-from contextlib import contextmanager
 
 import numpy as np
 from scipy import ndimage
@@ -164,7 +163,7 @@ def _clouds(files, box, size, wanted):
 
     columns = shape_of(box, size)[1]
     for path in files:
-        with _unzipped(path) as cloud:
+        for cloud in _unzipped(path):
             with laspy.open(cloud) as reader:
                 if not _overlap(reader.header, box):
                     continue
@@ -175,18 +174,19 @@ def _clouds(files, box, size, wanted):
                     yield chunk[mine], row * columns + column
 
 
-@contextmanager
 def _unzipped(path):
-    """The name of a file of points that can be read, which only lasts as long as it is needed if it came in a zip."""
+    """The names of files of points that can be read, one at a time. One that came in a zip is gone when the next is asked for."""
     if path.suffix != ".zip":
         yield path
         return
-    with zipfile.ZipFile(path) as archive, tempfile.NamedTemporaryFile(suffix=".laz") as cloud:
-        inside = next(name for name in archive.namelist() if name.lower().endswith((".laz", ".las")))
-        with archive.open(inside) as source:
-            shutil.copyfileobj(source, cloud, 1 << 24)
-        cloud.flush()
-        yield cloud.name
+    with zipfile.ZipFile(path) as archive:
+        for inside in archive.namelist():
+            if inside.lower().endswith((".laz", ".las")):
+                with tempfile.NamedTemporaryFile(suffix=".laz") as cloud:
+                    with archive.open(inside) as source:
+                        shutil.copyfileobj(source, cloud, 1 << 24)
+                    cloud.flush()
+                    yield cloud.name
 
 
 def _overlap(header, box):

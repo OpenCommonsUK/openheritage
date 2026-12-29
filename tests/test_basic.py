@@ -14,6 +14,7 @@ from pipeline import basic, schema, start
 from pipeline.geo import BRITISH
 from pipeline.landscape import fetch, measure, openmap, scenes
 from pipeline.landscape.heights import write_tif
+from pipeline.survey_shapes import BARRIERS
 from pipeline.survey_shapes import building as drawn
 
 BOX = (400000, 300000, 400100, 300080)
@@ -179,6 +180,18 @@ def test_a_houseboat_is_not_a_brick_house():
     assert walls == "wood" and "houseboat" in measure.SHEDS, "which have no sash windows, and are low if nothing measured them"
 
 
+@pytest.mark.parametrize(
+    "material, usual, drawn",
+    [(None, "granite", "granite"), ("granite", "brick", "granite"), ("dry_stone", "granite", "stone")],
+)
+def test_walls_are_granite_where_the_place_is(survey, material, usual, drawn):
+    line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 60, BOX[1] + 40.0)])
+    tags = {"barrier": "wall"} | ({"material": material} if material else {})
+    ((_, wall),) = measure._barrier(line, tags, survey(lambda x, y: np.where(abs(y - 40) < 1, 2, 0)), walls=usual)
+    assert wall["material"] == drawn
+    assert BARRIERS[drawn] == ("granite" if drawn == "granite" else "ashlar")
+
+
 def test_a_tree_or_a_house_beside_a_wall_does_not_make_it_higher(survey):
     line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 90, BOX[1] + 40.0)])
     wall = lambda x, y: np.where(abs(y - 40) < 1, 2, 0)
@@ -247,6 +260,24 @@ def test_the_newest_complete_survey_is_chosen(monkeypatch):
     tiles += [tile(f"lidar_tiles_{p}", y, "0.5") for p in ("dtm", "dsm") for y in (2005,)]
     monkeypatch.setattr(fetch, "_tiles", lambda grid, extent: tiles)
     assert fetch.best_years(BRITISH, BOX, BOX) == {"survey": 2022, "flights": [2021, 2017]}
+
+
+def test_the_isles_of_scilly_have_a_survey_of_their_own(monkeypatch, tmp_path):
+    def tile(product, year, fineness="1", name="a"):
+        return {"product": {"id": product}, "year": {"id": str(year)}, "resolution": {"id": fineness}, "tile": {"id": name}}
+
+    tiles = [tile(f"lidar_composite_{p}", 2022, name=n) for p in ("dtm", "last_return_dsm") for n in "ab"]
+    tiles += [tile("lidar_point_cloud", y, "NaN", n) for y in (2018, 2020, 2023) for n in "ab"]
+    monkeypatch.setattr(fetch, "_tiles", lambda grid, extent: tiles)
+    years = fetch.best_years(BRITISH, BOX, BOX)
+    assert years == {"survey": 2022, "flights": [2020]}  # the newest flight that the heights could have been made from
+
+    got = []
+    monkeypatch.setattr(fetch, "_tile", lambda path, tile: got.append((path.name, tile["year"]["id"], tile["tile"]["id"])))
+    job = SimpleNamespace(settings={"laser": years}, downloads=tmp_path, grid=BRITISH, extent=BOX)
+    fetch._laser(job)
+    assert {name for name, *_ in got} == {"ground", "surface", "points-2020"}
+    assert len(got) == 6
 
 
 def test_the_clearest_picture_of_each_season_is_chosen(monkeypatch):

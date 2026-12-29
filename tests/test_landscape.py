@@ -502,3 +502,14 @@ def test_dark_woods_and_water_are_not_taken_for_the_edge_of_a_satellite_scene():
     seen = np.minimum(covered(spring), covered(summer))
     assert seen[80, 120] == seen[141, 141] == pytest.approx(1)
     assert seen[100, 10] == pytest.approx(0, abs=1e-3)
+
+
+def test_a_core_without_trees_is_left_as_it_is():
+    from pipeline.landscape import ground
+
+    none = {name: np.zeros(0) for name in ("x", "y", "kind")} | {"kinds": np.array([], str)}
+    job = SimpleNamespace(
+        place=SimpleNamespace(library=SimpleNamespace(plants={})), settings={"sun": {"azimuth": 180, "altitude": 40}}
+    )
+    picture, flat = np.full((3, 8, 8), 0.4, "f4"), np.zeros((8, 8), "f4")
+    assert ground._crowns(job, picture, flat, flat + 3, flat, none, (0, 0, 4, 4), 0.5) is picture

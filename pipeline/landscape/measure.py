@@ -38,7 +38,7 @@ WALLS = {
     "stone": "stone",
     "sandstone": "stone",
     "limestone": "stone",
-    "granite": "stone",
+    "granite": "granite",
     "flint": "stone",
     "plaster": "plaster",
     "render": "plaster",
@@ -564,7 +564,8 @@ def _barrier(line, tags, heights, solid=None, walls=None):
     if not given and not enough:
         found["source:height"] = "assumed"
     if kind != "hedge":
-        found["material"] = "brick" if (tags.get("material") or tags.get("wall") or walls) in BRICKS else "stone"
+        made = tags.get("material") or tags.get("wall") or walls
+        found["material"] = "brick" if made in BRICKS else "granite" if made == "granite" else "stone"
         found["width"] = _number(tags.get("width")) or _number(tags.get("est_width")) or THICK[kind]
     return [(line, found)]
 

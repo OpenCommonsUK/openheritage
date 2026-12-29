@@ -52,7 +52,7 @@
       "type": "object",
       "description": "What most buildings here are made of. The basic command uses it where OpenStreetMap doesn't say.",
       "properties": {
-        "walls": {"enum": ["brick", "stone", "plaster", "wood"], "description": "Their walls. brick if left out."},
+        "walls": {"enum": ["brick", "stone", "granite", "plaster", "wood"], "description": "Their walls. brick if left out."},
         "roof": {"enum": ["slate", "roof_tiles", "thatch", "lead"], "description": "Their roofs. slate if left out."}
       },
       "minProperties": 1,

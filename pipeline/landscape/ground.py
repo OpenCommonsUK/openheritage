@@ -298,6 +298,8 @@ def _crowns(job, picture, ground, crowns, water, trees, box, size):
     """What a plane would see: the ground with every crown on it in the colour of its kind."""
     plants = job.place.library.plants
     near = (trees["x"] > box[0] - 10) & (trees["x"] < box[2] + 10) & (trees["y"] > box[1] - 10) & (trees["y"] < box[3] + 10)
+    if not near.any():  # such as a core on an open headland
+        return picture
     leaves = np.array([colour(plants[kind]["colours"]["summer"] or plants[kind]["bark"]).ravel() for kind in trees["kinds"].tolist()], "f4")
     tint = 1 + 0.09 * np.random.default_rng(4).normal(0, 1, (near.sum(), 1)).astype("f4")
     colours = leaves[trees["kind"][near]] * tint

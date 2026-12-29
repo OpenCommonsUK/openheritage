@@ -6,6 +6,8 @@ Each triangle remembers its material and the feature (building, hedge, bench)
 it belongs to.
 """
 
+from math import atan2, pi
+
 import mapbox_earcut as earcut
 import numpy as np
 from shapely.geometry import Polygon
@@ -478,7 +480,11 @@ def _opening_at(centre, width, sill, head):
 
 
 def flat_uv(p):
-    """Texture positions in metres on the plane of a face, level with the ground."""
+    """Texture positions in metres on the plane of a face, level with the ground.
+
+    A round tower is many narrow faces, which would all show the same strip of the pattern. So an upright face begins as far
+    along as the way round to it from the east, which carries the pattern on from face to face round the middle of a building.
+    """
     corners = p.tolist()  # written out, because this runs for every face and np.cross is slow for so few numbers
     n = [0.0, 0.0, 0.0]
     for (ax, ay, az), (bx, by, bz) in zip(corners, corners[1:] + corners[:1]):
@@ -492,7 +498,11 @@ def flat_uv(p):
     across /= np.sqrt(across.dot(across))
     (ax, ay, az), (bx, by, bz) = n.tolist(), across.tolist()
     up = np.array([ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx])
-    return np.stack([p @ across, p @ up], -1)
+    round_to_it = 0.0
+    if abs(az) < 0.2:
+        angle = atan2(ay, ax)
+        round_to_it = (p @ n).mean() * (angle if angle > 0.01 - pi else angle + 2 * pi)  # due west is one angle, not two
+    return np.stack([p @ across + round_to_it, p @ up], -1)
 
 
 class _Turned:
