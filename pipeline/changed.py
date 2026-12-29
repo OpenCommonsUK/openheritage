@@ -80,7 +80,7 @@ def landscape(slug):
         place.facts["properties"]["country"],
         gardens,
         [mapped.get(path.stem) for path in gardens],
-        [path for name in ("buildings", "barriers", "rocks") if (path := place.folder / f"{name}.geojson").exists()],
+        [path for name in ("buildings", "barriers", "rocks", "woods") if (path := place.folder / f"{name}.geojson").exists()],
         [_footprint(building) for building in place.buildings],
         [building.shape for building in place.buildings if building.shape and not building.former],
         walks,

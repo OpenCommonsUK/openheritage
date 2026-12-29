@@ -200,3 +200,12 @@ def test_the_map_can_draw_every_material():
 def test_a_material_without_a_pattern_is_its_colour():
     blue = {"pbrMetallicRoughness": {"baseColorFactor": [0, 0, 1, 1]}, "extras": {}}
     assert paint(blue) == "#0000ff"
+
+
+def test_a_pattern_runs_on_round_a_round_wall():
+    from pipeline.mesh import flat_uv
+
+    corners = [(3 * np.cos(a), 3 * np.sin(a)) for a in np.linspace(0, np.pi / 2, 9)]
+    faces = [flat_uv(np.array([(*a, 0), (*b, 0), (*b, 5), (*a, 5)])) for a, b in zip(corners, corners[1:])]
+    for left, right in zip(faces, faces[1:]):
+        assert left[1] == pytest.approx(right[0], abs=0.01)

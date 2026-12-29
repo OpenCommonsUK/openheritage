@@ -1052,6 +1052,19 @@ const P = {
       for (let y = n / 6; y < n; y += n / 3) g.fillRect(0, y - 5, n, 10);
     },
   ],
+  blackwood: [
+    2,
+    2,
+    (g, n) => {
+      g.fillStyle = '#1b1a19';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 14; i++) {
+        g.fillStyle = shade('#33302d', 0.75 + rnd() * 0.5);
+        g.fillRect((i * n) / 14, 0, n / 14 - 5, n);
+      }
+      speckle(g, n, 0, 0.06);
+    },
+  ],
   leaded: [
     'bay',
     0,
@@ -1213,6 +1226,111 @@ const P = {
         g.stroke();
       }
       g.restore();
+    },
+  ],
+  ballast: [
+    1.6,
+    1.6,
+    (g, n) => {
+      g.fillStyle = '#5b4c45';
+      g.fillRect(0, 0, n, n);
+      const cols = ['#92796e', '#a08a80', '#7b6a64', '#8b8580', '#a98876', '#6d5f5a'];
+      for (let i = 0; i < 2600; i++) {
+        const x = rnd() * n,
+          y = rnd() * n,
+          r = 4 + rnd() * 7,
+          turn = rnd() * 6;
+        g.fillStyle = shade(cols[(rnd() * cols.length) | 0], 0.75 + rnd() * 0.4);
+        for (const a of [-n, 0, n])
+          for (const b of [-n, 0, n]) {
+            g.beginPath();
+            for (let k = 0; k < 5; k++) g.lineTo(x + a + r * Math.cos(turn + k * 1.26), y + b + r * 0.8 * Math.sin(turn + k * 1.26));
+            g.fill();
+          }
+      }
+    },
+  ],
+  roundrubble: [
+    3.2,
+    3.2,
+    (g, n) => {
+      // rounded stones of all sizes, close in colour, pressed into a joint that is as dark as they are
+      rubble(g, n, ['#857e71', '#928b7e', '#776f63', '#8b7f6f'], '#6f685c', 19, 8);
+      const cols = ['#8d877b', '#9a9488', '#7a7266', '#8a7b69', '#746e66', '#a29d92'];
+      for (let i = 0; i < 260; i++) {
+        const x = rnd() * n,
+          y = rnd() * n,
+          w = 8 + rnd() * rnd() * 34,
+          h = w * (0.35 + rnd() * 0.35),
+          turn = (rnd() - 0.5) * 0.3,
+          fill = shade(cols[(rnd() * cols.length) | 0], 0.88 + rnd() * 0.2);
+        for (const a of [-n, 0, n])
+          for (const b of [-n, 0, n])
+            for (const [more, colour] of [
+              [1.6, '#5f594f'],
+              [0, fill],
+            ]) {
+              g.fillStyle = colour;
+              g.beginPath();
+              g.ellipse(x + a, y + b, w / 2 + more, h / 2 + more, turn, 0, 7);
+              g.fill();
+            }
+      }
+      for (let i = 0; i < 60; i++) {
+        g.fillStyle = `rgba(${rnd() < 0.3 ? '176,128,62' : '196,194,184'},.3)`; // lichen
+        g.beginPath();
+        g.arc(rnd() * n, rnd() * n, 1 + rnd() * 5, 0, 7);
+        g.fill();
+      }
+      speckle(g, n, 1, 0.12);
+    },
+  ],
+  darksandstone: [
+    1.6,
+    1.6,
+    (g, n) =>
+      rock(g, n, '#7a6f61', [
+        ['#655b50', 80, 0.06, 0.4],
+        ['#8f8371', 70, 0.05, 0.4],
+        ['#4d4740', 400, 0.006, 0.4],
+        ['#7c7a52', 40, 0.02, 0.35], // moss
+      ]),
+  ],
+  oldconcrete: [
+    8,
+    8,
+    (g, n) => {
+      // the level marks of the boards it was cast in, darkened by rain, with lime that has run out of the joints
+      g.fillStyle = '#7f7c75';
+      g.fillRect(0, 0, n, n);
+      const boards = 36,
+        high = n / boards;
+      for (let i = 0; i < boards; i++) {
+        g.fillStyle = `rgba(${rnd() < 0.55 ? '38,36,33' : '176,172,162'},${0.04 + rnd() * 0.16})`;
+        g.fillRect(0, i * high, n, high);
+        g.fillStyle = `rgba(30,28,25,${0.15 + rnd() * 0.25})`;
+        g.fillRect(0, i * high, n, 1);
+      }
+      for (const [colour, count, wide, long, strong] of [
+        ['44,41,37', 12, 60, 0.5, 0.3],
+        ['168,150,120', 5, 40, 0.5, 0.2],
+        ['226,224,216', 16, 5, 0.14, 0.75],
+      ])
+        for (let i = 0; i < count; i++) {
+          const x = rnd() * n,
+            w = 2 + rnd() * wide,
+            y = Math.floor(rnd() * boards) * high,
+            h = n * long * (0.3 + rnd() * 0.7);
+          for (const up of [0, -n])
+            for (const along of [0, -n]) {
+              const fade = g.createLinearGradient(0, y + up, 0, y + up + h);
+              fade.addColorStop(0, `rgba(${colour},${strong})`);
+              fade.addColorStop(1, `rgba(${colour},0)`);
+              g.fillStyle = fade;
+              g.fillRect(x + along, y + up, w, h);
+            }
+        }
+      speckle(g, n, 0, 0.1);
     },
   ],
   paving: [3, 3, (g, n) => ashlar(g, n, '#a8a294', 5, 4, 0.9)],

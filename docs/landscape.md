@@ -62,7 +62,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 
 ### Where there is no laser survey
 
-`fetch` uses a map of heights instead: Ordnance Survey's every 50 metres in Great Britain, or Land & Property Services' every 10 metres in Northern Ireland. It says how much of the core has no survey. The ground there is smooth, so banks, ditches and terraces don't show. No tree or building can be measured, so draw those from photographs, and mark their heights as a guess.
+`fetch` uses a map of heights instead: Ordnance Survey's every 50 metres in Great Britain, or Land & Property Services' every 10 metres in Northern Ireland. It says how much of the core has no survey. The ground there is smooth, so banks, ditches and terraces don't show. Railways are one exception: `fetch` cuts a level shelf for each one, and raises its platforms with the station that stands on them, from OpenStreetMap. Lakes are the other, and are levelled to their shores. No tree or building can be measured, so draw those from photographs, and mark their heights as a guess.
 
 Trees still get a height, from an estimate. Where no survey measured the tops of things, `fetch` reads the [canopy height map](https://registry.opendata.aws/dataforgood-fb-forests/) that Meta and the World Resources Institute worked out from satellite pictures, and says what share of the place it used it for. It is right to within a few metres for a wood and can't be trusted for one tree, and it is never used where a survey measured, or over a building. Name `global-canopy-height` in `datapackage.json` when `fetch` says it was used. [canopy.py](../pipeline/landscape/canopy.py) says how.
 
@@ -133,6 +133,10 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **Ids** decide how the plants fall, so changing one bed leaves the rest as they were.
 - **`evidence`** works as it does for a building. Give it once for the whole garden, and again on a feature only where it is different. What grows in a bed is `recorded` only if a source says so. A likely choice is `typical`.
 - **Trace layouts from open data only.** The brightness of the laser survey shows beds and paths well, and it is in `build/work/<place>/laser-core.npz`.
+
+## Add woods that the survey misses
+
+Where no laser survey covers a place, tree heights come from satellite pictures, and thin or young woods can be missing. If open photographs show trees where the map has none, put the edge of the wood in `woods.geojson`, with what grows there and how far apart. The [schema](../schemas/woods.schema.json) describes each field. No trees are put on buildings, water, roads or railways, or where the survey has a tree already, so the edge can be generous. The map says that where each tree stands is a guess.
 
 ## Draw rocks and cliffs
 

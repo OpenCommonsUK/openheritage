@@ -96,6 +96,7 @@ data/models/places/<slug>/
   former/<name>.geojson                one building that is no longer there
   gardens/<name>.geojson               one garden, with its beds, paths and plants
   rocks.geojson                        rocks and cliffs that are drawn more finely than the ground
+  woods.geojson                        woods that the survey of tree heights misses
   guide.geojson                        gardens, avenues, lakes and views
   buildings.geojson, barriers.geojson  shapes measured by laser (made)
   furniture.geojson                    benches, gates and signs

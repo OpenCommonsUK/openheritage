@@ -7,7 +7,7 @@ from types import SimpleNamespace
 import numpy as np
 import pytest
 
-from pipeline.check import Report, check_garden_files, check_planting
+from pipeline.check import Report, check_garden_files, check_planting, check_woods
 from pipeline.landscape import steps
 from pipeline.place import PLACES, Place
 from pipeline.shapes import Problem
@@ -261,6 +261,53 @@ def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(t
     [track] = ground._surfaces(Osm(path, BRITISH), {})["ballast"]
     west, south, east, north = track.bounds
     assert east < 190103 and 3 < north - south < 5
+
+
+def _coarse(path, places, ways):
+    """What `shelved` makes of a hillside that rises 30 m to the north, with these ways on it."""
+    from pipeline.geo import BRITISH
+    from pipeline.landscape.osm import Osm
+    from pipeline.landscape.shelves import shelved
+
+    corners = BRITISH.to_lonlat([(190000 + x, 780000 + y) for x, y in places])
+    nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(corners)]
+    ways = [{"type": "way", "id": i + 1, "nodes": each, "tags": tags} for i, (each, tags) in enumerate(ways)]
+    path.write_text(json.dumps({"elements": [*nodes, *ways]}))
+    hillside = np.repeat(np.linspace(30, 0, 100, dtype="f4")[:, None], 200, axis=1)
+    box = 190000, 780000, 190200, 780100
+    nowhere = np.zeros(hillside.shape, bool)
+    assert np.array_equal(shelved(hillside, nowhere, Osm(path, BRITISH), box, 1), hillside)  # a survey is left alone
+    return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1)
+
+
+def test_a_station_is_level_where_only_a_coarse_map_has_heights(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.landscape.shelves import PLATFORM
+
+    platform, house = [(80, 52), (120, 52), (120, 56), (80, 56)], [(90, 64), (110, 64), (110, 69), (90, 69)]
+    hillside, cut = _coarse(
+        tmp_path / "osm.json",
+        [(0, 50), (200, 50), *platform, *house],
+        [([0, 1], {"railway": "rail"}), ([2, 3, 4, 5, 2], {"railway": "platform"}), ([6, 7, 8, 9, 6], {"building": "yes"})],
+    )
+    rails = cut[49, 100]
+    assert np.ptp(cut[48:52, 100]) < 0.1 < np.ptp(hillside[48:52, 100])
+    assert cut[45, 100] == pytest.approx(rails + PLATFORM, abs=0.1)
+    assert cut[33, 100] == pytest.approx(rails, abs=0.1)  # the building in the yard behind it
+    assert np.array_equal(cut[:5], hillside[:5]) and np.array_equal(cut[-5:], hillside[-5:])
+
+
+def test_a_lake_is_level_to_its_shore_where_only_a_coarse_map_has_heights(tmp_path):
+    pytest.importorskip("scipy")
+    hillside, cut = _coarse(
+        tmp_path / "osm.json",
+        [(20, 5), (180, 5), (180, 30), (20, 30)],
+        [([0, 1, 2, 3, 0], {"natural": "water"})],
+    )
+    assert cut[72, 100] == pytest.approx(cut[80, 100])
+    assert np.all(np.diff(cut[:70, 100]) < 0)  # the land rises from it all the way
+    assert cut[65, 100] < cut[72, 100] + 1 < hillside[65, 100]
+    assert np.allclose(cut[:5], hillside[:5])
 
 
 def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
@@ -542,3 +589,65 @@ def test_a_core_without_trees_is_left_as_it_is():
     )
     picture, flat = np.full((3, 8, 8), 0.4, "f4"), np.zeros((8, 8), "f4")
     assert ground._crowns(job, picture, flat, flat + 3, flat, none, (0, 0, 4, 4), 0.5) is picture
+
+
+def test_a_wood_that_the_survey_misses_keeps_off_roads_and_mapped_trees(tmp_path):
+    pytest.importorskip("scipy")
+    from pipeline.geo import BRITISH
+    from pipeline.landscape import woods
+    from pipeline.landscape.osm import Osm
+
+    ring = [(190020, 780020), (190180, 780020), (190180, 780080), (190020, 780080), (190020, 780020)]
+    tags = {"spacing": 5, "plants": [{"plant": "silver-birch", "height": 8, "share": 3}, {"plant": "scots-pine", "height": 12}]}
+    outline = {"type": "Polygon", "coordinates": [BRITISH.to_lonlat(ring)]}
+    wood = {"type": "Feature", "id": "a-wood", "geometry": outline, "properties": tags}
+    ends = BRITISH.to_lonlat([(190100, 780000), (190100, 780100)])
+    road = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(ends)]
+    way = {"type": "way", "id": 1, "nodes": [0, 1], "tags": {"highway": "path"}}
+    (tmp_path / "osm.json").write_text(json.dumps({"elements": [*road, way]}))
+    place = SimpleNamespace(woods=[wood], library=SimpleNamespace(plants={}))
+    job = SimpleNamespace(place=place, grid=BRITISH, extent=(190000, 780000, 190200, 780100))
+    canopy, closed = np.full((100, 200), 0.3), np.zeros((100, 200), bool)
+    canopy[:, 150:], closed[:, :50] = 9, True  # trees that the survey has, and a building
+
+    def trees():
+        return woods.planted(job, Osm(tmp_path / "osm.json", BRITISH), closed, canopy)
+
+    kind, x, y, height, _ = (np.array(column) for column in zip(*trees()))
+    assert trees() == trees()
+    assert 150 < len(x) < 260  # 100 by 60 metres, 5 metres apart, without the road
+    assert x.min() >= 190050 and x.max() < 190150 and y.min() >= 780020 and y.max() <= 780080
+    assert np.abs(x - 190100).min() > 1.4
+    assert 2 < (kind == "silver-birch").sum() / (kind == "scots-pine").sum() < 5
+    assert 6 <= height.min() and height.max() <= 14.4
+
+
+@pytest.mark.parametrize(
+    "edit, words",
+    [
+        (lambda f: None, ""),
+        (lambda f: f["evidence"].pop("plants"), "needs to say how 'plants' is known"),
+        (lambda f: f["evidence"]["outline"].update(sources=["a-book"]), "source 'a-book' isn't in this place's datapackage.json"),
+        (lambda f: f.update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
+        (lambda f: f["features"].append(f["features"][0]), "two woods have the id 'a-wood'"),
+        (lambda f: f["features"][0]["properties"]["plants"][0].update(plant="silver-brich"), "silver-birch"),
+        (lambda f: [point.reverse() for point in f["features"][0]["geometry"]["coordinates"][0]], "Longitude comes before latitude"),
+    ],
+)
+def test_mistakes_in_woods(tmp_path, edit, words):
+    place = Place(PLACES / "clumber-park")
+    west, south, *_ = place.settings["extent"]
+    ring = [(west + x, south + y) for x, y in ((500, 500), (600, 500), (600, 600), (500, 500))]
+    tags = {"spacing": 5, "plants": [{"plant": "silver-birch", "height": 8}]}
+    outline = {"type": "Polygon", "coordinates": [place.grid.to_lonlat(ring)]}
+    content = {
+        "evidence": {name: {"basis": "guess"} for name in ("outline", "heights", "plants")},
+        "features": [{"type": "Feature", "id": "a-wood", "geometry": outline, "properties": tags}],
+    }
+    edit(content)
+    (tmp_path / "woods.geojson").write_text(json.dumps(content))
+    same = {name: getattr(place, name) for name in ("package", "library", "settings", "grid")}
+    pretend = SimpleNamespace(folder=tmp_path, woods=content["features"], **same)
+    report = Report()
+    check_woods(pretend, report)
+    assert words in "\n".join(report.problems) if words else not report.problems

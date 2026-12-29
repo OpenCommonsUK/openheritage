@@ -67,6 +67,7 @@ KINDS = (
     ("wildlife.csv", "the wildlife"),
     ("gardens/", "a garden"),
     ("rocks.geojson", "the rocks"),
+    ("woods.geojson", "the woods"),
     ("buildings.geojson", "the buildings measured by laser"),
     ("barriers.geojson", "the walls and hedges measured by laser"),
     ("furniture.geojson", "benches, gates and signs"),
