@@ -15,7 +15,7 @@
         "description": "A steep hill, 158 metres high, that you can see for miles across the Somerset Levels. When the Levels flooded, it was almost an island. A cap of hard sandstone on top has kept the softer clay under it from wearing away. The National Trust has looked after it since 1937.",
         "how": "The ground is from the [laser survey](environment-agency-lidar) of 2022, which has a height for every metre.",
         "evidence": {"position": {"basis": "measured", "sources": ["environment-agency-lidar"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
-        "view": {"center": [-2.6999897, 51.1442007], "zoom": 15.8, "pitch": 66, "bearing": 40}
+        "view": {"center": [-2.6999897, 51.1442007], "zoom": 16.7, "pitch": 77, "bearing": 25}
       }
     },
     {
