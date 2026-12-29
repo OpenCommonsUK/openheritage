@@ -30,7 +30,7 @@ COLOURS = {
 }  # fmt: skip
 REACH = 64  # metres above and below the top of a row of columns that the map is told of
 COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they cool
-LAYERS = {"sandstone", "limestone", "chalk", "mudstone", "conglomerate"}  # the ones that settled in level layers
+LAYERS = {"sandstone", "limestone", "chalk", "mudstone"}  # the ones that settled in level layers. Conglomerate is too coarse to show them
 # How much of a cliff splits into columns, from 0 to 1. A little means that it is in layers instead
 SPLIT = dict.fromkeys(COLUMNS, 0.5) | dict.fromkeys(LAYERS, 0.1)
 
