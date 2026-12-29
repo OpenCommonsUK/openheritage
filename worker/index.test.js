@@ -119,6 +119,27 @@ test('the front page has a search and lists the nations, organisations and place
   assert.equal((await ask('/')).status, 404); // nothing has been published
 });
 
+test('the front page has a few of the places with a model, at random, and a link to them all', async () => {
+  const many = structuredClone(listed);
+  const [one] = many['places.geojson'].features;
+  many['places.geojson'].features = Array.from({ length: 30 }, (_, i) => ({ ...one, id: `place-${i}` }));
+  const shown = async (path) => {
+    const text = await (await ask(path, many)).text();
+    return [text, [...text.matchAll(/<b><a href="\/place\/([a-z0-9-]+)/g)].map(([, id]) => id)];
+  };
+  const picks = new Set();
+  for (let i = 0; i < 10; i++) {
+    const [text, ids] = await shown('/');
+    assert.equal(new Set(ids).size, 4);
+    assert.match(text, /<a href="\/places\/3d">See all 30 places in 3D<\/a>/);
+    picks.add(ids.join());
+  }
+  assert.ok(picks.size > 1);
+  assert.equal((await shown('/places/3d'))[1].length, 30);
+  forget();
+  assert.doesNotMatch(await (await ask('/', listed)).text(), /places\/3d/); // the only one is already there
+});
+
 test('a search finds names in any language, however they are typed, and puts the best first', async () => {
   const ids = async (q) => (await (await ask(`/search.json?q=${encodeURIComponent(q)}`, listed)).json()).results.map((p) => p.id);
   assert.deepEqual(await ids('st marys abbey'), ['a-place']);
@@ -271,6 +292,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/place/b-place',
     '/place/c-place',
     '/places',
+    '/places/3d',
     '/sources',
   ]);
   for (const path of pages) {

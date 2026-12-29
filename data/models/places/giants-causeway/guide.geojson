@@ -132,11 +132,15 @@
         "group": "Landscape",
         "osm": "n6660648939",
         "description": "Tall straight columns in the cliff above Port Noffer, side by side like the pipes of an organ.",
-        "how": "The height of the cliff is measured by laser. The lines of the columns are drawn all along the cliffs and are not a record of single columns.",
+        "how": "The height of the cliff is measured by laser. The columns are about as wide, as tall and as far off upright as the real ones usually are, but where each one stands is made up.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "heights": {"basis": "measured", "sources": ["northern-ireland-coastal-survey"]},
-          "details": {"basis": "guess", "note": "Where each column stands"},
+          "details": {
+            "basis": "guess",
+            "sources": ["wikimedia-commons", "queens-belfast-causeway-scan"],
+            "note": "Where each column stands. How tall they are is from photographs, and how wide they are and how much they lean is what is usual in a laser scan from the path."
+          },
           "description": {"basis": "recorded", "sources": ["wikipedia", "earth-science-conservation-review"]}
         },
         "photos": [
@@ -148,8 +152,8 @@
           "commons-12990663",
           "commons-9137318"
         ],
-        "label_height": 22,
-        "view": {"center": [-6.50428995, 55.24150143], "zoom": 18, "pitch": 72, "bearing": 115}
+        "label_height": 2,
+        "view": {"center": [-6.504, 55.24147], "zoom": 19.3, "pitch": 74, "bearing": 115}
       }
     },
     {

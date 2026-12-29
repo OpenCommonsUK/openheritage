@@ -1,6 +1,6 @@
 // What is at this spot, and how to say it in words. Works from OpenStreetMap tags.
 import { flatToLngLat, lngLatToFlat } from './frame.js';
-let FE, TAGS, B;
+let FE, TAGS, B, PLACE;
 const byId = new Map(),
   listed = new Map();
 export const split = (ids) => (ids ? ids.split(';') : []);
@@ -11,6 +11,7 @@ export function prepare(fe, tags, d, built) {
   FE = fe;
   TAGS = tags;
   B = built;
+  PLACE = d;
   for (const f of fe.features) {
     byId.set(f.properties.id, f);
     const c = f.geometry.coordinates.flat(Infinity);
@@ -231,7 +232,7 @@ export function describe(id) {
     rows = [],
     bi = B ? B.ids.findIndex((k) => k === id || k.startsWith(id + '/')) : -1;
   const own = f?.properties || t;
-  let k = info?.listing && !t.building ? 'Listed building' : kind(own);
+  let k = info?.listing && !t.building ? 'Listed building' : /^os-\d/.test(id) ? 'Building' : kind(own);
   if (LEAF[own.leaf_type] && /Wood|Plantation/.test(k)) k = LEAF[own.leaf_type] + ' ' + k.toLowerCase();
   const nm = info?.name || own.name || own['addr:housename'] || l[0]?.name || null,
     title = nm || k;
@@ -284,11 +285,12 @@ export function describe(id) {
   return {
     title,
     kind: nm ? k : '',
-    text: own.description || '',
+    // Mappers write notes to each other in `description`, so only the place itself has words here, and they are ours
+    text: own.wikidata && own.wikidata === PLACE.wikidata ? PLACE.description : '',
     rows,
     osm,
     listing: info?.listing || l.map((q) => q.listing),
-    tags: Object.entries(own).filter(([q]) => !['id', 'k', 'a'].includes(q)),
+    tags: Object.entries(own).filter(([q]) => !['id', 'k', 'a', 'description'].includes(q)),
     geo: f?.geometry,
     built: bi >= 0 ? id : null,
   };

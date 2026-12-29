@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "short-grass",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1529, 0.2086, 0.0704, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Grass that is grazed or mown, for a mound in a field", "paint": "shortgrass", "metres_per_repeat": [4, 4]}
+    }
+  ]
+}

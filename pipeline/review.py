@@ -51,6 +51,7 @@ NEEDS_NONE = {
     "group",
     "building",
     "osm",
+    "openmap_local",
     "listing",
     "wikidata",
     "ele",
@@ -279,7 +280,7 @@ def middle(place, building):
     from .scene import Scene
 
     scene = Scene(place)
-    for osm in building.osm if building.on_top else ():
+    for osm in building.outlines if building.on_top else ():
         if osm in place.surveyed:
             scene.surveyed(osm)
     scene.building(building, building.shown)

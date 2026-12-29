@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "long-grass",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1274, 0.1812, 0.0497, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "A tuft of long green grass, for a flat shape that stands up. Stretched once over it", "paint": "longgrass"}
+    }
+  ]
+}

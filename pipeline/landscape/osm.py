@@ -1,12 +1,14 @@
 """The OpenStreetMap data around a place, by the ids used in the rest of the repository, such as `w135475998`."""
 
 import json
+import math
 from functools import cache
+from itertools import combinations
 
 import numpy as np
 from shapely.geometry import LineString, Polygon
 from shapely.geometry import box as rectangle
-from shapely.ops import polygonize, unary_union
+from shapely.ops import linemerge, polygonize, unary_union
 
 
 class Osm:
@@ -52,6 +54,8 @@ class Osm:
         for member, role in self.members[name]:
             if member in self.ways:
                 rings[role == "inner"].append(LineString(self.line(member)))
+        if any(member not in self.ways for member, role in self.members[name] if role != "inner"):
+            rings[False] += joins(rings[False])
         outside, holes = (
             unary_union(list(polygonize(unary_union(lines)))) if lines else Polygon() for lines in (rings[False], rings[True])
         )
@@ -92,6 +96,21 @@ class Osm:
             elif tags.get("waterway") == "river" and name[0] == "w":
                 found[name] = LineString(self.line(name)).buffer(2.2)
         return {name: shape for name, shape in found.items() if not shape.is_empty}
+
+
+def joins(lines):
+    """Straight lines between the loose ends of an outline that is only partly in the download, nearest ends first. A long loch
+    or a wood that runs off the edge is then still a shape, right inside the download and only roughly so outside it."""
+    if not lines:
+        return []
+    chains = getattr(linemerge(lines), "geoms", None) or [linemerge(lines)]
+    ends = [end for chain in chains if not chain.is_ring for end in (chain.coords[0], chain.coords[-1])]
+    found = []
+    while ends:
+        first, second = min(combinations(range(len(ends)), 2), key=lambda pair: math.dist(ends[pair[0]], ends[pair[1]]))
+        found.append(LineString([ends[first], ends[second]]))
+        ends = [end for i, end in enumerate(ends) if i not in (first, second)]
+    return found
 
 
 def metres(line):

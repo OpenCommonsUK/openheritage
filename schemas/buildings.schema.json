@@ -20,6 +20,7 @@
             "type": "object",
             "properties": {
               "osm": {"$ref": "common.json#/$defs/osm"},
+              "openmap_local": {"$ref": "common.json#/$defs/openmap_local"},
               "part_of": {"$ref": "common.json#/$defs/osm", "description": "The whole building's id, if osm is the id of one of its parts. A building in buildings/ replaces its parts too."},
               "building:part": {"enum": ["yes", "chimney"], "description": "A block of the building, or a chimney."},
               "ele": {"$ref": "common.json#/$defs/ele"},
@@ -35,7 +36,8 @@
               "door": {"enum": ["yes"], "description": "yes adds a door."},
               "source:height": {"enum": ["survey", "assumed"], "description": "assumed when the survey could not measure it."}
             },
-            "required": ["osm", "building:part", "ele", "height"],
+            "required": ["building:part", "ele", "height"],
+            "oneOf": [{"required": ["osm"]}, {"required": ["openmap_local"]}],
             "additionalProperties": false
           }
         },

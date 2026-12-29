@@ -20,7 +20,9 @@ WIDTHS = {
     "path": 1.2, "steps": 1.8, "pedestrian": 3,
 }  # fmt: skip
 # Drawn in this order. Grass paths are left as the satellite shows them.
-SURFACES = {"dirt": "#94805f", "gravel": "#b3a588", "sett": "#8d8880", "wood": "#8d7a5f", "asphalt": "#74736f"}
+SURFACES = {
+    "dirt": "#94805f", "gravel": "#b3a588", "sett": "#8d8880", "ballast": "#7f7a73", "wood": "#8d7a5f", "asphalt": "#74736f",
+}  # fmt: skip
 MEANING = {
     "asphalt": ("asphalt", "paved", "chipseal", "concrete"),
     "gravel": ("compacted", "gravel", "fine_gravel", "unpaved", "pebblestone"),
@@ -32,6 +34,7 @@ MEANING = {
 USUAL = {"cycleway": "gravel", "footway": "gravel", "track": "gravel", "path": "dirt", "bridleway": "dirt", "steps": "dirt"}
 WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
 LITTER, MOSS = "#5d5236", "#56642f"
+RAILWAYS = {"rail": 3.6, "light_rail": 3.4, "preserved": 3.4, "narrow_gauge": 2.4}  # how wide the ballast of one track is
 ROADS = [road for road, width in WIDTHS.items() if width >= 5]
 ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
 VIVID = 1.5  # how much stronger colours are close to the ground than in a photograph taken through a kilometre of air
@@ -209,6 +212,8 @@ def _surfaces(osm, moved):
             found.get(made_of, []).append(osm.area(way))  # one of grass is left as it is
         elif area and (road or "area:highway" in tags):
             found["gravel"].append(osm.area(way))
+        elif tags.get("railway") in RAILWAYS and not tags.get("bridge") and not tags.get("tunnel"):
+            found["ballast"].append(LineString(osm.line(way)).buffer(RAILWAYS[tags["railway"]] / 2))
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":
             surface = next((name for name, words in MEANING.items() if tags.get("surface") in words), USUAL.get(road, "asphalt"))
             if surface in found:
