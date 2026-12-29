@@ -200,17 +200,23 @@ A square bar between two points in the air, each [x, y, z].
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-timber` | Dark stained timber |
+| `diamond-leads` | Small diamond panes of dark glass set in lead, as in old church windows |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
+| `gravestone` | Dark grey-green stone in one piece, worn and spotted with lichen |
+| `green-bronze` | Bronze that has turned green in the weather |
 | `hedge` | Clipped hedge |
 | `iron` | Painted iron |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
+| `limestone-rubble` | Small worn blocks of cream limestone, no two the same size |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
+| `old-brick` | Small old orange-red bricks, laid by hand, with pale mortar |
+| `old-clay-tile` | Dark brown clay tiles, old and weathered, with some redder ones |
 | `paving` | Stone paving |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
@@ -230,6 +236,7 @@ A square bar between two points in the air, each [x, y, z].
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
+| `window-glass` | One pane of window glass, with the sky in it. Stretched once over the opening |
 
 ## Shared parts
 

@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "window-glass",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0782, 0.1022, 0.1195, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "One pane of window glass, with the sky in it. Stretched once over the opening", "paint": "pane"}
+    }
+  ]
+}
