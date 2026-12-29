@@ -186,8 +186,10 @@ A square bar between two points in the air, each [x, y, z].
 | `bare-rock` | Grey rock that nobody has cut, with lichen, such as a standing stone |
 | `basalt` | Sawn basalt, dark grey |
 | `black-iron` | Black painted iron, for railings |
+| `blue-grey-paint` | Blue-grey painted iron |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
+| `brown-brick` | Brown brick with pale mortar |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
@@ -203,6 +205,7 @@ A square bar between two points in the air, each [x, y, z].
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
+| `gold-paint` | Gold leaf or gold paint, for details |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
 | `hedge` | Clipped hedge |
@@ -212,6 +215,7 @@ A square bar between two points in the air, each [x, y, z].
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
 | `paving` | Stone paving |
+| `red-limewash` | Brick painted all over with red limewash, so that its joints hardly show |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |

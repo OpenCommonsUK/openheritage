@@ -219,9 +219,25 @@ function tracery(g, n, lights) {
     foil(n * 0.73, n * 0.3, n * 0.075);
   } else foil(n * 0.5, n * 0.17, n * 0.12);
 }
+const plain = (g, n, colour, specks, count = 700) => {
+  g.fillStyle = colour;
+  g.fillRect(0, 0, n, n);
+  for (let i = 0; i < count; i++) {
+    g.globalAlpha = 0.25;
+    g.fillStyle = specks[i % specks.length];
+    const size = 1 + rnd() * (count > 2000 ? 2 : 5);
+    g.fillRect(rnd() * n, rnd() * n, size, size);
+  }
+  g.globalAlpha = 1;
+};
+
 const P = {
   // [metres per repeat across, up] or 'bay' when the mesh supplies whole window bays
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
+  gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
+  bluegrey: [2, 2, (g, n) => plain(g, n, '#4b6878', ['#58788a', '#3f5764'])],
+  redwash: [2.7, 1.8, (g, n) => bricks(g, n, ['#b64c31', '#ae472d', '#bb5136', '#b24a30'], '#9c3f29', 24, 12)],
+  brownbrick: [2.7, 1.8, (g, n) => bricks(g, n, ['#7d5f4b', '#6e5241', '#876752', '#74503f', '#80695a'], '#94846f', 24, 12)],
   brickwin: [
     'bay',
     0,
