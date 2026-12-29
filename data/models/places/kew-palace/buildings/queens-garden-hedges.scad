@@ -99,10 +99,23 @@ module carpet() difference() {
   along(SPIRAL, 1.3);
   along(EAST_WALK, 1.3);
 }
-part("mount") material("hedge") {
-  intersection() {
-    translate([0, 0, -0.5]) linear_extrude(4) carpet();
-    translate([MOUNT[0], MOUNT[1], MOUNT_TOP - 5]) scale([22, 13, 5]) sphere(1, $fn = 96);
-  }
-  translate([0, 0, -0.5]) linear_extrude(1.05) carpet();
+// The clipped top is uneven, as it is in the photographs. Where it dips and swells is a guess
+STEP = 0.6;
+NX = 34;  NY = 38;
+function wave(x, y) = 0.05 * sin(x * 97 + y * 41) + 0.045 * sin(y * 113 - x * 59) + 0.03 * sin(x * 211 + y * 173);
+function top(x, y) = let (r = 1 - pow((x - MOUNT[0]) / 22, 2) - pow((y - MOUNT[1]) / 13, 2)) max(0.55, MOUNT_TOP - 5 + 5 * sqrt(max(0, r))) + wave(x, y);
+module swell(low, high) polyhedron(
+  points = [for (z = [0, 1], j = [0 : NY], i = [0 : NX]) let (x = 10.3 + i * STEP, y = 10.6 + j * STEP) [x, y, z ? top(x, y) + high : low == undef ? top(x, y) : low]],
+  faces = let (w = NX + 1, n = w * (NY + 1)) concat(
+    [for (j = [0 : NY - 1], i = [0 : NX - 1], t = [0, 1]) let (a = n + j * w + i) t ? [a, a + w, a + w + 1] : [a, a + w + 1, a + 1]],
+    [for (j = [0 : NY - 1], i = [0 : NX - 1], t = [0, 1]) let (a = j * w + i) t ? [a, a + w + 1, a + w] : [a, a + 1, a + w + 1]],
+    [for (i = [0 : NX - 1], t = [0, 1]) t ? [i, n + i, n + i + 1] : [i, n + i + 1, i + 1]],
+    [for (i = [0 : NX - 1], t = [0, 1]) let (a = NY * w + i) t ? [a, n + a + 1, n + a] : [a, a + 1, n + a + 1]],
+    [for (j = [0 : NY - 1], t = [0, 1]) let (a = j * w) t ? [a, n + a + w, n + a] : [a, a + w, n + a + w]],
+    [for (j = [0 : NY - 1], t = [0, 1]) let (a = j * w + NX) t ? [a, n + a, n + a + w] : [a, n + a + w, a + w]]
+  )
+);
+part("mount") {
+  material("hedge") intersection() { translate([0, 0, -0.5]) linear_extrude(5) carpet(); swell(-0.5, 0); }
+  material("clipped-top") intersection() { translate([0, 0, -0.5]) linear_extrude(5) carpet(); swell(undef, 0.05); }
 }

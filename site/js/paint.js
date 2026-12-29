@@ -655,23 +655,46 @@ const P = {
     1.6,
     (g, n) => {
       g.clearRect(0, 0, n, n);
-      for (let i = 0; i < 1500; i++) {
-        g.fillStyle = shade('#a5c455', 0.85 + rnd() * 0.6);
+      for (let i = 0; i < 750; i++) {
+        g.fillStyle = shade('#b7c94e', 0.9 + rnd() * 0.5);
         g.beginPath();
         g.ellipse(rnd() * n, rnd() * n, 9, 5, rnd() * 3, 0, 7);
         g.fill();
       }
       // the flowers hang in long bunches
-      for (let i = 0; i < 190; i++) {
+      for (let i = 0; i < 200; i++) {
         const x = rnd() * n,
           y = rnd() * n,
           long = n * (0.08 + rnd() * 0.1);
         for (let k = 0; k < 26; k++) {
           g.fillStyle = shade('#ffe838', 0.95 + rnd() * 0.3);
           g.beginPath();
-          g.arc(x + (rnd() - 0.5) * 14 * (1 - k / 30), (y + (long * k) / 26) % n, 4, 0, 7);
+          g.arc(x + (rnd() - 0.5) * 14 * (1 - k / 26), (y + (long * k) / 26) % n, 4, 0, 7);
           g.fill();
         }
+      }
+    },
+  ],
+  hedgetop: [
+    3.2,
+    3.2,
+    (g, n) => {
+      g.fillStyle = '#4a5830';
+      g.fillRect(0, 0, n, n);
+      // patches where the clippers went deep and the old wood shows
+      for (let i = 0; i < 9; i++) {
+        const x = rnd() * n,
+          y = rnd() * n;
+        for (let k = 0; k < 90; k++) {
+          g.fillStyle = shade('#8a6a40', 0.8 + rnd() * 0.4);
+          g.fillRect((x + (rnd() + rnd() - 1) * 90 + n) % n, (y + (rnd() + rnd() - 1) * 50 + n) % n, 6, 4);
+        }
+      }
+      for (let i = 0; i < 7000; i++) {
+        g.fillStyle = shade('#80904a', 0.65 + rnd() * 0.65);
+        g.beginPath();
+        g.ellipse(rnd() * n, rnd() * n, 4, 2, rnd() * 3, 0, 7);
+        g.fill();
       }
     },
   ],

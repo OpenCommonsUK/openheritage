@@ -198,6 +198,7 @@ A square bar between two points in the air, each [x, y, z].
 | `cladding` | Grey metal cladding |
 | `clay-pot` | Clay chimney pot |
 | `clay-tile` | Red clay roof tiles |
+| `clipped-top` | The sunny top of a broad clipped hedge, with brown patches where it was cut hard |
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `concrete` | Plain concrete |
 | `cream-paint` | Cream painted wood or plaster |

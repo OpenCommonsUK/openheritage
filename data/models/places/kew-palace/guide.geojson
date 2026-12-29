@@ -80,6 +80,24 @@
     },
     {
       "type": "Feature",
+      "id": "orangery-border",
+      "geometry": {"type": "Point", "coordinates": [-0.29261557, 51.48335783]},
+      "properties": {
+        "name": "Orangery border",
+        "group": "Gardens",
+        "description": "A border of purple flowers and grey-leaved shrubs at the east end of the Orangery, with a carved stone pedestal beside the path.",
+        "how": "Drawn from one photograph taken in 2010. The size of the border and most of the plants' names are guesses.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "details": {"basis": "guess", "note": "The size of the border and most of the plants' names"}
+        },
+        "photos": ["commons-71673741"],
+        "view": {"center": [-0.29261557, 51.48335783], "zoom": 19.2, "pitch": 62, "bearing": -60}
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kew-green",
       "geometry": {"type": "Point", "coordinates": [-0.28928929, 51.48450796]},
       "properties": {

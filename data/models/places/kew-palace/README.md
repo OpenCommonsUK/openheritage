@@ -46,6 +46,7 @@ These are in [guide.geojson](guide.geojson).
 - Queen's Garden (`queens-garden`)
 - Sunken garden (`sunken-garden`)
 - Kitchen garden (`kitchen-garden`)
+- Orangery border (`orangery-border`)
 - Kew Green (`kew-green`)
 
 ## Laid out in detail
@@ -53,6 +54,7 @@ These are in [guide.geojson](guide.geojson).
 Every bed, path and plant in these gardens has been drawn by hand.
 
 - Kitchen garden ([kitchen-garden](gardens/kitchen-garden.geojson))
+- Orangery border ([orangery-border](gardens/orangery-border.geojson))
 - Queen's Garden ([queens-garden](gardens/queens-garden.geojson))
 
 Another 764 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

@@ -119,5 +119,23 @@ material("green-panels") for (y = [6.4, 11.1, 15.8]) box([20.5, y, 0.35], [20.64
 material("white-paint") for (y = [6.4, 11.1, 15.8]) { for (k = [0 : 3]) box([20.6, y + k * 1.44 - 0.03, 0.35], [20.7, y + k * 1.44 + 0.03, 2.75]); for (z = [0.35, 1.15, 1.95, 2.75]) box([20.6, y, z - 0.03], [20.7, y + 4.4, z + 0.03]); }
 material("lead") box([-21.6, WIDE[1], 10.05 - SEA], [20.8, 20.8, 10.2 - SEA]);
 // The broad path that runs along the front. How wide it is is judged from a photograph
-material("tarmac") box([LONG[0] - 4, WIDE[0] - 10, -0.7], [LONG[1] + 26, WIDE[0] - 6, -0.2]);
-material("tarmac") box([LONG[1] + 1, WIDE[0] - 6.1, -0.7], [LONG[1] + 26, WIDE[0] - 4.5, -0.2]);
+material("tarmac") box([LONG[0] - 4, WIDE[0] - 10, -0.7], [LONG[1] + 1, WIDE[0] - 6, -0.2]);
+material("tarmac") box([LONG[1] + 0.9, WIDE[0] - 11, -0.7], [LONG[1] + 30, WIDE[0] - 8.2, -0.2]);
+
+// A carved stone pedestal with a sloping plaque stands at the corner of the flower border, beside the path. Its place and size
+// are judged from one photograph, and the back of it is a guess
+translate([39.7, -12.9, -0.5]) rotate(25) scale(0.82) {
+  material("ashlar") {
+    box([-0.42, -0.42, -0.3], [0.42, 0.42, 0.08]);
+    hull() { box([-0.36, -0.36, 0.08], [0.36, 0.36, 0.1]); box([-0.4, -0.4, 0.2], [0.4, 0.4, 0.24]); box([-0.29, -0.29, 0.36], [0.29, 0.29, 0.38]); }
+    box([-0.27, -0.27, 0.36], [0.27, 0.27, 0.8]);
+    for (a = [0 : 90 : 270]) rotate(a) {
+      for (s = [-1, 1]) translate([s * 0.24, -0.27, 0.68]) scale([0.07, 0.06, 0.12]) sphere(1, $fn = 10);
+      translate([0, -0.27, 0.62]) scale([0.09, 0.05, 0.13]) sphere(1, $fn = 10);
+      for (i = [-3 : 3]) translate([i * 0.1, -0.36, 0.19]) scale([0.045, 0.06, 0.11]) sphere(1, $fn = 8);
+    }
+    box([-0.36, -0.36, 0.8], [0.36, 0.36, 0.9]);
+    rotate([90, 0, 90]) translate([0, 0, -0.32]) linear_extrude(0.64) polygon([[-0.32, 0.9], [0.32, 0.9], [0.32, 1.32], [0.2, 1.32], [-0.32, 1.02]]);
+  }
+  material("dark-bronze") translate([0, -0.06, 1.185]) rotate([30, 0, 0]) cube([0.46, 0.42, 0.03], center = true);
+}

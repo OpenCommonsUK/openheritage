@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "orangery-border",
+  "drawn_as_in": "2010",
+  "how": "A flower border at the east end of the Orangery, from one photograph. The purple flowers, the grey cotton lavender in front and the evergreen shrub under the window are what it shows. The size of the border and most of the plants' names are guesses: phlox stands in for tall purple flowers we can't name.",
+  "evidence": {
+    "outline": {"basis": "guess"},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29270385, 51.48325525], [-0.29245383, 51.48330997], [-0.29248954, 51.4833736], [-0.29264058, 51.48344153], [-0.29279005, 51.48340882],
+            [-0.29270385, 51.48325525]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "front-greys",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29255485, 51.48328881], [-0.29248827, 51.48330338], [-0.29249494, 51.48331526], [-0.29246233, 51.4833224], [-0.29247376, 51.48334276],
+            [-0.29256819, 51.48331257], [-0.29255485, 51.48328881]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "santolina", "height": 0.38}], "layout": {"pattern": "drifts", "spacing": 0.6, "front": 200}}
+    },
+    {
+      "type": "Feature",
+      "id": "front-leaves",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29270161, 51.48325669], [-0.29255621, 51.48328851], [-0.29256336, 51.48330124], [-0.29270875, 51.48326942], [-0.29270161, 51.48325669]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "sage", "height": 0.5, "share": 1}, {"plant": "geranium", "height": 0.4, "share": 1}],
+        "layout": {"pattern": "drifts", "spacing": 0.45, "front": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "purple-flowers",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.29270923, 51.48327027], [-0.29256383, 51.48330209], [-0.29257002, 51.48331312], [-0.29249774, 51.48333656],
+            [-0.29256102, 51.48335415], [-0.29273494, 51.48331609], [-0.29270923, 51.48327027]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "phlox", "height": 0.8, "share": 1},
+          {"plant": "salvia", "height": 0.75, "share": 1},
+          {"plant": "aster", "height": 0.75, "share": 1}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.42, "front": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "green-leaves",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29271096, 51.48332229], [-0.29256285, 51.4833547], [-0.29261867, 51.4834025], [-0.29274097, 51.48337574], [-0.29271096, 51.48332229]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "geranium", "height": 0.8, "share": 3}, {"plant": "rudbeckia", "height": 0.8, "share": 1}],
+        "layout": {"pattern": "drifts", "spacing": 0.6, "front": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shrubs",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.29275426, 51.48334234], [-0.29272844, 51.48334799], [-0.29275702, 51.4833989], [-0.29278284, 51.48339325], [-0.29275426, 51.48334234]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "evergreen-shrub", "height": 2.3, "share": 1}],
+        "layout": {"pattern": "drifts", "spacing": 1.9, "front": 200}
+      }
+    }
+  ]
+}
