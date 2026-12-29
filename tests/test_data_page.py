@@ -7,6 +7,7 @@ import json
 import re
 
 import pytest
+from pipeline.place import ROOT
 from site_answers import HERE, ask
 
 SITE = "https://openheritage.uk"
@@ -30,13 +31,21 @@ def test_every_address_on_the_page_works(files, page):
     links = set(re.findall(r'(?:href|src)="(/[^"#]*)"', page)) | set(re.findall(rf"{SITE}(/[^\s&\"'<)]+)", page))
     # The map and a place's sources are pages that Cloudflare fills in, which index.test.js covers
     pages = {link for link in map(html.unescape, links) if re.fullmatch(r"/place/clumber-park/[a-z-]+", link)}
-    served = {link for link in map(html.unescape, links) if not re.match(r"/(img|favicon)", link)} - pages
+    # Cloudflare serves what is in site/ without the Worker
+    served = {link for link in map(html.unescape, links) if not (ROOT / "site" / link[1:]).is_file()} - pages
     assert {"/places.csv", f"/{HERE}/buildings.glb", f"/{HERE}/plants.geojson", "/schema/feature.json"} <= served
     assert {link: answer["status"] for link, answer in ask(files, served).items() if answer["status"] != 200} == {}
     for link in pages - {f"/{HERE}/sources"}:
         assert f"{HERE}/model/thing/{link.rsplit('/')[-1]}.json" in files
     ids = set(re.findall(r' id="([^"]+)"', page))
     assert set(re.findall(r'href="#([^"]+)"', page)) <= ids
+
+
+def test_flat_data_is_offered_for_tables_only(files, page):
+    links = [html.unescape(link) for link in re.findall(r'href="https://flatdata\.app/openheritage\.uk(/[^"]*)"', page)]
+    assert {"/places.csv", "/places.geojson", "/nation/wales.json", "/organisation/cadw.json", f"/{HERE}/buildings.geojson"} <= set(links)
+    assert not [link for link in links if link.endswith(".glb") or link == f"/{HERE}.json"]
+    assert {link: answer["status"] for link, answer in ask(files, set(links)).items() if answer["status"] != 200} == {}
 
 
 def test_the_examples_of_evidence_are_true(files):

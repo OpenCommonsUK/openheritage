@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cowanes-hospital",
+  "geometry": {"type": "Point", "coordinates": [-3.94504274, 56.12050498]},
+  "properties": {
+    "name": "Cowane's Hospital",
+    "group": "Buildings",
+    "osm": "w68955256",
+    "listing": ["HES LB41101"],
+    "building": "yes",
+    "architect": "John Mylne",
+    "wikidata": "Q16828278",
+    "start_date": "1634/1661",
+    "ele": 69.0,
+    "description": "John Cowane, who was Dean of Guild and a member of parliament, left money for an almshouse for twelve members of the guild who had fallen on hard times, and it was built between 1634 and 1661. His painted statue stands on the tower. In 1852 it was made into the guild's hall. Its walls were white until a few years ago, and are now limewashed gold.",
+    "how": "Walls, roofs, chimneys and turrets are measured from the [laser survey](scottish-lidar). [The back](commons-73263183) and [the tower with its statue](commons-73263182) are measured on photographs. The walls are in [the golden limewash that they had in 2020](commons-151330258).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Sizes of the windows and doors on the front", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-151330258", "commons-73263183", "commons-73263182"],
+    "view": {"center": [-3.94504274, 56.12050498], "zoom": 18.5, "pitch": 66, "bearing": 150}
+  },
+  "model": {"file": "cowanes-hospital.scad", "turn": -29}
+}

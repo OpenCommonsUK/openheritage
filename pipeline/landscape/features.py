@@ -133,7 +133,8 @@ def _reeds(job, osm, canopy, water):
     """Clumps of reeds along the water's edge, wherever the laser shows something low growing there."""
     lake = burn(water, job.extent, 1) > 0
     out = ndimage.distance_transform_edt(lake) - ndimage.distance_transform_edt(~lake)
-    bridges = [LineString(osm.line(way)).buffer(9) for way in osm.ways if "bridge" in osm.tags[way]]
+    over = [way for way in osm.ways if "bridge" in osm.tags[way] or osm.tags[way].get("man_made") == "pier"]
+    bridges = [LineString(osm.line(way)).buffer(9) for way in over]
     solid = ndimage.binary_dilation(footprints(job), iterations=2) | (burn(bridges, job.extent, 1) > 0)
     if "sea" in job.settings:  # none grow where the tide comes up a river: what the laser shows there is boulders and boats
         tidal = np.load(job.work / "laser.npz")["ground"] < job.settings["sea"] + TIDE

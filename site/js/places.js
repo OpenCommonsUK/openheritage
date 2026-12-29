@@ -1,7 +1,7 @@
-// Every place, as dots on the map, and the panel that lists them at /place. main.js has the map, and opens a place on it.
+// Every place, as dots on the map, and the panel that lists them at /places. main.js has the map, and opens a place on it.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 
-export const EVERY = '/place';
+export const EVERY = '/places';
 const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
 // What a place without a model is, as a small drawing in a box of 24: the first of these that has one of its tags.
 const KINDS = [
@@ -55,11 +55,11 @@ const HERE = {
   ],
 };
 // prettier-ignore
-const EDGE = [[-11.4, 61.4], [2.6, 61.4], [2.6, 51.4], [1.7, 51.02], [0.5, 50.45], [-1.2, 50.15], [-1.85, 49.8], [-1.95, 48.95], [-11.4, 48.95], [-11.4, 61.4]];
+const EDGE = [[-11.4, 61.4], [2.6, 61.4], [2.6, 51.4], [1.7, 51.02], [0.5, 50.45], [-1.2, 50.15], [-1.85, 49.8], [-1.8, 49.3], [-1.8, 48.95], [-11.4, 48.95], [-11.4, 61.4]];
 // prettier-ignore
 const AWAY = [[-60, 30], [50, 30], [50, 75], [-60, 75], [-60, 30]];
 const WHOLE = [
-  [-8.7, 49.8],
+  [-8.7, 49.15], // with Jersey
   [2, 60.9],
 ];
 const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
@@ -99,10 +99,13 @@ export function addPlaces(to, opens, pad) {
   for (const [name, path] of KINDS) map.addImage(name, badge(path), { pixelRatio: SHARP });
   // The ground of the country ends in straight edges, across France and out at sea. This fades them into the sea.
   const SEA = '#102c3a';
-  map.addSource('beyond', { type: 'geojson', data: { type: 'Polygon', coordinates: [AWAY, EDGE] } });
+  map.addSource('beyond', { type: 'geojson', buffer: 512, data: { type: 'Polygon', coordinates: [AWAY, EDGE] } });
   map.addLayer({ id: 'beyond', type: 'fill', source: 'beyond', paint: { 'fill-color': SEA } }, 'former-fill');
-  const soft = { 'line-color': SEA, 'line-width': byZoom(3, 8, 9, 200), 'line-blur': byZoom(3, 7, 9, 180) };
-  map.addLayer({ id: 'beyond-edge', type: 'line', source: 'beyond', paint: soft }, 'former-fill');
+  // The blur has to be half of the width, or the fill inside it shows its edge. From nearer it gets too wide for the map's
+  // tiles, which then show.
+  const onGround = (pixels) => ['interpolate', ['exponential', 2], ['zoom'], 3, pixels, 9, pixels * 64];
+  const soft = { 'line-color': SEA, 'line-width': onGround(9), 'line-blur': onGround(4.5) };
+  map.addLayer({ id: 'beyond-edge', type: 'line', source: 'beyond', maxzoom: 9, paint: soft }, 'former-fill');
   map.addSource('around', { type: 'vector', url: 'https://maptiles.opencommons.uk/planet' });
   map.addSource('places', { type: 'geojson', data: chosen() });
   map.addLayer(
@@ -120,7 +123,7 @@ export function addPlaces(to, opens, pad) {
         'line-width': byZoom(7, 0.6, 12, ['match', ['get', 'class'], ['motorway', 'trunk'], 3, 'primary', 2, 1.2]),
       },
     },
-    'former-fill',
+    'beyond',
   );
   map.addLayer({
     id: 'dots',
@@ -262,7 +265,7 @@ export function loadPlaces() {
 }
 export const placeOf = (id) => places.find((p) => p.id === id);
 
-// The panel is in the page already at /place. On the page of a place, it comes from there the first time it is asked for.
+// The panel is in the page already at /places. On the page of a place, it comes from there the first time it is asked for.
 function fill() {
   return (filling ||= (async () => {
     if (!$('filters')) {
@@ -295,6 +298,8 @@ let goTo; // moves the map to a camera
 // Makes the panel say what the address does, and returns where the map should go for that, if anywhere.
 export async function showPlaces(go) {
   goTo = go;
+  // worker/index.js sends people here from /place with a ? or & at the end
+  if (/[?&]$/.test(location.href)) history.replaceState(history.state, '', location.href.slice(0, -1));
   await Promise.all([fill(), loadPlaces()]);
   const asked = new URLSearchParams(location.search);
   for (const name of ['nation', 'organisation']) {
@@ -344,14 +349,15 @@ function refresh() {
   for (const a of rows) a.parentNode.hidden = !ids.has(a.dataset.place);
   $('in3d').hidden = !rows.some((a) => ids.has(a.dataset.place));
 }
-export const country = () => fitting(WHOLE, 16);
+export const country = () => fitting(WHOLE);
 function bounds() {
   const box = new ml.LngLatBounds();
   for (const p of wanted()) box.extend(p.at);
-  return box.isEmpty() || !narrowed() ? null : fitting(box, 40);
+  return box.isEmpty() || !narrowed() ? null : fitting(box);
 }
-function fitting(box, padding) {
-  const around = Object.fromEntries(Object.entries(room()).map(([side, covered]) => [side, covered + padding]));
+const MARGIN = { top: 32, right: 60, bottom: 56, left: 60 }; // for the picture of a place at the edge, and its name
+function fitting(box) {
+  const around = Object.fromEntries(Object.entries(room()).map(([side, covered]) => [side, covered + MARGIN[side]]));
   const { center, zoom } = map.cameraForBounds(box, {
     padding: around,
     absolutePadding: true,

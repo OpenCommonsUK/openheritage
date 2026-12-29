@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-town-cemetery",
+  "geometry": {"type": "Point", "coordinates": [-3.94578422, 56.12149083]},
+  "properties": {
+    "name": "Old Town Cemetery",
+    "group": "Buildings",
+    "osm": "w89810856",
+    "listing": ["HES LB41126"],
+    "historic": "memorial",
+    "architect": "Peddie and Kinnear",
+    "start_date": "1857/1858",
+    "ele": 72.0,
+    "description": "Gravestones fill the slope between the church and the castle. The old churchyard was full, so the Valley Cemetery was laid out beside it in 1857 to 1858, as a garden to walk in and learn from as well as a place to bury people. Statues of heroes of the Scottish church stand among the stones, and marble figures of two women remember the Martyrs of the Solway.",
+    "how": "Every gravestone that the [laser survey](scottish-lidar) hit is drawn where it stands, and as tall as it is. [The view from Ladies' Rock](commons-151330258) shows what they are like.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The shapes of the stones and statues, and stones under trees, which are missing", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-151330258", "commons-109103679", "commons-113277623", "commons-151330261"],
+    "view": {"center": [-3.94595403, 56.12166789], "zoom": 18.2, "pitch": 64, "bearing": -20}
+  },
+  "model": {"file": "old-town-cemetery.scad", "turn": 0}
+}

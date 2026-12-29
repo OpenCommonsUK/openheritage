@@ -1,0 +1,81 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "memorial-clearing",
+  "drawn_as_in": "2019",
+  "how": "Where the bushes stand, and how high they are, is from the [laser survey](environment-agency-lidar). [A photograph of the memorial](commons-126827523) shows that most are rhododendrons.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "plants": {
+      "basis": "guess",
+      "sources": ["wikimedia-commons"],
+      "note": "The bushes to the north, which no photograph shows. The others are rhododendrons in a photograph"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.658593, 52.69000191], [-2.65847465, 52.69000257], [-2.65834937, 52.69003474], [-2.65835045, 52.69010665], [-2.6584916, 52.69014632],
+            [-2.65862475, 52.69014558], [-2.65869058, 52.69009577], [-2.65868983, 52.69004632], [-2.658593, 52.69000191]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.65857841, 52.69001548], [-2.65851338, 52.69002034], [-2.65850222, 52.69006535], [-2.65849087, 52.69009778],
+            [-2.65850619, 52.69013275], [-2.65856537, 52.69013242], [-2.65856764, 52.69008656], [-2.65861498, 52.6900863], [-2.6586238, 52.69008265],
+            [-2.65862332, 52.69005029], [-2.65857841, 52.69001548]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn", "name": "Memorial clearing"}
+    },
+    {
+      "type": "Feature",
+      "id": "rhododendrons-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.65843067, 52.69002979], [-2.65836457, 52.69006162], [-2.65837252, 52.69009844], [-2.65848197, 52.69009603],
+            [-2.65849913, 52.69005638], [-2.65848985, 52.69002946], [-2.65843067, 52.69002979]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 2.7}], "layout": {"pattern": "drifts", "spacing": 2.2}}
+    },
+    {
+      "type": "Feature",
+      "id": "rhododendrons-west",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.65862926, 52.69005206], [-2.65862975, 52.69008442], [-2.65868599, 52.6900859], [-2.65868545, 52.69004994], [-2.65862926, 52.69005206]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "evergreen-shrub", "height": 2.0}], "layout": {"pattern": "drifts", "spacing": 1.9}}
+    },
+    {
+      "type": "Feature",
+      "id": "bushes-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.65857361, 52.69009013], [-2.65857133, 52.69013509], [-2.65862166, 52.69013661], [-2.65861799, 52.69008988], [-2.65857361, 52.69009013]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 1.3}], "layout": {"pattern": "drifts", "spacing": 1.7}}
+    }
+  ]
+}

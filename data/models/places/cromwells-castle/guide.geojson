@@ -1,0 +1,112 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "castle-down",
+      "geometry": {"type": "Point", "coordinates": [-6.3452, 49.9648]},
+      "properties": {
+        "name": "Castle Down",
+        "group": "Landscape",
+        "osm": "r10603846",
+        "wikidata": "Q5050061",
+        "label_height": 10,
+        "photos": ["commons-114484877"],
+        "description": "The high, windy north end of Tresco. Salt winds keep the heather so low that it grows in waves, with bare ground between them. More than 70 burial cairns of the Bronze Age stand on it, among the banks of old fields and the pits of a failed search for tin.",
+        "how": "The ground is from the laser survey of 2022, and its colour from satellite pictures. The cairns are only as clear as a survey with a height every metre shows them.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}
+        },
+        "view": {"center": [-6.3462, 49.964], "zoom": 16.2, "pitch": 64, "bearing": 40}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "new-grimsby-sound",
+      "geometry": {"type": "Point", "coordinates": [-6.351, 49.96]},
+      "properties": {
+        "name": "New Grimsby Sound",
+        "group": "Landscape",
+        "label_height": 6,
+        "photos": ["commons-106254444", "commons-138293871"],
+        "description": "The deep, narrow channel between Tresco and Bryher. It is one of the two ways for a large ship into the sheltered water between the islands, which is why both castles were built beside it. Yachts lie at anchor here in summer.",
+        "how": "The sea bed near the shore is from the laser survey, which was flown at a very low tide. Further out nothing open has measured it, and it is drawn as deep water.",
+        "evidence": {
+          "position": {"basis": "guess", "note": "A point in the middle of the channel"},
+          "description": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]}
+        },
+        "view": {"center": [-6.3505, 49.959], "zoom": 15.6, "pitch": 66, "bearing": 10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "new-grimsby",
+      "geometry": {"type": "Point", "coordinates": [-6.338247, 49.955052]},
+      "properties": {
+        "name": "New Grimsby",
+        "group": "Buildings",
+        "osm": "n380757000",
+        "wikidata": "Q7007859",
+        "label_height": 12,
+        "photos": ["commons-137808723", "commons-117028588"],
+        "description": "The harbour village on the west side of Tresco, facing Bryher across the water. Boats from the other islands land at its quay when the tide is high enough.",
+        "how": "The houses are measured by laser, with the windows, doors and chimneys guessed.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"]}
+        },
+        "view": {"center": [-6.3395, 49.956], "zoom": 16.6, "pitch": 62, "bearing": 60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dolphin-town",
+      "geometry": {"type": "Point", "coordinates": [-6.335974, 49.957321]},
+      "properties": {
+        "name": "Dolphin Town",
+        "group": "Buildings",
+        "osm": "n3130879622",
+        "label_height": 12,
+        "photos": ["commons-144223785"],
+        "description": "A hamlet in the middle of Tresco, on the road between New Grimsby and Old Grimsby. The island's church stands here.",
+        "how": "The houses are measured by laser, with the windows, doors and chimneys guessed.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-6.3355, 49.9574], "zoom": 17.0, "pitch": 62, "bearing": 30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-town",
+      "geometry": {"type": "Point", "coordinates": [-6.35223, 49.954598]},
+      "properties": {
+        "name": "The Town, Bryher",
+        "group": "Buildings",
+        "osm": "n2407619692",
+        "label_height": 12,
+        "photos": ["commons-166507844"],
+        "description": "The largest group of houses on Bryher, below Watch Hill on the side that looks towards Tresco. Bryher is the smallest of the five islands of Scilly where people live: 84 of them in 2011.",
+        "how": "The houses are measured by laser, with the windows, doors and chimneys guessed.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-6.3515, 49.954], "zoom": 16.6, "pitch": 62, "bearing": 320}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "shipman-head",
+      "geometry": {"type": "Point", "coordinates": [-6.360264, 49.965581]},
+      "properties": {
+        "name": "Shipman Head",
+        "group": "Landscape",
+        "osm": "r13728146",
+        "label_height": 8,
+        "photos": ["commons-123362544", "commons-106643153"],
+        "description": "The bare north tip of Bryher, cut off from the rest of the island by a narrow gap in the rock. In the Iron Age people made the headland and the hill beside it into a cliff castle, with ramparts 260 m apart. It takes the full force of the Atlantic.",
+        "how": "The rocks are only as sharp as a survey with a height every metre makes them.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["historic-england-list"]}},
+        "view": {"center": [-6.36, 49.965], "zoom": 16.2, "pitch": 68, "bearing": 330}
+      }
+    }
+  ]
+}

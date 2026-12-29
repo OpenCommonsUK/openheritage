@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "barn-cottages-stables",
+  "geometry": {"type": "Point", "coordinates": [-2.40234372, 53.38253096]},
+  "properties": {
+    "name": "Old stables by Barn Cottages",
+    "group": "Buildings",
+    "osm": "w364854010",
+    "listing": ["NHLE 1067905"],
+    "building": "stable",
+    "ele": 23.03,
+    "description": "A small range of stables from the late 1600s or early 1700s, on the yard beside Barn Cottages.",
+    "how": "Walls, eaves and ridge are measured in the [laser survey](environment-agency-lidar). The [front and one end](commons-138075622) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The front and one end are from a photograph, and the back is plain because none shows it"},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.402344, 53.382531], "zoom": 19.6, "pitch": 62, "bearing": 20},
+    "photos": ["commons-138075622"]
+  },
+  "model": {"file": "barn-cottages-stables.scad", "turn": 46.8}
+}

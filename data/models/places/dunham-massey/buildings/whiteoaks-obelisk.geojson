@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "whiteoaks-obelisk",
+  "geometry": {"type": "Point", "coordinates": [-2.40359874, 53.38806098]},
+  "properties": {
+    "name": "Whiteoaks Wood obelisk",
+    "group": "Landscape",
+    "osm": "n5718574706",
+    "listing": ["NHLE 1067939"],
+    "historic": "monument",
+    "start_date": "17XX",
+    "ele": 22.87,
+    "description": "A sandstone needle of the 1700s, now hidden among the trees of Whiteoaks Wood.",
+    "how": "Its place is from OpenStreetMap. Its [shape](commons-145110437) is from a photograph, and its height is a guess, because trees hide it from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "In proportion to its height"},
+      "heights": {"basis": "guess", "note": "Trees hide it from the laser survey"},
+      "details": {"basis": "guess", "note": "Undergrowth hides its foot in the only photograph"},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.403599, 53.388061], "zoom": 20, "pitch": 66, "bearing": 0},
+    "photos": ["commons-145110437"]
+  },
+  "model": {"file": "whiteoaks-obelisk.scad", "turn": 0}
+}

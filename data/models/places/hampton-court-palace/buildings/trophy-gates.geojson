@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "trophy-gates",
+  "geometry": {"type": "Point", "coordinates": [-0.34141635, 51.40457182]},
+  "properties": {
+    "name": "Trophy Gates",
+    "group": "Buildings",
+    "ele": 9.05,
+    "description": "The main way in from Hampton Court Road. A lead lion and unicorn holding shields sit on the two middle piers, with trophies of arms on the outer ones. John Oliver made them for William III, and the arms on the shields were changed for George II.",
+    "how": "From the [laser survey](environment-agency-lidar): the place, the height and the spacing of the piers. From photographs: [the lion and the unicorn](commons-140399420), [the trophies and the lanterns](commons-128849668), and [the gates](commons-182143153).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The sculpture is simplified, and the pattern of the gates is not exact"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "listing": ["NHLE 1065444"],
+    "start_date": "1701",
+    "view": {"center": [-0.34136, 51.404558], "zoom": 18.6, "pitch": 62, "bearing": -80},
+    "photos": ["commons-182143153", "commons-140399420", "commons-128849668", "commons-104046008"]
+  },
+  "model": {"file": "trophy-gates.scad", "turn": 55.4}
+}

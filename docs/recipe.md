@@ -76,7 +76,14 @@ Draw no more than the photographs show. A plain wall is better than windows that
 - The ground on the map is a height every 2 metres, so a mound or a step that is smaller than about 5 metres across nearly disappears. Make it a part of the shape that stands on it.
 - For walls and roofs that matter, fit your sizes to the laser points themselves. They are in `build/downloads/<slug>/laser/`, and `laspy` reads them.
 - `carved-stone` and `carved-red-sandstone` have no joints. Use them for a cross, a font or anything else cut from one block.
-- The position that a photograph gives can be 10 metres out. Don't move the camera by eye until the picture looks right, because that hides mistakes in the model. Find about ten points in the photograph that you know from the survey, such as the corners of a tower, and work out from them where the camera stood, which way it looked and how wide its lens was. If one point is far off when the rest fit, that is what's wrong. At Holy Trinity, this showed a gateway that was turned by 9 degrees.
+- The position that a photograph gives can be 10 metres out. Don't move the camera by eye until the picture looks right, because that hides mistakes in the model. Find about ten points in the photograph that you know from the survey, such as the corners of a tower, and let `python3 -m pipeline stood <place> <building> <photo> <file>` work out from them where the camera stood, which way it looked and how wide its lens was. The file is a .csv like this, with a line for each point. `x`, `y` and `z` are metres in the building's own shape file, and `across` and `down` are pixels from the top left of the photograph in `build/<place>/photos/`:
+
+  ```csv
+  x,y,z,across,down
+  -10.1,-2.6,15.6,127,31
+  ```
+
+  Choose points that are spread over the picture, at different heights and distances. If the position is give or take more than about 3 metres, add points that are much nearer or further away than the rest, because a long lens far away and a short one close by see nearly the same wall. If one point is far off when the rest fit, that is what's wrong, or you have read it wrongly. At Holy Trinity, this showed a gateway that was turned by 9 degrees. `--numbers` leaves out the picture, for while you put the points right. Put the position that it gives in `photos.csv`, so that `beside` stands there too.
 
 If you need a material, a part or a format that doesn't exist, make it in a pull request of its own, and wait for it. That goes for a colour too, if the thing would look wrong at first sight without it.
 

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-hall",
+  "geometry": {"type": "Point", "coordinates": [-0.33778347, 51.40361146]},
+  "properties": {
+    "name": "Great Hall",
+    "group": "Buildings",
+    "building": "palace",
+    "osm": "w519425546",
+    "start_date": "1532/1535",
+    "ele": 9.35,
+    "description": "Henry VIII's hall for feasts and for dining his household, finished in about 1535 and the largest room in the palace. Each of its tall windows stands between two buttresses. The Great Watching Chamber, where the guards controlled the way to the king, is beyond its east end.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From a photograph of [the west end and the north side](commons-135145098), and the [survey printed in 1937](rchme-middlesex-1937): the windows, the buttresses and the pinnacles.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"], "note": "The carving is simplified"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
+    },
+    "view": {"center": [-0.3378569, 51.40362659], "zoom": 18.5, "pitch": 58, "bearing": -25},
+    "photos": ["commons-135145098"]
+  },
+  "model": {"file": "great-hall.scad", "turn": -8.6}
+}

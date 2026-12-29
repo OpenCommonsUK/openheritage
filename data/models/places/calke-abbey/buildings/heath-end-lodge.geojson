@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "heath-end-lodge",
+  "geometry": {"type": "Point", "coordinates": [-1.45151582, 52.79110639]},
+  "properties": {
+    "name": "Heath End Lodge",
+    "group": "Buildings",
+    "osm": "w110533915",
+    "listing": ["NHLE 1203208", "NHLE 1334592"],
+    "building": "gatehouse",
+    "start_date": "1805~",
+    "ele": 97.2,
+    "description": "The lodge at the south gate, built about 1805 to match the one at Ticknall. Beside it, two small stone arches for people on foot stand either side of the drive.",
+    "how": "The plan and the heights are measured from the laser survey. The windows and gateway are drawn from photographs of [the front](commons-116965012) and [the side towards the road](commons-116965275).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-116965012", "commons-116965275"],
+    "view": {"center": [-1.45151582, 52.79110639], "zoom": 20, "pitch": 72, "bearing": -91}
+  },
+  "model": {"file": "heath-end-lodge.scad", "turn": 34}
+}

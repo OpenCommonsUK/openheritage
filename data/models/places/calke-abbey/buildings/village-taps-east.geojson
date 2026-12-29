@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "village-taps-east",
+  "geometry": {"type": "Point", "coordinates": [-1.4703102, 52.8114809]},
+  "properties": {
+    "name": "Village taps at the east end",
+    "listing": ["NHLE 1140126", "NHLE 1140132", "NHLE 1261955"],
+    "ele": 100.0,
+    "description": "Iron taps still stand along the streets of Ticknall, where they once brought the village its water.",
+    "how": "Each place is from [the National Heritage List](historic-england-list). They are drawn like [the one by the Methodist chapel](commons-12737582), which is in a photograph.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "outline": {"basis": "typical"},
+      "heights": {"basis": "typical"},
+      "details": {"basis": "guess", "note": "That all of them are like the one in the photograph, and which way each faces", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-12737582"]
+  },
+  "model": {"file": "village-taps-east.scad", "turn": 0}
+}

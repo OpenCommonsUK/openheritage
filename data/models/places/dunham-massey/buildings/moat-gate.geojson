@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "moat-gate",
+  "geometry": {"type": "Point", "coordinates": [-2.40029641, 53.38334895]},
+  "properties": {
+    "name": "Moat gate",
+    "group": "Gardens",
+    "building": "yes",
+    "ele": 23.3,
+    "description": "Two stone piers with an iron gate between them, where the garden wall meets the moat.",
+    "how": "Places and heights of the piers are from the [laser survey](environment-agency-lidar), and the [gate](commons-139298915) from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.400296, 53.383349], "zoom": 20, "pitch": 66, "bearing": 200},
+    "photos": ["commons-139298915", "commons-168876525"]
+  },
+  "model": {"file": "moat-gate.scad", "turn": 22}
+}

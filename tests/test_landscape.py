@@ -341,7 +341,7 @@ def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(t
     assert east < 190103 and 3 < north - south < 5
 
 
-def _coarse(path, places, ways):
+def _coarse(path, places, ways, **more):
     """What `shelved` makes of a hillside that rises 30 m to the north, with these ways on it."""
     from pipeline.geo import BRITISH
     from pipeline.landscape.osm import Osm
@@ -355,7 +355,20 @@ def _coarse(path, places, ways):
     box = 190000, 780000, 190200, 780100
     nowhere = np.zeros(hillside.shape, bool)
     assert np.array_equal(shelved(hillside, nowhere, Osm(path, BRITISH), box, 1), hillside)  # a survey is left alone
-    return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1)
+    return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1, **more)
+
+
+def test_the_ground_is_banked_up_to_a_railway_bridge_whose_height_is_known(tmp_path):
+    pytest.importorskip("scipy")
+    line = [(5, 50), (100, 50), (150, 50), (195, 50)]
+    ways = [((0, 1), {"railway": "rail"}), ((1, 2), {"railway": "rail", "bridge": "viaduct"}), ((2, 3), {"railway": "rail"})]
+    natural, plain = _coarse(tmp_path / "osm.json", line, ways)
+    _, banked = _coarse(tmp_path / "osm.json", line, ways, bridges=[{"osm": "w2", "height": 25}])
+    assert plain[50, 98] == pytest.approx(natural[50, 98], abs=1)
+    assert banked[50, 98] == pytest.approx(25, abs=0.5)
+    assert banked[50, 20] == pytest.approx(25 - 80 / 50, abs=0.5)  # it falls away gently along the line
+    assert banked[50, 125] == natural[50, 125]  # and not under the middle of the bridge
+
 
 
 def test_a_station_is_level_where_only_a_coarse_map_has_heights(tmp_path):
@@ -365,13 +378,19 @@ def test_a_station_is_level_where_only_a_coarse_map_has_heights(tmp_path):
     platform, house = [(80, 52), (120, 52), (120, 56), (80, 56)], [(90, 64), (110, 64), (110, 69), (90, 69)]
     hillside, cut = _coarse(
         tmp_path / "osm.json",
-        [(0, 50), (200, 50), *platform, *house],
-        [([0, 1], {"railway": "rail"}), ([2, 3, 4, 5, 2], {"railway": "platform"}), ([6, 7, 8, 9, 6], {"building": "yes"})],
+        [(0, 50), (200, 50), *platform, *house, (88, 60), (112, 60)],
+        [
+            ([0, 1], {"railway": "rail"}),
+            ([2, 3, 4, 5, 2], {"railway": "platform"}),
+            ([6, 7, 8, 9, 6], {"building": "yes"}),
+            ([10, 11], {"railway": "rail"}),
+        ],
     )
     rails = cut[49, 100]
     assert np.ptp(cut[48:52, 100]) < 0.1 < np.ptp(hillside[48:52, 100])
     assert cut[45, 100] == pytest.approx(rails + PLATFORM, abs=0.1)
     assert cut[33, 100] == pytest.approx(rails, abs=0.1)  # the building in the yard behind it
+    assert cut[39, 100] == pytest.approx(rails, abs=0.1)  # and a siding there
     assert np.array_equal(cut[:5], hillside[:5]) and np.array_equal(cut[-5:], hillside[-5:])
 
 
@@ -694,6 +713,22 @@ def test_water_that_is_only_a_line_has_a_width(tmp_path):
     assert pond.area == 2000 and pond.intersection(beside).area < 1e-6 and beside.area < alone.area
 
 
+def test_a_lake_goes_on_under_a_pier_that_its_shore_is_drawn_round(tmp_path):
+    from pipeline.landscape.osm import Osm
+
+    shore = [(0, 0), (49, 0), (49, 20), (52, 20), (52, 0), (100, 0), (100, 60), (0, 60)]
+    points = [*shore, (50.5, -5), (50.5, 20)]
+    nodes = [{"type": "node", "id": n, "lon": x, "lat": y} for n, (x, y) in enumerate(points)]
+    lake = {"type": "way", "id": 1, "nodes": [*range(8), 0], "tags": {"natural": "water"}}
+    pier = {"type": "way", "id": 2, "nodes": [8, 9], "tags": {"man_made": "pier"}}
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [*nodes, lake, pier]}))
+    osm = Osm(path, SimpleNamespace(to_grid=lambda points: np.array(points, float)))
+    (found,) = osm.drawn_water({"water": ["w1"]}, (-10, -10, 110, 110))
+    assert osm.area("w1").area == 5940 and 5999 < found.area < 6012  # and hardly any of the land
+    assert found.equals(osm.water()["w1"])
+
+
 def test_shade_falls_away_from_the_sun():
     from pipeline.landscape.tiles import SHADY, skyline
 
@@ -728,6 +763,16 @@ def test_a_wall_of_sea_is_found(coast):
     metres, (x, y) = found["The sea is too high"]
     assert metres == 93 and x > 800 and y < 400
     assert "There is a wall that can't be seen from space" in found
+
+
+def test_a_sharp_summit_that_is_blunt_from_space_is_not_a_jump(coast):
+    jumps, _, _ = coast
+    ground, space = np.full((500, 500), 500, "f4"), np.full((350, 350), 500, "f4")
+    space[170:180, 170:173], ground[:, :150] = 200, 200  # a valley beside the summit
+    for higher, wrong in ((45, False), (70, True)):  # a climb of 300 m allows 60
+        ground[200:300, 150:200] = 500 + higher
+        found = [what for what, _, _ in jumps.find(ground, space, (0, 0, 1000, 1000))]
+        assert ("The ground is higher than it is from space" in found) == wrong
 
 
 def test_a_pit_and_a_step_between_two_files_are_found(coast):
@@ -881,6 +926,21 @@ def test_mistakes_in_woods(tmp_path, edit, words):
     report = Report()
     check_woods(pretend, report)
     assert words in "\n".join(report.problems) if words else not report.problems
+
+
+def test_rock_shows_on_a_steep_rough_hillside_and_not_on_level_ground_or_roads():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import ground
+
+    height = np.tile(np.maximum(np.arange(200) - 100, 0) * 0.9, (120, 1)).astype("f4")  # level, and then 42 degrees
+    green, none = np.full((3, 120, 200), 0.4, "f4"), np.zeros((120, 200), "f4")
+    green[0] = 0.3
+    road = none.copy()
+    road[50:60] = 1
+    painted, lumps = ground.rough(green, height, none, none, "schist", road, 1)
+    redder = painted[0] / painted[1] > 0.9
+    assert redder[:50, 130:].mean() > 0.4 and lumps[:50, 130:].std() > 5 * lumps[:50, :80].std()
+    assert lumps[:, :80].max() < 0.3 and painted[:, 52:58] == pytest.approx(green[:, 52:58])
 
 
 def test_the_seasons_of_a_town_are_not_read_from_its_roofs_and_shadows():

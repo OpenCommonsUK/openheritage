@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "princess-of-wales-conservatory",
+  "geometry": {"type": "Point", "coordinates": [-0.29065216, 51.48157369]},
+  "properties": {
+    "name": "Princess of Wales Conservatory",
+    "group": "Buildings",
+    "osm": "w4805797",
+    "building": "greenhouse",
+    "architect": "Gordon Wilson",
+    "wikidata": "Q126428116",
+    "start_date": "1987",
+    "ele": 6.96,
+    "description": "A cascade of glass roofs, much of it below ground level. Diana, Princess of Wales, opened it in 1987, and it is named after Princess Augusta, who began the garden.",
+    "how": "Every ridge and slope is measured from laser surveys, and the walls are from OpenStreetMap. The spacing of the glazing bars is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The spacing of the glazing bars"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-141748114"],
+    "view": {"center": [-0.29062306, 51.48157776], "zoom": 17.3, "pitch": 60, "bearing": -60}
+  },
+  "model": {"file": "princess-of-wales-conservatory.scad", "turn": 74.77}
+}

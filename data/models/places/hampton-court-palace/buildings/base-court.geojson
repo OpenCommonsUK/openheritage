@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "base-court",
+  "geometry": {"type": "Point", "coordinates": [-0.33846258, 51.40347841]},
+  "properties": {
+    "name": "Base Court",
+    "group": "Buildings",
+    "building": "palace",
+    "osm": "r21104",
+    "listing": ["NHLE 1193127"],
+    "start_date": "1514~",
+    "ele": 9.35,
+    "description": "The wide first courtyard, where Wolsey's guests had their lodgings, with two floors of rooms round all four sides.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From photographs: [the windows, the doors and the brick of the east side](commons-138130275).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"], "note": "Some windows are placed by eye"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]}
+    },
+    "view": {"center": [-0.33846565, 51.40349133], "zoom": 18, "pitch": 58, "bearing": 80},
+    "photos": ["commons-138130275"]
+  },
+  "model": {"file": "base-court.scad", "turn": -8.6}
+}

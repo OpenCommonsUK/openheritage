@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "flowerpot-gate-walls",
+  "geometry": {"type": "Point", "coordinates": [-0.33536413, 51.40635339]},
+  "properties": {
+    "name": "Walls beside the Flowerpot Gate",
+    "ele": 9.4,
+    "description": "The garden wall that runs up to the gate on both sides, in old brick with a stone coping.",
+    "how": "From the [laser survey](environment-agency-lidar): the line and the height. From a photograph: [the brick](commons-137358225).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The figures are simplified"}
+    }
+  },
+  "model": {"file": "flowerpot-gate-walls.scad", "turn": -9.6}
+}

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "round-house",
+  "geometry": {"type": "Point", "coordinates": [-1.45736392, 52.80155563]},
+  "properties": {
+    "name": "The Round House",
+    "group": "Buildings",
+    "osm": "w171630959",
+    "listing": ["NHLE 1376658"],
+    "building": "barn",
+    "start_date": "18XX",
+    "ele": 97.3,
+    "description": "A shelter for animals with twelve sides, a stone column at each corner and a pointed slate roof, from the middle of the 19th century.",
+    "how": "The plan and the heights are measured from the laser survey. The [walls and columns](commons-103779248) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The sides that the photograph does not show", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-103779248"],
+    "view": {"center": [-1.45736392, 52.80155563], "zoom": 19.4, "pitch": 62, "bearing": 0}
+  },
+  "model": {"file": "round-house.scad", "turn": 0}
+}

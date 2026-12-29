@@ -159,11 +159,11 @@ header .search input::placeholder {
 }
 header .search button {
   padding: 0.35rem 0.9rem;
-  background: rgb(255 255 255 / 0.2);
+  background: rgb(255 255 255 / 0.14);
   font-size: 1rem;
 }
 header .search button:hover {
-  background: rgb(255 255 255 / 0.35);
+  background: rgb(0 0 0 / 0.2);
 }
 .lede {
   margin: 0 0 1rem;
@@ -298,6 +298,9 @@ h1 .site-icon {
 }
 .invite p {
   margin: 0.4rem 0 0;
+}
+.under-invite {
+  margin: 0.75rem 0 0;
 }
 /* Lists of places */
 .places li {
@@ -460,9 +463,32 @@ h1 .site-icon {
   margin: 1.5rem 0 0.4rem;
   font-size: var(--text-lg);
 }
-.contribute ol {
-  margin: 0 0 0.8rem;
-  padding-left: 1.4rem;
+.contribute .steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.contribute .steps > li {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding-left: 2.75rem;
+  counter-increment: step;
+}
+.contribute .steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 1.9rem;
+  line-height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-accent-bg);
+  font-weight: 600;
+  text-align: center;
+}
+.contribute .steps h3 {
+  margin: 0 0 0.4rem;
+  line-height: 1.9rem;
 }
 @media (max-width: 760px) {
   header .search {
@@ -618,6 +644,19 @@ footer {
 .files .size {
   color: var(--color-muted);
 }
+/* The padding makes it easier to tap, and the margin keeps the comma after it close */
+.flat {
+  margin: 0 -0.25rem;
+  padding: 0.25rem;
+}
+.flat img,
+.reference p > img {
+  vertical-align: -0.15em;
+}
+.ways .flat {
+  margin: 0;
+  padding-inline: 0;
+}
 .code {
   position: relative;
   margin: 0 0 1rem;
@@ -747,6 +786,48 @@ footer {
   }
   .code:not(.wrap):has(.copy:not([hidden])) pre {
     padding-top: 2rem;
+  }
+}
+/* Who has contributed */
+.contributors .num {
+  text-align: right;
+}
+.contributors .num:first-child {
+  width: 2.5rem;
+  text-align: left;
+}
+.contributors .who {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.contributors img {
+  display: block;
+  border-radius: 50%;
+}
+.contributors p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .contributors th,
+  .contributors td {
+    padding-inline: 0.35rem;
+  }
+  .contributors .num:first-child {
+    width: 1.25rem;
+    padding-left: 0;
+  }
+  .contributors .num:last-child {
+    padding-right: 0;
+  }
+  .contributors .who {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .contributors img {
+    width: 32px;
+    height: 32px;
   }
 }
 /* What changed in a place's model */

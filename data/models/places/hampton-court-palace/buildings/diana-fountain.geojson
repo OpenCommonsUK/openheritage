@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "diana-fountain",
+  "geometry": {"type": "Point", "coordinates": [-0.33616572, 51.40991825]},
+  "properties": {
+    "name": "Diana Fountain",
+    "group": "Gardens",
+    "osm": "w895171595;n16960853",
+    "listing": ["NHLE 1080871"],
+    "wikidata": "Q5271155",
+    "ele": 9.5,
+    "start_date": "163X",
+    "events": [{"date": "1713", "what": "moved", "sources": ["wikipedia"]}],
+    "description": "A gilded figure high above a round pool in Bushy Park, with bronze boys, sea nymphs and dolphins below. Charles I had the bronzes made for Henrietta Maria's garden at Somerset House. They later stood in the Privy Garden here, and were set up in the park in 1713. She is called Diana, but was listed as Arethusa, a water nymph, in 1659.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. From photographs: [the stone base and the figures](commons-10610173), and [the gilding](commons-94298227).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The heights between the water and the top come from photographs"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The figures and the carving are simplified"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "The bronzes. The top of the stone base is from about 1690"}
+    },
+    "photos": ["commons-137302451", "commons-57513280", "commons-10610173", "commons-94298227"],
+    "view": {"center": [-0.33616572, 51.40991825], "zoom": 18.6, "pitch": 66, "bearing": 5}
+  },
+  "model": {"file": "diana-fountain.scad", "turn": -1.7}
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "home-farmhouse",
+  "geometry": {"type": "Point", "coordinates": [-1.45012767, 52.79772526]},
+  "properties": {
+    "name": "Home Farmhouse",
+    "osm": "w171563231",
+    "building": "farm",
+    "ele": 96.36,
+    "description": "The brick farmhouse in the park has a tall chimney standing against its south wall.",
+    "how": "The plan and the heights are measured from the laser survey. The [south and west sides](commons-116966206) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The north and east sides, and the lower range at the back. The rest is from a photograph",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-116966206"]
+  },
+  "model": {"file": "home-farmhouse.scad", "turn": 5}
+}

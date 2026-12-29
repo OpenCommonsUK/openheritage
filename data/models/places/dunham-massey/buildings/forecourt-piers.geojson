@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-piers",
+  "geometry": {"type": "Point", "coordinates": [-2.39932231, 53.38193167]},
+  "properties": {
+    "name": "Forecourt piers and posts",
+    "group": "Buildings",
+    "osm": "n11279248204;n11279248205",
+    "listing": ["NHLE 1067904"],
+    "building": "yes",
+    "ele": 24.3,
+    "description": "Two low stone piers where the drive comes into the forecourt, with a line of stone posts and chains on both sides.",
+    "how": "The piers' places and heights are from the [laser survey](environment-agency-lidar). The [piers, posts and chains](commons-139299138) are drawn from a photograph, and how far apart the posts are is a guess from it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings"]}
+    },
+    "view": {"center": [-2.399322, 53.381932], "zoom": 19, "pitch": 66, "bearing": 0},
+    "photos": ["commons-139299138"]
+  },
+  "model": {
+    "file": "forecourt-piers.scad",
+    "turn": 23.3,
+    "parts": [
+      {"id": "piers", "name": "Piers"},
+      {
+        "id": "posts",
+        "name": "Posts and chains",
+        "evidence": {"position": {"basis": "guess", "note": "The line is drawn from one lion pier to the other. How many posts there are is a guess"}}
+      }
+    ]
+  }
+}

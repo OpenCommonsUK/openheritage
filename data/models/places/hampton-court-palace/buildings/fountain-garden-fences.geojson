@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fountain-garden-fences",
+  "geometry": {"type": "Point", "coordinates": [-0.33322073, 51.4064719]},
+  "properties": {
+    "name": "Fences north of the Great Fountain Garden",
+    "ele": 9.35,
+    "description": "Iron fences and a short piece of brick wall on the north side of the gardens.",
+    "how": "From OpenStreetMap: the lines. From the [laser survey](environment-agency-lidar): the ground and the heights. From photographs: the brick.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Doorways and buttresses are left out"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "osm": "w350164344;w3991530;w848064841;w848064844"
+  },
+  "model": {"file": "fountain-garden-fences.scad", "turn": -8.6}
+}

@@ -22,14 +22,16 @@ A map that somebody already has open could still mix the two until they reload i
 | A place's files, its line in `data/places.geojson` or its part of `data/history.json` | That place |
 | Its gardens, rocks, walks, area, settings or measured buildings, or the shape or position of a building | Its ground and trees too |
 | Which photographs it has | Its photographs too |
-| A shared material or part | The places whose files, or the code that draws, have its name in them. A new one affects none |
-| The shape library, a plant, or the code that `build` uses | The models of **every place** |
+| A shared material, part or plant | The places whose files, or the code that draws, have its name in them, and those where the plant grows. A new one affects none |
+| The shape library, or the code that `build` uses | The models of **every place** |
 | The code in `pipeline/landscape/` | Nothing by itself. See below |
 | Anything else, such as the preview, the check or a schema | Nothing |
 
 Building the models of every place is shared out between up to ten computers. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
 
-A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's from the start. The check also opens the map of each place in a browser, or of every place if something that they share is different. It does so twice: with the files that are public now, because the site's code goes live before any place is built again, and with models that it has just built. [pipeline/opens.py](../pipeline/opens.py) does this, and its pictures are kept with the run for a week.
+A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's ground and trees from the start, or its photographs if that is the code that changed.
+
+The check also opens maps in a browser, to see that they still work and that the buildings are drawn. It opens each place whose own files are different, with models that it has just built. If the code that draws the map, or something else that every map is drawn with, is different, it also opens up to five others. They are chosen so that between them they have every kind of thing that the map draws, such as a coast, a town, gardens and former buildings, and the place with the most to draw is always one of them. If the code is different, each is opened a second time with the files that are public now, because that code goes live before any place is built again. [pipeline/opens.py](../pipeline/opens.py) does this, and its pictures are kept with the run for a week. A change to only the other pages of the site opens none. To open every place, run `python3 -m pipeline opens`.
 
 ### After a change to the code that makes landscapes
 
@@ -47,10 +49,20 @@ If a run says that a place was sent but visitors don't get it, the files are on 
 
 `openheritage.uk/place/<slug>/history` lists every change to a place's model, and the same address with `.json` after it has the data. Nobody keeps it by hand. Each time a place is published, [pipeline/history.py](../pipeline/history.py) looks in git for what was merged since the last time and adds it:
 
-- **A pull request that changed the place's files** says what is under "For its history page" in it, or its title if that is empty. Its screenshots are copied to `place/<slug>/history/`, because GitHub doesn't promise to keep them. Without any, the picture for the front page is used, if the same pull request made a new one.
+- **A pull request that changed the place's files** says what is under "For its history page" in it, or its title if that is empty. If it says "Nothing.", or "Nothing that a visitor can see is different.", it is left out. Its screenshots are copied to `place/<slug>/history/`, because GitHub doesn't promise to keep them. Without any, the picture for the front page is used, if the same pull request made a new one.
 - **A change to something shared**, such as a material, is only listed if the models, or the ground and trees, came out different.
 
 What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. Leave out what nobody could see on the map.
+
+## The contributors
+
+`openheritage.uk/contributors` ranks people by the places they added, then by their changes, and the same address with `.json` after it has the data. Nobody keeps it by hand. [pipeline/contributors.py](../pipeline/contributors.py) works it out from the start whenever the lists are sent, which is after each merge that publishes something and once a day:
+
+- **A place** counts for whoever sent the pull request that added its `place.json`.
+- **A change** is any pull request that was merged into `main`, also one that is only about the site. Commits without one don't count.
+- **Bots** are left out, and so are the accounts in `AGENTS`, which GitHub counts as people.
+
+It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.
 
 ## Undo a change
 
@@ -82,10 +94,11 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 
 - **Files in `site/`** are served as they are.
 - **[worker/index.js](../worker/index.js)** answers for everything else: the page of each place with a model, with its name and description filled in, and the [data files](data.md).
+- **[worker/inside.js](../worker/inside.js)** puts the list of what is in a place in its page, for search engines, agents and anyone whose map doesn't load. The map's script then draws the same list with pictures. The words of both come from [site/js/guide.js](../site/js/guide.js).
 - **[worker/pages.js](../worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson` and `organisations.json`, so a change to either list shows within about ten minutes of being published.
 - **`site/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it.
 - **`site/img/share/`** can hold a picture for links to a place that are shared in messages and on social media, 1200 by 630 pixels, as `<slug>.jpg`. A place without one uses `openheritage.jpg`.
-- **Scripts and styles** are at an address with a version in it, such as `/v/3b9eb4646880/js/main.js`, which browsers keep for a year. [worker/version.mjs](../worker/version.mjs) makes the version from what is in the files, so it only changes when one of them does. Only the version that is live is there. A deploy takes a few seconds to reach all of Cloudflare, so a page can ask for a version that isn't there yet, or has gone. It then loads itself again until the two match, so nobody gets some old files and some new ones.
+- **Scripts and styles** are at an address with a version in it, such as `/v/3b9eb4646880/js/main.js`, which browsers keep for a year. [worker/version.mjs](../worker/version.mjs) makes the version from what is in the files, so it only changes when one of them does. Only the version that is live is there. A deploy takes a few seconds to reach all of Cloudflare, so a page can ask for a version that isn't there yet, or has gone. [site/reload.js](../site/reload.js) then loads the page again until the two match, so nobody gets some old files and some new ones.
 - **Safety headers**, such as the one that stops other sites from showing ours in a frame, are in `worker/index.js` and again in `site/_headers`, for the files that are served as they are. They turn off the camera, the microphone and the visitor's location. If the map ever needs one of those, change it in both.
 - **[site/llms.txt](../site/llms.txt)** tells AI assistants what is here. Change it when an address on [the page about the data](https://openheritage.uk/data) changes. `/.well-known/security.txt` comes from the Worker and lasts a year from the last deploy.
 - **files.openheritage.uk** is the `openheritage-builds` bucket itself. The map loads its big files from there, and Cloudflare keeps copies for an hour.
@@ -93,7 +106,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
 
 ```sh
-for list in places.geojson organisations.json; do
+for list in places.geojson organisations.json contributors.json; do
   curl -s --compressed "https://openheritage.uk/$list" -o "/tmp/$list"
   npx wrangler r2 object put --local "openheritage-builds/$list" --file "/tmp/$list"
 done

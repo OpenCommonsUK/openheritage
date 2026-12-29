@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gardeners-tunnel",
+  "geometry": {"type": "Point", "coordinates": [-1.45180177, 52.80000463]},
+  "properties": {
+    "name": "Gardeners' tunnel and ha-ha",
+    "group": "Buildings",
+    "osm": "w171689846",
+    "ele": 86.3,
+    "description": "Gardeners went this way under the trees, between the walled gardens and the park. This is its mouth in the park. The wall goes on as a ha-ha, a sunk wall that kept the deer out of the gardens without spoiling the view.",
+    "how": "The plan and the heights are measured from the laser survey. The [arch and the stone wall beside it](commons-134676621) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The wall to the right of the arch, which ivy hides. The rest is from a photograph",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-134676621"],
+    "view": {"center": [-1.45180177, 52.80000463], "zoom": 21, "pitch": 76, "bearing": 215}
+  },
+  "model": {"file": "gardeners-tunnel.scad", "turn": 122.7}
+}

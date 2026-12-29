@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tijou-screens",
+  "geometry": {"type": "Point", "coordinates": [-0.33759879, 51.4011397]},
+  "properties": {
+    "name": "Tijou Screens",
+    "group": "Gardens",
+    "ele": 7.15,
+    "description": "Twelve panels of wrought iron at the river end of the Privy Garden, made for William III by the French smith Jean Tijou, with gilded masks, leaves and the emblems of the kingdoms. A statue of Apollo faces them.",
+    "how": "From the [laser survey](environment-agency-lidar): the line, the length and the height. From a photograph: [the pattern of the panels](commons-110270544), and [the mask and the garlands](commons-114375331).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The ironwork is much simplified"},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "listing": ["NHLE 1065441"],
+    "start_date": "1690~",
+    "view": {"center": [-0.337491, 51.401031], "zoom": 18.6, "pitch": 62, "bearing": 170},
+    "photos": ["commons-114375331", "commons-110270544"]
+  },
+  "model": {"file": "tijou-screens.scad", "turn": -8.3}
+}

@@ -1,0 +1,188 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "flower-garden",
+      "geometry": {"type": "Point", "coordinates": [-1.4521573, 52.79909203]},
+      "properties": {
+        "name": "Flower garden",
+        "group": "Gardens",
+        "osm": "w25786865",
+        "start_date": "1773/1777",
+        "description": "A small lawn with a loop of gravel path round it and about twenty beds cut in the grass, in the pattern of the 1850s. It had grown over by the 1980s, and the beds were put back. In spring the old tiered shelves in the corner, the auricula theatre, hold pots of auriculas.",
+        "how": "The lawn, path and beds are traced from the laser survey. The shrubs are where it found them, and the flowers are typical bedding, after [a photograph of the beds](commons-164510416).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "details": {"basis": "guess", "note": "What grows in each bed", "sources": ["derbyshire-her", "parks-and-gardens-uk"]},
+          "start_date": {"basis": "recorded", "sources": ["derbyshire-her", "parks-and-gardens-uk"]},
+          "description": {"basis": "recorded", "sources": ["derbyshire-her", "parks-and-gardens-uk"]}
+        },
+        "photos": ["commons-171669461", "commons-164510416"],
+        "label_height": 3,
+        "view": {"center": [-1.4521573, 52.79909203], "zoom": 19.3, "pitch": 58, "bearing": -10},
+        "ground_view": {"center": [-1.45218865, 52.79895733], "zoom": 20.3, "pitch": 80, "bearing": 5}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "physic-garden",
+      "geometry": {"type": "Point", "coordinates": [-1.45126653, 52.79915985]},
+      "properties": {
+        "name": "Physic garden",
+        "group": "Gardens",
+        "osm": "w25786870",
+        "start_date": "1773/1777",
+        "description": "Once the garden for medicinal herbs, and now the working kitchen garden. Old kinds of vegetables, herbs, fruit and dahlias grow in plots between straight gravel paths, with glasshouses and frames along the walls.",
+        "how": "The plots, grass and paths are traced from the laser survey and OpenStreetMap. What grows in each plot is a guess, because the crops move every year.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "details": {"basis": "guess", "note": "What grows in each plot", "sources": ["derbyshire-her", "parks-and-gardens-uk"]},
+          "start_date": {"basis": "recorded", "sources": ["derbyshire-her", "parks-and-gardens-uk"]},
+          "description": {"basis": "recorded", "sources": ["derbyshire-her", "parks-and-gardens-uk", "wikipedia"]}
+        },
+        "label_height": 3,
+        "view": {"center": [-1.45126653, 52.79915985], "zoom": 18.8, "pitch": 60, "bearing": -10},
+        "ground_view": {"center": [-1.45123856, 52.79902487], "zoom": 20.2, "pitch": 80, "bearing": 0}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "upper-kitchen-garden",
+      "geometry": {"type": "Point", "coordinates": [-1.45155779, 52.79840607]},
+      "properties": {
+        "name": "Upper kitchen garden",
+        "group": "Gardens",
+        "osm": "w431216730;w171632021",
+        "start_date": "1773/1777",
+        "description": "High walls still go all the way round the biggest of the three walled gardens, which fed the house. Inside them it is a grassy paddock now.",
+        "how": "The walls are measured by laser.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+          "start_date": {"basis": "recorded", "sources": ["derbyshire-her", "parks-and-gardens-uk"]},
+          "description": {"basis": "recorded", "sources": ["derbyshire-her", "parks-and-gardens-uk"]}
+        },
+        "label_height": 3,
+        "view": {"center": [-1.45155779, 52.79840607], "zoom": 17.9, "pitch": 60, "bearing": -10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lime-avenue",
+      "geometry": {"type": "Point", "coordinates": [-1.47308136, 52.80929081]},
+      "properties": {
+        "name": "Lime avenue",
+        "group": "Landscape",
+        "osm": "w1588367290",
+        "start_date": "1846",
+        "description": "Two rows of limes, planted in 1846, line the drive from the Ticknall lodge. The old tramway passes underneath it in a tunnel.",
+        "how": "Every tree is one that the laser found, at its measured height. A photograph shows [the drive between them](commons-134468690).",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["ticknall-conservation-area"]}
+        },
+        "label_height": 22,
+        "view": {"center": [-1.47308136, 52.80929081], "zoom": 17, "pitch": 66, "bearing": 170},
+        "photos": ["commons-13466591", "commons-134468690"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "deer-park",
+      "geometry": {"type": "Point", "coordinates": [-1.45913626, 52.80325012]},
+      "properties": {
+        "name": "Deer park and ancient trees",
+        "group": "Landscape",
+        "description": "Red and fallow deer graze under oaks that were old before the house was built. The dead and hollow wood is home to rare beetles, and the park has been a national nature reserve since 2006.",
+        "how": "Every tree is one that the laser found, at its measured height. Which kind it is comes mostly from maps of the woods.",
+        "evidence": {
+          "position": {"basis": "guess", "note": "A point near the middle of the park"},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "limeyards-walk", "ancient-trees-walk"]}
+        },
+        "label_height": 20,
+        "view": {"center": [-1.45913626, 52.80325012], "zoom": 16.2, "pitch": 66, "bearing": 20},
+        "photos": ["commons-136613276"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "old-man-of-calke",
+      "geometry": {"type": "Point", "coordinates": [-1.46296025, 52.80228757]},
+      "properties": {
+        "name": "Old Man of Calke",
+        "group": "Landscape",
+        "description": "An oak thought to be more than a thousand years old, and about 10 m round its trunk.",
+        "how": "The tree is where the laser found it, at its measured height. Its hollow trunk is not drawn.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "ancient-trees-walk"]}
+        },
+        "label_height": 11,
+        "view": {"center": [-1.46296025, 52.80228757], "zoom": 18.6, "pitch": 66, "bearing": -30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ponds",
+      "geometry": {"type": "Point", "coordinates": [-1.455042, 52.803078]},
+      "properties": {
+        "name": "The ponds",
+        "group": "Landscape",
+        "osm": "w30861401;w493291938;w30861404;w30861407;w30861390",
+        "description": "A chain of ponds was made in the valley below the house in the 18th century, one below the other. Their banks are planted with horse chestnuts.",
+        "how": "The outlines are from OpenStreetMap and the height of the water is from the laser survey.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
+        },
+        "label_height": 3,
+        "view": {"center": [-1.455042, 52.803078], "zoom": 16.6, "pitch": 62, "bearing": 15},
+        "photos": ["commons-137011586"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "limeyards",
+      "geometry": {"type": "Point", "coordinates": [-1.46973474, 52.80999506]},
+      "properties": {
+        "name": "Limeyards",
+        "group": "Landscape",
+        "osm": "w324090958",
+        "description": "Limestone was dug and burnt here for centuries. The quarries have filled with trees and water, and paths wind between the old pits and the ruins of the kilns. Thousands of common spotted orchids flower here in early summer.",
+        "how": "The pits and spoil heaps are in the ground as the laser measured it. The ruined kilns are not drawn.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["ticknall-conservation-area", "wikipedia", "limeyards-walk"]}
+        },
+        "label_height": 12,
+        "view": {"center": [-1.46973474, 52.80999506], "zoom": 16.6, "pitch": 60, "bearing": 0}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ticknall",
+      "geometry": {"type": "Point", "coordinates": [-1.48084901, 52.81107801]},
+      "properties": {
+        "name": "Ticknall",
+        "group": "Landscape",
+        "description": "Most of this village belonged to the Calke estate until late in the 20th century. Brick and stone cottages stand along two long streets, with three pubs, and green iron water taps put in by the estate about 1914.",
+        "how": "Each house is measured by laser, with an outline from OpenStreetMap or Ordnance Survey. The windows and doors are typical ones.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "ticknall-conservation-area"]}
+        },
+        "label_height": 14,
+        "view": {"center": [-1.48084901, 52.81107801], "zoom": 16.7, "pitch": 60, "bearing": 20}
+      }
+    }
+  ]
+}

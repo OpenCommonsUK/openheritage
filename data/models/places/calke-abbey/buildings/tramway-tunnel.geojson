@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tramway-tunnel",
+  "geometry": {"type": "Point", "coordinates": [-1.47306224, 52.81013933]},
+  "properties": {
+    "name": "Tramway tunnel",
+    "group": "Buildings",
+    "listing": ["NHLE 1007029"],
+    "ele": 104.75,
+    "description": "Horses pulled wagons of lime through this tunnel, which goes under the drive to the house. It is 138 yards long, and the Tramway Trail goes through it.",
+    "how": "The plan and the heights are measured from the laser survey. The [arch at the east end](commons-76723957) is drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The ends of the walls beside the cutting. The mouth stands two metres further out than it should, because the map's ground would hide it. The rest is from a photograph",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-76723957", "commons-151966419"],
+    "view": {"center": [-1.47306224, 52.81013933], "zoom": 21, "pitch": 80, "bearing": -88}
+  },
+  "model": {"file": "tramway-tunnel.scad", "turn": 90, "holds_ground": true}
+}

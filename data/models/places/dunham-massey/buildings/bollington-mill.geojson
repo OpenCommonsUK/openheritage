@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bollington-mill",
+  "geometry": {"type": "Point", "coordinates": [-2.40692986, 53.38009389]},
+  "properties": {
+    "name": "Bollington Mill",
+    "group": "Landscape",
+    "osm": "w558843352",
+    "listing": ["NHLE 1121942"],
+    "building": "yes",
+    "start_date": "186X",
+    "ele": 17.1,
+    "description": "A corn mill of the 1860s, five storeys high, beside the River Bollin. The river turned its wheel. The public path from Little Bollington to the park goes past it.",
+    "how": "Walls, eaves and ridges are measured in the [laser survey](environment-agency-lidar). The [mill, its white range and the walkway](commons-63752411) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The number of windows and doors, and what they are like, are in the [listing](historic-england-list). Their sizes are judged from [a photograph](commons-63752411) of one side, and the other sides are a guess"
+      },
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.40693, 53.380094], "zoom": 18.4, "pitch": 62, "bearing": -20},
+    "photos": ["commons-63752411"]
+  },
+  "model": {
+    "file": "bollington-mill.scad",
+    "turn": -62,
+    "parts": [
+      {"id": "mill", "name": "Mill"},
+      {"id": "ranges", "name": "Side ranges", "evidence": {"details": {"basis": "guess", "note": "Nothing we have says where their windows are"}}}
+    ]
+  }
+}

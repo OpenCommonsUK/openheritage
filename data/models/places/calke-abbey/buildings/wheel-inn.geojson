@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wheel-inn",
+  "geometry": {"type": "Point", "coordinates": [-1.47655039, 52.81198504]},
+  "properties": {
+    "name": "The Wheel Inn",
+    "osm": "w554713812",
+    "building": "pub",
+    "ele": 97.11,
+    "description": "The Wheel Inn stands three storeys high beside Main Street, with a cream front and brick gables.",
+    "how": "The plan and the heights are measured from the laser survey. The [front and the west gable](commons-107356309) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back and the wing. The front and the west gable are from a photograph", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-107356309"]
+  },
+  "model": {"file": "wheel-inn.scad", "turn": 3.5}
+}

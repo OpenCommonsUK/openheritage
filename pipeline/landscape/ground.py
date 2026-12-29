@@ -45,6 +45,8 @@ VIVID = 1.5  # how much stronger colours are close to the ground than in a photo
 FADE = 12  # metres over which a photograph runs into the painted ground
 DRY = 2  # metres above the sea, and so above the waves
 WET_ROCK = 0.62  # how light rock and sand that waves wash over are, next to the same when dry
+CRAGGY = 20, 44  # degrees of slope at which a rough hillside begins to show rock, and at which most of it is rock
+RUSHES, HEATHER = "#a39358", "#5d5638"  # the colours in the grass of a rough hillside, from summer photographs
 SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.90], [0.52, 0.58, 0.68]))
 
 
@@ -73,7 +75,11 @@ def run(job):
         if name == "core" and job.place.rocks:
             np.save(job.work / "core-plain.npy", as_bytes(painted))  # the rocks step gives each stone its colour from this
         crowns = smooth_canopy(survey["canopy"])
-        lit = _lit(painted, survey, crowns, water, size, job.settings["sun"])
+        shape = survey
+        if rock := job.settings.get("crags"):
+            painted, lumps = rough(painted, survey["ground"], wood, water, rock, _roads(laid, osm, box, size), size)
+            shape = survey | {"ground": survey["ground"] + lumps}
+        lit = _lit(painted, shape, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
         if name == "whole" and cliffs.of(job.place):  # the map draws a cliff as rock and earth, and mixes them itself
             light, stone = lit / np.maximum(painted, 1e-3), cliffs.stone(job.place, earth, box, size)
@@ -84,6 +90,45 @@ def run(job):
     for garden in gardens.of(job.place):
         picture, shown = garden.paint(job, lit, survey["brightness"])
         np.savez(job.work / f"garden-{garden.name}.npz", picture=as_bytes(picture), shown=as_bytes(shown))
+
+
+def rough(picture, ground, wood, water, rock, kept, size):
+    """The ground of a rough hillside, and how far its lumps stand out of it in metres, for the light.
+
+    From space, a hillside of crags, rushes and heather is one soft green. Rock is drawn where it is steep, broken up at
+    random, and the grass is as patchy as in photographs. So where each crag and patch is, is a guess.
+    """
+    shape = ground.shape
+    down, right = np.gradient(ndimage.gaussian_filter(ground, 4 / size), size)
+    slope = np.degrees(np.arctan(np.hypot(down, right)))
+    red, green, _ = picture
+    bare = ((red / np.maximum(green, 1e-3) - 0.92) / 0.14).clip(0, 1)  # what looks less green from space
+    large, middling, small = (noise(shape, blur / size, seed) for blur, seed in ((14, 11), (5, 12), (1.7, 13)))
+    steep = (slope - CRAGGY[0]) / (CRAGGY[1] - CRAGGY[0])
+    shown = (1.6 * steep + 0.35 * bare + 0.34 * large + 0.24 * middling + 0.1 * small - 0.55) * 1.8
+    open_ground = (1 - wood) * (1 - water) * (1 - kept)
+    shown = np.where(steep > 0, shown, 0).clip(0, 1) * open_ground
+    # A thin cloud or its shadow in one picture leaves pink and green stains, so its hues are drawn in towards the usual one.
+    bright = np.maximum(picture.mean(0), 1e-3)
+    hue, open_hill = picture / bright, (open_ground > 0.9) & (slope > CRAGGY[0] / 2)
+    usual = np.median(hue[:, open_hill][:, ::50], 1)[:, None, None] if open_hill.any() else hue
+    drawn_in = 0.65 * open_ground
+    picture = bright * (hue * (1 - drawn_in) + usual * drawn_in)
+    patches = 0.45 * large + 0.55 * middling + 0.45 * small
+    grass = picture * (1 + 0.07 * patches * open_ground)
+    for tone, much in ((RUSHES, 0.34 * (patches - 0.3).clip(0, 1)), (HEATHER, 0.42 * (-patches - 0.4).clip(0, 1))):
+        much = much * open_ground
+        grass = grass * (1 - much) + colour(tone) * much
+    stone = colour(cliffs.COLOURS[rock]) * (0.92 + 0.13 * small + 0.08 * middling)
+    lumps = shown * (1.1 * middling + 0.45 * small) + 0.05 * small * open_ground
+    return grass * (1 - 0.85 * shown) + stone * 0.85 * shown, lumps
+
+
+def _roads(laid, osm, box, size):
+    """How much of each cell is a road, a path, a car park or a building, which are never rough."""
+    here = rectangle(*box)
+    shapes = [shape for each in laid.values() for shape in each] + list(osm.buildings().values())
+    return burn([shape.buffer(1.5) for shape in shapes if shape.intersects(here)], box, size).astype("f4")
 
 
 def _photo(path, size, painted, ground):

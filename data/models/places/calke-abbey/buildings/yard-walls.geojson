@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "yard-walls",
+  "geometry": {"type": "Point", "coordinates": [-1.45697373, 52.80060636]},
+  "properties": {
+    "name": "Walls of the yards by the stables",
+    "osm": "w171630965;w171631040;w1555342937;w171631029;w178133881;w178133882;w1159053344;w1159053345;w171630968",
+    "ele": 99.4,
+    "description": "The brick walls of the yards by the stables.",
+    "how": "The lines are from OpenStreetMap, and the heights from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The brick, except where photographs show it beside the outer stables", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "yard-walls.scad", "turn": 0}
+}

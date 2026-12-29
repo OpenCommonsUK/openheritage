@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "outer-close",
+  "geometry": {"type": "Point", "coordinates": [-3.94750728, 56.1237553]},
+  "properties": {
+    "name": "Outer Close",
+    "ele": 98,
+    "description": "The way from the gatehouse into the castle, past the palace and the Great Hall.",
+    "how": "The outline and the heights are measured from the [laser survey](scottish-lidar), every 2 m. [The setts and the grass](commons-54664260) are from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "How the setts are laid, and where grass meets them", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["scottish-lidar"]}
+    },
+    "photos": ["commons-54664260"]
+  },
+  "model": {"file": "outer-close.scad", "turn": 0, "lies_on_ground": true}
+}

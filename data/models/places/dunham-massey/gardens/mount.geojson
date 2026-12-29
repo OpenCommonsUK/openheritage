@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "mount",
+  "drawn_as_in": "[2020..2024]",
+  "how": "Only the two tall trees on the Mount and the yew and shrubs beside them are drawn here, because the laser survey, flown in winter, makes their bare crowns too narrow. Where they stand and how high they are is from the survey. How wide they are is from photographs taken from across the moat.",
+  "evidence": {
+    "outline": {"basis": "typical"},
+    "surface": {"basis": "typical"},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "plants": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "edge",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.4007892, 53.3829976], [-2.4008064, 53.3829976], [-2.4008186, 53.383005], [-2.4008811, 53.3832024], [-2.400881, 53.3832127],
+            [-2.4008688, 53.38322], [-2.4008515, 53.38322], [-2.4006708, 53.3831934], [-2.4006586, 53.3831861], [-2.4006586, 53.3831758],
+            [-2.4006878, 53.3831307], [-2.4007769, 53.3830049], [-2.4007892, 53.3829976]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "tall-trees",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-2.4006795, 53.383181], [-2.4007086, 53.3831359]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 22, "spread": 12}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrubs",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-2.4008602, 53.3832075], [-2.4008305, 53.3831808]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 2.8, "spread": 5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "yew",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-2.4007977, 53.3830101]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "yew", "height": 5.6, "spread": 9}]}
+    }
+  ]
+}

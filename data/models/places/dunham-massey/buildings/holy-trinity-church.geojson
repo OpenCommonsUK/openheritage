@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "holy-trinity-church",
+  "geometry": {"type": "Point", "coordinates": [-2.41403366, 53.3753755]},
+  "properties": {
+    "name": "Holy Trinity Church",
+    "group": "Buildings",
+    "osm": "w789304619",
+    "building": "church",
+    "ele": 23.27,
+    "description": "The parish church of Little Bollington since 1869, with two bells in a bellcote on its west gable.",
+    "how": "Walls, eaves, ridges and the bellcote are measured in the [laser survey](environment-agency-lidar). The [side with the porch](commons-113206737) and the [side with the arches](commons-128724031) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The east end and the vestry's far side are not in any photograph here, so their windows are a guess"},
+      "description": {"basis": "recorded", "sources": ["genuki", "dove"]}
+    },
+    "view": {"center": [-2.414034, 53.375375], "zoom": 19.2, "pitch": 62, "bearing": 40},
+    "photos": ["commons-113206737", "commons-128724031"]
+  },
+  "model": {
+    "file": "holy-trinity-church.scad",
+    "turn": 7.4,
+    "parts": [
+      {"id": "church", "name": "Church"},
+      {
+        "id": "gravestones",
+        "name": "Gravestones",
+        "evidence": {
+          "position": {"basis": "guess", "note": "Photographs show gravestones on these sides of the church. Where each one stands is a guess"},
+          "details": {"basis": "guess", "note": "Typical shapes and stones, like those in the photographs"}
+        }
+      }
+    ]
+  }
+}
