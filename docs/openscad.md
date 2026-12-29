@@ -221,6 +221,7 @@ A square bar between two points in the air, each [x, y, z].
 | `cream-paint` | Cream painted wood or plaster |
 | `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
+| `dark-blue-paint` | Dark blue painted wood, as on a shopfront |
 | `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
@@ -230,8 +231,10 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-timber` | Dark stained timber |
 | `darkened-stone` | Sandstone blocks, darkened by soot and weather |
 | `deep-blue-paint` | Deep blue painted wood or iron |
+| `diamond-leads` | Small diamond panes of dark glass set in lead, as in old church windows |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
+| `faded-brick` | Old brick that has faded to a pinkish grey, with pale mortar |
 | `flint` | Flint cobbles laid in rows in brown mortar |
 | `garden-brick` | Old brick, faded and stained, as in a garden wall |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
@@ -243,6 +246,8 @@ A square bar between two points in the air, each [x, y, z].
 | `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
 | `grass` | Rough grass, for a roof or a bank |
 | `gravel` | Rolled gravel of a path, greyish brown |
+| `gravestone` | Grey-green stone in one piece, worn and spotted with lichen |
+| `green-bronze` | Bronze that has turned green in the weather |
 | `green-paint` | Dark green paint |
 | `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
 | `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
@@ -252,6 +257,7 @@ A square bar between two points in the air, each [x, y, z].
 | `lattice-window` | Dark glass in small diamond panes, held by lead and iron bars |
 | `lead` | Sheet lead roofing |
 | `leaded-window` | Leaded church window. Stretched once over the opening |
+| `limestone-rubble` | Small worn blocks of cream limestone, no two the same size |
 | `limewashed-brick` | Old brick with worn white limewash on it |
 | `long-grass` | A tuft of long green grass, for a flat shape that stands up. Stretched once over it |
 | `louvres` | Dark louvres, for bell openings |
@@ -262,6 +268,9 @@ A square bar between two points in the air, each [x, y, z].
 | `navy-door` | Dark blue panelled door. Stretched once over the opening |
 | `ochre-limewash` | Limewash in a deep ochre, as on Cowane's Hospital in Stirling |
 | `old-brick` | Old dark red and brown brick with pale mortar |
+| `old-clay-tile` | Dark brown clay tiles, old and weathered, with some redder ones |
+| `old-plaster` | Old plaster under many coats of limewash, uneven, patched and dirty in places |
+| `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
 | `pale-sage-paint` | Pale grey green paint, as on Highland stations |
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
@@ -287,6 +296,7 @@ A square bar between two points in the air, each [x, y, z].
 | `slate` | Grey roof slates |
 | `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
+| `stained-rubble` | Honey brown and buff stone in small worn blocks, patched and blackened with age |
 | `steetley-stone` | Cream limestone blocks |
 | `stone` | Pale building stone in courses |
 | `stone-slate` | Thick stone roof slates, grey brown and laid in wide courses |
@@ -306,7 +316,10 @@ A square bar between two points in the air, each [x, y, z].
 | `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
+| `window-glass` | One pane of window glass, with the sky in it. Stretched once over the opening |
+| `worn-flagstone` | Grey-brown flagstone, worn and without joints, for flags that are drawn one by one |
 | `worn-grey-stone` | Worn grey sandstone in thin courses of long blocks, with a buff one here and there, as in the gatehouse of Stirling Castle |
+| `yellow-paint` | Yellow paint, as on a shop sign |
 
 ## Shared parts
 

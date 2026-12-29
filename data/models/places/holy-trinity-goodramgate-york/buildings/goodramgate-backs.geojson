@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "goodramgate-backs",
+  "geometry": {"type": "Point", "coordinates": [-1.08006253, 53.96076942]},
+  "properties": {
+    "name": "Behind the houses on Goodramgate",
+    "osm": "r933163",
+    "ele": 15.7,
+    "description": "The back rooms, workshops and long rear wings of the houses along Goodramgate.",
+    "how": "The outlines, eaves and ridges are measured from the laser survey. The walls, windows and chimneys are a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The walls, windows and chimneys", "sources": ["environment-agency-lidar"]}
+    }
+  },
+  "model": {"file": "goodramgate-backs.scad", "turn": 82.0}
+}
