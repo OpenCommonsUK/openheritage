@@ -13,8 +13,8 @@ from pipeline.schema import problems
 
 
 @pytest.fixture(scope="module")
-def place(clumber):
-    return clumber[0]
+def place(clumber_park):
+    return clumber_park
 
 
 @pytest.fixture(scope="module")
