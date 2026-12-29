@@ -19,9 +19,11 @@
       "pull-37": {"title": "The Pleasure ground gateway stands across its path, with its iron gates and fences"},
       "pull-55": {"title": "Seven buildings corrected against photographs and the laser survey, among them the Greek temple, the Grotto and the Duke's study"},
       "pull-60": {"title": "Added the river, the weir, the cascade and Hardwick's estate houses"},
-      "pull-67": {"title": "Clumber House is drawn solid and in full colour when you look at the past"}
+      "pull-67": {"title": "Clumber House is drawn solid and in full colour when you look at the past"},
+      "rebuild-2026-12-29": {"hidden": true}
     },
-    "giants-causeway": {"commit-b7773d0065f2": {"hidden": true}, "commit-f44719b214fe": {"hidden": true}},
-    "merkland-cross": {"pull-88": {"title": "The cross, its mound and its sign corrected from six more photographs"}}
+    "giants-causeway": {"commit-b7773d0065f2": {"hidden": true}, "commit-f44719b214fe": {"hidden": true}, "rebuild-2026-12-29": {"hidden": true}},
+    "holy-trinity-goodramgate-york": {"rebuild-2026-12-29": {"hidden": true}},
+    "merkland-cross": {"pull-88": {"title": "The cross, its mound and its sign corrected from six more photographs"}, "rebuild-2026-12-29": {"hidden": true}}
   }
 }
