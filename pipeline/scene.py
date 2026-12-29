@@ -15,10 +15,11 @@ class Scene:
     def __init__(self, place):
         self.place = place
         self.materials = list(place.library.materials)
-        self.stone = place.settings.get("materials", {}).get("stone", "stone")
+        usual = place.settings.get("materials", {})
+        self.stone, self.brick = usual.get("stone", "stone"), usual.get("brick", "brick")
         self.origin, self.grid = place.settings["origin"], place.grid
         self.mesh = Mesh(self.origin, self.materials)
-        self.mesh.stack = "brick" if self.stone == "stone" else self.stone
+        self.mesh.stack = "brick" if self.stone == "stone" or usual.get("walls") == "brick" else self.stone
         self.info = {}  # how each model was made, shown on the map
         self.names = {
             osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.outlines
@@ -45,7 +46,7 @@ class Scene:
         self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
         west, south, east, north = self.place.settings["core"]
         self.mesh.plain = len(self.place.surveyed) > TOWN and not (west <= x <= east and south <= y <= north)
-        self.mesh.looks = {"stone": self.stone}
+        self.mesh.looks = {"stone": self.stone, "brick": self.brick}
         shapes.draw_joined(self.mesh, parts)
         self.mesh.door = self.mesh.plain = False
         self.mesh.looks = {}
@@ -106,7 +107,8 @@ class Scene:
             if called := found[0]["properties"].get("name"):
                 self.info[name] = {"name": called}
             self.mesh.frame(*self.origin, 0, 0)
-            self.mesh.looks = {} if self.stone == "stone" else {survey_shapes.BARRIERS["stone"]: self.stone}
+            dressed = survey_shapes.BARRIERS["stone"]
+            self.mesh.looks = {"brick": self.brick, dressed: dressed if self.stone == "stone" else self.stone}
             for feature in found:
                 shapes.draw(self.mesh, survey_shapes.barrier(feature, self.origin, self.grid))
         self.mesh.looks = {}

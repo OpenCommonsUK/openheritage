@@ -52,7 +52,8 @@
       "type": "object",
       "description": "What most buildings here are made of. The basic command uses it where OpenStreetMap doesn't say.",
       "properties": {
-        "stone": {"type": "string", "description": "What the stone of the measured buildings and walls looks like: a folder in data/models/shared/materials, such as dark-stone. Their chimneys are built of it too. stone if left out, with brick chimneys."},
+        "stone": {"type": "string", "description": "What the stone of the measured buildings and walls looks like: a folder in data/models/shared/materials, such as dark-stone. Their chimneys are built of it too, unless `walls` is brick. stone if left out, with brick chimneys."},
+        "brick": {"type": "string", "description": "What the brick of the measured buildings, their chimneys and the walls looks like: a folder in data/models/shared/materials, such as old-brick. brick if left out, which is new and orange."},
         "walls": {"enum": ["brick", "stone", "granite", "plaster", "wood"], "description": "Their walls. brick if left out."},
         "roof": {"enum": ["slate", "roof_tiles", "thatch", "lead"], "description": "Their roofs. slate if left out."}
       },
@@ -60,10 +61,33 @@
       "additionalProperties": false
     },
     "water": {
-      "description": "The OpenStreetMap ids of the lakes, ponds and rivers to draw, which have to be mapped as areas. One id can go without a list.",
+      "description": "The OpenStreetMap ids of the lakes, ponds and rivers to draw. One that is mapped as an area needs only its id, and one id can go without a list. One that is mapped as a line needs its width too.",
       "anyOf": [
         {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
-        {"type": "array", "items": {"type": "string", "pattern": "^[wr][1-9][0-9]*$"}, "minItems": 1, "uniqueItems": true}
+        {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
+              {
+                "type": "object",
+                "required": ["osm", "width"],
+                "additionalProperties": false,
+                "properties": {
+                  "osm": {"type": "string", "pattern": "^w[1-9][0-9]*$", "description": "The line along the middle of a river or canal."},
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 200,
+                    "description": "How wide the water is, in metres, measured from the laser survey."
+                  }
+                }
+              }
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
       ]
     },
     "sea": {

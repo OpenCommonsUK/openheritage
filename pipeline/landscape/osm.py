@@ -81,9 +81,18 @@ class Osm:
         return {name: shape for name, shape in found.items() if "building" not in self.tags[name] and not shape.is_empty}
 
     def drawn_water(self, settings, box):
-        """The lakes and rivers that a place's settings name, each cut off at the edge of the box."""
+        """The lakes and rivers that a place's settings name, each cut off at the edge of the box. A river that is only mapped as
+        a line comes with its width. Where two of them overlap, only the first is drawn, because water can be seen through."""
         names = settings.get("water", [])
-        shapes = [self.area(name).intersection(rectangle(*box)) for name in ([names] if isinstance(names, str) else names)]
+        shapes, lines = [], []
+        for name in [names] if isinstance(names, str) else names:
+            if isinstance(name, str):
+                shapes.append(self.area(name))
+            else:
+                lines.append(LineString(self.line(name["osm"])).buffer(name["width"] / 2))
+        for line in lines:
+            shapes.append(line.difference(unary_union(shapes)))
+        shapes = [shape.intersection(rectangle(*box)) for shape in shapes]
         return [shape for shape in shapes if not shape.is_empty]
 
     def water(self):

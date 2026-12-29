@@ -368,10 +368,12 @@ def _missing(name, known, kind):
 
 
 def check_stone(place, report):
-    """The stone of a place has to be in the shared library."""
-    stone, known = place.settings.get("materials", {}).get("stone", "stone"), place.library.materials
-    if stone not in known:
-        report.problem(place.folder / "place.json", _missing(stone, known, "materials"), "materials.stone")
+    """The stone and the brick of a place have to be in the shared library."""
+    known = place.library.materials
+    for kind in ("stone", "brick"):
+        name = place.settings.get("materials", {}).get(kind, kind)
+        if name not in known:
+            report.problem(place.folder / "place.json", _missing(name, known, "materials"), f"materials.{kind}")
 
 
 def check_planting(place, report):

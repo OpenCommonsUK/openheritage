@@ -6,6 +6,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+from shapely.geometry import LineString
 
 from pipeline.check import Report, check_garden_files, check_planting, check_woods
 from pipeline.landscape import steps
@@ -526,6 +527,17 @@ def test_water_can_be_one_id_or_a_list(tmp_path):
     assert [round(shape.area) for shape in osm.drawn_water({"water": "w1"}, job.extent)] == [2000]
     assert [round(shape.area) for shape in osm.drawn_water({"water": ["w1", "w3"]}, (0, 0, 150, 100))] == [2000, 1000]
     assert osm.drawn_water({}, job.extent) == []
+
+
+def test_water_that_is_only_a_line_has_a_width(tmp_path):
+    job, osm, _ = _river(tmp_path)
+    osm.ways["w9"], osm.tags["w9"] = osm.ways["w1"][:2], {"waterway": "river"}
+    length = LineString(osm.line("w9")).length
+    line = {"osm": "w9", "width": 4}
+    (alone,) = osm.drawn_water({"water": [line]}, (-1000, -1000, 1000, 1000))
+    assert abs(alone.area - (4 * length + 4 * np.pi)) < 0.5
+    pond, beside = osm.drawn_water({"water": [line, "w1"]}, (-1000, -1000, 1000, 1000))
+    assert pond.area == 2000 and pond.intersection(beside).area < 1e-6 and beside.area < alone.area
 
 
 def test_shade_falls_away_from_the_sun():
