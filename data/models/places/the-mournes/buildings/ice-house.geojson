@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ice-house",
+  "geometry": {"type": "Point", "coordinates": [-5.91037141, 54.19665055]},
+  "properties": {
+    "name": "Ice house",
+    "osm": "w315898614",
+    "building": "ruins",
+    "historic": "ice_house",
+    "ele": 224.7,
+    "how": "The plan is from OpenStreetMap: a round drum about 6 m across with a small square room on its east side. Its shape is drawn from three photographs on Wikimedia Commons: a rough granite wall that leans in, a low dome, and a flat-topped room with one small opening. Heights are judged by eye against the slope, so they could be a metre out.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Judged by eye from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Drawn from photographs. Which wall of the room has the opening is worked out from one of them"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "note": "It says the 1830s"}
+    },
+    "group": "Buildings",
+    "description": "A domed ice house beside the Glen River where it leaves the forest. The third Earl Annesley built it in the 1830s for Donard Lodge, his house below. In winter, ice was gathered from the river and the Black Stairs waterfall and packed inside, to keep fish and game through the year.",
+    "photos": ["commons-121633849", "commons-125754500", "commons-102737571"],
+    "view": {"center": [-5.910382, 54.19665], "zoom": 17.6, "pitch": 64, "bearing": 200},
+    "label_height": 5,
+    "start_date": "183X"
+  },
+  "model": {"file": "ice-house.scad", "turn": -2.21}
+}
