@@ -63,7 +63,7 @@ If somebody else is getting the photographs for you, put `--no-photos` after eve
 
 For each thing on your list, with the most important first:
 
-1. **Measure.** Write the sizes at the top of the `.scad` file, and where each came from. The survey sees the top of the tiles, so put the roof's outside there, not its timbers. If two surveys disagree, something may have changed between them: compare their dates before you believe either.
+1. **Measure.** Write the sizes at the top of the `.scad` file, and where each came from. The survey sees the top of the tiles, so put the roof's outside there, not its timbers. If two surveys disagree, something may have changed between them: compare their dates before you believe either. An outline on OpenStreetMap can be 3 or 4 metres out, so for anything beside a road, see first where the brightness of the survey shows the road.
 2. **Say what you expect**, before you look at a picture of your own model: how many windows, how high the ridge is beside the tower, which end is nearer the road.
 3. **Draw it** with [the shape library](openscad.md). `ruined_wall()` is for ruins, `rough_stone()` for standing stones, and a part that is `inside` or `underground` for rooms.
 4. **Preview it**, and hold it beside two photographs from different sides. For at least one, compare it from where the photographer stood. `python3 -m pipeline review` sets the two side by side, for photographs that are in the building's `photos` and have a position in `photos.csv`. That shows whether it faces the right way. The survey can't, because a symmetrical building turned half round looks the same from above.
