@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "walls-by-lion-gates",
+  "geometry": {"type": "Point", "coordinates": [-0.33697991, 51.4063557]},
+  "properties": {
+    "name": "Walls beside the Lion Gates",
+    "ele": 9.35,
+    "description": "The old brick walls round the palace gardens. Many go back to the Tudor gardens and tiltyard, and have been repaired ever since.",
+    "how": "From OpenStreetMap: the lines. From the [laser survey](environment-agency-lidar): the ground and the heights. From photographs: the brick.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Doorways and buttresses are left out"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "osm": "w831205946;w831205949;w831205950;w831205951;w831205953;w831205954;w848064829;w848064832;w848064834;w848064837;w931394205"
+  },
+  "model": {"file": "walls-by-lion-gates.scad", "turn": -8.6}
+}

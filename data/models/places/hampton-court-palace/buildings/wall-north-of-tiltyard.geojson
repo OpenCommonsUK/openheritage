@@ -1,10 +1,10 @@
 {
   "type": "Feature",
   "format": 2,
-  "id": "garden-walls",
-  "geometry": {"type": "Point", "coordinates": [-0.33709004, 51.40363889]},
+  "id": "wall-north-of-tiltyard",
+  "geometry": {"type": "Point", "coordinates": [-0.33919572, 51.40660394]},
   "properties": {
-    "name": "Garden walls",
+    "name": "Wall north of the Tiltyard",
     "ele": 9.35,
     "description": "The old brick walls round the palace gardens. Many go back to the Tudor gardens and tiltyard, and have been repaired ever since.",
     "how": "From OpenStreetMap: the lines. From the [laser survey](environment-agency-lidar): the ground and the heights. From photographs: the brick.",
@@ -15,7 +15,7 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Doorways and buttresses are left out"},
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
     },
-    "osm": "w1157254155;w1263577236;w128738238;w128738239;w128738240;w128738241;w128739748;w128739749;w128739750;w128739751;w128739756;w1319563237;w234176529;w312749815;w312749816;w350164344;w384969280;w3991530;w831205946;w831205949;w831205950;w831205951;w831205953;w831205954;w848064827;w848064829;w848064832;w848064834;w848064837;w848064841;w848064844;w848064849;w922007310;w931394205;w931394208"
+    "osm": "w848064849"
   },
-  "model": {"file": "garden-walls.scad", "turn": -8.6}
+  "model": {"file": "wall-north-of-tiltyard.scad", "turn": -8.6}
 }
