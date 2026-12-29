@@ -60,6 +60,7 @@ def run(job):
     survey = laser["canopy"].copy()
     mapped = _mapped(osm, box)
     closed = solid(job, osm, mapped)
+    closed |= at_sea(laser["ground"], job.settings)
     survey[closed | ((green["summer"] < 0.28) & ~mapped) | of_a_cliff(survey, laser["ground"])] = 0
     survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0) & ~mapped] = 0
     survey = survey.clip(0, TALLEST)
@@ -164,6 +165,11 @@ def solid(job, osm, mapped=False):
     found += [area.buffer(1.5) for area in osm.buildings().values()]
     found += [water.buffer(-1) for water in osm.drawn_water(job.settings, job.extent)]
     return (burn(found, job.extent, 1) > 0) | beside | ndimage.binary_dilation(footprints(job), iterations=1)
+
+
+def at_sea(ground, settings):
+    """Where the sea is, at a place that has some. Waves and boats there have heights too."""
+    return ground < settings["sea"] + 0.5 if "sea" in settings else np.zeros(ground.shape, bool)
 
 
 def not_trees(survey, buildings):

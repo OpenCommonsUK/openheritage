@@ -271,6 +271,15 @@ def test_a_tree_that_no_photograph_shows_can_be_left_out(capsys):
     assert "no tree at" in capsys.readouterr().out
 
 
+def test_waves_and_boats_are_not_trees():
+    pytest.importorskip("rasterio")
+    from pipeline.landscape.trees import at_sea
+
+    ground = np.array([[-3, 0.2, 0.8, 12, np.nan]])
+    assert at_sea(ground, {"sea": 0}).tolist() == [[True, True, False, False, False]]
+    assert not at_sea(ground, {}).any()  # low ground inland, as in the Fens, has trees
+
+
 def test_walls_and_poles_are_not_trees():
     pytest.importorskip("scipy")
     from pipeline.landscape import trees
