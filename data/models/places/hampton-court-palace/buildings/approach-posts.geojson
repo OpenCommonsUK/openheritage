@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "approach-posts",
+  "geometry": {"type": "Point", "coordinates": [-0.34003073, 51.40394518]},
+  "properties": {
+    "name": "Stone posts along the drive",
+    "ele": 8.55,
+    "description": "Rows of short stone posts that keep traffic off the lawns in front of the palace.",
+    "how": "From the laser survey: the edges of the lawns that they follow, and the ground. From photographs: their shape and how far apart they stand.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-193323202", "commons-156912846"]
+  },
+  "model": {"file": "approach-posts.scad"}
+}

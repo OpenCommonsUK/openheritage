@@ -6,14 +6,18 @@ use <openheritage-1.scad>
 // drawn from photographs, and the figures are all alike, so they show that there is a statue and not which one it is.
 
 STATUES = [[-75.0, -94.0, -0.0], [108.0, -12.0, 0.2], [47.0, 18.0, -0.0], [27.0, -83.0, 0.3], [-45.0, 160.0, -0.1], [-59.0, 54.0, -0.1], [-37.0, -67.0, 0.1], [55.0, 100.0, -0.2], [-17.0, 105.0, -0.2],];
-GRACES = [99.1, 0.5, 0];          // the group at the head of the Long Water, where the laser survey shows its steps
+GRACES = [100.3, 0.6, 0];          // the group at the head of the Long Water, where the laser survey shows its steps
 BOWLS = [[11.4, -0.5], [24.6, -0.5], [5.6, 6.4], [30.4, 6.4], [5.6, 15.4], [30.4, 15.4], [11.4, 22.3], [24.6, 22.3],];
 WATER = -0.22;
 
 // The jet of the Great Fountain. Its height is judged from a photograph
-translate([18, 11, WATER]) scale([0.8, 0.8, 0.65]) material("white-water") {
-  turned([[0.12, 0], [0.05, 0.5], [0.04, 3.2], [0.1, 4.4], [0.02, 4.9]], 6);
-  for (a = [0 : 60 : 300]) rotate(a) translate([0.35, 0, 0]) turned([[0.05, 0], [0.03, 0.8], [0.07, 1.5], [0.01, 2]], 5);
+translate([18, 11, WATER]) material("white-paint") {
+  // The water goes up in thin strands and falls outwards in drops
+  for (a = [0 : 45 : 315]) rotate(a) {
+    top = 2.9 + 0.35 * sin(a * 3);
+    for (i = [0 : 5]) let (z = top * (i + 0.2) / 6) translate([0.03 + 0.02 * i, 0, z]) rotate([0, 3, 0]) cylinder(r1 = 0.022, r2 = 0.012, h = top / 6 * 0.86, $fn = 3);
+    for (i = [1 : 9]) translate([0.14 + 0.055 * i, 0.03 * sin(i * 80), top - 0.036 * i * i]) cylinder(r1 = 0.026, r2 = 0.006, h = 0.16, $fn = 3);
+  }
 }
 
 for (s = STATUES) translate(s) {

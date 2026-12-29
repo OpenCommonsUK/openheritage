@@ -22,6 +22,29 @@ module square_tower(at, roof, string, top) {
 square_tower(TOWER, ROOF, STRING, 10.4);
 square_tower(STAIR, 10.2, 8.95, 10.85);
 
+// The café round its foot: low brick ranges with flat roofs behind a coping, a tiled lean-to in front and a glass lantern
+module low_range(from, to, high) {
+  material(BRICK) box([from[0], from[1], -0.5], [to[0], to[1], high]);
+  material(STONE) for (i = [0 : 3]) let (c = [from, [to[0], from[1]], to, [from[0], to[1]]]) stand(c[i], c[(i + 1) % 4]) box([-0.06, -0.06, high], [norm(c[(i + 1) % 4] - c[i]) + 0.06, 0.3, high + 0.14]);
+  material("lead") box([from[0] + 0.25, from[1] + 0.25, high - 0.1], [to[0] - 0.25, to[1] - 0.25, high + 0.03]);
+}
+low_range([-9, -25.5], [10.4, -14.4], 3.25);
+low_range([-8.8, -14.4], [3.6, 2], 3.2);
+low_range([-8.9, -17.8], [3.6, -14.6], 4);
+low_range([-8.8, -1.6], [5.3, 1.4], 4);
+low_range([-6.6, 1.4], [5.7, 12.2], 3.1);
+low_range([5.6, -6.4], [13.4, 4.4], 3.2);
+lean_to([5.7, 4.4], [13.4, 7.3], 2.05, 2.9, BRICK, "clay-tile", up = "s");
+for (g = [[[-3.4, -12.2], [1.6, -9.6]], [[-3.4, -6.4], [2.2, -3.6]], [[7.2, -2.6], [11.2, 1.6]]]) {
+  a = g[0]; b = g[1]; c = (a + b) / 2;
+  material("lead") box([a[0], a[1], 3], [b[0], b[1], 3.7]);
+  material("slate") hull() {
+    box([a[0] - 0.1, a[1] - 0.1, 3.7], [b[0] + 0.1, b[1] + 0.1, 3.72]);
+    box([c[0] - 0.9, c[1] - 0.12, 4.5], [c[0] + 0.9, c[1] + 0.12, 4.62]);
+  }
+}
+for (y = [-23.5 : 3 : -1]) on_wall("w", y < -14.4 ? -9 : -8.8, y) arched_sash(0.9, 1.1, 1.7);
+for (x = [-7 : 3.2 : 8.5]) on_wall("s", -25.5, x) arched_sash(0.9, 1.1, 1.7);
 // A lead-covered hatch in the middle of the roof
 material("lead") hull() {
   box([6.4, -12.6, ROOF], [8.6, -9.8, ROOF + 0.4]);

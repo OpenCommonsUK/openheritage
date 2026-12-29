@@ -7,7 +7,7 @@ use <openheritage-1.scad>
 // Plans, parapets, ridges and turrets are measured from the laser survey of 2017. The windows on the north and east sides
 // of the court are placed from a photograph. The others are guesses.
 
-BRICK = "tudor-brick";
+BRICK = "garden-brick";
 STONE = "ashlar";
 TILE = "brown-clay-tile";
 LEAD = "lead";
@@ -16,6 +16,8 @@ CY = 47;
 
 translate([-CX, -CY, 0]) {
   chapel();
+  // The flags of the court, west of its garden
+  material("paving") box([64.7, 37.8, -0.4], [74.5, 58.2, 0.09]);
   chapel_windows();
   north_range();
   west_block();
@@ -60,7 +62,16 @@ module north_range() {
     // Towards the court
     windows("s", -8, [for (x = [-5.6, -0.2]) each [[x, 1, 2, 1.7, 2.5, 2], [x, 4.8, 3, 2.3, 2.6, 1], [x, 9.6, 2, 1.7, 2.4, 1]]]);
     windows("s", -4.6, [[6, 9.4, 2, 1.5, 2.2, 1], [6.2, 5, 3, 2.1, 2.0, 1], [9.2, 0.8, 3, 2.1, 2.3, 1], [9.4, 8.7, 2, 1.4, 1.8, 1]]);
-    material(BRICK) box([10.8, -6.4, -0.5], [15.6, -4, 14.8]);
+    // The great chimney breast draws in at sloping shoulders
+    material(BRICK) {
+      box([10.8, -6.4, -0.5], [15.6, -4, 9]);
+      hull() {
+        box([10.8, -6.4, 8.99], [15.6, -4, 9]);
+        box([11.7, -5.9, 11.6], [14.7, -4, 11.61]);
+      }
+      box([11.7, -5.9, 11.6], [14.7, -4, 15.2]);
+    }
+    material(STONE) box([11.6, -6, 15.2], [14.8, -3.9, 15.35]);
     windows("s", -4.6, [for (x = [18, 22]) each [[x, 0.9, 2, 1.7, 2.2, 1], [x, 4.9, 2, 1.5, 2.8, 2], [x, 9.2, 2, 1.5, 1.8, 1]]]);
     courses("s", -8, -7.8, 3.4, [8.9]);
     courses("s", -4.6, 3.6, 24, [8.4]);

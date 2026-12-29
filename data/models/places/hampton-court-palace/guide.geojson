@@ -240,6 +240,23 @@
         "label_height": 6,
         "view": {"center": [-0.337969, 51.402909], "zoom": 19.2, "pitch": 62, "bearing": 10}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "west-approach",
+      "geometry": {"type": "Point", "coordinates": [-0.34024141, 51.40408305]},
+      "properties": {
+        "name": "West approach",
+        "group": "Gardens",
+        "description": "The drive from the Trophy Gates runs between lawns to the Great Gatehouse, with the long Barrack Block on the left and the river on the right.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "label_height": 3,
+        "view": {"center": [-0.34024141, 51.40408305], "zoom": 18, "pitch": 65, "bearing": 120},
+        "photos": ["commons-193323202", "commons-156912846"]
+      }
     }
   ]
 }

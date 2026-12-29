@@ -7,10 +7,11 @@
     "name": "Tiltyard Tower",
     "group": "Buildings",
     "listing": ["NHLE 1065440"],
+    "osm": "w128738237",
     "start_date": "153X~",
     "ele": 10.3,
     "description": "Henry VIII had five towers built for guests to watch jousting in the Tiltyard. This is the only one left, now with a café at its foot.",
-    "how": "From the laser survey: the plan, the height and the square stair turret. From a photograph: the north side, its sash windows and the battlements.",
+    "how": "From the laser survey: the plan, the height the square stair turret and the low ranges of the café. From a photograph: the north side, its sash windows and the battlements.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -18,7 +19,7 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons", "rchme-middlesex-1937"],
-        "note": "The windows on the south and west sides are a guess"
+        "note": "The windows on the south and west sides, and all of the café except its north side, are a guess"
       },
       "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]},
       "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}

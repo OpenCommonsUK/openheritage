@@ -2,7 +2,7 @@ use <openheritage-1.scad>
 
 // Jean Tijou's screens at the river end of the Privy Garden at Hampton Court Palace.
 //
-// These are the six on the west side. The other six are in tijou-screens-east.scad, which is this turned over.
+// These are the three nearest the middle on the west side. The three beyond them are in tijou-screens-west-end.scad, which is the same but for this.
 //
 // Metres. y runs north, up the garden to the palace, and x runs east. Zero is the statue. The line of the screens is measured from
 // the laser survey of 2017. The panels follow a photograph. Where each one stands along the line is an estimate.
@@ -25,7 +25,7 @@ function spot(d) = d < arc ? let (a = d / ROUND * 180 / PI) [[-ROUND * sin(a), -
       i = max([for (k = [0 : len(run) - 1]) if (run[k] <= e) k]), way = (OUT[i + 1] - OUT[i]) / norm(OUT[i + 1] - OUT[i]))
     [OUT[i] + way * (e - run[i]), atan2(way[1], way[0])];
 
-for (i = [0 : 5]) let (p = spot(FIRST + i * APART)) translate([each p[0], LIFT]) rotate(p[1] + 180) panel(i % 2 == 1);
+for (i = [0 : 2]) let (p = spot(FIRST + i * APART)) translate([each p[0], LIFT]) rotate(p[1] + 180) panel(i % 2 == 1);
 // A gilded panel between two open iron posts with arched tops. There are two patterns in the middle, one after the other.
 module panel(odd) {
   material(STONE) {
@@ -46,7 +46,7 @@ module panel(odd) {
       translate([0.44, 0.86]) square([0.035, 0.92]);
       translate([0.26, 1.8]) square([0.03, 0.48]);
       // scrolls under the frame, and the outline of each side
-      for (k = [[0.17, 0.5, 0.14, 180], [0.4, 0.36, 0.13, 0], [0.13, 0.72, 0.08, 0], [0.36, 0.68, 0.1, 90], [1.04, 2.12, 0.15, 200], [0.68, 0.36, 0.14, 60], [0.42, 1.98, 0.11, 0]])
+      for (k = [[0.16, 0.56, 0.13, 180], [0.24, 0.34, 0.14, 0], [0.12, 0.74, 0.07, 0], [0.38, 0.66, 0.12, 90], [1.04, 2.12, 0.15, 200], [0.6, 0.38, 0.17, 60], [0.42, 1.98, 0.11, 0], [0.94, 0.4, 0.19, 20], [0.86, 0.95, 0.27, 40], [0.84, 1.6, 0.24, 200]])
         translate([k[0], k[1]]) rotate(k[3]) curl(k[2], 0.04);
       translate([0.2, 2.45]) curl(0.1, 0.035);
     }
@@ -56,7 +56,7 @@ module panel(odd) {
     slab(0.06) for (m = [0, 1]) mirror([m, 0]) {
       for (k = [[0.86, 0.6, 0.23, -60, 0], [0.8, 1.18, 0.25, 200, 1], [0.86, 1.76, 0.22, -40, 0], [0.55, 2.06, 0.15, 190, 1]])
         translate([k[0], k[1]]) rotate(k[3]) mirror([k[4], 0]) sprig(k[2]);
-      for (k = [[0.55, 0.3, -30, 0.24], [1.08, 0.34, 10, 0.26], [1.1, 0.92, 25, 0.32], [0.56, 0.9, -15, 0.3], [1.1, 1.46, 15, 0.32], [0.54, 1.5, -20, 0.3], [0.8, 2.08, -25, 0.3]])
+      for (k = [[0.55, 0.3, -30, 0.2], [1.08, 0.34, 10, 0.26], [1.1, 0.92, 25, 0.32], [0.56, 0.9, -15, 0.3], [1.1, 1.46, 15, 0.32], [0.54, 1.5, -20, 0.3], [0.8, 2.08, -25, 0.3]])
         translate([k[0], k[1]]) rotate(k[2]) leaf_spray(k[3]);
       // sprigs of small flowers over the top corners
       for (k = [[0.74, 2.42], [0.88, 2.5]]) translate(k) circle(0.045, $fn = 5);
@@ -74,8 +74,25 @@ module panel(odd) {
     }
     // the lappet on the shelf, and the mask among leaves above it
     slab(0.17) polygon([[-0.17, 2.34], [-0.19, 1.98], [-0.12, 2.06], [-0.06, 1.92], [0, 2.03], [0.06, 1.92], [0.12, 2.06], [0.19, 1.98], [0.17, 2.34]]);
-    translate([0, 0, 2.58]) scale([0.13, 0.11, 0.17]) sphere(1, $fn = 8);
-    slab(0.06) translate([0, 2.56]) for (a = [-100, -55, -16, 16, 55, 100]) rotate(a) translate([0, 0.11]) leaf_spray(abs(a) < 20 ? 0.28 : 0.24);
+    for (t = [0, 180]) rotate(t) translate([0, -0.02, 2.57]) {
+      scale([0.125, 0.12, 0.17]) sphere(1, $fn = 10);
+      translate([0, -0.12, -0.01]) scale([0.024, 0.045, 0.05]) sphere(1, $fn = 5);
+      for (s = [-1, 1]) {
+        translate([s * 0.05, -0.105, 0.055]) rotate([0, s * 12, 0]) scale([0.045, 0.025, 0.014]) sphere(1, $fn = 5);
+        translate([s * 0.055, -0.1, -0.03]) scale([0.035, 0.03, 0.035]) sphere(1, $fn = 5);
+      }
+      translate([0, -0.1, -0.075]) scale([0.05, 0.03, 0.014]) sphere(1, $fn = 5);
+      for (x = [-0.07 : 0.035 : 0.07]) translate([x, -0.07, -0.14 + abs(x) * 0.5]) scale([0.024, 0.045, 0.06]) sphere(1, $fn = 5);     // the beard
+    }
+    // its hair in curls, and a frame of small scrolls and leaves round it
+    for (a = [-70 : 28 : 70]) translate([0.14 * sin(a), 0, 2.6 + 0.16 * cos(a)]) sphere(0.045, $fn = 5);
+    slab(0.05) translate([0, 2.6]) for (m = [0, 1]) mirror([m, 0]) {
+      for (k = [[0.25, -0.12, 0.07, 0], [0.27, 0.06, 0.075, 60], [0.19, 0.2, 0.065, 120], [0.07, 0.27, 0.055, 160]]) translate([k[0], k[1]]) rotate(k[3]) curl(k[2], 0.028);
+      translate([0.02, 0.3]) rotate(-25) leaf_spray(0.17);
+      translate([0.32, 0]) rotate(-70) leaf_spray(0.16);
+    }
+    // a garland of fruit slung below the shelf
+    for (i = [-6 : 6]) translate([i * 0.095, i % 2 == 0 ? 0.03 : -0.03, 1.87 + 0.0055 * i * i]) sphere(i % 3 == 0 ? 0.075 : 0.06, $fn = 5);
   }
 }
 module post() {
@@ -142,7 +159,7 @@ module sprig(r) {
 }
 
 // One bending leaf of beaten iron, `long` from its foot at 0 to its tip
-module leaf_spray(long) scale(long)
+module leaf_spray(long) scale([long * 0.72, long * 0.9])
   polygon([for (p = [[0, 0], [0.36, 0.2], [0.24, 0.34], [0.42, 0.62], [0.2, 0.7], [0.05, 1.15], [-0.24, 0.72], [-0.17, 0.48], [-0.38, 0.34]])
     [p[0] - 0.3 * p[1] * p[1], p[1]]]);
 
@@ -156,5 +173,5 @@ module band(points, w) {
 // A flat scroll with fewer sides than usual, because there are so many here
 module curl(r, w = 0.045) {
   at = function (i, more) let (a = -90 + i * 62, k = r * (1 - 0.1 * i) + more) [k * cos(a), k * sin(a)];
-  polygon(concat([for (i = [0 : 7]) at(i, w / 2)], [for (i = [7 : -1 : 0]) at(i, -w / 2)]));
+  polygon(concat([for (i = [0 : 0.65 : 7.8]) at(i, w / 2)], [for (i = [7.8 : -0.65 : 0]) at(i, -w / 2)]));
 }

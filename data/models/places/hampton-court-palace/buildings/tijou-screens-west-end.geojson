@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tijou-screens-west-end",
+  "geometry": {"type": "Point", "coordinates": [-0.33759879, 51.4011397]},
+  "properties": {
+    "name": "Tijou Screens, west end",
+    "ele": 7.15,
+    "description": "Three more of the twelve screens, at the west end of the line.",
+    "how": "From the laser survey: the line, the length and the height. From a photograph: the pattern of the panels.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The ironwork is much simplified"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    }
+  },
+  "model": {"file": "tijou-screens-west-end.scad", "turn": -8.3}
+}

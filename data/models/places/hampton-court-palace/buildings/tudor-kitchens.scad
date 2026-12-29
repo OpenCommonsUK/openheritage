@@ -58,22 +58,22 @@ module fish_court_lane() {
   }
   for (x = [-21.4, -26.6]) on_wall("s", NORTH, x) translate([0, 0, 0.32]) gate_arch(0.95, 2.1, 0.22, "door", 0.1);
   windows("n", SOUTH, [for (x = [-22.6, -28, -32]) each [[x, 1.3, 2, 1.2, 1.2, 1], [x, 3.7, 2, 1.2, 1.3, 1]]]);
-  windows("s", NORTH, [for (x = [-17.8, -24, -29.6]) each [[x, 1.3, 2, 1.2, 1.2, 1], [x, 3.9, 2, 1.2, 1.3, 1]]]);
+  windows("s", NORTH, [for (x = [-25, -29.6]) each [[x, 1.3, 2, 1.2, 1.2, 1], [x, 3.9, 2, 1.2, 1.3, 1]]]);
   material(BRICK) {
     // a room that juts out over the lane on stepped brick
-    for (k = [0 : 3]) box([-24.4, NORTH - 0.14 * (k + 1), 2.7 + k * 0.17], [-21, NORTH + 0.1, 2.9 + k * 0.17]);
-    box([-24.4, NORTH - 0.56, 3.35], [-21, NORTH + 0.1, 5.9]);
+    for (k = [0 : 3]) box([-23.4, NORTH - 0.14 * (k + 1), 2.7 + k * 0.17], [-18.4, NORTH + 0.1, 2.9 + k * 0.17]);
+    box([-23.4, NORTH - 0.56, 3.35], [-18.4, NORTH + 0.1, 5.9]);
     // a chimney breast on the other side
     box([-24.4, SOUTH - 0.1, -0.3], [-23.5, SOUTH + 0.3, 6]);
   }
-  windows("s", NORTH - 0.56, [[-22.7, 3.8, 3, 2, 1.4, 1]]);
-  material("lead") for (p = [[-17.2, SOUTH + 0.08], [-20.5, NORTH - 0.08], [-27.3, SOUTH + 0.08], [-25, NORTH - 0.08]]) translate([p[0], p[1], 0]) {
+  windows("s", NORTH - 0.56, [[-21.9, 3.8, 3, 2, 1.4, 1]]);
+  material("lead") for (p = [[-17.2, SOUTH + 0.08], [-18.1, NORTH - 0.08], [-27.3, SOUTH + 0.08], [-23.7, NORTH - 0.08]]) translate([p[0], p[1], 0]) {
     cylinder(r = 0.06, h = 5.6, $fn = 7);
     translate([0, 0, 5.5]) box([-0.14, -0.1, 0], [0.14, 0.1, 0.35]);
   }
   // Its far end
-  on_wall("e", -36.4, 57.9) translate([0, 0, 0.32]) gate_arch(0.95, 2.1, 0.2, "door", 0.1);
-  windows("e", -36.4, [[57.9, 3, 2, 1.1, 1.5, 1]]);
+  on_wall("e", -36.2, 57.9) translate([0, 0, 0.32]) gate_arch(0.95, 2.1, 0.2, "door", 0.1);
+  windows("e", -36.2, [[57.9, 3, 2, 1.3, 2.2, 2]]);
 }
 
 module great_kitchen() {
@@ -111,7 +111,6 @@ module chimneys() for (c = STACKS)
 module lane_windows() {
   for (g = LANE) {
     windows("n", 66.4, [[g[0], 5.6, 2, 1.3, 1.5, 1], [g[0] - 1.1, 1.2, 2, 1.3, 1.6, 1]]);
-    material(STONE) for (s = [-1, 1]) bar([g[0] + s * g[1], 66.4, g[3] + 0.1], [g[0], 66.4, g[2] + 0.15], 0.3);
   }
   for (x = [-67, -46.4, -25.3]) on_wall("n", 66.4, x + 1.3) gate_arch(1.1, 2.3, 0.25, "door", 0.1);
   windows("n", 66.7, [for (x = [-11.6, -5.8, -0.4, 4, 10.4]) each [[x, 1.2, 2, 1.4, 1.6, 1], [x, 4.6, 3, 2, 2.2, 1]]]);

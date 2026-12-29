@@ -25,13 +25,9 @@ translate([0, -LONG, 0]) {
   }
   material("ballast") box([-HALF, 0.1, -0.4], [HALF, long + 0.2, 0.11]);      // the gravel floor
   // The leaves climb both sides and stop above the first laths, so that the sky shows between the hoops over the top
-  material("hedge") for (i = [0 : bays - 2]) translate([0, i * step + 0.35, 0]) rotate([90, 0, 0]) translate([0, 0, -step + 0.7]) linear_extrude(step - 0.7) difference() {
-    tunnel(HALF + 0.85, 0.35);
-    translate([0, -0.1]) tunnel(HALF + 0.2);
-    translate([-1.7, SPRING + 0.9]) square([3.4, 4]);
-    translate([-3, SPRING + 1.5]) square([6, 4]);
-  }
-  material("hedge") for (x = [-HALF - 0.8, HALF + 0.25]) box([x, 0.1, -0.2], [x + 0.5, long - 0.1, SPRING + 0.4]);
+  material("hedge") for (m = [0, 1]) mirror([m, 0, 0]) translate([0, long - 0.3, 0]) rotate([90, 0, 0]) linear_extrude(long - 0.6)
+    polygon([[HALF + 0.2, -0.2], [HALF + 0.75, -0.2], [HALF + 0.72, SPRING], for (a = [15 : 15 : 60]) [(HALF + 0.72) * cos(a), SPRING + (HALF + 0.95) * sin(a)],
+      for (a = [60 : -15 : 0]) [(HALF + 0.2) * cos(a), SPRING + (HALF + 0.2) * sin(a)]]);
 }
 // The old brick wall along the west side, above the lower gardens
 translate([-2.75, 0, 0]) {

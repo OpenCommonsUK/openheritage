@@ -3,14 +3,14 @@ use <openheritage-1.scad>
 // The Trophy Gates, the way in to Hampton Court Palace from the bridge.
 //
 // Metres. x runs along the gates from south to north and y points away from the palace. The places and heights of the four piers are
-// measured from the laser survey of 2017. The sculpture, stone, lanterns and gates follow photographs, so their sizes are estimates.
+// measured from the laser survey of 2017, and a photograph shows that the outer two are as tall as the inner. The sculpture, stone, lanterns and gates follow photographs, so their sizes are estimates.
 
 BRICK = "garden-brick";
 STONE = "ashlar";
 IRON = "black-iron";
 LEAD = "lead";
 INNER = 2.55;       // from the middle to each of the two tall piers
-OUTER = 5.85;       // and to each of the lower ones
+OUTER = 5.85;       // and to each of the outer ones
 STEP = 0.2;         // how far the narrow brick piece stands out on the side of a pier
 
 for (s = [-1, 1]) {
@@ -18,16 +18,23 @@ for (s = [-1, 1]) {
     pier(0.62, 3.12, [-1, 1]);
     lantern();
   }
-  translate([s * OUTER, 0, 0]) pier(0.52, 2.52, [-s]);
+  translate([s * OUTER, 0, 0]) pier(0.58, 3.12, [-s]);
   // Seen from the bridge, the lion is on the left and the unicorn on the right. They face each other.
   translate([s * INNER, 0, 3.67]) mirror([s > 0 ? 1 : 0, 0, 0]) if (s > 0) lion(); else unicorn();
-  translate([s * OUTER, 0, 3.07]) trophy();
+  translate([s * OUTER, 0, 3.67]) scale(1.12) trophy();
   // The gates stand open, towards the palace
   mirror([s > 0 ? 1 : 0, 0, 0]) {
     translate([-INNER + 0.66 + STEP, 0, 0]) rotate(-80) gilded(1.7, 2.9);
-    translate([-OUTER + 0.56 + STEP, 0, 0]) rotate(-80) gilded(OUTER - INNER - 1.18 - 2 * STEP, 2.35);
+    translate([-OUTER + 0.62 + STEP, 0, 0]) rotate(-80) gilded(OUTER - INNER - 1.24 - 2 * STEP, 2.35);
   }
 }
+// Low railings with crossed bars keep the traffic off the piers
+material("iron") for (r = [[[2, 0.95], [3.1, 4.6]], [[3.1, 4.6], [4.2, 8.2]], [[-3.3, 0.8], [-5.9, 1.5]], [[-5.9, 1.5], [-8.6, 2.2]]])
+  stand(r[0], r[1]) let (long = norm(r[1] - r[0]), n = 2) {
+    for (z = [0.18, 1]) box([0, -0.03, z], [long, 0.03, z + 0.06]);
+    for (i = [0 : n]) box([i * long / n - 0.035, -0.035, -0.3], [i * long / n + 0.035, 0.035, 1.06]);
+    for (i = [0 : n - 1], up = [0, 1]) bar([(i + up) * long / n, 0, 0.2], [(i + 1 - up) * long / n, 0, 1], 0.04);
+  }
 module gilded(wide, high) {
   material(IRON) leaf(wide, high);
   material("gold-paint") for (x = [0.2, 0.5, 0.8], z = [0.16, 0.42, 0.55, 0.7, 0.86]) translate([x * wide, 0, z * high]) rotate([0, 45, 0]) box([-0.045, -0.035, -0.045], [0.045, 0.035, 0.045]);
@@ -51,14 +58,19 @@ module pier(h, high, sides) {
 }
 // A six-sided lantern on a bracket, with a gold crown
 module lantern() translate([0, 0.98, 2.35]) {
-  material(IRON) {
-    limb([0, -0.36, 0.3], [0, 0, 0.12], 0.025, 0.025);
-    for (a = [0 : 60 : 300]) rotate(a) limb([0.13, 0, 0.1], [0.2, 0, 0.6], 0.016, 0.016);
-    cylinder(r1 = 0.04, r2 = 0.14, h = 0.1, $fn = 6);
-    translate([0, 0, 0.6]) cylinder(r1 = 0.24, r2 = 0.07, h = 0.2, $fn = 6);
+  // Open ironwork, painted dark red, that hangs clear of the pier
+  material("maroon-paint") {
+    limb([0, -0.36, 0.35], [0, 0, 0.1], 0.025, 0.025);
+    limb([0, -0.36, -0.15], [0, 0, 0.1], 0.025, 0.025);
+    for (a = [0 : 60 : 300]) rotate(a) {
+      limb([0.12, 0, 0.1], [0.23, 0, 0.5], 0.018, 0.018);
+      limb([0.23, 0, 0.5], [0.08, 0, 0.74], 0.018, 0.018);
+      for (k = [[0.17, 0.28], [0.23, 0.5]]) bar([k[0], 0, k[1]], [k[0] / 2, k[0] * 0.866, k[1]], 0.025);
+    }
+    cylinder(r1 = 0.03, r2 = 0.13, h = 0.1, $fn = 6);
+    translate([0, 0, 0.72]) cylinder(r = 0.09, h = 0.05, $fn = 6);
   }
-  material("glass") translate([0, 0, 0.1]) cylinder(r1 = 0.11, r2 = 0.18, h = 0.5, $fn = 6);
-  material("gold-paint") translate([0, 0, 0.78]) closed_crown(0.09);
+  material("gold-paint") translate([0, 0, 0.78]) closed_crown(0.13);
 }
 module closed_crown(r) {
   cylinder(r = r, h = r * 0.45, $fn = 10);

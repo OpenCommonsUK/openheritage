@@ -5,9 +5,10 @@ use <openheritage-1.scad>
 // Metres. Zero is the level of the water. The place and the whole height are measured from the laser survey of 2017. Everything
 // between follows photographs, by its share of that height, so sizes are estimates to about 0.1.
 
-STONE = "ashlar";
-DIRTY = "weathered-stone";    // the lower stage is stained by the water
-ROUGH = "rock-faced-stone";
+STONE = "portland-stone";
+DIRTY = "ashlar";             // the lower stage is stained by the water
+ROUGH = "ashlar";
+DEEP = "darkened-stone";      // the stained backs of the recesses
 BRONZE = "bronze";
 GOLD = "gold-leaf";
 HALF = 1.5;                   // of the lower stage, from the middle to its faces
@@ -27,12 +28,13 @@ translate([0, 0, PLINTH]) rotate(180) scale([1.05, 1.05, 1]) goddess();
 
 module lower() {
   material(DIRTY) {
-    box([-HALF + 0.22, -HALF + 0.22, -1], [HALF - 0.22, HALF - 0.22, STAGE]);
-    for (x = [-1, 1], y = [-1, 1]) translate([x * (HALF - 0.42), y * (HALF - 0.42), 0]) box([-0.42, -0.42, -1], [0.42, 0.42, STAGE]);
-    for (a = [0 : 90 : 270]) rotate(a) box([-0.42, -HALF - 0.04, -1], [0.42, -HALF + 0.4, STAGE - 0.65]);
+    for (x = [-1, 1], y = [-1, 1]) translate([x * (HALF - 0.36), y * (HALF - 0.36), 0]) box([-0.36, -0.36, -1], [0.36, 0.36, STAGE]);
+    for (a = [0 : 90 : 270]) rotate(a) box([-0.36, -HALF - 0.02, -1], [0.36, -HALF + 0.6, STAGE - 0.65]);
     for (z = [2.2, 3.62]) ledge(z, 0.1, 0.13);
   }
+  material(DEEP) box([-HALF + 0.52, -HALF + 0.52, -1], [HALF - 0.52, HALF - 0.52, STAGE]);
   material(STONE) {
+    box([-HALF + 0.05, -HALF + 0.05, STAGE - 0.12], [HALF - 0.05, HALF - 0.05, STAGE + 0.12]);
     ledge(STAGE - 0.05, 0.08, 0.1);
     ledge(STAGE + 0.05, 0.14, 0.08);
   }
@@ -43,7 +45,7 @@ module lower() {
   material(ROUGH) for (a = [0 : 90 : 270], z = [0.35, 1.3, 2.78], i = [0 : 10]) rotate(a) {
     x = -HALF + (i + 0.5) * 2 * HALF / 11;
     deep = [0.06, 0.13, 0.09, 0.12, 0.05][(i * 3 + round(z * 7)) % 5];
-    if (abs(x) > 0.75 || abs(x) < 0.45) translate([x, -HALF - (abs(x) < 0.45 ? 0.04 : 0), z]) hull() {
+    if (abs(x) > 0.78 || abs(x) < 0.4) translate([x, -HALF - (abs(x) < 0.45 ? 0.04 : 0), z]) hull() {
       box([-0.13, 0, 0], [0.13, 0.1, 0.52]);
       box([-0.09, -deep, 0.06 + deep], [0.09, 0, 0.44]);
     }
@@ -51,9 +53,8 @@ module lower() {
 }
 // A course that follows the corners and the middle of each face
 module ledge(z, out, high) translate([0, 0, z]) {
-  box([-HALF + 0.1, -HALF + 0.1, 0], [HALF - 0.1, HALF - 0.1, high]);
-  for (x = [-1, 1], y = [-1, 1]) translate([x * (HALF - 0.42), y * (HALF - 0.42), 0]) box([-0.42 - out, -0.42 - out, 0], [0.42 + out, 0.42 + out, high]);
-  for (a = [0 : 90 : 270]) rotate(a) box([-0.42 - out, -HALF - 0.04 - out, 0], [0.42 + out, 0, high]);
+  for (x = [-1, 1], y = [-1, 1]) translate([x * (HALF - 0.36), y * (HALF - 0.36), 0]) box([-0.36 - out, -0.36 - out, 0], [0.36 + out, 0.36 + out, high]);
+  for (a = [0 : 90 : 270]) rotate(a) box([-0.36 - out, -HALF - 0.02 - out, 0], [0.36 + out, 0, high]);
 }
 module upper() {
   material(STONE) {

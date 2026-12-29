@@ -11,6 +11,19 @@ POST = 0.52;
 SIDE = 1.1;            // each small gate
 HALF = GATE + 2 * POST + SIDE;
 material(IRON) rotate(-46) gates();
+// Low black railings lead up to it from the garden, with a map of the park on a board
+rotate(-46) {
+  material("black-iron") for (s = [-1, 1], r = [[[HALF + 0.05, -0.15], [HALF + 1.3, -2.6]], [[HALF + 1.3, -2.6], [HALF + 2, -6]]]) stand([s * r[0][0], r[0][1]], [s * r[1][0], r[1][1]]) let (long = norm(r[1] - r[0])) {
+    for (z = [0.15, 1.05]) box([0, -0.02, z], [long, 0.02, z + 0.04]);
+    for (x = [0 : 0.14 : long]) translate([x, 0, 0]) cylinder(r1 = 0.012, r2 = 0.008, h = 1.25, $fn = 3);
+    for (x = [0, long]) box([x - 0.03, -0.03, -0.3], [x + 0.03, 0.03, 1.32]);
+  }
+  translate([HALF + 0.75, -1.9, 0]) rotate(-22) {
+    material("black-iron") for (x = [-0.4, 0.4]) box([x - 0.03, 0, -0.3], [x + 0.03, 0.06, 1.95]);
+    material("white-paint") box([-0.5, -0.05, 0.98], [0.5, 0, 1.92]);
+    material("grass") hull() for (p = [[-0.35, 1.3], [0.3, 1.2], [0.36, 1.55], [-0.2, 1.65]]) translate([p[0], -0.055, p[1]]) sphere(0.03, $fn = 6);
+  }
+}
 module gates() {
   for (s = [-1, 1]) {
     translate([s * (GATE + POST / 2), 0, 0]) iron_post(POST, 3.7, 0.95);

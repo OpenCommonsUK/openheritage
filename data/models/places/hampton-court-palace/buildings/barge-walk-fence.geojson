@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "barge-walk-fence",
+  "geometry": {"type": "Point", "coordinates": [-0.34068779, 51.40366671]},
+  "properties": {
+    "name": "Fence along the Barge Walk",
+    "ele": 8.28,
+    "description": "A wooden fence between the riverside path and the bank of the Thames.",
+    "how": "It follows the path on OpenStreetMap, on the ground of the laser survey. Its posts and rails are from a photograph taken in 2010.",
+    "evidence": {
+      "position": {"basis": "guess", "note": "The photograph shows the fence between the path and the river, but not exactly where it ends"},
+      "outline": {"basis": "guess", "note": "How far it runs"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-54149137"]
+  },
+  "model": {"file": "barge-walk-fence.scad"}
+}

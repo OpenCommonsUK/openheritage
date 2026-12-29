@@ -36,7 +36,7 @@ POTS = [[6.3, 9.5, -1], [20.3, 9.5, -1], [6.3, -4, -1], [20.3, -4, -1]];
 SMALL = [[-17.1, -4.9], [-6.9, 17.9]];                // the middle of the yew hedge
 FLOOR = -1;
 BED = [[-2.88, -2.47], [-1.58, -2.47], [-1.01, -1.80], [1.01, -1.80], [1.58, -2.47], [2.88, -2.47], [2.88, -1.14], [2.30, 0.00], [2.88, 1.14], [2.88, 2.47], [1.58, 2.47], [1.01, 1.80], [-1.01, 1.80], [-1.58, 2.47], [-2.88, 2.47], [-2.88, 1.14], [-2.30, 0.00], [-2.88, -1.14]];
-LILIES = [-12, 6.6];
+LILIES = [-12.2, 7.1];
 material("hedge") {
   translate([0, 0, FLOOR - 0.3]) linear_extrude(1.5) difference() {
     translate(SMALL[0] - [0.45, 0.45]) square(SMALL[1] - SMALL[0] + [0.9, 0.9]);
@@ -64,7 +64,7 @@ translate([LILIES[0], LILIES[1], FLOOR]) {
     scale([2.5, 1.9]) circle(1, $fn = 28);
     scale([2.2, 1.6]) circle(1, $fn = 28);
   }
-  material("shadow") translate([0, 0, -0.1]) linear_extrude(0.12) scale([2.25, 1.65]) circle(1, $fn = 28);
+  material("shadow") translate([0, 0, -0.2]) linear_extrude(0.14) scale([2.25, 1.65]) circle(1, $fn = 28);
   material("hedge") for (a = [20 : 40 : 340], k = [0 : 5]) translate([1.95 * cos(a) + 0.16 * cos(k * 60), 1.35 * sin(a) + 0.16 * sin(k * 60), 0]) rotate([14 * sin(k * 60 + 90), 14 * cos(k * 60), 0]) cylinder(r1 = 0.07, r2 = 0.01, h = 0.7 + 0.2 * sin(a * 3 + k * 90), $fn = 3);
   material("iron") cylinder(r = 0.04, h = 0.75, $fn = 6);
   material("white-water") translate([0, 0, 0.7]) cylinder(r1 = 0.02, r2 = 0.1, h = 0.55, $fn = 6);

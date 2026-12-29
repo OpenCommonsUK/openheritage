@@ -22,6 +22,7 @@ translate([-CX, -CY, 0]) {
   north_wing();
   south_wing();
   bridge();
+  for (y = [-3.5, 12.3]) translate([-86.2, y, 0]) lamp_standard();
 }
 
 module gatehouse() {
@@ -235,14 +236,30 @@ module bridge() {
   }
 }
 
+// A lamp standard in front of the moat, judged from a photograph
+module lamp_standard() {
+  material("maroon-paint") {
+    turned([[0.17, -0.3], [0.17, 0.5], [0.08, 0.6], [0.055, 2.5], [0.1, 2.55], [0.1, 2.62]], 8);
+    for (a = [45 : 90 : 315]) rotate(a) bar([0.1, 0, 2.6], [0.2, 0, 3.0], 0.03);
+    translate([0, 0, 3.0]) turned([[0.24, 0], [0.1, 0.17], [0.03, 0.2], [0.03, 0.3]], 8);
+  }
+  material("glass") translate([0, 0, 2.62]) turned([[0.08, 0], [0.18, 0.38]], 8);
+}
+
 // One of the King's Beasts, sitting up on a stone post and holding a painted-looking shield upright in front of it. There are
-// lions, dragons, a bull, a greyhound, a yale and others, told apart here by their horns, wings, manes and ears.
+// lions, dragons, a bull, a greyhound, a yale and others, told apart here by their horns, wings, manes and ears. The posts stand
+// about 2.2 m above the bridge and the beasts are about 1.2 m tall, judged from people in a photograph.
 module kings_beast(n) let (kind = [0, 1, 2, 3, 1, 4, 0, 1, 3, 2][n]) {
   material(STONE) {
-    box([-0.36, -0.36, -0.3], [0.36, 0.36, 1.15]);
-    box([-0.44, -0.44, 1.1], [0.44, 0.44, 1.3]);
+    box([-0.34, -0.34, -0.3], [0.34, 0.34, 1.0]);
+    box([-0.24, -0.24, 0.9], [0.24, 0.24, 2.1]);
+    box([-0.32, -0.32, 2.06], [0.32, 0.32, 2.22]);
   }
-  material("portland-stone") translate([0, 0.06, 1.3]) {
+  translate([0, 0, 2.22]) scale(0.66) beast(n, kind);
+}
+
+module beast(n, kind) {
+  material("portland-stone") translate([0, 0.06, 0]) {
     // haunches, an upright chest and forelegs
     for (s = [-1, 1]) {
       translate([s * 0.24, 0.02, 0.24]) scale([0.15, 0.32, 0.27]) sphere(1, $fn = 6);
@@ -281,7 +298,7 @@ module kings_beast(n) let (kind = [0, 1, 2, 3, 1, 4, 0, 1, 3, 2][n]) {
     }
   }
   // The shield, with a raised rim and a charge
-  translate([0, -0.36, 1.3]) {
+  translate([0, -0.36, 0]) {
     shield = [[-0.31, 0.95], [-0.31, 0.4], [-0.2, 0.17], [0, 0.03], [0.2, 0.17], [0.31, 0.4], [0.31, 0.95]];
     material(STONE) slab(0.07) polygon(shield);
     material("portland-stone") slab(0, 0.05) {

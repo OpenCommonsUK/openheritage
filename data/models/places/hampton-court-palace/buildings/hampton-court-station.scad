@@ -132,8 +132,31 @@ module canopy(west, east, south, north) {
   material("cream-paint") for (x = [west, east]) for (y = [south : 0.3 : north - 0.2]) box([x - 0.02, y, 3.55], [x + 0.02, y + 0.24, 4]);
   material("white-paint") for (x = [west + 1, east - 1]) for (y = [south + 1.5 : 5 : north]) translate([x, y, 0]) {
     cylinder(r1 = 0.13, r2 = 0.1, h = 3.9, $fn = 10);
-    translate([0, 0, 3]) cylinder(r = 0.17, h = 0.2, $fn = 10);
+    translate([0, 0, 0.95]) cylinder(r = 0.14, h = 0.12, $fn = 10);
   }
+  // Under the slates: cream boards, and girders of crossed bars on blue brackets
+  material("cream-paint") {
+    box([west + 0.05, south, 3.84], [east - 0.05, north, 3.9]);
+    for (y = [south + 1.5 : 5 : north]) {
+      for (z = [3.3, 3.74]) box([west, y - 0.05, z], [east, y + 0.05, z + 0.09]);
+      n = round((east - west) / 0.8);
+      for (i = [0 : n - 1]) bar([west + i * (east - west) / n, y, i % 2 == 0 ? 3.35 : 3.78], [west + (i + 1) * (east - west) / n, y, i % 2 == 0 ? 3.78 : 3.35], 0.06);
+    }
+    for (x = [west + 1, east - 1]) box([x - 0.05, south, 3.55], [x + 0.05, north, 3.7]);
+  }
+  for (x = [west + 1, east - 1]) for (y = [south + 1.5 : 5 : north]) translate([x, y, 0]) {
+    material("red-paint") translate([0, 0, 2.55]) cylinder(r1 = 0.12, r2 = 0.17, h = 0.16, $fn = 10);
+    material("deep-blue-paint") {
+      translate([0, 0, 2.71]) cylinder(r = 0.18, h = 0.1, $fn = 10);
+      for (a = [0 : 90 : 270]) rotate(a) for (k = [[0.1, 2.8, 0.18, 3.05], [0.18, 3.05, 0.4, 3.25], [0.4, 3.25, 0.75, 3.34]]) bar([k[0], 0, k[1]], [k[2], 0, k[3]], 0.07);
+    }
+  }
+}
+// The number of the platform, white on blue, hanging from the roof
+translate([9.5, -21, 2.45]) {
+  material("deep-blue-paint") box([-0.34, -0.04, 0], [0.34, 0.04, 0.7]);
+  material("cream-paint") for (x = [-0.25, 0.25]) box([x - 0.015, -0.015, 0.7], [x + 0.015, 0.015, 0.9]);
+  material("white-paint") for (t = [0, 180]) rotate(t) translate([0.06, -0.045, 0.12]) word("2", 0.46);
 }
 // Rooms under the southern roof
 material(BRICK) box([-2.4, -28, -0.5], [2.2, -5.8, 3.9]);
@@ -148,7 +171,7 @@ LETTERS = [["H", [[0, 0, 0, 6], [4, 0, 4, 6], [0, 3, 4, 3]]], ["C", [[4, 5, 3, 6
   ["E", [[0, 0, 0, 6], [0, 6, 4, 6], [0, 3, 3, 3], [0, 0, 4, 0]]], ["R", [[0, 0, 0, 6], [0, 6, 3, 6], [3, 6, 4, 5], [4, 5, 4, 4], [4, 4, 3, 3], [3, 3, 0, 3], [2, 3, 4, 0]]],
   ["a", [[0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0], [0, 0, 0, 2], [0, 2, 3, 2]]], ["m", [[0, 0, 0, 4], [0, 4, 4, 4], [2, 4, 2, 0], [4, 4, 4, 0]]], ["p", [[0, -2, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0]]],
   ["t", [[1, 6, 1, 0], [1, 0, 3, 0], [0, 4, 3, 4]]], ["o", [[0, 0, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0]]], ["n", [[0, 0, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0]]],
-  ["u", [[0, 4, 0, 0], [0, 0, 3, 0], [3, 0, 3, 4]]], ["r", [[0, 0, 0, 4], [0, 4, 3, 4]]], ["1", [[2, 0, 2, 6], [2, 6, 1, 5]]],
+  ["u", [[0, 4, 0, 0], [0, 0, 3, 0], [3, 0, 3, 4]]], ["r", [[0, 0, 0, 4], [0, 4, 3, 4]]], ["1", [[2, 0, 2, 6], [2, 6, 1, 5]]], ["2", [[0, 5, 1, 6], [1, 6, 3, 6], [3, 6, 4, 5], [4, 5, 4, 4], [4, 4, 0, 0], [0, 0, 4, 0]]],
   ["9", [[4, 3, 0, 3], [0, 3, 0, 6], [0, 6, 4, 6], [4, 6, 4, 0]]], ["5", [[4, 6, 0, 6], [0, 6, 0, 3], [0, 3, 4, 3], [4, 3, 4, 0], [4, 0, 0, 0]]]];
 module word(text, high) slab(0, 0.03) scale(high / 6) for (i = [0 : len(text) - 1]) translate([(i - len(text) / 2) * 5.4, 0]) {
   found = [for (l = LETTERS) if (l[0] == text[i]) l[1]];

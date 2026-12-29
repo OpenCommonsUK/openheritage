@@ -19,13 +19,31 @@ material("concrete") hull() {
   box([9.4, -28.2, -0.8], [16.7, -27.7, FLOOR - 0.02]);
   box([13.6, -222, -0.8], [18, -221.6, FLOOR - 0.02]);
 }
-material("paving") hull() {
+material("tarmac") hull() {
   box([9.3, -28.2, FLOOR - 0.1], [16.8, -27.7, FLOOR]);
   box([13.5, -222, FLOOR - 0.1], [18.1, -221.6, FLOOR]);
 }
+// Along both edges, pale slabs, and then a strip of yellow studs to warn people who can't see
+module along_edges(from, to, up) for (s = [-1, 1]) let (n = s < 0 ? 9.3 : 16.8, f = s < 0 ? 13.5 : 18.1) {
+  hull() for (e = [[n, -28.2], [f, -222]]) box([min(e[0] - s * from, e[0] - s * to), e[1], FLOOR - 0.05], [max(e[0] - s * from, e[0] - s * to), e[1] + 0.3, FLOOR + up]);
+  box([min(n - s * from, n - s * to), -28.2, FLOOR - 0.05], [max(n - s * from, n - s * to), 24, FLOOR + up]);
+}
+material("paving") along_edges(0, 0.85, 0.01);
+material("golden-stone") along_edges(0.85, 1.3, 0.02);
 // The part under the roof, where the platform meets the booking hall
 material("concrete") box([9.4, -28.2, -0.8], [16.7, 24, FLOOR - 0.02]);
-material("paving") box([9.3, -28.2, FLOOR - 0.1], [16.8, 24, FLOOR]);
+material("tarmac") box([9.3, -28.2, FLOOR - 0.1], [16.8, 24, FLOOR]);
+// The old platform on the other side of the western track, with a low shelter on it
+material("tarmac") box([-2.6, -96, -0.5], [3.4, -5.8, 0.5]);
+material("old-brick") box([3.4, -96, -1], [3.75, -28, 0.42]);
+material("paving") box([3, -96, 0.3], [3.8, -28, 0.53]);
+material("lead") box([-1.6, -58, 2.5], [1.4, -36, 2.62]);
+material("cream-paint") for (y = [-57.5 : 4.2 : -36], x = [-1.4, 1.2]) box([x - 0.05, y, 0.4], [x + 0.05, y + 0.1, 2.5]);
+// Lamps
+material("cladding") for (p = [[11.6, -44], [12.4, -66], [13.2, -88], [-1.9, -70], [-1.9, -90]]) translate([p[0], p[1], 0.4]) {
+  cylinder(r1 = 0.07, r2 = 0.045, h = 5, $fn = 6);
+  box([-0.75, -0.06, 4.95], [0.75, 0.06, 5.05]);
+}
 material("white-paint") for (x = [9.65, 16.45]) box([x - 0.05, -28.1, FLOOR - 0.05], [x + 0.05, -20.4, FLOOR + 0.015]);
 material("white-paint") for (line = [[9.65, 13.85], [16.45, 17.75]]) hull() {
   box([line[0] - 0.05, -28.1, FLOOR - 0.05], [line[0] + 0.05, -27.8, FLOOR + 0.015]);

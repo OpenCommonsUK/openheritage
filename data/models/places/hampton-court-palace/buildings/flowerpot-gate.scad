@@ -5,12 +5,18 @@ use <openheritage-1.scad>
 // Metres. x runs along the gate from west to east and y runs north, to the road. The places of the piers and their height are
 // measured from the laser survey of 2017. Everything else follows a photograph from the road.
 
-STONE = "weathered-stone";
+STONE = "ashlar";
 APART = 2.68;       // from the middle of the gateway to the middle of each pier
 WALL = 3.05;
 
 for (side = [-1, 1]) translate([side * APART, 0, 0]) mirror([side > 0 ? 1 : 0, 0, 0]) pier();
 material("black-boards") box([-APART + 0.7, -0.04, 0.05], [APART - 0.7, 0.02, 3.4]);      // solid doors, almost black
+// The line where the two doors meet, and a small door in one of them
+material("grey-sandstone") for (y = [-0.115, 0.095]) {
+  box([-0.03, y, 0.12], [-0.005, y + 0.015, 3.3]);
+  for (x = [-1.55, -0.65]) box([x, y, 0.2], [x + 0.02, y + 0.015, 2.1]);
+  box([-1.55, y, 2.08], [-0.63, y + 0.015, 2.1]);
+}
 material("black-iron") {
   for (y = [-0.1, 0.02]) {
     for (x = [-1.95, -0.02, 1.9]) box([x - 0.025, y, 0.1], [x + 0.025, y + 0.07, 3.38]);
@@ -41,7 +47,8 @@ module pier() {
     }
   }
   for (turn = [0, 180]) rotate(turn) translate([0, -0.72, 0.97]) {
-    material(STONE) translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);
+    material("darkened-stone") translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);
+    material(STONE) for (s = [-1, 1]) box([s * 0.45 - 0.09, -0.08, -0.05], [s * 0.45 + 0.09, 0.02, 1.45]);      // the frame at its sides
     material(STONE) translate([0, 0.4, 1.35]) for (a = [0 : 30 : 180]) rotate([0, -a, 0]) translate([0.17, 0, 0]) scale([0.17, 0.09, 0.045]) sphere(1, $fn = 6);   // a shell in its head
     material(STONE) slab(0.05, 0.14) difference() {          // a ring of long blocks round the arch
       translate([0, 1.49]) for (a = [0 : 20 : 180]) rotate(a) translate([0.36, -0.05]) square([a % 40 == 0 ? 0.24 : 0.19, 0.1]);

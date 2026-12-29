@@ -14,6 +14,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Chapel Royal and Chapel Court | [chapel-royal](buildings/chapel-royal.geojson) | [w519425547](https://www.openstreetmap.org/way/519425547), [w128739747](https://www.openstreetmap.org/way/128739747) |
 | Clock Court | [clock-court](buildings/clock-court.geojson) |  |
 | Diana Fountain | [diana-fountain](buildings/diana-fountain.geojson) | [w895171595](https://www.openstreetmap.org/way/895171595), [n16960853](https://www.openstreetmap.org/node/16960853), [NHLE 1080871](https://historicengland.org.uk/listing/the-list/list-entry/1080871), [Q5271155](https://www.wikidata.org/wiki/Q5271155) |
+| Fence along the Barge Walk | [barge-walk-fence](buildings/barge-walk-fence.geojson) |  |
 | Flowerpot Gate | [flowerpot-gate](buildings/flowerpot-gate.geojson) | [NHLE 1358067](https://historicengland.org.uk/listing/the-list/list-entry/1358067) |
 | Fountain Court | [fountain-court](buildings/fountain-court.geojson) |  |
 | Garden in Chapel Court | [chapel-court-garden](buildings/chapel-court-garden.geojson) |  |
@@ -46,9 +47,12 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Statue of Apollo | [apollo-statue](buildings/apollo-statue.geojson) |  |
 | Statues of the Great Fountain Garden | [fountain-garden-statues](buildings/fountain-garden-statues.geojson) |  |
 | Statues of the Rose Garden | [rose-garden-statues](buildings/rose-garden-statues.geojson) |  |
+| Stone posts along the drive | [approach-posts](buildings/approach-posts.geojson) |  |
 | Tijou Screens | [tijou-screens](buildings/tijou-screens.geojson) | [NHLE 1065441](https://historicengland.org.uk/listing/the-list/list-entry/1065441) |
+| Tijou Screens, east end | [tijou-screens-east-end](buildings/tijou-screens-east-end.geojson) |  |
 | Tijou Screens, east side | [tijou-screens-east](buildings/tijou-screens-east.geojson) |  |
-| Tiltyard Tower | [tiltyard-tower](buildings/tiltyard-tower.geojson) | [NHLE 1065440](https://historicengland.org.uk/listing/the-list/list-entry/1065440) |
+| Tijou Screens, west end | [tijou-screens-west-end](buildings/tijou-screens-west-end.geojson) |  |
+| Tiltyard Tower | [tiltyard-tower](buildings/tiltyard-tower.geojson) | [w128738237](https://www.openstreetmap.org/way/128738237), [NHLE 1065440](https://historicengland.org.uk/listing/the-list/list-entry/1065440) |
 | Topiary and statues of the Privy Garden | [privy-garden-topiary](buildings/privy-garden-topiary.geojson) |  |
 | Trophy Gates | [trophy-gates](buildings/trophy-gates.geojson) | [NHLE 1065444](https://historicengland.org.uk/listing/the-list/list-entry/1065444) |
 | Tudor kitchens | [tudor-kitchens](buildings/tudor-kitchens.geojson) |  |
@@ -73,6 +77,7 @@ These are in [guide.geojson](guide.geojson).
 - Broad Walk (`broad-walk`)
 - Hampton Court Green (`hampton-court-green`)
 - Knot Garden (`knot-garden`)
+- West approach (`west-approach`)
 
 ## Laid out in detail
 
@@ -84,6 +89,7 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Pond Garden ([pond-garden](gardens/pond-garden.geojson))
 - Privy Garden ([privy-garden](gardens/privy-garden.geojson))
 - Rose Garden ([rose-garden](gardens/rose-garden.geojson))
+- West approach ([west-approach](gardens/west-approach.geojson))
 - Wilderness ([wilderness](gardens/wilderness.geojson))
 
-Another 737 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 736 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
