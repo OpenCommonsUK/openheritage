@@ -4,7 +4,7 @@ import { contribute } from './contribute.js';
 import { contributors } from './contributors.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
-import { RELOAD, siteFile, versioned } from './files.js';
+import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
 import { SITE, about, escaped, inScript, picture, position, schema } from './layout.js';
 import { alone, inside } from './inside.js';
@@ -327,7 +327,7 @@ const mapWith = (env, { title, description, head, bar }) =>
     .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
     .on('.skip-link', { element: (e) => void e.after(bar, { html: true }) })
-    .on('head', { element: (e) => void e.prepend(RELOAD, { html: true }).append(head, { html: true }) })
+    .on('head', { element: (e) => void e.append(head, { html: true }) })
     .on('script[src^="/js/"]', { element: (e) => void e.setAttribute('src', versioned(e.getAttribute('src'))) })
     .on('link[href^="/js/"], link[href^="/css/"]', {
       element: (e) => void e.setAttribute('href', versioned(e.getAttribute('href'))),

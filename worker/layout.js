@@ -1,5 +1,5 @@
 // What every page of words on the site shares. The 3D map of a place has a page of its own, site/index.html.
-import { RELOAD, versioned } from './files.js';
+import { versioned } from './files.js';
 
 export const SITE = 'https://openheritage.uk';
 // The JSON Schema that a kind of data follows. They are in schemas/, and the pipeline publishes them.
@@ -68,7 +68,7 @@ export const layout = ({ title, description, head = '', bar, main, home, ownSear
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="text-scale" content="scale" />
-${RELOAD}
+<script src="/reload.js"></script>
 <title>${escaped(title)}</title>
 <meta name="description" content="${escaped(description)}" />
 ${FAVICON}
