@@ -7,7 +7,7 @@ import pytest
 
 from pipeline import scad, shapes, start
 from pipeline import scene as scene_module
-from pipeline.build import paint
+from pipeline.build import paint, write_map_model
 from pipeline.geo import BRITISH
 from pipeline.gltf import read_glb, write_glb
 from pipeline.mesh import Mesh, flat_uv
@@ -129,6 +129,34 @@ def test_glb_comes_back_the_same(tmp_path):
     assert sorted(name for _, name, _ in after) == sorted(scene.materials[i] for i in materials)
     corners = np.array([points for points, _, _ in after])
     assert np.allclose(np.sort(corners.reshape(-1, 3), 0), np.sort(before.reshape(-1, 3), 0), atol=1e-3)
+
+
+def test_a_model_shaded_smooth_stays_smooth(tmp_path):
+    place = Place(PLACES / "clumber-park")
+    scene = Scene(place)
+    scene.mesh.feature("stone")
+    scene.mesh.frame(*scene.origin, 0, 90)
+    corners = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1.0]])
+    facing = np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]])
+    scene.mesh.face(corners, "bare-rock", None, facing)
+    scene.mesh.face(corners, "bare-rock")
+    write_glb(tmp_path / "stone.glb", scene, ["stone"])
+    curved, flat = read_glb(tmp_path / "stone.glb", place.library.materials)
+    assert np.allclose(curved[3], [[0.8, -0.6, 0], [0.8, 0.6, 0], [1, 0, 0]], atol=1e-6)  # turned with the stone
+    assert len(flat) == 3
+    assert np.allclose(scene.mesh.uvs[:3], [[0, 0], [1, 0], [0, 1]])  # the pattern is in metres, along the way it faces
+
+
+def test_the_map_is_told_which_features_are_rounded(tmp_path):
+    scene = Scene(Place(PLACES / "clumber-park"))
+    corners = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1.0]])
+    scene.mesh.feature("wall")
+    scene.mesh.face(corners, "ashlar")
+    assert "rounded" not in json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    scene.mesh.feature("stone")
+    scene.mesh.face(corners, "bare-rock", None, np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]]))
+    model = json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    assert [model["ids"][i] for i in model["rounded"]] == ["stone"]
 
 
 def test_starting_from_an_outline_fits_it():

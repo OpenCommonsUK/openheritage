@@ -44,6 +44,8 @@ def open_glb(path):
 def read_glb(path, materials, parts=(), wanted=None):
     """The triangles of a hand-made model as (corners, material, texture positions), ready for Mesh.face.
 
+    Where the model is shaded smooth, there is a fourth thing: the way that the surface faces at each corner.
+
     `parts` are the names its objects can have, and `wanted` those to read, or None for them all.
     """
     document, binary = open_glb(path)
@@ -91,10 +93,22 @@ def _walk(document, binary, index, above, names, materials, found, parts, part):
         if "metres_per_repeat" not in materials[name].get("extras", {}):  # stretched once, so it needs its own positions
             if "TEXCOORD_0" in primitive["attributes"]:
                 uv = _accessor(document, binary, primitive["attributes"]["TEXCOORD_0"]).astype(float) * [1, -1] + [0, 1]
+        normals = None
+        if "NORMAL" in primitive["attributes"]:
+            normals = _accessor(document, binary, primitive["attributes"]["NORMAL"]).astype(float) @ np.linalg.inv(matrix[:3, :3])
+            normals = np.c_[normals[:, 0], -normals[:, 2], normals[:, 1]]
+            normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-12)
         for triangle in order.reshape(-1, 3):
-            found.append((part, (points[triangle], name, None if uv is None else uv[triangle])))
+            face = points[triangle], name, None if uv is None else uv[triangle]
+            curved = normals is not None and _curved(normals[triangle])
+            found.append((part, (*face, normals[triangle]) if curved else face))
     for child in node.get("children", []):
         _walk(document, binary, child, matrix, names, materials, found, parts, part)
+
+
+def _curved(normals):
+    """Whether the corners of a triangle face different ways, as on a rounded shape."""
+    return np.abs(normals - normals[0]).max() > 1e-3
 
 
 def _matrix(node):
@@ -132,6 +146,7 @@ def _accessor(document, binary, index):
 def write_glb(path, scene, names, extras=None, notice=""):
     """Write the named features of a scene. `extras` maps a name to facts stored on its node."""
     points, uvs, materials, _ = scene.mesh.arrays()
+    curves = scene.mesh.normals
     binary, views, accessors, meshes, nodes = bytearray(), [], [], [], []
 
     def add(values, bounds=False):
@@ -162,9 +177,13 @@ def write_glb(path, scene, names, extras=None, notice=""):
             normal = np.cross(shape[:, 1] - shape[:, 0], shape[:, 2] - shape[:, 0])
             size = np.linalg.norm(normal, axis=1, keepdims=True)
             normal = np.where(size > 1e-12, normal / np.maximum(size, 1e-12), [0, 1, 0])
+            normal = np.repeat(normal, 3, 0).reshape(-1, 3, 3)
+            for i, triangle in enumerate(mine[same]):
+                if triangle in curves:
+                    normal[i] = curves[triangle][:, [0, 2, 1]] * [1, 1, -1]
             attributes = {
                 "POSITION": add(shape.reshape(-1, 3), True),
-                "NORMAL": add(np.repeat(normal, 3, 0)),
+                "NORMAL": add(normal.reshape(-1, 3)),
                 "TEXCOORD_0": add(uvs[mine][same].reshape(-1, 2) * [1, -1] + [0, 1]),
             }
             primitives.append({"attributes": attributes, "material": int(material)})

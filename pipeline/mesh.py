@@ -34,6 +34,7 @@ class Mesh:
         self.origin = np.array([*origin, 0.0])
         self.material_index = {name: i for i, name in enumerate(materials)}
         self.points, self.uvs, self.materials, self.features = [], [], [], []
+        self.normals = {}  # for the triangles of a rounded shape, the way its surface faces at each corner
         self.ids = []
         self.blocks = None  # the blocks of a joined building, see `hidden`
         self.block = 0
@@ -57,8 +58,8 @@ class Mesh:
 
     # Triangles
 
-    def face(self, points, material, uv=None):
-        """A flat convex polygon, counter-clockwise seen from outside."""
+    def face(self, points, material, uv=None, normals=None):
+        """A flat convex polygon, counter-clockwise seen from outside. `normals` make it look like a piece of a curve."""
         p = np.asarray(points, float)
         steps = p - p[np.arange(len(p)) - 1]
         keep = np.sqrt((steps * steps).sum(1)) > 1e-5
@@ -68,9 +69,11 @@ class Mesh:
         if len(p) < 3:
             return
         if uv is None:
-            uv = flat_uv(p)
+            uv = flat_uv(p) if normals is None else curved_uv(p, normals)
         uv = np.asarray(uv, float)
         world = p @ self.turn.T + self.offset
+        if normals is not None:
+            self.normals[len(self.materials)] = np.asarray(normals, float) @ self.turn.T
         for i in range(1, len(p) - 1):
             self.points += [world[0], world[i], world[i + 1]]
             self.uvs += [uv[0], uv[i], uv[i + 1]]
@@ -477,6 +480,15 @@ def _opening_at(centre, width, sill, head):
     """Outline of a door or window, counter-clockwise seen from outside."""
     left, right = centre - width / 2, centre + width / 2
     return [(left, sill), (right, sill), (right, head), (left, head)]
+
+
+def curved_uv(p, normals):
+    """Texture positions in metres for a piece of a curve, seen along whichever axis it faces most.
+
+    Its neighbours nearly always face the same way, so the pattern runs on from one to the next.
+    """
+    axis = np.abs(np.sum(normals, 0)).argmax()
+    return p[:, [(1, 2), (0, 2), (0, 1)][axis]]
 
 
 def flat_uv(p):

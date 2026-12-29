@@ -96,6 +96,8 @@ def write_map_model(path, scene):
         "fid": _packed(features),
         "info": scene.info,
     }
+    if scene.mesh.normals:  # the map works out how a smooth surface faces, so it only needs to know which features have one
+        model["rounded"] = sorted({scene.mesh.features[triangle] for triangle in scene.mesh.normals})
     path.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return path
 
