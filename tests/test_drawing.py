@@ -76,6 +76,17 @@ def test_only_a_town_is_drawn_plainly_and_only_outside_the_core(monkeypatch):
     assert few.sum() < many.sum()
 
 
+def test_a_wall_that_is_drawn_by_hand_is_not_drawn_twice():
+    place = Place(PLACES / "clumber-park")
+    ids = lambda kind: sorted({t["osm"] for f in place.barriers if kind in (t := f["properties"]) and "osm" in t})
+    (wall, other), weir = ids("barrier")[:2], ids("waterway")[0]
+    place.__dict__["replaced"] = {wall, weir}
+    scene = Scene(place)
+    scene.barriers()
+    drawn = {scene.mesh.ids[i] for i in scene.mesh.arrays()[3]}
+    assert wall not in drawn and {weir, other} <= drawn
+
+
 @pytest.mark.parametrize("name", sorted(set(FURNITURE.values())))
 def test_every_piece_of_furniture_can_be_drawn(name):
     points = scad.draw_part(name, Library()).points
