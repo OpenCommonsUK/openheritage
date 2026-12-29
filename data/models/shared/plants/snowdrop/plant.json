@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Snowdrop",
+  "scientificName": "Galanthus nivalis",
+  "group": "bulb",
+  "form": "mat",
+  "height": 0.16,
+  "leaf": "blade",
+  "colours": {"spring": "#7f9a58", "summer": null, "autumn": null, "winter": "#6f8f62"},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#f4f5ee", "season": "winter", "amount": 0.85}
+}

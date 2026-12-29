@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Coleus",
+  "scientificName": "Coleus scutellarioides",
+  "group": "flower",
+  "form": "mound",
+  "height": 0.5,
+  "leaf": "broad",
+  "colours": {"spring": null, "summer": "#a8452a", "autumn": "#9c3f2b", "winter": null},
+  "bark": "#6a5a48"
+}

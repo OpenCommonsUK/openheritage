@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "ragstone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.4233, 0.3763, 0.2664, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Rough grey and buff stones of all sizes with wide joints, as in a medieval wall",
+        "paint": "ragstone",
+        "metres_per_repeat": [3.2, 3.2]
+      }
+    }
+  ]
+}

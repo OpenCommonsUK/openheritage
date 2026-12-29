@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "vernacularName": "Irish yew",
+  "scientificName": "Taxus baccata 'Fastigiata'",
+  "group": "tree",
+  "form": "column",
+  "leaf": "tuft",
+  "colours": {"spring": "#4a6135", "summer": "#3a5130", "autumn": "#364b2c", "winter": "#32462a"},
+  "bark": "#6e4a3a"
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Bluebell",
+  "scientificName": "Hyacinthoides non-scripta",
+  "group": "bulb",
+  "form": "upright",
+  "height": 0.35,
+  "leaf": "blade",
+  "colours": {"spring": "#5d8446", "summer": null, "autumn": null, "winter": null},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#6467b8", "season": "spring", "amount": 1}
+}

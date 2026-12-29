@@ -74,6 +74,15 @@ const CROWN = {
     ...ring(3, 0.24, 0.84, 0.3, 0.13, 0.7),
     ...ring(3, 0.5, 0.34, 0.3, 0.12),
   ],
+  // small clumps far apart, with sky between them, as an old thorn has
+  open: () => [
+    [0.1, 0, 0.86, 0.24, 0.09],
+    ...ring(4, 0.34, 0.76, 0.24, 0.085, 0.4),
+    ...ring(6, 0.62, 0.62, 0.25, 0.08),
+    ...ring(7, 0.76, 0.46, 0.24, 0.075, 0.5),
+    ...ring(4, 0.3, 0.52, 0.24, 0.08, 0.2),
+    ...ring(5, 0.6, 0.32, 0.22, 0.07, 0.3),
+  ],
   lime: () => [
     [0, 0, 0.6, 0.66, 0.34],
     ...ring(5, 0.5, 0.47, 0.46, 0.2),
@@ -106,7 +115,12 @@ function ring(n, r, z, br, bz, o = 0) {
     ];
   });
 }
+// Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open'];
 const ASP = {
+  weeping: 1.7,
+  column: 4.8,
+  open: 2.4,
   round: 2.6,
   spreading: 2.2,
   birch: 3.6,
@@ -124,9 +138,11 @@ const BARE = {
   round: { first: 0.24, leader: 0.6, limbs: 11, rise: 0.55, far: 'bare-round' },
   spreading: { first: 0.2, leader: 0.5, limbs: 11, rise: 0.4, far: 'bare-round' },
   birch: { first: 0.26, leader: 0.88, limbs: 13, rise: 0.6, far: 'bare-tall' },
+  open: { first: 0.2, leader: 0.7, limbs: 13, rise: 0.45, far: 'bare-round' },
   lime: { first: 0.27, leader: 0.9, limbs: 17, rise: 0.72, far: 'bare-tall', burr: true },
   goblet: { first: 0.3, leader: 0.42, limbs: 7, rise: 0.5, far: 'bare-round' },
   shrub: { first: 0, leader: 0.06, limbs: 9, rise: 0.7, far: 'bare-shrub' },
+  weeping: { first: 0.5, leader: 0.8, limbs: 12, rise: 0.12, far: 'bare-round' },
   spruce: { first: 0.12, leader: 0.94, limbs: 24, rise: 0.12, far: 'bare-tall' },
 };
 // The branches of a tree without its leaves. `wide` says how far the crown reaches at a height, from 0 to 1.
@@ -208,7 +224,95 @@ function bare(S, form, lod, wide, trunk) {
       spray(V(d.x * trunk * 0.7, d.y * trunk * 0.7, (first - 0.05 + rnd() * 0.13) * asp), d, 0.3 + rnd() * 0.14, 1.5);
     }
 }
+// A small tree whose shoots all hang from a low dome, as far as the ground. It has a trunk in the middle, which hardly shows.
+function weeping(lod) {
+  const S = new Shape(),
+    dome = (r, a) => 0.93 - 0.34 * r * r + 0.05 * Math.sin(a * 3) * r,
+    shoots = lod ? 40 : 170,
+    pieces = lod ? 3 : 5,
+    wide = lod ? 0.17 : 0.085;
+  if (lod < 2) S.tube([V(0, 0, -0.04), V(0.05, 0.02, 0.45), V(0, 0, 0.86)], 0.06, 0.03, lod ? 4 : 7);
+  bare(S, 'weeping', lod, () => 0.9, 0.06);
+  if (lod === 2) {
+    solid(
+      S,
+      [
+        [0.08, 0.95],
+        [0.45, 1],
+        [0.8, 0.8],
+        [0.96, 0.35],
+      ],
+      7,
+    );
+    return S;
+  }
+  for (let i = 0; i < shoots; i++) {
+    const r = ((i + 0.5) / shoots) ** 0.4 * (0.93 + rnd() * 0.1),
+      a = i * 2.4 + rnd() * 0.3,
+      d = V(Math.cos(a), Math.sin(a), 0),
+      top = dome(r, a) + rnd() * 0.05,
+      foot = r > 0.72 ? 0.02 + rnd() * rnd() * 0.5 : top - 0.25, // those inside aren't seen, so they are short
+      half = (top - foot) / pieces / 2;
+    for (let k = 0; k < pieces; k++) {
+      const z = top - half * (2 * k + 1),
+        out = r * (1 + 0.05 * Math.sin(k + i)),
+        turn = a + 1.57 + (rnd() - 0.5) * 1.4,
+        lean = k === 0 ? 0.5 : 0.1;
+      S.quad(
+        V(d.x * out, d.y * out, z),
+        V(Math.cos(turn) * wide, Math.sin(turn) * wide, 0),
+        V(-d.x * half * lean, -d.y * half * lean, half * 1.35),
+        V(d.x * 0.8, d.y * 0.8, 0.35 + 0.5 * (1 - r)).normalize(),
+        1,
+        Math.min(1, 0.45 + 0.6 * z) * (0.8 + rnd() * 0.2),
+      );
+    }
+    // The top is closed over with sprays that lie flat.
+    if (i % 2 === 0)
+      S.quad(
+        V(d.x * r, d.y * r, top),
+        V(-d.y * wide * 1.5, d.x * wide * 1.5, 0),
+        V(d.x * wide * 2.4, d.y * wide * 2.4, -0.9 * r * wide * 2.4),
+        V(d.x * 0.4 * r, d.y * 0.4 * r, 0.9).normalize(),
+        1,
+        0.55 + rnd() * 0.35,
+      );
+  }
+  return S;
+}
+// A dense dark column of upright sprays from the ground to a blunt top, as an Irish yew is.
+function column(lod) {
+  const S = new Shape(),
+    wide = (z) => (z < 0.55 ? 0.8 + 0.2 * Math.sin((z / 0.55) * 1.57) : Math.sqrt(Math.max(0.03, 1 - ((z - 0.55) / 0.47) ** 2))),
+    levels = [0, 0.18, 0.4, 0.6, 0.78, 0.9, 0.97];
+  solid(
+    S,
+    levels.map((z) => [z, wide(z) * (lod === 2 ? 0.95 : 0.8)]),
+    lod ? 6 : 9,
+  );
+  if (lod === 2) return S;
+  const N = lod ? 60 : 260;
+  for (let i = 0; i < N; i++) {
+    const z = 0.02 + 0.94 * ((i + 0.5) / N),
+      a = i * 2.4 + rnd() * 0.5,
+      d = V(Math.cos(a), Math.sin(a), 0),
+      r = wide(z) * (0.84 + rnd() * 0.12),
+      turn = a + 1.57 + (rnd() - 0.5) * 0.9,
+      w = (lod ? 0.42 : 0.25) * (0.8 + rnd() * 0.4);
+    S.quad(
+      V(d.x * r, d.y * r, z),
+      V(Math.cos(turn) * w, Math.sin(turn) * w, 0),
+      V(d.x * 0.05, d.y * 0.05, w * 0.36),
+      V(d.x * 0.9, d.y * 0.9, 0.3).normalize(),
+      1,
+      Math.min(1, 0.55 + 0.4 * z) * (0.75 + rnd() * 0.25),
+    );
+  }
+  return S;
+}
 function tree(form, lod) {
+  if (form === 'weeping') return weeping(lod);
+  if (form === 'column') return column(lod);
   const S = new Shape(),
     asp = ASP[form] || 2.5;
   if (form === 'spruce' || form === 'cedar') {
@@ -275,11 +379,11 @@ function tree(form, lod) {
           return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
         }),
       ),
-    girth = { goblet: 0.09, birch: 0.055, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
+    girth = { goblet: 0.09, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05 }[form];
   if (BARE[form]) bare(S, form, lod, wide, girth);
   if (lod < 2 && woody) {
     const r = girth,
-      bend = (rnd() - 0.5) * 0.08,
+      bend = (rnd() - 0.5) * (form === 'open' ? 0.3 : 0.08),
       top = V(bend, bend * 0.6, low + 0.22);
     S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, low * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * 0.22, lod ? 4 : 7);
     if (!lod)
@@ -494,6 +598,7 @@ void main(){
   float cell=meta.r*255., woody=meta.g; bool naked=meta.a<.99&&leaf.a<.5; float rr=fract(aK.z*7.31+q*3.7); vec3 col; vSolid=0.;
   if(kd>3.5){ col=kd<4.5?bark.rgb:mix(bark.rgb,vec3(.31,.245,.19),kd<5.5?.6:.78)*.95; cell=kd<4.5?5.:kd<5.5?12.:meta.a*255.; if(aK.z>1.) col=vec3(.31,.205,.15); if(!naked) p*=0.; }
   else if(naked&&kd>.5) p*=0.;
+  else if(leaf.a<.5&&woody>.1&&woody<.4) p*=0.; // a bulb, below ground
   else if(kd<.5){ cell=5.; col=bark.rgb; if(woody<.5&&leaf.a<.5) p*=.02; }
   else { bool flower=(kd>2.5? rr<fl.a : (kd<1.5&&woody>.5&&rr<fl.a*.75));
     if(leaf.a<.5){ if(woody>.5){ cell=4.; col=mix(bark.rgb*1.05,vec3(.45,.375,.33),.7); if(kd>1.5&&kd<2.5) cell=4.; } else { col=vec3(.42,.35,.25); p.z*=.12; p.xy*=.5; } }
@@ -555,22 +660,22 @@ export async function loadPlants(opt, library) {
   types.forEach((t, i) => {
     SEASONS.forEach((name, s) => put(i, s, t.colours[name], t.colours[name] ? 255 : 0));
     const f = t.flower,
-      peak = f && SEASONS.indexOf(f.season);
+      peak = f && SEASONS.indexOf(f.season); // a bulb is only in flower for one season
     for (let s = 0; s < 4; s++) {
       const k = !f
         ? 0
         : s === peak
           ? f.amount
-          : Math.abs(s - peak) === 1 && s < 3 && t.group !== 'tree' && t.group !== 'fruit'
+          : Math.abs(s - peak) === 1 && s < 3 && !['tree', 'fruit', 'bulb'].includes(t.group)
             ? f.amount * 0.35
             : 0;
       put(i, 4 + s, f ? f.colour : null, k * 255);
     }
     put(i, 8, t.bark || BARK, 255);
     const m = (9 * NT + i) * 4,
-      fi = J.forms.indexOf(t.form);
+      tall = TREES.includes(t.form);
     pal[m] = LEAF[t.leaf];
-    pal[m + 1] = fi < 10 || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : 0;
+    pal[m + 1] = tall || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : t.group === 'bulb' ? 64 : 0;
     pal[m + 2] =
       t.form === 'spike' || t.leaf === 'spire'
         ? t.id === 'echinops'
@@ -614,10 +719,10 @@ export async function loadPlants(opt, library) {
   for (let f = 0; f < NF; f++)
     for (let v = 0; v < 3; v++) {
       reseed(100 + f * 31 + v * 7);
-      const ls = f < 10 ? [0, 1, 2] : [0, 1];
+      const ls = TREES.includes(J.forms[f]) ? [0, 1, 2] : [0, 1];
       for (const l of ls) {
         reseed(100 + f * 31 + v * 7);
-        slots.push({ f, v, l, geo: (f < 10 ? tree : herb)(J.forms[f], l).geo(), n: 0, cap: 0 });
+        slots.push({ f, v, l, geo: (TREES.includes(J.forms[f]) ? tree : herb)(J.forms[f], l).geo(), n: 0, cap: 0 });
       }
     }
   const slot = new Map(slots.map((s) => [(s.f * 3 + s.v) * 3 + s.l, s]));
@@ -722,8 +827,8 @@ export async function loadPlants(opt, library) {
         for (const i of q.runs) {
           const fv = runs[i * 4 + 1],
             f = (fv / 3) | 0;
-          if (f >= 10 && e > opt.herb) continue;
-          const L_ = f >= 10 ? (e < opt.near * 1.1 ? 0 : 1) : l,
+          if (!TREES.includes(J.forms[f]) && e > opt.herb) continue;
+          const L_ = !TREES.includes(J.forms[f]) ? (e < opt.near * 1.1 ? 0 : 1) : l,
             k = fv * 3 + L_;
           take.push(k, i);
           want.set(k, (want.get(k) || 0) + runs[i * 4 + 3]);

@@ -52,7 +52,8 @@
       "type": "object",
       "description": "What most buildings here are made of. The basic command uses it where OpenStreetMap doesn't say.",
       "properties": {
-        "walls": {"enum": ["brick", "stone", "plaster", "wood"], "description": "Their walls. brick if left out."},
+        "stone": {"type": "string", "description": "What the stone of the measured buildings and walls looks like: a folder in data/models/shared/materials, such as dark-stone. Their chimneys are built of it too. stone if left out, with brick chimneys."},
+        "walls": {"enum": ["brick", "stone", "granite", "plaster", "wood"], "description": "Their walls. brick if left out."},
         "roof": {"enum": ["slate", "roof_tiles", "thatch", "lead"], "description": "Their roofs. slate if left out."}
       },
       "minProperties": 1,
@@ -68,6 +69,10 @@
     "sea": {
       "type": "number",
       "description": "How high to draw the sea, in metres from the same zero as the laser survey. Use the height that the survey found it at, so that the shore is where the aerial photograph has it. In England that is the shore in the satellite pictures. Leave it out inland."
+    },
+    "jumps": {
+      "type": "string",
+      "description": "Only for a place where the check of its heights finds a jump that is really there, such as a sea stack. Says what it is and how you know, such as which photograph shows it. The check then lets the landscape be made."
     },
     "photos": {
       "type": "object",
@@ -95,9 +100,9 @@
         "properties": {
           "osm": {
             "type": "array",
-            "items": {"type": "string", "pattern": "^w[1-9][0-9]*$"},
+            "items": {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
             "minItems": 1,
-            "description": "OpenStreetMap ways the trees stand along, or in."
+            "description": "OpenStreetMap ways the trees stand along, or in. An area can be a relation."
           },
           "within": {
             "type": "number",
@@ -105,7 +110,13 @@
             "description": "How many metres either side of a line. Leave it out for an area."
           },
           "plant": {"type": "string", "description": "A folder in data/models/shared/plants."},
-          "taller_than": {"type": "number", "minimum": 0, "description": "Only trees above this height, in metres."}
+          "every": {"const": true, "description": "Also the trees that look evergreen from space, or don't, when this plant is the other. Only where a source or photographs show that the pictures from space are wrong, because of ivy or grass under bare trees."},
+          "taller_than": {"type": "number", "minimum": 0, "description": "Only trees above this height, in metres."},
+          "shorter_than": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Only trees below this height, in metres. It picks out young trees that were planted among old ones."
+          }
         },
         "required": ["osm", "plant"],
         "additionalProperties": false

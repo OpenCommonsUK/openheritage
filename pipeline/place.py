@@ -288,6 +288,10 @@ class Place:
         return features(self.folder / "rocks.geojson")
 
     @cached_property
+    def woods(self):
+        return features(self.folder / "woods.geojson")
+
+    @cached_property
     def photos(self):
         """Photos by id."""
         path = self.folder / "photos.csv"

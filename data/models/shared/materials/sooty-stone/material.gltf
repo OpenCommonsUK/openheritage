@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "sooty-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.1022, 0.0908, 0.0723, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Sandstone blocks that smoke has turned nearly black", "paint": "sootystone", "metres_per_repeat": [3.2, 3.2]}
+    }
+  ]
+}

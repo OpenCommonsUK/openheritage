@@ -181,7 +181,9 @@ def test_a_river_survey_is_read_in_metres_and_without_a_seam(river):
     assert (surface - ground)[20, [5, 95]] == pytest.approx([9, 0])
 
 
-def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_path):
+@pytest.mark.parametrize("zipped", [False, True])
+def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_path, zipped):
+    """The points come as one file, or as a zip of several, as they do for the Isles of Scilly."""
     import laspy
 
     cloud = laspy.create(point_format=6, file_version="1.4")
@@ -192,7 +194,15 @@ def test_brightness_comes_from_the_points_where_there_is_no_picture_of_it(tmp_pa
     cloud.return_number = cloud.number_of_returns = np.ones(len(x), "u1")
     folder = tmp_path / "laser"
     (folder / "points-0-national").mkdir(parents=True)
-    cloud.write(folder / "points-0-national" / "NY2572.laz")
+    path = folder / "points-0-national" / "NY2572.laz"
+    if zipped:
+        with zipfile.ZipFile(path.with_suffix(".zip"), "w") as archive:
+            for name, half in (("west.laz", x < 100), ("east.laz", x >= 100)):
+                part = laspy.LasData(cloud.header, cloud.points[half])
+                part.write(tmp_path / name)
+                archive.write(tmp_path / name, name)
+    else:
+        cloud.write(path)
     for kind in ("ground", "surface"):
         write_tif(folder / kind / "surveys.tif", BRITISH.crs, BOX, 1, np.zeros((1, 100, 200), "f4"))
     laser.run(job(tmp_path))
@@ -260,6 +270,16 @@ def test_the_sea_is_level_with_the_shore_when_the_survey_is_far_up_a_valley():
     found = heights.patched(ground, national, 1)
     assert not np.isnan(found).any()
     assert found[:, -80:].max() < 3  # it stood as high as the survey, a wall along the coast
+
+
+def test_the_sea_is_never_above_nought_where_the_map_ends_at_a_cliff():
+    # the national map stops at the foot of a cliff 12 m up, and has nothing beyond it
+    national = np.full((200, 300), 12.0)
+    national[:, 220:] = np.nan
+    ground = np.full(national.shape, np.nan)
+    ground[90:110, 20:60] = 12
+    found = heights.patched(ground, national, 1)
+    assert found[:, 230:].max() <= 0  # it was an island 12 m high, once the sea was drawn
 
 
 def test_an_empty_zip_is_not_a_whole_download(tmp_path):

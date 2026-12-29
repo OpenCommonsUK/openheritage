@@ -1,12 +1,18 @@
+import base64
+import json
+import subprocess
+from itertools import pairwise
+
 import numpy as np
 import pytest
 
 from pipeline import scad, shapes, start
 from pipeline import scene as scene_module
+from pipeline.build import paint, write_map_model
 from pipeline.geo import BRITISH
 from pipeline.gltf import read_glb, write_glb
-from pipeline.mesh import Mesh
-from pipeline.place import PLACES, Library, Place
+from pipeline.mesh import Mesh, flat_uv
+from pipeline.place import PLACES, ROOT, Library, Place
 from pipeline.scene import Scene
 from pipeline.survey_shapes import FURNITURE
 
@@ -19,7 +25,14 @@ MEASURED = [
     {"shape": "shed", **BLOCK, "slope": "y"},
     {"shape": "chimney", "at": [0, 0], "z": [4, 8]},
     {"shape": "hedge", "pieces": [[0, 0, 4, 0, 0, 1.5]]},
-    {"shape": "boundary", "pieces": [[0, 0, 4, 0, 0, 2]], "thickness": 0.3, "material": "brick", "footing": 0, "coping": "ashlar"},
+    {
+        "shape": "boundary",
+        "pieces": [[0, 0, 4, 0, 0, 2]],
+        "thickness": 0.3,
+        "material": "brick",
+        "footing": 0,
+        "coping": "ashlar",
+    },
 ]
 
 
@@ -46,6 +59,20 @@ def _drawn(part, plain):
     mesh.plain = plain
     shapes.draw(mesh, part)
     return mesh
+
+
+def test_the_pattern_goes_on_round_a_round_tower():
+    angles = np.radians(np.arange(24) * 15.0)
+    at = np.stack([6 * np.cos(angles), 6 * np.sin(angles)], -1)
+    faces = [flat_uv(np.array([[*a, 0], [*b, 0], [*b, 5], [*a, 5]])) for a, b in pairwise([*at, at[0]])]
+    jumps = [abs(b[0, 0] - a[1, 0]) for a, b in pairwise(faces)]
+    assert sum(jump > 0.1 for jump in jumps) == 1  # where the two ends of it meet
+    assert all(np.ptp(face[:, 0]) == pytest.approx(12 * np.sin(np.radians(7.5))) for face in faces)
+
+
+def test_a_wall_that_faces_due_west_has_one_pattern():
+    low, high = (flat_uv(np.array([[-9, 4, 0], [-9 + lean, 0, 0], [-9, 0, 5]], float)) for lean in (-1e-9, 1e-9))
+    assert low == pytest.approx(high, abs=1e-4)
 
 
 def test_a_plain_house_has_the_same_size_and_windows_in_far_fewer_triangles():
@@ -76,6 +103,17 @@ def test_only_a_town_is_drawn_plainly_and_only_outside_the_core(monkeypatch):
     assert few.sum() < many.sum()
 
 
+def test_a_wall_that_is_drawn_by_hand_is_not_drawn_twice():
+    place = Place(PLACES / "clumber-park")
+    ids = lambda kind: sorted({t["osm"] for f in place.barriers if kind in (t := f["properties"]) and "osm" in t})
+    (wall, other), weir = ids("barrier")[:2], ids("waterway")[0]
+    place.__dict__["replaced"] = {wall, weir}
+    scene = Scene(place)
+    scene.barriers()
+    drawn = {scene.mesh.ids[i] for i in scene.mesh.arrays()[3]}
+    assert wall not in drawn and {weir, other} <= drawn
+
+
 @pytest.mark.parametrize("name", sorted(set(FURNITURE.values())))
 def test_every_piece_of_furniture_can_be_drawn(name):
     points = scad.draw_part(name, Library()).points
@@ -94,6 +132,37 @@ def test_glb_comes_back_the_same(tmp_path):
     assert np.allclose(np.sort(corners.reshape(-1, 3), 0), np.sort(before.reshape(-1, 3), 0), atol=1e-3)
 
 
+def test_a_model_shaded_smooth_stays_smooth(tmp_path):
+    place = Place(PLACES / "clumber-park")
+    scene = Scene(place)
+    scene.mesh.feature("stone")
+    scene.mesh.frame(*scene.origin, 0, 90)
+    corners = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1.0]])
+    facing = np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]])
+    scene.mesh.face(corners, "bare-rock", None, facing)
+    scene.mesh.face(corners, "bare-rock")
+    write_glb(tmp_path / "stone.glb", scene, ["stone"])
+    curved, flat = read_glb(tmp_path / "stone.glb", place.library.materials)
+    assert np.allclose(curved[3], [[0.8, -0.6, 0], [0.8, 0.6, 0], [1, 0, 0]], atol=1e-6)  # turned with the stone
+    assert len(flat) == 3
+    assert np.allclose(scene.mesh.uvs[:3], [[0, 0], [1, 0], [0, 1]])  # the pattern is in metres, along the way it faces
+
+
+def test_the_map_is_told_which_features_are_rounded(tmp_path):
+    scene = Scene(Place(PLACES / "clumber-park"))
+    corners = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1.0]])
+    scene.mesh.feature("wall")
+    scene.mesh.face(corners, "ashlar")
+    assert "rounded" not in json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    scene.mesh.feature("stone")
+    scene.mesh.face(corners, "bare-rock", None, np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]]))
+    model = json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    assert [model["ids"][i] for i in model["rounded"]] == ["stone"]
+    materials = scene.place.library.materials
+    assert model["mats"] == [paint(materials[name]) for name in ("ashlar", "bare-rock")], "and only gets what is drawn"
+    assert list(base64.b64decode(model["mat"])) == [0, 1]
+
+
 def test_starting_from_an_outline_fits_it():
     square = [(-1.0, 53.0), (-0.9998, 53.0), (-0.9998, 53.0001), (-1.0, 53.0001)]
     nodes = [{"type": "node", "id": i, "lon": lon, "lat": lat} for i, (lon, lat) in enumerate(square)]
@@ -102,3 +171,41 @@ def test_starting_from_an_outline_fits_it():
     part = model["parts"][0]
     assert part["shape"] == "house" and part["z"][1] == 9
     assert part["to"][0] - part["from"][0] == pytest.approx(13.4, abs=0.2)
+
+
+# Stands in for the browser: a drawing that takes every order and does nothing
+CANVAS = """
+const getImageData = (x, y, w, h) => ({ data: new Uint8ClampedArray(4 * w * h) });
+const context = new Proxy({ getImageData }, {
+  get: (kept, name) => kept[name] ?? (() => ({ addColorStop() {} })),
+  set: (kept, name, value) => ((kept[name] = value), true),
+});
+globalThis.OffscreenCanvas = class { getContext() { return context; } };
+const { surfaces } = await import(process.argv[1]);
+console.log(JSON.stringify(surfaces(JSON.parse(process.argv[2]), 8).scale));
+"""
+
+
+def test_the_map_can_draw_every_material():
+    """One that it can't would stop the map of every place, because each place's model lists them all."""
+    names = [paint(material) for material in Library().materials.values()] + ["not-made-yet"]
+    script = (ROOT / "site/js/paint.js").as_uri()
+    run = subprocess.run(
+        ["node", "--input-type=module", "-e", CANVAS, script, json.dumps(names)], capture_output=True, text=True, timeout=60
+    )
+    assert run.returncode == 0, run.stderr
+    assert len(json.loads(run.stdout)) == len(names)
+
+
+def test_a_material_without_a_pattern_is_its_colour():
+    blue = {"pbrMetallicRoughness": {"baseColorFactor": [0, 0, 1, 1]}, "extras": {}}
+    assert paint(blue) == "#0000ff"
+
+
+def test_a_pattern_runs_on_round_a_round_wall():
+    from pipeline.mesh import flat_uv
+
+    corners = [(3 * np.cos(a), 3 * np.sin(a)) for a in np.linspace(0, np.pi / 2, 9)]
+    faces = [flat_uv(np.array([(*a, 0), (*b, 0), (*b, 5), (*a, 5)])) for a, b in zip(corners, corners[1:])]
+    for left, right in zip(faces, faces[1:]):
+        assert left[1] == pytest.approx(right[0], abs=0.01)

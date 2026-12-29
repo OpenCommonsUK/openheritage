@@ -20,6 +20,7 @@ WALLS = {
     "stone": "stone",
     "sandstone": "red-sandstone",
     "limestone": "stone",
+    "granite": "granite",
     "render": "render",
     "wood": "timber",
 }
