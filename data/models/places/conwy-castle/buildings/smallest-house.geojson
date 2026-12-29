@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.8285594, 53.28239367]},
   "properties": {
     "name": "The Smallest House in Great Britain",
-    "group": "Town",
+    "group": "Buildings",
     "osm": "w790382178",
     "listing": ["Cadw 3317"],
     "wikidata": "Q211480",
@@ -18,7 +18,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "The sizes of the door and windows", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8285553, 53.2823852], "zoom": 20.4, "pitch": 72, "bearing": 220}
   },
   "model": {"file": "smallest-house.scad", "turn": 129.7}
 }

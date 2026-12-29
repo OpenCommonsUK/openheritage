@@ -5,7 +5,8 @@
   "geometry": {"type": "Point", "coordinates": [-3.82742412, 53.2815377]},
   "properties": {
     "name": "Town walls along the quay",
-    "group": "Town walls",
+    "group": "Buildings",
+    "osm": "w240020711",
     "listing": ["Cadw 3233"],
     "historic": "citywalls",
     "ele": 7,
@@ -16,7 +17,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the slits are, and the sizes of the arches", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.828126, 53.282167], "zoom": 17.7, "pitch": 66, "bearing": 215}
   },
   "model": {"file": "town-walls-quay.scad", "turn": 0}
 }

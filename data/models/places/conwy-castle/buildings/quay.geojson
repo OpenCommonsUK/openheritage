@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "quay",
+  "geometry": {"type": "Point", "coordinates": [-3.82697678, 53.28160029]},
+  "properties": {
+    "name": "The quay",
+    "group": "Buildings",
+    "listing": ["Cadw 3315"],
+    "start_date": "1833",
+    "ele": 5,
+    "description": "Slates came down the valley on river boats to this quay and went on to larger ships. It was built in 1833. Fishing boats land mussels and lobsters here today, and trips on the river leave from it.",
+    "how": "The line of the wall is from [OpenStreetMap](openstreetmap), and the height from the [laser survey](welsh-lidar). It was made longer at the castle end in 2005.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "Where the iron posts are", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.8269787, 53.2816452], "zoom": 18, "pitch": 64, "bearing": 230}
+  },
+  "model": {"file": "quay.scad", "turn": 0, "lies_on_ground": true}
+}

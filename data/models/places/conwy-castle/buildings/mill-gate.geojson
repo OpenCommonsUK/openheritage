@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.82903602, 53.27994155]},
   "properties": {
     "name": "Mill Gate",
-    "group": "Town walls",
+    "group": "Buildings",
     "listing": ["Cadw 3233"],
     "historic": "citywalls",
     "ele": 13,
@@ -16,7 +16,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the slits are, and the size of the arch", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.829036, 53.2799415], "zoom": 18.9, "pitch": 66, "bearing": 20}
   },
   "model": {"file": "mill-gate.scad", "turn": 0}
 }

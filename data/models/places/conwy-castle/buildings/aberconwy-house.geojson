@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.82845887, 53.2815809]},
   "properties": {
     "name": "Aberconwy House",
-    "group": "Town",
+    "group": "Buildings",
     "osm": "w786029839",
     "listing": ["Cadw 3262"],
     "wikidata": "Q13132111",
@@ -18,7 +18,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "The sizes of the windows, and the pattern of the timbers", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8284608, 53.2815776], "zoom": 19.8, "pitch": 66, "bearing": 225}
   },
   "model": {"file": "aberconwy-house.scad", "turn": 129}
 }

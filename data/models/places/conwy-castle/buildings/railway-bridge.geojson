@@ -5,8 +5,8 @@
   "geometry": {"type": "Point", "coordinates": [-3.82378355, 53.280233]},
   "properties": {
     "name": "Conwy Railway Bridge",
-    "group": "Bridges",
-    "osm": "w151090943;w151156471;w240020712;w240020713;w240020729;w240020731;w240020733;w240020735;w240020745;w240020748;w240027102;w240027122;w240027135",
+    "group": "Buildings",
+    "osm": "w151090943;w151156471;w240020712;w240020713;w240020729;w240020731;w240020733;w240020735;w240020745;w240020748;w240027122;w240027135;w240188693;w240188694;w240188695;w240188696",
     "listing": ["Cadw 3236"],
     "bridge": "yes",
     "start_date": "1849",
@@ -19,7 +19,8 @@
       "heights": {"basis": "guess", "note": "The undersides of the tubes", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "The sizes of the arches and slits", "sources": ["cadw-list"]},
       "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8237834, 53.2802288], "zoom": 18, "pitch": 68, "bearing": -15}
   },
   "model": {"file": "railway-bridge.scad", "turn": 26.44}
 }

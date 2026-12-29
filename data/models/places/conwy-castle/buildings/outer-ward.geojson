@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.82556258, 53.28009367]},
   "properties": {
     "name": "Outer ward",
-    "group": "Conwy Castle",
+    "group": "Buildings",
     "osm": "r3237449;r3237450;r3237451;r3237452;r3237453;w204899600;w205113984;w205113988;w219157245;w219157246;w219157247;w219157249;w219157250;w219159924;w240020738;w240020743;w240020751;w240020770;w240020772;w240032819;w240032820;w240032821;w240032822;w240032823",
     "listing": ["Cadw 3250"],
     "wikidata": "Q756830",
@@ -18,7 +18,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the windows and doorways are", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8259362, 53.280061], "zoom": 18.2, "pitch": 60, "bearing": -15}
   },
   "model": {"file": "outer-ward.scad", "turn": 0}
 }

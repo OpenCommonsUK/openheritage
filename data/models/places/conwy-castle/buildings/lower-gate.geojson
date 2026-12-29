@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.82801107, 53.28193505]},
   "properties": {
     "name": "Lower Gate",
-    "group": "Town walls",
+    "group": "Buildings",
     "listing": ["Cadw 3233"],
     "historic": "citywalls",
     "ele": 5.4,
@@ -16,7 +16,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the slits are, and the size of the arch", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8280111, 53.2819351], "zoom": 19.1, "pitch": 68, "bearing": 215}
   },
   "model": {"file": "lower-gate.scad", "turn": 0}
 }

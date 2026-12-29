@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.8313432, 53.28159714]},
   "properties": {
     "name": "Town walls, from the Upper Gate to the shore",
-    "group": "Town walls",
+    "group": "Buildings",
     "osm": "w150098557",
     "listing": ["Cadw 3233"],
     "wikidata": "Q5166765",
@@ -18,7 +18,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "Where the slits are, and the sizes of the arches", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8316968, 53.2814829], "zoom": 17.4, "pitch": 63, "bearing": 140}
   },
   "model": {"file": "town-walls-west.scad", "turn": 0}
 }

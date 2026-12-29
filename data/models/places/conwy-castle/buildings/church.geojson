@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.82888739, 53.28067651]},
   "properties": {
     "name": "Church of St Mary and All Saints",
-    "group": "Town",
+    "group": "Buildings",
     "osm": "w52468010",
     "listing": ["Cadw 3353"],
     "building": "church",
@@ -17,7 +17,8 @@
       "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "The sizes of the windows", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8288872, 53.280672], "zoom": 18.8, "pitch": 62, "bearing": -10}
   },
   "model": {"file": "church.scad", "turn": 16.5}
 }

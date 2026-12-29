@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.82240958, 53.28097743]},
   "properties": {
     "name": "Telford's toll house",
-    "group": "Bridges",
+    "group": "Buildings",
     "osm": "w151157602",
     "listing": ["Cadw 3235"],
     "building": "yes",
@@ -19,7 +19,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "The sizes of the windows", "sources": ["cadw-list"]},
       "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8224202, 53.2809778], "zoom": 19.6, "pitch": 66, "bearing": 20}
   },
   "model": {"file": "toll-house.scad", "turn": 36}
 }

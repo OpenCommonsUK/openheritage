@@ -5,7 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-3.82380251, 53.2804847]},
   "properties": {
     "name": "Conwy Suspension Bridge",
-    "group": "Bridges",
+    "group": "Buildings",
     "osm": "w240027092;w240027095;w240027098;w240027102;w240027105;w240027106;w52472570",
     "listing": ["Cadw 3234"],
     "wikidata": "Q2091681",
@@ -20,7 +20,8 @@
       "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
       "details": {"basis": "guess", "note": "How far apart the chains and the rods are", "sources": ["cadw-list"]},
       "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
-    }
+    },
+    "view": {"center": [-3.8238091, 53.2804801], "zoom": 18.2, "pitch": 70, "bearing": -20}
   },
   "model": {"file": "suspension-bridge.scad", "turn": 24.54}
 }
