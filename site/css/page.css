@@ -299,6 +299,9 @@ h1 .site-icon {
 .invite p {
   margin: 0.4rem 0 0;
 }
+.under-invite {
+  margin: 0.75rem 0 0;
+}
 /* Lists of places */
 .places li {
   display: grid;
@@ -750,9 +753,6 @@ footer {
   }
 }
 /* Who has contributed */
-.contributors {
-  max-width: 46rem;
-}
 .contributors .num {
   text-align: right;
 }
@@ -772,17 +772,6 @@ footer {
 }
 .contributors p {
   margin: 0;
-}
-.contributors + p {
-  max-width: 46rem;
-}
-main > .invite {
-  max-width: 46rem;
-  margin-top: 1.5rem;
-}
-.invite h2 {
-  margin: 0;
-  font-size: var(--text-lg);
 }
 @media (max-width: 640px) {
   .contributors th,
