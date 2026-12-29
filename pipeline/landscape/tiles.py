@@ -16,8 +16,9 @@ from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 
+from ..geo import IRISH
 from ..shapes import Problem
-from . import COUNTRY, cliffs, country, gardens, jumps, rocks
+from . import COUNTRY, cliffs, country, gardens, jumps, laser, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour
 from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
@@ -392,6 +393,10 @@ def _heights(job, sea):
             cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground
         )
     if "sea" in job.settings:
+        if job.grid is IRISH and "laser" not in job.settings:  # no survey of the coast, and a coarse map that is land at sea
+            edge = AROUND // FAR
+            here = sea[edge:-edge, edge:-edge].astype("f4")
+            ground = _drowned(ground, ndimage.zoom(here, FAR // 2, order=1) > 0.5, 2, job.settings["sea"])
         ground = _deeper(ground, 2, job.settings["sea"])
     _save_heights(job.out / "ground.png", ground)
     heights = np.load(COUNTRY / "country.npz")["heights"]
@@ -444,6 +449,16 @@ def _under_sea(ground, size, level, known=False):
     """The ground with a bed under the sea, which is flat and about 0 in heights measured from space. The bed is a guess."""
     sea = (ground < max(level, 0) + 0.2) | known
     return np.where(sea, level - np.minimum(ndimage.distance_transform_edt(sea) * size * SEABED[0], SEABED[1]), ground)
+
+
+def _drowned(ground, sea, size, level, bed=3, shore=10):
+    """The ground with a bed where the satellite sees sea and the heights don't. It falls as the laser step's bed does."""
+    land, count = ndimage.label(~sea)
+    if count > 1:  # a scrap of the coarse map left standing in the sea, which the satellite took for land in one picture
+        sea = sea | np.isin(land, 1 + np.flatnonzero(np.bincount(land.ravel())[1:] * size**2 < laser.OPEN_SEA))
+    out = ndimage.distance_transform_edt(np.pad(sea, 1, mode="edge"))[1:-1, 1:-1] * size
+    under = level - np.minimum(out * laser.SEABED[0], laser.SEABED[1] if bed is None else bed)
+    return np.where(sea, ground - (ground - np.minimum(ground, under)) * (out / shore).clip(0, 1), ground).astype(ground.dtype)
 
 
 def _deeper(ground, size, level, bed=3):

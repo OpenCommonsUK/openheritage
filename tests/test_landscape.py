@@ -410,6 +410,20 @@ def test_waves_in_the_survey_become_a_sea_bed():
     assert (bed[:, :150] == ground[:, :150]).all()
 
 
+def test_land_in_the_coarse_map_that_the_satellite_sees_as_sea_gets_a_bed():
+    from pipeline.landscape.tiles import _drowned
+
+    ground = np.full((200, 300), 3, "f4")  # the coarse map goes on 3 m high, far out to sea
+    ground[:, :100] = 20
+    sea = np.zeros(ground.shape, bool)
+    sea[:, 120:] = True
+    sea[90:110, 200:220] = False  # a scrap that one picture took for land
+    found = _drowned(ground, sea, 2, 0.3)
+    assert (found[:, :120] == ground[:, :120]).all(), "the land is as it was"
+    assert found[:, 130:].max() < 0.3 and found[100, 290] == pytest.approx(-2.7)
+    assert np.abs(np.diff(found[100, 105:])).max() < 1, "the shore is a slope and not a step"
+
+
 def test_a_long_walk_is_cut_at_the_edge_of_the_place():
     from pipeline.landscape.features import _walk
 
@@ -631,7 +645,10 @@ def test_a_wood_that_the_survey_misses_keeps_off_roads_and_mapped_trees(tmp_path
         (lambda f: f.update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
         (lambda f: f["features"].append(f["features"][0]), "two woods have the id 'a-wood'"),
         (lambda f: f["features"][0]["properties"]["plants"][0].update(plant="silver-brich"), "silver-birch"),
-        (lambda f: [point.reverse() for point in f["features"][0]["geometry"]["coordinates"][0]], "Longitude comes before latitude"),
+        (
+            lambda f: [point.reverse() for point in f["features"][0]["geometry"]["coordinates"][0]],
+            "Longitude comes before latitude",
+        ),
     ],
 )
 def test_mistakes_in_woods(tmp_path, edit, words):
