@@ -58,6 +58,7 @@ const plain = (text) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ')
     .replace(/\bsaint\b/g, 'st')
+    .replace(/\bha ha\b/g, 'haha') // or a ha-ha would be found wherever a word begins with ha
     .replace(/\band\b/g, ' ')
     .replace(/ +/g, ' ')
     .trim();
