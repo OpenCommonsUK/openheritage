@@ -24,7 +24,7 @@ module gabled(x, y, eaves, ridge, base, walls, along = "x", ends = [true, true],
     [a[1] + 0.15, high - 0.1], [a[1] + 0.15, high + 0.05], [top, ridge + 0.15], [a[0] - 0.15, low + 0.05]]);
 }
 STONE = "pink-rubble";
-TRIM = "stone";
+TRIM = "dark-stone";
 FLOORS = [4.6, 8.3, 11.6];  // sills
 
 // A window with a dressed frame. x is its middle, along a wall that `stand` has set up
