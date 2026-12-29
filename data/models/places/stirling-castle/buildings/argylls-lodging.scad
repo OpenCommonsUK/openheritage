@@ -27,7 +27,8 @@ module stack(from, to, base, top, stone) material(stone) {
   box([from[0] - 0.1, from[1] - 0.1, top - 0.45], [to[0] + 0.1, to[1] + 0.1, top - 0.2]);
 }
 
-STONE = "stone";
+STONE = "render";
+TRIM = "stone";
 module tower(at, r, eaves, top) translate([at[0], at[1], 0]) {
   material(STONE) cylinder(r = r, h = eaves, $fn = 24);
   material("slate") translate([0, 0, eaves - 0.05]) cylinder(r1 = r + 0.2, r2 = 0.05, h = top - eaves, $fn = 24);
@@ -55,4 +56,55 @@ stack([12.2, 4], [13.2, 6], 13, 18.6, STONE);
 material(STONE) difference() {
   box([-14.2, -3.2, 1], [-12.6, 5, 9.4]);
   translate([-14.2, 0.8, 4]) stand([0, 0], [0, -1]) slab(4, 1) arch("round", 2.7, 4);
+}
+// The front of the main range, at the back of the courtyard, from commons-54387142, which was taken at night.
+module strapwork(w) slab(0.05, 0.08) polygon([[-w / 2, 0], [w / 2, 0], [w / 2, 0.12], [w * 0.36, 0.2], [w * 0.4, 0.34], [w * 0.2, 0.36], [w * 0.14, 0.52], [0, 0.68],
+  [-w * 0.14, 0.52], [-w * 0.2, 0.36], [-w * 0.4, 0.34], [-w * 0.36, 0.2], [-w / 2, 0.12]]);
+module dressed(w, h) {
+  material("sash-window") translate([0, -0.02, 0]) slab(0.06) arch("flat", w, h);
+  material(TRIM) {
+    for (s = [-1, 1]) box([s * (w / 2 + 0.08) - 0.08, -0.08, -0.05], [s * (w / 2 + 0.08) + 0.08, 0.05, h + 0.1]);
+    box([-w / 2 - 0.22, -0.14, -0.18], [w / 2 + 0.22, 0.05, 0]);
+    box([-w / 2 - 0.2, -0.16, h], [w / 2 + 0.2, 0.05, h + 0.2]);
+    translate([0, 0, h + 0.2]) strapwork(w + 0.35);
+  }
+}
+stand([4.6, 7.8], [4.6, -6.5]) {
+  for (x = [1.85, 5.5, 9.05, 12.6]) {
+    translate([x, 0, 6.4]) dressed(0.95, 1.25);
+    translate([x, 0, 8.95]) dressed(0.95, 1.8);
+    // Dormers that cut through the eaves
+    material(TRIM) box([x - 0.7, -0.06, 12.2], [x + 0.7, 1.2, 14]);
+    material("sash-window") translate([x, -0.08, 12.35]) slab(0.06) arch("flat", 0.95, 1.5);
+    material(TRIM) {
+      box([x - 0.82, -0.18, 13.95], [x + 0.82, 1.3, 14.12]);
+      translate([x, -0.05, 14.1]) strapwork(1.2);
+    }
+  }
+  material("iron") for (x = [3.7, 10.9]) translate([x, -0.1, 3]) cylinder(r = 0.07, h = 9.9, $fn = 6);
+  // The porch, with pilasters and a high back
+  translate([7.2, 0, 3]) {
+    material(TRIM) {
+      difference() {
+        box([-1.35, -1.9, 0], [1.35, 0.1, 3.4]);
+        box([-0.6, -2.5, -0.1], [0.6, -0.6, 2.4]);
+      }
+      for (s = [-1, 1]) box([s * 1.1 - 0.17, -2.05, 0], [s * 1.1 + 0.17, -1.8, 3.1]);
+      box([-1.5, -2.1, 3.1], [1.5, 0.1, 3.45]);
+      translate([0, 0.1, 3.45]) rotate([90, 0, 0]) linear_extrude(0.25) polygon([[-1.2, 0], [1.2, 0], [0.75, 1.6], [0.7, 2.8], [0.45, 3.2], [0, 3.7], [-0.45, 3.2], [-0.7, 2.8], [-0.75, 1.6]]);
+    }
+    material("lead") hull() {
+      box([-1.45, -2.05, 3.45], [1.45, 0, 3.47]);
+      box([-0.6, -0.4, 4.9], [0.6, 0, 4.92]);
+    }
+    material("door") translate([0, -0.62, 0]) slab(0.05) arch("flat", 1.2, 2.4);
+  }
+}
+// The windows and ledges of the round tower beside it
+translate([3.3, -8.2, 0]) {
+  material(TRIM) for (z = [7.9, 11.6]) translate([0, 0, z]) cylinder(r = 2, h = 0.14, $fn = 24);
+  rotate(135) stand([0, 1.86], [0, -1.86]) translate([1.86, -1.83, 0]) for (z = [6, 9.6, 13]) translate([0, 0, z]) {
+    material("sash-window") translate([0, -0.05, 0]) slab(0.1) arch("flat", 0.8, 1.35);
+    material(TRIM) box([-0.55, -0.12, -0.13], [0.55, 0.1, 0]);
+  }
 }

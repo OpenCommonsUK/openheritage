@@ -61,16 +61,55 @@ range_y([-20.7, -13.9], [1, 12], 15.1, 18.3, 1, [false, true]);
 stack([-17.9, 11.2], [-15.9, 12.1], 16, 20.6);
 range_x([-14, -6.6], [5.6, 11.9], 7.6, 9.7, 1);
 
-// The tower at the north end, rebuilt after the fire of 1855.
-material("stone") {
-  box([-20.9, -8.4, -8], [-14.5, 1.8, 21]);
-  box([-21.05, -8.55, 20.4], [-14.35, 1.95, 21.1]);
-  difference() {
-    box([-21.05, -8.55, 21], [-14.35, 1.95, 22.6]);
-    box([-20.6, -8.1, 20.9], [-14.8, 1.5, 23]);
-    for (y = [-7.4 : 1.7 : 1]) box([-22, y, 21.8], [-14, y + 0.7, 23]);
-    for (x = [-19.9 : 1.6 : -15]) box([x, -9, 21.8], [x + 0.7, 3, 23]);
+// The block at the north end, rebuilt after the fire of 1855. Its north front is from commons-148818468.
+module parapet(from, to) {
+  long = norm(to - from);
+  n = round(long / 0.62);
+  m = round(long / 2.2);
+  stand(from, to) {
+    for (i = [0 : n]) translate([i * long / n, 0, 0]) {
+      box([-0.17, -0.2, 20.35], [0.17, 0.1, 20.6]);
+      box([-0.17, -0.35, 20.6], [0.17, 0.1, 21]);
+    }
+    box([-0.35, -0.45, 20.95], [long + 0.35, 0.2, 21.2]);
+    box([-0.35, -0.35, 21.15], [long + 0.35, 0.1, 21.85]);
+    for (i = [0 : m - 1]) box([i * long / m - (i == 0 ? 0.35 : -0.12), -0.35, 21.8], [(i + 1) * long / m + (i == m - 1 ? 0.35 : -0.12), 0.1, 22.65]);
   }
+}
+module sash(x, z, w, h) translate([x, 0, z]) {
+  material("sash-window") translate([0, -0.02, 0]) slab(0.06) arch("flat", w, h);
+  material("stone") {
+    for (s = [-1, 1]) box([s * (w / 2 + 0.08) - 0.08, -0.07, -0.1], [s * (w / 2 + 0.08) + 0.08, 0.05, h + 0.12]);
+    box([-w / 2 - 0.16, -0.1, h], [w / 2 + 0.16, 0.05, h + 0.14]);
+    box([-w / 2 - 0.16, -0.12, -0.16], [w / 2 + 0.16, 0.05, 0]);
+  }
+}
+NW = [-20.7, -8.2];
+NE = [-20.7, 1.6];
+SE = [-14.6, 1.6];
+SW = [-14.6, -8.2];
+material("stone") {
+  box([NW[0], NW[1], -8], [SE[0], SE[1], 21.1]);
+  parapet(NE, NW);
+  parapet(NW, SW);
+  parapet(SW, SE);
+  parapet(SE, NE);
+  box([-20.9, -8.4, 22], [-19.5, -7.2, 23.4]);
+}
+material("lead") box([-20.6, -8.1, 21], [-14.7, 1.5, 21.15]);
+// Distances run from the corner at the end by the courtyard, 9.8 m from the cliff.
+stand(NE, NW) {
+  for (x = [3.5, 5.9, 8.2]) sash(x, 17.6, 0.85, 2.1);
+  for (x = [3.5, 5.9]) sash(x, 13.7, 0.85, 2.4);
+  for (x = [3.5, 5.9]) sash(x, 9.4, 0.95, 2.5);
+  material("weathered-sandstone") {
+    for (x = [3.5, 5.9]) for (s = [-1, 1]) box([x + s * 0.8 - 0.22, -0.2, 9], [x + s * 0.8 + 0.22, 0.05, 12.1]);
+    box([2.3, -0.4, 12.1], [4.7, 0.05, 12.35]);
+    box([4.8, -0.25, 12.1], [6.95, 0.05, 12.3]);
+  }
+  // An older piece of wall at the corner by the cliff, with its own small roof
+  material("weathered-stone") box([7.4, -0.6, 0], [9.9, 0.1, 14]);
+  material("slate") translate([7.5, 0, 0]) rotate([90, 0, 90]) linear_extrude(2.3) polygon([[-0.7, 13.95], [0, 15.6], [0, 13.95]]);
 }
 
 // The range that goes on towards the palace. It bends, so it is in two pieces.

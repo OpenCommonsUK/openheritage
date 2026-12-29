@@ -25,5 +25,5 @@
     "photos": ["commons-56889831"],
     "view": {"center": [-3.9442372, 56.12111978], "zoom": 18.8, "pitch": 68, "bearing": -95}
   },
-  "model": {"file": "mars-wark.scad", "turn": -3}
+  "model": {"file": "mars-wark.scad", "turn": 4.4}
 }

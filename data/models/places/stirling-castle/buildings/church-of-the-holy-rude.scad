@@ -28,17 +28,35 @@ module stack(from, to, base, top, stone) material(stone) {
 }
 
 STONE = "stone";
-// The west tower, with its stair in the north-west corner
+// The west tower, with its stair in the north-west corner. Its upper stages stand back behind a ledge. Openings are from
+// commons-109103679.
+WEST = [[8.6, 3, 5.9, -1.4], [17, 1.5, 4.6, -1.4], [24.9, 1, 2.2, -1.4], [28.6, 1, 2.3, -1.4]];  // sill, width, height, and place
+module tower_opening(o) stand([-34, 3.6], [-34, -5.8]) translate([3.6 - o[3], 0, o[0]]) children();
 material(STONE) {
-  box([-34, -5.8, 4], [-25.8, 3.6, 33]);
+  difference() {
+    union() {
+      box([-34.1, -5.9, 4], [-25.7, 3.7, 24.6]);
+      box([-33.9, -5.7, 24], [-25.9, 3.5, 33]);
+      box([-34.3, -6.1, 24.1], [-25.6, 3.9, 24.6]);
+      box([-34.2, -6, 16.2], [-25.6, 3.8, 16.4]);
+      box([-34.2, -6, 27.8], [-25.8, 3.8, 28]);
+    }
+    for (o = WEST) tower_opening(o) slab(0.7, 1) arch("pointed", o[1], o[2]);
+  }
+  difference() {
+    box([-34.3, -6.1, 24.5], [-25.6, 3.9, 25.3]);
+    box([-33.95, -5.75, 24], [-25.95, 3.55, 26]);
+  }
   difference() {
     box([-34.2, -6, 32.6], [-25.6, 3.8, 34.2]);
     box([-33.7, -5.5, 32], [-26.1, 3.3, 35]);
     for (y = [-5.2 : 1.7 : 3]) box([-35, y, 33.4], [-25, y + 0.7, 35]);
     for (x = [-33.2 : 1.7 : -26.2]) box([x, -7, 33.4], [x + 0.7, 5, 35]);
   }
-  translate([-32.3, 2, 30]) cylinder(r = 1.7, h = 6.3, $fn = 8);
+  translate([-32.3, 2, 4]) cylinder(r = 1.9, h = 32.3, $fn = 8);
+  for (a = [22.5 : 45 : 359]) translate([-32.3, 2, 36.2]) rotate(a) translate([1.7, 0, 0]) turned([[0.16, 0], [0.16, 0.5], [0.22, 0.6], [0, 1.4]], 4);
 }
+for (o = WEST) tower_opening(o) translate([0, 0.65, 0]) material(o[0] < 10 ? "tracery-window" : o[0] < 20 ? "leaded-window" : "louvres") slab(0.06) arch("pointed", o[1], o[2]);
 material("lead") {
   translate([-29.9, -1.1, 32.9]) rotate(45) cylinder(d1 = 10.6, d2 = 0.1, h = 1, $fn = 4);
   translate([-32.3, 2, 36.3]) cylinder(r1 = 1.75, r2 = 0.05, h = 3, $fn = 8);
