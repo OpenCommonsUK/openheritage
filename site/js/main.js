@@ -14,6 +14,7 @@ import {
   file,
   json,
 } from './frame.js';
+import { tagId, tagName } from './tags.js';
 import { elevFlat, elevGrid } from './terrain.js';
 import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
 import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
@@ -437,6 +438,10 @@ function enter(slug, address = true) {
   $('load').hidden = false;
   $('main-content').scrollTop = 0;
   for (const id of ['names', 'websites']) $(id).hidden = true;
+  // The Worker puts them in the page of the place that it is asked for.
+  const tags = (it?.tags || []).map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) }));
+  $('tags').replaceChildren(...(tags.length ? [many(tags)] : []));
+  $('tags').hidden = !tags.length;
   $('lists').replaceChildren();
   $('name').textContent = it?.name || '';
   $('lead').textContent = it?.description || '';

@@ -16,7 +16,7 @@ Counts and examples on the page are made from the published files.
 ## Where the files are made
 
 - **The list, the organisations and each place's files** come from [pipeline/downloads.py](../pipeline/downloads.py), and are sent by [publishing](publishing.md).
-- **Answers for a nation, an organisation, a search, and a place with no model** come from [worker/data.js](../worker/data.js).
+- **Answers for a nation, an organisation, a tag, a search, and a place with no model** come from [worker/data.js](../worker/data.js).
 - **The spreadsheet**, `/places.csv`, comes from [worker/csv.js](../worker/csv.js). A new field needs adding to its columns.
 
 ## Rules
