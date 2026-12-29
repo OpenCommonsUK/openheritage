@@ -1,5 +1,6 @@
 // The address and the look of a tag, such as "abbey or priory". The Worker and the map both make links from them.
-const PROPER = /\b(antonine wall|hadrian's wall|norman|roman|saxon)\b/g; // tags are in lower case in the data, names included
+const PROPER =
+  /\b(antonine wall|bronze age|edwardian|georgian|hadrian's wall|iron age|neolithic|norman|pictish|roman|saxon|stuart|tudor|victorian|viking)\b/g; // tags are in lower case in the data, names included
 
 export const tagId = (tag) =>
   tag
