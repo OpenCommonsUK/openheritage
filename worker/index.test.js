@@ -113,7 +113,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<a href="\/organisation\/a-trust">A Trust<\/a>/);
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
-  assert.match(text, /href="\/place"[^]*See all 3 places on the map/);
+  assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
   assert.match(text, /<footer>[^]*href="\/sources"/);
   forget();
   assert.equal((await ask('/')).status, 404); // nothing has been published
@@ -161,7 +161,7 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
   const both = await text('/organisation/a-trust?nation=wales');
-  assert.match(both, /1 place in Wales\. <a href="\/place\?organisation=a-trust&#38;nation=wales">/);
+  assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
   assert.doesNotMatch(both, /\/place\/a-place/);
   const json = await (await ask('/organisation/b-trust.json', listed)).json();
   assert.deepEqual(
@@ -243,12 +243,12 @@ test('a place links to its pages on official websites, with the icon of the orga
 });
 
 test('the map of every place has its menus filled in, and there is a small picture of it', async () => {
-  const text = await (await ask('/place?nation=wales', listed)).text();
+  const text = await (await ask('/places?nation=wales', listed)).text();
   assert.match(text, /<option value="wales" selected>Wales<\/option>/);
   assert.match(text, /3 places/);
   assert.match(text, /data-place="a-place"/);
-  const old = await ask('/places?nation=wales', listed);
-  assert.deepEqual([old.status, old.headers.get('location')], [301, '/place?nation=wales']);
+  const old = await ask('/place?nation=wales', listed);
+  assert.deepEqual([old.status, old.headers.get('location')], [301, '/places?nation=wales&']);
   const picture = await ask('/places.svg', listed);
   assert.equal(picture.headers.get('content-type'), 'image/svg+xml');
   assert.match(await picture.text(), /^<svg[^]*<\/svg>\n$/);
@@ -267,7 +267,13 @@ test('the sources of the list have a page, which every page links to', async () 
 const changes = {
   place: { id: 'a-place', name: 'A <Place>' },
   entries: [
-    { id: 'rebuild-2026-12-29', kind: 'rebuild', date: '2026-12-29', title: 'Rebuilt', because: [{ title: 'Moss & lichen', url: 'https://x.example/2' }] },
+    {
+      id: 'rebuild-2026-12-29',
+      kind: 'rebuild',
+      date: '2026-12-29',
+      title: 'Rebuilt',
+      because: [{ title: 'Moss & lichen', url: 'https://x.example/2' }],
+    },
     {
       id: 'pull-1',
       kind: 'change',
@@ -275,7 +281,12 @@ const changes = {
       title: 'Drew the <script>',
       by: 'someone',
       url: 'https://x.example/1',
-      pictures: [1, 2, 3].map((n) => ({ title: `Picture ${n}`, url: `https://files.example/${n}.webp`, width: 1200, height: 675 })),
+      pictures: [1, 2, 3].map((n) => ({
+        title: `Picture ${n}`,
+        url: `https://files.example/${n}.webp`,
+        width: 1200,
+        height: 675,
+      })),
     },
   ],
 };
@@ -285,7 +296,10 @@ test('a place has a page of every change to its model', async () => {
   const text = await (await ask('/place/a-place/history', files)).text();
   assert.match(text, /<title>How this model has changed, A &#60;Place&#62; - OpenHeritage</);
   assert.match(text, /href="\/place\/a-place\/history\.json" title="JSON"/);
-  assert.match(text, /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/);
+  assert.match(
+    text,
+    /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/,
+  );
   assert.match(text, /<a href="https:\/\/x\.example\/2">Moss &#38; lichen<\/a>/);
   assert.match(text, /2 more pictures/);
   assert.equal(text.match(/<img /g).length, 3);
@@ -326,7 +340,6 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/nation/wales',
     '/organisation/a-trust',
     '/organisation/b-trust',
-    '/place',
     '/place/a-place',
     '/place/a-place/history',
     '/place/a-place/sources',
@@ -334,6 +347,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/place/a-place/walk/the-lake',
     '/place/b-place',
     '/place/c-place',
+    '/places',
     '/places/3d',
     '/sources',
   ]);
@@ -613,7 +627,7 @@ test('scripts and styles are kept for a year, but only at the address of this ve
     const old = await ask(path);
     assert.deepEqual([old.status, old.headers.get('cache-control')], [404, 'no-store']);
   }
-  for (const path of ['/', '/place', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
+  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
     const text = await (await ask(path, listed)).text();
     assert.doesNotMatch(text, /(src|href)="\/(js|css|lib)\//, path);
     for (const [, file] of text.matchAll(/"\/v\/[0-9a-f]+(\/[^"]+)"/g)) assert.ok(existsSync(site(file)), file);

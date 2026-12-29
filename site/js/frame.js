@@ -1,4 +1,4 @@
-// Which place is on the map, and where its files are. There is none at /place until one is chosen.
+// Which place is on the map, and where its files are. There is none at /places until one is chosen.
 const [, page, slug] = location.pathname.split('/');
 export let PLACE = page === 'place' && slug ? decodeURIComponent(slug) : null; // openheritage.uk/place/clumber-park
 // Where "Suggest a fix" goes. A copy of the site that takes no suggestions can set it to null, which leaves the link out.
