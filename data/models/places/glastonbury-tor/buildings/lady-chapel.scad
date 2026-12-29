@@ -5,9 +5,9 @@
 
 use <openheritage-1.scad>
 
-STONE = "tawny-stone";
-TRIM = "pale-golden-stone";
-CORE = "ragstone";           // the rough middle of a wall, where the faced stone has gone
+STONE = "weathered-stone";
+TRIM = "stone";
+CORE = "limestone-rubble";           // the rough middle of a wall, where the faced stone has gone
 SOUTH = -5;                  // the outer faces of the walls
 NORTH = 6.4;
 WEST = -19.8;

@@ -3,7 +3,7 @@
 
 use <openheritage-1.scad>
 
-STONE = "pale-golden-stone";
+STONE = "weathered-stone";
 TRIM = "weathered-stone";
 GLASS = "lattice-window";
 W = 3.65;

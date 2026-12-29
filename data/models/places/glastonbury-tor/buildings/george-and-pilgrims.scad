@@ -3,8 +3,8 @@
 
 use <openheritage-1.scad>
 
-STONE = "pale-golden-stone";
-TRIM = "weathered-stone";
+STONE = "weathered-stone";
+TRIM = "stained-grey-stone";
 GLASS = "leaded-panes";
 W = 3.95;                  // half the width of the front
 BANDS = [4.15, 8.85];
@@ -13,7 +13,7 @@ TOP = 13.1;
 ORIEL = [[-3.3, 0], [-2.75, -0.8], [-0.95, -0.8], [-0.4, 0]];
 FLOORS = [[1.2, 2.5], [5.5, 2.9], [9.35, 1.7]];   // the foot and height of the windows on each floor
 
-module window(width, height) opening("pointed", width, height, depth = 0.18, fill = GLASS, sides = TRIM, ring = TRIM, ring_width = 0.08, proud = 0.05, rise = width * 0.7);
+module window(width, height) opening("pointed", width, height, depth = 0.18, fill = GLASS, sides = TRIM, ring = TRIM, ring_width = 0.08, proud = 0.05, rise = width * 0.35);
 // Windows in a row, side by side.
 module row(from, to, lights, floor) let (width = (to - from) / lights)
   for (i = [0 : lights - 1]) translate([from + (i + 0.5) * width, 0, FLOORS[floor][0]]) window(width - 0.2, FLOORS[floor][1]);

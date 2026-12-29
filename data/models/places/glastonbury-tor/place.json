@@ -14,7 +14,6 @@
     "autumn": "S2B_30UWB_20261017_0_L2A",
     "winter": "S2B_30UWB_20260103_0_L2A"
   },
-  "walks": [{"id": "samaritans-way", "name": "Samaritans Way South West", "osm": "r1464584"}],
   "guide": [
     "the-tor",
     "st-michaels-tower",
@@ -43,5 +42,11 @@
     "abbey-barn",
     "wearyall-hill",
     "gog-and-magog"
+  ],
+  "planting": [
+    {"osm": ["w26034278"], "within": 3000, "plant": "broadleaf", "taller_than": 4, "every": true},
+    {"osm": ["w26034278"], "within": 3000, "plant": "shrub", "shorter_than": 4, "every": true},
+    {"osm": ["w1322381526"], "plant": "yew"},
+    {"osm": ["w177011108"], "within": 170, "plant": "conifer", "taller_than": 7}
   ]
 }

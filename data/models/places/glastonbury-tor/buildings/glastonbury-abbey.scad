@@ -4,9 +4,9 @@
 
 use <openheritage-1.scad>
 
-STONE = "tawny-stone";
-TRIM = "pale-golden-stone";
-CORE = "ragstone";          // the rough middle of the walls, where the smooth stone has gone
+STONE = "weathered-stone";
+TRIM = "stone";
+CORE = "limestone-rubble";          // the rough middle of the walls, where the smooth stone has gone
 
 // A pointed arch as a moulded frame, on a pair of shafts, standing against a wall.
 module frame(width, height, ring = 0.3, proud = 0.14) material(TRIM) {
