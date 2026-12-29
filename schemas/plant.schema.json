@@ -50,7 +50,10 @@
         "fan",
         "cordon",
         "mat",
-        "reed"
+        "reed",
+        "weeping",
+        "column",
+        "open"
       ],
       "description": "Its overall shape."
     },

@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lister-plaque",
+  "geometry": {"type": "Point", "coordinates": [-1.08013509, 53.96075909]},
+  "properties": {
+    "name": "Plaque to Anne Lister",
+    "ele": 17.6,
+    "description": "A round blue plaque with a rainbow edge, for the promise that Anne Lister and Ann Walker made to each other in this church at Easter 1834.",
+    "how": "Its place on the wall and its size are worked out from a photograph taken in the passage. It is drawn plain. The real one is bright blue, with a rainbow round its edge and white words.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "lister-plaque.scad", "turn": 151.0}
+}
