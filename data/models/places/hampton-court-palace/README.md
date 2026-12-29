@@ -20,11 +20,16 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Great Hall | [great-hall](buildings/great-hall.geojson) | [w519425546](https://www.openstreetmap.org/way/519425546) |
 | Great Vine | [great-vine-house](buildings/great-vine-house.geojson) | [w128739721](https://www.openstreetmap.org/way/128739721) |
 | Hampton Court Bridge | [hampton-court-bridge](buildings/hampton-court-bridge.geojson) | [w583428253](https://www.openstreetmap.org/way/583428253), [w359835910](https://www.openstreetmap.org/way/359835910), [w359835911](https://www.openstreetmap.org/way/359835911), [w359835912](https://www.openstreetmap.org/way/359835912), [w359835913](https://www.openstreetmap.org/way/359835913), [NHLE 1358100](https://historicengland.org.uk/listing/the-list/list-entry/1358100) |
+| Hampton Court station | [hampton-court-station](buildings/hampton-court-station.geojson) | [w128732433](https://www.openstreetmap.org/way/128732433) |
 | Hedges and topiary of the Pond Garden | [pond-garden-hedges](buildings/pond-garden-hedges.geojson) |  |
 | Hedges of the Knot Garden | [knot-garden-hedges](buildings/knot-garden-hedges.geojson) |  |
 | Lion Gates | [lion-gate](buildings/lion-gate.geojson) | [NHLE 1065442](https://historicengland.org.uk/listing/the-list/list-entry/1065442) |
 | Lower Orangery | [lower-orangery](buildings/lower-orangery.geojson) | [NHLE 1193195](https://historicengland.org.uk/listing/the-list/list-entry/1193195) |
+| Mitre Hotel | [mitre-hotel](buildings/mitre-hotel.geojson) | [w312006375](https://www.openstreetmap.org/way/312006375), [NHLE 1065361](https://historicengland.org.uk/listing/the-list/list-entry/1065361) |
+| Mute Swan | [mute-swan](buildings/mute-swan.geojson) | [w491094529](https://www.openstreetmap.org/way/491094529) |
 | North gate to Home Park | [home-park-north-gate](buildings/home-park-north-gate.geojson) | [NHLE 1357713](https://historicengland.org.uk/listing/the-list/list-entry/1357713) |
+| Old Court House | [old-court-house](buildings/old-court-house.geojson) | [w491094534](https://www.openstreetmap.org/way/491094534), [w491094535](https://www.openstreetmap.org/way/491094535), [NHLE 1080796](https://historicengland.org.uk/listing/the-list/list-entry/1080796) |
+| Royal Mews | [royal-mews](buildings/royal-mews.geojson) | [w841802025](https://www.openstreetmap.org/way/841802025), [w841802026](https://www.openstreetmap.org/way/841802026), [w841802027](https://www.openstreetmap.org/way/841802027), [NHLE 1192945](https://historicengland.org.uk/listing/the-list/list-entry/1192945) |
 | Royal Tennis Court | [royal-tennis-court](buildings/royal-tennis-court.geojson) | [w1564160785](https://www.openstreetmap.org/way/1564160785), [NHLE 1080809](https://historicengland.org.uk/listing/the-list/list-entry/1080809) |
 | South and east fronts | [wren-ranges](buildings/wren-ranges.geojson) |  |
 | South gate to Home Park | [home-park-south-gate](buildings/home-park-south-gate.geojson) | [NHLE 1065439](https://historicengland.org.uk/listing/the-list/list-entry/1065439) |
@@ -63,4 +68,4 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Privy Garden ([privy-garden](gardens/privy-garden.geojson))
 - Rose Garden ([rose-garden](gardens/rose-garden.geojson))
 
-Another 584 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Another 576 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

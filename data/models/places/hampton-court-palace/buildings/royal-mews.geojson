@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-mews",
+  "geometry": {"type": "Point", "coordinates": [-0.34324283, 51.40577124]},
+  "properties": {
+    "name": "Royal Mews",
+    "group": "Buildings",
+    "ele": 8.8,
+    "description": "Henry VIII's stables, built in 1537 round a yard on Hampton Court Green. The long barn beside them carries the date 1570 and the name of Elizabeth I. They are homes now, so please look from the road.",
+    "how": "From the laser survey: the plan, the roofs and the ridges. From a photograph: the front with the archway, its windows and the chimneys.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The barn's windows, the yard and the backs are a guess"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "osm": "w841802025;w841802026;w841802027",
+    "listing": ["NHLE 1192945"],
+    "start_date": "1537",
+    "view": {"center": [-0.343384, 51.405845], "zoom": 18.2, "pitch": 62, "bearing": 225},
+    "photos": ["commons-142171820"]
+  },
+  "model": {"file": "royal-mews.scad", "turn": 138.8}
+}

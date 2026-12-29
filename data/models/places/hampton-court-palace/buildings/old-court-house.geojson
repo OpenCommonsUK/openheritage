@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-court-house",
+  "geometry": {"type": "Point", "coordinates": [-0.34203555, 51.40496278]},
+  "properties": {
+    "name": "Old Court House",
+    "group": "Buildings",
+    "ele": 8.8,
+    "description": "Christopher Wren leased this house beside the palace from 1708, and lived here until he died in 1723. It is a private home, so please look from the road.",
+    "how": "From the laser survey: the plan, the roofs and the chimneys. From a photograph: the front.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "OpenStreetMap draws the right-hand end as Paper House"},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The lowest windows and the back are a guess"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "osm": "w491094534;w491094535",
+    "listing": ["NHLE 1080796"],
+    "view": {"center": [-0.342289, 51.40511], "zoom": 19, "pitch": 62, "bearing": 225},
+    "photos": ["commons-44671944"]
+  },
+  "model": {"file": "old-court-house.scad", "turn": 137.0}
+}

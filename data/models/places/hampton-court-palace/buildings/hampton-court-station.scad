@@ -1,0 +1,137 @@
+use <openheritage-1.scad>
+
+// Hampton Court station, across the river from the palace: a house in red brick with curling gables, low rooms beside it, and
+// the roofs over the platforms.
+//
+// Metres. x runs east from the road and y runs north along it. The plan, the ridges and the eaves are measured from the laser
+// survey of 2017. The front is drawn from a photograph. The back and the posts under the platform roofs are partly a guess.
+
+BRICK = "old-brick";
+TRIM = "cream-paint";
+SLATE = "slate";
+COPING = "lead";
+GROUND = 0.3;
+EAVES = 7.6;
+SOUTH = [-5.8, -1];       // the two gabled wings, from south to north
+NORTH = [8.4, 13.1];
+FACE = 0.6;               // their front
+BACK = 8.8;
+MIDDLE = 1.6;             // the front between them
+
+house([MIDDLE, SOUTH[1] - 1], [8.1, NORTH[0] + 1], EAVES, 10.15, BRICK, SLATE, along = "y", overhang = 0.15);
+for (w = [SOUTH, NORTH]) {
+  house([FACE + 0.3, w[0]], [BACK - 0.3, w[1]], EAVES, 10.2, BRICK, SLATE, overhang = 0);
+  stand([FACE, w[1]], [FACE, w[0]]) wing_front(w[1] - w[0]);
+  stand([BACK, w[0]], [BACK, w[1]]) wing_front(w[1] - w[0]);
+}
+
+// A wing's front, with its gable, corner stones and windows
+module wing_front(wide) {
+  material(BRICK) {
+    slab(0.4) translate([0, -0.5]) square([wide, EAVES + 0.5]);
+    slab(0.4) translate([wide / 2, EAVES]) gable(wide);
+  }
+  material(COPING) slab(0.45, 0.1) translate([wide / 2, EAVES]) difference() {
+    offset(delta = 0.12) gable(wide);
+    gable(wide);
+    translate([-10, -5]) square([20, 5.02]);
+  }
+  for (x = [wide * 0.29, wide * 0.71]) {
+    framed(x, 4.9, 0.85, 1.75);
+    framed(x, 1.1, 0.85, 2.1);
+  }
+  framed(wide / 2, 8.1, 0.5, 1.1);
+  quoins(0);
+  quoins(wide);
+  belt(wide);
+}
+// The outline of a gable that curls in and out, standing on 0
+module gable(wide) let (h = wide / 2, right = concat([[h, 0], [h, 0.45]],
+    [for (a = [0 : 15 : 90]) [h - 0.25 - 0.55 * sin(a), 1.35 - 0.9 * cos(a) + 0.0]],
+    [[h * 0.56, 1.35], [h * 0.56, 1.6]],
+    [for (a = [0 : 15 : 90]) [h * 0.56 - 0.12 - (h * 0.56 - 0.62) * (1 - cos(a)), 1.6 + 1.25 * sin(a)]],
+    [[0.42, 2.85], [0.42, 3.2]]))
+  polygon(concat(right, [for (i = [len(right) - 1 : -1 : 0]) [-right[i][0], right[i][1]]]));
+
+// Corner stones at x, long and short in turn
+module quoins(x) material(TRIM) for (i = [0 : 11]) let (half = i % 2 == 0 ? 0.42 : 0.24, z = GROUND + i * 0.6)
+  slab(0.02, 0.05) translate([max(x - half, x > 0.1 ? x - half : 0), z]) square([half, 0.6]);
+module belt(wide) material(TRIM) box([0, -0.1, 4.2], [wide, 0.05, 4.42]);
+// A window in a wide painted frame with ears
+module framed(x, at, wide, high, fill = "sash-window") translate([x, 0, at]) {
+  material(fill) slab(0.02, 0.02) translate([-wide / 2, 0]) square([wide, high]);
+  material(TRIM) slab(0.02, 0.07) difference() {
+    union() {
+      translate([-wide / 2 - 0.16, -0.2]) square([wide + 0.32, high + 0.36]);
+      for (z = [-0.2, high - 0.25, high * 0.4]) translate([-wide / 2 - 0.28, z]) square([wide + 0.56, 0.4]);
+    }
+    translate([-wide / 2, 0]) square([wide, high]);
+  }
+}
+stand([MIDDLE, NORTH[0]], [MIDDLE, SOUTH[1]]) let (wide = NORTH[0] - SOUTH[1]) {
+  for (i = [0 : 3]) let (x = wide * (i + 0.5) / 4) {
+    framed(x, 4.9, 0.85, 1.75);
+    if (i == 1) framed(x, GROUND, 0.95, 2.8, "clay-tile");
+    else framed(x, 1.1, 0.85, 2.1);
+  }
+  belt(wide);
+}
+
+// The low rooms north of the house, with two small gables to the road, and the way in at the end
+LOW = 1.5;
+material(BRICK) box([LOW, NORTH[1], -0.5], [7.6, 16.4, 3.7]);
+material(COPING) box([LOW + 0.2, NORTH[1], 3.65], [7.5, 16.3, 3.75]);
+stand([LOW, 16.4], [LOW, NORTH[1]]) {
+  framed(1.6, GROUND, 0.95, 2.7, "clay-tile");
+  belt_low(3.3);
+}
+module belt_low(wide) material(TRIM) box([0, -0.12, 3.55], [wide, 0.05, 3.8]);
+for (y = [[16.4, 20.3], [20.3, 24.2]]) {
+  house([LOW + 0.2, y[0]], [7.6, y[1]], 3.9, 5.9, BRICK, SLATE, overhang = 0);
+  stand([LOW, y[1]], [LOW, y[0]]) let (wide = y[1] - y[0]) {
+    material(BRICK) slab(0.4) polygon([[0, -0.5], [wide, -0.5], [wide, 3.9], [wide / 2, 6.1], [0, 3.9]]);
+    material(TRIM) slab(0.45, 0.08) polygon([[0, 3.85], [wide / 2, 6.05], [wide, 3.85], [wide, 4.15], [wide / 2, 6.35], [0, 4.15]]);
+    framed(wide / 2, 1.1, 0.75, 2.1);
+    framed(wide / 2, 4.1, 0.3, 0.85);
+    quoins_low(0);
+    quoins_low(wide);
+  }
+}
+module quoins_low(x) material(TRIM) for (i = [0 : 5]) let (half = i % 2 == 0 ? 0.4 : 0.22)
+  slab(0.02, 0.05) translate([x > 0.1 ? x - half : 0, GROUND + i * 0.6]) square([half, 0.6]);
+// The painted wall over the entrance, and its canopy
+material(TRIM) {
+  translate([0, 24.5, 0]) rotate([90, 0, 0]) linear_extrude(0.35)
+    polygon([[LOW, 0], [16, 0], [16, 4.6], [9.6, 4.6], [9.6, 5.1], [4.6, 5.1], [4.6, 4.8], [LOW, 4]]);
+}
+stand([16, 24.5], [LOW, 24.5]) {
+  translate([12, 0, GROUND]) opening_dark(1.7, 2.7);
+  translate([5, 0, GROUND]) opening_dark(4.5, 2.6);
+  material("clay-tile") slab(0.02, 0.06) translate([12.05, GROUND]) square([0.8, 2.2]);
+  // The railway's sign, red with a white mark
+  translate([9, 0, 4.15]) {
+    material("clay-tile") slab(0.02, 0.1) square([0.85, 0.65]);
+    material("white-paint") slab(0.02, 0.12) for (z = [0.2, 0.4]) translate([0.1, z]) square([0.65, 0.07]);
+  }
+}
+module opening_dark(wide, high) material("shadow") slab(0.02, 0.03) arch("segmental", wide, high, 0.3);
+material("iron") box([LOW + 0.3, 24.5, 3.15], [13.5, 26.8, 3.75]);
+
+// The roofs over the platforms, on white columns
+canopy(8.95, 16.2, -28, 24.2);
+canopy(-3.2, 3, -29, -5.8);
+module canopy(west, east, south, north) {
+  house([west, south], [east, north], 4.05, 5.1, "white-paint", SLATE, along = "y", overhang = 0, base = 3.9);
+  material("cream-paint") for (x = [west, east]) for (y = [south : 0.3 : north - 0.2]) box([x - 0.02, y, 3.55], [x + 0.02, y + 0.24, 4]);
+  material("white-paint") for (x = [west + 1, east - 1]) for (y = [south + 1.5 : 5 : north]) translate([x, y, 0]) {
+    cylinder(r1 = 0.13, r2 = 0.1, h = 3.9, $fn = 10);
+    translate([0, 0, 3]) cylinder(r = 0.17, h = 0.2, $fn = 10);
+  }
+}
+// Rooms under the southern roof
+material(BRICK) box([-2.4, -28, -0.5], [2.2, -5.8, 3.9]);
+stand([-2.4, -5.8], [-2.4, -28]) for (x = [2 : 3.6 : 21]) framed(x, 1.1, 0.85, 1.9);
+
+material(BRICK) for (c = [[3.1, 16.6, 6.1], [6.7, 14.1, 6.6], [4.8, 3, 11.4]]) box([c[0] - 0.8, c[1] - 0.35, 3.6], [c[0] + 0.8, c[1] + 0.35, c[2]]);
+material("clay-pot") for (c = [[3.1, 16.6, 6.1], [6.7, 14.1, 6.6], [4.8, 3, 11.4]]) for (x = [-0.5, 0, 0.5])
+  translate([c[0] + x, c[1], c[2]]) cylinder(r1 = 0.15, r2 = 0.12, h = 0.7, $fn = 8);
