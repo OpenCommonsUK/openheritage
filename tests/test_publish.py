@@ -69,8 +69,10 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
     monkeypatch.setattr(p, "write_walks", lambda folder, place: None)
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
-    monkeypatch.setattr(changed, "model", lambda slug: bucket.now[slug, "model"])
-    monkeypatch.setattr(changed, "tools", lambda kind: bucket.now.get(("tools", kind), "one"))
+    monkeypatch.setattr(
+        changed, "model", lambda slug, grown=(): [bucket.now[slug, "model"], *(bucket.now.get(name, "one") for name in grown)]
+    )
+    monkeypatch.setattr(changed, "tools", lambda kind, slug=None: bucket.now.get(("tools", kind), "one"))
     written = {kind: lambda slug, kind=kind: bucket.now[slug, kind] for kind in ("landscape", "photo")}
     monkeypatch.setattr(changed, "WRITTEN", written)
 
@@ -80,7 +82,7 @@ def bucket(tmp_path, monkeypatch):
         for kind in kinds:
             path = tmp_path / slug / {"landscape": "landscape/plants.json", "photo": "photos/thumbs.json"}[kind]
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(bucket.now[slug, kind]))
+            path.write_text(json.dumps({"says": bucket.now[slug, kind], "kinds": ["oak"]}))
         (tmp_path / slug / "made.json").write_text(json.dumps(made))
 
     bucket.make = make
@@ -155,6 +157,16 @@ def test_only_what_is_out_of_date_is_waiting(bucket):
     p.publish_slow(bucket, "a-place")
     assert p.waiting(bucket) == nothing
     assert "landscape" in current(bucket)["versions"]
+
+
+def test_a_plant_that_is_different_reaches_the_places_where_it_grows(bucket):
+    everything(bucket)
+    bucket.now["elm"] = "two"
+    assert p.waiting(bucket)["models"] == []
+    bucket.now["oak"] = "two"
+    assert p.waiting(bucket)["models"] == PLACES
+    p.publish(bucket, ["a-place"])  # only the models, so what grows there is read from the public map
+    assert p.waiting(bucket)["models"] == ["b-place"]
 
 
 def test_newer_code_only_says_which_landscapes_are_old(bucket):

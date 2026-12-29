@@ -136,7 +136,7 @@ def _made(slug, wanted, photos=True):
     """What this run is made from, for publish.py. Doing only some steps of a landscape can't say, but photographs are one step."""
     kinds = ("photo",) if tuple(wanted) == ("photos",) else () if wanted else ("landscape", "photo") if photos else ("landscape",)
     _say_made(slug, {kind: None for kind in kinds or ("landscape",)})  # until it has finished
-    return {kind: {"from": changed.WRITTEN[kind](slug), "tools": changed.tools(kind)} for kind in kinds}
+    return {kind: {"from": changed.WRITTEN[kind](slug), "tools": changed.tools(kind, slug)} for kind in kinds}
 
 
 def _say_made(slug, made):

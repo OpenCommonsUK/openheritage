@@ -22,14 +22,16 @@ A map that somebody already has open could still mix the two until they reload i
 | A place's files, its line in `data/places.geojson` or its part of `data/history.json` | That place |
 | Its gardens, rocks, walks, area, settings or measured buildings, or the shape or position of a building | Its ground and trees too |
 | Which photographs it has | Its photographs too |
-| A shared material or part | The places whose files, or the code that draws, have its name in them. A new one affects none |
-| The shape library, a plant, or the code that `build` uses | The models of **every place** |
+| A shared material, part or plant | The places whose files, or the code that draws, have its name in them, and those where the plant grows. A new one affects none |
+| The shape library, or the code that `build` uses | The models of **every place** |
 | The code in `pipeline/landscape/` | Nothing by itself. See below |
 | Anything else, such as the preview, the check or a schema | Nothing |
 
 Building the models of every place is shared out between up to ten computers. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
 
-A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's from the start. The check also opens the map of each place in a browser, or of every place if something that they share is different. It does so twice: with the files that are public now, because the site's code goes live before any place is built again, and with models that it has just built. [pipeline/opens.py](../pipeline/opens.py) does this, and its pictures are kept with the run for a week.
+A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's ground and trees from the start, or its photographs if that is the code that changed.
+
+The check also opens maps in a browser, to see that they still work and that the buildings are drawn. It opens each place whose own files are different, with models that it has just built. If the site's code or something else that every map is drawn with is different, it also opens up to five others. They are chosen so that between them they have every kind of thing that the map draws, such as a coast, a town, gardens and former buildings, and the place with the most to draw is always one of them. If the site's code is different, each is opened a second time with the files that are public now, because that code goes live before any place is built again. [pipeline/opens.py](../pipeline/opens.py) does this, and its pictures are kept with the run for a week. To open every place, run `python3 -m pipeline opens`.
 
 ### After a change to the code that makes landscapes
 
