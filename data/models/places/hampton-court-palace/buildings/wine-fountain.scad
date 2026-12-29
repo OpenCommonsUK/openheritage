@@ -5,7 +5,7 @@ use <openheritage-1.scad>
 // Metres. Zero is the middle of the fountain. The size, the panels and the lions' heads follow a photograph, with the people in it
 // as the scale. Its place is an estimate.
 
-STONE = "marble";
+STONE = "cream-render";
 TILT = 30;        // turns one side to face the colonnade
 
 hexagon = function(r) [for (i = [0 : 5]) r * [cos(i * 60), sin(i * 60)]];
@@ -17,9 +17,11 @@ module ring(r, thick, from, to) translate([0, 0, from]) linear_extrude(to - from
 module sides(r) for (i = [0 : 5]) rotate(i * 60 + 30) translate([r * cos(30), 0, 0]) rotate(90) children();
 
 rotate(TILT) {
-  material("silvered-timber") {
-    tier(2.4, -0.3, 0.26);
-    tier(1.95, 0.2, 0.52);
+  // Two wide steps of weathered boards, laid along each side
+  material("weathered-concrete") for (s = [[2.7, -0.3, 0.27], [2.12, 0.2, 0.54]]) {
+    tier(s[0] - 0.02, s[1], s[2] - 0.05);
+    for (i = [0 : 3]) ring(s[0] - i * 0.17, 0.155, s[2] - 0.06, s[2]);
+    tier(s[0] - 0.6, s[1], s[2]);
   }
   material(STONE) {
     // The body, on a spreading foot
@@ -53,9 +55,9 @@ rotate(TILT) {
   material("gold-leaf") {
     // Too small to read here, so each letter of the motto is a stroke
     sides(1.44) slab(0, 0.04) for (i = [0 : 15]) if (i != 6 && i != 12) translate([-0.38 + i * 0.05, 1.86]) square([0.026, 0.075]);
-    sides(1.26) translate([0, -0.03, 1.15]) lion(0.15);
-    sides(0.76) translate([0, -0.03, 2.55]) lion(0.12);
-    sides(0.5) translate([0, -0.03, 3.36]) lion(0.075);
+    sides(1.26) translate([0, -0.03, 1.15]) lion(0.2);
+    sides(0.76) translate([0, -0.03, 2.55]) lion(0.15);
+    sides(0.5) translate([0, -0.03, 3.36]) lion(0.1);
     // The figure on the top, sitting astride a barrel
     translate([0, 0, 4.14]) {
       rotate([0, 90, 0]) cylinder(r = 0.1, h = 0.26, center = true, $fn = 10);
@@ -70,6 +72,13 @@ rotate(TILT) {
       }
     }
   }
+  material("black-iron") {
+    sides(1.26) translate([0, -0.03, 1.15]) {
+      eyes(0.2);
+      spout(0.2);
+    }
+    sides(0.76) translate([0, -0.03, 2.55]) eyes(0.15);
+  }
   material("lead") translate([0, 0, 3.85]) turned([[0.42, 0], [0.36, 0.1], [0.2, 0.18], [0.06, 0.22]], 6);
   // Lavender round the basin
   for (i = [0 : 71]) let (a = i * 5 + 3 * sin(i * 77), r = 1.05 + 0.1 * sin(i * 131)) translate([r * cos(a), r * sin(a), 1.95]) rotate([16 * sin(i * 77), 16 * cos(i * 50), 0]) {
@@ -77,9 +86,17 @@ rotate(TILT) {
   }
 }
 
-// A lion's mask: a face in a ragged mane
+// A lion's mask: a long face with brows, a muzzle and round ears, in a mane that hangs lower at the chin
 module lion(r) {
-  slab(0, 0.25 * r) polygon([for (a = [0 : 18 : 342]) r * (a % 36 == 0 ? 1.05 : 0.8) * [cos(a), sin(a)]]);
-  translate([0, -0.2 * r, 0]) scale([0.62, 0.5, 0.7] * r) sphere(1, $fn = 8);
-  translate([0, -0.6 * r, -0.2 * r]) scale([0.32, 0.35, 0.26] * r) sphere(1, $fn = 6);
+  slab(0, 0.3 * r) polygon([for (a = [0 : 15 : 345]) let (k = a % 30 == 0 ? 1.12 : 0.98) r * k * [0.92 * cos(a), sin(a) * (sin(a) < 0 ? 1.3 : 1.05)]]);
+  translate([0, -0.25 * r, 0]) scale([0.66, 0.5, 0.86] * r) sphere(1, $fn = 10);
+  for (s = [-1, 1]) {
+    translate([s * 0.62 * r, -0.3 * r, 0.62 * r]) sphere(0.2 * r, $fn = 6);
+    translate([s * 0.28 * r, -0.68 * r, 0.3 * r]) scale([0.24, 0.16, 0.1] * r) sphere(1, $fn = 6);
+    translate([s * 0.17 * r, -0.76 * r, -0.28 * r]) scale([0.24, 0.24, 0.18] * r) sphere(1, $fn = 6);
+  }
+  translate([0, -0.74 * r, 0.02 * r]) scale([0.14, 0.2, 0.34] * r) sphere(1, $fn = 6);
+  translate([0, -0.55 * r, -0.66 * r]) scale([0.24, 0.3, 0.2] * r) sphere(1, $fn = 6);
 }
+module eyes(r) for (s = [-1, 1]) translate([s * 0.27 * r, -0.7 * r, 0.14 * r]) scale([0.13, 0.12, 0.09] * r) sphere(1, $fn = 5);
+module spout(r) translate([0, -0.85 * r, -0.5 * r]) scale([0.3, 0.2, 0.1] * r) sphere(1, $fn = 6);

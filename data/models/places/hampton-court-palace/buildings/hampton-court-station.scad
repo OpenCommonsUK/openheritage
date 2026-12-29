@@ -99,14 +99,18 @@ for (y = [[16.4, 20.3], [20.3, 24.2]]) {
 }
 module quoins_low(x) material(TRIM) for (i = [0 : 5]) let (half = i % 2 == 0 ? 0.4 : 0.22)
   slab(0.02, 0.05) translate([x > 0.1 ? x - half : 0, GROUND + i * 0.6]) square([half, 0.6]);
-// The painted wall over the entrance, and its canopy
-material(TRIM) {
+// The wall over the entrance, of brick painted cream, and its canopy
+material("cream-paint") {
   translate([0, 24.5, 0]) rotate([90, 0, 0]) linear_extrude(0.35)
     polygon([[LOW, 0], [16, 0], [16, 4.6], [9.6, 4.6], [9.6, 5.1], [4.6, 5.1], [4.6, 4.8], [LOW, 4]]);
 }
 stand([16, 24.5], [LOW, 24.5]) {
   translate([12, 0, GROUND]) opening_dark(1.7, 2.7);
   translate([5, 0, GROUND]) opening_dark(4.5, 2.6);
+  translate([9.6, 0, GROUND + 0.8]) {
+    material(TRIM) slab(0.02, 0.05) translate([-0.7, 0]) square([1.4, 1.9]);
+    material("sash-window") slab(0.02, 0.07) translate([-0.55, 0.15]) square([1.1, 1.6]);
+  }
   material("red-paint") slab(0.02, 0.06) translate([12.05, GROUND]) square([0.8, 2.2]);
   // The railway's sign, red with a white mark
   translate([9, 0, 4.15]) {
@@ -116,12 +120,10 @@ stand([16, 24.5], [LOW, 24.5]) {
 }
 module opening_dark(wide, high) material("shadow") slab(0.02, 0.03) arch("segmental", wide, high, 0.3);
 // The canopy stands out over the pavement, with a deep blue edge that carries the name
-material("deep-blue-paint") box([LOW - 0.6, 24.4, 3.1], [13.5, 26.9, 3.85]);
+material("deep-blue-paint") box([LOW - 0.1, 24.4, 3.2], [9.6, 26.3, 3.75]);
 material("white-paint") {
-  box([LOW - 0.63, 24.4, 3.05], [13.53, 26.93, 3.13]);
-  stand([13.5, 26.9], [LOW - 0.6, 26.9]) translate([6, -0.01, 3.36]) word("Hampton Court", 0.36);
-  stand([LOW - 0.6, 26.9], [LOW - 0.6, 24.4]) translate([1.25, -0.01, 3.4]) word("Hampton Court", 0.2);
-  for (x = [1.6, 6, 10.4]) translate([x, 26.6, GROUND]) cylinder(r = 0.07, h = 2.8, $fn = 8);
+  box([LOW - 0.13, 24.4, 3.15], [9.63, 26.33, 3.23]);
+  stand([9.6, 26.3], [LOW - 0.1, 26.3]) translate([3.2, -0.01, 3.32]) word("Hampton Court", 0.36);
 }
 
 // The roofs over the platforms, on white columns

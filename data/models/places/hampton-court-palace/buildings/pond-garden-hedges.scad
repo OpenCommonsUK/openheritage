@@ -60,12 +60,14 @@ material("black-iron") {
   for (z = [0.1, 1.05]) box([-12.9, -9.53, z], [-11.3, -9.47, z + 0.05]);
 }
 translate([LILIES[0], LILIES[1], FLOOR]) {
-  material("weathered-stone") translate([0, 0, -0.3]) linear_extrude(0.36) difference() {
-    scale([2.5, 1.9]) circle(1, $fn = 28);
+  material("weathered-stone") translate([0, 0, -0.3]) linear_extrude(0.5) difference() {
+    scale([2.55, 1.95]) circle(1, $fn = 28);
     scale([2.2, 1.6]) circle(1, $fn = 28);
   }
-  material("shadow") translate([0, 0, -0.2]) linear_extrude(0.14) scale([2.25, 1.65]) circle(1, $fn = 28);
-  material("hedge") for (a = [20 : 40 : 340], k = [0 : 5]) translate([1.95 * cos(a) + 0.16 * cos(k * 60), 1.35 * sin(a) + 0.16 * sin(k * 60), 0]) rotate([14 * sin(k * 60 + 90), 14 * cos(k * 60), 0]) cylinder(r1 = 0.07, r2 = 0.01, h = 0.7 + 0.2 * sin(a * 3 + k * 90), $fn = 3);
+  material("lead") translate([0, 0, -0.2]) linear_extrude(0.36) scale([2.25, 1.65]) circle(1, $fn = 28);
+  // Lily pads lie on the water
+  material("rough-turf") for (i = [0 : 25]) translate([(0.7 + 0.9 * abs(sin(i * 71))) * 1.2 * cos(i * 137), (0.7 + 0.9 * abs(sin(i * 71))) * 0.85 * sin(i * 137), 0.15]) cylinder(r = 0.14, h = 0.03, $fn = 7);
+  material("long-grass") for (a = [20 : 40 : 340], k = [0 : 10]) translate([2.0 * cos(a) + 0.12 * cos(k * 33), 1.42 * sin(a) + 0.12 * sin(k * 33), 0]) rotate([22 * sin(k * 33), -22 * cos(k * 33), 0]) cylinder(r1 = 0.045, r2 = 0.01, h = 0.55 + 0.25 * abs(sin(a * 3)) + 0.1 * sin(k * 90), $fn = 3);
   material("iron") cylinder(r = 0.04, h = 0.75, $fn = 6);
   material("white-water") translate([0, 0, 0.7]) cylinder(r1 = 0.02, r2 = 0.1, h = 0.55, $fn = 6);
 }
@@ -85,7 +87,7 @@ for (t = TIERS) translate(t) material("hedge")
 // The pool, with a mossy fountain in the middle
 translate(POOL) {
   material("weathered-stone") ring(2.6, 2.05, 0.3);
-  material("shadow") translate([0, 0, -0.1]) cylinder(r = 2.1, h = 0.2, $fn = 24);
+  material("lead") translate([0, 0, -0.1]) cylinder(r = 2.1, h = 0.22, $fn = 24);
   material("hedge") turned([[0, 0], [0.42, 0], [0.45, 0.45], [0.25, 0.75], [0, 0.8]], 9);
 }
 for (k = KERBS) material("weathered-stone") hull() for (p = [k[0], k[1]]) translate([p[0] - 0.17, p[1] - 0.17, k[2] - 0.7]) cube([0.34, 0.34, 0.72]);
@@ -93,7 +95,7 @@ for (s = STEPS) material("weathered-stone") for (i = [0 : 2]) let (top = s[2] + 
   translate([PATH - 0.95, s[1] > 0 ? far : -0.2 + s[0] + 0.35 * i, 0]) box([0, 0, s[3] - 0.3], [1.9, 0.36, s[1] > 0 ? top : s[2] + 0.05 + (s[3] - s[2]) * (2 - i) / 3]);
 for (c = CHILDREN) translate([PATH + c[0], c[1], c[2]]) {
   material("weathered-stone") box([-0.2, -0.2, -0.3], [0.2, 0.2, 0.28]);
-  material("lead") translate([0, 0, 0.27]) rotate(c[0] < 0 ? 0 : 180) figure(0.85);
+  material("portland-stone") translate([0, 0, 0.27]) rotate(c[0] < 0 ? 0 : 180) scale([1.25, 1.25, 1]) figure(0.8);
 }
 for (p = POTS) translate(p) {
   material("clay-pot") cylinder(r1 = 0.24, r2 = 0.34, h = 0.45, $fn = 12);

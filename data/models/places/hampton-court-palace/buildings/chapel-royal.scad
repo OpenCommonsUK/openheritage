@@ -7,7 +7,8 @@ use <openheritage-1.scad>
 // Plans, parapets, ridges and turrets are measured from the laser survey of 2017. The windows on the north and east sides
 // of the court are placed from a photograph. The others are guesses.
 
-BRICK = "garden-brick";
+BRICK = "old-brick";
+BAND = "weathered-stone";
 STONE = "ashlar";
 TILE = "brown-clay-tile";
 LEAD = "lead";
@@ -16,8 +17,8 @@ CY = 47;
 
 translate([-CX, -CY, 0]) {
   chapel();
-  // The flags of the court, west of its garden
-  material("paving") box([64.7, 37.8, -0.4], [74.5, 58.2, 0.09]);
+  // The worn setts of the court, west of its garden
+  material("flint") box([64.7, 37.8, -0.4], [74.5, 58.2, 0.09]);
   chapel_windows();
   north_range();
   west_block();
@@ -140,9 +141,9 @@ module battlements(from, to, low, high, thick = 0.45, merlon = 1.0, gap = 0.7, d
   stand(from, to) {
     material(brick) slab(thick) polygon([[0, low], [long, low], each [for (i = [n : -1 : 0]) let (a = i * step) each concat(
       [[a + merlon, high]], [[a, high]], i > 0 ? [[a, high - drop], [a - step + merlon, high - drop]] : [])]]);
-    material(STONE) {
-      for (i = [0 : n]) box([i * step - 0.04, -0.06, high - 0.02], [i * step + merlon + 0.04, thick + 0.06, high + 0.1]);
-      box([0, -0.08, low - 0.02], [long, 0.02, low + 0.14]);
+    material(BAND) {
+      for (i = [0 : n]) box([i * step - 0.03, -0.04, high - 0.02], [i * step + merlon + 0.03, thick + 0.04, high + 0.05]);
+      box([0, -0.06, low - 0.02], [long, 0.02, low + 0.07]);
     }
   }
 }
@@ -240,6 +241,6 @@ module four_centred(width, height, rise = 0.32) {
 }
 
 // Thin stone courses along a wall
-module courses(side, at, from, to, heights) material(STONE) for (z = heights)
-  if (side == "w" || side == "e") box([at - 0.09, from, z], [at + 0.09, to, z + 0.17]);
-  else box([from, at - 0.09, z], [to, at + 0.09, z + 0.17]);
+module courses(side, at, from, to, heights) material(BAND) for (z = heights)
+  if (side == "w" || side == "e") box([at - 0.09, from, z], [at + 0.09, to, z + 0.09]);
+  else box([from, at - 0.09, z], [to, at + 0.09, z + 0.09]);

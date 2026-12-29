@@ -5,18 +5,19 @@ use <openheritage-1.scad>
 // Metres. y runs north, up the garden to the palace. Zero is the middle of the pedestal. The laser survey of 2017 gives its place.
 // The shape and proportions come from photographs, and its height is an estimate.
 
-STONE = "weathered-concrete";
+STONE = "weathered-stone";
 MARBLE = "marble";
 
 material(STONE) {
-  box([-0.84, -0.84, -0.4], [0.84, 0.84, 0.1]);
-  for (k = [0 : 2]) let (h = 0.8 - k * 0.07) box([-h, -h, 0.09 + k * 0.07], [h, h, 0.165 + k * 0.07]);
+  box([-0.78, -0.78, -0.4], [0.78, 0.78, 0.1]);
+  for (k = [0 : 2]) let (h = 0.74 - k * 0.07) box([-h, -h, 0.09 + k * 0.07], [h, h, 0.165 + k * 0.07]);
   difference() {
-    box([-0.56, -0.56, 0.28], [0.56, 0.56, 1.56]);
-    for (r = [0 : 90 : 270]) rotate(r) box([-0.4, -0.7, 0.42], [0.4, -0.515, 1.42]);
+    box([-0.51, -0.51, 0.28], [0.51, 0.51, 1.56]);
+    for (r = [0 : 90 : 270]) rotate(r) box([-0.37, -0.7, 0.42], [0.37, -0.43, 1.42]);
   }
-  box([-0.67, -0.67, 1.54], [0.67, 0.67, 1.62]);
-  box([-0.75, -0.75, 1.6], [0.75, 0.75, 1.74]);
+  for (r = [0 : 90 : 270]) rotate(r) box([-0.31, -0.47, 0.48], [0.31, -0.42, 1.36]);
+  box([-0.58, -0.58, 1.54], [0.58, 0.58, 1.62]);
+  box([-0.65, -0.65, 1.6], [0.65, 0.65, 1.74]);
 }
 material(MARBLE) translate([0, 0, 1.73]) rotate(180) scale(1.3) apollo();
 

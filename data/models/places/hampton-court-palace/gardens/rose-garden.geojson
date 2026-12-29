@@ -64,7 +64,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33984958, 51.40501141], [-0.33981396, 51.40507505], [-0.33990893, 51.40509585], [-0.33994455, 51.40503221], [-0.33984958, 51.40501141]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -73,7 +82,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33974784, 51.40498913], [-0.33971221, 51.40505277], [-0.33978004, 51.40506763], [-0.33981567, 51.40500398], [-0.33974784, 51.40498913]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -82,7 +100,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.3395986, 51.40495645], [-0.33956298, 51.40502009], [-0.33966473, 51.40504237], [-0.33970035, 51.40497873], [-0.3395986, 51.40495645]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -91,7 +118,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33940189, 51.40491336], [-0.33936626, 51.404977], [-0.33950193, 51.40500672], [-0.33953755, 51.40494307], [-0.33940189, 51.40491336]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -100,7 +136,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33926623, 51.40488365], [-0.3392306, 51.40494729], [-0.33930521, 51.40496363], [-0.33934084, 51.40489999], [-0.33926623, 51.40488365]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -109,7 +154,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33914141, 51.40485631], [-0.33910579, 51.40491996], [-0.33917633, 51.40493541], [-0.33921196, 51.40487176], [-0.33914141, 51.40485631]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -118,7 +172,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33990896, 51.40490534], [-0.33986384, 51.40498596], [-0.33995202, 51.40500527], [-0.33999714, 51.40492466], [-0.33990896, 51.40490534]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -127,7 +190,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33980043, 51.40488157], [-0.3397553, 51.40496219], [-0.33982992, 51.40497853], [-0.33987504, 51.40489792], [-0.33980043, 51.40488157]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -136,7 +208,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33963315, 51.40488114], [-0.33960607, 51.4049295], [-0.3397146, 51.40495327], [-0.33974168, 51.40490491], [-0.33963315, 51.40488114]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -145,7 +226,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.3394093, 51.40483211], [-0.33938222, 51.40488048], [-0.33954502, 51.40491613], [-0.3395721, 51.40486777], [-0.3394093, 51.40483211]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -154,7 +244,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33931204, 51.40477461], [-0.33926691, 51.40485522], [-0.33934152, 51.40487156], [-0.33938665, 51.40479095], [-0.33931204, 51.40477461]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -163,7 +262,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33917637, 51.4047449], [-0.33913124, 51.40482551], [-0.33921943, 51.40484482], [-0.33926455, 51.40476421], [-0.33917637, 51.4047449]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -172,7 +280,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33997784, 51.4047823], [-0.33993746, 51.40485443], [-0.34002564, 51.40487374], [-0.34006602, 51.40480162], [-0.33997784, 51.4047823]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -181,7 +298,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33987609, 51.40476002], [-0.33983571, 51.40483215], [-0.33990354, 51.404847], [-0.33994392, 51.40477488], [-0.33987609, 51.40476002]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -190,7 +316,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33970651, 51.40472288], [-0.33968038, 51.40476955], [-0.33980926, 51.40479778], [-0.33983539, 51.40475111], [-0.33970651, 51.40472288]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -199,7 +334,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33948944, 51.40467534], [-0.33946332, 51.40472201], [-0.33962612, 51.40475766], [-0.33965224, 51.40471099], [-0.33948944, 51.40467534]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -208,7 +352,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33936735, 51.4046486], [-0.33932697, 51.40472073], [-0.33941515, 51.40474004], [-0.33945553, 51.40466791], [-0.33936735, 51.4046486]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -217,7 +370,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33922354, 51.4046171], [-0.33918317, 51.40468923], [-0.33927949, 51.40471033], [-0.33931986, 51.4046382], [-0.33922354, 51.4046171]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -226,7 +388,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.34002771, 51.4046932], [-0.33998971, 51.40476109], [-0.34007789, 51.4047804], [-0.34011589, 51.40471252], [-0.34002771, 51.4046932]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -235,7 +406,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33992596, 51.40467092], [-0.33988796, 51.40473881], [-0.3399558, 51.40475366], [-0.3399938, 51.40468578], [-0.33992596, 51.40467092]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -244,7 +424,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33975638, 51.40463378], [-0.33971838, 51.40470167], [-0.33984726, 51.40472989], [-0.33988526, 51.40466201], [-0.33975638, 51.40463378]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -253,7 +442,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33953932, 51.40458624], [-0.33950132, 51.40465413], [-0.33966412, 51.40468978], [-0.33970212, 51.4046219], [-0.33953932, 51.40458624]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.0}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "yellow-rose", "height": 0.75, "share": 2},
+          {"plant": "rose", "height": 0.75},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -262,7 +460,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33941044, 51.40455802], [-0.33937244, 51.4046259], [-0.33946062, 51.40464521], [-0.33949862, 51.40457733], [-0.33941044, 51.40455802]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.15}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "red-rose", "height": 0.85, "share": 2},
+          {"plant": "orange-rose", "height": 0.85},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
@@ -271,7 +478,16 @@
         "type": "Polygon",
         "coordinates": [[[-0.33925714, 51.40452444], [-0.33921914, 51.40459232], [-0.33931953, 51.40461431], [-0.33935753, 51.40454643], [-0.33925714, 51.40452444]]]
       },
-      "properties": {"kind": "bed", "plants": [{"plant": "rose", "height": 1.3}], "layout": {"pattern": "rows", "spacing": 0.85}}
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "rose", "height": 0.95, "share": 2},
+          {"plant": "red-rose", "height": 0.95},
+          {"plant": "peony", "height": 0.65},
+          {"plant": "ladys-mantle", "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.6}
+      }
     },
     {
       "type": "Feature",
