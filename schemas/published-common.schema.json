@@ -46,9 +46,24 @@
         "tags": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/tags"},
         "period": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/period"},
         "websites": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/websites"},
-        "listing": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/listing"},
-        "wikidata": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/wikidata"},
-        "osm": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/osm"},
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {"$ref": "repository/common.json#/$defs/identifier/properties/scheme"},
+              "id": {"$ref": "repository/common.json#/$defs/identifier/properties/id"},
+              "type": {"$ref": "repository/common.json#/$defs/identifier/properties/type"},
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Where to read about it. Only given if that list has an address for each entry that never changes."
+              }
+            },
+            "required": ["scheme", "id"]
+          },
+          "description": "Its ids in other lists: official registers first, then Wikidata and OpenStreetMap. Each says whose id it is in scheme, and official ones say what kind of entry it is in type."
+        },
         "wikipedia": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/wikipedia"},
         "part_of": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/part_of"},
         "old_ids": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/old_ids"},
@@ -63,7 +78,7 @@
       "required": ["name", "organisations", "country", "operator"]
     },
     "listed_place": {
-      "description": "One place, as it is in the lists for a nation, an organisation or a search.",
+      "description": "One place, as it is in the lists for a nation, an organisation, a tag or a search.",
       "allOf": [{"$ref": "#/$defs/place_facts"}],
       "type": "object",
       "properties": {

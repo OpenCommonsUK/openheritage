@@ -3,6 +3,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 
 from .place import PLACES, ROOT, Place, places
 
@@ -21,6 +22,7 @@ HELP = """commands:
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
+  list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
@@ -98,6 +100,11 @@ def main():
     photos.add_argument(
         "--without", nargs="+", default=[], metavar="ID", help="take these out for good, and choose others instead"
     )
+
+    given = commands.add_parser("list-photos", help="leave the pictures of data/photos.csv where publishing can get them")
+    given.add_argument("folder", help="a folder that has <slug>/<id>.webp for each one")
+    given.add_argument("places", nargs="*", help="slugs. All of them if left out")
+    given.add_argument("--send", action="store_true", help="leave them on GitHub, which needs write access")
 
     show = commands.add_parser("map", help="show a place on the map, on this computer")
     show.add_argument("place", help="a slug, such as clumber-park")
@@ -180,6 +187,7 @@ def main():
         "compare": run_compare,
         "review": run_review,
         "photos": run_photos,
+        "list-photos": run_list_photos,
         "map": run_map,
         "beside": run_beside,
         "stood": run_stood,
@@ -407,6 +415,20 @@ def run_photos(options):
         print(
             f"They are put in build/{options.place}/photos. Take out any that don't show the place with --without and their ids"
         )
+    return 0
+
+
+def run_list_photos(options):
+    from .list_photos import pack, send
+    from .shapes import Problem
+
+    try:
+        packed = pack(Path(options.folder), options.places)
+        if options.send:
+            send(packed)
+    except Problem as problem:
+        return _say(problem)
+    print(f"{'Sent' if options.send else 'Packed'} {len(packed) // 2} photographs, with a small copy of each")
     return 0
 
 

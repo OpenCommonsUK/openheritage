@@ -74,14 +74,18 @@ const listed = {
         "Saint Mary's <Abbey>",
         'England',
         ['a-trust'],
-        { json_url: 'https://openheritage.uk/place/a-place.json', period: 'Georgian' },
+        { json_url: 'https://openheritage.uk/place/a-place.json', period: 'Georgian', tags: ['church', "hadrian's wall"] },
       ],
       [
         'b-place',
         'Bryn Castle',
         'Wales',
         ['a-trust', 'b-trust'],
-        { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'], period: 'Medieval' },
+        { other_names: { cy: ['Castell y Brŷn'] }, identifiers: [
+            { scheme: 'nhle', id: '12', type: 'listed building', url: 'https://historicengland.org.uk/12' },
+            { scheme: 'osm', id: 'way/34', url: 'https://www.openstreetmap.org/way/34' },
+          ],
+          period: 'Medieval', tags: ['church'] },
       ],
       [
         'c-place',
@@ -151,6 +155,37 @@ test('a search finds names in any language, however they are typed, and puts the
   assert.deepEqual(await ids('rook'), []);
   assert.deepEqual(await ids(' & '), []);
   assert.match(await (await ask('/search?q=%22%3Cbx%3E', listed)).text(), /value="&#34;&#60;bx&#62;"[^]*No places match/);
+  const tagged = structuredClone(listed);
+  tagged['places.geojson'].features.find(({ id }) => id === 'b-place').properties.tags = ['ha-ha'];
+  tagged['places.geojson'].features.find(({ id }) => id === 'a-place').properties.tags = ['hall'];
+  forget();
+  for (const q of ['ha-ha', 'ha ha', 'haha']) {
+    const { results } = await (await ask(`/search.json?q=${encodeURIComponent(q)}`, tagged)).json();
+    assert.deepEqual(results.map(({ id }) => id), ['b-place']); // not everywhere a word begins with ha
+  }
+});
+
+test('a place with no model shows its photos, each with its credit', async () => {
+  const photo = { title: 'A "mill"', creator: 'Sam & Jo', license: 'CC-BY-SA-2.0', url: 'https://p.example/', width: 960, height: 640 };
+  const files = {
+    ...listed,
+    'photos.json': { 'c-place': [{ id: 'commons-1', ...photo, year: 2020 }, { id: 'commons-2', ...photo }] },
+    'place/c-place/photo/commons-1.webp': 'a picture',
+  };
+  const text = await (await ask('/place/c-place', files)).text();
+  const here = 'https://files.openheritage.uk/place/c-place/photo/commons-1';
+  assert.match(text, /<div class="gallery of-2">/);
+  assert.ok(text.includes(`srcset="${here}-small.webp 480w, ${here}.webp 960w"`));
+  assert.match(text, /alt="A &#34;mill&#34;"/);
+  assert.match(text, /<a href="https:\/\/p.example\/">Sam &#38; Jo<\/a><span><a href="[^"]+by-sa\/2.0\/">CC BY-SA 2.0</);
+  assert.match(text, /"creditText":"Sam & Jo"/);
+  const { photos } = await (await ask('/place/c-place.json', files)).json();
+  assert.equal(photos[0].image_url, 'https://openheritage.uk/place/c-place/photo/commons-1.webp');
+  assert.equal(await (await ask('/place/c-place/photo/commons-1.webp', files)).json(), 'a picture');
+  assert.equal((await ask('/place/c-place/photo/commons-9.webp', files)).status, 404);
+  assert.ok(!('photos' in (await (await ask('/search.json?q=mill', files)).json()).results[0])); // only on its own page
+  forget();
+  assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /gallery/);
 });
 
 test('each nation and organisation lists its places, and can be narrowed down by the other', async () => {
@@ -201,6 +236,40 @@ test('the places of a nation or an organisation can be sorted, and the choice is
   assert.match(await text('/organisation/a-trust?nation=wales'), /1 place in Wales/);
 });
 
+test('every tag is in the cloud, and has a page of the places with it', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  const cloud = await text('/tags');
+  assert.match(cloud, /--size:1\.00"><a href="\/tag\/church" title="2 places">church<\/a>/);
+  assert.match(cloud, /--size:0\.00"><a href="\/tag\/hadrians-wall" title="1 place">Hadrian's Wall<\/a>/);
+  const church = await text('/tag/church');
+  assert.match(church, /<a href="\/tags">Tags<\/a>[^]*<h1>Church<\/h1>[^]*\/place\/b-place[^]*\/place\/a-place/);
+  assert.doesNotMatch(church, /\/place\/c-place|on the map/); // the map can't show one tag
+  const wales = await text('/tag/church?nation=wales&sort=oldest');
+  assert.match(wales, /1 place in Wales\./);
+  assert.doesNotMatch(wales, /\/place\/a-place/);
+  assert.match(await text('/place/b-place'), /<dt>Tags<\/dt><dd><a href="\/tag\/church">church<\/a><\/dd>/);
+  assert.match(await text('/'), /href="\/tags"/);
+  const json = async (path) => (await ask(path, listed)).json();
+  const { tags } = await json('/tags.json');
+  assert.deepEqual(
+    tags.map((t) => [t.id, t.name, t.count]),
+    [
+      ['church', 'church', 2],
+      ['hadrians-wall', "hadrian's wall", 1],
+    ],
+  );
+  assert.deepEqual([(await json('/tag/church.json')).count, tags[0].json_url], [2, 'https://openheritage.uk/tag/church.json']);
+  for (const path of ['/tag', '/tag/castle', '/tag/castle.json', '/tag/constructor'])
+    assert.equal((await ask(path, listed)).status, 404, path);
+  assert.match(await text('/tags/church'), /Were you looking for[^]*<a href="\/tag\/church">Church<\/a>/);
+});
+
+test('the tags of a place with a model are on its map, from the list', async () => {
+  const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const text = await (await ask('/place/a-place', files)).text();
+  assert.match(text, /^#tags <a href="\/tag\/church">church<\/a>, <a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a>$/m);
+});
+
 test('long lists are in pages', async () => {
   const [, , last] = listed['places.geojson'].features;
   const features = Array.from({ length: 101 }, (_, i) => ({
@@ -223,6 +292,9 @@ test('a place without a model has a page that says so', async () => {
   const text = await (await ask('/place/b-place', listed)).text();
   assert.match(text, /<h1>Bryn Castle<\/h1>[^]*lang="cy">Castell y Brŷn<[^]*doesn't have a 3D model yet/);
   assert.match(text, /<meta name="geo.position" content="53; -3" \/><meta name="ICBM" content="53, -3" \/>/);
+  assert.match(text, /<dt>Listing<\/dt><dd><a href="https:\/\/historicengland.org.uk\/12">NHLE 12<\/a> \(listed building\)<\/dd>/);
+  assert.match(text, /<a href="https:\/\/www.openstreetmap.org\/way\/34">OpenStreetMap<\/a>/);
+  assert.match(await (await ask('/places.csv', listed)).text(), /,NHLE 12,,w34,/);
   const json = await (await ask('/place/b-place.json', listed)).json();
   assert.equal(json.url, 'https://openheritage.uk/place/b-place');
   assert.deepEqual([json.latitude, json.things, json.files], [53, [], {}]);
@@ -384,6 +456,9 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/places',
     '/places/3d',
     '/sources',
+    '/tag/church',
+    '/tag/hadrians-wall',
+    '/tags',
   ]);
   for (const path of pages) {
     const answer = await ask(path, files);
@@ -691,7 +766,7 @@ test('scripts and styles are kept for a year, but only at the address of this ve
     const old = await ask(path);
     assert.deepEqual([old.status, old.headers.get('cache-control')], [404, 'no-store']);
   }
-  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
+  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/tags', '/tag/church', '/nowhere']) {
     const text = await (await ask(path, listed)).text();
     assert.doesNotMatch(text, /(src|href)="\/(js|css|lib)\//, path);
     for (const [, file] of text.matchAll(/"\/v\/[0-9a-f]+(\/[^"]+)"/g)) assert.ok(existsSync(site(file)), file);

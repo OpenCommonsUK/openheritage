@@ -5,8 +5,8 @@ import common from '../schemas/common.schema.json' with { type: 'json' };
 import listSchema from '../schemas/places.schema.json' with { type: 'json' };
 import published from '../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
-import { otherNames } from './list.js';
-import { SITE, about, block, breadcrumb, escaped, inScript, layout, link, schema } from './layout.js';
+import { idFrom, listed, otherNames } from './list.js';
+import { SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
 const GIT = 'https://github.com/OpenCommonsUK/openheritage';
@@ -47,6 +47,8 @@ const SCHEMAS = {
   organisations: '/organisations.json',
   nation: '/nation/wales.json',
   organisation: '/organisation/cadw.json',
+  tags: '/tags.json',
+  tag: '/tag/castle.json',
   search: '/search.json?q=castle',
   place: `/place/${EXAMPLE}.json`,
   features: `/place/${EXAMPLE}/buildings.geojson`,
@@ -94,8 +96,8 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
   const title = 'Data';
   const description = `Download the list of ${count(places.length)} UK heritage places, their buildings and gardens, and 3D models. Free to use, with no key.`;
 
-  const one = places.find((p) => otherNames(p).length && p.listing && p.wikidata) || places[0];
-  const { at: coordinates, modelled: _, words: __, id, ...properties } = one;
+  const one = places.find((p) => otherNames(p).length && listed(p).length && idFrom(p, 'wikidata')) || places[0];
+  const { at: coordinates, modelled: _, words: __, photos: ___, id, ...properties } = one;
   const example = { type: 'Feature', id, geometry: { type: 'Point', coordinates }, properties };
   const facts = chapel?.properties;
   const part = facts && {
@@ -128,6 +130,7 @@ ${files([
 <dl class="facts">
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
 <dt>An organisation</dt><dd>${organisations.map((o) => link(`/organisation/${o.id}.json`, o.name)).join(', ')}</dd>
+<dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
 <dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
 </dl>
 <p>This is one place from the map file:</p>
@@ -141,10 +144,10 @@ ${table(
     .sort((a, b) => b[2] - a[2])
     .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
 )}
-<p>In the spreadsheet, a cell with several answers has semicolons between them.</p></details>
+<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>.</p></details>
 
 ${heading('place')}
-<p>Add <code>.json</code> to the address of a place, building, garden, walk, nation or organisation to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
+<p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
 ${
   place
     ? `<p>A place with a 3D model has more files.</p>
@@ -215,7 +218,7 @@ ${heading('missing')}
 <li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Most private houses and council sites aren't in it.</li>
 <li><b>Age:</b> ${without('period')} places don't have a <code>period</code>, mostly coast and countryside. The rest are broad, and not all have been checked.</li>
 <li><b>Position:</b> ${count(holds('location_accuracy'))} are marked as approximate.</li>
-<li><b>Official list numbers:</b> ${without('listing')} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
+<li><b>Official list numbers:</b> ${count(places.filter((p) => !listed(p).length).length)} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
 <li><b>Opening times and prices</b> aren't included. Check the place's own website.</li>
 </ul>
 
@@ -230,12 +233,14 @@ ${block(all.terms.attribution, 'wrap')}
 <p>In a paper or report, add the date you downloaded it:</p>
 ${block(`OpenHeritage contributors${at ? ` (${at.getUTCFullYear()})` : ''}. UK heritage places [data set]. OpenCommons. ${SITE}/data`, 'wrap')}
 <p>If you use the files of one place, link to that place's sources instead, such as ${code(`/place/${EXAMPLE}/sources`)}. Every file has the right words in <code>attribution</code>.</p>
-<p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>. The organisations' logos belong to them.</p>
+<p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>, or in the place's own file if it has no model yet. The organisations' logos belong to them.</p>
 <p>${link('/sources', 'Sources')} says where the data came from.</p>
 
 ${heading('schemas')}
 <p>Every JSON file links to a <a href="https://json-schema.org">JSON Schema</a> that says what each of its fields can hold. The link is in <code>$schema</code> at the top of the file, and in the <code>Link</code> header.</p>
+<p>${code('/openapi.json')} describes every address here in one file, for programs that read <a href="https://www.openapis.org">OpenAPI</a>. They can write the code to ask for the data, or let an AI agent use it.</p>
 <p>New fields may be added, but existing ones keep their names and meaning. If a place's id changes, its old address goes on to the new one.</p>
+<p>One change broke that rule. In December 2026, <code>identifiers</code> took the place of <code>listing</code>, <code>wikidata</code> and <code>osm</code> in the facts about each place. Buildings and the spreadsheet still have all three.</p>
 <details><summary>All ${Object.keys(SCHEMAS).length} schemas</summary>
 ${table(
   'schemas',
@@ -246,8 +251,7 @@ ${table(
 ${heading('mistake')}
 <p>${link('/contribute#correct', 'Contribute')} says how to tell us, how to correct it yourself, and what you can do without a GitHub account.</p>`;
 
-  const main = `${breadcrumb([])}
-<h1>${title}</h1>
+  const main = `<h1>${title}</h1>
 <p class="lede">The data on this site is free to download and use, including commercially. There is no key and nothing to sign up for.</p>
 <p class="muted">${count(places.length)} places, ${count(modelled.length)} of them with a 3D model so far.${at ? ` Published ${long(at)}.` : ''}</p>
 <div class="ways">
@@ -259,7 +263,7 @@ ${heading('mistake')}
 <ul><li><a href="#sure">How sure we are</a></li><li><a href="#missing">What is missing</a></li><li><a href="#credit">How to credit it</a></li></ul></section>
 <section><h2>Build something</h2>
 <p>JSON, GeoJSON and 3D models, at addresses that don't change.</p>
-<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li></ul></section>
+<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li><li><a href="/openapi.json">OpenAPI definition</a></li></ul></section>
 </div>
 <div class="with-contents">
 <aside><nav aria-labelledby="contents"><b id="contents">On this page</b><ul>
@@ -293,6 +297,8 @@ ${reference}
     },
     distribution: [download('/places.csv', 'text/csv'), download('/places.geojson', 'application/geo+json')],
   };
-  const head = `${about('/data', title, description)}\n<script type="application/ld+json">${inScript(dataset)}</script>`;
+  const head = `${about('/data', title, description)}
+<link rel="service-desc" type="application/json" href="/openapi.json" title="OpenAPI" />
+<script type="application/ld+json">${inScript(dataset)}</script>`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }

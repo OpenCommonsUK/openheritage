@@ -14,6 +14,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     organisations.json            who looks after them
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
+    photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -31,7 +32,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-from . import changed, contributors, history
+from . import changed, contributors, history, list_photos
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
@@ -260,7 +261,28 @@ def send_list(bucket):
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
+    _send_photos(bucket)
     _send_contributors(bucket)
+
+
+def _send_photos(bucket):
+    """Send the photographs of places with no model yet that aren't there, and then the list of all that are."""
+    before = bucket.read(list_photos.NAME)[0] or {}
+    there = {(slug, photo["id"]) for slug, photos in before.items() for photo in photos}
+    given = list_photos.listed()
+    new = [(slug, photo["id"]) for slug, photos in given.items() for photo in photos if (slug, photo["id"]) not in there]
+    pictures = list_photos.fetch({photo for _, photo in new}) if new else {}
+    ready = [(slug, photo) for slug, photo in new if pictures.keys() >= set(list_photos.names(photo))]
+    sending = [(f"place/{slug}/photo/{name}", pictures[name]) for slug, photo in ready for name in list_photos.names(photo)]
+    with ThreadPoolExecutor(16) as pool:
+        list(pool.map(lambda each: bucket.write(*each, HOUR), sending))
+    if len(ready) < len(new):
+        print(f"{len(new) - len(ready)} photographs in data/photos.csv aren't on GitHub, so they weren't sent", flush=True)
+    there |= set(ready)
+    shown = {slug: [photo for photo in photos if (slug, photo["id"]) in there] for slug, photos in given.items()}
+    listed = {slug: photos for slug, photos in shown.items() if photos}
+    if listed != before:
+        bucket.write(list_photos.NAME, _json(listed), BRIEFLY)
 
 
 def _send_contributors(bucket):

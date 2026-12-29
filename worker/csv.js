@@ -1,7 +1,9 @@
-// /places.csv: the list of places for a spreadsheet, with a row for each place. The columns are the fields of places.geojson.
+// /places.csv: the list of places for a spreadsheet, with a row for each place. The columns are the fields of places.geojson,
+// but each kind of id has a column of its own, because that is easier to use there.
 import { SITE } from './layout.js';
+import { idFrom, listed, written } from './list.js';
 
-const FACTS = ['council', 'period', 'tags', 'description', 'websites', 'listing', 'wikidata', 'osm', 'wikipedia', 'part_of'];
+const facts = (...names) => Object.fromEntries(names.map((name) => [name, (p) => p[name]]));
 const COLUMNS = {
   id: (p) => p.id,
   name: (p) => p.name,
@@ -10,7 +12,11 @@ const COLUMNS = {
   country: (p) => p.country,
   latitude: (p) => p.at[1],
   longitude: (p) => p.at[0],
-  ...Object.fromEntries(FACTS.map((name) => [name, (p) => p[name]])),
+  ...facts('council', 'period', 'tags', 'description', 'websites'),
+  listing: (p) => listed(p).map(written),
+  wikidata: (p) => idFrom(p, 'wikidata')?.id,
+  osm: (p) => idFrom(p, 'osm')?.id.replace(/^(.).*\//, '$1'), // w135475998, as buildings have it
+  ...facts('wikipedia', 'part_of'),
   location_source: (p) => p.location_source,
   location_accuracy: (p) => p.location_accuracy,
   has_model: (p) => (p.modelled ? 'yes' : 'no'),

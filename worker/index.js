@@ -6,10 +6,11 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { SITE, about, escaped, inScript, picture, position, schema } from './layout.js';
+import { SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
 import { alone, inside } from './inside.js';
 import { addGrades } from '../site/js/guide.js';
 import { lists } from './list.js';
+import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
 import { smallMap } from './small-map.js';
@@ -35,7 +36,7 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json'.split(
+  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json /tags /tags.json'.split(
     ' ',
   ),
 );
@@ -66,11 +67,15 @@ async function respond(request, env) {
   const url = new URL(request.url);
   if (url.pathname.startsWith('/v/')) return (await siteFile(request, env, url)) || missing(env, url);
   if (url.pathname === '/.well-known/security.txt') return securityTxt();
+  if (url.pathname === '/openapi.json')
+    return Response.json(openapi(), { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
   if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
   if (!slug) return listed(request, env, url);
   const latest = await current(env, slug);
+  const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+)\.webp$/)?.[1];
+  if (photo) return stored(request, env, photoOf(slug, photo).slice(1), HOUR); // a place can have some before it has a model
   if (!latest) {
     const all = await lists(env);
     const now = (await read(env, 'renamed.json'))?.[slug];
@@ -78,11 +83,9 @@ async function respond(request, env) {
     if (rest === '/') return moved(url, `/place/${slug}`, 301);
     const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
     if (!place || (rest && rest !== '.json')) return missing(env, url);
-    return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place));
+    return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place, env.FILES));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
-  const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+\.webp)$/)?.[1];
-  if (photo) return stored(request, env, `${latest.photo}/${photo}`, HOUR);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
   if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
   if (!rest) return page(request, env, slug, latest);
@@ -130,7 +133,7 @@ async function listed(request, env, url) {
     });
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
-  const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
+  const [, kind, id, ending] = path.match(/^\/(nation|organisation|tag)\/([a-z0-9-]+)(\.json)?$/) || [];
   if (!kind && !PAGES.has(path)) return missing(env, url);
   const all = await lists(env);
   if (!all) return missing(env, url);
@@ -147,6 +150,7 @@ async function listed(request, env, url) {
     });
   if (path === '/search.json') return json(data.results(all, url));
   if (path === '/sources.json') return json(listSourcesData(all));
+  if (path === '/tags.json') return json(data.everyTag(all));
   if (ending) {
     const found = data.group(all, kind, id);
     return found ? json(found) : missing(env, url);
@@ -166,6 +170,7 @@ async function listed(request, env, url) {
   }
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(links));
+  if (path === '/tags') return words(pages.tags(all, links));
   const page = pages.group(all, links, url, kind, id);
   return page ? words(page) : missing(env, url);
 }
@@ -289,7 +294,9 @@ async function page(request, env, slug, latest, id) {
   }
   const others = Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   const told = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
-  const answer = mapWith(env, { title, description, head, bar: await bar() })
+  const [links, all] = await Promise.all([bar(), lists(env)]);
+  const tags = all?.byId.get(slug)?.tags; // from the list, because a place's own files don't have them
+  const answer = mapWith(env, { title, description, head, bar: links })
     .on('html', { element: (e) => void e.setAttribute('data-latest', JSON.stringify(told)) })
     .on('#name', { element: (e) => void e.setInnerContent(place.name) })
     .on('#lead', { element: (e) => void e.setInnerContent(place.description) });
@@ -297,6 +304,8 @@ async function page(request, env, slug, latest, id) {
     const lines = others.map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`).join('');
     answer.on('#names', { element: (e) => void e.removeAttribute('hidden').setInnerContent(lines, { html: true }) });
   }
+  if (tags)
+    answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagLinks(tags), { html: true }) });
   if (thing) {
     answer
       .on('#home', { element: (e) => void e.setAttribute('hidden', '') })

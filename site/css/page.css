@@ -405,6 +405,40 @@ h1 .site-icon {
   border-color: var(--color-link);
   background: var(--color-accent-bg);
 }
+/* The cloud of tags. `--size` is from 0 to 1. The bigger ones are bolder and darker too. */
+.tags {
+  --big: 2.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  max-width: 62rem;
+  margin: 2rem auto 2.5rem;
+  padding: 0;
+  list-style: none;
+  line-height: 1.1;
+  text-align: center;
+}
+.tags a {
+  display: block;
+  padding: 0.15rem 0;
+  color: color-mix(in oklab, #0b2f66 calc(var(--size) * var(--size) * 100%), #3671c2);
+  font-size: calc(0.95rem + pow(var(--size), 2.2) * var(--big));
+  font-weight: calc(400 + var(--size) * 400);
+  letter-spacing: calc(var(--size) * -0.03em);
+  text-decoration: none;
+}
+.tags a:hover,
+.tags a:focus-visible {
+  color: #c2410c;
+}
+@media (max-width: 760px) {
+  .tags {
+    --big: 1.9rem;
+    gap: 0.35rem 0.9rem;
+  }
+}
 /* A place with no model yet */
 .names {
   margin: -0.75rem 0 1rem;
@@ -877,4 +911,145 @@ footer {
   margin-top: 0.25rem;
   color: var(--color-muted);
   font-size: 0.875rem;
+}
+/* Photos of a place with no model yet. The first is as tall as two rows of the others. */
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+.gallery figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+.gallery figure > a {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+.gallery figure:first-child {
+  grid-row: span 2;
+}
+.gallery figure:first-child > a {
+  aspect-ratio: auto;
+}
+.gallery img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #eee;
+}
+.gallery figcaption {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.gallery figcaption > a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gallery figcaption a {
+  color: inherit;
+}
+/* Fewer than five */
+.of-1 {
+  grid-template-columns: 1fr;
+  max-width: 46rem;
+}
+.of-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.of-3 {
+  grid-template-columns: 2fr 1fr;
+}
+.of-1 figure:first-child,
+.of-2 figure:first-child {
+  grid-row: auto;
+}
+.of-1 figure:first-child > a,
+.of-2 figure:first-child > a {
+  aspect-ratio: 4 / 3;
+}
+.of-4 figure:last-child {
+  grid-column: 2 / -1;
+}
+.of-4 figure:last-child > a {
+  aspect-ratio: 8 / 3;
+}
+@media (max-width: 640px) {
+  .gallery:not(.of-1) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery figure:first-child {
+    grid-column: 1 / -1;
+  }
+  .gallery figure:first-child > a {
+    aspect-ratio: 4 / 3;
+  }
+  .of-4 figure:last-child {
+    grid-column: 1 / -1;
+  }
+}
+/* One of them, as large as leaves room for its credit, and no larger than the picture is */
+#large {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#large::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+#large > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--color-bg);
+}
+#large figure {
+  margin: 0;
+}
+#large img {
+  display: block;
+  width: min(var(--width), 100vw - 24px, (100dvh - 130px) * var(--shape));
+  height: auto;
+}
+#large figcaption {
+  width: 0;
+  min-width: 100%;
+  padding: 10px 16px 14px;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+#large .close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+#large.pointed .close {
+  outline: none;
+}
+#large svg {
+  width: 16px;
 }

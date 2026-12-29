@@ -14,6 +14,7 @@ import {
   file,
   json,
 } from './frame.js';
+import { tagId, tagName } from './tags.js';
 import { elevFlat, elevGrid } from './terrain.js';
 import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
 import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
@@ -437,6 +438,10 @@ function enter(slug, address = true) {
   $('load').hidden = false;
   $('main-content').scrollTop = 0;
   for (const id of ['names', 'websites']) $(id).hidden = true;
+  // The Worker puts them in the page of the place that it is asked for.
+  const tags = (it?.tags || []).map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) }));
+  $('tags').replaceChildren(...(tags.length ? [many(tags)] : []));
+  $('tags').hidden = !tags.length;
   $('lists').replaceChildren();
   $('name').textContent = it?.name || '';
   $('lead').textContent = it?.description || '';
@@ -1281,28 +1286,18 @@ function open(q, move = true, replace = false) {
     head(p.name, [p.date, !p.former && p.grade && 'Listed Grade ' + p.grade].filter(Boolean).join('. '));
     if (p.former) inn.append(formerNote(p));
     para(p.description);
-    inn.append(
-      el(
-        'div',
-        { className: 'acts' },
-        p.former?.drawn_as_in ? whenButton(p) : '',
-        p.inside ? insideButton(p) : '',
+    const acts = [
+      p.former?.drawn_as_in && whenButton(p),
+      p.inside && insideButton(p),
+      p.ground_view &&
         el('button', {
           type: 'button',
-          className: p.former?.drawn_as_in || p.inside ? 'btn two' : 'btn',
-          textContent: p.former ? 'Fly to the site' : 'Fly there',
-          onclick: () => go(p.view),
+          className: 'btn two',
+          textContent: 'Stand here',
+          onclick: () => go(p.ground_view, 2600),
         }),
-        p.ground_view
-          ? el('button', {
-              type: 'button',
-              className: 'btn two',
-              textContent: 'Stand here',
-              onclick: () => go(p.ground_view, 2600),
-            })
-          : '',
-      ),
-    );
+    ].filter(Boolean);
+    if (acts.length) inn.append(el('div', { className: 'acts' }, ...acts));
     inn.append(
       table([
         ['OpenStreetMap', osmLinks(p.osm)],

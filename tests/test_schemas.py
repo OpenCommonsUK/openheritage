@@ -17,10 +17,13 @@ FOLLOWS = {
     "/nation/northern-ireland.json": "nation",
     "/organisation/cadw.json": "organisation",
     "/organisation/national-trust.json": "organisation",
+    "/tags.json": "tags",
+    "/tag/castle.json": "tag",
     "/search.json?q=castle": "search",
     "/search.json?q=castle&page=2": "search",
     "/search.json": "search",
     "/place/chirk-castle.json": "place",  # it has no model, so the Worker makes this one
+    "/place/avebury.json": "place",  # and this one has photographs
     f"/{HERE}.json": "place",
     f"/{HERE}/chapel.json": "feature",
     f"/{HERE}/former-clumber-house.json": "feature",
@@ -53,6 +56,7 @@ def test_every_answer_follows_the_schema_it_links_to(answers, path):
 def test_the_answers_are_not_empty(answers):
     assert len(answers["/search.json?q=castle"]["body"]["results"]) == 100
     assert answers["/search.json?q=castle&page=2"]["body"]["results"]
+    assert answers["/place/avebury.json"]["body"]["photos"]
     assert answers["/organisation/cadw.json"]["body"]["places"] and answers["/sources.json"]["body"]["sources"]
 
 

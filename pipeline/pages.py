@@ -7,6 +7,7 @@ import json
 from urllib.parse import quote
 
 from .downloads import LICENCE, SITE, about
+from .identifiers import as_tags
 
 GROUP = {
     "@type": "Organization",
@@ -68,7 +69,8 @@ def _sources(facts, data):
 def _whole(place, facts, page):
     tags = facts.get("tags", [])
     kinds = [] if "ruin" in tags else [MORE_EXACTLY[tag] for tag in tags if tag in MORE_EXACTLY]
-    links = [*facts.get("websites", []), _wikidata(facts), _wikipedia(facts), *_openstreetmap(facts), *_listing_links(facts)]
+    ids = as_tags(facts)
+    links = [*facts.get("websites", []), _wikidata(ids), _wikipedia(facts), *_openstreetmap(ids), *_listing_links(ids)]
     address = {"@type": "PostalAddress", "addressRegion": facts.get("council"), "addressCountry": "GB"}
     shown = dict.fromkeys(photo for entry in page["guide"] for photo in entry["photos"][:1])  # the first of each thing
     return _tidy(
@@ -87,7 +89,7 @@ def _whole(place, facts, page):
             "address": _tidy(address),
             "hasMap": facts["url"],
             "sameAs": links,
-            "identifier": _identifiers(facts),
+            "identifier": _identifiers(ids),
             "additionalProperty": [_fact("Looked after by", name) for name in facts["operator"]],
             "image": _images(facts, shown, page["photos"]),
         }

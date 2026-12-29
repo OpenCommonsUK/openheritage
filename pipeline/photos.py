@@ -19,6 +19,7 @@ import urllib.parse
 import urllib.request
 from datetime import date
 
+from .identifiers import as_tags
 from .place import DATA, place_list, read
 from .shapes import Problem
 from .tidy import text_of
@@ -126,7 +127,7 @@ def _search(facts, most):
 
 def _candidates(facts, metres):
     longitude, latitude = facts["geometry"]["coordinates"]
-    item = facts["properties"].get("wikidata")
+    item = as_tags(facts["properties"]).get("wikidata")
     query = QUERY % {
         "longitude": longitude,
         "latitude": latitude,

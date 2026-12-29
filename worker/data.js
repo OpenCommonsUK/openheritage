@@ -1,11 +1,11 @@
 // The same lists as pages.js, for programs. The page at /data describes them.
-import { PAGE, inNation, lookedAfterBy, search } from './list.js';
-import { SITE, schema } from './layout.js';
+import { PAGE, inNation, lookedAfterBy, search, tagged } from './list.js';
+import { SITE, photoOf, schema } from './layout.js';
 
 const addresses = (path) => ({ url: SITE + path, json_url: `${SITE}${path}.json` });
 
 // A place with the same fields as in a place's own file. One without a model has nothing in it that has a page.
-const plain = ({ at: [longitude, latitude], modelled, words, id, url, json_url, ...facts }) => ({
+const plain = ({ at: [longitude, latitude], modelled, words, photos, id, url, json_url, ...facts }) => ({
   id,
   ...facts,
   latitude,
@@ -17,16 +17,17 @@ const short = (place) => ({ ...plain(place), has_model: place.modelled });
 export const facts = ({ terms }, place) => ({
   $schema: schema('place'),
   ...plain(place),
+  ...(place.photos.length && { photos: place.photos.map((p) => ({ ...p, image_url: `${SITE}${photoOf(place.id, p.id)}` })) }),
   things: [],
   walks: [],
   files: {},
   ...terms,
 });
 
-export function group({ places, nations, organisations, terms }, kind, id) {
-  const it = (kind === 'nation' ? nations : organisations).find((g) => g.id === id);
+export function group({ places, nations, organisations, tags, terms }, kind, id) {
+  const it = { nation: nations, organisation: organisations, tag: tags }[kind].find((g) => g.id === id);
   if (!it) return null;
-  const inside = places.filter(kind === 'nation' ? inNation(id) : lookedAfterBy(id));
+  const inside = places.filter({ nation: inNation, organisation: lookedAfterBy, tag: tagged }[kind](id));
   return {
     $schema: schema(kind),
     ...it,
@@ -36,6 +37,14 @@ export function group({ places, nations, organisations, terms }, kind, id) {
     places: inside.map(short),
   };
 }
+
+export const everyTag = ({ tags, terms }) => ({
+  $schema: schema('tags'),
+  count: tags.length,
+  ...addresses('/tags'),
+  ...terms,
+  tags: tags.map(({ id, name, places }) => ({ id, name, count: places, ...addresses(`/tag/${id}`) })),
+});
 
 export function results(all, url) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 200),
