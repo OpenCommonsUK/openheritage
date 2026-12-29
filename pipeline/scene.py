@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from . import scad, shapes, survey_shapes
+from . import houses, scad, shapes, survey_shapes
 from .geo import compass
 from .gltf import read_glb
 from .markdown import as_html
@@ -20,6 +20,7 @@ class Scene:
         self.materials = list(place.library.materials)
         usual = place.settings.get("materials", {})
         self.stone, self.brick, self.tiles = (usual.get(*each) for each in survey_shapes.USUAL.items())
+        self.usual = {"stone": self.stone, "brick": self.brick, "clay-tile": self.tiles}
         self.origin, self.grid = place.settings["origin"], place.grid
         self.mesh = Mesh(self.origin, self.materials)
         self.mesh.stack = "brick" if self.stone == "stone" or usual.get("walls") == "brick" else self.stone
@@ -47,12 +48,14 @@ class Scene:
         name = self.names.get(osm, osm)
         self.mesh.feature(name)
         self.mesh.frame(x, y, 0, turn)
-        self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
+        like = houses.look(osm, x, y, self.usual, survey_shapes.largest(parts))
+        self.mesh.door = like.door if any(f["properties"].get("door") == "yes" for f in features) else None
+        self.mesh.windows = like.windows
         west, south, east, north = self.place.settings["core"]
         self.mesh.plain = self.town and not (west <= x <= east and south <= y <= north)
-        self.mesh.looks = {"stone": self.stone, "brick": self.brick, "clay-tile": self.tiles}
+        self.mesh.looks = like.materials
         shapes.draw_joined(self.mesh, parts)
-        self.mesh.door = self.mesh.plain = False
+        self.mesh.door, self.mesh.windows, self.mesh.plain = None, houses.SASH, False
         self.mesh.looks = {}
         blocks = [f["properties"] for f in features if f["properties"]["building:part"] == "yes"]
         self.info[name] = {

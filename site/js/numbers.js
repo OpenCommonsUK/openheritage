@@ -2,6 +2,8 @@
 const NAMES = {
   GLASS: 'glass',
   SASH: 'sash',
+  CASEMENT: 'casement',
+  WIDE: 'widewindow',
   GRASS: 'grass',
   LONG: 'longgrass',
   DRY: 'drygrass',

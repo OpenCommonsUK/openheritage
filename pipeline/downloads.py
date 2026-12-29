@@ -262,6 +262,7 @@ def _surveyed(osm, parts):
     for tag in ("building:material", "roof:material", "roof:shape"):
         facts[tag] = ";".join(dict.fromkeys(tags[tag] for tags in blocks))
     guessed = ["Height"] if any(tags.get("source:height") == "assumed" for tags in blocks) else []
+    guessed.append("Colours, windows and doors")  # houses.py chooses them
     return {
         "type": "Feature",
         "id": osm,
