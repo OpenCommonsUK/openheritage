@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-2.39194938, 53.38750237]},
+  "properties": {
+    "name": "War memorial",
+    "group": "Buildings",
+    "listing": ["NHLE 1439944"],
+    "historic": "memorial",
+    "start_date": "1930~",
+    "ele": 29.4,
+    "description": "A sandstone cross with a laurel wreath, put up in about 1930 in the churchyard of St Mark's. It has the names of 14 men who died in the First World War, and five from the Second.",
+    "how": "Its place is from its listing. Trees hide it from the [laser survey](environment-agency-lidar), so its [size beside the church](commons-137131139) is judged from a photograph.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "note": "Judged from the church behind it in a photograph"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "view": {"center": [-2.391949, 53.387502], "zoom": 20.5, "pitch": 68, "bearing": 20},
+    "photos": ["commons-137131139"]
+  },
+  "model": {"file": "war-memorial.scad", "turn": 40.8}
+}

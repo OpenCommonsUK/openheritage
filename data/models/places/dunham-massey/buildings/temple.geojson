@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "temple",
+  "geometry": {"type": "Point", "coordinates": [-2.40493957, 53.38279454]},
+  "properties": {
+    "name": "Temple",
+    "group": "Gardens",
+    "osm": "w1217303714",
+    "listing": ["NHLE 1067906"],
+    "building": "yes",
+    "ele": 22.08,
+    "description": "A stone garden shelter of the early 1700s, with a pediment and an arched recess on two sides.",
+    "how": "Its place is from OpenStreetMap. The [laser survey](environment-agency-lidar) found its top 3.7 m above the grass, and its [front](commons-116602629) and [side](commons-116602630) are measured from photographs.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.40494, 53.382795], "zoom": 20.3, "pitch": 66, "bearing": 0},
+    "photos": ["commons-116602630", "commons-116602629"]
+  },
+  "model": {"file": "temple.scad", "turn": -15}
+}

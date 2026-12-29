@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wooden-bridge",
+  "geometry": {"type": "Point", "coordinates": [-2.39799641, 53.38373652]},
+  "properties": {
+    "name": "Wooden bridge",
+    "group": "Gardens",
+    "osm": "w558097773",
+    "man_made": "bridge",
+    "ele": 25.05,
+    "description": "A small bridge of dark timber with crossed rails, on the path from the Great Lawn into the Winter Garden.",
+    "how": "The [laser survey](environment-agency-lidar) shows the channel it crosses, about 8 m from its place on OpenStreetMap, and the height of the banks. Its [railings and deck](commons-155386115) are from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "view": {"center": [-2.397996, 53.383737], "zoom": 20.4, "pitch": 66, "bearing": 30},
+    "photos": ["commons-155386115"]
+  },
+  "model": {"file": "wooden-bridge.scad", "turn": -62, "holds_ground": true}
+}

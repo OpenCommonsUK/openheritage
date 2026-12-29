@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-east-lion-pier",
+  "geometry": {"type": "Point", "coordinates": [-2.39862642, 53.38211017]},
+  "properties": {
+    "name": "South-east lion pier",
+    "group": "Buildings",
+    "osm": "n10778333247",
+    "listing": ["NHLE 1121913"],
+    "building": "yes",
+    "ele": 23.95,
+    "description": "A stone pier with a lion on top, from the crest of the Booth family. Low walls curve down from two of its sides. It stands at the south-east corner of the forecourt.",
+    "how": "It is drawn like [its twin at the south-west corner](commons-154246965). The [laser survey](environment-agency-lidar) says that it is as high, and that its walls go the other way.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Drawn from photographs of its twin. Which way its lion faces is a guess"},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings"]}
+    },
+    "view": {"center": [-2.398626, 53.38211], "zoom": 20.4, "pitch": 66, "bearing": -30}
+  },
+  "model": {"file": "south-west-lion-pier.scad", "turn": 112}
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "swan-with-two-nicks",
+  "geometry": {"type": "Point", "coordinates": [-2.40835933, 53.37944901]},
+  "properties": {
+    "name": "Swan with Two Nicks",
+    "group": "Buildings",
+    "osm": "n302027026",
+    "building": "pub",
+    "amenity": "pub",
+    "ele": 18.1,
+    "description": "The village pub of Little Bollington. The lane beside it leads to the footpath over the river, past the old mill and up to the park.",
+    "how": "Walls, eaves, ridges and chimneys are measured in the [laser survey](environment-agency-lidar). The [front and its sign](commons-134181042) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The front and east gable are from a photograph. The back is a guess"},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.408359, 53.379449], "zoom": 19.2, "pitch": 64, "bearing": -40},
+    "photos": ["commons-134181042"]
+  },
+  "model": {"file": "swan-with-two-nicks.scad", "turn": 1.5}
+}

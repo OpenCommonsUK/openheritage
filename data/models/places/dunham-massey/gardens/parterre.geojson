@@ -1,0 +1,251 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "parterre",
+  "drawn_as_in": "[2021..2024]",
+  "keeps_trees": true,
+  "how": "The paths, lawns and beds are traced from the brightness of the laser survey, over the paths on OpenStreetMap. What grows in the beds changes twice a year.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "typical"},
+    "layout": {"basis": "typical"},
+    "heights": {"basis": "typical"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.39995596, 53.38343773], [-2.399763, 53.38315256], [-2.40044352, 53.38299092], [-2.40058103, 53.38318682], [-2.40063373, 53.3832741],
+            [-2.39995596, 53.38343773]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.40043456, 53.38300371], [-2.40056562, 53.38319041], [-2.40061277, 53.3832685], [-2.40020155, 53.38336778], [-2.40020135, 53.3833465],
+            [-2.40057084, 53.38325729], [-2.40053479, 53.3831976], [-2.40041665, 53.38302929], [-2.40019887, 53.38308136], [-2.40019867, 53.38306011],
+            [-2.40043456, 53.38300371]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "walk-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.39996508, 53.38342486], [-2.39978445, 53.38315813], [-2.40019867, 53.38306011], [-2.40019887, 53.38308136],
+            [-2.39982735, 53.38316927], [-2.39998332, 53.38339914], [-2.40020135, 53.3833465], [-2.40020155, 53.38336778], [-2.39996508, 53.38342486]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.40041665, 53.38302929], [-2.40053479, 53.3831976], [-2.40057084, 53.38325729], [-2.40020902, 53.38334465], [-2.40020861, 53.38330087],
+            [-2.40040449, 53.38325374], [-2.40030683, 53.38310865], [-2.40020703, 53.38313266], [-2.40020653, 53.38307953],
+            [-2.40041665, 53.38302929]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.39998332, 53.38339914], [-2.39982735, 53.38316927], [-2.40020653, 53.38307953], [-2.40020703, 53.38313266],
+            [-2.40001115, 53.38317979], [-2.40010881, 53.38332488], [-2.40020861, 53.38330087], [-2.40020902, 53.38334465],
+            [-2.39998332, 53.38339914]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "cross-walk",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.40001115, 53.38317979], [-2.40030683, 53.38310865], [-2.40040449, 53.38325374], [-2.40010881, 53.38332488], [-2.40001115, 53.38317979]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "south-walk",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.40017897, 53.38315136], [-2.40015132, 53.38315842], [-2.40010257, 53.38309028], [-2.40013022, 53.38308321], [-2.40017897, 53.38315136]]]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.4003334, 53.38317702], [-2.40028489, 53.38318922], [-2.40026822, 53.38316445], [-2.40019657, 53.38318169], [-2.40017663, 53.38315161],
+            [-2.40029683, 53.38312269], [-2.4003334, 53.38317702]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "pelargonium", "height": 0.35}, {"plant": "salvia", "height": 0.4}, {"plant": "lavender", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.42},
+        "evidence": {"plants": {"basis": "typical", "note": "Formal bedding is recorded, but not which flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "edging-1",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-2.40032853, 53.38317581], [-2.40028695, 53.38318626], [-2.4002703, 53.38316153], [-2.40019867, 53.38317876], [-2.4001815, 53.38315286],
+          [-2.40029474, 53.38312561], [-2.40032853, 53.38317581]
+        ]
+      },
+      "properties": {
+        "kind": "row",
+        "plants": [{"plant": "evergreen-shrub", "height": 0.35, "spread": 0.55}],
+        "layout": {"spacing": 0.45},
+        "evidence": {"plants": {"basis": "typical", "note": "A low clipped edge shows in the survey"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.40038102, 53.38324776], [-2.40026264, 53.38327625], [-2.40024239, 53.38324624], [-2.400312, 53.38322949], [-2.40029331, 53.38320173],
+            [-2.40034182, 53.38318953], [-2.40038102, 53.38324776]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "pelargonium", "height": 0.35}, {"plant": "salvia", "height": 0.4}, {"plant": "lavender", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.42},
+        "evidence": {"plants": {"basis": "typical", "note": "Formal bedding is recorded, but not which flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "edging-2",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-2.40037613, 53.38324652], [-2.40026472, 53.38327332], [-2.40024729, 53.38324748], [-2.40031689, 53.38323074], [-2.40029818, 53.38320294],
+          [-2.40033976, 53.38319249], [-2.40037613, 53.38324652]
+        ]
+      },
+      "properties": {
+        "kind": "row",
+        "plants": [{"plant": "evergreen-shrub", "height": 0.35, "spread": 0.55}],
+        "layout": {"spacing": 0.45},
+        "evidence": {"plants": {"basis": "typical", "note": "A low clipped edge shows in the survey"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.40003463, 53.38318577], [-2.40015571, 53.38315664], [-2.40017565, 53.38318672], [-2.40010365, 53.38320405],
+            [-2.40012167, 53.38323082], [-2.40007298, 53.38324275], [-2.40003463, 53.38318577]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "pelargonium", "height": 0.35}, {"plant": "salvia", "height": 0.4}, {"plant": "lavender", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.42},
+        "evidence": {"plants": {"basis": "typical", "note": "Formal bedding is recorded, but not which flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "edging-3",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-2.40003952, 53.38318702], [-2.40015361, 53.38315957], [-2.40017078, 53.38318547], [-2.40009876, 53.3832028], [-2.40011679, 53.38322959],
+          [-2.40007505, 53.38323981], [-2.40003952, 53.38318702]
+        ]
+      },
+      "properties": {
+        "kind": "row",
+        "plants": [{"plant": "evergreen-shrub", "height": 0.35, "spread": 0.55}],
+        "layout": {"spacing": 0.45},
+        "evidence": {"plants": {"basis": "typical", "note": "A low clipped edge shows in the survey"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.40011882, 53.38331085], [-2.4000814, 53.38325526], [-2.40013009, 53.38324333], [-2.40014742, 53.38326909], [-2.40022147, 53.38325127],
+            [-2.40024172, 53.38328128], [-2.40011882, 53.38331085]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [{"plant": "pelargonium", "height": 0.35}, {"plant": "salvia", "height": 0.4}, {"plant": "lavender", "height": 0.35}],
+        "layout": {"pattern": "drifts", "spacing": 0.42},
+        "evidence": {"plants": {"basis": "typical", "note": "Formal bedding is recorded, but not which flowers"}}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "edging-4",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-2.4001209, 53.38330793], [-2.40008628, 53.38325649], [-2.40012801, 53.38324627], [-2.40014534, 53.38327201], [-2.40021939, 53.38325419],
+          [-2.40023683, 53.38328004], [-2.4001209, 53.38330793]
+        ]
+      },
+      "properties": {
+        "kind": "row",
+        "plants": [{"plant": "evergreen-shrub", "height": 0.35, "spread": 0.55}],
+        "layout": {"spacing": 0.45},
+        "evidence": {"plants": {"basis": "typical", "note": "A low clipped edge shows in the survey"}}
+      }
+    }
+  ]
+}

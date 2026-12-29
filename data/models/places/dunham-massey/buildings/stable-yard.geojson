@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stable-yard",
+  "geometry": {"type": "Point", "coordinates": [-2.40040616, 53.38261259]},
+  "properties": {
+    "name": "Cobbled yard",
+    "group": "Buildings",
+    "man_made": "yard",
+    "ele": 24.0,
+    "description": "The yard in front of the arch into the kitchen court, paved with rounded cobbles, with a path of stone slabs across it.",
+    "how": "The ground is from the [laser survey](environment-agency-lidar). The [cobbles and the path](commons-151650207) are from a photograph, and where the cobbles end is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess", "note": "The photograph doesn't show where the cobbles end"},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.400406, 53.382613], "zoom": 19.5, "pitch": 62, "bearing": -20},
+    "photos": ["commons-151650207"]
+  },
+  "model": {"file": "stable-yard.scad", "turn": 22, "lies_on_ground": true}
+}
