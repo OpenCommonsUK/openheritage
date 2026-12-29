@@ -142,9 +142,9 @@ jobs:
       - name: Open them with the files that are public now # the site's code is live before any place is built again
         if: needs.changed.outputs.site # with the same code and the same files, there is nothing new to see
         run: python3 -m pipeline opens $PLACES
-      - name: Open them with models from here
+      - name: Open them with models from here, unless the public ones are the same
         if: ${{ !cancelled() }}
-        run: python3 -m pipeline build $PLACES && python3 -m pipeline opens $PLACES --built
+        run: python3 -m pipeline opens $PLACES --new
       - uses: actions/upload-artifact@v7
         if: always()
         with:
