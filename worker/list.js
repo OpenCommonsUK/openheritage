@@ -56,6 +56,12 @@ export const tagged = (id) => (place) => !!place.tags?.some((tag) => tagId(tag) 
 export const otherNames = (place) =>
   Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((n) => [lang, n]));
 
+// A place's ids in other lists, which are kept as [{ scheme, id, type, url }].
+const LISTS = { nhle: 'NHLE', hes: 'HES', cadw: 'Cadw', nismr: 'NISMR', dfc: 'DfC' }; // as in pipeline/identifiers.py
+export const idFrom = (place, scheme) => place.identifiers?.find((entry) => entry.scheme === scheme);
+export const listed = (place) => (place.identifiers || []).filter((entry) => LISTS[entry.scheme]);
+export const written = ({ scheme, id }) => `${LISTS[scheme]} ${id}`; // such as NHLE 1201161
+
 // Words as they are compared: no accents, apostrophes or capitals, and the ways people shorten names made the same.
 const plain = (text) =>
   text
@@ -135,7 +141,7 @@ function alike(part, name, has) {
 
 function wordsOf(place) {
   const names = [place.name, ...otherNames(place).map(([, name]) => name)].map((name) => ` ${plain(name)}`);
-  const said = [place.council, place.country, place.period, ...place.operator, ...(place.tags || []), ...(place.listing || [])];
+  const said = [place.council, place.country, place.period, ...place.operator, ...(place.tags || []), ...listed(place).map(written)];
   const facts = `${names.join('')} ${plain(said.filter(Boolean).join(' '))}`;
   return { names, facts, all: `${facts} ${plain(place.description)}` };
 }

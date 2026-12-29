@@ -1,8 +1,7 @@
 // The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
-import { listing } from '../site/js/credits.js';
 import { tagId, tagName } from '../site/js/tags.js';
 import { versioned } from './files.js';
-import { PAGE, byName, inNation, lookedAfterBy, near, otherNames, search, slugOf, tagged } from './list.js';
+import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -299,8 +298,9 @@ ${jsonLink(`${path}.json`)}`;
   });
 }
 
-const osmLink = (id) =>
-  link(`https://www.openstreetmap.org/${{ w: 'way', r: 'relation', n: 'node' }[id[0]]}/${id.slice(1)}`, 'OpenStreetMap');
+// An entry in an official list, and what kind it is, because a house and its park can have one each.
+const listing = (entry) =>
+  `${entry.url ? link(entry.url, written(entry)) : escaped(written(entry))}${entry.type ? ` (${entry.type})` : ''}`;
 const wikipediaLink = (page) => {
   const [, lang, title] = page.match(/^([a-z-]+):(.+)$/) || [null, 'en', page];
   return link(`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`, 'Wikipedia');
@@ -318,20 +318,21 @@ export function facts(all, bar, place) {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
   const names = otherNames(place);
   const whole = all.byId.get(place.part_of);
+  const [wikidata, osm] = ['wikidata', 'osm'].map((scheme) => idFrom(place, scheme));
   const said = [
     ['Looked after by', organisations.map((o) => `${icon(o.id)}${link(`/organisation/${o.id}`, o.name)}`).join('<br />')],
     ['Where', [place.council && escaped(place.council), link(nationOf(place), place.country)].filter(Boolean).join(', ')],
     ['Part of', whole && placeLink(whole)],
     ['Period', place.period && escaped(place.period)],
     ['Tags', place.tags && tagLinks(place.tags)],
-    ['Listing', (place.listing || []).map((n) => (listing(n) ? link(listing(n), n) : escaped(n))).join(', ')],
+    ['Listing', listed(place).map(listing).join('<br />')],
     ['Official website', (place.websites || []).map((at) => website(at, organisations)).join('<br />')],
     [
       'Read more',
       [
         place.wikipedia && wikipediaLink(place.wikipedia),
-        place.wikidata && link(`https://www.wikidata.org/wiki/${place.wikidata}`, 'Wikidata'),
-        place.osm && osmLink(place.osm),
+        wikidata && link(wikidata.url, 'Wikidata'),
+        osm && link(osm.url, 'OpenStreetMap'),
       ]
         .filter(Boolean)
         .join(', '),
