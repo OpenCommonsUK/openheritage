@@ -12,6 +12,7 @@ from shapely.geometry import Polygon, box
 
 from pipeline import basic, schema, start
 from pipeline.geo import BRITISH
+from pipeline.survey_shapes import BARRIERS
 from pipeline.landscape import fetch, measure, openmap, scenes
 from pipeline.landscape.heights import write_tif
 from pipeline.survey_shapes import building as drawn
@@ -159,6 +160,18 @@ def test_walls_get_their_height_and_say_when_it_is_assumed(survey):
     assert (wall["height"], wall["material"]) == (pytest.approx(2.5, abs=0.2), "brick")
     ((_, hedge),) = measure._barrier(line - (0, 20), {"barrier": "hedge"}, heights)
     assert (hedge["height"], hedge["source:height"]) == (measure.USUAL["hedge"], "assumed")
+
+
+@pytest.mark.parametrize(
+    "material, usual, drawn",
+    [(None, "granite", "granite"), ("granite", "brick", "granite"), ("dry_stone", "granite", "stone"), (None, "brick", "stone")],
+)
+def test_walls_are_granite_where_the_place_is(survey, material, usual, drawn):
+    line = np.array([(BOX[0] + 10, BOX[1] + 40.0), (BOX[0] + 60, BOX[1] + 40.0)])
+    tags = {"barrier": "wall"} | ({"material": material} if material else {})
+    ((_, wall),) = measure._barrier(line, tags, survey(lambda x, y: np.where(abs(y - 40) < 1, 2, 0)), walls=usual)
+    assert wall["material"] == drawn
+    assert BARRIERS[drawn] == ("granite" if drawn == "granite" else "ashlar")
 
 
 def test_a_tree_or_a_house_beside_a_wall_does_not_make_it_higher(survey):

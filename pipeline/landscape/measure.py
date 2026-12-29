@@ -38,7 +38,7 @@ WALLS = {
     "stone": "stone",
     "sandstone": "stone",
     "limestone": "stone",
-    "granite": "stone",
+    "granite": "granite",
     "flint": "stone",
     "plaster": "plaster",
     "render": "plaster",
@@ -132,7 +132,7 @@ def run(job):
         _line(job.grid, name, line, tags)
         for name in sorted(osm.ways)
         if osm.tags[name].get("barrier") in BARRIERS and inside.contains(osm.shape(name))
-        for line, tags in _barrier(osm.line(name), osm.tags[name], heights, solid)
+        for line, tags in _barrier(osm.line(name), osm.tags[name], heights, solid, usual.get("walls"))
     ]
     for file, features in (("buildings.geojson", buildings), ("barriers.geojson", barriers)):
         path = job.place.folder / file
@@ -521,7 +521,7 @@ def _materials(outline, tags, usual):
 # Walls and hedges
 
 
-def _barrier(line, tags, heights, solid=None):
+def _barrier(line, tags, heights, solid=None, walls=None):
     """A wall or hedge with the height of each straight stretch.
 
     A tree over a wall, or a house beside it, hides it from above. So a stretch is only measured where the survey is back on
@@ -563,7 +563,8 @@ def _barrier(line, tags, heights, solid=None):
     if not given and not enough:
         found["source:height"] = "assumed"
     if kind != "hedge":
-        found["material"] = "brick" if tags.get("material") in BRICKS else "stone"
+        made = tags.get("material", walls)
+        found["material"] = "brick" if tags.get("material") in BRICKS else "granite" if made == "granite" else "stone"
         found["width"] = _number(tags.get("width")) or _number(tags.get("est_width")) or THICK[kind]
     return [(line, found)]
 

@@ -30,7 +30,7 @@
               "roof:height": {"type": "number", "minimum": 0, "description": "Height from the eaves to the ridge."},
               "roof:orientation": {"enum": ["along", "across"], "description": "across when the ridge runs the short way."},
               "roof:direction": {"$ref": "common.json#/$defs/direction", "description": "Which way a skillion roof slopes down."},
-              "building:material": {"enum": ["brick", "stone", "plaster", "wood", "metal", "concrete"], "description": "Its walls."},
+              "building:material": {"enum": ["brick", "stone", "granite", "plaster", "wood", "metal", "concrete"], "description": "Its walls."},
               "roof:material": {"enum": ["slate", "roof_tiles", "metal", "lead", "glass", "thatch"], "description": "Its roof."},
               "windows": {"enum": ["yes"], "description": "yes adds rows of windows."},
               "door": {"enum": ["yes"], "description": "yes adds a door."},

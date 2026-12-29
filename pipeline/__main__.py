@@ -47,7 +47,7 @@ def main():
     basic = commands.add_parser("basic", help="make a place with everything that needs no drawing")
     basic.add_argument("place", help="a slug from data/places.geojson, such as merkland-cross")
     basic.add_argument("--across", type=int, metavar="METRES", help="how wide its area is. 3000 if left out")
-    basic.add_argument("--walls", choices=("brick", "stone", "plaster", "wood"), help="what most buildings there are made of")
+    basic.add_argument("--walls", choices=("brick", "stone", "granite", "plaster", "wood"), help="what most buildings there are made of")
     basic.add_argument("--roof", choices=("slate", "roof_tiles", "thatch", "lead"), help="what most roofs there are made of")
 
     check = commands.add_parser("check", help="find mistakes and say how to fix them")
