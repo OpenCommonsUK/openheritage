@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "high-street",
+  "geometry": {"type": "Point", "coordinates": [-1.48130368, 52.81027094]},
+  "properties": {
+    "name": "High Street, Ticknall",
+    "building": "no",
+    "ele": 104.8,
+    "how": "The lines are from OpenStreetMap and the heights from the laser survey. The surface is from a photograph of [the road by Sheffield House](commons-126269082).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How wide the roads are, which is judged from photographs", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The surface where no photograph shows it", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "high-street.scad", "turn": 0, "lies_on_ground": true}
+}

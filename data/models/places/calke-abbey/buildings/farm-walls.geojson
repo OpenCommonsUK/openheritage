@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "farm-walls",
+  "geometry": {"type": "Point", "coordinates": [-1.45040584, 52.79801421]},
+  "properties": {
+    "name": "Walls of Home Farm",
+    "osm": "w171632018;w171632024;w171632028;w171632030",
+    "ele": 99.4,
+    "description": "The brick walls round Home Farm.",
+    "how": "The lines are from OpenStreetMap, and the heights from the laser survey. The red brick is from a photograph of [the wall in front of the farmhouse](commons-116966206).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The brick, except where photographs show it at the farm", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "farm-walls.scad", "turn": 0}
+}

@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "house",
+  "geometry": {"type": "Point", "coordinates": [-1.45596085, 52.79975672]},
+  "properties": {
+    "name": "Calke Abbey",
+    "group": "Buildings",
+    "osm": "r22610",
+    "listing": ["NHLE 1031839"],
+    "building": "country_house",
+    "wikidata": "Q5021459",
+    "start_date": "1701/1704",
+    "ele": 89.0,
+    "description": "Sir John Harpur wrapped a new stone house round an older one in 1701 to 1704, on the site of a 12th-century priory. The portico was added in 1806 to 1808. The family threw little away and shut up room after room, and the National Trust has kept the house as it was found in 1985.",
+    "how": "The plan and the heights are measured from the laser survey. The windows, pilasters and mouldings are drawn from photographs of [the front](commons-43438014), [the west side](commons-163295010) and [the long east side](commons-129746139), and the portico from [one close to it](commons-202165973).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The back of the house and the walls of the courtyard, which no open photograph shows. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": [
+      "commons-43438014",
+      "commons-164510354",
+      "commons-113089209",
+      "commons-163295010",
+      "commons-166666878",
+      "commons-202165973",
+      "commons-136076968",
+      "commons-129746139",
+      "commons-159011474",
+      "commons-163295080",
+      "commons-164058491"
+    ],
+    "view": {"center": [-1.45596085, 52.79975672], "zoom": 17.9, "pitch": 64, "bearing": -12},
+    "ground_view": {"center": [-1.45615824, 52.79938905], "zoom": 19.3, "pitch": 80, "bearing": -10}
+  },
+  "model": {"file": "house.scad", "turn": 17.7}
+}

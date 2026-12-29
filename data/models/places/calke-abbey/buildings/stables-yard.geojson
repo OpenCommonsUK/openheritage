@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stables-yard",
+  "geometry": {"type": "Point", "coordinates": [-1.4572426, 52.80045476]},
+  "properties": {
+    "name": "Gravel by the stables",
+    "building": "no",
+    "ele": 97.06,
+    "how": "The lines are from OpenStreetMap and the heights from the laser survey. The surface is from a photograph of [the gravel by the riding school](commons-163294957).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How wide the roads are, which is judged from photographs", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The surface where no photograph shows it", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "stables-yard.scad", "turn": 0, "lies_on_ground": true}
+}

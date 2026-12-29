@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-palms",
+  "geometry": {"type": "Point", "coordinates": [-1.45215742, 52.79908304]},
+  "properties": {
+    "name": "Palms",
+    "ele": 97.6,
+    "description": "Palms stand on the lawn of the flower garden.",
+    "how": "The laser survey gives the place and the height of each. The [trunks and the leaves](commons-164510416) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "How many leaves each palm has. The rest is from a photograph", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-164510416"],
+    "view": {"center": [-1.45215742, 52.79908304], "zoom": 20, "pitch": 70, "bearing": 158}
+  },
+  "model": {"file": "garden-palms.scad", "turn": 0}
+}

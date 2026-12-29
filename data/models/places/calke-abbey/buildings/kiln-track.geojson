@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "kiln-track",
+  "geometry": {"type": "Point", "coordinates": [-1.46831907, 52.81416885]},
+  "properties": {
+    "name": "Track past the brick kiln",
+    "building": "no",
+    "ele": 95.47,
+    "how": "The lines are from OpenStreetMap and the heights from the laser survey. The surface is from a photograph of [the track beside the kiln](commons-126217774).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How wide the roads are, which is judged from photographs", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The surface where no photograph shows it", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "kiln-track.scad", "turn": 0, "lies_on_ground": true}
+}

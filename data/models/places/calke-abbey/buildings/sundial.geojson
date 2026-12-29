@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sundial",
+  "geometry": {"type": "Point", "coordinates": [-1.45577613, 52.7993905]},
+  "properties": {
+    "name": "Sundial",
+    "building": "sundial",
+    "ele": 89.05,
+    "description": "A sundial on three eight-sided steps, in the middle of the round lawn before the house.",
+    "how": "The place and the height are from the laser survey, and the [pillar on its round steps](commons-113089209) is drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The mouldings, and the pointer, which is too small to see", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-113089209", "commons-164510354"]
+  },
+  "model": {"file": "sundial.scad", "turn": 17.7}
+}

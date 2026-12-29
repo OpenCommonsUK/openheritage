@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chequers-inn",
+  "geometry": {"type": "Point", "coordinates": [-1.4816626, 52.8100298]},
+  "properties": {
+    "name": "The Chequers Inn",
+    "osm": "w1341957322",
+    "building": "pub",
+    "ele": 104.99,
+    "description": "The Chequers Inn is built of rough golden stone, with brick above it.",
+    "how": "The plan and the heights are measured from the laser survey. The [front and the south gable](commons-12737781) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The back and the wing. The front and the gable are from a photograph", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-12737781"]
+  },
+  "model": {"file": "chequers-inn.scad", "turn": -13}
+}
