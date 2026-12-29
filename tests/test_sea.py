@@ -88,3 +88,19 @@ def test_the_bed_that_was_made_up_goes_on_falling():
     bed = tiles._deeper(ground, 2, -0.3)
     assert (bed[:, :9] == ground[:, :9]).all(), "the shore stays as it was"
     assert (np.diff(bed[0, 9:]) <= 0).all() and bed.min() == pytest.approx(-15.3)
+
+
+def test_waves_in_the_photograph_are_not_painted_on_the_shore():
+    from pipeline.landscape.ground import _without_waves
+
+    ground = np.tile(np.r_[np.full(40, 6.0), np.linspace(5, -1.3, 40), np.full(40, -3.3)], (30, 1))
+    photo = np.empty((3, *ground.shape), "f4")
+    photo[:] = np.array([0.5, 0.45, 0.35])[:, None, None]
+    waterline = np.flatnonzero(ground[0] > 1)[-1]  # a wave was 1.3 m up the shore
+    photo[:, :, waterline:] = np.array([0.1, 0.16, 0.24])[:, None, None]
+    drawn = _without_waves(photo, ground, -0.3, 1)[:, 15]
+    dry, shore, deep = drawn[:, waterline - 8], drawn[:, waterline + 4], drawn[:, 110]
+    wide = np.where(ground < 1, 0.5, ground)  # a flat shore, all under a wave
+    assert _without_waves(photo, wide, -0.3, 1)[:, 15, 115] == pytest.approx(np.array([0.5, 0.45, 0.35]) * 0.62, abs=0.02)
+    assert dry == pytest.approx([0.5, 0.45, 0.35], abs=0.01) and deep == pytest.approx([0.1, 0.16, 0.24], abs=0.01)
+    assert shore[0] > shore[2] and 0.4 < shore[0] / dry[0] < 0.8, "wet rock has the colour of the rock beside it, but darker"
