@@ -223,6 +223,7 @@ A square bar between two points in the air, each [x, y, z].
 | `buff-gravel` | Fine buff gravel, for paths and forecourts |
 | `buff-sandstone` | Buff brown sandstone in narrow, even courses, darkened by the weather |
 | `carriage-maroon` | Dark red paint, as on railway carriages |
+| `carriage-red` | Dark red paint, as on railway carriages |
 | `carved-dark-stone` | Grey-brown sandstone carved in one piece, darkened by smoke, such as a statue |
 | `carved-grey-stone` | Grey stone, worn and without joints, for something carved from one block |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
@@ -355,6 +356,7 @@ A square bar between two points in the air, each [x, y, z].
 | `stained-concrete` | Smooth concrete stained dark brown, such as the foot of an old repair |
 | `stained-grey-stone` | Large grey sandstone blocks with dark stains, moss and lichen, as on an old bridge |
 | `stained-rubble` | Honey brown and buff stone in small worn blocks, patched and blackened with age |
+| `station-green` | Pale grey green paint, as on Highland stations |
 | `steetley-stone` | Cream limestone blocks |
 | `still-water` | Still, dark water in the shade of trees, such as a stream in a wood |
 | `stone` | Pale building stone in courses |

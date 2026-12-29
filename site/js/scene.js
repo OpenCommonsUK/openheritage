@@ -67,6 +67,28 @@ export function unloadScene() {
   }
   built = plants = rocks = cliffs = rehearsed = null;
   last = '';
+  fade(1);
+}
+// Fade the far ground about as much as the trees and buildings on it. MapLibre fades it from a point between the ground that the
+// camera looks at, at 0, and the furthest that it draws, at 1, where it is all white. From near the ground that can be only 5 km
+// off, and hills there would be white with dark trees on them. So it starts at 6 km, and close to the furthest until that is 14.
+const CLEAR = 6000,
+  HAZY = 14000;
+let clearTo = 1;
+function clear({ farZ, fov }) {
+  const metre = F.scale * 512 * 2 ** map.getZoom(), // in pixels
+    away = view.h / 2 / Math.tan(fov / 2) / metre,
+    near = Math.max(away / 2, away + map.getCenterElevation() / Math.cos((map.getPitch() * Math.PI) / 180)),
+    far = farZ / metre,
+    much = Math.min(1, Math.max(0, (far - CLEAR) / (HAZY - CLEAR))),
+    from = Math.max(far - (far - CLEAR) * much, 3 * near),
+    to = from > 0 && from < far ? (far * (from - near)) / ((far - near) * from) : 1;
+  if (Math.abs(to - clearTo) > 0.03 * (1 - Math.min(to, clearTo))) fade(to);
+}
+function fade(to) {
+  if (to === clearTo) return;
+  clearTo = to;
+  map.setSky({ ...map.getSky(), 'fog-ground-blend': Math.min(1, Math.max(0, to)) });
 }
 export const layer = {
   id: 'models',
@@ -92,6 +114,7 @@ export const layer = {
     view.h = map.getCanvas().clientHeight;
     if (!view.ready || (map.getZoom() < 11.5 && !rehearsed)) return;
     U.uEye.value.set(...view.eye);
+    clear(args);
     camera.projectionMatrix.copy(m);
     camera.projectionMatrixInverse.copy(view.I);
     const key =
