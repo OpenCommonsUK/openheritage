@@ -152,18 +152,8 @@ td:last-child {
 .github svg {
   flex: none;
 }
-header .github {
-  min-height: 2.5rem;
-  color: #fff;
-  font-weight: 500;
-  text-decoration: none;
-}
-header .github:hover {
-  color: #fff;
-  text-decoration: underline;
-}
 header .search {
-  margin: 0 0 0 auto;
+  margin: 0;
 }
 header .search input {
   width: 180px;
@@ -566,18 +556,6 @@ h1 .site-icon {
   line-height: 1.9rem;
 }
 @media (max-width: 760px) {
-  /* Only the mark, where the search box needs the room. */
-  header .search + .github span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  header .search + .github {
-    min-width: 2rem;
-    justify-content: center;
-  }
   header .search {
     flex: 0 1 15rem;
     min-width: 0;
