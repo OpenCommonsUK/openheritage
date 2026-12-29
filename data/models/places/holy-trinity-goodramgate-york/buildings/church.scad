@@ -7,14 +7,14 @@ use <openheritage-1.scad>
 // windows and buttresses stand along the walls was worked out from the Royal Commission's survey of 1981. Everything else
 // is from photographs.
 
-STONE = "steetley-stone";  // cream magnesian limestone
-TRIM = "ashlar";           // windows and doorways, renewed in smoother stone
-PIN = "steetley-stone";
-DARK = "weathered-stone";  // the parapet and the bands round the tower, which are greyer than the walls
-BRICK = "brick";
-TILE = "brown-clay-tile";  // flat tiles, on the south roof and the porch
+STONE = "limestone-rubble";  // cream magnesian limestone
+TRIM = "carved-stone";     // windows and doorways, in smoother stone
+PIN = "weathered-stone";   // the pinnacles
+DARK = "weathered-stone";  // copings and the bands round the tower, which are greyer than the walls
+BRICK = "old-brick";
+TILE = "old-clay-tile";    // flat tiles, on the south roof and the porch
 PANTILE = "clay-tile";     // redder, on all the others
-GLASS = "shadow";
+GLASS = "diamond-leads";
 BASE = -0.6;
 TILES = 0.14;              // how thick the roofs are
 
@@ -57,7 +57,7 @@ module window(n, wide, high, head = "flat", rise = undef, above = 0, cusp = 0.35
   opening(head, wide, high, depth = 0.42, fill = GLASS, sides = stone, sill = stone, ring = stone, ring_width = 0.12, proud = 0.03, rise = rise);
   if (!$hole) {
     one = wide / n;
-    bar = 0.11;
+    bar = 0.1;
     material(stone) slab(0.32, -0.18) difference() {
       arch(head, wide, high, rise);
       for (i = [0 : n - 1]) {
@@ -111,6 +111,19 @@ module tiles(r, thick = TILES) polygon([[r[0], r[1] - thick], [r[2], r[3] - thic
 // Something drawn as [y, height], stretched from x0 to x1.
 module along(x0, x1) translate([x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) children();
 
+// Pantiles, whose rolls run down both slopes of a roof given as [y, height] of its low edge, its ridge and its far edge.
+module pantiles(x0, x1, r) {
+  along(x0, x1) tiles(r);
+  for (s = [[r[0], r[1], r[2], r[3], 1], [r[4], r[5], r[2], r[3], -1]]) {
+    across = s[2] - s[0];
+    up = s[3] - s[1];
+    long = norm([across, up]);
+    rolls = floor((x1 - x0) / 0.25);
+    translate([x0, s[0], s[1]]) rotate([atan2(up, across) - 90, 0, 0]) linear_extrude(long) for (i = [0 : rolls - 1])
+      translate([i * 0.25, 0]) polygon(s[4] > 0 ? [[0.02, -0.03], [0.05, 0.035], [0.11, 0.055], [0.17, 0.02], [0.2, -0.03]] : [[0.02, 0.03], [0.05, -0.035], [0.11, -0.055], [0.17, -0.02], [0.2, 0.03]]);
+  }
+}
+
 module on_south(y) stand([0, y], [1, y]) children();          // x is x
 module on_north(y) stand([0, y], [-1, y]) children();         // x is -x
 module on_east(x) stand([x, 0], [x, 1]) children();           // x is y
@@ -124,16 +137,17 @@ module body() {
           intersection() { gable(S_ROOF); translate([SOUTH, -9]) square(40); }
           intersection() { gable(N_ROOF); translate([-20, -9]) square([20 + NORTH, 40]); }
         }
-        along(TOWER[0][0] + 1, E) polygon([[-1.85, BASE], [3.5, BASE], [3.5, 5.45], [-1.85, 5.45]]);
+        along(TOWER[0][0] + 1, E) polygon([[-1.85, BASE], [3.5, BASE], [3.5, 4.6], [-1.85, 4.6]]);
+        along(TOWER[0][0] + 1, CHANCEL_FROM) polygon([[-1.85, 4.5], [3.5, 4.5], [3.5, 5.45], [-1.85, 5.45]]);
       }
       // The upper part of the chancel's gable was rebuilt in brick.
-      material(BRICK) along(CHANCEL_FROM - 0.2, E) gable(CHANCEL_ROOF, 5.4);
+      material(BRICK) along(CHANCEL_FROM - 0.2, E) gable(CHANCEL_ROOF, 4.6);
       material(BRICK) along(-4.5, CHANCEL_FROM) gable(NAVE_ROOF, 5.4);
     }
     // South-east chapel
     on_south(SOUTH) for (x = [5.85, 9.5]) translate([x, 0, 1.25]) window(3, 1.9, 2.65, above = 0.85, hood = false);
     // North aisle. The vestry hides a fourth window
-    on_north(NORTH) for (x = [-6.5, -1.35, 3.8]) translate([-x, 0, 1.55]) window(3, 1.95, 2.75, above = 0.5, cusp = 0.4, stone = "ashlar");
+    on_north(NORTH) for (x = [-6.5, -1.35, 3.8]) translate([-x, 0, 1.55]) window(3, 1.95, 2.75, above = 0.5, cusp = 0.4, stone = TRIM);
     on_east(E) {
       translate([0.6, 0, 1.8]) window(5, 3.2, 3.8, "pointed", rise = 1.5, cusp = 0.35);
       translate([-4.55, 0, 1.9]) window(2, 1.45, 2.2, cusp = 0.45, hood = false);
@@ -160,11 +174,11 @@ module body() {
     translate([E + 0.3, -1.85, BASE]) cylinder(d = 0.1, h = 5.6, $fn = 8);
     for (y = [-1.75, 2.75]) translate([TOWER[0][0] - 0.15, y, BASE]) cylinder(d = 0.11, h = 14.4, $fn = 8);
   }
-  material(PANTILE) along(W - 0.05, E + 0.05) tiles(N_ROOF);
+  material(PANTILE) pantiles(W - 0.05, E + 0.05, N_ROOF);
   material(TILE) along(W - 0.05, E + 0.05) tiles(S_ROOF);
   material(PANTILE) {
-    along(CHANCEL_FROM - 0.1, E + 0.05) tiles(CHANCEL_ROOF);
-    along(-4.2, CHANCEL_FROM) tiles(NAVE_ROOF);
+    pantiles(CHANCEL_FROM - 0.1, E + 0.05, CHANCEL_ROOF);
+    pantiles(-4.2, CHANCEL_FROM, NAVE_ROOF);
   }
 }
 
@@ -205,7 +219,7 @@ module tower() {
     difference() {
       union() {
         material(STONE) box([low[0], low[1], BASE], [high[0], high[1], TOWER_STRINGS[2]]);
-        material(DARK) box([low[0], low[1], TOWER_STRINGS[2]], [high[0], high[1], TOWER_TOP]);
+        material(STONE) box([low[0], low[1], TOWER_STRINGS[2]], [high[0], high[1], TOWER_TOP]);
       }
       material(DARK) box([low[0] + 0.45, low[1] + 0.45, TOWER_STRINGS[2]], [high[0] - 0.45, high[1] - 0.45, 30]);
       material(DARK) sides() for (i = [-1.5 : 1.5]) translate([i * 1.27, 0, 0]) box([-0.3, -1, TOWER_CRENEL], [0.3, 0.6, 30]);
@@ -214,6 +228,8 @@ module tower() {
     // The bell openings are blocked, with a slit of glass in each light.
     sides() translate([0, 0, 10.2]) belfry();
   }
+  // Copings on the battlements
+  material(DARK) sides() for (i = [-2 : 2]) translate([i * 1.27, 0, 0]) box([i == -2 ? -0.56 : -0.36, -0.05, TOWER_TOP - 0.02], [i == 2 ? 0.56 : 0.36, 0.48, TOWER_TOP + 0.08]);
   material(DARK) for (z = TOWER_STRINGS) difference() {
     box([low[0] - 0.1, low[1] - 0.1, z - 0.09], [high[0] + 0.1, high[1] + 0.1, z + 0.09]);
     box([low[0] + 0.3, low[1] + 0.3, z - 1], [high[0] - 0.3, high[1] - 0.3, z + 1]);

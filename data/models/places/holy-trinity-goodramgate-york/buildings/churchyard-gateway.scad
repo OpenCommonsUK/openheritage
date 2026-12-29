@@ -8,7 +8,7 @@ use <openheritage-1.scad>
 
 HALF = 1.38;             // from the middle to the house on each side
 THICK = 0.55;
-BRICK = "brick";
+BRICK = "old-brick";
 STONE = "weathered-stone";
 GATE = 1.74;             // the width of the arch
 SPRING = 2.16;
@@ -24,11 +24,16 @@ openings() {
   material(BRICK) translate([0, FRONT, 0]) slab(THICK) polygon([[-HALF - 0.3, -0.6], [HALF, -0.6], [HALF, 3.50], [0.8, 3.50], [0, TOP - 0.1], [-0.8, 3.50], [-HALF - 0.3, 3.50]]);
   translate([0, FRONT, -0.6]) opening("round", GATE, ARCH + 0.6, depth = 2, sides = BRICK);
 }
-// The arch, of two rings of brick on edge
-material("brick-lintel") translate([0, FRONT, SPRING]) slab(0.1, 0.015) intersection() {
-  difference() { circle(GATE / 2 + 0.21, $fn = 40); circle(GATE / 2, $fn = 40); }
+// The arch, a ring of bricks on edge with pale joints between them
+material("weathered-sandstone") translate([0, FRONT, SPRING]) slab(0.1, 0.006) intersection() {
+  difference() { circle(GATE / 2 + 0.21, $fn = 48); circle(GATE / 2, $fn = 48); }
   translate([-2, 0]) square([4, 2]);
 }
+RING = 38;
+module ring_brick(i) translate([0, FRONT, SPRING]) rotate([0, -(i + 0.5) * 180 / RING, 0]) rotate([90, 0, 0]) translate([0, 0, -0.1]) linear_extrude(0.122)
+  polygon([[GATE / 2, -0.032], [GATE / 2 + 0.215, -0.041], [GATE / 2 + 0.215, 0.041], [GATE / 2, 0.032]]);
+material("clay-pot") for (i = [0 : RING - 1]) if (i % 3 != 1) ring_brick(i);
+material("red-sandstone") for (i = [0 : RING - 1]) if (i % 3 == 1) ring_brick(i);
 both() {
   material(BRICK) box([PIER - 0.18, FRONT - 0.12, -0.6], [PIER + 0.18, FRONT + 0.1, 3.30]);
   material(STONE) {
@@ -54,10 +59,6 @@ material(STONE) {
 }
 material(STONE) both() translate([0, FRONT - 0.1, 0]) slab(THICK + 0.2) polygon([[0, TOP - 0.11], [0.9, CORNICE + 0.04], [0.9, CORNICE + 0.14], [0, TOP]]);
 material("paving") box([-GATE / 2, FRONT - 0.2, -0.6], [GATE / 2, FRONT + THICK, 0.08]);
-
-// The pavement
-material("paving") box([-3.2, FRONT - 1.9, -0.7], [1.9, FRONT + 0.1, -0.05]);
-material("ashlar") box([-3.2, FRONT - 2.05, -0.7], [1.9, FRONT - 1.89, -0.05]);
 
 // Rainwater pipes from the shop next door
 material("black-iron") for (p = [[-HALF - 0.02, 0.09], [-HALF + 0.1, 0.05]]) translate([p[0], FRONT - 0.18, -0.6]) cylinder(d = p[1], h = 4.1, $fn = 8);

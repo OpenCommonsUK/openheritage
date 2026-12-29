@@ -7,8 +7,9 @@ use <openheritage-1.scad>
 // windows and dormers of 64 to 72 on the street are measured in four photographs, and are right to about 0.2 m. The back
 // is from the listing, which gives the order and kinds of the windows but not where each one is.
 
-PLASTER = "render";
-BRICK = "brick";
+PLASTER = "white-paint";      // limewash over plaster
+BRICK = "old-brick";
+GLASS = "window-glass";
 TILE = "clay-tile";
 FRAME = "white-paint";
 DARK = "iron";            // the dark green windows and doors
@@ -21,8 +22,8 @@ CORNER = 36.4;                   // the end of the front of 60
 NORTH = 39.4;                    // the end of the piece set back beside it
 BACK = 5.7;                      // the back wall
 JETTY = -0.42;                   // the front of the first floor
-JETTY_UNDER = 1.95;              // the lip of its underside, which curves up to the wall
-COVE = 2.35;
+JETTY_UNDER = 1.95;              // its underside, which is thick, rounded and uneven
+COVE = 2.2;
 SET_BACK = 2.6;                  // the front of the piece beside 60
 
 LOW_ROOF = [-0.65, 4.4, 2.4, 8.2, 5.95, 4.3];   // [y, height] of the front eaves, the ridge and the back eaves
@@ -48,7 +49,7 @@ module rear(x, z) translate([x, BACK, z]) rotate(180) children();
 
 // A wooden window of `across` by `up` panes. With `lights` it is in that many leaves, as a sliding sash is.
 module panes(wide, high, across, up, lights = 1, frame = FRAME) {
-  opening("flat", wide, high, depth = 0.12, fill = "shadow", sides = frame);
+  opening("flat", wide, high, depth = 0.16, fill = GLASS, sides = frame);
   if (!$hole && wide > 0.6) material(frame) box([-wide / 2 - 0.05, -0.08, -0.07], [wide / 2 + 0.05, 0.1, 0]);
   if (!$hole) material(frame) slab(0.1, 0.02) difference() {
     translate([-wide / 2, 0]) square([wide, high]);
@@ -71,14 +72,36 @@ module fascia(x0, x1, z = 2.35, out = 0.25) material("dark-timber") {
 
 // The ground floor, and the storey over it, which hangs out over the street
 module lower() polygon([[0, 2.4], [0, BASE], [BACK, BASE], [BACK, 2.4]]);
-module upper(r) polygon([[JETTY, JETTY_UNDER], [JETTY * 0.35, JETTY_UNDER + 0.03], [0, COVE], [BACK, COVE], [BACK, r[5]], [r[2], r[3]], [JETTY, r[1] + 0.25]]);
+module upper(r) polygon([[JETTY + 0.15, COVE + 0.3], [JETTY + 0.15, COVE], [BACK, COVE], [BACK, r[5]], [r[2], r[3]], [JETTY + 0.15, r[1] + 0.25]]);
+// Its front has moved in 700 years: it bulges, and its lower edge sags between the posts. How much is judged by eye.
+function bulge(x) = 0.055 * sin(x * 47) + 0.03 * sin(x * 113 + 40);
+function sag(x) = 0.07 * sin(x * 62 + 20) + 0.04 * sin(x * 140);
+module face(x) translate([x, 0, 0]) rotate([90, 0, 90]) linear_extrude(0.01) polygon([
+  [JETTY - bulge(x) * 0.3, LOW_ROOF[1] + 0.05], [JETTY - bulge(x) * 0.5, 3.3], [JETTY - bulge(x) - 0.03, 2.5],
+  [JETTY - bulge(x) - 0.01, JETTY_UNDER + sag(x) + 0.14], [JETTY + 0.08, JETTY_UNDER + sag(x) + 0.02], [JETTY + 0.25, JETTY_UNDER + sag(x) - 0.01],
+  [0.05, JETTY_UNDER + sag(x) + 0.05], [0.2, 2.4], [0.2, LOW_ROOF[1] + 0.3]]);
+module jetty() for (x = [SOUTH : 0.7 : STEP - 0.7]) hull() { face(x); face(min(x + 0.7, STEP - 0.01)); }
 module tiles(r, thick = 0.12) polygon([[r[0], r[1] - thick], [r[2], r[3] - thick], [r[4], r[5] - thick], [r[4], r[5]], [r[2], r[3]], [r[0], r[1]]]);
+
+// Pantiles, whose rolls run down both slopes of a roof given as [y, height] of its low edge, its ridge and its far edge.
+module pantiles(x0, x1, r) {
+  along(x0, x1) tiles(r);
+  for (s = [[r[0], r[1], r[2], r[3], 1], [r[4], r[5], r[2], r[3], -1]]) {
+    across = s[2] - s[0];
+    up = s[3] - s[1];
+    long = norm([across, up]);
+    rolls = floor((x1 - x0) / 0.25);
+    translate([x0, s[0], s[1]]) rotate([atan2(up, across) - 90, 0, 0]) linear_extrude(long) for (i = [0 : rolls - 1])
+      translate([i * 0.25, 0]) polygon(s[4] > 0 ? [[0.02, -0.03], [0.05, 0.035], [0.11, 0.055], [0.17, 0.02], [0.2, -0.03]] : [[0.02, 0.03], [0.05, -0.035], [0.11, -0.055], [0.17, -0.02], [0.2, 0.03]]);
+  }
+}
 
 module row() {
   openings() {
     union() {
       material(PLASTER) slant() along(SOUTH, STEP) lower();
-      material("white-paint") slant() along(SOUTH, STEP) upper([LOW_ROOF[0], LOW_ROOF[1] - 0.1, LOW_ROOF[2], LOW_ROOF[3] - 0.1, LOW_ROOF[4], LOW_ROOF[5] - 0.1]);
+      material(PLASTER) slant() jetty();
+      material(PLASTER) slant() along(SOUTH, STEP) upper([LOW_ROOF[0], LOW_ROOF[1] - 0.1, LOW_ROOF[2], LOW_ROOF[3] - 0.1, LOW_ROOF[4], LOW_ROOF[5] - 0.1]);
       material(BRICK) slant() box([SOUTH, BACK - 0.05, BASE], [STEP - 6.6, BACK + 0.03, 2.4]);   // the back is brick below, except at 64
     }
     // Ground floor, from the south: 72, the three bays of 70, 68 with 66, and 64
@@ -92,8 +115,6 @@ module row() {
     front(14.6, 0.6) panes(1.4, 1.35, 4, 2, 2);
     front(16.6, 0) door();
     front(18.1, 0) door();
-    front(20.6, 0.6) panes(2.2, 1.35, 5, 1, frame = DARK);
-    front(23.3, 0.6) panes(1.6, 1.35, 4, 2, 2);
     // First floor
     front(3.2, 3, JETTY) panes(1.55, 1.05, 3, 1);
     front(5.85, 3.1, JETTY) panes(1.3, 0.85, 2, 1, frame = DARK);
@@ -117,8 +138,8 @@ module row() {
     rear(21, 0.9) panes(1, 1, 3, 2);
   }
   // The tiles at the south end are older and darker.
-  material("brown-clay-tile") slant() along(SOUTH, 3) tiles(LOW_ROOF);
-  material(TILE) along(3, STEP) tiles(LOW_ROOF);
+  material("old-clay-tile") slant() pantiles(SOUTH, 3, LOW_ROOF);
+  material(TILE) pantiles(3, STEP, LOW_ROOF);
   // The wall beside the passage to the churchyard is of brick below, a little thicker, with lead along its top.
   stand(END[0], END[1]) {
     material(BRICK) box([0, -0.2, BASE], [5.5, 0.1, 2.6]);
@@ -133,8 +154,37 @@ module row() {
     translate([x, -0.07, BASE]) cylinder(d = 0.1, h = 2.6, $fn = 8);
     hull() { translate([x, JETTY - 0.07, 1.95]) sphere(0.05, $fn = 6); translate([x, -0.07, 1.75]) sphere(0.05, $fn = 6); }
   }
+  // Hanging signs, each on an iron bracket. Shops come and go: these are the ones in photographs of about 2010.
+  hanging_sign(5.05, 3.0, "cream-paint", 0.55, 0.75);
+  hanging_sign(12.7, 2.75, "iron", 0.5, 0.65);
+  hanging_sign(22.4, 3.0, "door", 0.6, 0.6);
+  for (x = [20.6, 23.3]) bow(x);
+  // The post at the corner by the gateway, and the plaster boards over the shop windows
+  material("timber") stand(END[0], END[1]) box([5.75, -0.06, 0], [5.93, 0.1, 1.95]);
+  material("iron") { box([9.7, -0.06, 0.05], [11.5, 0.02, 0.7]); box([9.65, -0.1, 1.95], [11.5, 0.04, 2.08]); }
+  material("steetley-stone") box([1.75, -0.36, 1.94], [3.6, -0.3, 2.1]);
   // The chimneys, one between 70 and 72 and one on 64
   translate([5.95, 2.4, 7.4]) chimney([0.9, 0.7], 1.8, pots = 2);
+}
+
+module hanging_sign(x, z, colour, wide, high) {
+  material("black-iron") {
+    box([x - 0.015, JETTY - 0.95, z + high + 0.1], [x + 0.015, JETTY, z + high + 0.13]);
+    box([x - 0.015, JETTY - 0.03, z - 0.05], [x + 0.015, JETTY, z + high + 0.45]);
+    for (y = [-0.3, -0.7]) box([x - 0.008, JETTY + y, z + high - 0.02], [x + 0.008, JETTY + y + 0.016, z + high + 0.12]);
+  }
+  material(colour) box([x - 0.025, JETTY - 0.25 - wide, z], [x + 0.025, JETTY - 0.25, z + high]);
+  // three lines of lettering, too small to read from the street
+  for (s = [-1, 1]) material(colour == "cream-paint" ? "shadow" : "cream-paint") for (row = [0 : 2]) for (i = [0 : 7 - row])
+    box([x + s * 0.026 - 0.004, JETTY - 0.25 - wide * (0.17 + i * 0.085 + 0.055), z + high * (0.7 - row * 0.22)], [x + s * 0.026 + 0.004, JETTY - 0.25 - wide * (0.17 + i * 0.085), z + high * ((i * 5 + row * 3) % 4 == 0 ? 0.81 : 0.78) - high * row * 0.22]);
+}
+// A shallow bow window in green, with a sill and a hood
+module bow(x) {
+  material("iron") {
+    for (z = [[0.55, 0.65], [1.9, 2.02]]) translate([x, 0, z[0]]) linear_extrude(z[1] - z[0]) polygon([[-0.85, 0.1], [-0.85, -0.04], [-0.5, -0.2], [0.5, -0.2], [0.85, -0.04], [0.85, 0.1]]);
+    for (p = [[-0.82, -0.03], [-0.49, -0.17], [-0.16, -0.17], [0.16, -0.17], [0.49, -0.17], [0.82, -0.03]]) translate([x + p[0] - 0.025, p[1], 0.6]) cube([0.05, 0.05, 1.35]);
+  }
+  material(GLASS) translate([x, 0, 0.6]) linear_extrude(1.35) polygon([[-0.8, 0.1], [-0.8, -0.0], [-0.48, -0.14], [0.48, -0.14], [0.8, 0], [0.8, 0.1]]);
 }
 
 // The shopfront of 72, which stands out from the wall over a panelled base
@@ -146,7 +196,7 @@ module shop() {
     for (x = [1.7, 2.35, 3, 3.6]) box([x, -0.32, 0.7], [x + 0.05, -0.27, 1.95]);
     for (i = [0 : 4]) box([1.78 + i * 0.37, -0.335, 0.1], [1.78 + i * 0.37 + 0.31, -0.3, 0.6]);
   }
-  material("shadow") translate([0, 0, 0.7]) linear_extrude(1.25) polygon([[1.6, 0.1], [1.74, -0.28], [3.61, -0.28], [3.75, 0.1]]);
+  material(GLASS) translate([0, 0, 0.7]) linear_extrude(1.25) polygon([[1.6, 0.1], [1.74, -0.28], [3.61, -0.28], [3.75, 0.1]]);
 }
 
 // A dormer on the street side, whose roof is a flatter piece of the main one
@@ -181,7 +231,6 @@ module tall() {
         box([CORNER - 0.1, 0.3, 2.5], [CORNER + 0.5, BACK, TALL_EAVES]);   // the jettied north side
       }
       material(BRICK) {
-        box([STEP + 0.01, TALL_FRONT - 0.02, 2.5], [CORNER - 5, 0.3, TALL_EAVES]);
         box([STEP + 0.01, BACK - 0.2, BASE], [CORNER, BACK + 0.02, TALL_EAVES]);
       }
     }
@@ -217,7 +266,7 @@ module tall() {
     box([x - 0.8, TALL_FRONT - 0.47, 4.55], [x + 0.8, TALL_FRONT, 4.7]);
     for (s = [-0.7, 0, 0.7]) box([x + s - 0.05, TALL_FRONT - 0.4, 3.05], [x + s + 0.05, TALL_FRONT - 0.32, 4.55]);
   }
-  material("shadow") for (x = [26, 29.3]) box([x - 0.69, TALL_FRONT - 0.36, 3.05], [x + 0.69, TALL_FRONT, 4.55]);
+  material(GLASS) for (x = [26, 29.3]) box([x - 0.69, TALL_FRONT - 0.36, 3.05], [x + 0.69, TALL_FRONT, 4.55]);
   fascia(24.8, 30.8);
   fascia(31.4, CORNER + 0.1);
 }
@@ -231,11 +280,6 @@ module annexe_roof() hull() {
   translate([CORNER, SET_BACK - 0.15, TALL_EAVES - 0.06]) cube([NORTH - CORNER + 0.1, BACK + 0.35 - SET_BACK, 0.06]);
   translate([CORNER - 1, (SET_BACK + BACK) / 2, TALL_EAVES + 1]) cube([NORTH - CORNER - 0.6, 0.01, 0.05]);
 }
-
-// The pavement in front, with its kerb. The street falls a little towards the north.
-module pavement(y0, y1) hull() for (end = [[-1.6, 0.06], [CORNER, -0.17]]) translate([end[0], y0, end[1] - 0.6]) cube([0.01, y1 - y0, 0.6]);
-material("paving") pavement(-1.75, 0.1);
-material("ashlar") pavement(-1.9, -1.74);
 
 row();
 dormer(16.6);

@@ -2,7 +2,7 @@ use <openheritage-1.scad>
 
 // The gravestones that photographs show, each by itself. x and y are those of the church, and zero is the same point,
 // but at the height of the grass. Places and sizes are worked out from where they stand in the photographs.
-STONE = "weathered-stone";
+STONE = "gravestone";
 
 // A flat stone with a shaped top. `face` is which way it looks, and `lean` how far it tips to its side.
 module stone(at, wide, high, face = 0, lean = 0, top = "shoulders") translate([at[0], at[1], 0]) rotate(face) rotate([0, lean, 0])
@@ -14,7 +14,7 @@ module stone(at, wide, high, face = 0, lean = 0, top = "shoulders") translate([a
     } else arch(top, wide, high + 0.3, wide * 0.2);
   }
 
-stone([-5.2, -25.3], 0.88, 1.3, face = -25);
+stone([-5.2, -25.3], 0.88, 1.3, face = -25, lean = 3);
 stone([-2.4, -16.4], 0.62, 1.4, face = -20, lean = 13, top = "segmental");
 // beside the south-east chapel
 stone([7.7, -10.9], 0.75, 0.75, face = 10, top = "segmental");

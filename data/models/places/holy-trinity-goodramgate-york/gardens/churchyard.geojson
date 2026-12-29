@@ -119,7 +119,7 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "geranium", "height": 0.6}, {"plant": "grass", "height": 0.7}],
+        "plants": [{"plant": "shrub", "height": 0.8}, {"plant": "geranium", "height": 0.6}],
         "layout": {"pattern": "drifts", "spacing": 0.8}
       }
     },
@@ -137,8 +137,8 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "sage"}, {"plant": "grass", "height": 0.4}, {"plant": "geranium"}],
-        "layout": {"pattern": "drifts", "spacing": 0.75}
+        "plants": [{"plant": "sage", "height": 0.45}, {"plant": "lavender", "height": 0.4}, {"plant": "evergreen-shrub", "height": 0.4}],
+        "layout": {"pattern": "drifts", "spacing": 1.15}
       }
     },
     {
@@ -150,7 +150,7 @@
       },
       "properties": {
         "kind": "bed",
-        "plants": [{"plant": "grass", "height": 1}, {"plant": "geranium", "height": 0.7}],
+        "plants": [{"plant": "shrub", "height": 1.1}, {"plant": "geranium", "height": 0.8}, {"plant": "broadleaf", "height": 1.5}],
         "layout": {"pattern": "drifts", "spacing": 0.7}
       }
     },
@@ -176,7 +176,7 @@
       "type": "Feature",
       "id": "weeping-tree",
       "geometry": {"type": "Point", "coordinates": [-1.08034683, 53.96086751]},
-      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 3.9, "spread": 5}]}
+      "properties": {"kind": "plants", "plants": [{"plant": "weeping-birch", "height": 3.9, "spread": 5}]}
     },
     {
       "type": "Feature",

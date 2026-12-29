@@ -4,7 +4,7 @@
   "origin": [460400, 452100],
   "extent": [460200, 451900, 460600, 452300],
   "core": [460200, 451900, 460600, 452300],
-  "sun": {"azimuth": 218, "altitude": 40},
+  "sun": {"azimuth": 142, "altitude": 38},
   "materials": {"walls": "brick", "roof": "roof_tiles"},
   "view": {"center": [-1.080389, 53.96104], "zoom": 17.7, "pitch": 60, "bearing": -20},
   "guide": ["church", "churchyard", "churchyard-gateway", "lady-row"],
