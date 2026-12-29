@@ -115,7 +115,14 @@ stand([16, 24.5], [LOW, 24.5]) {
   }
 }
 module opening_dark(wide, high) material("shadow") slab(0.02, 0.03) arch("segmental", wide, high, 0.3);
-material("deep-blue-paint") box([LOW + 0.3, 24.5, 3.15], [13.5, 26.8, 3.75]);
+// The canopy stands out over the pavement, with a deep blue edge that carries the name
+material("deep-blue-paint") box([LOW - 0.6, 24.4, 3.1], [13.5, 26.9, 3.85]);
+material("white-paint") {
+  box([LOW - 0.63, 24.4, 3.05], [13.53, 26.93, 3.13]);
+  stand([13.5, 26.9], [LOW - 0.6, 26.9]) translate([6, -0.01, 3.36]) word("Hampton Court", 0.36);
+  stand([LOW - 0.6, 26.9], [LOW - 0.6, 24.4]) translate([1.25, -0.01, 3.4]) word("Hampton Court", 0.2);
+  for (x = [1.6, 6, 10.4]) translate([x, 26.6, GROUND]) cylinder(r = 0.07, h = 2.8, $fn = 8);
+}
 
 // The roofs over the platforms, on white columns
 canopy(8.95, 16.2, -28, 24.2);
@@ -135,3 +142,15 @@ stand([-2.4, -5.8], [-2.4, -28]) for (x = [2 : 3.6 : 21]) framed(x, 1.1, 0.85, 1
 material(BRICK) for (c = [[3.1, 16.6, 6.1], [6.7, 14.1, 6.6], [4.8, 3, 11.4]]) box([c[0] - 0.8, c[1] - 0.35, 3.6], [c[0] + 0.8, c[1] + 0.35, c[2]]);
 material("clay-pot") for (c = [[3.1, 16.6, 6.1], [6.7, 14.1, 6.6], [4.8, 3, 11.4]]) for (x = [-0.5, 0, 0.5])
   translate([c[0] + x, c[1], c[2]]) cylinder(r1 = 0.15, r2 = 0.12, h = 0.7, $fn = 8);
+
+// Words in thin strokes. Each letter is drawn on a grid 4 wide and 6 high.
+LETTERS = [["H", [[0, 0, 0, 6], [4, 0, 4, 6], [0, 3, 4, 3]]], ["C", [[4, 5, 3, 6], [3, 6, 1, 6], [1, 6, 0, 5], [0, 5, 0, 1], [0, 1, 1, 0], [1, 0, 3, 0], [3, 0, 4, 1]]],
+  ["E", [[0, 0, 0, 6], [0, 6, 4, 6], [0, 3, 3, 3], [0, 0, 4, 0]]], ["R", [[0, 0, 0, 6], [0, 6, 3, 6], [3, 6, 4, 5], [4, 5, 4, 4], [4, 4, 3, 3], [3, 3, 0, 3], [2, 3, 4, 0]]],
+  ["a", [[0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0], [0, 0, 0, 2], [0, 2, 3, 2]]], ["m", [[0, 0, 0, 4], [0, 4, 4, 4], [2, 4, 2, 0], [4, 4, 4, 0]]], ["p", [[0, -2, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0]]],
+  ["t", [[1, 6, 1, 0], [1, 0, 3, 0], [0, 4, 3, 4]]], ["o", [[0, 0, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0]]], ["n", [[0, 0, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0]]],
+  ["u", [[0, 4, 0, 0], [0, 0, 3, 0], [3, 0, 3, 4]]], ["r", [[0, 0, 0, 4], [0, 4, 3, 4]]], ["1", [[2, 0, 2, 6], [2, 6, 1, 5]]],
+  ["9", [[4, 3, 0, 3], [0, 3, 0, 6], [0, 6, 4, 6], [4, 6, 4, 0]]], ["5", [[4, 6, 0, 6], [0, 6, 0, 3], [0, 3, 4, 3], [4, 3, 4, 0], [4, 0, 0, 0]]]];
+module word(text, high) slab(0, 0.03) scale(high / 6) for (i = [0 : len(text) - 1]) translate([(i - len(text) / 2) * 5.4, 0]) {
+  found = [for (l = LETTERS) if (l[0] == text[i]) l[1]];
+  if (len(found) > 0) for (s = found[0]) let (a = [s[0], s[1]], b = [s[2], s[3]], d = (b - a) / norm(b - a) * 0.45, n = [-d[1], d[0]]) polygon([a - d + n, a - d - n, b + d - n, b + d + n]);
+}

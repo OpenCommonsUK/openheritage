@@ -58,7 +58,7 @@ stand([WEST, FRONT], [EAST, FRONT]) for (f = [0 : 2]) for (x = [1.25, 3.65, 12.3
 for (i = [0 : 2]) let (long = norm(BAY[i + 1] - BAY[i])) stand(BAY[i], BAY[i + 1]) {
   for (f = [1 : 2]) sash(long / 2, FLOORS[f][0], i == 1 ? 1.12 : 0.95, FLOORS[f][1], RED);
   if (i != 1) sash(long / 2, FLOORS[0][0], 0.95, FLOORS[0][1]);
-  translate([long / 2, 0, 7.25]) letters(i == 1 ? "MITRE" : "HOTEL", i == 1 ? 0.5 : 0.42);
+  translate([long / 2, 0, 7.25]) letters(i == 1 ? "MITRE" : "HOTEL", i == 1 ? 0.62 : 0.5);
 }
 // The porch
 material(WHITE) {
@@ -96,7 +96,7 @@ stand([11.6, 17.4], [-2.6, 17.4]) for (x = [1.6 : 2.6 : 13]) for (z = [1, 3.7, 6
 stand([-2.6, 22.5], [-12.4, 22.5]) for (x = [1.8, 4.9, 8]) for (z = [1, 3.7, 6]) sash(x, z, 1, 1.5);
 
 // A word in plain capitals, centred on 0
-module letters(word, high) material("gold-paint") slab(0.02, 0.06) for (i = [0 : len(word) - 1])
+module letters(word, high) material("gold-leaf") slab(0.02, 0.12) for (i = [0 : len(word) - 1])
   translate([(i - (len(word) - 1) / 2) * high * 0.86, 0]) scale(high) letter(word[i]);
 module letter(c) {
   b = 0.17;

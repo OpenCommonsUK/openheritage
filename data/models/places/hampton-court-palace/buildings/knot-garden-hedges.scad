@@ -44,3 +44,12 @@ material("hedge") {
     offset(delta = -WIDE) polygon(b[1]);
   }
 }
+// Inside every edging, silvery leaves clipped lower, and a smaller ring within each ring
+material("long-grass") for (b = BEDS) translate([0, 0, -0.2]) linear_extrude(LOW + 0.12) difference() {
+  offset(delta = -WIDE - 0.04) polygon(b[1]);
+  offset(delta = -WIDE - 0.26) polygon(b[1]);
+}
+material("hedge") for (b = BEDS) if (b[0]) translate([0, 0, -0.2]) linear_extrude(LOW + 0.2) difference() {
+  offset(delta = -WIDE - 0.5) polygon(b[1]);
+  offset(delta = -WIDE - 0.68) polygon(b[1]);
+}

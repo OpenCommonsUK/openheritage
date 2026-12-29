@@ -9,7 +9,7 @@ STONE = "ashlar";
 DIRTY = "weathered-stone";    // the lower stage is stained by the water
 ROUGH = "rock-faced-stone";
 BRONZE = "bronze";
-GOLD = "gold-paint";
+GOLD = "gold-leaf";
 HALF = 1.5;                   // of the lower stage, from the middle to its faces
 STAGE = 4.35;                 // height of the lower stage
 SCROLLS = 6.55;               // top of the scrolled stage
@@ -23,7 +23,7 @@ for (a = [0 : 90 : 270]) rotate(a) {
   translate([0, -1.12, STAGE + 0.35]) boy_with_dolphin();
   rotate(45) translate([0, -1.62, STAGE + 0.72]) rotate(a % 180 == 0 ? 20 : -20) sea_nymph();
 }
-translate([0, 0, PLINTH]) scale([1.2, 1.2, 1]) goddess();
+translate([0, 0, PLINTH]) rotate(180) scale([1.05, 1.05, 1]) goddess();
 
 module lower() {
   material(DIRTY) {
@@ -36,7 +36,10 @@ module lower() {
     ledge(STAGE - 0.05, 0.08, 0.1);
     ledge(STAGE + 0.05, 0.14, 0.08);
   }
-  // Bands of stone cut to look like dripping water
+  // Bands of stone cut to look like dripping water, which run right round
+  material(ROUGH) for (z = [0.35, 1.3, 2.78]) ledge(z + 0.03, 0.05, 0.46);
+  // Garlands between them
+  material(STONE) for (a = [0 : 90 : 270], x = [-1.08, 0, 1.08], i = [-2 : 2]) rotate(a) translate([x + i * 0.13, -HALF - 0.05, 2.28 + 0.045 * i * i]) scale([0.09, 0.09, 0.1]) sphere(1, $fn = 6);
   material(ROUGH) for (a = [0 : 90 : 270], z = [0.35, 1.3, 2.78], i = [0 : 10]) rotate(a) {
     x = -HALF + (i + 0.5) * 2 * HALF / 11;
     deep = [0.06, 0.13, 0.09, 0.12, 0.05][(i * 3 + round(z * 7)) % 5];

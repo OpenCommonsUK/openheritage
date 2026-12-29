@@ -175,7 +175,7 @@ module turret(at, r, top, bands = [], base = -0.5, brick = BRICK, crown = true) 
 }
 
 // Tudor chimneys: a row of brick shafts on one plinth, every other one twisted. `along` is the way the row runs.
-module stack(at, shafts, foot, top, along = "x", r = 0.36, brick = "brick") translate([at[0], at[1], 0]) rotate(along == "x" ? 0 : 90) {
+module stack(at, shafts, foot, top, along = "x", r = 0.31, brick = "brick") translate([at[0], at[1], 0]) rotate(along == "x" ? 0 : 90) {
   step = r * 2.45;
   half = step * shafts / 2;
   shaft = max(foot + 0.8, top - 3.6);
@@ -184,7 +184,7 @@ module stack(at, shafts, foot, top, along = "x", r = 0.36, brick = "brick") tran
     box([-half, -r * 1.3, foot], [half, r * 1.3, shaft]);
     for (i = [0 : shafts - 1]) translate([(i + 0.5) * step - half, 0, 0]) {
       translate([0, 0, shaft - 0.01]) rotate(22.5) cylinder(r = r * 1.2, h = 0.3, $fn = 8);
-      if (i % 2 == 0) translate([0, 0, shaft]) linear_extrude(long, twist = 200, slices = 9) polygon([for (k = [0 : 7]) r * (k % 2 == 0 ? 1.08 : 0.74) * [cos(k * 45), sin(k * 45)]]);
+      if (i % 2 == 0) translate([0, 0, shaft]) linear_extrude(long, twist = 130, slices = 5) polygon([for (k = [0 : 9]) r * (k % 2 == 0 ? 1.0 : 0.82) * [cos(k * 36), sin(k * 36)]]);
       else translate([0, 0, shaft]) rotate(22.5) cylinder(r = r * 0.9, h = long, $fn = 8);
       translate([0, 0, top - 0.75]) rotate(22.5) cylinder(r1 = r * 0.85, r2 = r * 1.32, h = 0.35, $fn = 8);
       translate([0, 0, top - 0.41]) rotate(22.5) cylinder(r = r * 1.32, h = 0.2, $fn = 8);

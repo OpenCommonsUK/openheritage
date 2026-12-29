@@ -15,12 +15,13 @@ HEDGES = [
 ];
 // Yews clipped to tall blocks with flat tops: [x, y, height, ground]
 BLOCKS = [
-  [5, 20.7, 1.7, -0.3], [11.4, 20.7, 1.7, -0.3], [15.2, 20.5, 1.7, -0.3], [21, 20.4, 1.7, -0.2],
-  [5, 16.3, 1.6, -0.5], [11.4, 16.2, 1.6, -0.5], [15.2, 16.2, 1.6, -0.5], [20.9, 16.3, 1.6, -0.4],
+  [5, 20.7, 2, -0.3], [11.1, 20.7, 2, -0.3], [15.5, 20.5, 2, -0.3], [21, 20.4, 2, -0.2],
+  [5, 16.3, 2, -0.5], [11.1, 16.2, 2, -0.5], [15.5, 16.2, 2, -0.5], [20.9, 16.3, 2, -0.4],
 ];
 // Low round yews in two tiers: [x, y, ground]
 TIERS = [[11.3, 6.8, -1.45], [15.3, 6.8, -1.45], [11.3, -10.1, -1.6], [15.3, -10.1, -1.6]];
 PATH = 13.35;                                          // the middle of the flagged path
+FLAGS = [[20.8, 14.6, -0.5, -0.5], [14, 11.6, -0.92, -0.95], [10.6, 0.8, -1.42, -1.6], [-4.6, -14.2, -1.6, -1.5]];      // [from y, to y, the ground at each]
 POOL = [13.2, -1.9, -1.7];
 CHILDREN = [[-1.15, 14.9, -0.75], [1.15, 14.9, -0.75], [-1.05, 11.9, -1.1], [1.05, 11.9, -1.1]];   // lead figures beside the path
 // Stone edges that hold up the terraces: from, to, the height of the top
@@ -63,8 +64,8 @@ translate([LILIES[0], LILIES[1], FLOOR]) {
     scale([2.5, 1.9]) circle(1, $fn = 28);
     scale([2.2, 1.6]) circle(1, $fn = 28);
   }
-  material("glass") translate([0, 0, -0.1]) linear_extrude(0.13) scale([2.25, 1.65]) circle(1, $fn = 28);
-  material("long-grass") for (a = [20 : 40 : 340]) translate([2.35 * cos(a), 1.75 * sin(a), 0]) scale([0.32, 0.32, 0.55]) sphere(1, $fn = 7);
+  material("shadow") translate([0, 0, -0.1]) linear_extrude(0.12) scale([2.25, 1.65]) circle(1, $fn = 28);
+  material("hedge") for (a = [20 : 40 : 340], k = [0 : 5]) translate([1.95 * cos(a) + 0.16 * cos(k * 60), 1.35 * sin(a) + 0.16 * sin(k * 60), 0]) rotate([14 * sin(k * 60 + 90), 14 * cos(k * 60), 0]) cylinder(r1 = 0.07, r2 = 0.01, h = 0.7 + 0.2 * sin(a * 3 + k * 90), $fn = 3);
   material("iron") cylinder(r = 0.04, h = 0.75, $fn = 6);
   material("white-water") translate([0, 0, 0.7]) cylinder(r1 = 0.02, r2 = 0.1, h = 0.55, $fn = 6);
 }
@@ -74,14 +75,17 @@ for (h = HEDGES) translate([0, 0, h[3]]) material("hedge") hull() for (p = [h[0]
   translate([p[0], p[1], -0.4]) rotate(22.5) cylinder(d = HEDGE - 0.25, h = h[2] + 0.4, $fn = 8);
 }
 for (y = BLOCKS) translate([y[0], y[1], y[3]]) material("hedge") rotate(45)
-  turned([[0, -0.3], [0.98, -0.3], [0.98, 0.05], [0.5, y[2]], [0, y[2]]], 4);
+  turned([[0, -0.3], [1.2, -0.3], [1.2, 0.05], [0.62, y[2]], [0, y[2]]], 4);
+// Pale flags down the middle, laid with wide joints
+material("paving") for (f = FLAGS) let (n = max(1, round((f[0] - f[1]) / 0.75))) for (i = [0 : n - 1], s = [-1, 1]) let (y = f[0] - (i + 0.5) * (f[0] - f[1]) / n, z = f[2] + (f[3] - f[2]) * (i + 0.5) / n, w = 0.72 + 0.12 * sin(i * 77 + s * 40))
+  box([PATH + (s < 0 ? -0.92 : -0.92 + w + 0.06), y - 0.34, z - 0.5], [PATH + (s < 0 ? -0.92 + w : 0.92), y + 0.34, z + 0.07]);
 for (t = TIERS) translate(t) material("hedge")
   turned([[0, -0.2], [0.75, -0.2], [0.85, 0.12], [0.8, 0.4], [0.6, 0.44], [0.62, 0.7], [0.45, 0.84], [0, 0.88]], 12);
 
 // The pool, with a mossy fountain in the middle
 translate(POOL) {
   material("weathered-stone") ring(2.6, 2.05, 0.3);
-  material("glass") translate([0, 0, -0.1]) cylinder(r = 2.1, h = 0.2, $fn = 24);
+  material("shadow") translate([0, 0, -0.1]) cylinder(r = 2.1, h = 0.2, $fn = 24);
   material("hedge") turned([[0, 0], [0.42, 0], [0.45, 0.45], [0.25, 0.75], [0, 0.8]], 9);
 }
 for (k = KERBS) material("weathered-stone") hull() for (p = [k[0], k[1]]) translate([p[0] - 0.17, p[1] - 0.17, k[2] - 0.7]) cube([0.34, 0.34, 0.72]);

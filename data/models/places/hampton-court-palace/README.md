@@ -78,6 +78,7 @@ These are in [guide.geojson](guide.geojson).
 
 Every bed, path and plant in these gardens has been drawn by hand.
 
+- Great Fountain Garden ([great-fountain-garden](gardens/great-fountain-garden.geojson))
 - Royal Kitchen Garden ([kitchen-garden](gardens/kitchen-garden.geojson))
 - Knot Garden ([knot-garden](gardens/knot-garden.geojson))
 - Pond Garden ([pond-garden](gardens/pond-garden.geojson))

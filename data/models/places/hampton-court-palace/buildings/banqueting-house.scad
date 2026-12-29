@@ -79,8 +79,8 @@ material("lead") for (x = [WEST - 0.1, EAST + 0.1]) for (y = [2.2, -1.8]) transl
 house([WEST + 1.3, -4.4], [EAST - 1.2, 1], 7.6, 8.85, "lead", "lead", hip = 2.7);
 house([WEST + 1.3, 3.6], [EAST - 1.2, 8.6], 7.6, 8.85, "lead", "lead", hip = 2.5);
 material("lead") box([WEST + 0.3, RIVER + 0.3, ROOF - 0.1], [EAST - 0.3, GARDEN - 0.3, ROOF + 0.06]);
-material(DRESSING) for (x = [0.45, 1.75]) {      // two tall chimneys, side by side
-  box([x - 0.45, 1.3, 7], [x + 0.45, 2.4, 11.7]);
+material(DRESSING) for (x = [0.1, 2.1]) {      // two tall chimneys, side by side
+  box([x - 0.45, 1.3, 7], [x + 0.45, 2.4, 11.9]);
   for (k = [0 : 2]) box([x - 0.45 - 0.05 * (k + 1), 1.3 - 0.07 * (k + 1), 11.35 + k * 0.17], [x + 0.45 + 0.05 * (k + 1), 2.4 + 0.07 * (k + 1), 11.53 + k * 0.17]);
 }
 material("lead") box([2.3, 3.3, 7.5], [4.75, 6.2, 9.4]);      // a lead box over the stairs
@@ -93,11 +93,12 @@ material(BRICK) {
 stand([-18, -2.93], [-10.4, -3.42]) {
   material("hedge") slab(0.1, 0.14) polygon([[3.1, 0], [7.5, 0], [7.6, 2.4], [6, 2.75], [4.4, 2.55], [3.2, 2.7]]);
   garden_door(1.9, 1.05);
+  material("hedge") slab(0.1, 0.12) polygon([[-3, 0], [1.1, 0], [1.2, 2.3], [0.2, 2.5], [-1.2, 2.2], [-2.6, 2.4]]);
 }
 stand([-10.4, -3.8], [WEST, -3.8]) garden_door(5.1, 0.85);
 module garden_door(x, wide) {
   material("white-paint") slab(0.02, 0.05) translate([x - wide / 2 - 0.09, 0]) square([wide + 0.18, 2.2]);
-  material("door") slab(0.02, 0.07) translate([x - wide / 2, 0]) square([wide, 2.1]);
+  material("green-paint") slab(0.02, 0.07) translate([x - wide / 2, 0]) square([wide, 2.1]);
 }
 material("lead") {
   box([EAST, 4.4, 3.25], [14.6, 9.4, 3.45]);

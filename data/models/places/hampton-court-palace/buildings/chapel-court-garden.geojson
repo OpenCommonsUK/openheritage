@@ -5,16 +5,16 @@
   "geometry": {"type": "Point", "coordinates": [-0.33803846, 51.40337736]},
   "properties": {
     "name": "Garden in Chapel Court",
-    "ele": 9.45,
+    "ele": 9.35,
     "description": "Raised beds with striped green and white rails, planted as a small garden of Henry VIII's time might have been, and a gilded sphere on thin rods.",
-    "how": "From a photograph: the rails, the plants and the sphere.",
+    "how": "The beds are placed from the laser survey. The rails, the posts, the plants and the sphere are from photographs.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the beds are in the court, and how many there are"}
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Which bed the sphere and each clipped tree stands in is a guess"}
     },
-    "photos": ["commons-113726362"]
+    "photos": ["commons-193326427", "commons-113726362"]
   },
   "model": {"file": "chapel-court-garden.scad", "turn": -8.6}
 }

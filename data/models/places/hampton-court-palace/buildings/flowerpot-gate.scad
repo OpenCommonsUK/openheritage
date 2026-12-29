@@ -10,11 +10,11 @@ APART = 2.68;       // from the middle of the gateway to the middle of each pier
 WALL = 3.05;
 
 for (side = [-1, 1]) translate([side * APART, 0, 0]) mirror([side > 0 ? 1 : 0, 0, 0]) pier();
-material("iron") box([-APART + 0.7, -0.04, 0.05], [APART - 0.7, 0.02, 3.4]);      // solid doors, almost black
+material("black-boards") box([-APART + 0.7, -0.04, 0.05], [APART - 0.7, 0.02, 3.4]);      // solid doors, almost black
 material("black-iron") {
   for (y = [-0.1, 0.02]) {
-    for (x = [-1.95, -1.32, -0.68, -0.05, 0.6, 1.25, 1.9]) box([x - 0.025, y, 0.1], [x + 0.025, y + 0.07, 3.38]);
-    for (z = [0.1, 1.95, 3.28]) box([-1.95, y, z], [1.95, y + 0.08, z + 0.12]);
+    for (x = [-1.95, -0.02, 1.9]) box([x - 0.025, y, 0.1], [x + 0.025, y + 0.07, 3.38]);
+    for (z = [0.1, 3.28]) box([-1.95, y, z], [1.95, y + 0.08, z + 0.12]);
   }
 }
 
@@ -41,7 +41,8 @@ module pier() {
     }
   }
   for (turn = [0, 180]) rotate(turn) translate([0, -0.72, 0.97]) {
-    material("sooty-stone") translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);   // the back of the niche is dark
+    material("weathered-concrete") translate([0, 0.42, 0]) slab(0.05, 0.02) arch("round", 0.74, 1.86);
+    material(STONE) translate([0, 0.4, 1.35]) for (a = [0 : 30 : 180]) rotate([0, -a, 0]) translate([0.17, 0, 0]) scale([0.17, 0.09, 0.045]) sphere(1, $fn = 6);   // a shell in its head
     material(STONE) slab(0.05, 0.14) difference() {          // a ring of long blocks round the arch
       translate([0, 1.49]) for (a = [0 : 20 : 180]) rotate(a) translate([0.36, -0.05]) square([a % 40 == 0 ? 0.24 : 0.19, 0.1]);
       square([0.6, 0.1], center = true);
@@ -49,14 +50,16 @@ module pier() {
   }
   // Carved above each niche, the royal arms among leaves
   for (turn = [0, 180]) rotate(turn) translate([0, -0.74, 3.62]) material("carved-stone") {
-    scale([0.27, 0.12, 0.36]) sphere(1, $fn = 10);
-    for (a = [0 : 30 : 330]) translate([0.36 * cos(a), 0, 0.42 * sin(a)]) rotate([0, -a, 0]) scale([0.16, 0.09, 0.07]) sphere(1, $fn = 6);
+    scale([0.2, 0.1, 0.27]) sphere(1, $fn = 10);
+    // Leaves that curl round it, hanging lower at the sides
+    for (s = [-1, 1], k = [[0.27, 0.28, 60], [0.36, 0.12, 100], [0.31, -0.06, 60], [0.38, -0.22, 110], [0.28, -0.36, 40], [0.14, -0.46, 20], [0.17, 0.4, 20], [0.45, 0.3, 80]])
+      translate([s * k[0], 0, k[1]]) rotate([0, s * k[2], 0]) scale([0.07, 0.1, 0.15]) sphere(1, $fn = 6);
     translate([0, -0.03, 0.42]) crown(0.13);
   }
   // Boys holding up a basket of flowers, cast in lead
   translate([0, 0, 5.08]) material("lead") {
     turned([[0.42, 0], [0.42, 0.08], [0.3, 0.14]], 12);
-    for (a = [0 : 90 : 270]) rotate(a) translate([0.22, 0, 0.1]) rotate(90) scale(0.62) boy();
+    for (a = [0 : 90 : 270]) rotate(a) translate([0.22, 0, 0.1]) rotate(90) scale([0.85, 0.85, 0.66]) boy();
     translate([0, 0, 1.05]) turned([[0.2, 0], [0.24, 0.1], [0.38, 0.3], [0.4, 0.34], [0.3, 0.36]], 12);
     for (k = [[0, 0, 1.5, 0.2], [0.24, 0, 1.45, 0.14], [-0.2, 0.12, 1.45, 0.15], [-0.15, -0.2, 1.46, 0.14], [0.1, 0.22, 1.46, 0.14], [0.05, 0, 1.68, 0.09]])
       translate([k[0], k[1], k[2]]) sphere(k[3], $fn = 7);

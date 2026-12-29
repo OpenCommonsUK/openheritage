@@ -16,6 +16,7 @@ CX = 14;
 CY = 2;
 
 translate([-CX, -CY, 0]) {
+  paving();
   gateway();
   west_range();
   east_range();
@@ -23,6 +24,16 @@ translate([-CX, -CY, 0]) {
   colonnade();
   south_range();
   elizabethan_block();
+}
+
+// Cobbles with bands of red brick across them
+module paving() {
+  material("flint") box([0.8, -18.8, -0.3], [29.2, 21.5, 0.16]);
+  material("garden-brick") {
+    for (y = [-14.6, -8, 2, 12.6, 17.8]) box([0.9, y - 0.35, 0], [29, y + 0.35, 0.175]);
+    for (x = [4.6, 10, 20, 25.4]) box([x - 0.35, -18.7, 0], [x + 0.35, 21.4, 0.17]);
+  }
+  material("paving") box([0.8, 5.9, 0], [29.2, 8.7, 0.18]);
 }
 
 module gateway() {
@@ -85,7 +96,7 @@ module cross_slit() {
 
 module clock(size) {
   material(STONE) slab(0.05, 0.12) translate([-size / 2, 0]) square(size);
-  material("shadow") slab(0.05, 0.16) translate([0, size / 2]) circle(size * 0.42, $fn = 24);
+  material("slate") slab(0.05, 0.16) translate([0, size / 2]) circle(size * 0.42, $fn = 24);
   material("gold-paint") slab(0.05, 0.18) translate([0, size / 2]) {
     for (i = [0 : 11]) rotate(i * 30) translate([size * 0.3, -0.03]) square([size * 0.09, 0.06]);
     for (h = [[40, 0.3], [-75, 0.2]]) rotate(h[0]) translate([-0.03, -0.03]) square([size * h[1], 0.06]);
@@ -220,7 +231,7 @@ module colonnade() {
     box([0.4, FRONT - 0.45, 7.8], [27.1, FRONT - 0.05, 7.95]);
     box([0.4, -25.4, -0.2], [27.1, FRONT + 0.2, 0.15]);
   }
-  material("cream-paint") box([0.5, -25.6, 0], [27, -25.3, 5.4]);
+  material("warm-cream-paint") box([0.5, -25.6, 0], [27, -25.3, 5.4]);
   for (i = [0 : 6]) on_wall("n", -25.3, 0.4 + (i + 0.5) * BAY) {
     material("shadow") slab(0.02, 0.03) arch("round", 1.3, 3.2);
     material(STONE) slab(0.02, 0.08) difference() {
@@ -331,7 +342,7 @@ module turret(at, r, top, bands = [], base = -0.5, brick = BRICK, crown = true) 
 }
 
 // Tudor chimneys: a row of brick shafts on one plinth, every other one twisted. `along` is the way the row runs.
-module stack(at, shafts, foot, top, along = "x", r = 0.36, brick = "brick") translate([at[0], at[1], 0]) rotate(along == "x" ? 0 : 90) {
+module stack(at, shafts, foot, top, along = "x", r = 0.31, brick = "brick") translate([at[0], at[1], 0]) rotate(along == "x" ? 0 : 90) {
   step = r * 2.45;
   half = step * shafts / 2;
   shaft = max(foot + 0.8, top - 3.6);
@@ -340,7 +351,7 @@ module stack(at, shafts, foot, top, along = "x", r = 0.36, brick = "brick") tran
     box([-half, -r * 1.3, foot], [half, r * 1.3, shaft]);
     for (i = [0 : shafts - 1]) translate([(i + 0.5) * step - half, 0, 0]) {
       translate([0, 0, shaft - 0.01]) rotate(22.5) cylinder(r = r * 1.2, h = 0.3, $fn = 8);
-      if (i % 2 == 0) translate([0, 0, shaft]) linear_extrude(long, twist = 200, slices = 9) polygon([for (k = [0 : 7]) r * (k % 2 == 0 ? 1.08 : 0.74) * [cos(k * 45), sin(k * 45)]]);
+      if (i % 2 == 0) translate([0, 0, shaft]) linear_extrude(long, twist = 130, slices = 5) polygon([for (k = [0 : 9]) r * (k % 2 == 0 ? 1.0 : 0.82) * [cos(k * 36), sin(k * 36)]]);
       else translate([0, 0, shaft]) rotate(22.5) cylinder(r = r * 0.9, h = long, $fn = 8);
       translate([0, 0, top - 0.75]) rotate(22.5) cylinder(r1 = r * 0.85, r2 = r * 1.32, h = 0.35, $fn = 8);
       translate([0, 0, top - 0.41]) rotate(22.5) cylinder(r = r * 1.32, h = 0.2, $fn = 8);

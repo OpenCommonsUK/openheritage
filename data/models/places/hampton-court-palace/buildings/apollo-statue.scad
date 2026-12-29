@@ -5,15 +5,15 @@ use <openheritage-1.scad>
 // Metres. y runs north, up the garden to the palace. Zero is the middle of the pedestal. The laser survey of 2017 gives its place.
 // The shape and proportions come from photographs, and its height is an estimate.
 
-STONE = "weathered-stone";
+STONE = "weathered-concrete";
 MARBLE = "marble";
 
 material(STONE) {
   box([-0.84, -0.84, -0.4], [0.84, 0.84, 0.1]);
   for (k = [0 : 2]) let (h = 0.8 - k * 0.07) box([-h, -h, 0.09 + k * 0.07], [h, h, 0.165 + k * 0.07]);
   difference() {
-    box([-0.62, -0.62, 0.28], [0.62, 0.62, 1.56]);
-    for (r = [0 : 90 : 270]) rotate(r) box([-0.45, -0.7, 0.45], [0.45, -0.585, 1.4]);
+    box([-0.56, -0.56, 0.28], [0.56, 0.56, 1.56]);
+    for (r = [0 : 90 : 270]) rotate(r) box([-0.4, -0.7, 0.42], [0.4, -0.515, 1.42]);
   }
   box([-0.67, -0.67, 1.54], [0.67, 0.67, 1.62]);
   box([-0.75, -0.75, 1.6], [0.75, 0.75, 1.74]);
@@ -48,10 +48,10 @@ module apollo() {
     // the stump
     chain([[0.26, 0.02, 0.0, 0.2], [0.26, 0.04, 0.2, 0.13], [0.27, 0.04, 0.55, 0.1], [0.28, 0.03, 0.78, 0.12]], 7);
     // the cloth round the hips, in folds
-    for (a = [0 : 24 : 336]) let (x = 0.17 * cos(a), y = 0.12 * sin(a))
+    for (a = [150 : 24 : 336]) let (x = 0.17 * cos(a), y = 0.12 * sin(a))
       chain([[x, y, 1.06, 0.05], [x * 1.25, y * 1.35, 0.86, 0.055], [x * 1.3, y * 1.45, 0.7 + 0.05 * sin(a * 3), 0.04]], 6);
     // the cloak across the back, from the raised arm down to the hip
-    for (k = [0 : 6]) let (t = k / 6)
+    for (k = [0 : 3]) let (t = k / 6)
       chain([[-0.29 + t * 0.4, 0.06 + 0.05 * sin(t * 180), 1.58 - t * 0.06, 0.045], [-0.36 + t * 0.36, 0.17, 1.2 - t * 0.04, 0.055], [-0.42 + t * 0.4, 0.18 - 0.03 * (k % 2), 0.78 + t * 0.1, 0.05]], 6);
     chain([[-0.26, -0.03, 1.52, 0.05], [-0.05, -0.13, 1.44, 0.045], [0.17, -0.06, 1.5, 0.05]], 7);
   }

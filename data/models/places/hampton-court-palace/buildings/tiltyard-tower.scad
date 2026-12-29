@@ -5,7 +5,7 @@ use <openheritage-1.scad>
 // Metres. x runs east and y north. The plan and heights are measured from the laser survey of 2017. The windows, the stone string
 // and the battlements follow a photograph of the north side. Nothing shows the south and west, so their windows are estimates.
 
-BRICK = "old-brick";
+BRICK = "garden-brick";
 STONE = "ashlar";
 ARCH = "brick";
 TOWER = [[3.6, -14.4], [11.4, -7]];

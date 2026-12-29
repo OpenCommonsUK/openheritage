@@ -5,8 +5,8 @@ use <openheritage-1.scad>
 // Metres. x runs east and y north. Every yew's place, width and outline is measured from the laser survey of 2017, which sees
 // them from above. The trunks, and the height at which the leaves begin, are judged from photographs.
 
-SKIRT = 0.6;    // from the ground to the underside of the leaves
-EDGE = 1.8;     // where the skirt is widest
+SKIRT = 1.3;    // from the ground to the underside of the leaves
+EDGE = 2.2;     // where the skirt is widest
 
 // Each yew: [east, north, radius, ground above or below zero, whether it is a cone that reaches the ground, and
 // its height at the middle and at each eighth of the way out]
@@ -101,12 +101,30 @@ YEWS = [
   [-79.1, -167.9, 3.8, -0.0, true, [6.9, 6.7, 5.8, 5.0, 4.3, 3.6, 2.9, 1.9]],
 ];
 
-for (y = YEWS) translate([y[0], y[1], y[3]]) yew(y[2], y[4], y[5]);
+SIDES = 18;
+for (i = [0 : len(YEWS) - 1]) let (y = YEWS[i]) translate([y[0], y[1], y[3]]) yew(y[2], y[4], y[5], i);
 
-module yew(r, cone, heights) {
-  top = [for (i = [7:-1:0]) [i == 0 ? 0 : r * i / 8, heights[i]]];
-  material("hedge") turned(cone
-    ? concat([[0, -0.2], [r, -0.2], [r * 0.97, heights[7] * 0.45]], top)
-    : concat([[0, SKIRT + 0.3], [r * 0.7, SKIRT], [r * 0.93, SKIRT + 0.3], [r, min(EDGE, heights[7])]], top), r > 4.5 ? 16 : 12);
-  if (!cone) material("dark-timber") translate([0, 0, -0.4]) cylinder(r1 = 0.22 + r * 0.05, r2 = 0.14 + r * 0.05, h = SKIRT + 0.9, $fn = 8);
+// A number from -1 to 1 that is always the same for the same three
+function uneven(a, b, c) = let (n = sin(a * 78.23 + b * 41.97 + c * 129.9) * 43758.5) 2 * (n - floor(n)) - 1;
+
+// Old clipped yews billow and sag, so no ring round them is a true circle
+module yew(r, cone, heights, n) {
+  rings = cone
+    ? concat([[r, -0.2], [r * 0.98, heights[7] * 0.5]], [for (i = [7 : -1 : 1]) [r * i / 8, heights[i]]])
+    : concat([[r * 0.6, SKIRT + 0.1], [r * 0.9, SKIRT + 0.15], [r * 1.02, EDGE]], [for (i = [7 : -1 : 1]) [r * i / 8, max(heights[i], EDGE + 0.5)]]);
+  last = len(rings) - 1;
+  points = concat([for (k = [0 : last], a = [0 : SIDES - 1]) let (
+      turn = (a + (k % 2) / 2) * 360 / SIDES,
+      wide = rings[k][0] * (1 + 0.06 * sin(2 * turn + n * 77) + 0.03 * sin(5 * turn + n * 131 + k * 25) + 0.025 * uneven(n, k, a)))
+    [wide * cos(turn), wide * sin(turn), rings[k][1] + (k == 0 ? 0 : 0.1 * uneven(k, a, n))]], [[0, 0, rings[0][1] + (cone ? 0 : 0.3)], [0, 0, heights[0]]]);
+  foot = len(points) - 2;
+  at = function (k, a) k * SIDES + (a + SIDES) % SIDES;
+  material("hedge") polyhedron(points, concat(
+    [for (a = [0 : SIDES - 1]) [foot, at(0, a), at(0, a + 1)]],
+    [for (k = [0 : last - 1], a = [0 : SIDES - 1]) let (o = k % 2) each [[at(k, a), at(k + 1, a - 1 + o), at(k + 1, a + o)], [at(k, a), at(k + 1, a + o), at(k, a + 1)]]],
+    [for (a = [0 : SIDES - 1]) [foot + 1, at(last, a + 1), at(last, a)]]));
+  if (!cone) material("dark-timber") translate([0, 0, -0.4]) {
+    cylinder(r1 = 0.3 + r * 0.07, r2 = 0.22 + r * 0.06, h = SKIRT + 0.9, $fn = 9);
+    for (a = [n * 50, n * 50 + 130, n * 50 + 240]) rotate(a) translate([0.12 * r, 0, 0.3]) rotate([0, 14, 0]) cylinder(r = 0.05 * r, h = SKIRT + 0.6, $fn = 6);
+  }
 }

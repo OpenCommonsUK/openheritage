@@ -18,7 +18,7 @@ GATE = 16.7;              // middle of the archway
 // The front range, with the way through to the yard cut out of it
 difference() {
   house([2.9, FACE], [26, 7.7], EAVES, 10.1, BRICK, TILE, overhang = 0.25);
-  material(BRICK) translate([GATE, FACE - 1, -0.6]) rotate([-90, 0, 0]) mirror([0, 1, 0]) linear_extrude(9) arch("pointed", 3, 5.6, 1.2);
+  material(BRICK) translate([GATE, FACE - 1, -0.6]) rotate([-90, 0, 0]) mirror([0, 1, 0]) linear_extrude(9) four_centred(3.6, 5);
 }
 gabled(-3.2, 3.2, 0.9, 38.7, 9.4, 6.4);
 gabled(25.8, 32.9, 0.4, 37.6, 10.1, 6.6);
@@ -32,10 +32,19 @@ module gabled(west, east, front, back, ridge, eaves) {
     bar([low, front - 0.03, eaves], [mid, front - 0.03, ridge + 0.05], 0.14);
 }
 
+// The low wall along the pavement, with a hedge behind it and a wicket gate. Its line is judged from a photograph
+material(BRICK) for (x = [[-3, 1.4], [2.7, GATE - 2.4], [GATE + 2.4, 33]]) box([x[0], -3.2, -0.6], [x[1], -2.9, 1.25]);
+material("hedge") for (x = [3.2 : 1.1 : GATE - 3]) translate([x, -2.3, 1.1]) scale([0.85, 0.6, 0.7 + 0.15 * sin(x * 200)]) sphere(1, $fn = 7);
+material("hedge") for (x = [GATE + 3.4 : 1.2 : 31]) translate([x, -2.2, 1.2]) scale([0.95, 0.7, 0.9 + 0.3 * sin(x * 160)]) sphere(1, $fn = 7);
+material("black-iron") {
+  for (x = [1.45 : 0.15 : 2.65]) box([x, -3.08, 0], [x + 0.04, -3.04, 1.7]);
+  for (z = [0.15, 1.55]) box([1.4, -3.1, z], [2.7, -3.02, z + 0.06]);
+}
+
 // The archway
 stand([GATE - 3, FACE], [GATE + 3, FACE]) translate([3, 0, 0]) material(STONE) slab(0.35, 0.14) difference() {
-  translate([0, -0.4]) arch("pointed", 4, 6.45, 1.6);
-  translate([0, -0.5]) arch("pointed", 3, 6.1, 1.2);
+  translate([0, -0.4]) four_centred(4.2, 5.3);
+  translate([0, -0.5]) four_centred(3.6, 4.95);
 }
 stand([0, FACE], [26, FACE]) {
   for (x = [4.3, 8.6, 11.9]) sash(x, 4.75, 1.15, 1.95);
@@ -115,4 +124,12 @@ module sash(x, at, wide, high, lintel = undef, sill = true) translate([x, 0, at]
   }
   if (lintel != undef) material(lintel) slab(0.02, 0.025)
     polygon([[-wide / 2, high], [wide / 2, high], [wide / 2 + 0.14, high + 0.28], [-wide / 2 - 0.14, high + 0.28]]);
+}
+
+// A flat pointed Tudor arch
+module four_centred(width, height, rise = 0.32) {
+  a = width / 2;
+  r = width * rise;
+  polygon([[-a, 0], [a, 0], [a, height - r], [a * 0.86, height - r * 0.52], [a * 0.5, height - r * 0.18], [0, height],
+    [-a * 0.5, height - r * 0.18], [-a * 0.86, height - r * 0.52], [-a, height - r]]);
 }

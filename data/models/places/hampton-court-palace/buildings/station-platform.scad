@@ -23,6 +23,10 @@ material("paving") hull() {
   box([9.3, -28.2, FLOOR - 0.1], [16.8, -27.7, FLOOR]);
   box([13.5, -222, FLOOR - 0.1], [18.1, -221.6, FLOOR]);
 }
+// The part under the roof, where the platform meets the booking hall
+material("concrete") box([9.4, -28.2, -0.8], [16.7, 24, FLOOR - 0.02]);
+material("paving") box([9.3, -28.2, FLOOR - 0.1], [16.8, 24, FLOOR]);
+material("white-paint") for (x = [9.65, 16.45]) box([x - 0.05, -28.1, FLOOR - 0.05], [x + 0.05, -20.4, FLOOR + 0.015]);
 material("white-paint") for (line = [[9.65, 13.85], [16.45, 17.75]]) hull() {
   box([line[0] - 0.05, -28.1, FLOOR - 0.05], [line[0] + 0.05, -27.8, FLOOR + 0.015]);
   box([line[1] - 0.05, -221.9, FLOOR - 0.05], [line[1] + 0.05, -221.7, FLOOR + 0.015]);

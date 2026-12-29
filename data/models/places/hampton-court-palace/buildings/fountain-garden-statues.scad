@@ -10,6 +10,12 @@ GRACES = [109, 0, 0.2];          // the group at the head of the Long Water
 BOWLS = [[11.4, -0.5], [24.6, -0.5], [5.6, 6.4], [30.4, 6.4], [5.6, 15.4], [30.4, 15.4], [11.4, 22.3], [24.6, 22.3],];
 WATER = -0.22;
 
+// The jet of the Great Fountain. Its height is judged from a photograph
+translate([18, 11, WATER]) material("white-water") {
+  turned([[0.12, 0], [0.05, 0.5], [0.04, 3.2], [0.1, 4.4], [0.02, 4.9]], 6);
+  for (a = [0 : 60 : 300]) rotate(a) translate([0.35, 0, 0]) turned([[0.05, 0], [0.03, 0.8], [0.07, 1.5], [0.01, 2]], 5);
+}
+
 for (s = STATUES) translate(s) {
   pedestal(0.55, 1.05);
   material("cream-paint") translate([0, 0, 1.03]) rotate(90) figure(1.5);

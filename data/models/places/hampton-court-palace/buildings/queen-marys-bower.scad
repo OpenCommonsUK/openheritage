@@ -7,7 +7,7 @@ use <openheritage-1.scad>
 // measured from the laser survey of 2017. The gateway, the hoops and the steps follow photographs.
 
 LONG = 88.6;
-WOOD = "timber";
+WOOD = "silvered-timber";
 HALF = 1.6;       // half the width inside
 SPRING = 3.3;     // where the hoops begin
 BAY = 2.2;        // from one hoop to the next
@@ -23,6 +23,7 @@ translate([0, -LONG, 0]) {
     for (a = [20 : 20 : 160]) translate([(HALF + 0.09) * cos(a), 0, SPRING + (HALF + 0.09) * sin(a)]) box([-0.025, 0, -0.025], [0.025, long, 0.025]);
     for (x = [-1, 1], z = [0.7, 1.3, 1.9, 2.6, SPRING]) translate([x * (HALF + 0.06), 0, z]) box([-0.03, 0, -0.04], [0.03, long, 0.04]);
   }
+  material("ballast") box([-HALF, 0.1, -0.4], [HALF, long + 0.2, 0.11]);      // the gravel floor
   // The leaves climb both sides and stop above the first laths, so that the sky shows between the hoops over the top
   material("hedge") for (i = [0 : bays - 2]) translate([0, i * step + 0.35, 0]) rotate([90, 0, 0]) translate([0, 0, -step + 0.7]) linear_extrude(step - 0.7) difference() {
     tunnel(HALF + 0.85, 0.35);
@@ -64,10 +65,16 @@ translate([0, 0.3, 0]) {
       translate([-3, 0]) square([6, 3.6]);
     }
     box([-0.26, -0.26, 6.7], [0.26, 0.26, 7]);
+    // Laths that fan out from the arch to the pediment
+    for (a = [30 : 12 : 150]) let (c = cos(a), s = sin(a), far = min(1.85 / max(0.01, abs(c)), (6.45 - 3.6) / (s + 0.42 * abs(c)))) bar([1.5 * c, 0, 3.6 + 1.5 * s], [far * c, 0, 3.6 + far * s], 0.05);
   }
-  // A gilt shield under the point of the pediment
+  // A gilt shield under the point of the pediment, with the Queen's initials and the year
+  material("gold-leaf") translate([0, 0.5, 0]) rotate(180) {
+    translate([0.03, -0.015, 5.9]) word("ER", 0.14);
+    translate([0.02, -0.015, 5.7]) word("1995", 0.1);
+  }
   material("deep-blue-paint") translate([0, 0.43, 5.85]) scale([0.25, 0.07, 0.32]) sphere(1, $fn = 12);
-  material("gold-paint") {
+  material("gold-leaf") {
     for (x = [-2.05, 0, 2.05]) translate([x, 0, x == 0 ? 6.98 : 6.18]) finial();
     translate([0, 0.4, 5.85]) scale([0.34, 0.07, 0.42]) sphere(1, $fn = 12);
     translate([0, 0.4, 6.35]) scale([0.2, 0.06, 0.14]) sphere(1, $fn = 8);
@@ -92,4 +99,16 @@ module lattice_pier(x0, x1, high) {
   tall = (high - 0.5) / n;
   for (y = [-0.2, 0.2], i = [0 : n - 1], s = [0, 1]) let (a = s ? x0 + 0.05 : x1 - 0.05, b = s ? x1 - 0.05 : x0 + 0.05)
     bar([a, y, 0.3 + i * tall], [b, y, 0.3 + (i + 1) * tall], 0.045);
+}
+
+// Words in thin strokes. Each letter is drawn on a grid 4 wide and 6 high.
+LETTERS = [["H", [[0, 0, 0, 6], [4, 0, 4, 6], [0, 3, 4, 3]]], ["C", [[4, 5, 3, 6], [3, 6, 1, 6], [1, 6, 0, 5], [0, 5, 0, 1], [0, 1, 1, 0], [1, 0, 3, 0], [3, 0, 4, 1]]],
+  ["E", [[0, 0, 0, 6], [0, 6, 4, 6], [0, 3, 3, 3], [0, 0, 4, 0]]], ["R", [[0, 0, 0, 6], [0, 6, 3, 6], [3, 6, 4, 5], [4, 5, 4, 4], [4, 4, 3, 3], [3, 3, 0, 3], [2, 3, 4, 0]]],
+  ["a", [[0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0], [0, 0, 0, 2], [0, 2, 3, 2]]], ["m", [[0, 0, 0, 4], [0, 4, 4, 4], [2, 4, 2, 0], [4, 4, 4, 0]]], ["p", [[0, -2, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0]]],
+  ["t", [[1, 6, 1, 0], [1, 0, 3, 0], [0, 4, 3, 4]]], ["o", [[0, 0, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0], [3, 0, 0, 0]]], ["n", [[0, 0, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0]]],
+  ["u", [[0, 4, 0, 0], [0, 0, 3, 0], [3, 0, 3, 4]]], ["r", [[0, 0, 0, 4], [0, 4, 3, 4]]], ["1", [[2, 0, 2, 6], [2, 6, 1, 5]]],
+  ["9", [[4, 3, 0, 3], [0, 3, 0, 6], [0, 6, 4, 6], [4, 6, 4, 0]]], ["5", [[4, 6, 0, 6], [0, 6, 0, 3], [0, 3, 4, 3], [4, 3, 4, 0], [4, 0, 0, 0]]]];
+module word(text, high) slab(0, 0.03) scale(high / 6) for (i = [0 : len(text) - 1]) translate([(i - len(text) / 2) * 5.4, 0]) {
+  found = [for (l = LETTERS) if (l[0] == text[i]) l[1]];
+  if (len(found) > 0) for (s = found[0]) let (a = [s[0], s[1]], b = [s[2], s[3]], d = (b - a) / norm(b - a) * 0.45, n = [-d[1], d[0]]) polygon([a - d + n, a - d - n, b + d - n, b + d + n]);
 }

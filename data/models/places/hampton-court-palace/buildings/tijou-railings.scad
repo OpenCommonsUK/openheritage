@@ -5,7 +5,7 @@ use <openheritage-1.scad>
 // Metres. y runs north, up the garden to the palace, and x runs east. Zero is the statue. The line of the screens is measured from
 // the laser survey of 2017. Numbers are the same as in tijou-screens.scad.
 
-IRON = "lead";               // painted pale grey
+IRON = "concrete";           // painted pale grey
 STONE = "weathered-stone";
 ROUND = 21.6;            // the radius of the half circle
 HIGH = 2.3;              // of the railings
@@ -22,13 +22,18 @@ function spot(d) = d < arc ? let (a = d / ROUND * 180 / PI) [[-ROUND * sin(a), -
       i = max([for (k = [0 : len(run) - 1]) if (run[k] <= e) k]), way = (OUT[i + 1] - OUT[i]) / norm(OUT[i + 1] - OUT[i]))
     [OUT[i] + way * (e - run[i]), atan2(way[1], way[0])];
 
-for (east = [0, 1]) mirror([east, 0, 0]) {
+LIFT = 0.28;             // how far the stone plinth stands above the gravel
+
+translate([0, 0, LIFT]) for (east = [0, 1]) mirror([east, 0, 0]) {
   stops = concat([0.3], [for (i = [0 : 5]) each [FIRST + i * APART - PANEL / 2 - POST, FIRST + i * APART + PANEL / 2 + POST]], [arc + 27]);
   for (i = [0 : 2 : 12]) let (n = max(1, round((stops[i + 1] - stops[i]) / 2.7))) for (k = [0 : n - 1]) {
     a = spot(stops[i] + k * (stops[i + 1] - stops[i]) / n)[0];
     b = spot(stops[i] + (k + 1) * (stops[i + 1] - stops[i]) / n)[0];
     material(IRON) railings(a, b, HIGH, 0.2, 3.2);
-    material(STONE) stand(a, b) box([-0.1, -0.12, -0.6], [norm(b - a) + 0.1, 0.18, 0.12]);
+    material(STONE) stand(a, b) {
+      box([-0.1, -0.16, -0.9], [norm(b - a) + 0.1, 0.22, 0.12]);
+      box([-0.1, -0.26, -0.9], [norm(b - a) + 0.1, 0.32, -0.04]);
+    }
   }
 }
 

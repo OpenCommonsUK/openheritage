@@ -7,8 +7,9 @@ use <openheritage-1.scad>
 // Metres. y runs north, up the garden to the palace, and x runs east. Zero is the statue. The line of the screens is measured from
 // the laser survey of 2017. The panels follow a photograph. Where each one stands along the line is an estimate.
 
-IRON = "lead";           // painted pale grey
-GOLD = "gold-paint";
+IRON = "concrete";       // painted pale grey
+LIFT = 0.28;             // how far the stone plinth stands above the gravel
+GOLD = "gold-leaf";
 STONE = "weathered-stone";
 ROUND = 21.6;            // the radius of the half circle
 PANEL = 2.4;             // the width of each gilded panel
@@ -24,15 +25,15 @@ function spot(d) = d < arc ? let (a = d / ROUND * 180 / PI) [[-ROUND * sin(a), -
       i = max([for (k = [0 : len(run) - 1]) if (run[k] <= e) k]), way = (OUT[i + 1] - OUT[i]) / norm(OUT[i + 1] - OUT[i]))
     [OUT[i] + way * (e - run[i]), atan2(way[1], way[0])];
 
-mirror([1, 0, 0]) for (i = [0 : 5]) let (p = spot(FIRST + i * APART)) translate(p[0]) rotate(p[1] + 180) panel(i % 2 == 1);
+mirror([1, 0, 0]) for (i = [0 : 5]) let (p = spot(FIRST + i * APART)) translate([each p[0], LIFT]) rotate(p[1] + 180) panel(i % 2 == 1);
 // A gilded panel between two open iron posts with arched tops. There are two patterns in the middle, one after the other.
 module panel(odd) {
   material(STONE) {
     box([-PANEL / 2 - POST - 0.1, -0.24, -0.6], [PANEL / 2 + POST + 0.1, 0.24, 0.1]);
-    box([-PANEL / 2 - POST - 0.1, -0.32, -0.6], [PANEL / 2 + POST + 0.1, 0.32, -0.06]);
+    box([-PANEL / 2 - POST - 0.1, -0.36, -0.9], [PANEL / 2 + POST + 0.1, 0.36, -0.02]);
     for (s = [-1, 1]) translate([s * (PANEL + POST) / 2, 0, 0]) {
-      box([-0.42, -0.5, -0.6], [0.42, 0.5, 0.16]);
-      box([-0.48, -0.58, -0.6], [0.48, 0.58, 0]);
+      box([-0.42, -0.52, -0.9], [0.42, 0.52, 0.16]);
+      box([-0.5, -0.64, -0.9], [0.5, 0.64, 0.02]);
     }
   }
   for (s = [-1, 1]) translate([s * (PANEL + POST) / 2, 0, 0]) post();
@@ -68,7 +69,7 @@ module panel(odd) {
       translate([0, 0, 1.3]) turned([[0.03, -0.3], [0.04, -0.05], [0.13, 0.05], [0.12, 0.15], [0.08, 0.2], [0.16, 0.34], [0, 0.32]], 8);
     } else {
       // a badge with rays
-      slab(0.05) translate([0, 1.32]) polygon([for (a = [0 : 11.25 : 348.75]) (a % 22.5 == 0 ? (a % 45 == 0 ? 0.42 : 0.36) : 0.17) * [cos(a), sin(a)]]);
+      slab(0.05) translate([0, 1.32]) polygon([for (a = [0 : 11.25 : 348.75]) (a % 22.5 == 0 ? (a % 45 == 0 ? 0.42 : 0.38) : 0.27) * [cos(a), sin(a)]]);
       translate([0, 0, 1.32]) scale([0.15, 0.09, 0.18]) sphere(1, $fn = 8);
     }
     // the lappet on the shelf, and the mask among leaves above it
@@ -142,7 +143,7 @@ module sprig(r) {
 
 // One bending leaf of beaten iron, `long` from its foot at 0 to its tip
 module leaf_spray(long) scale(long)
-  polygon([for (p = [[0, 0], [0.24, 0.22], [0.15, 0.32], [0.28, 0.6], [0.12, 0.64], [0.04, 1], [-0.16, 0.66], [-0.11, 0.48], [-0.25, 0.34]])
+  polygon([for (p = [[0, 0], [0.36, 0.2], [0.24, 0.34], [0.42, 0.62], [0.2, 0.7], [0.05, 1.15], [-0.24, 0.72], [-0.17, 0.48], [-0.38, 0.34]])
     [p[0] - 0.3 * p[1] * p[1], p[1]]]);
 
 // A flat bar that bends through `points`

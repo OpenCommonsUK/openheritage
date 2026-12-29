@@ -5,9 +5,9 @@ use <openheritage-1.scad>
 // Metres. y runs north along the court and x runs east. The plan and the roofs are measured from the laser survey of 2017. The side
 // towards the garden follows a photograph. The west side is taken to have the same windows, which is an estimate.
 
-BRICK = "brown-brick";
+BRICK = "garden-brick";
 STONE = "ashlar";
-TILE = "brown-clay-tile";
+TILE = "red-brown-clay-tile";
 TIMBER = "maroon-paint";      // dark red painted boards and posts
 SOUTH = -22.6; NORTH = 14.2; WEST = -6.7; EAST = 7.3;
 EAVES = 9.6;
@@ -26,8 +26,16 @@ module windows_under_the_eaves() {
     box([0, -0.12, BALCONY - 0.15], [NORTH - SOUTH, 0.1, BALCONY + 0.25]);
     for (i = [0 : BAYS]) box([BOARDS + i * bay - 0.1, -0.16, BALCONY], [BOARDS + i * bay + 0.1, 0.1, EAVES - 0.4]);
   }
-  for (i = [0 : BAYS - 1]) for (half = [0, 1]) material("sash-window") let (w = (bay - 0.26) / 2)
-    translate([BOARDS + i * bay + 0.12 + half * (w + 0.02), 0, 0]) box([0, -0.06, BALCONY + 0.25], [w, 0.1, EAVES - 0.5]);
+  for (i = [0 : BAYS - 1]) for (half = [0, 1]) let (w = (bay - 0.26) / 2)
+    translate([BOARDS + i * bay + 0.12 + half * (w + 0.02), 0, 0]) {
+      // Tall narrow panes, with white blinds drawn behind them
+      material("cream-paint") box([0, -0.04, BALCONY + 0.25], [w, 0.1, EAVES - 0.5]);
+      material("weathered-concrete") {
+        for (k = [1 : 3]) box([k * w / 4 - 0.015, -0.06, BALCONY + 0.25], [k * w / 4 + 0.015, 0, EAVES - 0.5]);
+        for (z = [1 : 3]) box([0, -0.06, BALCONY + 0.25 + z * 0.71], [w, 0, BALCONY + 0.28 + z * 0.71]);
+        box([-0.02, -0.07, BALCONY + 0.25], [0.02, 0, EAVES - 0.5]);
+      }
+    }
 }
 // The balcony along the garden side, on brackets, with a rail of crosses
 stand([EAST, SOUTH], [EAST, NORTH]) material(TIMBER) translate([BOARDS, 0, 0]) {
@@ -46,7 +54,13 @@ stand([EAST, SOUTH], [EAST, NORTH]) material(TIMBER) translate([BOARDS, 0, 0]) {
 stand([EAST, SOUTH], [EAST, NORTH]) {
   material(BRICK) box([0, -0.3, -0.5], [NORTH - SOUTH, 0.05, 2.55]);
   material("weathered-stone") box([0, -0.36, 2.5], [NORTH - SOUTH, 0.05, 2.64]);
-  material("white-paint") for (x = [3, 7.6, 12.2, 16.8, 30.5, 35]) for (z = [1.55, 2.1]) box([x - 0.35, -0.33, z], [x + 0.35, 0, z + 0.34]);
+  for (x = [3, 7.6, 12.2, 16.8, 21.4, 26, 30.6, 35.2]) {      // piers banded in stone and brick
+    material("brick") box([x - 0.42, -0.5, -0.5], [x + 0.42, 0, 2.5]);
+    material("cream-paint") for (z = [0.2, 1.0, 1.8]) box([x - 0.46, -0.54, z], [x + 0.46, 0, z + 0.36]);
+  }
+  material("cream-paint") box([0, -0.62, EAVES - 0.75], [NORTH - SOUTH, 0, EAVES - 0.5]);
+  // The bed of tall flowers along its foot
+  material("long-grass") for (i = [0 : 30]) translate([1 + i * 1.15, -1.5 - 0.4 * sin(i * 77), 0]) scale([0.75, 0.6, 0.5 + 0.25 * sin(i * 131)]) sphere(1, $fn = 6);
   material("shadow") box([18.6, -0.34, 0], [19.9, 0, 2.1]);
 }
 material(BRICK) box([-6.4, 13.9, -0.5], [7.2, 22.6, 10.3]);                 // the block at its north end

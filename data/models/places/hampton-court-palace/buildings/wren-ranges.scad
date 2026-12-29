@@ -198,26 +198,28 @@ module column(tall, stone = STONE) material(stone) {
 
 module east_centre() let (bay = EAST / 23, long = 7 * bay) east_wall() translate([8 * bay, 0, 0]) {
   openings() {
-    material(STONE) box([0, -0.35, -0.4], [long, 0.1, 15.5]);
+    material("weathered-stone") box([0, -0.35, -0.4], [long, 0.1, 15.5]);
     for (i = [0 : 6]) translate([(i + 0.5) * bay, -0.35, 0]) {
-      translate([0, 0, i >= 2 && i <= 4 ? 0.1 : GROUND[0]]) opening(i >= 2 && i <= 4 ? "round" : "segmental", i >= 2 && i <= 4 ? 1.9 : WIDE, i >= 2 && i <= 4 ? 3.7 : GROUND[1],
-        depth = 0.3, fill = i >= 2 && i <= 4 ? "shadow" : SASH, sides = STONE, rise = i >= 2 && i <= 4 ? undef : 0.18);
+      translate([0, 0, i >= 2 && i <= 4 ? 0.1 : GROUND[0]]) opening(i >= 2 && i <= 4 ? "flat" : "segmental", i >= 2 && i <= 4 ? 1.9 : WIDE, i >= 2 && i <= 4 ? 3.7 : GROUND[1],
+        depth = 0.3, fill = i >= 2 && i <= 4 ? "door" : SASH, sides = STONE, rise = i >= 2 && i <= 4 ? undef : 0.18);
       translate([0, 0, FIRST[0]]) opening("flat", WIDE + 0.1, FIRST[1], depth = 0.3, fill = SASH, ring = STONE, proud = 0.12);
       if (i < 2 || i > 4) {
         translate([0, 0, ATTIC[0]]) opening("flat", WIDE, ATTIC[1], depth = 0.3, fill = SASH, ring = STONE);
       }
     }
   }
+  // The field of the pediment, darker than its frame
+  material("weathered-stone") translate([3.5 * bay, 0, 13.15]) let (half = 1.5 * bay + 1.1) slab(0, 0.95) polygon([[-half, 0], [half, 0], [half, 0.25], [0, 3.05], [-half, 0.25]]);
   // Four columns carry the pediment, and pilasters stand either side
-  for (i = [2 : 5]) translate([i * bay, -0.5, 4.6]) column(7.75);
-  material(STONE) {
+  for (i = [2 : 5]) translate([i * bay, -0.5, 4.6]) column(7.75, "marble");
+  material("marble") {
     for (i = [0, 1, 6, 7]) box([i * bay - 0.45, -0.55, 4.6], [i * bay + 0.45, -0.3, 12.35]);
     box([2 * bay - 0.8, -1.2, 4.2], [5 * bay + 0.8, -0.3, 4.62]);
     box([-0.4, -0.7, 12.3], [long + 0.4, -0.3, 12.9]);
-    box([2 * bay - 0.8, -1.15, 12.3], [5 * bay + 0.8, -0.3, 13.2]);
+    box([2 * bay - 0.8, -1.3, 12.3], [5 * bay + 0.8, -0.3, 12.95]);
+    box([2 * bay - 1.1, -1.95, 12.95], [5 * bay + 1.1, -0.3, 13.2]);
     translate([3.5 * bay, 0, 13.15]) let (half = 1.5 * bay + 1.1, outline = [[-half, 0], [half, 0], [half, 0.25], [0, 3.05], [-half, 0.25]]) {
-      slab(0, 0.95) polygon(outline);
-      slab(0, 1.4) difference() {
+      slab(0, 1.9) difference() {
         polygon(outline);
         polygon([[-half + 1.3, 0.3], [half - 1.3, 0.3], [0, 2.6]]);
       }
@@ -227,7 +229,7 @@ module east_centre() let (bay = EAST / 23, long = 7 * bay) east_wall() translate
     for (i = [2 : 5]) box([i * bay - 0.57, -1.14, -0.3], [i * bay + 0.57, -0.3, 4.3]);
   }
   // Hercules triumphing over Envy, with figures lying either side
-  material(CARVED) translate([3.5 * bay, -1.05, 13.5]) for (f = [[0, 1.9, 0.42], [-1, 1.35, 0.4], [1, 1.35, 0.4], [-2.1, 1.05, 0.45], [2.1, 1.05, 0.45], [-3.2, 0.75, 0.5], [3.2, 0.75, 0.5]])
+  material("marble") translate([3.5 * bay, -1.3, 13.4]) for (f = [[0, 1.9, 0.42], [-1, 1.35, 0.4], [1, 1.35, 0.4], [-2.1, 1.05, 0.45], [2.1, 1.05, 0.45], [-3.2, 0.75, 0.5], [3.2, 0.75, 0.5]])
     translate([f[0], 0, 0]) scale([1, 0.5, 1]) turned([[f[2], 0], [f[2] * 0.8, f[1] * 0.4], [f[2] * 0.95, f[1] * 0.65], [f[2] * 0.35, f[1] * 0.78], [f[2] * 0.42, f[1] * 0.9], [0.02, f[1]]], 8);
   material(CARVED) for (i = [2 : 4]) translate([(i + 0.5) * bay, -0.35, 10.2]) slab(0, 0.2) polygon([[-1, 1.2], [-0.5, 1.6], [0, 1.3], [0.5, 1.6], [1, 1.2], [0.7, 0.5], [0, 0.1], [-0.7, 0.5]]);
 }

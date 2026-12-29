@@ -15,6 +15,7 @@ CY = 54;
 translate([-CX, -CY, 0]) {
   lane_front();
   fish_court();
+  fish_court_lane();
   great_kitchen();
   round_kitchen_court();
   chimneys();
@@ -41,6 +42,38 @@ module fish_court() {
   gabled([-9.6, 36.2], [-4.0, 44], 7.9, 10.2);
   gabled([-17, 49.4], [-12.4, 56], 4.6, 6.8);
   material(BRICK) box([-12.5, 46, -0.5], [-6.8, 56, 3.9]);
+}
+
+// The narrow lane through Fish Court, with worn flags, stone doorways and lead pipes. A photograph shows what is in it, and not
+// how far along each thing stands
+module fish_court_lane() {
+  SOUTH = 57;
+  NORTH = 58.8;
+  material("paving") for (i = [0 : 27]) let (x = -35.6 + i * 0.86, k = 0.9 + 0.25 * sin(i * 77)) {
+    box([x, SOUTH, -0.3], [x + 0.83, SOUTH + k - 0.03, 0.34]);
+    box([x + 0.2, SOUTH + k, -0.3], [x + 1.03, NORTH, 0.34]);
+  }
+  for (x = [-18.2, -19.9, -25.5, -30.5]) on_wall("n", SOUTH, x) translate([0, 0, 0.32]) {
+    gate_arch(1.0, 2.15, 0.28, "door", 0.12);
+  }
+  for (x = [-21.4, -26.6]) on_wall("s", NORTH, x) translate([0, 0, 0.32]) gate_arch(0.95, 2.1, 0.22, "door", 0.1);
+  windows("n", SOUTH, [for (x = [-22.6, -28, -32]) each [[x, 1.3, 2, 1.2, 1.2, 1], [x, 3.7, 2, 1.2, 1.3, 1]]]);
+  windows("s", NORTH, [for (x = [-17.8, -24, -29.6]) each [[x, 1.3, 2, 1.2, 1.2, 1], [x, 3.9, 2, 1.2, 1.3, 1]]]);
+  material(BRICK) {
+    // a room that juts out over the lane on stepped brick
+    for (k = [0 : 3]) box([-24.4, NORTH - 0.14 * (k + 1), 2.7 + k * 0.17], [-21, NORTH + 0.1, 2.9 + k * 0.17]);
+    box([-24.4, NORTH - 0.56, 3.35], [-21, NORTH + 0.1, 5.9]);
+    // a chimney breast on the other side
+    box([-24.4, SOUTH - 0.1, -0.3], [-23.5, SOUTH + 0.3, 6]);
+  }
+  windows("s", NORTH - 0.56, [[-22.7, 3.8, 3, 2, 1.4, 1]]);
+  material("lead") for (p = [[-17.2, SOUTH + 0.08], [-20.5, NORTH - 0.08], [-27.3, SOUTH + 0.08], [-25, NORTH - 0.08]]) translate([p[0], p[1], 0]) {
+    cylinder(r = 0.06, h = 5.6, $fn = 7);
+    translate([0, 0, 5.5]) box([-0.14, -0.1, 0], [0.14, 0.1, 0.35]);
+  }
+  // Its far end
+  on_wall("e", -36.4, 57.9) translate([0, 0, 0.32]) gate_arch(0.95, 2.1, 0.2, "door", 0.1);
+  windows("e", -36.4, [[57.9, 3, 2, 1.1, 1.5, 1]]);
 }
 
 module great_kitchen() {
@@ -123,7 +156,7 @@ module wing(from, to, parapet, ridge, along = "x", sides = "ns", roof = TILE, ba
 }
 
 // Tudor chimneys: a row of brick shafts on one plinth, every other one twisted. `along` is the way the row runs.
-module stack(at, shafts, foot, top, along = "x", r = 0.36, brick = "brick") translate([at[0], at[1], 0]) rotate(along == "x" ? 0 : 90) {
+module stack(at, shafts, foot, top, along = "x", r = 0.31, brick = "brick") translate([at[0], at[1], 0]) rotate(along == "x" ? 0 : 90) {
   step = r * 2.45;
   half = step * shafts / 2;
   shaft = max(foot + 0.8, top - 3.6);
@@ -132,7 +165,7 @@ module stack(at, shafts, foot, top, along = "x", r = 0.36, brick = "brick") tran
     box([-half, -r * 1.3, foot], [half, r * 1.3, shaft]);
     for (i = [0 : shafts - 1]) translate([(i + 0.5) * step - half, 0, 0]) {
       translate([0, 0, shaft - 0.01]) rotate(22.5) cylinder(r = r * 1.2, h = 0.3, $fn = 8);
-      if (i % 2 == 0) translate([0, 0, shaft]) linear_extrude(long, twist = 200, slices = 9) polygon([for (k = [0 : 7]) r * (k % 2 == 0 ? 1.08 : 0.74) * [cos(k * 45), sin(k * 45)]]);
+      if (i % 2 == 0) translate([0, 0, shaft]) linear_extrude(long, twist = 130, slices = 5) polygon([for (k = [0 : 9]) r * (k % 2 == 0 ? 1.0 : 0.82) * [cos(k * 36), sin(k * 36)]]);
       else translate([0, 0, shaft]) rotate(22.5) cylinder(r = r * 0.9, h = long, $fn = 8);
       translate([0, 0, top - 0.75]) rotate(22.5) cylinder(r1 = r * 0.85, r2 = r * 1.32, h = 0.35, $fn = 8);
       translate([0, 0, top - 0.41]) rotate(22.5) cylinder(r = r * 1.32, h = 0.2, $fn = 8);

@@ -24,6 +24,9 @@ module gates() {
           translate([0.6, 2.3]) scroll(0.26, 0.05);
           translate([0.24, 2.75]) scroll(0.2, 0.05);
           translate([0.14, 3.2]) scroll(0.15, 0.05);
+          // the curving bar that carries them
+          polygon([[0, 3.42], [0.3, 3.0], [0.5, 2.62], [0.88, 2.4], [SIDE, 2.02], [SIDE - 0.08, 2.02], [0.84, 2.33], [0.44, 2.56], [0.24, 2.96], [0, 3.32]]);
+          for (x = [0.15 : 0.16 : 0.95]) translate([x, 2]) square([0.025, 0.42 * (1.6 - x)]);
         }
       }
     }
@@ -112,7 +115,8 @@ module crown(r) {
 module leaf(wide, high) slab(0.045) {
   for (z = [0.05, high * 0.32, high - 0.08]) translate([0, z]) square([wide, 0.07]);
   for (x = [0, wide - 0.07]) translate([x, 0]) square([0.07, high]);
-  n = round(wide / 0.24);
+  n = round(wide / 0.15);
+  for (i = [0 : 2 * n - 1]) translate([(i + 0.5) * wide / n / 2 - 0.01, 0.05]) square([0.02, high * 0.27]);      // closer bars at the foot, against dogs and rabbits
   for (i = [1 : n - 1]) translate([i * wide / n - 0.012, 0.05]) square([0.025, high - 0.1]);
   translate([wide / 2, high * 0.16]) for (m = [0, 1]) mirror([0, m]) translate([0, 0.02]) scrolls(min(wide * 0.2, high * 0.07), 0.04);
   translate([wide / 2, high * 0.63]) {
@@ -124,6 +128,10 @@ module leaf(wide, high) slab(0.045) {
       translate([0, wide * 0.36]) scrolls(wide * 0.18, 0.05);
       translate([0, wide * 0.62]) scrolls(wide * 0.1, 0.045);
     }
-    for (m = [0, 1]) mirror([m, 0]) translate([wide * 0.32, 0]) scroll(wide * 0.12, 0.045);
+    for (m = [0, 1]) mirror([m, 0]) {
+      translate([wide * 0.32, 0]) scroll(wide * 0.12, 0.045);
+      for (s = [-1, 1]) translate([wide * 0.3, s * wide * 0.3]) rotate(s * 40) scroll(wide * 0.13, 0.04);
+      for (s = [-1, 1]) translate([wide * 0.27, s * wide * 0.58]) rotate(s * 60) scroll(wide * 0.1, 0.04);
+    }
   }
 }

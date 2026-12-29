@@ -5,7 +5,7 @@ use <openheritage-1.scad>
 // Metres. x runs along the gates from south to north and y points away from the palace. The places and heights of the four piers are
 // measured from the laser survey of 2017. The sculpture, stone, lanterns and gates follow photographs, so their sizes are estimates.
 
-BRICK = "old-brick";
+BRICK = "garden-brick";
 STONE = "ashlar";
 IRON = "black-iron";
 LEAD = "lead";
@@ -88,7 +88,8 @@ module lion() material(LEAD) {
   for (k = [[0.13, 0, 1.0, 0.2], [0.14, 0.1, 1.1, 0.14], [0.14, -0.1, 1.1, 0.14], [0.2, 0, 0.9, 0.17], [0.17, 0, 1.2, 0.13]]) ball([k[0], k[1], k[2]], k[3] * [1, 1, 1], 9);
   ball([0.3, 0, 1.13], [0.13, 0.115, 0.12]);
   ball([0.4, 0, 1.09], [0.08, 0.075, 0.06]);
-  translate([0.22, 0, 1.26]) closed_crown(0.12);
+  translate([0.22, 0, 1.26]) closed_crown(0.15);
+  for (a = [0 : 40 : 320], k = [0, 1]) translate([0.17 - k * 0.09, 0, 1.08 - k * 0.12]) rotate([0, 35, 0]) rotate(a + k * 20) translate([0.15 + k * 0.03, 0, 0]) scale([0.05, 0.045, 0.1]) sphere(1, $fn = 6);
   string_of([[-0.48, 0, 0.52], [-0.62, 0, 0.6], [-0.63, 0, 0.7], [-0.52, 0, 0.75], [-0.34, 0, 0.78], [-0.27, 0, 0.9], [-0.32, 0, 1.0]], [0.04, 0.035, 0.03, 0.03, 0.03, 0.03, 0.035]);
   ball([-0.4, 0, 1.0], [0.12, 0.05, 0.05], 8);
   shield();
@@ -105,8 +106,15 @@ module unicorn() material(LEAD) {
   string_of([[-0.48, 0, 0.55], [-0.62, 0, 0.6], [-0.66, 0, 0.7], [-0.56, 0, 0.77], [-0.4, 0, 0.75], [-0.3, 0, 0.85], [-0.27, 0, 1.0]], [0.035, 0.03, 0.045, 0.035, 0.03, 0.045, 0.015]);
   shield();
 }
-// The royal arms on an oval, with the Garter round it and scrolls at the sides, leaning back against the paws
-module shield() translate([0.36, 0, 0]) rotate([0, 17, 0]) {
+// The royal arms on an oval, with the Garter round it and scrolls at the sides, held upright in the paws
+module shield() translate([0.44, 0, 0]) rotate([0, 6, 0]) scale([1.3, 1.12, 1.08]) {
+  // Its four quarters, with something carved in each, and the motto below
+  for (b = [[-0.012, 0.012, 0.34, 0.76], [-0.18, 0.18, 0.54, 0.56]]) box([0.06, b[0], b[2]], [0.1, b[1], b[3]]);
+  for (y = [-0.085, 0.085], z = [0.46, 0.64]) {
+    translate([0.075, y, z]) scale([0.03, 0.055, 0.03]) sphere(1, $fn = 6);
+    translate([0.08, y + 0.02, z + 0.045]) scale([0.02, 0.03, 0.03]) sphere(1, $fn = 6);
+    translate([0.08, y - 0.015, z - 0.04]) scale([0.02, 0.05, 0.015]) sphere(1, $fn = 6);
+  }
   translate([0.03, 0, 0.55]) scale([0.05, 0.22, 0.25]) sphere(1, $fn = 14);
   translate([0, 0, 0.55]) rotate([90, 0, 90]) linear_extrude(0.06) difference() {
     scale([0.36, 0.4]) circle(1, $fn = 24);
@@ -119,7 +127,7 @@ module shield() translate([0.36, 0, 0]) rotate([0, 17, 0]) {
   }
   box([0, -0.12, -0.04], [0.06, 0.12, 0.2]);
   limb([0.03, -0.18, 0.96], [0.03, 0.18, 0.96], 0.05, 0.05);
-  translate([0.03, 0, 1]) rotate([0, -17, 0]) closed_crown(0.1);
+  translate([0.03, 0, 1]) rotate([0, -6, 0]) closed_crown(0.14);
 }
 // A suit of Roman armour on a post, with flags fanned out at its feet and a round shield in front
 module trophy() material(LEAD) {
