@@ -97,7 +97,7 @@ MATERIALS = [
   ["verdigris", [0.435, 0.58, 0.518]],
   ["warm-cream-paint", [0.906, 0.854, 0.715]],
   ["warm-rubble", [0.647, 0.529, 0.372]],
-  ["weathered-concrete", [0.537, 0.514, 0.478]],
+  ["weathered-concrete", [0.608, 0.588, 0.549]],
   ["weathered-sandstone", [0.733, 0.627, 0.506]],
   ["weathered-stone", [0.766, 0.727, 0.625]],
   ["white-paint", [0.928, 0.912, 0.866]],

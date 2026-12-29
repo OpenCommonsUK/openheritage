@@ -271,7 +271,6 @@ def test_a_railway_is_painted_on_the_ground_but_not_under_its_bridge_or_tunnel(t
     assert east < 190103 and 3 < north - south < 5
 
 
-<<<<<<< ours
 def _coarse(path, places, ways):
     """What `shelved` makes of a hillside that rises 30 m to the north, with these ways on it."""
     from pipeline.geo import BRITISH
@@ -317,7 +316,8 @@ def test_a_lake_is_level_to_its_shore_where_only_a_coarse_map_has_heights(tmp_pa
     assert np.all(np.diff(cut[:70, 100]) < 0)  # the land rises from it all the way
     assert cut[65, 100] < cut[72, 100] + 1 < hillside[65, 100]
     assert np.allclose(cut[:5], hillside[:5])
-=======
+
+
 def test_a_square_is_painted_as_what_it_is_made_of(tmp_path):
     pytest.importorskip("scipy")
     from pipeline.geo import BRITISH
@@ -345,7 +345,6 @@ def test_a_square_is_painted_as_what_it_is_made_of(tmp_path):
     path.write_text(json.dumps({"elements": [*nodes, *ways, court]}))
     found = ground._surfaces(Osm(path, BRITISH), {})
     assert {surface: len(shapes) for surface, shapes in found.items() if shapes} == {"asphalt": 2, "sett": 2, "gravel": 1}
->>>>>>> theirs
 
 
 def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
@@ -669,7 +668,10 @@ def test_a_wood_that_the_survey_misses_keeps_off_roads_and_mapped_trees(tmp_path
         (lambda f: f.update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
         (lambda f: f["features"].append(f["features"][0]), "two woods have the id 'a-wood'"),
         (lambda f: f["features"][0]["properties"]["plants"][0].update(plant="silver-brich"), "silver-birch"),
-        (lambda f: [point.reverse() for point in f["features"][0]["geometry"]["coordinates"][0]], "Longitude comes before latitude"),
+        (
+            lambda f: [point.reverse() for point in f["features"][0]["geometry"]["coordinates"][0]],
+            "Longitude comes before latitude",
+        ),
     ],
 )
 def test_mistakes_in_woods(tmp_path, edit, words):
