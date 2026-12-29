@@ -29,6 +29,26 @@
       "pattern": "^https://openheritage\\.uk/",
       "description": "The address of this file."
     },
+    "photos": {
+      "type": "array",
+      "description": "Photographs of it, best first. Only given while it has no model: after that they are in credits.json. Each has its own licence.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "repository/common.json#/$defs/photo"},
+          "title": {"type": "string"},
+          "creator": {"type": "string", "description": "Who to credit."},
+          "year": {"type": "integer", "description": "When it was taken."},
+          "license": {"$ref": "repository/common.json#/$defs/spdx"},
+          "url": {"type": "string", "description": "The page it is from."},
+          "image_url": {"type": "string", "pattern": "^https://openheritage\\.uk/", "description": "Our copy of it."},
+          "width": {"type": "integer", "description": "Pixels in our copy."},
+          "height": {"type": "integer"}
+        },
+        "required": ["id", "title", "creator", "license", "url", "image_url", "width", "height"],
+        "additionalProperties": false
+      }
+    },
     "things": {
       "type": "array",
       "description": "Every building, garden and other thing here that has a page of its own.",

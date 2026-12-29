@@ -97,7 +97,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
   const description = `Download the list of ${count(places.length)} UK heritage places, their buildings and gardens, and 3D models. Free to use, with no key.`;
 
   const one = places.find((p) => otherNames(p).length && p.listing && p.wikidata) || places[0];
-  const { at: coordinates, modelled: _, words: __, id, ...properties } = one;
+  const { at: coordinates, modelled: _, words: __, photos: ___, id, ...properties } = one;
   const example = { type: 'Feature', id, geometry: { type: 'Point', coordinates }, properties };
   const facts = chapel?.properties;
   const part = facts && {
@@ -233,7 +233,7 @@ ${block(all.terms.attribution, 'wrap')}
 <p>In a paper or report, add the date you downloaded it:</p>
 ${block(`OpenHeritage contributors${at ? ` (${at.getUTCFullYear()})` : ''}. UK heritage places [data set]. OpenCommons. ${SITE}/data`, 'wrap')}
 <p>If you use the files of one place, link to that place's sources instead, such as ${code(`/place/${EXAMPLE}/sources`)}. Every file has the right words in <code>attribution</code>.</p>
-<p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>. The organisations' logos belong to them.</p>
+<p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>, or in the place's own file if it has no model yet. The organisations' logos belong to them.</p>
 <p>${link('/sources', 'Sources')} says where the data came from.</p>
 
 ${heading('schemas')}

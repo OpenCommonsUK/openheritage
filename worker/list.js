@@ -1,9 +1,10 @@
-// Every place and organisation, from the two lists that the pipeline publishes, and how they are searched.
+// Every place and organisation, from the lists that the pipeline publishes, and how they are searched.
 import { tagId } from '../site/js/tags.js';
 
 export const PAGE = 100; // places in one page of a list
 const MINUTE = 60_000;
 const FILES = ['places.geojson', 'organisations.json'];
+const PHOTOS = 'photos.json'; // of places with no model yet, by place. The rest works without it
 export const byName = new Intl.Collator('en', { numeric: true }).compare;
 let kept; // reading the lists takes a while, so they are kept between requests, and once a minute we ask if they have changed
 
@@ -13,19 +14,25 @@ export const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
 // Nothing if the lists haven't been published.
 export async function lists(env) {
   if (kept?.until > Date.now()) return kept;
-  const objects = await Promise.all(FILES.map((key) => env.BUILDS.get(key)));
-  if (objects.some((object) => !object)) return null;
-  const etags = objects.map((object) => object.httpEtag).join();
+  const objects = await Promise.all([...FILES, PHOTOS].map((key) => env.BUILDS.get(key)));
+  if (FILES.some((_, i) => !objects[i])) return null;
+  const etags = objects.map((object) => object?.httpEtag).join();
   const published = objects[0].uploaded; // when the list was last sent, whether or not it had changed
   if (kept?.etags === etags) {
     kept.published = published;
     kept.until = Date.now() + MINUTE;
-    await Promise.all(objects.map((object) => object.body?.cancel?.()));
+    await Promise.all(objects.map((object) => object?.body?.cancel?.()));
     return kept;
   }
-  const [found, bodies] = await Promise.all(objects.map(contents));
+  const [found, bodies, photos] = await Promise.all(objects.map((object) => object && contents(object)));
   const places = found.features
-    .map(({ id, geometry, properties }) => ({ id, at: geometry.coordinates, modelled: 'json_url' in properties, ...properties }))
+    .map(({ id, geometry, properties }) => ({
+      id,
+      at: geometry.coordinates,
+      modelled: 'json_url' in properties,
+      photos: photos?.[id] || [],
+      ...properties,
+    }))
     .sort((a, b) => byName(a.name, b.name));
   const nations = new Map();
   for (const { country } of places) nations.set(country, (nations.get(country) || 0) + 1);

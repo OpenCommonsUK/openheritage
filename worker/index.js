@@ -6,7 +6,7 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { SITE, about, escaped, inScript, picture, position, schema } from './layout.js';
+import { SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
 import { alone, inside } from './inside.js';
 import { addGrades } from '../site/js/guide.js';
 import { lists } from './list.js';
@@ -71,6 +71,8 @@ async function respond(request, env) {
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
   if (!slug) return listed(request, env, url);
   const latest = await current(env, slug);
+  const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+)\.webp$/)?.[1];
+  if (photo) return stored(request, env, photoOf(slug, photo).slice(1), HOUR); // a place can have some before it has a model
   if (!latest) {
     const all = await lists(env);
     const now = (await read(env, 'renamed.json'))?.[slug];
@@ -78,11 +80,9 @@ async function respond(request, env) {
     if (rest === '/') return moved(url, `/place/${slug}`, 301);
     const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
     if (!place || (rest && rest !== '.json')) return missing(env, url);
-    return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place));
+    return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place, env.FILES));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
-  const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+\.webp)$/)?.[1];
-  if (photo) return stored(request, env, `${latest.photo}/${photo}`, HOUR);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
   if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
   if (!rest) return page(request, env, slug, latest);
