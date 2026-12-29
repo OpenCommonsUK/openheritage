@@ -11,7 +11,8 @@ YARD = [[-13.9, -4.4], [2.9, 3.9]];
 WALK = 12;
 
 // Walls and roofs are fitted to the laser survey. The south front is measured on commons-55042508, from where its camera must
-// have stood.
+// have stood. No open photograph shows the east and north fronts square on. commons-153634834 and commons-132399793 show that
+// they have the same recesses, windows and cornice, so those are repeated there, and how they are spaced is a guess.
 STONE = "weathered-stone";
 
 // A figure, about 1.45 m tall
@@ -97,16 +98,29 @@ module recesses(from, to, at) stand(from, to) for (x = at) translate([x, 0, 6.4]
 module holes(from, to, at) stand(from, to) for (x = at) translate([x, 0, SILL]) slab(0.22, 0.2) arch("flat", 1.9, 2.5);
 SOUTH_RECESSES = [19.4, 24.6, 29.7, 34.8];
 SOUTH_WINDOWS = [22.1, 27, 32.2];
+EAST_RECESSES = [2.2, 8, 13.8, 19.6, 25.4, 31.2];
+EAST_WINDOWS = [5.1, 10.9, 16.7, 22.5, 28.3];
+NORTH_RECESSES = [2.6, 8.4, 14.2, 20, 25.8, 31.6];
+NORTH_WINDOWS = [5.5, 11.3, 17.1, 22.9, 28.7];
 material(STONE) difference() {
   translate([0, 0, -5.5]) linear_extrude(WALK + 5.5) polygon([SW, SE, NE, NW]);
   box([YARD[0][0], YARD[0][1], 0.4], [YARD[1][0], YARD[1][1], 30]);
   recesses(SW, SE, SOUTH_RECESSES);
   holes(SW, SE, SOUTH_WINDOWS);
+  recesses(SE, NE, EAST_RECESSES);
+  holes(SE, NE, EAST_WINDOWS);
+  recesses(NE, NW, NORTH_RECESSES);
+  holes(NE, NW, NORTH_WINDOWS);
 }
 front(SW, SE, SOUTH_RECESSES, SOUTH_WINDOWS, [22.1]);
-EAST_RECESSES = [2, 7.6, 13.2, 18.8, 24.4, 30, 33];
-front(SE, NE, [], []);
-front(NE, NW, [], []);
+front(SE, NE, EAST_RECESSES, EAST_WINDOWS);
+front(NE, NW, NORTH_RECESSES, NORTH_WINDOWS);
+// Small windows of the floor below, and the plain back over the cliff, from commons-61084386
+stand(SE, NE) for (x = [10.9, 16.7, 22.5]) material("shadow") translate([x, -0.02, 1.8]) slab(0.1) arch("flat", 0.7, 1.1);
+stand(NW, SW) for (w = [[5, 2.6], [5, 7.4], [11, 7.4], [17.5, 7.4], [24, 7.4], [29.5, 7.4], [11, 2.6], [24, 2.6]]) translate([w[0], 0, w[1]]) {
+  material("sash-window") translate([0, -0.03, 0]) slab(0.1) arch("flat", 1, 1.7);
+  material(STONE) box([-0.65, -0.1, -0.15], [0.65, 0.05, 0]);
+}
 // The end of the west range on the south front, whose windows are plainer
 stand(SW, SE) {
   material("sash-window") translate([3.2, -0.02, 10.8]) slab(0.1) arch("flat", 0.95, 1.8);
