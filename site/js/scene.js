@@ -5,6 +5,7 @@ import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
 import { loadBuilt, castShadows, dropShadows } from './built.js';
 import { loadPlants } from './plants.js';
+import { loadGrass } from './grass.js';
 import { loadRocks } from './rocks.js';
 import { loadCliffs } from './cliffs.js';
 import { loadWater } from './water.js';
@@ -17,6 +18,7 @@ let renderer,
   plants,
   rocks,
   cliffs,
+  grass,
   last = '',
   shadowSize = 2048,
   rehearsed; // called after everything has been drawn once
@@ -42,6 +44,11 @@ export async function loadScene(opt, place, step) {
   plants = await loadPlants(opt, place.plants);
   scene.add(plants.group);
   step();
+  if (opt.grass) {
+    grass = loadGrass(built, opt.grass);
+    grass.ready = () => map.triggerRepaint();
+    scene.add(grass.group);
+  }
   // Draw it all once while the map is still far away. The graphics card has a lot to get ready the first time, and
   // the map would stop for that just as it arrives.
   plants.rehearse();
@@ -50,12 +57,13 @@ export async function loadScene(opt, place, step) {
     view.ready = true;
     map.triggerRepaint();
   });
-  return { built, plants, rocks, water };
+  return { built, plants, rocks, water, grass };
 }
 // Takes everything out again, and frees what it used of the graphics card, so that another place can come.
 export function unloadScene() {
   view.ready = false;
   dropShadows();
+  grass?.drop();
   for (const group of [...scene.children]) {
     scene.remove(group);
     group.traverse((mesh) => {
@@ -65,7 +73,7 @@ export function unloadScene() {
       if (mesh.isInstancedMesh) mesh.dispose();
     });
   }
-  built = plants = rocks = cliffs = rehearsed = null;
+  built = plants = rocks = cliffs = grass = rehearsed = null;
   last = '';
   fade(1);
 }
@@ -90,6 +98,9 @@ function fade(to) {
   clearTo = to;
   map.setSky({ ...map.getSky(), 'fog-ground-blend': Math.min(1, Math.max(0, to)) });
 }
+// The map makes heights from a slightly smaller earth than it does distances. With one scale for both, everything stood a
+// thousandth of its height above the sea too low: 11 cm at Stonehenge, and most of a metre on the Mournes.
+const ROUND = 2 * Math.PI * 6371008.8; // MapLibre's figure, in metres
 export const layer = {
   id: 'models',
   type: 'custom',
@@ -103,9 +114,10 @@ export const layer = {
   },
   render(gl, args) {
     const S = F.scale,
+      high = 1 / (ROUND * Math.cos((map.getCenter().lat * Math.PI) / 180)), // what a metre of height is, as for the ground
       m = new THREE.Matrix4()
         .fromArray(args.defaultProjectionData.mainMatrix)
-        .multiply(new THREE.Matrix4().set(S, 0, 0, F.mx, 0, -S, 0, F.my, 0, 0, S, 0, 0, 0, 0, 1));
+        .multiply(new THREE.Matrix4().set(S, 0, 0, F.mx, 0, -S, 0, F.my, 0, 0, high, 0, 0, 0, 0, 1));
     view.M.copy(m);
     view.I.copy(m).invert();
     const q = new THREE.Vector4(0, 0, 1, 0).applyMatrix4(view.I);
@@ -153,6 +165,11 @@ export const layer = {
       at = lngLatToFlat(c.lng, c.lat);
     renderer.resetState();
     castShadows(renderer, [at[0], at[1], elevFlat(at[0], at[1])], shadowSize, view.eye[2], rocks?.casters);
+    if (grass && !rehearsed) {
+      const f = rayAt(view.w / 2, view.h / 2).d,
+        l = Math.hypot(f[0], f[1]) || 1;
+      grass.update(renderer, view.eye, [f[0] / l, f[1] / l]);
+    }
     renderer.render(scene, camera);
     renderer.resetState();
     rehearsed?.();
