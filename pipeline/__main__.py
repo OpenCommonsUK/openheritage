@@ -137,6 +137,9 @@ def main():
     opens = commands.add_parser("opens", help="see that places on the public map still open and are drawn, with the code here")
     opens.add_argument("places", nargs="*", help="slugs. Every place if left out")
     opens.add_argument("--built", action="store_true", help="with the models in build/, not the ones on the public map")
+    opens.add_argument(
+        "--new", action="store_true", help="build them first, and leave out those whose models are on the public map already"
+    )
 
     publish = commands.add_parser("publish", help="send finished places to the public map")
     publish.add_argument("places", nargs="*", help="slugs. The models of every place that is out of date if left out")
@@ -431,7 +434,9 @@ def run_stood(options):
         found = stood(options.place, options.building, options.photo, options.points)
         print(f"longitude {found['longitude']}, latitude {found['latitude']}, give or take {found['doubt']} m")
         print(f"{found['up']} m above the ground at the building")
-        print(f"looking towards {found['bearing']}°, tilted up by {found['tilt']}°, through a lens that sees {found['wide']}° across")
+        print(
+            f"looking towards {found['bearing']}°, tilted up by {found['tilt']}°, through a lens that sees {found['wide']}° across"
+        )
         for x, y, z, miss, far in found["misses"]:
             print(f"{'✗' if far else '✓'} {x:g}, {y:g}, {z:g} is off by {miss} px", flush=True)
         if not options.numbers:
@@ -493,7 +498,9 @@ def run_cover(options):
 
 
 def run_opens(options):
+    from .build import build
     from .opens import NotOnline, opens
+    from .publish import same_models
     from .shapes import Problem
 
     if missing := [slug for slug in options.places if slug not in places()]:
@@ -502,7 +509,12 @@ def run_opens(options):
     failed = 0
     for slug in options.places or places():
         try:
-            wrong, pictures = opens(slug, options.built)
+            if options.new:
+                if same_models(slug):
+                    print(f"• {slug} has the same models here as on the public map, so there is nothing new to open")
+                    continue
+                build(slug)
+            wrong, pictures = opens(slug, options.built or options.new)
         except NotOnline as problem:
             print(f"• {problem}, so there is nothing to open")
             continue

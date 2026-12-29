@@ -25,7 +25,7 @@ const ICON = '<img src="/img/flatdata/icon.svg" alt="Flat Data icon" width="16" 
 const BADGE = '<img src="/img/flatdata/badge.svg" alt="" width="127" height="20" />';
 const flat = (path, what, picture = ICON) =>
   `<a class="flat" href="https://flatdata.app/${new URL(SITE).host}${escaped(path)}" title="Open in Flat Data" aria-label="Open in Flat Data: ${escaped(what)}">${picture}</a>`;
-// Flat Data can't read 3D models, and shows only the sources of a file about one place or building.
+// Flat Data can't read 3D models, and opens a file about one place, building or organisation at the wrong list.
 const FLAT = /\.(csv|geojson)$|\/(organisations|contributors|credits|history)\.json$/;
 const files = (rows) =>
   `<ul class="files">\n${rows.map(([what, path, size]) => `<li><b>${what}</b><span class="where">${code(path)}${FLAT.test(path) ? `&nbsp;${flat(path, path)}` : ''}</span>${size ? `<span class="size">${size}</span>` : ''}</li>`).join('\n')}\n</ul>`;
@@ -127,7 +127,7 @@ ${files([
 <p>If you only want some of them:</p>
 <dl class="facts">
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
-<dt>An organisation</dt><dd>${organisations.map((o) => `${link(`/organisation/${o.id}.json`, o.name)}&nbsp;${flat(`/organisation/${o.id}.json`, o.name)}`).join(', ')}</dd>
+<dt>An organisation</dt><dd>${organisations.map((o) => link(`/organisation/${o.id}.json`, o.name)).join(', ')}</dd>
 <dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
 </dl>
 <p>This is one place from the map file:</p>

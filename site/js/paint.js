@@ -2274,7 +2274,8 @@ const P = {
       };
       let y = 0;
       while (y < n) {
-        const h = Math.min(9 + rnd() * rnd() * 34, n - y < 16 ? n - y : 99);
+        let h = 9 + rnd() * rnd() * 34;
+        if (n - y - h < 9) h = n - y; // so that no row is too thin to draw a stone in
         let x = rnd() * 40;
         const end = x + n;
         while (x < end) {

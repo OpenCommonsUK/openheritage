@@ -8,7 +8,8 @@ import sys
 
 import pytest
 
-from pipeline import changed
+from pipeline import changed, schema
+from pipeline.check import check
 from pipeline.place import PLACES, ROOT
 
 PRINT = """
@@ -123,7 +124,12 @@ def only(slug, *kinds):
         ("pipeline/gltf.py", "", "\n", every("model", "checked")),
         ("pipeline/scad.mjs", "", "\n", every("model", "checked")),
         ("pipeline/check.py", "", "\n", every("checked")),
+        ("pipeline/changed.py", "", "\n", set()),
         ("schemas/building.schema.json", "", " ", every("checked")),
+        ("schemas/history.schema.json", "", " ", set()),
+        ("schemas/published-place.schema.json", "", " ", set()),
+        ("requirements.txt", "numpy==", "numpy==1", every("model", "checked")),
+        ("requirements.txt", "pytest==", "pytest==1", set()),
         ("pipeline/landscape/ground.py", "", "\n", {"tools landscape"}),
         ("pipeline/landscape/photos.py", "", "\n", {"tools photo"}),
         ("pipeline/preview.py", "", "\n", set()),
@@ -157,6 +163,18 @@ print("\\n".join(names))
     assert opened - counted - lists - unused - {ROOT / "data/models/shared/shapes/materials.scad"} == set()
 
 
+def test_a_place_is_checked_with_no_schema_that_its_fingerprint_leaves_out(monkeypatch):
+    used, validator, load = set(), schema._validator, schema.load
+    monkeypatch.setattr(schema, "_validator", lambda name: (used.add(name), validator(name))[1])
+    monkeypatch.setattr(schema, "load", lambda name: (used.add(name), load(name))[1])
+    check(["clumber-park", "giants-causeway"], shared=False)
+    counted = {path.name: path.read_text() for path in changed.schemas()}
+    assert "building" in used and {f"{name}.schema.json" for name in used} <= set(counted)
+    links = {link for text in counted.values() for link in re.findall(r'"\$ref": "([^#"]+)', text)}
+    addresses = {json.loads(text).get("$id", "").rpartition("/")[2] for text in counted.values()}
+    assert {link for link in links if "/" not in link} <= addresses  # and none that those link to
+
+
 def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
     (copy / CAUSEWAY / "README.md").write_text("words")
     (copy / SHARED / "materials/steetley-stone/material.gltf").write_text("{}")
@@ -172,7 +190,7 @@ def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
     ]
     assert said["landscape"] == said["steps"] == said["site"] == ""
     opened = {place for group in json.loads(said["maps"]) for place in group.split()}
-    assert opened == {"giants-causeway", *changed.varied(changed.places())}
+    assert opened == {"giants-causeway", "clumber-park"}  # the only two that are different
 
 
 VARIED = changed.varied(changed.places())
@@ -184,11 +202,12 @@ VARIED = changed.varied(changed.places())
         (f"{CLUMBER}/README.md", ["clumber-park"], False, []),
         (f"{SHARED}/plants/new-tree/plant.json", [], False, []),  # nothing draws it yet
         (f"{SHARED}/plants/lavender/plant.json", VARIED, False, []),
-        (f"{SHARED}/materials/new-stone/material.gltf", VARIED, False, []),  # every model names it, so it can break them all
+        (f"{SHARED}/materials/new-stone/material.gltf", [], False, []),  # a model names only what it is made of
         ("site/js/paint.js", VARIED, True, []),
         ("site/css/style.css", VARIED, True, []),
         ("site/css/page.css", [], False, []),  # only the other pages of the site use it
         ("worker/pages.js", [], False, []),
+        ("schemas/building.schema.json", [], False, []),
         ("pipeline/mesh.py", VARIED, False, []),
         ("pipeline/preview.py", [], False, []),
         ("pipeline/landscape/ground.py", [], False, ["landscape"]),
