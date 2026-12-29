@@ -47,6 +47,8 @@ const SCHEMAS = {
   organisations: '/organisations.json',
   nation: '/nation/wales.json',
   organisation: '/organisation/cadw.json',
+  tags: '/tags.json',
+  tag: '/tag/castle.json',
   search: '/search.json?q=castle',
   place: `/place/${EXAMPLE}.json`,
   features: `/place/${EXAMPLE}/buildings.geojson`,
@@ -128,6 +130,7 @@ ${files([
 <dl class="facts">
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
 <dt>An organisation</dt><dd>${organisations.map((o) => link(`/organisation/${o.id}.json`, o.name)).join(', ')}</dd>
+<dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
 <dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
 </dl>
 <p>This is one place from the map file:</p>
@@ -144,7 +147,7 @@ ${table(
 <p>In the spreadsheet, a cell with several answers has semicolons between them.</p></details>
 
 ${heading('place')}
-<p>Add <code>.json</code> to the address of a place, building, garden, walk, nation or organisation to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
+<p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
 ${
   place
     ? `<p>A place with a 3D model has more files.</p>

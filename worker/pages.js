@@ -1,7 +1,8 @@
-// The pages of words: the front page, search, a nation, an organisation, a place with no 3D model yet, and the map of them all.
+// The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
 import { listing } from '../site/js/credits.js';
+import { tagId, tagName } from '../site/js/tags.js';
 import { versioned } from './files.js';
-import { PAGE, byName, inNation, lookedAfterBy, near, otherNames, search, slugOf } from './list.js';
+import { PAGE, byName, inNation, lookedAfterBy, near, otherNames, search, slugOf, tagged } from './list.js';
 import { SITE, about, breadcrumb, escaped, inScript, jsonLink, layout, link, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -10,6 +11,8 @@ const nationOf = (place) => `/nation/${slugOf(place.country)}`;
 const placeUrl = (place) => `/place/${place.id}`;
 const placeLink = (place) =>
   `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
+const capital = (text) => text.replace(/^./, (c) => c.toUpperCase());
+export const tagLinks = (tags) => tags.map((tag) => link(`/tag/${tagId(tag)}`, tagName(tag))).join(', ');
 const icon = (id) => `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" />`; // docs/logos.md
 const BADGE = '<span class="badge">3D model</span>';
 const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
@@ -85,6 +88,7 @@ export function home(all, bar, picked, pictures) {
   <ul class="organisations">
     ${organisations.map((o) => `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${count(o.places)}</span></li>`).join('\n    ')}
   </ul>
+  <p><a href="/tags">Browse places by tag</a></p>
   <h2>Places in 3D</h2>
   ${models(picked, pictures)}
   ${modelled > picked.length ? `<p><a href="/places/3d">See all ${many(modelled)} in 3D</a></p>` : ''}
@@ -168,8 +172,8 @@ export function notFound(all, bar, url, picked, pictures) {
   const groups = guesses
     .filter((one) => !places.includes(one))
     .map((one) => {
-      const kind = all.nations.includes(one) ? 'nation' : 'organisation';
-      return `<li><div><b>${link(`/${kind}/${one.id}`, one.name)}</b><p>${many(one.places)}</p></div></li>`;
+      const kind = all.nations.includes(one) ? 'nation' : all.tags.includes(one) ? 'tag' : 'organisation';
+      return `<li><div><b>${link(`/${kind}/${one.id}`, kind === 'tag' ? capital(tagName(one.name)) : one.name)}</b><p>${many(one.places)}</p></div></li>`;
     });
   const offered = guesses.length
     ? `<h2>Were you looking for…</h2>
@@ -197,7 +201,27 @@ ${offered}`;
   });
 }
 
-// The ways to sort the places of a nation or an organisation. They are in order of name already, and stay so among equals.
+// Every tag, in order of name, and the bigger the more places have it. The biggest has hundreds of times as many as the smallest, so
+// sizes go by how many times it doubles.
+export function tags(all, bar) {
+  const most = Math.log(Math.max(2, ...all.tags.map((t) => t.places)));
+  const title = 'Tags';
+  const description = `What the UK's heritage places are, in ${count(all.tags.length)} tags, from ${[...all.tags]
+    .sort((a, b) => b.places - a.places)
+    .slice(0, 3)
+    .map((t) => tagName(t.name))
+    .join(', ')} to the rarest.`;
+  const main = `${breadcrumb([])}
+<h1>${title}</h1>
+<p>What each place is, or has. The bigger the tag, the more places have it.</p>
+<ul class="tags">
+${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}">${escaped(tagName(t.name))}</a> <span class="muted">${count(t.places)}</span></li>`).join('\n')}
+</ul>
+${jsonLink('/tags.json')}`;
+  return layout({ title: `${title} - OpenHeritage`, description, head: about('/tags', title, description, '/tags.json'), bar, main });
+}
+
+// The ways to sort the places of a nation, an organisation or a tag. They are in order of name already, and stay so among equals.
 const AGES = ['Prehistoric', 'Roman', 'Early medieval', 'Medieval', 'Tudor and Stuart', 'Georgian', 'Victorian', '20th century'];
 const UNDATED = 'Undated'; // mostly coast and countryside, which go last whichever way round the ages are
 const byAge = (way) => (a, b) => !a.period - !b.period || way * (AGES.indexOf(a.period) - AGES.indexOf(b.period));
@@ -209,13 +233,15 @@ const SORTS = {
   '3d': ['3D models first', (a, b) => b.modelled - a.modelled],
 };
 
-// A nation or an organisation, whichever `kind` says, with the places in it. They can be narrowed down by the other one.
+// A nation, an organisation or a tag, whichever `kind` says, with the places in it. A nation can be narrowed down by organisation, and
+// the others by nation.
 export function group(all, bar, url, kind, id) {
-  const [groups, others, other] =
-    kind === 'nation' ? [all.nations, all.organisations, 'organisation'] : [all.organisations, all.nations, 'nation'];
+  const groups = { nation: all.nations, organisation: all.organisations, tag: all.tags }[kind];
+  const [others, other] = kind === 'nation' ? [all.organisations, 'organisation'] : [all.nations, 'nation'];
   const it = groups.find((g) => g.id === id);
   if (!it) return null;
-  const tests = { nation: inNation, organisation: lookedAfterBy };
+  const name = kind === 'tag' ? capital(tagName(it.name)) : it.name;
+  const tests = { nation: inNation, organisation: lookedAfterBy, tag: tagged };
   const every = all.places.filter(tests[kind](id));
   const parts = others
     .map((o) => ({ ...o, places: every.filter(tests[other](o.id)) }))
@@ -238,10 +264,11 @@ export function group(all, bar, url, kind, id) {
     choice(to(null, sort), 'All', every.length, !part),
     ...parts.map((o) => choice(to(o, sort), o.name, o.places.length, o === part)),
   ];
-  const description =
-    kind === 'nation'
-      ? `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`
-      : `${many(every.length)} looked after by ${it.name}, with what each one is and where.`;
+  const description = {
+    nation: `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`,
+    organisation: `${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
+    tag: `${many(every.length)} tagged “${tagName(it.name)}”, with what each one is, where, and who looks after it.`,
+  }[kind];
   const elsewhere = [
     it.website && `<a href="${escaped(it.website)}">${escaped(host(it.website))}</a>`,
     ...(it.records || []).map((at) => link(at, at.includes('opencompanies') ? 'OpenCompanies' : 'OpenCharities')),
@@ -254,20 +281,20 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const main = `${breadcrumb([])}
-<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(it.name)}</h1>
+  const main = `${breadcrumb(kind === 'tag' ? [['/tags', 'Tags']] : [])}
+<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
-<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}. <a href="/places?${escaped(seen)}">See them on the map</a></p>
+<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}.${kind === 'tag' ? '' : ` <a href="/places?${escaped(seen)}">See them on the map</a>`}</p>
 ${showing.length > 1 ? sortForm : ''}
 </div>
 ${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}</nav>` : ''}
-${paged([...showing].sort(SORTS[sort][1]), url, part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
+${paged([...showing].sort(SORTS[sort][1]), url, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${jsonLink(`${path}.json`)}`;
   return layout({
-    title: `${it.name} - OpenHeritage`,
+    title: `${name} - OpenHeritage`,
     description,
-    head: about(path, it.name, description, `${path}.json`),
+    head: about(path, name, description, `${path}.json`),
     bar,
     main,
   });
@@ -297,7 +324,7 @@ export function facts(all, bar, place) {
     ['Where', [place.council && escaped(place.council), link(nationOf(place), place.country)].filter(Boolean).join(', ')],
     ['Part of', whole && placeLink(whole)],
     ['Period', place.period && escaped(place.period)],
-    ['Kind', place.tags && escaped(place.tags.join(', ').replace(/^./, (c) => c.toUpperCase()))],
+    ['Tags', place.tags && tagLinks(place.tags)],
     ['Listing', (place.listing || []).map((n) => (listing(n) ? link(listing(n), n) : escaped(n))).join(', ')],
     ['Official website', (place.websites || []).map((at) => website(at, organisations)).join('<br />')],
     [

@@ -135,8 +135,12 @@ h1 {
 #names span {
   display: block;
 }
-#websites {
+#websites,
+#tags {
   margin-top: 10px;
+}
+#tags {
+  font-size: var(--text-sm);
 }
 #websites a {
   white-space: nowrap;

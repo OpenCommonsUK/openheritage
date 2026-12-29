@@ -17,6 +17,8 @@ FOLLOWS = {
     "/nation/northern-ireland.json": "nation",
     "/organisation/cadw.json": "organisation",
     "/organisation/national-trust.json": "organisation",
+    "/tags.json": "tags",
+    "/tag/castle.json": "tag",
     "/search.json?q=castle": "search",
     "/search.json?q=castle&page=2": "search",
     "/search.json": "search",

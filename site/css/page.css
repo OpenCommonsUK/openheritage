@@ -405,6 +405,20 @@ h1 .site-icon {
   border-color: var(--color-link);
   background: var(--color-accent-bg);
 }
+/* The cloud of tags. `--size` is from 0 to 1. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.3;
+}
+.tags a {
+  font-size: calc(0.95rem + var(--size) * var(--size) * 1.6rem);
+}
 /* A place with no model yet */
 .names {
   margin: -0.75rem 0 1rem;

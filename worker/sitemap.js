@@ -14,7 +14,7 @@ export function sitemapIndex({ places }) {
   return `${START}<sitemapindex ${XMLNS}>\n${lines.join('\n')}\n</sitemapindex>\n`;
 }
 
-export const pagesSitemap = ({ places, nations, organisations }) =>
+export const pagesSitemap = ({ places, nations, organisations, tags }) =>
   urls([
     '/',
     '/places',
@@ -23,8 +23,10 @@ export const pagesSitemap = ({ places, nations, organisations }) =>
     '/contributors',
     '/data',
     '/sources',
+    '/tags',
     ...nations.map((n) => `/nation/${n.id}`),
     ...organisations.map((o) => `/organisation/${o.id}`),
+    ...tags.map((t) => `/tag/${t.id}`),
     ...places.filter((p) => !p.modelled).map((p) => `/place/${p.id}`),
   ]);
 

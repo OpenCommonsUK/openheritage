@@ -74,14 +74,14 @@ const listed = {
         "Saint Mary's <Abbey>",
         'England',
         ['a-trust'],
-        { json_url: 'https://openheritage.uk/place/a-place.json', period: 'Georgian' },
+        { json_url: 'https://openheritage.uk/place/a-place.json', period: 'Georgian', tags: ['church', "hadrian's wall"] },
       ],
       [
         'b-place',
         'Bryn Castle',
         'Wales',
         ['a-trust', 'b-trust'],
-        { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'], period: 'Medieval' },
+        { other_names: { cy: ['Castell y Brŷn'] }, listing: ['NHLE 12'], period: 'Medieval', tags: ['church'] },
       ],
       [
         'c-place',
@@ -199,6 +199,40 @@ test('the places of a nation or an organisation can be sorted, and the choice is
   assert.equal(await order('/organisation/b-trust?sort=newest'), 'bc');
   assert.match(await text('/organisation/b-trust?sort=newest'), /<span>Medieval<\/span>[^]*<span>Undated<\/span>/);
   assert.match(await text('/organisation/a-trust?nation=wales'), /1 place in Wales/);
+});
+
+test('every tag is in the cloud, and has a page of the places with it', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  const cloud = await text('/tags');
+  assert.match(cloud, /--size:1\.00"><a href="\/tag\/church">church<\/a> <span class="muted">2</);
+  assert.match(cloud, /--size:0\.00"><a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a> <span class="muted">1</);
+  const church = await text('/tag/church');
+  assert.match(church, /<a href="\/tags">Tags<\/a>[^]*<h1>Church<\/h1>[^]*\/place\/b-place[^]*\/place\/a-place/);
+  assert.doesNotMatch(church, /\/place\/c-place|on the map/); // the map can't show one tag
+  const wales = await text('/tag/church?nation=wales&sort=oldest');
+  assert.match(wales, /1 place in Wales\./);
+  assert.doesNotMatch(wales, /\/place\/a-place/);
+  assert.match(await text('/place/b-place'), /<dt>Tags<\/dt><dd><a href="\/tag\/church">church<\/a><\/dd>/);
+  assert.match(await text('/'), /href="\/tags"/);
+  const json = async (path) => (await ask(path, listed)).json();
+  const { tags } = await json('/tags.json');
+  assert.deepEqual(
+    tags.map((t) => [t.id, t.name, t.count]),
+    [
+      ['church', 'church', 2],
+      ['hadrians-wall', "hadrian's wall", 1],
+    ],
+  );
+  assert.deepEqual([(await json('/tag/church.json')).count, tags[0].json_url], [2, 'https://openheritage.uk/tag/church.json']);
+  for (const path of ['/tag', '/tag/castle', '/tag/castle.json', '/tag/constructor'])
+    assert.equal((await ask(path, listed)).status, 404, path);
+  assert.match(await text('/tags/church'), /Were you looking for[^]*<a href="\/tag\/church">Church<\/a>/);
+});
+
+test('the tags of a place with a model are on its map, from the list', async () => {
+  const files = { ...listed, 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  const text = await (await ask('/place/a-place', files)).text();
+  assert.match(text, /^#tags <a href="\/tag\/church">church<\/a>, <a href="\/tag\/hadrians-wall">Hadrian's Wall<\/a>$/m);
 });
 
 test('long lists are in pages', async () => {
@@ -384,6 +418,9 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/places',
     '/places/3d',
     '/sources',
+    '/tag/church',
+    '/tag/hadrians-wall',
+    '/tags',
   ]);
   for (const path of pages) {
     const answer = await ask(path, files);
@@ -691,7 +728,7 @@ test('scripts and styles are kept for a year, but only at the address of this ve
     const old = await ask(path);
     assert.deepEqual([old.status, old.headers.get('cache-control')], [404, 'no-store']);
   }
-  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/nowhere']) {
+  for (const path of ['/', '/places', '/organisation/a-trust', '/place/b-place', '/sources', '/tags', '/tag/church', '/nowhere']) {
     const text = await (await ask(path, listed)).text();
     assert.doesNotMatch(text, /(src|href)="\/(js|css|lib)\//, path);
     for (const [, file] of text.matchAll(/"\/v\/[0-9a-f]+(\/[^"]+)"/g)) assert.ok(existsSync(site(file)), file);
