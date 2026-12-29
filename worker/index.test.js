@@ -258,7 +258,7 @@ test('the sources of the list have a page, which every page links to', async () 
   const text = await (await ask('/sources', listed)).text();
   assert.match(text, /National Heritage List for England<\/a>/);
   assert.match(text, /© Historic England 2026\. .* obtained in December 2026\./);
-  assert.match(text, /<a href="\/place\/a-place\/sources">/);
+  assert.doesNotMatch(text, /a-place/); // each place's map links to its own
   assert.doesNotMatch(text, /undefined|\[object|{year}|{month}/);
   const json = await (await ask('/sources.json', listed)).json();
   assert.ok(json.sources.length > 5 && json.attribution);

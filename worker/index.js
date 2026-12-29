@@ -165,7 +165,7 @@ async function listed(request, env, url) {
     return people ? words(contributors(people, links)) : missing(env, url);
   }
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
-  if (path === '/sources') return words(listSources(all, links));
+  if (path === '/sources') return words(listSources(links));
   const page = pages.group(all, links, url, kind, id);
   return page ? words(page) : missing(env, url);
 }

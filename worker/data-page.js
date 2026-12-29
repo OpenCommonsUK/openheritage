@@ -20,8 +20,15 @@ const long = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month:
 // JSON with short lists on one line, as a person would write it.
 const pretty = (value) =>
   JSON.stringify(value, null, 2).replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, inside) => `[${inside.replace(/\s*\n\s*/g, ' ')}]`);
+// Opens a file as a table at flatdata.app, whose icon and badge are in site/img/flatdata/.
+const ICON = '<img src="/img/flatdata/icon.svg" alt="Flat Data icon" width="16" height="16" />';
+const BADGE = '<img src="/img/flatdata/badge.svg" alt="" width="127" height="20" />';
+const flat = (path, what, picture = ICON) =>
+  `<a class="flat" href="https://flatdata.app/${new URL(SITE).host}${escaped(path)}" title="Open in Flat Data" aria-label="Open in Flat Data: ${escaped(what)}">${picture}</a>`;
+// Flat Data can't read 3D models, and shows only the sources of a file about one place or building.
+const FLAT = /\.(csv|geojson)$|\/(organisations|contributors|credits|history)\.json$/;
 const files = (rows) =>
-  `<ul class="files">\n${rows.map(([what, path, size]) => `<li><b>${what}</b><span class="where">${code(path)}</span>${size ? `<span class="size">${size}</span>` : ''}</li>`).join('\n')}\n</ul>`;
+  `<ul class="files">\n${rows.map(([what, path, size]) => `<li><b>${what}</b><span class="where">${code(path)}${FLAT.test(path) ? `&nbsp;${flat(path, path)}` : ''}</span>${size ? `<span class="size">${size}</span>` : ''}</li>`).join('\n')}\n</ul>`;
 const table = (kind, columns, rows) =>
   `<div class="table-wrap"><table class="${kind}"><thead><tr>${columns.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>\n${rows.map((cells) => `<tr>${cells.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}\n</tbody></table></div>`;
 
@@ -110,7 +117,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
 </form>`;
 
   const reference = `${heading('list')}
-<p>One line for each place. Open the spreadsheet in Excel, Numbers or Google Sheets, or the map file in QGIS.</p>
+<p>One line for each place. Open the spreadsheet in Excel, Numbers or Google Sheets, or the map file in QGIS. To look at a file here and now, choose the ${ICON} beside it. It opens as a table in ${link('https://flatdata.app/', 'Flat Data')}, where you can search, sort and filter it, and see its places on a map.</p>
 ${files([
   ['Every place, as a spreadsheet', '/places.csv'],
   ['Every place, for maps', '/places.geojson'],
@@ -119,8 +126,8 @@ ${files([
 ])}
 <p>If you only want some of them:</p>
 <dl class="facts">
-<dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
-<dt>An organisation</dt><dd>${organisations.map((o) => link(`/organisation/${o.id}.json`, o.name)).join(', ')}</dd>
+<dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
+<dt>An organisation</dt><dd>${organisations.map((o) => `${link(`/organisation/${o.id}.json`, o.name)}&nbsp;${flat(`/organisation/${o.id}.json`, o.name)}`).join(', ')}</dd>
 <dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
 </dl>
 <p>This is one place from the map file:</p>
@@ -246,7 +253,7 @@ ${heading('mistake')}
 <div class="ways">
 <section><h2>Get the list</h2>
 <p>Every place, with where it is, how old it is and who looks after it.</p>
-<ul><li><a href="/places.csv">Spreadsheet (CSV)</a></li><li><a href="/places.geojson">Map file (GeoJSON)</a></li><li><a href="#list">What is in it</a></li></ul></section>
+<ul><li><a href="/places.csv">Spreadsheet (CSV)</a></li><li><a href="/places.geojson">Map file (GeoJSON)</a></li><li>${flat('/places.csv', 'every place', BADGE)}</li><li><a href="#list">What is in it</a></li></ul></section>
 <section><h2>Check how we know</h2>
 <p>What was measured, what was written down and what is a guess.</p>
 <ul><li><a href="#sure">How sure we are</a></li><li><a href="#missing">What is missing</a></li><li><a href="#credit">How to credit it</a></li></ul></section>
