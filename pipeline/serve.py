@@ -70,7 +70,7 @@ def name_photos(folder, place):
 
 
 def server(slug, port, pack=None, handler=Handler, built=False):
-    """Build a place, unless it is `built` already, and return a server that shows it."""
+    """Build a place, unless it is `built` already, and return a server that shows it. Several can show one that is built."""
     if pack:
         unpack(slug, pack)
     thumbs = BUILD / slug / "photos" / "thumbs.json"
@@ -84,5 +84,5 @@ def server(slug, port, pack=None, handler=Handler, built=False):
         )
     if not built:
         build(slug)
-    write_walks(BUILD / slug / "landscape", Place(PLACES / slug))
+        write_walks(BUILD / slug / "landscape", Place(PLACES / slug))
     return http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
