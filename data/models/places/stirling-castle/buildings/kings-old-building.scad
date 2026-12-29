@@ -16,7 +16,7 @@ module end(low, high, eaves, ridge, up = 0.35) {
 }
 // A gabled block: its walls, its slates and a raised end where `ends` says so.
 module range_x(x, y, eaves, ridge, base, ends = [true, true]) {
-  material("dark-rubble") {
+  material("whinstone") {
     along_x(x[0], x[1]) polygon([[y[0], base], [y[1], base], [y[1], eaves], [(y[0] + y[1]) / 2, ridge], [y[0], eaves]]);
     if (ends[0]) along_x(x[0], x[0] + 0.6) end(y[0], y[1], eaves, ridge);
     if (ends[1]) along_x(x[1] - 0.6, x[1]) end(y[0], y[1], eaves, ridge);
@@ -24,14 +24,14 @@ module range_x(x, y, eaves, ridge, base, ends = [true, true]) {
   material("slate") along_x(x[0] + (ends[0] ? 0.55 : 0), x[1] - (ends[1] ? 0.55 : 0)) gable(y[0], y[1], eaves, ridge);
 }
 module range_y(x, y, eaves, ridge, base, ends = [true, true]) {
-  material("dark-rubble") {
+  material("whinstone") {
     along_y(y[0], y[1]) polygon([[x[0], base], [x[1], base], [x[1], eaves], [(x[0] + x[1]) / 2, ridge], [x[0], eaves]]);
     if (ends[0]) along_y(y[0], y[0] + 0.5) end(x[0], x[1], eaves, ridge);
     if (ends[1]) along_y(y[1] - 0.5, y[1]) end(x[0], x[1], eaves, ridge);
   }
   material("slate") along_y(y[0] + (ends[0] ? 0.45 : 0), y[1] - (ends[1] ? 0.45 : 0)) gable(x[0], x[1], eaves, ridge);
 }
-module stack(from, to, base, top) material("dark-rubble") {
+module stack(from, to, base, top) material("whinstone") {
   box([from[0], from[1], base], [to[0], to[1], top]);
   box([from[0] - 0.1, from[1] - 0.1, top - 0.5], [to[0] + 0.1, to[1] + 0.1, top - 0.25]);
 }
@@ -65,7 +65,7 @@ stand([-13.9, 12], [-20.7, 12]) for (x = [2, 4.8]) for (z = [2.4, 6.4, 10.4]) tr
 for (x = [-1.8, 5.8]) stand([x, 3], [x - 1, 3]) translate([0, 0, 14.1]) pane(0.9, 1.5);
 
 // The lower end of the range, whose roof comes down much further on the courtyard side.
-material("dark-rubble") {
+material("whinstone") {
   along_x(12.7, 22) polygon([[-8, -4], [5.9, 2], [5.9, 10.2], [-2.5, 18.2], [-8, 13]]);
   along_x(21.5, 22.1) polygon([[-8, 12.9], [-8, 13.4], [-3.2, 18.8], [-1.8, 18.8], [5.9, 10.7], [5.9, 10.1]]);
 }
@@ -74,7 +74,7 @@ range_y([10.6, 15.8], [-2, 6], 15.3, 17.3, 1, [false, true]);
 
 // The stair, and the block between it and the tower.
 range_y([-8.6, -4.2], [-1, 5.4], 15.9, 17.9, 1, [false, true]);
-material("dark-rubble") box([-14.8, 0, 1], [-8.5, 5, 15.2]);
+material("whinstone") box([-14.8, 0, 1], [-8.5, 5, 15.2]);
 material("lead") box([-14.7, 0, 15.1], [-8.5, 4.9, 15.5]);
 
 // The north wing.
@@ -130,7 +130,7 @@ stand(NE, NW) {
     box([4.8, -0.25, 12.1], [6.95, 0.05, 12.3]);
   }
   // An older piece of wall at the corner by the cliff, with its own small roof
-  material("dark-rubble") box([7.4, -0.6, 0], [9.9, 0.1, 14]);
+  material("whinstone") box([7.4, -0.6, 0], [9.9, 0.1, 14]);
   material("slate") translate([7.5, 0, 0]) rotate([90, 0, 90]) linear_extrude(2.3) polygon([[-0.7, 13.95], [0, 15.6], [0, 13.95]]);
 }
 

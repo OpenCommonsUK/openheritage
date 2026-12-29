@@ -27,5 +27,5 @@
     "photos": ["commons-55047728"],
     "view": {"center": [-3.94598969, 56.12323552], "zoom": 19.5, "pitch": 66, "bearing": -20}
   },
-  "model": {"file": "robert-the-bruce-statue.scad", "turn": 35}
+  "model": {"file": "robert-the-bruce-statue.scad", "turn": 35, "holds_ground": true}
 }

@@ -21,7 +21,8 @@ module round_tower(at, r) translate([at[0], at[1], 0]) {
     }
     translate([0, 0, 6.3]) cylinder(r = r - 0.5, h = 3, $fn = 40);
     // the slits towards the approach
-    for (a = [-125, -80, -35]) for (z = [0.9, 3.9]) rotate(a) box([r - 0.25, -0.07, z], [r + 1, 0.07, z + 1.1]);
+    for (a = [-125, -80, -35]) for (z = [0.9, 3.9]) rotate(a) box([r - 0.35, -0.08, z], [r + 1, 0.08, z + 1.2]);
+    for (a = [-125, -80, -35]) for (z = [1.35, 4.35]) rotate(a) box([r - 0.35, -0.24, z], [r + 1, 0.24, z + 0.16]);
   }
   difference() {
     cylinder(r = r, h = 7.7, $fn = 40);
@@ -70,10 +71,10 @@ material("dark-stone") {
   battlement([6.7, 7.8], [-5.8, 7.8], 0.4, 5.6, 7, 7.7);
 }
 // The curtain wall between the gatehouse and the Prince's Tower, which has a walk along its western half. Its lower part is paler.
-material("weathered-stone") stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 9.6]);
+material("steetley-stone") stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, -4.5]) square([21, 9.6]);
 material("dark-stone") {
   stand([-39.4, 8.9], [-18.5, 7.9]) slab(3.6) translate([0, 5.05]) square([21, 1.15]);
-  battlement([-39.4, 8.9], [-18.5, 7.9], 0.6, 5, 7.9, 8.7, 2.7, 2.5);
+  battlement([-39.4, 8.9], [-18.5, 7.9], 0.6, 5, 7.25, 7.75, 2.7, 2.5);
   // Its string of corbels, from commons-55042508
   stand([-39.4, 8.9], [-18.5, 7.9]) {
     box([0, -0.25, 5.65], [20.9, 0.1, 5.8]);
@@ -81,12 +82,16 @@ material("dark-stone") {
     for (i = [0 : 34]) box([i * 0.6 + 0.3, -0.12, 5.1], [i * 0.6 + 0.62, 0.1, 5.4]);
   }
 }
-material("dark-rubble") {
+material("whinstone") {
   battlement([-18.5, 7.9], [-5.4, 7.2], 1, -4, 6, 6.7, 1.3, 0.7);
   // What is left of the round tower between them
   translate([-15.6, 8, -4]) cylinder(r = 4.2, h = 4.4, $fn = 32);
 }
 material("shadow") {
+  for (t = TOWERS) for (a = [-125, -80, -35]) for (z = [0.9, 3.9]) translate([t[0], t[1], 0]) rotate(a) {
+    box([2.42, -0.12, z - 0.05], [2.55, 0.12, z + 1.25]);
+    box([2.42, -0.27, z + 0.4], [2.55, 0.27, z + 0.65]);
+  }
   for (x = SIDES) box([x - 0.2, 0.55, 3.5], [x + 0.2, 0.65, 4.35]);
   box([SIDES[0] - 0.5, 0.9, FLOOR], [SIDES[0] + 0.5, 1, 1.6]);
 }

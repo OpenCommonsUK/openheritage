@@ -24,5 +24,5 @@
     "photos": ["commons-156911493"],
     "view": {"center": [-3.94262856, 56.12207973], "zoom": 18.8, "pitch": 62, "bearing": -60}
   },
-  "model": {"file": "john-cowanes-house.scad", "turn": -21}
+  "model": {"file": "john-cowanes-house.scad", "turn": -21, "holds_ground": true}
 }

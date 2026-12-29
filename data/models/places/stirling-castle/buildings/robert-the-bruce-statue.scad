@@ -16,15 +16,15 @@ material("stone") {
     box([-0.62, -0.62, 0.6], [0.62, 0.62, 0.62]);
     box([-0.55, -0.55, 1.88], [0.55, 0.55, 1.9]);
   }
-  box([-2.6, -2.6, -0.3], [2.6, 2.6, 0.12]);
+  box([-2.6, -2.6, -4.2], [2.6, 2.6, 0.3]);
 }
 // The lion of Scotland on a shield
-material("weathered-stone") translate([0, -0.6, 0]) {
+material("carved-dark-stone") translate([0, -0.575, -0.2]) scale([1.2, 1, 1.15]) {
   slab(0.1, 0.05) polygon([[-0.33, 1.75], [0.33, 1.75], [0.33, 1.25], [0.2, 0.98], [0, 0.82], [-0.2, 0.98], [-0.33, 1.25]]);
   slab(0.1, 0.1) polygon([[-0.2, 0.98], [-0.05, 1.12], [0.02, 1], [0.12, 1.02], [0.06, 1.2], [0.12, 1.32], [0.24, 1.3], [0.12, 1.44], [0.1, 1.62], [-0.04, 1.68], [-0.14, 1.58],
     [-0.04, 1.52], [-0.22, 1.5], [-0.06, 1.42], [-0.22, 1.32], [-0.06, 1.3], [-0.08, 1.16]]);
 }
-material("carved-red-sandstone") translate([0, 0, 2.24]) {
+material("carved-dark-stone") translate([0, 0, 2.24]) scale([0.88, 0.88, 1]) {
   box([-0.5, -0.45, 0], [0.5, 0.45, 0.1]);
   for (s = [-1, 1]) {
     limb([s * 0.14, 0, 0.85], [s * 0.17, -0.04, 0.2], 0.14, 0.09);
@@ -46,7 +46,28 @@ material("carved-red-sandstone") translate([0, 0, 2.24]) {
   translate([0.38, -0.36, 1.1]) rotate([90, 0, 0]) linear_extrude(0.05, center = true) polygon([[-0.05, 0], [0.13, -0.08], [0.17, 0.07], [0.13, 0.22], [-0.05, 0.14]]);
   // His bearded head and his crown
   translate([0, -0.03, 2.05]) scale([0.85, 0.95, 1.2]) sphere(r = 0.145, $fn = 16);
-  translate([0, -0.13, 1.94]) scale([0.8, 0.6, 1]) sphere(r = 0.1, $fn = 10);
+  hull() {  // the beard
+    translate([0, -0.12, 1.97]) scale([1, 0.6, 0.8]) sphere(r = 0.1, $fn = 12);
+    translate([0, -0.17, 1.82]) sphere(r = 0.035, $fn = 8);
+  }
+  hull() {  // the nose
+    translate([0, -0.165, 2.1]) sphere(r = 0.014, $fn = 6);
+    translate([0, -0.195, 2.035]) sphere(r = 0.022, $fn = 6);
+  }
+  for (s = [-1, 1]) {
+    translate([s * 0.055, -0.15, 2.115]) scale([1.6, 1, 0.6]) sphere(r = 0.026, $fn = 8);  // brows
+    translate([s * 0.115, 0.03, 1.98]) scale([0.6, 1, 1.6]) sphere(r = 0.09, $fn = 8);  // hair
+    hull() {  // the edges of the cloak, thrown back from the shoulders
+      translate([s * 0.27, -0.12, 1.75]) sphere(r = 0.07, $fn = 8);
+      translate([s * 0.36, -0.02, 0.9]) sphere(r = 0.05, $fn = 8);
+      translate([s * 0.38, 0.12, 0.15]) sphere(r = 0.05, $fn = 8);
+    }
+  }
+  // Folds in the skirt of the tunic
+  for (a = [-60 : 24 : 60]) rotate(a) hull() {
+    translate([0, -0.35, 0.74]) sphere(r = 0.03, $fn = 6);
+    translate([0, -0.28, 1.15]) sphere(r = 0.015, $fn = 6);
+  }
   translate([0, -0.02, 2.13]) cylinder(r1 = 0.145, r2 = 0.17, h = 0.09, $fn = 14);
   for (a = [0 : 60 : 359]) rotate(a) translate([0.155, 0, 2.2]) scale([0.5, 1, 1.4]) sphere(r = 0.045, $fn = 6);
   // The shield that stands behind him

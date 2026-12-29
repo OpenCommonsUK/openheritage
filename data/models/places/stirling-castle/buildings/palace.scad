@@ -40,16 +40,16 @@ module recess() {
 module great_window() {
   material(STONE) {
     difference() {
-      translate([0, 0, 8.15]) slab(0.1, 0.16) arch("segmental", 2.3, 0.85, 0.7);
-      translate([0, 0, 8.05]) slab(0.3, 0.3) arch("segmental", 1.9, 0.78, 0.6);
+      translate([0, 0, 8.65]) slab(0.1, 0.16) arch("segmental", 2.3, 0.85, 0.7);
+      translate([0, 0, 8.55]) slab(0.3, 0.3) arch("segmental", 1.9, 0.78, 0.6);
     }
-    for (s = [-1, 1]) box([s * 1.05 - 0.1, -0.1, SILL], [s * 1.05 + 0.1, 0.1, 8.2]);
-    box([-1.15, -0.14, 8.05], [1.15, 0.1, 8.2]);
+    for (s = [-1, 1]) box([s * 1.05 - 0.1, -0.1, SILL], [s * 1.05 + 0.1, 0.1, 8.7]);
+    box([-1.15, -0.14, 8.55], [1.15, 0.1, 8.7]);
   }
-  material("shadow") translate([0, 0.22, SILL]) slab(0.2) arch("flat", 1.9, 2.5);
+  material("shadow") translate([0, 0.2, SILL]) slab(0.2) arch("flat", 1.9, 3);
   material("iron") {
-    for (x = [-0.6 : 0.3 : 0.6]) box([x - 0.02, -0.06, SILL], [x + 0.02, -0.02, 8.05]);
-    for (z = [SILL + 0.35 : 0.42 : 8]) box([-0.9, -0.07, z - 0.02], [0.9, -0.03, z + 0.02]);
+    for (x = [-0.6 : 0.3 : 0.6]) box([x - 0.02, -0.06, SILL], [x + 0.02, -0.02, 8.55]);
+    for (z = [SILL + 0.35 : 0.42 : 8.5]) box([-0.9, -0.07, z - 0.02], [0.9, -0.03, z + 0.02]);
   }
 }
 // One front between two points, with its outside on the right. `recesses` and `windows` are distances along it, and
@@ -95,9 +95,9 @@ module along_y(from, to) translate([0, to, 0]) rotate([90, 0, 0]) linear_extrude
 
 // The walls.
 module recesses(from, to, at) stand(from, to) for (x = at) translate([x, 0, 6.4]) slab(0.5, 0.2) arch("round", 1.75, 4.1);
-module holes(from, to, at) stand(from, to) for (x = at) translate([x, 0, SILL]) slab(0.22, 0.2) arch("flat", 1.9, 2.5);
-SOUTH_RECESSES = [19.4, 24.6, 29.7, 34.8];
-SOUTH_WINDOWS = [22.1, 27, 32.2];
+module holes(from, to, at) stand(from, to) for (x = at) translate([x, 0, SILL]) slab(0.22, 0.2) arch("flat", 1.9, 3);
+SOUTH_RECESSES = [20.9, 25.8, 30.7, 35.6];
+SOUTH_WINDOWS = [23.3, 28.2, 33.1];
 EAST_RECESSES = [2.2, 8, 13.8, 19.6, 25.4, 31.2];
 EAST_WINDOWS = [5.1, 10.9, 16.7, 22.5, 28.3];
 NORTH_RECESSES = [2.6, 8.4, 14.2, 20, 25.8, 31.6];
@@ -112,7 +112,7 @@ material(STONE) difference() {
   recesses(NE, NW, NORTH_RECESSES);
   holes(NE, NW, NORTH_WINDOWS);
 }
-front(SW, SE, SOUTH_RECESSES, SOUTH_WINDOWS, [22.1]);
+front(SW, SE, SOUTH_RECESSES, SOUTH_WINDOWS, [23.3]);
 front(SE, NE, EAST_RECESSES, EAST_WINDOWS);
 front(NE, NW, NORTH_RECESSES, NORTH_WINDOWS);
 // Small windows of the floor below, and the plain back over the cliff, from commons-61084386
@@ -129,6 +129,8 @@ stand(SW, SE) {
     translate([4.3, 0, 4.8]) slab(0.4, 0.3) arch("flat", 1.5, 2.2);
   }
 }
+// Below the parapet the end of the west range is of rough stone
+material("whinstone") stand(SW, SE) box([-0.05, -0.06, -5.5], [9.4, 0.1, 7.6]);
 // A finial on each south-east gable
 material(STONE) for (p = [[17.8, -9.7, 18.8], [-20.3, -9.7, 17.7]]) translate(p) turned([[0.3, 0], [0.35, 0.3], [0.15, 0.45], [0.25, 0.8], [0.25, 1.3], [0.12, 1.5], [0, 1.9]], 8);
 
@@ -158,11 +160,13 @@ material(STONE) {
   box([4, -3.9, 16.9], [7, 3.9, 19.4]);
   box([-1.6, 5.7, 11.8], [9.6, 7, 15.1]);
   stack([-10.8, -15.8], [-6, -14], 11.8, 18.3);
-  stack([-6.2, -11.8], [-3.4, -7.9], 15, 19.6);
+  stack([-6.2, -11.8], [-3.4, -7.9], 15, 17.4);
+  stack([-5.2, -11.6], [-4.2, -9.8], 17, 19.8);  // tall and thin on commons-55042508
   stack([-14.2, 10.9], [-13.2, 13], 15, 19.4);
   stack([1.2, 8.9], [2.4, 12], 14, 19.7);
   stack([8.4, 6.9], [11, 8.7], 13, 20);
-  stack([3.2, -6.8], [6.8, -5.2], 12, 19.8);
+  stack([3.2, -6.8], [6.8, -5.2], 12, 17.6);
+  stack([5.6, -6.6], [6.6, -5.4], 17, 20.2);
   stack([9.6, -5.4], [12.8, -4.3], 12, 19);
   stack([8, -1.4], [9.3, 2.6], 16.9, 19);
   stack([-7.2, 5.4], [-5.6, 7], 16.9, 19.4);
@@ -196,5 +200,5 @@ material("slate") along_y(-23, -15.9) polygon([[-10.9, 11.9], [-10.9, 12.1], [-6
 material(STONE) {
   along_y(-23.6, -22.6) polygon(concat([[-10.9, 11.8]], [for (i = [0 : 4]) each [[-10.9 + i * 0.75, 12.8 + i * 0.72], [-10.15 + i * 0.75, 12.8 + i * 0.72]]],
     [for (i = [4 : -1 : 0]) each [[-2.65 - i * 0.75, 12.8 + i * 0.72], [-1.9 - i * 0.75, 12.8 + i * 0.72]]], [[-1.9, 11.8]]));
-  stack([-7.6, -23.9], [-6.1, -22.6], 12, 18.4);
+  stack([-7.4, -23.9], [-6.3, -22.6], 12, 19.4);
 }

@@ -3,7 +3,7 @@ use <openheritage-1.scad>
 // Nether Bailey. Heights are above 95 m.
 
 module along_x(from, to) translate([from, 0, 0]) rotate([90, 0, 90]) linear_extrude(to - from) children();
-material("dark-rubble") {
+material("whinstone") {
   difference() {
     union() {
       along_x(-5.3, 4.9) polygon([[-7.3, -3], [4, -3], [4, 8.4], [-2.2, 12.2], [-7.3, 8.6]]);

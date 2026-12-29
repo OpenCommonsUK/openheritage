@@ -12,7 +12,7 @@ module magazine(x, y, eaves, ridge, base) {
     [y[1] + 0.2, eaves], [middle, ridge + 0.15], [y[0] - 0.2, eaves]]);
 }
 // The wall round a magazine, to hold an explosion in.
-module blast_wall(from, to, top, base) material("dark-rubble") difference() {
+module blast_wall(from, to, top, base) material("whinstone") difference() {
   box([from[0], from[1], base], [to[0], to[1], top]);
   box([from[0] + 0.6, from[1] + 0.6, base - 1], [to[0] - 0.6, to[1] - 0.6, top + 1]);
 }

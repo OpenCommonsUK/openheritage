@@ -5,7 +5,7 @@ module limb(a, b, r1, r2) hull() {
   translate(a) sphere(r = r1, $fn = 12);
   translate(b) sphere(r = r2, $fn = 12);
 }
-material("granite") {
+material("carved-dark-stone") {
   hull() {
     box([-0.84, -0.84, -0.4], [0.84, 0.84, 0]);
     box([-0.8, -0.8, 0.5], [0.8, 0.8, 0.52]);

@@ -71,15 +71,19 @@ material(WALLS) difference() {
     box([W, S, -4], [E, N, WALK]);
     box([E - 1, 1.6, -4], [E2, N, WALK]);
   }
-  for (d = DEEP) on(d[0]) translate([d[1], 0, 6.6]) slab(1.1, 0.1) arch("segmental", d[2], 4.4, 0.4);
+  // Deep recesses, which narrow towards the window at the back, over a long sloping sill
+  for (d = DEEP) on(d[0]) translate([d[1], 0, 0]) hull() {
+    translate([0, 0, 6.6]) slab(0.01, 0.1) arch("segmental", d[2], 4.4, 0.4);
+    translate([0, 1.5, 7.55]) slab(0.01) arch("segmental", d[2] - 0.7, 3.1, 0.3);
+  }
   for (d = SMALL) on(d[0]) translate([d[1], 0, d[2]]) slab(0.35, 0.1) arch("flat", 0.75, 1.15);
   for (d = DOORS) on(d[0]) translate([d[1], 0, d[2]]) slab(0.5, 0.1) arch("flat", 1.15, 2.2);
 }
 for (d = DEEP) on(d[0]) translate([d[1], 0, 0]) {
-  material("shadow") translate([0, 1.02, 7.5]) slab(0.2) arch("flat", d[2] - 0.8, 2.75);
-  material("lead") for (z = [0.45 : 0.45 : 2.5]) box([0.4 - d[2] / 2, 0.98, 7.5 + z], [d[2] / 2 - 0.4, 1.03, 7.53 + z]);
+  material("shadow") translate([0, 1.42, 7.6]) slab(0.2) arch("flat", d[2] - 0.95, 2.75);
+  material("lead") for (z = [0.45 : 0.45 : 2.5]) box([0.47 - d[2] / 2, 1.38, 7.6 + z], [d[2] / 2 - 0.47, 1.43, 7.63 + z]);
   material(WALLS) {
-    translate([0, 1, 7.5]) box([-0.08, -0.1, 0], [0.08, 0.1, 2.75]);
+    translate([0, 1.4, 7.6]) box([-0.08, -0.1, 0], [0.08, 0.1, 2.75]);
     translate([0, 0, 6.42]) box([-d[2] / 2 - 0.15, -0.12, 0], [d[2] / 2 + 0.15, 0.1, 0.18]);
     difference() {  // the hood
       translate([0, 0, 6.6]) slab(0.1, 0.1) arch("segmental", d[2] + 0.35, 4.58, 0.42);
@@ -98,6 +102,12 @@ material("ashlar") {
   on(0) translate([0, 0, STRING]) box([0, -0.1, 0], [26.5, 0.1, 0.14]);
   on(1) translate([0, 0, STRING]) box([0, -0.1, 0], [N - 1.6, 0.1, 0.14]);
   on(2) translate([0, 0, STRING]) box([0, -0.1, 0], [E - W, 0.1, 0.14]);
+}
+
+// Rainwater pipes, from commons-54664260
+material("lead") {
+  on(0) for (x = [3.7, 11.4, 25]) translate([x, -0.12, -3]) cylinder(r = 0.09, h = CORBELS + 3.3, $fn = 8);
+  on(1) translate([9.4, -0.12, -3]) cylinder(r = 0.09, h = CORBELS + 3.3, $fn = 8);
 }
 
 // The two bay windows beside the high table. The east one has transoms like linked rings.

@@ -13,7 +13,7 @@ FENCE = [[6.6, 6.6, 0.25], [-6.6, 6.6, -0.35], [-6.6, -6.6, -1.5], [6.6, -6.6, -
 
 translate([MIDDLE[0], MIDDLE[1], 0]) rotate(45) {
   material("granite") {
-    for (i = [0 : 3]) square_block(5.1 - i * 0.38, -1.6, -0.35 + i * 0.35);
+    for (i = [0 : 4]) square_block(5.45 - i * 0.38, -2.6, -0.7 + i * 0.35);
     square_block(3.75, 0.6, FOOT - 0.15);
     square_block(3.85, FOOT - 0.18, FOOT);
     translate([0, 0, FOOT]) rotate(45) cylinder(r1 = HALF * sqrt(2), r2 = 0.05, h = TOP - FOOT, $fn = 4);

@@ -73,7 +73,7 @@ module doorway() {
   material("iron") for (i = [-3 : 3]) box([i * 0.25 - 0.015, 0.3, 5.35], [i * 0.25 + 0.015, 0.33, 6.1]);
 }
 
-material("weathered-sandstone") {
+material("steetley-stone") {
   difference() {
     box([W, S, -1], [E, N, EAVES]);
     front() {

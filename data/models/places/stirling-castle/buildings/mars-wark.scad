@@ -3,15 +3,19 @@ use <openheritage-1.scad>
 // north. Heights are above 65 m. The street is at 1.2 to 2 and the ground behind at 5.4. Walls are from the laser survey, and
 // openings and carving from commons-73263529, seen from the street, and commons-140492012, from behind.
 
-STREET = 1.4;
+STREET = 1.4;  // at the towers
+function street(y) = 1.35 + 0.045 * max(0, y + 1);  // the street climbs to the north
 BACK = 5.4;
 TOP = 10.8;
 TOWERS = [[9, 1.1], [8.8, -5.6]];
 GATE = -2.25;
-STONE = "weathered-stone";
+STONE = "mixed-stone";
 DOORS = [-13.2, -9.7, 4.3, 7.4, 10.7];      // along the street
 BARRED = [-12, -8.4, 5.5, 8.6, 12];
 UPPER = [5.3, 8.3, 11.4];                    // windows open to the sky
+
+// The broken top of a wall, stone by stone
+function ragged(from, to, top) = [for (i = [0 : floor((to - from) / 0.55)], s = [0, 1]) [min(to, from + (i + s) * 0.55), top + 0.17 * sin(i * 137) + 0.12 * sin(i * 61)]];
 
 // Here x is the place along the street, and minus y points out to it
 module front() stand([8.4, 0], [8.4, 1]) children();
@@ -22,21 +26,25 @@ material(STONE) {
   difference() {
     union() {
       // The vaults, whose tops are the ground behind
-      box([-1, 3.5, 0], [7, 14.6, BACK]);
-      box([2.8, -1, 0], [7, 3.6, BACK]);
-      box([2, -14.8, 0], [8.2, -6, BACK]);
-      box([6.9, -7.4, 0], [8.4, 14.6, TOP - 0.3]);
+      box([-1, 3.5, -1], [7, 14.6, BACK]);
+      box([2.8, -1, -1], [7, 3.6, BACK]);
+      box([2, -14.8, -1], [8.2, -6, BACK]);
+      box([6.9, -7.4, -1], [8.4, 14.6, TOP - 0.4]);
       // The broken wall that steps down to the south, and the uneven top of the rest
       translate([8.4, 0, 0]) rotate([90, 0, 90]) translate([0, 0, -1.2]) linear_extrude(1.2) polygon([[-11.2, 5], [-11.2, 6], [-10.6, 6.1], [-10.5, 6.8],
         [-10, 6.9], [-9.9, 7.6], [-9.3, 7.7], [-9.2, 9], [-8.4, 9.1], [-8.3, 9.7], [-7, 9.8], [-7, 5]]);
-      translate([8.4, 0, 0]) rotate([90, 0, 90]) translate([0, 0, -1.2]) linear_extrude(1.2) polygon([[2.6, 10], [2.6, TOP - 0.1], [4.1, TOP], [5.2, TOP - 0.15],
-        [6.6, TOP + 0.05], [8.3, TOP - 0.1], [9.7, TOP], [11.4, TOP + 0.2], [12.6, TOP], [14.5, TOP + 0.1], [14.5, 10]]);
-      for (t = TOWERS) tower(t) rotate(22.5) cylinder(r = 1.88, h = TOP, $fn = 8);
+      translate([8.4, 0, 0]) rotate([90, 0, 90]) translate([0, 0, -1.2]) linear_extrude(1.2) polygon(concat([[2.6, 10]], ragged(2.6, 14.5, TOP), [[14.5, 10]]));
+      translate([8.4, 0, 0]) rotate([90, 0, 90]) translate([0, 0, -1.2]) linear_extrude(1.2) polygon(concat([[-7, 10]], ragged(-7, 2.6, TOP - 0.35), [[2.6, 10]]));
+      for (t = TOWERS) tower(t) difference() {
+        translate([0, 0, -1]) rotate(22.5) cylinder(r = 1.88, h = TOP + 1, $fn = 8);
+        // Stones that have fallen from the top
+        for (a = [10, 95, 170, 250, 310]) rotate(a) translate([1.75, 0, TOP]) cube([0.9, 0.8 + a % 7 * 0.12, 0.4 + a % 3 * 0.3], center = true);
+      }
     }
     // The way through between the towers
     front() translate([GATE, 7, STREET - 0.4]) slab(8, 9) arch("round", 2.1, 3.9);
-    front() for (y = DOORS) translate([y, 0, STREET - 0.1]) slab(0.4, 1) arch("flat", 0.95, 1.9);
-    front() for (y = BARRED) translate([y, 0, STREET + 0.95]) slab(0.4, 1) arch("flat", 0.8, 0.95);
+    front() for (y = DOORS) translate([y, 0, street(y) - 0.1]) slab(0.4, 1) arch("flat", 0.95, 1.9);
+    front() for (y = BARRED) translate([y, 0, street(y) + 0.95]) slab(0.4, 1) arch("flat", 0.8, 0.95);
     front() for (y = concat(UPPER, [GATE])) {
       translate([y, 0.1, 6.35]) slab(3, 1) arch("flat", 1.05, 1.6);
       translate([y, 3, 6]) slab(1, 2.2) arch("round", 1.9, 2.6);  // wider on the inside
@@ -58,14 +66,14 @@ material(STONE) {
   }
   // Mouldings over the doors, and frames round the windows
   front() {
-    for (y = DOORS) translate([y, 0, 0]) {
-      box([-0.68, -0.2, STREET + 1.85], [0.68, 0.1, STREET + 2.03]);
-      for (s = [-1, 1]) box([s * 0.56 - 0.08, -0.07, STREET - 0.2], [s * 0.56 + 0.08, 0.1, STREET + 1.9]);
+    for (y = DOORS) translate([y, 0, street(y)]) {
+      box([-0.68, -0.2, 1.85], [0.68, 0.1, 2.03]);
+      for (s = [-1, 1]) box([s * 0.56 - 0.08, -0.07, -0.5], [s * 0.56 + 0.08, 0.1, 1.9]);
     }
-    for (y = BARRED) translate([y, 0, 0]) {
-      box([-0.6, -0.13, STREET + 0.8], [0.6, 0.1, STREET + 0.95]);
-      box([-0.6, -0.1, STREET + 1.9], [0.6, 0.1, STREET + 2.02]);
-      for (s = [-1, 1]) translate([s * 0.5, 0, STREET + 0.95]) cylinder(r = 0.09, h = 0.95, $fn = 8);
+    for (y = BARRED) translate([y, 0, street(y)]) {
+      box([-0.6, -0.13, 0.8], [0.6, 0.1, 0.95]);
+      box([-0.6, -0.1, 1.9], [0.6, 0.1, 2.02]);
+      for (s = [-1, 1]) translate([s * 0.5, 0, 0.95]) cylinder(r = 0.09, h = 0.95, $fn = 8);
     }
     for (y = concat(UPPER, [GATE])) translate([y, 0, 0]) {
       for (s = [-1, 1]) translate([s * 0.64, 0, 6.3]) cylinder(r = 0.1, h = 1.75, $fn = 8);
@@ -100,17 +108,30 @@ material(STONE) {
     for (s = [-1, 1]) translate([s * 0.95, 0.15, 0]) box([-0.13, -0.6, 9.55], [0.13, 0.1, 9.8]);
   }
 }
+// The way in, and the ground in front of the walls
+material("setts") {
+  hull() {
+    box([8.3, -6, -1], [8.4, -1, 1.45]);
+    box([1.5, -6, -1], [1.6, -1, 1.95]);
+  }
+}
+// Grass has grown over the vaults
+material("rough-turf") {
+  box([-0.7, 3.7, BACK - 0.05], [6.9, 14.4, BACK + 0.1]);
+  box([2.9, -0.7, BACK - 0.05], [6.9, 3.8, BACK + 0.1]);
+  box([2.2, -14.4, BACK - 0.05], [7.2, -6.3, BACK + 0.1]);
+}
 material("timber") {
-  front() for (y = DOORS) translate([y, 0.3, STREET - 0.1]) slab(0.06) arch("flat", 0.95, 1.9);
+  front() for (y = DOORS) translate([y, 0.3, street(y) - 0.1]) slab(0.06) arch("flat", 0.95, 1.9);
   for (t = TOWERS) face(t) translate([0, 0.25, STREET - 0.1]) slab(0.06) arch("flat", 1.1, 2.1);
 }
 material("shadow") {
-  front() for (y = BARRED) translate([y, 0.3, STREET + 0.95]) slab(0.06) arch("flat", 0.8, 0.95);
+  front() for (y = BARRED) translate([y, 0.3, street(y) + 0.95]) slab(0.06) arch("flat", 0.8, 0.95);
   face(TOWERS[1]) for (z = [5.95, 8.75]) translate([0, 0.5, z]) slab(0.06) arch("flat", 0.85, z > 7 ? 0.7 : 1);
   face(TOWERS[0]) translate([0, 0.5, 4.4]) rotate([90, 0, 0]) cylinder(r = 0.27, h = 0.05, $fn = 14);
 }
 material("black-iron") {
-  front() for (y = BARRED) translate([y, 0.1, 0]) for (i = [-2 : 2]) box([i * 0.15 - 0.012, 0, STREET + 0.95], [i * 0.15 + 0.012, 0.024, STREET + 1.9]);
+  front() for (y = BARRED) translate([y, 0.1, street(y)]) for (i = [-2 : 2]) box([i * 0.15 - 0.012, 0, 0.95], [i * 0.15 + 0.012, 0.024, 1.9]);
   // The gate, from commons-178178712: bars below and a ring of scrolls above
   front() translate([GATE, 0.25, STREET - 0.2]) {
     for (i = [-4 : 4]) box([i * 0.25 - 0.015, 0, 0], [i * 0.25 + 0.015, 0.03, 1.1]);

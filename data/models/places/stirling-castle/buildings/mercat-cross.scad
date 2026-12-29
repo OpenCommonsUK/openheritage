@@ -4,15 +4,19 @@ use <openheritage-1.scad>
 
 material("dark-stone") {
   for (i = [0 : 3]) translate([0, 0, i == 0 ? -0.4 : i * 0.27]) cylinder(r = [1.75, 1.38, 1, 0.7][i], h = i == 0 ? 0.67 : 0.28, $fn = 36);
+}
+// Slabs round the foot, laid among the setts of the street
+material("paving") translate([0, 0, -0.5]) cylinder(r = 3.4, h = 0.62, $fn = 40);
+material("carved-dark-stone") {
   translate([0, 0, 1.08]) turned([[0.26, 0], [0.26, 0.12], [0.24, 0.16], [0.18, 3.75], [0.2, 3.8], [0, 3.8]], 20);
 }
 // The carved head of the shaft
-material("sooty-stone") translate([0, 0, 4.86]) {
+material("carved-dark-stone") translate([0, 0, 4.86]) {
   turned([[0.19, 0], [0.24, 0.04], [0.3, 0.2], [0.27, 0.34], [0.3, 0.4], [0.2, 0.46], [0, 0.46]], 20);
   for (a = [0 : 45 : 359]) rotate(a) translate([0.28, 0, 0.2]) scale([0.7, 1, 1.3]) sphere(r = 0.1, $fn = 8);
 }
 // The unicorn sits up, and holds a crowned shield before its chest
-material("sooty-stone") translate([0, 0, 5.28]) {
+material("carved-dark-stone") translate([0, 0, 5.28]) {
   box([-0.3, -0.35, 0], [0.3, 0.35, 0.12]);
   hull() {
     translate([0, 0.12, 0.32]) scale([0.9, 1.1, 0.9]) sphere(r = 0.26, $fn = 14);

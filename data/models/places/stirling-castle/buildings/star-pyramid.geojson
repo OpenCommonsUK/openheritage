@@ -24,5 +24,5 @@
     "photos": ["commons-151330282"],
     "view": {"center": [-3.9455104, 56.12209007], "zoom": 19, "pitch": 64, "bearing": 20}
   },
-  "model": {"file": "star-pyramid.scad", "turn": 25}
+  "model": {"file": "star-pyramid.scad", "turn": 25, "holds_ground": true}
 }

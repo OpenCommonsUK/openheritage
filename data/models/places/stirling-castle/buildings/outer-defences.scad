@@ -45,7 +45,7 @@ DITCH_NORTH = [[85.2, -23.5, 5.2], [86.1, -16, 5.1], [87.6, -6, 5], [88.4, 0, 4.
 module side(line) for (i = [0 : len(line) - 2]) wall([[line[i + 1][0], line[i + 1][1]], [line[i][0], line[i][1]]], [line[i + 1][2], line[i][2]], -0.6, 0.75);
 
 translate([-60, 0, 0]) {
-  material("dark-rubble") {
+  material("whinstone") {
     // The front wall, straight up from the ditch.
     difference() {
       wall(FRONT, [10.6, 10.7, 10.8, 11.6], -1, 1.4);
@@ -61,7 +61,7 @@ translate([-60, 0, 0]) {
     fill(13.3, 5, CROSS);
     difference() {
       fill(13.4, 4, GARDEN);
-      stand(GARDEN[2], GARDEN[3]) for (x = [2.4, 6.2]) translate([x, 0, 7.8]) slab(2.5, 1) arch("round", x < 3 ? 2.4 : 1.7, x < 3 ? 2.9 : 2.7);
+      stand(GARDEN[2], GARDEN[3]) for (x = [2.4, 6.2]) translate([x, 0, 7.6]) slab(x < 3 ? 6 : 0.6, 1) arch("round", x < 3 ? 3 : 1.8, x < 3 ? 3.2 : 3);
     }
     fill(11.2, 3.5, LOW_END);
     fill(9.6, -1, CORNER);
@@ -72,7 +72,13 @@ translate([-60, 0, 0]) {
     parapet([[20.6, -48.4], [31.4, -34]], 2.2, 9, 11.8, 10.4);
     parapet([[16.4, -43.4], [20.6, -48.4]], 1, 9, 11.7, 11.5);
     // The south wall, along the edge of the rock.
-    wall([[31.4, -34.6], [50, -42.7], [69.4, -51.2], [82, -55.8], [94.5, -60.4]], [10.6, 10.6, 11, 7.2, 6.2], -3);
+    wall([[31.4, -34.6], [50, -42.7], [71.6, -52]], [10.6, 10.6, 10.6], -3);
+    // Beyond the turret it is lower, with a terrace of grass behind it and steps up from the ditch
+    wall([[71.6, -52], [82, -55.8], [94.5, -60.4]], [7.1, 6.7, 6.1], -4);
+    wall([[73.6, -48.6], [84.2, -52.6]], [5.2, 5], -1, 0.6);
+    wall([[84.2, -52.6], [93, -55.8]], [5, 4.7], 1, 0.6);
+    wall([[71.4, -48.9], [81.6, -48.9]], [4.1, 4], -1, 0.6);
+    for (i = [0 : 7]) translate([81.3 + i * 0.42, -51.4 - i * 0.16, 0]) box([0, 0, 1.5], [4.2 - i * 0.42, 1.7, 3.25 + i * 0.23]);
     // The French Spur, which covers the ditch from the north, with two guns below and two above
     difference() {
       union() {
@@ -87,6 +93,7 @@ translate([-60, 0, 0]) {
     }
     // The three-gun battery, on the stump of the Elphinstone Tower.
     fill(12.2, 4, BATTERY);
+    fill(4.95, 0, [[73.4, -48.7], [72.2, -51.4], [82.3, -55], [93.4, -59.1], [93, -55.8], [84.2, -52.6]]);
     parapet([[74.6, 45.4], [84.1, 50.3], [77.4, 61.6], [69.6, 61.8]], 1.6, 6, 13.9, 13.5);
     // The sides of the ramp up to the gate.
     wall([[52.2, 23.4], [57.6, 10.4]], [12.9, 10.6], 7, 0.5);
@@ -113,16 +120,27 @@ translate([-60, 0, 0]) {
       translate([0, -0.2]) arch("round", 2.2, 1.95);
       arch("round", 1.7, 1.5);
     }
-    stand(GARDEN[2], GARDEN[3]) for (x = [2.4, 6.2]) translate([x, 0, 7.8]) slab(0.2, 0.05) difference() {
-      arch("round", x < 3 ? 3 : 2.3, x < 3 ? 3.2 : 3);
-      translate([0, -0.1]) arch("round", x < 3 ? 2.4 : 1.7, x < 3 ? 3 : 2.8);
+    stand(GARDEN[2], GARDEN[3]) for (x = [2.4, 6.2]) translate([x, 0, 7.6]) slab(0.2, 0.05) difference() {
+      arch("round", x < 3 ? 3.6 : 2.4, x < 3 ? 3.5 : 3.3);
+      translate([0, -0.1]) arch("round", x < 3 ? 3 : 1.8, x < 3 ? 3.3 : 3.1);
     }
   }
   material("shadow") {
     stand([80.2, 26.2], [90, 27.7]) for (x = [3, 8]) translate([x, 0.7, 3.4]) slab(0.1) arch("round", 1.7, 1.5);
-    stand(GARDEN[2], GARDEN[3]) translate([2.4, 2.4, 7.8]) slab(0.1) arch("round", 2.4, 2.9);
+    stand(GARDEN[2], GARDEN[3]) {
+      translate([2.4, 5.9, 7.6]) slab(0.1) arch("round", 3, 3.2);
+      translate([6.2, 0.5, 7.6]) slab(0.1) arch("round", 1.8, 3);
+    }
   }
-  material("timber") stand(GARDEN[2], GARDEN[3]) translate([6.2, 0.4, 7.8]) slab(0.1) arch("round", 1.7, 2.7);
+  // The other arch is glazed
+  material("timber") stand(GARDEN[2], GARDEN[3]) translate([6.2, 0.4, 7.6]) slab(0.08) {
+    difference() {
+      arch("round", 1.8, 3);
+      translate([0, -0.1]) arch("round", 1.6, 3);
+    }
+    for (x = [-0.35, 0.35]) translate([x - 0.035, 0]) square([0.07, 2.8]);
+    for (y = [0, 0.75, 2]) translate([-0.85, y]) square([1.7, 0.08]);
+  }
   material("black-iron") stand([80.2, 26.2], [90, 27.7]) for (x = [3, 8]) {
     for (i = [-3 : 3]) box([x + i * 0.22 - 0.02, 0.3, 3.4], [x + i * 0.22 + 0.02, 0.34, 4.7 - abs(i) * 0.05]);
     for (z = [3.8, 4.3]) box([x - 0.8, 0.3, z], [x + 0.8, 0.34, z + 0.04]);
@@ -132,4 +150,5 @@ translate([-60, 0, 0]) {
   bank([[50.5, -6.6], [60, -8.6], [75.3, -9.7]], 3, 14.6, 13.6);
   bank([[31.4, -34], [50.5, -6.6]], 3, 14.7, 13.6);
   bank([[20.6, -48.4], [31.4, -34]], 2.2, 11.8, 10.4);
+  turf(5, [[73.4, -48.6], [72.2, -51.3], [82.3, -54.9], [93.6, -59], [93.2, -55.6], [84.2, -52.6]]);
 }
