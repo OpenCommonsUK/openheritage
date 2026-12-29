@@ -202,5 +202,5 @@ def test_what_nobody_can_see_is_left_out(repo):
     repo.merge(3, repo.place / "a", "tidier", "## For its history page\n\nNothing, this is only tidier.")
     assert [entry["id"] for entry in repo.write(before, ["model"])["entries"]] == ["pull-1"]
     repo.merge(4, repo.shared, "redder", "## For its history page\n\nBrick is a warmer red.")
-    (rebuilt, _) = repo.write(before, ["model"])["entries"]
+    rebuilt, _ = repo.write(before, ["model"])["entries"]
     assert [each["title"] for each in rebuilt["because"]] == ["Brick is a warmer red."]
