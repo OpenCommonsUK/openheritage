@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "george-and-pilgrims",
+  "geometry": {"type": "Point", "coordinates": [-2.71733411, 51.14759801]},
+  "properties": {
+    "name": "George and Pilgrims",
+    "osm": "n715939570",
+    "wikidata": "Q1507597",
+    "building": "hotel",
+    "amenity": "pub",
+    "ele": 19.4,
+    "how": "Heights and width from the [laser survey](environment-agency-lidar). The front is from photographs taken [from the left](commons-68496718) and [from the right](commons-133983279).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back and the roof"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1345455"],
+    "start_date": "14XX",
+    "description": "This inn was built in the late 15th century for people who came to visit the abbey, and it is still a pub and hotel. Over the door are three carved panels, with the arms of the abbey and of Edward IV.",
+    "photos": ["commons-68496718", "commons-133983279", "commons-105471032", "commons-157292234"],
+    "view": {"center": [-2.71732603, 51.14761154], "zoom": 20.4, "pitch": 58, "bearing": 302}
+  },
+  "model": {"file": "george-and-pilgrims.scad", "turn": 14}
+}

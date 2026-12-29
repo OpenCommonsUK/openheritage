@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "viewpoint-table",
+  "geometry": {"type": "Point", "coordinates": [-2.698318, 51.14482572]},
+  "properties": {
+    "name": "Viewpoint table",
+    "building": "yes",
+    "ele": 157.5,
+    "how": "Drawn from [a photograph of the table](commons-139487750). Its size is judged against the tower in [this one](commons-116947416).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "The metal plate on this round table points to the places that you can see from the top of the Tor. On a clear day you can see Wells, the Mendip Hills and the Bristol Channel.",
+    "photos": ["commons-139487750", "commons-116947416", "commons-118839210", "commons-136912149"],
+    "view": {"center": [-2.69834068, 51.144813], "zoom": 20, "pitch": 62, "bearing": 60}
+  },
+  "model": {"file": "viewpoint-table.scad", "turn": 0}
+}

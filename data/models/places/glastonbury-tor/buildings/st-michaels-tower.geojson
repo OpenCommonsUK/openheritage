@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-michaels-tower",
+  "geometry": {"type": "Point", "coordinates": [-2.69872996, 51.14470906]},
+  "properties": {
+    "name": "St Michael's Tower",
+    "osm": "w124857982",
+    "wikidata": "Q105674688",
+    "building": "church",
+    "ele": 158.1,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The windows, niches and stonework are from photographs of [the west front](commons-115582384), [the south side](commons-118835861) and [the east side](commons-72738016).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side, which is drawn like [the south side](commons-118835861)"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1345475"],
+    "start_date": "13XX",
+    "description": "This tower is all that is left of the church on the top of the Tor. It was built in the 14th century, after the earthquake of 1275 brought down the church before it. Most of the church was pulled down after Glastonbury Abbey was closed in 1539. The tower has no roof or floors, so you can walk in and look up at the sky. The west front has niches for statues, and carvings over the door.",
+    "photos": ["commons-115582384", "commons-118835911", "commons-72738016", "commons-118835861", "commons-137144779", "commons-68496775"],
+    "view": {"center": [-2.69873943, 51.1447117], "zoom": 18.1, "pitch": 66, "bearing": 60}
+  },
+  "model": {"file": "st-michaels-tower.scad", "turn": 23}
+}

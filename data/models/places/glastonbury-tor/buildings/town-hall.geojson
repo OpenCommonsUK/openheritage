@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "town-hall",
+  "geometry": {"type": "Point", "coordinates": [-2.71767654, 51.14686214]},
+  "properties": {
+    "name": "Glastonbury Town Hall",
+    "osm": "w177011100",
+    "building": "townhall",
+    "amenity": "townhall",
+    "ele": 16.95,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The front is from photographs taken [from the left](commons-111794951) and [from the right](commons-170562180).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sides and back"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1057904"],
+    "start_date": "1814",
+    "description": "The Town Hall was built in 1814, next to the abbey's gatehouse. The front has a clock in its pediment and a terrace with steps at each end.",
+    "photos": ["commons-111794951", "commons-170562180"],
+    "view": {"center": [-2.7176574, 51.14685417], "zoom": 19, "pitch": 62, "bearing": 75}
+  },
+  "model": {"file": "town-hall.scad", "turn": -88}
+}

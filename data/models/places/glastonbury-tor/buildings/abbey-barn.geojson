@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-barn",
+  "geometry": {"type": "Point", "coordinates": [-2.71090743, 51.14408893]},
+  "properties": {
+    "name": "Abbey Barn",
+    "osm": "w132050752",
+    "wikidata": "Q7559906",
+    "building": "barn",
+    "ele": 31.4,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The doors, slits, buttresses and carving are from photographs of [the porch and west wall](commons-7394249), [the same side](commons-7394244) and [the end](commons-122395155).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The side and end that face away from the lawn"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1057953"],
+    "start_date": "13XX",
+    "description": "The abbey kept the crops from its farms in this 14th-century barn. The carvings on its gables show the symbols of the four evangelists. It is now part of the Somerset Rural Life Museum.",
+    "photos": ["commons-7394249", "commons-7394244", "commons-122395155", "commons-122398395", "commons-135766359"],
+    "view": {"center": [-2.71090987, 51.14408981], "zoom": 18.4, "pitch": 62, "bearing": 130}
+  },
+  "model": {"file": "abbey-barn.scad", "turn": 56.5}
+}
