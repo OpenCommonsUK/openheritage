@@ -49,8 +49,8 @@ export async function loadScene(opt, place, step) {
     grass.ready = () => map.triggerRepaint();
     scene.add(grass.group);
   }
-  // Draw it all once while the map is still far away. The graphics card has a lot to get ready the first time, and
-  // the map would stop for that just as it arrives.
+  // Draw it all once while the place is still loading, and the map may be far away. The graphics card has a lot to get ready
+  // the first time, and the map would stop for that just as it arrives, or as somebody first moves it.
   plants.rehearse();
   await new Promise((done) => {
     rehearsed = done;
