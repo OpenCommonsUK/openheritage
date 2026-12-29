@@ -4,6 +4,7 @@ import { contribute } from './contribute.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { RELOAD, siteFile, versioned } from './files.js';
+import { history } from './history.js';
 import { SITE, about, escaped, inScript, picture, position, schema } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
@@ -22,6 +23,7 @@ const DATA = {
   'guide.geojson': 'model',
   'plants.geojson': 'landscape',
   'credits.json': 'model',
+  'history.json': 'history',
   'buildings.glb': 'model',
   'former-buildings.glb': 'model',
 };
@@ -81,6 +83,10 @@ async function respond(request, env) {
   if (!rest) return page(request, env, slug, latest);
   if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
   const name = rest.slice(1);
+  if (name === 'history') {
+    const changes = latest.history && (await read(env, `${latest.history}/history.json`));
+    return changes ? words(history(changes, await bar())) : missing(env, url);
+  }
   if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
   if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
   // Every page has its data at the same address with .json after it.
@@ -165,7 +171,7 @@ async function sitemap(env, url) {
   const id = url.pathname.match(/^\/sitemap-place-(.+)\.xml$/)?.[1];
   if (!all.byId.get(id)?.modelled) return missing(env, url);
   const latest = await current(env, id);
-  return xml(placeSitemap(id, latest && (await read(env, `${latest.model}/pages.json`))));
+  return xml(placeSitemap(id, latest && (await read(env, `${latest.model}/pages.json`)), !!latest?.history));
 }
 
 // The places with a model that also have a picture of it for the front page, in site/img/places/.
@@ -190,13 +196,15 @@ const json = (value) =>
   Response.json(value, {
     headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*', link: describedBy(value.$schema) },
   });
-const schemaOf = (name) => (name.endsWith('.geojson') ? 'features' : name === 'credits.json' ? 'credits' : null);
+const schemaOf = (name) =>
+  name.endsWith('.geojson') ? 'features' : ['credits.json', 'history.json'].includes(name) ? name.split('.')[0] : null;
 
 // The folders that hold a place's files, and the version of each, or nothing if some haven't been sent.
 async function current(env, slug) {
   const latest = await read(env, `place/${slug}/latest.json`);
   if (!KINDS.every((kind) => latest?.[kind])) return null;
-  const folders = KINDS.map((kind) => [kind, `place/${slug}/${latest[kind]}`]);
+  // A place that was published before there were histories has none yet, and can still be shown.
+  const folders = [...KINDS, 'history'].filter((kind) => latest[kind]).map((kind) => [kind, `place/${slug}/${latest[kind]}`]);
   return { ...Object.fromEntries(folders), versions: latest.versions };
 }
 

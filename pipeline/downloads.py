@@ -10,6 +10,7 @@ import shutil
 
 import numpy as np
 
+from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
 from .place import DATA, guesses, organisations, place_list, read, read_package, sources_in
 
@@ -24,6 +25,7 @@ FILES = {
     "guide.geojson": "Gardens, avenues, lakes and views",
     "plants.geojson": "Every tree and plant, and how sure we are of each",
     "credits.json": "Sources, photographs and their licences",
+    "history.json": "Every change to the model, when it was made and by whom",
     "buildings.glb": "3D model of the buildings that stand today",
     "former-buildings.glb": "3D model of the buildings that are no longer there",
 }
@@ -56,7 +58,7 @@ def write_downloads(folder, place):
         (former if building.former else standing).append(feature)
     drawn = {osm for b in place.buildings for osm in b.outlines}
     standing += [_surveyed(osm, parts) for osm, parts in place.surveyed.items() if osm not in drawn]
-    guide = [_with_links(place, f["id"], f | {"properties": _known(f, guesses(f["properties"]))}) for f in place.guide]
+    guide = [_with_links(place, f["id"], f | {"properties": _known(place, f, guesses(f["properties"]))}) for f in place.guide]
     things |= {feature["id"]: feature for feature in guide}
     return [
         _write(folder / "place.json", about(place)),
@@ -241,11 +243,11 @@ def attribution(page):
 
 
 def _building(place, building):
-    properties = _known(building.feature, building.guessed)
+    properties = _known(place, building.feature, building.guessed)
     if building.parts:
-        properties["parts"] = [*building.parts.values()]
+        properties["parts"] = [facts_with_addresses(place, part) for part in building.parts.values()]
     if building.model or any(map(place.survey_of, building.outlines)):
-        properties |= {"how": building.tags.get("how", MEASURED.format(MAPS["osm"])), "model": building.id}
+        properties |= {"how": properties.get("how", MEASURED.format(MAPS["osm"])), "model": building.id}
     return {"type": "Feature", "id": building.slug, "geometry": outline(place, building), "properties": properties}
 
 
@@ -271,9 +273,11 @@ def _kind(name, plant):
     return {"kind": name, **names}
 
 
-def _known(feature, guessed):
+def _known(place, feature, guessed):
     """The facts about something, with short lists of what is a guess and of every source."""
-    return _public(feature["properties"]) | {"guessed": guessed, "sources": list(dict.fromkeys(sources_in(feature)))}
+    facts = _public(facts_with_addresses(place, feature["properties"]))
+    guessed = [with_addresses(place, guess) for guess in guessed]
+    return facts | {"guessed": guessed, "sources": list(dict.fromkeys(sources_in(feature)))}
 
 
 def _public(tags):

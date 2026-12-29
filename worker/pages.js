@@ -358,7 +358,7 @@ ${searchBox('Search places')}
 <form id="filters">
 ${menu('nation', 'All nations', all.nations)}
 ${menu('organisation', 'All organisations', all.organisations)}
-<p class="key"><span id="shown" role="status">${many(all.places.length)}</span><span><i class="dot modelled-dot"></i>3D model</span><span><i class="dot"></i>No model yet</span></p>
+<p class="key"><span id="shown" role="status">${many(all.places.length)}</span><span><i class="dot modelled-dot"></i>3D model</span><span><i class="dot pale-dot"></i>No model yet</span></p>
 </form>
 <section id="in3d"${modelled.length ? '' : ' hidden'}>
 <h2>Places in 3D</h2>

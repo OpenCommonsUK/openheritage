@@ -13,7 +13,7 @@
     "start_date": "1316",
     "ele": 15.7,
     "description": "This row of small timber-framed houses was built on the edge of the churchyard in 1316, and the rents paid for a priest to say Mass in the church. It is the oldest row of its kind left in York, and has some of the earliest jettied houses in England, whose upper floor hangs out over the street. Numbers 60 and 62, at the north end, were largely rebuilt in the late 1700s.",
-    "how": "The length, eaves, ridges and chimney are measured from the laser survey. The doors, windows, shopfront and dormers on the street, from 64 to 72, are measured in four photographs. The order and kinds of the windows at the back, and those of 60 and 62, are from the listing, and where each one is there is partly a guess.",
+    "how": "The length, eaves, ridges and chimney are measured from the laser survey. The doors, windows, shopfront and dormers on the street, from 64 to 72, are measured in four photographs, such as [this one from beside the gateway](commons-107216502). The order and kinds of the windows at the back, and those of 60 and 62, are from the listing, and where each one is there is partly a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

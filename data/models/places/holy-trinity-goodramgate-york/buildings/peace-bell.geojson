@@ -7,7 +7,7 @@
     "name": "Bell beside the porch",
     "ele": 16.1,
     "description": "A bell hung low in a wooden frame, with the words “Ring for Peace”.",
-    "how": "Its place, sizes and shape are drawn from one photograph. The bell is really green.",
+    "how": "Its place, sizes and shape are drawn from [one photograph](commons-144953384). The bell is really green.",
     "evidence": {
       "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "outline": {"basis": "guess", "note": "Sizes are judged from the porch beside it", "sources": ["wikimedia-commons"]},

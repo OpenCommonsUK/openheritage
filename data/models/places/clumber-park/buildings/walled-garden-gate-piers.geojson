@@ -8,7 +8,7 @@
     "osm": "w135476277",
     "barrier": "gate",
     "ele": 41.75,
-    "how": "Placed with the garden walls, which come from the laser scan. The pair at the north, in front of the glasshouse, are drawn from a photograph. The pair at the south are a guess, made to match.",
+    "how": "Placed with the garden walls, which come from the laser scan. The pair at the north, in front of the glasshouse, are drawn from [a photograph](commons-13602509). The pair at the south are a guess, made to match.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {"basis": "guess", "note": "Sizes"},

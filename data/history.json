@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "places": {
+    "clumber-park": {
+      "pull-1": {"title": "Clumber Park is the first place in OpenHeritage, with 17 of its buildings drawn, and Clumber House as it was"},
+      "pull-2": {"hidden": true},
+      "pull-5": {"hidden": true},
+      "pull-6": {"hidden": true},
+      "pull-13": {"hidden": true},
+      "pull-17": {"hidden": true},
+      "pull-19": {"hidden": true},
+      "pull-21": {"hidden": true},
+      "pull-23": {"hidden": true},
+      "pull-24": {"title": "All 18 buildings drawn again, with the west stables, Apleyhead Lodge and Carburton Lodges corrected"},
+      "pull-26": {"title": "Clumber House's chimneys are red brick instead of stone"},
+      "pull-28": {"title": "The markers for Clumber Lake and the pleasure ground are in the right places"},
+      "pull-29": {"title": "Everything moved about 2 metres, to where it really is"},
+      "pull-30": {"title": "Bare and evergreen trees match the evidence, and bare trees have branches of their own"},
+      "pull-37": {"title": "The Pleasure ground gateway stands across its path, with its iron gates and fences"},
+      "pull-55": {"title": "Seven buildings corrected against photographs and the laser survey, among them the Greek temple, the Grotto and the Duke's study"},
+      "pull-60": {"title": "Added the river, the weir, the cascade and Hardwick's estate houses"},
+      "pull-67": {"title": "Clumber House is drawn solid and in full colour when you look at the past"}
+    },
+    "giants-causeway": {"commit-b7773d0065f2": {"hidden": true}, "commit-f44719b214fe": {"hidden": true}},
+    "merkland-cross": {"pull-88": {"title": "The cross, its mound and its sign corrected from six more photographs"}}
+  }
+}

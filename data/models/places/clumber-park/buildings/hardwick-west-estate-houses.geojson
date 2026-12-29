@@ -10,7 +10,7 @@
     "building": "residential",
     "ele": 41.89,
     "description": "A pair of tall brick estate houses with steep slate roofs and two great chimneys.",
-    "how": "Walls and roofs come from the laser survey. The front is drawn from a photograph taken from across the green, so its small details are approximate. The left-hand half of the front, which trees hide, and the back are a guess.",
+    "how": "Walls and roofs come from the laser survey. The front is drawn from [a photograph taken from across the green](commons-107804718), so its small details are approximate. The left-hand half of the front, which trees hide, and the back are a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

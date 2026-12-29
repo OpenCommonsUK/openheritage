@@ -9,7 +9,7 @@
     "building": "ruins",
     "historic": "ice_house",
     "ele": 224.7,
-    "how": "The plan is from OpenStreetMap: a round drum about 6 m across with a small square room on its east side. Its shape is drawn from three photographs on Wikimedia Commons: a rough granite wall that leans in, a low dome, and a flat-topped room with one small opening. Heights are judged by eye against the slope, so they could be a metre out.",
+    "how": "The plan is from OpenStreetMap: a round drum about 6 m across with a small square room on its east side. Its shape is drawn from three photographs on Wikimedia Commons: a [rough granite wall that leans in, a low dome](commons-121633849), and a [flat-topped room with one small opening](commons-102737571). Heights are judged by eye against the slope, so they could be a metre out.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

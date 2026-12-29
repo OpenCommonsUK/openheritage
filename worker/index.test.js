@@ -264,10 +264,48 @@ test('the sources of the list have a page, which every page links to', async () 
   assert.ok(json.sources.length > 5 && json.attribution);
 });
 
+const changes = {
+  place: { id: 'a-place', name: 'A <Place>' },
+  entries: [
+    { id: 'rebuild-2026-12-29', kind: 'rebuild', date: '2026-12-29', title: 'Rebuilt', because: [{ title: 'Moss & lichen', url: 'https://x.example/2' }] },
+    {
+      id: 'pull-1',
+      kind: 'change',
+      date: '2026-12-28',
+      title: 'Drew the <script>',
+      by: 'someone',
+      url: 'https://x.example/1',
+      pictures: [1, 2, 3].map((n) => ({ title: `Picture ${n}`, url: `https://files.example/${n}.webp`, width: 1200, height: 675 })),
+    },
+  ],
+};
+
+test('a place has a page of every change to its model', async () => {
+  const files = { 'place/a-place/latest.json': { ...all, history: 'history' }, 'place/a-place/history/history.json': changes };
+  const text = await (await ask('/place/a-place/history', files)).text();
+  assert.match(text, /<title>How this model has changed, A &#60;Place&#62; - OpenHeritage</);
+  assert.match(text, /href="\/place\/a-place\/history\.json" title="JSON"/);
+  assert.match(text, /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/);
+  assert.match(text, /<a href="https:\/\/x\.example\/2">Moss &#38; lichen<\/a>/);
+  assert.match(text, /2 more pictures/);
+  assert.equal(text.match(/<img /g).length, 3);
+  const json = await ask('/place/a-place/history.json', files);
+  assert.match(json.headers.get('link'), /schema\/history\.json/);
+  assert.deepEqual(await json.json(), changes);
+});
+
+test('a place that was published before there were histories still has its map, and no history', async () => {
+  const files = { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
+  assert.equal((await ask('/place/a-place', files)).status, 200);
+  for (const path of ['/place/a-place/history', '/place/a-place/history.json', '/place/b-place/history'])
+    assert.equal((await ask(path, { ...listed, ...files })).status, 404, path);
+});
+
 test('the sitemaps list every page once, at the address it says is its own', async () => {
   const files = {
     ...listed,
-    'place/a-place/latest.json': all,
+    'place/a-place/latest.json': { ...all, history: 'history' },
+    'place/a-place/history/history.json': changes,
     'place/a-place/model/pages.json': page,
     'place/a-place/model/page.json': { sources: [], photos: {} },
   };
@@ -290,6 +328,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/organisation/b-trust',
     '/place',
     '/place/a-place',
+    '/place/a-place/history',
     '/place/a-place/sources',
     '/place/a-place/the-barn',
     '/place/a-place/walk/the-lake',
