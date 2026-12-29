@@ -37,6 +37,22 @@ for (i = [0 : 2]) let (long = norm(FRONT[i + 1] - FRONT[i])) stand(FRONT[i], FRO
   sash(long / 2, 3.6, 1.3, 2.3, "brown-brick");
   material(RED) box([0, -0.05, 7], [long, 0.05, 7.2]);
 }
+// The gap beside it is all red brick, and so is the narrow bay
+stand(FRONT[3], FRONT[4]) material(RED) box([0.02, -0.012, 0], [1.48, 0.05, 9.7]);
+stand(FRONT[5], FRONT[6]) material(RED) difference() {
+  box([0, -0.012, 0], [2.3, 0.05, 9.7]);
+  for (f = [UPPER, MIDDLE]) box([0.62, -1, f[0]], [1.68, 1, f[0] + f[1]]);
+}
+// The garden wall along the pavement, with ivy over it and an iron gate, and dark conifers inside
+material(BRICK) for (x = [[15.5, 26.5], [28.5, 37.6]]) box([x[0], -10.3, -0.8], [x[1], -10, 2]);
+material(RED) for (x = [26.3, 28.3]) box([x, -10.4, -0.8], [x + 0.4, -9.9, 2.5]);
+material("black-iron") for (x = [26.8 : 0.2 : 28.3]) box([x - 0.015, -10.17, -0.5], [x + 0.015, -10.13, 2.3]);
+material("deep-blue-paint") translate([24.6, -10.29, 1.3]) rotate([90, 0, 0]) cylinder(r = 0.25, h = 0.04, $fn = 20);
+material("hedge") {
+  for (i = [0 : 21]) let (x = 15.9 + i) if (x < 26 || x > 28.9) translate([x, -9.8, 2.1]) scale([0.75, 0.5, 0.55 + 0.2 * sin(i * 97)]) sphere(1, $fn = 7);
+  for (c = [[16.6, -7.6, 7.6], [18.3, -8, 9], [20.2, -7.8, 8.2]]) translate([c[0], c[1], 0])
+    turned([[0.5, -0.4], [1.25, 0.8], [1.1, c[2] * 0.4], [0.6, c[2] * 0.75], [0.02, c[2]]], 8);
+}
 // The narrow bay, with a stone tablet between its windows
 stand(FRONT[5], FRONT[6]) {
   bay(1.15, 1.05);

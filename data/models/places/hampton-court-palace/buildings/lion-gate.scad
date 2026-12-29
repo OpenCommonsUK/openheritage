@@ -56,7 +56,7 @@ module pier() {
     }
   }
   for (turn = [0, 180]) rotate(turn) translate([0, -PIER[1], 0]) face();
-  translate([0, 0, 8.5]) lion();
+  translate([0, 0, 8.5]) scale([1.15, 1.3, 1.35]) lion();
   // The wall sweeps down from the pier
   material("weathered-stone") translate([-PIER[0], 0.2, 0]) stand([0, 0], [1, 0]) slab(0.4)
     polygon([[0.05, -0.5], [0.05, 4.6], [-0.35, 4.6], for (a = [0 : 15 : 90]) [-0.35 - 1.9 * (1 - cos(a)), 4.4 - 1.3 * sin(a)], [-2.25, -0.5]]);
@@ -120,6 +120,8 @@ module lion() material(CARVED) {
     [0.52, -0.16, 1.17, 0.2], [0.2, 0.12, 0.8, 0.25], [0.2, -0.12, 0.8, 0.25]]) translate([k[0], k[1], k[2]]) sphere(k[3], $fn = 9);
   translate([0.68, 0, 1.06]) scale([0.22, 0.2, 0.22]) sphere(1, $fn = 10);
   translate([0.86, 0, 0.99]) scale([0.13, 0.13, 0.11]) sphere(1, $fn = 8);
+  for (a = [0 : 45 : 315]) translate([0.5, 0.36 * cos(a), 1.02 + 0.36 * sin(a)]) sphere(0.15, $fn = 6);      // the mane, in thick locks
+  for (y = [-0.09, 0.09]) translate([0.72, y * 1.7, 1.3]) sphere(0.07, $fn = 6);
   translate([-1.05, 0.3, 0.2]) scale([0.12, 0.35, 0.1]) sphere(1, $fn = 8);
 }
 

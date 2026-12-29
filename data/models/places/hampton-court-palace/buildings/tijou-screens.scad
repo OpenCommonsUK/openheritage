@@ -64,6 +64,7 @@ module panel() {
 module post() {
   h = POST / 2;
   material(IRON) {
+    slab(0.05) for (m = [0, 1], z = [0.5, 0.95, 1.5, 1.72]) mirror([m, 0]) translate([0.17, z]) rotate(z > 1.6 || z < 0.6 ? 0 : 180) curl(0.1, 0.035);
     for (x = [-h, h - 0.06]) box([x, -0.05, 0.15], [x + 0.06, 0.05, 2.45]);
     for (x = [-0.1, 0.07]) box([x, -0.02, 0.2], [x + 0.03, 0.02, 1.9]);
     for (z = [0.2, 1.2, 1.9]) box([-h, -0.04, z], [h, 0.04, z + 0.05]);
@@ -77,7 +78,7 @@ module post() {
   }
   material(GOLD) {
     slab(0.06) for (k = [[-0.16, 2.02, 25], [0.16, 2.02, -25], [0, 1.4, 0], [-0.22, 2.55, 40], [0.22, 2.55, -40]]) translate([k[0], k[1]]) rotate(k[2]) leaf_spray(0.26);
-    translate([0, 0, 2.7]) turned([[0.14, 0], [0.19, 0.12], [0.15, 0.24], [0.03, 0.32], [0.05, 0.4], [0, 0.46]], 6);     // a crown
+    translate([0, 0, 2.66]) scale([1.45, 1.45, 1.35]) turned([[0.14, 0], [0.19, 0.12], [0.15, 0.24], [0.03, 0.32], [0.05, 0.4], [0, 0.46]], 6);     // a crown
   }
 }
 // One curling leaf of beaten iron, `long` from its foot at 0 to its tip
