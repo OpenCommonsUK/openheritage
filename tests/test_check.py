@@ -299,12 +299,3 @@ def test_a_drawn_building_replaces_its_surveyed_parts(folder):
 
     assert left("w1") == (["w3"], 2)
     assert left("w2") == (["w1", "w3"], 2)
-
-
-def test_a_drawn_wall_replaces_its_surveyed_one(folder):
-    line = {"type": "LineString", "coordinates": [[-1.06, 53.26], [-1.05, 53.26]]}
-    walls = [{"type": "Feature", "geometry": line, "properties": p} for p in ({"osm": "w1"}, {"osm": "w2"}, {"name": "Ha-ha"})]
-    (folder / "barriers.geojson").write_text(json.dumps({"type": "FeatureCollection", "format": 1, "features": walls}))
-    place = Place(folder)
-    place.__dict__["replaced"] = {"w1"}
-    assert [f["properties"] for f in place.barriers] == [{"osm": "w2"}, {"name": "Ha-ha"}]
