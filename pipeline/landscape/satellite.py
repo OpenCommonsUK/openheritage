@@ -20,9 +20,12 @@ REMOTE = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MAX_RETRY": 4,
 
 
 def run(job):
-    """Writes satellite.npz, with `summer` (red, green, blue and infrared) and `summer-around` (red, green and blue)."""
+    """Writes satellite.npz, with `summer` (red, green, blue and infrared), `summer-around` (red, green and blue) and `summer-infrared`.
+
+    The last is for the surroundings too, where only infrared can tell a sea that is red with mud from a field.
+    """
     path = job.downloads / "satellite.npz"
-    if path.exists():
+    if path.exists() and f"{SEASONS[0]}-infrared" in np.load(path):
         print("  satellite.npz is already here")
         return
     scenes = job.settings.get("sentinel", {})
@@ -32,6 +35,7 @@ def run(job):
     for season in SEASONS:
         pictures[season] = (scenes[season], (RED, GREEN, BLUE, INFRARED), job.extent, NEAR)
         pictures[f"{season}-around"] = (scenes[season], (RED, GREEN, BLUE), grown(job.extent, AROUND), FAR)
+        pictures[f"{season}-infrared"] = (scenes[season], (INFRARED,), grown(job.extent, AROUND), FAR)
     with rasterio.Env(**REMOTE), ThreadPoolExecutor(12) as pool:
         waiting = {
             name: [pool.submit(_band, scene, band, job.grid.crs, box, size) for band in bands]

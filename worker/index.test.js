@@ -497,6 +497,35 @@ test('data that is not there says so in JSON', async () => {
   assert.match((await ask('/other', files)).headers.get('content-type'), /html/);
 });
 
+test('a page that is not there offers what its address seems to be about', async () => {
+  const offered = async (path, files = listed) => {
+    const answer = await ask(path, files);
+    assert.deepEqual([answer.status, answer.headers.get('cache-control')], [404, 'no-store'], path);
+    const text = await answer.text();
+    assert.match(text, /data-status="404"/);
+    assert.match(text, /content="noindex"/);
+    assert.match(text, /action="\/search"/);
+    const [, after = ''] = text.split('Were you looking for');
+    return [...after.split('</main>')[0].matchAll(/<b><a href="([^"]+)"/g)].map(([, href]) => href);
+  };
+  assert.equal((await offered('/place/bryn-castel'))[0], '/place/b-place'); // misspelt
+  assert.equal((await offered('/castell-y-bryn'))[0], '/place/b-place'); // its other name
+  assert.equal((await offered('/places/mill/map'))[0], '/place/c-place'); // part of its name
+  assert.equal((await offered('/place/b-place/barn'))[0], '/place/b-place');
+  assert.equal((await offered('/nations/wales'))[0], '/nation/wales');
+  assert.equal((await offered('/organisations/b-trust'))[0], '/organisation/b-trust');
+  assert.deepEqual(await offered('/%E0%A4%A'), []); // not a real address
+  assert.deepEqual(await offered('/wp-admin'), []);
+  assert.match(await (await ask('/wp-admin', listed)).text(), /Places in 3D[^]*href="\/place\/a-place"/);
+  assert.deepEqual(await offered('/anything', {}), []); // nothing has been published
+  assert.doesNotMatch(await (await ask('/%3Cscript%3Ealert(1)', listed)).text(), /alert/);
+});
+
+test('a file that is not there gets a short answer', async () => {
+  for (const path of ['/wp-login.php', '/place/a-place/photo/8.webp', '/v/0123456789ab/js/main.js'])
+    assert.equal(await (await ask(path, listed)).text(), 'Not found\n');
+});
+
 test('only what is under places/ can be read', async () => {
   assert.equal((await ask('/published.json', { 'published.json': {} })).status, 404);
   assert.equal((await ask('/places/../published.json', { 'published.json': {} })).status, 404);

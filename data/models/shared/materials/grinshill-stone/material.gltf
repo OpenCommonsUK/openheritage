@@ -3,7 +3,7 @@
   "materials": [
     {
       "name": "grinshill-stone",
-      "pbrMetallicRoughness": {"baseColorFactor": [0.4621, 0.3564, 0.2542, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "pbrMetallicRoughness": {"baseColorFactor": [0.552, 0.4233, 0.2623, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
       "extras": {
         "description": "Smooth, greyish brown sandstone in large blocks, weathered, such as Grinshill stone",
         "paint": "grinshill",

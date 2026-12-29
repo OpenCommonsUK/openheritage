@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "dark-slate",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.115, 0.117, 0.122, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Dark grey roof slates, small and close in colour", "paint": "darkslate", "metres_per_repeat": [4, 4]}
+    }
+  ]
+}

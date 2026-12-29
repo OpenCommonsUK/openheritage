@@ -86,6 +86,46 @@ export function search({ places }, query) {
   return found.sort((a, b) => a[0] - b[0]).map(([, place]) => place); // the places are in order of name already
 }
 
+const SIMILAR = 0.65; // how much of two names has to be the same, from 0 to 1, for one to be a misspelling of the other
+const spelt = new WeakMap(); // the names of each thing, ready to be compared
+const pairs = (text) => {
+  const padded = ` ${text} `;
+  return new Set(Array.from({ length: padded.length - 1 }, (_, i) => padded.slice(i, i + 2)));
+};
+
+// What somebody may have wanted from an address that has nothing at it: the nations, organisations and places that are named in it
+// or have almost the same name, best first. The words in the middle of our own addresses are left out.
+export function near({ places, nations, organisations }, path, most) {
+  const parts = path
+    .slice(0, 200)
+    .split('/')
+    .filter((part) => !/^(places?|nations?|organisations?|walk|3d|)$/.test(part))
+    .map((part) => plain(part.replace(/%20|\.html?$/g, ' ')))
+    .filter((part) => part.length > 2)
+    .slice(-3);
+  const scored = (one) => {
+    if (!spelt.has(one)) {
+      const names = [one.id, one.name, ...otherNames(one).map(([, name]) => name)].map(plain);
+      spelt.set(one, [...new Set(names)].map((name) => [` ${name} `, pairs(name)]));
+    }
+    return Math.max(0, ...parts.flatMap((part) => spelt.get(one).map(([name, has]) => alike(part, name, has))));
+  };
+  return [...nations, ...organisations, ...places]
+    .map((one) => [scored(one), one])
+    .filter(([score]) => score >= SIMILAR)
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, most)
+    .map(([, one]) => one);
+}
+
+function alike(part, name, has) {
+  const wanted = pairs(part);
+  let same = 0;
+  for (const pair of wanted) if (has.has(pair)) same++;
+  const score = (2 * same) / (wanted.size + has.size);
+  return part.split(' ').every((word) => name.includes(` ${word} `)) ? Math.max(score, SIMILAR) : score;
+}
+
 function wordsOf(place) {
   const names = [place.name, ...otherNames(place).map(([, name]) => name)].map((name) => ` ${plain(name)}`);
   const said = [place.council, place.country, place.period, ...place.operator, ...(place.tags || []), ...(place.listing || [])];
