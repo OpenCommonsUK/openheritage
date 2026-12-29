@@ -127,3 +127,23 @@ def test_a_survey_that_stops_out_at_sea_goes_on_as_sea():
     survey = np.full((40, 2000), np.nan, "f4")
     survey[:, :500], survey[:, 500:1000] = 60, -2
     assert np.allclose(filled(survey)[:, 1000:], -2, atol=0.1)
+
+
+@pytest.mark.parametrize("shore", [15, 125, 250], ids=["an island", "a coast", "inland"])
+def test_the_sea_does_not_change_the_colour_of_the_country(shore):
+    """Around Cromwell's Castle, which is nearly all sea, it turned the whole country red."""
+    land = np.zeros((250, 250), bool)
+    land[:, :shore] = land[:shore] = True
+    satellite, country = (
+        np.where(land, *(np.array(colour, "f4")[:, None, None] for colour in colours))
+        for colours in (((0.40, 0.44, 0.32), (0.22, 0.26, 0.24)), ((0.38, 0.40, 0.30), (0.06, 0.17, 0.23)))
+    )
+    wanted = np.array([0.40 / 0.38, 0.44 / 0.40, 0.32 / 0.30]) ** 0.92
+    assert tiles.likeness(satellite, country, land) == pytest.approx(wanted, rel=1e-3)
+
+
+def test_without_enough_land_the_country_keeps_its_colours():
+    land = np.zeros((250, 250), bool)
+    land[100:104, 100:104] = True
+    grey = np.full((3, 250, 250), 0.5, "f4")
+    assert tiles.likeness(grey, grey * 0.5, land).tolist() == [1, 1, 1]
