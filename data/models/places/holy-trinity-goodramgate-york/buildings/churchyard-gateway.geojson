@@ -27,5 +27,5 @@
     "view": {"center": [-1.08024059, 53.96078148], "zoom": 21.29, "pitch": 84, "bearing": -72},
     "photos": ["commons-120231394"]
   },
-  "model": {"file": "churchyard-gateway.scad", "turn": 71}
+  "model": {"file": "churchyard-gateway.scad", "turn": 62}
 }

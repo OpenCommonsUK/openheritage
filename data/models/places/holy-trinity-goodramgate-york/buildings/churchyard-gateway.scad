@@ -3,43 +3,43 @@ use <openheritage-1.scad>
 // The gateway from Goodramgate. It stands between the shop at 74 and Lady Row, across the path to the church.
 // The street front faces minus y, and the path runs through along y. Zero is the pavement under the arch.
 //
-// The top is 4 m up, from the laser survey. Everything else is read from a photograph taken from straight in front,
+// The top is 4.1 m up, from the laser survey. Everything else is read from a photograph taken from straight in front,
 // scaled to that height, and is right to about 0.1 m.
 
 HALF = 1.38;             // from the middle to the house on each side
 THICK = 0.55;
 BRICK = "brick";
 STONE = "weathered-stone";
-GATE = 1.56;             // the width of the arch
-SPRING = 2.04;
+GATE = 1.64;             // the width of the arch
+SPRING = 2.12;
 ARCH = SPRING + GATE / 2;
-CORNICE = 3.3;          // under the pediment
-TOP = 3.95;
+CORNICE = 3.42;          // under the pediment
+TOP = 4.1;
 PIER = 1.13;             // the middle of each pilaster
 FRONT = -THICK / 2;
 
 module both() { children(); mirror([1, 0, 0]) children(); }
 
 openings() {
-  material(BRICK) translate([0, FRONT, 0]) slab(THICK) polygon([[-HALF, -0.6], [HALF, -0.6], [HALF, 3.38], [0.8, 3.38], [0, TOP - 0.1], [-0.8, 3.38], [-HALF, 3.38]]);
+  material(BRICK) translate([0, FRONT, 0]) slab(THICK) polygon([[-HALF - 0.3, -0.6], [HALF, -0.6], [HALF, 3.50], [0.8, 3.50], [0, TOP - 0.1], [-0.8, 3.50], [-HALF - 0.3, 3.50]]);
   translate([0, FRONT, -0.6]) opening("round", GATE, ARCH + 0.6, depth = 2, sides = BRICK);
 }
 // The arch, of two rings of brick on edge
 material("brick-lintel") translate([0, FRONT, SPRING]) slab(0.1, 0.03) intersection() {
-  difference() { circle(GATE / 2 + 0.24, $fn = 40); circle(GATE / 2, $fn = 40); }
+  difference() { circle(GATE / 2 + 0.21, $fn = 40); circle(GATE / 2, $fn = 40); }
   translate([-2, 0]) square([4, 2]);
 }
 both() {
-  material(BRICK) box([PIER - 0.18, FRONT - 0.12, -0.6], [PIER + 0.18, FRONT + 0.1, 3.18]);
+  material(BRICK) box([PIER - 0.18, FRONT - 0.12, -0.6], [PIER + 0.18, FRONT + 0.1, 3.30]);
   material(STONE) {
     // the foot of the pilaster, in two steps
     box([PIER - 0.27, FRONT - 0.21, -0.6], [HALF, FRONT + 0.1, 0.12]);
     box([PIER - 0.23, FRONT - 0.17, 0.1], [HALF, FRONT + 0.1, 0.2]);
     // its moulded head, where a finial stood
-    box([PIER - 0.2, FRONT - 0.15, 3.16], [HALF, FRONT + 0.1, 3.28]);
-    box([PIER - 0.25, FRONT - 0.21, 3.28], [HALF, FRONT + THICK + 0.05, 3.40]);
-    box([PIER - 0.3, FRONT - 0.27, 3.40], [HALF, FRONT + THICK + 0.05, 3.50]);
-    box([PIER - 0.14, FRONT - 0.02, 3.50], [PIER + 0.14, FRONT + 0.26, 3.62]);
+    box([PIER - 0.2, FRONT - 0.15, 3.28], [HALF, FRONT + 0.1, 3.40]);
+    box([PIER - 0.25, FRONT - 0.21, 3.40], [HALF, FRONT + THICK + 0.05, 3.52]);
+    box([PIER - 0.3, FRONT - 0.27, 3.52], [HALF, FRONT + THICK + 0.05, 3.62]);
+    box([PIER - 0.14, FRONT - 0.02, 3.62], [PIER + 0.14, FRONT + 0.26, 3.74]);
     // the stone that the arch springs from
     box([GATE / 2 - 0.05, FRONT - 0.09, SPRING - 0.13], [GATE / 2 + 0.17, FRONT + THICK, SPRING]);
   }
