@@ -11,9 +11,9 @@ BOTTOM = 3.2;
 TOP = 23.6 - SEA;
 ROOM = 4.9;        // radius of the round room
 ROOM_AT = 8.6;     // height of its middle
-SIZE = 0.68;       // length of one side of a cell
+SIZE = 0.72;       // length of one side of a cell
 LOW = 0.62;        // the cells are pressed flat, so that the layers show
-ROD = 0.036;
+ROD = 0.04;
 GAP = 0.032;
 METAL = "aluminium";
 
@@ -27,12 +27,12 @@ ROWS = floor((TOP - BOTTOM) / (SIZE * 1.5 * LOW));
 module thin(a, b) { d = b - a; translate(a + d * GAP / norm(d)) rotate([0, acos(d[2] / norm(d)), atan2(d[1], d[0])]) cylinder(d = ROD * 1.5, h = norm(d) - 2 * GAP, $fn = 3); }
 module rod(a, b, y) { m = (a + b) / 2; if (norm([m[0], y, (m[2] - ROOM_AT) * 0.85]) > ROOM) thin(a, b); }
 function flat(c, r) = let (n = node(c, r, 30)) [n[0], n[2] - BOTTOM - 6.6, n[1] * 0.3];
-module mesh(k, y) translate([0, y, 0]) for (r = [0 : ROWS], c = [0 : COLUMNS]) {
+module mesh(k, y, rows = ROWS) translate([0, y, 0]) for (r = [0 : rows], c = [0 : COLUMNS]) {
   if (c < COLUMNS) rod(node(c, r, k), node(c + 1, r, k), y);
-  if (r < ROWS && (c + r) % 2 == 0) rod(node(c, r, k), node(c, r + 1, k), y);
+  if (r < rows && (c + r) % 2 == 0) rod(node(c, r, k), node(c, r + 1, k), y);
 }
 material(METAL) {
-  for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 10, -HALF + 1.7); }
+  for (a = [0 : 3]) rotate(a * 90) { mesh(a, -HALF + 0.1); mesh(a + 10, -HALF + 1.7); mesh(a + 20, -HALF + 0.9, 4); }
   // the mesh under the floor, lying flat
   for (r = [0 : 13], c = [0 : COLUMNS]) translate([0, 0, BOTTOM + 0.05]) {
     if (c < COLUMNS) thin(flat(c, r), flat(c + 1, r));
@@ -44,7 +44,10 @@ material(METAL) {
 }
 
 // Black posts and chains line the way in from Ginkgo Lane
-material("black-iron") for (s = [-1, 1], i = [0 : 6]) translate([-0.4 + s * 1.9, -26 + i * 2, 0]) {
+material("black-iron") for (s = [-1, 1], i = [0 : 6]) translate([-0.4 + s * 1.7, -26 + i * 2, 0.25]) {
   translate([0, 0, -0.5]) cylinder(d = 0.07, h = 1.35, $fn = 8);
   if (i < 6) for (k = [0 : 3]) let (z = [0.75, 0.58, 0.52, 0.58, 0.75]) bar([0, k * 0.5, z[k]], [0, k * 0.5 + 0.5, z[k + 1]], 0.025);
 }
+// The way in is a straight gravel path. The laser gives its height
+WAY = [[-31, 6.98], [-26, 6.9], [-23, 6.88], [-19, 6.93], [-16, 7.0], [-11, 7.0], [-8, 6.93], [-5, 6.75], [2, 6.75]];
+material("concrete") for (i = [0 : len(WAY) - 2]) hull() for (w = [WAY[i], WAY[i + 1]]) translate([-1.9, w[0], w[1] - SEA - 0.25]) cube([3, 0.01, 0.31]);
