@@ -4,6 +4,7 @@
   "core": [277750, 377150, 278750, 378100],
   "origin": [278300, 377500],
   "extent": [277200, 376700, 279100, 378500],
+  "sea": 0.8,
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate"},
   "view": {"center": [-3.825644, 53.280109], "zoom": 16.4, "pitch": 60, "bearing": -20},

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-3.82888739, 53.28067651]},
+  "properties": {
+    "name": "Church of St Mary and All Saints",
+    "group": "Town",
+    "osm": "w52468010",
+    "listing": ["Cadw 3353"],
+    "building": "church",
+    "ele": 12.6,
+    "description": "This was the church of Aberconwy Abbey, whose monks Edward I moved up the valley to make room for his town. Parts of the abbey's walls are still in it, and the tower was added when it became the parish church.",
+    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The doors and windows are from the description in [the list of historic buildings](cadw-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "The sizes of the windows", "sources": ["cadw-list"]}
+    }
+  },
+  "model": {"file": "church.scad", "turn": 16.5}
+}

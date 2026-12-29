@@ -2,54 +2,22 @@
   "type": "Feature",
   "format": 2,
   "id": "west-barbican",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82638703,
-      53.28008105
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82638703, 53.28008105]},
   "properties": {
     "name": "West barbican",
     "group": "Conwy Castle",
     "osm": "w151089647;w205113982",
-    "listing": [
-      "Cadw 3250"
-    ],
+    "listing": ["Cadw 3250"],
     "historic": "castle",
     "ele": 26,
     "description": "Anyone who came from the town had to climb a ramp, cross a drawbridge and turn through this narrow outer court before they reached the castle's gate, with archers above them all the way.",
     "how": "The walls and turrets are measured from the [laser survey](welsh-lidar).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "How the gate looks",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "How the gate looks", "sources": ["cadw-list"]}
     }
   },
-  "model": {
-    "file": "west-barbican.scad",
-    "turn": 0
-  }
+  "model": {"file": "west-barbican.scad", "turn": 0}
 }

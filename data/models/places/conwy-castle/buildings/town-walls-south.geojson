@@ -2,53 +2,21 @@
   "type": "Feature",
   "format": 2,
   "id": "town-walls-south",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82833477,
-      53.27992354
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82833477, 53.27992354]},
   "properties": {
     "name": "Town walls, from the castle to the Upper Gate",
     "group": "Town walls",
-    "listing": [
-      "Cadw 3233"
-    ],
+    "listing": ["Cadw 3233"],
     "historic": "citywalls",
     "ele": 16,
     "description": "Edward I's builders put these walls round the town in the same few years as the castle, from 1283 to 1287. This side climbs from the castle, past the Mill Gate, to the Upper Gate. The railway passes through it under an arch made in the 1840s to look as if it belonged.",
     "how": "The line of the wall is from [OpenStreetMap](openstreetmap). The heights and the towers are measured from the [laser survey](welsh-lidar).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "Where the slits are, and the sizes of the arches",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "Where the slits are, and the sizes of the arches", "sources": ["cadw-list"]}
     }
   },
-  "model": {
-    "file": "town-walls-south.scad",
-    "turn": 0
-  }
+  "model": {"file": "town-walls-south.scad", "turn": 0}
 }

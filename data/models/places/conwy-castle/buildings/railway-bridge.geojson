@@ -2,62 +2,24 @@
   "type": "Feature",
   "format": 2,
   "id": "railway-bridge",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82378355,
-      53.280233
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82378355, 53.280233]},
   "properties": {
     "name": "Conwy Railway Bridge",
     "group": "Bridges",
     "osm": "w151090943;w151156471;w240020712;w240020713;w240020729;w240020731;w240020733;w240020735;w240020745;w240020748;w240027102;w240027122;w240027135",
-    "listing": [
-      "Cadw 3236"
-    ],
+    "listing": ["Cadw 3236"],
     "bridge": "yes",
     "start_date": "1849",
     "ele": 10,
     "description": "Trains run inside two long iron tubes, a new idea of Robert Stephenson's that he used again on a larger scale at the Menai Strait. The towers were made to look like part of the castle.",
     "how": "The towers and the tops of the tubes are measured from the [laser survey](welsh-lidar). The openings and the carving are from [the list of historic buildings](cadw-list).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "guess",
-        "note": "The undersides of the tubes",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "The sizes of the arches and slits",
-        "sources": [
-          "cadw-list"
-        ]
-      },
-      "start_date": {
-        "basis": "recorded",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "guess", "note": "The undersides of the tubes", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "The sizes of the arches and slits", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
     }
   },
-  "model": {
-    "file": "railway-bridge.scad",
-    "turn": 26.44
-  }
+  "model": {"file": "railway-bridge.scad", "turn": 26.44}
 }

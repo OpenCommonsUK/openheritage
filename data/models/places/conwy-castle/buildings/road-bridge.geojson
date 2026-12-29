@@ -2,13 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "road-bridge",
-  "geometry": {
-    "type": "Point",
-    "coordinates": [
-      -3.82398288,
-      53.28075074
-    ]
-  },
+  "geometry": {"type": "Point", "coordinates": [-3.82398288, 53.28075074]},
   "properties": {
     "name": "Conwy road bridge",
     "group": "Bridges",
@@ -19,41 +13,12 @@
     "description": "This bridge took over the traffic from the suspension bridge in 1958. Part of the town wall was taken down to make way for its road.",
     "how": "The road is measured from the [laser survey](welsh-lidar).",
     "evidence": {
-      "position": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "outline": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "heights": {
-        "basis": "measured",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "details": {
-        "basis": "guess",
-        "note": "The arch, the piers and the railings",
-        "sources": [
-          "welsh-lidar"
-        ]
-      },
-      "start_date": {
-        "basis": "recorded",
-        "sources": [
-          "cadw-list"
-        ]
-      }
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "The arch, the piers and the railings", "sources": ["welsh-lidar"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
     }
   },
-  "model": {
-    "file": "road-bridge.scad",
-    "turn": 18.18
-  }
+  "model": {"file": "road-bridge.scad", "turn": 18.18}
 }
