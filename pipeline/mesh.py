@@ -37,6 +37,8 @@ class Mesh:
         self.block = 0
         self.door = False  # the next long wall with windows gets a door
         self.plain = False  # draw only what shows from a distance: flat windows, and no sills, gutters or chimney shoulders
+        self.looks = {}  # the material to draw in place of another, where a place has a stone of its own
+        self.stack = "brick"  # what chimneys are built of, unless they say
         self.frame(*origin, 0.0, 0.0)
 
     # Where things go
@@ -72,7 +74,7 @@ class Mesh:
         for i in range(1, len(p) - 1):
             self.points += [world[0], world[i], world[i + 1]]
             self.uvs += [uv[0], uv[i], uv[i + 1]]
-            self.materials.append(self.material_index[material])
+            self.materials.append(self.material_index[self.looks.get(material, material)])
             self.features.append(len(self.ids) - 1)
 
     def sheet(self, outlines, at, material, uv=None):
@@ -404,8 +406,8 @@ class Mesh:
         if cap:
             self.face([(x + r1 * c[i], y + r1 * s[i], z1) for i in range(sides)], cap)
 
-    def chimney(self, x, y, z0, z1, half_x=0.45, half_y=0.35, material="brick", pots=2):
-        w, d = half_x, half_y
+    def chimney(self, x, y, z0, z1, half_x=0.45, half_y=0.35, material=None, pots=2):
+        w, d, material = half_x, half_y, material or self.stack
         if self.plain:
             self.box(x - w, y - d, x + w, y + d, z0, z1, material, "shadow")
             for i in range(pots):

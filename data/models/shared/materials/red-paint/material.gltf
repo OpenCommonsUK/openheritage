@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "red-paint",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3663, 0.0212, 0.0137, 1], "metallicFactor": 0, "roughnessFactor": 0.6},
+      "extras": {"description": "Red paint, for doors and carved arms", "paint": "redpaint", "metres_per_repeat": [2, 2]}
+    }
+  ]
+}

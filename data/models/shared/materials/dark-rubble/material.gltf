@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "dark-rubble",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2542, 0.2195, 0.1683, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall",
+        "paint": "darkrubble",
+        "metres_per_repeat": [3.2, 3.2]
+      }
+    }
+  ]
+}

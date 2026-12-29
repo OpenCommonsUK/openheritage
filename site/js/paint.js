@@ -43,6 +43,37 @@ function ashlar(g, n, base, rows, per, line = 0.86) {
       g.fillRect((c + (r % 2) * 0.5) * w + 1, r * h + 1, w - 1.5, h - 1.5);
     }
 }
+// Rubble: rough stones of all sizes in uneven courses, with wide pale joints. Its rows and edges meet, so that it repeats.
+function rubble(g, n, cols, mortar, rows, per) {
+  g.fillStyle = mortar;
+  g.fillRect(0, 0, n, n);
+  const cuts = (parts) => {
+    const wide = Array.from({ length: parts }, () => 0.6 + rnd() * 0.8);
+    const all = wide.reduce((a, b) => a + b);
+    return wide.map((w) => (w / all) * n);
+  };
+  let y = 0;
+  for (const h of cuts(rows)) {
+    let x = rnd() * n;
+    for (const w of cuts(per)) {
+      g.fillStyle = shade(cols[(rnd() * cols.length) | 0], 0.86 + rnd() * 0.24);
+      const [a, b, c, d] = [0, 0, 0, 0].map(() => rnd() * h * 0.22);
+      for (const left of [x, x - n]) {
+        g.beginPath();
+        g.moveTo(left + 1.2 + a, y + 1);
+        g.lineTo(left + w - 1.2 - b, y + 1 + b * 0.4);
+        g.lineTo(left + w - 1, y + h - 1 - c);
+        g.lineTo(left + w - 1.5 - c, y + h - 1);
+        g.lineTo(left + 1 + d, y + h - 1 - d * 0.3);
+        g.lineTo(left + 1, y + 1 + a);
+        g.fill();
+      }
+      x = (x + w) % n;
+    }
+    y += h;
+  }
+  speckle(g, n, 1, 0.1);
+}
 function slates(g, n, base, rows, per) {
   const h = n / rows,
     w = n / per;
@@ -219,6 +250,19 @@ function tracery(g, n, lights) {
     foil(n * 0.73, n * 0.3, n * 0.075);
   } else foil(n * 0.5, n * 0.17, n * 0.12);
 }
+// One colour with a scatter of soft specks in others.
+const plain = (g, n, colour, specks, count = 700) => {
+  g.fillStyle = colour;
+  g.fillRect(0, 0, n, n);
+  for (let i = 0; i < count; i++) {
+    g.globalAlpha = 0.25;
+    g.fillStyle = specks[i % specks.length];
+    const size = 1 + rnd() * (count > 2000 ? 2 : 5);
+    g.fillRect(rnd() * n, rnd() * n, size, size);
+  }
+  g.globalAlpha = 1;
+};
+
 const P = {
   // [metres per repeat across, up] or 'bay' when the mesh supplies whole window bays
   brick: [2.7, 1.8, (g, n) => bricks(g, n, ['#a4573d', '#94492f', '#ae6547', '#8b4a36', '#a55c40'], '#a08c7a', 24, 12)],
@@ -569,6 +613,18 @@ const P = {
   ],
   oldstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#c2b89e', 9, 4)],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
+  darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a19580', 9, 4, 0.8)],
+  darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#8f8778', '#7c766b', '#a29580', '#6e6a62', '#aa997f'], '#9a917f', 15, 8)],
+  bronze: [2, 2, (g, n) => plain(g, n, '#4d4a3a', ['#5f6650', '#3b382d'])],
+  gold: [2, 2, (g, n) => plain(g, n, '#b8933f', ['#cda850', '#a07c30'])],
+  warmrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a5875f', '#94764f', '#b3966c', '#8a7258', '#ae8a62'], '#b39c78', 18, 7)],
+  redpaint: [2, 2, (g, n) => plain(g, n, '#a3281f', ['#b23a30', '#8f221b'])],
+  pinkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#a39382', '#ab998a', '#978a7c', '#9d9080', '#b0a18f'], '#b3a290', 20, 7)],
+  verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
+  turquoise: [2, 2, (g, n) => plain(g, n, '#4f9c94', ['#63b0a6', '#3f857f'])],
+  goldenstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a8875f', 9, 4, 0.85)],
+  sootystone: [3.2, 3.2, (g, n) => ashlar(g, n, '#5a554c', 9, 4, 0.8)],
+  pinkgranite: [2.4, 2.4, (g, n) => plain(g, n, '#a77f74', ['#c39c8f', '#7d5e57', '#8f6d64'], 5000)],
   oldwin: [
     'bay',
     0,
