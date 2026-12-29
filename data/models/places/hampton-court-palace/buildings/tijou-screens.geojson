@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tijou-screens",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.33759879,
+      51.4011397
+    ]
+  },
+  "properties": {
+    "name": "Tijou Screens",
+    "group": "Gardens",
+    "ele": 7.15,
+    "description": "Draft",
+    "how": "x",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Draft",
+        "sources": [
+          "rchme-middlesex-1937"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "tijou-screens.scad",
+    "turn": -8.3
+  }
+}

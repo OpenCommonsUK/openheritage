@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lion-gate",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.33709702,
+      51.40634472
+    ]
+  },
+  "properties": {
+    "name": "Lion Gate",
+    "group": "Buildings",
+    "ele": 10.6,
+    "description": "Draft",
+    "how": "x",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Draft",
+        "sources": [
+          "rchme-middlesex-1937"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "lion-gate.scad",
+    "turn": -7.8
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "flowerpot-gate",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.33536413,
+      51.40635339
+    ]
+  },
+  "properties": {
+    "name": "Flowerpot Gate",
+    "group": "Buildings",
+    "ele": 9.4,
+    "description": "Draft",
+    "how": "x",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Draft",
+        "sources": [
+          "rchme-middlesex-1937"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "flowerpot-gate.scad",
+    "turn": -9.6
+  }
+}

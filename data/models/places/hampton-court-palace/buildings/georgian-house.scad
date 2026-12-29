@@ -5,7 +5,8 @@ use <openheritage-1.scad>
 // Metres. x runs east and y north. The plan, the ring of hipped roofs round two wells and the chimneys are measured from the laser
 // survey of 2017. The windows are estimates.
 
-BRICK = "brick";
+BRICK = "old-brick";
+DRESSING = "brick";
 TILE = "brown-clay-tile";
 WEST = -13.6; EAST = 10.5; SOUTH = -11.7; NORTH = 5;
 EAVES = 7.9;
@@ -31,5 +32,5 @@ for (s = [[-10.7, -5.1], [7.1, -4.5]]) material(BRICK) box([s[0] - 0.8, s[1] - 0
 // A row of `n` openings along the wall from `from` to `to`. `at` is the height of the sill.
 module row(from, to, n, at, wide, high, fill = "sash-window", margin = 0) stand(from, to) {
   step = (norm(to - from) - 2 * margin) / n;
-  for (i = [0 : n - 1]) translate([margin + (i + 0.5) * step, 0, at]) opening("flat", wide, high, 0.12, fill, BRICK);
+  for (i = [0 : n - 1]) translate([margin + (i + 0.5) * step, 0, at]) opening("flat", wide, high, 0.1, fill, "white-paint", DRESSING, 0.22, 0.01);
 }

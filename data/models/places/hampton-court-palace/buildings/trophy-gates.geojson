@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "trophy-gates",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.34141635,
+      51.40457182
+    ]
+  },
+  "properties": {
+    "name": "Trophy Gates",
+    "group": "Buildings",
+    "ele": 9.05,
+    "description": "Draft",
+    "how": "x",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Draft",
+        "sources": [
+          "rchme-middlesex-1937"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "trophy-gates.scad",
+    "turn": 55.4
+  }
+}

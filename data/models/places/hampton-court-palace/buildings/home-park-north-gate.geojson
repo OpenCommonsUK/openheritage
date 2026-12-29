@@ -1,0 +1,50 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "home-park-north-gate",
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      -0.33348618,
+      51.40389977
+    ]
+  },
+  "properties": {
+    "name": "North gate to Home Park",
+    "group": "Gardens",
+    "ele": 9.6,
+    "description": "Draft",
+    "how": "x",
+    "evidence": {
+      "position": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "outline": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": [
+          "environment-agency-lidar"
+        ]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Draft",
+        "sources": [
+          "rchme-middlesex-1937"
+        ]
+      }
+    }
+  },
+  "model": {
+    "file": "home-park-north-gate.scad",
+    "turn": -8.6
+  }
+}
