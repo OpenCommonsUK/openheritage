@@ -43,6 +43,6 @@ These are in [guide.geojson](guide.geojson).
 - The King's Knot (`kings-knot`)
 - Ladies' Rock (`ladies-rock`)
 
-Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): castle-rock, back-walk-crag.
+Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): castle-rock, castle-rock-east, back-walk-crag, ladies-rock-crag.
 
 Another 984 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

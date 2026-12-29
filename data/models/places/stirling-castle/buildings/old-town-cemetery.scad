@@ -240,7 +240,7 @@ module monument(h, kind) {
   }
 }
 // Three kinds of stone, so that a row isn't all of one colour
-LOOKS = ["dark-stone", "granite", "weathered-stone"];
+LOOKS = ["carved-red-sandstone", "concrete", "carved-stone"];
 for (look = [0 : 2]) material(LOOKS[look]) for (i = [0 : len(STONES) - 1]) let (s = STONES[i], pick = (i * 7 + floor(s[0] * 13)) % 5) if ((pick < 3 ? 0 : pick - 2) == look)
   translate([s[0], s[1], s[2]]) rotate(s[4]) if (s[3] < 1.75) headstone(s[3], 0.62 + (abs(s[1] * 10) % 5) * 0.06, i % 3 != 0); else monument(s[3], floor(abs(s[0] * 10)) % 3);
 
@@ -249,12 +249,12 @@ for (look = [0 : 2]) material(LOOKS[look]) for (i = [0 : len(STONES) - 1]) let (
 STATUES = [[-17.4, 28.5, 0.7, 3.75, 130], [-22.5, 31, 1, 3.85, 40], [-27.5, 33.6, 0.7, 3.55, -60], [30.7, 25.9, 1.1, 3.9, 90], [-50.2, 5.9, 2.3, 3.3, -90], [52.5, -30.7, 1.3, 4.45, 0]];
 for (s = STATUES) translate([s[0], s[1], s[2]]) rotate(s[4]) {
   foot = s[3] - 2.05;
-  material("dark-stone") {
+  material("carved-red-sandstone") {
     spike(0.8, 0.8, -0.4, 0.2);
     spike(0.62, 0.55, 0.2, foot - 0.2);
     spike(0.68, 0.68, foot - 0.2, foot);
   }
-  material("weathered-stone") translate([0, 0, foot]) {
+  material("carved-stone") translate([0, 0, foot]) {
     turned([[0.36, 0], [0.33, 0.6], [0.25, 1.15], [0.3, 1.5], [0.26, 1.66], [0.09, 1.74], [0, 1.74]], 14);
     for (e = [-1, 1]) hull() {
       translate([e * 0.27, 0, 1.52]) sphere(r = 0.11, $fn = 8);
@@ -268,7 +268,7 @@ for (s = STATUES) translate([s[0], s[1], s[2]]) rotate(s[4]) {
 }
 // The Martyrs' Monument: marble figures inside an eight-sided iron shelter with a cupola
 translate([4.2, -20.2, 4.5]) {
-  material("dark-stone") rotate(22.5) {
+  material("carved-stone") rotate(22.5) {
     cylinder(r = 2.2, h = 0.9, center = true, $fn = 8);
     cylinder(r = 1.9, h = 1.1, $fn = 8);
   }
