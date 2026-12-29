@@ -33,6 +33,11 @@ jobs:
         with:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache@v6 # shapes that OpenSCAD has drawn, each kept by everything it was drawn from
+        with:
+          path: build/shapes
+          key: shapes-${{ hashFiles('data/models/**', 'pipeline/scad.*', 'tests/**') }}
+          restore-keys: shapes-
       - run: pip install -r requirements.txt -r requirements-landscape.txt
       - name: Check the shared files
         run: python3 -m pipeline check --shared

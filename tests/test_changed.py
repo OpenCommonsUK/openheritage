@@ -74,6 +74,14 @@ def every(*kinds):
     return {f"{path.name} {kind}" for path in PLACES.iterdir() if path.is_dir() for kind in kinds}
 
 
+def that_name(thing, *kinds):
+    """The places that have this name in one of their files. There are more as places are added."""
+    word = re.compile(rf"(?<![a-z0-9-]){thing}(?![a-z0-9-])")
+    files = [path for path in PLACES.rglob("*") if path.is_file()]
+    named = {path.relative_to(PLACES).parts[0] for path in files if word.search(path.read_text(errors="ignore"))}
+    return set().union(*(only(slug, *kinds) for slug in named))
+
+
 def only(slug, *kinds):
     return {f"{slug} {kind}" for kind in (*kinds, "checked")}
 
@@ -96,13 +104,13 @@ def only(slug, *kinds):
         ("data/places.geojson", '"name": "Chirk Castle"', '"name": "Chirk"', set()),
         # Shared things reach the places that use them, and a new one reaches none
         (f"{SHARED}/materials/new-stone/material.gltf", "", "{}", set()),
-        (f"{SHARED}/materials/steetley-stone/material.gltf", "", " ", only("clumber-park", "model")),
-        (f"{SHARED}/parts/stone-urn/part.scad", "", " ", only("clumber-park", "model")),
+        (f"{SHARED}/materials/steetley-stone/material.gltf", "", " ", that_name("steetley-stone", "model")),
+        (f"{SHARED}/parts/stone-urn/part.scad", "", " ", that_name("stone-urn", "model")),
         (f"{SHARED}/materials/brick/material.gltf", "", " ", every("model", "checked")),
         (f"{SHARED}/shapes/openheritage-1.scad", "", " ", every("model", "checked")),
         (f"{SHARED}/plants/new-tree/plant.json", "", "{}", set()),
-        (f"{SHARED}/plants/echinops/plant.json", "", " ", only("clumber-park", "model")),
-        (f"{SHARED}/plants/corsican-pine/plant.json", "", " ", {"tools landscape"}),  # only surveys name it
+        (f"{SHARED}/plants/lavender/plant.json", "", " ", that_name("lavender", "model")),
+        (f"{SHARED}/plants/corsican-pine/plant.json", "", " ", that_name("corsican-pine", "model") | {"tools landscape"}),
         # Code
         ("pipeline/gltf.py", "", "\n", every("model", "checked")),
         ("pipeline/scad.mjs", "", "\n", every("model", "checked")),
