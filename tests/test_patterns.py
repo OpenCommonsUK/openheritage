@@ -8,7 +8,6 @@ import pytest
 
 @pytest.mark.parametrize("name", ["roundrubble"])
 def test_a_pattern_can_be_painted_wherever_it_comes_in_a_place(name):
-    painted = subprocess.run(
-        ["node", Path(__file__).with_name("patterns.mjs"), name, "120"], capture_output=True, text=True, timeout=120
-    )
+    command = ["node", Path(__file__).with_name("patterns.mjs"), name, "120"]
+    painted = subprocess.run(command, capture_output=True, text=True, timeout=120, check=False)
     assert painted.returncode == 0, painted.stderr
