@@ -68,6 +68,9 @@ const models = (places, pictures) => `<ul class="modelled">
       .join('\n    ')}
   </ul>`;
 
+const TOP_TAGS = 15; // on the front page
+const mostUsed = (tags) => [...tags].sort((a, b) => b.places - a.places);
+
 // `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/img/places/.
 export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
@@ -75,6 +78,7 @@ export function home(all, bar, picked, pictures) {
   const modelled = places.filter((p) => p.modelled).length;
   const shown = nations.filter((n) => UK.includes(n.id)),
     others = nations.filter((n) => !UK.includes(n.id));
+  const common = mostUsed(all.tags).slice(0, TOP_TAGS);
   const main = `<div class="index-layout">
 <div>
   <p class="lede">The UK's castles, historic houses, gardens and coast, modelled publicly and reusably in 3D.</p>
@@ -88,7 +92,11 @@ export function home(all, bar, picked, pictures) {
   <ul class="organisations">
     ${organisations.map((o) => `<li>${icon(o.id)}<a href="/organisation/${o.id}">${escaped(o.name)}</a><span class="muted">${count(o.places)}</span></li>`).join('\n    ')}
   </ul>
-  <p><a href="/tags">Browse places by tag</a></p>
+  <h2>Tags</h2>
+  <ul class="top-tags">
+    ${common.map((t) => `<li><a href="/tag/${t.id}">${escaped(capital(tagName(t.name)))}</a> <span class="muted">${count(t.places)}</span></li>`).join('\n    ')}
+  </ul>
+  <p><a href="/tags">See all ${count(all.tags.length)} tags</a></p>
   <h2>Places in 3D</h2>
   ${models(picked, pictures)}
   ${modelled > picked.length ? `<p><a href="/places/3d">See all ${many(modelled)} in 3D</a></p>` : ''}
@@ -203,8 +211,7 @@ ${offered}`;
 export function tags(all, bar) {
   const most = Math.log(Math.max(2, ...all.tags.map((t) => t.places)));
   const title = 'Tags';
-  const description = `What the UK's heritage places are, in ${count(all.tags.length)} tags, from ${[...all.tags]
-    .sort((a, b) => b.places - a.places)
+  const description = `What the UK's heritage places are, in ${count(all.tags.length)} tags, from ${mostUsed(all.tags)
     .slice(0, 3)
     .map((t) => tagName(t.name))
     .join(', ')} to the rarest.`;

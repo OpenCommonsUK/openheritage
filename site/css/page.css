@@ -196,6 +196,7 @@ h1 .site-icon {
 }
 .nations,
 .organisations,
+.top-tags,
 .modelled,
 .places {
   list-style: none;
@@ -228,6 +229,12 @@ h1 .site-icon {
   margin-left: auto;
   padding-left: 0.5rem;
   font-variant-numeric: tabular-nums;
+}
+.top-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  padding: 0.35rem 0;
 }
 .modelled li {
   display: grid;
