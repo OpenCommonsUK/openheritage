@@ -249,6 +249,70 @@ function squared(g, n, colours, joint, rows) {
   }
   speckle(g, n, 0, 0.16);
 }
+// Rock with a crust of lichen, uneven at every size and without any round marks. It repeats without a seam.
+// The first two colours run from bare stone to weathered, `crust` is the dark lichen, `pale` the light one, and `thick`
+// says how much of the dark one there is, from 0 to 1.
+function crusted(g, _, [bare, worn], crust, pale, thick = 0.42) {
+  const n = g.canvas.width; // painted dot by dot, so in the canvas's own size
+  const noise = (cells) => {
+    const v = Array.from({ length: cells * cells }, rnd);
+    return (x, y) => {
+      const u = (x / n) * cells,
+        w = (y / n) * cells,
+        i = Math.floor(u),
+        j = Math.floor(w),
+        a = (u - i) ** 2 * (3 - 2 * (u - i)),
+        b = (w - j) ** 2 * (3 - 2 * (w - j)),
+        at = (p, q) => v[(((q % cells) + cells) % cells) * cells + (((p % cells) + cells) % cells)];
+      return (at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b;
+    };
+  };
+  const layers = (from, many, fall = 1.6) => {
+    const all = Array.from({ length: many }, (_, k) => noise(from * 2 ** k));
+    return (x, y) => all.reduce((sum, f, k) => sum + (f(x, y) - 0.5) / fall ** k, 0);
+  };
+  const [tone, patch, light, pit] = [layers(4, 7), layers(34, 4, 1.15), layers(30, 4, 1.2), layers(90, 2)],
+    step = (a, b, v) => {
+      const t = Math.max(0, Math.min(1, (v - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    },
+    [one, two, dark, white] = [bare, worn, crust, pale].map(hex),
+    d = g.getImageData(0, 0, n, n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const t = step(-0.45, 0.45, tone(x, y)),
+        c = step(0.3 - thick, 1.05 - thick, patch(x, y) + 0.45 * tone(y, x)) * 0.45, // small spots, closer together in some places
+        w = step(0.35, 0.8, light(x, y)) * 0.35,
+        p = 1 - step(0.3, 0.8, pit(x, y)) * 0.3 * step(-0.2, 0.4, tone(y, x)), // more pits in some places than in others
+        k = (y * n + x) * 4;
+      for (let i = 0; i < 3; i++) {
+        let v = one[i] + (two[i] - one[i]) * t;
+        v += (dark[i] - v) * c;
+        v += (white[i] - v) * w;
+        d.data[k + i] = v * p;
+      }
+      d.data[k + 3] = 255;
+    }
+  g.putImageData(d, 0, 0);
+  speckle(g, n, 0, 0.12);
+}
+// Straw that hangs down, in a few colours.
+function straw(g, n, ground, colours) {
+  g.fillStyle = ground;
+  g.fillRect(0, 0, n, n);
+  for (let i = 0; i < 5200; i++) {
+    const x = rnd() * n,
+      y = rnd() * n;
+    g.strokeStyle = shade(colours[(rnd() * 5) | 0], 0.85 + rnd() * 0.3);
+    g.globalAlpha = 0.7;
+    g.lineWidth = 1 + rnd();
+    g.beginPath();
+    g.moveTo(x, y);
+    g.lineTo(x + (rnd() - 0.5) * 5, y + 12 + rnd() * 26);
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+}
 // A tuft of long grass, seen from the side. Its blades fan out from the bottom, and `dry` of them are bent over.
 function tuft(g, n, colours, dry) {
   g.clearRect(0, 0, n, n);
@@ -709,26 +773,7 @@ const P = {
         }
     },
   ],
-  thatch: [
-    3,
-    3,
-    (g, n) => {
-      g.fillStyle = '#7d705a';
-      g.fillRect(0, 0, n, n);
-      for (let i = 0; i < 5200; i++) {
-        const x = rnd() * n,
-          y = rnd() * n;
-        g.strokeStyle = shade(['#6b5f4b', '#8f8168', '#5a513f', '#a19376', '#75694f'][(rnd() * 5) | 0], 0.85 + rnd() * 0.3);
-        g.globalAlpha = 0.7;
-        g.lineWidth = 1 + rnd();
-        g.beginPath();
-        g.moveTo(x, y);
-        g.lineTo(x + (rnd() - 0.5) * 5, y + 12 + rnd() * 26);
-        g.stroke();
-      }
-      g.globalAlpha = 1;
-    },
-  ],
+  thatch: [3, 3, (g, n) => straw(g, n, '#7d705a', ['#6b5f4b', '#8f8168', '#5a513f', '#a19376', '#75694f'])],
   stillwater: [
     5,
     5,
@@ -780,6 +825,8 @@ const P = {
       g.globalAlpha = 1;
     },
   ],
+  palethatch: [3, 3, (g, n) => straw(g, n, '#87775c', ['#6d5e45', '#a3926f', '#594c37', '#bba983', '#7f6f54'])],
+  darkthatch: [3, 3, (g, n) => straw(g, n, '#665b4d', ['#5a5043', '#7a6d5b', '#4a4138', '#8a7d69', '#665b4c'])],
   whitewater: [
     3,
     3,
@@ -1090,6 +1137,8 @@ const P = {
     2,
     2,
     (g, n) => {
+      g.fillStyle = '#4a3b2b'; // between the boards
+      g.fillRect(0, 0, n, n);
       for (let i = 0; i < 12; i++) {
         g.fillStyle = shade('#80684c', 0.8 + rnd() * 0.35);
         g.fillRect(0, (i * n) / 12, n, n / 12 - 2);
@@ -1651,6 +1700,30 @@ const P = {
         ['#80814e', 110, 0.03, 0.4], // moss
       ]),
   ],
+  greyboards: [
+    4,
+    4,
+    (g, n) => {
+      for (let i = 0; i < 26; i++) {
+        const x = (i * n) / 26,
+          cut = rnd() * n; // where one board ends and the next begins
+        g.fillStyle = shade('#a39b8e', 0.75 + rnd() * 0.42);
+        g.fillRect(x, 0, n / 26, cut);
+        g.fillStyle = shade('#a39b8e', 0.75 + rnd() * 0.42);
+        g.fillRect(x, cut, n / 26, n - cut);
+        g.fillStyle = 'rgba(20,18,16,.55)';
+        g.fillRect(x, 0, n / 420, n);
+        g.fillRect(x, cut, n / 26, n / 500);
+      }
+      speckle(g, n, 0, 0.08);
+    },
+  ],
+  sarsen: [3.6, 3.6, (g, n) => crusted(g, n, ['#cdc7b6', '#b5ae9b'], '#756c54', '#dedecd', 0.38)],
+  rippledsandstone: [2.4, 2.4, (g, n) => crusted(g, n, ['#a58c6c', '#7f6a50'], '#6a6746', '#bba684', 0.2)],
+  baresarsen: [3.6, 3.6, (g, n) => crusted(g, n, ['#c2beb3', '#a39e92'], '#7d776a', '#d8d6cc', 0.05)],
+  lichenedsarsen: [3.6, 3.6, (g, n) => crusted(g, n, ['#b9b29f', '#9c9582'], '#5f5743', '#cccab6', 0.62)],
+  weatheredlog: [1.8, 1.8, (g, n) => crusted(g, n, ['#b39c7c', '#8f7a60'], '#5f4f3e', '#c4b496', 0.1)],
+  stainedconcrete: [2.4, 2.4, (g, n) => crusted(g, n, ['#a48d77', '#8f7a67'], '#7a6552', '#c08a4a', 0.2)],
   louvre: [
     'bay',
     0,
