@@ -125,6 +125,17 @@ const canvas = (size, quality = 'high') => {
   g.imageSmoothingQuality = quality;
   return g;
 };
+// Four tiles are saved as one picture, which is black where the country's ground stops. Saving it smears a little of the
+// black over the edge of the tile beside it, as a dark line down the sea, so this covers that with what is just inside.
+const SMEAR = 10; // pixels
+function mend(g, size, there) {
+  const c = g.canvas,
+    far = size - SMEAR;
+  if (!there(-1, 0)) g.drawImage(c, SMEAR, 0, 1, size, 0, 0, SMEAR, size);
+  if (!there(1, 0)) g.drawImage(c, far - 1, 0, 1, size, far, 0, SMEAR, size);
+  if (!there(0, -1)) g.drawImage(c, 0, SMEAR, size, 1, 0, 0, size, SMEAR);
+  if (!there(0, 1)) g.drawImage(c, 0, far - 1, size, 1, 0, far, size, SMEAR);
+}
 export async function groundTile(z, x, y, season) {
   if (z < 5) {
     // the whole country from far out, and on phones: four tiles in one
@@ -144,7 +155,10 @@ export async function groundTile(z, x, y, season) {
     T = im.width / 2,
     w = T / (1 << s.dz);
   g.drawImage(im, (s.ox + s.fx) * T, (s.oy + s.fy) * T, w, w, 0, 0, px, px);
-  if (z < 8) return g.canvas.transferToImageBitmap();
+  if (z < 8) {
+    if (!s.dz) mend(g, px, (dx, dy) => have.has(`${z}/${x + dx}_${y + dy}`));
+    return g.canvas.transferToImageBitmap();
+  }
   const [wd, nr, fl] = await tint(season),
     n = 128,
     q = canvas(n, 'low');

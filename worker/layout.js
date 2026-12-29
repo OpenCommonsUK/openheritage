@@ -42,7 +42,7 @@ export const breadcrumb = (trail) =>
 // Gets the next page ready when a link to it is pointed at. Not the 3D maps, which are too big to load on a guess.
 const everything = { href_matches: '/*' },
   files = { href_matches: ['/*.json', '/*.json\\?*', '/*.geojson', '/*.csv', '/*.glb'] },
-  maps = { href_matches: ['/place', '/place\\?*'] },
+  maps = { href_matches: ['/places', '/places\\?*'] },
   marked = { selector_matches: '[target=_blank], [data-no-prefetch]' };
 const rule = { where: { and: [everything, { not: files }, { not: maps }, { not: marked }] } };
 const AHEAD = inScript({
@@ -93,7 +93,7 @@ ${main}
   <div class="footer-inner">
     <nav class="footer-nav" aria-label="Footer">
       <a href="/">Home</a>
-      <a href="/place">Map</a>
+      <a href="/places">Map</a>
       <a href="/data">Data</a>
       <a href="/contribute">Contribute</a>
       <a href="/sources">Sources</a>
