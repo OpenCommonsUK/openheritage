@@ -95,7 +95,7 @@ export const layer = {
     camera.projectionMatrix.copy(m);
     camera.projectionMatrixInverse.copy(view.I);
     const key =
-      view.eye.map((v) => v.toFixed(1)).join() +
+      view.eye.map((v) => v.toFixed(2)).join() +
       m.elements
         .slice(0, 8)
         .map((v) => v.toFixed(3))
