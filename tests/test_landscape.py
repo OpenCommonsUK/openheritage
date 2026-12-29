@@ -280,6 +280,20 @@ def test_a_loch_that_runs_off_the_download_is_still_a_shape(tmp_path):
     assert shape(*river).area == pytest.approx(1000 * 200, rel=0.01)
 
 
+def test_notes_between_mappers_are_not_shown(tmp_path):
+    from pipeline.geo import BRITISH
+    from pipeline.landscape.features import _features
+    from pipeline.landscape.osm import Osm
+
+    lon, lat = BRITISH.to_lonlat([(190500, 780500)])[0]
+    tags = {"tourism": "attraction", "name": "The stones", "description": "ATTENTION: entry fee"}
+    path = tmp_path / "osm.json"
+    path.write_text(json.dumps({"elements": [{"type": "node", "id": 1, "lon": lon, "lat": lat, "tags": tags}]}))
+    job = SimpleNamespace(extent=(190000, 780000, 191000, 781000), grid=BRITISH)
+    (stones,) = _features(job, Osm(path, BRITISH))
+    assert stones["properties"] == {"id": "n1", "k": "point", "a": 0, "tourism": "attraction", "name": "The stones"}
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 
