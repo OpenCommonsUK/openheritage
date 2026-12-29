@@ -52,6 +52,7 @@
       "type": "object",
       "description": "What most buildings here are made of. The basic command uses it where OpenStreetMap doesn't say.",
       "properties": {
+        "stone": {"type": "string", "description": "What the stone of the measured buildings and walls looks like: a folder in data/models/shared/materials, such as dark-stone. Their chimneys are built of it too. stone if left out, with brick chimneys."},
         "walls": {"enum": ["brick", "stone", "plaster", "wood"], "description": "Their walls. brick if left out."},
         "roof": {"enum": ["slate", "roof_tiles", "thatch", "lead"], "description": "Their roofs. slate if left out."}
       },
@@ -95,9 +96,9 @@
         "properties": {
           "osm": {
             "type": "array",
-            "items": {"type": "string", "pattern": "^w[1-9][0-9]*$"},
+            "items": {"type": "string", "pattern": "^[wr][1-9][0-9]*$"},
             "minItems": 1,
-            "description": "OpenStreetMap ways the trees stand along, or in."
+            "description": "OpenStreetMap ways the trees stand along, or in. An area can be a relation."
           },
           "within": {
             "type": "number",
@@ -105,6 +106,7 @@
             "description": "How many metres either side of a line. Leave it out for an area."
           },
           "plant": {"type": "string", "description": "A folder in data/models/shared/plants."},
+          "every": {"const": true, "description": "Also the trees that look evergreen from space, or don't, when this plant is the other. Only where a source or photographs show that the pictures from space are wrong, because of ivy or grass under bare trees."},
           "taller_than": {"type": "number", "minimum": 0, "description": "Only trees above this height, in metres."}
         },
         "required": ["osm", "plant"],

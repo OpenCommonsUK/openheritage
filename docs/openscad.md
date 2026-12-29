@@ -201,6 +201,7 @@ A square bar between two points in the air, each [x, y, z].
 | `blue-paint` | Light blue painted iron |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
+| `bronze` | Bronze that has weathered to a dark greenish brown, for statues |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `carved-red-sandstone` | Red sandstone, worn and without joints, for something carved from one block |
 | `carved-stone` | Pale stone, worn and without joints, for something carved from one block |
@@ -212,11 +213,15 @@ A square bar between two points in the air, each [x, y, z].
 | `cream-paint` | Cream painted wood or plaster |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
+| `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
+| `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-timber` | Dark stained timber |
 | `door` | Dark green panelled door. Stretched once over the opening |
 | `dry-grass` | A tuft of last year's grass, dry and bent over. Stretched once over the shape |
 | `glass` | Greenhouse glass with white bars. The picture is stretched once over each opening |
 | `golden-limewash` | Limewash in the golden yellow of the Great Hall at Stirling Castle |
+| `gold-paint` | Gold leaf or gold paint, for details |
+| `golden-stone` | Smooth golden brown sandstone blocks, darker in places |
 | `granite` | Grey granite in courses, darkened by the weather |
 | `grass` | Rough grass, for a roof or a bank |
 | `hedge` | Clipped hedge |
@@ -227,6 +232,9 @@ A square bar between two points in the air, each [x, y, z].
 | `louvres` | Dark louvres, for bell openings |
 | `paving` | Stone paving |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
+| `pink-granite` | Polished pink granite, for monuments |
+| `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
+| `red-paint` | Red paint, for doors and carved arms |
 | `red-sandstone` | Red sandstone blocks |
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |
@@ -235,12 +243,16 @@ A square bar between two points in the air, each [x, y, z].
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
 | `slate` | Grey roof slates |
+| `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |
 | `steetley-stone` | Cream limestone blocks |
 | `stone` | Pale building stone in courses |
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
+| `turquoise-paint` | Turquoise painted iron, as on a Victorian fountain |
+| `verdigris` | Bronze or copper that has gone green in the weather, for statues and domes |
+| `warm-rubble` | Rough golden brown stones in uneven courses, as in the gatehouse of Edinburgh Castle |
 | `weathered-sandstone` | Pinkish brown sandstone, worn and without joints |
 | `weathered-stone` | Old stone, stained and worn |
 | `white-paint` | White painted wood |
