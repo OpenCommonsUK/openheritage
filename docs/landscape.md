@@ -16,7 +16,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | --- | --- |
 | `fetch` | Downloads the laser survey, OpenStreetMap, official listings and Forestry England's woods |
 | `satellite` | Downloads a satellite picture for each season |
-| `country` | Makes the picture of the whole country. Every place shares it |
+| `country` | Makes a picture of the whole country, whose colours the ground around the place runs into. The map has [another one](publishing.md#the-site) beyond that |
 | `laser` | Turns the survey into heights, and the brightness of the ground |
 | `trees` | Finds each tree, measures it and gives it a kind |
 | `ground` | Paints the ground from the satellite, or from the air where there is a photograph, with roads, paths and railways, light and shadow |
@@ -95,6 +95,7 @@ If the jump is really there, such as a sea stack that is too thin to see from sp
 - At Clumber Park, nine in ten come out within 30 cm of the heights that were measured and looked at there.
 - Where the survey shows nothing, the height comes from the `height` or `building:levels` on OpenStreetMap, or is what is usual for that kind of building. Those say `"source:height": "assumed"`.
 - Ruins are left out, because a roof would be wrong. So is an outline from Ordnance Survey where the laser sees nothing standing.
+- The survey can't see what colour a building is, or its windows and doors. [houses.py](../pipeline/houses.py) chooses them for each from what is common in Britain, starting from the place's `materials`, so that a town isn't one house many times over. The downloads list them as guesses.
 - Towers, domes and anything else with an unusual roof come out as plain blocks. Give them a file of their own.
 - Run it again when OpenStreetMap or `materials` changes. It writes both files from the beginning.
 

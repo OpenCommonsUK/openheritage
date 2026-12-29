@@ -409,6 +409,40 @@ function sash(g, x, y, w, h, frame, cols, rows, sill) {
     g.fillRect(x - 6, y - 14, w + 12, 11);
   }
 }
+// A white window with a pane of glass at each of these places, as shares of its size: across, down, width and height
+function panes(g, n, lights) {
+  g.fillStyle = '#f0eee8';
+  g.fillRect(0, 0, n, n);
+  for (const [x, y, w, h] of lights) {
+    const [a, b, c, d] = [x * n, y * n, w * n, h * n],
+      k = 0.85 + rnd() * 0.35,
+      q = g.createLinearGradient(a, b, a + c, b + d);
+    q.addColorStop(0, `rgb(${(66 * k) | 0},${(80 * k) | 0},${(92 * k) | 0})`);
+    q.addColorStop(1, `rgb(${(32 * k) | 0},${(39 * k) | 0},${(46 * k) | 0})`);
+    g.fillStyle = 'rgba(0,0,0,.3)';
+    g.fillRect(a - 4, b - 6, c + 8, d + 10);
+    g.fillStyle = q;
+    g.fillRect(a, b, c, d);
+  }
+}
+// A door with four panels, and two panes of glass at the top
+function panelled(g, n, paint, panel, glass) {
+  g.fillStyle = paint;
+  g.fillRect(0, 0, n, n);
+  for (const y of [0.06, 0.34, 0.7])
+    for (const x of [0.12, 0.56]) {
+      const h = y === 0.34 ? 0.3 : 0.22;
+      g.fillStyle = y < 0.1 ? glass : panel;
+      g.fillRect(x * n, y * n, 0.32 * n, h * n);
+      g.strokeStyle = 'rgba(255,255,255,.16)';
+      g.lineWidth = 4;
+      g.strokeRect(x * n, y * n, 0.32 * n, h * n);
+    }
+  g.fillStyle = '#c9b46a';
+  g.beginPath();
+  g.arc(n * 0.9, n * 0.55, 9, 0, 7);
+  g.fill();
+}
 function blocks(g, n, cols, rows, per) {
   // squared stone, each block its own shade
   const h = n / rows,
@@ -1604,7 +1638,11 @@ const P = {
     3.2,
     (g, n) => uneven(g, n, ['#3a3b3b', '#444442', '#32353a', '#4b4945', '#3e3c39', '#35383c'], '#a49e91', 13, 7, { gap: n / 120, round: n / 170, vary: 0.55, wander: 0.35 }),
   ],
-  basaltrubble: [3.2, 3.2, (g, n) => coursed(g, n, ['#5b5956', '#6a6661', '#4d4e4e', '#7d6f66', '#736b64', '#877870', '#575858'], '#aba396', 11, 1.5, 0.3)],
+  basaltrubble: [
+    3.2,
+    3.2,
+    (g, n) => uneven(g, n, ['#5b5a58', '#696662', '#494a4b', '#78706a', '#6c6864', '#867a73', '#555656'], '#9c9385', 10, 8, { gap: n / 95, round: n / 50, vary: 0.8, wander: 0.6 }),
+  ],
   whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#7d7468', '#857a6d', '#756d63', '#8d8171', '#7b756b', '#827667'], '#9a9184', 17)],
   mixedrubble: [
     3.2,
@@ -2150,6 +2188,10 @@ const P = {
   ],
   stoneslate: [3.6, 3.6, (g, n) => slates(g, n, '#6c675f', 10, 7)],
   darkenedstone: [2.8, 2.8, (g, n) => blocks(g, n, ['#8d8370', '#7e7565', '#978b75', '#6f685b', '#8a7d69'], 8, 4)],
+  casement: ['bay', 0, (g, n) => panes(g, n, [[0.06, 0.06, 0.4, 0.88], [0.54, 0.06, 0.4, 0.88]])],
+  widewindow: ['bay', 0, (g, n) => panes(g, n, [[0.04, 0.06, 0.58, 0.88], [0.68, 0.36, 0.28, 0.58], [0.68, 0.06, 0.28, 0.24]])],
+  reddoor: ['bay', 0, (g, n) => panelled(g, n, '#7a2322', '#651b1b', '#3c464a')],
+  whitedoor: ['bay', 0, (g, n) => panelled(g, n, '#e4e1d8', '#d6d2c7', '#4d5a62')],
   navydoor: [
     'bay',
     0,

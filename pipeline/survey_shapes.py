@@ -96,6 +96,17 @@ def _block(ring, tags, turn):
     return {"shape": "house", **frame, "ridge": ridge, **hip, **windows}
 
 
+def largest(parts):
+    """The area of the largest block that isn't a chimney, and how far apart its nearest walls are."""
+    sizes = [(0, 0)]
+    for part in parts:
+        if part["shape"] != "chimney":
+            corners = np.array(part["outline"] if "outline" in part else [part["from"][:2], part["to"][:2]])
+            long, wide = np.ptp(corners, axis=0)
+            sizes.append((long * wide, min(long, wide)))
+    return max(sizes)
+
+
 def is_rectangle(ring, tolerance=0.05):
     """Whether an outline in the building's frame is a rectangle square to that frame."""
     low, high = ring.min(0), ring.max(0)

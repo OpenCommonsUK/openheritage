@@ -26,7 +26,7 @@ from ..shapes import Problem
 from . import COUNTRY, cliffs, country, gardens, jumps, laser, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
 from .ground import natural_colour, town
-from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
+from .mercator import EDGE, TILE, from_mercator, tiles_over
 from .osm import Osm
 from .satellite import AROUND, FAR, NEAR, SEASONS
 
@@ -47,6 +47,7 @@ WAVES = 3  # metres above the sea that only land can be
 UNSURE = 400  # metres either side of the coast in the coarse heights within which the satellite says what is sea
 OFFSHORE = 120  # metres from the shore over which the sea in a picture gives way to the painted sea of the whole country
 CLEAR = 120  # how much greener than the open sea, less its red light, shallow water over sand is
+SHORE = 200  # metres from the shore within which the picture of the country is part sea, as its cells are that large
 SCENE_EDGE = 1000  # metres inside the edge of a satellite scene over which it fades
 PASS = 160  # degrees round from north that the sun is when the satellite passes, late in the morning
 SHADY = 10, 24  # degrees up to the skyline on that side at which ground is often in shade, and only blue sky lights it
@@ -62,7 +63,7 @@ def run(job):
     _seasons(job, osm, painted)
     _heights(job, sea)
     _no_jumps(job)
-    cutter = Cutter(job, osm, painted)
+    cutter = Cutter(job, osm, painted, sea)
     folder = job.out / "tiles"
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir()
@@ -180,10 +181,21 @@ def lakes(colours):
     return ndimage.gaussian_filter(water.astype("f4"), 0.6)
 
 
+def likeness(wanted, picture, land):
+    """What to multiply each colour of a picture by to make it like another one, going by the land in both.
+
+    The two have seas of quite different colours. If those counted, a place that is mostly sea would turn the country red.
+    """
+    inland = ndimage.binary_erosion(land, iterations=SHORE // FAR, border_value=1)
+    if not inland.any():
+        return np.ones(3, "f4")
+    return (wanted[:, inland].mean(1) / picture[:, inland].mean(1)) ** 0.92
+
+
 class Cutter:
     """Holds every picture that tiles are cut from. Each one fades into the coarser one around it."""
 
-    def __init__(self, job, osm, painted):
+    def __init__(self, job, osm, painted, sea):
         self.grid, self.extent, self.core = job.grid, job.extent, job.core
         self.around, self.painted = grown(job.extent, AROUND), painted
         self.ground, self.fine_ground = (np.load(job.work / f"{n}-ground.npy", mmap_mode="r") for n in ("whole", "core"))
@@ -192,7 +204,7 @@ class Cutter:
             for name, box, size in (("whole", job.extent, 1), ("core", job.core, 0.5))
         )
         self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job, osm)
-        self.country = self._country(np.load(COUNTRY / "country.npz")["picture"])
+        self.country = self._country(np.load(COUNTRY / "country.npz")["picture"], sea)
         self.rock, self.stone = cliffs.beyond(job)[1:] if cliffs.of(job.place) else (None, None)
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
@@ -213,15 +225,12 @@ class Cutter:
             layer[:] = (layer - mine.mean()) / mine.std() * theirs.std() * 0.95 + theirs.mean()
         return as_bytes(wide * (1 - water) + colour(LAKE) * water)
 
-    def _country(self, picture):
+    def _country(self, picture, sea):
         """The whole country in the same colours as the surroundings, fading into open sea at its edges and at France."""
         picture = picture.astype("f4") / 255
         _, rows, columns = picture.shape
-        west, south, east, north = self.around
-        corners = to_mercator(self.grid, [(west, south), (east, north)])
-        left, right = ((corners[:, 0] - country.BOX[0]) / country.SIZE).astype(int)
-        bottom, top = ((country.BOX[3] - corners[:, 1]) / country.SIZE).astype(int)
-        gain = (self.surroundings.mean((1, 2)) / 255 / picture[:, top:bottom, left:right].mean((1, 2))) ** 0.92
+        same = np.stack([_from_country(layer, self.grid, self.around, FAR) for layer in picture])
+        gain = likeness(self.surroundings / 255, same, ~sea & (self.seen > 0.5))
         land = ndimage.gaussian_filter(((picture[1] > picture[2] * 0.98) & (picture.mean(0) > 0.2)).astype("f4"), 1.2)
         picture *= 1 + (gain[:, None, None] - 1) * ndimage.maximum_filter(land, 3)
         y, x = np.arange(rows)[:, None], np.arange(columns)[None]

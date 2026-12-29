@@ -24,7 +24,7 @@ float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1
 void main(){
   vec4 t=texture(uMap,vec3(vUv,vMat)); if(t.a<.4) discard;
   vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; vec3 v=normalize(uEye-vP); float dist=distance(uEye,vP), isG=step(abs(vMat-GLASS),.5), l=dot(t.rgb,vec3(.333));
-  bool pane=(abs(vMat-SASH)<.5||abs(vMat-LEADED)<.5||abs(vMat-TRACERY)<.5)&&l<.40;
+  bool pane=(abs(vMat-SASH)<.5||abs(vMat-CASEMENT)<.5||abs(vMat-WIDE)<.5||abs(vMat-LEADED)<.5||abs(vMat-TRACERY)<.5)&&l<.40;
   if(dist<90.&&isG<.5&&!pane&&abs(vMat-LONG)>.5&&abs(vMat-DRY)>.5){                                 // joints and courses catch the light
     vec3 dx=dFdx(vP),dy=dFdy(vP); float hx=dFdx(l),hy=dFdy(l); vec3 r1=cross(dy,n),r2=cross(n,dx); float det=dot(dx,r1); vec3 g=sign(det)*(hx*r1+hy*r2); float k=.030*smoothstep(.05,.012,(length(dx)+length(dy))*.5); vec3 m=abs(det)*n-g*k; if(dot(m,m)>1e-12) n=normalize(mix(n,normalize(m),.8));
   }

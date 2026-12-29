@@ -12,7 +12,7 @@ from shapely.ops import polygonize, unary_union
 
 API = "https://api.openstreetmap.org/api/0.6"
 KINDS = {"n": "node", "w": "way", "r": "relation"}
-SAME_PLACE = 80  # metres between a building file's zero point and the nearest corner on OpenStreetMap
+SAME_PLACE = 80  # metres between a building file's zero point and what it is on OpenStreetMap, or between two of its ids
 LOOK_AROUND = 40  # metres
 FROM_LINE = 15  # metres between something in the guide and the line it is mapped as, such as a weir
 FROM_POINT = 40  # the same for a point, such as the middle of a village
@@ -25,8 +25,7 @@ def check_ids(place, report):
         if building.former:
             continue
         try:
-            for name in building.osm:
-                _check_id(building, name, report)
+            _check_ids(building, report)
             if not building.osm:
                 _look_for_listed(building, report)
         except (urllib.error.URLError, TimeoutError) as error:
@@ -109,12 +108,22 @@ def _back(point, middle):
     return middle[0] + point.x / (across * 111_320), middle[1] + point.y / 111_320
 
 
-def _check_id(building, name, report):
-    corners = _corners(name)
-    if corners is None:
-        report.problem(building.path, f"{name} is no longer on OpenStreetMap. {_suggest(building)}")
-    elif (away := min(_metres(building.anchor, corner) for corner in corners)) > SAME_PLACE:
-        report.problem(building.path, f"is {away:.0f} m from {name} on OpenStreetMap. {_suggest(building)}")
+def _check_ids(building, report):
+    """Whether each id still exists and is near the building. A long wall has many, and each has to be near one that is."""
+    shapes = {}
+    for name in building.osm:
+        if (found := elements(name)) is None:
+            report.problem(building.path, f"{name} is no longer on OpenStreetMap. {_suggest(building)}")
+        else:
+            shapes[name] = _shape(found, name, building.anchor)
+    together = unary_union([shape.buffer(SAME_PLACE / 2) for shape in shapes.values()])
+    # The wall round a castle can be far from its zero point on every side
+    groups = getattr(together, "geoms", [together])
+    here = [group for group in groups if group.convex_hull.distance(Point(0, 0)) <= SAME_PLACE / 2]
+    for name, shape in shapes.items():
+        if not any(group.intersects(shape) for group in here):
+            away = f"is {shape.distance(Point(0, 0)):.0f} m from {name} on OpenStreetMap"
+            report.problem(building.path, f"{away}. {_suggest(building)}")
 
 
 def _look_for_listed(building, report):
@@ -145,12 +154,6 @@ def elements(name):
     return _get(f"/{kind}/{name[1:]}" + (".json" if kind == "node" else "/full.json"))
 
 
-def _corners(name):
-    """Every corner of an object as [longitude, latitude]."""
-    found = elements(name)
-    return found and [(e["lon"], e["lat"]) for e in found if e["type"] == "node"]
-
-
 def _around(anchor):
     longitude, latitude = anchor
     up = LOOK_AROUND / 111_320
@@ -167,8 +170,3 @@ def _get(address):
         if error.code in (404, 410):
             return None
         raise
-
-
-def _metres(a, b):
-    across = (a[0] - b[0]) * math.cos(math.radians(a[1]))
-    return math.hypot(across, a[1] - b[1]) * 111_320

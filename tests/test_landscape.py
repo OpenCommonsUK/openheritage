@@ -271,6 +271,15 @@ def test_a_tree_that_no_photograph_shows_can_be_left_out(capsys):
     assert "no tree at" in capsys.readouterr().out
 
 
+def test_waves_and_boats_are_not_trees():
+    pytest.importorskip("rasterio")
+    from pipeline.landscape.trees import at_sea
+
+    ground = np.array([[-3, 0.2, 0.8, 12, np.nan]])
+    assert at_sea(ground, {"sea": 0}).tolist() == [[True, True, False, False, False]]
+    assert not at_sea(ground, {}).any()  # low ground inland, as in the Fens, has trees
+
+
 def test_walls_and_poles_are_not_trees():
     pytest.importorskip("scipy")
     from pipeline.landscape import trees
@@ -356,6 +365,16 @@ def _coarse(path, places, ways, **more):
     nowhere = np.zeros(hillside.shape, bool)
     assert np.array_equal(shelved(hillside, nowhere, Osm(path, BRITISH), box, 1), hillside)  # a survey is left alone
     return hillside, shelved(hillside, ~nowhere, Osm(path, BRITISH), box, 1, **more)
+
+
+def test_beyond_the_coast_the_gaps_in_a_survey_are_under_the_sea(tmp_path):
+    pytest.importorskip("scipy")
+    coast = [((0, 1, 2), {"natural": "coastline"})]  # land is on the left of a coast, so to the north of this one
+    natural, plain = _coarse(tmp_path / "osm.json", [(-5, 50), (120, 40), (205, 50)], coast)
+    assert np.array_equal(plain, natural)  # a place that has no sea
+    _, wet = _coarse(tmp_path / "osm.json", [(-5, 50), (120, 40), (205, 50)], coast, sea=1.2)
+    assert np.array_equal(wet[:47], natural[:47]) and natural[63].min() > 8
+    assert wet[63:].max() < 1.2
 
 
 def test_the_ground_is_banked_up_to_a_railway_bridge_whose_height_is_known(tmp_path):

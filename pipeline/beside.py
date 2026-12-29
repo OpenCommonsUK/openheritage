@@ -94,4 +94,5 @@ def _from_there(place, building, row, size, view):
     angle = math.tan(math.radians(LONG / 2)) * min(1, tall / wide)  # half of the photograph's height, a metre away
     angle *= max(1, (up / across) * (wide / tall))  # and of the window's, which is higher than a very wide photograph
     at = [*place.grid.to_lonlat((x, y)), (ground + top) / 2]
-    return {"eye": list(eye), "at": at, "ground": ground, "angle": math.degrees(2 * math.atan(angle))}
+    level = {"sea": place.settings["sea"]} if "sea" in place.settings else {}
+    return {"eye": list(eye), "at": at, "ground": ground, "angle": math.degrees(2 * math.atan(angle)), **level}

@@ -128,7 +128,8 @@ def write_plants(folder, place):
     packed = read(folder / "plants.json")
     column = {name: np.frombuffer(base64.b64decode(packed[name]), kind) for name, kind in _PACKED.items()}
     corner = np.add(place.settings["origin"], (packed["west"], packed["south"]))
-    at = np.round(place.grid.to_lonlat(np.stack([column["x"], column["y"]], -1) / 10 + corner), 6).tolist()
+    step = packed.get("step", 0.1)  # metres. A landscape made before 2027 doesn't say
+    at = np.round(place.grid.to_lonlat(np.stack([column["x"], column["y"]], -1) * step + corner), 6).tolist()
     kinds = [_kind(name, place.library.plants[name]) for name in packed["kinds"]]
     features = [
         {
@@ -261,6 +262,7 @@ def _surveyed(osm, parts):
     for tag in ("building:material", "roof:material", "roof:shape"):
         facts[tag] = ";".join(dict.fromkeys(tags[tag] for tags in blocks))
     guessed = ["Height"] if any(tags.get("source:height") == "assumed" for tags in blocks) else []
+    guessed.append("Colours, windows and doors")  # houses.py chooses them
     return {
         "type": "Feature",
         "id": osm,

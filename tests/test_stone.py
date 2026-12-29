@@ -4,13 +4,17 @@ import json
 import shutil
 from collections import Counter
 
+from pipeline import houses
 from pipeline.check import Report, check_stone
 from pipeline.place import PLACES, Place
 from pipeline.scene import Scene
 
 
-def test_a_place_can_have_a_stone_and_a_brick_of_its_own(tmp_path):
+def test_a_place_can_have_a_stone_and_a_brick_of_its_own(tmp_path, monkeypatch):
     """Those of its measured buildings, chimneys and walls look different, and their windows stay as they were."""
+    for table in (houses.WALLS, houses.ROOFS):
+        for ours in table:
+            monkeypatch.setitem(table, ours, ((1, None),))  # test_houses.py tests the others
 
     folder = tmp_path / "clumber-park"
     folder.mkdir()
