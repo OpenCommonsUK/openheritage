@@ -707,7 +707,7 @@ test('the page about contributing gives an agent one link, and the place that wa
   for (const at of ['/contribute', '/contribute?place=b-place', '/contribute?place=a-place'])
     assert.equal((await prompt(at)).split('https://').length, 2); // only the one link
   assert.match(await prompt('/contribute'), /^Help me to make my first contribution/);
-  assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Read ${guide} and`));
+  assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Follow the guide at ${guide}`));
   assert.match(await prompt('/contribute?place=a-place'), /^Help me to improve the 3D model of/);
   assert.match(await prompt('/contribute?place=bryn+castle'), /^Help me to add Bryn Castle \(b-place\)/); // by its name
   assert.match(await text('/contribute'), /js\/suggest\.js/);

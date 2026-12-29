@@ -23,7 +23,7 @@ A model is a text file that describes a building as walls, roofs, windows and ot
 
 With an agent, give it this:
 
-> Help me to make my first contribution to OpenHeritage. Read https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md and follow it from "Begin here".
+> Help me to make my first contribution to OpenHeritage. Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md
 
 ## Add a whole place
 
@@ -31,7 +31,7 @@ Most places have no model yet. A place is its ground, trees and ordinary buildin
 
 Most people will want an AI agent for this. Give it this, with the name of the place:
 
-> Help me to add Kinwarton Dovecote to OpenHeritage. Read https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md and follow it from "Begin here".
+> Help me to add Kinwarton Dovecote to OpenHeritage. Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md
 
 It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it. A very small place took an agent about an hour and a half, much of it waiting for downloads. A castle or an estate takes far longer.
 

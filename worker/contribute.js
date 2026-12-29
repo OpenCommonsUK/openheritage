@@ -15,7 +15,7 @@ export const prompt = (place) => {
     : place.modelled
       ? `Help me to improve the 3D model of ${place.name} (${place.id}) in OpenHeritage.`
       : `Help me to add ${place.name} (${place.id}) to OpenHeritage.`;
-  return `${task} Read ${GUIDE} and follow it from "Begin here".`;
+  return `${task} Follow the guide at ${GUIDE}`;
 };
 
 // `?place=` is an id, from a link on that place's page, or whatever somebody typed in the box.
