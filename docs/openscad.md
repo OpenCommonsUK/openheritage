@@ -287,6 +287,7 @@ A square bar between two points in the air, each [x, y, z].
 | `stone` | Pale building stone in courses |
 | `stone-slate` | Thick stone roof slates, grey brown and laid in wide courses |
 | `tarmac` | Dark grey tarmac, as on roads and platforms |
+| `teal-paint` | Deep blue green paint on iron, as on a garden pagoda |
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
 | `tracery-window` | Large church window with stone tracery. Stretched once over the opening |
