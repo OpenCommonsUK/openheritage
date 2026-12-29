@@ -1075,7 +1075,7 @@ const P = {
   ],
   palegravel: [2, 2, (g, n) => plain(g, n, '#b9a98c', ['#cdbfa4', '#9d8d72', '#aa9c84'], 6000)],
   greenslate: [4, 4, (g, n) => slates(g, n, '#8b948a', 18, 13)],
-  darkbronze: [2, 2, (g, n) => plain(g, n, '#2d2c30', ['#3b3a40', '#222124'])],
+  darkbronze: [2, 2, (g, n) => plain(g, n, '#47454c', ['#57555e', '#37353b'])],
   gravel: [2, 2, (g, n) => plain(g, n, '#978c7c', ['#aba08f', '#7f7567', '#8f877b'], 6000)],
   brownrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#7d675b', '#8a7265', '#705c52', '#927a6b', '#85705f'], '#b0a190', 18, 7)],
   verdigris: [2, 2, (g, n) => plain(g, n, '#6f9484', ['#8fb3a2', '#4e6a5e'])],
