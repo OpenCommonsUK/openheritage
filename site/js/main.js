@@ -1121,7 +1121,6 @@ function lists() {
         { className: 'plist' },
         el('li', {}, link(`${HOME}/sources`, 'Sources, credits and licence')),
         hasHistory() ? el('li', {}, link(`${HOME}/history`, 'How this model has changed')) : null,
-        el('li', {}, link('/data', 'How to use the data')),
       ),
       dataLink(HOME),
     ];

@@ -23,7 +23,7 @@ export function inside(home, page, routes, history, asked) {
     if (p.photos) return `<p>${link(`${home}/sources`, 'Who took them, and their licences')}</p>`;
     return (
       `<ul class="plist"><li>${link(`${home}/sources`, 'Sources, credits and licence')}</li>` +
-      `${history ? `<li>${link(`${home}/history`, 'How this model has changed')}</li>` : ''}<li>${link('/data', 'How to use the data')}</li></ul>` +
+      `${history ? `<li>${link(`${home}/history`, 'How this model has changed')}</li>` : ''}</ul>` +
       jsonLink(`${home}.json`)
     );
   };
