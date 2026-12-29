@@ -1,7 +1,7 @@
 // The ground picture: our own tiles, tinted for the season with colour changes measured from four real satellite scenes.
 // It takes long enough to make one that the map would stutter, so it is done in tile-worker.js.
 import { F, toGrid } from './flat.js';
-let have, ext, file, keep;
+let have, ext, file, keep, streets;
 const cache = new Map(),
   tints = {};
 // `address` says where a file is, and `packs` how many pictures of four tiles to hold on to. The picture of the country has no
@@ -13,6 +13,109 @@ export async function loadGround(extent, address, packs) {
   const r = await fetch(file('tiles.json'));
   if (!r.ok) throw new Error(`tiles.json ${r.status}`);
   have = new Set(await r.json());
+  streets = have.has('roads') && ext ? unpacked(await (await fetch(file('roads.json'))).json()) : null;
+}
+// The streets, from pipeline/landscape/roads.py: shapes in centimetres on the place's grid, each point as the step from the one
+// before. Landscapes made before there was one have only the painted ground.
+function unpacked(found) {
+  const points = (steps) => {
+      const all = new Float64Array(steps.length);
+      for (let i = 0; i < all.length; i++) all[i] = steps[i] / 100 + (i > 1 ? all[i - 2] : 0);
+      return all;
+    },
+    piece = (rings, closed) => {
+      const path = new Path2D(),
+        box = [1e9, 1e9, -1e9, -1e9];
+      for (const ring of rings.map(points)) {
+        for (let i = 0; i < ring.length; i += 2) {
+          path[i ? 'lineTo' : 'moveTo'](ring[i], ring[i + 1]);
+          for (const k of [0, 1]) {
+            box[k] = Math.min(box[k], ring[i + k]);
+            box[k + 2] = Math.max(box[k + 2], ring[i + k]);
+          }
+        }
+        if (closed) path.closePath();
+      }
+      return { path, box };
+    };
+  return {
+    ...Object.fromEntries(['pavement', 'sett', 'asphalt'].map((kind) => [kind, found[kind].map((rings) => piece(rings, true))])),
+    lines: found.lines.map((line) => piece([line], false)),
+  };
+}
+// Draws the streets over a tile of the painted ground, which already has the light and the shadows on them. So each surface
+// is as light as what was there, but all of one grey, up to a clear edge.
+const KERB = 0.16, // metres
+  LINE = 0.1,
+  DASH = [2, 4], // metres of paint, and of road before the next
+  TONES = { pavement: 1.22, kerb: 1.42, sett: 1.02, asphalt: 0.93, line: 1.75 }, // how light each is, next to the painted road
+  WARM = { pavement: [1.02, 1, 0.95], kerb: [1.01, 1, 0.96], sett: [1.01, 1, 0.97], asphalt: [0.99, 1, 1.01], line: [1, 1, 0.96] };
+function pave(g, px, z, x, y) {
+  const o = gridAt(z, x, y),
+    a = gridAt(z, x + 1, y),
+    b = gridAt(z, x, y + 1),
+    m = new DOMMatrix([(a[0] - o[0]) / px, (a[1] - o[1]) / px, (b[0] - o[0]) / px, (b[1] - o[1]) / px, o[0], o[1]]).inverse(),
+    ends = [o, a, b, [a[0] + b[0] - o[0], a[1] + b[1] - o[1]]],
+    [west, south] = [0, 1].map((k) => Math.min(...ends.map((e) => e[k])) - 1),
+    [east, north] = [0, 1].map((k) => Math.max(...ends.map((e) => e[k])) + 1),
+    here = ({ box }) => box[0] < east && box[2] > west && box[1] < north && box[3] > south,
+    kinds = ['pavement', 'sett', 'asphalt'].map((kind) => [kind, streets[kind].filter(here)]);
+  if (!kinds.some(([, pieces]) => pieces.length)) return;
+  const D = g.getImageData(0, 0, px, px),
+    d = D.data,
+    q = canvas(px),
+    lay = (kind, draw) => {
+      q.resetTransform();
+      q.clearRect(0, 0, px, px);
+      q.setTransform(m);
+      draw();
+      const c = q.getImageData(0, 0, px, px).data,
+        tone = WARM[kind].map((v) => v * TONES[kind]);
+      for (let i = 0; i < c.length; i += 4) {
+        if (!c[i + 3]) continue;
+        const much = c[i + 3] / 255,
+          light = was[i >> 2];
+        for (let k = 0; k < 3; k++) d[i + k] += (Math.min(255, light * tone[k] * stone(kind, i >> 2)) - d[i + k]) * much;
+      }
+    },
+    was = new Float32Array(px * px);
+  // Each stone of a street of setts is a little lighter or darker than the next, where they are big enough to see
+  const stone = (kind, i) => {
+    if (kind !== 'sett' || z < 18) return 1;
+    const c = i % px,
+      r = (i - c) / px,
+      row = Math.floor((o[1] + ((a[1] - o[1]) * c + (b[1] - o[1]) * r) / px) / 0.18),
+      along = Math.floor((o[0] + ((a[0] - o[0]) * c + (b[0] - o[0]) * r) / px) / 0.3 + (row & 1) / 2),
+      n = Math.sin(row * 127.1 + along * 311.7) * 43758.5453;
+    return 0.86 + 0.26 * (n - Math.floor(n));
+  };
+  for (let i = 0; i < was.length; i++) was[i] = 0.3 * d[i * 4] + 0.5 * d[i * 4 + 1] + 0.2 * d[i * 4 + 2];
+  for (const [kind, pieces] of kinds) {
+    if (!pieces.length) continue;
+    lay(kind, () => {
+      for (const { path } of pieces) q.fill(path, 'evenodd');
+    });
+    if (kind === 'pavement' && z > 16)
+      lay('kerb', () => {
+        // Where the edge of the road lies on a pavement
+        for (const { path } of pieces) q.fill(path, 'evenodd');
+        q.globalCompositeOperation = 'source-in';
+        const edge = new Path2D();
+        for (const { path } of [...kinds[1][1], ...kinds[2][1]]) edge.addPath(path);
+        q.lineWidth = KERB * 2;
+        q.stroke(edge);
+        q.globalCompositeOperation = 'source-over';
+      });
+  }
+  const lines = z > 16 ? streets.lines.filter(here) : [];
+  if (lines.length)
+    lay('line', () => {
+      q.lineWidth = LINE;
+      q.setLineDash(DASH);
+      for (const { path } of lines) q.stroke(path);
+      q.setLineDash([]);
+    });
+  g.putImageData(D, 0, 0);
 }
 async function bitmap(name) {
   const r = await fetch(file(name));
@@ -234,6 +337,7 @@ async function wholeTile(z, x, y, season, look) {
     w = T / (1 << s.dz);
   g.drawImage(im, (s.ox + s.fx) * T, (s.oy + s.fy) * T, w, w, 0, 0, px, px);
   look?.(g.canvas);
+  if (streets && z >= 16) pave(g, px, z, x, y);
   if (z < 8) {
     if (!s.dz) mend(g, px, (dx, dy) => have.has(`${z}/${x + dx}_${y + dy}`));
     return g.canvas.transferToImageBitmap();
