@@ -1,6 +1,7 @@
 // The map, the lists of the place that is open on it, and what happens when something is tapped.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 import {
+  F,
   PLACE,
   REPOSITORY,
   setPlace,
@@ -156,7 +157,8 @@ async function makeMap() {
     container: 'map',
     attributionControl: false,
     maxPitch: 84,
-    maxZoom: 21,
+    maxZoom: 24, // about 4 metres from the ground
+    transformCameraUpdate: outside,
     minZoom: 4,
     maxBounds: [
       [-16, 48.5],
@@ -521,6 +523,28 @@ function go(v, ms = 3200, back = small.matches ? 0.75 : $('stage').clientWidth <
   const to = { ...v, zoom: v.zoom - back, padding: pad() };
   if (still.matches) map.jumpTo(to);
   else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
+}
+// Keeps the camera out of buildings and above stones, however far somebody zooms in. Where it would be inside something, or
+// a wall would be less than 3 metres in front of it, it stays further back.
+function outside({ center, zoom, pitch, bearing, elevation }) {
+  if (!W || zoom < 15) return {};
+  const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
+    back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
+    screens = 0.5 / Math.tan((map.getVerticalFieldOfView() * Math.PI) / 360),
+    away = (screens * $('stage').clientHeight) / (512 * 2 ** zoom * F.scale),
+    ground = [...lngLatToFlat(center.lng, center.lat), elevation],
+    at = (far) => ground.map((v, k) => v + back[k] * far),
+    ahead = Math.min(3, away);
+  let far = away + W.built.wayOut(at(away - ahead), back, 0);
+  far += W.built.wayOut(at(far), back, 0.4);
+  if (W.rocks)
+    for (let tries = 0; tries < 40; tries++) {
+      const [u, v, z] = at(far),
+        low = W.rocks.top(u, v) + 1 - z;
+      if (low <= 0) break;
+      far += Math.max(0.2, low / 2);
+    }
+  return far > away ? { zoom: zoom - Math.log2(far / away) } : {};
 }
 // The compass faces north and looks straight down, and a second press goes back to how the map was turned before.
 function compass() {

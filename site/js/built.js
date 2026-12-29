@@ -398,6 +398,24 @@ export async function loadBuilt(size) {
   gone.visible = goneGlass.visible = false;
   const grounds = stood.map((f) => groundShadow(gone.geometry, f.box));
   for (const { mesh } of grounds) group.add(mesh);
+  // How far a face is along a ray, less than 0 if the ray meets its back, or infinity if it misses
+  const strike = (t, o, d) => {
+    const p = pos,
+      i = t * 9,
+      e1 = [p[i + 3] - p[i], p[i + 4] - p[i + 1], p[i + 5] - p[i + 2]],
+      e2 = [p[i + 6] - p[i], p[i + 7] - p[i + 1], p[i + 8] - p[i + 2]],
+      h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
+      A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
+    if (Math.abs(A) < 1e-9) return Infinity;
+    const s = [o[0] - p[i], o[1] - p[i + 1], o[2] - p[i + 2]],
+      u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / A;
+    if (u < 0 || u > 1) return Infinity;
+    const Q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]],
+      v = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / A;
+    if (v < 0 || u + v > 1) return Infinity;
+    const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
+    return T <= 0 ? Infinity : A < 0 ? -T : T;
+  };
   built = {
     group,
     ids: J.ids,
@@ -438,9 +456,8 @@ export async function loadBuilt(size) {
       // nearest face along a ray
       let best = max,
         hit = -1;
-      const p = pos;
       for (let f = 0; f < J.ids.length; f++) {
-        if (inside.has(f) || (built.past ? since : former).has(f)) continue;
+        if (hidden(f)) continue;
         const q = box[f];
         let lo = 0,
           hi = best;
@@ -454,19 +471,7 @@ export async function loadBuilt(size) {
         if (lo > hi) continue;
         for (let t = first[f]; t < last[f]; t++) {
           if (fid[t] !== f) continue;
-          const i = t * 9,
-            e1 = [p[i + 3] - p[i], p[i + 4] - p[i + 1], p[i + 5] - p[i + 2]],
-            e2 = [p[i + 6] - p[i], p[i + 7] - p[i + 1], p[i + 8] - p[i + 2]],
-            h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
-            A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
-          if (Math.abs(A) < 1e-9) continue;
-          const s = [o[0] - p[i], o[1] - p[i + 1], o[2] - p[i + 2]],
-            u = (s[0] * h[0] + s[1] * h[1] + s[2] * h[2]) / A;
-          if (u < 0 || u > 1) continue;
-          const Q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]],
-            v = (d[0] * Q[0] + d[1] * Q[1] + d[2] * Q[2]) / A;
-          if (v < 0 || u + v > 1) continue;
-          const T = (e2[0] * Q[0] + e2[1] * Q[1] + e2[2] * Q[2]) / A;
+          const T = Math.abs(strike(t, o, d));
           if (T > 0.5 && T < best) {
             best = T;
             hit = f;
@@ -475,7 +480,45 @@ export async function loadBuilt(size) {
       }
       return hit < 0 ? null : { id: J.ids[hit], t: best };
     },
+    // How far to go from a point that is inside of a building to have `clear` metres between it and the last wall, or 0
+    wayOut(o, d, clear) {
+      let far = 0;
+      for (let tries = 0; tries < 60; tries++) {
+        const at = o.map((v, k) => v + d[k] * far),
+          f = J.ids.findIndex((_, i) => !hidden(i) && at.every((v, k) => v > box[i][k] && v < box[i][k + 3]) && within(i, at));
+        if (f < 0) {
+          if (
+            !far ||
+            this.wayOut(
+              at.map((v, k) => v + d[k] * clear),
+              d,
+              0,
+            ) === 0
+          )
+            return far && far + clear;
+          far += clear; // it is in the next wall
+          continue;
+        }
+        let next = Infinity;
+        for (let t = first[f]; t < last[f]; t++) if (fid[t] === f) next = Math.min(next, Math.abs(strike(t, at, d)));
+        if (next === Infinity) break;
+        far += next + 0.01;
+      }
+      return far;
+    },
   };
+  const hidden = (f) => inside.has(f) || (built.past ? since : former).has(f);
+  // Whether a point is in the solid part of a building: more faces above it show their backs than their fronts. So the
+  // space under an arch isn't, and it doesn't matter that parts of a building can overlap.
+  function within(f, o) {
+    let backs = 0;
+    for (let t = first[f]; t < last[f]; t++) {
+      if (fid[t] !== f) continue;
+      const T = strike(t, o, [0, 0, 1]);
+      if (T !== Infinity) backs -= Math.sign(T);
+    }
+    return backs > 0;
+  }
   const first = J.ids.map(() => n),
     last = J.ids.map(() => 0);
   for (let t = 0; t < n; t++) {
