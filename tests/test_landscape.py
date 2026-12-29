@@ -207,6 +207,14 @@ def test_grass_under_a_bare_tree_does_not_make_it_evergreen():
     assert trees.keeps(greenness, through, wood).tolist() == [False, True, False, True, True]
 
 
+def test_the_inventory_decides_what_is_evergreen_where_no_laser_saw_it():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import trees
+
+    shaded, unseen, wood = np.array([0.4, 0.4, 0.9, 0.9]), np.full(4, np.nan), np.array([1, 0, 2, 0])
+    assert trees.keeps(shaded, unseen, wood).tolist() == [True, False, False, True]
+
+
 def test_walls_and_poles_are_not_trees():
     pytest.importorskip("scipy")
     from pipeline.landscape import trees

@@ -118,9 +118,13 @@ def keeps(winter, through, wood):
     are green too. So a tree has to be greener, the more of a winter laser gets `through` it. What the National Forest
     Inventory says about the `wood` only tips the balance. The numbers fit the woods at Clumber Park where Forestry
     England recorded what was planted: they are right for about 19 in 20 evergreen trees and 18 in 20 bare ones.
+
+    Without a laser survey, the shade of a hill in winter makes half of a spruce plantation look bare, so there the
+    inventory nearly decides it.
     """
-    through = np.where(np.isnan(through), 0.8, through)  # between a bare tree and a pine
-    return winter > through - 0.02 - 0.1 * LEAN[wood]
+    unseen = np.isnan(through)
+    through = np.where(unseen, 0.8, through)  # between a bare tree and a pine
+    return winter > through - 0.02 - np.where(unseen, 0.5, 0.1) * LEAN[wood]
 
 
 def solid(job, osm):
