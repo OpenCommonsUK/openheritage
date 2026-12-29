@@ -40,9 +40,13 @@ SENDS = """<style>
     }
   };
   const still = { padding: { left: 0, top: 0, right: 0, bottom: 0 } };
+  const usual = map.getVerticalFieldOfView();
   for (const [i, shot] of SHOTS.entries()) {
-    if (shot.view) map.jumpTo({ ...shot.view, ...still });
-    else if (shot.eye) {
+    if (shot.view) {
+      map.setCenterClampedToGround(true); // an eye before this one may have changed both
+      map.setVerticalFieldOfView(usual);
+      map.jumpTo({ ...shot.view, ...still });
+    } else if (shot.eye) {
       map.setMaxZoom(26);
       map.setMaxPitch(179);
       map.setCenterClampedToGround(false); // or it looks at the ground below the thing

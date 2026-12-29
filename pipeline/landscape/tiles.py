@@ -178,17 +178,19 @@ class Cutter:
             _calmer(_roofs(np.load(job.work / f"{name}-above.npy"), osm, box, size))
             for name, box, size in (("whole", job.extent, 1), ("core", job.core, 0.5))
         )
-        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job)
+        self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job, osm)
         self.country = self._country(np.load(COUNTRY / "country.npz")["picture"])
         self.rock, self.stone = cliffs.beyond(job)[1:] if cliffs.of(job.place) else (None, None)
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
 
-    def _surroundings(self, seasons, job):
+    def _surroundings(self, seasons, job, osm):
         """Satellite colour for 17 km around, matched to the picture of the place."""
         # Beyond the edge of a satellite scene there is nothing, and the picture of the country shows through instead.
         # By the sea the drawn sea lies over this, and dark weed along the shore would come out as pale patches.
-        water = lakes(seasons["summer-around"]) * ("sea" not in job.settings)
+        # A muddy river isn't dark enough to be found by its colour, but it is on the map of the place and runs on outside it.
+        rivers = burn(list(osm.water().values()), self.around, FAR).astype("f4")
+        water = np.maximum(lakes(seasons["summer-around"]), ndimage.gaussian_filter(rivers, 0.6)) * ("sea" not in job.settings)
         self.seen = np.minimum(covered(seasons["spring-around"]), covered(seasons["summer-around"]))
         wide = natural_colour(seasons["spring-around"] * 0.5 + seasons["summer-around"] * 0.5)
         place = np.stack([ndimage.uniform_filter(layer.astype("f4") / 255, FAR)[10::FAR, 10::FAR] for layer in self.above])
@@ -352,16 +354,15 @@ def _seasons(job, osm, painted):
         lake = burn([shape.buffer(12) for shape in water], job.extent, 10) > 0
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 10)[5::10, 5::10]
     sunny = 1 - ((skyline(ground, 10) - SHADY[0]) / (SHADY[1] - SHADY[0])).clip(0, 1)
-    for name, suffix, step, box, size in (
-        ("near", "", 2, job.extent, NEAR),
-        ("wide", "-around", 4, grown(job.extent, AROUND), FAR),
-    ):
+    around, wide = grown(job.extent, AROUND), {}
+    for name, suffix, step, box, size in (("wide", "-around", 4, around, FAR), ("near", "", 2, job.extent, NEAR)):
         small = {
             season: np.stack([ndimage.gaussian_filter(b, step / 2)[step // 2 :: step, step // 2 :: step] for b in bands[:3]])
             for season, bands in ((s, pictures[s + suffix]) for s in SEASONS)
         }
         rows, columns = (np.arange(n) * step * size + step // 2 * size for n in small["spring"].shape[1:])
-        same = 1 - painted(*np.meshgrid(box[0] + columns, box[3] - rows))  # the painted sea has no seasons
+        x, y = np.meshgrid(box[0] + columns, box[3] - rows)
+        same = 1 - painted(x, y)  # the painted sea has no seasons
         usual = natural_colour(small["spring"] * 0.5 + small["summer"] * 0.5)
         for season, bands in small.items():
             change = ((natural_colour(bands) + 0.03) / (usual + 0.03)).clip(0.35, 2.2)
@@ -371,6 +372,11 @@ def _seasons(job, osm, painted):
             light = change.mean(0)
             strength = STRENGTH[season] * (sunny if name == "near" else 1)
             change = ((light + (change - light) * strength) * DIM[season]).clip(0.45, 1.75)
+            if name == "wide":
+                wide[season] = change.astype("f4")
+            else:  # it is drawn over the other, so they have to be the same at its edge, or a line shows across the fields
+                shown = _fade(x, y, box, 150)
+                change = change * shown + sample(wide[season], around, 4 * FAR, x, y) * (1 - shown)
             _save_change(folder / f"{season}_{name}.png", change)
             if name == "near":
                 leaves = np.array(WOODLAND_FLOOR[season], "f4")[:, None, None]
