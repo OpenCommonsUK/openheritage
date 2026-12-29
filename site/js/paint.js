@@ -92,8 +92,8 @@ function wild(g, n, cols, mortar, across) {
         row = (y / step) | 0;
       // The sides waver, or the stones would look like a honeycomb
       const turn = (2 * Math.PI) / n,
-        u = x + step * (0.13 * Math.sin(turn * 9 * y + 1.7 * Math.sin(turn * 5 * x)) + 0.07 * Math.sin(turn * (31 * y + 13 * x))),
-        v = y + step * (0.13 * Math.sin(turn * 8 * x + 1.7 * Math.sin(turn * 6 * y)) + 0.07 * Math.sin(turn * (29 * x - 17 * y)));
+        u = x + step * (0.12 * Math.sin(turn * 9 * y + 1.7 * Math.sin(turn * 5 * x)) + 0.03 * Math.sin(turn * (23 * y + 13 * x))),
+        v = y + step * (0.12 * Math.sin(turn * 8 * x + 1.7 * Math.sin(turn * 6 * y)) + 0.03 * Math.sin(turn * (21 * x - 17 * y)));
       let near = 1e9,
         next = 1e9,
         mine;
@@ -106,7 +106,7 @@ function wild(g, n, cols, mortar, across) {
           if (far < near) [next, near, mine] = [near, far, stone];
           else if (far < next) next = far;
         }
-      const edge = Math.min(1, ((next - near) / (step * 0.34)) ** 1.5),
+      const edge = Math.min(1, (next - near) / (step * 0.2)),
         at = (y * n + x) * 4;
       for (let c = 0; c < 3; c++) d.data[at + c] = joint[c] + (mine.colour[c] - joint[c]) * edge;
       d.data[at + 3] = 255;
@@ -803,13 +803,13 @@ const P = {
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a3927a', 9, 4, 0.8)],
   darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#93846a', '#7d7060', '#a8946f', '#6f6558', '#b09a75'], '#9c8d73', 15, 8)],
-  whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#6f6457', '#776c5e', '#675e55', '#80725f', '#6c675f', '#736052'], '#958b7b', 17)],
+  whinstone: [3.2, 3.2, (g, n) => wild(g, n, ['#6d655b', '#746b60', '#665f57', '#7b7164', '#6b665e', '#71675a'], '#8a8276', 17)],
   mixedrubble: [
     3.2,
     3.2,
     (g, n) => {
-      rubble(g, n, ['#a08d78', '#8f8172', '#a99680', '#93796a', '#857b70', '#a58874'], '#5f564b', 14, 7);
-      stains(g, n, [['62,56,49', 12, 0.13, 0.35], ['184,164,132', 8, 0.12, 0.25]]);
+      rubble(g, n, ['#a0917d', '#948877', '#a99984', '#998675', '#8c8375', '#a48f7b'], '#6f665a', 14, 7);
+      stains(g, n, [['70,64,56', 12, 0.13, 0.28], ['184,164,132', 8, 0.12, 0.25]]);
     },
   ],
   setts: [3.2, 3.2, (g, n) => rubble(g, n, ['#77767a', '#6c6d70', '#82807c', '#74706a'], '#5a5752', 20, 11)],

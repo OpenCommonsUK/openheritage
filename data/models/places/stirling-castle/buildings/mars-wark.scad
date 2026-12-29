@@ -219,7 +219,7 @@ module hoop(r, thick = 0.03) rotate([90, 0, 0]) difference() {
 }
 // The arch of the gate, of paler stone cut in three steps, with its joints
 front() translate([GATE, 0, STREET - 0.3]) {
-  material("weathered-stone") for (k = [0 : 2]) slab(0.3, 0.05 + k * 0.07) difference() {
+  material("carved-dark-stone") for (k = [0 : 2]) slab(0.3, 0.05 + k * 0.07) difference() {
     arch("round", 2.45 + k * 0.32, 3.95 + k * 0.16);
     translate([0, -0.2]) arch("round", 2.1 + k * 0.32, 4 + k * 0.16);
   }

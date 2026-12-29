@@ -12,7 +12,7 @@
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "How wide the path is, and which parts are bare rock and which are grass", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "How wide the path is, and where bare rock shows through the grass on the top", "sources": ["wikimedia-commons"]},
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-151330258"],

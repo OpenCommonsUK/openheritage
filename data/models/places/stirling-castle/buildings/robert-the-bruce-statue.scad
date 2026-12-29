@@ -21,7 +21,7 @@ material("paving") box([-2.6, -2.6, -4.2], [2.6, 2.6, 0.27]);
 // The lion of Scotland on a shield, carved in the same pale stone. It stands up on its back legs with its tail over its back.
 module line2(points, r) for (i = [0 : len(points) - 2]) hull() for (p = [points[i], points[i + 1]]) translate(p) circle(r = r, $fn = 8);
 translate([0, -0.6, 0.62]) {
-  material("weathered-stone") slab(0.14, 0.05) polygon([[-0.34, 0.98], [0, 1.03], [0.34, 0.98], [0.34, 0.42], [0.2, 0.17], [0, 0.02], [-0.2, 0.17], [-0.34, 0.42]]);
+  material("darkened-stone") slab(0.14, 0.05) polygon([[-0.34, 0.98], [0, 1.03], [0.34, 0.98], [0.34, 0.42], [0.2, 0.17], [0, 0.02], [-0.2, 0.17], [-0.34, 0.42]]);
   material("carved-stone") {
     slab(0.14, 0.1) difference() {
       polygon([[-0.37, 1.01], [0, 1.06], [0.37, 1.01], [0.37, 0.41], [0.22, 0.15], [0, -0.01], [-0.22, 0.15], [-0.37, 0.41]]);

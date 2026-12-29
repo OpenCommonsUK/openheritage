@@ -59,17 +59,17 @@
         "kind": "bed",
         "name": "Border below the palace",
         "plants": [
-          {"plant": "shrub", "height": 1.2},
+          {"plant": "shrub", "height": 0.9},
           {"plant": "ladys-mantle"},
           {"plant": "geranium"},
           {"plant": "shrub", "height": 0.7},
           {"plant": "ladys-mantle"},
-          {"plant": "shrub", "height": 1.6},
+          {"plant": "shrub", "height": 0.8},
           {"plant": "rudbeckia"},
           {"plant": "ladys-mantle"},
           {"plant": "shrub", "height": 0.9},
           {"plant": "geranium"},
-          {"plant": "shrub", "height": 1.4},
+          {"plant": "shrub", "height": 0.7},
           {"plant": "aster"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.8, "front": 160}
@@ -91,17 +91,17 @@
         "kind": "bed",
         "name": "Border below the Counterguard",
         "plants": [
-          {"plant": "shrub", "height": 1.2},
+          {"plant": "shrub", "height": 0.9},
           {"plant": "ladys-mantle"},
           {"plant": "geranium"},
           {"plant": "shrub", "height": 0.7},
           {"plant": "ladys-mantle"},
-          {"plant": "shrub", "height": 1.6},
+          {"plant": "shrub", "height": 0.8},
           {"plant": "rudbeckia"},
           {"plant": "ladys-mantle"},
           {"plant": "shrub", "height": 0.9},
           {"plant": "geranium"},
-          {"plant": "shrub", "height": 1.4},
+          {"plant": "shrub", "height": 0.7},
           {"plant": "aster"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.8, "front": 305}
@@ -123,17 +123,17 @@
         "kind": "bed",
         "name": "Border along the south wall",
         "plants": [
-          {"plant": "shrub", "height": 1.2},
+          {"plant": "shrub", "height": 0.9},
           {"plant": "ladys-mantle"},
           {"plant": "geranium"},
           {"plant": "shrub", "height": 0.7},
           {"plant": "ladys-mantle"},
-          {"plant": "shrub", "height": 1.6},
+          {"plant": "shrub", "height": 0.8},
           {"plant": "rudbeckia"},
           {"plant": "ladys-mantle"},
           {"plant": "shrub", "height": 0.9},
           {"plant": "geranium"},
-          {"plant": "shrub", "height": 1.4},
+          {"plant": "shrub", "height": 0.7},
           {"plant": "aster"}
         ],
         "layout": {"pattern": "drifts", "spacing": 0.8, "front": 0}
