@@ -201,6 +201,7 @@ a.btn:hover {
   margin-top: 8px;
   color: var(--color-muted);
 }
+#every section,
 #lists section {
   padding: 20px 22px 6px;
 }
@@ -209,6 +210,7 @@ h2 {
   line-height: 1.2;
   margin-bottom: 8px;
 }
+#every ul,
 #lists ul {
   list-style: none;
   padding: 0;
@@ -361,6 +363,8 @@ footer .btn {
   line-height: 1.1;
   margin: 0;
 }
+#main-content:focus,
+#every h1:focus,
 #detail h1:focus {
   outline: none;
 }
@@ -518,6 +522,87 @@ dd {
   gap: 8px;
   padding: 0;
   list-style: none;
+}
+/* The panel of the map of every place. */
+#every .search {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+#every .search input,
+#filters select {
+  flex: 1;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+#every .search button {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--color-accent-bg);
+  color: var(--color-link);
+  font-weight: 600;
+}
+#every .search button:hover {
+  color: var(--color-link-hover);
+}
+#filters {
+  display: grid;
+  gap: 8px;
+  padding: 12px 22px 0;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+#shown {
+  flex-basis: 100%;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #3b8beb;
+  vertical-align: 1px;
+}
+.modelled-dot {
+  width: 12px;
+  height: 12px;
+  background: #ff6a2b;
+  vertical-align: -1px;
+}
+.maplibregl-popup-content {
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  color: var(--color-text);
+}
+.maplibregl-popup-content p {
+  margin: 4px 0 0;
+}
+.maplibregl-popup-content .muted {
+  color: var(--color-muted);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 /* What to show, in one row beside the zoom buttons. In a narrow window the tick boxes go under the menus. */
 #tools {
@@ -762,14 +847,6 @@ dd {
   background: #fff;
   box-shadow: 0 0 3px #000;
 }
-.lab.town {
-  pointer-events: none;
-  padding: 4px;
-  font-weight: 500;
-}
-.lab.town::after {
-  display: none;
-}
 .lab.former {
   color: #fff7e0;
   font-weight: 500;
@@ -829,9 +906,6 @@ dd {
   min-height: 44px;
   font-weight: 600;
   text-decoration: underline;
-}
-.lab.here {
-  font-size: var(--text-lg);
 }
 .lab.pin {
   display: grid;
@@ -983,6 +1057,7 @@ dd {
     min-height: 44px;
     padding: 0 18px;
   }
+  #every section,
   #lists section,
   #detail .in {
     padding-left: 18px;
@@ -1042,6 +1117,25 @@ dd {
     gap: 10px;
     justify-content: space-between;
     font-size: var(--text-base);
+  }
+  .back.all {
+    min-height: 36px;
+  }
+  #filters {
+    grid-template-columns: 1fr 1fr;
+    padding: 8px 18px 0;
+  }
+  #filters .key {
+    grid-column: 1 / -1;
+  }
+  #every .search {
+    margin-top: 8px;
+  }
+  #every .search button,
+  #every .search input,
+  #filters select {
+    height: 40px;
+    font-size: 16px; /* anything smaller makes an iPhone zoom in */
   }
   .btn,
   #past button,

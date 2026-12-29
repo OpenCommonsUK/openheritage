@@ -12,6 +12,8 @@ export function prepare(fe, tags, d, built) {
   TAGS = tags;
   B = built;
   PLACE = d;
+  byId.clear();
+  listed.clear();
   for (const f of fe.features) {
     byId.set(f.properties.id, f);
     const c = f.geometry.coordinates.flat(Infinity);

@@ -5,7 +5,7 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { RELOAD, siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { SITE, escaped, inScript, picture, position, schema } from './layout.js';
+import { SITE, about, escaped, inScript, picture, position, schema } from './layout.js';
 import { lists } from './list.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
@@ -32,7 +32,7 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /sources /sources.json'.split(' '),
+  '/ /search /search.json /place /places.svg /places.csv /places/3d /data /contribute /sources /sources.json'.split(' '),
 );
 const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
@@ -64,7 +64,7 @@ async function respond(request, env) {
   if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
-  if (!slug) return listed(env, url);
+  if (!slug) return listed(request, env, url);
   const latest = await current(env, slug);
   if (!latest) {
     const all = await lists(env);
@@ -112,8 +112,9 @@ function securityTxt() {
 }
 
 // The front page, and everything else that is made from the lists of places and organisations.
-async function listed(env, url) {
+async function listed(request, env, url) {
   const path = url.pathname;
+  if (path === '/places') return moved(url, '/place', 301); // where it was before
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, kind, id, ending] = path.match(/^\/(nation|organisation)\/([a-z0-9-]+)(\.json)?$/) || [];
@@ -143,7 +144,7 @@ async function listed(env, url) {
     return words(pages.home(all, links, picked, await pictured(env, url, picked)));
   }
   if (path === '/search') return words(pages.results(all, links, url));
-  if (path === '/places') return words(pages.map(all, links, url));
+  if (path === '/place') return everywhere(request, env, all, links, url);
   if (path === '/places/3d') return words(pages.inThreeD(all, links, url));
   if (path === '/contribute') return words(contribute(all, links, url));
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
@@ -220,10 +221,10 @@ async function page(request, env, slug, latest, id) {
     place,
     things,
     walks,
-    sources: about,
+    sources: credits,
   } = (await built('pages.json')) || { place: await built('page.json'), things: {}, walks: {} };
   const [of, key] = id?.startsWith('walk/') ? [walks, id.slice(5)] : [things, id];
-  const thing = id === 'sources' ? about : key && Object.hasOwn(of, key) ? of[key] : null;
+  const thing = id === 'sources' ? credits : key && Object.hasOwn(of, key) ? of[key] : null;
   if (id && !thing && !UNNAMED.test(id)) return missing(env, new URL(request.url));
   const { name, description, schema_org } = thing || place;
   const home = `https://openheritage.uk/place/${slug}`,
@@ -265,21 +266,11 @@ async function page(request, env, slug, latest, id) {
     );
   }
   const others = Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
-  const [map, links] = await Promise.all([env.ASSETS.fetch(new Request(new URL('/', request.url))), bar()]);
   const told = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
-  const answer = new HTMLRewriter()
-    .on('html', { element: (e) => void (env.FILES && e.setAttribute('data-files', env.FILES)) })
+  const answer = mapWith(env, { title, description, head, bar: await bar() })
     .on('html', { element: (e) => void e.setAttribute('data-latest', JSON.stringify(told)) })
-    .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
-    .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
     .on('#name', { element: (e) => void e.setInnerContent(place.name) })
-    .on('#lead', { element: (e) => void e.setInnerContent(place.description) })
-    .on('.skip-link', { element: (e) => void e.after(links, { html: true }) })
-    .on('head', { element: (e) => void e.prepend(RELOAD, { html: true }).append(head, { html: true }) })
-    .on('script[src^="/js/"]', { element: (e) => void e.setAttribute('src', versioned(e.getAttribute('src'))) })
-    .on('link[href^="/js/"], link[href^="/css/"]', {
-      element: (e) => void e.setAttribute('href', versioned(e.getAttribute('href'))),
-    });
+    .on('#lead', { element: (e) => void e.setInnerContent(place.description) });
   if (others.length) {
     const lines = others.map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`).join('');
     answer.on('#names', { element: (e) => void e.removeAttribute('hidden').setInnerContent(lines, { html: true }) });
@@ -290,8 +281,48 @@ async function page(request, env, slug, latest, id) {
       .on('#home', { element: (e) => void e.setAttribute('hidden', '') })
       .on('#detail', { element: (e) => void e.removeAttribute('hidden').setInnerContent(words, { html: true }) });
   }
+  return drawn(request, env, answer, headers);
+}
+
+// The page of the 3D map, site/index.html, with what every address of it needs. `mapWith` says what changes in it, and `drawn` makes
+// the answer.
+const mapWith = (env, { title, description, head, bar }) =>
+  new HTMLRewriter()
+    .on('html', { element: (e) => void (env.FILES && e.setAttribute('data-files', env.FILES)) })
+    .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
+    .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
+    .on('.skip-link', { element: (e) => void e.after(bar, { html: true }) })
+    .on('head', { element: (e) => void e.prepend(RELOAD, { html: true }).append(head, { html: true }) })
+    .on('script[src^="/js/"]', { element: (e) => void e.setAttribute('src', versioned(e.getAttribute('src'))) })
+    .on('link[href^="/js/"], link[href^="/css/"]', {
+      element: (e) => void e.setAttribute('href', versioned(e.getAttribute('href'))),
+    });
+async function drawn(request, env, answer, headers) {
+  const map = await env.ASSETS.fetch(new Request(new URL('/', request.url)));
   if (env.FILES) headers.set('link', `<${env.FILES}>; rel=preconnect; crossorigin`);
   return new Response(answer.transform(map).body, { headers });
+}
+
+// The same map with every place on it, and none of them open yet.
+async function everywhere(request, env, all, bar, url) {
+  const modelled = all.places.filter((p) => p.modelled);
+  const { title, description, main } = pages.map(all, url, await pictured(env, url, modelled));
+  const head =
+    about('/place', title, description, '/places.geojson') +
+    '<link rel="preload" href="/places.geojson" as="fetch" crossorigin />';
+  const answer = mapWith(env, { title, description, head, bar })
+    .on('#home, #tools', { element: (e) => void e.setAttribute('hidden', '') })
+    .on('#every', { element: (e) => void e.removeAttribute('hidden').setInnerContent(main, { html: true }) });
+  // The picture of the whole country is with each place's files, and the same in all of them.
+  for (const { id } of modelled) {
+    const latest = await current(env, id);
+    if (!latest) continue;
+    const version = latest.versions?.landscape;
+    const folder = `${env.FILES || ''}/${latest.landscape}/*${version ? `?v=${version}` : ''}`;
+    answer.on('html', { element: (e) => void e.setAttribute('data-nation', folder) });
+    break;
+  }
+  return drawn(request, env, answer, new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES }));
 }
 
 // The page works without the bar, so nothing waits long for it.
