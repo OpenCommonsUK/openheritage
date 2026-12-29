@@ -8,7 +8,7 @@
     "ele": 80,
     "osm": "w166152475",
     "description": "The open ground in front of the castle, where cars and coaches park.",
-    "how": "The outline is from OpenStreetMap, and the heights are measured, every 4 m.",
+    "how": "The outline is from OpenStreetMap, and the surface is an even one fitted to the heights measured by laser.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
