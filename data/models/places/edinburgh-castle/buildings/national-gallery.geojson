@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "national-gallery",
+  "geometry": {"type": "Point", "coordinates": [-3.19561337, 55.95087756]},
+  "properties": {
+    "name": "National Gallery",
+    "group": "Buildings",
+    "osm": "w5182746",
+    "wikidata": "Q942713",
+    "building": "museum",
+    "ele": 66,
+    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The west side. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "Prince Albert laid the first stone in 1850. William Playfair kept it plainer than its neighbour, partly to save money, and gave it two porches at each end because two collections shared it. A railway tunnel runs underneath.",
+    "start_date": "1850/1859",
+    "architect": "William Henry Playfair",
+    "listing": ["HES LB27679"],
+    "photos": ["commons-133277529"]
+  },
+  "model": {"file": "national-gallery.scad", "turn": 17.4}
+}

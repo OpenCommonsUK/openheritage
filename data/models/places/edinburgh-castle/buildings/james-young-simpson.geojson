@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "james-young-simpson",
+  "geometry": {"type": "Point", "coordinates": [-3.20504955, 55.95038679]},
+  "properties": {
+    "name": "Statue of Sir James Young Simpson",
+    "group": "Buildings",
+    "osm": "w314600291",
+    "listing": ["HES LB27876"],
+    "wikidata": "Q17813295",
+    "historic": "memorial",
+    "ele": 63.2,
+    "how": "The size is from the laser survey, and the pose from the description in the official list.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The figure. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A pioneer of anaesthesia, who lived from 1811 to 1870. He sits with a book on his knee, as if he were teaching students.",
+    "start_date": "1876",
+    "architect": "William Brodie",
+    "photos": ["commons-11528677"]
+  },
+  "model": {"file": "james-young-simpson.scad", "turn": 196}
+}

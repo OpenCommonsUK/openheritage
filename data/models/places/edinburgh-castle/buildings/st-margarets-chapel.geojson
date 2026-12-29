@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-margarets-chapel",
+  "geometry": {"type": "Point", "coordinates": [-3.20010358, 55.94869999]},
+  "properties": {
+    "name": "St Margaret's Chapel",
+    "group": "Buildings",
+    "osm": "w41299985",
+    "wikidata": "Q2061784",
+    "building": "chapel",
+    "ele": 133,
+    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The windows of the sides that no photograph shows. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["hes-castle"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "description": "The oldest building in the castle, and in Edinburgh. David I built it about 1130, in memory of his mother, Queen Margaret, who died here in 1093. For centuries it was a store for gunpowder, until it was recognised as a chapel in 1845 and restored in 1851 to 1853. It is still used for weddings and christenings.",
+    "start_date": "1130~",
+    "listing": ["HES SM90130"],
+    "photos": ["commons-169009697", "commons-38219734"]
+  },
+  "model": {"file": "st-margarets-chapel.scad", "turn": 5.2}
+}

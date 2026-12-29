@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "low-defence",
+  "geometry": {"type": "Point", "coordinates": [-3.20038016, 55.94915105]},
+  "properties": {
+    "name": "Low Defence",
+    "group": "Buildings",
+    "osm": "w41299990;w761574428",
+    "ele": 111,
+    "how": "The line, thickness and top of the wall are from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The openings, which are left out"},
+      "description": {"basis": "recorded", "sources": ["hes-defences"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-defences"]},
+      "architect": {"basis": "recorded", "sources": ["hes-defences"]}
+    },
+    "description": "A wall below the Argyle Battery, rebuilt with the rest of the northern defences in the 1730s.",
+    "start_date": "173X",
+    "architect": "John Romer",
+    "listing": ["HES SM90130"]
+  },
+  "model": {"file": "low-defence.scad", "turn": 0}
+}

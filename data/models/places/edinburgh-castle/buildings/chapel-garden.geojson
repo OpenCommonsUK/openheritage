@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chapel-garden",
+  "geometry": {"type": "Point", "coordinates": [-3.20011068, 55.94872238]},
+  "properties": {
+    "name": "Rock and bushes round St Margaret's Chapel",
+    "ele": 133,
+    "how": "The stones and bushes are drawn from photographs, and where each one stands is a guess.",
+    "evidence": {
+      "position": {"basis": "guess"},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "natural": "bare_rock"
+  },
+  "model": {"file": "chapel-garden.scad", "turn": 0}
+}

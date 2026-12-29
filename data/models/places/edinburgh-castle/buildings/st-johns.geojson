@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-johns",
+  "geometry": {"type": "Point", "coordinates": [-3.20649348, 55.95006179]},
+  "properties": {
+    "name": "St John's Church",
+    "group": "Buildings",
+    "osm": "w62061248",
+    "wikidata": "Q5117460",
+    "building": "church",
+    "ele": 63.5,
+    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The south side and the terrace below it. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "An Episcopal church of 1816 to 1818 by William Burn, in the style of the late Middle Ages. An arcade of shops and cafes below its terrace was first meant for burial vaults.",
+    "start_date": "1816/1818",
+    "architect": "William Burn",
+    "listing": ["HES LB27401"],
+    "photos": ["commons-26086921"]
+  },
+  "model": {"file": "st-johns.scad", "turn": 17.4, "parts": [{"id": "church", "name": "Church"}, {"id": "tower", "name": "Tower"}]}
+}

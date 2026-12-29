@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mons-meg",
+  "geometry": {"type": "Point", "coordinates": [-3.20016595, 55.94880091]},
+  "properties": {
+    "name": "Mons Meg",
+    "group": "Buildings",
+    "osm": "n505014478",
+    "wikidata": "Q952412",
+    "historic": "cannon",
+    "ele": 134.2,
+    "how": "Drawn from photographs, at the size that is recorded for it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The thickness of the hoops, and the back of the carriage. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["hes-castle"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "description": "A gun that weighs six tonnes and could fire a stone ball of 150 kg. She was made at Mons, in what is now Belgium, in 1449, and given to James II of Scotland in 1457. Her barrel burst in 1681. She was taken to the Tower of London in 1754, and Sir Walter Scott helped to bring her home in 1829.",
+    "start_date": "1449",
+    "photos": ["commons-54748484"]
+  },
+  "model": {
+    "file": "mons-meg.scad",
+    "turn": 6,
+    "parts": [{"id": "gun", "name": "Mons Meg"}, {"id": "carriage", "name": "Carriage"}, {"id": "balls", "name": "Gun stones"}]
+  }
+}

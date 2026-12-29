@@ -1,0 +1,159 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "castle-rock",
+      "geometry": {"type": "Point", "coordinates": [-3.2003, 55.9477]},
+      "properties": {
+        "name": "Castle Rock",
+        "group": "Landscape",
+        "osm": "n3969496784",
+        "wikidata": "Q8522896",
+        "label_height": 4,
+        "photos": ["commons-66807724", "commons-173108211"],
+        "description": "The plug of a volcano that died about 350 million years ago. Its hard dolerite stood up to the ice that later scraped away the softer rock around it, and left cliffs up to 80 m high on three sides. The fourth side slopes down to the east as the Royal Mile. People have lived on the rock since the Bronze Age.",
+        "how": "The shape is from the laser survey, with a height every metre. The cracks in the rock are made up, and its colour is from photographs.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["scottish-lidar"]},
+          "description": {"basis": "recorded", "sources": ["hes-castle", "wikipedia"]}
+        },
+        "view": {"center": [-3.2003, 55.9477], "zoom": 16.8, "pitch": 66, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dog-cemetery",
+      "geometry": {"type": "Point", "coordinates": [-3.2000305, 55.9489046]},
+      "properties": {
+        "name": "Cemetery for soldiers' dogs",
+        "group": "Gardens",
+        "osm": "w297382514",
+        "start_date": "1845~",
+        "label_height": 3,
+        "description": "A small garden on a ledge below St Margaret's Chapel, where regiments have buried their mascots and officers their dogs since 1845. It can only be looked down on from the wall above.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["hes-castle"]},
+          "start_date": {"basis": "recorded", "sources": ["hes-castle"]}
+        },
+        "view": {"center": [-3.2000305, 55.9489046], "zoom": 19.2, "pitch": 55, "bearing": 150}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "war-memorial-garden",
+      "geometry": {"type": "Point", "coordinates": [-3.1999679, 55.9485081]},
+      "properties": {
+        "name": "Rock garden below the war memorial",
+        "group": "Gardens",
+        "label_height": 2,
+        "photos": ["commons-14638322", "commons-149500657"],
+        "description": "Shrubs and low flowers grow among rocks on the slope between the shrine of the war memorial and St Margaret's Chapel.",
+        "how": "The bed was placed by eye from photographs. The kinds of plants are a guess.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["wikimedia-commons"]}, "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-3.1999679, 55.9485081], "zoom": 19.4, "pitch": 60, "bearing": 150}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lang-stairs",
+      "geometry": {"type": "Point", "coordinates": [-3.199804, 55.9487882]},
+      "properties": {
+        "name": "Lang Stairs",
+        "group": "Landscape",
+        "osm": "w304973507;w304973509;w304973511;w304973514",
+        "label_height": 3,
+        "description": "Seventy steps that go straight up to the top of the castle beside the Portcullis Gate. They were laid in the 1700s on the line of the main way up in the Middle Ages.",
+        "how": "The slope is from the laser survey. The steps are too small to show.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["hes-castle"]}},
+        "view": {"center": [-3.199804, 55.9487882], "zoom": 19.2, "pitch": 55, "bearing": 200}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-princes-street-gardens",
+      "geometry": {"type": "Point", "coordinates": [-3.202, 55.9503]},
+      "properties": {
+        "name": "West Princes Street Gardens",
+        "group": "Gardens",
+        "osm": "r963806",
+        "wikidata": "Q980646",
+        "start_date": "182X~",
+        "label_height": 8,
+        "photos": ["commons-200095626"],
+        "description": "A valley of lawns and trees below the castle. It was a lake, the Nor Loch, until it was drained as the New Town was built, and it became gardens in the 1820s for the people who lived in Princes Street. The city took it over in 1876. The railway has run through a cutting at the foot of the rock since 1846.",
+        "how": "Each tree is where the laser survey found it, at its measured height. The kinds of trees are a guess.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "historic-environment-scotland-list"]},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-3.202, 55.9503], "zoom": 16.6, "pitch": 60, "bearing": 165}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "royal-mile",
+      "geometry": {"type": "Point", "coordinates": [-3.19585, 55.9489]},
+      "properties": {
+        "name": "Castlehill and the Royal Mile",
+        "group": "Landscape",
+        "osm": "w4000970",
+        "wikidata": "Q65493510",
+        "label_height": 6,
+        "photos": ["commons-73752512", "commons-130356979"],
+        "description": "The street that runs down the ridge from the castle to the Palace of Holyroodhouse, almost exactly a mile long. Castlehill, at the top, was probably the first part of the Old Town to be built. Cannonball House, on the south side, has a cannonball in its wall. Some say that it was fired from the castle, and others that it marks the height of the springs that supplied the city's water.",
+        "how": "The houses are measured from the laser survey, and their windows are made up.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "historic-environment-scotland-list"]}
+        },
+        "view": {"center": [-3.19585, 55.9489], "zoom": 18, "pitch": 62, "bearing": 250}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "grassmarket",
+      "geometry": {"type": "Point", "coordinates": [-3.1956, 55.9476]},
+      "properties": {
+        "name": "Grassmarket",
+        "group": "Landscape",
+        "osm": "w2956313",
+        "wikidata": "Q1543570",
+        "start_date": "1477",
+        "label_height": 6,
+        "photos": ["commons-133277469"],
+        "description": "One of the city's main markets from 1477, for horses and cattle. People were hanged here too, among them more than 100 Covenanters between 1661 and 1688, who have a memorial at the east end.",
+        "how": "The houses are measured from the laser survey, and their windows are made up.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-3.1956, 55.9476], "zoom": 17.6, "pitch": 64, "bearing": 300}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flodden-wall",
+      "geometry": {"type": "Point", "coordinates": [-3.19698, 55.9464]},
+      "properties": {
+        "name": "Flodden Wall",
+        "group": "Landscape",
+        "osm": "w60613192",
+        "start_date": "1514/1560",
+        "label_height": 6,
+        "description": "Part of the city's wall, begun after Scotland was beaten at Flodden in 1513 and finished in 1560. The last of its towers is here, at the top of the Vennel.",
+        "how": "The wall is measured from the laser survey.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+        },
+        "view": {"center": [-3.19698, 55.9464], "zoom": 18.2, "pitch": 66, "bearing": 335}
+      }
+    }
+  ]
+}

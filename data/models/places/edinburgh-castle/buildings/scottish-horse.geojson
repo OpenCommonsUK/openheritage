@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "scottish-horse",
+  "geometry": {"type": "Point", "coordinates": [-3.1976064, 55.94893541]},
+  "properties": {
+    "name": "Scottish Horse memorial",
+    "group": "Buildings",
+    "osm": "n5337269696",
+    "listing": ["HES LB48239"],
+    "wikidata": "Q77776444",
+    "historic": "memorial",
+    "ele": 105.9,
+    "how": "Drawn from a photograph. The height is from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The carving, which is left out. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A pink granite cross to men of a cavalry regiment who died in the South African War of 1899 to 1902. They came from Scotland, Australia and South Africa.",
+    "start_date": "1905",
+    "architect": "Stewart McGlashan and Son",
+    "photos": ["commons-94623083"]
+  },
+  "model": {"file": "scottish-horse.scad", "turn": 6}
+}

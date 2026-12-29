@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forewall-battery",
+  "geometry": {"type": "Point", "coordinates": [-3.19951698, 55.94868323]},
+  "properties": {
+    "name": "Forewall Battery",
+    "group": "Buildings",
+    "osm": "w714452594",
+    "ele": 132,
+    "how": "The line, thickness and top of the wall are from the laser survey. The guns stand where OpenStreetMap has them, and are drawn like those on the Half Moon Battery.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The shape of the openings and guns"},
+      "description": {"basis": "recorded", "sources": ["hes-defences"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-defences"]}
+    },
+    "description": "The wall that goes on north from the Half Moon Battery, above the way up from the gate. Like it, it was built after the siege of 1571 to 1573, and its openings for guns are from 1695.",
+    "start_date": "[1573..]",
+    "listing": ["HES SM90130"]
+  },
+  "model": {"file": "forewall-battery.scad", "turn": 0, "parts": [{"id": "wall", "name": "Forewall Battery"}, {"id": "guns", "name": "Guns"}]}
+}

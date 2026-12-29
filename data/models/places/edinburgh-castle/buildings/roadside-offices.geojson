@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "roadside-offices",
+  "geometry": {"type": "Point", "coordinates": [-3.19924818, 55.94879367]},
+  "properties": {
+    "name": "Building beside the castle road",
+    "osm": "w53532876",
+    "building": "yes",
+    "ele": 113,
+    "how": "Outline and heights from the laser survey. The rough blank wall along the road is from photographs of the Portcullis Gate.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The wall along the road is from photographs. The windows on the other side are a guess"}
+    }
+  },
+  "model": {"file": "roadside-offices.scad", "turn": -15.5}
+}

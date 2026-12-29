@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rock-below-the-palace",
+  "geometry": {"type": "Point", "coordinates": [-3.19962394, 55.94799932]},
+  "properties": {
+    "name": "Rock below the Palace",
+    "ele": 115,
+    "how": "The heights are from the laser survey. The shape of each face of rock is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess"}
+    },
+    "man_made": "yes"
+  },
+  "model": {"file": "rock-below-the-palace.scad", "turn": 0}
+}

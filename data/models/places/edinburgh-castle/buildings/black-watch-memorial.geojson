@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "black-watch-memorial",
+  "geometry": {"type": "Point", "coordinates": [-3.19453811, 55.95012604]},
+  "properties": {
+    "name": "Black Watch memorial",
+    "group": "Buildings",
+    "osm": "n2274485025",
+    "listing": ["HES LB30034"],
+    "wikidata": "Q17569383",
+    "historic": "memorial",
+    "ele": 79.2,
+    "how": "The height is from the laser survey, and the pose from the description in the official list.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The figure. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A soldier of the Black Watch leans on his rifle, in memory of the men of the regiment who died in the South African War of 1899 to 1902.",
+    "start_date": "1908/1910",
+    "architect": "William Birnie Rhind",
+    "photos": ["commons-133282973"]
+  },
+  "model": {"file": "black-watch-memorial.scad", "turn": 255}
+}

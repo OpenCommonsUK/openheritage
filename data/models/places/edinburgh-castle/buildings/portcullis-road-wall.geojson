@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "portcullis-road-wall",
+  "geometry": {"type": "Point", "coordinates": [-3.19948636, 55.94872845]},
+  "properties": {
+    "name": "Wall on the road to the Portcullis Gate",
+    "ele": 117,
+    "how": "The wall and the rock are drawn from a photograph, on the ground of the laser survey.",
+    "evidence": {
+      "position": {"basis": "guess"},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "barrier": "wall"
+  },
+  "model": {"file": "portcullis-road-wall.scad", "turn": 0}
+}

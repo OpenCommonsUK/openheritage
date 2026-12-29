@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "grassmarket-houses",
+  "geometry": {"type": "Point", "coordinates": [-3.1977362, 55.94727908]},
+  "properties": {
+    "name": "Black Bull and its neighbours",
+    "group": "Buildings",
+    "osm": "w469777871;w42984842;w42984843",
+    "building": "yes",
+    "ele": 64.2,
+    "description": "Houses with shops and a pub under them, on the north side of the Grassmarket below the castle.",
+    "how": "Shape and heights from the laser survey, read every half metre.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The backs and the roofs are guesses"}
+    },
+    "photos": ["commons-133277469"]
+  },
+  "model": {
+    "file": "grassmarket-houses.scad",
+    "turn": 17,
+    "parts": [
+      {"id": "cafe", "name": "House with a corner turret"},
+      {"id": "black-bull", "name": "Black Bull"},
+      {"id": "entry", "name": "House with a wide entry"}
+    ]
+  }
+}

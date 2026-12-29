@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-palace",
+  "geometry": {"type": "Point", "coordinates": [-3.19930766, 55.94812819]},
+  "properties": {
+    "name": "Royal Palace",
+    "group": "Buildings",
+    "osm": "w290611982",
+    "building": "palace",
+    "ele": 131,
+    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The windows low on the east side. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["hes-castle"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-castle"]},
+      "architect": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "description": "The home of the Stewart kings and queens, mostly of the 1400s and later. Mary Queen of Scots gave birth to the future James VI and I in a small room here on 19 June 1566. The palace was rebuilt in 1615 to 1617 for James's return to Scotland in 1617, as king of both countries. The Crown Room on the first floor holds the Honours of Scotland, the crown, sceptre and sword.",
+    "start_date": "1615/1617",
+    "architect": "James Murray and William Wallace",
+    "listing": ["HES SM90130"],
+    "photos": ["commons-73229765", "commons-153265834", "commons-73229764", "commons-173108211", "commons-66807724", "commons-112022146"]
+  },
+  "model": {"file": "royal-palace.scad", "turn": 5.2, "parts": [{"id": "palace", "name": "Royal Palace"}, {"id": "clock-tower", "name": "Clock tower"}]}
+}

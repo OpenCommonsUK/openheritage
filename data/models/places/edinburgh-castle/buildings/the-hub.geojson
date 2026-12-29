@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "the-hub",
+  "geometry": {"type": "Point", "coordinates": [-3.19508434, 55.94878016]},
+  "properties": {
+    "name": "The Hub",
+    "group": "Buildings",
+    "osm": "w42997989",
+    "wikidata": "Q1453649",
+    "building": "church",
+    "ele": 93.7,
+    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The west end and the south side. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "others": [{"value": "1842/1845", "sources": ["wikipedia"]}]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "Its spire, 72 m tall, is the highest point in central Edinburgh. It was built for the congregation of the Tolbooth and for the yearly assembly of the Church of Scotland, and has been the centre of the Edinburgh International Festival since 1999.",
+    "start_date": "1839/1844",
+    "architect": "James Gillespie Graham and Augustus Pugin",
+    "listing": ["HES LB27542"],
+    "photos": ["commons-65754230"]
+  },
+  "model": {"file": "the-hub.scad", "turn": 18.6, "parts": [{"id": "hall", "name": "Main hall"}, {"id": "spire", "name": "Spire"}]}
+}

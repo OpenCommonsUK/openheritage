@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rock-garden-stones",
+  "geometry": {"type": "Point", "coordinates": [-3.19996077, 55.94853515]},
+  "properties": {
+    "name": "Stones of the rock garden",
+    "ele": 133,
+    "how": "The stones are drawn from photographs, and where each one lies is a guess.",
+    "evidence": {
+      "position": {"basis": "guess"},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "man_made": "yes"
+  },
+  "model": {"file": "rock-garden-stones.scad", "turn": 0}
+}

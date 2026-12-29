@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castlehill-reservoir",
+  "geometry": {"type": "Point", "coordinates": [-3.19617335, 55.94904366]},
+  "properties": {
+    "name": "Castlehill Reservoir",
+    "group": "Buildings",
+    "osm": "w279451603",
+    "listing": ["HES LB27962"],
+    "building": "yes",
+    "ele": 100,
+    "how": "Shape and heights are from the laser survey, and the number of bays from the official list.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The size of the windows"},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "openstreetmap"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A water tank for the Old Town in the shape of a hall, built in 1849 to 1850 where there had been a smaller one since about 1755. It could hold about two million gallons. The bronze Witches' Well on its wall recalls people who were burned as witches near here.",
+    "start_date": "1849/1850",
+    "architect": "Rendel and Beardmore"
+  },
+  "model": {"file": "castlehill-reservoir.scad", "turn": 9}
+}

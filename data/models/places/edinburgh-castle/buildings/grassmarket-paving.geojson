@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "grassmarket-paving",
+  "geometry": {"type": "Point", "coordinates": [-3.19624452, 55.94745709]},
+  "properties": {
+    "name": "Surface of the Grassmarket",
+    "ele": 66,
+    "how": "The square is paved with setts and flagstones.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The middle of each road and its surface are from OpenStreetMap, and their edges are a guess"
+      },
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "highway": "pedestrian"
+  },
+  "model": {"file": "grassmarket-paving.scad", "turn": 0, "lies_on_ground": true}
+}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wellhouse-tower",
+  "geometry": {"type": "Point", "coordinates": [-3.20120527, 55.94968212]},
+  "properties": {
+    "name": "Wellhouse Tower",
+    "group": "Buildings",
+    "osm": "w1025631685",
+    "historic": "ruins",
+    "ele": 49,
+    "how": "The lines and heights of the walls are from the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "How the broken tops of the walls run"},
+      "description": {"basis": "recorded", "sources": ["hes-castle", "hes-defences"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "description": "The ruin of a tower that David II built in 1362 at the foot of the rock. It guarded a well, and a way up the cliff to the castle.",
+    "start_date": "1362~"
+  },
+  "model": {"file": "wellhouse-tower.scad", "turn": 0, "parts": [{"id": "tower", "name": "Tower"}, {"id": "walls", "name": "Walls up the rock"}]}
+}

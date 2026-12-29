@@ -1,0 +1,38 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "usher-hall",
+  "geometry": {"type": "Point", "coordinates": [-3.20499129, 55.94727401]},
+  "properties": {
+    "name": "Usher Hall",
+    "group": "Buildings",
+    "osm": "w230567157;w827331273;w320709428",
+    "listing": ["HES LB27780"],
+    "wikidata": "Q1636910",
+    "building": "theatre",
+    "ele": 67,
+    "how": "The outline is from OpenStreetMap, and the dome and heights are from the laser survey. The entrances follow the words of the official list.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The windows, the glass of the new wing, and the colour of the dome. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A concert hall with a round front and a copper dome. It has three grand entrances, each with a round arch between pairs of columns.",
+    "start_date": "1910/1914",
+    "architect": "James Stockdale Harrison; Howard Henry Thomson",
+    "photos": ["commons-27383833"]
+  },
+  "model": {
+    "file": "usher-hall.scad",
+    "turn": 0,
+    "parts": [{"id": "hall", "name": "Entrance halls"}, {"id": "dome", "name": "Dome"}, {"id": "stage", "name": "Stage"}, {"id": "wing", "name": "New wing"}]
+  }
+}

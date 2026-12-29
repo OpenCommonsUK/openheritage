@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "argyle-battery",
+  "geometry": {"type": "Point", "coordinates": [-3.20029789, 55.94907997]},
+  "properties": {
+    "name": "Argyle Battery",
+    "group": "Buildings",
+    "osm": "w714452591",
+    "ele": 120,
+    "how": "The line, thickness and top of the wall are from the laser survey. The guns stand where OpenStreetMap has them, and are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The outside of the openings"},
+      "description": {"basis": "recorded", "sources": ["hes-defences"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-defences"]},
+      "architect": {"basis": "recorded", "sources": ["hes-defences"]}
+    },
+    "description": "Six guns that look out over Princes Street and the New Town. John Romer designed the battery for General Wade, and William Adam built it in the 1730s, when the castle was made ready for another Jacobite rising. The guns are 18-pounders, made about 1810.",
+    "start_date": "1730/1732",
+    "architect": "John Romer",
+    "listing": ["HES SM90130"]
+  },
+  "model": {"file": "argyle-battery.scad", "turn": 0, "parts": [{"id": "wall", "name": "Argyle Battery"}, {"id": "guns", "name": "Guns"}]}
+}

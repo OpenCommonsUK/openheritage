@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-scots-greys",
+  "geometry": {"type": "Point", "coordinates": [-3.19940793, 55.95137085]},
+  "properties": {
+    "name": "Royal Scots Greys monument",
+    "group": "Buildings",
+    "osm": "w397175911",
+    "listing": ["HES LB27872"],
+    "wikidata": "Q17813285",
+    "historic": "memorial",
+    "ele": 62.3,
+    "how": "The size is from the laser survey, and the pose from the description in the official list.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The figure and the shape of the rocks. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A trooper of Scotland's cavalry regiment on his horse, on a pile of rocks.",
+    "start_date": "1906",
+    "architect": "William Birnie Rhind",
+    "photos": ["commons-66807729"]
+  },
+  "model": {"file": "royal-scots-greys.scad", "turn": 287}
+}

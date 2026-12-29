@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-cuthberts",
+  "geometry": {"type": "Point", "coordinates": [-3.20513508, 55.9496348]},
+  "properties": {
+    "name": "St Cuthbert's Church",
+    "group": "Buildings",
+    "osm": "w62061368",
+    "wikidata": "Q7756122",
+    "building": "church",
+    "ele": 55,
+    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The windows of the south side. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "others": [{"value": "1775/1894", "sources": ["wikipedia"]}]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "There has been a church below the castle since at least the 1120s. The tower is from 1775 and its spire from 1789 to 1790, and Hippolyte Blanc built the rest in 1892 to 1895. The round tower at the corner of the churchyard was for watchmen who guarded new graves from body snatchers.",
+    "start_date": "1775/1895",
+    "architect": "James Weir; Alexander Stevens; Hippolyte Blanc",
+    "listing": ["HES LB27339"],
+    "photos": ["commons-166457477"]
+  },
+  "model": {
+    "file": "st-cuthberts.scad",
+    "turn": 34.5,
+    "parts": [{"id": "church", "name": "Church"}, {"id": "east-towers", "name": "East towers"}, {"id": "spire", "name": "Steeple"}]
+  }
+}
