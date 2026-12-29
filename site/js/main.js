@@ -966,11 +966,11 @@ function open(q, move = true, replace = false) {
       el(
         'div',
         { className: 'acts' },
-        p.former ? whenButton(p) : '',
+        p.former?.drawn_as_in ? whenButton(p) : '',
         p.inside ? insideButton(p) : '',
         el('button', {
           type: 'button',
-          className: p.former || p.inside ? 'btn two' : 'btn',
+          className: p.former?.drawn_as_in || p.inside ? 'btn two' : 'btn',
           textContent: p.former ? 'Fly to the site' : 'Fly there',
           onclick: () => go(p.view),
         }),
@@ -1014,7 +1014,7 @@ function open(q, move = true, replace = false) {
           ),
         ),
       );
-    if (p.former && !S.past && (replace === false || asked('year') !== 'today')) {
+    if (p.former?.drawn_as_in && !S.past && (replace === false || asked('year') !== 'today')) {
       showPast(true);
       S.pastHere = true;
     }

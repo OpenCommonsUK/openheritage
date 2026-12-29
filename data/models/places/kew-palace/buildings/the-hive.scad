@@ -14,8 +14,8 @@ ROOM = 4.9;        // radius of the round room
 ROOM_AT = 8.6;     // height of its middle
 SIZE = 0.84;       // length of one side of a cell
 LOW = 0.62;        // the cells are pressed flat, so that the layers show
-ROD = 0.04;
-GAP = 0.032;
+ROD = 0.075;      // thicker than the real ones, so that they show from above
+GAP = 0.066;
 METAL = "aluminium";
 
 function stir(a, b, c) = let (s = sin(a * 127.1 + b * 311.7 + c * 74.7) * 437.58) s - floor(s) - 0.5;

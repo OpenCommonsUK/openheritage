@@ -24,7 +24,7 @@
       "description": {"basis": "recorded", "sources": ["dezeen-hive", "kew-hive"]}
     },
     "photos": ["commons-176452054"],
-    "view": {"center": [-0.29207213, 51.48211146], "zoom": 17.9, "pitch": 66, "bearing": 30}
+    "view": {"center": [-0.29207213, 51.48211146], "zoom": 19.3, "pitch": 64, "bearing": 70}
   },
   "model": {"file": "the-hive.scad", "turn": 65.35}
 }
