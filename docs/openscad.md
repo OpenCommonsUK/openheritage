@@ -227,6 +227,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-rock` | Dark purple-brown rock that nobody has cut |
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
 | `dark-sandstone` | Sandstone darkened by the weather, without joints |
+| `dark-slate` | Dark grey roof slates, small and close in colour |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-timber` | Dark stained timber |
 | `darkened-stone` | Sandstone blocks, darkened by soot and weather |
@@ -243,6 +244,7 @@ A square bar between two points in the air, each [x, y, z].
 | `granite` | Grey granite in courses, darkened by the weather |
 | `granite-rubble` | Rough granite of all sizes, grey and buff with lichen, in wide joints of lime mortar |
 | `grass` | Rough grass, for a roof or a bank |
+| `gravel` | Rolled gravel of a path, greyish brown |
 | `green-paint` | Dark green paint |
 | `grey-flint` | Flint walls: dark and grey nodules in pale mortar |
 | `grey-sandstone` | Grey sandstone blocks, weathered, such as an old bridge |
@@ -260,6 +262,7 @@ A square bar between two points in the air, each [x, y, z].
 | `mixed-sandstone` | Brownish red and grey sandstone blocks, mixed together and weathered |
 | `mixed-stone` | Worn sandstone blocks in brown, grey and pink, no two the same, as in a ruined town house |
 | `navy-door` | Dark blue panelled door. Stretched once over the opening |
+| `ochre-limewash` | Limewash in a deep ochre, as on Cowane's Hospital in Stirling |
 | `old-brick` | Old dark red and brown brick with pale mortar |
 | `pale-granite` | Bare granite, pale grey with lichen, and without joints |
 | `pale-green-paint` | Pale green paint on wood |
@@ -296,6 +299,7 @@ A square bar between two points in the air, each [x, y, z].
 | `stone` | Pale building stone in courses |
 | `stone-slate` | Thick stone roof slates, grey brown and laid in wide courses |
 | `tarmac` | Dark grey tarmac, as on roads and platforms |
+| `tawny-stone` | Weathered sandstone in thin courses, buff, tawny and grey, block by block, as in the Chapel Royal at Stirling Castle |
 | `teal-paint` | Deep blue green paint on iron, as on a garden pagoda |
 | `thatch` | Straw thatch |
 | `timber` | Weathered timber boards |
@@ -312,6 +316,7 @@ A square bar between two points in the air, each [x, y, z].
 | `whinstone` | Rough brown and grey whinstone of all sizes, without courses, as in the walls of Stirling Castle |
 | `white-paint` | White painted wood |
 | `white-water` | Water falling over a weir or a waterfall |
+| `worn-grey-stone` | Worn grey sandstone in thin courses of long blocks, with a buff one here and there, as in the gatehouse of Stirling Castle |
 
 ## Shared parts
 
