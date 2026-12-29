@@ -12,6 +12,7 @@ import pytest
 from jsonschema import Draft202012Validator
 
 from pipeline import serve
+from pipeline.build import paint
 from pipeline.dates import in_words
 from pipeline.geo import BRITISH, IRISH
 from pipeline.page import EARTH, _mercator, _terms, frame
@@ -162,3 +163,9 @@ def test_the_ground_is_as_measured_up_to_the_edge_of_a_place():
     command = ["node", "--input-type=module", "-e", code]
     heights = json.loads(subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     assert heights == pytest.approx([10, 10, 10, 10.03, 12, 14, 14], abs=0.01)
+
+
+def test_a_material_without_a_pattern_goes_to_the_map_as_its_colour():
+    material = {"pbrMetallicRoughness": {"baseColorFactor": [0.5841, 0.4851, 0.2918, 1]}, "extras": {}}
+    assert paint(material) == "#c9b993"
+    assert paint({**material, "extras": {"paint": "render"}}) == "render"

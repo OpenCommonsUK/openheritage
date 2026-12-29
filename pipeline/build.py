@@ -11,6 +11,7 @@ from .gltf import write_glb
 from .page import make_page, write_page
 from .pages import write_pages
 from .place import PLACES, ROOT, Place
+from .scad import shown
 from .scene import Scene
 from .shapes import Problem
 
@@ -79,7 +80,7 @@ def write_map_model(path, scene):
         frames.append([*middle.tolist(), steps, fine])
     model = {
         "origin": scene.origin,
-        "mats": [e.get("paint", name) for e, name in zip(extras, scene.materials)],
+        "mats": [paint(scene.place.library.materials[name]) for name in scene.materials],
         "ids": scene.mesh.ids,
         "n": len(points),
         "org": frames,
@@ -91,6 +92,11 @@ def write_map_model(path, scene):
     }
     path.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return path
+
+
+def paint(material):
+    """What the map draws a material with: a pattern in paint.js, or its own colour, such as #c9b993, if it has none."""
+    return material["extras"].get("paint") or "#" + "".join(f"{round(c * 255):02x}" for c in shown(material))
 
 
 def _packed(array):

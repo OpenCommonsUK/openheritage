@@ -932,13 +932,22 @@ function stack(list, n, draw) {
   t.needsUpdate = true;
   return t;
 }
+const plain = (colour) => [
+  1,
+  1,
+  (g, n) => {
+    g.fillStyle = colour;
+    g.fillRect(0, 0, n, n);
+  },
+];
 export function surfaces(names, n) {
+  const patterns = names.map((k) => P[k] || plain(k)); // a material without a pattern comes as its colour
   reseed(77);
   return {
     map: stack(names, n, (k, g, s) => {
-      P[k][2](g, s);
+      patterns[names.indexOf(k)][2](g, s);
     }),
-    scale: names.map((k) => (P[k][0] === 'bay' ? [1, 1] : [1 / P[k][0], 1 / P[k][1]])),
+    scale: patterns.map(([across, up]) => (across === 'bay' ? [1, 1] : [1 / across, 1 / up])),
   };
 }
 // ---- leaves, flowers and twigs: white-ish shapes with alpha, coloured later by the plant library
