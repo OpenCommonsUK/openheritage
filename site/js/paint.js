@@ -494,6 +494,7 @@ const P = {
   slate: [4, 4, (g, n) => slates(g, n, '#737577', 18, 13)],
   tile: [3.2, 3.2, (g, n) => slates(g, n, '#9a5a40', 20, 16)],
   browntile: [3.2, 3.2, (g, n) => slates(g, n, '#7d6a58', 20, 16)],
+  darktile: [3.2, 3.2, (g, n) => slates(g, n, '#5b514a', 20, 16)],
   lead: [
     3,
     3,
@@ -567,6 +568,16 @@ const P = {
         g.stroke();
       }
       g.restore();
+    },
+  ],
+  sage: [
+    2,
+    2,
+    (g, n) => {
+      for (let i = 0; i < 12; i++) {
+        g.fillStyle = shade('#75805a', 0.92 + rnd() * 0.16);
+        g.fillRect((i * n) / 12, 0, n / 12 - 2, n);
+      }
     },
   ],
   timber: [
@@ -706,6 +717,31 @@ const P = {
   mixedstone: [3.2, 2.4, (g, n) => blocks(g, n, ['#9a6d59', '#a17763', '#946753', '#a98876', '#9b705e', '#9f7d6c'], 10, 7)],
   ragstone: [3.2, 3.2, (g, n) => rubble(g, n, ['#afa893', '#a29c8a', '#bab29c', '#97928a', '#b1a78f'], '#c1b9a6', 15, 8)],
   graniterubble: [4.6, 4.6, (g, n) => rubble(g, n, ['#bdae90', '#b3a689', '#c3b494', '#b0a58e', '#bfad86', '#b7a98a'], '#cdc3ac', 17, 8)],
+  pinkstone: [
+    3.2,
+    3.2,
+    (g, n) => {
+      blocks(g, n, ['#b0958a', '#a48b7e', '#b9a496', '#988377', '#ad9c90'], 9, 4);
+      speckle(g, n, 1, 0.1);
+    },
+  ],
+  // Soot lies thickest along some of the courses, and a block here and there has stayed pale
+  blackstone: [
+    4,
+    3,
+    (g, n) => {
+      ashlar(g, n, '#7a705d', 10, 5, 0.6);
+      const h = n / 10,
+        w = n / 5;
+      for (let r = 0; r < 10; r++) {
+        g.fillStyle = `rgba(22,20,17,${0.05 + rnd() * 0.45})`;
+        g.fillRect(0, r * h, n, h * (0.5 + rnd() * 0.5));
+        g.fillStyle = 'rgba(176,160,126,0.4)';
+        if (rnd() < 0.6) g.fillRect((((rnd() * 4) | 0) + (r % 2) * 0.5) * w + 1, r * h + 1, w - 2, h - 2);
+      }
+      speckle(g, n, 1, 0.12);
+    },
+  ],
   granite: [3.2, 3.2, (g, n) => ashlar(g, n, '#8b8a84', 10, 5, 0.72)],
   darkstone: [3.2, 3.2, (g, n) => ashlar(g, n, '#a19580', 9, 4, 0.8)],
   darkrubble: [3.2, 3.2, (g, n) => rubble(g, n, ['#8f8778', '#7c766b', '#a29580', '#6e6a62', '#aa997f'], '#9a917f', 15, 8)],

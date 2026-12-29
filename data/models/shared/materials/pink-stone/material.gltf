@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "pink-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.3968, 0.2874, 0.2384, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Blocks of pinkish brown and grey sandstone", "paint": "pinkstone", "metres_per_repeat": [3.2, 3.2]}
+    }
+  ]
+}

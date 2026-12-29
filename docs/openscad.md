@@ -199,6 +199,7 @@ A square bar between two points in the air, each [x, y, z].
 | `basalt` | Sawn basalt, dark grey |
 | `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |
+| `blackened-stone` | Sandstone blocks that soot and weather have turned nearly black |
 | `blue-paint` | Light blue painted iron |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
@@ -215,6 +216,7 @@ A square bar between two points in the air, each [x, y, z].
 | `cream-paint` | Cream painted wood or plaster |
 | `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
+| `dark-clay-tile` | Old clay roof tiles that have gone dark brown and grey |
 | `dark-red-sandstone` | Darker, weathered red sandstone |
 | `dark-rubble` | Rough grey and brown stones of all sizes darkened by smoke, as in an old Edinburgh wall |
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
@@ -251,6 +253,7 @@ A square bar between two points in the air, each [x, y, z].
 | `paving` | Stone paving |
 | `pink-granite` | Polished pink granite, for monuments |
 | `pink-rubble` | Weathered pinkish buff stone in thin courses, as in the barracks at Edinburgh Castle |
+| `pink-stone` | Blocks of pinkish brown and grey sandstone |
 | `portland-stone` | Portland stone or another pale grey limestone, in smooth blocks stained by rain |
 | `ragstone` | Rough grey and buff stones of all sizes with wide joints, as in a medieval wall |
 | `red-paint` | Red paint, for doors and carved arms |
@@ -258,6 +261,7 @@ A square bar between two points in the air, each [x, y, z].
 | `render` | Pale painted render |
 | `rock-faced-stone` | Rough, rock-faced stone |
 | `rough-turf` | Dark, matted grass, for the ground under tufts of long grass |
+| `sage-paint` | Boards painted in a pale grey green, for doors and gates |
 | `sash-window` | White sash window. Stretched once over the opening |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |

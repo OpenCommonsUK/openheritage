@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "blackened-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.15, 0.127, 0.09, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Sandstone blocks that soot and weather have turned nearly black", "paint": "blackstone", "metres_per_repeat": [4, 3]}
+    }
+  ]
+}
