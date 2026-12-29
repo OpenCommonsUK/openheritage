@@ -75,6 +75,15 @@
     },
     {
       "type": "Feature",
+      "id": "passage",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.08009365, 53.96074201], [-1.08007481, 53.96076448], [-1.08013414, 53.96078997], [-1.08014778, 53.96077792], [-1.08009365, 53.96074201]]]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
       "id": "porch-paving",
       "geometry": {
         "type": "Polygon",

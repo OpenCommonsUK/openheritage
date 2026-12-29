@@ -10,8 +10,8 @@ HALF = 1.38;             // from the middle to the house on each side
 THICK = 0.55;
 BRICK = "brick";
 STONE = "weathered-stone";
-GATE = 1.64;             // the width of the arch
-SPRING = 2.12;
+GATE = 1.74;             // the width of the arch
+SPRING = 2.16;
 ARCH = SPRING + GATE / 2;
 CORNICE = 3.42;          // under the pediment
 TOP = 4.1;
@@ -25,7 +25,7 @@ openings() {
   translate([0, FRONT, -0.6]) opening("round", GATE, ARCH + 0.6, depth = 2, sides = BRICK);
 }
 // The arch, of two rings of brick on edge
-material("brick-lintel") translate([0, FRONT, SPRING]) slab(0.1, 0.03) intersection() {
+material("brick-lintel") translate([0, FRONT, SPRING]) slab(0.1, 0.015) intersection() {
   difference() { circle(GATE / 2 + 0.21, $fn = 40); circle(GATE / 2, $fn = 40); }
   translate([-2, 0]) square([4, 2]);
 }
@@ -36,20 +36,31 @@ both() {
     box([PIER - 0.27, FRONT - 0.21, -0.6], [HALF, FRONT + 0.1, 0.12]);
     box([PIER - 0.23, FRONT - 0.17, 0.1], [HALF, FRONT + 0.1, 0.2]);
     // its moulded head, where a finial stood
-    box([PIER - 0.2, FRONT - 0.15, 3.28], [HALF, FRONT + 0.1, 3.40]);
-    box([PIER - 0.25, FRONT - 0.21, 3.40], [HALF, FRONT + THICK + 0.05, 3.52]);
-    box([PIER - 0.3, FRONT - 0.27, 3.52], [HALF, FRONT + THICK + 0.05, 3.62]);
-    box([PIER - 0.14, FRONT - 0.02, 3.62], [PIER + 0.14, FRONT + 0.26, 3.74]);
+    hull() {
+      box([PIER - 0.19, FRONT - 0.13, 3.28], [HALF, FRONT + 0.1, 3.32]);
+      box([PIER - 0.26, FRONT - 0.22, 3.48], [HALF, FRONT + 0.3, 3.54]);
+    }
+    hull() {
+      box([PIER - 0.12, FRONT - 0.05, 3.5], [PIER + 0.12, FRONT + 0.2, 3.6]);
+      box([PIER - 0.05, FRONT, 3.6], [PIER + 0.05, FRONT + 0.12, 3.7]);
+    }
     // the stone that the arch springs from
     box([GATE / 2 - 0.05, FRONT - 0.09, SPRING - 0.13], [GATE / 2 + 0.17, FRONT + THICK, SPRING]);
   }
 }
 material(STONE) {
-  translate([0, FRONT, 0]) slab(0.1, 0.13) polygon([[-0.09, ARCH - 0.03], [0.09, ARCH - 0.03], [0.14, CORNICE + 0.02], [-0.14, CORNICE + 0.02]]);
-  box([-0.85, FRONT - 0.1, CORNICE], [0.85, FRONT + 0.05, CORNICE + 0.09]);
+  translate([0, FRONT, 0]) slab(0.1, 0.13) polygon([[-0.1, ARCH - 0.02], [0.1, ARCH - 0.02], [0.15, CORNICE + 0.02], [-0.15, CORNICE + 0.02]]);
+  box([-0.88, FRONT - 0.07, CORNICE - 0.01], [0.88, FRONT + 0.05, CORNICE + 0.08]);
 }
-material(STONE) both() translate([0, FRONT - 0.13, 0]) slab(THICK + 0.26) polygon([[0, TOP - 0.14], [0.86, CORNICE + 0.06], [0.86, CORNICE + 0.2], [0, TOP]]);
+material(STONE) both() translate([0, FRONT - 0.1, 0]) slab(THICK + 0.2) polygon([[0, TOP - 0.11], [0.9, CORNICE + 0.04], [0.9, CORNICE + 0.14], [0, TOP]]);
 material("paving") box([-GATE / 2, FRONT - 0.2, -0.6], [GATE / 2, FRONT + THICK, 0.08]);
+
+// The pavement
+material("paving") box([-3.2, FRONT - 1.9, -0.7], [1.9, FRONT + 0.1, -0.05]);
+material("ashlar") box([-3.2, FRONT - 2.05, -0.7], [1.9, FRONT - 1.89, -0.05]);
+
+// Rainwater pipes from the shop next door
+material("black-iron") for (p = [[-HALF - 0.02, 0.09], [-HALF + 0.1, 0.05]]) translate([p[0], FRONT - 0.18, -0.6]) cylinder(d = p[1], h = 4.1, $fn = 8);
 
 // The iron gates, shut, and the fan over them
 module bar_across(z, wide = 0.035) box([-GATE / 2, -0.018, z], [GATE / 2, 0.018, z + wide]);

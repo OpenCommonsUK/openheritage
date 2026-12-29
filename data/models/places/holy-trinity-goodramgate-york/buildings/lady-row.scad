@@ -232,6 +232,11 @@ module annexe_roof() hull() {
   translate([CORNER - 1, (SET_BACK + BACK) / 2, TALL_EAVES + 1]) cube([NORTH - CORNER - 0.6, 0.01, 0.05]);
 }
 
+// The pavement in front, with its kerb. The street falls a little towards the north.
+module pavement(y0, y1) hull() for (end = [[-1.6, 0.06], [CORNER, -0.17]]) translate([end[0], y0, end[1] - 0.6]) cube([0.01, y1 - y0, 0.6]);
+material("paving") pavement(-1.75, 0.1);
+material("ashlar") pavement(-1.9, -1.74);
+
 row();
 dormer(16.6);
 dormer(20.6);
