@@ -185,13 +185,14 @@ function around(points) {
     ring = [...side(sorted), ...side(sorted.toReversed())];
   return (x, y) => ring.every((p, i) => cross(p, ring[(i + 1) % ring.length], [x, y]) >= 0);
 }
-// Worn stone has no flat faces, so its light runs smoothly over every edge but a sharp one. Long grass is lit from above,
-// or half of every tuft would be black.
+// Worn stone has no flat faces, and nor has a model that was shaded smooth (`rounded`), so light runs smoothly over every edge
+// but a sharp one. Long grass is lit from above, or half of every tuft would be black.
 const WORN = ['carved', 'carvedred', 'weathered'],
   BLADES = ['longgrass', 'drygrass'],
   SHARP = Math.cos((50 * Math.PI) / 180);
-function soften(mats, mat, pos, nor, n) {
+function soften(mats, mat, fid, rounded, pos, nor, n) {
   const worn = new Set(WORN.map((k) => mats.indexOf(k))),
+    smooth = (t) => worn.has(mat[t]) || rounded.has(fid[t]),
     blades = new Set(BLADES.map((k) => mats.indexOf(k))),
     corners = new Map(); // every face at each point, to the nearest half millimetre
   const key = (i) => `${Math.round(pos[i] * 2000)},${Math.round(pos[i + 1] * 2000)},${Math.round(pos[i + 2] * 2000)}`;
@@ -203,7 +204,7 @@ function soften(mats, mat, pos, nor, n) {
           l = Math.hypot(x, y, 0.9);
         nor.set([x / l, y / l, 0.9 / l], i);
       }
-    else if (worn.has(mat[t]))
+    else if (smooth(t))
       for (let i = t * 9; i < t * 9 + 9; i += 3) {
         const k = key(i),
           at = corners.get(k);
@@ -216,7 +217,7 @@ function soften(mats, mat, pos, nor, n) {
       return Math.hypot(b * f - c * e, c * d - a * f, a * e - b * d);
     };
   for (let t = 0; t < n; t++) {
-    if (!worn.has(mat[t])) continue;
+    if (!smooth(t)) continue;
     const [x, y, z] = flat.subarray(t * 9, t * 9 + 3);
     for (let i = t * 9; i < t * 9 + 9; i += 3) {
       const sum = [0, 0, 0];
@@ -267,7 +268,7 @@ export async function loadBuilt(size) {
     b.cross(c).normalize();
     for (let k = 0; k < 3; k++) b.toArray(nor, t * 9 + k * 3);
   }
-  soften(J.mats, mat, pos, nor, n);
+  soften(J.mats, mat, fid, new Set(J.rounded), pos, nor, n);
   const glass = J.mats.indexOf('glass'),
     inside = new Set(J.ids.map((k, i) => (k.startsWith('inside-') ? i : -1))),
     former = new Set(J.ids.map((k, i) => (k.startsWith('former-') ? i : -1))),

@@ -1,8 +1,11 @@
+import json
+
 import numpy as np
 import pytest
 
 from pipeline import scad, shapes, start
 from pipeline import scene as scene_module
+from pipeline.build import write_map_model
 from pipeline.geo import BRITISH
 from pipeline.gltf import read_glb, write_glb
 from pipeline.mesh import Mesh
@@ -108,6 +111,18 @@ def test_a_model_shaded_smooth_stays_smooth(tmp_path):
     assert np.allclose(curved[3], [[0.8, -0.6, 0], [0.8, 0.6, 0], [1, 0, 0]], atol=1e-6)  # turned with the stone
     assert len(flat) == 3
     assert np.allclose(scene.mesh.uvs[:3], [[0, 0], [1, 0], [0, 1]])  # the pattern is in metres, along the way it faces
+
+
+def test_the_map_is_told_which_features_are_rounded(tmp_path):
+    scene = Scene(Place(PLACES / "clumber-park"))
+    corners = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1.0]])
+    scene.mesh.feature("wall")
+    scene.mesh.face(corners, "ashlar")
+    assert "rounded" not in json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    scene.mesh.feature("stone")
+    scene.mesh.face(corners, "bare-rock", None, np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]]))
+    model = json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    assert [model["ids"][i] for i in model["rounded"]] == ["stone"]
 
 
 def test_starting_from_an_outline_fits_it():
