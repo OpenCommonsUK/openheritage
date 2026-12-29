@@ -33,6 +33,17 @@ MADE_WITH = (HERE / "geo.py", HERE / "scene.py", HERE / "survey_shapes.py", ROOT
 NOT_IN_LANDSCAPE = {"$schema", "format", "view", "guide", "materials", "photos"}
 WORD = re.compile(rb"[a-z0-9]+(?:-[a-z0-9]+)*")
 MATERIALS_LIST = "materials.scad"  # names every material, so it says nothing about which are used
+# What the map is drawn from in every place, and what opens it to see that it is still drawn. Every shared material counts,
+# also one that no place uses yet, because the models of each place name them all
+DRAWN_WITH = (
+    "site/index.html",
+    "site/js",
+    "site/css",
+    "site/lib",
+    "data/models/shared",
+    "pipeline/opens.py",
+    "pipeline/camera.py",
+)
 SHARE = 120  # seconds of work that are worth a computer of their own
 MOST_SHARES = 10
 
@@ -209,12 +220,14 @@ def since(revision):
     now = fingerprints()
     before = _at(revision)
     files = _git("diff", "--name-only", revision, "HEAD", "--", PLACES.relative_to(ROOT).as_posix()).splitlines()
-    own = {Path(name).relative_to(PLACES.relative_to(ROOT)).parts[0] for name in files}
+    own = {Path(name).relative_to(PLACES.relative_to(ROOT)).parts[0] for name in files} & set(places())
+    builds = [path.relative_to(ROOT).as_posix() for path in code("build.py")]
     slugs = [slug for slug, each in now["places"].items() if before["places"].get(slug) != each]
     return {
         "own": [slug for slug in slugs if slug in own],  # its own files are different, so its ids need looking up again
         "others": [slug for slug in slugs if slug not in own],  # something that it shares is different
         "landscape": smallest() if before["tools"] != now["tools"] else "",
+        "maps": places() if _git("diff", "--name-only", revision, "HEAD", "--", *DRAWN_WITH, *builds) else sorted(own),
     }
 
 
@@ -239,6 +252,11 @@ def smallest():
         return (east - west) * (north - south)
 
     return min(places(), key=area, default="")
+
+
+def in_turn(slugs, most=MOST_SHARES):
+    """These places in as many groups as there can be, for work that takes about as long for each."""
+    return [slugs[first::most] for first in range(min(most, len(slugs)))]
 
 
 def _git(*words):

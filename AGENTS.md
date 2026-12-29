@@ -74,6 +74,7 @@ You also need [Node.js](https://nodejs.org) 22.13 or newer. The pipeline uses it
 | `python3 -m pipeline map <place>` | Shows the place on the map at `localhost:8000/place/<place>`. Needs its ground, trees and photographs, so make those first |
 | `python3 -m pipeline beside <place> [<name> ...]` | Sets each thing that people come to see beside its photographs, as it is on the map, in `build/beside/`. Every place has to pass [the test](docs/recipe.md#6-set-it-beside-its-photographs) that uses them |
 | `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one |
+| `python3 -m pipeline opens [<place> ...]` | Opens places that are on the public map, with the site's code from here, and says if a browser finds a mistake or doesn't draw the buildings. Leaves pictures in `build/opens/`. With `--built`, it uses the models that `build` left in `build/`, which is how the place will be once it is published again |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
 | `python3 -m pipeline waiting` | Says which places are out of date on the public map. Merging puts that right by itself: see [docs/publishing.md](docs/publishing.md) |
@@ -282,6 +283,7 @@ A new material, part or plant goes in its own folder in `data/models/shared/`. T
 - A **part** is a `part.scad` with a module in it, and a `part.json` with its description. The [urn](data/models/shared/parts/stone-urn/part.scad) is an example.
 - The **shape library** can have new modules, each with a comment above it. Never change what an old one draws, because buildings depend on it. That needs a new version, such as `openheritage-2.scad`, beside the old one.
 - Say in the pull request which buildings use it. The check makes previews of a few of them.
+- **Look at every place that is on the public map**, not only the one you made the change for. This is for the code in `site/` too, which is live as soon as it is merged, while the places are still as they were built before. Run `python3 -m pipeline opens`, then `build` and `opens --built` for each place, and look at the pictures in `build/opens/` beside the public page. The check opens them both ways as well, but it only sees that the buildings are drawn, and not whether they look right.
 
 ## Change a format
 
