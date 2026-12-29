@@ -133,11 +133,7 @@
           ]
         ]
       },
-      "properties": {
-        "kind": "bed",
-        "plants": [{"plant": "pelargonium", "share": 3, "height": 0.35}, {"plant": "salvia", "height": 0.35}],
-        "layout": {"pattern": "drifts", "spacing": 0.32}
-      }
+      "properties": {"kind": "bed", "plants": [{"plant": "pelargonium", "height": 0.35}], "layout": {"pattern": "drifts", "spacing": 0.32}}
     },
     {
       "type": "Feature",
@@ -154,11 +150,7 @@
           ]
         ]
       },
-      "properties": {
-        "kind": "bed",
-        "plants": [{"plant": "pelargonium", "share": 3, "height": 0.35}, {"plant": "salvia", "height": 0.35}],
-        "layout": {"pattern": "drifts", "spacing": 0.32}
-      }
+      "properties": {"kind": "bed", "plants": [{"plant": "pelargonium", "height": 0.35}], "layout": {"pattern": "drifts", "spacing": 0.32}}
     },
     {
       "type": "Feature",

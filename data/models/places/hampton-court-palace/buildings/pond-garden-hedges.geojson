@@ -13,7 +13,8 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons", "rchme-middlesex-1937"], "note": "The statues are simplified"}
-    }
+    },
+    "osm": "w984907514"
   },
   "model": {"file": "pond-garden-hedges.scad", "turn": -8.3}
 }

@@ -15,13 +15,14 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Clock Court | [clock-court](buildings/clock-court.geojson) |  |
 | Flowerpot Gate | [flowerpot-gate](buildings/flowerpot-gate.geojson) | [NHLE 1358067](https://historicengland.org.uk/listing/the-list/list-entry/1358067) |
 | Fountain Court | [fountain-court](buildings/fountain-court.geojson) |  |
+| Garden in Chapel Court | [chapel-court-garden](buildings/chapel-court-garden.geojson) |  |
 | Georgian House | [georgian-house](buildings/georgian-house.geojson) | [w143419319](https://www.openstreetmap.org/way/143419319), [NHLE 1358065](https://historicengland.org.uk/listing/the-list/list-entry/1358065) |
 | Great Gatehouse and west front | [great-gatehouse](buildings/great-gatehouse.geojson) | [NHLE 1193127](https://historicengland.org.uk/listing/the-list/list-entry/1193127) |
 | Great Hall | [great-hall](buildings/great-hall.geojson) | [w519425546](https://www.openstreetmap.org/way/519425546) |
 | Great Vine | [great-vine-house](buildings/great-vine-house.geojson) | [w128739721](https://www.openstreetmap.org/way/128739721) |
 | Hampton Court Bridge | [hampton-court-bridge](buildings/hampton-court-bridge.geojson) | [w583428253](https://www.openstreetmap.org/way/583428253), [w359835910](https://www.openstreetmap.org/way/359835910), [w359835911](https://www.openstreetmap.org/way/359835911), [w359835912](https://www.openstreetmap.org/way/359835912), [w359835913](https://www.openstreetmap.org/way/359835913), [NHLE 1358100](https://historicengland.org.uk/listing/the-list/list-entry/1358100) |
 | Hampton Court station | [hampton-court-station](buildings/hampton-court-station.geojson) | [w128732433](https://www.openstreetmap.org/way/128732433) |
-| Hedges and topiary of the Pond Garden | [pond-garden-hedges](buildings/pond-garden-hedges.geojson) |  |
+| Hedges and topiary of the Pond Garden | [pond-garden-hedges](buildings/pond-garden-hedges.geojson) | [w984907514](https://www.openstreetmap.org/way/984907514) |
 | Hedges of the Knot Garden | [knot-garden-hedges](buildings/knot-garden-hedges.geojson) |  |
 | Hedges of the Maze | [maze-hedges](buildings/maze-hedges.geojson) | [w943349235](https://www.openstreetmap.org/way/943349235), [w943349238](https://www.openstreetmap.org/way/943349238), [w943349239](https://www.openstreetmap.org/way/943349239), [w943350189](https://www.openstreetmap.org/way/943350189), [w987130756](https://www.openstreetmap.org/way/987130756), [w987130757](https://www.openstreetmap.org/way/987130757), [w987130758](https://www.openstreetmap.org/way/987130758), [w987130759](https://www.openstreetmap.org/way/987130759), [w987130760](https://www.openstreetmap.org/way/987130760), [w987130761](https://www.openstreetmap.org/way/987130761), [w987130762](https://www.openstreetmap.org/way/987130762), [w987130763](https://www.openstreetmap.org/way/987130763), [w987130764](https://www.openstreetmap.org/way/987130764), [w987130765](https://www.openstreetmap.org/way/987130765), [w987130766](https://www.openstreetmap.org/way/987130766), [w987130767](https://www.openstreetmap.org/way/987130767), [w987130768](https://www.openstreetmap.org/way/987130768), [w987130769](https://www.openstreetmap.org/way/987130769), [w987130770](https://www.openstreetmap.org/way/987130770), [w987130771](https://www.openstreetmap.org/way/987130771), [w987130772](https://www.openstreetmap.org/way/987130772), [w1174032427](https://www.openstreetmap.org/way/1174032427) |
 | Lion Gates | [lion-gate](buildings/lion-gate.geojson) | [NHLE 1065442](https://historicengland.org.uk/listing/the-list/list-entry/1065442) |
@@ -42,6 +43,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Topiary and statues of the Privy Garden | [privy-garden-topiary](buildings/privy-garden-topiary.geojson) |  |
 | Trophy Gates | [trophy-gates](buildings/trophy-gates.geojson) | [NHLE 1065444](https://historicengland.org.uk/listing/the-list/list-entry/1065444) |
 | Tudor kitchens | [tudor-kitchens](buildings/tudor-kitchens.geojson) |  |
+| Wall beside the Trophy Gates | [trophy-gates-wall](buildings/trophy-gates-wall.geojson) | [w234183644](https://www.openstreetmap.org/way/234183644) |
 | Yews of the Great Fountain Garden | [great-fountain-garden-yews](buildings/great-fountain-garden-yews.geojson) |  |
 
 ## Gardens and landscape
