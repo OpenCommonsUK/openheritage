@@ -7,7 +7,7 @@
     "name": "Broad Street and the top of the town",
     "ele": 62,
     "description": "Broad Street, where the town's market was, and the street in front of Mar's Wark.",
-    "how": "The outline and the heights are measured, every 2 m. The setts are from photographs. Pavements are not drawn.",
+    "how": "The outline and the heights are measured, every 2 m. The setts are from photographs. Of the pavements, only the one round the Mercat Cross is drawn.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar"]},

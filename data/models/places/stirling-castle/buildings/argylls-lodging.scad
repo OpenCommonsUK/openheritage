@@ -175,17 +175,29 @@ stand([4.6, 7.8], [4.6, -6.5]) {
       }
       for (s = [-1, 1]) box([s * 1.1 - 0.17, -2.05, 0], [s * 1.1 + 0.17, -1.8, 3.1]);
       box([-1.5, -2.1, 3.1], [1.5, 0.1, 3.45]);
-      translate([0, 0.1, 3.45]) rotate([90, 0, 0]) linear_extrude(0.25) polygon([[-1.2, 0], [1.2, 0], [0.75, 1.3], [0, 1.9], [-0.75, 1.3]]);
-      // Carved arms in a frame
-      translate([0, 0.05, 6.4]) {
-        box([-0.7, -0.22, -0.85], [0.7, 0.05, 0.85]);
-        for (a = [0 : 24 : 359]) translate([0.95 * sin(a), -0.1, 1.12 * cos(a)]) sphere(r = 0.2, $fn = 8);
+      // A pointed piece of carving over the door
+      translate([0, -2.02, 3.4]) slab(0.12, 0.05) polygon([[-0.8, 0], [0.8, 0], [0, 0.6]]);
+      // The coat of arms, in a frame with a round head and carving down its sides
+      translate([0, 0, 5.4]) {
+        slab(0.1, 0.12) difference() {
+          arch("round", 1.4, 2);
+          translate([0, 0.15]) arch("round", 1.05, 1.68);
+        }
+        slab(0.1, 0.04) arch("round", 1.2, 1.9);
+        slab(0.1, 0.12) translate([0, 0.45]) polygon([[-0.22, 0.62], [0.22, 0.62], [0.22, 0.2], [0, 0], [-0.22, 0.2]]);
+        for (s = [-1, 1]) {
+          hull() {
+            translate([s * 0.36, -0.08, 0.45]) sphere(r = 0.07, $fn = 7);
+            translate([s * 0.36, -0.1, 1]) sphere(r = 0.09, $fn = 7);
+          }
+          for (z = [0.1, 0.5, 0.9, 1.3]) translate([s * (0.78 - z * 0.05), -0.05, z]) scale([0.7, 0.5, 1.2]) sphere(r = 0.17, $fn = 7);
+        }
+        translate([0, -0.1, 1.28]) sphere(r = 0.12, $fn = 8);
       }
-      translate([0, -0.24, 6.4]) slab(0.1, 0.05) polygon([[-0.42, 0.5], [0.42, 0.5], [0.42, -0.1], [0, -0.55], [-0.42, -0.1]]);
     }
-    material("lead") hull() {
-      box([-1.45, -2.05, 3.45], [1.45, 0, 3.47]);
-      box([-0.6, -0.4, 4.9], [0.6, 0, 4.92]);
+    // Its roof curves up steeply to the wall
+    material("slate") for (i = [0 : 5]) hull() {
+      for (k = [i, i + 1]) translate([0, 0, 3.45 + 2.05 * k / 6]) box([-1.45 + 0.8 * sqrt(k / 6), -2.08 + 1.75 * sqrt(k / 6), 0], [1.45 - 0.8 * sqrt(k / 6), 0, 0.02]);
     }
     material("door") translate([0, -0.62, 0]) slab(0.05) arch("flat", 1.2, 2.4);
   }

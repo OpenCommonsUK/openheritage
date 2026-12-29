@@ -21,7 +21,6 @@
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
     },
-    "photos": ["commons-73263183"],
     "view": {"center": [-3.94458202, 56.11998202], "zoom": 17.6, "pitch": 64, "bearing": 30}
   },
   "model": {"file": "town-wall.scad", "turn": 0}

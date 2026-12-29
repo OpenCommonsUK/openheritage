@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "house-beside-the-tolbooth",
+  "geometry": {"type": "Point", "coordinates": [-3.9432161, 56.12082537]},
+  "properties": {
+    "name": "House beside the Tolbooth",
+    "osm": "w908574398",
+    "building": "house",
+    "ele": 59,
+    "description": "An old house on Broad Street, beside the Tolbooth. Its end wall is rendered, with a round stair tower under a pointed roof.",
+    "how": "Walls, roof, chimneys and the stair are measured from the laser survey. The end wall is from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The windows towards the street", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["scottish-lidar"]}
+    },
+    "photos": ["commons-178183899"]
+  },
+  "model": {"file": "house-beside-the-tolbooth.scad", "turn": -31}
+}

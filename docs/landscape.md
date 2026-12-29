@@ -144,6 +144,8 @@ Setts, slabs and other paving that people see close up can be drawn as a thin sh
 
 Where no laser survey covers a place, tree heights come from satellite pictures, and thin or young woods can be missing. If open photographs show trees where the map has none, put the edge of the wood in `woods.geojson`, with what grows there and how far apart. The [schema](../schemas/woods.schema.json) describes each field. No trees are put on buildings, water, roads or railways, or where the survey has a tree already, so the edge can be generous. The map says that where each tree stands is a guess.
 
+Where a laser survey found a thick wood, but its trees stand too far apart on the map, draw the wood's edge in the same file with `"fills_gaps": true`. More trees are then put between them, as high as the survey measured there.
+
 ## Draw rocks and cliffs
 
 The map draws the ground from a height every 2 metres, which is too coarse for a place like the Giant's Causeway. Put the edge of such a rock in `rocks.geojson`, and the map draws it more finely. The [schema](../schemas/rocks.schema.json) describes each field. There are two kinds:

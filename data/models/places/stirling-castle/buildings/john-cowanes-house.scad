@@ -10,7 +10,7 @@ module ruin(from, to, thick, base, tops) {
   stand(from, to) slab(thick) polygon(concat([[0, base]], [for (i = [0 : n]) [i * long / n, tops[i]]], [[long, base]]));
 }
 // Each opening is its place along the wall, sill, width, height and depth. The shallow ones are blocked up.
-HIGH = [[1.6, 5.3, 1.1, 1.5, 2], [4.4, 5.2, 0.6, 1.1, 2], [1.8, 2.6, 1.2, 1.6, 0.2], [4.8, 1.5, 0.85, 1.7, 2], [2, -0.7, 1.2, 0.9, 2], [5, -1.5, 1.5, 2.2, 2]];
+HIGH = [[3.6, 5.3, 1.1, 1.5, 2], [6.1, 5.2, 0.6, 1.1, 2], [3.1, 2.6, 1.2, 1.6, 0.2], [5.4, 1.5, 0.85, 1.7, 2], [3.2, -0.7, 1.2, 0.9, 2], [5.8, -1.5, 1.4, 2.2, 2]];
 STAIR = [[1.8, 5.1, 0.75, 1.5], [1.8, 1.6, 0.75, 1.4]];
 LOW = [[3.4, 2.4, 0.6, 1.3, 2], [5.2, 2.5, 0.5, 1.2, 2], [3.6, -0.9, 0.8, 1.7, 0.15], [6.4, -0.9, 1.2, 1.7, 0.15]];
 module street(y) stand([8.6, y], [8.6, y + 1]) children();
@@ -27,15 +27,15 @@ material("weathered-stone") {
     box([-0.1, -0.12, 7.4], [3.5, 0.4, 7.6]);
   }
 }
-// The paved way in front, which is cut into the bank at its south end
+// The paved way in front, as high as in the laser survey
 module way(a, b, za, zb, out) hull() {
   box([8.5, a, -4.4], [8.6 + out, a + 0.05, za]);
   box([8.5, b - 0.05, -4.4], [8.6 + out, b, zb]);
 }
 material("paving") {
-  way(-12.6, -5.3, -1.2, -1.5, 3.4);
-  way(-5.3, -1.9, -1.5, -2.15, 4.2);
-  way(-1.9, 8, -2.15, -3, 2.4);
+  way(-9.6, -5.3, -1.15, -1.55, 4.6);
+  way(-5.3, -1.9, -1.55, -2.1, 4.6);
+  way(-1.9, 8, -2.1, -3.1, 4.6);
 }
 material("black-iron") street(-12) for (o = [HIGH[4], HIGH[5]]) for (i = [1 : floor(o[2] / 0.15) - 1]) box([o[0] - o[2] / 2 + i * 0.15 - 0.012, 0.3, o[1]], [o[0] - o[2] / 2 + i * 0.15 + 0.012, 0.33, o[1] + o[3]]);
 material("whinstone") {

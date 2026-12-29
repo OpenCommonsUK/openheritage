@@ -621,6 +621,14 @@ def test_a_wood_that_the_survey_misses_keeps_off_roads_and_mapped_trees(tmp_path
     assert 2 < (kind == "silver-birch").sum() / (kind == "scots-pine").sum() < 5
     assert 6 <= height.min() and height.max() <= 14.4
 
+    # A wood that fills gaps adds trees only among the leaves, away from the crowns that are drawn, as high as was measured
+    tags["fills_gaps"] = True
+    crowns = np.zeros((100, 200), bool)
+    crowns[:, 170:] = True
+    _, x, _, height, _ = (np.array(column) for column in zip(*woods.planted(job, Osm(tmp_path / "osm.json", BRITISH), closed, canopy, crowns)))
+    assert x.min() >= 190150 and x.max() < 190170
+    assert np.allclose(height, 9)
+
 
 @pytest.mark.parametrize(
     "edit, words",

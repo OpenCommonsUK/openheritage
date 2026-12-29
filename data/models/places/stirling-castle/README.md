@@ -21,6 +21,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Gatehouse and Forework | [forework](buildings/forework.geojson) | [w68955277](https://www.openstreetmap.org/way/68955277), [w748875668](https://www.openstreetmap.org/way/748875668), [w748875664](https://www.openstreetmap.org/way/748875664), HES SM90291 |
 | Great Hall | [great-hall](buildings/great-hall.geojson) | [w68955265](https://www.openstreetmap.org/way/68955265), [w748875675](https://www.openstreetmap.org/way/748875675), [w748875667](https://www.openstreetmap.org/way/748875667), [w125181033](https://www.openstreetmap.org/way/125181033), [w125181020](https://www.openstreetmap.org/way/125181020), HES SM90291, [Q17572172](https://www.wikidata.org/wiki/Q17572172) |
 | Guard house | [guard-house](buildings/guard-house.geojson) | [w68955308](https://www.openstreetmap.org/way/68955308), [w68955295](https://www.openstreetmap.org/way/68955295), HES SM90291 |
+| House beside the Tolbooth | [house-beside-the-tolbooth](buildings/house-beside-the-tolbooth.geojson) | [w908574398](https://www.openstreetmap.org/way/908574398) |
 | Inner Close | [inner-close](buildings/inner-close.geojson) |  |
 | John Cowane's House | [john-cowanes-house](buildings/john-cowanes-house.geojson) | [w166155078](https://www.openstreetmap.org/way/166155078), HES LB41466 |
 | King's Old Building | [kings-old-building](buildings/kings-old-building.geojson) | [w68955260](https://www.openstreetmap.org/way/68955260), [w125181036](https://www.openstreetmap.org/way/125181036), HES SM90291, [Q17572187](https://www.wikidata.org/wiki/Q17572187) |
@@ -58,4 +59,6 @@ Every bed, path and plant in these gardens has been drawn by hand.
 
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): castle-rock, castle-rock-east, back-walk-crag, ladies-rock-crag.
 
-Another 984 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
+Woods that the survey of tree heights misses, in [woods.geojson](woods.geojson): 1.
+
+Another 983 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

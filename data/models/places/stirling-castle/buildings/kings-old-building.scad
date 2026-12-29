@@ -52,13 +52,21 @@ module pane(w, h) {
     for (z = [-0.14, h]) box([-w / 2 - 0.18, -0.07, z], [w / 2 + 0.18, 0.05, z + 0.14]);
   }
 }
-stand([-14.7, -8], [12.7, -8]) {
-  for (x = [2.7, 8.1, 13.4, 18.2, 23.3]) translate([x, 0, 11]) pane(1.1, 2);
-  for (x = [2.7, 5.4, 8.1, 13.4, 15.8, 18.2, 23.3]) translate([x, 0, 7.2]) pane(1.1, 2.1);
-  for (x = [2.7, 13.4, 18.2, 23.3]) translate([x, 0, 3.6]) pane(0.95, 1.7);
+// Each is its distance from the tower, sill, width and height, measured on commons-61084386
+CLIFF = [[14.5, 11.2, 1.9, 2.1], [18.7, 11.2, 1.3, 2.1], [23.6, 11.2, 1.3, 2.1],
+  [3.3, 9.3, 0.95, 1.9], [8, 9.3, 1.2, 1.9], [14.5, 8.5, 1.8, 2.2], [18.7, 8.5, 1.3, 2.2], [23.6, 8.5, 1.3, 2.2],
+  [2.2, 6.2, 0.9, 1.6], [4.5, 6.2, 0.95, 1.7], [13, 5.9, 1.1, 1.9], [18.7, 5.9, 1.25, 2], [23.6, 5.9, 1.3, 2]];
+module white_window(w, h) {
+  pane(w, h);
+  material("white-paint") {
+    for (s = [-1, 1]) box([s * (w / 2 - 0.05) - 0.06, -0.05, 0], [s * (w / 2 - 0.05) + 0.06, 0, h]);
+    for (z = [0, h / 2 - 0.05, h - 0.1]) box([-w / 2, -0.055, z], [w / 2, 0, z + 0.1]);
+    if (w > 1.6) box([-0.06, -0.055, 0], [0.06, 0, h]);
+  }
 }
-stand([12.7, -8], [22, -8]) for (x = [1.8, 5, 7.6]) for (z = [3.8, 7.2, 10.4]) translate([x, 0, z]) pane(1, 1.7);
-for (x = [-12, -6.6, -1.3, 3.5, 8.6]) stand([x, -8.1], [x + 1, -8.1]) translate([0, 0, 14.5]) pane(0.9, 1.5);
+stand([-14.7, -8], [12.7, -8]) for (w = CLIFF) translate([w[0], 0, w[1]]) white_window(w[2], w[3]);
+stand([12.7, -8], [22, -8]) for (w = [[4, 9.4, 1.4, 2], [1.6, 5.8, 0.8, 1.2], [7, 6, 0.8, 1.2]]) translate([w[0], 0, w[1]]) white_window(w[2], w[3]);
+for (x = [-12, -6.6, -1.3, 3.5, 8.6]) stand([x, -8.1], [x + 1, -8.1]) translate([0, 0, 14.5]) white_window(1.05, 1.5);
 stand([12.7, 2.9], [-4.2, 2.9]) for (x = [3.9, 6.9, 11.4, 14.5]) for (z = [2.4, 6.4, 10.4]) translate([x, 0, z]) pane(1.05, 2);
 stand([22, 5.9], [15.8, 5.9]) for (x = [1.6, 4.6]) for (z = [2.4, 6.2]) translate([x, 0, z]) pane(1.05, 1.9);
 stand([-13.9, 12], [-20.7, 12]) for (x = [2, 4.8]) for (z = [2.4, 6.4, 10.4]) translate([x, 0, z]) pane(1.05, 2);
@@ -116,7 +124,10 @@ material(NORTH_STONE) {
   parapet(NW, SW);
   parapet(SW, SE);
   parapet(SE, NE);
-  box([-20.9, -8.4, 22], [-19.5, -7.2, 23.4]);
+  // The top of the stair, at the corner towards the range
+  box([-18.2, -8.35, 21], [-15.2, -6.4, 24]);
+  box([-18.35, -8.5, 23.6], [-15.05, -6.25, 23.85]);
+  for (x = [-18.35, -17.1, -15.9]) box([x, -8.5, 23.8], [x + 0.85, -6.25, 24.4]);
 }
 material("lead") box([-20.6, -8.1, 21], [-14.7, 1.5, 21.15]);
 // Distances run from the corner at the end by the courtyard, 9.8 m from the cliff.
@@ -142,3 +153,9 @@ module run(from, to, half, eaves, ridge, base) {
 }
 run([25.6, -12.5], [27, -4.5], 4.4, 8.4, 11.4, -3);
 run([26.8, -6], [31.3, 2.6], 4.2, 8.8, 12.4, -2);
+stack([26.6, -4], [29.2, -3], 11, 14.1);
+stack([31.4, 0.4], [32.5, 2.3], 10, 14.3);
+// Windows of the small houses towards the cliff, seen from far below
+module along(from, to) translate([from[0], from[1], 0]) rotate(atan2(to[1] - from[1], to[0] - from[0]) - 90) children();
+along([25.6, -12.5], [27, -4.5]) stand([-4.4, 8], [-4.4, 0]) for (w = [[2, 5.4], [5.6, 5.4], [3.8, 1.8]]) translate([w[0], 0, w[1]]) white_window(0.9, 1.5);
+along([25.6, -12.5], [27, -4.5]) stand([-4.4, 0], [4.4, 0]) for (w = [[2.6, 5.2], [6, 5.2]]) translate([w[0], 0, w[1]]) white_window(0.9, 1.5);

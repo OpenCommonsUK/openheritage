@@ -9,7 +9,7 @@ from collections import Counter
 import numpy as np
 from scipy import ndimage
 from scipy.spatial import cKDTree
-from shapely.geometry import LineString, shape
+from shapely.geometry import LineString, Point, shape
 
 from ..scene import Scene
 from . import gardens, woods
@@ -97,11 +97,12 @@ def run(job):
         shapes = [LineString(osm.line(way)).buffer(rule["within"]) if "within" in rule else osm.area(way) for way in rule["osm"]]
         chosen = (burn(shapes, box, 1)[row, column] > 0) & _tall(rule, height)
         name(rule["plant"], chosen, RECORDED, rule.get("every", False))
-    if added := woods.planted(job, osm, closed, canopy):
+    crowns = burn([Point(*at).buffer(size) for *at, size in zip(x, y, spread)], box, 1) > 0
+    if added := woods.planted(job, osm, closed, canopy, crowns):
         names, *more = (np.array(column) for column in zip(*added))
         x, y, height, spread = (np.r_[one, other] for one, other in zip((x, y, height, spread), more))
         kind, known = np.r_[kind, [number[each] for each in names]], np.r_[known, np.full(len(names), GUESSED)]
-        print(f"  {len(names):,} trees of woods that the survey misses")
+        print(f"  {len(names):,} trees added to woods")
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
 

@@ -131,25 +131,62 @@ stand([2.2, 2.7], [-2.2, 2.7]) translate([2.2, 0, 0]) {
     }
   }
   material("lead") translate([0, -0.02, 9]) slab(0.05) arch("round", 1.55, 2.8);
-  translate([0, -0.28, 9.05]) {
-    material("white-paint") for (s = [-1, 1]) translate([s * 0.13, 0, 0]) cylinder(r1 = 0.08, r2 = 0.1, h = 0.55, $fn = 8);
-    material("dark-timber") {
-      for (s = [-1, 1]) translate([s * 0.15, 0, 0.7]) sphere(r = 0.19, $fn = 10);
-      translate([0, 0, 1.92]) sphere(r = 0.19, $fn = 10);
-      translate([0.22, -0.2, 1.15]) rotate([80, 0, 0]) cylinder(r = 0.2, h = 0.08, $fn = 14);
+  // John Cowane: white stockings, purple breeches and doublet, a white ruff, a blue coat hanging open and a hat at his hip
+  translate([0, -0.3, 9.05]) scale(1.04) {
+    material("white-paint") {
+      for (s = [-1, 1]) translate([s * 0.15, 0, 0.04]) turned([[0.075, 0], [0.08, 0.1], [0.115, 0.34], [0.09, 0.52], [0, 0.52]], 10);
+      translate([0, 0, 1.63]) turned([[0.15, 0], [0.27, 0.04], [0.27, 0.09], [0.12, 0.12], [0, 0.12]], 14);
     }
-    material("blue-paint") {
-      turned([[0.36, 0.75], [0.32, 1], [0.27, 1.3], [0.3, 1.58], [0.1, 1.72], [0, 1.72]], 12);
+    material("dark-timber") {
       for (s = [-1, 1]) hull() {
-        translate([s * 0.3, 0, 1.55]) sphere(r = 0.1, $fn = 8);
-        translate([s * 0.38, -0.12, 1.2]) sphere(r = 0.09, $fn = 8);
+        translate([s * 0.15, 0.02, 0.05]) sphere(r = 0.09, $fn = 8);
+        translate([s * 0.18, -0.16, 0.04]) sphere(r = 0.065, $fn = 8);
+      }
+      translate([0, 0.03, 1.9]) scale([1, 1, 1.15]) sphere(r = 0.17, $fn = 12);
+      for (s = [-1, 1]) translate([s * 0.13, 0.02, 1.8]) sphere(r = 0.09, $fn = 8);
+      translate([0, -0.12, 1.77]) scale([0.8, 0.6, 1]) sphere(r = 0.09, $fn = 8);
+      translate([0, -0.17, 1.865]) box([-0.07, -0.02, 0], [0.07, 0.03, 0.02]);
+    }
+    material("maroon-paint") {
+      for (s = [-1, 1]) translate([s * 0.16, 0, 0.72]) scale([0.95, 1, 1.25]) sphere(r = 0.19, $fn = 12);
+      turned([[0.27, 0.9], [0.24, 1.1], [0.29, 1.45], [0.2, 1.64], [0, 1.64]], 14);
+      for (s = [-1, 1]) {
+        hull() {
+          translate([s * 0.3, 0, 1.52]) sphere(r = 0.11, $fn = 8);
+          translate([s * 0.44, -0.02, 1.22]) sphere(r = 0.09, $fn = 8);
+        }
+        hull() {
+          translate([s * 0.44, -0.02, 1.22]) sphere(r = 0.09, $fn = 8);
+          translate([s * 0.24, -0.27, 1.16]) sphere(r = 0.06, $fn = 8);
+        }
+      }
+      translate([0.2, -0.36, 1.02]) rotate([80, 0, 0]) {
+        cylinder(r = 0.24, h = 0.03, $fn = 18);
+        cylinder(r1 = 0.15, r2 = 0.12, h = 0.16, $fn = 14);
       }
     }
-    material("cream-paint") {
-      translate([0, -0.06, 1.9]) sphere(r = 0.155, $fn = 10);
-      box([-0.17, -0.29, 1.15], [0.17, -0.1, 1.68]);
+    // White stripes down the doublet
+    material("white-paint") for (a = [-50, -25, 0, 25, 50]) rotate(a) translate([0, -0.27, 1.12]) rotate([4, 0, 0]) box([-0.015, -0.03, 0], [0.015, 0.03, 0.42]);
+    material("blue-paint") {
+      difference() {
+        turned([[0.42, 0.62], [0.36, 0.95], [0.3, 1.25], [0.33, 1.5], [0.2, 1.66], [0, 1.66]], 16);
+        translate([0, 0, -0.1]) linear_extrude(3) polygon([[0, 0.05], [-0.34, -1], [0.34, -1]]);
+      }
+      // One side of the coat is swept across the front
+      hull() {
+        translate([-0.3, -0.22, 1.15]) sphere(r = 0.07, $fn = 8);
+        translate([-0.36, -0.2, 0.68]) sphere(r = 0.08, $fn = 8);
+        translate([0.1, -0.3, 0.8]) sphere(r = 0.06, $fn = 8);
+      }
+    }
+    material("pink-stone") {
+      translate([0, -0.05, 1.88]) scale([0.85, 0.95, 1.15]) sphere(r = 0.15, $fn = 14);
+      translate([0, -0.2, 1.87]) sphere(r = 0.03, $fn = 6);
+      for (s = [-1, 1]) translate([s * 0.22, -0.3, 1.14]) sphere(r = 0.06, $fn = 8);
     }
   }
+  // The shell-shaped head of the niche
+  material("dark-stone") for (a = [-75 : 25 : 75]) translate([0, 0, 11.02]) rotate([0, a, 0]) box([-0.02, -0.06, 0.25], [0.02, 0, 0.74]);
 }
 O = [[2.15, 0], [2.2, 0.45], [2, 1], [1.6, 1.5], [1.1, 2], [0.65, 2.5], [0.35, 3], [0.18, 3.5], [0.05, 4.2]];
 translate([0, 0.35, 16.1]) {

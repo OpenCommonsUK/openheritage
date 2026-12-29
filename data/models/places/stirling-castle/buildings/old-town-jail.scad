@@ -23,13 +23,13 @@ module gabled(x, y, eaves, ridge, base, walls, along = "x", ends = [true, true],
   material("slate") run(l[0] + (ends[0] ? 0.45 : 0), l[1] - (ends[1] ? 0.45 : 0)) polygon([[a[0] - 0.15, low - 0.1], [top, ridge],
     [a[1] + 0.15, high - 0.1], [a[1] + 0.15, high + 0.05], [top, ridge + 0.15], [a[0] - 0.15, low + 0.05]]);
 }
-STONE = "pink-rubble";
+STONE = "mixed-sandstone";
 TRIM = "dark-stone";
 FLOORS = [4.6, 8.3, 11.6];  // sills
 
 // A window with a dressed frame. x is its middle, along a wall that `stand` has set up
 module window(x, z, w, h, kind = "segmental") translate([x, 0, z]) {
-  material("glass") translate([0, -0.01, 0]) slab(0.05) arch(kind, w, h);
+  material("sash-window") translate([0, -0.01, 0]) slab(0.05) arch(kind, w, h);
   material(TRIM) {
     slab(0.05, 0.05) difference() {
       translate([0, -0.12]) arch(kind, w + 0.36, h + 0.3);
@@ -126,10 +126,10 @@ module ring(r, base, top, count) {
   material(TRIM) for (i = [0 : count * 3 - 1]) rotate(i * 120 / count) box([r - 0.2, -0.14, base - 0.4], [r + 0.22, 0.14, base]);
   material(TRIM) difference() {
     union() {
-      translate([0, 0, base]) cylinder(r = r + 0.25, h = top - base - 0.6, $fn = 40);
+      translate([0, 0, base]) cylinder(r = r + 0.25, h = top - base - 0.75, $fn = 40);
       for (i = [0 : count - 1]) rotate(i * 360 / count) intersection() {
         translate([0, 0, base]) cylinder(r = r + 0.25, h = top - base, $fn = 40);
-        box([0, -(r + 0.25) * 1.9 / count, base], [r + 1, (r + 0.25) * 1.9 / count, top]);
+        box([0, -(r + 0.25) * 2.75 / count, base], [r + 1, (r + 0.25) * 2.75 / count, top]);
       }
     }
     translate([0, 0, base + 0.2]) cylinder(r = r - 0.25, h = 10, $fn = 40);
@@ -137,15 +137,16 @@ module ring(r, base, top, count) {
 }
 translate([-0.6, -6, 0]) {
   material(STONE) translate([0, 0, -0.5]) cylinder(r = 4.6, h = 19.6, $fn = 40);
-  ring(4.6, 19, 21.2, 12);
+  ring(4.6, 18.8, 21.4, 11);
   for (a = [-130, -90, -50]) rotate(a + 90) translate([0, -4.62, 0]) {
     window(0, 1.8, 0.8, 1.2);
     window(0, 4.8, 0.9, 1.9);
     window(0, 8.3, 0.9, 1.9);
     material(TRIM) box([-0.62, -0.08, 10.2], [0.62, 0.2, 11.6]);
     window(0, 11.6, 0.9, 2.2, "round");
-    material(TRIM) translate([0, 0.2, 16.6]) rotate([90, 0, 0]) cylinder(r = 0.75, h = 0.32, $fn = 24);
-    material("shadow") translate([0, 0, 16.6]) rotate([90, 0, 0]) cylinder(r = 0.5, h = 0.15, $fn = 24);
+    material(TRIM) translate([0, 0.2, 16.6]) rotate([90, 0, 0]) cylinder(r = 0.6, h = 0.32, $fn = 24);
+    material("shadow") translate([0, 0, 16.6]) rotate([90, 0, 0]) cylinder(r = 0.4, h = 0.13, $fn = 24);
+    material("white-paint") for (b = [0 : 45 : 135]) translate([0, -0.13, 16.6]) rotate([0, b, 0]) box([-0.02, -0.03, -0.4], [0.02, 0, 0.4]);
   }
   // Corbelled out on the north-west side
   translate([-4.3, 1.7, 0]) {

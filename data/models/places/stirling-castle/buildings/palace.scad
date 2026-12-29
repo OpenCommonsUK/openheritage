@@ -14,26 +14,29 @@ WALK = 12;
 // have stood. No open photograph shows the east and north fronts square on. commons-153634834 and commons-132399793 show that
 // they have the same recesses, windows and cornice, so those are repeated there, and how they are spaced is a guess.
 STONE = "dark-stone";
-CARVED = "sooty-stone";  // smoke has darkened the statues and their arches most
+CARVED = "carved-dark-stone";
 
 // A figure, about 1.45 m tall, in a long coat, with one arm bent and one leg forward
-module figure() {
-  turned([[0.27, 0], [0.28, 0.08], [0.18, 0.12], [0.19, 0.5], [0.24, 0.62], [0.17, 0.82], [0.24, 1.08], [0.08, 1.17], [0, 1.17]], 10);
-  translate([0, 0, 1.31]) scale([0.85, 0.95, 1.2]) sphere(r = 0.12, $fn = 10);
+module figure() scale([1.35, 1.25, 1.12]) {
+  turned([[0.25, 0], [0.27, 0.1], [0.22, 0.2], [0.23, 0.55], [0.27, 0.68], [0.19, 0.84], [0.26, 1.06], [0.1, 1.17], [0, 1.17]], 12);
+  translate([0, 0, 1.3]) scale([0.85, 0.95, 1.2]) sphere(r = 0.125, $fn = 12);
+  translate([0, 0.02, 1.4]) cylinder(r1 = 0.16, r2 = 0.11, h = 0.09, $fn = 10);  // a flat cap
   for (s = [-1, 1]) {
     hull() {
-      translate([s * 0.23, 0, 1.05]) sphere(r = 0.075, $fn = 8);
-      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.06, $fn = 8);
+      translate([s * 0.23, 0, 1.04]) sphere(r = 0.09, $fn = 8);
+      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.075, $fn = 8);
     }
     hull() {
-      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.06, $fn = 8);
-      translate([s * (s > 0 ? 0.1 : 0.34), -0.24, s > 0 ? 0.88 : 0.56]) sphere(r = 0.05, $fn = 8);
+      translate([s * 0.32, -0.06, 0.78]) sphere(r = 0.075, $fn = 8);
+      translate([s * (s > 0 ? 0.1 : 0.34), -0.24, s > 0 ? 0.88 : 0.56]) sphere(r = 0.06, $fn = 8);
     }
   }
 }
 // A twisted baluster that carries a figure
-module baluster(high) turned([[0.26, 0], [0.26, 0.12], [0.15, 0.2], [0.2, high * 0.3], [0.13, high * 0.5], [0.24, high * 0.56], [0.15, high * 0.65],
-  [0.2, high * 0.85], [0.28, high * 0.95], [0.28, high], [0, high]], 8);
+module baluster(high) {
+  turned([[0.4, 0], [0.4, 0.12], [0.24, 0.2], [0.34, high * 0.28], [0.18, high * 0.48], [0.38, high * 0.55], [0.22, high * 0.64],
+    [0.3, high * 0.82], [0.42, high * 0.94], [0.42, high], [0, high]], 12);
+}
 
 SILL = 5.6;
 // A recess with a statue on a baluster, under an arch of many cusps that stands out like a hood
@@ -129,11 +132,36 @@ material(STONE) difference() {
 front(SW, SE, SOUTH_RECESSES, SOUTH_WINDOWS, [23.3]);
 front(SE, NE, EAST_RECESSES, EAST_WINDOWS);
 front(NE, NW, NORTH_RECESSES, NORTH_WINDOWS);
-// Small windows of the floor below, and the plain back over the cliff, from commons-61084386
+// Small windows of the floor below
 stand(SE, NE) for (x = [10.9, 16.7, 22.5]) material("shadow") translate([x, -0.02, 1.8]) slab(0.1) arch("flat", 0.7, 1.1);
-stand(NW, SW) for (w = [[5, 2.6], [5, 7.4], [11, 7.4], [17.5, 7.4], [24, 7.4], [29.5, 7.4], [11, 2.6], [24, 2.6]]) translate([w[0], 0, w[1]]) {
-  material("sash-window") translate([0, -0.03, 0]) slab(0.1) arch("flat", 1, 1.7);
-  material(STONE) box([-0.65, -0.1, -0.15], [0.65, 0.05, 0]);
+// The plain back over the cliff, of rough stone, from commons-61084386. Each window is its distance from the north end,
+// sill, width and height.
+material("whinstone") {
+  stand(NW, SW) difference() {
+    box([0, -0.12, -5.5], [34.1, 0.05, 12]);
+    for (w = BACK) translate([w[0], 0, w[1]]) slab(1, 1) arch("flat", w[2], w[3]);
+  }
+  // Its uneven top, which rises to a peak near each end
+  stand(NW, SW) slab(0.95, 0.12) polygon(concat([[0.3, 11.9], [0.3, 13.3], [2.5, 15.6], [3.5, 16.4], [5.1, 18.2], [6.7, 18.2]],
+    [for (i = [0 : 18]) [8 + i, 16.95 + 0.16 * sin(i * 137)]], [[26.8, 17.9], [28.5, 17.9], [31.3, 15.2], [33.8, 13], [33.8, 11.9]]));
+}
+BACK = [[6.4, 8.6, 1.2, 2.1], [26.6, 4.4, 1.7, 3.2], [30.2, 5, 1.6, 3.2]];
+stand(NW, SW) {
+  for (w = concat(BACK, [[19.6, 12.9, 0.9, 0.8], [25.5, 11.4, 1.1, 1.9], [31, 12.5, 0.9, 1.5]])) translate([w[0], -0.16, w[1]]) {
+    material("sash-window") slab(0.1) arch("flat", w[2], w[3]);
+    material("white-paint") slab(0.05, 0.03) difference() {
+      arch("flat", w[2], w[3]);
+      translate([0, 0.1]) arch("flat", w[2] - 0.2, w[3] - 0.2);
+    }
+    material(STONE) for (z = [-0.2, w[3]]) box([-w[2] / 2 - 0.25, -0.04, z], [w[2] / 2 + 0.25, 0.15, z + 0.2]);
+  }
+  // Openings that were filled in, and the rough ends of walls that have gone
+  material("mixed-stone") {
+    translate([15, -0.15, 7.6]) slab(0.1) arch("segmental", 1.7, 2.6);
+    translate([9.8, -0.15, 5.2]) slab(0.1) arch("flat", 1, 7);
+    for (i = [0 : 9]) box([27.6 + (i % 2) * 0.25, -0.3, 9 + i * 0.75], [28.5 + (i % 3) * 0.2, 0, 9.4 + i * 0.75]);
+    for (i = [0 : 8]) box([9.2 + (i % 2) * 0.2, -0.28, 5 + i * 0.8], [9.7, 0, 5.4 + i * 0.8]);
+  }
 }
 // The end of the west range on the south front, whose windows are plainer
 stand(SW, SE) {
@@ -149,19 +177,20 @@ material("whinstone") stand(SW, SE) box([-0.05, -0.06, -5.5], [9.4, 0.1, 7.6]);
 material(STONE) for (p = [[17.8, -9.7, 18.8], [-20.3, -9.7, 17.7]]) translate(p) turned([[0.3, 0], [0.35, 0.3], [0.15, 0.45], [0.25, 0.8], [0.25, 1.3], [0.12, 1.5], [0, 1.9]], 8);
 
 material("slate") difference() {
-  union() {
+  intersection() {
+    linear_extrude(30) polygon([SW + [0.5, 0.3], SE + [-0.3, 0.3], NE + [-0.3, -0.3], NW + [0.5, -0.3]]);
+    union() {
     along_x(-19.9, 17.6) polygon([[-14.9, 11.9], [-14.9, 12.2], [-9.6, 16.8], [-4.6, 12.3], [-4.6, 11.9]]);
     along_x(-18.8, 15) polygon([[4.2, 11.9], [4.2, 9.9 + 0.1], [4.2, 12.1], [5, 10.9 + 0.1], [12, 16.6], [16.9, 11.9]]);
     along_y(-10, 12) polygon([[-20, 11.9], [-20, 17.1], [-19.3, 16.8], [-13.9, 11.6]]);
     along_y(-9, 12) polygon([[8, 11.9], [8, 12.5], [11.8, 16.1], [16.1, 11.9]]);
   }
+  }
   box([YARD[0][0], YARD[0][1], 0.4], [YARD[1][0], YARD[1][1], 30]);
 }
 
-// Gables at the ends of the ranges, and the high west wall, which was left when the front of that range fell.
+// Gables at the east ends of the ranges.
 material(STONE) {
-  along_x(-20.8, -19.9) polygon([[-15.8, 11.9], [-15.8, 12.8], [-10.5, 17.8], [-8.9, 17.8], [-6, 17], [10, 16.8], [11.2, 18.2],
-    [12.8, 18.2], [17.4, 13.2], [17.4, 11.9]]);
   along_x(17.4, 18.2) polygon([[-15.8, 11.9], [-15.8, 12.8], [-10.4, 17.8], [-10.4, 18.9], [-9, 18.9], [-8.9, 17.8], [-4.4, 13.2],
     [-4.4, 11.9]]);
   along_x(15, 15.7) polygon([[7, 11.9], [7, 12.6], [11.4, 17.4], [12.6, 17.4], [17.4, 13], [17.4, 11.9]]);
