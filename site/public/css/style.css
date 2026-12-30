@@ -455,7 +455,6 @@ footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  margin-bottom: 8px;
 }
 #every:not([hidden]) ~ footer {
   display: none;
