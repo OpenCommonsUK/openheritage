@@ -2,11 +2,12 @@
 
 Whoever makes a place opens an issue for it, such as "Making Kinwarton Dovecote". Such an issue
 
-    is labelled `making`   by the form, or by this if it was opened without the form, because only maintainers can add labels
+    has two labels         `making` and `model`, from the form, or from this if it was opened without the form, because only
+                           maintainers can add labels
     holds the place        while there has been news of it in the last two weeks, or its maker has a pull request open for it
     is closed              by GitHub when a pull request that says `Closes #` and its number is merged, or by this if the news stops
 
-A maintainer can add the label `paused`, which holds the place for as long as it is there.
+One that a maintainer opened is held until it is closed, however long that takes.
 
 Anybody can write an issue. So nothing in one is ever published or printed: only its number, its date and which place on our
 own list it is about.
@@ -26,12 +27,14 @@ from .place import place_list
 from .shapes import Problem
 
 NAME = "making.json"
-MAKING, PAUSED = "making", "paused"  # labels
+MAKING = "making"
+LABELS = {MAKING, "model"}
+MAINTAINERS = {"OWNER", "MEMBER", "COLLABORATOR"}  # what GitHub says of whoever opened an issue
 HELD = timedelta(days=14)
 PAGE = 100  # things in one answer, which is the most that GitHub gives
 TITLE = re.compile(r"\s*making\b[\s:]*(.*)", re.IGNORECASE | re.DOTALL)
 LINK = re.compile(r"openheritage\.uk/place/([a-z0-9-]+)")
-NEWS = {"commented", "reopened", "unlabeled"}  # what happens to an issue that shows that somebody still cares about it
+NEWS = {"commented", "reopened"}  # what happens to an issue that shows that somebody still cares about it
 LAPSED = (
     "There has been no news here for two weeks, so this no longer holds the place, and somebody else can make it. "
     "If you are still making it, open another issue like this one, and it is yours again."
@@ -48,23 +51,23 @@ def tidy(now=None, send=False):
         if "pull_request" in issue or (MAKING not in labels and not (slug and TITLE.match(issue["title"]))):
             continue
         number = issue["number"]
-        if PAUSED not in labels and now - _news(issue) > HELD:
+        if issue["author_association"] not in MAINTAINERS and now - _news(issue) > HELD:
             print(f"Issue {number} has had no news for two weeks, so it is closed")
             if send:
                 _change(f"issues/{number}/comments", {"body": LAPSED})
                 _change(f"issues/{number}", {"state": "closed", "state_reason": "not_planned"}, "PATCH")
             continue
-        if MAKING not in labels:
-            print(f"Issue {number} says that somebody is making a place, so it is labelled")
+        if missing := sorted(LABELS - labels):
+            print(f"Issue {number} is about making a place, so it is labelled {' and '.join(missing)}")
             if send:
-                _change(f"issues/{number}/labels", {"labels": [MAKING]})
+                _change(f"issues/{number}/labels", {"labels": missing})
         if not slug:
             print(f"Issue {number} doesn't say which place it is about, so the site doesn't show it")
         elif slug in held:
             print(f"Issue {number} is about {slug}, which issue {held[slug]['issue']} has already")
         else:
-            held[slug] = {**_place(slug), "issue": number, "issue_url": f"{history.GITHUB}/issues/{number}"}
-            held[slug] |= {"since": issue["created_at"][:10], "paused": PAUSED in labels}
+            address = f"{history.GITHUB}/issues/{number}"
+            held[slug] = {**_place(slug), "issue": number, "issue_url": address, "since": issue["created_at"][:10]}
     return list(held.values())
 
 

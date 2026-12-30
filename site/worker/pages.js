@@ -491,7 +491,7 @@ const mapOf = ({ name, at: [longitude, latitude], location_accuracy }) => {
 // `held` says who is making it, if anybody is. What they wrote isn't shown, because anybody can open an issue.
 const modelSoon = (place, held) =>
   held
-    ? `${held.paused ? 'Someone has begun a 3D model of this place, and has put it aside for now' : 'Someone is making a 3D model of this place'}. ${link(held.issue_url, 'See the latest')}`
+    ? `Someone is making a 3D model of this place. ${link(held.issue_url, 'See the latest')}`
     : `This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a>`;
 
 // A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.

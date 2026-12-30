@@ -656,7 +656,7 @@ def run_making(options):
     except Problem as problem:
         return _say(problem)
     for each in found:
-        print(f"{each['id']}: issue {each['issue']}{', paused' if each['paused'] else ''}")
+        print(f"{each['id']}: issue {each['issue']}")
     return 0
 
 
