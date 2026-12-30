@@ -16,6 +16,14 @@
       "website": "https://aberystwyth.gov.uk/"
     },
     {
+      "id": "ardnamurchan-lighthouse-trust",
+      "name": "Ardnamurchan Lighthouse Trust",
+      "type": "charity",
+      "description": "Charity that runs the visitor centre and café at Ardnamurchan Lighthouse, at the western tip of the Scottish mainland, and opens the tower to visitors.",
+      "website": "https://www.ardnamurchanlighthouse.com/",
+      "identifiers": [{"scheme": "GB-SC", "id": "SC025610"}]
+    },
+    {
       "id": "arkwright-society",
       "name": "Arkwright Society",
       "type": "charity",
@@ -337,6 +345,14 @@
       "website": "https://cornishancientsites.com/"
     },
     {
+      "id": "covesea-lighthouse-community-company",
+      "name": "Covesea Lighthouse Community Company",
+      "type": "charity",
+      "description": "Community charity that owns Covesea Lighthouse near Lossiemouth in Moray. It runs tours of the tower and lets the keepers' cottages.",
+      "website": "https://www.covesealighthouse.co.uk/",
+      "identifiers": [{"scheme": "GB-SC", "id": "SC043532"}]
+    },
+    {
       "id": "creswell-heritage-trust",
       "name": "Creswell Heritage Trust",
       "type": "charity",
@@ -555,12 +571,28 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1006009"}]
     },
     {
+      "id": "happisburgh-lighthouse-trust",
+      "name": "Happisburgh Lighthouse Trust",
+      "type": "charity",
+      "description": "Local charity that keeps Happisburgh Lighthouse in Norfolk working. It is the only independently run lighthouse in Great Britain.",
+      "website": "https://happisburgh.org.uk/lighthouse/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1001070"}]
+    },
+    {
       "id": "hartlebury-castle-preservation-trust",
       "name": "Hartlebury Castle Preservation Trust",
       "type": "charity",
       "description": "Charity formed to buy Hartlebury Castle in Worcestershire, for centuries the home of the Bishops of Worcester, and open it to the public.",
       "website": "https://hartleburycastle.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1127871"}]
+    },
+    {
+      "id": "harwich-society",
+      "name": "The Harwich Society",
+      "type": "charity",
+      "description": "Charity founded in 1969 to look after the history of Harwich, a port in Essex. It cares for the town's Redoubt Fort, among other places.",
+      "website": "https://www.harwich-society.co.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1161931"}]
     },
     {
       "id": "hastings-borough-council",
@@ -636,6 +668,13 @@
       "type": "council",
       "description": "District council for the town of Ipswich in Suffolk.",
       "website": "https://www.ipswich.gov.uk/"
+    },
+    {
+      "id": "irish-lights",
+      "name": "Irish Lights",
+      "type": "public-body",
+      "description": "Lighthouse authority for the whole island of Ireland, north and south. It looks after lighthouses, buoys and other aids to navigation.",
+      "website": "https://www.irishlights.ie/"
     },
     {
       "id": "italian-chapel-preservation-committee",
@@ -771,6 +810,14 @@
       "website": "https://www.monmouthshire.gov.uk/"
     },
     {
+      "id": "mull-of-galloway-trust",
+      "name": "Mull of Galloway Trust",
+      "type": "charity",
+      "description": "Community charity that bought the land and buildings around the Mull of Galloway Lighthouse, in south-west Scotland, in 2013. The tower itself was not part of the sale.",
+      "website": "https://mull-of-galloway.co.uk/",
+      "identifiers": [{"scheme": "GB-SC", "id": "SC043557"}]
+    },
+    {
       "id": "museum-wales",
       "name": "Museum Wales",
       "type": "public-body",
@@ -817,6 +864,13 @@
       "identifiers": [{"scheme": "GB-SC", "id": "SC007410"}, {"scheme": "wikidata", "id": "Q599997"}]
     },
     {
+      "id": "natural-resources-wales",
+      "name": "Natural Resources Wales",
+      "type": "public-body",
+      "description": "Welsh Government body that looks after the natural resources of Wales. It was formed in 2013 from the Countryside Council for Wales, Forestry Commission Wales and the Environment Agency in Wales.",
+      "website": "https://naturalresources.wales/"
+    },
+    {
       "id": "neath-port-talbot-council",
       "name": "Neath Port Talbot Council",
       "type": "council",
@@ -860,6 +914,21 @@
       "website": "https://www.northeastmuseums.org.uk/"
     },
     {
+      "id": "north-ronaldsay-trust",
+      "name": "North Ronaldsay Trust",
+      "type": "charity",
+      "description": "Charity for the island of North Ronaldsay in Orkney. It works to preserve the island's lighthouse, its sheep dyke and its own breed of sheep.",
+      "website": "https://northronaldsay.co.uk/",
+      "identifiers": [{"scheme": "GB-SC", "id": "SC030545"}]
+    },
+    {
+      "id": "north-tyneside-council",
+      "name": "North Tyneside Council",
+      "type": "council",
+      "description": "Metropolitan borough council in Tyne and Wear, for an area that includes Wallsend, North Shields and Whitley Bay.",
+      "website": "https://www.northtyneside.gov.uk/"
+    },
+    {
       "id": "north-yorkshire-council",
       "name": "North Yorkshire Council",
       "type": "council",
@@ -872,6 +941,13 @@
       "type": "public-body",
       "description": "Northern Ireland's elected parliament, which makes its laws and meets at Stormont in Belfast.",
       "website": "https://www.niassembly.gov.uk/"
+    },
+    {
+      "id": "northern-lighthouse-board",
+      "name": "Northern Lighthouse Board",
+      "type": "public-body",
+      "description": "Lighthouse authority for Scotland and the Isle of Man.",
+      "website": "https://www.nlb.org.uk/"
     },
     {
       "id": "norton-priory-museum-trust",
@@ -894,6 +970,13 @@
       "type": "charity",
       "description": "Charity that owns and protects Brading Roman Villa on the Isle of Wight, known for its mosaics.",
       "website": "https://bradingromanvilla.org.uk/"
+    },
+    {
+      "id": "old-lighthouse-dungeness",
+      "name": "The Old Lighthouse, Dungeness",
+      "type": "company",
+      "description": "Runs the Old Lighthouse at Dungeness in Kent, where visitors can climb the 169 steps to the top. It is also a wedding venue.",
+      "website": "https://dungenesslighthouse.com/"
     },
     {
       "id": "orkney-islands-council",
@@ -955,6 +1038,13 @@
       "description": "Charity that owns and runs Picton Castle and its gardens, near Haverfordwest in Pembrokeshire.",
       "website": "https://www.pictoncastle.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "519693"}]
+    },
+    {
+      "id": "plymouth-city-council",
+      "name": "Plymouth City Council",
+      "type": "council",
+      "description": "Unitary council for the city of Plymouth in Devon.",
+      "website": "https://www.plymouth.gov.uk/"
     },
     {
       "id": "portmeirion-limited",
@@ -1078,6 +1168,14 @@
       "identifiers": [{"scheme": "GB-SC", "id": "SC028070"}]
     },
     {
+      "id": "rspb",
+      "name": "RSPB",
+      "type": "charity",
+      "description": "The Royal Society for the Protection of Birds, a charity founded in 1889 that protects birds and other wildlife. It has more than 200 nature reserves across the UK.",
+      "website": "https://www.rspb.org.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "207076"}]
+    },
+    {
       "id": "rutland-county-council",
       "name": "Rutland County Council",
       "type": "council",
@@ -1137,6 +1235,14 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1194032"}]
     },
     {
+      "id": "shetland-amenity-trust",
+      "name": "Shetland Amenity Trust",
+      "type": "charity",
+      "description": "Charity set up in 1983 to look after Shetland's natural and cultural heritage. It runs the Shetland Museum and Archives and Sumburgh Head Lighthouse.",
+      "website": "https://www.shetlandamenity.org/",
+      "identifiers": [{"scheme": "GB-SC", "id": "SC017505"}]
+    },
+    {
       "id": "shropshire-council",
       "name": "Shropshire Council",
       "type": "council",
@@ -1157,6 +1263,13 @@
       "description": "Learned society for archaeology and history, founded in 1707. It is based in Piccadilly, London, and also cares for Kelmscott Manor.",
       "website": "https://www.sal.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "207237"}]
+    },
+    {
+      "id": "somerset-council",
+      "name": "Somerset Council",
+      "type": "council",
+      "description": "Unitary council for Somerset, except the areas around Bath and Weston-super-Mare. It replaced the county council and four district councils in 2023.",
+      "website": "https://www.somerset.gov.uk/"
     },
     {
       "id": "somerset-house-trust",
@@ -1238,6 +1351,13 @@
       "type": "charity",
       "description": "Charity that runs the Tudor manor house in Northamptonshire built by an ancestor of George Washington, and celebrates ties between Britain and the USA.",
       "website": "https://www.sulgravemanor.org.uk/"
+    },
+    {
+      "id": "sunderland-city-council",
+      "name": "Sunderland City Council",
+      "type": "council",
+      "description": "Metropolitan borough council for Sunderland in Tyne and Wear and the towns near it, including Washington and Houghton-le-Spring.",
+      "website": "https://www.sunderland.gov.uk/"
     },
     {
       "id": "sussex-archaeological-society",
@@ -1343,6 +1463,14 @@
       "website": "https://www.titanicbelfast.com/"
     },
     {
+      "id": "trinity-buoy-wharf-trust",
+      "name": "Trinity Buoy Wharf Trust",
+      "type": "charity",
+      "description": "Charity that holds the lease of Trinity Buoy Wharf in London's Docklands, now a centre for the arts, and uses part of its income to promote the arts.",
+      "website": "https://www.trinitybuoywharf.com/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1081760"}]
+    },
+    {
       "id": "trinity-house",
       "name": "Trinity House",
       "type": "public-body",
@@ -1438,6 +1566,14 @@
       "website": "https://www.wirral.gov.uk/"
     },
     {
+      "id": "withernsea-lighthouse-cio",
+      "name": "The Withernsea Lighthouse CIO",
+      "type": "charity",
+      "description": "Charity that runs a museum of local and maritime history in Withernsea Lighthouse, in the East Riding of Yorkshire, and tours of the lighthouse.",
+      "website": "https://withernsealighthouse.co.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1178912"}]
+    },
+    {
       "id": "wordsworth-trust",
       "name": "Wordsworth Trust",
       "type": "charity",
@@ -1451,6 +1587,14 @@
       "description": "Charity formed in 2002 to run museums and galleries for the City of York Council, including the Yorkshire Museum and York Castle Museum.",
       "website": "https://www.yorkmuseumstrust.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1092466"}]
+    },
+    {
+      "id": "yorkshire-wildlife-trust",
+      "name": "Yorkshire Wildlife Trust",
+      "type": "charity",
+      "description": "Charity that protects wildlife and wild places across Yorkshire, where it manages more than 100 nature reserves.",
+      "website": "https://www.ywt.org.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "210807"}]
     }
   ]
 }

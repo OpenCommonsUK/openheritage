@@ -10,7 +10,7 @@ import shutil
 
 import numpy as np
 
-from .identifiers import with_urls
+from .identifiers import published, with_urls
 from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
 from .place import DATA, guesses, organisations, place_list, read, read_package, sources_in
@@ -83,7 +83,7 @@ def write_walks(folder, place):
     for walk in wanted:
         if route := routes.get(walk["osm"]):
             lines = [np.reshape(part, (-1, 2)) + place.settings["origin"] for part in route["parts"]]
-            facts = {key: walk[key] for key in ("name", "osm", "laps") if key in walk}
+            facts = published({key: walk[key] for key in ("name", "osm", "laps") if key in walk})
             facts |= {"full_name": route["full"], "distance": walk.get("distance", route["km"]), "mapped_distance": route["km"]}
             walks[walk["id"]] = _with_links(
                 place,
@@ -243,7 +243,7 @@ def attribution(page):
 def _building(place, building):
     properties = _known(place, building.feature, building.guessed)
     if building.parts:
-        properties["parts"] = [facts_with_addresses(place, part) for part in building.parts.values()]
+        properties["parts"] = [published(facts_with_addresses(place, part)) for part in building.parts.values()]
     measured = any(map(place.survey_of, building.outlines))
     if building.model or measured:
         node = building.id if measured or not building.on_top else f"{building.id}/details"  # as scene.py names them
@@ -265,7 +265,7 @@ def _surveyed(osm, parts):
         "type": "Feature",
         "id": osm,
         "geometry": surveyed(parts),
-        "properties": facts | {"how": MEASURED.format(MAPS[kind]), "guessed": guessed, "model": osm},
+        "properties": published(facts) | {"how": MEASURED.format(MAPS[kind]), "guessed": guessed, "model": osm},
     }
 
 
@@ -276,7 +276,7 @@ def _kind(name, plant):
 
 def _known(place, feature, guessed):
     """The facts about something, with short lists of what is a guess and of every source."""
-    facts = _public(facts_with_addresses(place, feature["properties"]))
+    facts = published(_public(facts_with_addresses(place, feature["properties"])))
     guessed = [with_addresses(place, guess) for guess in guessed]
     return facts | {"guessed": guessed, "sources": list(dict.fromkeys(sources_in(feature)))}
 

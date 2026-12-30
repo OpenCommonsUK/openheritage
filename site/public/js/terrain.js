@@ -46,10 +46,27 @@ export function elevGrid(x, y) {
 }
 const JOIN = 150; // metres outside a place in which its ground meets the coarse heights
 const around = (x, y) => bil(wide, (x - ext[0] + 17000) / 100 - 0.5, (ext[3] + 17000 - y) / 100 - 0.5);
-// How far the ground in the place is below a height, as a picture of 0 to 255 for 0 to `deepest` metres.
-export function depthsBelow(level, deepest = 3) {
-  const data = new Uint8Array(est.a.length);
-  for (let i = 0; i < data.length; i++) data[i] = Math.min(Math.max((level + 50 - est.a[i] / 10) / deepest, 0), 1) * 255;
+// How far the ground in the place is below a height, as a picture whose red is 0 to 255 for 0 to `deepest` metres. Its green is
+// 255 in each hollow that has one of the points in `dry`, where a bank keeps the water out.
+export function depthsBelow(level, dry = [], deepest = 3) {
+  const data = new Uint8Array(est.a.length * 2),
+    below = (i) => level + 50 - est.a[i] / 10;
+  for (let i = 0; i < est.a.length; i++) data[i * 2] = Math.min(Math.max(below(i) / deepest, 0), 1) * 255;
+  const edge = (i) => [i % est.w ? i - 1 : i, (i + 1) % est.w ? i + 1 : i, i - est.w, i + est.w].filter((k) => est.a[k] !== undefined),
+    next = dry.map(([x, y]) => Math.floor((ext[3] - y) / 2) * est.w + Math.floor((x - ext[0]) / 2));
+  let hollow = [];
+  while (next.length) {
+    const i = next.pop();
+    if (data[i * 2 + 1] || !(below(i) > 0)) continue;
+    data[i * 2 + 1] = 255;
+    hollow.push(i);
+    next.push(...edge(i));
+  }
+  for (let k = 0; k < 2; k++) {
+    // and a little further, or a line of foam would be left round it
+    hollow = hollow.flatMap(edge).filter((i) => !data[i * 2 + 1]);
+    for (const i of hollow) data[i * 2 + 1] = 255;
+  }
   const at = (x, y) => [(x - ext[0]) / (ext[2] - ext[0]), (ext[3] - y) / (ext[3] - ext[1])]; // where local grid metres are in it
   return { data, width: est.w, height: est.h, at, deepest };
 }

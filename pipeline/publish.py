@@ -27,10 +27,12 @@ import gzip
 import hashlib
 import json
 import os
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from . import changed, contributors, history, list_photos
 from .build import BUILD, build
@@ -200,7 +202,20 @@ def _models(bucket, slug, found, made):
     folder = BUILD / slug / HISTORY
     before, _ = bucket.read(f"place/{slug}/{HISTORY}/{history.NAME}")
     history.write(folder, Place(PLACES / slug), before, _remade(bucket, slug, found) if before else [])
+    if "landscape" not in found:
+        _send_walks(bucket, slug)
     return send(bucket, slug, {**found, HISTORY: files(folder)}, made)
+
+
+def _send_walks(bucket, slug):
+    """Send again what we say about each walk. Its line is from the landscape that is there, which may be older than the rest."""
+    there = f"place/{slug}/landscape/"
+    if not (routes := bucket.read(f"{there}walks.json")[0]):
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / "walks.json").write_bytes(_json(routes))
+        for path in write_walks(Path(folder), Place(PLACES / slug)):
+            bucket.write(f"{there}walk/{path.name}", path.read_bytes(), HOUR)
 
 
 def _plants(bucket, slug, found):

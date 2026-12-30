@@ -95,7 +95,7 @@ STEPS = {
     "features": Step(
         "write the plants, water, paths, walks and listings",
         after=("fetch", "laser", "trees"),
-        settings=("walks", "water", "water_reach", "water_colour", "without_reeds", "sea"),
+        settings=("walks", "water", "water_reach", "water_colour", "without_reeds", "sea", "dry"),
         files=("gardens/*", *DRAWN),
         shared=("plants",),
         code=("gardens", "trees"),
