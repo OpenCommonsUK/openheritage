@@ -20,8 +20,8 @@ import {
 import { tagId, tagName } from './tags.js';
 import { elevFlat, elevGrid } from './terrain.js';
 import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
-import { shade, DARK } from './streets.js';
-import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
+import { shade, whiten, DARK } from './streets.js';
+import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { EVERY, addPlaces, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
@@ -43,8 +43,9 @@ const small = matchMedia('(max-width:760px)'),
   still = matchMedia('(prefers-reduced-motion:reduce)');
 const phone = small.matches || (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
 const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'],
-  SUMMER = 1;
-const S = { season: SUMMER, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
+  SUMMER = 1,
+  WINTER = 3;
+const S = { season: SUMMER, snow: false, names: true, past: false, sel: null, walk: null, walking: 0, open: null };
 let D, map, W, opt, FE, TH;
 let wanted = PLACE; // the place that was asked for last, or null at /places
 
@@ -150,8 +151,8 @@ const begin = () => (begun ||= makeMap()),
 async function makeMap() {
   await startNation();
   ml.addProtocol('nation', async (r, { signal }) => {
-    const [z, x, y] = part(r.url);
-    return got((await nationTile(+z, +x, +y, signal)) ?? (await blank()));
+    const [z, x, y, s] = part(r.url);
+    return got((await nationTile(+z, +x, +y, s, signal)) ?? (await blank()));
   });
   ml.addProtocol('ground', async (r, { signal }) => {
     const [, z, x, y, s] = part(r.url);
@@ -309,6 +310,8 @@ async function bring(slug) {
   step(scones ? 'Baking the scones' : 'Loading the map');
   await base;
   if (other()) return;
+  await whereItIs();
+  if (other()) return;
   loading = false;
   lay(slug);
   if (direct && !touched) {
@@ -320,7 +323,7 @@ async function bring(slug) {
   step('Planting the trees');
   opt ||= phone
     ? { shadow: 1024, texture: 256, leafSize: 128, near: 65, mid: 290, far: 1200, herb: 130 }
-    : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260, grass: () => SEASONS[S.season].toLowerCase() };
+    : { texture: 512, leafSize: 256, near: 130, mid: 420, far: 1900, herb: 260, grass: groundLook };
   far();
   if (!map.getLayer(layer.id)) map.addLayer(layer, 'dots');
   const [w, fe, tags] = await Promise.all([
@@ -328,13 +331,16 @@ async function bring(slug) {
     json('landscape/features.json'),
     json('landscape/buildings.json'),
   ]);
+  await whereItIs(); // it can have been chosen while this was loading
   if (other()) return;
   W = w;
+  layGround();
   FE = fe;
   prepare(FE, tags, D, W.built);
   W.plants.visible = $('t-trees').checked;
   seasonFrom(S.season, S.season); // it can be in the address, or chosen while this was loading
   seasonFade(1);
+  snowFade(+snowing());
   far();
   $('load').hidden = true;
   ready();
@@ -366,6 +372,7 @@ function lay(slug) {
       map.removeLayer(id);
       map.removeSource(id);
     }
+  layGround();
   const picture = { type: 'raster', tiles: [tiles()], tileSize: phone ? 1024 : 512 },
     paint = { 'raster-fade-duration': 0 };
   map.addSource('under', { ...picture, minzoom: UNDER, maxzoom: UNDER });
@@ -512,13 +519,15 @@ function enter(id, address = true) {
   }
   wanted = slug;
   if (address && location.pathname !== path) {
-    const season = OPTIONS.season.say();
-    history.pushState(null, '', season ? `${path}?season=${season}` : path);
+    const kept = ['season', 'snow'].map((name) => [name, OPTIONS[name].say()]).filter(([, value]) => value);
+    history.pushState(null, '', kept.length ? `${path}?${new URLSearchParams(kept)}` : path);
   }
   if (slug === PLACE && D && (W || busy)) {
     // it is still there
     credit3D();
     upTo();
+    layGround();
+    snowFade(+snowing());
     takeOptions();
     S.moved = false;
     follows(true);
@@ -557,6 +566,8 @@ async function everywhere(address = true) {
     mark(null);
     if (S.walk) walk(null);
     S.all = true;
+    layGround();
+    snowFade(0);
     if (address) history.pushState(null, '', EVERY);
   }
   wanted = null;
@@ -603,8 +614,8 @@ document.querySelector('.back.all').onclick = (e) => {
   e.preventDefault();
   everywhere();
 };
-const ready = () => W && prepareTiles(D.extent, SEASONS[S.season].toLowerCase(), phone);
-const tiles = () => `ground://${PLACE}/{z}/{x}/{y}?${SEASONS[S.season].toLowerCase()}`;
+const ready = () => W && prepareTiles(D.extent, groundLook(), phone);
+const tiles = () => `ground://${PLACE}/{z}/{x}/{y}?${groundLook()}`;
 function pad() {
   return small.matches ? { left: 0, top: 0, right: 0, bottom: sheet() } : { left: 368, top: 0, right: 0, bottom: 0 };
 }
@@ -1022,6 +1033,10 @@ const OPTIONS = {
       const i = SEASONS.findIndex((name) => name.toLowerCase() === value);
       setSeason(i < 0 ? SUMMER : i);
     },
+  },
+  snow: {
+    say: () => (snowing() ? 'yes' : null),
+    take: (value) => setSnow(value === 'yes'),
   },
   year: {
     // The page of a former building shows its year unless the address says today. The others show today.
@@ -1851,19 +1866,59 @@ function follow(line) {
 // ---------- seasons and switches
 function setSeason(i) {
   if (i === S.season) return;
-  const from = S.season;
+  const from = S.season,
+    white = snowing();
   S.season = i;
   seasonMenu.show(i);
+  $('snow').hidden = i !== WINTER;
   if (!map) return;
-  for (const source of ['ground', 'under']) map.getSource(source)?.setTiles([tiles()]);
-  ready();
   seasonFrom(from, i);
-  if (still.matches) return seasonFade(1);
+  repaint(white);
+}
+// It only lies in winter. The tick stays for when winter comes back.
+const snowing = () => S.snow && S.season === WINTER && !S.all; // the map of all places has no seasons
+function setSnow(on) {
+  const white = snowing();
+  S.snow = $('t-snow').checked = on;
+  if (!map || white === snowing()) return;
+  seasonFrom(S.season, S.season);
+  repaint(white);
+}
+// What the ground is painted as. Snow lies deeper in Scotland.
+const inScotland = () => placeOf(PLACE)?.country === 'Scotland',
+  groundLook = () => (snowing() ? (inScotland() ? 'deep-snow' : 'snow') : SEASONS[S.season].toLowerCase());
+// Asks for the ground again if it should look different now. Under snow the country around the place is white too.
+let laid = '',
+  beyondIt = '';
+function layGround() {
+  const beyond = snowing() ? groundLook() : '';
+  deepSnow(inScotland());
+  whiten(map, snowing());
+  box.classList.toggle('snowy', snowing());
+  map.setPaintProperty('former-line', 'line-color', snowing() ? '#8a6500' : '#fff7e0');
+  if (beyond !== beyondIt) map.getSource('nation').setTiles([`nation://{z}/{x}/{y}?${(beyondIt = beyond)}`]);
+  if (tiles() === laid) return;
+  laid = tiles();
+  for (const source of ['ground', 'under']) map.getSource(source)?.setTiles([laid]);
+}
+// Which country it is in is on the list of places, which the page can do without until then.
+const whereItIs = () => snowing() && loadPlaces().catch((e) => console.log(e));
+let fading = 0; // only the last change goes on
+function repaint(white) {
+  layGround();
+  ready();
+  const me = ++fading,
+    snow = snowing(),
+    show = (k) => {
+      seasonFade(k);
+      if (snow !== white) snowFade(snow ? k : 1 - k);
+    };
+  if (still.matches) return show(1);
   const t0 = performance.now(),
     f = (t) => {
-      if (S.season !== i) return;
-      const k = Math.min(1, (t - t0) / 1600);
-      seasonFade(k);
+      if (me !== fading) return;
+      const k = Math.min(1, Math.max(0, (t - t0) / 1600));
+      show(k);
       if (k < 1) requestAnimationFrame(f);
     };
   requestAnimationFrame(f);
@@ -2070,6 +2125,10 @@ $('t-trees').onchange = (e) => {
   if (!W) return;
   W.plants.visible = e.target.checked;
   map.triggerRepaint();
+};
+$('t-snow').onchange = (e) => {
+  setSnow(e.target.checked);
+  chose();
 };
 // On a phone the seasons and switches are behind one button.
 {

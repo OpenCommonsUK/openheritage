@@ -77,7 +77,8 @@ void main(){
   float weed=broken*smoothstep(.55,.68,n3(vP*1.5+60.)*.45+n3(vP*5.5+70.)*.4+(big-.5)*.35+(t.z-n.z)*.15+.06)*smoothstep(.05,.3,t.z)*.8;
   c=mix(c,dot(vE,vec3(.33))*(.6+.6*n3(vP*11.))*mix(vec3(.95,1.,.5),vec3(1.2,1.05,.68),mid),weed);
   float tuft=n3(vP*vec3(1.7,1.7,1.1))*.6+n3(vP*5.5)*.4; vec3 grass=vE*(.72+.5*tuft)*mix(1.,.72,smoothstep(.12,.32,bare)*near);
-  o=vec4(haze(mix(grass,c,rock),vP),1.);
+  float snow=snowOn(normalize(mix(n,t,.5)),vP); grass=mix(grass,snowLit(n,1.)*(.8+.2*tuft),max(snow,uSnow*.85*smoothstep(0.,.35,n.z)));
+  o=vec4(haze(mix(grass,mix(c,snowLit(n,1.),snow),rock),vP),1.);
 }`;
 
 export async function loadCliffs() {

@@ -231,9 +231,34 @@ function fading(solid, from, end) {
   return byZoom(...stops.filter(([z]) => z < from).flat(), from, at(from), (from + end) / 2, at((from + end) / 2) / 2, end, 0);
 }
 // How much darker the country has to be to go with a place, from 0 to 1, or nothing when none is open.
+let darker = 0,
+  snowy = false;
 export function shade(map, much) {
-  map.setLayoutProperty('shade', 'visibility', much ? 'visible' : 'none');
+  darker = much;
+  map.setLayoutProperty('shade', 'visibility', much && !snowy ? 'visible' : 'none');
   if (much) map.setPaintProperty('shade', 'background-opacity', byZoom(10, 0, 11.5, much));
+}
+
+// Under snow all of the land is white, but for the woods, and is as light as the place.
+const COLOURS = {
+  land: ['background-color', LAND, '#edf1f7'],
+  uses: ['fill-color', USES, 'rgba(222,226,233,0.6)'],
+  cover: ['fill-color', COVER, ['match', ['get', 'class'], 'wood', '#a4abb3', 'rock', '#c9ccd2', '#edf1f7']],
+  buildings: ['fill-color', '#c6bba3', '#dfe3ea'],
+};
+const NAMES = ['villages', 'towns', 'names', 'modelled-names', 'hills'], // in white, which can't be read on it
+  INK = { 'text-color': '#17212b', 'text-halo-color': 'rgba(255,255,255,0.85)' },
+  usualInk = {};
+export function whiten(map, on) {
+  if (on === snowy) return;
+  snowy = on;
+  for (const [id, [key, usually, white]] of Object.entries(COLOURS)) map.setPaintProperty(id, key, on ? white : usually);
+  for (const id of NAMES)
+    for (const key in INK) {
+      const usually = (usualInk[id + key] ??= map.getPaintProperty(id, key));
+      map.setPaintProperty(id, key, on ? INK[key] : usually);
+    }
+  shade(map, darker);
 }
 
 const outside = (here) => ({

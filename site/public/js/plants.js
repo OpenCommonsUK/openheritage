@@ -851,12 +851,15 @@ void main(){
     if(leaf.a<.5){ if(woody>.5){ cell=4.; col=mix(bark.rgb*1.05,vec3(.45,.375,.33),.7); if(kd>1.5&&kd<2.5) cell=4.; } else { col=vec3(.42,.35,.25); p.z*=.12; p.xy*=.5; } }
     else { col=leaf.rgb; if(woody>.5&&s>1.5&&s<2.5){ vec4 su=pal(ty,1.); float w=fract(q*5.31); col=mix(col,su.rgb,w>.62?.62:w*.35); col=mix(col,vec3(.50,.28,.15),fract(q*9.7)*.35*step(.3,distance(su.rgb,leaf.rgb))); } if(flower){ col=fl.rgb; cell=meta.b*255.; } else if(kd>2.5) p=mix(p,vec3(p.xy,p.z*.8),1.); }
     if(kd>1.5&&kd<2.5) vSolid=leaf.a<.5?0.:1.; }
+  if(woody<.5&&kd>.5) p.z*=1.-(.4+.25*uDeepSnow)*uSnow; // it weighs flowers and grasses down
   col*=mix(vec3(.84,.88,.80),vec3(1.14,1.10,1.12),fract(q*13.7))*(.92+.16*fract(aK.z*5.1));
   vec3 w=vec3((p.x*c-p.y*sn)*i1.x,(p.x*sn+p.y*c)*i1.x,p.z*i1.y)+i0.xyz; vec3 n=normalize(vec3(aN.x*c-aN.y*sn,aN.x*sn+aN.y*c,aN.z));
   if(aS.x!=0.&&dot(p,p)>0.){ mat4 m=projectionMatrix*modelViewMatrix; vec3 across=normalize(vec3(m[0][0],m[1][0],m[2][0])), up=normalize(vec3(m[0][1],m[1][1],m[2][1])), at=(across*aS.x+up*aS.y);
     float big=min(i1.x,i1.y*.62); w+=at*big; n=normalize(n+at/length(aS)*.55); }
   float d=dot(n,uSun), wrap=max(0.,(d+.42)/1.42); vec3 v=normalize(uEye-w); float back=pow(max(0.,dot(-v,uSun)),3.)*.28*(kd>.5?1.:0.);
-  vC=col*(uSunCol*(wrap*.92+back)*(.35+.65*aK.y)+uSky*(.34+.40*aK.y)*(.72+.28*n.z)+(aS.x!=0.?vec3(.10,.11,.06)+uSunCol*(.17*max(0.,d)+.08*max(0.,n.z)):vec3(0.))); vUv=aUv; vCell=cell; vP=w; vSoft=kd>3.5?(kd<4.5?0.:kd):kd;
+  vC=col*(uSunCol*(wrap*.92+back)*(.35+.65*aK.y)+uSky*(.34+.40*aK.y)*(.72+.28*n.z)+(aS.x!=0.?vec3(.10,.11,.06)+uSunCol*(.17*max(0.,d)+.08*max(0.,n.z)):vec3(0.))); 
+  float snow=uSnow*(1.+.2*uDeepSnow)*(kd>3.5?.10+.34*max(0.,n.z):kd<.5?.08+.3*max(0.,n.z):woody<.5?.8:leaf.a<.5?.28:(.10+.66*smoothstep(-.1,.95,n.z))*(.4+.6*aK.y)); // more on top of a crown than in it
+  vC=mix(vC,snowLit(n,.35+.65*aK.y)*.9,min(snow,.9)); vUv=aUv; vCell=cell; vP=w; vSoft=kd>3.5?(kd<4.5?0.:kd):kd;
   float dist=distance(w,uEye); if(dist>uFar*(.86+.14*q)||(woody>.5&&distance(i0.xyz+vec3(0.,0.,i1.y*.6),uEye)<i1.x*1.1+i1.y*.32)) w=vec3(0.,0.,-9e3);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(w,1.);
 }`;

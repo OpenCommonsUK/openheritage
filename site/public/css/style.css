@@ -1073,6 +1073,25 @@ dd {
 .lab.past i {
   display: none;
 }
+/* White words can't be read on snow. */
+.snowy .lab {
+  color: #17212b;
+  text-shadow:
+    0 0 3px #fff,
+    0 0 3px #fff,
+    0 0 6px #fff,
+    0 0 6px #fff;
+}
+.snowy .lab::after {
+  background: #17212b;
+  box-shadow: 0 0 3px #fff;
+}
+.snowy .lab.former {
+  color: #6b4e00;
+}
+.snowy .lab.former::after {
+  background: repeating-linear-gradient(#6b4e00 0 3px, transparent 3px 6px);
+}
 #past {
   position: absolute;
   z-index: 2;
