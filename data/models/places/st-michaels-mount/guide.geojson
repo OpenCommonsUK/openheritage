@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "castle-crags",
+      "geometry": {"type": "Point", "coordinates": [-5.4784601, 50.1161831]},
+      "properties": {
+        "name": "The crags",
+        "group": "Landscape",
+        "label_height": 8,
+        "photos": ["commons-77163627", "commons-103076676"],
+        "description": "The bare granite that the castle stands on. The rock was once molten, and pushed its way up into older mudstone. The seaward side of the island is protected for its geology.",
+        "how": "The ground is from the laser survey of 2022, and rock is drawn wherever it is steep. The cracks and broken blocks are made up. Their colour is taken from [the crags under the castle](commons-77163627).",
+        "evidence": {"position": {"basis": "measured", "sources": ["environment-agency-lidar"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-5.4782585, 50.1162971], "zoom": 17.9, "pitch": 66, "bearing": -20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wood",
+      "geometry": {"type": "Point", "coordinates": [-5.4783999, 50.1172825]},
+      "properties": {
+        "name": "The wood",
+        "group": "Landscape",
+        "label_height": 14,
+        "photos": ["commons-95984986"],
+        "description": "Trees grow on the sheltered side of the hill, towards the harbour. Storm Goretti blew many of them down in January 2026, about 80 of every 100 by one count.",
+        "how": "The trees were measured by laser before the storm. Satellite pictures from July 2025 and July 2026 show where the wood had gone, and the trees there have been taken away. Which single trees still stand is a guess, and each picture dot is 10 metres wide. Most photographs show the wood as it was, such as [this one from the air](commons-95984986).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["sentinel-2"]},
+          "description": {
+            "basis": "recorded",
+            "sources": ["wikipedia"],
+            "note": "The count is of the island's wood. The satellite pictures suggest that fewer went."
+          }
+        },
+        "view": {"center": [-5.4781272, 50.1173806], "zoom": 17.3, "pitch": 60, "bearing": 170}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "chapel-rock",
+      "geometry": {"type": "Point", "coordinates": [-5.475634, 50.122395]},
+      "properties": {
+        "name": "Chapel Rock",
+        "group": "Landscape",
+        "label_height": 6,
+        "description": "A dark rock on Marazion's beach, beside the way to the causeway. A chapel to the Virgin Mary once stood here, where pilgrims stopped before they crossed to the island.",
+        "how": "The rock is part of the ground, which is from a laser survey at low tide in 2018.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-5.4756099, 50.1222243], "zoom": 17.6, "pitch": 62, "bearing": 150},
+        "osm": "w59236004"
+      }
+    }
+  ]
+}

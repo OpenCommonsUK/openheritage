@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "causeway",
+  "geometry": {"type": "Point", "coordinates": [-5.47586137, 50.12086728]},
+  "properties": {
+    "name": "Causeway",
+    "osm": "w156343450",
+    "ele": 0.0,
+    "how": "The line starts from OpenStreetMap, and was moved to the crest of the bank in the [laser survey](environment-agency-lidar), which also gives its heights. The setts and kerbs follow [the path at walking height](commons-137823031) and [from above](commons-143979703).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"], "note": "The width is judged from photographs."},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The kerb stones are of one length here; on the ground they differ."}
+    },
+    "group": "Buildings",
+    "description": "A raised path of granite setts from the island to Marazion's beach, edged with long stones. It can be walked only when the tide is out, and the map shows it at low tide.",
+    "photos": ["commons-143979669", "commons-143979703", "commons-137823031", "commons-28539315"],
+    "events": [{"date": "1879", "what": "altered", "sources": ["wikipedia"]}, {"date": "2016", "what": "restored", "sources": ["wikipedia"]}]
+  },
+  "model": {"file": "causeway.scad", "turn": 0, "lies_on_ground": true}
+}

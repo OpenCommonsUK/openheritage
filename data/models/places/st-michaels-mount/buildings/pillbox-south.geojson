@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pillbox-south",
+  "geometry": {"type": "Point", "coordinates": [-5.4787688, 50.1158095]},
+  "properties": {
+    "name": "South pillbox",
+    "osm": "w963229282",
+    "building": "bunker",
+    "start_date": "1940/1941",
+    "group": "Buildings",
+    "ele": 11.8,
+    "description": "Among the rocks below the castle's crags. A small concrete gun post, one of three left from 1940 and 1941, when the island was fortified against invasion.",
+    "how": "The outline is from OpenStreetMap and the height from the [laser survey](environment-agency-lidar). The gun slits are a guess.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The gun slits, and the turf on the roof, which photographs show on one of the three."},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-5.478769, 50.115809], "zoom": 20, "pitch": 60, "bearing": 170}
+  },
+  "model": {"file": "pillbox-south.scad", "turn": 0}
+}
