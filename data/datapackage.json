@@ -16,13 +16,13 @@
       "credit": "Created by National Trust, SMU, GIS Product Team - 2024",
       "accessed": "2026-12"
     },
-    {"name": "historic-england-list", "used_for": "Locations and list numbers in England", "accessed": "2026-12"},
+    {"name": "historic-england-list", "used_for": "Locations, list numbers and official boundaries in England", "accessed": "2026-12"},
     {
       "name": "historic-environment-scotland-list",
-      "used_for": "Historic Environment Scotland list, locations and list numbers in Scotland",
+      "used_for": "Historic Environment Scotland list, locations, list numbers and official boundaries in Scotland",
       "accessed": "2026-12"
     },
-    {"name": "cadw-list", "used_for": "Cadw list, locations and list numbers in Wales, and Welsh names", "accessed": "2026-12"},
+    {"name": "cadw-list", "used_for": "Cadw list, locations, list numbers and official boundaries in Wales, and Welsh names", "accessed": "2026-12"},
     {
       "name": "northern-ireland-sites-and-monuments-record",
       "used_for": "Northern Ireland state care list, locations and record numbers",

@@ -146,7 +146,7 @@ ${table(
     .sort((a, b) => b[2] - a[2])
     .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
 )}
-<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>. The numbers in <code>area</code> are the columns <code>area_building</code> and <code>area_model</code>.</p></details>
+<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>. The numbers in <code>area</code> are the columns <code>area_site</code>, <code>area_building</code> and <code>area_model</code>.</p></details>
 
 ${heading('place')}
 <p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
@@ -222,7 +222,7 @@ ${heading('missing')}
 <li><b>3D models:</b> only ${count(modelled.length)} of ${count(places.length)} places have one.</li>
 <li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Private homes aren't in it, and most council sites aren't yet.</li>
 <li><b>Age:</b> ${without('period')} places don't have a <code>period</code>, mostly coast and countryside. The rest are broad, and not all have been checked.</li>
-<li><b>Size:</b> ${count(places.filter((p) => p.area?.building).length)} places say how much ground their main building covers, in square metres. We don't give the size of ruins or grounds, because the outlines we have don't say which they are.</li>
+<li><b>Size:</b> ${count(places.filter((p) => p.area?.building).length)} places say how much ground their main building covers, in square metres. ${count(places.filter((p) => p.area?.site).length)} say how much ground is inside their official boundary, as a scheduled monument or a registered park or garden, which can be more or less than visitors see. The rest have no boundary that we could match, or several.</li>
 <li><b>Position:</b> ${count(holds('location_accuracy'))} are marked as approximate.</li>
 <li><b>Official list numbers:</b> ${count(places.filter((p) => !listed(p).length).length)} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
 <li><b>Opening times and prices</b> aren't included. Check the place's own website.</li>
