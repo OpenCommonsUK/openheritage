@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-chapel",
+  "geometry": {"type": "Point", "coordinates": [-1.6421086, 59.5173852]},
+  "properties": {
+    "name": "Fair Isle Methodist Chapel",
+    "group": "Buildings",
+    "osm": "w232492924",
+    "listing": ["HES LB44540"],
+    "wikidata": "Q77772692",
+    "start_date": "1886",
+    "description": "The Methodist chapel of 1886, built of grey rubble with pointed windows and a bellcote, inside its own low wall.",
+    "how": "The outline is from OpenStreetMap. The porch, bellcote, windows and stonework are drawn from [the chapel from the south-east](commons-13586768) and [from the south](commons-159492102), and every height is judged from them.",
+    "photos": ["commons-115060640", "commons-13586768", "commons-159444289", "commons-159492102", "commons-159470864"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikimedia-commons"]}
+    },
+    "ele": 24.86,
+    "view": {"center": [-1.6421086, 59.5173852], "zoom": 18.6, "pitch": 66, "bearing": 20}
+  },
+  "model": {"file": "fair-isle-chapel.scad", "turn": -23.4}
+}

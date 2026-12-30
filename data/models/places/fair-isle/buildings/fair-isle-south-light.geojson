@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-south-light",
+  "geometry": {"type": "Point", "coordinates": [-1.65258, 59.5138945]},
+  "properties": {
+    "name": "South Lighthouse",
+    "group": "Buildings",
+    "osm": "w91742406;w91742400;w91742401;w964388398",
+    "listing": ["HES LB5411"],
+    "wikidata": "Q17851293",
+    "start_date": "1891",
+    "architect": "David Alan Stevenson and Charles Alexander Stevenson",
+    "description": "The lighthouse at the island's southern tip, built in 1891 and 1892. In 1998 it was the last lighthouse in Scotland to give up its keepers.",
+    "how": "The outlines of the tower, the station, the keepers' house, the outbuildings and the walls are from OpenStreetMap. The tower's height of 26 metres is from the official list, and every other height is judged from photographs, such as [the station from the air](commons-158583038) and [from the shore](commons-157619566).",
+    "photos": ["commons-158583038", "commons-157619566", "commons-117838495", "commons-160628095", "commons-105320405", "commons-114792370"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "note": "The tower's height. The rest is judged from photographs"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikimedia-commons"]}
+    },
+    "ele": 8.42,
+    "view": {"center": [-1.65258, 59.5138945], "zoom": 17.6, "pitch": 62, "bearing": 0}
+  },
+  "model": {"file": "fair-isle-south-light.scad", "turn": 22}
+}

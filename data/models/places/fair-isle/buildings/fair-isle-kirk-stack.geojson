@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-kirk-stack",
+  "geometry": {"type": "Point", "coordinates": [-1.63183, 59.55399]},
+  "properties": {
+    "name": "Kirk Stack",
+    "group": "Landscape",
+    "description": "The Kirk Stack and its neighbours off the north-west of the island, where seabirds nest.",
+    "how": "Each rock is on its outline on OpenStreetMap. No survey measured them, so their heights and shapes are a guess, after [the Stacks of Skroo](commons-9127232).",
+    "photos": ["commons-9127232"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "guess"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 0.5,
+    "view": {"center": [-1.63183, 59.55399], "zoom": 17.0, "pitch": 66, "bearing": 40}
+  },
+  "model": {"file": "fair-isle-kirk-stack.scad", "turn": 0}
+}

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-green-holm",
+  "geometry": {"type": "Point", "coordinates": [-1.65668, 59.51703]},
+  "properties": {
+    "name": "Green Holm",
+    "group": "Landscape",
+    "description": "A stack off the shore of Fair Isle.",
+    "how": "Each rock is on its outline on OpenStreetMap. No survey measured them, so their heights and shapes are a guess.",
+    "photos": [],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "guess"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 0.5,
+    "view": {"center": [-1.65668, 59.51703], "zoom": 17.0, "pitch": 66, "bearing": 40}
+  },
+  "model": {"file": "fair-isle-green-holm.scad", "turn": 0}
+}

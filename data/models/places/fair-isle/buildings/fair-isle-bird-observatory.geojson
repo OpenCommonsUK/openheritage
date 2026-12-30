@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-bird-observatory",
+  "geometry": {"type": "Point", "coordinates": [-1.6089345, 59.5365598]},
+  "properties": {
+    "name": "Fair Isle Bird Observatory",
+    "group": "Buildings",
+    "osm": "w232966206",
+    "wikidata": "Q42407122",
+    "description": "The bird observatory above North Haven, which counts the birds that rest here on their way. It burned down in 2019 and has been rebuilt.",
+    "how": "It is drawn as [it was being built in 2023](commons-160688708) and [from the air that year](commons-160701574), on the outline that OpenStreetMap has for the building burned in 2019. Its sizes, windows and outside walls as finished are a guess.",
+    "photos": ["commons-160688708", "commons-160701574", "commons-107821765"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 23.01,
+    "view": {"center": [-1.6089345, 59.5365598], "zoom": 17.8, "pitch": 60, "bearing": 20}
+  },
+  "model": {"file": "fair-isle-bird-observatory.scad", "turn": -27.0}
+}

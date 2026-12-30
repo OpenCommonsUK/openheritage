@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-phone-box",
+  "geometry": {"type": "Point", "coordinates": [-1.643723, 59.521606]},
+  "properties": {
+    "name": "Shirva Telephone Box",
+    "group": "Buildings",
+    "osm": "n2412443657",
+    "listing": ["HES LB44542"],
+    "wikidata": "Q17851899",
+    "description": "A red telephone box beside the road at Shirva.",
+    "how": "It stands where OpenStreetMap maps it, with the usual sizes of its kind, as [a photograph](commons-114397221) shows it.",
+    "photos": ["commons-114397221"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "typical"},
+      "heights": {"basis": "typical"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 41.26,
+    "view": {"center": [-1.643723, 59.521606], "zoom": 20.3, "pitch": 64, "bearing": 120}
+  },
+  "model": {"file": "fair-isle-phone-box.scad", "turn": 0}
+}

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-haa",
+  "geometry": {"type": "Point", "coordinates": [-1.6429364, 59.5161942]},
+  "properties": {
+    "name": "The Haa",
+    "group": "Buildings",
+    "osm": "w91759998",
+    "listing": ["HES LB5447"],
+    "start_date": "17XX",
+    "description": "A tall whitewashed house of the early 18th century with stepped gables, the old laird's house and one of the oldest buildings on the island.",
+    "how": "The outline is from OpenStreetMap. The crow-stepped gables, chimneys, roof and windows are drawn from [the house from the south-west](commons-13839895) and [from the south](commons-157619720), and every height is judged from them.",
+    "photos": ["commons-13839895", "commons-157619720", "commons-157620465", "commons-159444475", "commons-160628117"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "ele": 10.33,
+    "view": {"center": [-1.6429364, 59.5161942], "zoom": 18.6, "pitch": 66, "bearing": 10}
+  },
+  "model": {"file": "fair-isle-haa.scad", "turn": 3.6}
+}

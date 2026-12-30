@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "plantation",
+  "how": "A small fenced plot of bushes in the valley, drawn from [a photograph of 2022](commons-157609231). Its size and the number of bushes are guesses.",
+  "evidence": {
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "outline": {
+      "basis": "guess",
+      "sources": ["wikimedia-commons"],
+      "note": "Where the plot is was judged from where the photograph was taken. Its size is a guess"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.626445, 59.5314857], [-1.626056, 59.5314846], [-1.626055, 59.5315743], [-1.626444, 59.5315755], [-1.626445, 59.5314857]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "bushes",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.6264272, 59.5314946], [-1.6260736, 59.5314936], [-1.6260728, 59.5315654], [-1.6264264, 59.5315664], [-1.6264272, 59.5314946]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 2.6}], "layout": {"pattern": "drifts", "spacing": 1.6}}
+    }
+  ]
+}
