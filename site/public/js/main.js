@@ -421,6 +421,9 @@ const failed = (e) => {
 function upTo() {
   if (S.all) showUpTo();
   else if (D) showUpTo(Math.min(OUT, D.view.zoom - 1.2));
+  // The ground of the last place stays on the map of them all, and gives way to the streets there as the picture of the country does
+  const seen = S.all ? ['interpolate', ['linear'], ['zoom'], 10.5, 1, OUT, 0] : 1;
+  for (const id of ['under', 'ground']) if (map.getLayer(id)) map.setPaintProperty(id, 'raster-opacity', seen);
 }
 // The places around the one that is open, which are under everything else in its panel. The Worker puts them in the page of each place,
 // so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
@@ -784,7 +787,7 @@ function pace() {
     a.sort((x, y) => x - y);
     const m = a[22];
     a = [];
-    if (m < 42 || lvl >= 4) return;
+    if (m < 42 || lvl >= 4 || (lvl && !opt)) return; // there are no plants to draw less of until a place has been opened
     lvl++;
     if (lvl === 1) map.setPixelRatio(Math.max(1, map.getPixelRatio() * 0.66));
     else if (lvl === 2) {

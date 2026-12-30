@@ -70,7 +70,7 @@ export function listSources(bar) {
   <ul class="sources">
   ${LISTED.map(source).join('\n  ')}
   ${source(COUNTRY)}
-  <li><b>Roads and towns on the map</b><span>${link('https://openfreemap.org/', 'OpenFreeMap')}</span><span>© ${link('https://openmaptiles.org/', 'OpenMapTiles')}. Data from ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}.</span></li>
+  <li><b>Streets, buildings, water and towns on the map</b><span>${link('https://openfreemap.org/', 'OpenFreeMap')}</span><span>© ${link('https://openmaptiles.org/', 'OpenMapTiles')}. Data from ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap')}.</span></li>
   <li><b>Coast on the small map</b><span>${link('https://www.naturalearthdata.com/', 'Natural Earth')}</span><span>Public domain.</span></li>
   </ul>
   <h2>Software</h2>
