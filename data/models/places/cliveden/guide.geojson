@@ -210,7 +210,7 @@
         "group": "Landscape",
         "osm": "w845366828",
         "description": "Holm oaks, which keep their dark leaves all winter, stand among statues here. One is a bronze of Prince Albert.",
-        "how": "The trees are where the laser found them.",
+        "how": "The trees are where the laser found them. Those that satellite pictures show green in winter are drawn as holm oaks, because of the grove's name.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-0.6894205, 51.56133028], "zoom": 17.6, "pitch": 60, "bearing": 0}
       }

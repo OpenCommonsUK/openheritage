@@ -30,17 +30,17 @@ module hedge(outline) for (i = [0 : len(GROUND) - 2]) let (a = GROUND[i], b = GR
       translate([a[0], -20]) square([b[0] - a[0] + 0.01, 60]);
     }
 
-material("hedge") {
-  for (bed = [NORTH_WEST, SOUTH_WEST, NORTH_EAST, SOUTH_EAST]) hedge(bed);
+material("box-hedge") for (bed = [NORTH_WEST, SOUTH_WEST, NORTH_EAST, SOUTH_EAST]) hedge(bed);
+material("yew-hedge") {
   for (yew = YEWS) translate([yew[0], yew[1], ground(yew[0]) - 0.1]) cylinder(r1 = 0.42, r2 = 0.12, h = yew[2] + 0.1, $fn = 8);
 }
 
 // Taller clipped yews: x, y, height and half the width at the foot. Their sides step in and out like the turns of a screw.
 TALL = [[-64.4, 11.7, 3.85, 0.6], [-63.7, -0.6, 3.2, 0.9], [54.3, 4.6, 4.1, 0.75], [53.3, 17.3, 2.85, 0.65], [79, 19.3, 3.1, 0.95]];
-material("hedge") for (yew = TALL) translate([yew[0], yew[1], ground(yew[0]) - 0.1]) for (i = [0 : 7]) let (step = yew[2] / 8, r = yew[3] * (1 - i * 0.075)) translate([0, 0, i * step]) cylinder(r1 = r, r2 = r * 0.84, h = step + 0.01, $fn = 14);
+material("yew-hedge") for (yew = TALL) translate([yew[0], yew[1], ground(yew[0]) - 0.1]) for (i = [0 : 7]) let (step = yew[2] / 8, r = yew[3] * (1 - i * 0.075)) translate([0, 0, i * step]) cylinder(r1 = r, r2 = r * 0.84, h = step + 0.01, $fn = 14);
 // A yew beside the path, clipped flat like a round table on one leg, in a round bed.
 translate([-14.5, 0.85, 0]) {
-  material("hedge") { translate([0, 0, 1.13]) cylinder(r1 = 1.17, r2 = 1.2, h = 0.4, $fn = 32); translate([0, 0, 1.02]) cylinder(r1 = 0.7, r2 = 1.05, h = 0.12, $fn = 20); }
+  material("yew-hedge") { translate([0, 0, 1.13]) cylinder(r1 = 1.17, r2 = 1.2, h = 0.4, $fn = 32); translate([0, 0, 1.02]) cylinder(r1 = 0.7, r2 = 1.05, h = 0.12, $fn = 20); }
   material("dark-timber") {
     cylinder(r1 = 0.17, r2 = 0.1, h = 0.8, $fn = 8);
     for (i = [0 : 8]) rotate(i * 40) hull() { translate([0, 0, 0.72 + (i % 3) * 0.04]) sphere(r = 0.055, $fn = 6); translate([0.75, 0, 1.08]) sphere(r = 0.04, $fn = 6); }
@@ -67,8 +67,8 @@ module bird(top) let (z = top - 3.3) {
   }
 }
 BIRDS = [[-2.8, 12.1, 3.1, -90], [-2.4, 4.1, 2.9, 90], [11.4, 5.2, 3.3, 90]];
-material("hedge") for (at = BIRDS) translate([at[0], at[1], ground(at[0]) - 0.1]) rotate(at[3]) bird(at[2]);
-material("hedge") translate([11.3, 12.8, ground(11.3) - 0.1]) {
+material("yew-hedge") for (at = BIRDS) translate([at[0], at[1], ground(at[0]) - 0.1]) rotate(at[3]) bird(at[2]);
+material("yew-hedge") translate([11.3, 12.8, ground(11.3) - 0.1]) {
   block();
   hull() { box([-0.52, -0.52, 1], [0.52, 0.52, 1.1]); box([-0.4, -0.4, 3.8], [0.4, 0.4, 3.85]); }
   hull() { box([-0.4, -0.4, 3.8], [0.4, 0.4, 3.85]); translate([0, 0, 4.2]) box([-0.05, -0.05, 0], [0.05, 0.05, 0.1]); }
@@ -84,4 +84,4 @@ module jar() {
 }
 for (at = [[-33.8, 12.7], [-32.9, 0.7], [27.4, 15.9], [27.7, 3.6]]) translate([at[0], at[1], ground(at[0])]) { pedestal(); if (at[0] > -33) jar(); }
 // The low rings of box round the two baboons.
-material("hedge") for (x = [2.3, 8.9]) translate([x, -4.9, -0.1]) difference() { cylinder(r = 1.35, h = 0.85, $fn = 24); translate([0, 0, 0.1]) cylinder(r = 0.75, h = 1, $fn = 18); }
+material("box-hedge") for (x = [2.3, 8.9]) translate([x, -4.9, -0.1]) difference() { cylinder(r = 1.35, h = 0.85, $fn = 24); translate([0, 0, 0.1]) cylinder(r = 0.75, h = 1, $fn = 18); }

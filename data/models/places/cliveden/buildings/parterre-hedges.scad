@@ -23,7 +23,7 @@ BED = [[-3.75, 16.5], [4, 16.5], [4.9, 14.7], [5.9, 13.8], [8.75, 12.9], [8.75, 
 SOUTH_BED = [[-8.75, 11.75], [-6.7, 11.75], [5.1, -12.5], [3.5, -16.2], [-8.75, -11.4]];
 
 module on_the_slope() multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [TILT, SLOPE, 1, -4 * TILT], [0, 0, 0, 1]]) children();
-module hedge(outline) material("rough-turf") translate([0, 0, -0.3]) linear_extrude(HEDGE + 0.3) difference() {
+module hedge(outline) material("box-hedge") translate([0, 0, -0.3]) linear_extrude(HEDGE + 0.3) difference() {
   polygon(outline);
   offset(delta = -HEDGE_WIDTH) polygon(outline);
 }
@@ -37,5 +37,5 @@ on_the_slope() {
     hedge(BED);
     hedge(SOUTH_BED);
   }
-  material("hedge") for (at = OBELISKS) translate([at[0], at[1], -0.3]) rotate(45) cylinder(r1 = OBELISK_BASE, r2 = 0.12, h = OBELISK + 0.3, $fn = 4);
+  material("yew-hedge") for (at = OBELISKS) translate([at[0], at[1], -0.3]) rotate(45) cylinder(r1 = OBELISK_BASE, r2 = 0.12, h = OBELISK + 0.3, $fn = 4);
 }

@@ -6,7 +6,7 @@
   "properties": {
     "name": "Hedges and clipped yews of the Long Garden",
     "ele": 88.2,
-    "how": "Each hedge and clipped yew is from the [laser survey](environment-agency-lidar), with its measured height.",
+    "how": "Each hedge and clipped yew is from the [laser survey](environment-agency-lidar), with its measured height. That the low hedges round the beds are box is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

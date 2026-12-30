@@ -7,7 +7,7 @@
     "name": "Hedges of the Knot Garden",
     "ele": 9.03,
     "description": "Low hedges in rings and curves, filled with bright flowers, inside a taller clipped hedge.",
-    "how": "From the [laser survey](environment-agency-lidar): the tall hedge. From a photograph: [the low ones](commons-134161966).",
+    "how": "From the [laser survey](environment-agency-lidar): the tall hedge. From a photograph: [the low ones](commons-134161966). That the tall one is yew and the low ones are box is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
