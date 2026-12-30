@@ -1,0 +1,402 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "east-wood",
+  "keeps_trees": true,
+  "drawn_as_in": "2024-07",
+  "how": "Photographs [from the upper garden](commons-168535040) show tall trees close behind the east wall. Each one here is placed by eye.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the nearest trees. Where each one stands is a guess"},
+    "plants": {
+      "basis": "guess",
+      "sources": ["wikimedia-commons"],
+      "note": "The bedding changes every summer. These are the nearest plants that the map can draw to the colours in the photographs"
+    },
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "edge",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19110364, 57.3418832], [-2.19115782, 57.34343624], [-2.19075037, 57.34344038], [-2.19069618, 57.34188735], [-2.19110364, 57.3418832]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-1",
+      "geometry": {"type": "Point", "coordinates": [-2.19101616, 57.34191207]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 19.1, "spread": 9.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-2",
+      "geometry": {"type": "Point", "coordinates": [-2.19102847, 57.34198614]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 17.0, "spread": 11.3}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-3",
+      "geometry": {"type": "Point", "coordinates": [-2.19100776, 57.34204698]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 17.2, "spread": 9.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-4",
+      "geometry": {"type": "Point", "coordinates": [-2.19099334, 57.34211075]},
+      "properties": {"kind": "plants", "plants": [{"plant": "conifer", "height": 19.9, "spread": 9.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-5",
+      "geometry": {"type": "Point", "coordinates": [-2.19099403, 57.34216999]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.4, "spread": 11.3}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-6",
+      "geometry": {"type": "Point", "coordinates": [-2.19100033, 57.34225296]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 19.6, "spread": 10.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-7",
+      "geometry": {"type": "Point", "coordinates": [-2.19099852, 57.34230678]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 16.7, "spread": 10.0}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-8",
+      "geometry": {"type": "Point", "coordinates": [-2.19100106, 57.34238116]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.1, "spread": 11.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-9",
+      "geometry": {"type": "Point", "coordinates": [-2.19102041, 57.3424506]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.5, "spread": 11.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-10",
+      "geometry": {"type": "Point", "coordinates": [-2.19100768, 57.34252561]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 19.5, "spread": 10.3}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-11",
+      "geometry": {"type": "Point", "coordinates": [-2.19102653, 57.34258613]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 19.2, "spread": 12.0}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-12",
+      "geometry": {"type": "Point", "coordinates": [-2.1910404, 57.34264289]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 16.4, "spread": 11.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-13",
+      "geometry": {"type": "Point", "coordinates": [-2.19103892, 57.34277823]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 20.4, "spread": 9.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-14",
+      "geometry": {"type": "Point", "coordinates": [-2.19103235, 57.34284317]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.8, "spread": 11.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-15",
+      "geometry": {"type": "Point", "coordinates": [-2.19104936, 57.34291481]},
+      "properties": {"kind": "plants", "plants": [{"plant": "conifer", "height": 16.0, "spread": 9.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-16",
+      "geometry": {"type": "Point", "coordinates": [-2.1910412, 57.34299889]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 19.1, "spread": 9.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-17",
+      "geometry": {"type": "Point", "coordinates": [-2.19106481, 57.34306411]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.5, "spread": 10.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-18",
+      "geometry": {"type": "Point", "coordinates": [-2.1910488, 57.34312351]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 19.1, "spread": 11.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-19",
+      "geometry": {"type": "Point", "coordinates": [-2.19104906, 57.34318878]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.7, "spread": 10.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-20",
+      "geometry": {"type": "Point", "coordinates": [-2.19106206, 57.34325301]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 20.9, "spread": 10.3}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-21",
+      "geometry": {"type": "Point", "coordinates": [-2.19105953, 57.34332707]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.3, "spread": 11.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-22",
+      "geometry": {"type": "Point", "coordinates": [-2.19106301, 57.34339713]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.9, "spread": 11.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-23",
+      "geometry": {"type": "Point", "coordinates": [-2.1909016, 57.34193609]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 19.0, "spread": 10.3}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-24",
+      "geometry": {"type": "Point", "coordinates": [-2.19088924, 57.34200673]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 17.5, "spread": 10.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-25",
+      "geometry": {"type": "Point", "coordinates": [-2.19087385, 57.34207206]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 17.6, "spread": 10.1}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-26",
+      "geometry": {"type": "Point", "coordinates": [-2.19087517, 57.34214883]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 19.2, "spread": 9.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-27",
+      "geometry": {"type": "Point", "coordinates": [-2.19088703, 57.34223714]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.2, "spread": 11.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-28",
+      "geometry": {"type": "Point", "coordinates": [-2.1909077, 57.34229448]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 17.4, "spread": 11.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-29",
+      "geometry": {"type": "Point", "coordinates": [-2.19091656, 57.34238072]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.3, "spread": 10.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-30",
+      "geometry": {"type": "Point", "coordinates": [-2.19088402, 57.34243254]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.1, "spread": 10.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-31",
+      "geometry": {"type": "Point", "coordinates": [-2.19088588, 57.34251321]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.1, "spread": 10.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-32",
+      "geometry": {"type": "Point", "coordinates": [-2.19088508, 57.34257786]},
+      "properties": {"kind": "plants", "plants": [{"plant": "conifer", "height": 20.7, "spread": 11.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-33",
+      "geometry": {"type": "Point", "coordinates": [-2.19088495, 57.3426562]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 16.2, "spread": 10.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-34",
+      "geometry": {"type": "Point", "coordinates": [-2.19090031, 57.34280705]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 20.4, "spread": 11.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-35",
+      "geometry": {"type": "Point", "coordinates": [-2.19089848, 57.34288412]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 16.2, "spread": 11.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-36",
+      "geometry": {"type": "Point", "coordinates": [-2.19090805, 57.34295476]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.9, "spread": 9.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-37",
+      "geometry": {"type": "Point", "coordinates": [-2.19090771, 57.34300905]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.6, "spread": 10.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-38",
+      "geometry": {"type": "Point", "coordinates": [-2.1909022, 57.34309123]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 20.9, "spread": 10.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-39",
+      "geometry": {"type": "Point", "coordinates": [-2.19090977, 57.34315013]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.7, "spread": 11.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-40",
+      "geometry": {"type": "Point", "coordinates": [-2.19094055, 57.34323871]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.1, "spread": 9.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-41",
+      "geometry": {"type": "Point", "coordinates": [-2.19092334, 57.34331238]},
+      "properties": {"kind": "plants", "plants": [{"plant": "conifer", "height": 17.4, "spread": 10.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-42",
+      "geometry": {"type": "Point", "coordinates": [-2.19092987, 57.3433739]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.3, "spread": 11.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-43",
+      "geometry": {"type": "Point", "coordinates": [-2.19076815, 57.34195693]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.3, "spread": 9.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-44",
+      "geometry": {"type": "Point", "coordinates": [-2.19075132, 57.34203964]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 17.9, "spread": 10.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-45",
+      "geometry": {"type": "Point", "coordinates": [-2.1907625, 57.34211467]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 16.6, "spread": 10.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-46",
+      "geometry": {"type": "Point", "coordinates": [-2.19074744, 57.34219385]},
+      "properties": {"kind": "plants", "plants": [{"plant": "conifer", "height": 16.9, "spread": 10.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-47",
+      "geometry": {"type": "Point", "coordinates": [-2.19075526, 57.3422795]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 19.1, "spread": 10.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-48",
+      "geometry": {"type": "Point", "coordinates": [-2.19076772, 57.34234901]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 20.8, "spread": 10.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-49",
+      "geometry": {"type": "Point", "coordinates": [-2.19078548, 57.34241869]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 20.0, "spread": 10.1}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-50",
+      "geometry": {"type": "Point", "coordinates": [-2.19078313, 57.34249059]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 16.6, "spread": 11.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-51",
+      "geometry": {"type": "Point", "coordinates": [-2.1907514, 57.34258367]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 19.3, "spread": 11.3}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-52",
+      "geometry": {"type": "Point", "coordinates": [-2.19076977, 57.34264515]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.4, "spread": 10.1}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-53",
+      "geometry": {"type": "Point", "coordinates": [-2.19078035, 57.34273127]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 16.9, "spread": 9.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-54",
+      "geometry": {"type": "Point", "coordinates": [-2.1907631, 57.3427983]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 20.2, "spread": 11.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-55",
+      "geometry": {"type": "Point", "coordinates": [-2.19077767, 57.3428903]},
+      "properties": {"kind": "plants", "plants": [{"plant": "conifer", "height": 19.8, "spread": 10.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-56",
+      "geometry": {"type": "Point", "coordinates": [-2.19077388, 57.34295052]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.8, "spread": 11.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-57",
+      "geometry": {"type": "Point", "coordinates": [-2.19079964, 57.3430259]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.3, "spread": 11.3}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-58",
+      "geometry": {"type": "Point", "coordinates": [-2.19076949, 57.34310664]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.8, "spread": 11.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-59",
+      "geometry": {"type": "Point", "coordinates": [-2.19079667, 57.34318228]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 18.1, "spread": 10.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-60",
+      "geometry": {"type": "Point", "coordinates": [-2.19079105, 57.34327475]},
+      "properties": {"kind": "plants", "plants": [{"plant": "broadleaf", "height": 19.2, "spread": 11.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-61",
+      "geometry": {"type": "Point", "coordinates": [-2.19081165, 57.34333154]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 18.9, "spread": 11.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "wood-tree-62",
+      "geometry": {"type": "Point", "coordinates": [-2.19081541, 57.34342316]},
+      "properties": {"kind": "plants", "plants": [{"plant": "sycamore", "height": 20.7, "spread": 11.6}]}
+    }
+  ]
+}

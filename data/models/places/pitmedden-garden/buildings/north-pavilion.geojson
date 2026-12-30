@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-pavilion",
+  "geometry": {"type": "Point", "coordinates": [-2.19241561, 57.34324744]},
+  "properties": {
+    "name": "North Pavilion",
+    "group": "Gardens",
+    "start_date": "1675",
+    "description": "A small garden house at the north-west corner of the Great Garden, with a bell-shaped slate roof and a weathervane: two storeys seen from below and one from the terraces. It is known as the Thunderhouse.",
+    "how": "The plan is OpenStreetMap's. The windows, corner stones and roof are drawn from [its west face](commons-28149069), [the door, wall and gate](commons-127988339) and [the two faces and the stair seen from the parterres](commons-168539784). The stair's steps and the places of the wall, pier and gate are judged by eye. The weathervane's figure is much simplified.",
+    "photos": ["commons-28149069", "commons-127988339", "commons-133932014", "commons-133931942", "commons-168539784", "commons-13613434"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Which face each door is on is worked out from several photographs, and the south face's is the least sure. The stair, wall, pier and gate are placed by eye"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland", "wikipedia"]}
+    },
+    "view": {"center": [-2.19241561, 57.34324744], "bearing": -55, "pitch": 68, "zoom": 19.8},
+    "ele": 63.8,
+    "osm": "w688630311"
+  },
+  "model": {"file": "north-pavilion.scad", "turn": 1.08, "holds_ground": true}
+}

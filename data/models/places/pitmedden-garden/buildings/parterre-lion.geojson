@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "parterre-lion",
+  "geometry": {"type": "Point", "coordinates": [-2.19159263, 57.34302412]},
+  "properties": {
+    "name": "Parterre of the Lion",
+    "group": "Gardens",
+    "ele": 63.8,
+    "start_date": "[1952..1961]",
+    "description": "Swirling hedges of clipped box round a stone lion that sits up on its pedestal. The pattern is one of the three that Dr James Richardson took from a bird's-eye view of the gardens at Holyrood, drawn in 1647.",
+    "how": "The pattern was traced on [a photograph from the north](commons-28149068), flattened into a plan, and checked against [one from the terrace](commons-133931910). Only one quarter was traced, because the others are the same turned over.",
+    "photos": ["commons-28149068", "commons-133931910", "commons-117486695", "commons-168539735", "commons-168539762", "commons-107095928"],
+    "evidence": {
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "Give or take about two metres. It lies between the walls and the fountain, which are on OpenStreetMap"
+      },
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes are within about five per cent"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The south panel is taken to be the same as the north one"}
+    }
+  },
+  "model": {"file": "parterre-lion.scad", "turn": 1.08}
+}

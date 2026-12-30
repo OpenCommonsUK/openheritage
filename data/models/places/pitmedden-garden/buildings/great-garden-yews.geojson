@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-garden-yews",
+  "geometry": {"type": "Point", "coordinates": [-2.19180693, 57.34272918]},
+  "properties": {
+    "name": "Yews of the Great Garden",
+    "group": "Gardens",
+    "ele": 63.8,
+    "start_date": "[1952..1961]",
+    "description": "Two rows of clipped yew pyramids line the walk from the stairs to the east gate, buttresses of yew stand along the foot of the terrace wall with climbers between some of them, and a broad hedge runs beside the south wall.",
+    "how": "The pyramids follow [the view along the walk](commons-197837966), the buttresses [a view of the terrace wall](commons-168539784) and the south hedge [the walk behind it](commons-13032931). How many there are, how far apart, which gaps have climbers and where the south hedge ends are judged by eye.",
+    "photos": ["commons-197837966", "commons-133932002", "commons-117486647", "commons-133931858", "commons-13550829", "commons-168539784", "commons-13032931"],
+    "evidence": {
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "Within a few metres"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The number and spacing of the yews, which gaps have climbers and the ends of the south hedge are guesses from photographs"
+      }
+    }
+  },
+  "model": {"file": "great-garden-yews.scad", "turn": 1.08}
+}

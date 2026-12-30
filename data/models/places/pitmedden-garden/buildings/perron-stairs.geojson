@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "perron-stairs",
+  "geometry": {"type": "Point", "coordinates": [-2.192389, 57.34272326]},
+  "properties": {
+    "name": "Gateway and stairs",
+    "group": "Gardens",
+    "start_date": "1675",
+    "description": "The way down into the Great Garden: an iron gate between two tall piers with stone pineapples, and then stairs that part to either side, turn and come down to meet by a niche in the middle.",
+    "how": "The shape of the flights is taken from [the front, across the garden](commons-168539714), [the south end](commons-127988370) and [the gate from the terrace](commons-197838611). How far the stairs stand out from the wall is a guess, and the steps behind the parapets are too.",
+    "photos": ["commons-127988370", "commons-133931616", "commons-133931629", "commons-197838611", "commons-168539714", "commons-13617915"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "The width is from OpenStreetMap; the depth is a guess"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The steps themselves and the niche are a guess"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland", "wikipedia"]}
+    },
+    "view": {"center": [-2.192389, 57.34272326], "bearing": -90, "pitch": 70, "zoom": 20},
+    "ele": 63.8
+  },
+  "model": {"file": "perron-stairs.scad", "turn": 1.08, "holds_ground": true}
+}

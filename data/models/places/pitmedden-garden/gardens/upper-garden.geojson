@@ -1,0 +1,205 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "upper-garden",
+  "drawn_as_in": "2024-07",
+  "how": "The edges are the walls on OpenStreetMap. The two great yews and the borders are placed by eye from photographs taken [in the upper garden](commons-117486830) and [on the terrace](commons-133931942).",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The trees and the beds may be several metres out"},
+    "plants": {
+      "basis": "guess",
+      "sources": ["wikimedia-commons"],
+      "note": "The bedding changes every summer. These are the nearest plants that the map can draw to the colours in the photographs"
+    },
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "edge",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19335142, 57.34217466], [-2.193389, 57.34325191], [-2.19252421, 57.34326071], [-2.19252766, 57.34335945], [-2.19120884, 57.34337286],
+            [-2.19120621, 57.34329745], [-2.19247846, 57.34328452], [-2.19244006, 57.34218393], [-2.19335142, 57.34217466]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "terrace-border-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19225906, 57.34329034], [-2.19121964, 57.34330091], [-2.19122027, 57.34331886], [-2.19225969, 57.3433083], [-2.19225906, 57.34329034]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "phlox", "height": 0.9, "share": 2},
+          {"plant": "delphinium", "height": 1.4, "share": 1},
+          {"plant": "salvia", "height": 0.7, "share": 2},
+          {"plant": "helenium", "height": 1.0, "share": 1},
+          {"plant": "geranium", "height": 0.5, "share": 2},
+          {"plant": "catmint", "height": 0.6, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.62, "front": 1},
+        "name": "Border along the terrace"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "terrace-border-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19232752, 57.34334532], [-2.19122159, 57.34335657], [-2.19122202, 57.34336913], [-2.19232796, 57.34335789], [-2.19232752, 57.34334532]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "phlox", "height": 0.9, "share": 2},
+          {"plant": "delphinium", "height": 1.4, "share": 1},
+          {"plant": "salvia", "height": 0.7, "share": 2},
+          {"plant": "helenium", "height": 1.0, "share": 1},
+          {"plant": "geranium", "height": 0.5, "share": 2},
+          {"plant": "catmint", "height": 0.6, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.62, "front": 181}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "upper-south-bed-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19280027, 57.34227995], [-2.19280877, 57.34228525], [-2.19281416, 57.34229687], [-2.19280958, 57.34230859],
+            [-2.19280146, 57.34231406], [-2.1927967, 57.34229705], [-2.19280027, 57.34227995]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "upper-south-bed-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19284297, 57.34233564], [-2.19285279, 57.34233105], [-2.19287432, 57.34232814], [-2.19289603, 57.34233061], [-2.19290616, 57.342335],
+            [-2.19287464, 57.34233756], [-2.19284297, 57.34233564]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "upper-south-bed-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19294614, 57.34231259], [-2.19293764, 57.34230729], [-2.19293224, 57.34229567], [-2.19293682, 57.34228395],
+            [-2.19294495, 57.34227848], [-2.1929497, 57.34229549], [-2.19294614, 57.34231259]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "upper-south-bed-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19290344, 57.3422569], [-2.19289362, 57.34226149], [-2.19287209, 57.3422644], [-2.19285038, 57.34226193], [-2.19284024, 57.34225754],
+            [-2.19287176, 57.34225497], [-2.19290344, 57.3422569]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "upper-north-bed-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19282971, 57.34312379], [-2.19283821, 57.3431291], [-2.19284361, 57.34314071], [-2.19283902, 57.34315244], [-2.1928309, 57.34315791],
+            [-2.19282614, 57.34314089], [-2.19282971, 57.34312379]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "upper-north-bed-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19287241, 57.34317949], [-2.19288223, 57.3431749], [-2.19290376, 57.34317198], [-2.19292547, 57.34317446], [-2.1929356, 57.34317884],
+            [-2.19290408, 57.34318141], [-2.19287241, 57.34317949]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "upper-north-bed-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19297558, 57.34315644], [-2.19296708, 57.34315113], [-2.19296168, 57.34313951], [-2.19296626, 57.34312779],
+            [-2.19297439, 57.34312232], [-2.19297915, 57.34313934], [-2.19297558, 57.34315644]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "upper-north-bed-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.19293288, 57.34310074], [-2.19292306, 57.34310533], [-2.19290153, 57.34310825], [-2.19287982, 57.34310577],
+            [-2.19286968, 57.34310139], [-2.1929012, 57.34309882], [-2.19293288, 57.34310074]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "catmint", "height": 0.45, "share": 1}], "layout": {"pattern": "drifts", "spacing": 0.3}}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-1",
+      "geometry": {"type": "Point", "coordinates": [-2.19302849, 57.34293229]},
+      "properties": {"kind": "plants", "plants": [{"plant": "yew", "height": 10, "spread": 11}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-2",
+      "geometry": {"type": "Point", "coordinates": [-2.19301283, 57.34248344]},
+      "properties": {"kind": "plants", "plants": [{"plant": "yew", "height": 10, "spread": 11}]}
+    },
+    {
+      "type": "Feature",
+      "id": "tree-3",
+      "geometry": {"type": "Point", "coordinates": [-2.19325602, 57.34230136]},
+      "properties": {"kind": "plants", "plants": [{"plant": "conifer", "height": 17, "spread": 8}]}
+    }
+  ]
+}

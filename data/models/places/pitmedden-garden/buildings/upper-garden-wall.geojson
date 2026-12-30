@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "upper-garden-wall",
+  "geometry": {"type": "Point", "coordinates": [-2.19318728, 57.34271515]},
+  "properties": {
+    "name": "Wall and steps of the Upper Garden",
+    "group": "Gardens",
+    "ele": 66.6,
+    "description": "A low granite wall topped by a clipped hedge closes the west end of the upper lawn, with a flight of steps in the middle up towards the house.",
+    "how": "Drawn from [the view towards the house](commons-133931594), [a view across the pond](commons-134292556) and [the cobbles at the foot of the steps](commons-133931582).",
+    "photos": ["commons-133931594", "commons-134292556", "commons-133931582"],
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "A guess within several metres"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The length is by eye"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Wall and hedge about 1 metre each, by eye"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Seven steps, with iron rails"}
+    }
+  },
+  "model": {"file": "upper-garden-wall.scad", "turn": 1.08}
+}
