@@ -147,7 +147,7 @@ async function listed(request, env, url) {
         'access-control-allow-origin': '*',
       },
     });
-  if (path === '/search.json') return json(data.results(all, url));
+  if (path === '/search.json') return json(await data.results(all, url));
   if (path === '/sources.json') return json(listSourcesData(all));
   if (path === '/tags.json') return json(data.everyTag(all));
   if (ending) {
@@ -159,7 +159,7 @@ async function listed(request, env, url) {
     const picked = pick(all.places.filter((p) => p.modelled));
     return words(pages.home(all, links, picked, await pictured(env, url, picked)));
   }
-  if (path === '/search') return words(pages.results(all, links, url, await thumbnails(env, url, all)));
+  if (path === '/search') return words(await pages.results(all, links, url, await thumbnails(env, url, all)));
   if (path === '/places') return everywhere(request, env, all, links, url);
   if (path === '/places/3d') return words(pages.inThreeD(all, links, url, await thumbnails(env, url, all)));
   if (path === '/contribute') return words(contribute(all, links, url));
