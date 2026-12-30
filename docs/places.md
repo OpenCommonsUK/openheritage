@@ -33,6 +33,8 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Eilean Donan | No | The family who own it still stay there |
 | Mount Stuart | No | Still the seat of the Marquess of Bute |
 | Windsor Castle, Buckingham Palace, Holyrood Palace, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
+| Lighthouses that you can go up, or walk right up to, such as Start Point and Cape Wrath | Yes | The land around them is open, even where the tower isn't |
+| Lighthouses out at sea, such as the Eddystone and Bell Rock | No | Nobody can visit them, only see them from a boat or the shore |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 
 ## Before adding one
