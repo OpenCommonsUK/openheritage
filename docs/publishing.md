@@ -67,7 +67,7 @@ To add some:
 
 To take one down, remove its line and merge that. The picture stays at its address until somebody deletes it from the bucket.
 
-Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. Those that it shares with this list are at the same address already, so nothing has to be downloaded again.
+Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. [`photos`](../AGENTS.md#choose-photographs) puts the ones in this list there first. They are at the same address already, so nothing has to be downloaded again.
 
 ## The contributors
 

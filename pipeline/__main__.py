@@ -24,7 +24,7 @@ HELP = """commands:
   stood     work out where a photographer stood, from points in the photograph that you know
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
-  photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
+  photos    choose photographs of a place, ours first and then from Wikimedia Commons, and list them in its photos.csv
   areas     measure places in the list: the main building on OpenStreetMap, and the official boundary
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
@@ -111,7 +111,7 @@ def main():
     )
     landscape.add_argument("--no-photos", action="store_true", help="ask no other site for photographs, and use what is here")
 
-    photos = commands.add_parser("photos", help="choose photographs of a place from Wikimedia Commons")
+    photos = commands.add_parser("photos", help="choose photographs of a place, ours first and then from Wikimedia Commons")
     photos.add_argument("place", help="a slug, such as clumber-park")
     photos.add_argument("--most", type=int, metavar="NUMBER", help="how many the place should have, this time")
     photos.add_argument(
