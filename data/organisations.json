@@ -787,9 +787,9 @@
     },
     {
       "id": "national-museum-of-the-royal-navy",
-      "name": "National Museum of the Royal Navy",
+      "name": "Royal Navy Museums",
       "type": "public-body",
-      "description": "National museums that tell the story of the Royal Navy, on historic ships and at other sites around the UK. They have been called Royal Navy Museums since 2026.",
+      "description": "National museums that tell the story of the Royal Navy, on historic ships and at other sites around the UK. They were called the National Museum of the Royal Navy until 2026.",
       "website": "https://www.royalnavymuseums.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1126283"}]
     },
