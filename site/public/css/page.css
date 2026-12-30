@@ -330,6 +330,9 @@ h1 .site-icon {
 .modelled p {
   margin: 0.25rem 0;
 }
+.modelled .whole {
+  margin-top: -0.15rem;
+}
 .small-map {
   display: block;
   color: var(--color-link);
@@ -409,6 +412,7 @@ h1 .site-icon {
 /* The place whose map it is on: quieter than the name of the place itself. */
 .places .muted a,
 .modelled .muted a {
+  display: inline-block; /* so that a name isn't broken over two lines */
   color: inherit;
   text-decoration-color: var(--color-border);
 }

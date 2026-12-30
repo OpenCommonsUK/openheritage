@@ -56,7 +56,7 @@ const row = (place, picture, without, aged, miles) => {
     !['organisation', 'both'].includes(without) && place.operator.join(', '),
   ];
   return `<li>${picture}
-  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said, belonging(place))}<p>${escaped(place.description)}</p></div>
+  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said)}${underDetails(place)}<p>${escaped(place.description)}</p></div>
 </li>`;
 };
 // "On the Conwy Castle map" or "Part of Windsor Castle", which is said wherever a place is in a list. `attributes` are for the link.
@@ -65,9 +65,11 @@ const linkIn = ({ place: bigger, words }, attributes = ' data-no-prefetch') => {
   const [before, name, after] = words.map(escaped);
   return `${before}<a href="${placeUrl(bigger)}"${bigger.modelled ? attributes : ''}>${name}</a>${after}`;
 };
-// What is said of each place in a list, on one line under its name. `last` is HTML already.
-const underName = (said, last) => {
-  const spans = [...said.filter(Boolean).map(escaped), last].filter(Boolean).map((one) => `<span>${one}</span>`);
+// The same on a line of its own, under what else is said of the place.
+const underDetails = (place) => (belongs.has(place) ? `<p class="muted whole">${belonging(place)}</p>` : '');
+// What is said of each place in a list, on one line under its name.
+const underName = (said) => {
+  const spans = said.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`);
   return spans.length ? `<p class="muted said">${spans.join('')}</p>` : '';
 };
 const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
@@ -110,7 +112,7 @@ const models = (places, pictures) => `<ul class="modelled">
       .map(
         (p) => `<li>
       ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
-      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.${belongs.has(p) ? ` ${belonging(p)}.` : ''}</p></div>
+      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p>${underDetails(p)}</div>
     </li>`,
       )
       .join('\n    ')}
