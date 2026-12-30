@@ -10,7 +10,7 @@ from test_schemas import FOLLOWS
 from pipeline.downloads import FILES
 
 # Made from the shapes and the landscape, which take longer. All that matters here is that they are there.
-MADE_LATER = ("model/buildings.glb", "model/former-buildings.glb", "landscape/plants.geojson")
+MADE_LATER = ("model/buildings.glb", "model/former-buildings.glb", "model/scans.glb", "landscape/plants.geojson")
 
 
 @pytest.fixture(scope="module")

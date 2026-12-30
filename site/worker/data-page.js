@@ -184,6 +184,7 @@ ${heading('models')}
 <p>Models are glTF 2.0 files (<code>.glb</code>), which open in Blender and most other 3D programs. Each file has all the buildings of one place.</p>
 <ul>
 <li><b>The address</b> is <code>model_url</code> in the JSON of a place or a building. Buildings that have gone are in a file of their own, which is <code>former_model_url</code> in the place's JSON.</li>
+<li><b>Scans by other people</b> are in another file, which is <code>scans_url</code>, because each keeps its own licence. The credit is in the <code>copyright</code> of its node.</li>
 <li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
 <li><b>The area</b> that a place's model covers is <code>model</code> under <code>area</code> in the place's JSON, in square metres. It is the whole rectangle on the map, with any sea or town in it, and not the size of the place itself.</li>
 <li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in its own JSON, under <code>properties</code>, and in <code>buildings.geojson</code>.</li>

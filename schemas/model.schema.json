@@ -26,6 +26,10 @@
       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*\\.(scad|glb)$",
       "description": "The file in the same folder that holds the shape: OpenSCAD (.scad), or glTF (.glb) for something carved or scanned."
     },
+    "scan": {
+      "$ref": "common.json#/$defs/slug",
+      "description": "For a scan by somebody else, with one photograph wrapped round it: the name of its source in datapackage.json. The map draws the photograph as it is, with the light that is in it. The scan keeps its own licence and is published in a file apart from our models."
+    },
     "parts": {
       "type": "array",
       "items": {"$ref": "#/$defs/named_part"},

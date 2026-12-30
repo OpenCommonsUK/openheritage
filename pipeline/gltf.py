@@ -14,6 +14,7 @@ JSON_CHUNK, BINARY_CHUNK = 0x4E4F534A, 0x004E4942
 COMPONENTS = {5120: "i1", 5121: "u1", 5122: "<i2", 5123: "<u2", 5125: "<u4", 5126: "<f4"}
 WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 FLOAT, TRIANGLES, ARRAY_BUFFER = 5126, 4, 34962
+PICTURES = {"image/jpeg": ".jpg", "image/png": ".png"}  # that a scan can have wrapped round it
 
 
 # Reading
@@ -52,7 +53,10 @@ def read_glb(path, materials, parts=(), wanted=None):
     if document.get("extensionsRequired"):
         raise Problem(f"needs {', '.join(document['extensionsRequired'])}. Export it again without compression")
     if document.get("images"):
-        raise Problem("has pictures in it. Remove them: materials take their look from models/shared/materials")
+        raise Problem(
+            "has pictures in it. Remove them: materials take their look from models/shared/materials. "
+            "If it is a scan with a photograph wrapped round it, name its source under 'scan' in the building file"
+        )
     names = [m.get("name", "").split(".")[0] for m in document.get("materials", [])]  # Blender adds .001
     unknown = sorted({n or "(no name)" for n in names if n not in materials})
     if unknown:
@@ -68,6 +72,45 @@ def read_glb(path, materials, parts=(), wanted=None):
     if parts and any(part is None for part, _ in found):
         raise Problem("has objects that aren't in a part. When the building file lists parts, name every object after one")
     return [face for part, face in found if wanted is None or part in wanted]
+
+
+def read_scan(path):
+    """A scan with one picture wrapped round it: the corners of its triangles, where each is in the picture, and the picture."""
+    document, binary = open_glb(path)
+    if odd := [name for name in document.get("extensionsRequired", [])]:
+        raise Problem(f"needs {', '.join(odd)}. Export it again without compression")
+    pictures = document.get("images", [])
+    if len(pictures) != 1 or pictures[0].get("mimeType") not in PICTURES or "bufferView" not in pictures[0]:
+        raise Problem("needs one picture inside it, as JPEG or PNG. A scan with several needs them put together first")
+    found = []
+    scene = document["scenes"][document.get("scene", 0)]
+    for node in scene.get("nodes", []):
+        _walk_scan(document, binary, node, np.eye(4), found)
+    if not found:
+        raise Problem("has no triangles in it")
+    view = document["bufferViews"][pictures[0]["bufferView"]]
+    start = view.get("byteOffset", 0)
+    picture = binary[start : start + view["byteLength"]]
+    return np.concatenate([p for p, _ in found]), np.concatenate([uv for _, uv in found]), picture
+
+
+def _walk_scan(document, binary, index, above, found):
+    node = document["nodes"][index]
+    matrix = above @ _matrix(node)
+    for primitive in document["meshes"][node["mesh"]]["primitives"] if "mesh" in node else []:
+        if primitive.get("mode", TRIANGLES) != TRIANGLES or "TEXCOORD_0" not in primitive["attributes"]:
+            raise Problem("has something in it that the picture isn't wrapped round. Leave only faces that have the picture")
+        points = _accessor(document, binary, primitive["attributes"]["POSITION"]).astype(float)
+        points = np.c_[points, np.ones(len(points))] @ matrix.T
+        points = np.c_[points[:, 0], -points[:, 2], points[:, 1]]
+        uv = _accessor(document, binary, primitive["attributes"]["TEXCOORD_0"]).astype(float) * [1, -1] + [0, 1]
+        order = np.arange(len(points))
+        if "indices" in primitive:
+            order = _accessor(document, binary, primitive["indices"]).ravel().astype(int)
+        order = order.reshape(-1, 3)
+        found.append((points[order], uv[order]))
+    for child in node.get("children", []):
+        _walk_scan(document, binary, child, matrix, found)
 
 
 def _walk(document, binary, index, above, names, materials, found, parts, part):
@@ -143,6 +186,11 @@ def _accessor(document, binary, index):
 # Writing
 
 
+def kind_of(picture):
+    """Whether the bytes of a picture are a JPEG or a PNG."""
+    return "image/png" if picture[:4] == b"\x89PNG" else "image/jpeg"
+
+
 def write_glb(path, scene, names, extras=None, notice=""):
     """Write the named features of a scene. `extras` maps a name to facts stored on its node."""
     points, uvs, materials, _ = scene.mesh.arrays()
@@ -191,6 +239,19 @@ def write_glb(path, scene, names, extras=None, notice=""):
         node = {"name": name, "mesh": len(meshes) - 1, "translation": [middle[0], middle[2], -middle[1]]}
         nodes.append({**node, "extras": extras[name]} if extras and name in extras else node)
 
+    looks, wrapped = [scene.place.library.materials[name] for name in scene.materials], {}
+    drawn = np.concatenate([found for name in names for found in triangles[name]] or [np.array([], int)])
+    if (materials[drawn] >= len(looks)).any():  # a file with none of the scans doesn't carry their photographs
+        images = []
+        for picture in scene.mesh.pictures:
+            binary.extend(b"\0" * (-len(binary) % 4))
+            views.append({"buffer": 0, "byteOffset": len(binary), "byteLength": len(picture)})
+            binary.extend(picture)
+            images.append({"bufferView": len(views) - 1, "mimeType": kind_of(picture)})
+            look = {"baseColorTexture": {"index": len(images) - 1}, "metallicFactor": 0, "roughnessFactor": 1}
+            looks.append({"name": "scan", "doubleSided": True, "pbrMetallicRoughness": look})
+        wrapped = {"images": images, "textures": [{"source": i} for i in range(len(images))]}
+
     asset = {"version": "2.0", "generator": "OpenHeritage"}
     asset["extras"] = {"crs": scene.place.settings["crs"], "origin": scene.origin}
     if notice:
@@ -201,7 +262,8 @@ def write_glb(path, scene, names, extras=None, notice=""):
         "scenes": [{"nodes": list(range(len(nodes)))}],
         "nodes": nodes,
         "meshes": meshes,
-        "materials": [scene.place.library.materials[name] for name in scene.materials],
+        "materials": looks,
+        **wrapped,
         "accessors": accessors,
         "bufferViews": views,
         "buffers": [{"byteLength": len(binary)}],

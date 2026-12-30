@@ -38,6 +38,7 @@ class Mesh:
         self.material_index = {name: i for i, name in enumerate(materials)}
         self.points, self.uvs, self.materials, self.features = [], [], [], []
         self.normals = {}  # for the triangles of a rounded shape, the way its surface faces at each corner
+        self.pictures = []  # the photographs wrapped round scans. Their triangles have the material numbers after all the others
         self.ids = []
         self.blocks = None  # the blocks of a joined building, see `hidden`
         self.block = 0
@@ -85,6 +86,14 @@ class Mesh:
             self.uvs += [uv[0], uv[i], uv[i + 1]]
             self.materials.append(self.material_index[self.looks.get(material, material)])
             self.features.append(len(self.ids) - 1)
+
+    def scan(self, points, uvs, picture):
+        """Every triangle of a scan, with the photograph that is wrapped round it."""
+        self.points += list((points @ self.turn.T + self.offset).reshape(-1, 3))
+        self.uvs += list(uvs.reshape(-1, 2))
+        self.materials += [len(self.material_index) + len(self.pictures)] * len(points)
+        self.features += [len(self.ids) - 1] * len(points)
+        self.pictures.append(picture)
 
     def sheet(self, outlines, at, material, uv=None):
         """A flat polygon with holes, given as (u, z) outlines. `at` turns (u, z) into a point."""

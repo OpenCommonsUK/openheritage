@@ -123,6 +123,7 @@ const ADDRESSES = [
     ['history.json', 'getHistory', 'Every change to the model, when it was made and by whom', 'history', JSON_TYPE],
     ['buildings.glb', 'getBuildingsModel', '3D model of the buildings that stand today', null, GLB],
     ['former-buildings.glb', 'getFormerBuildingsModel', '3D model of the buildings that are no longer there', null, GLB],
+    ['scans.glb', 'getScans', '3D scans of buildings by other people, each under its own licence', null, GLB],
   ].map(([name, ...rest]) => [ONE_PLACE, `/place/{place}/${name}`, ...rest, MODELLED]),
   [ABOUT, '/sources.json', 'listSources', 'Where the lists came from', 'sources', JSON_TYPE],
   [ABOUT, '/contributors.json', 'listContributors', 'Who has added places or changed the site', 'contributors', JSON_TYPE],

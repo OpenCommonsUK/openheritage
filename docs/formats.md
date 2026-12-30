@@ -61,6 +61,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | `page.json` | The guide, photographs, credits and position, with dates written in words |
 | `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `site/worker/index.js` puts in it |
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
+| `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `built.json` | Which triangles belong to which building, and what to say about each |
 | `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each, and a fingerprint of what it was made from](publishing.md) |
@@ -72,7 +73,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 A building's shape has to be something that people and agents can write, that a reviewer can read line by line, and that still opens in 50 years. We [modelled the same chapel six times](https://github.com/OpenCommonsUK/openheritage/pull/12) in three formats to choose one.
 
 - **Simple 3D Buildings** describes a building as blocks with roofs, and we use it for ordinary buildings. It can't describe a traceried window, a buttress or a spire.
-- **glTF** can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. We use it for finished models, and for things that are carved or scanned.
+- **glTF** can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. We use it for finished models, for things that are carved, and for [scans by other people](scans.md).
 - **A JSON format of our own** was the first choice. It looked as good, but the same chapel took about five times as much text, and only this repository could read it.
 - **OpenSCAD** has been used since 2010, is free software and describes shapes in text, with names, loops and solid pieces that can be cut from each other.
 

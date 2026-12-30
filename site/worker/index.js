@@ -30,6 +30,7 @@ const DATA = {
   'history.json': 'history',
   'buildings.glb': 'model',
   'former-buildings.glb': 'model',
+  'scans.glb': 'model',
 };
 const UNNAMED = /^([nwr]\d+|os-\d+-\d+)$/; // anything else on the map can be opened by its OpenStreetMap id, or ours
 const HOUR = 'public, max-age=3600';

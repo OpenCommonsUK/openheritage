@@ -104,6 +104,8 @@ def listing(job):
     tiles = [(*tile, False) for tile in found]
     tiles += [(*tile, True) for tile in tiles_over(job.grid, job.extent, UNDER) + tiles_over(job.grid, job.core, 16)]
     closest = {tile for garden in gardens.of(job.place) for tile in tiles_over(job.grid, garden.reach(), 17)}
+    if job.place.ground_photo:
+        closest |= {tile for zoom in (17, 18) for tile in tiles_over(job.grid, job.settings["ground_photo"]["box"], zoom)}
     return tiles + [(*tile, True) for tile in sorted(closest)]
 
 
@@ -208,6 +210,8 @@ class Cutter:
         self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job, osm)
         self.country = self._country(np.load(COUNTRY / "country.npz")["picture"], sea)
         self.rock, self.stone = cliffs.beyond(job)[1:] if cliffs.of(job.place) else (None, None)
+        self.photo = np.load(job.work / "ground-photo.npy", mmap_mode="r") if job.place.ground_photo else None
+        self.photo_box = job.settings["ground_photo"]["box"] if job.place.ground_photo else None
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
 
@@ -266,6 +270,8 @@ class Cutter:
         if under:  # a little more light on the woodland floor
             dark = (1 - picture.mean(0) / 255 / 0.3).clip(0, 1) * 0.085 * 255
             picture = picture + dark * np.array([1.05, 1.0, 0.72], "f4")[:, None, None]
+        if self.photo is not None and zoom >= 14:
+            picture = _over_photo(picture, self.photo, self.photo_box, east_of, north_of, metres)
         if zoom >= 14:
             for garden in self.gardens:
                 picture = _garden(picture, *garden, east_of, north_of, metres)
@@ -308,6 +314,21 @@ def _over(picture, layer, box, size, fade, x, y, metres, land):
         return picture
     corner = (box[0] + left * size, 0, 0, box[3] - top * size)
     return picture * (1 - shown) + sample(_averaged(part, step), corner, size, x, y) * shown
+
+
+def _over_photo(picture, photo, box, x, y, metres):
+    """A place's own sharp picture of the ground, laid over the rest."""
+    size = (box[2] - box[0]) / photo.shape[2]
+    step = max(1, round(metres / size))
+    top, bottom = (max(0, int((box[3] - v) / size + e * 3 * step)) for v, e in ((y.max(), -1), (y.min(), 1)))
+    left, right = (max(0, int((v - box[0]) / size + e * 3 * step)) for v, e in ((x.min(), -1), (x.max(), 1)))
+    part = photo[:, top:bottom, left:right]
+    if min(part.shape[1:]) < 2:
+        return picture
+    inside = (x > box[0]) & (x < box[2]) & (y > box[1]) & (y < box[3])
+    *layers, shown = sample(_averaged(part, step), (box[0] + left * size, 0, 0, box[3] - top * size), size, x, y)
+    shown = np.where(inside, shown, 0) / 255
+    return picture * (1 - shown) + np.stack(layers) * shown
 
 
 def _garden(picture, garden, painted, shown, x, y, metres):

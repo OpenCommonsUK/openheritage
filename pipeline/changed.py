@@ -86,6 +86,7 @@ def landscape(slug):
         [path for name in ("buildings", "barriers", "rocks", "woods") if (path := place.folder / f"{name}.geojson").exists()],
         [_footprint(building) for building in place.buildings],
         [building.shape for building in place.buildings if building.shape and not building.former],
+        *([place.ground_photo] if place.ground_photo else []),
         walks,
     )
 
