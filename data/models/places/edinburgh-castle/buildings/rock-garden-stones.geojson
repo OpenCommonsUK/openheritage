@@ -13,7 +13,8 @@
       "heights": {"basis": "guess"},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "man_made": "yes"
+    "man_made": "yes",
+    "view": {"center": [-3.1999585, 55.9485332], "zoom": 19.1, "pitch": 62, "bearing": 131}
   },
   "model": {"file": "rock-garden-stones.scad", "turn": 0}
 }

@@ -53,6 +53,6 @@ part("carriage") material("black-iron") for (i = [0 : len(RAIL) - 2]) let (a = R
   for (z = [1.05, 1.4]) bar([a[0], a[1], z], [b[0], b[1], z], 0.05);
   for (k = [0 : n]) let (p = a + (b - a) * k / n) bar([p[0], p[1], 0.2], [p[0], p[1], 1.42], 0.05);
 }
-part("carriage") material("sooty-rubble") for (i = [0 : len(RAIL) - 2]) hull() for (p = [RAIL[i], RAIL[i + 1]]) translate([p[0], p[1], -1]) cylinder(r = 0.25, h = 1.85, $fn = 8);
+part("carriage") material("sooty-rubble") for (i = [0 : len(RAIL) - 2]) hull() for (p = [RAIL[i], RAIL[i + 1]]) translate([p[0], p[1], -4.5]) cylinder(r = 0.25, h = 5.35, $fn = 8);
 // Three of the stone balls that it fired.
 part("balls") material("weathered-concrete") for (p = [[1.2, 2.6], [1.72, 2.75], [1.4, 3.1]]) translate([p[0], p[1], 0.25]) sphere(r = 0.27, $fn = 48);

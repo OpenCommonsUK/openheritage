@@ -21,7 +21,8 @@
     "description": "The gate to the top of the castle, in a wall with openings for guns and muskets that John Slezer designed for Charles II. Where its name comes from is a puzzle. The two little towers beside it look medieval, but they are water tanks for a fire station of the 1800s.",
     "start_date": "1680~",
     "listing": ["HES SM90130"],
-    "photos": ["commons-104711853", "commons-114602874", "commons-169086014", "commons-149500666"]
+    "photos": ["commons-104711853", "commons-114602874", "commons-169086014", "commons-149500666"],
+    "view": {"center": [-3.2004626, 55.9485628], "zoom": 17.9, "pitch": 62, "bearing": 130}
   },
   "model": {
     "file": "foogs-gate.scad",

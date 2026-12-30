@@ -29,7 +29,8 @@
     "start_date": "1924/1927",
     "architect": "Robert Lorimer",
     "listing": ["HES SM90130"],
-    "photos": ["commons-108347671", "commons-14638322", "commons-149500657", "commons-38429055", "commons-104711751"]
+    "photos": ["commons-108347671", "commons-14638322", "commons-149500657", "commons-38429055", "commons-104711751"],
+    "view": {"center": [-3.1997343, 55.9484095], "zoom": 18.0, "pitch": 62, "bearing": 131}
   },
   "model": {
     "file": "national-war-memorial.scad",

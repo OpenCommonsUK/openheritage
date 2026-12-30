@@ -13,7 +13,8 @@
       "heights": {"basis": "guess"},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
-    "barrier": "wall"
+    "barrier": "wall",
+    "view": {"center": [-3.1994322, 55.9486916], "zoom": 18.2, "pitch": 62, "bearing": -61}
   },
   "model": {"file": "portcullis-road-wall.scad", "turn": 0}
 }

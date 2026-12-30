@@ -23,7 +23,8 @@
     "description": "Two storehouses for guns and equipment, built in 1753 to 1754 by William Skinner, who also designed Fort George. In 1897 they became the castle's hospital, and the north one was made a storey higher. They were altered again in 1999 for the museum of Scotland's soldiers and wars, which had begun in the Queen Anne Building in 1933.",
     "start_date": "1753/1754",
     "architect": "William Skinner",
-    "listing": ["HES SM90130"]
+    "listing": ["HES SM90130"],
+    "view": {"center": [-3.2016974, 55.9488914], "zoom": 17.6, "pitch": 62, "bearing": 100}
   },
   "model": {"file": "national-war-museum.scad", "turn": 6.7}
 }

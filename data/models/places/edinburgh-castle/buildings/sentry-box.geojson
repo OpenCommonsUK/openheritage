@@ -17,7 +17,8 @@
       "details": {"basis": "guess", "note": "Its size"},
       "description": {"basis": "recorded", "sources": ["hes-defences"]}
     },
-    "description": "A shelter for a soldier on guard, with a small dome."
+    "description": "A shelter for a soldier on guard, with a small dome.",
+    "view": {"center": [-3.2009581, 55.9491755], "zoom": 19.8, "pitch": 62, "bearing": -52}
   },
   "model": {"file": "sentry-box.scad", "turn": 0}
 }

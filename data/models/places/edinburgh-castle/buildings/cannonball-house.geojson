@@ -26,7 +26,8 @@
     },
     "description": "The iron ball that it is named after is stuck in the gable that faces the castle, and nobody is sure how it got there. The house dates from the early 1600s. It was rebuilt inside as classrooms in 1913, when the end with the tall windows was made.",
     "start_date": "16XX",
-    "photos": ["commons-73752512"]
+    "photos": ["commons-73752512"],
+    "view": {"center": [-3.1962084, 55.9487427], "zoom": 18.7, "pitch": 62, "bearing": -118}
   },
   "model": {"file": "cannonball-house.scad", "turn": 8, "parts": [{"id": "house", "name": "House"}, {"id": "wing", "name": "Back wing"}]}
 }

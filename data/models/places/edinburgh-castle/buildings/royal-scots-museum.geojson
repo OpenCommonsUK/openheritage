@@ -21,7 +21,8 @@
     },
     "description": "The museum of the Royal Scots, raised in 1633 and once the oldest infantry regiment of the line in the British army. It is in a drill hall of the early 1900s.",
     "start_date": "190X~",
-    "listing": ["HES SM90130"]
+    "listing": ["HES SM90130"],
+    "view": {"center": [-3.2003984, 55.9482416], "zoom": 18.8, "pitch": 62, "bearing": 180}
   },
   "model": {"file": "royal-scots-museum.scad", "turn": 5.4}
 }

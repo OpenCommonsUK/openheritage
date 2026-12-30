@@ -14,7 +14,8 @@
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far the balustrade goes is a guess"}
     },
-    "barrier": "wall"
+    "barrier": "wall",
+    "view": {"center": [-3.1963936, 55.9492795], "zoom": 18.4, "pitch": 62, "bearing": -30}
   },
   "model": {"file": "ramsay-lane-wall.scad", "turn": 0}
 }

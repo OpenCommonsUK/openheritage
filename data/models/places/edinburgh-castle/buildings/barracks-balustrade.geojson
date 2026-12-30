@@ -14,7 +14,8 @@
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far the balustrade goes is a guess"}
     },
-    "barrier": "wall"
+    "barrier": "wall",
+    "view": {"center": [-3.2011399, 55.9485551], "zoom": 18.0, "pitch": 62, "bearing": 90}
   },
   "model": {"file": "barracks-balustrade.scad", "turn": 0}
 }

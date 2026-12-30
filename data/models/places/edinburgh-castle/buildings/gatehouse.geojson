@@ -25,7 +25,8 @@
     "architect": "R. Lawson Scott",
     "listing": ["HES SM90130"],
     "events": [{"date": "1929", "what": "altered", "sources": ["hes-gatehouse"]}],
-    "photos": ["commons-133209806", "commons-112022146"]
+    "photos": ["commons-133209806", "commons-112022146"],
+    "view": {"center": [-3.1986956, 55.948578], "zoom": 17.9, "pitch": 62, "bearing": -70}
   },
   "model": {"file": "gatehouse.scad", "turn": 9.3}
 }

@@ -24,7 +24,8 @@
     "description": "The preacher who founded the Ragged Schools, with one hand on a boy's shoulder.",
     "start_date": "1910",
     "architect": "Frederick William Pomeroy",
-    "photos": ["commons-11526703"]
+    "photos": ["commons-11526703"],
+    "view": {"center": [-3.202635, 55.9508111], "zoom": 20.5, "pitch": 62, "bearing": 180}
   },
   "model": {"file": "thomas-guthrie.scad", "turn": 195.5}
 }

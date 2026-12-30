@@ -22,7 +22,8 @@
     "description": "Three houses in one, finished in 1742: the governor's in the middle, with the master gunner's and the storekeeper's on either side. The wings were made one storey higher later in the century. It is now the officers' mess.",
     "start_date": "1740/1742",
     "architect": "Dugal Campbell",
-    "listing": ["HES SM90130"]
+    "listing": ["HES SM90130"],
+    "view": {"center": [-3.20112, 55.9486242], "zoom": 18.2, "pitch": 62, "bearing": -90}
   },
   "model": {"file": "governors-house.scad", "turn": -65}
 }

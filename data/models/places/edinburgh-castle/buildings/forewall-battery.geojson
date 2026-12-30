@@ -19,7 +19,8 @@
     },
     "description": "The wall that goes on north from the Half Moon Battery, above the way up from the gate. Like it, it was built after the siege of 1571 to 1573, and its openings for guns are from 1695.",
     "start_date": "[1573..]",
-    "listing": ["HES SM90130"]
+    "listing": ["HES SM90130"],
+    "view": {"center": [-3.1995262, 55.9486689], "zoom": 18.2, "pitch": 62, "bearing": -110}
   },
   "model": {"file": "forewall-battery.scad", "turn": 0, "parts": [{"id": "wall", "name": "Forewall Battery"}, {"id": "guns", "name": "Guns"}]}
 }
