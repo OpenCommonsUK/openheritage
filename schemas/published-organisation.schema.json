@@ -17,6 +17,9 @@
     "type": {
       "$ref": "organisations.json#/properties/organisations/items/properties/type"
     },
+    "description": {
+      "$ref": "organisations.json#/properties/organisations/items/properties/description"
+    },
     "website": {
       "$ref": "organisations.json#/properties/organisations/items/properties/website"
     },
