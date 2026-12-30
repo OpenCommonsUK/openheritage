@@ -15,7 +15,7 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far the balustrade goes is a guess"}
     },
     "barrier": "wall",
-    "view": {"center": [-3.1963936, 55.9492795], "zoom": 18.4, "pitch": 62, "bearing": -30}
+    "view": {"center": [-3.1963936, 55.9492795], "zoom": 18.4, "pitch": 62, "bearing": -150}
   },
   "model": {"file": "ramsay-lane-wall.scad", "turn": 0}
 }

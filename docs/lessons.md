@@ -27,6 +27,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 
 - **Much of the summer of 2026 was a drought**, and `basic` likes its cloudless pictures. Lawns came out brown at Attingham Park, Cliveden and several others. Try June 2025, or the summers of 2024 or 2023, and look at the picture before you use it.
 - **Bright winter grass can turn broadleaved trees into conifers.** It did so to 6,500 at Glastonbury. If a wood is too dark, put it right with `"every": true` in [`planting`](landscape.md#what-a-place-needs).
+- **A small patch of grass among stone comes out as bare sand.** The satellite pictures are too coarse to tell it from the paving, and a steep slope in full sun looks white in them. At Edinburgh Castle, a garden file with only an `outline` and a `lawn`, and `"keeps_trees": true`, turned three such banks green.
 - **Look for ponds, lakes and footbridges that are missing.** A pond that isn't in `water` is a dark stain. Bridges have to be drawn, or the road stops at the river.
 - **Water that isn't on OpenStreetMap can be a shape of its own.** At Boarstall Tower the moat isn't mapped, so `moat.scad` draws it in `still-water` over the ground that the survey found flat and lowest, about 0.3 metres above that so that the banks don't show through.
 - **Look at both ends of a bridge from the road.** The ground can dip behind its walls.
@@ -65,6 +66,7 @@ Give a reader only pictures that were made after your last change. After about t
 - **Pictures of the map are slow.** `beside` and `screenshots` first build the place, then take 30 seconds to 2 minutes for each picture where there is no graphics card. Name the buildings that you changed, and run it in the background.
 - **Run two or three of these at most at the same time.** Each opens a browser that can take 1 to 2 GB. If you stop one early, see whether its browser is still running, and stop that too, but never the person's own.
 - **`screenshots` takes only the direction from a building's `view`.** If a tree or a roof is in the way, turn the `view`.
+- **`compare` says little about paving and rock faces.** It sees the walls, trees and buildings that stand over them, so all three paved surfaces at Edinburgh Castle got a ✗. Compare the corners of the shape with the survey's ground instead: most were within 0.3 m of it.
 - **Run `check --online` before the end.** It found markers 35 to 276 metres out that `check` alone can't see. For a long wall or road, name only the OpenStreetMap ids near its zero point, or split it.
 
 ## Websites

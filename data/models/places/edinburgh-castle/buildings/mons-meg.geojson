@@ -26,7 +26,7 @@
     "description": "A gun that weighs six tonnes and could fire a stone ball of 150 kg. She was made at Mons, in what is now Belgium, in 1449, and given to James II of Scotland in 1457. Her barrel burst in 1681. She was taken to the Tower of London in 1754, and Sir Walter Scott helped to bring her home in 1829.",
     "start_date": "1449",
     "photos": ["commons-54748484"],
-    "view": {"center": [-3.2000764, 55.9488036], "zoom": 18.9, "pitch": 62, "bearing": -75}
+    "view": {"center": [-3.2000764, 55.9488036], "zoom": 18.9, "pitch": 62, "bearing": 42}
   },
   "model": {
     "file": "mons-meg.scad",
