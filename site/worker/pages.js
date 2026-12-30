@@ -129,23 +129,23 @@ const headed = (title, href, total, what) =>
   </div>`;
 
 // `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/public/img/places/.
+const inUK = (nation) => UK.includes(nation.id);
+const nationList = (some) => `<ul class="nations">
+    ${some.map((n) => `<li><a href="/nation/${n.id}">${escaped(n.name)}</a><span class="muted">${many(n.places)}</span></li>`).join('\n    ')}
+  </ul>`;
+
 export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
   const description = `Heritage places across the UK in 3D. Search ${count(places.length)} castles, houses, gardens, churches and stretches of coast.`;
   const modelled = places.filter((p) => p.modelled).length;
-  const shown = nations.filter((n) => UK.includes(n.id)),
-    others = nations.filter((n) => !UK.includes(n.id));
   const common = mostUsed(all.tags).slice(0, TOP_TAGS);
   const larger = organisations.slice(0, TOP_ORGANISATIONS); // they are in order of how many places they have
   const main = `<div class="index-layout">
 <div>
   <p class="lede">The UK's castles, historic houses, gardens and coast, modelled publicly and reusably in 3D.</p>
   ${searchBox(FIND)}
-  <h2>Nations</h2>
-  <ul class="nations">
-    ${shown.map((n) => `<li><a href="/nation/${n.id}">${escaped(n.name)}</a><span class="muted">${many(n.places)}</span></li>`).join('\n    ')}
-  </ul>
-  ${others.length ? `<p class="muted">Also ${others.map((n) => link(`/nation/${n.id}`, n.name)).join(' and ')}.</p>` : ''}
+  ${headed('Nations', '/nations', nations.length, 'nations and islands')}
+  ${nationList(nations.filter(inUK))}
   ${headed('Organisations', '/organisations', organisations.length, 'organisations')}
   <ul class="organisations">
     ${bodies(larger)}
@@ -336,6 +336,19 @@ ${jsonLink('/organisations.json')}`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
+// The nations of the UK, then the islands round it that aren't part of it.
+export function nations(all, bar) {
+  const title = 'Nations and islands';
+  const description = 'How many heritage places are in each nation of the UK, the Isle of Man and the Channel Islands.';
+  const lists = [
+    ['United Kingdom', all.nations.filter(inUK)],
+    ['Isle of Man and Channel Islands', all.nations.filter((n) => !inUK(n))],
+  ].filter(([, some]) => some.length);
+  const main = `<h1>${title}</h1>
+${lists.map(([name, some]) => `<h2>${name}</h2>\n  ${nationList(some)}`).join('\n')}`;
+  return layout({ title: `${title} - OpenHeritage`, description, head: about('/nations', title, description), bar, main });
+}
+
 // Every tag, in order of name, and the bigger the more places have it. The biggest has hundreds of times as many as the smallest, so
 // sizes go by how many times it doubles.
 export function tags(all, bar) {
@@ -420,7 +433,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const trail = { organisation: ['/organisations', 'Organisations'], tag: ['/tags', 'Tags'] }[kind];
+  const trail = { nation: ['/nations', 'Nations and islands'], organisation: ['/organisations', 'Organisations'], tag: ['/tags', 'Tags'] }[kind];
   const title = `<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${it.description ? `<p>${escaped(it.description)}</p>` : ''}`;
   const onMap = `/places?${escaped(seen)}`;
@@ -446,7 +459,7 @@ ${narrower}
 ${elsewhere.length ? `<ul class="elsewhere">${elsewhere.map((one) => `<li>${one}</li>`).join('')}</ul>` : ''}
 </aside>`;
   };
-  const main = `${trail ? breadcrumb([trail]) : ''}
+  const main = `${breadcrumb([trail])}
 ${
   kind === 'organisation' && showing.length
     ? `<div class="with-sidebar">
