@@ -160,7 +160,7 @@ def every_place(shown):
     """The list of every place, with the address of the data for each one that is `shown` on the map."""
     features = []
     for slug, feature in place_list().items():
-        modelled = _links(slug) | area(read(PLACES / slug / "place.json")) if slug in shown else {}
+        modelled = _links(slug) | area(feature["properties"], read(PLACES / slug / "place.json")) if slug in shown else {}
         features.append(feature | {"properties": _with_names(feature["properties"]) | modelled})
     top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("places"), **top, "features": features})
@@ -207,7 +207,7 @@ def about(place):
         "longitude": longitude,
         **_links(place.slug),
         **_models(place),
-        **area(place.settings),
+        **area(place.facts["properties"], place.settings),
         "things": _list(
             place, {f["id"]: f["properties"]["name"] for f in place.guide} | {b.id: b.tags["name"] for b in place.buildings}
         ),
@@ -313,10 +313,10 @@ def _models(place):
     return {key: _address(place, name) for key, name in models.items() if _has(place, name)}
 
 
-def area(settings):
-    """How big a place is, in square metres, by what was measured. `model` is its whole `extent`, with any sea in it."""
+def area(facts, settings):
+    """A place's `area` from the list, with the ground that its model covers: its whole `extent`, with any sea in it."""
     west, south, east, north = settings["extent"]
-    return {"area": {"model": round((east - west) * (north - south))}}
+    return {"area": facts.get("area", {}) | {"model": round((east - west) * (north - south))}}
 
 
 def _with_links(place, address, feature):

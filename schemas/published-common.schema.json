@@ -81,8 +81,9 @@
         },
         "area": {
           "type": "object",
-          "description": "How big it is, in square metres, with a number for each thing that was measured. model is the ground that its 3D model covers.",
+          "description": "How big it is, in square metres, with a number for each thing that was measured: building is its main building, and model is the ground that its 3D model covers.",
           "properties": {
+            "building": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area/properties/building"},
             "model": {
               "type": "integer",
               "exclusiveMinimum": 0,
@@ -91,7 +92,8 @@
           },
           "minProperties": 1,
           "additionalProperties": false
-        }
+        },
+        "area_source": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area_source"}
       },
       "required": ["name", "organisations", "country", "operator"]
     },
