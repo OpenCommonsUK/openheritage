@@ -24,7 +24,7 @@ import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, season
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { EVERY, addPlaces, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
-import { addGrades, addresses, chosen, ending, howFar, inShort, links, parts, tabbed } from './guide.js';
+import { addGrades, addresses, chosen, ending, howFar, inShort, links, onMapOf, parts, tabbed } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
   el = (tag, props = {}, ...kids) => {
@@ -1549,8 +1549,11 @@ function open(q, move = true, replace = false) {
   if (replace !== null) visit(q, title, replace);
   if (q.key !== false) inn.querySelector('h1')?.focus({ preventScroll: true });
 }
-// For what is a place in the list itself: which place it is part of, and what the list says about it. site/worker/inside.js does the same.
-const partOf = () => el('p', { className: 'part-of' }, 'Part of ', el('a', { href: withOptions(HOME), 'data-path': HOME, textContent: D.name, onclick: closes }));
+// For what is a place in the list itself: whose map it is on, and what the list says about it. site/worker/inside.js does the same.
+const partOf = () => {
+  const [before, textContent, after] = onMapOf(D.name);
+  return el('p', { className: 'part-of' }, before, el('a', { href: withOptions(HOME), 'data-path': HOME, textContent, onclick: closes }), after);
+};
 const listed = new Map(); // the file of each such place, once it has been asked for
 function listFacts(id) {
   const box = el('div');

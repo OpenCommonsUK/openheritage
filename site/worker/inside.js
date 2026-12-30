@@ -1,6 +1,6 @@
 // The words of a 3D place that are in its page before the map starts: what is there, with a link to each. They are for search
 // engines, agents and anyone whose map doesn't load. site/public/js/main.js then draws the same list again, with pictures.
-import { addresses, chosen, howFar, inShort, links, parts, tabbed } from '../public/js/guide.js';
+import { addresses, chosen, howFar, inShort, links, onMapOf, parts, tabbed } from '../public/js/guide.js';
 import { REPOSITORY, escaped, jsonLink, link } from './layout.js';
 
 const row = (to, name, words) =>
@@ -44,6 +44,8 @@ export const alone = (home, place, { name, description }) =>
   `<a class="back" href="${home}">Back to ${escaped(place)}</a><div class="in"><h1>${escaped(name)}</h1><p>${escaped(description)}</p></div>`;
 
 // The same for something that is a place in the list itself. `facts` are what the list says about it, from pages.js.
-export const itself = (home, place, { description }, { name, names, facts }) =>
-  `<a class="back" href="${home}">Back to ${escaped(place)}</a><div class="in"><h1>${escaped(name)}</h1>` +
-  `${names && `<p class="names">${names}</p>`}<p class="part-of">Part of ${link(home, place)}</p><p>${escaped(description)}</p>${facts}</div>`;
+export const itself = (home, place, { description }, { name, names, facts }) => {
+  const [before, its, after] = onMapOf(place);
+  return `<a class="back" href="${home}">Back to ${escaped(place)}</a><div class="in"><h1>${escaped(name)}</h1>` +
+    `${names && `<p class="names">${names}</p>`}<p class="part-of">${before}${link(home, its)}${after}</p><p>${escaped(description)}</p>${facts}</div>`;
+};

@@ -2,7 +2,7 @@
 import { licence } from '../public/js/credits.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
-import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, wholes, written } from './list.js';
+import { PAGE, belongs, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
 import { LOGOS } from './logos.js';
 import { search } from './search.js';
 import { cropped } from './small-map.js';
@@ -55,11 +55,16 @@ const row = (place, picture, without, aged, miles) => {
     !['organisation', 'both'].includes(without) && place.operator.join(', '),
   ];
   return `<li>${picture}
-  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said, partOf(place))}<p>${escaped(place.description)}</p></div>
+  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said, belonging(place))}<p>${escaped(place.description)}</p></div>
 </li>`;
 };
-// Said wherever a place is in a list, with a link to the bigger one.
-const partOf = (place) => (wholes.has(place) ? `Part of ${placeLink(wholes.get(place))}` : '');
+// "On the Conwy Castle map" or "Part of Windsor Castle", which is said wherever a place is in a list. `attributes` are for the link.
+const belonging = (place, attributes = ' data-no-prefetch') => {
+  if (!belongs.has(place)) return '';
+  const { place: bigger, words } = belongs.get(place);
+  const [before, name, after] = words.map(escaped);
+  return `${before}<a href="${placeUrl(bigger)}"${bigger.modelled ? attributes : ''}>${name}</a>${after}`;
+};
 // What is said of each place in a list, on one line under its name. `last` is HTML already.
 const underName = (said, last) => {
   const spans = [...said.filter(Boolean).map(escaped), last].filter(Boolean).map((one) => `<span>${one}</span>`);
@@ -105,7 +110,7 @@ const models = (places, pictures) => `<ul class="modelled">
       .map(
         (p) => `<li>
       ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
-      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.${wholes.has(p) ? ` ${partOf(p)}.` : ''}</p></div>
+      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.${belongs.has(p) ? ` ${belonging(p)}.` : ''}</p></div>
     </li>`,
       )
       .join('\n    ')}
@@ -646,10 +651,8 @@ export function map(all, url, pictures) {
     pictures.has(p.id)
       ? `<img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" />`
       : '<span class="no">3D</span>';
-  const inWhole = (p) => {
-    const whole = wholes.get(p); // beside the link to the place, because a link can't be inside another
-    return whole ? `<p class="whole">Part of <a href="${placeUrl(whole)}" data-whole="${whole.id}">${escaped(whole.name)}</a></p>` : '';
-  };
+  // Beside the link to the place, because a link can't be inside another
+  const inWhole = (p) => (belongs.has(p) ? `<p class="whole">${belonging(p, ` data-whole="${belongs.get(p).place.id}"`)}</p>` : '');
   const main = `<div class="about">
 <h1 tabindex="-1">Places</h1>
 ${searchBox('Search places')}
