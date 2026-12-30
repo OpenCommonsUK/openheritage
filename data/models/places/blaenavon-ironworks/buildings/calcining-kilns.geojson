@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "calcining-kilns",
+  "geometry": {"type": "Point", "coordinates": [-3.0893083, 51.7775278]},
+  "properties": {
+    "name": "Calcining kilns",
+    "group": "Buildings",
+    "osm": "n12735500956",
+    "wikidata": "Q29493056",
+    "listing": ["Cadw 15295"],
+    "how": "The place and height are from the laser survey. The two arches are from [a photograph of the pair](commons-94036258), and the ruins beside them from [another](commons-105123249), which shows them under netting.",
+    "photos": ["commons-94036258", "commons-154694393", "commons-105123249"],
+    "ele": 367.5,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The ruins to the west are drawn only roughly"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "Iron ore was roasted here to drive out water and impurities before it went into the furnaces below. A tramway on the bank behind brought the ore. These kilns are later than the first ones on the site, but were built before 1880.",
+    "view": {"center": [-3.0893083, 51.7775278], "zoom": 19.4, "pitch": 66, "bearing": -30}
+  },
+  "model": {
+    "file": "calcining-kilns.scad",
+    "turn": 39.76,
+    "parts": [{"id": "pair", "name": "The pair of kilns"}, {"id": "ruins", "name": "Ruined kilns"}, {"id": "posts", "name": "Posts and wires"}]
+  }
+}

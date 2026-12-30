@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "steam-hammer",
+  "geometry": {"type": "Point", "coordinates": [-3.0905466, 51.7757718]},
+  "properties": {
+    "name": "Steam hammer",
+    "group": "Buildings",
+    "how": "The place and height are from the laser survey. The shape is from photographs of [the front](commons-105106271), [the back](commons-13496878) and [the side](commons-169436186).",
+    "photos": ["commons-105106271", "commons-13496878", "commons-154686955", "commons-169436186"],
+    "ele": 350,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "description": "A great hammer driven by steam, made by B & S Massey of Manchester. It stands by the car park.",
+    "view": {"center": [-3.0905466, 51.7757718], "zoom": 20, "pitch": 66, "bearing": 165}
+  },
+  "model": {"file": "steam-hammer.scad", "turn": -11.14}
+}

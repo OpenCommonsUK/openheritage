@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "works-model",
+  "geometry": {"type": "Point", "coordinates": [-3.0893818, 51.77676]},
+  "properties": {
+    "name": "Model of the works",
+    "group": "Buildings",
+    "how": "The shape is from photographs of [the model](commons-168491429) and [the drum it stands on](commons-106495473). The laser survey shows something of the same size in the same place.",
+    "photos": ["commons-168491429", "commons-106495473", "commons-134283775"],
+    "ele": 350.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "description": "A small model in rusted steel of the whole works when they were busy, with its furnaces, engine houses and great chimney.",
+    "view": {"center": [-3.0893818, 51.77676], "zoom": 20.6, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "works-model.scad", "turn": 39.76}
+}
