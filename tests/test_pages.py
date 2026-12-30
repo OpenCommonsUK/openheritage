@@ -5,8 +5,9 @@ import re
 
 import pytest
 
+from pipeline.downloads import about
 from pipeline.page import make_page
-from pipeline.pages import _credit, pages
+from pipeline.pages import _credit, _model_of, pages
 from pipeline.place import PLACES, ROOT, Place, organisations
 
 
@@ -20,7 +21,7 @@ def test_everything_with_a_name_has_an_address(made):
     assert set(made["things"]) == {b.id for b in place.buildings} | {f["id"] for f in place.guide}
     assert set(made["walks"]) == {w["id"] for w in place.settings["walks"]}
     for name, thing in [*made["things"].items(), *((f"walk/{name}", walk) for name, walk in made["walks"].items())]:
-        page, about = thing["schema_org"]["@graph"]
+        page, about = thing["schema_org"]["@graph"][:2]
         assert page["url"] == about["url"] == f"https://openheritage.uk/place/clumber-park/{name}"
         assert page["mainEntity"]["@id"] == about["@id"]
         assert thing["name"] and thing["description"]
@@ -35,13 +36,30 @@ def test_what_has_gone_is_not_said_to_stand(made):
 
 def test_a_place_holds_its_things_and_its_data(made):
     page, place, data, model = made["place"]["schema_org"]["@graph"]
-    assert place["@type"] == ["LandmarksOrHistoricalBuildings", "Park"]
-    assert "https://www.wikidata.org/entity/Q5136607" in place["sameAs"]
-    assert place["sameAs"][0] == "https://www.nationaltrust.org.uk/visit/nottinghamshire-lincolnshire/clumber-park"
+    assert place["@id"] == "https://openheritage.uk/place/clumber-park#place"  # by which site/worker/schema-org.js finds it
+    assert place["subjectOf"]["@id"] == model["@id"] and model["about"]["@id"] == place["@id"]
     held = {thing["name"] for thing in place["containsPlace"]}
     assert {"Carburton Lodges", "Clumber Lake", "Site of Clumber House"} <= held
     assert "History Walk" not in held  # a walk isn't a place
     assert len(data["distribution"]) == 9 and len(model["encoding"]) == 2
+
+
+def test_a_building_says_where_its_own_model_is(made):
+    for name, file in (("chapel", "buildings.glb"), ("former-clumber-house", "former-buildings.glb")):
+        _, about, model = made["things"][name]["schema_org"]["@graph"]
+        assert model["@type"] == "3DModel" and model["@id"] == about["subjectOf"]["@id"]
+        assert model["isPartOf"]["@id"] == "https://openheritage.uk/place/clumber-park#model"
+        assert [one["contentUrl"].rsplit("/", 1)[1] for one in model["encoding"]] == [file]
+    assert len(made["things"]["cedar-avenue"]["schema_org"]["@graph"]) == 2  # trees, which aren't in those files
+
+
+def test_a_scan_keeps_its_own_licence_and_credit():
+    place = Place(PLACES / "devenish-monastic-site")
+    cross = next(b for b in place.buildings if b.id == "high-cross")
+    model = _model_of(place, about(place), cross, {"@id": "x#place", "url": "x"})
+    assert model["license"] == "https://creativecommons.org/licenses/by/4.0/" and "creator" not in model
+    assert model["creditText"].startswith("Devenish Island by Pete the Geek")
+    assert model["encoding"][0]["contentUrl"].endswith("/scans.glb") and model["encoding"][0]["license"].endswith("/sources")
 
 
 def test_the_sources_page_is_about_the_data(made):
@@ -98,5 +116,3 @@ def test_names_in_other_languages_say_which_language_they_are_in(clumber, monkey
     page = make_page(place, scene)
     found = pages(place, page)["place"]
     assert page["other_names"] == found["other_names"] == place.facts["properties"]["other_names"]
-    names = found["schema_org"]["@graph"][1]["alternateName"]
-    assert names[0] == {"@language": "cy", "@value": "Castell y Waun"} and len(names) == 3

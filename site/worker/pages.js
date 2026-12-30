@@ -5,9 +5,10 @@ import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, belongs, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
 import { LOGOS } from './logos.js';
+import { OPENCOMMONS, inHead, listPage, placePage, wikipedia } from './schema-org.js';
 import { nearest, search } from './search.js';
 import { cropped } from './small-map.js';
-import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox, shared } from './layout.js';
+import { SITE, about, breadcrumb, escaped, githubLink, jsonLink, layout, link, photoOf, position, searchBox, shared } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -91,9 +92,17 @@ const rows = (places, shown, without, aged) =>
 function paged(places, url, shown, without, aged) {
   return inPages(places, url, (some) => rows(some, shown, without, aged));
 }
+const whichPage = (some, url) => {
+  const pages = Math.max(1, Math.ceil(some.length / PAGE));
+  return [Math.min(pages, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1)), pages];
+};
+// The same part of a list of places, for schema-org.js.
+const shownOf = (places, url) => {
+  const before = (whichPage(places, url)[0] - 1) * PAGE;
+  return { items: places.slice(before, before + PAGE).map((p) => [placeUrl(p), p.name]), total: places.length, before };
+};
 function inPages(places, url, list) {
-  const pages = Math.max(1, Math.ceil(places.length / PAGE)),
-    page = Math.min(pages, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
+  const [page, pages] = whichPage(places, url);
   const to = (n, rel, words) => {
     const query = new URLSearchParams(url.searchParams);
     n > 1 ? query.set('page', n) : query.delete('page');
@@ -107,9 +116,6 @@ function inPages(places, url, list) {
       : '';
   return list(places.slice((page - 1) * PAGE, page * PAGE)) + turn;
 }
-
-const jsonLd = (value) =>
-  `<script type="application/ld+json">${inScript({ '@context': 'https://schema.org', ...value })}</script>`;
 
 // Places with a model, and the pictures of those that have one in site/public/img/places/, whose ids are in `pictures`.
 const models = (places, pictures) => `<ul class="modelled">
@@ -189,19 +195,14 @@ export function home(all, bar, picked, pictures) {
 </div>`;
   const head =
     about('/', TITLE, description, '/places.geojson') +
-    jsonLd({
+    inHead({
       '@type': 'WebSite',
       '@id': `${SITE}/#website`,
       name: 'OpenHeritage',
       url: `${SITE}/`,
       description,
       inLanguage: 'en-GB',
-      publisher: {
-        '@type': 'Organization',
-        '@id': 'https://opencommons.uk/#organisation',
-        name: 'OpenCommons',
-        url: 'https://opencommons.uk/',
-      },
+      publisher: OPENCOMMONS,
     });
   return layout({ title: TITLE, description, head, bar, main, home: true });
 }
@@ -214,7 +215,9 @@ export function inThreeD(all, bar, url, shown) {
   const main = `<h1>${title}</h1>
 <p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
 ${paged(modelled, url, shown, '3d')}`;
-  const head = about('/places/3d', title, description, '/places.geojson');
+  const head =
+    about('/places/3d', title, description, '/places.geojson') +
+    listPage({ path: '/places/3d', name: title, description, ...shownOf(modelled, url) });
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
@@ -347,7 +350,9 @@ export function organisations(all, bar) {
   const main = `<h1>${title}</h1>
 ${lists.join('\n')}
 ${jsonLink('/organisations.json')}`;
-  const head = about('/organisations', title, description, '/organisations.json');
+  const items = [...all.organisations].sort((a, b) => byName(a.name, b.name)).map((o) => [`/organisation/${o.id}`, o.name]);
+  const head =
+    about('/organisations', title, description, '/organisations.json') + listPage({ path: '/organisations', name: title, description, items });
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
@@ -361,7 +366,9 @@ export function nations(all, bar) {
   ].filter(([, some]) => some.length);
   const main = `<h1>${title}</h1>
 ${lists.map(([name, some]) => `<h2>${name}</h2>\n  ${nationList(some)}`).join('\n')}`;
-  return layout({ title: `${title} - OpenHeritage`, description, head: about('/nations', title, description), bar, main });
+  const items = lists.flatMap(([, some]) => some).map((n) => [`/nation/${n.id}`, n.name]);
+  const head = about('/nations', title, description) + listPage({ path: '/nations', name: title, description, items });
+  return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
 // Every tag, in order of name, and the bigger the more places have it. The biggest has hundreds of times as many as the smallest, so
@@ -378,7 +385,9 @@ export function tags(all, bar) {
 ${all.tags.map((t) => `<li style="--size:${(Math.log(t.places) / most).toFixed(2)}"><a href="/tag/${t.id}" title="${many(t.places)}">${escaped(tagName(t.name))}</a></li>`).join('\n')}
 </ul>
 ${jsonLink('/tags.json')}`;
-  return layout({ title: `${title} - OpenHeritage`, description, head: about('/tags', title, description, '/tags.json'), bar, main });
+  const items = all.tags.map((t) => [`/tag/${t.id}`, capital(tagName(t.name))]);
+  const head = about('/tags', title, description, '/tags.json') + listPage({ path: '/tags', name: title, description, items });
+  return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
 // The ways to sort the places of a nation, an organisation or a tag. They are in order of name already, and stay so among equals.
@@ -462,7 +471,8 @@ ${it.description ? `<p>${escaped(it.description)}</p>` : ''}`;
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}${kind === 'nation' ? `. <a href="${onMap}">See them on the map</a>` : ''}</p>
 ${showing.length > 1 ? sortForm : ''}
 </div>`;
-  const list = `${paged([...showing].sort(SORTS[sort][1]), url, shown, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
+  const inOrder = [...showing].sort(SORTS[sort][1]);
+  const list = `${paged(inOrder, url, shown, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${jsonLink(`${path}.json`)}`;
   // An organisation has a column beside its list, which on a phone goes between its name and the list.
   const beside = () => {
@@ -493,7 +503,9 @@ ${list}`
   return layout({
     title: `${name} - OpenHeritage`,
     description,
-    head: about(path, name, description, `${path}.json`, shared(all, shown?.files, ...pictured)),
+    head:
+      about(path, name, description, `${path}.json`, shared(all, shown?.files, ...pictured)) +
+      listPage({ path, name, description, trail: [trail], ...shownOf(inOrder, url), of: [kind, it] }),
     bar,
     main,
   });
@@ -502,10 +514,7 @@ ${list}`
 // An entry in an official list, and what kind it is, because a house and its park can have one each.
 const listing = (entry) =>
   `${entry.url ? link(entry.url, written(entry)) : escaped(written(entry))}${entry.type ? ` (${entry.type})` : ''}`;
-const wikipediaLink = (page) => {
-  const [, lang, title] = page.match(/^([a-z-]+):(.+)$/) || [null, 'en', page];
-  return link(`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`, 'Wikipedia');
-};
+const wikipediaLink = (page) => link(wikipedia(page), 'Wikipedia');
 
 const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 // A place's page on an official website, with the icon of the organisation whose site it is. site/public/js/main.js does the same on the map.
@@ -531,29 +540,6 @@ const gallery = ({ id, photos }, files) => {
 <script type="module" src="${versioned('/js/photos.js')}"></script>`
     : '';
 };
-// Who took a photo and who has the copyright, as far as we know. pipeline/pages.py does the same.
-const NO_COPYRIGHT = { 'CC0-1.0': 'No rights reserved (CC0)', 'LicenseRef-public-domain': 'Public domain' };
-const ORGANISATION = /\b(Archive|Co\.|Government|Journal|Library)(?!\w)/;
-const credit = ({ creator, license }) => {
-  const known = creator && creator !== 'Unknown',
-    copyrightNotice = NO_COPYRIGHT[license] || (known && `© ${creator}`);
-  return {
-    ...(known && { creditText: creator, creator: { '@type': ORGANISATION.test(creator) ? 'Organization' : 'Person', name: creator } }),
-    ...(copyrightNotice && { copyrightNotice }),
-  };
-};
-// The same for search engines, which show who to credit.
-const images = ({ id, photos }) =>
-  photos.map((p) => ({
-    '@type': 'ImageObject',
-    contentUrl: SITE + photoOf(id, p.id),
-    name: p.title,
-    width: p.width,
-    height: p.height,
-    ...(licence(p.license, () => 1)[0] === 1 && { license: licence(p.license, (url) => url)[0] }),
-    acquireLicensePage: p.url,
-    ...credit(p),
-  }));
 
 // A small map of where a place is, which site/public/js/place-map.js draws. Without it there is nothing to see. It has the same
 // attributes as on the other OpenCommons sites, which opencommons.uk/standards describes. A position that is only approximate has no
@@ -631,7 +617,8 @@ export function facts(all, bar, place, shown) {
   const files = shown.files || '';
   const names = otherNames(place);
   const path = placeUrl(place);
-  const main = `${breadcrumb([[nationOf(place), place.country]])}
+  const trail = [[nationOf(place), place.country]];
+  const main = `${breadcrumb(trail)}
 <h1>${escaped(place.name)}</h1>
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
@@ -651,17 +638,7 @@ ${nearby(all, place, shown)}`;
     about(path, place.name, place.description, `${path}.json`, shared(all, files, [place.id, place.name])) +
     position(geo) +
     MAP_HEAD +
-    jsonLd({
-      '@type': 'LandmarksOrHistoricalBuildings',
-      '@id': `${SITE}${path}#place`,
-      name: place.name,
-      ...(names.length && { alternateName: names.map(([lang, name]) => ({ '@language': lang, '@value': name })) }),
-      description: place.description,
-      url: SITE + path,
-      ...(place.photos.length && { image: images(place) }),
-      ...(place.websites && { sameAs: place.websites }),
-      geo: { '@type': 'GeoCoordinates', ...geo },
-    });
+    placePage(all, place, trail);
   return layout({ title: `${place.name} - OpenHeritage`, description: place.description, head, bar, main });
 }
 

@@ -6,7 +6,8 @@ import listSchema from '../../schemas/places.schema.json' with { type: 'json' };
 import published from '../../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { hasOwn, idFrom, listed, otherNames } from './list.js';
-import { OPEN_CODE, REPOSITORY as GIT, SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
+import { OPEN_CODE, REPOSITORY as GIT, SITE, about, block, escaped, layout, link, schema } from './layout.js';
+import { OPENCOMMONS, inHead } from './schema-org.js';
 import { LAST_READ } from './sources.js';
 
 const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
@@ -288,7 +289,6 @@ ${reference}
 
   const download = (path, encodingFormat) => ({ '@type': 'DataDownload', contentUrl: SITE + path, encodingFormat });
   const dataset = {
-    '@context': 'https://schema.org',
     '@type': 'Dataset',
     '@id': `${SITE}/data#places`,
     name: 'UK heritage places',
@@ -298,16 +298,11 @@ ${reference}
     creditText: all.terms.attribution,
     isAccessibleForFree: true,
     ...(at && { dateModified: at.toISOString().slice(0, 10) }),
-    creator: {
-      '@type': 'Organization',
-      '@id': 'https://opencommons.uk/#organisation',
-      name: 'OpenCommons',
-      url: 'https://opencommons.uk/',
-    },
+    creator: OPENCOMMONS,
     distribution: [download('/places.csv', 'text/csv'), download('/places.geojson', 'application/geo+json')],
   };
   const head = `${about('/data', title, description)}
 <link rel="service-desc" type="application/json" href="/openapi.json" title="OpenAPI" />
-<script type="application/ld+json">${inScript(dataset)}</script>`;
+${inHead(dataset)}`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
