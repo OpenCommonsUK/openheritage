@@ -142,12 +142,15 @@ async function listed(request, env, url) {
     });
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
-  const [, kind, id, ending] = path.match(/^\/(nation|organisation|tag)\/([a-z0-9-]+)(\.json)?$/) || [];
+  const [, county, inCounty] = path.match(/^\/nation\/([a-z0-9-]+\/[a-z0-9-]+)(\.json)?$/) || [];
+  const [, kind, id, ending] = county
+    ? [path, 'county', county, inCounty]
+    : path.match(/^\/(nation|organisation|tag)\/([a-z0-9-]+)(\.json)?$/) || [];
   if (!kind && !PAGES.has(path)) return missing(env, url);
   const all = await lists(env);
   if (!all) return missing(env, url);
   if (path === '/places.svg') {
-    const shown = within(all.places, url.searchParams); // ?organisation= and ?nation=, as on the map itself
+    const shown = within(all.places, url.searchParams); // ?organisation=, ?nation= and ?county=, as on the map itself
     const map = shown.length && shown.length < all.places.length ? smallMap(shown, cropped(shown)) : smallMap(all.places);
     return new Response(map, { headers: { 'content-type': 'image/svg+xml', 'cache-control': MINUTES } });
   }

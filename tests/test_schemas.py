@@ -16,6 +16,8 @@ FOLLOWS = {
     "/sources.json": "sources",
     "/nation/wales.json": "nation",
     "/nation/northern-ireland.json": "nation",
+    "/nation/england/nottinghamshire.json": "county",
+    "/nation/northern-ireland/newry-mourne-and-down.json": "county",
     "/organisation/cadw.json": "organisation",
     "/organisation/national-trust.json": "organisation",
     "/tags.json": "tags",

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openheritage.uk/schema/nation.json",
   "title": "Published nation",
-  "description": "openheritage.uk/nation/<id>.json: the places in one nation.",
+  "description": "openheritage.uk/nation/<id>.json: the places in one nation, and its counties.",
   "type": "object",
   "properties": {
     "$schema": {
@@ -35,6 +35,22 @@
     "attribution": {
       "$ref": "common.json#/$defs/attribution"
     },
+    "counties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "repository/common.json#/$defs/slug"},
+          "name": {"type": "string"},
+          "count": {"type": "integer", "minimum": 1, "description": "How many places there are."},
+          "url": {"$ref": "common.json#/$defs/url"},
+          "json_url": {"$ref": "common.json#/$defs/json_url"}
+        },
+        "required": ["id", "name", "count", "url", "json_url"],
+        "additionalProperties": false
+      },
+      "description": "The counties and other council areas that have places, in order of name. There are none outside the UK."
+    },
     "places": {
       "type": "array",
       "items": {"$ref": "common.json#/$defs/listed_place"},
@@ -47,6 +63,7 @@
     "count",
     "url",
     "json_url",
+    "counties",
     "places",
     "licence",
     "licence_url",

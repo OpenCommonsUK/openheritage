@@ -17,7 +17,9 @@ export const hasOwn = (place) => place.modelled && !place.model_in;
 export const drawn = new WeakMap(); // what the first kind are there, with what is searched for
 // The bigger place that each one is drawn in or part of, for those that have one, and how to say so round a link to it.
 export const belongs = new WeakMap();
-export const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
+export const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// A county, or whatever area the council covers there, is known by its nation as well, as its address is: england/nottinghamshire.
+export const countyOf = (place) => place.council && `${slugOf(place.country)}/${slugOf(place.council)}`;
 
 // Nothing if the lists haven't been published.
 export async function lists(env) {
@@ -59,6 +61,14 @@ export async function lists(env) {
   });
   const nations = new Map();
   for (const { country } of places) nations.set(country, (nations.get(country) || 0) + 1);
+  const counties = new Map();
+  for (const place of places) {
+    const key = countyOf(place);
+    if (!key) continue; // a rock at sea, or an island outside the UK
+    const nation = { id: slugOf(place.country), name: place.country };
+    if (!counties.has(key)) counties.set(key, { id: slugOf(place.council), key, name: place.council, nation, places: 0 });
+    counties.get(key).places++;
+  }
   const tags = new Map();
   for (const tag of places.flatMap((place) => place.tags || [])) tags.set(tag, (tags.get(tag) || 0) + 1);
   const { licence, licence_url, attribution } = found;
@@ -72,6 +82,7 @@ export async function lists(env) {
     shared: shared || {},
     things: things.sort((a, b) => byName(a.name, b.name)),
     nations: [...nations].map(([name, count]) => ({ id: slugOf(name), name, places: count })).sort((a, b) => b.places - a.places),
+    counties: [...counties.values()].sort((a, b) => byName(a.name, b.name)),
     organisations: [...bodies.organisations].sort((a, b) => b.places - a.places),
     tags: [...tags].map(([name, count]) => ({ id: tagId(name), name, places: count })).sort((a, b) => byName(a.name, b.name)),
     terms: { licence, licence_url, attribution },
@@ -84,13 +95,26 @@ async function contents(object) {
 }
 
 export const inNation = (id) => (place) => slugOf(place.country) === id;
+export const inCounty = (key) => (place) => countyOf(place) === key;
 export const lookedAfterBy = (id) => (place) => place.organisations.includes(id);
-// Only the places in the nation and of the organisation that an address asks for, or all of them if it asks for neither.
+// Only the places in the nation, its county and of the organisation that an address asks for, or all of them if it asks for none.
 export const within = (places, asked) => {
-  const [nation, organisation] = [asked.get('nation'), asked.get('organisation')];
-  return places.filter((p) => (!nation || inNation(nation)(p)) && (!organisation || lookedAfterBy(organisation)(p)));
+  const [nation, county, organisation] = ['nation', 'county', 'organisation'].map((name) => asked.get(name));
+  return places.filter(
+    (p) =>
+      (!nation || inNation(nation)(p)) &&
+      (!county || inCounty(`${nation}/${county}`)(p)) &&
+      (!organisation || lookedAfterBy(organisation)(p)),
+  );
 };
 export const tagged = (id) => (place) => !!place.tags?.some((tag) => tagId(tag) === id);
+
+// The kinds of list that have a page: which places are in one, and where it is. Each is found by its id, or a county by its key.
+export const IN = { nation: inNation, county: inCounty, organisation: lookedAfterBy, tag: tagged };
+export const groupsOf = (all, kind) => ({ nation: all.nations, county: all.counties, organisation: all.organisations, tag: all.tags })[kind];
+export const findGroup = (all, kind, id) => groupsOf(all, kind).find((g) => (g.key || g.id) === id);
+export const pathOf = (kind, { id, key }) => (kind === 'county' ? `/nation/${key}` : `/${kind}/${id}`);
+
 export const otherNames = (place) =>
   Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((n) => [lang, n]));
 
@@ -120,9 +144,9 @@ const pairs = (text) => {
   return new Set(Array.from({ length: padded.length - 1 }, (_, i) => padded.slice(i, i + 2)));
 };
 
-// What somebody may have wanted from an address that has nothing at it: the nations, organisations, tags and places that are named in it
+// What somebody may have wanted from an address that has nothing at it: the nations, counties, organisations, tags and places that are named in it
 // or have almost the same name, best first. The words in the middle of our own addresses are left out.
-export function near({ places, nations, organisations, tags }, path, most) {
+export function near({ places, nations, counties, organisations, tags }, path, most) {
   const parts = path
     .slice(0, 200)
     .split('/')
@@ -137,7 +161,7 @@ export function near({ places, nations, organisations, tags }, path, most) {
     }
     return Math.max(0, ...parts.flatMap((part) => spelt.get(one).map(([name, has]) => alike(part, name, has))));
   };
-  return [...nations, ...organisations, ...tags, ...places]
+  return [...nations, ...counties, ...organisations, ...tags, ...places]
     .map((one) => [scored(one), one])
     .filter(([score]) => score >= SIMILAR)
     .sort((a, b) => b[0] - a[0])

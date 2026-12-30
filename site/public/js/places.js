@@ -30,7 +30,7 @@ const WHOLE = [
   [-8.7, 49.15], // with Jersey
   [2, 60.9],
 ];
-const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
+const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); // as in site/worker/list.js
 const $ = (id) => document.getElementById(id);
 const el = (tag, props, ...kids) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -262,7 +262,8 @@ function fill() {
       $('every').replaceChildren(...[...page.getElementById('every').childNodes].map((n) => document.importNode(n, true)));
     }
     form = $('filters');
-    form.addEventListener('change', () => {
+    form.addEventListener('change', (e) => {
+      if (e.target.name === 'nation') offerCounty(null); // the one that was chosen is in another nation
       popup?.remove();
       refresh();
       remember();
@@ -294,6 +295,7 @@ export async function showPlaces(go) {
     form.elements[name].value = asked.get(name) || '';
     if (form.elements[name].selectedIndex < 0) form.elements[name].value = ''; // there isn't one like that
   }
+  offerCounty(asked.get('county'));
   refresh();
   const one = placeOf(asked.get('place'));
   if (one) {
@@ -307,15 +309,28 @@ export function hidePlaces() {
   // Everything is on the map again, whatever was chosen in the panel
   form?.reset();
   if (form) for (const menu of [form.elements.nation, form.elements.organisation]) menu.value = '';
+  offerCounty(null);
   refresh();
 }
 
-const picked = (name) => form?.elements[name].value;
+// A county's own page links to the map of it. Only then is there a menu for it, to go back to the whole nation.
+function offerCounty(id) {
+  form?.elements.county?.remove();
+  const one = id && places.find((p) => p.council && slugOf(p.country) === picked('nation') && slugOf(p.council) === id);
+  if (!one) return;
+  const options = [new Option(`All of ${one.country}`, ''), new Option(one.council, id, true, true)];
+  const menu = el('select', { name: 'county', autocomplete: 'off' }, ...options);
+  menu.setAttribute('aria-label', 'County');
+  form.elements.nation.after(menu);
+}
+
+const picked = (name) => form?.elements[name]?.value;
 const narrowed = () => picked('nation') || picked('organisation');
 const wanted = () =>
   places.filter(
     (p) =>
       (!picked('nation') || slugOf(p.country) === picked('nation')) &&
+      (!picked('county') || slugOf(p.council || '') === picked('county')) &&
       (!picked('organisation') || p.organisations.includes(picked('organisation'))),
   );
 
@@ -360,7 +375,7 @@ function fitting(box, on = map, pad = room) {
 // Keeps what is shown in the address, so that it can be sent to somebody.
 function remember(place) {
   if (location.pathname !== EVERY) return;
-  const said = { nation: picked('nation'), organisation: picked('organisation'), place },
+  const said = { nation: picked('nation'), county: picked('county'), organisation: picked('organisation'), place },
     query = new URLSearchParams(Object.entries(said).filter(([, v]) => v));
   history.replaceState(null, '', (query.size ? `?${query}` : EVERY) + location.hash); // main.js keeps the camera after the #
 }

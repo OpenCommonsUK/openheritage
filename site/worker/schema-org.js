@@ -124,6 +124,15 @@ const images = ({ id, photos }) =>
 const placeUrl = (place) => `${SITE}/place/${place.id}`;
 const named = (place) => ({ '@type': typesOf(place), '@id': `${placeUrl(place)}#place`, name: place.name, url: placeUrl(place) });
 const nation = ({ id, name }) => ({ '@type': 'AdministrativeArea', '@id': `${SITE}/nation/${id}#nation`, name, url: `${SITE}/nation/${id}` });
+const county = ({ id, name, nation: whole }) => {
+  const url = `${SITE}/nation/${whole.id}/${id}`;
+  return { '@type': 'AdministrativeArea', '@id': `${url}#county`, name, url, containedInPlace: nation(whole) };
+};
+// The smallest area that we know a place is in
+const areaOf = ({ council, country }) => {
+  const whole = { id: slugOf(country), name: country };
+  return council ? county({ id: slugOf(council), name: council, nation: whole }) : nation(whole);
+};
 
 // All that the list says about a place.
 export function aboutPlace(all, place) {
@@ -139,7 +148,7 @@ export function aboutPlace(all, place) {
     geo: { '@type': 'GeoCoordinates', latitude, longitude },
     address: tidy({ '@type': 'PostalAddress', addressRegion: place.council, addressCountry: CODES[place.country] || 'GB' }),
     hasMap: place.modelled ? placeUrl(place) : `${SITE}/places?place=${place.id}`,
-    containedInPlace: [whole && named(whole), nation({ id: slugOf(place.country), name: place.country })].filter(Boolean),
+    containedInPlace: [whole && named(whole), areaOf(place)].filter(Boolean),
     sameAs: [...(place.websites || []), place.wikipedia && wikipedia(place.wikipedia), ...found.map(({ url }) => url)].filter(Boolean),
     identifier: listed(place).map(({ scheme, id, url }) => ({ '@type': 'PropertyValue', propertyID: LISTS[scheme], value: id, ...(url && { url }) })),
     keywords: (place.tags || []).map(tagName),
@@ -231,9 +240,9 @@ export const placePage = (all, place, trail) => {
 };
 
 // A page that is a list. `items` are the names and paths of what this page of it shows, `total` is how many there are on all of its
-// pages, and `before` how many are on those before it. `of` is the kind and the nation or organisation that the page is about.
+// pages, and `before` how many are on those before it. `of` is the kind and the nation, county or organisation that the page is about.
 export function listPage({ path, name, description, trail, items, total = items.length, before = 0, of: [kind, it] = [] }) {
-  const about = { nation, organisation: aboutOrganisation }[kind]?.(it);
+  const about = { nation, county, organisation: aboutOrganisation }[kind]?.(it);
   const list = {
     '@type': 'ItemList',
     numberOfItems: total,

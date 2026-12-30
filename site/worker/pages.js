@@ -1,9 +1,9 @@
-// The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
+// The pages of words: the front page, search, a nation, a county, an organisation, the tags, a place with no 3D model yet, and the map of them all.
 import { licence } from '../public/js/credits.js';
 import { onMapOf } from '../public/js/guide.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
-import { PAGE, belongs, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
+import { IN, PAGE, belongs, byName, countyOf, findGroup, groupsOf, idFrom, listed, near, otherNames, pathOf, slugOf, written } from './list.js';
 import { LOGOS } from './logos.js';
 import { OPENCOMMONS, inHead, listPage, placePage, wikipedia } from './schema-org.js';
 import { nearest, search } from './search.js';
@@ -13,6 +13,11 @@ import { SITE, about, breadcrumb, escaped, githubLink, jsonLink, layout, link, p
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
 const nationOf = (place) => `/nation/${slugOf(place.country)}`;
+// Links to the lists that a place is in: its county and nation, and whoever looks after it.
+const countyLink = (place) => place.council && link(`/nation/${countyOf(place)}`, place.council);
+const nationLink = (place) => link(nationOf(place), place.country);
+const whereLinks = (place) => [countyLink(place), nationLink(place)].filter(Boolean).join(', ');
+const whoLinks = (place) => place.organisations.map((id, i) => link(`/organisation/${id}`, place.operator[i])).join(', ');
 const placeUrl = (place) => `/place/${place.id}`;
 const placeLink = (place) =>
   `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
@@ -53,17 +58,17 @@ const thumbnail = (place, shown) => {
 
 const NO_PICTURE = '<span class="thumbnail"></span>'; // keeps the names in line where other places in the list have one
 
-// `without` is what the whole page is about, so it isn't said again for each place. `aged` says how old each one is.
+// `without` has the kinds of list that the whole page is about, so they aren't said again for each place. `aged` says how old each one is.
 const row = (place, picture, without, aged, away) => {
   const names = inOthers(place);
-  const where = [place.council, !['nation', 'both'].includes(without) && place.country].filter(Boolean).join(', ');
+  const where = without.includes('county') ? '' : without.includes('nation') ? countyLink(place) : whereLinks(place);
   const said = [
     away,
     aged && (place.period || UNDATED),
     where,
-    !['organisation', 'both'].includes(without) && place.operator.join(', '),
+    !without.includes('organisation') && whoLinks(place),
   ];
-  const beside = (names && ` <span class="muted">${names}</span>`) + (place.modelled && without !== '3d' ? ` ${BADGE}` : '');
+  const beside = (names && ` <span class="muted">${names}</span>`) + (place.modelled && !without.includes('3d') ? ` ${BADGE}` : '');
   return `<li>${picture}
   ${entry(placeLink(place), place.description, said, belonging(place), beside)}
 </li>`;
@@ -75,9 +80,9 @@ const linkIn = ({ place: bigger, words }, attributes = ' data-no-prefetch') => {
   return `${before}<a href="${placeUrl(bigger)}"${bigger.modelled ? attributes : ''}>${name}</a>${after}`;
 };
 // The words of anything in a list, in the one order that every list has: its name, what it is, the facts, and whose map it is on.
-// `name`, `whole` and what goes `beside` the name are HTML already.
+// All but the description are HTML already.
 const entry = (name, description, facts, whole, beside = '') => {
-  const said = facts.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`).join('');
+  const said = facts.filter(Boolean).map((one) => `<span>${one}</span>`).join('');
   return `<div><b>${name}</b>${beside}${description && `<p>${escaped(description)}</p>`}${said && `<p class="muted said">${said}</p>`}${whole && `<p class="muted whole">${whole}</p>`}</div>`;
 };
 const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
@@ -88,7 +93,7 @@ const withPictures = (some, pictures, line) => {
   const lines = some.map((one, i) => line(one, any ? pictures[i] || NO_PICTURE : ''));
   return `<ul class="places${any ? ' with-thumbnails' : ''}">\n${lines.join('\n')}\n</ul>`;
 };
-const rows = (places, shown, without, aged) =>
+const rows = (places, shown, without = [], aged = false) =>
   withPictures(places, places.map((place) => thumbnail(place, shown)), (place, picture) => row(place, picture, without, aged));
 
 // The part of a list that is on this page, and links to the pages on either side.
@@ -126,7 +131,7 @@ const models = (places, pictures) => `<ul class="modelled">
       .map(
         (p) => `<li>
       ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
-      ${entry(placeLink(p), p.description, [[p.council, p.country].filter(Boolean).join(', '), p.operator.join(', ')], belonging(p))}
+      ${entry(placeLink(p), p.description, [whereLinks(p), whoLinks(p)], belonging(p))}
     </li>`,
       )
       .join('\n    ')}
@@ -217,7 +222,7 @@ export function inThreeD(all, bar, url, shown) {
   const description = `${many(modelled.length)} across the UK with a 3D model, and what each one is.`;
   const main = `<h1>${title}</h1>
 <p>${many(modelled.length)}. <a href="/places">See every place on the map</a></p>
-${paged(modelled, url, shown, '3d')}`;
+${paged(modelled, url, shown, ['3d'])}`;
   const head =
     about('/places/3d', title, description, '/places.geojson') +
     listPage({ path: '/places/3d', name: title, description, ...shownOf(modelled, url) });
@@ -228,7 +233,7 @@ ${paged(modelled, url, shown, '3d')}`;
 const thingRow = ({ id, name, kind, date, former, description, place }, picture, miles) => {
   const said = [former && `${former}.`, description].filter(Boolean).join(' ') || (kind === 'walk' ? 'A walk, drawn on the map.' : '');
   return `<li>${picture}
-  ${entry(`<a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a>`, said, [miles != null && far(miles), date], linkIn({ place, words: onMapOf(place.name) }))}
+  ${entry(`<a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a>`, said, [miles != null && far(miles), date && escaped(date)], linkIn({ place, words: onMapOf(place.name) }))}
 </li>`;
 };
 
@@ -262,11 +267,11 @@ export async function results(all, bar, url, shown) {
         ? `Nothing matches, and we don't know where “${escaped(unknown)}” is. Try a full postcode, a council or one of the places here.`
         : 'Nothing matches. Try fewer words, or part of a name.';
   const offered = groups
-    .map(([kind, one]) => `${link(`/${kind}/${one.id}`, kind === 'tag' ? capital(tagName(one.name)) : one.name)} <span class="muted">${count(one.places)}</span>`)
+    .map(([kind, one]) => `${link(pathOf(kind, one), kind === 'tag' ? capital(tagName(one.name)) : one.name)} <span class="muted">${count(one.places)}</span>`)
     .join(', ');
   const list = (some) =>
     withPictures(some, some.map(({ one }) => (one.place ? '' : thumbnail(one, shown))), ({ one, miles }, picture) =>
-      one.place ? thingRow(one, picture, miles) : row(one, picture, null, false, miles != null && far(miles)),
+      one.place ? thingRow(one, picture, miles) : row(one, picture, [], false, miles != null && far(miles)),
     );
   const main = `<h1>Search</h1>
 ${searchBox(FIND, query)}
@@ -299,8 +304,8 @@ export function notFound(all, bar, url, picked, shown) {
   const groups = guesses
     .filter((one) => !places.includes(one))
     .map((one) => {
-      const kind = all.nations.includes(one) ? 'nation' : all.tags.includes(one) ? 'tag' : 'organisation';
-      return `<li><div><b>${link(`/${kind}/${one.id}`, kind === 'tag' ? capital(tagName(one.name)) : one.name)}</b><p>${many(one.places)}</p></div></li>`;
+      const kind = ['nation', 'county', 'tag', 'organisation'].find((k) => groupsOf(all, k).includes(one));
+      return `<li><div><b>${link(pathOf(kind, one), kind === 'tag' ? capital(tagName(one.name)) : one.name)}</b><p>${many(one.places)}</p></div></li>`;
     });
   const offered = guesses.length
     ? `<h2>Were you looking for…</h2>
@@ -393,7 +398,7 @@ ${jsonLink('/tags.json')}`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
-// The ways to sort the places of a nation, an organisation or a tag. They are in order of name already, and stay so among equals.
+// The ways to sort the places of a nation, a county, an organisation or a tag. They are in order of name already, and stay so among equals.
 const AGES = ['Prehistoric', 'Roman', 'Early medieval', 'Medieval', 'Tudor and Stuart', 'Georgian', 'Victorian', '20th century'];
 const UNDATED = 'Undated'; // mostly coast and countryside, which go last whichever way round the ages are
 const byAge = (way) => (a, b) => !a.period - !b.period || way * (AGES.indexOf(a.period) - AGES.indexOf(b.period));
@@ -405,27 +410,39 @@ const SORTS = {
   '3d': ['3D models first', (a, b) => b.modelled - a.modelled],
 };
 
-// A nation, an organisation or a tag, whichever `kind` says, with the places in it. A nation can be narrowed down by organisation, and
-// the others by nation.
+// The counties of a nation, closed because England has more than a hundred and its places come after them.
+const countyList = (some) =>
+  some.length
+    ? `<details class="counties">
+<summary>${count(some.length)} ${some.length === 1 ? 'county or council area' : 'counties and council areas'}</summary>
+<ul>
+${some.map((c) => `<li>${link(pathOf('county', c), c.name)} <span class="muted">${count(c.places)}</span></li>`).join('\n')}
+</ul>
+</details>`
+    : '';
+
+// A nation, a county, an organisation or a tag, whichever `kind` says, with the places in it. A nation or a county can be narrowed down
+// by organisation, and the others by nation. `id` is a county's key.
 export function group(all, bar, url, kind, id, shown) {
-  const groups = { nation: all.nations, organisation: all.organisations, tag: all.tags }[kind];
-  const [others, other] = kind === 'nation' ? [all.organisations, 'organisation'] : [all.nations, 'nation'];
-  const it = groups.find((g) => g.id === id);
+  const it = findGroup(all, kind, id);
   if (!it) return null;
+  const area = kind === 'nation' || kind === 'county';
+  const other = area ? 'organisation' : 'nation';
   const name = kind === 'tag' ? capital(tagName(it.name)) : it.name;
-  const tests = { nation: inNation, organisation: lookedAfterBy, tag: tagged };
-  const every = all.places.filter(tests[kind](id));
-  const parts = others
-    .map((o) => ({ ...o, places: every.filter(tests[other](o.id)) }))
+  const every = all.places.filter(IN[kind](id));
+  const parts = groupsOf(all, other)
+    .map((o) => ({ ...o, places: every.filter(IN[other](o.id)) }))
     .filter((o) => o.places.length)
     .sort((a, b) => b.places.length - a.places.length);
   const part = parts.find((o) => o.id === url.searchParams.get(other)); // anything else in the address is taken no notice of
   // For links to this page: the first place with a model, or else with a photograph
   const pictured = [...every].sort((a, b) => b.modelled - a.modelled).map((p) => [p.id, p.name]);
-  const path = `/${kind}/${id}`;
+  const path = pathOf(kind, it);
   const showing = part?.places || every;
   const offered = { oldest: 'period', newest: 'period', '3d': 'modelled' }; // only where a place here has one
-  const sorts = Object.keys(SORTS).filter((key) => !offered[key] || showing.some((p) => p[offered[key]]));
+  const sorts = Object.keys(SORTS).filter((key) =>
+    key === 'area' ? kind !== 'county' : !offered[key] || showing.some((p) => p[offered[key]]),
+  );
   const asked = url.searchParams.get('sort');
   const sort = sorts.includes(asked) ? asked : 'name';
   const to = (part, sort) => {
@@ -442,6 +459,7 @@ export function group(all, bar, url, kind, id, shown) {
   ];
   const description = {
     nation: `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`,
+    county: `${many(every.length)} in ${it.name}, ${it.nation?.name}, with what each one is and who looks after it.`,
     organisation: `${it.description ? `${it.description} ` : ''}${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
     tag: `${many(every.length)} tagged “${tagName(it.name)}”, with what each one is, where, and who looks after it.`,
   }[kind];
@@ -454,7 +472,7 @@ export function group(all, bar, url, kind, id, shown) {
         return siteIcon(site.toLowerCase()) + link(url, site);
       }),
   ].filter(Boolean);
-  const seen = new URLSearchParams({ [kind]: id, ...(part && { [other]: part.id }) });
+  const seen = new URLSearchParams({ ...(it.nation && { nation: it.nation.id }), [kind]: it.id, ...(part && { [other]: part.id }) });
   const sortForm = `<form class="sort" action="${path}">
 ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <label for="sort">Sort by</label>
@@ -462,20 +480,26 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const trail = { nation: ['/nations', 'Nations and islands'], organisation: ['/organisations', 'Organisations'], tag: ['/tags', 'Tags'] }[kind];
+  const nations = ['/nations', 'Nations and islands'];
+  const trail = {
+    nation: [nations],
+    county: [nations, [`/nation/${it.nation?.id}`, it.nation?.name]],
+    organisation: [['/organisations', 'Organisations']],
+    tag: [['/tags', 'Tags']],
+  }[kind];
   const title = `<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
 ${it.description ? `<p>${escaped(it.description)}</p>` : ''}`;
   const onMap = `/places?${escaped(seen)}`;
   const narrower =
     parts.length > 1
-      ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}${named.length < parts.length ? '<a href="/organisations">All organisations</a>' : ''}</nav>`
+      ? `<nav class="choices" aria-label="${area ? 'Organisations' : 'Nations'}">${choices.join('')}${named.length < parts.length ? '<a href="/organisations">All organisations</a>' : ''}</nav>`
       : '';
   const counted = `<div class="count">
-<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}${kind === 'nation' ? `. <a href="${onMap}">See them on the map</a>` : ''}</p>
+<p>${many(showing.length)}${part ? (area ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}${area ? `. <a href="${onMap}">See ${showing.length > 1 ? 'them' : 'it'} on the map</a>` : ''}</p>
 ${showing.length > 1 ? sortForm : ''}
 </div>`;
   const inOrder = [...showing].sort(SORTS[sort][1]);
-  const list = `${paged(inOrder, url, shown, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
+  const list = `${paged(inOrder, url, shown, [kind, part && other], sort === 'oldest' || sort === 'newest')}
 ${jsonLink(`${path}.json`)}`;
   // An organisation has a column beside its list, which on a phone goes between its name and the list.
   const beside = () => {
@@ -489,7 +513,7 @@ ${narrower}
 ${elsewhere.length ? `<ul class="elsewhere">${elsewhere.map((one) => `<li>${one}</li>`).join('')}</ul>` : ''}
 </aside>`;
   };
-  const main = `${breadcrumb([trail])}
+  const main = `${breadcrumb(trail)}
 ${
   kind === 'organisation' && showing.length
     ? `<div class="with-sidebar">
@@ -499,6 +523,7 @@ ${beside()}
 ${list}</div>
 </div>`
     : `${title}
+${kind === 'nation' ? countyList(all.counties.filter((c) => c.nation.id === id)) : ''}
 ${counted}
 ${narrower}
 ${list}`
@@ -508,7 +533,7 @@ ${list}`
     description,
     head:
       about(path, name, description, `${path}.json`, shared(all, shown?.files, ...pictured)) +
-      listPage({ path, name, description, trail: [trail], ...shownOf(inOrder, url), of: [kind, it] }),
+      listPage({ path, name, description, trail, ...shownOf(inOrder, url), of: [kind, it] }),
     bar,
     main,
   });
@@ -564,7 +589,7 @@ function known(all, place) {
   const [wikidata, osm] = ['wikidata', 'osm'].map((scheme) => idFrom(place, scheme));
   return [
     ['Looked after by', organisations.map((o) => `${icon(o.id)}${link(`/organisation/${o.id}`, o.name)}`).join('<br />')],
-    ['Where', [place.council && escaped(place.council), link(nationOf(place), place.country)].filter(Boolean).join(', ')],
+    ['Where', whereLinks(place)],
     ['Part of', whole && placeLink(whole)],
     ['Period', place.period && escaped(place.period)],
     ['Tags', place.tags && tagLinks(place.tags)],
@@ -610,7 +635,7 @@ const nearby = (all, place, shown) => {
   const some = nearest(all, place);
   if (!some.length) return '';
   const list = withPictures(some, some.map(({ one }) => thumbnail(one, shown)), ({ one, miles }, picture) =>
-    row(one, picture, null, false, closeBy(miles)),
+    row(one, picture, [], false, closeBy(miles)),
   );
   return `<h2>Nearby</h2>\n${list}`;
 };
@@ -620,7 +645,7 @@ export function facts(all, bar, place, shown) {
   const files = shown.files || '';
   const names = otherNames(place);
   const path = placeUrl(place);
-  const trail = [[nationOf(place), place.country]];
+  const trail = [[nationOf(place), place.country], ...(place.council ? [[`/nation/${countyOf(place)}`, place.council]] : [])];
   const main = `${breadcrumb(trail)}
 <h1>${escaped(place.name)}</h1>
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}

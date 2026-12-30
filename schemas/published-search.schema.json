@@ -104,7 +104,7 @@
       "items": {
         "type": "object",
         "properties": {
-          "kind": {"enum": ["nation", "organisation", "tag"]},
+          "kind": {"enum": ["nation", "county", "organisation", "tag"]},
           "id": {"type": "string"},
           "name": {"type": "string"},
           "count": {"type": "integer", "minimum": 0, "description": "How many places it has."},

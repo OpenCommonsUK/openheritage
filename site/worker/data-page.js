@@ -47,6 +47,7 @@ const SCHEMAS = {
   places: '/places.geojson',
   organisations: '/organisations.json',
   nation: '/nation/wales.json',
+  county: '/nation/wales/gwynedd.json',
   organisation: '/organisation/cadw.json',
   tags: '/tags.json',
   tag: '/tag/castle.json',
@@ -132,6 +133,7 @@ ${files([
 <p>If you only want some of them:</p>
 <dl class="facts">
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
+<dt>A county</dt><dd>${code('/nation/england/nottinghamshire.json')}. The file of each nation lists its <code>counties</code>, which are the areas that councils cover.</dd>
 <dt>An organisation</dt><dd>${code('/organisation/cadw.json')}. ${code('/organisations.json')} lists every organisation, with how many places it looks after.</dd>
 <dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
 <dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time, and 100 of the buildings, gardens and walks inside places. <code>next</code> is the address of the next ones. <code>/search.json?q=castles+near+york</code> gives the nearest first, and a postcode works too.</dd>
@@ -150,7 +152,7 @@ ${table(
 <p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>. The numbers in <code>area</code> are the columns <code>area_site</code>, <code>area_building</code> and <code>area_model</code>.</p></details>
 
 ${heading('place')}
-<p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
+<p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, county, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
 ${
   place
     ? `<p>A place with a 3D model has more files.</p>

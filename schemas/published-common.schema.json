@@ -114,7 +114,7 @@
       "required": ["name", "organisations", "country", "operator"]
     },
     "listed_place": {
-      "description": "One place, as it is in the lists for a nation, an organisation, a tag or a search.",
+      "description": "One place, as it is in the lists for a nation, a county, an organisation, a tag or a search.",
       "allOf": [{"$ref": "#/$defs/place_facts"}],
       "type": "object",
       "properties": {
