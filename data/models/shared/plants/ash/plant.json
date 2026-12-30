@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Ash",
+  "scientificName": "Fraxinus excelsior",
+  "identifiers": [{"scheme": "col", "id": "6JMBM"}, {"scheme": "wikidata", "id": "Q156907"}],
+  "group": "tree",
+  "form": "airy",
+  "leaf": "fine",
+  "colours": {"spring": "#a3ad62", "summer": "#6f8a40", "autumn": "#b9b04f", "winter": null},
+  "bark": "#8a8475"
+}

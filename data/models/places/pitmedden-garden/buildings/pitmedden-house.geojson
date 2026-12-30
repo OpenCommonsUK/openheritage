@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pitmedden-house",
+  "geometry": {"type": "Point", "coordinates": [-2.19360304, 57.34271092]},
+  "properties": {
+    "name": "Pitmedden House",
+    "osm": "w331794989",
+    "building": "yes",
+    "ele": 68.6,
+    "how": "The outline is OpenStreetMap's. Walls, windows and chimneys are drawn by eye from [the garden gable](commons-133931594), [the north wing across the pond](commons-134292556) and [the south side](commons-168540037).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye. The photographs suggest that they may be a metre or two low"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides away from the garden are partly left blank or guessed, and the flag is left out"
+      }
+    },
+    "description": "The house to the west of the garden, with slate roofs, tall chimneys and a stepped gable facing the stairs.",
+    "group": "Buildings",
+    "photos": ["commons-133931594", "commons-134292556", "commons-168539714", "commons-168540037"]
+  },
+  "model": {"file": "pitmedden-house.scad", "turn": -0.78}
+}

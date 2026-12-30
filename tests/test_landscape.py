@@ -259,6 +259,32 @@ def test_a_tree_that_a_photograph_shows_is_named(capsys):
     assert "no tree at" in capsys.readouterr().out
 
 
+def test_a_tree_on_openstreetmap_gets_the_plant_of_its_species():
+    pytest.importorskip("scipy")
+    from scipy.spatial import cKDTree
+
+    from pipeline.landscape.trees import _single
+
+    species = ["Tilia × europaea", "Carpinus betulus", "Fagus sylvatica 'Atropurpurea'", "Fagus sylvatica", "Sequoiadendron giganteum",
+               "Populus nigra 'Italica'", "Populus alba", "Quercus ilex", "Juglans regia"]  # fmt: skip
+    plants = Place(PLACES / "clumber-park").library.plants
+    names = list(plants)
+    osm = SimpleNamespace(
+        nodes=range(len(species)),
+        tags=[{"natural": "tree", "species": each} for each in species],
+        point=lambda node: (node * 50.0, 0.0),
+    )
+    kind, known = np.full(len(species), names.index("broadleaf")), np.zeros(len(species), int)
+    _single(osm, plants, {name: i for i, name in enumerate(names)}, cKDTree([osm.point(node) for node in osm.nodes]), kind, known)
+    assert [names[i] for i in kind] == ["common-lime", "hornbeam", "copper-beech", "beech", "giant-redwood",
+                                        "lombardy-poplar", "poplar", "holm-oak", "broadleaf"]  # fmt: skip
+
+
+def test_every_plant_has_a_form_that_the_landscape_knows():
+    features = pytest.importorskip("pipeline.landscape.features")
+    assert {plant["form"] for plant in Place(PLACES / "clumber-park").library.plants.values()} <= set(features.FORMS)
+
+
 def test_a_tree_that_no_photograph_shows_can_be_left_out(capsys):
     cKDTree = pytest.importorskip("scipy.spatial").cKDTree
     from pipeline.geo import grid_of

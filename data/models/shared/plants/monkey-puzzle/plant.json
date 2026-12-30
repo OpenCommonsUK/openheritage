@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Monkey puzzle",
+  "scientificName": "Araucaria araucana",
+  "identifiers": [{"scheme": "col", "id": "G67B"}, {"scheme": "wikidata", "id": "Q158780"}],
+  "group": "tree",
+  "form": "monkey-puzzle",
+  "leaf": "ropes",
+  "colours": {"spring": "#465f36", "summer": "#3a522e", "autumn": "#3c552e", "winter": "#39502c"},
+  "bark": "#6f6a62"
+}

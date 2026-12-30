@@ -25,6 +25,9 @@ const BADGE = '<span class="badge">3D model</span>';
 const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
 const UK = ['england', 'scotland', 'wales', 'northern-ireland'];
 
+// A small 3D box, where a page talks about 3D models.
+const CUBE =
+  '<svg class="cube" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 14 4.75v6.5L8 14.5l-6-3.25v-6.5zM2 4.75 8 8l6-3.25M8 8v6.5" /></svg>';
 // Beside a link to another website: the logo of whoever's it is, one of our sister sites' icons, or a globe.
 const siteIcon = (name) => `<img class="site-icon" src="/img/sites/${name}.svg" alt="" width="20" height="20" />`;
 
@@ -623,7 +626,7 @@ export function facts(all, bar, place, shown) {
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
 ${gallery(place, files)}
-<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
+<p>${CUBE}This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
 <div class="facts-and-map">
 <dl class="facts">
   ${factList(known(all, place))}

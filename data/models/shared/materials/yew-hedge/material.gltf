@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "yew-hedge",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.043, 0.083, 0.032, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Clipped yew: fine and very dark", "paint": "yewhedge", "metres_per_repeat": [1.6, 1.6]}
+    }
+  ]
+}

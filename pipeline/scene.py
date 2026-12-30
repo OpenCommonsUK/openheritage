@@ -25,7 +25,7 @@ class Scene:
         self.mesh = Mesh(self.origin, self.materials)
         self.mesh.stack = "brick" if self.stone == "stone" or usual.get("walls") == "brick" else self.stone
         self.info = {}  # how each model was made, shown on the map
-        self.town = _walls(place) > TOWN
+        self.town = place.walls > TOWN
         self.names = {
             osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.outlines
         }  # surveyed shapes with a file
@@ -144,16 +144,3 @@ class Scene:
         """How many triangles one feature takes."""
         _, _, _, features = self.mesh.arrays()
         return int(np.isin(features, [i for i, k in enumerate(self.mesh.ids) if k == name]).sum())
-
-
-def _walls(place):
-    """How many square metres of wall the measured buildings have, which is what their windows go by."""
-    area = 0
-    for parts in place.surveyed.values():
-        for part in parts:
-            tags, shape = part["properties"], part["geometry"]
-            if tags["building:part"] == "yes":
-                for rings in [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]:
-                    around = place.grid.to_grid([corner[:2] for corner in rings[0]])
-                    area += np.hypot(*np.diff(around, axis=0).T).sum() * (tags["height"] - tags.get("roof:height", 0))
-    return area
