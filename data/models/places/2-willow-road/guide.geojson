@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "forecourt",
+      "geometry": {"type": "Point", "coordinates": [-0.16914, 51.55724]},
+      "properties": {
+        "name": "Forecourt",
+        "group": "Gardens",
+        "description": "Low walls of dark brick stand between the pavement and the houses. Behind them, cars could drive straight into the garages, which take up much of the ground floor. Visitors to number 2 come in between the walls.",
+        "how": "The walls and hedges are placed by the [laser survey](environment-agency-lidar), and the tarmac and slabs are from [photographs](commons-146777322).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "photos": ["commons-175151464", "commons-146777322"],
+        "view": {"center": [-0.16914, 51.55722], "zoom": 20.6, "pitch": 60, "bearing": 168}
+      }
+    }
+  ]
+}

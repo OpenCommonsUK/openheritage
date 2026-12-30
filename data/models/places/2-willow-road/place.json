@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [527000, 185800],
+  "extent": [526700, 185500, 527300, 186100],
+  "core": [526800, 185600, 527200, 186000],
+  "sun": {"azimuth": 62, "altitude": 34},
+  "materials": {"walls": "brick", "roof": "slate"},
+  "view": {"center": [-0.169153, 51.557155], "zoom": 19.3, "pitch": 62, "bearing": 168},
+  "laser": {"survey": 2022, "flights": [2020, 2018]},
+  "sentinel": {
+    "spring": "S2C_30UXC_20260525_0_L2A",
+    "summer": "S2A_30UXC_20200625_1_L2A",
+    "autumn": "S2A_30UXC_20261031_0_L2A",
+    "winter": "S2C_30UXC_20260105_1_L2A"
+  },
+  "guide": ["terrace", "forecourt"],
+  "planting": [{"osm": ["w23279393"], "within": 600, "plant": "broadleaf", "taller_than": 4, "every": true}]
+}
