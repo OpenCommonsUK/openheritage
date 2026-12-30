@@ -13,7 +13,7 @@ SHELF = 4.5;             // the top of the long cornice, where the arch begins
 RAIL = 5.45;             // the top of the balustrade over each wing
 ARCH = 2.24;
 FLOOR = 0.7;
-WALL = "steetley-stone";
+WALL = "stone";
 TRIM = "ashlar";
 
 module both() for (s = [0, 1]) mirror([s, 0, 0]) children();

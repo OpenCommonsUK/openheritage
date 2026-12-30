@@ -30,7 +30,7 @@ stand([-6, -3.3], [4.6, -3.3]) {
   uprights(0.08, 3.1, STOREY + 0.1, 5.2, 6);
   translate([1.6, 0.1, 0]) window(0.85, 1.35, 0.95, 2, "ashlar");
   translate([2.75, 0.1, 0]) window(0.6, 1.3, 1.05, 1, "ashlar");
-  material("steetley-stone") hull() { box([0.4, -0.02, 1.9], [1.2, 0.15, STOREY]); box([0.4, 0.05, 1.6], [0.5, 0.15, 1.7]); }  // the stone bracket at the corner
+  material("stone") hull() { box([0.4, -0.02, 1.9], [1.2, 0.15, STOREY]); box([0.4, 0.05, 1.6], [0.5, 0.15, 1.7]); }  // the stone bracket at the corner
 }
 stand([-6, 0.7], [-6, -3.3]) {
   timber([0, STOREY + 0.08], [4, STOREY + 0.08], 0.24, 0.12);
