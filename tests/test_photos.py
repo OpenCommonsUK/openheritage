@@ -1,5 +1,6 @@
 """Choosing photographs, with the answers that QLever and Wikimedia give made up."""
 
+import csv
 import json
 
 import pytest
@@ -26,7 +27,7 @@ def place(tmp_path):
 
 
 @pytest.fixture
-def online(monkeypatch):
+def online(monkeypatch, tmp_path):
     """What there is on Wikimedia Commons: online[number] = title, metres north, licence."""
     there = {}
 
@@ -64,7 +65,21 @@ def online(monkeypatch):
         return json.dumps({"query": {"pages": pages}})
 
     monkeypatch.setattr(photos, "_get", answer)
+    monkeypatch.setattr(photos, "PHOTOS", tmp_path / "photos.csv")  # none of ours, unless a test says so
+    photos.PHOTOS.write_text("place,id\n", encoding="utf-8")
     return there
+
+
+@pytest.fixture
+def ours(online):
+    """Three that openheritage.uk shows already: commons-101 to 103."""
+    row = {"place": SLUG, "title": "Merkland Cross", "creator": "Sam", "year": "2020", "license": "CC0-1.0", "commit": "abc"}
+    row |= {"source": "https://example.org/1", "width": "960", "height": "720", "longitude": HERE[0], "latitude": HERE[1]}
+    lines = [row | {"id": f"commons-{number}"} for number in (101, 102, 103)] + [row | {"id": "commons-104", "place": "elsewhere"}]
+    with open(photos.PHOTOS, "w", encoding="utf-8", newline="") as file:
+        table = csv.DictWriter(file, row | {"id": ""})
+        table.writeheader()
+        table.writerows(lines)
 
 
 def test_a_new_place_gets_photographs_that_pass_the_check(place, online):
@@ -78,6 +93,37 @@ def test_a_new_place_gets_photographs_that_pass_the_check(place, online):
     assert (row["license"], row["year"], row["width"], row["height"]) == ("CC-BY-SA-2.0", "2011", "960", "720")
     assert row["creator"].startswith("Someone & ")
     assert [source["name"] for source in read(place.folder / "datapackage.json")["sources"]] == ["wikimedia-commons"]
+
+
+def test_those_we_have_come_first(place, online, ours):
+    online.update({n: (f"Merkland Cross {n}", n, "CC BY-SA 2.0") for n in range(1, 31)})
+    added, count, _ = photos.choose(place)
+    assert ([row["id"] for row in added[:3]], count) == (["commons-101", "commons-102", "commons-103"], 12)
+    fresh, report = Place(place.folder), Report()
+    check_tables(fresh, report)
+    assert not report.problems
+    photos.choose(fresh, without=["commons-101"])
+    assert "commons-101" not in Place(place.folder).photos
+
+
+def test_wikimedia_is_only_asked_for_what_is_missing(place, ours, monkeypatch):
+    def refuse(*_, **__):
+        raise Problem("busy")
+
+    monkeypatch.setattr(photos, "_get", refuse)
+    assert photos.choose(place, most=2)[1:] == (2, 2)
+    with pytest.raises(Problem, match="busy"):
+        photos.choose(Place(place.folder))
+    assert len(Place(place.folder).photos) == 3
+
+
+def test_others_are_unlike_those_that_are_there():
+    def photo(number, *at):
+        return {"id": number, "score": 1, "besides": set(), "at": at}
+
+    north, south = photo("1", 0, 100), photo("2", 0, -100)
+    assert photos._spread([north, south], 1, [photo("3", 0, 101)])[0]["id"] == "2"
+    assert photos._spread([north, south], 1, [photo("3", 0, -101)])[0]["id"] == "1"
 
 
 def test_few_or_none_is_not_a_failure(place, online):

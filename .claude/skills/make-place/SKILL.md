@@ -24,7 +24,7 @@ Use `.venv/bin/python` if it is there, and `python3` if not. `python` below mean
 1. If `git status` shows changes, stop and say so. Then `git fetch origin main` and `git switch -c <slug> origin/main`.
 2. `mkdir -p build/notes/<slug>`. Find the place's line in `data/places.geojson` with `grep`.
 3. `python -m pipeline basic <slug> --across 400 --walls <what most walls are> --roof <what most roofs are>`. Take more than 400 metres only if the place itself is larger. It ends with a ✗ about the front page's picture, which comes later.
-4. `python -m pipeline photos <slug>`, then `python -m pipeline landscape <slug>`. This takes minutes, and the photographs can take longer. Never run it twice at the same time, because Wikimedia Commons refuses quick requests.
+4. `python -m pipeline photos <slug>`, then `python -m pipeline landscape <slug>`. `photos` lists the ones that openheritage.uk has already first, and those arrive at once. This takes minutes, and photographs from Wikimedia can take longer. Never run it twice at the same time, because Wikimedia Commons refuses quick requests.
 5. Put all the photographs on one sheet, with their ids, and look at it. Take out those that don't show the place, with `photos <slug> --without <id>`. **Stop and say so if none shows the main building from outside.**
 6. Find the main building's id in the place's `README.md`, and `python -m pipeline start <slug> <name> --osm <id>`.
 7. `python -m pipeline survey <slug> <name> > build/notes/<slug>/survey.txt`. If its last lines have a ✗, change the building's `geometry` to move the shape, and run it again. Do this before anybody draws. If there is no laser survey, stop and say so.
