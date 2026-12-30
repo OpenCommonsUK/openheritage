@@ -7,9 +7,9 @@ import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
 import { REPOSITORY, SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
-import { alone, inside } from './inside.js';
+import { alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
-import { lists, within } from './list.js';
+import { hasOwn, lists, within } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
@@ -83,7 +83,10 @@ async function respond(request, env) {
     if (rest === '/') return moved(url, `/place/${slug}`, 301);
     const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
     if (!place || (rest && rest !== '.json')) return missing(env, url);
-    return rest ? json(data.facts(all, place)) : words(pages.facts(all, await bar(), place, env.FILES));
+    if (rest) return json(data.facts(all, place));
+    const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
+    const there = home && (await current(env, home));
+    return (there && (await page(request, env, home, there, thing, place))) || words(pages.facts(all, await bar(), place, env.FILES));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
@@ -97,7 +100,10 @@ async function respond(request, env) {
     const [links, shown] = await Promise.all([bar(), shared(env, url, slug, changes.place.name)]);
     return words(history(changes, links, shown));
   }
-  if (/^(walk\/)?[a-z0-9-]+$/.test(name)) return page(request, env, slug, latest, name);
+  if (/^(walk\/)?[a-z0-9-]+$/.test(name)) {
+    const place = (await lists(env))?.elsewhere.get(`${slug}/${name}`); // a place in the list, which has one address
+    return place ? moved(url, `/place/${place.id}`, 301) : page(request, env, slug, latest, name);
+  }
   if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
   // Every page has its data at the same address with .json after it.
   if (name === 'sources.json') return stored(request, env, `${latest.model}/credits.json`, HOUR, 'credits');
@@ -196,9 +202,9 @@ async function sitemap(env, url) {
   if (url.pathname === '/sitemap.xml') return xml(sitemapIndex(all));
   if (url.pathname === '/sitemap-pages.xml') return xml(pagesSitemap(all));
   const id = url.pathname.match(/^\/sitemap-place-(.+)\.xml$/)?.[1];
-  if (!all.byId.get(id)?.modelled) return missing(env, url);
+  if (!all.byId.has(id) || !hasOwn(all.byId.get(id))) return missing(env, url);
   const latest = await current(env, id);
-  return xml(placeSitemap(id, latest && (await read(env, `${latest.model}/pages.json`)), !!latest?.history));
+  return xml(placeSitemap(all, id, latest && (await read(env, `${latest.model}/pages.json`)), !!latest?.history));
 }
 
 // The places with a model that also have a picture of it for the front page, in site/public/img/places/.
@@ -252,8 +258,9 @@ async function read(env, key) {
 }
 
 // The map's page, with the name and description of the place, or of one thing or walk in it, already there for search engines and
-// link previews. The map opens whatever is in the address.
-async function page(request, env, slug, latest, id) {
+// link previews. The map opens whatever is in the address. `own` is the place in the list that the thing is, if it is one, whose page this
+// is then. Returns nothing if that isn't in the model that is published.
+async function page(request, env, slug, latest, id, own) {
   const built = (name) => read(env, `${latest.model}/${name}`);
   // A place that was published before there was a pages.json only has its own page.
   const {
@@ -264,14 +271,17 @@ async function page(request, env, slug, latest, id) {
   } = (await built('pages.json')) || { place: await built('page.json'), things: {}, walks: {} };
   const [of, key] = id?.startsWith('walk/') ? [walks, id.slice(5)] : [things, id];
   const thing = id === 'sources' ? credits : key && Object.hasOwn(of, key) ? of[key] : null;
+  if (own && !thing) return null;
   if (id && !thing && !UNNAMED.test(id)) return missing(env, new URL(request.url));
-  const { name, description, schema_org } = thing || place;
   const home = `https://openheritage.uk/place/${slug}`,
-    url = thing ? `${home}/${id}` : home, // what is only known by its OpenStreetMap id counts as part of the place
-    title = thing ? `${name}, ${place.name}` : name;
-  const geo = place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
+    url = own ? `${SITE}/place/${own.id}` : thing ? `${home}/${id}` : home; // what is only known by its OpenStreetMap id counts as part of the place
+  const { name, description } = own || thing || place,
+    schema_org = own ? asPlace(thing.schema_org, `${home}/${id}`, url, own) : (thing || place).schema_org,
+    title = thing && !own ? `${name}, ${place.name}` : name;
+  const [longitude, latitude] = own?.at || [];
+  const geo = own ? { latitude, longitude } : place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
-  const shown = await shared(env, request.url, slug, place.name);
+  const shown = await shared(env, request.url, own?.id || slug, own?.name || place.name);
   const head =
     `<link rel="canonical" href="${url}" />` +
     `<link rel="alternate" type="application/json" href="${new URL(url).pathname}.json" title="JSON">` +
@@ -279,7 +289,7 @@ async function page(request, env, slug, latest, id) {
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +
     shown +
-    (!thing && geo ? position(geo) : '') +
+    ((!thing || own) && geo ? position(geo) : '') +
     (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
   if (id === 'sources') {
@@ -307,7 +317,7 @@ async function page(request, env, slug, latest, id) {
   const told = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
   const [links, all] = await Promise.all([bar(), lists(env)]);
   const tags = all?.byId.get(slug)?.tags; // from the list, because a place's own files don't have them
-  const answer = mapWith(env, { title, description, head, bar: links })
+  const answer = mapWith(env, { title, description, head, bar: links, all })
     .on('html', { element: (e) => void e.setAttribute('data-latest', JSON.stringify(told)) })
     .on('#name', { element: (e) => void e.setInnerContent(place.name) })
     .on('#lead', { element: (e) => void e.setInnerContent(place.description) });
@@ -318,11 +328,11 @@ async function page(request, env, slug, latest, id) {
   if (tags)
     answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagLinks(tags), { html: true }) });
   if (thing) {
+    const says = own ? itself(`/place/${slug}`, place.name, thing, pages.onMap(all, own)) : alone(`/place/${slug}`, place.name, thing);
     answer
       .on('#home', { element: (e) => void e.setAttribute('hidden', '') })
       .on('#detail', {
-        element: (e) =>
-          void e.removeAttribute('hidden').setInnerContent(alone(`/place/${slug}`, place.name, thing), { html: true }),
+        element: (e) => void e.removeAttribute('hidden').setInnerContent(says, { html: true }),
       });
   } else {
     const [about, listed, walks] = await Promise.all([
@@ -332,17 +342,43 @@ async function page(request, env, slug, latest, id) {
     ]);
     if (about?.guide) {
       addGrades(about.guide, listed || []);
-      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history, new URL(request.url).searchParams.get('list'));
+      const to = (id) => `/place/${all?.elsewhere.get(`${slug}/${id}`)?.id || `${slug}/${id}`}`;
+      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history, new URL(request.url).searchParams.get('list'), to);
       answer.on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) });
     }
   }
   return drawn(request, env, answer, headers);
 }
 
+// What search engines are told about a thing in a model, when it is a place in the list with an address of its own. It isn't said to be
+// in the other place, because it needn't be: Tower Bridge isn't in the Tower of London.
+function asPlace(said, from, to, { name, description, websites = [] }) {
+  const { '@graph': [webpage, it] = [], ...rest } = JSON.parse(
+    JSON.stringify(said).replaceAll(`"${from}"`, `"${to}"`).replaceAll(`"${from}#`, `"${to}#`),
+  );
+  if (!it) return null;
+  const { breadcrumb: _, ...page } = webpage;
+  const { containedInPlace: __, sameAs = [], ...facts } = it;
+  return {
+    ...rest,
+    '@graph': [
+      { ...page, name: `${name} - OpenHeritage`, description },
+      { ...facts, name, description, sameAs: [...websites, ...[sameAs].flat()] },
+    ],
+  };
+}
+
 // The page of the 3D map, site/public/index.html, with what every address of it needs. `mapWith` says what changes in it, and `drawn` makes
 // the answer.
-const mapWith = (env, { title, description, head, bar }) =>
+const mapWith = (env, { title, description, head, bar, all }) =>
   new HTMLRewriter()
+    // Places that are drawn in another's model: which one, and what they are in it. site/public/js/frame.js reads this
+    .on('html', {
+      element: (e) => {
+        const inside = [...(all?.elsewhere.values() || [])].map(({ id, name, model_in: { place, thing } }) => [id, { place, thing, name }]);
+        if (inside.length) e.setAttribute('data-inside', JSON.stringify(Object.fromEntries(inside)));
+      },
+    })
     .on('html', { element: (e) => void (env.FILES && e.setAttribute('data-files', env.FILES)) })
     .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
@@ -365,7 +401,7 @@ async function everywhere(request, env, all, bar, url) {
   const head =
     about('/places', title, description, '/places.geojson') +
     '<link rel="preload" href="/places.geojson" as="fetch" crossorigin />';
-  const answer = mapWith(env, { title, description, head, bar })
+  const answer = mapWith(env, { title, description, head, bar, all })
     .on('#home, #tools', { element: (e) => void e.setAttribute('hidden', '') })
     .on('#every', { element: (e) => void e.removeAttribute('hidden').setInnerContent(main, { html: true }) });
   return drawn(request, env, answer, new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES }));

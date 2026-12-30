@@ -40,10 +40,10 @@
           "properties": {
             "allOf": [{"$ref": "common.json#/$defs/place_facts"}],
             "properties": {
-              "url": {"$ref": "common.json#/$defs/url", "description": "Its page. Only given if it has a 3D model."},
+              "url": {"$ref": "common.json#/$defs/url", "description": "Its page. Only given if it has a 3D model, of its own or in another place's."},
               "json_url": {
                 "$ref": "common.json#/$defs/json_url",
-                "description": "The address of its data. Only given if it has a 3D model."
+                "description": "The address of its data. Only given if it has a 3D model, of its own or in another place's."
               }
             }
           }

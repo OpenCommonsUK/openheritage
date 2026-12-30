@@ -1,5 +1,5 @@
 // Searches every place, and the buildings, gardens and walks inside those with a model.
-import { listed, otherNames, plain, written } from './list.js';
+import { drawn, listed, otherNames, plain, written } from './list.js';
 
 const POSTCODES = 'https://openpostcodes.uk';
 const POSTCODE = /^[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}$/i;
@@ -107,8 +107,9 @@ const spaced = (parts) => ` ${plain(parts.flat().filter(Boolean).join(' '))} `;
 function ofPlace(place) {
   const names = [place.name, ...otherNames(place).map(([, name]) => name)];
   const said = [place.council, place.country, place.period, place.operator, place.tags, listed(place).map(written)];
-  const facts = spaced([names, ...said]);
-  return { names: names.map((name) => spaced([name])), facts, everything: facts + spaced([place.description]) };
+  const it = drawn.get(place) || {}; // in another place's model
+  const facts = spaced([names, ...said, it.name, it.kind, it.date, it.architect, it.artist_name, it.listing].flat());
+  return { names: names.map((name) => spaced([name])), facts, everything: facts + spaced([place.description, it.description]) };
 }
 
 function ofThing({ place, name, kind, date, former, architect, artist_name, listing, description }) {

@@ -1,10 +1,16 @@
 // Which place is on the map, and where its files are. There is none at /places until one is chosen.
 const [, page, slug] = location.pathname.split('/');
-export let PLACE = page === 'place' && slug ? decodeURIComponent(slug) : null; // openheritage.uk/place/clumber-park
+const { files, latest: told, inside } = document.documentElement.dataset;
+// Places that are drawn in the model of another, by their ids: { place, thing, name }. Tower Bridge is in the Tower of London's. The
+// Worker says which, and there are none on a contributor's computer.
+const INSIDE = new Map(Object.entries(JSON.parse(inside || '{}')));
+export const insideOf = (id) => INSIDE.get(id);
+export const modelOf = (id) => INSIDE.get(id)?.place ?? id; // the place whose model shows it
+export const itselfAt = (place, thing) => [...INSIDE.keys()].find((id) => modelOf(id) === place && INSIDE.get(id).thing === thing);
+export let PLACE = page === 'place' && slug ? modelOf(decodeURIComponent(slug)) : null; // openheritage.uk/place/clumber-park
 // Where "Suggest a fix" goes. A copy of the site that takes no suggestions can set it to null, which leaves the link out.
 export const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
 // On openheritage.uk the built files come straight from R2 at files.openheritage.uk, which site/worker/index.js says in the page.
-const { files, latest: told } = document.documentElement.dataset;
 const homeOf = (place) => new URL(`/place/${encodeURIComponent(place)}/`, files || location.origin);
 let HOME = homeOf(PLACE);
 let latest = told && JSON.parse(told); // the folder that holds each kind of file, and its version, which is also in the page

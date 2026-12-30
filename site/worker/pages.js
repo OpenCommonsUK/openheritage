@@ -34,8 +34,9 @@ const inOthers = (place) =>
 // A small picture of a place in a list: its model, or its first photo, whose credit is also on the place's own page. Some have neither.
 // `shown` says which places have a picture of their model, in `pictures`, and where the photos come from, in `files`.
 const thumbnail = (place, { pictures, files = '' }) => {
-  const [photo] = place.modelled ? [] : place.photos;
-  if (!photo && !pictures.has(place.id)) return '';
+  const pictured = pictures.has(place.id),
+    photo = !pictured && place.photos[0];
+  if (!photo && !pictured) return '';
   const src = photo ? files + photoOf(place.id, `${photo.id}-small`) : `/img/places/${place.id}.webp`;
   const credit = photo ? ` title="${escaped(`Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`)}"` : '';
   return `<a class="thumbnail" href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}${credit} tabindex="-1" aria-hidden="true"><img src="${src}" alt="" width="112" height="75" loading="lazy" /></a>`;
@@ -557,13 +558,12 @@ const modelSoon = (place, held) =>
     ? `Someone is making a 3D model of this place. ${link(held.issue_url, 'See the latest')}`
     : `This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a>`;
 
-// A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
-export function facts(all, bar, place, files = '') {
+// What the list says about a place, as pairs of what it is and the HTML for it.
+function known(all, place) {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
-  const names = otherNames(place);
   const whole = all.byId.get(place.part_of);
   const [wikidata, osm] = ['wikidata', 'osm'].map((scheme) => idFrom(place, scheme));
-  const said = [
+  return [
     ['Looked after by', organisations.map((o) => `${icon(o.id)}${link(`/organisation/${o.id}`, o.name)}`).join('<br />')],
     ['Where', [place.council && escaped(place.council), link(nationOf(place), place.country)].filter(Boolean).join(', ')],
     ['Part of', whole && placeLink(whole)],
@@ -582,6 +582,21 @@ export function facts(all, bar, place, files = '') {
         .join(', '),
     ],
   ].filter(([, value]) => value);
+}
+const factList = (said) => said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ');
+
+// What the map's page says about a place that is drawn in the model of another. The listing is with the rest of what is drawn, and
+// site/public/js/main.js shows the same.
+const ON_MAP = new Set(['Looked after by', 'Official website', 'Read more', 'Tags']);
+export const onMap = (all, place) => ({
+  name: place.name,
+  names: inOthers(place),
+  facts: `<dl>${factList(known(all, place).filter(([name]) => ON_MAP.has(name)))}</dl>`,
+});
+
+// A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
+export function facts(all, bar, place, files = '') {
+  const names = otherNames(place);
   const path = placeUrl(place);
   const main = `${breadcrumb([[nationOf(place), place.country]])}
 <h1>${escaped(place.name)}</h1>
@@ -591,7 +606,7 @@ ${gallery(place, files)}
 <p>${modelSoon(place, all.making.get(place.id))} or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
 <div class="facts-and-map">
 <dl class="facts">
-  ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
+  ${factList(known(all, place))}
 </dl>
 ${mapOf(place)}
 </div>
