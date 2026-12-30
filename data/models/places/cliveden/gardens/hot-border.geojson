@@ -1,0 +1,83 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "hot-border",
+  "how": "The edge is from [OpenStreetMap](openstreetmap). The National Trust says that this is the hot border and names some of the flowers. How they are set out is a guess. The path of flagstones is from photographs of [a border with its path](commons-142839699) and [the corner of one](commons-143538340).",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "surface": {"basis": "typical"},
+    "layout": {"basis": "guess"},
+    "heights": {"basis": "typical"},
+    "plants": {"basis": "recorded", "sources": ["national-trust-pages"], "note": "Dahlias, salvias and asters are named. The rest are typical of such borders"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.68734965, 51.55874226], [-0.68746392, 51.55875729], [-0.68727728, 51.5593159], [-0.68716454, 51.5593008], [-0.68734965, 51.55874226]]]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "path",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.68726237, 51.55930103], [-0.68744076, 51.5587671], [-0.68744852, 51.55876811], [-0.68727013, 51.55930203], [-0.68726237, 51.55930103]]]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "back-a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.68718907, 51.55929122], [-0.68718852, 51.55929068], [-0.68736507, 51.55875793], [-0.68736593, 51.55875758], [-0.68740794, 51.5587631],
+            [-0.68740849, 51.55876363], [-0.68723052, 51.5592963], [-0.68722966, 51.55929665], [-0.68718907, 51.55929122]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "shrub", "height": 2.1, "spread": 1.7},
+          {"plant": "red-rose", "height": 1.7, "spread": 1.3},
+          {"plant": "canna", "height": 1.8},
+          {"plant": "evergreen-shrub", "height": 1.9, "spread": 1.6},
+          {"plant": "orange-rose", "height": 1.6, "spread": 1.3}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.85, "front": 280}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-a",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.68741014, 51.558764], [-0.68741185, 51.5587633], [-0.68743878, 51.55876685], [-0.68743976, 51.55876789], [-0.68726196, 51.55930005],
+            [-0.68726024, 51.55930074], [-0.68723333, 51.55929714], [-0.68723236, 51.5592961], [-0.68741014, 51.558764]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dahlia", "height": 1.2},
+          {"plant": "helenium", "height": 1.2},
+          {"plant": "sedum"},
+          {"plant": "achillea"},
+          {"plant": "red-rose"},
+          {"plant": "geranium"},
+          {"plant": "rudbeckia"}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 280}
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hedsor-church",
+  "geometry": {"type": "Point", "coordinates": [-0.6924148, 51.56758611]},
+  "properties": {
+    "name": "St Nicholas, Hedsor",
+    "group": "Buildings",
+    "osm": "w263142171",
+    "listing": ["NHLE 1125603"],
+    "building": "church",
+    "wikidata": "Q26418592",
+    "ele": 63.9,
+    "description": "A small flint and chalk church on a hill of its own above the river, on the estate next to Cliveden.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The south side is from [a photograph taken from the field](commons-6085624).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The east window, and the north side, which has been left without windows"}
+    },
+    "photos": ["commons-6085624"],
+    "view": {"center": [-0.6924148, 51.56758611], "zoom": 18.8, "pitch": 64, "bearing": 20}
+  },
+  "model": {"file": "hedsor-church.scad", "turn": -11}
+}

@@ -1,0 +1,240 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "parterre-limes",
+  "keeps_trees": true,
+  "how": "Every tree is where the [laser survey](environment-agency-lidar) has its top, with the height the survey gives it. That they are limes is read from [the rows seen from beside a bed](commons-137197510) and [the view down the Parterre](commons-108250758).",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "guess"},
+    "layout": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The kind of lime isn't known"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.68923637, 51.55767487], [-0.68907951, 51.55766004], [-0.68943215, 51.55621117], [-0.68817735, 51.55609248],
+            [-0.68782467, 51.55754135], [-0.68765355, 51.55752517], [-0.6880084, 51.55606741], [-0.68959117, 51.55621711], [-0.68923637, 51.55767487]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-1",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68919319, 51.55755258]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.7, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-2",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68948246, 51.55633414]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.3, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-3",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68944135, 51.55650303]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 12.6, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-4",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68942296, 51.55657858]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 10.4, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-5",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68940241, 51.55666302]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.4, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-6",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68938727, 51.55672525]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 10.5, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-7",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68934292, 51.55690747]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.0, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-8",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68924556, 51.55730746]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 14.5, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-9",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68920662, 51.55746746]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 12.2, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-10",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68916767, 51.55762746]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 13.0, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-11",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.6894948, 51.55625347]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 10.4, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-12",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68931848, 51.5569779]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 13.7, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-13",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68929793, 51.55706235]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 10.3, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-14",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68927845, 51.55714234]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 13.3, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-15",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68921896, 51.55738679]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 13.4, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-16",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68944764, 51.55641723]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 10.9, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-17",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68925402, 51.55721278]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 12.6, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-18",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68933495, 51.55682033]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 12.2, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-19",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68806342, 51.55629086]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.1, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-20",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68801454, 51.55643173]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 9.8, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-21",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68799182, 51.55652506]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 12.3, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-22",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68797127, 51.5566095]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 12.1, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-23",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68795071, 51.55669395]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.1, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-24",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68806367, 51.55619994]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.3, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-25",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68802364, 51.55636439]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.6, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-26",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68792519, 51.55676883]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 10.8, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-27",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68789859, 51.55684815]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 11.1, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-28",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68786181, 51.55699926]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 13.0, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-29",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68784017, 51.55708815]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 14.7, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-30",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68782069, 51.55716815]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 16.0, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-31",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68779797, 51.55726148]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 13.4, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-32",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68777958, 51.55733703]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 14.7, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-33",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68774063, 51.55749703]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 13.2, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-34",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68806996, 51.55611415]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 12.4, "spread": 8.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "lime-35",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.68787199, 51.55692747]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "common-lime", "height": 10.9, "spread": 8.4}]}
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "spring-cottage-lawn",
+  "keeps_trees": true,
+  "how": "The bank and its edges are from the [laser survey](environment-agency-lidar), and the lawn is from photographs taken across the water, [one close](commons-36451012) and [one with the hillside](commons-76255578).",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.69081273, 51.5522303], [-0.69080238, 51.55232932], [-0.69077711, 51.55246326], [-0.69074793, 51.55256149], [-0.69074559, 51.55256371],
+            [-0.69074093, 51.55256473], [-0.69066724, 51.55255958], [-0.69055506, 51.55251414], [-0.69052231, 51.55244752],
+            [-0.69047829, 51.55237308], [-0.69044811, 51.55235351], [-0.69044638, 51.55235163], [-0.69048323, 51.5521431], [-0.69048654, 51.55214088],
+            [-0.69049066, 51.5521404], [-0.69066329, 51.55215254], [-0.69075497, 51.55217749], [-0.69081144, 51.55222743], [-0.69081273, 51.5522303]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.69080554, 51.55223001], [-0.69075041, 51.55218097], [-0.69066043, 51.55215666], [-0.69048986, 51.55214487],
+            [-0.69045331, 51.55235039], [-0.69048453, 51.55237064], [-0.69052915, 51.55244609], [-0.69056103, 51.55251161],
+            [-0.69066934, 51.55255528], [-0.69074101, 51.55256024], [-0.69076995, 51.55246273], [-0.69079522, 51.5523288], [-0.69080554, 51.55223001]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-by-the-stair",
+      "geometry": {"type": "MultiPoint", "coordinates": [[-0.69052459, 51.55217803], [-0.69052888, 51.55216204]]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 1.9, "spread": 2.3}]}
+    }
+  ]
+}

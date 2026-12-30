@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cliveden-house",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Cliveden",
+    "group": "Buildings",
+    "osm": "w3987481",
+    "listing": ["NHLE 1125041"],
+    "building": "yes",
+    "architect": "Charles Barry",
+    "wikidata": "Q2464716",
+    "start_date": "1850/1852",
+    "ele": 88.1,
+    "description": "Charles Barry built this house in 1850 to 1852 for the second Duke of Sutherland, after fire had destroyed the one before it. It is faced in smooth cement made to look like stone, with a Latin inscription by Gladstone running round below the roof. The Astors gave parties here that drew politicians, writers and film stars, and gave it to the National Trust in 1942. It is now a hotel.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The windows, pilasters, porch and balustrades are from photographs of [the garden front and the west end](commons-28141690), [the entrance front](commons-24264255) and [the house across the forecourt](commons-24264268).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The windows of the wings, and the sides that face away from the gardens"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "photos": ["commons-28141690", "commons-24264268", "commons-24264255", "commons-139598673"],
+    "view": {"center": [-0.688309, 51.55813236], "zoom": 17.6, "pitch": 68, "bearing": 20},
+    "ground_view": {"center": [-0.6883696, 51.55788347], "zoom": 18.6, "pitch": 82, "bearing": 7.6}
+  },
+  "model": {"file": "cliveden-house.scad", "turn": -7.6}
+}

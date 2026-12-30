@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "toll-house",
+  "geometry": {"type": "Point", "coordinates": [-0.7058021, 51.56278545]},
+  "properties": {
+    "name": "Toll house",
+    "group": "Buildings",
+    "openmap_local": "os-489806-185671",
+    "listing": ["NHLE 1160094"],
+    "building": "yes",
+    "start_date": "1867",
+    "ele": 26.3,
+    "description": "The keeper of the toll lived in this house of eight sides and took money from everybody who crossed the bridge, until 1947.",
+    "how": "The width and the heights are from the [laser survey](environment-agency-lidar), where trees hide part of it. The rest is from [a photograph taken from the bridge](commons-14364834).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The five sides that the photograph does not show"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-14364834"],
+    "view": {"center": [-0.7058125, 51.56276867], "zoom": 20, "pitch": 60, "bearing": -10},
+    "ground_view": {"center": [-0.7058538, 51.56270153], "zoom": 20.4, "pitch": 82, "bearing": 0}
+  },
+  "model": {"file": "toll-house.scad", "turn": -20, "holds_ground": true}
+}

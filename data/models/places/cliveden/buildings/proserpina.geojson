@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "proserpina",
+  "geometry": {"type": "Point", "coordinates": [-0.6888751, 51.55587477]},
+  "properties": {
+    "name": "Pluto and Proserpina",
+    "group": "Buildings",
+    "osm": "n4238142503",
+    "listing": ["NHLE 1125048"],
+    "historic": "memorial",
+    "wikidata": "Q26418082",
+    "ele": 71.4,
+    "description": "In Roman myth, Pluto seized Proserpina and took her to be queen of the underworld. This bronze is after one by Giambologna, and closes the view down the Parterre.",
+    "how": "The figures and pedestal were modelled by eye from [a photograph taken from the south-west](commons-109924531) and [one from the side](commons-177371542). The place and heights are from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The far side, and the faces"},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-109924531"],
+    "view": {"center": [-0.6888751, 51.55587477], "zoom": 19.6, "pitch": 64, "bearing": 7},
+    "ground_view": {"center": [-0.6888448, 51.55599921], "zoom": 19.8, "pitch": 80, "bearing": 187}
+  },
+  "model": {"file": "proserpina.glb", "turn": -7.6}
+}

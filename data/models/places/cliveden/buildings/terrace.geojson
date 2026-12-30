@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "terrace",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "The Great Terrace",
+    "group": "Buildings",
+    "osm": "w900715973;w900715974",
+    "listing": ["NHLE 1125044"],
+    "architect": "William Winde",
+    "start_date": "1677~",
+    "ele": 81.25,
+    "description": "This brick terrace, about 110 metres long and nearly seven high, is the oldest part of Cliveden. William Winde built it in about 1677 for the second Duke of Buckingham, and it outlived two houses that burned down above it. Charles Barry altered the middle in about 1851. A double stair leads down from the house to the Parterre.",
+    "how": "The plan, the heights, the steps and the hedge are from the [laser survey](environment-agency-lidar), and its brightness shows the two lawns. The arches, the gilded gates, the doors, the niches and the balustrades are from photographs of [the whole garden front](commons-109924499), [the west half](commons-28141690) and [one of the gates](commons-177474216).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The walls at the two ends, the pattern of the gilded ironwork, which is simplified, and how many troughs and yews there are"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-109924499", "commons-28141690", "commons-139598673", "commons-177474216", "commons-139598641"],
+    "view": {"center": [-0.688348, 51.55797236], "zoom": 18, "pitch": 66, "bearing": 15},
+    "ground_view": {"center": [-0.688402, 51.55775014], "zoom": 18.8, "pitch": 82, "bearing": 7.6}
+  },
+  "model": {"file": "terrace.scad", "turn": -7.6}
+}

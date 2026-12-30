@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "long-garden-statues",
+  "geometry": {"type": "Point", "coordinates": [-0.688887, 51.56232243]},
+  "properties": {
+    "name": "Statues of the Italian comedy",
+    "group": "Buildings",
+    "ele": 88.05,
+    "description": "Four marble players from the commedia dell'arte, the masked comedy of old Italy, stand where the paths of the Long Garden cross.",
+    "how": "Two of the figures and their pedestals are from [a photograph of the Long Garden](commons-24264214) and [a close view of one head](commons-24264216). The laser survey shows the western pair, and [a view of 2014](commons-127014179) where the eastern pair stood.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "That the western pair is like the eastern one, the faces, and the backs"}
+    },
+    "photos": ["commons-127014179", "commons-24264216"],
+    "view": {"center": [-0.6887819, 51.56237948], "zoom": 20.2, "pitch": 66, "bearing": -23}
+  },
+  "model": {"file": "long-garden-statues.glb", "turn": -23.5}
+}

@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "octagon-temple",
+  "geometry": {"type": "Point", "coordinates": [-0.6899399, 51.55711347]},
+  "properties": {
+    "name": "Octagon Temple",
+    "group": "Buildings",
+    "osm": "w180171548",
+    "listing": ["NHLE 1165582"],
+    "architect": "Giacomo Leoni",
+    "wikidata": "Q17524628",
+    "start_date": "1735",
+    "ele": 74,
+    "description": "Giacomo Leoni designed this garden temple in 1735 as a place to sit above the river. William Waldorf Astor made it into a chapel in 1893, with mosaics over its walls and dome, and it became the Astors' tomb.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The dome, walls, windows and stair are from photographs of [the side towards the lawn](commons-177516507) and [the side above the slope](commons-56093414).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The south side"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-177516507", "commons-56093414", "commons-24264228"],
+    "view": {"center": [-0.6899236, 51.55712112], "zoom": 19.4, "pitch": 62, "bearing": -60},
+    "ground_view": {"center": [-0.689738, 51.5571048], "zoom": 19.8, "pitch": 80, "bearing": -80}
+  },
+  "model": {"file": "octagon-temple.scad", "turn": -7, "holds_ground": true}
+}

@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rose-garden-hedge",
+  "geometry": {"type": "Point", "coordinates": [-0.6887019, 51.56023423]},
+  "properties": {
+    "name": "Hedge of the Rose Garden",
+    "ele": 88.3,
+    "how": "The line of the hedge is from the [laser survey](environment-agency-lidar), which saw it young and low. Its height is from [a photograph taken in 2025](commons-177474203).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The height, judged against a statue in a photograph"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the niche is"}
+    }
+  },
+  "model": {"file": "rose-garden-hedge.scad"}
+}

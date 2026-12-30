@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-walls",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Forecourt walls",
+    "group": "Buildings",
+    "listing": ["NHLE 1332433"],
+    "ele": 88.1,
+    "description": "Brick walls close in the two sides of the forecourt, with deep borders of flowers planted against them.",
+    "how": "The lines and the heights are from the [laser survey](environment-agency-lidar). The west wall is from photographs of the border in front of it, [with its doorway](commons-142839699) and [with its urn pier](commons-143538340).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The backs of the walls, and the details of the east wall, which is drawn to match the west one"
+      }
+    },
+    "photos": ["commons-143538340", "commons-142839699", "commons-177474197"],
+    "view": {"center": [-0.6880667, 51.5591279], "zoom": 17.6, "pitch": 60, "bearing": 180}
+  },
+  "model": {"file": "forecourt-walls.scad", "turn": -7.6}
+}

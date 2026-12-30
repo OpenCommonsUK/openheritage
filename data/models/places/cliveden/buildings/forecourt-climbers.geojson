@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-climbers",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Climbers on the Forecourt walls",
+    "ele": 88.1,
+    "how": "Photographs of the [border](commons-142839699) and [the wall behind it](commons-143538340) show climbers trained up the west wall. Those on the east wall are drawn to match.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each climber grows, and how high"}
+    }
+  },
+  "model": {"file": "forecourt-climbers.glb", "turn": -7.6}
+}

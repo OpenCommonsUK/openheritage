@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "parterre-hedges",
+  "geometry": {"type": "Point", "coordinates": [-0.6887644, 51.55655722]},
+  "properties": {
+    "name": "Hedges and yews of the Parterre",
+    "ele": 74.4,
+    "how": "Every hedge and yew is from the [laser survey](environment-agency-lidar). The eight pairs of beds were laid over each other to read their shape.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+    }
+  },
+  "model": {"file": "parterre-hedges.scad", "turn": -7.6}
+}

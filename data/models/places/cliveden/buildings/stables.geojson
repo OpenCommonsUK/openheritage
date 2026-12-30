@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stables",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Stables",
+    "group": "Buildings",
+    "listing": ["NHLE 1125043"],
+    "building": "stable",
+    "start_date": "1861~",
+    "ele": 88.1,
+    "description": "The old stables stand in two long ranges beside the clock tower.",
+    "how": "The plan, roofs and chimneys are from the [laser survey](environment-agency-lidar). The dormers and finials are from [a photograph that shows the roofs over a hedge](commons-24264268).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The windows, and how many dormers there are"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-24264268"],
+    "view": {"center": [-0.6891337, 51.55881962], "zoom": 18.6, "pitch": 60, "bearing": 60}
+  },
+  "model": {"file": "stables.scad", "turn": -7.6}
+}

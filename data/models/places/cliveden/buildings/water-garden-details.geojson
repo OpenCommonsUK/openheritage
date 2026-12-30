@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "water-garden-details",
+  "geometry": {"type": "Point", "coordinates": [-0.6841987, 51.56081322]},
+  "properties": {
+    "name": "Fountain and stepping stones",
+    "group": "Buildings",
+    "ele": 86.6,
+    "description": "A fountain plays in the pond of the Water Garden, with slabs of stone and clumps of iris along the edge.",
+    "how": "The fountain, the slabs and the irises are from two photographs, of [the stepping slabs and irises](commons-108250926) and [the fountain in the pond](commons-170064587). The height of the banks is from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each of these stands, and the sizes"}
+    },
+    "photos": ["commons-108250926", "commons-170064587"],
+    "view": {"center": [-0.6837789, 51.56086246], "zoom": 20.6, "pitch": 66, "bearing": 75}
+  },
+  "model": {"file": "water-garden-details.scad"}
+}

@@ -1,0 +1,211 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "how": "The edges of the hanging woods are from [OpenStreetMap](openstreetmap), and the [laser survey](environment-agency-lidar) says where there are leaves and how high they are. It finds fewer trees than there are, so more are put between them. The shrubs beside the landing steps, below the loggia and behind the War Memorial Garden are from photographs of [the landing steps](commons-36452018), [the slope below the loggia](commons-139598641) and [the War Memorial Garden](commons-108251452). Where each one stands is a guess.",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "plants": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The mixture of kinds is a guess"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "hanging-wood-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.6893702, 51.5583231], [-0.6894221, 51.5579978], [-0.6892623, 51.557952], [-0.68971031, 51.5560149], [-0.6898098, 51.5557548],
+            [-0.6907433, 51.5557341], [-0.69077939, 51.5562476], [-0.69108601, 51.5573409], [-0.69124441, 51.5578582], [-0.69131899, 51.55801609],
+            [-0.69119053, 51.56248862], [-0.6906911, 51.5622654], [-0.6901501, 51.5623377], [-0.6903153, 51.5625048], [-0.6904626, 51.5629304],
+            [-0.69002451, 51.5627912], [-0.68845116, 51.56242957], [-0.68853471, 51.55952691], [-0.6893209, 51.559588], [-0.6894224, 51.5595769],
+            [-0.68945681, 51.5595269], [-0.6894311, 51.5584817], [-0.6893702, 51.5583231]
+          ]
+        ]
+      },
+      "properties": {
+        "plants": [
+          {"plant": "yew", "share": 3, "height": 8},
+          {"plant": "broadleaf", "share": 3, "height": 14},
+          {"plant": "evergreen-shrub", "share": 2, "height": 2.6}
+        ],
+        "spacing": 5,
+        "fills_gaps": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hanging-wood-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.68984241, 51.5633071], [-0.68843863, 51.56286483], [-0.68844906, 51.56250237], [-0.6891028, 51.5626424], [-0.69023299, 51.5629435],
+            [-0.6907785, 51.5630967], [-0.6909654, 51.5631716], [-0.6911695, 51.56322055], [-0.69115993, 51.56355384], [-0.68984241, 51.5633071]
+          ]
+        ]
+      },
+      "properties": {
+        "plants": [
+          {"plant": "yew", "share": 3, "height": 8},
+          {"plant": "broadleaf", "share": 3, "height": 14},
+          {"plant": "evergreen-shrub", "share": 2, "height": 2.6}
+        ],
+        "spacing": 5,
+        "fills_gaps": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hanging-wood-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.68936519, 51.5636219], [-0.6898018, 51.5638701], [-0.6899774, 51.5637936], [-0.6902453, 51.5640476], [-0.6899522, 51.5639938],
+            [-0.68984029, 51.5642444], [-0.6896991, 51.5641062], [-0.6893899, 51.5639585], [-0.689038, 51.5639239], [-0.6885487, 51.5637725],
+            [-0.6886025, 51.5634807], [-0.6885857, 51.563461], [-0.68859129, 51.5633855], [-0.688727, 51.5633862], [-0.68881549, 51.5633492],
+            [-0.6892949, 51.5635033], [-0.68936519, 51.5636219]
+          ]
+        ]
+      },
+      "properties": {
+        "plants": [
+          {"plant": "yew", "share": 3, "height": 8},
+          {"plant": "broadleaf", "share": 3, "height": 14},
+          {"plant": "evergreen-shrub", "share": 2, "height": 2.6}
+        ],
+        "spacing": 5,
+        "fills_gaps": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hanging-wood-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.68893601, 51.5645016], [-0.6885722, 51.5644843], [-0.68839606, 51.56434336], [-0.68840045, 51.56419096], [-0.68890051, 51.5642127],
+            [-0.68919559, 51.5643062], [-0.6896506, 51.564541], [-0.689551, 51.5646028], [-0.68893601, 51.5645016]
+          ]
+        ]
+      },
+      "properties": {
+        "plants": [
+          {"plant": "yew", "share": 3, "height": 8},
+          {"plant": "broadleaf", "share": 3, "height": 14},
+          {"plant": "evergreen-shrub", "share": 2, "height": 2.6}
+        ],
+        "spacing": 5,
+        "fills_gaps": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "hanging-wood-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.6911075, 51.5474487], [-0.6911414, 51.5472188], [-0.6912092, 51.5469908], [-0.6912924, 51.5468892], [-0.6913417, 51.5467168],
+            [-0.6913682, 51.54669514], [-0.69154324, 51.5466971], [-0.69135719, 51.5470645], [-0.6913479, 51.5471516], [-0.6912871, 51.5472097],
+            [-0.6912498, 51.5473753], [-0.6911611, 51.5474798], [-0.6911075, 51.5474487]
+          ]
+        ]
+      },
+      "properties": {
+        "plants": [
+          {"plant": "yew", "share": 3, "height": 8},
+          {"plant": "broadleaf", "share": 3, "height": 14},
+          {"plant": "evergreen-shrub", "share": 2, "height": 2.6}
+        ],
+        "spacing": 5,
+        "fills_gaps": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "landing-steps-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.69085936, 51.55197314], [-0.69071543, 51.55196254], [-0.6906852, 51.55201076], [-0.6907851, 51.55204785], [-0.69085745, 51.55203966],
+            [-0.69085936, 51.55197314]
+          ]
+        ]
+      },
+      "properties": {"plants": [{"plant": "evergreen-shrub", "height": 2.6, "share": 2}, {"plant": "shrub", "height": 2.8}], "spacing": 2.2}
+    },
+    {
+      "type": "Feature",
+      "id": "landing-steps-north-under-trees",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.69085936, 51.55197314], [-0.69071543, 51.55196254], [-0.6906852, 51.55201076], [-0.6907851, 51.55204785], [-0.69085745, 51.55203966],
+            [-0.69085936, 51.55197314]
+          ]
+        ]
+      },
+      "properties": {"plants": [{"plant": "evergreen-shrub", "share": 2, "height": 2.6}, {"plant": "shrub", "height": 2.8}], "spacing": 2.6, "fills_gaps": true}
+    },
+    {
+      "type": "Feature",
+      "id": "landing-steps-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.69086179, 51.55188865], [-0.69073156, 51.55190338], [-0.69068908, 51.55187593], [-0.69073414, 51.55181349],
+            [-0.69086365, 51.55182392], [-0.69086179, 51.55188865]
+          ]
+        ]
+      },
+      "properties": {"plants": [{"plant": "evergreen-shrub", "height": 2.6, "share": 2}, {"plant": "shrub", "height": 2.8}], "spacing": 2.2}
+    },
+    {
+      "type": "Feature",
+      "id": "landing-steps-south-under-trees",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.69086179, 51.55188865], [-0.69073156, 51.55190338], [-0.69068908, 51.55187593], [-0.69073414, 51.55181349],
+            [-0.69086365, 51.55182392], [-0.69086179, 51.55188865]
+          ]
+        ]
+      },
+      "properties": {"plants": [{"plant": "evergreen-shrub", "share": 2, "height": 2.6}, {"plant": "shrub", "height": 2.8}], "spacing": 2.6, "fills_gaps": true}
+    },
+    {
+      "type": "Feature",
+      "id": "behind-the-war-memorial",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.68990515, 51.55772094], [-0.68975518, 51.55771926], [-0.68974794, 51.55797095], [-0.68989791, 51.55797263], [-0.68990515, 51.55772094]]]
+      },
+      "properties": {"plants": [{"plant": "yew", "share": 2, "height": 8}, {"plant": "evergreen-shrub", "height": 2.6}], "spacing": 3, "fills_gaps": true}
+    },
+    {
+      "type": "Feature",
+      "id": "behind-the-war-memorial-low",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.68990515, 51.55772094], [-0.6898417, 51.55772023], [-0.68983446, 51.55797192], [-0.68989791, 51.55797263], [-0.68990515, 51.55772094]]]
+      },
+      "properties": {"plants": [{"plant": "yew", "height": 5, "share": 2}, {"plant": "evergreen-shrub", "height": 3}], "spacing": 2.4}
+    },
+    {
+      "type": "Feature",
+      "id": "below-the-loggia",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.68931019, 51.55827433], [-0.68906778, 51.55825141], [-0.68907903, 51.55820519], [-0.68932274, 51.55822278], [-0.68931019, 51.55827433]]]
+      },
+      "properties": {"plants": [{"plant": "evergreen-shrub", "height": 0.95}], "spacing": 1.2}
+    }
+  ]
+}
