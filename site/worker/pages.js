@@ -96,6 +96,13 @@ const bodies = (some) =>
     )
     .join('\n    ');
 
+// A heading with a link to the whole of its list at the other end of the line. Only a screen reader reads out `what`, because the heading shows it.
+const headed = (title, href, total, what) =>
+  `<div class="headed">
+    <h2>${title}</h2>
+    <a href="${href}">See all ${count(total)}<span class="visually-hidden"> ${what}</span></a>
+  </div>`;
+
 // `picked` are the places with a model to show, and `pictures` the ids of those that have a picture of it, in site/public/img/places/.
 export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
@@ -114,19 +121,16 @@ export function home(all, bar, picked, pictures) {
     ${shown.map((n) => `<li><a href="/nation/${n.id}">${escaped(n.name)}</a><span class="muted">${many(n.places)}</span></li>`).join('\n    ')}
   </ul>
   ${others.length ? `<p class="muted">Also ${others.map((n) => link(`/nation/${n.id}`, n.name)).join(' and ')}.</p>` : ''}
-  <h2>Organisations</h2>
+  ${larger.length < organisations.length ? headed('Organisations', '/organisations', organisations.length, 'organisations') : '<h2>Organisations</h2>'}
   <ul class="organisations">
     ${bodies(larger)}
   </ul>
-  ${larger.length < organisations.length ? `<p><a href="/organisations">See all ${count(organisations.length)} organisations</a></p>` : ''}
-  <h2>Tags</h2>
+  ${headed('Tags', '/tags', all.tags.length, 'tags')}
   <ul class="top-tags">
     ${common.map((t) => `<li><a href="/tag/${t.id}">${escaped(capital(tagName(t.name)))}</a> <span class="muted">${count(t.places)}</span></li>`).join('\n    ')}
   </ul>
-  <p><a href="/tags">See all ${count(all.tags.length)} tags</a></p>
-  <h2>Places in 3D</h2>
+  ${modelled > picked.length ? headed('Places in 3D', '/places/3d', modelled, 'places in 3D') : '<h2>Places in 3D</h2>'}
   ${models(picked, pictures)}
-  ${modelled > picked.length ? `<p><a href="/places/3d">See all ${many(modelled)} in 3D</a></p>` : ''}
 </div>
 <aside class="stats-column">
   <a class="small-map" href="/places">
