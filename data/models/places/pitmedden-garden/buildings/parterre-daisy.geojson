@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "parterre-daisy",
+  "geometry": {"type": "Point", "coordinates": [-2.19206447, 57.34243381]},
+  "properties": {
+    "name": "Parterre of the Daisy",
+    "group": "Gardens",
+    "ele": 63.8,
+    "start_date": "[1952..1961]",
+    "description": "A flower of six petals inside a ring, with eight beds round it and grass paths between them. The beds are planted afresh each summer.",
+    "how": "The flower and its ring were measured on [a photograph from the upper garden](commons-168539978), flattened into a plan. The beds round it are from [an older one](commons-13550828).",
+    "photos": ["commons-168539978", "commons-13550828", "commons-13550829", "commons-9992769", "commons-168539948", "commons-133931992"],
+    "evidence": {
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "Give or take about two metres. It lies between the walls and the fountain, which are on OpenStreetMap"
+      },
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes are within about five per cent"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The width of the paths between the beds is by eye"}
+    }
+  },
+  "model": {"file": "parterre-daisy.scad", "turn": 1.08}
+}

@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-garden-walls",
+  "geometry": {"type": "Point", "coordinates": [-2.1911733, 57.34273562]},
+  "properties": {
+    "name": "Great Garden walls",
+    "group": "Gardens",
+    "start_date": "1675",
+    "description": "Granite walls round the sunken Great Garden. The west and north ones also hold up the terraces above it, and a gate between two banded piers leads through the east wall.",
+    "how": "The lines of the walls are OpenStreetMap's. Their heights are by eye from [the east wall](commons-28149066) and [the walls behind the parterres](commons-117486695), and the gate is drawn from [a photograph of it](commons-127816583). The leaves over the east wall and part of the south wall are from [the lion parterre](commons-28149068) and [the south side](commons-13032931), and where they begin and end is judged by eye. The patches of darker stone aren't drawn.",
+    "photos": ["commons-28149066", "commons-117486695", "commons-127816583", "commons-28149068", "commons-107095638", "commons-133931858", "commons-13032931"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the climbing plants begin and end is a guess"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland", "wikipedia"]}
+    },
+    "ele": 63.8,
+    "osm": "w665318227;w688630297;w688630299;w688630322"
+  },
+  "model": {"file": "great-garden-walls.scad", "turn": 1.08, "holds_ground": true}
+}

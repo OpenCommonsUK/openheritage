@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-garden-fountain",
+  "geometry": {"type": "Point", "coordinates": [-2.19180693, 57.34272918]},
+  "properties": {
+    "name": "Fountain of the Great Garden",
+    "group": "Gardens",
+    "ele": 63.8,
+    "start_date": "[1952..1961]",
+    "description": "A stone basin with carved posts and two urns round a bowl on a pedestal, in a ring of pebbles. It was put together from old pieces when the garden was laid out again.",
+    "how": "Drawn from [a close view from the east](commons-168539714), with [the view from the stairs](commons-197837966), which places the urns on the north and south. The basin is drawn six-sided, as the posts in the close view suggest.",
+    "photos": ["commons-168539714", "commons-13617915", "commons-28149065", "commons-197837966"],
+    "evidence": {
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "Where the garden's two axes cross, within a metre or two"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The carving is left plain, and the far side and the number of sides are read from few views"
+      }
+    }
+  },
+  "model": {"file": "great-garden-fountain.scad", "turn": 1.08}
+}
