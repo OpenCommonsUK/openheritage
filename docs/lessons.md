@@ -11,7 +11,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Thin things are measured too low, or missed.** `basic` made garden walls 1.1 metres high at Dunham Massey, and the laser points say 1.7 to 2.9. Tall thin chimneys weren't in the survey at all. For a wall or chimney that people see, read the points themselves or count bricks in a photograph.
 - **On a raised terrace, the survey's "ground" can be the ground below it.** It was 4 to 6 metres too low round the house at Cliveden. Look at all the points there, not only those it calls ground.
 - **`compare` fails some things that are right**: whatever stands under trees, a thin tower, a gap in the survey, or stones that a coarse survey rounds off. Look at the points before you change the model, and give the reason in the pull request.
-- **A photograph can be flattened into a plan.** No laser survey covers Pitmedden Garden. Four corners of a parterre whose size was known from OpenStreetMap gave the place of the camera, the photograph was then drawn as if from above, and the pattern of the hedges was traced from that. Two photographs from different sides agreed within half a metre.
+- **A photograph can be flattened into a plan.** No laser survey covers Pitmedden Garden. Four corners of a parterre whose size was known from OpenStreetMap gave the place of the camera, the photograph was then drawn as if from above, and the pattern of the hedges was traced from that. Try a second photograph from another side, to see that it gives the same plan.
 
 ## Photographs and colours
 
