@@ -383,7 +383,7 @@ function remember(place) {
   if (location.pathname !== EVERY) return;
   const said = { nation: picked('nation'), organisation: picked('organisation'), place },
     query = new URLSearchParams(Object.entries(said).filter(([, v]) => v));
-  history.replaceState(null, '', query.size ? `?${query}` : EVERY);
+  history.replaceState(null, '', (query.size ? `?${query}` : EVERY) + location.hash); // main.js keeps the camera after the #
 }
 
 // The place nearest to a point on the screen, with a little room for fingers. One with a model wins.
