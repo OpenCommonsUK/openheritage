@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Giant redwood",
+  "scientificName": "Sequoiadendron giganteum",
+  "identifiers": [{"scheme": "col", "id": "4WSQK"}, {"scheme": "wikidata", "id": "Q149851"}],
+  "group": "tree",
+  "form": "redwood",
+  "leaf": "fine",
+  "colours": {"spring": "#4f6b3e", "summer": "#456038", "autumn": "#425b36", "winter": "#3e5633"},
+  "bark": "#7a5641"
+}

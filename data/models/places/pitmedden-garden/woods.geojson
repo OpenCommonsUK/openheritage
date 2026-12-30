@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "how": "Photographs of the garden show tall trees close behind its east and north walls, where the map had few. How far back they go, and where each one stands, is a guess.",
+  "evidence": {
+    "outline": {
+      "basis": "photographs",
+      "sources": ["wikimedia-commons"],
+      "note": "Photographs show tall trees close behind the wall. How far back they go is a guess"
+    },
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "east-of-the-wall",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19066449, 57.34193257], [-2.19071773, 57.34345867], [-2.19050153, 57.34346087], [-2.19044829, 57.34193477], [-2.19066449, 57.34193257]]]
+      },
+      "properties": {
+        "plants": [
+          {"plant": "broadleaf", "share": 3, "height": 18},
+          {"plant": "sycamore", "share": 2, "height": 19},
+          {"plant": "conifer", "share": 1, "height": 19}
+        ],
+        "spacing": 6.5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-of-the-terrace",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19216303, 57.34339908], [-2.19216836, 57.34355169], [-2.19115389, 57.343562], [-2.19114856, 57.34340939], [-2.19216303, 57.34339908]]]
+      },
+      "properties": {
+        "plants": [
+          {"plant": "broadleaf", "share": 3, "height": 18},
+          {"plant": "sycamore", "share": 2, "height": 19},
+          {"plant": "conifer", "share": 1, "height": 19}
+        ],
+        "spacing": 6.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-pavilion",
+  "geometry": {"type": "Point", "coordinates": [-2.19237616, 57.34218817]},
+  "properties": {
+    "name": "South Pavilion and Orchard Cottage",
+    "group": "Gardens",
+    "start_date": "1675",
+    "description": "The twin of the north pavilion, at the south-west corner of the Great Garden. A low house with a flat roof, Orchard Cottage, runs on from it.",
+    "how": "The plan is OpenStreetMap's. The pavilion is the north one turned over, checked against [a view from the sundial](commons-168539898) and [one along the south side](commons-13032931), which also give the cottage's flat roof, chimney and east windows. The cottage's wing to the west, which no photograph here shows, is a guess.",
+    "photos": ["commons-168539898", "commons-13032931"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The west wing of the cottage, and the windows on faces that no photograph shows, are a guess"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland", "wikipedia"]}
+    },
+    "ele": 63.8,
+    "osm": "w688630305"
+  },
+  "model": {"file": "south-pavilion.scad", "turn": 1.08, "holds_ground": true}
+}

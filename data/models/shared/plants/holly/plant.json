@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Holly",
+  "scientificName": "Ilex aquifolium",
+  "identifiers": [{"scheme": "col", "id": "6N77K"}, {"scheme": "wikidata", "id": "Q192190"}],
+  "group": "tree",
+  "form": "evergreen",
+  "leaf": "broad",
+  "colours": {"spring": "#3f5a30", "summer": "#34502b", "autumn": "#324c2a", "winter": "#2f4828"},
+  "bark": "#8d8a80"
+}

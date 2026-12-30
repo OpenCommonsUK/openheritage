@@ -1,0 +1,298 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.1898936, 57.3446264], [-2.18989056, 57.344696], [-2.19006497, 57.34469822], [-2.190068, 57.34462862], [-2.1898936, 57.3446264]]]
+      },
+      "properties": {
+        "osm": "w1409867757",
+        "building:part": "yes",
+        "ele": 62.37,
+        "height": 7.28,
+        "roof:shape": "gabled",
+        "roof:height": 2.48,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.1929011, 57.34346039], [-2.19217848, 57.34346713], [-2.19218192, 57.34357491], [-2.19290454, 57.34356816], [-2.1929011, 57.34346039]]]
+      },
+      "properties": {
+        "osm": "w331794243",
+        "building:part": "yes",
+        "ele": 66.96,
+        "height": 7.8,
+        "roof:shape": "gabled",
+        "roof:height": 3.0,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19359805, 57.34258488], [-2.19359189, 57.34289477], [-2.19375802, 57.34289573], [-2.19376418, 57.34258584], [-2.19359805, 57.34258488]]]
+      },
+      "properties": {
+        "osm": "w331794989",
+        "building:part": "yes",
+        "ele": 68.63,
+        "height": 7.8,
+        "roof:shape": "gabled",
+        "roof:height": 3.0,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19345612, 57.34261999], [-2.19345452, 57.34270083], [-2.19359573, 57.34270165], [-2.19359733, 57.34262081], [-2.19345612, 57.34261999]]]
+      },
+      "properties": {
+        "osm": "w331794989",
+        "building:part": "yes",
+        "ele": 68.6,
+        "height": 7.52,
+        "roof:shape": "gabled",
+        "roof:height": 2.72,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19346908, 57.34280422], [-2.19346729, 57.34289404], [-2.19359189, 57.34289477], [-2.19359368, 57.34280494], [-2.19346908, 57.34280422]]]
+      },
+      "properties": {
+        "osm": "w331794989",
+        "building:part": "yes",
+        "ele": 68.51,
+        "height": 7.2,
+        "roof:shape": "gabled",
+        "roof:height": 2.4,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.1936728, 57.34258531], [-2.19366424, 57.34301646], [-2.19375562, 57.34301699], [-2.19376418, 57.34258584], [-2.1936728, 57.34258531]]]
+      },
+      "properties": {
+        "osm": "w331794989",
+        "building:part": "yes",
+        "ele": 68.63,
+        "height": 6.56,
+        "roof:shape": "gabled",
+        "roof:height": 1.76,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19314178, 57.34346312], [-2.19314059, 57.3435799], [-2.19341472, 57.34358072], [-2.19341591, 57.34346394], [-2.19314178, 57.34346312]]]
+      },
+      "properties": {
+        "osm": "w688630300",
+        "building:part": "yes",
+        "ele": 68.9,
+        "height": 7.8,
+        "roof:shape": "gabled",
+        "roof:height": 3.0,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19332903, 57.34343], [-2.19332871, 57.34346144], [-2.19341594, 57.3434617], [-2.19341626, 57.34343026], [-2.19332903, 57.34343]]]
+      },
+      "properties": {
+        "osm": "w688630300",
+        "building:part": "yes",
+        "ele": 68.92,
+        "height": 5.92,
+        "roof:shape": "gabled",
+        "roof:height": 1.12,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.1931421, 57.34343168], [-2.19314178, 57.34346312], [-2.1932207, 57.34346336], [-2.19322102, 57.34343192], [-2.1931421, 57.34343168]]]
+      },
+      "properties": {
+        "osm": "w688630300",
+        "building:part": "yes",
+        "ele": 68.6,
+        "height": 5.92,
+        "roof:shape": "gabled",
+        "roof:height": 1.12,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19369089, 57.3434399], [-2.19360783, 57.34344027], [-2.1936096, 57.3435548], [-2.19369267, 57.34355442], [-2.19369089, 57.3434399]]]
+      },
+      "properties": {
+        "osm": "w688630302",
+        "building:part": "yes",
+        "ele": 69.33,
+        "height": 6.4,
+        "roof:shape": "gabled",
+        "roof:height": 1.6,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19233204, 57.34208581], [-2.19232755, 57.34216437], [-2.19258909, 57.34216874], [-2.19259358, 57.34209018], [-2.19233204, 57.34208581]]]
+      },
+      "properties": {
+        "osm": "w688630305",
+        "building:part": "yes",
+        "ele": 66.76,
+        "height": 7.6,
+        "roof:shape": "gabled",
+        "roof:height": 2.8,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19233204, 57.34208581], [-2.19232459, 57.342216], [-2.19245329, 57.34221815], [-2.19246074, 57.34208796], [-2.19233204, 57.34208581]]]
+      },
+      "properties": {
+        "osm": "w688630305",
+        "building:part": "yes",
+        "ele": 66.52,
+        "height": 7.28,
+        "roof:shape": "gabled",
+        "roof:height": 2.48,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19246612, 57.34321523], [-2.19236644, 57.3432159], [-2.19236793, 57.34328102], [-2.19246761, 57.34328035], [-2.19246612, 57.34321523]]]
+      },
+      "properties": {
+        "osm": "w688630311",
+        "building:part": "yes",
+        "ele": 65.96,
+        "height": 4.32,
+        "roof:shape": "gabled",
+        "roof:height": 1.92,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19352977, 57.34298434], [-2.19334288, 57.34298592], [-2.19334469, 57.34304879], [-2.19353158, 57.34304722], [-2.19352977, 57.34298434]]]
+      },
+      "properties": {
+        "osm": "w688630312",
+        "building:part": "yes",
+        "ele": 68.41,
+        "height": 7.04,
+        "roof:shape": "gabled",
+        "roof:height": 2.24,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.19337344, 57.3433137], [-2.19316171, 57.34331733], [-2.19316593, 57.34338916], [-2.19337766, 57.34338553], [-2.19337344, 57.3433137]]]
+      },
+      "properties": {
+        "osm": "w688630317",
+        "building:part": "yes",
+        "ele": 68.59,
+        "height": 7.36,
+        "roof:shape": "gabled",
+        "roof:height": 2.56,
+        "source:height": "assumed",
+        "building:material": "granite",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    }
+  ]
+}

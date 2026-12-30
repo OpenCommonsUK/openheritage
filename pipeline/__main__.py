@@ -70,6 +70,14 @@ def main():
     check.add_argument("--shared", action="store_true", help="only the files that places share")
     check.add_argument("--online", action="store_true", help="also ask OpenStreetMap whether its ids still exist")
 
+    check.add_argument(
+        "--build",
+        nargs="+",
+        default=[],
+        metavar="PLACE",
+        help="also build these at the same time, which GitHub does to save time",
+    )
+
     commands.add_parser("tidy", help="put files in the house style and rewrite the pages made from them")
 
     commands.add_parser("upgrade", help="bring old files up to date after a format has changed")
@@ -284,14 +292,28 @@ def run_basic(options):
 
 
 def run_check(options):
-    from .check import check
+    from .build import build
+    from .check import check, check_alone
+    from .side_by_side import side_by_side
 
-    unknown = [slug for slug in options.places if slug not in places()]
+    unknown = [slug for slug in [*options.places, *options.build] if slug not in places()]
     if unknown:
         print(f"There is no folder for {', '.join(unknown)} in data/models/places")
         return 2
     slugs = [] if options.shared else options.places or places()
-    report = check(slugs)
+    report = check([])
+    if not report.problems:  # a place can't be drawn while a shared file is broken
+        found, failed = {}, None
+        try:
+            for slug, each in side_by_side(check_alone, slugs, build, options.build):
+                found[slug] = each
+        except Exception as error:
+            failed = error
+        for each in (found[slug] for slug in slugs if slug in found):
+            report.problems += [line for line in each.problems if line not in report.problems]
+            report.notes += [line for line in each.notes if line not in report.notes]
+        if failed and not report.problems:  # the check explains most of what stops a build
+            raise failed
     if options.online and not report.problems:
         from .osm import check_ids
 
@@ -440,10 +462,11 @@ def run_preview(options):
 
 def run_build(options):
     from .build import build
+    from .side_by_side import side_by_side
 
-    for slug in options.places or places():
-        for path in build(slug):
-            print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)")
+    for _, written in side_by_side(build, options.places or places()):
+        for path in written:
+            print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)", flush=True)
     return 0
 
 
@@ -792,10 +815,12 @@ def run_changed(options):
     smallest = changed.smallest() if found["tools"] else ""
     if smallest:
         print(f"The code that makes the {' and '.join(found['tools'])}: tried on {smallest}")
+    print(f"Models that come out different: {', '.join(found['models']) or 'none'}")
     print(f"To open on the map: {', '.join(found['maps']) or 'none'}")
     if options.outputs:
+        build = set(found["models"]) - set(found["maps"])  # those are built where they are opened
         groups = [
-            {"places": " ".join(group), "online": kind == "own"}
+            {"places": " ".join(group), "online": kind == "own", "build": " ".join(slug for slug in group if slug in build)}
             for kind in ("own", "others")
             for group in changed.shares(found[kind])
         ]

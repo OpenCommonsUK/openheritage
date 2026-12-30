@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Poplar",
+  "scientificName": "Populus",
+  "identifiers": [{"scheme": "col", "id": "63PVP"}, {"scheme": "wikidata", "id": "Q25356"}],
+  "group": "tree",
+  "form": "airy",
+  "leaf": "broad",
+  "colours": {"spring": "#a8a052", "summer": "#67863c", "autumn": "#cdb048", "winter": null},
+  "bark": "#77705f"
+}

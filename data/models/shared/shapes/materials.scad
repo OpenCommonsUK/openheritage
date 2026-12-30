@@ -20,6 +20,7 @@ MATERIALS = [
   ["blue-green-paint", [0.561, 0.722, 0.706]],
   ["blue-grey-paint", [0.274, 0.377, 0.431]],
   ["blue-paint", [0.302, 0.561, 0.722]],
+  ["box-hedge", [0.318, 0.408, 0.184]],
   ["brick", [0.649, 0.339, 0.229]],
   ["brick-lintel", [0.704, 0.343, 0.217]],
   ["bright-gold-paint", [0.984, 0.835, 0.392]],
@@ -231,6 +232,7 @@ MATERIALS = [
   ["worn-tarmac", [0.424, 0.416, 0.4]],
   ["yellow-brick", [0.601, 0.461, 0.304]],
   ["yellow-paint", [0.89, 0.741, 0.29]],
+  ["yew-hedge", [0.229, 0.319, 0.196]],
   ["york-stone", [0.578, 0.494, 0.413]],
 ];
 PARTS = [];  // the build lists the building's parts here, and in DRAW those it wants

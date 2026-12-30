@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Horse chestnut",
+  "scientificName": "Aesculus hippocastanum",
+  "identifiers": [{"scheme": "col", "id": "65BKZ"}, {"scheme": "wikidata", "id": "Q26899"}],
+  "group": "tree",
+  "form": "candles",
+  "leaf": "broad",
+  "colours": {"spring": "#86a544", "summer": "#4f7033", "autumn": "#b2702f", "winter": null},
+  "bark": "#6f6256",
+  "flower": {"colour": "#f4ecdc", "season": "spring", "amount": 0.85}
+}
