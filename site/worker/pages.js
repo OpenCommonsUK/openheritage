@@ -1,5 +1,6 @@
 // The pages of words: the front page, search, a nation, an organisation, the tags, a place with no 3D model yet, and the map of them all.
 import { licence } from '../public/js/credits.js';
+import { onMapOf } from '../public/js/guide.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, belongs, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
@@ -59,9 +60,8 @@ const row = (place, picture, without, aged, miles) => {
 </li>`;
 };
 // "On the Conwy Castle map" or "Part of Windsor Castle", which is said wherever a place is in a list. `attributes` are for the link.
-const belonging = (place, attributes = ' data-no-prefetch') => {
-  if (!belongs.has(place)) return '';
-  const { place: bigger, words } = belongs.get(place);
+const belonging = (place, attributes) => (belongs.has(place) ? linkIn(belongs.get(place), attributes) : '');
+const linkIn = ({ place: bigger, words }, attributes = ' data-no-prefetch') => {
   const [before, name, after] = words.map(escaped);
   return `${before}<a href="${placeUrl(bigger)}"${bigger.modelled ? attributes : ''}>${name}</a>${after}`;
 };
@@ -211,11 +211,11 @@ ${paged(modelled, url, shown, '3d')}`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
-// Something inside a place, in a list with places. Those have pictures, so this one says what it is in.
+// Something inside a place, in a list with places. Those have pictures, so this one says whose map it is on.
 const thingRow = ({ id, name, kind, date, former, description, place }, picture, miles) => {
   const said = [former && `${former}.`, description].filter(Boolean).join(' ') || (kind === 'walk' ? 'A walk, drawn on the map.' : '');
   return `<li>${picture}
-  <div><b><a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a></b><p class="muted said">${miles == null ? '' : `<span>${far(miles)}</span>`}<span>In ${placeLink(place)}</span>${date ? `<span>${escaped(date)}</span>` : ''}</p>${said && `<p>${escaped(said)}</p>`}</div>
+  <div><b><a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a></b><p class="muted said">${miles == null ? '' : `<span>${far(miles)}</span>`}<span>${linkIn({ place, words: onMapOf(place.name) })}</span>${date ? `<span>${escaped(date)}</span>` : ''}</p>${said && `<p>${escaped(said)}</p>`}</div>
 </li>`;
 };
 

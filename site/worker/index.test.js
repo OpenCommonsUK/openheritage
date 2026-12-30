@@ -218,7 +218,7 @@ test('a search finds what is inside places, by its own words and with those of i
   assert.equal(things[0].url, 'https://openheritage.uk/place/a-place/walk/the-lake');
   assert.equal(things[0].place.name, "Saint Mary's <Abbey>");
   const text = await (await ask('/search?q=hall', searched)).text();
-  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p class="muted said"><span>In [^]*?<\/p><p>Demolished in 1938. Big.<\/p>/);
+  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p class="muted said"><span>On the <a [^]*?<\/a> map<\/span><\/p><p>Demolished in 1938. Big.<\/p>/);
   assert.match(text, /1 thing inside places found/);
   assert.doesNotMatch(text, /class="narrow"/); // there is only one kind
   forget();
