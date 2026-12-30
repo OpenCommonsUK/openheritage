@@ -13,6 +13,7 @@ import { hasOwn, lists, within } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
+import { nearest } from './search.js';
 import { cropped, smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
 
@@ -86,7 +87,7 @@ async function respond(request, env) {
     if (rest) return json(data.facts(all, place));
     const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
     const there = home && (await current(env, home));
-    return (there && (await page(request, env, home, there, thing, place))) || words(pages.facts(all, await bar(), place, env.FILES));
+    return (there && (await page(request, env, home, there, thing, place))) || words(pages.facts(all, await bar(), place, await thumbnails(env, url, all, nearest(all, place))));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
@@ -215,8 +216,8 @@ async function pictured(env, url, places) {
 }
 
 // What a list needs to show a small picture beside each place that has one.
-const thumbnails = async (env, url, all) => ({
-  pictures: await pictured(env, url, all?.places.filter((p) => p.modelled) || []),
+const thumbnails = async (env, url, all, some) => ({
+  pictures: await pictured(env, url, (some?.map(({ one }) => one) || all?.places || []).filter((p) => p.modelled)),
   files: env.FILES,
 });
 
@@ -322,6 +323,16 @@ async function page(request, env, slug, latest, id, own) {
   }
   if (tags)
     answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagLinks(tags), { html: true }) });
+  const here = own || (!thing && !id && all?.byId.get(slug)); // the places around it are only on a place's own page
+  if (here) {
+    const around = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, nearest(all, here)));
+    answer.on('#nearby', {
+      element: (e) => {
+        e.setAttribute('data-of', here.id);
+        if (around) e.removeAttribute('hidden').setInnerContent(around, { html: true });
+      },
+    });
+  }
   if (thing) {
     const says = own ? itself(`/place/${slug}`, place.name, thing, pages.onMap(all, own)) : alone(`/place/${slug}`, place.name, thing);
     answer

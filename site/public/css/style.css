@@ -222,7 +222,8 @@ a.btn:hover {
   color: var(--color-muted);
 }
 #every section,
-#lists section {
+#lists section,
+#nearby {
   padding: 20px 22px 6px;
 }
 h2 {
@@ -231,7 +232,8 @@ h2 {
   margin-bottom: 8px;
 }
 #every ul,
-#lists ul {
+#lists ul,
+#nearby ul {
   list-style: none;
   padding: 0;
   margin: 0 -10px;
@@ -1248,6 +1250,7 @@ dd {
   }
   #every section,
   #lists section,
+  #nearby,
   #detail .in {
     padding-left: 18px;
     padding-right: 18px;
