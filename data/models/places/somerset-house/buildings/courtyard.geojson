@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "courtyard",
+  "geometry": {"type": "Point", "coordinates": [-0.11714656, 51.51107086]},
+  "properties": {
+    "name": "Courtyard",
+    "group": "Buildings",
+    "building": "yes",
+    "listing": ["NHLE 1237087", "NHLE 1237042"],
+    "description": "The great court was a car park for civil servants until the fountains were laid in it. Now 55 jets rise straight out of the paving, and an ice rink takes their place in winter. John Bacon's bronze of George III, with a river god at his feet, looks down over a deep well at the north end.",
+    "how": "Redrawn from [the model that Jason Cartwright made for OpenCities](opencities). The levels come from the [laser survey](environment-agency-lidar). The paving, statue, lamps and jets come from photographs of [the court and the statue](commons-151586267), [the fountains](commons-136299021) and [the court from the Courtauld Gallery](commons-103214543).",
+    "photos": ["commons-136299021", "commons-151586267", "commons-103214543", "commons-63686225"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The figures of the statue are simplified, and the heights of the jets, which change all the time, are a guess."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.117134, 51.511055], "zoom": 18.5, "pitch": 50, "bearing": -26}
+  },
+  "model": {"file": "courtyard.scad", "turn": 26.228, "holds_ground": true}
+}

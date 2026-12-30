@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "strand-neighbours",
+  "geometry": {"type": "Point", "coordinates": [-0.11759296, 51.51167497]},
+  "properties": {
+    "name": "Neighbours on the Strand",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w148523752;w148523757;w161485175;w161485176;w161485177;w372842254;w274444144;w1366204934",
+    "description": "The buildings that press up against the North Wing on both sides, so that Somerset House shows only a narrow front to the Strand.",
+    "how": "The outlines come from [OpenStreetMap](openstreetmap) and the heights from the [laser survey](environment-agency-lidar). The fronts are a guess.",
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The fronts, their windows and what they are made of are guesses."},
+      "description": {"basis": "guess"}
+    },
+    "view": {"center": [-0.117617, 51.511708], "zoom": 18.7, "pitch": 46, "bearing": 154}
+  },
+  "model": {"file": "strand-neighbours.scad", "turn": 26.228, "holds_ground": true}
+}

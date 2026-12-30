@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "new-wing",
+  "geometry": {"type": "Point", "coordinates": [-0.1182073, 51.51074586]},
+  "properties": {
+    "name": "New Wing",
+    "group": "Buildings",
+    "building": "yes",
+    "start_date": "1851/1856",
+    "architect": "James Pennethorne",
+    "description": "James Pennethorne added this wing between 1851 and 1856, to give the Inland Revenue more room, on the way up to Waterloo Bridge. Britannia stands over the middle with a gilded trident. More than 100 artists and makers have had studios here since 2016.",
+    "how": "Redrawn from [the model that Jason Cartwright made for OpenCities](opencities). The plan and the roofs fit the [laser survey](environment-agency-lidar). The columns, statues, gable and door come from photographs of [the front from the bridge](commons-148900298), [the middle](commons-129673280), [the statues](commons-95314668) and [Britannia](commons-94331056), and the brick back from [the gap behind it](commons-51452488).",
+    "photos": ["commons-129673280", "commons-148900298", "commons-95314668", "commons-75193232", "commons-94331056"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The carving in the gable is simplified. The roofs in the middle and the number of windows in the back are partly guesses."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.1183, 51.510699], "zoom": 18.4, "pitch": 45, "bearing": 64}
+  },
+  "model": {"file": "new-wing.scad", "turn": 26.228, "holds_ground": true}
+}

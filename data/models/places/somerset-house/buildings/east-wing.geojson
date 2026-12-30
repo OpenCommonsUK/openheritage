@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "east-wing",
+  "geometry": {"type": "Point", "coordinates": [-0.11661669, 51.51122331]},
+  "properties": {
+    "name": "East Wing",
+    "group": "Buildings",
+    "building": "yes",
+    "start_date": "1788",
+    "architect": "William Chambers",
+    "description": "This side of the court was in use from 1788. The Tax Office had part of it, and tax officials stayed until 2009. King's College London has it now. It mirrors the West Wing, with a clock tower over a short row of columns.",
+    "how": "Redrawn from [the model that Jason Cartwright made for OpenCities](opencities). The plan and the roofs fit the [laser survey](environment-agency-lidar). The windows, columns and clock tower come from photographs of [the front to the court](commons-172021073).",
+    "photos": ["commons-172021073"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The outer side, towards King's College, is drawn from its regular bays, because hardly any photograph shows it."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.116623, 51.511221], "zoom": 18.7, "pitch": 62, "bearing": 64}
+  },
+  "model": {"file": "east-wing.scad", "turn": 26.228, "holds_ground": true}
+}

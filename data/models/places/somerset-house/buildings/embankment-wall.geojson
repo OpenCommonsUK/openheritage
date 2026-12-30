@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "embankment-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.11649507, 51.51018918]},
+  "properties": {
+    "name": "Embankment Wall",
+    "group": "Buildings",
+    "start_date": "1864/1870",
+    "architect": "Joseph Bazalgette",
+    "listing": ["NHLE 1358921"],
+    "description": "Joseph Bazalgette's Victoria Embankment took a wide strip from the Thames between about 1864 and 1870, to make room for a road, a railway and a great sewer. This granite wall holds the river back.",
+    "how": "The line comes from [OpenStreetMap](openstreetmap) and the height of the pavement from the [laser survey](environment-agency-lidar). How far the wall stands above it is a guess.",
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The height and thickness of the wall are guesses. Its lamps and moorings are left out."},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.116233, 51.510264], "zoom": 18.4, "pitch": 62, "bearing": -50}
+  },
+  "model": {"file": "embankment-wall.scad", "turn": 26.228, "holds_ground": true}
+}

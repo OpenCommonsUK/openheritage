@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "waterloo-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.11818769, 51.51003874]},
+  "properties": {
+    "name": "Waterloo Bridge",
+    "group": "Buildings",
+    "osm": "w208169532",
+    "wikidata": "Q501003",
+    "listing": ["NHLE 1275000"],
+    "start_date": "1937/1945",
+    "architect": "Giles Gilbert Scott",
+    "bridge": "yes",
+    "description": "The bridge that John Rennie opened in 1817 gave way to this one, designed by Giles Gilbert Scott. It opened in part in 1942 and was finished in 1945. Women did much of the work during the war, so many people knew it as the Ladies' Bridge. The spans look like arches but are beams of concrete, faced with Portland stone.",
+    "how": "The line, the width and the height of the road come from the [laser survey](environment-agency-lidar), and the places of the piers from [OpenStreetMap](openstreetmap). The curve of the spans is a guess.",
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The curve and depth of the spans, the shape of the piers and the railing are guesses."},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.11796, 51.509768], "zoom": 17.2, "pitch": 60, "bearing": -20}
+  },
+  "model": {"file": "waterloo-bridge.scad", "turn": 26.228, "holds_ground": true}
+}
