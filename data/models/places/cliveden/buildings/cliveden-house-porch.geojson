@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cliveden-house-porch",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Porch of Cliveden House",
+    "ele": 88.1,
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The columns, the balustrade, the cut courses of the ground floor and the trees in tubs are from [a photograph of the entrance front](commons-24264255).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How many trees stand in tubs, and where"}
+    }
+  },
+  "model": {"file": "cliveden-house-porch.scad", "turn": -7.6}
+}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-columbas-chapel",
+  "geometry": {"type": "Point", "coordinates": [-6.50277412, 57.05687358]},
+  "properties": {
+    "name": "St Columba's Chapel",
+    "group": "Buildings",
+    "osm": "w206996555",
+    "building": "chapel",
+    "description": "A plain old stone building beside the road at A' Chill, which is Canna's Catholic church. It has windows of coloured glass, and a white cross over the door.",
+    "how": "The walls and roofs are measured from the laser survey. The openings and the stone are drawn from photographs of the [east end](commons-155247174) and the [south side](commons-196099308). The third window on the south side is a guess.",
+    "photos": ["commons-196099308", "commons-155247174", "commons-196099311", "commons-13574213"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The third window on the south side, and the north and west walls"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 4.65,
+    "view": {"center": [-6.50277412, 57.05687358], "zoom": 19, "pitch": 62, "bearing": 300}
+  },
+  "model": {"file": "st-columbas-chapel.scad", "turn": -2.7}
+}

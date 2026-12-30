@@ -6,7 +6,7 @@
   "type": "object",
   "properties": {
     "$schema": {"type": "string"},
-    "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
+    "format": {"const": 2, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "organisations": {
       "type": "array",
       "items": {
@@ -19,17 +19,52 @@
             "description": "government is a government department or part of one. public-body is set up or owned by a government but run separately, and may be a charity too. council is a local authority, or a service that councils run. church is a church as a whole, such as the Church of England. university is a university or one of its colleges. company is a business or a private estate. charity is any other charity."
           },
           "website": {"type": "string", "pattern": "^https://", "description": "Its home page, or its page about what it looks after if it has no site of its own."},
-          "wikidata": {"$ref": "common.json#/$defs/wikidata"},
-          "org_ids": {
+          "identifiers": {
             "type": "array",
             "items": {
-              "type": "string",
-              "pattern": "^GB-(CHC-[0-9]{6,7}|SC-SC[0-9]{6}|NIC-[0-9]{6}|COH-([0-9]{8}|[A-Z]{2}[0-9]{6}))$",
-              "description": "An org-id.guide id: GB-CHC- and a charity number for England and Wales, GB-SC- for Scotland, GB-NIC- for Northern Ireland, or GB-COH- and a company number."
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "enum": ["GB-CHC", "GB-SC", "GB-NIC", "GB-COH", "wikidata"],
+                  "description": "Whose id it is. Registers have their org-id.guide codes: GB-CHC for charities in England and Wales, GB-SC for Scotland, GB-NIC for Northern Ireland, and GB-COH for Companies House. Put a hyphen between scheme and id to make an org-id, such as GB-CHC-205846."
+                },
+                "id": {
+                  "type": "string",
+                  "description": "The id as they write it: 205846 for GB-CHC, SC007410 for GB-SC, 100001 for GB-NIC, 07447221 for GB-COH and Q333515 for wikidata."
+                }
+              },
+              "required": ["scheme", "id"],
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {"properties": {"scheme": {"const": "GB-CHC"}}},
+                  "then": {"properties": {"id": {"pattern": "^[0-9]{6,7}$", "description": "Six or seven numbers, such as 205846."}}}
+                },
+                {
+                  "if": {"properties": {"scheme": {"const": "GB-SC"}}},
+                  "then": {"properties": {"id": {"pattern": "^SC[0-9]{6}$", "description": "Such as SC007410."}}}
+                },
+                {
+                  "if": {"properties": {"scheme": {"const": "GB-NIC"}}},
+                  "then": {"properties": {"id": {"pattern": "^[0-9]{6}$", "description": "Six numbers, such as 100001."}}}
+                },
+                {
+                  "if": {"properties": {"scheme": {"const": "GB-COH"}}},
+                  "then": {
+                    "properties": {
+                      "id": {"pattern": "^([0-9]{8}|[A-Z]{2}[0-9]{6})$", "description": "Eight characters, such as 07447221 or SC123456."}
+                    }
+                  }
+                },
+                {
+                  "if": {"properties": {"scheme": {"const": "wikidata"}}},
+                  "then": {"properties": {"id": {"pattern": "^Q[1-9][0-9]*$", "description": "Such as Q333515."}}}
+                }
+              ]
             },
             "minItems": 1,
             "uniqueItems": true,
-            "description": "Its entries in the charity and company registers, as org-id.guide ids. Leave it out if it has none."
+            "description": "Its ids in other lists: charity registers first, then Companies House, then Wikidata. Leave it out if it has none."
           }
         },
         "required": ["id", "name", "type", "website"],

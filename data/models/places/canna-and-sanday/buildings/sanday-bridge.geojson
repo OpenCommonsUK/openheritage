@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sanday-bridge",
+  "geometry": {"type": "Point", "coordinates": [-6.50927507, 57.05433664]},
+  "properties": {
+    "name": "Bridge to Sanday",
+    "group": "Buildings",
+    "osm": "w23268048",
+    "man_made": "bridge",
+    "start_date": "2006",
+    "description": "The road from Canna to Sanday. The first bridge, of 1905, was only for walking, so that children could reach the school at any tide. A storm broke it in 2005, and this one, which carries cars, was finished in April 2006.",
+    "how": "The line, the level and the width are measured from the laser survey. The timber, the railings and the piers are drawn from photographs of [the side](commons-13407256) and [the deck](commons-139032195). How many piers there are, and where, is a guess.",
+    "photos": ["commons-13407256", "commons-139032195", "commons-80376047"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The number of piers and where they stand"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "ele": 4.53,
+    "view": {"center": [-6.50927507, 57.05433664], "zoom": 18.2, "pitch": 64, "bearing": 15}
+  },
+  "model": {"file": "sanday-bridge.scad", "turn": -48}
+}

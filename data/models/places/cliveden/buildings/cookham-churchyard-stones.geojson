@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cookham-churchyard-stones",
+  "geometry": {"type": "Point", "coordinates": [-0.7073221, 51.5613806]},
+  "properties": {
+    "name": "Churchyard of Holy Trinity, Cookham",
+    "ele": 27.0,
+    "how": "The two clipped yews and the ground are from the [laser survey](environment-agency-lidar). The headstones and tombs are of the kinds seen in [a view across the churchyard](commons-156436260) and [the view from the gate](commons-1095778), but which one stands where, and how many there are, is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each headstone stands, and how many there are"}
+    }
+  },
+  "model": {"file": "cookham-churchyard-stones.scad", "turn": -8.8}
+}

@@ -63,8 +63,8 @@ def test_photographs_say_their_licence_and_who_took_them(made):
 def test_the_organisations_icons_are_square():
     icons = {path.stem: path.read_text(encoding="utf-8") for path in (ROOT / "site" / "public" / "img" / "logos").glob("*.svg")}
     assert set(icons) <= set(organisations())
-    named = re.search(r"const LOGOS = new Set\(\s*'([^']+)'", (ROOT / "site" / "worker" / "pages.js").read_text(encoding="utf-8"))
-    assert set(named[1].split()) == set(icons)
+    named = re.findall(r"^  '([^']+)',$", (ROOT / "site" / "worker" / "logos.js").read_text(encoding="utf-8"), re.M)
+    assert named == sorted(icons)
     for name, icon in icons.items():
         _, _, width, height = re.search(r'viewBox="([^"]+)"', icon)[1].split()
         assert width == height, name

@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "maze-hedges",
+  "geometry": {"type": "Point", "coordinates": [-0.6846732, 51.56136705]},
+  "properties": {
+    "name": "Hedges of the Maze",
+    "ele": 88.6,
+    "how": "Every hedge is traced from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+    }
+  },
+  "model": {"file": "maze-hedges.scad"}
+}

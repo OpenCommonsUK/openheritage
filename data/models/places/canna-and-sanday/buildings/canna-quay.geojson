@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "canna-quay",
+  "geometry": {"type": "Point", "coordinates": [-6.49095725, 57.05634525]},
+  "properties": {
+    "name": "Quay at Canna Pier",
+    "man_made": "pier",
+    "description": "The concrete quay where the ferry from Mallaig comes alongside, with two square dolphins to hold her off.",
+    "how": "The edges and the level of the deck are read from the laser survey, to about half a metre. The dark fenders and the white rails are drawn from photographs of [the dolphins](commons-13596039) and [the whole quay](commons-13012712). How many fenders there are is a guess.",
+    "photos": ["commons-13012712", "commons-13596039"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How many fenders there are, and where the rails run"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "ele": 3.62
+  },
+  "model": {"file": "canna-quay.scad", "turn": 0, "holds_ground": true}
+}

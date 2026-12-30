@@ -171,8 +171,7 @@ def every_organisation():
     found = []
     for slug, organisation in organisations().items():
         theirs = [f["properties"]["country"] for f in place_list().values() if slug in f["properties"]["organisations"]]
-        records = [_record(entry) for entry in organisation.get("org_ids", [])]
-        found.append({**organisation, "places": len(theirs), "countries": sorted(set(theirs)), "records": records})
+        found.append(with_urls(organisation) | {"places": len(theirs), "countries": sorted(set(theirs))})
     top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("organisations"), **top, "organisations": found})
 
@@ -180,14 +179,6 @@ def every_organisation():
 def renamed():
     """The id that each place has now, by every id it used to have, so that its old address still works."""
     return _dump({old: slug for slug, place in place_list().items() for old in place["properties"].get("old_ids", [])})
-
-
-def _record(entry):
-    """Where to read more about a charity or company, from its org-id.guide id."""
-    _, register, number = entry.split("-", 2)
-    if register == "COH":
-        return f"https://opencompanies.uk/company/{number}"
-    return f"https://opencharities.uk/{ {'CHC': 'ew', 'SC': 'sc', 'NIC': 'ni'}[register]}/{number}"
 
 
 def _with_names(facts):

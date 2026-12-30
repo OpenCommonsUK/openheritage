@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "feathers-lodge",
+  "geometry": {"type": "Point", "coordinates": [-0.6818298, 51.55692906]},
+  "properties": {
+    "name": "Feathers Lodge",
+    "group": "Buildings",
+    "osm": "w223203408",
+    "listing": ["NHLE 1125051"],
+    "building": "house",
+    "ele": 79,
+    "description": "The lodge for the keeper of the main gates, in smooth stone with steep slate roofs.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The roofs, chimneys and dormers are from photographs taken over the wall, [from the road](commons-177367109) and [beside the gates](commons-148415243).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The walls below the eaves, and the back"}
+    },
+    "photos": ["commons-177367109", "commons-148415243"],
+    "view": {"center": [-0.6817996, 51.55697368], "zoom": 20, "pitch": 58, "bearing": -100}
+  },
+  "model": {"file": "feathers-lodge.scad"}
+}

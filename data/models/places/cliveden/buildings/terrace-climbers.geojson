@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "terrace-climbers",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Climbers on the Great Terrace",
+    "ele": 81.25,
+    "how": "Photographs of [the garden front](commons-28141690) and [its west half](commons-139598673) show climbers on the west half of the wall, thickest beside the stairs. Those on the east half are drawn to match.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each climber grows, and how high"}
+    }
+  },
+  "model": {"file": "terrace-climbers.glb", "turn": -7.6}
+}

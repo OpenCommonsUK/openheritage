@@ -108,6 +108,22 @@ def test_ids_are_gathered_into_one_list():
     assert as_tags(a) == {key: facts[key] for key in ("listing", "wikidata", "osm")}
 
 
+def test_an_organisations_ids_are_gathered_into_one_list():
+    trust = {"id": "a", "wikidata": "Q1", "org_ids": ["GB-SC-SC039205", "GB-COH-07447221"]}
+    new = upgraded({"format": 1, "organisations": [trust, {"id": "b"}]}, "organisations")
+    assert new["organisations"] == [
+        {
+            "id": "a",
+            "identifiers": [
+                {"scheme": "GB-SC", "id": "SC039205"},
+                {"scheme": "GB-COH", "id": "07447221"},
+                {"scheme": "wikidata", "id": "Q1"},
+            ],
+        },
+        {"id": "b"},
+    ]
+
+
 def test_names_in_other_languages_are_gathered_next_to_the_name():
     facts = {"name": "Chirk Castle", "country": "Wales", "name:cy": "Castell y Waun"}
     old = {"format": 1, "features": [{"id": "chirk-castle", "properties": facts}, {"id": "iona", "properties": {"name": "Iona"}}]}

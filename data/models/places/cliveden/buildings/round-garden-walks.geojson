@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "round-garden-walks",
+  "geometry": {"type": "Point", "coordinates": [-0.6827528, 51.55443967]},
+  "properties": {
+    "name": "Hoops over the walks of the Round Garden",
+    "ele": 73.57,
+    "how": "The ring, the four walks, and the height and spacing of the hoops are from the [laser survey](environment-agency-lidar), and the hoops are drawn evenly spaced. Their round tops, and the pears and apples trained over them, are from [a photograph of one walk](commons-159501104). How far each tree has grown, and which hoops are bare, is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How far each tree has grown, and which hoops are bare"}
+    }
+  },
+  "model": {"file": "round-garden-walks.glb"}
+}

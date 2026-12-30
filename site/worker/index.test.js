@@ -103,7 +103,17 @@ const listed = {
   'organisations.json': {
     organisations: [
       { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/' },
-      { id: 'b-trust', name: 'B Trust', places: 2, website: 'https://b.example/' },
+      {
+        id: 'b-trust',
+        name: 'B Trust',
+        places: 2,
+        website: 'https://b.example/',
+        identifiers: [
+          { scheme: 'GB-CHC', id: '205846', url: 'https://opencharities.uk/ew/205846' },
+          { scheme: 'GB-COH', id: '07447221', url: 'https://opencompanies.uk/company/07447221' },
+          { scheme: 'wikidata', id: 'Q1', url: 'https://www.wikidata.org/wiki/Q1' },
+        ],
+      },
     ],
   },
 };
@@ -248,6 +258,7 @@ test('each nation and organisation lists its places, and can be narrowed down by
 test('the places of a nation or an organisation can be sorted, and the choice is in the address', async () => {
   const text = async (path) => (await ask(path, listed)).text();
   const order = async (path) => [...(await text(path)).matchAll(/<b><a href="\/place\/([a-c])/g)].map(([, id]) => id).join('');
+  assert.match(await text('/organisation/b-trust'), /ew\/205846"[^>]*>OpenCharities<[^]*company\/07447221"[^>]*>OpenCompanies</);
   assert.equal(await order('/organisation/b-trust'), 'cb');
   assert.equal(await order('/organisation/b-trust?sort=area'), 'cb'); // Tyrone, then Wales, which stands in for its area
   assert.equal(await order('/organisation/a-trust'), 'ba');

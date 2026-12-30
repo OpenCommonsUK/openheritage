@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dovecote",
+  "geometry": {"type": "Point", "coordinates": [-0.6873476, 51.55873343]},
+  "properties": {
+    "name": "Dovecote",
+    "group": "Buildings",
+    "listing": ["NHLE 1332433"],
+    "building": "dovecote",
+    "ele": 88.1,
+    "description": "A round tower of brick and stone at the end of the forecourt wall, with two storeys of wood on top where the doves nested.",
+    "how": "The place, width and heights are from the [laser survey](environment-agency-lidar), and everything else from [a photograph taken from the forecourt](commons-177371343).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sides that the photograph doesn't show"}
+    },
+    "photos": ["commons-177371343"],
+    "view": {"center": [-0.6873476, 51.55873343], "zoom": 19.6, "pitch": 66, "bearing": 80},
+    "ground_view": {"center": [-0.6874738, 51.55875446], "zoom": 20.4, "pitch": 84, "bearing": 90}
+  },
+  "model": {"file": "dovecote.scad", "turn": -7.6}
+}

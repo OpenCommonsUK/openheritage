@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cliveden-house-inscription",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Inscription round Cliveden House",
+    "ele": 102.35,
+    "how": "The height is that of the middle of the letters, 14.25 metres above the ground floor. The words on the north side are read from [a photograph of the entrance front](commons-24264255), except the last numeral, which is out of the picture and is a guess. Those on the west side are as Wikipedia gives them. No open photograph shows the south and east sides closely enough to read.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "wikipedia"],
+        "note": "The numeral at the end of the north side, and the exact shape of the letters"
+      }
+    }
+  },
+  "model": {"file": "cliveden-house-inscription.glb", "turn": -7.6}
+}

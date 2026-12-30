@@ -6,6 +6,7 @@
 }
 .site-title {
   font-weight: 700;
+  white-space: nowrap;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -16,6 +17,17 @@
 .site-title span {
   opacity: 0.7;
   font-weight: 600;
+}
+.site-title small {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.1em 0.5em;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  border-radius: 1em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: 0.15em;
 }
 .header-inner {
   justify-content: space-between;
@@ -174,6 +186,12 @@ header .search button {
 header .search button:hover {
   background: rgb(0 0 0 / 0.2);
 }
+/* A phone has room for the name and the box, and its keyboard has a key that searches. */
+@media (max-width: 480px) {
+  header .search button {
+    display: none;
+  }
+}
 .lede {
   margin: 0 0 1rem;
   font-size: var(--text-lg);
@@ -325,6 +343,13 @@ h1 .site-icon {
   gap: 0.15rem 2rem;
   padding: 0.7rem 0;
   border-bottom: 1px solid var(--color-border);
+}
+.places li:last-child {
+  border-bottom: 0;
+}
+/* The page for an address with nothing at it can have two lists, one after the other */
+.places + .places {
+  border-top: 1px solid var(--color-border);
 }
 .places b {
   font-weight: 500;
@@ -629,6 +654,14 @@ footer {
 /* The page about the data */
 .lede + p {
   margin: 0;
+}
+/* The family's amber block for a caveat. */
+.beta {
+  padding: 0.6rem 0.85rem;
+  background: #fff8e1;
+  border-left: 3px solid #e0b800;
+  border-radius: 3px;
+  color: #604a00;
 }
 .ways {
   display: grid;

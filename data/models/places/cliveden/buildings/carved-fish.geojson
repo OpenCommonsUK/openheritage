@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "carved-fish",
+  "geometry": {"type": "Point", "coordinates": [-0.683744, 51.56082161]},
+  "properties": {
+    "name": "Carved fish",
+    "group": "Buildings",
+    "tourism": "artwork",
+    "ele": 87.9,
+    "description": "A fish carved from a tree trunk stands on its tail beside the pond in the Water Garden.",
+    "how": "It was modelled by eye from [a photograph of the fish beside the pond](commons-24264208), and the height of the bank is from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where it stands, its size, and its back"}
+    },
+    "photos": ["commons-24264208"],
+    "view": {"center": [-0.683744, 51.56082161], "zoom": 21, "pitch": 70, "bearing": -60}
+  },
+  "model": {"file": "carved-fish.glb"}
+}

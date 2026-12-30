@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "punishment-stone",
+  "geometry": {"type": "Point", "coordinates": [-6.50606315, 57.05957933]},
+  "properties": {
+    "name": "Punishment Stone",
+    "group": "Buildings",
+    "osm": "n13300750675",
+    "historic": "standing_stone",
+    "description": "A thin slab of red sandstone on top of a rocky knoll. It is said that people who had done wrong were held here by a thumb wedged in the small hole near the top. Nobody knows how old it is, or what it was first for.",
+    "how": "Where it stands and its height come from the laser survey, and its width from the Highland record. The shape and the crack are drawn from [two](commons-13596284) [photographs](commons-144650584). Which way it faces is from the hills and the wood behind it in those photographs.",
+    "photos": ["commons-13596284", "commons-144650584"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "recorded", "sources": ["highland-her"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["highland-her", "canmore"]}
+    },
+    "ele": 27.45,
+    "view": {"center": [-6.50606315, 57.05957933], "zoom": 20.2, "pitch": 62, "bearing": 335}
+  },
+  "model": {"file": "punishment-stone.scad", "turn": 35}
+}

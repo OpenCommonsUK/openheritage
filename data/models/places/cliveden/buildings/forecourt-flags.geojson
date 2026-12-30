@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-flags",
+  "geometry": {"type": "Point", "coordinates": [-0.6883047, 51.55815013]},
+  "properties": {
+    "name": "Flagstones beside the Forecourt borders",
+    "ele": 88.1,
+    "how": "The line follows the edges of the borders on [OpenStreetMap](openstreetmap), the height is from the [laser survey](environment-agency-lidar), and the stones are from photographs of [the path along one border](commons-142839699) and [its corner](commons-143538340).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How wide the paths are"}
+    }
+  },
+  "model": {"file": "forecourt-flags.scad", "turn": -7.6, "lies_on_ground": true}
+}

@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "paths-by-blenheim-pavilion",
+  "geometry": {"type": "Point", "coordinates": [-0.6908878, 51.5629832]},
+  "properties": {
+    "name": "Paths by the Blenheim Pavilion",
+    "ele": 89.6,
+    "how": "The lines are from [OpenStreetMap](openstreetmap) and the heights from the [laser survey](environment-agency-lidar). That they are pale gravel, or tarmac in the churchyard, is from photographs such as [the path to the pavilion](commons-113211718) and [the same path from nearer](commons-177516851).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How wide the paths are"}
+    }
+  },
+  "model": {"file": "paths-by-blenheim-pavilion.scad", "lies_on_ground": true}
+}

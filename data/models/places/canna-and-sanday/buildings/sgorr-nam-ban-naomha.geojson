@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sgorr-nam-ban-naomha",
+  "geometry": {"type": "Point", "coordinates": [-6.56918632, 57.04709682]},
+  "properties": {
+    "name": "Sgorr nam Ban-naomha",
+    "group": "Landscape",
+    "osm": "w456934375",
+    "historic": "archaeological_site",
+    "description": "The skerry of the holy women. A ring of old stone walls lies on a green shelf below the cliffs, with small buildings inside it. It may be what is left of a monastery of the 600s. Cliffs cut it off from the land, and boats can only land in fine weather, so look from above.",
+    "how": "The ring and the round cell inside it show as low banks in the laser survey, and are drawn where it has them. The stones are made up, after a photograph from [the cliff](commons-115365683). The other small buildings aren't clear enough to draw.",
+    "photos": ["commons-115365683", "commons-150117317"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Every stone, and how high the walls stand"},
+      "description": {"basis": "recorded", "sources": ["highland-her"]}
+    },
+    "ele": 14.0,
+    "view": {"center": [-6.56918632, 57.04709682], "zoom": 18.1, "pitch": 45, "bearing": 200}
+  },
+  "model": {"file": "sgorr-nam-ban-naomha.scad", "turn": 0}
+}

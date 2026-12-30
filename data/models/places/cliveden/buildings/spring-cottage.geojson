@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "spring-cottage",
+  "geometry": {"type": "Point", "coordinates": [-0.6905466, 51.55226639]},
+  "properties": {
+    "name": "Spring Cottage",
+    "group": "Buildings",
+    "osm": "w1315427883",
+    "listing": ["NHLE 1125050"],
+    "building": "house",
+    "architect": "George Devey",
+    "start_date": "1813",
+    "ele": 26.86,
+    "description": "This riverside cottage was built in 1813 beside a spring, and George Devey made it bigger in 1857 to 1860.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The river front is from two photographs taken across the water, [one close](commons-36451012) and [one with the hillside](commons-76255578), and the side towards the path is from [one taken from the path](commons-134166959).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north and south ends"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-134166959", "commons-76255578", "commons-36451012"],
+    "view": {"center": [-0.6906055, 51.55226141], "zoom": 19, "pitch": 66, "bearing": 85},
+    "ground_view": {"center": [-0.6907775, 51.5522733], "zoom": 19.4, "pitch": 82, "bearing": 85}
+  },
+  "model": {"file": "spring-cottage.scad", "turn": -5.3}
+}

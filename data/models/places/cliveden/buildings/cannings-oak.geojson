@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cannings-oak",
+  "geometry": {"type": "Point", "coordinates": [-0.6910096, 51.56024832]},
+  "properties": {
+    "name": "Canning's Oak",
+    "group": "Buildings",
+    "osm": "n7887058769",
+    "ele": 76.5,
+    "description": "George Canning, who was prime minister in 1827, liked to sit under this oak and look at the river. It fell in 2004, and its trunk lies here.",
+    "how": "The place is from [OpenStreetMap](openstreetmap), and the shape is from [a photograph of the fallen trunk](commons-139598571).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The size, and the side away from the path"}
+    },
+    "photos": ["commons-139598571"],
+    "view": {"center": [-0.6910096, 51.56024832], "zoom": 21, "pitch": 62, "bearing": 90}
+  },
+  "model": {"file": "cannings-oak.glb"}
+}

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "roadside-shrine",
+  "geometry": {"type": "Point", "coordinates": [-6.5088536, 57.0541009]},
+  "properties": {
+    "name": "Shrine at the bridge",
+    "group": "Buildings",
+    "osm": "n13314246517",
+    "historic": "wayside_shrine",
+    "start_date": "19XX",
+    "description": "A small whitewashed shrine that looks over the water at the Sanday end of the bridge, with coloured glass at the back of its niche.",
+    "how": "Where it stands and how high it is come from the laser survey. The shape and the glass are drawn from a photograph [of the front](commons-114289392), and the pattern of the glass is only roughly right.",
+    "photos": ["commons-114289392", "commons-80376047"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Its thickness, and the pattern of the glass"},
+      "start_date": {"basis": "recorded", "sources": ["highland-her"]},
+      "description": {"basis": "recorded", "sources": ["highland-her"]}
+    },
+    "ele": 5.3,
+    "view": {"center": [-6.5088536, 57.0541009], "zoom": 20.2, "pitch": 60, "bearing": 285}
+  },
+  "model": {"file": "roadside-shrine.scad", "turn": 75}
+}

@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "rose-garden-arches",
+  "geometry": {"type": "Point", "coordinates": [-0.6887019, 51.56023423]},
+  "properties": {
+    "name": "Arches in the Rose Garden",
+    "ele": 88.3,
+    "how": "The place, width and height of each arch are from the [laser survey](environment-agency-lidar). The shape and colour are from photographs of [the blue arches](commons-24264269) and [the garden with its arches](commons-113211500).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "That all five arches are alike, and how thick the iron is"
+      }
+    }
+  },
+  "model": {"file": "rose-garden-arches.scad"}
+}
