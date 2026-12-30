@@ -102,7 +102,7 @@ const listed = {
   },
   'organisations.json': {
     organisations: [
-      { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/' },
+      { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/', description: 'Looks after mills & barns.' },
       {
         id: 'b-trust',
         name: 'B Trust',
@@ -317,7 +317,13 @@ test('a place with no model shows its photos, each with its credit', async () =>
   assert.ok(text.includes(`srcset="${here}-small.webp 480w, ${here}.webp 960w"`));
   assert.match(text, /alt="A &#34;mill&#34;"/);
   assert.match(text, /<a href="https:\/\/p.example\/">Sam &#38; Jo<\/a><span><a href="[^"]+by-sa\/2.0\/">CC BY-SA 2.0</);
-  assert.match(text, /"creditText":"Sam & Jo"/);
+  assert.match(text, /"creditText":"Sam & Jo","creator":{"@type":"Person","name":"Sam & Jo"},"copyrightNotice":"© Sam & Jo"/);
+  const unknown = { 'photos.json': { 'c-place': [{ id: 'commons-1', ...photo, creator: 'Unknown', license: 'LicenseRef-public-domain' }] } };
+  forget();
+  const old = await (await ask('/place/c-place', { ...listed, ...unknown })).text();
+  assert.match(old, /"copyrightNotice":"Public domain"/);
+  assert.doesNotMatch(old, /"creditText"|"creator":/);
+  forget();
   const { photos } = await (await ask('/place/c-place.json', files)).json();
   assert.equal(photos[0].image_url, 'https://openheritage.uk/place/c-place/photo/commons-1.webp');
   assert.equal(await (await ask('/place/c-place/photo/commons-1.webp', files)).json(), 'a picture');
@@ -334,6 +340,10 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.match(wales, /\/place\/b-place/);
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
+  assert.match(await text('/organisation/a-trust'), /<h1>A Trust<\/h1>\s*<p>Looks after mills &#38; barns\.<\/p>/);
+  assert.match(await text('/organisation/a-trust'), /name="description" content="Looks after mills &#38; barns\. 2 places looked after by A Trust/);
+  assert.equal((await (await ask('/organisation/a-trust.json', listed)).json()).description, 'Looks after mills & barns.');
+  assert.doesNotMatch(await text('/organisation/b-trust'), /undefined/); // it has no description
   const both = await text('/organisation/a-trust?nation=wales');
   assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
   assert.doesNotMatch(both, /\/place\/a-place/);

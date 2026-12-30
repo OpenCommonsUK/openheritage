@@ -382,7 +382,7 @@ export function group(all, bar, url, kind, id, shown) {
   ];
   const description = {
     nation: `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`,
-    organisation: `${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
+    organisation: `${it.description ? `${it.description} ` : ''}${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
     tag: `${many(every.length)} tagged “${tagName(it.name)}”, with what each one is, where, and who looks after it.`,
   }[kind];
   const elsewhere = [
@@ -401,6 +401,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
   const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : kind === 'organisation' ? breadcrumb([['/organisations', 'Organisations']]) : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
+${it.description ? `<p>${escaped(it.description)}</p>` : ''}
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}.${kind === 'tag' ? '' : ` <a href="/places?${escaped(seen)}">See them on the map</a>`}</p>
@@ -450,6 +451,17 @@ const gallery = ({ id, photos }, files) => {
 <script type="module" src="${versioned('/js/photos.js')}"></script>`
     : '';
 };
+// Who took a photo and who has the copyright, as far as we know. pipeline/pages.py does the same.
+const NO_COPYRIGHT = { 'CC0-1.0': 'No rights reserved (CC0)', 'LicenseRef-public-domain': 'Public domain' };
+const ORGANISATION = /\b(Archive|Co\.|Government|Journal|Library)(?!\w)/;
+const credit = ({ creator, license }) => {
+  const known = creator && creator !== 'Unknown',
+    copyrightNotice = NO_COPYRIGHT[license] || (known && `© ${creator}`);
+  return {
+    ...(known && { creditText: creator, creator: { '@type': ORGANISATION.test(creator) ? 'Organization' : 'Person', name: creator } }),
+    ...(copyrightNotice && { copyrightNotice }),
+  };
+};
 // The same for search engines, which show who to credit.
 const images = ({ id, photos }) =>
   photos.map((p) => ({
@@ -460,7 +472,7 @@ const images = ({ id, photos }) =>
     height: p.height,
     ...(licence(p.license, () => 1)[0] === 1 && { license: licence(p.license, (url) => url)[0] }),
     acquireLicensePage: p.url,
-    creditText: p.creator,
+    ...credit(p),
   }));
 
 // A small map of where a place is, which site/public/js/place-map.js draws. Without it there is nothing to see. It has the same

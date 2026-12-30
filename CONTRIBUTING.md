@@ -25,6 +25,10 @@ With an agent, give it this:
 
 > Help me to make my first contribution to OpenHeritage. Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md
 
+## Pass on what you learnt
+
+If you or your agent found out something the hard way, or a guide is wrong, add it to [the lessons](docs/lessons.md#add-what-you-learn) or correct the guide, in the same pull request. Agents that come after yours will read it.
+
 ## Add a whole place
 
 Most places have no model yet. A place is its ground, trees and ordinary buildings, which are made from open surveys by one command, and the few things that people come to see, which somebody has to draw.

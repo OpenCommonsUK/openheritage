@@ -78,6 +78,19 @@
           "type": "array",
           "items": {"type": "string"},
           "description": "Who looks after it: the names of its organisations, in the same order."
+        },
+        "area": {
+          "type": "object",
+          "description": "How big it is, in square metres, with a number for each thing that was measured. model is the ground that its 3D model covers.",
+          "properties": {
+            "model": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "description": "The ground that its 3D model covers, with any sea or town round the place. It isn't the size of the place itself. Only given if it has a model."
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
         }
       },
       "required": ["name", "organisations", "country", "operator"]

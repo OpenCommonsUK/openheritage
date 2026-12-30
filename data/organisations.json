@@ -1,56 +1,134 @@
 {
   "format": 2,
   "organisations": [
-    {"id": "aberglasney-restoration-trust", "name": "Aberglasney Restoration Trust", "type": "charity", "website": "https://aberglasney.org/"},
-    {"id": "aberystwyth-town-council", "name": "Aberystwyth Town Council", "type": "council", "website": "https://aberystwyth.gov.uk/"},
+    {
+      "id": "aberglasney-restoration-trust",
+      "name": "Aberglasney Restoration Trust",
+      "type": "charity",
+      "description": "Welsh charity that rescued the ruined mansion and gardens of Aberglasney, in Carmarthenshire's Tywi valley, and opens them to visitors.",
+      "website": "https://aberglasney.org/"
+    },
+    {
+      "id": "aberystwyth-town-council",
+      "name": "Aberystwyth Town Council",
+      "type": "council",
+      "description": "Community council for Aberystwyth, a university and seaside town on the west coast of Wales.",
+      "website": "https://aberystwyth.gov.uk/"
+    },
     {
       "id": "ardnamurchan-lighthouse-trust",
       "name": "Ardnamurchan Lighthouse Trust",
       "type": "charity",
+      "description": "Charity that runs the visitor centre and café at Ardnamurchan Lighthouse, at the western tip of the Scottish mainland, and opens the tower to visitors.",
       "website": "https://www.ardnamurchanlighthouse.com/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC025610"}]
     },
-    {"id": "arkwright-society", "name": "Arkwright Society", "type": "charity", "website": "https://www.cromfordmills.org.uk/"},
-    {"id": "avoncroft-museum", "name": "Avoncroft Museum", "type": "charity", "website": "https://avoncroft.org.uk/"},
-    {"id": "balmoral-estate", "name": "Balmoral Estate", "type": "company", "website": "https://www.balmoralcastle.com/"},
+    {
+      "id": "arkwright-society",
+      "name": "Arkwright Society",
+      "type": "charity",
+      "description": "Charity that conserves Cromford Mills in Derbyshire, where Richard Arkwright built the first successful water-powered cotton mill, and teaches industrial history.",
+      "website": "https://www.cromfordmills.org.uk/"
+    },
+    {
+      "id": "avoncroft-museum",
+      "name": "Avoncroft Museum",
+      "type": "charity",
+      "description": "Open-air museum near Bromsgrove, Worcestershire, that rescues historic buildings and rebuilds them on its site. It opened in 1967.",
+      "website": "https://avoncroft.org.uk/"
+    },
+    {
+      "id": "balmoral-estate",
+      "name": "Balmoral Estate",
+      "type": "company",
+      "description": "The Royal Family's private Highland estate in Aberdeenshire, bought by Prince Albert in 1852 and now owned by King Charles III.",
+      "website": "https://www.balmoralcastle.com/"
+    },
     {
       "id": "bath-and-north-east-somerset-council",
       "name": "Bath and North East Somerset Council",
       "type": "council",
+      "description": "Unitary council for Bath and the surrounding part of Somerset.",
       "website": "https://www.bathnes.gov.uk/"
     },
-    {"id": "bath-preservation-trust", "name": "Bath Preservation Trust", "type": "charity", "website": "https://www.bath-preservation-trust.org.uk/"},
+    {
+      "id": "bath-preservation-trust",
+      "name": "Bath Preservation Trust",
+      "type": "charity",
+      "description": "Charity founded in 1934 to protect Bath's historic buildings and setting. It also runs museums in the city.",
+      "website": "https://www.bath-preservation-trust.org.uk/"
+    },
     {
       "id": "beamish-museum",
       "name": "Beamish Museum",
       "type": "charity",
+      "description": "Open-air living museum in County Durham that recreates everyday life in North East England in the 1820s, 1900s, 1940s and 1950s.",
       "website": "https://www.beamish.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1122366"}]
     },
-    {"id": "belfast-city-council", "name": "Belfast City Council", "type": "council", "website": "https://www.belfastcity.gov.uk/"},
+    {
+      "id": "belfast-city-council",
+      "name": "Belfast City Council",
+      "type": "council",
+      "description": "District council for Belfast, the capital of Northern Ireland.",
+      "website": "https://www.belfastcity.gov.uk/"
+    },
     {
       "id": "bignor-roman-villa",
       "name": "Bignor Roman Villa",
       "type": "charity",
+      "description": "Charity that preserves the remains and mosaic floors of a large Roman villa on the Bignor estate in West Sussex.",
       "website": "https://www.bignorromanvilla.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1158379"}]
     },
-    {"id": "birmingham-museums-trust", "name": "Birmingham Museums Trust", "type": "charity", "website": "https://www.birminghammuseums.org.uk/"},
+    {
+      "id": "birmingham-museums-trust",
+      "name": "Birmingham Museums Trust",
+      "type": "charity",
+      "description": "Charity formed in 2012 to run Birmingham City Council's museums and historic houses, including Birmingham Museum and Art Gallery and Thinktank.",
+      "website": "https://www.birminghammuseums.org.uk/"
+    },
     {
       "id": "black-country-living-museum-trust",
       "name": "Black Country Living Museum Trust",
       "type": "charity",
+      "description": "Charity that runs an open-air museum in Dudley, where shops, houses and workshops from around the Black Country have been rebuilt.",
       "website": "https://bclm.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "504481"}]
     },
-    {"id": "blackpool-council", "name": "Blackpool Council", "type": "council", "website": "https://www.blackpool.gov.uk/"},
-    {"id": "blair-charitable-trust", "name": "Blair Charitable Trust", "type": "charity", "website": "https://atholl-estates.co.uk/"},
-    {"id": "bletchley-park-trust", "name": "Bletchley Park Trust", "type": "charity", "website": "https://www.bletchleypark.org.uk/"},
-    {"id": "bloomberg", "name": "Bloomberg", "type": "company", "website": "https://www.bloomberg.com/"},
+    {
+      "id": "blackpool-council",
+      "name": "Blackpool Council",
+      "type": "council",
+      "description": "Unitary council for the seaside town of Blackpool in Lancashire.",
+      "website": "https://www.blackpool.gov.uk/"
+    },
+    {
+      "id": "blair-charitable-trust",
+      "name": "Blair Charitable Trust",
+      "type": "charity",
+      "description": "Scottish charity that preserves historic buildings and land on its Atholl estates in Perthshire, including Blair Castle, and opens them to the public.",
+      "website": "https://atholl-estates.co.uk/"
+    },
+    {
+      "id": "bletchley-park-trust",
+      "name": "Bletchley Park Trust",
+      "type": "charity",
+      "description": "Charity that runs Bletchley Park in Milton Keynes, home of the Second World War codebreakers, as a museum.",
+      "website": "https://www.bletchleypark.org.uk/"
+    },
+    {
+      "id": "bloomberg",
+      "name": "Bloomberg",
+      "type": "company",
+      "description": "American financial data and media company, founded in 1981 and based in New York.",
+      "website": "https://www.bloomberg.com/"
+    },
     {
       "id": "braemar-community",
       "name": "Braemar Community",
       "type": "charity",
+      "description": "Charity run by local people in Braemar, Aberdeenshire, that carries out projects for the village and leases Braemar Castle.",
       "website": "https://braemarcastle.co.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC038573"}]
     },
@@ -58,6 +136,7 @@
       "id": "brighton-and-hove-museums",
       "name": "Brighton & Hove Museums",
       "type": "charity",
+      "description": "Charity that runs the Royal Pavilion and four museums in Brighton and Hove.",
       "website": "https://brightonmuseums.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1186986"}]
     },
@@ -65,6 +144,7 @@
       "id": "cadw",
       "name": "Cadw",
       "type": "government",
+      "description": "The Welsh Government's historic environment service. It protects historic buildings and sites across Wales, and opens those in state care to visitors.",
       "website": "https://cadw.gov.wales/",
       "identifiers": [{"scheme": "wikidata", "id": "Q1025341"}]
     },
@@ -72,105 +152,203 @@
       "id": "cadwgan-building-preservation-trust",
       "name": "Cadwgan Building Preservation Trust",
       "type": "charity",
+      "description": "Charity that preserves historic buildings in and around the town of Cardigan, in west Wales.",
       "website": "https://cardigancastle.com/"
     },
     {
       "id": "canal-and-river-trust",
       "name": "Canal & River Trust",
       "type": "charity",
+      "description": "Charity that has looked after 2,000 miles of canals and rivers in England and Wales since 2012.",
       "website": "https://canalrivertrust.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1146792"}]
     },
-    {"id": "cardiff-council", "name": "Cardiff Council", "type": "council", "website": "https://www.cardiff.gov.uk/"},
+    {
+      "id": "cardiff-council",
+      "name": "Cardiff Council",
+      "type": "council",
+      "description": "Unitary council for Cardiff, the capital of Wales.",
+      "website": "https://www.cardiff.gov.uk/"
+    },
     {
       "id": "carmarthenshire-county-council",
       "name": "Carmarthenshire County Council",
       "type": "council",
+      "description": "Unitary council for the county of Carmarthenshire in south-west Wales.",
       "website": "https://www.carmarthenshire.gov.wales/"
     },
-    {"id": "castle-of-mey-trust", "name": "Queen Elizabeth Castle of Mey Trust", "type": "charity", "website": "https://www.castleofmey.org.uk/"},
-    {"id": "charles-dickens-museum", "name": "Charles Dickens Museum", "type": "charity", "website": "https://dickensmuseum.com/"},
+    {
+      "id": "castle-of-mey-trust",
+      "name": "Queen Elizabeth Castle of Mey Trust",
+      "type": "charity",
+      "description": "Charity that preserves the Castle of Mey, the Queen Mother's home on the north coast of Caithness.",
+      "website": "https://www.castleofmey.org.uk/"
+    },
+    {
+      "id": "charles-dickens-museum",
+      "name": "Charles Dickens Museum",
+      "type": "charity",
+      "description": "Museum in the novelist's only surviving London home, a terraced house in Doughty Street where he lived from 1837 to 1839.",
+      "website": "https://dickensmuseum.com/"
+    },
     {
       "id": "chatham-historic-dockyard-trust",
       "name": "Chatham Historic Dockyard Trust",
       "type": "charity",
+      "description": "Charity set up in 1984, when the Royal Dockyard at Chatham in Kent closed, to preserve its historic buildings and open them to the public.",
       "website": "https://thedockyard.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "292101"}]
     },
-    {"id": "chelsea-physic-garden", "name": "Chelsea Physic Garden", "type": "charity", "website": "https://www.chelseaphysicgarden.co.uk/"},
+    {
+      "id": "chelsea-physic-garden",
+      "name": "Chelsea Physic Garden",
+      "type": "charity",
+      "description": "Charity that runs London's oldest botanic garden, founded by the Society of Apothecaries in 1673 to grow and study medicinal plants.",
+      "website": "https://www.chelseaphysicgarden.co.uk/"
+    },
     {
       "id": "cheshire-west-and-chester-council",
       "name": "Cheshire West and Chester Council",
       "type": "council",
+      "description": "Unitary council for the city of Chester and the west of Cheshire.",
       "website": "https://www.cheshirewestandchester.gov.uk/"
     },
     {
       "id": "chethams-library",
       "name": "Chetham's Library",
       "type": "charity",
+      "description": "The oldest free public library in the UK, founded in Manchester in 1653 under the will of the merchant Humphrey Chetham.",
       "website": "https://library.chethams.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "526702"}]
     },
-    {"id": "chorley-council", "name": "Chorley Council", "type": "council", "website": "https://chorley.gov.uk/"},
+    {
+      "id": "chorley-council",
+      "name": "Chorley Council",
+      "type": "council",
+      "description": "District council for the borough of Chorley in Lancashire.",
+      "website": "https://chorley.gov.uk/"
+    },
     {
       "id": "christ-church-oxford",
       "name": "Christ Church, Oxford",
       "type": "university",
+      "description": "College of the University of Oxford, founded by Henry VIII in 1546. Its chapel is also the cathedral of the diocese of Oxford.",
       "website": "https://www.chch.ox.ac.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1143423"}]
     },
-    {"id": "church-in-wales", "name": "Church in Wales", "type": "church", "website": "https://www.churchinwales.org.uk/"},
-    {"id": "church-of-england", "name": "Church of England", "type": "church", "website": "https://www.churchofengland.org/"},
-    {"id": "church-of-ireland", "name": "Church of Ireland", "type": "church", "website": "https://www.churchofireland.org/"},
-    {"id": "church-of-scotland", "name": "Church of Scotland", "type": "church", "website": "https://www.churchofscotland.org.uk/"},
+    {
+      "id": "church-in-wales",
+      "name": "Church in Wales",
+      "type": "church",
+      "description": "The Anglican church in Wales, made up of six dioceses. It has been separate from the Church of England since 1920.",
+      "website": "https://www.churchinwales.org.uk/"
+    },
+    {
+      "id": "church-of-england",
+      "name": "Church of England",
+      "type": "church",
+      "description": "The established Christian church in England, where the Anglican tradition began.",
+      "website": "https://www.churchofengland.org/"
+    },
+    {
+      "id": "church-of-ireland",
+      "name": "Church of Ireland",
+      "type": "church",
+      "description": "The Anglican church in Ireland, organised across both Northern Ireland and the Republic.",
+      "website": "https://www.churchofireland.org/"
+    },
+    {
+      "id": "church-of-scotland",
+      "name": "Church of Scotland",
+      "type": "church",
+      "description": "Scotland's national church, often called the Kirk. It is Presbyterian, governed by elders and not by bishops.",
+      "website": "https://www.churchofscotland.org.uk/"
+    },
     {
       "id": "churches-conservation-trust",
       "name": "Churches Conservation Trust",
       "type": "charity",
+      "description": "Charity that protects more than 350 historic churches in England that are no longer needed for regular worship, and keeps them open.",
       "website": "https://www.visitchurches.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "258612"}, {"scheme": "wikidata", "id": "Q166274"}]
     },
-    {"id": "city-of-edinburgh-council", "name": "City of Edinburgh Council", "type": "council", "website": "https://www.edinburgh.gov.uk/"},
-    {"id": "city-of-london-corporation", "name": "City of London Corporation", "type": "council", "website": "https://www.cityoflondon.gov.uk/"},
-    {"id": "city-of-york-council", "name": "City of York Council", "type": "council", "website": "https://www.york.gov.uk/"},
+    {
+      "id": "city-of-edinburgh-council",
+      "name": "City of Edinburgh Council",
+      "type": "council",
+      "description": "Unitary council for Edinburgh, the capital of Scotland.",
+      "website": "https://www.edinburgh.gov.uk/"
+    },
+    {
+      "id": "city-of-london-corporation",
+      "name": "City of London Corporation",
+      "type": "council",
+      "description": "Local authority for the Square Mile, the historic centre of London and its financial district.",
+      "website": "https://www.cityoflondon.gov.uk/"
+    },
+    {
+      "id": "city-of-york-council",
+      "name": "City of York Council",
+      "type": "council",
+      "description": "Unitary council for York and the villages around it.",
+      "website": "https://www.york.gov.uk/"
+    },
     {
       "id": "clevedon-pier-and-heritage-trust",
       "name": "Clevedon Pier and Heritage Trust",
       "type": "charity",
+      "description": "Community benefit society that owns and runs the Victorian pier at Clevedon in Somerset, with local people among its shareholders.",
       "website": "https://clevedonpier.co.uk/"
     },
     {
       "id": "clifton-suspension-bridge-trust",
       "name": "Clifton Suspension Bridge Trust",
       "type": "charity",
+      "description": "Charity that owns, runs and maintains the Clifton Suspension Bridge in Bristol, paid for by its tolls.",
       "website": "https://cliftonbridge.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "205658"}]
     },
-    {"id": "colchester-city-council", "name": "Colchester City Council", "type": "council", "website": "https://www.colchester.gov.uk/"},
+    {
+      "id": "colchester-city-council",
+      "name": "Colchester City Council",
+      "type": "council",
+      "description": "District council for Colchester and the surrounding part of Essex.",
+      "website": "https://www.colchester.gov.uk/"
+    },
     {
       "id": "company-of-merchant-adventurers-of-york",
       "name": "Company of Merchant Adventurers of York",
       "type": "charity",
+      "description": "York's company of merchants, which has its origins in the Middle Ages and still cares for its guildhall, the Merchant Adventurers' Hall.",
       "website": "https://merchantshallyork.org/"
     },
     {
       "id": "compton-verney-house-trust",
       "name": "Compton Verney House Trust",
       "type": "charity",
+      "description": "Charity that runs an art gallery in an 18th-century mansion in Warwickshire, set in a park designed by Capability Brown.",
       "website": "https://www.comptonverney.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1196705"}]
     },
-    {"id": "continuum-attractions", "name": "Continuum Attractions", "type": "company", "website": "https://www.continuumattractions.com/"},
+    {
+      "id": "continuum-attractions",
+      "name": "Continuum Attractions",
+      "type": "company",
+      "description": "Company that owns and runs visitor attractions around the UK, many of them about history.",
+      "website": "https://www.continuumattractions.com/"
+    },
     {
       "id": "cornish-ancient-sites-protection-network",
       "name": "Cornish Ancient Sites Protection Network",
       "type": "charity",
+      "description": "Charity and partnership of local groups that protects the ancient sites and monuments of west Cornwall.",
       "website": "https://cornishancientsites.com/"
     },
     {
       "id": "covesea-lighthouse-community-company",
       "name": "Covesea Lighthouse Community Company",
       "type": "charity",
+      "description": "Community charity that owns Covesea Lighthouse near Lossiemouth in Moray. It runs tours of the tower and lets the keepers' cottages.",
       "website": "https://www.covesealighthouse.co.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC043532"}]
     },
@@ -178,17 +356,43 @@
       "id": "creswell-heritage-trust",
       "name": "Creswell Heritage Trust",
       "type": "charity",
+      "description": "Charity that protects Creswell Crags, a limestone gorge on the border of Derbyshire and Nottinghamshire with caves used by people in the Ice Age, and runs its museum.",
       "website": "https://www.creswell-crags.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "701683"}]
     },
-    {"id": "crossness-engines-trust", "name": "Crossness Engines Trust", "type": "charity", "website": "https://crossness.org.uk/"},
-    {"id": "crumlin-road-gaol", "name": "Crumlin Road Gaol", "type": "company", "website": "https://www.crumlinroadgaol.com/"},
-    {"id": "crystal-palace-park-trust", "name": "Crystal Palace Park Trust", "type": "charity", "website": "https://www.crystalpalacepark.org.uk/"},
-    {"id": "denbighshire-county-council", "name": "Denbighshire County Council", "type": "council", "website": "https://www.denbighshire.gov.uk/"},
+    {
+      "id": "crossness-engines-trust",
+      "name": "Crossness Engines Trust",
+      "type": "charity",
+      "description": "Charity formed by volunteers to rescue and restore the Victorian sewage pumping station at Crossness, in south-east London.",
+      "website": "https://crossness.org.uk/"
+    },
+    {
+      "id": "crumlin-road-gaol",
+      "name": "Crumlin Road Gaol",
+      "type": "company",
+      "description": "Visitor attraction and events venue in Belfast's former Victorian prison, which closed in 1996.",
+      "website": "https://www.crumlinroadgaol.com/"
+    },
+    {
+      "id": "crystal-palace-park-trust",
+      "name": "Crystal Palace Park Trust",
+      "type": "charity",
+      "description": "Charity that looks after Crystal Palace Park in south-east London, the Victorian park known for its model dinosaurs.",
+      "website": "https://www.crystalpalacepark.org.uk/"
+    },
+    {
+      "id": "denbighshire-county-council",
+      "name": "Denbighshire County Council",
+      "type": "council",
+      "description": "Unitary council for the county of Denbighshire in north Wales.",
+      "website": "https://www.denbighshire.gov.uk/"
+    },
     {
       "id": "department-for-communities",
       "name": "Department for Communities",
       "type": "government",
+      "description": "Northern Ireland government department whose work includes historic buildings and monuments in state care, along with benefits, housing and culture.",
       "website": "https://www.communities-ni.gov.uk/",
       "identifiers": [{"scheme": "wikidata", "id": "Q3044779"}]
     },
@@ -196,6 +400,7 @@
       "id": "derby-museums",
       "name": "Derby Museums",
       "type": "charity",
+      "description": "Charity that runs three museums in Derby, including the Museum of Making at the Silk Mill, and cares for the city council's collections.",
       "website": "https://derbymuseums.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1149710"}]
     },
@@ -203,14 +408,22 @@
       "id": "dr-johnsons-house-trust",
       "name": "Dr Johnson's House Trust",
       "type": "charity",
+      "description": "Charity that has preserved 17 Gough Square, the London home of the dictionary writer Samuel Johnson, for the public since 1911.",
       "website": "https://www.drjohnsonshouse.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1122396"}]
     },
-    {"id": "duchy-of-lancaster", "name": "Duchy of Lancaster", "type": "company", "website": "https://www.duchyoflancaster.co.uk/"},
+    {
+      "id": "duchy-of-lancaster",
+      "name": "Duchy of Lancaster",
+      "type": "company",
+      "description": "Private estate of land and property in England and Wales, held in trust for the monarch since the Middle Ages to provide an income.",
+      "website": "https://www.duchyoflancaster.co.uk/"
+    },
     {
       "id": "dudley-zoo-and-castle",
       "name": "Dudley Zoo and Castle",
       "type": "charity",
+      "description": "Charity that runs a zoo in the grounds of Dudley Castle in the West Midlands, with 1930s modernist buildings by Berthold Lubetkin's firm Tecton.",
       "website": "https://www.dudleyzoo.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "507221"}]
     },
@@ -218,23 +431,44 @@
       "id": "dundee-heritage-trust",
       "name": "Dundee Heritage Trust",
       "type": "charity",
+      "description": "Charity that runs Dundee's museums of polar exploration, with the ship RRS Discovery, and of the jute industry, at Verdant Works.",
       "website": "https://www.dundeeheritagetrust.co.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC002268"}]
     },
-    {"id": "dunecht-estates", "name": "Dunecht Estates", "type": "company", "website": "https://www.dunechtestates.co.uk/"},
-    {"id": "durham-university", "name": "Durham University", "type": "university", "website": "https://www.durham.ac.uk/"},
+    {
+      "id": "dunecht-estates",
+      "name": "Dunecht Estates",
+      "type": "company",
+      "description": "Private group of estates in Aberdeenshire and Kincardineshire, with farms, forests and Dunnottar Castle. It belongs to the Pearson family.",
+      "website": "https://www.dunechtestates.co.uk/"
+    },
+    {
+      "id": "durham-university",
+      "name": "Durham University",
+      "type": "university",
+      "description": "Collegiate university in Durham, founded in 1832. Durham Castle is home to one of its colleges.",
+      "website": "https://www.durham.ac.uk/"
+    },
     {
       "id": "english-heritage",
       "name": "English Heritage",
       "type": "charity",
+      "description": "Charity that cares for more than 400 historic places in England, from Stonehenge to castles and country houses, and runs London's blue plaques.",
       "website": "https://www.english-heritage.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1140351"}, {"scheme": "GB-COH", "id": "07447221"}, {"scheme": "wikidata", "id": "Q936287"}]
     },
-    {"id": "freud-museum-london", "name": "Freud Museum London", "type": "charity", "website": "https://www.freud.org.uk/"},
+    {
+      "id": "freud-museum-london",
+      "name": "Freud Museum London",
+      "type": "charity",
+      "description": "Museum in the London house where Sigmund Freud spent the last year of his life, after he fled Austria when the Nazis annexed it in 1938.",
+      "website": "https://www.freud.org.uk/"
+    },
     {
       "id": "friends-of-bennerley-viaduct",
       "name": "Friends of Bennerley Viaduct",
       "type": "charity",
+      "description": "Charity that conserves Bennerley Viaduct, a wrought-iron railway bridge on the border of Derbyshire and Nottinghamshire, now open to walkers and cyclists.",
       "website": "https://www.bennerleyviaduct.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1187044"}]
     },
@@ -242,6 +476,7 @@
       "id": "friends-of-friendless-churches",
       "name": "Friends of Friendless Churches",
       "type": "charity",
+      "description": "Charity founded in 1957 that rescues and repairs closed places of worship in England and Wales, and opens them to everyone.",
       "website": "https://friendsoffriendlesschurches.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1113097"}, {"scheme": "GB-COH", "id": "01119137"}, {"scheme": "wikidata", "id": "Q1435648"}]
     },
@@ -249,6 +484,7 @@
       "id": "friends-of-highgate-cemetery-trust",
       "name": "Friends of Highgate Cemetery Trust",
       "type": "charity",
+      "description": "Charity that rescued Highgate Cemetery in north London after it fell into decline in the 1970s, and runs it as a burial ground and a place to visit.",
       "website": "https://highgatecemetery.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1058392"}]
     },
@@ -256,33 +492,73 @@
       "id": "fulham-palace-trust",
       "name": "Fulham Palace Trust",
       "type": "charity",
+      "description": "Charity that runs Fulham Palace in west London, for centuries the home of the Bishops of London, as a museum and garden.",
       "website": "https://www.fulhampalace.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1140088"}]
     },
-    {"id": "gainsboroughs-house-society", "name": "Gainsborough's House Society", "type": "charity", "website": "https://gainsborough.org/"},
-    {"id": "glasgow-city-council", "name": "Glasgow City Council", "type": "council", "website": "https://www.glasgow.gov.uk/"},
-    {"id": "glastonbury-abbey", "name": "Glastonbury Abbey", "type": "charity", "website": "https://www.glastonburyabbey.com/"},
-    {"id": "greater-london-authority", "name": "Greater London Authority", "type": "council", "website": "https://www.london.gov.uk/"},
+    {
+      "id": "gainsboroughs-house-society",
+      "name": "Gainsborough's House Society",
+      "type": "charity",
+      "description": "Charity that runs a museum and gallery in Sudbury, Suffolk, at the birthplace of the painter Thomas Gainsborough.",
+      "website": "https://gainsborough.org/"
+    },
+    {
+      "id": "glasgow-city-council",
+      "name": "Glasgow City Council",
+      "type": "council",
+      "description": "Unitary council for Glasgow, the largest city in Scotland.",
+      "website": "https://www.glasgow.gov.uk/"
+    },
+    {
+      "id": "glastonbury-abbey",
+      "name": "Glastonbury Abbey",
+      "type": "charity",
+      "description": "Charity that cares for the ruins and grounds of Glastonbury Abbey in Somerset, once one of the richest monasteries in England.",
+      "website": "https://www.glastonburyabbey.com/"
+    },
+    {
+      "id": "greater-london-authority",
+      "name": "Greater London Authority",
+      "type": "council",
+      "description": "The regional government of London, made up of the Mayor and the London Assembly. It was established in 2000.",
+      "website": "https://www.london.gov.uk/"
+    },
     {
       "id": "greenwich-foundation",
       "name": "Greenwich Foundation",
       "type": "charity",
+      "description": "Charity set up in 1997 to conserve the Old Royal Naval College, the riverside baroque buildings in Greenwich, London.",
       "website": "https://ornc.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1062519"}]
     },
-    {"id": "guildford-borough-council", "name": "Guildford Borough Council", "type": "council", "website": "https://www.guildford.gov.uk/"},
+    {
+      "id": "guildford-borough-council",
+      "name": "Guildford Borough Council",
+      "type": "council",
+      "description": "District council for Guildford and the surrounding part of Surrey.",
+      "website": "https://www.guildford.gov.uk/"
+    },
     {
       "id": "gwrych-castle-preservation-trust",
       "name": "Gwrych Castle Preservation Trust",
       "type": "charity",
+      "description": "Charity that bought Gwrych Castle, a 19th-century country house near Abergele in north Wales, in 2018 and is restoring it.",
       "website": "https://www.gwrychcastle.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1092035"}]
     },
-    {"id": "hampshire-county-council", "name": "Hampshire County Council", "type": "council", "website": "https://www.hants.gov.uk/"},
+    {
+      "id": "hampshire-county-council",
+      "name": "Hampshire County Council",
+      "type": "council",
+      "description": "County council for Hampshire, which shares local services with the district councils there.",
+      "website": "https://www.hants.gov.uk/"
+    },
     {
       "id": "hampshire-cultural-trust",
       "name": "Hampshire Cultural Trust",
       "type": "charity",
+      "description": "Charity that runs museums, galleries and arts centres across Hampshire.",
       "website": "https://www.hampshireculture.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1158583"}]
     },
@@ -290,6 +566,7 @@
       "id": "handel-house-trust",
       "name": "Handel House Trust",
       "type": "charity",
+      "description": "Charity that runs a museum in Mayfair, London, in the neighbouring homes of the composer Handel and the guitarist Jimi Hendrix.",
       "website": "https://handelhendrix.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1006009"}]
     },
@@ -297,6 +574,7 @@
       "id": "happisburgh-lighthouse-trust",
       "name": "Happisburgh Lighthouse Trust",
       "type": "charity",
+      "description": "Local charity that keeps Happisburgh Lighthouse in Norfolk working. It is the only independently run lighthouse in Great Britain.",
       "website": "https://happisburgh.org.uk/lighthouse/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1001070"}]
     },
@@ -304,6 +582,7 @@
       "id": "hartlebury-castle-preservation-trust",
       "name": "Hartlebury Castle Preservation Trust",
       "type": "charity",
+      "description": "Charity formed to buy Hartlebury Castle in Worcestershire, for centuries the home of the Bishops of Worcester, and open it to the public.",
       "website": "https://hartleburycastle.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1127871"}]
     },
@@ -311,14 +590,22 @@
       "id": "harwich-society",
       "name": "The Harwich Society",
       "type": "charity",
+      "description": "Charity founded in 1969 to look after the history of Harwich, a port in Essex. It cares for the town's Redoubt Fort, among other places.",
       "website": "https://www.harwich-society.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1161931"}]
     },
-    {"id": "hastings-borough-council", "name": "Hastings Borough Council", "type": "council", "website": "https://www.hastings.gov.uk/"},
+    {
+      "id": "hastings-borough-council",
+      "name": "Hastings Borough Council",
+      "type": "council",
+      "description": "District council for the seaside town of Hastings in East Sussex.",
+      "website": "https://www.hastings.gov.uk/"
+    },
     {
       "id": "hay-castle-trust",
       "name": "Hay Castle Trust",
       "type": "charity",
+      "description": "Charity formed in 2011 to restore Hay Castle, in the Welsh border town of Hay-on-Wye, as a centre for arts and learning.",
       "website": "https://www.haycastletrust.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1144524"}]
     },
@@ -326,6 +613,7 @@
       "id": "heart-of-the-city-partnership",
       "name": "Heart of the City Partnership",
       "type": "charity",
+      "description": "Charity that runs Newcastle Castle, the Norman keep and medieval gatehouse in the centre of Newcastle upon Tyne.",
       "website": "https://www.newcastlecastle.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1165434"}]
     },
@@ -333,15 +621,29 @@
       "id": "high-life-highland",
       "name": "High Life Highland",
       "type": "charity",
+      "description": "Charity created by Highland Council to run museums, libraries and leisure centres across the Highlands of Scotland.",
       "website": "https://www.highlifehighland.com/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC042593"}]
     },
-    {"id": "hillingdon-council", "name": "Hillingdon Council", "type": "council", "website": "https://www.hillingdon.gov.uk/"},
-    {"id": "historic-england", "name": "Historic England", "type": "public-body", "website": "https://historicengland.org.uk/"},
+    {
+      "id": "hillingdon-council",
+      "name": "Hillingdon Council",
+      "type": "council",
+      "description": "Council for the London Borough of Hillingdon, in the west of the city.",
+      "website": "https://www.hillingdon.gov.uk/"
+    },
+    {
+      "id": "historic-england",
+      "name": "Historic England",
+      "type": "public-body",
+      "description": "Government body that protects England's historic places. It lists buildings, schedules ancient monuments and advises on their care.",
+      "website": "https://historicengland.org.uk/"
+    },
     {
       "id": "historic-environment-scotland",
       "name": "Historic Environment Scotland",
       "type": "public-body",
+      "description": "Public body that investigates, cares for and promotes Scotland's historic places. It was formed in 2015.",
       "website": "https://www.historicenvironment.scot/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC045925"}, {"scheme": "wikidata", "id": "Q21997561"}]
     },
@@ -349,40 +651,87 @@
       "id": "historic-royal-palaces",
       "name": "Historic Royal Palaces",
       "type": "public-body",
+      "description": "Independent charity that looks after six royal palaces, including the Tower of London and Hampton Court.",
       "website": "https://www.hrp.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1068852"}, {"scheme": "wikidata", "id": "Q1620796"}]
     },
-    {"id": "imperial-war-museums", "name": "Imperial War Museums", "type": "public-body", "website": "https://www.iwm.org.uk/"},
-    {"id": "ipswich-borough-council", "name": "Ipswich Borough Council", "type": "council", "website": "https://www.ipswich.gov.uk/"},
-    {"id": "irish-lights", "name": "Irish Lights", "type": "public-body", "website": "https://www.irishlights.ie/"},
+    {
+      "id": "imperial-war-museums",
+      "name": "Imperial War Museums",
+      "type": "public-body",
+      "description": "National museums about war and its effect on people's lives, founded in 1917. They have five sites in England.",
+      "website": "https://www.iwm.org.uk/"
+    },
+    {
+      "id": "ipswich-borough-council",
+      "name": "Ipswich Borough Council",
+      "type": "council",
+      "description": "District council for the town of Ipswich in Suffolk.",
+      "website": "https://www.ipswich.gov.uk/"
+    },
+    {
+      "id": "irish-lights",
+      "name": "Irish Lights",
+      "type": "public-body",
+      "description": "Lighthouse authority for the whole island of Ireland, north and south. It looks after lighthouses, buoys and other aids to navigation.",
+      "website": "https://www.irishlights.ie/"
+    },
     {
       "id": "italian-chapel-preservation-committee",
       "name": "Italian Chapel Preservation Committee",
       "type": "charity",
+      "description": "Committee of local people formed in 1958 to look after the chapel that Italian prisoners of war built on Lamb Holm, Orkney.",
       "website": "https://www.orkney.com/listings/the-italian-chapel"
     },
     {
       "id": "jane-austens-house",
       "name": "Jane Austen's House",
       "type": "charity",
+      "description": "Museum in the cottage at Chawton, Hampshire, where Jane Austen spent her last eight years and wrote or revised all six of her novels.",
       "website": "https://janeaustens.house/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1156458"}]
     },
-    {"id": "kensington-and-chelsea-council", "name": "Kensington and Chelsea Council", "type": "council", "website": "https://www.rbkc.gov.uk/"},
-    {"id": "kents-cavern", "name": "Kents Cavern", "type": "company", "website": "https://www.kents-cavern.co.uk/"},
-    {"id": "kings-college-cambridge", "name": "King's College, Cambridge", "type": "university", "website": "https://www.kings.cam.ac.uk/"},
+    {
+      "id": "kensington-and-chelsea-council",
+      "name": "Kensington and Chelsea Council",
+      "type": "council",
+      "description": "Council for the Royal Borough of Kensington and Chelsea in west London.",
+      "website": "https://www.rbkc.gov.uk/"
+    },
+    {
+      "id": "kents-cavern",
+      "name": "Kents Cavern",
+      "type": "company",
+      "description": "Visitor attraction in Torquay, Devon, at a cave system where the remains of prehistoric people have been found.",
+      "website": "https://www.kents-cavern.co.uk/"
+    },
+    {
+      "id": "kings-college-cambridge",
+      "name": "King's College, Cambridge",
+      "type": "university",
+      "description": "College of the University of Cambridge, founded by Henry VI in 1441 and known for its chapel and choir.",
+      "website": "https://www.kings.cam.ac.uk/"
+    },
     {
       "id": "lakeland-arts",
       "name": "Lakeland Arts",
       "type": "charity",
+      "description": "Charity that runs galleries and museums in and near the Lake District, including Blackwell, Abbot Hall and Windermere Jetty Museum.",
       "website": "https://lakelandarts.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1153001"}]
     },
-    {"id": "lancashire-county-council", "name": "Lancashire County Council", "type": "council", "website": "https://www.lancashire.gov.uk/"},
+    {
+      "id": "lancashire-county-council",
+      "name": "Lancashire County Council",
+      "type": "council",
+      "description": "County council for Lancashire, which shares local services with the district councils there.",
+      "website": "https://www.lancashire.gov.uk/"
+    },
     {
       "id": "landmark-trust",
       "name": "Landmark Trust",
       "type": "charity",
+      "description": "Charity founded in 1965 that rescues historic buildings at risk and lets them for holidays.",
       "website": "https://www.landmarktrust.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "243312"}, {"scheme": "GB-SC", "id": "SC039205"}, {"scheme": "wikidata", "id": "Q2689124"}]
     },
@@ -390,16 +739,36 @@
       "id": "leeds-castle-foundation",
       "name": "Leeds Castle Foundation",
       "type": "charity",
+      "description": "Charity that preserves Leeds Castle in Kent. Its last private owner, Lady Baillie, left it in trust for the public.",
       "website": "https://www.leeds-castle.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "268354"}]
     },
-    {"id": "leeds-city-council", "name": "Leeds City Council", "type": "council", "website": "https://www.leeds.gov.uk/"},
-    {"id": "lincolnshire-county-council", "name": "Lincolnshire County Council", "type": "council", "website": "https://www.lincolnshire.gov.uk/"},
-    {"id": "liverpool-city-council", "name": "Liverpool City Council", "type": "council", "website": "https://liverpool.gov.uk/"},
+    {
+      "id": "leeds-city-council",
+      "name": "Leeds City Council",
+      "type": "council",
+      "description": "Council for the city of Leeds in West Yorkshire and the towns around it.",
+      "website": "https://www.leeds.gov.uk/"
+    },
+    {
+      "id": "lincolnshire-county-council",
+      "name": "Lincolnshire County Council",
+      "type": "council",
+      "description": "County council for Lincolnshire, which shares local services with the district councils there.",
+      "website": "https://www.lincolnshire.gov.uk/"
+    },
+    {
+      "id": "liverpool-city-council",
+      "name": "Liverpool City Council",
+      "type": "council",
+      "description": "Council for the city of Liverpool, which has had a local authority since 1207.",
+      "website": "https://liverpool.gov.uk/"
+    },
     {
       "id": "lord-brock-trust",
       "name": "Lord Brock Trust",
       "type": "charity",
+      "description": "Charity that runs the Old Operating Theatre Museum, in the attic of St Thomas's Church in Southwark, London, on the old site of St Thomas' Hospital.",
       "website": "https://oldoperatingtheatre.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1155078"}]
     },
@@ -407,46 +776,82 @@
       "id": "lord-leycester",
       "name": "The Lord Leycester",
       "type": "charity",
+      "description": "Charity that has housed former servicemen in a group of medieval buildings in Warwick since 1571.",
       "website": "https://www.lordleycester.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "216831"}]
     },
-    {"id": "lulworth-estate", "name": "Lulworth Estate", "type": "company", "website": "https://lulworth.com/"},
+    {
+      "id": "lulworth-estate",
+      "name": "Lulworth Estate",
+      "type": "company",
+      "description": "Private estate on the south Dorset coast that takes in Lulworth Cove, Durdle Door and Lulworth Castle. The Weld family has owned it since 1641.",
+      "website": "https://lulworth.com/"
+    },
     {
       "id": "mary-rose-trust",
       "name": "Mary Rose Trust",
       "type": "charity",
+      "description": "Charity that raised Henry VIII's warship Mary Rose from the Solent in 1982, and displays her in a museum in Portsmouth.",
       "website": "https://maryrose.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "277503"}]
     },
-    {"id": "merlin-entertainments", "name": "Merlin Entertainments", "type": "company", "website": "https://www.merlinentertainments.biz/"},
-    {"id": "monmouthshire-county-council", "name": "Monmouthshire County Council", "type": "council", "website": "https://www.monmouthshire.gov.uk/"},
+    {
+      "id": "merlin-entertainments",
+      "name": "Merlin Entertainments",
+      "type": "company",
+      "description": "International company, based in England, that runs theme parks and other visitor attractions.",
+      "website": "https://www.merlinentertainments.biz/"
+    },
+    {
+      "id": "monmouthshire-county-council",
+      "name": "Monmouthshire County Council",
+      "type": "council",
+      "description": "Unitary council for the county of Monmouthshire in south-east Wales.",
+      "website": "https://www.monmouthshire.gov.uk/"
+    },
     {
       "id": "mull-of-galloway-trust",
       "name": "Mull of Galloway Trust",
       "type": "charity",
+      "description": "Community charity that bought the land and buildings around the Mull of Galloway Lighthouse, in south-west Scotland, in 2013. The tower itself was not part of the sale.",
       "website": "https://mull-of-galloway.co.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC043557"}]
     },
-    {"id": "museum-wales", "name": "Museum Wales", "type": "public-body", "website": "https://museum.wales/"},
+    {
+      "id": "museum-wales",
+      "name": "Museum Wales",
+      "type": "public-body",
+      "description": "The national museum of Wales, also called Amgueddfa Cymru. It was founded in 1907 and runs seven museums across the country.",
+      "website": "https://museum.wales/"
+    },
     {
       "id": "national-coal-mining-museum-for-england-trust",
       "name": "National Coal Mining Museum for England Trust",
       "type": "charity",
+      "description": "Charity that runs a museum about coal mining at a former colliery near Wakefield, West Yorkshire.",
       "website": "https://www.ncm.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "517325"}]
     },
     {
       "id": "national-museum-of-the-royal-navy",
-      "name": "National Museum of the Royal Navy",
+      "name": "Royal Navy Museums",
       "type": "public-body",
+      "description": "National museums that tell the story of the Royal Navy, on historic ships and at other sites around the UK. They were called the National Museum of the Royal Navy until 2026.",
       "website": "https://www.royalnavymuseums.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1126283"}]
     },
-    {"id": "national-museums-ni", "name": "National Museums NI", "type": "public-body", "website": "https://www.nationalmuseumsni.org/"},
+    {
+      "id": "national-museums-ni",
+      "name": "National Museums NI",
+      "type": "public-body",
+      "description": "Public body that runs Northern Ireland's national museums: the Ulster Museum, Ulster Folk Museum, Ulster Transport Museum and Ulster American Folk Park.",
+      "website": "https://www.nationalmuseumsni.org/"
+    },
     {
       "id": "national-trust",
       "name": "National Trust",
       "type": "charity",
+      "description": "Charity founded in 1895 to look after places of historic interest or natural beauty for everyone, in England, Wales and Northern Ireland.",
       "website": "https://www.nationaltrust.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "205846"}, {"scheme": "wikidata", "id": "Q333515"}]
     },
@@ -454,16 +859,36 @@
       "id": "national-trust-for-scotland",
       "name": "National Trust for Scotland",
       "type": "charity",
+      "description": "Charity that protects historic buildings, gardens, countryside and islands in Scotland, and opens them to visitors.",
       "website": "https://www.nts.org.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC007410"}, {"scheme": "wikidata", "id": "Q599997"}]
     },
-    {"id": "natural-resources-wales", "name": "Natural Resources Wales", "type": "public-body", "website": "https://naturalresources.wales/"},
-    {"id": "neath-port-talbot-council", "name": "Neath Port Talbot Council", "type": "council", "website": "https://www.npt.gov.uk/"},
-    {"id": "network-rail", "name": "Network Rail", "type": "public-body", "website": "https://www.networkrail.co.uk/"},
+    {
+      "id": "natural-resources-wales",
+      "name": "Natural Resources Wales",
+      "type": "public-body",
+      "description": "Welsh Government body that looks after the natural resources of Wales. It was formed in 2013 from the Countryside Council for Wales, Forestry Commission Wales and the Environment Agency in Wales.",
+      "website": "https://naturalresources.wales/"
+    },
+    {
+      "id": "neath-port-talbot-council",
+      "name": "Neath Port Talbot Council",
+      "type": "council",
+      "description": "Unitary council for the towns, valleys and coast around Neath and Port Talbot in south Wales.",
+      "website": "https://www.npt.gov.uk/"
+    },
+    {
+      "id": "network-rail",
+      "name": "Network Rail",
+      "type": "public-body",
+      "description": "Public body that owns and runs most of the railway network in England, Scotland and Wales, including its bridges, tunnels and viaducts.",
+      "website": "https://www.networkrail.co.uk/"
+    },
     {
       "id": "new-lanark-trust",
       "name": "New Lanark Trust",
       "type": "charity",
+      "description": "Charity that looks after New Lanark, an 18th-century cotton mill village beside the River Clyde in southern Scotland.",
       "website": "https://newlanark.org/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC008552"}]
     },
@@ -471,36 +896,100 @@
       "id": "newark-and-sherwood-district-council",
       "name": "Newark and Sherwood District Council",
       "type": "council",
+      "description": "District council for Newark-on-Trent and the surrounding part of Nottinghamshire.",
       "website": "https://www.newark-sherwooddc.gov.uk/"
     },
-    {"id": "norfolk-museums-service", "name": "Norfolk Museums Service", "type": "council", "website": "https://www.museums.norfolk.gov.uk/"},
-    {"id": "north-east-museums", "name": "North East Museums", "type": "council", "website": "https://www.northeastmuseums.org.uk/"},
+    {
+      "id": "norfolk-museums-service",
+      "name": "Norfolk Museums Service",
+      "type": "council",
+      "description": "Museums service of Norfolk County Council, which runs ten museums across the county, including Norwich Castle.",
+      "website": "https://www.museums.norfolk.gov.uk/"
+    },
+    {
+      "id": "north-east-museums",
+      "name": "North East Museums",
+      "type": "council",
+      "description": "Museums service that several councils and Newcastle University share, with sites in Tyne and Wear and Northumberland.",
+      "website": "https://www.northeastmuseums.org.uk/"
+    },
     {
       "id": "north-ronaldsay-trust",
       "name": "North Ronaldsay Trust",
       "type": "charity",
+      "description": "Charity for the island of North Ronaldsay in Orkney. It works to preserve the island's lighthouse, its sheep dyke and its own breed of sheep.",
       "website": "https://northronaldsay.co.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC030545"}]
     },
-    {"id": "north-tyneside-council", "name": "North Tyneside Council", "type": "council", "website": "https://www.northtyneside.gov.uk/"},
-    {"id": "north-yorkshire-council", "name": "North Yorkshire Council", "type": "council", "website": "https://www.northyorks.gov.uk/"},
-    {"id": "northern-ireland-assembly", "name": "Northern Ireland Assembly", "type": "public-body", "website": "https://www.niassembly.gov.uk/"},
-    {"id": "northern-lighthouse-board", "name": "Northern Lighthouse Board", "type": "public-body", "website": "https://www.nlb.org.uk/"},
+    {
+      "id": "north-tyneside-council",
+      "name": "North Tyneside Council",
+      "type": "council",
+      "description": "Metropolitan borough council in Tyne and Wear, for an area that includes Wallsend, North Shields and Whitley Bay.",
+      "website": "https://www.northtyneside.gov.uk/"
+    },
+    {
+      "id": "north-yorkshire-council",
+      "name": "North Yorkshire Council",
+      "type": "council",
+      "description": "Unitary council for most of North Yorkshire. It was a county council until 2023.",
+      "website": "https://www.northyorks.gov.uk/"
+    },
+    {
+      "id": "northern-ireland-assembly",
+      "name": "Northern Ireland Assembly",
+      "type": "public-body",
+      "description": "Northern Ireland's elected parliament, which makes its laws and meets at Stormont in Belfast.",
+      "website": "https://www.niassembly.gov.uk/"
+    },
+    {
+      "id": "northern-lighthouse-board",
+      "name": "Northern Lighthouse Board",
+      "type": "public-body",
+      "description": "Lighthouse authority for Scotland and the Isle of Man.",
+      "website": "https://www.nlb.org.uk/"
+    },
     {
       "id": "norton-priory-museum-trust",
       "name": "Norton Priory Museum Trust",
       "type": "charity",
+      "description": "Charity that runs a museum and gardens at the remains of a medieval priory in Runcorn, Cheshire, and also cares for Halton Castle.",
       "website": "https://www.nortonpriory.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "504870"}]
     },
-    {"id": "nottingham-city-council", "name": "Nottingham City Council", "type": "council", "website": "https://www.nottinghamcity.gov.uk/"},
-    {"id": "oglander-roman-trust", "name": "Oglander Roman Trust", "type": "charity", "website": "https://bradingromanvilla.org.uk/"},
-    {"id": "old-lighthouse-dungeness", "name": "The Old Lighthouse, Dungeness", "type": "company", "website": "https://dungenesslighthouse.com/"},
-    {"id": "orkney-islands-council", "name": "Orkney Islands Council", "type": "council", "website": "https://www.orkney.gov.uk/"},
+    {
+      "id": "nottingham-city-council",
+      "name": "Nottingham City Council",
+      "type": "council",
+      "description": "Unitary council for the city of Nottingham.",
+      "website": "https://www.nottinghamcity.gov.uk/"
+    },
+    {
+      "id": "oglander-roman-trust",
+      "name": "Oglander Roman Trust",
+      "type": "charity",
+      "description": "Charity that owns and protects Brading Roman Villa on the Isle of Wight, known for its mosaics.",
+      "website": "https://bradingromanvilla.org.uk/"
+    },
+    {
+      "id": "old-lighthouse-dungeness",
+      "name": "The Old Lighthouse, Dungeness",
+      "type": "company",
+      "description": "Runs the Old Lighthouse at Dungeness in Kent, where visitors can climb the 169 steps to the top. It is also a wedding venue.",
+      "website": "https://dungenesslighthouse.com/"
+    },
+    {
+      "id": "orkney-islands-council",
+      "name": "Orkney Islands Council",
+      "type": "council",
+      "description": "Unitary council for the Orkney Islands, off the north coast of Scotland.",
+      "website": "https://www.orkney.gov.uk/"
+    },
     {
       "id": "painshill-park-trust",
       "name": "Painshill Park Trust",
       "type": "charity",
+      "description": "Charity that restored Painshill, an 18th-century landscape garden with follies in Cobham, Surrey, and opens it to the public.",
       "website": "https://www.painshill.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "284944"}]
     },
@@ -508,6 +997,7 @@
       "id": "papplewick-pumping-station-trust",
       "name": "Papplewick Pumping Station Trust",
       "type": "charity",
+      "description": "Charity that preserves a Victorian water pumping station and its two steam engines, north of Nottingham.",
       "website": "https://papplewickpumpingstation.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1097618"}]
     },
@@ -515,6 +1005,7 @@
       "id": "pembroke-castle-trust",
       "name": "Pembroke Castle Trust",
       "type": "charity",
+      "description": "Charity that owns and maintains the medieval castle in Pembroke, west Wales.",
       "website": "https://pembroke-castle.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "257729"}]
     },
@@ -522,68 +1013,208 @@
       "id": "pembrokeshire-coast-national-park",
       "name": "Pembrokeshire Coast National Park",
       "type": "public-body",
+      "description": "National park along the coast of west Wales, established in 1952. Its authority also runs historic sites that are open to visitors.",
       "website": "https://www.pembrokeshirecoast.wales/"
     },
     {
       "id": "pendeen-community-heritage",
       "name": "Pendeen Community Heritage",
       "type": "charity",
+      "description": "Charity that runs Geevor Tin Mine, on the coast of west Cornwall, as a museum. The mine closed in 1990.",
       "website": "https://geevor.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1087755"}]
     },
-    {"id": "peterborough-city-council", "name": "Peterborough City Council", "type": "council", "website": "https://www.peterborough.gov.uk/"},
+    {
+      "id": "peterborough-city-council",
+      "name": "Peterborough City Council",
+      "type": "council",
+      "description": "Unitary council for Peterborough and the villages around it.",
+      "website": "https://www.peterborough.gov.uk/"
+    },
     {
       "id": "picton-castle-trust",
       "name": "Picton Castle Trust",
       "type": "charity",
+      "description": "Charity that owns and runs Picton Castle and its gardens, near Haverfordwest in Pembrokeshire.",
       "website": "https://www.pictoncastle.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "519693"}]
     },
-    {"id": "plymouth-city-council", "name": "Plymouth City Council", "type": "council", "website": "https://www.plymouth.gov.uk/"},
-    {"id": "portmeirion-limited", "name": "Portmeirion", "type": "company", "website": "https://portmeirion.wales/"},
-    {"id": "portsmouth-city-council", "name": "Portsmouth City Council", "type": "council", "website": "https://www.portsmouth.gov.uk/"},
-    {"id": "powis-castle-estate", "name": "Powis Castle Estate", "type": "company", "website": "https://www.ludlowcastle.com/"},
-    {"id": "queens-university-canada", "name": "Queen's University, Canada", "type": "university", "website": "https://www.queensu.ca/"},
+    {
+      "id": "plymouth-city-council",
+      "name": "Plymouth City Council",
+      "type": "council",
+      "description": "Unitary council for the city of Plymouth in Devon.",
+      "website": "https://www.plymouth.gov.uk/"
+    },
+    {
+      "id": "portmeirion-limited",
+      "name": "Portmeirion",
+      "type": "company",
+      "description": "Company that runs Portmeirion, the Italian-style village in north Wales that the architect Clough Williams-Ellis built between 1925 and 1976.",
+      "website": "https://portmeirion.wales/"
+    },
+    {
+      "id": "portsmouth-city-council",
+      "name": "Portsmouth City Council",
+      "type": "council",
+      "description": "Unitary council for the port city of Portsmouth, on the Hampshire coast.",
+      "website": "https://www.portsmouth.gov.uk/"
+    },
+    {
+      "id": "powis-castle-estate",
+      "name": "Powis Castle Estate",
+      "type": "company",
+      "description": "Estate of the Earls of Powis, whose trustees own Ludlow Castle in Shropshire. The family bought it from the Crown in 1811.",
+      "website": "https://www.ludlowcastle.com/"
+    },
+    {
+      "id": "queens-university-canada",
+      "name": "Queen's University, Canada",
+      "type": "university",
+      "description": "University in Kingston, Ontario, founded in 1841. It was given Herstmonceux Castle in East Sussex in 1993, and teaches students there.",
+      "website": "https://www.queensu.ca/"
+    },
     {
       "id": "re-form-heritage",
       "name": "Re-Form Heritage",
       "type": "charity",
+      "description": "Charity that restores historic buildings at risk and finds new uses for them.",
       "website": "https://re-form.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1059662"}]
     },
-    {"id": "reading-borough-council", "name": "Reading Borough Council", "type": "council", "website": "https://www.reading.gov.uk/"},
-    {"id": "ribble-valley-borough-council", "name": "Ribble Valley Borough Council", "type": "council", "website": "https://www.ribblevalley.gov.uk/"},
-    {"id": "roman-catholic-church", "name": "Roman Catholic Church", "type": "church", "website": "https://www.vatican.va/"},
-    {"id": "rosslyn-chapel-trust", "name": "Rosslyn Chapel Trust", "type": "charity", "website": "https://www.rosslynchapel.com/"},
-    {"id": "royal-albert-hall", "name": "Royal Albert Hall", "type": "charity", "website": "https://www.royalalberthall.com/"},
-    {"id": "royal-botanic-garden-edinburgh", "name": "Royal Botanic Garden Edinburgh", "type": "public-body", "website": "https://www.rbge.org.uk/"},
-    {"id": "royal-botanic-gardens-kew", "name": "Royal Botanic Gardens, Kew", "type": "public-body", "website": "https://www.kew.org/"},
-    {"id": "royal-collection-trust", "name": "Royal Collection Trust", "type": "charity", "website": "https://www.rct.uk/"},
-    {"id": "royal-hospital-chelsea", "name": "Royal Hospital Chelsea", "type": "public-body", "website": "https://chelsea-pensioners.co.uk/"},
-    {"id": "royal-liver-building-360", "name": "Royal Liver Building 360", "type": "company", "website": "https://royalliverbuilding.co.uk/"},
-    {"id": "royal-museums-greenwich", "name": "Royal Museums Greenwich", "type": "public-body", "website": "https://www.rmg.co.uk/"},
+    {
+      "id": "reading-borough-council",
+      "name": "Reading Borough Council",
+      "type": "council",
+      "description": "Unitary council for the town of Reading in Berkshire.",
+      "website": "https://www.reading.gov.uk/"
+    },
+    {
+      "id": "ribble-valley-borough-council",
+      "name": "Ribble Valley Borough Council",
+      "type": "council",
+      "description": "District council for Clitheroe and the surrounding part of Lancashire.",
+      "website": "https://www.ribblevalley.gov.uk/"
+    },
+    {
+      "id": "roman-catholic-church",
+      "name": "Roman Catholic Church",
+      "type": "church",
+      "description": "The worldwide Christian church led by the Pope. In the UK it is organised separately for England and Wales, Scotland, and the whole of Ireland.",
+      "website": "https://www.vatican.va/"
+    },
+    {
+      "id": "rosslyn-chapel-trust",
+      "name": "Rosslyn Chapel Trust",
+      "type": "charity",
+      "description": "Charity established in 1995 to conserve the richly carved 15th-century chapel at Roslin, near Edinburgh, and open it to the public.",
+      "website": "https://www.rosslynchapel.com/"
+    },
+    {
+      "id": "royal-albert-hall",
+      "name": "Royal Albert Hall",
+      "type": "charity",
+      "description": "Charity that runs the round Victorian concert hall in Kensington, London, opened by Queen Victoria in 1871 and home of the BBC Proms.",
+      "website": "https://www.royalalberthall.com/"
+    },
+    {
+      "id": "royal-botanic-garden-edinburgh",
+      "name": "Royal Botanic Garden Edinburgh",
+      "type": "public-body",
+      "description": "Centre for the study and conservation of plants, founded in 1670. It has four gardens in Scotland: Edinburgh, Benmore, Dawyck and Logan.",
+      "website": "https://www.rbge.org.uk/"
+    },
+    {
+      "id": "royal-botanic-gardens-kew",
+      "name": "Royal Botanic Gardens, Kew",
+      "type": "public-body",
+      "description": "Public body for the study and conservation of plants, with botanic gardens at Kew in London and Wakehurst in Sussex.",
+      "website": "https://www.kew.org/"
+    },
+    {
+      "id": "royal-collection-trust",
+      "name": "Royal Collection Trust",
+      "type": "charity",
+      "description": "Charity that looks after the Royal Collection of art, and puts it on show in galleries and royal palaces.",
+      "website": "https://www.rct.uk/"
+    },
+    {
+      "id": "royal-hospital-chelsea",
+      "name": "Royal Hospital Chelsea",
+      "type": "public-body",
+      "description": "Home for retired soldiers of the British Army, known as the Chelsea Pensioners. Charles II founded it, and Christopher Wren designed the buildings.",
+      "website": "https://chelsea-pensioners.co.uk/"
+    },
+    {
+      "id": "royal-liver-building-360",
+      "name": "Royal Liver Building 360",
+      "type": "company",
+      "description": "Visitor attraction with tours to the clock tower of the Royal Liver Building in Liverpool. Heritage Great Britain runs it.",
+      "website": "https://royalliverbuilding.co.uk/"
+    },
+    {
+      "id": "royal-museums-greenwich",
+      "name": "Royal Museums Greenwich",
+      "type": "public-body",
+      "description": "Group of four museums in Greenwich, London: the National Maritime Museum, Cutty Sark, the Queen's House and the Royal Observatory.",
+      "website": "https://www.rmg.co.uk/"
+    },
     {
       "id": "royal-yacht-britannia-trust",
       "name": "Royal Yacht Britannia Trust",
       "type": "charity",
+      "description": "Charity that looks after the former royal yacht Britannia, in service from 1954 to 1997, and opens her to visitors in Edinburgh.",
       "website": "https://www.royalyachtbritannia.co.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC028070"}]
     },
-    {"id": "rspb", "name": "RSPB", "type": "charity", "website": "https://www.rspb.org.uk/", "identifiers": [{"scheme": "GB-CHC", "id": "207076"}]},
-    {"id": "rutland-county-council", "name": "Rutland County Council", "type": "council", "website": "https://www.rutland.gov.uk/"},
-    {"id": "s-and-p-sephardi-community", "name": "S&P Sephardi Community", "type": "charity", "website": "https://www.sephardi.org.uk/"},
-    {"id": "salford-city-council", "name": "Salford City Council", "type": "council", "website": "https://www.salford.gov.uk/"},
-    {"id": "sandringham-estate", "name": "Sandringham Estate", "type": "company", "website": "https://sandringhamestate.co.uk/"},
+    {
+      "id": "rspb",
+      "name": "RSPB",
+      "type": "charity",
+      "description": "The Royal Society for the Protection of Birds, a charity founded in 1889 that protects birds and other wildlife. It has more than 200 nature reserves across the UK.",
+      "website": "https://www.rspb.org.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "207076"}]
+    },
+    {
+      "id": "rutland-county-council",
+      "name": "Rutland County Council",
+      "type": "council",
+      "description": "Unitary council for Rutland, in the East Midlands.",
+      "website": "https://www.rutland.gov.uk/"
+    },
+    {
+      "id": "s-and-p-sephardi-community",
+      "name": "S&P Sephardi Community",
+      "type": "charity",
+      "description": "Britain's community of Spanish and Portuguese Jews, founded in London in 1657. Its historic synagogue is Bevis Marks.",
+      "website": "https://www.sephardi.org.uk/"
+    },
+    {
+      "id": "salford-city-council",
+      "name": "Salford City Council",
+      "type": "council",
+      "description": "Council for the city of Salford in Greater Manchester.",
+      "website": "https://www.salford.gov.uk/"
+    },
+    {
+      "id": "sandringham-estate",
+      "name": "Sandringham Estate",
+      "type": "company",
+      "description": "The Royal Family's private estate in Norfolk, bought in 1862 for the future Edward VII. The house is one of King Charles III's homes.",
+      "website": "https://sandringhamestate.co.uk/"
+    },
     {
       "id": "scottish-storytelling-centre",
       "name": "Scottish Storytelling Centre",
       "type": "church",
+      "description": "Venue for live storytelling on Edinburgh's Royal Mile, opened in 2006. The Church of Scotland owns it, and it includes John Knox House.",
       "website": "https://www.scottishstorytellingcentre.com/"
     },
     {
       "id": "shah-jahan-mosque",
       "name": "Shah Jahan Mosque",
       "type": "charity",
+      "description": "Mosque in Woking, Surrey, built in 1889. It was the first in Britain to be built as one, and still serves the local Muslim community.",
       "website": "https://shahjahanmosque.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "241402"}]
     },
@@ -591,6 +1222,7 @@
       "id": "shakespeare-birthplace-trust",
       "name": "Shakespeare Birthplace Trust",
       "type": "charity",
+      "description": "Charity that cares for the homes of William Shakespeare's family in Stratford-upon-Avon, and promotes his work. It dates from 1847.",
       "website": "https://www.shakespeare.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "209302"}]
     },
@@ -598,6 +1230,7 @@
       "id": "sheffield-museums-trust",
       "name": "Sheffield Museums Trust",
       "type": "charity",
+      "description": "Charity that runs six of Sheffield's museums, galleries and historic industrial sites. It was formed in 2021.",
       "website": "https://www.sheffieldmuseums.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1194032"}]
     },
@@ -605,23 +1238,44 @@
       "id": "shetland-amenity-trust",
       "name": "Shetland Amenity Trust",
       "type": "charity",
+      "description": "Charity set up in 1983 to look after Shetland's natural and cultural heritage. It runs the Shetland Museum and Archives and Sumburgh Head Lighthouse.",
       "website": "https://www.shetlandamenity.org/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC017505"}]
     },
-    {"id": "shropshire-council", "name": "Shropshire Council", "type": "council", "website": "https://www.shropshire.gov.uk/"},
-    {"id": "sir-john-soanes-museum", "name": "Sir John Soane's Museum", "type": "public-body", "website": "https://www.soane.org/"},
+    {
+      "id": "shropshire-council",
+      "name": "Shropshire Council",
+      "type": "council",
+      "description": "Unitary council for the county of Shropshire, except Telford and Wrekin.",
+      "website": "https://www.shropshire.gov.uk/"
+    },
+    {
+      "id": "sir-john-soanes-museum",
+      "name": "Sir John Soane's Museum",
+      "type": "public-body",
+      "description": "National museum in the London house of the architect John Soane, which keeps his collection of art, antiquities and models.",
+      "website": "https://www.soane.org/"
+    },
     {
       "id": "society-of-antiquaries-of-london",
       "name": "Society of Antiquaries of London",
       "type": "charity",
+      "description": "Learned society for archaeology and history, founded in 1707. It is based in Piccadilly, London, and also cares for Kelmscott Manor.",
       "website": "https://www.sal.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "207237"}]
     },
-    {"id": "somerset-council", "name": "Somerset Council", "type": "council", "website": "https://www.somerset.gov.uk/"},
+    {
+      "id": "somerset-council",
+      "name": "Somerset Council",
+      "type": "council",
+      "description": "Unitary council for Somerset, except the areas around Bath and Weston-super-Mare. It replaced the county council and four district councils in 2023.",
+      "website": "https://www.somerset.gov.uk/"
+    },
     {
       "id": "somerset-house-trust",
       "name": "Somerset House Trust",
       "type": "charity",
+      "description": "Charity that has run Somerset House, the 18th-century government building beside the Thames in London, as an arts centre since 1997.",
       "website": "https://www.somersethouse.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1063640"}]
     },
@@ -629,6 +1283,7 @@
       "id": "spitalfields-historic-buildings-trust",
       "name": "Spitalfields Historic Buildings Trust",
       "type": "charity",
+      "description": "Charity founded in 1977 to save the early Georgian houses of Spitalfields, London. It now rescues buildings elsewhere too.",
       "website": "https://www.thespitalfieldstrust.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "273695"}]
     },
@@ -636,6 +1291,7 @@
       "id": "ss-great-britain-trust",
       "name": "SS Great Britain Trust",
       "type": "charity",
+      "description": "Charity that preserves Isambard Kingdom Brunel's iron steamship SS Great Britain in the Bristol dock where she was built.",
       "website": "https://www.bristoldockyards.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "262158"}]
     },
@@ -643,40 +1299,128 @@
       "id": "st-albans-city-and-district-council",
       "name": "St Albans City and District Council",
       "type": "council",
+      "description": "District council for St Albans and the surrounding part of Hertfordshire.",
       "website": "https://www.stalbans.gov.uk/"
     },
-    {"id": "stafford-borough-council", "name": "Stafford Borough Council", "type": "council", "website": "https://www.staffordbc.gov.uk/"},
-    {"id": "stirling-council", "name": "Stirling Council", "type": "council", "website": "https://www.stirling.gov.uk/"},
-    {"id": "stockport-council", "name": "Stockport Council", "type": "council", "website": "https://www.stockport.gov.uk/"},
-    {"id": "stoke-on-trent-city-council", "name": "Stoke-on-Trent City Council", "type": "council", "website": "https://www.stoke.gov.uk/"},
-    {"id": "stowe-house-preservation-trust", "name": "Stowe House Preservation Trust", "type": "charity", "website": "https://www.stowehouse.org/"},
+    {
+      "id": "stafford-borough-council",
+      "name": "Stafford Borough Council",
+      "type": "council",
+      "description": "District council for Stafford and the surrounding part of Staffordshire.",
+      "website": "https://www.staffordbc.gov.uk/"
+    },
+    {
+      "id": "stirling-council",
+      "name": "Stirling Council",
+      "type": "council",
+      "description": "Unitary council for Stirling and a large rural area of central Scotland.",
+      "website": "https://www.stirling.gov.uk/"
+    },
+    {
+      "id": "stockport-council",
+      "name": "Stockport Council",
+      "type": "council",
+      "description": "Council for the Metropolitan Borough of Stockport in Greater Manchester.",
+      "website": "https://www.stockport.gov.uk/"
+    },
+    {
+      "id": "stoke-on-trent-city-council",
+      "name": "Stoke-on-Trent City Council",
+      "type": "council",
+      "description": "Unitary council for the city of Stoke-on-Trent in Staffordshire.",
+      "website": "https://www.stoke.gov.uk/"
+    },
+    {
+      "id": "stowe-house-preservation-trust",
+      "name": "Stowe House Preservation Trust",
+      "type": "charity",
+      "description": "Charity that owns and restores Stowe House in Buckinghamshire, a great country house that is also home to Stowe School.",
+      "website": "https://www.stowehouse.org/"
+    },
     {
       "id": "strawberry-hill-trust",
       "name": "Strawberry Hill Trust",
       "type": "charity",
+      "description": "Charity that preserves Strawberry Hill House in Twickenham, London, the 18th-century Gothic Revival villa of the writer Horace Walpole, and opens it to visitors.",
       "website": "https://www.strawberryhillhouse.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1095618"}]
     },
-    {"id": "sulgrave-manor-trust", "name": "Sulgrave Manor Trust", "type": "charity", "website": "https://www.sulgravemanor.org.uk/"},
-    {"id": "sunderland-city-council", "name": "Sunderland City Council", "type": "council", "website": "https://www.sunderland.gov.uk/"},
+    {
+      "id": "sulgrave-manor-trust",
+      "name": "Sulgrave Manor Trust",
+      "type": "charity",
+      "description": "Charity that runs the Tudor manor house in Northamptonshire built by an ancestor of George Washington, and celebrates ties between Britain and the USA.",
+      "website": "https://www.sulgravemanor.org.uk/"
+    },
+    {
+      "id": "sunderland-city-council",
+      "name": "Sunderland City Council",
+      "type": "council",
+      "description": "Metropolitan borough council for Sunderland in Tyne and Wear and the towns near it, including Washington and Houghton-le-Spring.",
+      "website": "https://www.sunderland.gov.uk/"
+    },
     {
       "id": "sussex-archaeological-society",
       "name": "Sussex Archaeological Society",
       "type": "charity",
+      "description": "Charity and membership society for the history and archaeology of Sussex, founded in 1846. It opens six historic sites.",
       "website": "https://sussexpast.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "207037"}]
     },
-    {"id": "swansea-council", "name": "Swansea Council", "type": "council", "website": "https://www.swansea.gov.uk/"},
-    {"id": "tamworth-borough-council", "name": "Tamworth Borough Council", "type": "council", "website": "https://www.tamworth.gov.uk/"},
-    {"id": "the-abbotsford-trust", "name": "The Abbotsford Trust", "type": "charity", "website": "https://www.scottsabbotsford.com/"},
-    {"id": "the-auckland-project", "name": "The Auckland Project", "type": "charity", "website": "https://aucklandproject.org/"},
-    {"id": "the-bowes-museum", "name": "The Bowes Museum", "type": "charity", "website": "https://www.thebowesmuseum.org.uk/"},
-    {"id": "the-bronte-society", "name": "The Brontë Society", "type": "charity", "website": "https://www.bronte.org.uk/"},
-    {"id": "the-charleston-trust", "name": "The Charleston Trust", "type": "charity", "website": "https://www.charleston.org.uk/"},
+    {
+      "id": "swansea-council",
+      "name": "Swansea Council",
+      "type": "council",
+      "description": "Unitary council for the city of Swansea and the Gower peninsula in south Wales.",
+      "website": "https://www.swansea.gov.uk/"
+    },
+    {
+      "id": "tamworth-borough-council",
+      "name": "Tamworth Borough Council",
+      "type": "council",
+      "description": "District council for the town of Tamworth in Staffordshire.",
+      "website": "https://www.tamworth.gov.uk/"
+    },
+    {
+      "id": "the-abbotsford-trust",
+      "name": "The Abbotsford Trust",
+      "type": "charity",
+      "description": "Charity formed in 2007 to care for Abbotsford, the home that the writer Sir Walter Scott built by the River Tweed in the Scottish Borders.",
+      "website": "https://www.scottsabbotsford.com/"
+    },
+    {
+      "id": "the-auckland-project",
+      "name": "The Auckland Project",
+      "type": "charity",
+      "description": "Charity that runs Auckland Castle in Bishop Auckland, County Durham, with its gardens, park and art galleries.",
+      "website": "https://aucklandproject.org/"
+    },
+    {
+      "id": "the-bowes-museum",
+      "name": "The Bowes Museum",
+      "type": "charity",
+      "description": "Charity that runs a museum of art, design and fashion in Barnard Castle, County Durham, founded by John and Joséphine Bowes.",
+      "website": "https://www.thebowesmuseum.org.uk/"
+    },
+    {
+      "id": "the-bronte-society",
+      "name": "The Brontë Society",
+      "type": "charity",
+      "description": "Literary society with members around the world. It runs a museum in the Brontë sisters' home, the parsonage at Haworth in West Yorkshire.",
+      "website": "https://www.bronte.org.uk/"
+    },
+    {
+      "id": "the-charleston-trust",
+      "name": "The Charleston Trust",
+      "type": "charity",
+      "description": "Charity that runs Charleston in East Sussex, the home of the Bloomsbury group painters Vanessa Bell and Duncan Grant.",
+      "website": "https://www.charleston.org.uk/"
+    },
     {
       "id": "the-charterhouse",
       "name": "The Charterhouse",
       "type": "charity",
+      "description": "Charity that has housed people in need in a former London monastery and Tudor mansion since 1611.",
       "website": "https://thecharterhouse.org/",
       "identifiers": [{"scheme": "GB-CHC", "id": "207773"}]
     },
@@ -684,6 +1428,7 @@
       "id": "the-kings-foundation",
       "name": "The King's Foundation",
       "type": "charity",
+      "description": "Charity founded by King Charles III, as Prince of Wales, in 1990. It teaches traditional crafts, architecture and farming, and is based at Dumfries House.",
       "website": "https://www.kings-foundation.org/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC038770"}]
     },
@@ -691,79 +1436,155 @@
       "id": "the-piece-hall-trust",
       "name": "The Piece Hall Trust",
       "type": "charity",
+      "description": "Charity that runs the Piece Hall in Halifax, West Yorkshire, the only Georgian cloth hall that survives.",
       "website": "https://www.thepiecehall.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1156948"}]
     },
-    {"id": "the-royal-parks", "name": "The Royal Parks", "type": "public-body", "website": "https://www.royalparks.org.uk/"},
+    {
+      "id": "the-royal-parks",
+      "name": "The Royal Parks",
+      "type": "public-body",
+      "description": "Charity that has managed London's eight royal parks, including Hyde Park and Richmond Park, since 2017.",
+      "website": "https://www.royalparks.org.uk/"
+    },
     {
       "id": "the-shakespeare-globe-trust",
       "name": "The Shakespeare Globe Trust",
       "type": "charity",
+      "description": "Charity that runs a theatre and education centre in London, in a reconstruction of the Elizabethan playhouse where Shakespeare worked.",
       "website": "https://www.shakespearesglobe.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "266916"}]
     },
-    {"id": "titanic-belfast", "name": "Titanic Belfast", "type": "company", "website": "https://www.titanicbelfast.com/"},
+    {
+      "id": "titanic-belfast",
+      "name": "Titanic Belfast",
+      "type": "company",
+      "description": "Visitor attraction that opened in 2012 beside the Belfast slipways where RMS Titanic was built. Maritime Belfast Trust, a charity, owns it.",
+      "website": "https://www.titanicbelfast.com/"
+    },
     {
       "id": "trinity-buoy-wharf-trust",
       "name": "Trinity Buoy Wharf Trust",
       "type": "charity",
+      "description": "Charity that holds the lease of Trinity Buoy Wharf in London's Docklands, now a centre for the arts, and uses part of its income to promote the arts.",
       "website": "https://www.trinitybuoywharf.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1081760"}]
     },
-    {"id": "trinity-house", "name": "Trinity House", "type": "public-body", "website": "https://www.trinityhouse.co.uk/"},
-    {"id": "uk-parliament", "name": "UK Parliament", "type": "public-body", "website": "https://www.parliament.uk/"},
+    {
+      "id": "trinity-house",
+      "name": "Trinity House",
+      "type": "public-body",
+      "description": "Lighthouse authority for England, Wales, the Channel Islands and Gibraltar, and a charity for seafarers. It received its royal charter in 1514.",
+      "website": "https://www.trinityhouse.co.uk/"
+    },
+    {
+      "id": "uk-parliament",
+      "name": "UK Parliament",
+      "type": "public-body",
+      "description": "The body that makes laws for the United Kingdom, made up of the House of Commons, the House of Lords and the monarch.",
+      "website": "https://www.parliament.uk/"
+    },
     {
       "id": "unicorn-preservation-society",
       "name": "Unicorn Preservation Society",
       "type": "charity",
+      "description": "Charity that preserves HMS Unicorn, a wooden warship of 1824, as a museum in Dundee.",
       "website": "https://www.hmsunicorn.org.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC002771"}]
     },
-    {"id": "university-of-manchester", "name": "University of Manchester", "type": "university", "website": "https://www.manchester.ac.uk/"},
-    {"id": "university-of-oxford", "name": "University of Oxford", "type": "university", "website": "https://www.ox.ac.uk/"},
+    {
+      "id": "university-of-manchester",
+      "name": "University of Manchester",
+      "type": "university",
+      "description": "University formed in 2004 by merging two older ones, with roots that go back to 1824. Jodrell Bank and the John Rylands Library are part of it.",
+      "website": "https://www.manchester.ac.uk/"
+    },
+    {
+      "id": "university-of-oxford",
+      "name": "University of Oxford",
+      "type": "university",
+      "description": "The oldest university in the English-speaking world, where teaching was under way by 1096. It is made up of colleges across the city.",
+      "website": "https://www.ox.ac.uk/"
+    },
     {
       "id": "vindolanda-trust",
       "name": "Vindolanda Trust",
       "type": "charity",
+      "description": "Charity founded in 1970 that excavates the Roman fort of Vindolanda, near Hadrian's Wall in Northumberland, and runs two museums.",
       "website": "https://www.vindolanda.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1159798"}]
     },
-    {"id": "wakefield-council", "name": "Wakefield Council", "type": "council", "website": "https://www.wakefield.gov.uk/"},
+    {
+      "id": "wakefield-council",
+      "name": "Wakefield Council",
+      "type": "council",
+      "description": "Council for the city of Wakefield in West Yorkshire and nearby towns, such as Pontefract and Castleford.",
+      "website": "https://www.wakefield.gov.uk/"
+    },
     {
       "id": "weald-and-downland-living-museum",
       "name": "Weald and Downland Living Museum",
       "type": "charity",
+      "description": "Open-air museum at Singleton, West Sussex, with more than 50 historic buildings that show how ordinary people lived.",
       "website": "https://www.wealddown.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "306338"}]
     },
-    {"id": "welsh-government", "name": "Welsh Government", "type": "government", "website": "https://www.gov.wales/"},
+    {
+      "id": "welsh-government",
+      "name": "Welsh Government",
+      "type": "government",
+      "description": "The devolved government of Wales, led by the First Minister.",
+      "website": "https://www.gov.wales/"
+    },
     {
       "id": "wentworth-woodhouse-preservation-trust",
       "name": "Wentworth Woodhouse Preservation Trust",
       "type": "charity",
+      "description": "Charity that owns Wentworth Woodhouse, a vast country house near Rotherham in South Yorkshire, and is restoring it.",
       "website": "https://wentworthwoodhouse.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1155374"}]
     },
-    {"id": "west-suffolk-council", "name": "West Suffolk Council", "type": "council", "website": "https://www.westsuffolk.gov.uk/"},
+    {
+      "id": "west-suffolk-council",
+      "name": "West Suffolk Council",
+      "type": "council",
+      "description": "District council for the west of Suffolk, including Bury St Edmunds and Newmarket. It was formed in 2019.",
+      "website": "https://www.westsuffolk.gov.uk/"
+    },
     {
       "id": "whittington-castle-preservation-trust",
       "name": "Whittington Castle Preservation Trust",
       "type": "charity",
+      "description": "Charity that preserves Whittington Castle in north Shropshire for the people of the village and the nation.",
       "website": "https://www.whittingtoncastle.co.uk/"
     },
-    {"id": "wirral-council", "name": "Wirral Council", "type": "council", "website": "https://www.wirral.gov.uk/"},
+    {
+      "id": "wirral-council",
+      "name": "Wirral Council",
+      "type": "council",
+      "description": "Council for the Metropolitan Borough of Wirral, the peninsula across the Mersey from Liverpool.",
+      "website": "https://www.wirral.gov.uk/"
+    },
     {
       "id": "withernsea-lighthouse-cio",
       "name": "The Withernsea Lighthouse CIO",
       "type": "charity",
+      "description": "Charity that runs a museum of local and maritime history in Withernsea Lighthouse, in the East Riding of Yorkshire, and tours of the lighthouse.",
       "website": "https://withernsealighthouse.co.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1178912"}]
     },
-    {"id": "wordsworth-trust", "name": "Wordsworth Trust", "type": "charity", "website": "https://wordsworth.org.uk/"},
+    {
+      "id": "wordsworth-trust",
+      "name": "Wordsworth Trust",
+      "type": "charity",
+      "description": "Charity that looks after Dove Cottage in Grasmere, Cumbria, where the poet William Wordsworth lived, and a collection of his manuscripts.",
+      "website": "https://wordsworth.org.uk/"
+    },
     {
       "id": "york-museums-trust",
       "name": "York Museums Trust",
       "type": "charity",
+      "description": "Charity formed in 2002 to run museums and galleries for the City of York Council, including the Yorkshire Museum and York Castle Museum.",
       "website": "https://www.yorkmuseumstrust.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1092466"}]
     },
@@ -771,6 +1592,7 @@
       "id": "yorkshire-wildlife-trust",
       "name": "Yorkshire Wildlife Trust",
       "type": "charity",
+      "description": "Charity that protects wildlife and wild places across Yorkshire, where it manages more than 100 nature reserves.",
       "website": "https://www.ywt.org.uk/",
       "identifiers": [{"scheme": "GB-CHC", "id": "210807"}]
     }

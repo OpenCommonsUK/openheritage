@@ -15,8 +15,11 @@ Read [Work with the person who sent you](#work-with-the-person-who-sent-you) and
 | Add one building to a place | [Set up](#set-up), then [Add or improve a building](#add-or-improve-a-building) |
 | Carry on with work that was begun | Your notes in `build/notes.md`, `git status` and `git log`, then the part that you had reached |
 | Answer the comments on a pull request | [After you send it](#after-you-send-it) |
+| Find out why something looks wrong or takes so long | [docs/lessons.md](docs/lessons.md), what others learnt the hard way |
 
 Every one of these ends with [What a complete pull request has](#what-a-complete-pull-request-has) and [Open the pull request](#open-the-pull-request). Don't stop before that unless the person wants to.
+
+**You can add to these guides.** When something here is wrong, or you learn something that would have saved you time, put it in your pull request, as [Add what you learn](docs/lessons.md#add-what-you-learn) says. That goes for every agent, whoever it works for.
 
 You don't need write access, a key or an account on anything but GitHub. Everything is made and checked on your own computer from open data, and sent as a pull request from a fork.
 
@@ -32,7 +35,7 @@ Expect them to know what an agent, GitHub and a pull request are, and to know no
 6. **Ask about the picture, not about your work.** "Is anything missing round the door?" and "Is the stone too red?" get better answers than "Does this look all right?" Say first what you can see is wrong yourself.
 7. **Take what they say seriously.** If they say that something looks wrong, look at the photographs again before you defend it. If they know the place, ask what they remember. That tells you where to look, but it isn't a source by itself. Ask them for a photograph that they took, which they can put on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Special:UploadWizard) for you to use.
 8. **Say how it is going** at the end of each stage, and before anything that takes more than a few minutes. Say how long, and that they can leave it.
-9. **Keep notes in `build/notes.md`**: what was asked, what they agreed to, what is done, what comes next, what you guessed and what is still wrong. Git leaves that folder out. Work often lasts longer than one conversation, and whoever carries on may remember nothing.
+9. **Keep notes in `build/notes.md`**: what was asked, what they agreed to, what is done, what comes next, what you guessed, what is still wrong and what you learnt that the guides don't say. Git leaves that folder out. Work often lasts longer than one conversation, and whoever carries on may remember nothing.
 10. **Never decide for them that it is finished, and never send anything without a yes.** Nor say that something was looked at if it wasn't.
 
 ### Ask before anything is public
@@ -200,7 +203,7 @@ For a place that is on the map already. It takes the ground, trees and photograp
    mkdir -p build/before && cp build/screenshots/cromwells-castle/*.jpg build/before/
    ```
 
-4. **Find the file.** The place's `README.md` lists every building. Read all of the building's `.geojson` and `.scad` before you change them, and its photographs, which its `photos` names. A garden is in `gardens/`, and rocks, woods, benches and signs are in the files that [Find your way](#find-your-way) lists.
+4. **Find the file.** The place's `README.md` lists every building. If the place has a `LESSONS.md`, read that too. Read all of the building's `.geojson` and `.scad` before you change them, and its photographs, which its `photos` names. A garden is in `gardens/`, and rocks, woods, benches and signs are in the files that [Find your way](#find-your-way) lists.
 5. **Say what the photograph shows**, and in which one: how many, how high, which colour, what is beside it. Then change as little as gives you that. [Draw it in OpenSCAD](#4-draw-it-in-openscad) and [docs/openscad.md](docs/openscad.md) say how. Leave what is right as it is, and don't tidy files that you have no reason to change.
 6. **Put the words right too.** If you know more than before, change `how` and `evidence`, and [link to the photograph](#5-say-how-you-know). Something that was a guess and now isn't must stop being called one.
 7. **Look at it**: `preview` for the shape, then `beside` for the map next to its photographs. Repeat until the fault is gone. See from the other sides that nothing else broke.
@@ -363,7 +366,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 3. Add any other sources you use to `datapackage.json`, with the date you `accessed` each one. The date can't be worked out later.
 4. Choose photographs, as below.
 5. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
-6. If you learnt something that would help the next person, write it in a `LESSONS.md` in the place's folder.
+6. If you learnt something that would help the next person, [add it](docs/lessons.md#add-what-you-learn).
 
 Places in Northern Ireland are built on their own grid, Irish Transverse Mercator, and `start` chooses it. The build has no grid for the Channel Islands yet, so places there can be listed but not modelled.
 
@@ -419,6 +422,7 @@ Somebody has to be able to judge it without building it or asking you anything. 
 | Screenshots of the whole place and of each building that changed | | Yes, with one from before | Yes | Yes |
 | The model beside a photograph, from `beside` | | Yes | Yes | Yes, for each main thing |
 | What `compare` says about the laser survey | | If you have the survey | If you have the survey | Yes |
+| What you learnt that the guides don't say, [added to them](docs/lessons.md#add-what-you-learn) | If anything | If anything | If anything | If anything |
 | Its sentence for the history page | | Yes | Yes | Yes |
 | Every line of [the list in the recipe](docs/recipe.md#8-see-whether-it-is-good-enough) | | | | Yes |
 | The person has seen the pictures and the guesses, and said yes | Yes | Yes | Yes | Yes |
@@ -428,7 +432,7 @@ Then read the description as a stranger would. Take out what only you would unde
 ## Open the pull request
 
 1. Run `tidy` and `check` one last time. Run `pytest` too if you changed code.
-2. Commit only the files you meant to change. For a place, that is its folder in `data/models/places/`, and its line in `data/places.geojson` if you corrected it. Never commit anything in `build/`.
+2. Commit only the files you meant to change. For a place, that is its folder in `data/models/places/`, its line in `data/places.geojson` if you corrected it, and the guide if you [added what you learnt](docs/lessons.md#add-what-you-learn). Never commit anything in `build/`.
 3. Show the person you work for the pictures and what you guessed. They have to have looked at it before it is sent, and to agree that it is.
 4. Push your branch to the fork, and open the pull request against `main` of `OpenCommonsUK/openheritage`:
 
