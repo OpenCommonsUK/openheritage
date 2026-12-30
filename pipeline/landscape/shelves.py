@@ -8,7 +8,7 @@ level too, but the map's slopes begin inside its shore.
 import numpy as np
 from scipy import ndimage
 from shapely import contains_xy
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Polygon
 from shapely.ops import unary_union
 
 from .grids import burn, sample, shape_of
@@ -175,6 +175,23 @@ def sheer(ground, gaps, osm, box, size, inland, sea):
     foot = sea - UNDER
     face = foot + (level - foot) * (away / FACE).clip(0, 1)
     return np.where(reached & gaps, ground + high * (face - ground), ground).astype("f4")
+
+
+def levelled(ground, gaps, levels, box, size, project):
+    """The ground with the terraces of `levels` at their own heights, wherever `gaps` says that no survey measured it.
+
+    Each one is an outline in longitude and latitude, and a height. Outside them all, the ground comes back to what the map
+    gives it. `project` turns points into metres on the place's grid.
+    """
+    on, heights = np.zeros(ground.shape, dtype=bool), np.zeros(ground.shape, dtype="f4")
+    for level in levels:
+        mine = burn([Polygon(project(level["outline"]))], box, size) > 0
+        on |= mine
+        heights[mine] = level["height"]
+    if not on.any():
+        return ground
+    found = np.where(on, heights, _shelf(ground, on, heights, 0, size))
+    return np.where(gaps, found, ground).astype("f4")
 
 
 def _is_low(tags):
