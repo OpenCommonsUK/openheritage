@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Pleached hornbeam",
+  "scientificName": "Carpinus betulus",
+  "identifiers": [{"scheme": "col", "id": "RG23"}, {"scheme": "wikidata", "id": "Q158776"}],
+  "group": "tree",
+  "form": "pleached",
+  "leaf": "fine",
+  "colours": {"spring": "#9db552", "summer": "#5f7f38", "autumn": "#c9a13c", "winter": null},
+  "bark": "#85837b"
+}

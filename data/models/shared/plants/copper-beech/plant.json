@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Copper beech",
+  "scientificName": "Fagus sylvatica f. purpurea",
+  "identifiers": [{"scheme": "wikidata", "id": "Q886511"}],
+  "group": "tree",
+  "form": "dome",
+  "leaf": "broad",
+  "colours": {"spring": "#84402f", "summer": "#43262d", "autumn": "#8f4a30", "winter": null},
+  "bark": "#8b877c"
+}
