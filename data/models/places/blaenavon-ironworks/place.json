@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "core": [324750, 208650, 325400, 209400],
+  "origin": [325000, 209200],
+  "extent": [324300, 208400, 325700, 209800],
+  "materials": {"walls": "plaster", "roof": "slate", "stone": "brown-rubble"},
+  "sun": {"azimuth": 218, "altitude": 40},
+  "view": {"center": [-3.089175, 51.776981], "zoom": 17.6, "pitch": 62, "bearing": -20},
+  "sentinel": {
+    "spring": "S2A_30UVC_20260430_2_L2A",
+    "summer": "S2B_30UVC_20240602_0_L2A",
+    "autumn": "S2A_30UVC_20261017_1_L2A",
+    "winter": "S2A_30UVC_20251231_1_L2A"
+  },
+  "guide": [
+    "blast-furnaces",
+    "cast-house",
+    "balance-tower",
+    "calcining-kilns",
+    "stack-square",
+    "yard",
+    "chain-store",
+    "storage-shed",
+    "pay-office",
+    "steam-hammer",
+    "works-model",
+    "gilchrist-memorial",
+    "st-peters-church",
+    "heritage-centre",
+    "workmens-hall",
+    "war-memorial",
+    "horeb-chapel",
+    "bethlehem-chapel",
+    "english-baptist-chapel"
+  ]
+}

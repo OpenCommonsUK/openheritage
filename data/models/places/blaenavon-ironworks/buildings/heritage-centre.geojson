@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "heritage-centre",
+  "geometry": {"type": "Point", "coordinates": [-3.0875981, 51.773108]},
+  "properties": {
+    "name": "Blaenavon World Heritage Centre",
+    "group": "Buildings",
+    "osm": "w107325612;w1375448225",
+    "listing": ["Cadw 3150", "Cadw 15275"],
+    "building": "school",
+    "start_date": "1816",
+    "how": "The walls and roofs follow the laser survey. The windows are from [a photograph taken from Church Road](commons-53125098) and [another](commons-141102620).",
+    "photos": ["commons-53125098", "commons-141102620"],
+    "ele": 320.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The back, and the modern hall between the schools, which photographs show only in part"
+      },
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "The oldest ironworks school known in Wales. Sarah Hopkins founded it in memory of her brother Samuel, one of the ironmasters, and it opened in 1816. The infants' school higher up came in 1849. Today the buildings tell the story of the town and its landscape.",
+    "view": {"center": [-3.0875981, 51.773108], "zoom": 18.6, "pitch": 62, "bearing": -140}
+  },
+  "model": {
+    "file": "heritage-centre.scad",
+    "turn": -13.14,
+    "parts": [
+      {"id": "school", "name": "School of 1816"},
+      {"id": "link", "name": "Modern hall"},
+      {"id": "infants-school", "name": "Infants' school", "start_date": "1849"}
+    ]
+  }
+}

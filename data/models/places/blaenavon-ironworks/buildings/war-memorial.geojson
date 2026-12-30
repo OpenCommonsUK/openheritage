@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-3.086166, 51.7728587]},
+  "properties": {
+    "name": "War memorial",
+    "group": "Buildings",
+    "osm": "n4395305105",
+    "wikidata": "Q29493037",
+    "listing": ["Cadw 15271"],
+    "start_date": "1931",
+    "how": "The place and height are from the laser survey, and everything else from [a photograph](commons-103786555).",
+    "photos": ["commons-103786555", "commons-123370814", "commons-103786750"],
+    "ele": 317.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "A clock tower in Portland stone, built in 1931 to remember the people of Blaenavon killed in the First World War. Later wars were added.",
+    "view": {"center": [-3.086166, 51.7728587], "zoom": 19.8, "pitch": 66, "bearing": -20}
+  },
+  "model": {"file": "war-memorial.scad", "turn": -16.14}
+}

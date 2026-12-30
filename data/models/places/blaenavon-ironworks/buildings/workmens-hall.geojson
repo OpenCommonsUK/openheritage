@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "workmens-hall",
+  "geometry": {"type": "Point", "coordinates": [-3.0862791, 51.7731022]},
+  "properties": {
+    "name": "Workmen's Hall",
+    "group": "Buildings",
+    "osm": "w107325669",
+    "wikidata": "Q29493042",
+    "listing": ["Cadw 15277"],
+    "start_date": "1893/1895",
+    "how": "The walls and roofs follow the laser survey. The gables, windows and brick are from photographs of [the hall from the corner](commons-103786750), [the front](commons-143462905) and [the back](commons-131152437).",
+    "photos": ["commons-103786750", "commons-143462905", "commons-123370814", "commons-131152437"],
+    "ele": 318.4,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The long north side, and much of the carving, which is left out"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "Miners and ironworkers paid for this hall with a halfpenny a week from their wages, and did much of the building themselves. It opened in 1895, and still has a cinema.",
+    "view": {"center": [-3.0862791, 51.7731022], "zoom": 18.4, "pitch": 62, "bearing": -55}
+  },
+  "model": {"file": "workmens-hall.scad", "turn": -16.14}
+}

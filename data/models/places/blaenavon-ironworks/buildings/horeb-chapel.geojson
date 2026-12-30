@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "horeb-chapel",
+  "geometry": {"type": "Point", "coordinates": [-3.085787, 51.7728298]},
+  "properties": {
+    "name": "Horeb Baptist Church",
+    "group": "Buildings",
+    "osm": "w107823209",
+    "wikidata": "Q29493036",
+    "listing": ["Cadw 15270"],
+    "building": "chapel",
+    "start_date": "1862",
+    "how": "The walls and roofs follow the laser survey. The front is from [a photograph taken across the road](commons-103786847), and the windows of the sides from Cadw's description.",
+    "photos": ["commons-103786847", "commons-143462895"],
+    "ele": 315.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sides and back"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "Baptists built this chapel in 1862 for £1,300. It is still a church.",
+    "view": {"center": [-3.085787, 51.7728298], "zoom": 19.1, "pitch": 64, "bearing": -17}
+  },
+  "model": {"file": "horeb-chapel.scad", "turn": -16.14}
+}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chain-store",
+  "geometry": {"type": "Point", "coordinates": [-3.0883551, 51.7770841]},
+  "properties": {
+    "name": "Chain store",
+    "group": "Buildings",
+    "wikidata": "Q29493055",
+    "listing": ["Cadw 15293"],
+    "how": "The place and shape are from the laser survey, and the fronts from [a photograph taken across the yard](commons-134284350). Cadw's position is the same. OpenStreetMap has its name on the other side of the works.",
+    "photos": ["commons-134284350", "commons-121494265"],
+    "ele": 360,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Seen only from far off"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "Two low stone vaults built into the bank. People here call them the chain store, perhaps because they held spare chains for the balance tower, but nobody knows for certain what they were for.",
+    "view": {"center": [-3.0883551, 51.7770841], "zoom": 19.5, "pitch": 62, "bearing": 80}
+  },
+  "model": {"file": "chain-store.scad", "turn": 39.76}
+}
