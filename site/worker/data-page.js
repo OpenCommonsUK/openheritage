@@ -10,6 +10,7 @@ import { REPOSITORY as GIT, SITE, about, block, escaped, inScript, layout, link,
 import { LAST_READ } from './sources.js';
 
 const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
+const BROWSE = 'https://browse.files.openheritage.uk/'; // a plain list of what is in the bucket, from a repository of its own
 const EXAMPLE = 'clumber-park'; // the place that the examples are from
 export const NEEDS = `place/${EXAMPLE}/model/thing/chapel.json`; // what this page reads besides the lists
 
@@ -190,6 +191,7 @@ ${heading('models')}
 <li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
 </ul>
 <p>The ground isn't in these files yet. The map draws it from files of its own, which can change without notice.</p>
+<p>To look through all the published files, folder by folder, go to <a href="${BROWSE}">browse.files.openheritage.uk</a>.</p>
 
 ${heading('code')}
 <p>Castles looked after by Cadw, in JavaScript. It works from any website:</p>
@@ -269,7 +271,7 @@ ${heading('mistake')}
 <ul><li><a href="#sure">How sure we are</a></li><li><a href="#missing">What is missing</a></li><li><a href="#credit">How to credit it</a></li></ul></section>
 <section><h2>Build something</h2>
 <p>JSON, GeoJSON and 3D models, each at an address of its own.</p>
-<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li><li><a href="/openapi.json">OpenAPI definition</a></li></ul></section>
+<ul><li><a href="#place">Files for each place</a></li><li><a href="#models">3D models</a></li><li><a href="#code">Code to start from</a></li><li><a href="${BROWSE}">Browse all the files</a></li><li><a href="/openapi.json">OpenAPI definition</a></li></ul></section>
 </div>
 <div class="with-contents">
 <aside><nav aria-labelledby="contents"><b id="contents">On this page</b><ul>

@@ -387,10 +387,7 @@ h1 .site-icon {
 }
 /* Lists of places */
 .places li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem;
-  gap: 0.15rem 2rem;
-  padding: 0.7rem 0;
+  padding: 0.8rem 0;
   border-bottom: 1px solid var(--color-border);
 }
 .places li:last-child {
@@ -406,14 +403,22 @@ h1 .site-icon {
 .places p {
   margin: 0.1rem 0 0;
 }
-.places li > .muted span {
-  display: block;
+.said span + span::before {
+  content: ' · ';
 }
-.places.with-thumbnails li {
-  grid-template-columns: minmax(0, 1fr) 15rem 7rem;
+.with-thumbnails li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
 }
-.thumbnail {
-  grid-column: 3;
+/* Where there is no picture, a pale tile keeps the names in line. */
+span.thumbnail {
+  aspect-ratio: 3 / 2;
+  border-radius: 4px;
+  background: #f1f4f7
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4c0cc' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M4 20.5V8h3v2.5h3V8h4v2.5h3V8h3v12.5h-6V17a2 2 0 0 0-4 0v3.5z'/%3E%3C/svg%3E")
+    center / 28px no-repeat;
 }
 .thumbnail img {
   display: block;
@@ -446,6 +451,58 @@ h1 .site-icon {
 .choices span {
   color: var(--color-muted);
   font-size: var(--text-sm);
+}
+/* An organisation: a column on the left with a small map, the nations and links, beside its name and its list */
+.with-sidebar {
+  display: grid;
+  grid-template: auto 1fr / 15rem minmax(0, 1fr);
+  gap: 0 2.5rem;
+  margin-top: 1.25rem;
+}
+.with-sidebar h1 {
+  margin-top: 0;
+}
+.titled,
+.listed {
+  grid-column: 2;
+}
+.beside {
+  grid-area: 1 / 1 / span 2;
+}
+.beside .choices {
+  display: block;
+  margin: 1rem 0 0;
+  padding: 0.6rem 0 0;
+  border-bottom: 0;
+}
+.beside .choices a {
+  display: block;
+  padding: 0.25rem 0;
+}
+.beside .choices span {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.elsewhere {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm); /* the longest addresses only just fit */
+}
+.elsewhere li {
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+.elsewhere a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.listed .count {
+  margin: 0.5rem 0 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-border);
 }
 .count {
   display: flex;
@@ -707,20 +764,46 @@ h1 .site-icon {
   .modelled li {
     grid-template-columns: minmax(0, 1fr);
   }
-  .places li {
-    grid-template-columns: minmax(0, 1fr);
+  .with-thumbnails li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.9rem;
   }
-  /* The picture goes beside the words, or leaves them all of the width where there is none. */
-  .places.with-thumbnails li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 1rem;
+  /* The map is small, with everything else beside it, so that the list isn't far down. */
+  .with-sidebar {
+    display: block;
+    margin-top: 1rem;
   }
-  .places.with-thumbnails li > .muted {
-    grid-column: 1;
+  .beside {
+    display: grid;
+    grid-template: auto 1fr / 6rem minmax(0, 1fr);
+    gap: 0 1.1rem;
+    margin: 1rem 0;
   }
-  .thumbnail {
-    grid-area: 1 / 2 / span 2;
-    width: 5rem;
+  .beside .small-map {
+    grid-row: span 2;
+  }
+  .beside .small-map span {
+    margin-top: 0.25rem;
+    font-size: var(--text-xs);
+  }
+  .beside .choices {
+    display: flex;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0 0 0.35rem;
+    border: 0;
+  }
+  .beside .choices span {
+    float: none;
+  }
+  .elsewhere {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .choices + .elsewhere {
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--color-border);
   }
   .sort select {
     height: 40px;

@@ -9,11 +9,11 @@ import { history } from './history.js';
 import { REPOSITORY, SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
 import { alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
-import { hasOwn, lists } from './list.js';
+import { hasOwn, lists, within } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
-import { smallMap } from './small-map.js';
+import { cropped, smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
 
 // Answers for openheritage.uk. Files in site/public/ are served without this, except for site/public/index.html, which is the 3D map.
@@ -143,8 +143,11 @@ async function listed(request, env, url) {
   if (!kind && !PAGES.has(path)) return missing(env, url);
   const all = await lists(env);
   if (!all) return missing(env, url);
-  if (path === '/places.svg')
-    return new Response(smallMap(all.places), { headers: { 'content-type': 'image/svg+xml', 'cache-control': MINUTES } });
+  if (path === '/places.svg') {
+    const shown = within(all.places, url.searchParams); // ?organisation= and ?nation=, as on the map itself
+    const map = shown.length && shown.length < all.places.length ? smallMap(shown, cropped(shown)) : smallMap(all.places);
+    return new Response(map, { headers: { 'content-type': 'image/svg+xml', 'cache-control': MINUTES } });
+  }
   if (path === '/places.csv')
     return new Response(csv(all), {
       headers: {
