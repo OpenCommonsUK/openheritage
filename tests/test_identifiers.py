@@ -34,6 +34,27 @@ def test_each_scheme_writes_its_ids_one_way(scheme, good, bad):
     assert "uch as" in wrong(scheme=scheme, id=bad)
 
 
+@pytest.mark.parametrize(
+    "scheme, good, bad",
+    [
+        ("GB-CHC", "205846", "GB-CHC-205846"),
+        ("GB-SC", "SC007410", "007410"),
+        ("GB-NIC", "100001", "NIC100001"),
+        ("GB-COH", "07447221", "7447221"),
+        ("wikidata", "Q1", "1"),
+    ],
+)
+def test_each_register_of_organisations_writes_its_ids_one_way(scheme, good, bad):
+    def wrong(number):
+        body = {"id": "a", "name": "A", "type": "charity", "website": "https://a.example/"}
+        body["identifiers"] = [{"scheme": scheme, "id": number}]
+        wanted = schema.load("organisations")["properties"]["format"]["const"]
+        return json.dumps(schema.problems({"format": wanted, "organisations": [body]}, "organisations"))
+
+    assert wrong(good) == "[]"
+    assert "uch as" in wrong(bad)
+
+
 def test_an_entry_says_only_what_we_know():
     assert "isn't one of the choices" in wrong(scheme="nhle", id="1000686", type="castle")
     assert "url" in wrong(scheme="nhle", id="1000686", url="https://example.com")  # it is added when the list is published

@@ -1,5 +1,5 @@
 {
-  "format": 1,
+  "format": 2,
   "organisations": [
     {"id": "aberglasney-restoration-trust", "name": "Aberglasney Restoration Trust", "type": "charity", "website": "https://aberglasney.org/"},
     {"id": "aberystwyth-town-council", "name": "Aberystwyth Town Council", "type": "council", "website": "https://aberystwyth.gov.uk/"},
@@ -13,14 +13,20 @@
       "website": "https://www.bathnes.gov.uk/"
     },
     {"id": "bath-preservation-trust", "name": "Bath Preservation Trust", "type": "charity", "website": "https://www.bath-preservation-trust.org.uk/"},
-    {"id": "beamish-museum", "name": "Beamish Museum", "type": "charity", "website": "https://www.beamish.org.uk/", "org_ids": ["GB-CHC-1122366"]},
+    {
+      "id": "beamish-museum",
+      "name": "Beamish Museum",
+      "type": "charity",
+      "website": "https://www.beamish.org.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1122366"}]
+    },
     {"id": "belfast-city-council", "name": "Belfast City Council", "type": "council", "website": "https://www.belfastcity.gov.uk/"},
     {
       "id": "bignor-roman-villa",
       "name": "Bignor Roman Villa",
       "type": "charity",
       "website": "https://www.bignorromanvilla.co.uk/",
-      "org_ids": ["GB-CHC-1158379"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1158379"}]
     },
     {"id": "birmingham-museums-trust", "name": "Birmingham Museums Trust", "type": "charity", "website": "https://www.birminghammuseums.org.uk/"},
     {
@@ -28,7 +34,7 @@
       "name": "Black Country Living Museum Trust",
       "type": "charity",
       "website": "https://bclm.com/",
-      "org_ids": ["GB-CHC-504481"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "504481"}]
     },
     {"id": "blackpool-council", "name": "Blackpool Council", "type": "council", "website": "https://www.blackpool.gov.uk/"},
     {"id": "blair-charitable-trust", "name": "Blair Charitable Trust", "type": "charity", "website": "https://atholl-estates.co.uk/"},
@@ -39,16 +45,22 @@
       "name": "Braemar Community",
       "type": "charity",
       "website": "https://braemarcastle.co.uk/",
-      "org_ids": ["GB-SC-SC038573"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC038573"}]
     },
     {
       "id": "brighton-and-hove-museums",
       "name": "Brighton & Hove Museums",
       "type": "charity",
       "website": "https://brightonmuseums.org.uk/",
-      "org_ids": ["GB-CHC-1186986"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1186986"}]
     },
-    {"id": "cadw", "name": "Cadw", "type": "government", "website": "https://cadw.gov.wales/", "wikidata": "Q1025341"},
+    {
+      "id": "cadw",
+      "name": "Cadw",
+      "type": "government",
+      "website": "https://cadw.gov.wales/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q1025341"}]
+    },
     {
       "id": "cadwgan-building-preservation-trust",
       "name": "Cadwgan Building Preservation Trust",
@@ -60,7 +72,7 @@
       "name": "Canal & River Trust",
       "type": "charity",
       "website": "https://canalrivertrust.org.uk/",
-      "org_ids": ["GB-CHC-1146792"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1146792"}]
     },
     {"id": "cardiff-council", "name": "Cardiff Council", "type": "council", "website": "https://www.cardiff.gov.uk/"},
     {
@@ -76,7 +88,7 @@
       "name": "Chatham Historic Dockyard Trust",
       "type": "charity",
       "website": "https://thedockyard.co.uk/",
-      "org_ids": ["GB-CHC-292101"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "292101"}]
     },
     {"id": "chelsea-physic-garden", "name": "Chelsea Physic Garden", "type": "charity", "website": "https://www.chelseaphysicgarden.co.uk/"},
     {
@@ -90,7 +102,7 @@
       "name": "Chetham's Library",
       "type": "charity",
       "website": "https://library.chethams.com/",
-      "org_ids": ["GB-CHC-526702"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "526702"}]
     },
     {"id": "chorley-council", "name": "Chorley Council", "type": "council", "website": "https://chorley.gov.uk/"},
     {
@@ -98,7 +110,7 @@
       "name": "Christ Church, Oxford",
       "type": "university",
       "website": "https://www.chch.ox.ac.uk/",
-      "org_ids": ["GB-CHC-1143423"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1143423"}]
     },
     {"id": "church-in-wales", "name": "Church in Wales", "type": "church", "website": "https://www.churchinwales.org.uk/"},
     {"id": "church-of-england", "name": "Church of England", "type": "church", "website": "https://www.churchofengland.org/"},
@@ -109,8 +121,7 @@
       "name": "Churches Conservation Trust",
       "type": "charity",
       "website": "https://www.visitchurches.org.uk/",
-      "wikidata": "Q166274",
-      "org_ids": ["GB-CHC-258612"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "258612"}, {"scheme": "wikidata", "id": "Q166274"}]
     },
     {"id": "city-of-edinburgh-council", "name": "City of Edinburgh Council", "type": "council", "website": "https://www.edinburgh.gov.uk/"},
     {"id": "city-of-london-corporation", "name": "City of London Corporation", "type": "council", "website": "https://www.cityoflondon.gov.uk/"},
@@ -126,7 +137,7 @@
       "name": "Clifton Suspension Bridge Trust",
       "type": "charity",
       "website": "https://cliftonbridge.org.uk/",
-      "org_ids": ["GB-CHC-205658"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "205658"}]
     },
     {"id": "colchester-city-council", "name": "Colchester City Council", "type": "council", "website": "https://www.colchester.gov.uk/"},
     {
@@ -140,7 +151,7 @@
       "name": "Compton Verney House Trust",
       "type": "charity",
       "website": "https://www.comptonverney.org.uk/",
-      "org_ids": ["GB-CHC-1196705"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1196705"}]
     },
     {"id": "continuum-attractions", "name": "Continuum Attractions", "type": "company", "website": "https://www.continuumattractions.com/"},
     {
@@ -154,7 +165,7 @@
       "name": "Creswell Heritage Trust",
       "type": "charity",
       "website": "https://www.creswell-crags.org.uk/",
-      "org_ids": ["GB-CHC-701683"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "701683"}]
     },
     {"id": "crossness-engines-trust", "name": "Crossness Engines Trust", "type": "charity", "website": "https://crossness.org.uk/"},
     {"id": "crumlin-road-gaol", "name": "Crumlin Road Gaol", "type": "company", "website": "https://www.crumlinroadgaol.com/"},
@@ -165,15 +176,21 @@
       "name": "Department for Communities",
       "type": "government",
       "website": "https://www.communities-ni.gov.uk/",
-      "wikidata": "Q3044779"
+      "identifiers": [{"scheme": "wikidata", "id": "Q3044779"}]
     },
-    {"id": "derby-museums", "name": "Derby Museums", "type": "charity", "website": "https://derbymuseums.org/", "org_ids": ["GB-CHC-1149710"]},
+    {
+      "id": "derby-museums",
+      "name": "Derby Museums",
+      "type": "charity",
+      "website": "https://derbymuseums.org/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1149710"}]
+    },
     {
       "id": "dr-johnsons-house-trust",
       "name": "Dr Johnson's House Trust",
       "type": "charity",
       "website": "https://www.drjohnsonshouse.org/",
-      "org_ids": ["GB-CHC-1122396"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1122396"}]
     },
     {"id": "duchy-of-lancaster", "name": "Duchy of Lancaster", "type": "company", "website": "https://www.duchyoflancaster.co.uk/"},
     {
@@ -181,14 +198,14 @@
       "name": "Dudley Zoo and Castle",
       "type": "charity",
       "website": "https://www.dudleyzoo.org.uk/",
-      "org_ids": ["GB-CHC-507221"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "507221"}]
     },
     {
       "id": "dundee-heritage-trust",
       "name": "Dundee Heritage Trust",
       "type": "charity",
       "website": "https://www.dundeeheritagetrust.co.uk/",
-      "org_ids": ["GB-SC-SC002268"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC002268"}]
     },
     {"id": "dunecht-estates", "name": "Dunecht Estates", "type": "company", "website": "https://www.dunechtestates.co.uk/"},
     {"id": "durham-university", "name": "Durham University", "type": "university", "website": "https://www.durham.ac.uk/"},
@@ -197,8 +214,7 @@
       "name": "English Heritage",
       "type": "charity",
       "website": "https://www.english-heritage.org.uk/",
-      "wikidata": "Q936287",
-      "org_ids": ["GB-CHC-1140351", "GB-COH-07447221"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1140351"}, {"scheme": "GB-COH", "id": "07447221"}, {"scheme": "wikidata", "id": "Q936287"}]
     },
     {"id": "freud-museum-london", "name": "Freud Museum London", "type": "charity", "website": "https://www.freud.org.uk/"},
     {
@@ -206,42 +222,47 @@
       "name": "Friends of Bennerley Viaduct",
       "type": "charity",
       "website": "https://www.bennerleyviaduct.org.uk/",
-      "org_ids": ["GB-CHC-1187044"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1187044"}]
     },
     {
       "id": "friends-of-friendless-churches",
       "name": "Friends of Friendless Churches",
       "type": "charity",
       "website": "https://friendsoffriendlesschurches.org.uk/",
-      "wikidata": "Q1435648",
-      "org_ids": ["GB-CHC-1113097", "GB-COH-01119137"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1113097"}, {"scheme": "GB-COH", "id": "01119137"}, {"scheme": "wikidata", "id": "Q1435648"}]
     },
     {
       "id": "friends-of-highgate-cemetery-trust",
       "name": "Friends of Highgate Cemetery Trust",
       "type": "charity",
       "website": "https://highgatecemetery.org/",
-      "org_ids": ["GB-CHC-1058392"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1058392"}]
     },
     {
       "id": "fulham-palace-trust",
       "name": "Fulham Palace Trust",
       "type": "charity",
       "website": "https://www.fulhampalace.org/",
-      "org_ids": ["GB-CHC-1140088"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1140088"}]
     },
     {"id": "gainsboroughs-house-society", "name": "Gainsborough's House Society", "type": "charity", "website": "https://gainsborough.org/"},
     {"id": "glasgow-city-council", "name": "Glasgow City Council", "type": "council", "website": "https://www.glasgow.gov.uk/"},
     {"id": "glastonbury-abbey", "name": "Glastonbury Abbey", "type": "charity", "website": "https://www.glastonburyabbey.com/"},
     {"id": "greater-london-authority", "name": "Greater London Authority", "type": "council", "website": "https://www.london.gov.uk/"},
-    {"id": "greenwich-foundation", "name": "Greenwich Foundation", "type": "charity", "website": "https://ornc.org/", "org_ids": ["GB-CHC-1062519"]},
+    {
+      "id": "greenwich-foundation",
+      "name": "Greenwich Foundation",
+      "type": "charity",
+      "website": "https://ornc.org/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1062519"}]
+    },
     {"id": "guildford-borough-council", "name": "Guildford Borough Council", "type": "council", "website": "https://www.guildford.gov.uk/"},
     {
       "id": "gwrych-castle-preservation-trust",
       "name": "Gwrych Castle Preservation Trust",
       "type": "charity",
       "website": "https://www.gwrychcastle.co.uk/",
-      "org_ids": ["GB-CHC-1092035"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1092035"}]
     },
     {"id": "hampshire-county-council", "name": "Hampshire County Council", "type": "council", "website": "https://www.hants.gov.uk/"},
     {
@@ -249,21 +270,21 @@
       "name": "Hampshire Cultural Trust",
       "type": "charity",
       "website": "https://www.hampshireculture.org.uk/",
-      "org_ids": ["GB-CHC-1158583"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1158583"}]
     },
     {
       "id": "handel-house-trust",
       "name": "Handel House Trust",
       "type": "charity",
       "website": "https://handelhendrix.org/",
-      "org_ids": ["GB-CHC-1006009"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1006009"}]
     },
     {
       "id": "hartlebury-castle-preservation-trust",
       "name": "Hartlebury Castle Preservation Trust",
       "type": "charity",
       "website": "https://hartleburycastle.com/",
-      "org_ids": ["GB-CHC-1127871"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1127871"}]
     },
     {"id": "hastings-borough-council", "name": "Hastings Borough Council", "type": "council", "website": "https://www.hastings.gov.uk/"},
     {
@@ -271,21 +292,21 @@
       "name": "Hay Castle Trust",
       "type": "charity",
       "website": "https://www.haycastletrust.org/",
-      "org_ids": ["GB-CHC-1144524"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1144524"}]
     },
     {
       "id": "heart-of-the-city-partnership",
       "name": "Heart of the City Partnership",
       "type": "charity",
       "website": "https://www.newcastlecastle.co.uk/",
-      "org_ids": ["GB-CHC-1165434"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1165434"}]
     },
     {
       "id": "high-life-highland",
       "name": "High Life Highland",
       "type": "charity",
       "website": "https://www.highlifehighland.com/",
-      "org_ids": ["GB-SC-SC042593"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC042593"}]
     },
     {"id": "hillingdon-council", "name": "Hillingdon Council", "type": "council", "website": "https://www.hillingdon.gov.uk/"},
     {"id": "historic-england", "name": "Historic England", "type": "public-body", "website": "https://historicengland.org.uk/"},
@@ -294,16 +315,14 @@
       "name": "Historic Environment Scotland",
       "type": "public-body",
       "website": "https://www.historicenvironment.scot/",
-      "wikidata": "Q21997561",
-      "org_ids": ["GB-SC-SC045925"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC045925"}, {"scheme": "wikidata", "id": "Q21997561"}]
     },
     {
       "id": "historic-royal-palaces",
       "name": "Historic Royal Palaces",
       "type": "public-body",
       "website": "https://www.hrp.org.uk/",
-      "wikidata": "Q1620796",
-      "org_ids": ["GB-CHC-1068852"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1068852"}, {"scheme": "wikidata", "id": "Q1620796"}]
     },
     {"id": "imperial-war-museums", "name": "Imperial War Museums", "type": "public-body", "website": "https://www.iwm.org.uk/"},
     {"id": "ipswich-borough-council", "name": "Ipswich Borough Council", "type": "council", "website": "https://www.ipswich.gov.uk/"},
@@ -318,27 +337,32 @@
       "name": "Jane Austen's House",
       "type": "charity",
       "website": "https://janeaustens.house/",
-      "org_ids": ["GB-CHC-1156458"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1156458"}]
     },
     {"id": "kensington-and-chelsea-council", "name": "Kensington and Chelsea Council", "type": "council", "website": "https://www.rbkc.gov.uk/"},
     {"id": "kents-cavern", "name": "Kents Cavern", "type": "company", "website": "https://www.kents-cavern.co.uk/"},
     {"id": "kings-college-cambridge", "name": "King's College, Cambridge", "type": "university", "website": "https://www.kings.cam.ac.uk/"},
-    {"id": "lakeland-arts", "name": "Lakeland Arts", "type": "charity", "website": "https://lakelandarts.org.uk/", "org_ids": ["GB-CHC-1153001"]},
+    {
+      "id": "lakeland-arts",
+      "name": "Lakeland Arts",
+      "type": "charity",
+      "website": "https://lakelandarts.org.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1153001"}]
+    },
     {"id": "lancashire-county-council", "name": "Lancashire County Council", "type": "council", "website": "https://www.lancashire.gov.uk/"},
     {
       "id": "landmark-trust",
       "name": "Landmark Trust",
       "type": "charity",
       "website": "https://www.landmarktrust.org.uk/",
-      "wikidata": "Q2689124",
-      "org_ids": ["GB-CHC-243312", "GB-SC-SC039205"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "243312"}, {"scheme": "GB-SC", "id": "SC039205"}, {"scheme": "wikidata", "id": "Q2689124"}]
     },
     {
       "id": "leeds-castle-foundation",
       "name": "Leeds Castle Foundation",
       "type": "charity",
       "website": "https://www.leeds-castle.com/",
-      "org_ids": ["GB-CHC-268354"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "268354"}]
     },
     {"id": "leeds-city-council", "name": "Leeds City Council", "type": "council", "website": "https://www.leeds.gov.uk/"},
     {"id": "lincolnshire-county-council", "name": "Lincolnshire County Council", "type": "council", "website": "https://www.lincolnshire.gov.uk/"},
@@ -348,17 +372,23 @@
       "name": "Lord Brock Trust",
       "type": "charity",
       "website": "https://oldoperatingtheatre.com/",
-      "org_ids": ["GB-CHC-1155078"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1155078"}]
     },
     {
       "id": "lord-leycester",
       "name": "The Lord Leycester",
       "type": "charity",
       "website": "https://www.lordleycester.com/",
-      "org_ids": ["GB-CHC-216831"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "216831"}]
     },
     {"id": "lulworth-estate", "name": "Lulworth Estate", "type": "company", "website": "https://lulworth.com/"},
-    {"id": "mary-rose-trust", "name": "Mary Rose Trust", "type": "charity", "website": "https://maryrose.org/", "org_ids": ["GB-CHC-277503"]},
+    {
+      "id": "mary-rose-trust",
+      "name": "Mary Rose Trust",
+      "type": "charity",
+      "website": "https://maryrose.org/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "277503"}]
+    },
     {"id": "merlin-entertainments", "name": "Merlin Entertainments", "type": "company", "website": "https://www.merlinentertainments.biz/"},
     {"id": "monmouthshire-county-council", "name": "Monmouthshire County Council", "type": "council", "website": "https://www.monmouthshire.gov.uk/"},
     {"id": "museum-wales", "name": "Museum Wales", "type": "public-body", "website": "https://museum.wales/"},
@@ -367,14 +397,14 @@
       "name": "National Coal Mining Museum for England Trust",
       "type": "charity",
       "website": "https://www.ncm.org.uk/",
-      "org_ids": ["GB-CHC-517325"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "517325"}]
     },
     {
       "id": "national-museum-of-the-royal-navy",
       "name": "National Museum of the Royal Navy",
       "type": "public-body",
       "website": "https://www.royalnavymuseums.org.uk/",
-      "org_ids": ["GB-CHC-1126283"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1126283"}]
     },
     {"id": "national-museums-ni", "name": "National Museums NI", "type": "public-body", "website": "https://www.nationalmuseumsni.org/"},
     {
@@ -382,20 +412,24 @@
       "name": "National Trust",
       "type": "charity",
       "website": "https://www.nationaltrust.org.uk/",
-      "wikidata": "Q333515",
-      "org_ids": ["GB-CHC-205846"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "205846"}, {"scheme": "wikidata", "id": "Q333515"}]
     },
     {
       "id": "national-trust-for-scotland",
       "name": "National Trust for Scotland",
       "type": "charity",
       "website": "https://www.nts.org.uk/",
-      "wikidata": "Q599997",
-      "org_ids": ["GB-SC-SC007410"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC007410"}, {"scheme": "wikidata", "id": "Q599997"}]
     },
     {"id": "neath-port-talbot-council", "name": "Neath Port Talbot Council", "type": "council", "website": "https://www.npt.gov.uk/"},
     {"id": "network-rail", "name": "Network Rail", "type": "public-body", "website": "https://www.networkrail.co.uk/"},
-    {"id": "new-lanark-trust", "name": "New Lanark Trust", "type": "charity", "website": "https://newlanark.org/", "org_ids": ["GB-SC-SC008552"]},
+    {
+      "id": "new-lanark-trust",
+      "name": "New Lanark Trust",
+      "type": "charity",
+      "website": "https://newlanark.org/",
+      "identifiers": [{"scheme": "GB-SC", "id": "SC008552"}]
+    },
     {
       "id": "newark-and-sherwood-district-council",
       "name": "Newark and Sherwood District Council",
@@ -411,7 +445,7 @@
       "name": "Norton Priory Museum Trust",
       "type": "charity",
       "website": "https://www.nortonpriory.org/",
-      "org_ids": ["GB-CHC-504870"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "504870"}]
     },
     {"id": "nottingham-city-council", "name": "Nottingham City Council", "type": "council", "website": "https://www.nottinghamcity.gov.uk/"},
     {"id": "oglander-roman-trust", "name": "Oglander Roman Trust", "type": "charity", "website": "https://bradingromanvilla.org.uk/"},
@@ -421,21 +455,21 @@
       "name": "Painshill Park Trust",
       "type": "charity",
       "website": "https://www.painshill.co.uk/",
-      "org_ids": ["GB-CHC-284944"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "284944"}]
     },
     {
       "id": "papplewick-pumping-station-trust",
       "name": "Papplewick Pumping Station Trust",
       "type": "charity",
       "website": "https://papplewickpumpingstation.org.uk/",
-      "org_ids": ["GB-CHC-1097618"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1097618"}]
     },
     {
       "id": "pembroke-castle-trust",
       "name": "Pembroke Castle Trust",
       "type": "charity",
       "website": "https://pembroke-castle.co.uk/",
-      "org_ids": ["GB-CHC-257729"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "257729"}]
     },
     {
       "id": "pembrokeshire-coast-national-park",
@@ -448,7 +482,7 @@
       "name": "Pendeen Community Heritage",
       "type": "charity",
       "website": "https://geevor.com/",
-      "org_ids": ["GB-CHC-1087755"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1087755"}]
     },
     {"id": "peterborough-city-council", "name": "Peterborough City Council", "type": "council", "website": "https://www.peterborough.gov.uk/"},
     {
@@ -456,13 +490,19 @@
       "name": "Picton Castle Trust",
       "type": "charity",
       "website": "https://www.pictoncastle.co.uk/",
-      "org_ids": ["GB-CHC-519693"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "519693"}]
     },
     {"id": "portmeirion-limited", "name": "Portmeirion", "type": "company", "website": "https://portmeirion.wales/"},
     {"id": "portsmouth-city-council", "name": "Portsmouth City Council", "type": "council", "website": "https://www.portsmouth.gov.uk/"},
     {"id": "powis-castle-estate", "name": "Powis Castle Estate", "type": "company", "website": "https://www.ludlowcastle.com/"},
     {"id": "queens-university-canada", "name": "Queen's University, Canada", "type": "university", "website": "https://www.queensu.ca/"},
-    {"id": "re-form-heritage", "name": "Re-Form Heritage", "type": "charity", "website": "https://re-form.org/", "org_ids": ["GB-CHC-1059662"]},
+    {
+      "id": "re-form-heritage",
+      "name": "Re-Form Heritage",
+      "type": "charity",
+      "website": "https://re-form.org/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1059662"}]
+    },
     {"id": "reading-borough-council", "name": "Reading Borough Council", "type": "council", "website": "https://www.reading.gov.uk/"},
     {"id": "ribble-valley-borough-council", "name": "Ribble Valley Borough Council", "type": "council", "website": "https://www.ribblevalley.gov.uk/"},
     {"id": "roman-catholic-church", "name": "Roman Catholic Church", "type": "church", "website": "https://www.vatican.va/"},
@@ -479,7 +519,7 @@
       "name": "Royal Yacht Britannia Trust",
       "type": "charity",
       "website": "https://www.royalyachtbritannia.co.uk/",
-      "org_ids": ["GB-SC-SC028070"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC028070"}]
     },
     {"id": "rutland-county-council", "name": "Rutland County Council", "type": "council", "website": "https://www.rutland.gov.uk/"},
     {"id": "s-and-p-sephardi-community", "name": "S&P Sephardi Community", "type": "charity", "website": "https://www.sephardi.org.uk/"},
@@ -496,21 +536,21 @@
       "name": "Shah Jahan Mosque",
       "type": "charity",
       "website": "https://shahjahanmosque.org.uk/",
-      "org_ids": ["GB-CHC-241402"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "241402"}]
     },
     {
       "id": "shakespeare-birthplace-trust",
       "name": "Shakespeare Birthplace Trust",
       "type": "charity",
       "website": "https://www.shakespeare.org.uk/",
-      "org_ids": ["GB-CHC-209302"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "209302"}]
     },
     {
       "id": "sheffield-museums-trust",
       "name": "Sheffield Museums Trust",
       "type": "charity",
       "website": "https://www.sheffieldmuseums.org.uk/",
-      "org_ids": ["GB-CHC-1194032"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1194032"}]
     },
     {"id": "shropshire-council", "name": "Shropshire Council", "type": "council", "website": "https://www.shropshire.gov.uk/"},
     {"id": "sir-john-soanes-museum", "name": "Sir John Soane's Museum", "type": "public-body", "website": "https://www.soane.org/"},
@@ -519,28 +559,28 @@
       "name": "Society of Antiquaries of London",
       "type": "charity",
       "website": "https://www.sal.org.uk/",
-      "org_ids": ["GB-CHC-207237"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "207237"}]
     },
     {
       "id": "somerset-house-trust",
       "name": "Somerset House Trust",
       "type": "charity",
       "website": "https://www.somersethouse.org.uk/",
-      "org_ids": ["GB-CHC-1063640"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1063640"}]
     },
     {
       "id": "spitalfields-historic-buildings-trust",
       "name": "Spitalfields Historic Buildings Trust",
       "type": "charity",
       "website": "https://www.thespitalfieldstrust.com/",
-      "org_ids": ["GB-CHC-273695"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "273695"}]
     },
     {
       "id": "ss-great-britain-trust",
       "name": "SS Great Britain Trust",
       "type": "charity",
       "website": "https://www.bristoldockyards.org/",
-      "org_ids": ["GB-CHC-262158"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "262158"}]
     },
     {
       "id": "st-albans-city-and-district-council",
@@ -558,7 +598,7 @@
       "name": "Strawberry Hill Trust",
       "type": "charity",
       "website": "https://www.strawberryhillhouse.org.uk/",
-      "org_ids": ["GB-CHC-1095618"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1095618"}]
     },
     {"id": "sulgrave-manor-trust", "name": "Sulgrave Manor Trust", "type": "charity", "website": "https://www.sulgravemanor.org.uk/"},
     {
@@ -566,7 +606,7 @@
       "name": "Sussex Archaeological Society",
       "type": "charity",
       "website": "https://sussexpast.co.uk/",
-      "org_ids": ["GB-CHC-207037"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "207037"}]
     },
     {"id": "swansea-council", "name": "Swansea Council", "type": "council", "website": "https://www.swansea.gov.uk/"},
     {"id": "tamworth-borough-council", "name": "Tamworth Borough Council", "type": "council", "website": "https://www.tamworth.gov.uk/"},
@@ -575,20 +615,26 @@
     {"id": "the-bowes-museum", "name": "The Bowes Museum", "type": "charity", "website": "https://www.thebowesmuseum.org.uk/"},
     {"id": "the-bronte-society", "name": "The Brontë Society", "type": "charity", "website": "https://www.bronte.org.uk/"},
     {"id": "the-charleston-trust", "name": "The Charleston Trust", "type": "charity", "website": "https://www.charleston.org.uk/"},
-    {"id": "the-charterhouse", "name": "The Charterhouse", "type": "charity", "website": "https://thecharterhouse.org/", "org_ids": ["GB-CHC-207773"]},
+    {
+      "id": "the-charterhouse",
+      "name": "The Charterhouse",
+      "type": "charity",
+      "website": "https://thecharterhouse.org/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "207773"}]
+    },
     {
       "id": "the-kings-foundation",
       "name": "The King's Foundation",
       "type": "charity",
       "website": "https://www.kings-foundation.org/",
-      "org_ids": ["GB-SC-SC038770"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC038770"}]
     },
     {
       "id": "the-piece-hall-trust",
       "name": "The Piece Hall Trust",
       "type": "charity",
       "website": "https://www.thepiecehall.co.uk/",
-      "org_ids": ["GB-CHC-1156948"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1156948"}]
     },
     {"id": "the-royal-parks", "name": "The Royal Parks", "type": "public-body", "website": "https://www.royalparks.org.uk/"},
     {
@@ -596,7 +642,7 @@
       "name": "The Shakespeare Globe Trust",
       "type": "charity",
       "website": "https://www.shakespearesglobe.com/",
-      "org_ids": ["GB-CHC-266916"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "266916"}]
     },
     {"id": "titanic-belfast", "name": "Titanic Belfast", "type": "company", "website": "https://www.titanicbelfast.com/"},
     {"id": "trinity-house", "name": "Trinity House", "type": "public-body", "website": "https://www.trinityhouse.co.uk/"},
@@ -606,18 +652,24 @@
       "name": "Unicorn Preservation Society",
       "type": "charity",
       "website": "https://www.hmsunicorn.org.uk/",
-      "org_ids": ["GB-SC-SC002771"]
+      "identifiers": [{"scheme": "GB-SC", "id": "SC002771"}]
     },
     {"id": "university-of-manchester", "name": "University of Manchester", "type": "university", "website": "https://www.manchester.ac.uk/"},
     {"id": "university-of-oxford", "name": "University of Oxford", "type": "university", "website": "https://www.ox.ac.uk/"},
-    {"id": "vindolanda-trust", "name": "Vindolanda Trust", "type": "charity", "website": "https://www.vindolanda.com/", "org_ids": ["GB-CHC-1159798"]},
+    {
+      "id": "vindolanda-trust",
+      "name": "Vindolanda Trust",
+      "type": "charity",
+      "website": "https://www.vindolanda.com/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1159798"}]
+    },
     {"id": "wakefield-council", "name": "Wakefield Council", "type": "council", "website": "https://www.wakefield.gov.uk/"},
     {
       "id": "weald-and-downland-living-museum",
       "name": "Weald and Downland Living Museum",
       "type": "charity",
       "website": "https://www.wealddown.co.uk/",
-      "org_ids": ["GB-CHC-306338"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "306338"}]
     },
     {"id": "welsh-government", "name": "Welsh Government", "type": "government", "website": "https://www.gov.wales/"},
     {
@@ -625,7 +677,7 @@
       "name": "Wentworth Woodhouse Preservation Trust",
       "type": "charity",
       "website": "https://wentworthwoodhouse.org.uk/",
-      "org_ids": ["GB-CHC-1155374"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1155374"}]
     },
     {"id": "west-suffolk-council", "name": "West Suffolk Council", "type": "council", "website": "https://www.westsuffolk.gov.uk/"},
     {
@@ -641,7 +693,7 @@
       "name": "York Museums Trust",
       "type": "charity",
       "website": "https://www.yorkmuseumstrust.org.uk/",
-      "org_ids": ["GB-CHC-1092466"]
+      "identifiers": [{"scheme": "GB-CHC", "id": "1092466"}]
     }
   ]
 }
