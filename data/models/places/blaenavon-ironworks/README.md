@@ -14,7 +14,7 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Blast furnaces | [blast-furnaces](buildings/blast-furnaces.geojson) | [w107285782](https://www.openstreetmap.org/way/107285782), [n12735500955](https://www.openstreetmap.org/node/12735500955), Cadw 15294 |
 | Calcining kilns | [calcining-kilns](buildings/calcining-kilns.geojson) | [n12735500956](https://www.openstreetmap.org/node/12735500956), Cadw 15295, [Q29493056](https://www.wikidata.org/wiki/Q29493056) |
 | Cast house and foundry | [cast-house](buildings/cast-house.geojson) | [w107285784](https://www.openstreetmap.org/way/107285784), Cadw 15296, [Q17743765](https://www.wikidata.org/wiki/Q17743765) |
-| Chain store | [chain-store](buildings/chain-store.geojson) | [n12735500957](https://www.openstreetmap.org/node/12735500957), Cadw 15293, [Q29493055](https://www.wikidata.org/wiki/Q29493055) |
+| Chain store | [chain-store](buildings/chain-store.geojson) | Cadw 15293, [Q29493055](https://www.wikidata.org/wiki/Q29493055) |
 | English Baptist Chapel | [english-baptist-chapel](buildings/english-baptist-chapel.geojson) | [w107823207](https://www.openstreetmap.org/way/107823207), [n12735500826](https://www.openstreetmap.org/node/12735500826), [Q29493034](https://www.wikidata.org/wiki/Q29493034) |
 | Gilchrist memorial | [gilchrist-memorial](buildings/gilchrist-memorial.geojson) | [n12735500952](https://www.openstreetmap.org/node/12735500952), Cadw 15300, [Q29493060](https://www.wikidata.org/wiki/Q29493060) |
 | Horeb Baptist Church | [horeb-chapel](buildings/horeb-chapel.geojson) | [w107823209](https://www.openstreetmap.org/way/107823209), Cadw 15270, [Q29493036](https://www.wikidata.org/wiki/Q29493036) |

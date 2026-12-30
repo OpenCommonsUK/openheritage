@@ -6,10 +6,9 @@
   "properties": {
     "name": "Chain store",
     "group": "Buildings",
-    "osm": "n12735500957",
     "wikidata": "Q29493055",
     "listing": ["Cadw 15293"],
-    "how": "The place and shape are from the laser survey, and the fronts from [a photograph taken across the yard](commons-134284350). OpenStreetMap has it on the other side of the works.",
+    "how": "The place and shape are from the laser survey, and the fronts from [a photograph taken across the yard](commons-134284350). Cadw's position is the same. OpenStreetMap has its name on the other side of the works.",
     "photos": ["commons-134284350", "commons-121494265"],
     "ele": 360,
     "evidence": {
