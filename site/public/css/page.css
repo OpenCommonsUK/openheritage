@@ -204,6 +204,10 @@ header .search button:hover {
   vertical-align: -4px;
   object-fit: contain;
 }
+.cube {
+  margin-right: 0.4em;
+  vertical-align: -0.2em;
+}
 h1 .site-icon {
   width: 28px;
   height: 28px;
