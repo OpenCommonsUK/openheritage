@@ -36,6 +36,73 @@
       "uniqueItems": true,
       "description": "Official list entries: NHLE for England, HES for Scotland, Cadw for Wales, and for Northern Ireland NISMR for monuments and DfC for listed buildings, then the number."
     },
+    "identifier": {
+      "type": "object",
+      "properties": {
+        "scheme": {
+          "enum": ["nhle", "hes", "cadw", "nismr", "dfc", "wikidata", "osm"],
+          "description": "Whose id it is: nhle for the National Heritage List for England, hes for Historic Environment Scotland, cadw for Wales, nismr for Northern Ireland's Sites and Monuments Record, dfc for its listed buildings, wikidata, or osm for OpenStreetMap."
+        },
+        "id": {
+          "type": "string",
+          "description": "The id as they write it: 1001079 for nhle, LB4715 for hes, 5959, AN001 or PGW(Gm)78(CAE) for cadw, ANT001:002 for nismr, HB26/50/001 for dfc, Q5117302 for wikidata, and way/135475998, node/1 or relation/1 for osm."
+        },
+        "type": {
+          "enum": ["listed building", "scheduled monument", "park and garden", "battlefield", "world heritage site"],
+          "description": "What kind of official entry it is. Only given where the official list says."
+        }
+      },
+      "required": ["scheme", "id"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties": {"scheme": {"const": "nhle"}}},
+          "then": {"properties": {"id": {"pattern": "^[0-9]{7}$", "description": "Seven numbers, such as 1001079."}}}
+        },
+        {
+          "if": {"properties": {"scheme": {"const": "hes"}}},
+          "then": {"properties": {"id": {"pattern": "^(LB|SM|GDL|BTL)[0-9]+$", "description": "Such as LB4715."}}}
+        },
+        {
+          "if": {"properties": {"scheme": {"const": "cadw"}}},
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^(([A-Z]{2})?[0-9]+|PGW\\([A-Z][a-z]?\\)[0-9]+\\([A-Z]{3}\\))$",
+                "description": "Such as 5959, AN001 or PGW(Gm)78(CAE)."
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"scheme": {"const": "nismr"}}},
+          "then": {"properties": {"id": {"pattern": "^[A-Z]{3}[0-9]{3}:[0-9]{3}$", "description": "Such as ANT001:002."}}}
+        },
+        {
+          "if": {"properties": {"scheme": {"const": "dfc"}}},
+          "then": {
+            "properties": {
+              "id": {"pattern": "^HB[0-9]{2}/[0-9]{2}/[0-9]{3}( ?[A-Z]{1,2})?$", "description": "Such as HB26/50/001."}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"scheme": {"const": "wikidata"}}},
+          "then": {"properties": {"id": {"pattern": "^Q[1-9][0-9]*$", "description": "Such as Q5117302."}}}
+        },
+        {
+          "if": {"properties": {"scheme": {"const": "osm"}}},
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^(node|way|relation)/[1-9][0-9]*$",
+                "description": "node, way or relation, then its number, such as way/135475998."
+              }
+            }
+          }
+        }
+      ]
+    },
     "wikidata": {"type": "string", "pattern": "^Q[1-9][0-9]*$", "description": "A Wikidata id, such as Q5117302."},
     "date": {
       "type": "string",
@@ -51,7 +118,7 @@
       ],
       "items": false,
       "minItems": 2,
-      "description": "Longitude then latitude, somewhere in the United Kingdom or the Channel Islands."
+      "description": "Longitude then latitude, somewhere in the United Kingdom, the Isle of Man or the Channel Islands."
     },
     "point": {
       "type": "object",
@@ -105,7 +172,7 @@
           "description": "measured: by a survey. recorded: a list, a book or a map says so. photographs: worked out from pictures. typical: usual for its kind and date. guess: nothing says so."
         },
         "sources": {"$ref": "#/$defs/sources"},
-        "note": {"type": "string", "minLength": 1, "description": "Anything a reader should know, such as which side can't be seen."},
+        "note": {"type": "string", "minLength": 1, "description": "Anything a reader should know, such as which side can't be seen. Markdown, with links as in how."},
         "others": {
           "type": "array",
           "items": {

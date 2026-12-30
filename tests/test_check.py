@@ -1,5 +1,7 @@
 """Breaks a good place in the ways people do, and sees that the check says something useful."""
 
+import csv
+import io
 import json
 import shutil
 
@@ -12,6 +14,7 @@ from pipeline.page import make_page
 from pipeline.place import PLACES, Place, full_source, place_list
 from pipeline.scene import Scene
 from pipeline.tidy import data_files, tidy_text
+from pipeline.upgrade import newest
 
 SUNDIAL = "buildings/sundial.geojson"
 
@@ -59,6 +62,11 @@ def test_a_good_place_passes(folder):
             "source 'a-book' isn't in this place's datapackage.json",
         ),
         (lambda f: f["properties"].update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
+        (lambda f: f["properties"].update(how="From [a photograph](commons-1)."), "how: links to 'commons-1', which isn't"),
+        (
+            lambda f: f["properties"]["evidence"]["details"].update(note="From [a print](a-print)"),
+            "evidence, details, note: links to 'a-print', which isn't",
+        ),
         (lambda f: f["properties"].update(photos=["own-1"]), "photo own-1 isn't in this place's photos.csv"),
         (lambda f: f["properties"].update(photos=["13926973"]), "such as commons-13926973 for a page on Wikimedia Commons"),
         (lambda f: f["properties"]["evidence"].pop("heights"), "needs to say how 'heights' is known"),
@@ -154,6 +162,17 @@ def test_photo_table_columns(folder):
     assert "licence 'All rights reserved' can't be used" in problems(folder)
 
 
+def test_photo_sizes_are_those_of_the_copy(folder):
+    path = folder / "photos.csv"
+    table = path.read_text().splitlines()
+    cells = next(csv.reader([table[1]]))
+    cells[6:8] = ["7828", "5176"]
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerow(cells)
+    path.write_text("\n".join([table[0], out.getvalue().rstrip("\n"), *table[2:]]) + "\n")
+    assert "row 2: 7828 by 5176 is too large" in problems(folder)
+
+
 def test_tidy_leaves_tidy_files_alone():
     path = next(p for p in data_files() if p.name == "clumber-house.geojson")
     assert tidy_text(path) == path.read_text()
@@ -238,7 +257,7 @@ def test_a_shared_source_is_filled_in():
 def test_a_place_can_have_names_in_other_languages(names, good):
     causeway = place_list()["giants-causeway"]
     facts = {**causeway["properties"], "other_names": names}
-    value = {"type": "FeatureCollection", "format": 2, "features": [{**causeway, "properties": facts}]}
+    value = {"type": "FeatureCollection", "format": newest("places"), "features": [{**causeway, "properties": facts}]}
     assert (schema.problems(value, "places") == []) == good
 
 
@@ -248,6 +267,7 @@ def test_a_place_can_have_names_in_other_languages(names, good):
         (lambda tags: tags["evidence"].pop("start_date"), "feature walled-garden, evidence: needs to say how 'start_date'"),
         (lambda tags: tags["evidence"]["position"].update(sources=["a-book"]), "source 'a-book' isn't in this place's"),
         (lambda tags: tags["evidence"].update(lawns={"basis": "guess"}), "is for 'lawns', which this file doesn't have"),
+        (lambda tags: tags.pop("how"), "needs 'how': How the model was worked out"),
         (lambda tags: tags.update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
     ],
 )

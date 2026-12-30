@@ -3,7 +3,7 @@
 
 use <openheritage-1.scad>
 
-WALL = "warm-rubble";
+WALL = "coursed-golden-rubble";
 // A standing figure in bronze or stone, about 1.8 m tall before it is scaled, looking towards -y.
 module limb(points) for (i = [0 : 1 : len(points) - 2]) hull() for (p = [points[i], points[i + 1]]) translate([p[0], p[1], p[2]]) sphere(r = p[3], $fn = 8);
 // The head has a brow, a nose, a chin and hair, which hangs lower with a bigger `hair`.
@@ -160,7 +160,7 @@ stand([FRONT + 0.5, GATE], [FRONT + 0.5, GATE + 1]) for (s = [-1, 1]) translate(
     for (x = [-0.66, 0.66]) box([x - 0.09, -0.3, 1.4], [x + 0.09, 0.1, 4.6]);
     translate([0, -0.05, 4.3]) scale([1, 0.95, 1]) { cylinder(r = 0.75, h = 0.6, $fn = 10); translate([0, 0, 0.6]) cylinder(r1 = 0.65, r2 = 0.3, h = 0.5, $fn = 10); }
   }
-  material("bronze") translate([0, -0.36, 1.43]) scale(1.32) { standing(coat = 0.5); translate([0.32, -0.25, 0]) box([-0.02, -0.02, 0], [0.03, 0.03, 1.15]); translate([-0.34, -0.2, 0.75]) rotate([10, 0, 0]) scale([1, 0.25, 1]) sphere(r = 0.25, $fn = 10); }
+  material("brown-bronze") translate([0, -0.36, 1.43]) scale(1.32) { standing(coat = 0.5); translate([0.32, -0.25, 0]) box([-0.02, -0.02, 0], [0.03, 0.03, 1.15]); translate([-0.34, -0.2, 0.75]) rotate([10, 0, 0]) scale([1, 0.25, 1]) sphere(r = 0.25, $fn = 10); }
 }
 material("white-paint") translate([FRONT - 0.6, GATE, 11]) cylinder(r1 = 0.1, r2 = 0.06, h = 9, $fn = 8);
 // Two more poles lean out from the round corners, and all three carry flags.
@@ -183,7 +183,7 @@ stack([-0.3, -1.6], [1.3, 1], 11, 14.6, 2);
 // The low ticket office on the far side of the ditch wall, with arches and a pyramid of glass on its flat roof.
 OFFICE = [[-6.8, 31.2], [-2.7, 29.1], [6.5, 32.4], [6.7, 34.6], [-5.5, 34.5]];
 openings() {
-  material("warm-rubble") translate([0, 0, 1]) linear_extrude(4) polygon(OFFICE);
+  material("coursed-golden-rubble") translate([0, 0, 1]) linear_extrude(4) polygon(OFFICE);
   stand(OFFICE[1], OFFICE[2]) for (x = [1.9, 4.6, 7.4]) translate([x, 0, 2.1]) opening("round", 1.7, 2.1, 0.35, fill = "shadow", ring = "dark-stone", ring_width = 0.25);
 }
 material("dark-stone") translate([0, 0, 4.95]) linear_extrude(0.12) offset(delta = 0.1) polygon(OFFICE);

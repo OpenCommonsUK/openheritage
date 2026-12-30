@@ -1,0 +1,1329 @@
+/* Pages of words, such as the front page and a place's sources, and the map of every place. Everything they share with the other OpenCommons sites is in
+   https://opencommons.uk/shared/opencommons.css, loaded first. The map has a stylesheet of its own, style.css. */
+/* The shared styles fade from one page to the next. A click during the fade is lost, though the new page can already be seen. */
+@view-transition {
+  navigation: none;
+}
+.site-title {
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.site-title a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.site-title span {
+  opacity: 0.7;
+  font-weight: 600;
+}
+/* Plain words, because an outline made it look like a button. */
+.site-title small {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.header-inner {
+  justify-content: space-between;
+  gap: 1rem;
+}
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--spacing) * 1.5) var(--spacing);
+}
+h1 {
+  font-size: 1.75rem;
+  margin: 1rem 0;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2.5rem 0 0.75rem;
+}
+.sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sources li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.sources span {
+  color: var(--color-muted);
+}
+.sources li,
+td {
+  overflow-wrap: anywhere;
+}
+tbody tr:hover {
+  background: #f5f7fa;
+}
+th:first-child,
+td:first-child {
+  padding-left: 0;
+}
+th:last-child,
+td:last-child {
+  padding-right: 0;
+}
+.photos span {
+  display: block;
+  width: 100px;
+  height: 75px;
+  background: #eee;
+}
+.photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photos td:first-child {
+  width: 100px;
+}
+.software th {
+  width: 24%;
+}
+@media (min-width: 641px) {
+  .photos th:nth-child(3) {
+    width: 24%;
+  }
+  .photos th:nth-child(4) {
+    width: 9rem;
+  }
+}
+/* On a phone, what is said about a photo goes beside it. */
+@media (max-width: 640px) {
+  .photos,
+  .photos tbody {
+    display: block;
+  }
+  .photos thead {
+    display: none;
+  }
+  .photos tr {
+    display: grid;
+    grid-template: auto auto 1fr / 100px 1fr;
+    gap: 0.1rem 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .photos td {
+    padding: 0;
+    border: 0;
+  }
+  .photos td:first-child {
+    grid-row: 1 / -1;
+  }
+  .photos td:nth-child(n + 3) {
+    color: var(--color-muted);
+  }
+}
+/* Search boxes. The one in the blue band is small and see-through. */
+.search {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  max-width: 46rem;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 1.1rem;
+}
+.search button {
+  padding: 0.55rem 1.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--color-link);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.search button:hover {
+  background: var(--color-link-hover);
+}
+/* GitHub's mark and a few words beside it. */
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.github svg {
+  flex: none;
+}
+header .search {
+  margin: 0;
+}
+header .search input {
+  width: 180px;
+  padding: 0.35rem 0.6rem;
+  border-color: rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+  font-size: 1rem;
+}
+header .search input::placeholder {
+  color: rgb(255 255 255 / 0.8);
+}
+header .search button {
+  padding: 0.35rem 0.9rem;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 1rem;
+}
+header .search button:hover {
+  background: rgb(0 0 0 / 0.2);
+}
+/* A phone has room for the name and the box, and its keyboard has a key that searches. */
+@media (max-width: 480px) {
+  header .search button {
+    display: none;
+  }
+}
+.lede {
+  margin: 0 0 1rem;
+  font-size: var(--text-lg);
+}
+.muted {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.site-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 0.5rem;
+  vertical-align: -4px;
+  object-fit: contain;
+}
+h1 .site-icon {
+  width: 28px;
+  height: 28px;
+}
+/* What a search shows: everything, only places, or only what is inside them */
+.narrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0;
+}
+.narrow [aria-current] {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* The front page */
+.index-layout .search {
+  max-width: none;
+}
+.index-layout h2 {
+  margin: 1.75rem 0 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+/* For screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A heading with "See all" at the other end of its line */
+.headed {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.75rem 0 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.index-layout .headed h2 {
+  margin: 0;
+  border: 0;
+}
+.headed a {
+  position: relative; /* keeps the words for screen readers with the link */
+  flex: none;
+  padding: 0.25rem 0;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.headed a:hover {
+  text-decoration: underline;
+}
+.headed a::after {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0.15em 0.1em 0.4em;
+  border: solid;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.nations,
+.organisations,
+.top-tags,
+.modelled,
+.places {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nations {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.25rem 0;
+}
+.nations a {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+.organisations {
+  columns: 2;
+  column-gap: 2.5rem;
+}
+.organisations li {
+  display: flex;
+  align-items: center;
+  break-inside: avoid;
+  padding: 0.35rem 0;
+}
+.organisations .muted {
+  margin-left: auto;
+  padding-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.top-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  padding: 0.35rem 0;
+}
+.modelled li {
+  display: grid;
+  grid-template-columns: 20rem 1fr;
+  gap: 0.75rem 1.25rem;
+  padding: 0.5rem 0;
+}
+.modelled img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.modelled b {
+  font-size: var(--text-lg);
+}
+.modelled p {
+  margin: 0.25rem 0;
+}
+.modelled .whole {
+  margin-top: -0.15rem;
+}
+.small-map {
+  display: block;
+  color: var(--color-link);
+}
+.small-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+.small-map:hover img {
+  border-color: var(--color-link);
+}
+.small-map span {
+  display: block;
+  margin-top: 0.5rem;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.4rem 0 0;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-link);
+  vertical-align: 1px;
+}
+.modelled-dot {
+  width: 11px;
+  height: 11px;
+  background: #d9480f;
+  vertical-align: -1px;
+}
+/* The box under the small map */
+.index-layout .invite {
+  margin-top: 1.25rem;
+}
+.index-layout .invite h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--text-lg);
+}
+.invite p {
+  margin: 0.4rem 0 0;
+}
+.under-invite {
+  margin: 0.75rem 0 0;
+}
+/* Lists of places */
+.places li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.places li:last-child {
+  border-bottom: 0;
+}
+/* The page for an address with nothing at it can have two lists, one after the other */
+.places + .places {
+  border-top: 1px solid var(--color-border);
+}
+.places b {
+  font-weight: 500;
+}
+.places p {
+  margin: 0.1rem 0 0;
+}
+/* The name in another language, beside the name */
+.places b:has(+ .muted) {
+  margin-right: 0.35rem;
+}
+.places b + .muted {
+  display: inline-block; /* on a narrow screen it goes under the name whole */
+}
+.said span + span::before {
+  content: ' · ';
+}
+/* The place whose map it is on: quieter than the name of the place itself. */
+.places .muted a,
+.modelled .muted a {
+  display: inline-block; /* so that a name isn't broken over two lines */
+  color: inherit;
+  text-decoration-color: var(--color-border);
+}
+.places .muted a:hover,
+.modelled .muted a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentcolor;
+}
+.with-thumbnails li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+/* Where there is no picture, a pale tile keeps the names in line. */
+span.thumbnail {
+  aspect-ratio: 3 / 2;
+  border-radius: 4px;
+  background: #f1f4f7
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4c0cc' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M4 20.5V8h3v2.5h3V8h4v2.5h3V8h3v12.5h-6V17a2 2 0 0 0-4 0v3.5z'/%3E%3C/svg%3E")
+    center / 28px no-repeat;
+}
+.thumbnail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eee;
+}
+.badge {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: #d9480f;
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0 0 0.5rem;
+  padding: 0.6rem 0;
+  border-block: 1px solid var(--color-border);
+}
+.choices span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+/* An organisation: a column on the left with a small map, the nations and links, beside its name and its list */
+.with-sidebar {
+  display: grid;
+  grid-template: auto 1fr / 15rem minmax(0, 1fr);
+  gap: 0 2.5rem;
+  margin-top: 1.25rem;
+}
+.with-sidebar h1 {
+  margin-top: 0;
+}
+.titled,
+.listed {
+  grid-column: 2;
+}
+.beside {
+  grid-area: 1 / 1 / span 2;
+}
+.beside .choices {
+  display: block;
+  margin: 1rem 0 0;
+  padding: 0.6rem 0 0;
+  border-bottom: 0;
+}
+.beside .choices a {
+  display: block;
+  padding: 0.25rem 0;
+}
+.beside .choices span {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.elsewhere {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm); /* the longest addresses only just fit */
+}
+.elsewhere li {
+  display: flex;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+.elsewhere a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.listed .count {
+  margin: 0.5rem 0 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin: 0 0 0.75rem;
+}
+.count p {
+  margin: 0;
+}
+.sort {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.sort label {
+  color: var(--color-muted);
+}
+/* Browsers each draw a menu their own way, so this has an arrow of its own. */
+.sort select {
+  appearance: none;
+  field-sizing: content; /* as wide as what is chosen. An older browser keeps the words beside the arrow instead */
+  text-align-last: right;
+  height: 30px;
+  padding: 0 1.25rem 0 0.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")
+    right 0.2rem center / 10px 6px no-repeat;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.choices [aria-current] {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.pagination span:last-child {
+  justify-self: end;
+}
+.pagination a {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.pagination a:hover {
+  border-color: var(--color-link);
+  background: var(--color-accent-bg);
+}
+/* The cloud of tags. `--size` is from 0 to 1. The bigger ones are bolder and darker too. */
+.tags {
+  --big: 2.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  max-width: 62rem;
+  margin: 2rem auto 2.5rem;
+  padding: 0;
+  list-style: none;
+  line-height: 1.1;
+  text-align: center;
+}
+.tags a {
+  display: block;
+  padding: 0.15rem 0;
+  color: color-mix(in oklab, #0b2f66 calc(var(--size) * var(--size) * 100%), #3671c2);
+  font-size: calc(0.95rem + pow(var(--size), 2.2) * var(--big));
+  font-weight: calc(400 + var(--size) * 400);
+  letter-spacing: calc(var(--size) * -0.03em);
+  text-decoration: none;
+}
+.tags a:hover,
+.tags a:focus-visible {
+  color: #c2410c;
+}
+@media (max-width: 760px) {
+  .tags {
+    --big: 1.9rem;
+    gap: 0.35rem 0.9rem;
+  }
+}
+/* A place with no model yet */
+.names {
+  margin: -0.75rem 0 1rem;
+  color: var(--color-muted);
+  font-size: var(--text-lg);
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  margin: 1.5rem 0;
+}
+.facts dt {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* The map beside them, which has no room of its own if there are no scripts to draw it */
+.facts-and-map {
+  display: flex;
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  margin: 1.5rem 0;
+}
+.facts-and-map .facts {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.place-map {
+  display: none;
+  flex: none;
+  width: 280px;
+}
+@media (scripting: enabled) {
+  .place-map:not([hidden]) {
+    display: block;
+  }
+}
+[data-oc-map] {
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: #f8f4f0; /* the map's own, until it is drawn */
+}
+.place-map p {
+  margin: 0.4rem 0 0;
+}
+.place-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  padding: 0 2px; /* it only just fits on one line */
+  font-size: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .facts-and-map {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .place-map {
+    width: auto;
+  }
+}
+/* How to contribute */
+.contribute {
+  max-width: 46rem;
+}
+.contribute .search {
+  position: relative;
+  margin-bottom: 1rem;
+}
+#suggestions {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  inset-inline: 0;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+}
+#suggestions li {
+  margin: 0;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+#suggestions li:hover,
+#suggestions [aria-selected='true'] {
+  background: var(--color-accent-bg);
+}
+#suggestions span {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+.contribute h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: var(--text-lg);
+}
+.contribute .steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.contribute .steps > li {
+  position: relative;
+  margin: 0 0 1.5rem;
+  padding-left: 2.75rem;
+  counter-increment: step;
+}
+.contribute .steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 1.9rem;
+  line-height: 1.9rem;
+  border-radius: 50%;
+  background: var(--color-accent-bg);
+  font-weight: 600;
+  text-align: center;
+}
+.contribute .steps h3 {
+  margin: 0 0 0.4rem;
+  line-height: 1.9rem;
+}
+@media (max-width: 760px) {
+  header .search {
+    flex: 0 1 15rem;
+    min-width: 0;
+  }
+  header .search input {
+    width: 100%;
+  }
+  header .search button {
+    padding: 0.35rem 0.7rem;
+    font-size: var(--text-sm);
+  }
+  .index-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats-column {
+    grid-column: auto;
+    max-width: 20rem;
+    margin: 2rem auto 0;
+  }
+  .nations {
+    grid-template-columns: 1fr 1fr;
+  }
+  .organisations {
+    columns: 1;
+  }
+  .organisations li {
+    padding: 0.5rem 0;
+  }
+  .modelled li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .with-thumbnails li {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  /* The map is small, with everything else beside it, so that the list isn't far down. */
+  .with-sidebar {
+    display: block;
+    margin-top: 1rem;
+  }
+  .beside {
+    display: grid;
+    grid-template: auto 1fr / 6rem minmax(0, 1fr);
+    gap: 0 1.1rem;
+    margin: 1rem 0;
+  }
+  .beside .small-map {
+    grid-row: span 2;
+  }
+  .beside .small-map span {
+    margin-top: 0.25rem;
+    font-size: var(--text-xs);
+  }
+  .beside .choices {
+    display: flex;
+    gap: 0 1.25rem;
+    margin: 0;
+    padding: 0 0 0.35rem;
+    border: 0;
+  }
+  .beside .choices span {
+    float: none;
+  }
+  .elsewhere {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .choices + .elsewhere {
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--color-border);
+  }
+  .sort select {
+    height: 40px;
+    font-size: 16px; /* anything smaller makes an iPhone zoom in */
+  }
+}
+footer {
+  background: #f5f5f5;
+  margin-top: 2rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  justify-content: space-between;
+}
+.footer-nav {
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+/* The page about the data */
+.lede + p {
+  margin: 0;
+}
+/* The family's amber block for a caveat. */
+.beta {
+  padding: 0.6rem 0.85rem;
+  background: #fff8e1;
+  border-left: 3px solid #e0b800;
+  border-radius: 3px;
+  color: #604a00;
+}
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2.5rem;
+  margin: 1.75rem 0 2.5rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--color-border);
+}
+.ways h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.ways p {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--color-muted);
+}
+.ways ul,
+.with-contents aside ul,
+.reference .files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ways li {
+  padding: 0.2rem 0;
+}
+.with-contents {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13rem;
+  gap: 3.5rem;
+}
+.with-contents aside {
+  order: 2;
+  font-size: var(--text-sm);
+}
+.with-contents aside nav {
+  position: sticky;
+  top: 1.25rem;
+}
+.with-contents aside ul {
+  margin-top: 0.4rem;
+  border-left: 1px solid var(--color-border);
+}
+.with-contents aside li {
+  padding: 0.2rem 0 0.2rem 0.8rem;
+}
+.with-contents aside a:not(:hover) {
+  text-decoration: none;
+}
+.reference h2 {
+  margin: 2.75rem 0 0.6rem;
+  scroll-margin-top: 1rem;
+}
+.reference h2:first-child {
+  margin-top: 0;
+}
+.reference p,
+.reference ul {
+  margin: 0 0 0.8rem;
+}
+.reference ul {
+  padding-left: 1.2rem;
+}
+.reference li {
+  margin: 0.35rem 0;
+}
+.reference code {
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.reference .facts {
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 1rem;
+}
+.reference .files {
+  margin-bottom: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+.reference .files li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) auto;
+  gap: 0.1rem 1rem;
+  margin: 0;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.files b {
+  font-weight: 500;
+}
+.files .size {
+  color: var(--color-muted);
+}
+/* The padding makes it easier to tap, and the margin keeps the comma after it close */
+.flat {
+  margin: 0 -0.25rem;
+  padding: 0.25rem;
+}
+.flat img,
+.reference p > img {
+  vertical-align: -0.15em;
+}
+.ways .flat {
+  margin: 0 -0.5rem 0 -0.25rem;
+  padding: 0.5rem;
+}
+.code {
+  position: relative;
+  margin: 0 0 1rem;
+}
+.code pre {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  border-radius: 6px;
+  background: var(--color-panel-bg);
+  font-size: var(--text-sm);
+}
+.code pre code {
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+.wrap pre {
+  padding-right: 4rem;
+  white-space: pre-wrap;
+}
+.wrap pre code {
+  overflow-wrap: anywhere;
+}
+.copy {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  background: var(--color-panel-bg);
+  color: var(--color-link);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.copy:hover {
+  text-decoration: underline;
+}
+.choose {
+  margin: 0 0 0.8rem;
+}
+.choose select {
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-link);
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  cursor: pointer;
+}
+.reference details {
+  margin: 0 0 1rem;
+}
+.reference summary {
+  color: var(--color-link);
+  cursor: pointer;
+}
+.reference td {
+  vertical-align: top;
+}
+.reference td:first-child code {
+  white-space: nowrap;
+}
+.fields td:last-child,
+.fields th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 1.25rem 0 1.75rem;
+    padding: 0;
+  }
+  .ways section {
+    padding: 0.9rem 0;
+  }
+  .ways section + section {
+    border-top: 1px solid var(--color-border);
+  }
+  .ways ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+  }
+  .ways li {
+    padding: 0.3rem 0;
+  }
+  .with-contents {
+    display: block;
+  }
+  .with-contents aside {
+    margin-bottom: 2rem;
+    font-size: inherit;
+  }
+  .with-contents aside nav {
+    position: static;
+  }
+  .with-contents aside ul {
+    columns: 2;
+    border: 0;
+  }
+  .with-contents aside li {
+    padding: 0.3rem 0;
+    break-inside: avoid;
+  }
+  .reference .files li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .where {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .reference .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+  .reference .facts dd {
+    margin-bottom: 0.6rem;
+  }
+  .reference th,
+  .reference td {
+    padding-inline: 0.4rem;
+  }
+  .choose select {
+    font-size: 16px; /* anything smaller makes an iPhone zoom in */
+  }
+  .code:not(.wrap):has(.copy:not([hidden])) pre {
+    padding-top: 2rem;
+  }
+}
+/* Who has contributed */
+.contributors .num {
+  text-align: right;
+}
+.contributors .num:first-child {
+  width: 2.5rem;
+  text-align: left;
+}
+.contributors .who {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+}
+.contributors img {
+  display: block;
+  border-radius: 50%;
+}
+.contributors p {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .contributors th,
+  .contributors td {
+    padding-inline: 0.35rem;
+  }
+  .contributors .num:first-child {
+    width: 1.25rem;
+    padding-left: 0;
+  }
+  .contributors .num:last-child {
+    padding-right: 0;
+  }
+  .contributors .who {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .contributors img {
+    width: 32px;
+    height: 32px;
+  }
+}
+/* What changed in a place's model */
+.history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.history > li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--color-border);
+}
+.history h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+.history p {
+  margin: 0;
+}
+.history details {
+  margin-top: 0.75rem;
+}
+.history summary {
+  cursor: pointer;
+}
+.shots {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+}
+.shots.many {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  max-width: none;
+}
+.shots figure {
+  margin: 0;
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.shots figcaption {
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+/* Photos of a place with no model yet. The first is as tall as two rows of the others. */
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+.gallery figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+.gallery figure > a {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  cursor: zoom-in;
+}
+.gallery figure:first-child {
+  grid-row: span 2;
+}
+.gallery figure:first-child > a {
+  aspect-ratio: auto;
+}
+.gallery img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eee;
+}
+.gallery figcaption {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.gallery figcaption > a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gallery figcaption a {
+  color: inherit;
+}
+/* Fewer than five */
+.of-1 {
+  grid-template-columns: 1fr;
+  max-width: 46rem;
+}
+.of-2 {
+  grid-template-columns: 1fr 1fr;
+}
+.of-3 {
+  grid-template-columns: 2fr 1fr;
+}
+.of-1 figure:first-child,
+.of-2 figure:first-child {
+  grid-row: auto;
+}
+.of-1 figure:first-child > a,
+.of-2 figure:first-child > a {
+  aspect-ratio: 4 / 3;
+}
+.of-4 figure:last-child {
+  grid-column: 2 / -1;
+}
+.of-4 figure:last-child > a {
+  aspect-ratio: 8 / 3;
+}
+@media (max-width: 640px) {
+  .gallery:not(.of-1) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery figure:first-child {
+    grid-column: 1 / -1;
+  }
+  .gallery figure:first-child > a {
+    aspect-ratio: 4 / 3;
+  }
+  .of-4 figure:last-child {
+    grid-column: 1 / -1;
+  }
+}
+/* One of them, as large as leaves room for its credit, and no larger than the picture is */
+#large {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#large::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+#large > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-bg);
+}
+#large figure {
+  margin: 0;
+}
+#large img {
+  display: block;
+  width: min(var(--width), 100vw - 24px, (100dvh - 130px) * var(--shape));
+  height: auto;
+}
+#large figcaption {
+  width: 0;
+  min-width: 100%;
+  padding: 10px 16px 14px;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+#large .close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+#large.pointed .close {
+  outline: none;
+}
+#large svg {
+  width: 16px;
+}

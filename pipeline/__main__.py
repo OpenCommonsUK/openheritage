@@ -3,6 +3,7 @@
 import argparse
 import os
 import sys
+from pathlib import Path
 
 from .place import PLACES, ROOT, Place, places
 
@@ -15,15 +16,23 @@ HELP = """commands:
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
   compare   compare a place's drawn buildings with the laser survey, from above
+  survey    print the laser survey over a building, in the axes of its shape, and say if the shape is in the wrong place
+  water     begin a moat or a pond that isn't on OpenStreetMap, from where the laser survey is flat and low
   review    make a page that helps somebody review a change: survey, pictures beside photographs, and guesses
   beside    set what people come to see beside its photographs, as it is on the map
+  views     take pictures of a building on the map from its four sides
+  stood     work out where a photographer stood, from points in the photograph that you know
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
-  photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
+  photos    choose photographs of a place, ours first and then from Wikimedia Commons, and list them in its photos.csv
+  areas     measure places in the list: the main building on OpenStreetMap, and the official boundary
+  list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
+  nation    paint the picture of the whole country that is under every place on the map
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
   waiting   say which places are out of date on the public map
+  making    label the issues about making a place, and close those with no news
   changed   say what a place is made from, or which places are different since a git revision
 """
 
@@ -49,7 +58,7 @@ def main():
 
     basic = commands.add_parser("basic", help="make a place with everything that needs no drawing")
     basic.add_argument("place", help="a slug from data/places.geojson, such as merkland-cross")
-    basic.add_argument("--across", type=int, metavar="METRES", help="how wide its area is. 3000 if left out")
+    basic.add_argument("--across", type=int, metavar="METRES", help="how wide its area is. 800 if left out")
     basic.add_argument(
         "--walls", choices=("brick", "stone", "granite", "plaster", "wood"), help="what most buildings there are made of"
     )
@@ -76,6 +85,17 @@ def main():
     compare.add_argument("place", help="a slug, such as clumber-park")
     compare.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
 
+    survey = commands.add_parser("survey", help="print the laser survey over a building, in the axes of its shape")
+    survey.add_argument("place", help="a slug, such as clumber-park")
+    survey.add_argument("building", help="the building's name, such as chapel")
+
+    water = commands.add_parser("water", help="begin a moat or a pond that isn't on OpenStreetMap, from the laser survey")
+    water.add_argument("place", help="a slug, such as boarstall-tower")
+    water.add_argument("name", help="a plain name for its file, such as moat")
+    water.add_argument(
+        "--at", type=float, nargs=2, metavar=("LATITUDE", "LONGITUDE"), required=True, help="a point near the middle of the water"
+    )
+
     review = commands.add_parser("review", help="make a page that helps somebody review a change")
     review.add_argument(
         "--changed", metavar="REVISION", default="origin/main", help="what to compare with. origin/main if left out"
@@ -91,12 +111,21 @@ def main():
     )
     landscape.add_argument("--no-photos", action="store_true", help="ask no other site for photographs, and use what is here")
 
-    photos = commands.add_parser("photos", help="choose photographs of a place from Wikimedia Commons")
+    photos = commands.add_parser("photos", help="choose photographs of a place, ours first and then from Wikimedia Commons")
     photos.add_argument("place", help="a slug, such as clumber-park")
     photos.add_argument("--most", type=int, metavar="NUMBER", help="how many the place should have, this time")
     photos.add_argument(
         "--without", nargs="+", default=[], metavar="ID", help="take these out for good, and choose others instead"
     )
+
+    commands.add_parser("areas", help="measure the main building and the official boundary of places in the list")
+
+    given = commands.add_parser("list-photos", help="leave the pictures of data/photos.csv where publishing can get them")
+    given.add_argument("folder", help="a folder that has <slug>/<id>.webp for each one")
+    given.add_argument("places", nargs="*", help="slugs. All of them if left out")
+    given.add_argument("--send", action="store_true", help="leave them on GitHub, which needs write access")
+
+    commands.add_parser("nation", help="paint the picture of the whole country that is under every place on the map")
 
     show = commands.add_parser("map", help="show a place on the map, on this computer")
     show.add_argument("place", help="a slug, such as clumber-park")
@@ -108,6 +137,17 @@ def main():
     beside = commands.add_parser("beside", help="set what people come to see beside its photographs, as it is on the map")
     beside.add_argument("place", help="a slug, such as clumber-park")
     beside.add_argument("things", nargs="*", help="names in its guide, such as chapel. All of them if left out")
+
+    views = commands.add_parser("views", help="take pictures of a building on the map from its four sides")
+    views.add_argument("place", help="a slug, such as clumber-park")
+    views.add_argument("building", help="the building's name, such as chapel")
+
+    stood = commands.add_parser("stood", help="work out where a photographer stood, from points in the photograph that you know")
+    stood.add_argument("place", help="a slug, such as clumber-park")
+    stood.add_argument("building", help="the building that the points are on, such as chapel")
+    stood.add_argument("photo", help="the photograph's id in photos.csv")
+    stood.add_argument("points", metavar="FILE", help="a .csv with a line for each point: x,y,z,across,down")
+    stood.add_argument("--numbers", action="store_true", help="only say the numbers, which takes a second, without the picture")
 
     around = commands.add_parser("around", help="take pictures of a whole place from every side, to see that nothing is wrong")
     around.add_argument("place", help="a slug, such as clumber-park")
@@ -129,6 +169,9 @@ def main():
     opens = commands.add_parser("opens", help="see that places on the public map still open and are drawn, with the code here")
     opens.add_argument("places", nargs="*", help="slugs. Every place if left out")
     opens.add_argument("--built", action="store_true", help="with the models in build/, not the ones on the public map")
+    opens.add_argument(
+        "--new", action="store_true", help="build them first, and leave out those whose models are on the public map already"
+    )
 
     publish = commands.add_parser("publish", help="send finished places to the public map")
     publish.add_argument("places", nargs="*", help="slugs. The models of every place that is out of date if left out")
@@ -152,6 +195,9 @@ def main():
     )
     late.add_argument("--outputs", metavar="FILE", help="add `landscapes` and `kinds`, as JSON, to this file for GitHub")
 
+    held = commands.add_parser("making", help="say which issues about making a place need a label, or have had no news")
+    held.add_argument("--send", action="store_true", help="label and close them on GitHub")
+
     differs = commands.add_parser("changed", help="say what places are made from, or which are different since a git revision")
     differs.add_argument("revision", nargs="?", help="such as origin/main. If left out, prints every fingerprint as JSON")
     differs.add_argument("--outputs", metavar="FILE", help="add `shares` and `landscape`, as JSON, to this file for GitHub")
@@ -167,16 +213,24 @@ def main():
         "build": run_build,
         "landscape": run_landscape,
         "compare": run_compare,
+        "survey": run_survey,
+        "water": run_water,
         "review": run_review,
         "photos": run_photos,
+        "areas": run_areas,
+        "list-photos": run_list_photos,
+        "nation": run_nation,
         "map": run_map,
         "beside": run_beside,
+        "views": run_views,
+        "stood": run_stood,
         "around": run_around,
         "cover": run_cover,
         "screenshots": run_screenshots,
         "opens": run_opens,
         "publish": run_publish,
         "waiting": run_waiting,
+        "making": run_making,
         "changed": run_changed,
     }
     return commands[options.command](options)
@@ -290,6 +344,37 @@ def run_compare(options):
     return 0
 
 
+def run_survey(options):
+    from .landscape import Job, survey
+    from .shapes import Problem
+
+    if options.place not in places():
+        print(f"There is no {options.place}. Places: {', '.join(places())}")
+        return 2
+    try:
+        print(survey.survey(Job(options.place), options.building))
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    return 0
+
+
+def run_water(options):
+    from .landscape import Job, survey
+    from .shapes import Problem
+
+    if options.place not in places():
+        print(f"There is no {options.place}. Places: {', '.join(places())}")
+        return 2
+    try:
+        path, area = survey.water(Job(options.place), options.name, options.at)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    print(f"Started {path}, with {area:.0f} m² of water. See that it fits, with: python3 -m pipeline map {options.place}")
+    return 0
+
+
 def run_review(options):
     from .review import review
 
@@ -398,6 +483,32 @@ def run_photos(options):
     return 0
 
 
+def run_areas(options):
+    from .areas import measure
+    from .shapes import Problem
+
+    try:
+        count = measure()
+        print(f"Measured {count['building']} main buildings and {count['site']} official boundaries")
+    except Problem as problem:
+        print(problem)
+        return 1
+
+
+def run_list_photos(options):
+    from .list_photos import pack, send
+    from .shapes import Problem
+
+    try:
+        packed = pack(Path(options.folder), options.places)
+        if options.send:
+            send(packed)
+    except Problem as problem:
+        return _say(problem)
+    print(f"{'Sent' if options.send else 'Packed'} {len(packed) // 2} photographs, with a small copy of each")
+    return 0
+
+
 def run_beside(options):
     from .beside import beside
     from .shapes import Problem
@@ -412,6 +523,43 @@ def run_beside(options):
     for line in missing:
         print(f"✗ {line}")
     return 1 if missing else 0
+
+
+def run_views(options):
+    from .shapes import Problem
+    from .views import views
+
+    if options.place not in places():
+        print(f"There is no {options.place}. Places: {', '.join(places())}")
+        return 2
+    try:
+        file, words = views(options.place, options.building)
+    except (Problem, OSError) as problem:
+        print(f"✗ {problem}")
+        return 1
+    print(f"{file.relative_to(ROOT)}, from left to right and then down:\n  " + "\n  ".join(words))
+    return 0
+
+
+def run_stood(options):
+    from .shapes import Problem
+    from .stood import from_there, stood
+
+    try:
+        found = stood(options.place, options.building, options.photo, options.points)
+        print(f"longitude {found['longitude']}, latitude {found['latitude']}, give or take {found['doubt']} m")
+        print(f"{found['up']} m above the ground at the building")
+        print(
+            f"looking towards {found['bearing']}°, tilted up by {found['tilt']}°, through a lens that sees {found['wide']}° across"
+        )
+        for x, y, z, miss, far in found["misses"]:
+            print(f"{'✗' if far else '✓'} {x:g}, {y:g}, {z:g} is off by {miss} px", flush=True)
+        if not options.numbers:
+            print(from_there(options.place, options.photo, found["shot"]).relative_to(ROOT))
+    except (Problem, OSError) as problem:
+        print(f"✗ {problem}")
+        return 1
+    return 0
 
 
 def run_around(options):
@@ -465,7 +613,9 @@ def run_cover(options):
 
 
 def run_opens(options):
+    from .build import build
     from .opens import NotOnline, opens
+    from .publish import same_models
     from .shapes import Problem
 
     if missing := [slug for slug in options.places if slug not in places()]:
@@ -474,7 +624,12 @@ def run_opens(options):
     failed = 0
     for slug in options.places or places():
         try:
-            wrong, pictures = opens(slug, options.built)
+            if options.new:
+                if same_models(slug):
+                    print(f"• {slug} has the same models here as on the public map, so there is nothing new to open")
+                    continue
+                build(slug)
+            wrong, pictures = opens(slug, options.built or options.new)
         except NotOnline as problem:
             print(f"• {problem}, so there is nothing to open")
             continue
@@ -488,6 +643,13 @@ def run_opens(options):
         for path in pictures:
             print(f"  {path.relative_to(ROOT)}")
     return 1 if failed else 0
+
+
+def run_nation(options):
+    from .nation import PICTURES, draw
+
+    print(f"Painted the country in {draw()} files, in {PICTURES}. Look at them on the map before you commit them")
+    return 0
 
 
 def run_map(options):
@@ -550,6 +712,17 @@ def run_publish(options):
     return 0
 
 
+def run_making(options):
+    from . import making
+    from .shapes import Problem
+
+    try:
+        making.tidy(send=options.send)
+    except Problem as problem:
+        return _say(problem)
+    return 0
+
+
 def run_waiting(options):
     from .publish import MOST_PLACES, Public, waiting
     from .shapes import Problem
@@ -593,8 +766,9 @@ def run_changed(options):
     found = changed.since(options.revision)
     print(f"Its own files: {', '.join(found['own']) or 'none'}")
     print(f"Something that it shares: {', '.join(found['others']) or 'none'}")
-    if found["landscape"]:
-        print(f"The code that makes landscapes: tried on {found['landscape']}")
+    smallest = changed.smallest() if found["tools"] else ""
+    if smallest:
+        print(f"The code that makes the {' and '.join(found['tools'])}: tried on {smallest}")
     print(f"To open on the map: {', '.join(found['maps']) or 'none'}")
     if options.outputs:
         groups = [
@@ -605,7 +779,9 @@ def run_changed(options):
         _output(
             options.outputs,
             shares=groups,
-            landscape=found["landscape"],
+            landscape=smallest,
+            steps={"landscape": "--no-photos", "photo": "photos"}[found["tools"][0]] if len(found["tools"]) == 1 else "",
+            site="yes" if found["site"] else "",
             maps=[" ".join(group) for group in changed.in_turn(found["maps"])],
         )
     return 0

@@ -11,8 +11,10 @@ Adding a field that can be left out doesn't break anything, so it needs none of 
 """
 
 from . import schema
+from .identifiers import from_tags, gathered
 from .place import (
     DATA,
+    HISTORY,
     ORGANISATIONS,
     PLACE_LIST,
     PLACES,
@@ -61,9 +63,34 @@ def places_1_to_2(value):
     return {**value, "features": features}
 
 
+def places_2_to_3(value):
+    """One list of `identifiers` in place of `listing`, `wikidata` and `osm`.
+
+    England's numbers don't say what kind of entry they are, so this leaves `type` out of them.
+    """
+
+    return {**value, "features": [{**f, "properties": gathered(f["properties"])} for f in value["features"]]}
+
+
+def organisations_1_to_2(value):
+    """One list of `identifiers` in place of `org_ids` and `wikidata`, as places have."""
+
+    def gathered(facts):
+        ids = [dict(zip(("scheme", "id"), entry.rsplit("-", 1))) for entry in facts.get("org_ids", [])]
+        ids += from_tags({key: facts[key] for key in ("wikidata",) if key in facts})
+        kept = {key: text for key, text in facts.items() if key not in ("org_ids", "wikidata")}
+        return kept | ({"identifiers": ids} if ids else {})
+
+    return {**value, "organisations": [gathered(facts) for facts in value["organisations"]]}
+
+
 # For each kind of file, the format to upgrade from and the function that does it. A function is given the whole file
 # and returns it in the next format. A building's model counts as part of its file.
-UPGRADES = {"datapackage": {1: datapackage_1_to_2}, "places": {1: places_1_to_2}}
+UPGRADES = {
+    "datapackage": {1: datapackage_1_to_2},
+    "places": {1: places_1_to_2, 2: places_2_to_3},
+    "organisations": {1: organisations_1_to_2},
+}
 
 
 def _upgrades(*kinds):
@@ -194,6 +221,7 @@ def every_file():
     yield ORGANISATIONS, "organisations"
     yield DATA / "datapackage.json", "datapackage"
     yield SOURCES, "sources"
+    yield HISTORY, "history"
     for folder, (name, kind) in SHARED_FILES.items():
         yield from ((path, kind) for path in sorted((SHARED / folder).glob(f"*/{name}")))
     for place in sorted(PLACES.iterdir()):

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "sidmouth-countryside",
+  "title": "Sidmouth countryside",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-28"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-28"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what cliffs and buildings look like", "accessed": "2026-12-28"},
+    {"name": "wikipedia", "used_for": "Dates and facts", "accessed": "2026-12-28"},
+    {
+      "name": "gallois-2001",
+      "title": "The lithostratigraphy of the Mercia Mudstone Group (mid to late Triassic) of the south Devon coast, R. W. Gallois, 2001",
+      "path": "https://nora.nerc.ac.uk/id/eprint/16408/",
+      "used_for": "Which rock is where in the cliffs, and how high",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "gallois-2007",
+      "title": "A recent landslide on the east Devon coast, U.K., R. W. Gallois, 2007",
+      "path": "https://nora.nerc.ac.uk/id/eprint/16625/",
+      "used_for": "The landslides of 1968, 2001 and 2006",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "national-trust",
+      "title": "Sidmouth countryside, and its walks, National Trust",
+      "path": "https://www.nationaltrust.org.uk/visit/devon/sidmouth-countryside",
+      "used_for": "What to see, and which walks to show",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "national-trust-open-land",
+      "title": "National Trust Open Data: Land, Always Open",
+      "path": "https://www.arcgis.com/home/item.html?id=3511d41489ae442c877db40698b3b0c9",
+      "license": "CC-BY-4.0",
+      "credit": "National Trust",
+      "used_for": "Which land here is the National Trust's",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "south-west-coast-path",
+      "title": "Walk: Weston Plats, South West Coast Path",
+      "path": "https://www.southwestcoastpath.org.uk/walksdb/302/",
+      "used_for": "History of the Weston Plats",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "white-1850",
+      "title": "White's Devonshire Directory of 1850: Sidmouth, on GENUKI",
+      "path": "https://www.genuki.org.uk/big/eng/DEV/Sidmouth/Sidmouth1850",
+      "used_for": "When the sea wall was begun",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "historic-england-gardens",
+      "title": "Connaught Gardens, Register of Parks and Gardens, Historic England",
+      "path": "https://historicengland.org.uk/listing/the-list/list-entry/1001532",
+      "used_for": "History of Connaught Gardens",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "britishlistedbuildings",
+      "title": "Clock Tower and Jacob's Ladder, Sidmouth, British Listed Buildings",
+      "path": "https://britishlistedbuildings.co.uk/101215955-clock-tower-sidmouth",
+      "used_for": "History of the clock tower and Jacob's Ladder",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2026-12-29"}
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

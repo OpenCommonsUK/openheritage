@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-edwards-church",
+  "geometry": {"type": "Point", "coordinates": [-6.49476009, 57.05333035]},
+  "properties": {
+    "name": "St Edward's Church, Sanday",
+    "group": "Buildings",
+    "osm": "w206996519",
+    "wikidata": "Q17829531",
+    "listing": ["HES LB14132"],
+    "building": "church",
+    "start_date": "1890",
+    "architect": "William Frame",
+    "description": "A Catholic church that stands alone on the hill of Sanday and is seen from far out at sea. The Marchioness of Bute gave it in memory of her father, Lord Howard of Glossop. It closed in 1963, and was a centre for Gaelic studies from 2001 until water got in. It isn't used now.",
+    "how": "The walls, roofs and tower are measured from the laser survey. The openings, the black stone with its bands of sandstone and the red ridges are drawn from photographs of the [west end](commons-88233834), the [north side](commons-196075544), the [east end](commons-196075545) and the [porch](commons-196075550). We have none of the south side, so it is like the north.",
+    "photos": ["commons-88233834", "commons-196075544", "commons-196075545", "commons-196075552", "commons-196075550", "commons-196075543", "commons-29969051"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The windows on the south side, which no photograph shows"},
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["historic-environment-scotland-list"],
+        "note": "The official list says 1885 to 1889 for the design and the building"
+      },
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}
+    },
+    "ele": 12.9,
+    "view": {"center": [-6.49476009, 57.05333035], "zoom": 18.2, "pitch": 66, "bearing": 128}
+  },
+  "model": {"file": "st-edwards-church.scad", "turn": 11.1}
+}

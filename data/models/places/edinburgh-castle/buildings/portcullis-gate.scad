@@ -57,7 +57,7 @@ SIDES = [[FROM, [TO[0], FROM[1]]], [[TO[0], FROM[1]], TO], [TO, [FROM[0], TO[1]]
 
 openings() {
   union() {
-    material("warm-rubble") box([FROM[0], FROM[1], BASE], [TO[0], TO[1], OLD]);
+    material("coursed-golden-rubble") box([FROM[0], FROM[1], BASE], [TO[0], TO[1], OLD]);
     material("grinshill-stone") box([FROM[0], FROM[1], OLD - 0.05], [TO[0], TO[1], WALK]);
   }
   translate([0.6, FROM[1], 0]) opening("round", WAY[0], WAY[1], 14, sides = "sooty-stone", ring = "dark-stone", ring_width = 0.3, proud = 0.1);

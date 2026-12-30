@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-pond",
+  "geometry": {"type": "Point", "coordinates": [-1.45217584, 52.79915145]},
+  "properties": {
+    "name": "Lily pond",
+    "ele": 97.15,
+    "description": "A round lily pond in the flower garden, with a low fence of iron hoops.",
+    "how": "The laser survey gives its place and height. The [fence and the plants](commons-164510416) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "How wide it is, to half a metre, and that the low shape in the survey is the pond in the photograph",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-164510416"]
+  },
+  "model": {"file": "garden-pond.scad", "turn": 0}
+}

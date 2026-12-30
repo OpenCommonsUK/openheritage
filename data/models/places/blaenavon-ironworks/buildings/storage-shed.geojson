@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "storage-shed",
+  "geometry": {"type": "Point", "coordinates": [-3.0896044, 51.7767786]},
+  "properties": {
+    "name": "Storage shed and chimney",
+    "group": "Buildings",
+    "osm": "w972594556;n12735500954",
+    "wikidata": "Q29493057",
+    "listing": ["Cadw 15297"],
+    "start_date": "[..1880]",
+    "how": "The sizes follow the laser survey. The brick, the red doors and the broken top of the chimney are from [a photograph of the front](commons-105106864).",
+    "photos": ["commons-105106864", "commons-105106718", "commons-106495478"],
+    "ele": 350,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back and the far side"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "A brick shed from before 1880, first used for engineering work and later as a store. The chimney is square at the foot and round above, and has lost its top.",
+    "view": {"center": [-3.0896044, 51.7767786], "zoom": 19.3, "pitch": 66, "bearing": -10}
+  },
+  "model": {"file": "storage-shed.scad", "turn": 39.76}
+}

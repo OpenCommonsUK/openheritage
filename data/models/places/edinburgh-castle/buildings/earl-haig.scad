@@ -63,7 +63,7 @@ module rider() {
 // A cairn of big rough stones, 2.8 by 4.2 m and 1.1 m high.
 material("dark-stone") hull() { translate([0, 0, -0.5]) scale([0.68, 1, 1]) cylinder(r = 1.8, h = 0.6, $fn = 18); translate([0, 0, 0.98]) scale([0.64, 1, 1]) cylinder(r = 1.62, h = 0.05, $fn = 18); }
 for (row = [0 : 3], i = [0 : 17]) let (turn = (i + row * 0.5 + 0.12 * sin(i * 97)) * 20, out = 1.82 - row * 0.07)
-  material((i * 5 + row) % 7 < 2 ? "darkened-stone" : "warm-rubble") translate([0.68 * out * cos(turn), out * sin(turn), row * 0.27 - 0.04]) rotate(atan2(sin(turn), cos(turn) / 0.68) + 90)
+  material((i * 5 + row) % 7 < 2 ? "darkened-stone" : "coursed-golden-rubble") translate([0.68 * out * cos(turn), out * sin(turn), row * 0.27 - 0.04]) rotate(atan2(sin(turn), cos(turn) / 0.68) + 90)
     rough_stone([0.62, 0.34, 0.3], row * 20 + i, taper = 0.1, sunk = 0.04);
 material("darkened-stone") for (i = [0 : 10]) translate([0.75 * sin(i * 137) * sqrt(i / 11), 1.25 * cos(i * 137) * sqrt(i / 11), 0.94]) rough_stone([0.75, 0.6, 0.13], i, taper = 0.1, sunk = 0.02);
-material("bronze") translate([0, 0, 1.08]) scale(1.22) { rider(); translate([0, 0, 2.42]) { cylinder(r = 0.13, h = 0.08, $fn = 12); translate([0, -0.08, 0]) cylinder(r = 0.12, h = 0.02, $fn = 12); } }
+material("brown-bronze") translate([0, 0, 1.08]) scale(1.22) { rider(); translate([0, 0, 2.42]) { cylinder(r = 0.13, h = 0.08, $fn = 12); translate([0, -0.08, 0]) cylinder(r = 0.12, h = 0.02, $fn = 12); } }

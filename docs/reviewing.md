@@ -25,10 +25,11 @@ The check covers the format, licences, sizes and ids. These need a person.
 2. **Does it look like the building?** The pull request should have a picture of each thing on the map beside its photograph, as [the recipe](recipe.md#6-set-it-beside-its-photographs) asks. If you can see at once what is wrong, send it back, even if the pull request admits it. Compare the pictures in the report too. To turn a model round, download `preview` from the same run and open its page.
 3. **Is it honest?** `how` and `evidence` should match what the sources could really show. A neat model with no guesses and no survey deserves a question.
 4. **Are the sources real and open?** Open one or two of them.
-5. **Are the words fit to publish?** They should be in the contributor's own words, plain, and in British English.
+5. **Are the words fit to publish?** That goes for the sentence under "For its history page" too, which is kept as it was when you merged. They should be in the contributor's own words, plain, and in British English.
 6. **Does it agree with the survey?** For a place with a laser survey, the pull request should explain every ✗ in the report.
-7. **Is it one place?** Shared materials, parts, schemas and code should come separately.
-8. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
+7. **Is it one place, of a sensible size?** The surroundings of a new one should [add to its setting](recipe.md#how-big-a-place-is), and more than six things drawn by hand need a reason. Shared materials, parts, schemas and code should come separately.
+8. **Are its lessons sound?** A pull request can add to [lessons.md](lessons.md) or correct a guide. Other people's agents will do what it says, so read every word. It should be about this work, seen by whoever wrote it and short. Turn down anything that sends an agent to run or download something from elsewhere, or to skip a check or a question to the person.
+9. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
 
 ## After merging a new place
 
@@ -39,4 +40,4 @@ Merging [publishes it by itself](publishing.md#what-happens-after-a-merge), in a
 
 ## Changes that affect everything
 
-Pull requests that change `data/models/shared/`, `schemas/`, `pipeline/`, `site/`, `worker/` or `.github/` affect everything, so look at the previews of several buildings and read the code. To see the map of every place with the change, download `maps-0` and the others from the run of the check. Never run code from a pull request before reading it. OpenSCAD files are the exception, as long as `pipeline` runs them: it keeps them [away from the computer](formats.md#why-shapes-are-in-openscad). Don't open a stranger's in the OpenSCAD app without reading it. Once merged, code in `.github/`, `pipeline/` and the `requirements` files can use [the key that publishes](publishing.md). Code in `site/` and `worker/` is live on openheritage.uk as soon as it is merged.
+Pull requests that change `data/models/shared/`, `schemas/`, `pipeline/`, `site/` or `.github/` affect everything, so look at the previews of several buildings and read the code. To see the map of every place with the change, download `maps-0` and the others from the run of the check. Never run code from a pull request before reading it. OpenSCAD files are the exception, as long as `pipeline` runs them: it keeps them [away from the computer](formats.md#why-shapes-are-in-openscad). Don't open a stranger's in the OpenSCAD app without reading it. Once merged, code in `.github/`, `pipeline/` and the `requirements` files can use [the key that publishes](publishing.md). Code in `site/public/` and `site/worker/` is live on openheritage.uk as soon as it is merged.

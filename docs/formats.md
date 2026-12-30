@@ -5,7 +5,7 @@ Every file follows a published standard where there is one that fits. Each also 
 | File | Follows | Schema |
 | --- | --- | --- |
 | `data/places.geojson` | [GeoJSON](https://datatracker.ietf.org/doc/html/rfc7946) | [places](../schemas/places.schema.json) |
-| `data/organisations.json` | Our own, with [org-id.guide](https://org-id.guide) ids for charity and company numbers | [organisations](../schemas/organisations.schema.json) |
+| `data/organisations.json` | Our own, with [org-id.guide](https://org-id.guide) codes for the charity and company registers | [organisations](../schemas/organisations.schema.json) |
 | `buildings/<name>.geojson` | GeoJSON and [OpenStreetMap tags](https://wiki.openstreetmap.org/wiki/Map_features), with `evidence`, and a `model` that says where its shape is, if it has one | [building](../schemas/building.schema.json), [model](../schemas/model.schema.json) |
 | `buildings/<name>.scad`, `part.scad` | [OpenSCAD](https://openscad.org), with [our library](openscad.md) | None. The check draws it |
 | `former/<name>.geojson` | The same, with what happened to it | [former-building](../schemas/former-building.schema.json) |
@@ -15,9 +15,10 @@ Every file follows a published standard where there is one that fits. Each also 
 | `rocks.geojson` | GeoJSON, with rocks named as in [INSPIRE's list](http://inspire.ec.europa.eu/codelist/LithologyValue), and `evidence` | [rocks](../schemas/rocks.schema.json) |
 | `woods.geojson` | GeoJSON, with the plants of `data/models/shared/plants`, and `evidence` | [woods](../schemas/woods.schema.json) |
 | `guide.geojson` | GeoJSON, with `evidence` as in a building file | [guide](../schemas/guide.schema.json) |
+| `data/history.json` | Our own: what to say instead, or leave out, on the history page of a place | [history](../schemas/history.schema.json) |
 | `data/sources.json` | Our own, with the same fields as a source in a Data Package | [sources](../schemas/sources.schema.json) |
 | `datapackage.json` | [Data Package 2.0](https://datapackage.org) | [datapackage](../schemas/datapackage.schema.json) |
-| `photos.csv`, `wildlife.csv` | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
+| `photos.csv`, `wildlife.csv`, and `data/photos.csv` for places with no model | CSV, with columns described in `datapackage.json`. Wildlife uses [Darwin Core](https://dwc.tdwg.org/terms/) names | [Table Schema](https://datapackage.org/standard/table-schema/) |
 | `material.gltf`, `*.glb` | [glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) | [material](../schemas/material.schema.json) |
 | `plant.json` | Our own, with Darwin Core names | [plant](../schemas/plant.schema.json) |
 | `place.json`, `part.json` | Our own | [place](../schemas/place.schema.json), [part](../schemas/part.schema.json) |
@@ -32,9 +33,13 @@ Every file follows a published standard where there is one that fits. Each also 
 - **Outlines** have one home each. If a building has a shape file, its outline is that shape seen from above, and `geometry` is only the shape's zero point. If it doesn't, `geometry` is the outline, or a point.
 - **Photo ids** begin with where the photo is from: `commons-`, `geograph-`, `inaturalist-`, or `own-` for one that a contributor gave us.
 - **Views** use MapLibre's names: `center`, `zoom`, `pitch` and `bearing`.
-- **Ids** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. A building that isn't mapped there has `openmap_local` instead, if `buildings.geojson` has a shape for it from Ordnance Survey's open map, such as `os-436777-322603`. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`, `Cadw PGW(Gm)78(CAE)` for a Welsh park or garden, and for Northern Ireland `NISMR ANT001:002` for a monument or `DfC HB26/50/001` for a listed building. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
-- **Names** are in English, or in the only language a place is known by. Its names in other languages go next to it in `other_names`, as a list for each language with the usual one first: `"other_names": {"ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}`. This is a [JSON-LD language map](https://www.w3.org/TR/json-ld11/#language-maps), and the codes are the same as in OpenStreetMap's `name:cy`: `cy` for Welsh, `ga` for Irish, `gd` for Scottish Gaelic, `kw` for Cornish and `sco` for Scots. Only names that people use, from a source: "Castell y Waun" for Chirk Castle, and never a translation of our own. If the usual name is already in that language, as with Castell Coch, there is nothing to add.
+- **Ids of buildings** say which building a file is about. `osm` is its OpenStreetMap id, with semicolons between them if it is mapped as several things. A building that isn't mapped there has `openmap_local` instead, if `buildings.geojson` has a shape for it from Ordnance Survey's open map, such as `os-436777-322603`. `listing` holds official list entries, written the same way for all four nations: `NHLE 1045032`, `HES LB4715`, `Cadw 5959`, `Cadw PGW(Gm)78(CAE)` for a Welsh park or garden, and for Northern Ireland `NISMR ANT001:002` for a monument or `DfC HB26/50/001` for a listed building. OpenStreetMap has a well-used tag only for England's list, so we don't use its tags for these. `wikidata` is a Wikidata id.
+- **Ids of places** are in one list, `identifiers`, in `data/places.geojson`: `{"scheme": "nhle", "id": "1201161", "type": "listed building"}`. `scheme` is `nhle`, `hes`, `cadw`, `nismr`, `dfc`, `wikidata` or `osm`. `type` is only for official lists, and only where the list says what kind of entry it is. An OpenStreetMap id is written `way/135475998`. The published files add a `url` to each one that has a lasting address, from [pipeline/identifiers.py](../pipeline/identifiers.py). In git, buildings, gardens and walks keep `osm`, `listing` and `wikidata`, because `osm` says which shape on the map they are, and can be several. The published JSON has `identifiers` for them too, where `scheme` can also be `openmap_local`.
+- **Ids of organisations** are in the same kind of list in `data/organisations.json`: `{"scheme": "GB-CHC", "id": "205846"}`. `scheme` is `wikidata` or a register's code from [org-id.guide](https://org-id.guide): `GB-CHC`, `GB-SC` or `GB-NIC` for charities, and `GB-COH` for companies. Put a hyphen between the two to make an org-id, `GB-CHC-205846`. The published file adds a `url` to each: OpenCharities, OpenCompanies or Wikidata.
+- **Ids of plants** are in the same kind of list in each `plant.json`: `{"scheme": "col", "id": "5527N"}`. `scheme` is `col` for the [Catalogue of Life](https://www.catalogueoflife.org), whose ids GBIF uses too, or `wikidata`. GBIF's older ids, which are only numbers, are no longer kept up to date, so don't use them. An id has to be for exactly the name in `scientificName`: `Taxus baccata 'Fastigiata'` doesn't get the id of `Taxus baccata`. If there are several names, as in `Quercus robur / petraea`, each id says which it is for in `name`. They are published in `/plants.json`, with a `url` added.
+- **Names** are in English, or in the only language a place is known by. Its names in other languages go next to it in `other_names`, as a list for each language with the usual one first: `"other_names": {"ga": ["Clochán an Aifir", "Clochán na bhFomhórach"]}`. This is a [JSON-LD language map](https://www.w3.org/TR/json-ld11/#language-maps), and the codes are the same as in OpenStreetMap's `name:cy`: `cy` for Welsh, `ga` for Irish, `gd` for Scottish Gaelic, `kw` for Cornish, `gv` for Manx and `sco` for Scots. Only names that people use, from a source: "Castell y Waun" for Chirk Castle, and never a translation of our own. If the usual name is already in that language, as with Castell Coch, there is nothing to add.
 - **`part_of`** is the id of the bigger place in the list that a place stands inside. **`old_ids`** are ids that a place used to have.
+- **A place that is drawn in the model of another** needs nothing here. Tower Bridge is in the Tower of London's model, and `python3 -m pipeline` finds that by itself, because the two have the same Wikidata or OpenStreetMap id. Its page then opens on that map, and the published list says so in `model_in`. If something in a place's guide is in the list too, give both the same id. If it is drawn in several pieces, put the ids on a feature for the whole of it in `guide.geojson`, as Conwy's town walls have. It has to be drawn properly to be in the guide, and not only as part of the skyline.
 - **File names** are plain names, not ids, because ids change when a building is redrawn and many buildings don't have one.
 
 ## When a format changes
@@ -54,8 +59,9 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | File | What it holds |
 | --- | --- |
 | `page.json` | The guide, photographs, credits and position, with dates written in words |
-| `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `worker/index.js` puts in it |
+| `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `site/worker/index.js` puts in it. `site/worker/schema-org.js` adds what the list says about the place |
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
+| `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `built.json` | Which triangles belong to which building, and what to say about each |
 | `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each, and a fingerprint of what it was made from](publishing.md) |
@@ -67,7 +73,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 A building's shape has to be something that people and agents can write, that a reviewer can read line by line, and that still opens in 50 years. We [modelled the same chapel six times](https://github.com/OpenCommonsUK/openheritage/pull/12) in three formats to choose one.
 
 - **Simple 3D Buildings** describes a building as blocks with roofs, and we use it for ordinary buildings. It can't describe a traceried window, a buttress or a spire.
-- **glTF** can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. We use it for finished models, and for things that are carved or scanned.
+- **glTF** can hold any shape, but only as thousands of triangles that nobody can read or correct in a pull request. We use it for finished models, for things that are carved, and for [scans by other people](scans.md).
 - **A JSON format of our own** was the first choice. It looked as good, but the same chapel took about five times as much text, and only this repository could read it.
 - **OpenSCAD** has been used since 2010, is free software and describes shapes in text, with names, loops and solid pieces that can be cut from each other.
 

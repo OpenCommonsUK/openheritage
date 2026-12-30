@@ -27,6 +27,8 @@ def outline(place, building):
 
 def _outline(place, building):
     geometry = building.feature["geometry"]
+    if building.scan:  # somebody else's shape, under a licence of its own, so our data only has the outline on the map
+        return surveyed([part for osm in building.outlines for part in place.survey_of(osm)]) or geometry
     if building.model and not building.on_top:
         return _from_above(place, building) or geometry
     if geometry["type"] == "Point":

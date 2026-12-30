@@ -2,12 +2,15 @@
 
 import numpy as np
 
-from . import scad, shapes, survey_shapes
+from . import houses, scad, shapes, survey_shapes
 from .geo import compass
-from .gltf import read_glb
+from .gltf import read_glb, read_scan
+from .markdown import as_html
 from .mesh import Mesh
 
-TOWN = 500  # with more measured buildings than this, those outside the core are drawn plainly, or phones couldn't load them
+# With more square metres of measured walls than this, buildings outside the core are drawn plainly, or phones couldn't load them.
+# It is about 500 houses, or a few dozen office blocks.
+TOWN = 100_000
 INSIDE = "inside-"  # what the rooms of a building are called, before its id
 
 
@@ -17,10 +20,12 @@ class Scene:
         self.materials = list(place.library.materials)
         usual = place.settings.get("materials", {})
         self.stone, self.brick, self.tiles = (usual.get(*each) for each in survey_shapes.USUAL.items())
+        self.usual = {"stone": self.stone, "brick": self.brick, "clay-tile": self.tiles}
         self.origin, self.grid = place.settings["origin"], place.grid
         self.mesh = Mesh(self.origin, self.materials)
         self.mesh.stack = "brick" if self.stone == "stone" or usual.get("walls") == "brick" else self.stone
         self.info = {}  # how each model was made, shown on the map
+        self.town = _walls(place) > TOWN
         self.names = {
             osm: b.id for b in place.buildings if b.on_top or not b.model for osm in b.outlines
         }  # surveyed shapes with a file
@@ -43,12 +48,14 @@ class Scene:
         name = self.names.get(osm, osm)
         self.mesh.feature(name)
         self.mesh.frame(x, y, 0, turn)
-        self.mesh.door = any(f["properties"].get("door") == "yes" for f in features)
+        like = houses.look(osm, x, y, self.usual, survey_shapes.largest(parts))
+        self.mesh.door = like.door if any(f["properties"].get("door") == "yes" for f in features) else None
+        self.mesh.windows = like.windows
         west, south, east, north = self.place.settings["core"]
-        self.mesh.plain = len(self.place.surveyed) > TOWN and not (west <= x <= east and south <= y <= north)
-        self.mesh.looks = {"stone": self.stone, "brick": self.brick, "clay-tile": self.tiles}
+        self.mesh.plain = self.town and not (west <= x <= east and south <= y <= north)
+        self.mesh.looks = like.materials
         shapes.draw_joined(self.mesh, parts)
-        self.mesh.door = self.mesh.plain = False
+        self.mesh.door, self.mesh.windows, self.mesh.plain = None, houses.SASH, False
         self.mesh.looks = {}
         blocks = [f["properties"] for f in features if f["properties"]["building:part"] == "yes"]
         self.info[name] = {
@@ -72,13 +79,16 @@ class Scene:
             self._draw(building, INSIDE + building.id, rooms, turned_out=True)
             self.info[INSIDE + building.id] = {"name": f"{building.tags['name']}, inside"}
         self.info[building.id] = {**self.info.get(building.id, {}), "how": "hand", "name": building.tags["name"]}
-        self.info[building.id] |= {"note": building.tags["how"], **building.ids}
+        self.info[building.id] |= {"note": as_html(self.place, building.tags["how"]), **building.ids}
 
     def _draw(self, building, name, wanted, turned_out=False):
         """A room is drawn as the space in it. Turned inside out, its walls face whoever is in it."""
         mesh, model = self.mesh, building.model
         mesh.feature(name)
         mesh.frame(*self.grid.to_grid(building.anchor), building.tags["ele"], model.get("turn", 0))
+        if building.scan:
+            mesh.scan(*read_scan(building.shape))
+            return
         if building.shape and building.shape.suffix == ".scad":
             faces = scad.draw(building.shape, self.place.library, building.parts, wanted).faces(self.place.library)
         else:
@@ -134,3 +144,16 @@ class Scene:
         """How many triangles one feature takes."""
         _, _, _, features = self.mesh.arrays()
         return int(np.isin(features, [i for i, k in enumerate(self.mesh.ids) if k == name]).sum())
+
+
+def _walls(place):
+    """How many square metres of wall the measured buildings have, which is what their windows go by."""
+    area = 0
+    for parts in place.surveyed.values():
+        for part in parts:
+            tags, shape = part["properties"], part["geometry"]
+            if tags["building:part"] == "yes":
+                for rings in [shape["coordinates"]] if shape["type"] == "Polygon" else shape["coordinates"]:
+                    around = place.grid.to_grid([corner[:2] for corner in rings[0]])
+                    area += np.hypot(*np.diff(around, axis=0).T).sum() * (tags["height"] - tags.get("roof:height", 0))
+    return area

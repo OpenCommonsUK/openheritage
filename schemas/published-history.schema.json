@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/history.json",
+  "title": "Published history",
+  "description": "openheritage.uk/place/<slug>/history.json: every change to the 3D model of a place. It is about the model, not about the place itself. Made when the place is published.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "common.json#/$defs/schema"
+    },
+    "url": {
+      "$ref": "common.json#/$defs/url"
+    },
+    "json_url": {
+      "$ref": "common.json#/$defs/json_url",
+      "description": "The address of this file."
+    },
+    "place": {
+      "type": "object",
+      "description": "The place that it is about.",
+      "properties": {
+        "id": {
+          "$ref": "repository/common.json#/$defs/slug"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "common.json#/$defs/url"
+        },
+        "json_url": {
+          "$ref": "common.json#/$defs/json_url"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url",
+        "json_url"
+      ],
+      "additionalProperties": false
+    },
+    "licence": {
+      "$ref": "common.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "common.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "common.json#/$defs/attribution"
+    },
+    "built_from": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "description": "The commit in github.com/OpenCommonsUK/openheritage that the public model was made from."
+    },
+    "entries": {
+      "type": "array",
+      "description": "The changes, newest first.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+-[0-9a-f-]+$",
+            "description": "A name for the entry that stays the same."
+          },
+          "kind": {
+            "enum": [
+              "change",
+              "rebuild"
+            ],
+            "description": "change: the place's own files were changed. rebuild: only something that places share was, but this place came out different."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "When it was accepted, or built again."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What changed, in a sentence."
+          },
+          "by": {
+            "type": "string",
+            "description": "Who sent it: their name on GitHub."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The whole change, on GitHub."
+          },
+          "pictures": {
+            "type": "array",
+            "description": "What the model looked like after it. The first is the whole place, if there is one of that.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "What it shows."
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "width": {
+                  "type": "integer",
+                  "description": "In pixels."
+                },
+                "height": {
+                  "type": "integer",
+                  "description": "In pixels."
+                }
+              },
+              "required": [
+                "title",
+                "url",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "because": {
+            "type": "array",
+            "description": "For a rebuild: the shared changes that can have caused it.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "date",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "url",
+    "json_url",
+    "place",
+    "licence",
+    "licence_url",
+    "attribution",
+    "built_from",
+    "entries"
+  ],
+  "additionalProperties": false
+}

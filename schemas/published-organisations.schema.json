@@ -21,19 +21,37 @@
         "properties": {
           "id": {"$ref": "repository/common.json#/$defs/slug", "description": "What places.geojson calls it in organisations."},
           "name": {"type": "string"},
-          "type": {"enum": ["charity", "public-body", "government"]},
+          "type": {"enum": ["charity", "public-body", "government", "council", "church", "university", "company"]},
+          "description": {"type": "string", "description": "What it is and does, in one or two short sentences. Left out if nobody has written one."},
           "website": {"type": "string", "format": "uri"},
-          "wikidata": {"$ref": "repository/common.json#/$defs/wikidata"},
-          "org_ids": {"type": "array", "items": {"type": "string"}, "description": "Its charity and company numbers, as org-id.guide ids."},
-          "places": {"type": "integer", "minimum": 0, "description": "How many places in the list it looks after."},
-          "countries": {"type": "array", "items": {"type": "string"}, "description": "Where those places are."},
-          "records": {
+          "identifiers": {
             "type": "array",
-            "items": {"type": "string", "format": "uri"},
-            "description": "Its pages on OpenCharities and OpenCompanies."
-          }
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "enum": ["GB-CHC", "GB-SC", "GB-NIC", "GB-COH", "wikidata"],
+                  "description": "Whose id it is. Registers have their org-id.guide codes: GB-CHC for charities in England and Wales, GB-SC for Scotland, GB-NIC for Northern Ireland, and GB-COH for Companies House. Put a hyphen between scheme and id to make an org-id, such as GB-CHC-205846."
+                },
+                "id": {
+                  "type": "string",
+                  "description": "The id as they write it: 205846 for GB-CHC, SC007410 for GB-SC, 100001 for GB-NIC, 07447221 for GB-COH and Q333515 for wikidata."
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Where to read about it: OpenCharities for charity numbers, OpenCompanies for company numbers, or Wikidata."
+                }
+              },
+              "required": ["scheme", "id", "url"],
+              "additionalProperties": false
+            },
+            "description": "Its ids in other lists: charity registers first, then Companies House, then Wikidata. Each says whose id it is in scheme."
+          },
+          "places": {"type": "integer", "minimum": 0, "description": "How many places in the list it looks after."},
+          "countries": {"type": "array", "items": {"type": "string"}, "description": "Where those places are."}
         },
-        "required": ["id", "name", "type", "website", "places", "countries", "records"],
+        "required": ["id", "name", "type", "website", "places", "countries"],
         "additionalProperties": false
       }
     }

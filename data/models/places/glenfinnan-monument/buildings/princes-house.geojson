@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "princes-house",
+  "geometry": {"type": "Point", "coordinates": [-5.45307083, 56.87311757]},
+  "properties": {
+    "name": "The Prince's House Hotel",
+    "osm": "w286561342",
+    "building": "hotel",
+    "ele": 54.04,
+    "how": "The size of the plan is from OpenStreetMap. The front is from two photographs taken from the road, [one by day](commons-106177485) and [one from further along](commons-131715718), with its heights judged against the doors and windows. The back can't be seen in them, so it is plain.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Judged from photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is a guess"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "photos": ["commons-106177485", "commons-131715718"],
+    "group": "Buildings",
+    "description": "A hotel on the Road to the Isles, below the station.",
+    "view": {"center": [-5.453071, 56.873118], "zoom": 18.2, "pitch": 62, "bearing": 8}
+  },
+  "model": {"file": "princes-house.scad", "turn": 62.8}
+}

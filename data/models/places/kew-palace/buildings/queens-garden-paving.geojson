@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "queens-garden-paving",
+  "geometry": {"type": "Point", "coordinates": [-0.29526503, 51.48411353]},
+  "properties": {
+    "name": "Paving of the Queen's Garden",
+    "osm": "w119092453;w119092463;w1382614289",
+    "ele": 5.0,
+    "how": "The walks follow OpenStreetMap and the heights are measured by laser. Which stone lies where is drawn from photographs, and exactly where the flags meet the pebbles is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the flags meet the pebbles"}
+    },
+    "photos": ["commons-71674320", "commons-71674322", "commons-147134750", "commons-71674317"]
+  },
+  "model": {
+    "file": "queens-garden-paving.scad",
+    "turn": 28.45,
+    "parts": [
+      {"id": "parterre", "name": "Parterre"},
+      {"id": "sunken-garden", "name": "Sunken garden"},
+      {"id": "statue-walks", "name": "Walks to the satyr and the armillary sphere"},
+      {"id": "mount-walk", "name": "Walk up the mount"},
+      {"id": "front-walk", "name": "Path along the entrance front"}
+    ]
+  }
+}

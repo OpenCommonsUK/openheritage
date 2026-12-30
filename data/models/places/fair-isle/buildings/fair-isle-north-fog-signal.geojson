@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-north-fog-signal",
+  "geometry": {"type": "Point", "coordinates": [-1.6078005, 59.5533055]},
+  "properties": {
+    "name": "North Light Fog Signal",
+    "group": "Buildings",
+    "osm": "w232968588",
+    "listing": ["HES LB5446"],
+    "start_date": "1891",
+    "description": "The foghorn of the North Light, on a point beyond the station, reached by a walkway between iron fence posts.",
+    "how": "The house is from OpenStreetMap, and its curved wall, iron horn, oil tanks and the walkway to it are described in the official list. Their sizes are judged from [the walkway to the horn](commons-160688476).",
+    "photos": ["commons-160688476", "commons-129478644"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikimedia-commons"]}
+    },
+    "ele": 6.76,
+    "view": {"center": [-1.6078005, 59.5533055], "zoom": 18.2, "pitch": 64, "bearing": 60}
+  },
+  "model": {"file": "fair-isle-north-fog-signal.scad", "turn": 23.1}
+}

@@ -17,20 +17,17 @@
     "type": {
       "$ref": "organisations.json#/properties/organisations/items/properties/type"
     },
+    "description": {
+      "$ref": "organisations.json#/properties/organisations/items/properties/description"
+    },
     "website": {
       "$ref": "organisations.json#/properties/organisations/items/properties/website"
     },
-    "wikidata": {
-      "$ref": "organisations.json#/properties/organisations/items/properties/wikidata"
-    },
-    "org_ids": {
-      "$ref": "organisations.json#/properties/organisations/items/properties/org_ids"
+    "identifiers": {
+      "$ref": "organisations.json#/properties/organisations/items/properties/identifiers"
     },
     "countries": {
       "$ref": "organisations.json#/properties/organisations/items/properties/countries"
-    },
-    "records": {
-      "$ref": "organisations.json#/properties/organisations/items/properties/records"
     },
     "count": {
       "type": "integer",
@@ -65,7 +62,6 @@
     "type",
     "website",
     "countries",
-    "records",
     "count",
     "url",
     "json_url",

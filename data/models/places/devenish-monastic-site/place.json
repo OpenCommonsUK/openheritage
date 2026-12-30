@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:2157",
+  "origin": [622300, 846900],
+  "extent": [621900, 846500, 622700, 847300],
+  "core": [622100, 846700, 622500, 847100],
+  "sun": {"azimuth": 146, "altitude": 45},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-7.6563, 54.37045], "zoom": 17.9, "pitch": 64, "bearing": 25},
+  "sentinel": {
+    "spring": "S2A_29UNA_20260429_1_L2A",
+    "summer": "S2A_29UNA_20260824_0_L2A",
+    "autumn": "S2B_29UNA_20261108_0_L2A",
+    "winter": "S2B_29UNA_20260109_1_L2A"
+  },
+  "ground_photo": {"box": [622225, 846835, 622455, 847010], "source": "devenish-scan"},
+  "guide": ["round-tower", "st-marys-priory", "st-molaises-house", "teampull-mor", "high-cross", "graveyard", "museum"],
+  "water": "r12552"
+}

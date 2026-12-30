@@ -11,7 +11,7 @@
         "group": "Gardens",
         "osm": "w128178958",
         "description": "A small green yard shut in by the backs of houses, a few steps from one of York’s busy shopping streets. A path leads from the gateway to the porch, past a yew, a low tomb, old gravestones, benches and a green bell in a frame marked “Ring for Peace”. On the wall of the passage is a plaque to Anne Lister, edged with a rainbow.",
-        "how": "The edge and the paths are from OpenStreetMap. The grass, beds, yew, tomb and drooping tree are placed from photographs. The other trees stand where the laser survey found them, and their kinds are mostly guesses. Only the gravestones that a photograph shows are drawn.",
+        "how": "The edge and the paths are from OpenStreetMap. The [grass, beds and drooping tree](commons-144953384), the [yew](commons-107699553) and the tomb are placed from photographs. The other trees stand where the laser survey found them, and their kinds are mostly guesses. Only the gravestones that a photograph shows are drawn.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "war-memorial-stones",
+  "geometry": {"type": "Point", "coordinates": [-0.6899964, 51.55785684]},
+  "properties": {
+    "name": "Graves in the War Memorial Garden",
+    "group": "Buildings",
+    "historic": "cemetery",
+    "ele": 67.12,
+    "description": "Forty-two flat stones in the grass mark the graves of people who died at the Canadian Red Cross hospital in the First World War.",
+    "how": "The size of the floor is from the [laser survey](environment-agency-lidar), which sees it through gaps in the trees. The stones, the paths, the wall with its ivy and the marble chest are from [a photograph of the garden](commons-108251452).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How the stones and the paths are set out"}
+    },
+    "photos": ["commons-108251452"],
+    "view": {"center": [-0.6900253, 51.55785716], "zoom": 20, "pitch": 50, "bearing": 90}
+  },
+  "model": {"file": "war-memorial-stones.scad", "lies_on_ground": true}
+}

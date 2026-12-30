@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "conservatory",
+  "geometry": {"type": "Point", "coordinates": [-0.6871547, 51.55905695]},
+  "properties": {
+    "name": "Conservatory",
+    "group": "Buildings",
+    "osm": "w138743835",
+    "listing": ["NHLE 1332433"],
+    "amenity": "cafe",
+    "ele": 88.1,
+    "description": "A long glasshouse with fifteen small ridges in its roof, built against the forecourt wall. It is now a cafe.",
+    "how": "The length and the heights are from the [laser survey](environment-agency-lidar), and the number of ridges is from the official list. The glass front and the trees in tubs are from [a photograph along the front](commons-13920554).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The number of tubs, and the ends"}
+    },
+    "photos": ["commons-13920554"],
+    "view": {"center": [-0.6871547, 51.55905695], "zoom": 18.4, "pitch": 62, "bearing": -100}
+  },
+  "model": {"file": "conservatory.scad", "turn": -9.2}
+}

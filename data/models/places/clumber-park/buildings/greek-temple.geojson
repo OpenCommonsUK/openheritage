@@ -13,7 +13,7 @@
     "start_date": "1765~",
     "ele": 37.97,
     "description": "A portico of six fluted Doric columns with a pediment, looking over the lake.",
-    "how": "Position and roof height from the laser scan. The columns, steps, pediment and plain back wall are drawn from photographs, which also show that it faces the lake.",
+    "how": "Position and roof height from the laser scan. The [columns, steps, pediment and plain back wall](commons-110789993) are drawn from photographs, which also show that it [faces the lake](commons-120965680).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

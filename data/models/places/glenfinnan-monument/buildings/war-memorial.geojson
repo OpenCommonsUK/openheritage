@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-5.4435567, 56.87141]},
+  "properties": {
+    "name": "Glenfinnan War Memorial",
+    "group": "Buildings",
+    "osm": "n3651261607",
+    "wikidata": "Q114169425",
+    "historic": "memorial",
+    "start_date": "1925",
+    "description": "A soldier in stone rests on his rifle, in memory of the people of the district who died in the First World War.",
+    "ele": 38.16,
+    "how": "Drawn from [one photograph](commons-129685486). His height is taken to be that of a man, and the rest is measured against it.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "note": "Measured against the figure, whose own height is a guess", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "Which way he faces, and his back", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "photos": ["commons-129685486"],
+    "view": {"center": [-5.443557, 56.87141], "zoom": 20, "pitch": 62, "bearing": -179}
+  },
+  "model": {"file": "war-memorial.scad"}
+}

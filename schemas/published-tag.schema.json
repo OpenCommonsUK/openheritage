@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/tag.json",
+  "title": "Published tag",
+  "description": "openheritage.uk/tag/<id>.json: the places that have one tag.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "common.json#/$defs/schema"
+    },
+    "id": {
+      "$ref": "repository/common.json#/$defs/slug"
+    },
+    "name": {
+      "type": "string",
+      "description": "The tag, as it is in the tags of a place."
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many places there are."
+    },
+    "url": {
+      "$ref": "common.json#/$defs/url"
+    },
+    "json_url": {
+      "$ref": "common.json#/$defs/json_url",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "$ref": "common.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "common.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "common.json#/$defs/attribution"
+    },
+    "places": {
+      "type": "array",
+      "items": {"$ref": "common.json#/$defs/listed_place"},
+      "description": "The places, in order of name."
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "count",
+    "url",
+    "json_url",
+    "places",
+    "licence",
+    "licence_url",
+    "attribution"
+  ],
+  "additionalProperties": false
+}

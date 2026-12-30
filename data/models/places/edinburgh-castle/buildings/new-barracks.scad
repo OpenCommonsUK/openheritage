@@ -3,7 +3,7 @@
 
 use <openheritage-1.scad>
 
-WALL = "warm-rubble";
+WALL = "coursed-golden-rubble";
 BASE = -14;            // the west side stands two storeys lower than the parade ground
 
 // A pitched roof between two gables that stand a little above it. The ridge runs along "x" or "y".

@@ -3,7 +3,7 @@
 
 use <openheritage-1.scad>
 
-WALL = "warm-rubble";
+WALL = "coursed-golden-rubble";
 // A pitched roof between two gables that stand a little above it. The ridge runs along "x" or "y".
 module gabled(from, to, eaves, ridge, along = "x", proud = 0.25, thick = 0.45, ends = [1, 1], base = BASE, stone = WALL) {
   house(from, to, eaves - 0.12, ridge - 0.12, walls = stone, roof = "slate", along = along, overhang = 0.12, base = base);

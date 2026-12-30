@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [314700, 88200],
+  "extent": [310000, 85600, 317000, 90400],
+  "core": [311900, 86880, 315100, 88500],
+  "view": {"center": [-3.2085, 50.6835], "zoom": 14.2, "pitch": 65, "bearing": 20},
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "plaster", "roof": "slate"},
+  "laser": {"survey": 2022, "flights": [2019]},
+  "sentinel": {
+    "spring": "S2C_30UVB_20250430_0_L2A",
+    "summer": "S2B_30UVB_20230605_0_L2A",
+    "autumn": "S2A_30UVB_20231110_0_L2A",
+    "winter": "S2C_30UVB_20251219_0_L2A"
+  },
+  "sea": -1.5,
+  "jumps": "High Peak, a hill on the edge of the cliff whose top is only about 50 metres wide, too sharp for the heights from space. The laser survey has its top at 157.1 m, and OpenStreetMap gives it as 157 m in the same spot (natural=peak, Q1617809).",
+  "water": ["w1205845180"],
+  "planting": [{"plant": "yew", "osm": ["w205486455", "w491638078"], "taller_than": 5}],
+  "guide": [
+    "salcombe-hill-cliff",
+    "salcombe-hill",
+    "frog-stone",
+    "salcombe-mouth",
+    "higher-dunscombe-cliff",
+    "lincombe",
+    "weston-mouth",
+    "weston-plats",
+    "coombe-wood",
+    "soldiers-hill",
+    "peak-hill",
+    "high-peak",
+    "esplanade",
+    "connaught-gardens",
+    "sidmouth",
+    "the-byes",
+    "river-sid",
+    "alma-bridge",
+    "salcombe-regis-thorn",
+    "jacobs-ladder",
+    "clock-tower",
+    "connaught-gardens-pergola",
+    "connaught-gardens-bandstand",
+    "sidmouth-fiddler",
+    "norman-lockyer-observatory",
+    "parish-church",
+    "church"
+  ],
+  "walks": [
+    {"id": "south-west-coast-path-east", "name": "South West Coast Path, east of Sidmouth", "osm": "r2376336"},
+    {"id": "south-west-coast-path-west", "name": "South West Coast Path, west of Sidmouth", "osm": "r2376119"},
+    {"id": "sid-valley-ring", "name": "Sid Valley Ring", "osm": "r16500404"}
+  ],
+  "no_tree": [
+    [-3.24621558, 50.67527387], [-3.24600406, 50.67530312], [-3.24582155, 50.67535903], [-3.24579349, 50.67536832], [-3.24577958, 50.67537746],
+    [-3.24622606, 50.67566947], [-3.24624164, 50.67572327], [-3.24616852, 50.67563411], [-3.24633974, 50.67568624]
+  ]
+}

@@ -1,0 +1,45 @@
+name: Making
+
+# Labels the issues that say that somebody is making a place, and closes those with no news. pipeline/making.py explains it.
+# Anybody can open an issue, so nothing from one is used here. The code always comes from main.
+
+on:
+  issues:
+    types: [opened, edited, reopened, unlabeled]
+  schedule:
+    - cron: '41 5 * * *' # closes those with no news for two weeks
+  push:
+    branches: [main]
+    paths:
+      - pipeline/making.py
+      - .github/workflows/making.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency: # each run looks at every issue, so one that waits can stand in for all that came before it
+  group: making
+
+jobs:
+  tidy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt
+      - name: Label and close issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -m pipeline making --send

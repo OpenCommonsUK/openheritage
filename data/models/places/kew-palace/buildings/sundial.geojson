@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sundial",
+  "geometry": {"type": "Point", "coordinates": [-0.29433475, 51.48303736]},
+  "properties": {
+    "name": "Sundial",
+    "group": "Gardens",
+    "osm": "n1351168556",
+    "listing": ["NHLE 1251794"],
+    "wikidata": "Q27082384",
+    "start_date": "1959",
+    "ele": 6.25,
+    "description": "This is a copy, made in 1959, of a sundial by Thomas Tompion that William IV had moved here from Hampton Court in 1832. It marked the place where James Bradley watched the stars in 1725 and went on to discover the aberration of light.",
+    "how": "Drawn from photographs, which give the proportions. The height is a guess.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Its width"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Its height"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "photos": ["commons-144492365", "commons-107522778"],
+    "view": {"center": [-0.29433475, 51.48303736], "zoom": 19.6, "pitch": 66, "bearing": -28}
+  },
+  "model": {"file": "sundial.scad", "turn": 0}
+}

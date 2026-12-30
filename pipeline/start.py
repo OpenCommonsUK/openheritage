@@ -33,7 +33,7 @@ LASER = (  # in data/sources.json
 )
 STOREY, FOOTING = 3.0, 0.5  # metres
 SKIN = 0.1  # metres of roof on a flat-topped block
-ACROSS = 3000  # metres from one side of a new place's area to the other
+ACROSS = 800  # metres from one side of a new place's area to the other
 LEAST_CORE = 400  # metres across the part drawn in most detail
 
 OPENSTREETMAP = {
@@ -105,7 +105,7 @@ def start_building(place, name, osm_id=None, at=None, ground=None):
     unmapped = osm_id and osm_id.startswith("os-")
     if osm_id:
         tags, elements = _from_openstreetmap(place, osm_id)
-    if surveyed := osm_id not in place.replaced and place.survey_of(osm_id):
+    if surveyed := osm_id and osm_id not in place.replaced and place.survey_of(osm_id):
         zero, ground, model = _from_survey(surveyed, place.grid)
         how, laser = ("Shape and heights from the laser survey.", _known("measured", _survey_of(place)))
         evidence = {"position": laser, "outline": laser, "heights": laser, "details": {"basis": "guess"}}

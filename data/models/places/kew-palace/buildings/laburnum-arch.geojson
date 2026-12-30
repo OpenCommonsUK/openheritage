@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "laburnum-arch",
+  "geometry": {"type": "Point", "coordinates": [-0.29558254, 51.48397009]},
+  "properties": {
+    "name": "Laburnum arch",
+    "group": "Gardens",
+    "osm": "w1382614286",
+    "building": "yes",
+    "start_date": "1969",
+    "ele": 5.6,
+    "description": "A tunnel of laburnum on iron hoops, round three sides of the sunken garden. It hangs with yellow flowers in May.",
+    "how": "The width and height of the hoops are measured from laser surveys. How many hoops there are is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The number of hoops and wires"},
+      "start_date": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]},
+      "description": {"basis": "recorded", "sources": ["landscape-notes-queens-garden"]}
+    },
+    "photos": ["commons-144156351"],
+    "view": {"center": [-0.29549533, 51.48399393], "zoom": 18.9, "pitch": 60, "bearing": -75}
+  },
+  "model": {"file": "laburnum-arch.scad", "turn": 28.45}
+}

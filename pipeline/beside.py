@@ -4,11 +4,13 @@
 a visitor sees, and what a photograph shows.
 """
 
+import io
 import math
 
 from .build import BUILD
 from .camera import WINDOW, cut, pictures
 from .place import PLACES, Place
+from .serve import public_file
 from .shapes import Problem
 
 BESIDE = BUILD / "beside"
@@ -39,7 +41,7 @@ def beside(slug, names=()):
             missing.append(f"{name} has no photographs in its `photos`")
         for photo in things[name].get("photos", []):
             path = photos / f"{photo}.webp"
-            if not path.exists():
+            if not (path := path if path.exists() else _published(slug, photo)):
                 missing.append(
                     f"{name}: {photo} hasn't been downloaded. Get it with: python3 -m pipeline landscape {slug} photos"
                 )
@@ -64,6 +66,14 @@ def beside(slug, names=()):
     return [path for path, _ in pairs], missing
 
 
+def _published(slug, photo):
+    """The photograph from the public map, or None if it isn't there."""
+    try:
+        return io.BytesIO(public_file(slug, "photos", f"{photo}.webp")[0])
+    except OSError:
+        return None
+
+
 def _from_there(place, building, row, size, view):
     """The map from where a photographer stood, or from nearby on the side of its `view` if nobody knows where that was."""
     from .review import middle
@@ -84,4 +94,5 @@ def _from_there(place, building, row, size, view):
     angle = math.tan(math.radians(LONG / 2)) * min(1, tall / wide)  # half of the photograph's height, a metre away
     angle *= max(1, (up / across) * (wide / tall))  # and of the window's, which is higher than a very wide photograph
     at = [*place.grid.to_lonlat((x, y)), (ground + top) / 2]
-    return {"eye": list(eye), "at": at, "ground": ground, "angle": math.degrees(2 * math.atan(angle))}
+    level = {"sea": place.settings["sea"]} if "sea" in place.settings else {}
+    return {"eye": list(eye), "at": at, "ground": ground, "angle": math.degrees(2 * math.atan(angle)), **level}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-greenhouse",
+  "geometry": {"type": "Point", "coordinates": [-2.67193311, 52.68952183]},
+  "properties": {
+    "name": "Garden Greenhouse",
+    "how": "Its size and heights are measured by [laser](environment-agency-lidar). The glass, the brick base and its vents are from a photograph of [the greenhouse behind its flower bed](commons-144455886).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The south side and the west end. The rest is from [a photograph of the north side](commons-144455886)"
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 57.5,
+    "group": "Gardens",
+    "osm": "w300998203",
+    "description": "A long greenhouse with low brick walls, beside the walled garden. Parts of its glass roof open to let the heat out.",
+    "photos": ["commons-144455886"],
+    "view": {"center": [-2.67192343, 52.68952042], "zoom": 20, "pitch": 66, "bearing": 215}
+  },
+  "model": {"file": "garden-greenhouse.scad", "turn": 11.7}
+}

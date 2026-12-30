@@ -3,7 +3,7 @@
 
 use <openheritage-1.scad>
 
-WALL = "warm-rubble";
+WALL = "coursed-golden-rubble";
 // A standing figure in bronze or stone, about 1.8 m tall before it is scaled, looking towards -y.
 module limb(points) for (i = [0 : 1 : len(points) - 2]) hull() for (p = [points[i], points[i + 1]]) translate([p[0], p[1], p[2]]) sphere(r = p[3], $fn = 8);
 // The head has a brow, a nose, a chin and hair, which hangs lower with a bigger `hair`.

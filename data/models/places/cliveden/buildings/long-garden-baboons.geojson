@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "long-garden-baboons",
+  "geometry": {"type": "Point", "coordinates": [-0.688887, 51.56232243]},
+  "properties": {
+    "name": "Baboons",
+    "group": "Buildings",
+    "ele": 88.05,
+    "description": "Two Egyptian baboons, carved in speckled granite, sit in rings of clipped box at the edge of the Long Garden.",
+    "how": "The baboon and its plinth are from [a photograph of one of them](commons-34998722). The rings of box round them are from the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "That both baboons are alike, and which way they face"}
+    },
+    "photos": ["commons-34998722"],
+    "view": {"center": [-0.6888435, 51.56226063], "zoom": 20.4, "pitch": 66, "bearing": -23}
+  },
+  "model": {"file": "long-garden-baboons.glb", "turn": -23.5}
+}

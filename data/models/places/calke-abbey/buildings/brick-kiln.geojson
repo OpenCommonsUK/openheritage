@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "brick-kiln",
+  "geometry": {"type": "Point", "coordinates": [-1.4683146, 52.81417018]},
+  "properties": {
+    "name": "Brick kiln",
+    "group": "Buildings",
+    "building": "kiln",
+    "ele": 95.45,
+    "description": "Ticknall made bricks as well as pottery and lime. This old kiln stands roofless in the trees, with the mouths of its flues along the foot of its walls. The track beside it is private.",
+    "how": "The plan and the heights are measured from the laser survey. It was found by looking under the leaves for straight walls. The [arch, the flues and the ironwork](commons-126217774) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The east side and the inside. The rest is from a photograph", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-126217774"],
+    "view": {"center": [-1.4683146, 52.81417018], "zoom": 21, "pitch": 79, "bearing": 50}
+  },
+  "model": {"file": "brick-kiln.scad", "turn": 5.7}
+}

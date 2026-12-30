@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "blenheim-pavilion",
+  "geometry": {"type": "Point", "coordinates": [-0.6908879, 51.56297871]},
+  "properties": {
+    "name": "Blenheim Pavilion",
+    "group": "Buildings",
+    "osm": "w871895899",
+    "listing": ["NHLE 1125045"],
+    "architect": "Giacomo Leoni",
+    "start_date": "1727~",
+    "ele": 89.6,
+    "description": "A deep stone alcove with arms and trophies in its pediment. Leoni built it in about 1727 for the first Earl of Orkney, who had fought as a general at the Battle of Blenheim.",
+    "how": "The plan and the heights are from the [laser survey](environment-agency-lidar). The front and the inside are from [a view of the front](commons-127014215), and the side walls from [one taken from the path](commons-177516851).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The carving, and the back"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list", "national-trust-pages"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-127014215", "commons-177516851", "commons-113211718"],
+    "view": {"center": [-0.6908758, 51.56294356], "zoom": 20.2, "pitch": 56, "bearing": -10},
+    "ground_view": {"center": [-0.6908392, 51.5628381], "zoom": 19.8, "pitch": 80, "bearing": 0}
+  },
+  "model": {"file": "blenheim-pavilion.scad", "turn": 13.2}
+}

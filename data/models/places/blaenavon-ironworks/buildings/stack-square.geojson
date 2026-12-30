@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stack-square",
+  "geometry": {"type": "Point", "coordinates": [-3.0885819, 51.7766474]},
+  "properties": {
+    "name": "Stack Square",
+    "group": "Buildings",
+    "osm": "w107285779",
+    "wikidata": "Q29493059",
+    "listing": ["Cadw 15299"],
+    "start_date": "1789/1792",
+    "how": "The walls and roofs follow the laser survey. The windows and doors are from photographs of [the south row](commons-105227398), [the east range](commons-105227384), [the north row](commons-154687531), [the shop](commons-105227417) and [the road side](commons-107749635).",
+    "photos": [
+      "commons-134283535",
+      "commons-105227398",
+      "commons-105227384",
+      "commons-105227390",
+      "commons-154687531",
+      "commons-105227417",
+      "commons-107749635",
+      "commons-105123213"
+    ],
+    "ele": 352,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The windows at the back of the north row are guesses"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "Homes for the most skilled workers and their families, built between 1789 and 1792 round three sides of a small square. The tall end by the gate was the company shop. The square is named after the great chimney of an engine house, put up in the middle in 1860. Only its foot is left.",
+    "view": {"center": [-3.0885819, 51.7766474], "zoom": 18.4, "pitch": 58, "bearing": 100}
+  },
+  "model": {
+    "file": "stack-square.scad",
+    "turn": 42.26,
+    "parts": [
+      {"id": "engine-row", "name": "Engine Row"},
+      {"id": "east-range", "name": "East range and company shop"},
+      {"id": "north-row", "name": "North row"},
+      {"id": "stack-base", "name": "Foot of the chimney", "start_date": "1860"}
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "church",
+      "geometry": {"type": "Point", "coordinates": [-1.094772, 51.822631]},
+      "properties": {
+        "name": "Church of St James",
+        "group": "Buildings",
+        "osm": "w232281151",
+        "listing": ["NHLE 1124282"],
+        "description": "The parish church, next to the tower's garden.",
+        "how": "Measured from the laser survey like the other buildings here, and not drawn by hand.",
+        "evidence": {"position": {"basis": "measured", "sources": ["openstreetmap"]}},
+        "view": {"center": [-1.094772, 51.822631], "zoom": 18.8, "pitch": 60, "bearing": -20}
+      }
+    }
+  ]
+}

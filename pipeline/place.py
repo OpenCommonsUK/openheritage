@@ -14,7 +14,7 @@ from .dates import in_words
 from .geo import GRIDS
 
 ROOT = Path(__file__).resolve().parent.parent
-PICTURES = ROOT / "site" / "img" / "places"  # what the front page shows
+PICTURES = ROOT / "site" / "public" / "img" / "places"  # what the front page shows
 DATA = ROOT / "data"
 MODELS = DATA / "models"
 PLACES = MODELS / "places"
@@ -22,6 +22,7 @@ SHARED = MODELS / "shared"
 PLACE_LIST = DATA / "places.geojson"
 ORGANISATIONS = DATA / "organisations.json"
 SOURCES = DATA / "sources.json"
+HISTORY = DATA / "history.json"
 
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 OTHER_ID = re.compile(r"[nwr]\d+|q\d+|(nhle|lb|sm|cadw)-?\d+")  # what people might name a file after instead
@@ -73,6 +74,11 @@ def sources_in(value):
 def shared_sources():
     """The sources that many places use, by name."""
     return {source["name"]: source for source in read(SOURCES)["sources"]}
+
+
+def history_corrections(slug):
+    """What to say instead, or leave out, in the history of a place, by the id of the entry."""
+    return read(HISTORY)["places"].get(slug, {})
 
 
 def full_source(source):
@@ -148,6 +154,11 @@ class Building:
     def shape(self):
         """The file that holds its shape, if that is a file of its own."""
         return self.path.parent / self.model["file"] if "file" in self.model else None
+
+    @property
+    def scan(self):
+        """The source of its shape and the photograph wrapped round it, if somebody else scanned it."""
+        return self.model.get("scan")
 
     @property
     def parts(self):
@@ -245,6 +256,11 @@ class Place:
     def grid(self):
         """The national grid it is built on."""
         return GRIDS[self.settings["crs"]]
+
+    @property
+    def ground_photo(self):
+        """A sharp picture of the ground from straight above, if it has one. place.json says where it goes."""
+        return self.folder / "ground.webp" if "ground_photo" in self.settings else None
 
     @cached_property
     def buildings(self):

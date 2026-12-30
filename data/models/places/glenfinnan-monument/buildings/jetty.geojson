@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "jetty",
+  "geometry": {"type": "Point", "coordinates": [-5.44538976, 56.86789776]},
+  "properties": {
+    "name": "Glenfinnan House Jetty",
+    "osm": "w96769251;w404311363",
+    "man_made": "pier",
+    "ele": 2.5,
+    "how": "The lines are from OpenStreetMap. The gangway, its railings and the rafts are from [a photograph taken from the shore](commons-107753793), and their heights are judged by eye.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "The width", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Judged by eye from a photograph", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "photos": ["commons-107753793"],
+    "group": "Buildings",
+    "description": "Boats on Loch Shiel leave from here.",
+    "view": {"center": [-5.44539, 56.867898], "zoom": 18.6, "pitch": 62, "bearing": 117}
+  },
+  "model": {"file": "jetty.scad", "turn": -32.57}
+}

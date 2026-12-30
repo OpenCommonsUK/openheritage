@@ -9,8 +9,16 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/model/           what `build` makes
     place/<slug>/landscape/       the ground, trees and water
     place/<slug>/photo/           the photographs
+    place/<slug>/history/         every change to the place, with pictures. history.py makes it
     places.geojson                the list of every place
     organisations.json            who looks after them
+    plants.json                   the kinds of plant, with their ids in other lists
+    contributors.json             who has added places or changed the site. contributors.py makes it
+    contributor/<name>.webp       their pictures
+    photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
+    things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
+    share.json                    the pictures for links that are shared, which are place/<slug>/share.jpg and
+                                  place/<slug>/share/<thing>.jpg. share.py makes them
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -23,15 +31,17 @@ import gzip
 import hashlib
 import json
 import os
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-from . import changed
+from . import changed, contributors, history, list_photos, share, things
 from .build import BUILD, build
 from .check import check
-from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
+from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
 from .place import PLACES, Place, places
 from .schema import SCHEMAS
 from .shapes import Problem
@@ -48,12 +58,14 @@ KINDS = {
     ".geojson": "application/geo+json",
     ".glb": "model/gltf-binary",
     ".webp": "image/webp",
+    ".jpg": "image/jpeg",
     ".png": "image/png",
     ".pbf": "application/vnd.openstreetmap.data+protobuf",
 }
 SQUEEZED = (".glb", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
 # Made by pipeline/landscape, because they need the laser survey. Beside each is its folder in build/<slug>/.
 SLOW = {"landscape": "landscape", "photo": "photos"}
+HISTORY = "history"  # a kind of its own, because it has pictures that are only here
 MADE = "made.json"  # in build/<slug>/: what the last landscape and photographs were made from
 MOST_PLACES = 250  # landscapes in one run. GitHub allows 256
 PATIENCE = 240  # seconds for a new version to reach the public addresses. Copies of latest.json are kept for 60
@@ -89,6 +101,13 @@ class Bucket:
         except self.client.exceptions.NoSuchKey:
             return None, None
         return json.load(answer["Body"]), answer["ETag"]
+
+    def picture(self, name):
+        """What is in a file as it is stored, or None if it isn't there."""
+        try:
+            return self.client.get_object(Bucket=BUCKET, Key=name)["Body"].read()
+        except self.client.exceptions.NoSuchKey:
+            return None
 
     def write(self, name, body, cache, tag=None):
         """`tag` refuses to write over a file that has changed since it was read, or over any file if it is NEW."""
@@ -134,11 +153,17 @@ def waiting(source, slugs=None):
         made = about.get("made", {})
         if kinds := [kind for kind, written in changed.WRITTEN.items() if made.get(kind, {}).get("from") != written(slug)]:
             landscapes[slug] = kinds
-        elif made.get("model", {}).get("from") != changed.model(slug):
+        elif (model := made.get("model", {})).get("from") != changed.model(slug, model.get("plants", ())):
             models.append(slug)
-        if any(kind in made and made[kind]["tools"] != changed.tools(kind) for kind in SLOW):
+        if any(kind in made and made[kind]["tools"] != changed.tools(kind, slug) for kind in SLOW):
             old.append(slug)
     return {"landscapes": landscapes, "models": models, "old": old}
+
+
+def same_models(slug):
+    """Whether the models on the public map were made from just what is here, so that building them would change nothing."""
+    made = (Public().read(f"place/{slug}/latest.json")[0] or {}).get("made", {}).get("model", {})
+    return made.get("from") == changed.model(slug, made.get("plants", ()))
 
 
 def _latest(source, slugs):
@@ -182,9 +207,51 @@ def publish_slow(bucket, slug):
 
 def _models(bucket, slug, found, made):
     """Build a place's models, and send them with whatever else was found."""
-    made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug)}}
+    plants = _plants(bucket, slug, found)
+    made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug, plants), "plants": plants}}
     build(slug)
-    return send(bucket, slug, {**found, "model": models(slug)}, made)
+    found = {**found, "model": models(slug)}
+    folder = BUILD / slug / HISTORY
+    before, _ = bucket.read(f"place/{slug}/{HISTORY}/{history.NAME}")
+    history.write(folder, Place(PLACES / slug), before, _remade(bucket, slug, found) if before else [])
+    if "landscape" not in found:
+        _send_walks(bucket, slug)
+    return send(bucket, slug, {**found, HISTORY: files(folder)}, made)
+
+
+def _send_walks(bucket, slug):
+    """Send again what we say about each walk. Its line is from the landscape that is there, which may be older than the rest."""
+    there = f"place/{slug}/landscape/"
+    if not (routes := bucket.read(f"{there}walks.json")[0]):
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / "walks.json").write_bytes(_json(routes))
+        for path in write_walks(Path(folder), Place(PLACES / slug)):
+            bucket.write(f"{there}walk/{path.name}", path.read_bytes(), HOUR)
+
+
+def _plants(bucket, slug, found):
+    """The kinds of plant in its landscape: the one that is sent now, or else the one that is already there."""
+    if "landscape" in found:
+        packed = json.loads((BUILD / slug / "landscape" / "plants.json").read_text(encoding="utf-8"))
+    else:
+        packed = bucket.read(f"place/{slug}/landscape/plants.json")[0]
+    return packed["kinds"] if packed else []
+
+
+def _remade(bucket, slug, found):
+    """Which of its models and landscape a visitor will see a difference in. Data files don't count."""
+    seen = {
+        "model": lambda name: name.endswith(".glb"),
+        "landscape": lambda name: not name.startswith("walk/") and name != "plants.geojson",
+    }
+    remade = []
+    for kind in seen.keys() & found.keys():
+        there = bucket.names(f"place/{slug}/{kind}/")
+        tags = _tags({name: path for name, path in found[kind].items() if seen[kind](name)})
+        if any(there.get(f"place/{slug}/{kind}/{name}") != tag for name, tag in tags.items()):
+            remade.append(kind)
+    return remade
 
 
 def _each(bucket, slugs, do):
@@ -220,17 +287,70 @@ def send_list(bucket):
     shown = {slug for slug, kinds in latest.items() if {"model", *SLOW} <= set(kinds)}
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
+    bucket.write("plants.json", every_plant(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
+    bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
+    photos = _send_photos(bucket)
+    _send_contributors(bucket)
+    # Last, because the first time takes minutes
+    if pictures := share.send(bucket, shown, photos, lambda name, body: bucket.write(name, body, HOUR)):
+        bucket.write(share.NAME, _json(pictures), BRIEFLY)
+
+
+def _things(bucket, slug):
+    """What is in a place, without anything that hasn't been sent yet."""
+    published = {}
+    for start, kind in ((f"place/{slug}/model/thing/", ""), (f"place/{slug}/landscape/walk/", "walk/")):
+        published |= {kind + name.removeprefix(start).removesuffix(".json"): name for name in bucket.names(start)}
+    return things.things(Place(PLACES / slug), published)
+
+
+def _send_photos(bucket):
+    """Send the photographs of places with no model yet that aren't there, and then the list of all that are, which it returns."""
+    before = bucket.read(list_photos.NAME)[0] or {}
+    there = {(slug, photo["id"]) for slug, photos in before.items() for photo in photos}
+    given = list_photos.listed()
+    new = [(slug, photo["id"]) for slug, photos in given.items() for photo in photos if (slug, photo["id"]) not in there]
+    pictures = list_photos.fetch({photo for _, photo in new}) if new else {}
+    ready = [(slug, photo) for slug, photo in new if pictures.keys() >= set(list_photos.names(photo))]
+    sending = [(f"place/{slug}/photo/{name}", pictures[name]) for slug, photo in ready for name in list_photos.names(photo)]
+    with ThreadPoolExecutor(16) as pool:
+        list(pool.map(lambda each: bucket.write(*each, HOUR), sending))
+    if len(ready) < len(new):
+        print(f"{len(new) - len(ready)} photographs in data/photos.csv aren't on GitHub, so they weren't sent", flush=True)
+    there |= set(ready)
+    shown = {slug: [photo for photo in photos if (slug, photo["id"]) in there] for slug, photos in given.items()}
+    listed = {slug: photos for slug, photos in shown.items() if photos}
+    if listed != before:
+        bucket.write(list_photos.NAME, _json(listed), BRIEFLY)
+    return listed
+
+
+def _send_contributors(bucket):
+    """Send the list of contributors. If GitHub doesn't answer, the one that is there stays until the next run."""
+    try:
+        listed, pictures = contributors.contributors()
+    except Problem as problem:
+        print(f"The list of contributors wasn't sent. {problem}", flush=True)
+        return
+    for name, picture in pictures.items():
+        bucket.write(name, picture, HOUR)
+    bucket.write(contributors.NAME, listed, BRIEFLY)
 
 
 def models(slug):
     """What `build` made, without the slow files and what is only for this computer."""
-    ours = (*SLOW.values(), "latest.json", MADE)
+    ours = (*SLOW.values(), HISTORY, "latest.json", MADE)
     return {name: path for name, path in files(BUILD / slug).items() if name.split("/")[0] not in ours}
 
 
 def files(folder):
     return {path.relative_to(folder).as_posix(): path for path in sorted(folder.rglob("*")) if path.is_file()}
+
+
+def _tags(theirs):
+    """The tag that R2 gives each file, once it has it."""
+    return {name: hashlib.md5(squeezed(name, path.read_bytes())).hexdigest() for name, path in theirs.items()}
 
 
 def send(bucket, slug, found, made):
@@ -241,7 +361,7 @@ def send(bucket, slug, found, made):
         if not theirs:
             raise Problem(f"There are no {kind} files to send")
         there = bucket.names(f"{place}/{kind}/")
-        tags = {name: hashlib.md5(squeezed(name, path.read_bytes())).hexdigest() for name, path in theirs.items()}
+        tags = _tags(theirs)
         wanted = [name for name, tag in tags.items() if there.get(f"{place}/{kind}/{name}") != tag]
         with ThreadPoolExecutor(16) as pool:
             list(pool.map(lambda name: bucket.write(f"{place}/{kind}/{name}", theirs[name].read_bytes(), HOUR), wanted))

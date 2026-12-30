@@ -46,7 +46,7 @@ module seated() {
 // A seated soldier in a kilt looks across to the castle, before a long wall with a frieze.
 material(WALL) { box([-4.1, 2, -0.8], [4.1, 2.9, 3.25]); box([-4.3, 1.8, 3.25], [4.3, 3.1, 3.55]); box([-4.6, 1.2, -0.8], [4.6, 2.1, 0.45]); box([-1.1, -1.6, -0.8], [1.1, 0.9, 1.35]); box([-1.35, -1.85, -0.8], [1.35, 1.15, 0.2]); }
 material("paving") box([-1.9, -2, -0.8], [1.9, 1.3, 0.04]);
-material("bronze") { box([-3.7, 1.95, 1.5], [3.7, 2.03, 2.7]);
+material("brown-bronze") { box([-3.7, 1.95, 1.5], [3.7, 2.03, 2.7]);
   // The frieze: men of every trade fall in behind the pipers and march to the right.
   for (i = [0 : 25]) let (x = -3.5 + i * 0.28, tall = 0.98 + 0.05 * sin(i * 97), back = i % 2 * 0.03) translate([x, 1.95 + back, 1.52]) {
     translate([0.03, 0, tall]) sphere(r = 0.07, $fn = 8); hull() { translate([0, 0, tall - 0.14]) scale([1.3, 0.7, 0.6]) sphere(r = 0.08, $fn = 8); translate([0, 0, 0.5]) scale([1, 0.7, 1]) sphere(r = 0.08, $fn = 8); }

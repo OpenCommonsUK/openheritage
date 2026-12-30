@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "river-finnan-bridge",
+  "geometry": {"type": "Point", "coordinates": [-5.43177184, 56.87594777]},
+  "properties": {
+    "name": "Bridge over the River Finnan",
+    "group": "Buildings",
+    "osm": "w670827247",
+    "man_made": "bridge",
+    "photos": ["commons-153703079"],
+    "how": "The line is from OpenStreetMap, and the rest from [a photograph taken from a train](commons-153703079) on the viaduct above.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "The railings are taken to be waist high, and the rest is judged against them"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 13.9,
+    "description": "A timber bridge over the river, below the viaduct.",
+    "view": {"center": [-5.431772, 56.875948], "zoom": 18.6, "pitch": 62, "bearing": -177}
+  },
+  "model": {"file": "river-finnan-bridge.scad", "turn": 8.25}
+}

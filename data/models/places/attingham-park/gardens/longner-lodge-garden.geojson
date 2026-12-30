@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "longner-lodge-garden",
+  "how": "[A photograph from the road](commons-66262458) shows the bush in the corner and the greenery that hangs over the wall. Where exactly they stand is a guess.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "plants": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "What kind of bushes they are"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67957915, 52.68194959], [-2.67953359, 52.68193198], [-2.67944896, 52.68194082], [-2.67939487, 52.68198915],
+            [-2.67949658, 52.68202847], [-2.67957915, 52.68194959]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "bush-by-the-door",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-2.67957506, 52.68195014], [-2.67954199, 52.68193736], [-2.6795269, 52.68195177], [-2.67955998, 52.68196455], [-2.67957506, 52.68195014]]]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 2.3}], "layout": {"pattern": "drifts", "spacing": 1.5}}
+    },
+    {
+      "type": "Feature",
+      "id": "hedge-by-the-wall",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-2.67949128, 52.68194226], [-2.67945316, 52.68194351], [-2.6794002, 52.68198909], [-2.67942516, 52.68199873], [-2.67947869, 52.68195764],
+            [-2.67949128, 52.68194226]
+          ]
+        ]
+      },
+      "properties": {"kind": "bed", "plants": [{"plant": "shrub", "height": 1.7}], "layout": {"pattern": "drifts", "spacing": 1.4}}
+    }
+  ]
+}

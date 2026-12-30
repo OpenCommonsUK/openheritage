@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "esplanade-wall",
+  "geometry": {"type": "Point", "coordinates": [-3.23859553, 50.67779556]},
+  "properties": {
+    "name": "Sea wall",
+    "barrier": "wall",
+    "ele": 5.48,
+    "description": "The stone sea wall of the Esplanade, with a railing along the top.",
+    "how": "Where the wall stands and how high it is come from the step in the laser survey of 2022. The [stone](commons-154233050) and [the green railing](commons-125440072) are drawn from photographs.",
+    "photos": ["commons-154233050", "commons-150446552", "commons-125440072"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "note": "How many posts the railing has is a guess, and the gaps for the steps to the beach aren't drawn",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.23859553, 50.67779556], "zoom": 17.5, "pitch": 66, "bearing": 330}
+  },
+  "model": {"file": "esplanade-wall.scad"}
+}

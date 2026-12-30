@@ -1,0 +1,347 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "salcombe-hill-cliff",
+      "geometry": {"type": "Point", "coordinates": [-3.2235, 50.6807]},
+      "properties": {
+        "name": "Salcombe Hill Cliff",
+        "group": "Landscape",
+        "label_height": 12,
+        "photos": ["commons-132164715", "commons-185614178", "commons-138075158", "commons-135840851", "commons-154628519"],
+        "description": "Red cliffs up to about 165 m high that begin where the River Sid meets the sea. Most of the face is mudstone, laid down in a hot desert more than 200 million years ago in the Triassic. The pale band along the top is sandstone from a sea that covered it in the Cretaceous, more than 100 million years later. The soft red rock falls often, so keep away from the edge and from the foot of the cliff. The coast path here has been closed after a fall, and the National Trust asks walkers to follow the diversion.",
+        "how": "The shape is from the laser survey of 2022, every metre. The colours are from photographs, such as [the red cliff from the beach](commons-185614178), and the cracks and stains are made up.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["gallois-2001", "national-trust"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2225, 50.6812], "zoom": 15.3, "pitch": 72, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "salcombe-hill",
+      "geometry": {"type": "Point", "coordinates": [-3.22205, 50.68174]},
+      "properties": {
+        "name": "Salcombe Hill",
+        "group": "Landscape",
+        "osm": "n1906598047",
+        "label_height": 10,
+        "photos": ["commons-157684049", "commons-136192310", "commons-132271425", "commons-112528044"],
+        "description": "The hill between Sidmouth and Salcombe Regis, with the town, the coast to the west and the red cliffs all in sight from the top. A level path from the National Trust's car park leads to benches and a toposcope, a plate that names what can be seen in each direction.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["national-trust"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2215, 50.6822], "zoom": 15.8, "pitch": 68, "bearing": 285}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "salcombe-mouth",
+      "geometry": {"type": "Point", "coordinates": [-3.2098795, 50.6821818]},
+      "properties": {
+        "name": "Salcombe Mouth",
+        "group": "Landscape",
+        "osm": "n843328333",
+        "label_height": 8,
+        "photos": ["commons-157684063", "commons-157684126", "commons-170921586", "commons-185614231", "commons-157684118"],
+        "description": "A steep green valley that ends at a shingle beach between two red headlands. A stream runs down it from Salcombe Regis. Few people come, because the only way in is on foot, down one side of the valley and up the other.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["national-trust", "openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2105, 50.6832], "zoom": 15.4, "pitch": 70, "bearing": 335}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "higher-dunscombe-cliff",
+      "geometry": {"type": "Point", "coordinates": [-3.2005, 50.6832]},
+      "properties": {
+        "name": "Higher Dunscombe Cliff",
+        "group": "Landscape",
+        "label_height": 12,
+        "photos": ["commons-157684082", "commons-124812973", "commons-113063681", "commons-157684158", "commons-157691217"],
+        "description": "A cliff 150 to 160 m high, with chalk above the pale sandstone. In January 2006 about 250,000 tonnes of it slid towards the beach and took 150 m of the coast path along. Pieces had fallen in 1968 and 2001 too, and the pale rubble still lies over the red mudstone below.",
+        "how": "The shape is from the laser survey of 2022, every metre. The colours are from photographs, such as [the cliff from Weston Mouth](commons-113063681), and the cracks and stains are made up.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["gallois-2007", "gallois-2001"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2015, 50.6832], "zoom": 15.3, "pitch": 72, "bearing": 15}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lincombe",
+      "geometry": {"type": "Point", "coordinates": [-3.1945, 50.6872]},
+      "properties": {
+        "name": "Lincombe",
+        "group": "Landscape",
+        "label_height": 6,
+        "photos": ["commons-157684278", "commons-142311921"],
+        "description": "A short, hidden valley between the two Dunscombe cliffs. It never reaches the beach, because the sea has cut the cliff back faster than the stream could cut down. The coast path goes round the head of it.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["national-trust", "openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.1945, 50.6868], "zoom": 15.7, "pitch": 68, "bearing": 350}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "weston-mouth",
+      "geometry": {"type": "Point", "coordinates": [-3.1846939, 50.6848441]},
+      "properties": {
+        "name": "Weston Mouth",
+        "group": "Landscape",
+        "osm": "n2505070720",
+        "label_height": 6,
+        "photos": ["commons-113407955", "commons-139261317", "commons-107075990", "commons-185614248"],
+        "description": "A quiet shingle beach below woods and cliffs, 3.5 km east of Sidmouth. Two wooded valleys meet behind it, and steps lead down the last of the slope.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["national-trust", "openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.186, 50.6862], "zoom": 15.4, "pitch": 70, "bearing": 350}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "weston-plats",
+      "geometry": {"type": "Point", "coordinates": [-3.1870512, 50.6857421]},
+      "properties": {
+        "name": "Weston Plats",
+        "group": "Landscape",
+        "osm": "n2737851818",
+        "label_height": 6,
+        "description": "Small plots on the slopes above the sea, called plats. From the 19th century people grew early potatoes and flowers here, on ground that catches the sun and is sheltered from the north. Donkeys carried seaweed up from the beach to feed the soil, and took the crops away. The plots were given up in the middle of the 20th century.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["south-west-coast-path", "national-trust"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.18705, 50.686], "zoom": 16.2, "pitch": 68, "bearing": 10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coombe-wood",
+      "geometry": {"type": "Point", "coordinates": [-3.208296, 50.688813]},
+      "properties": {
+        "name": "Coombe Wood",
+        "group": "Landscape",
+        "osm": "w178236114",
+        "label_height": 14,
+        "photos": ["commons-157513502"],
+        "description": "A wood on the side of the valley above Salcombe Mouth, where bluebells flower in spring.",
+        "how": "The outline is from OpenStreetMap, and each tree is where the laser survey found one, as high as it was. Its kind is worked out from satellite pictures and the National Forest Inventory.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["national-trust"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.208296, 50.688813], "zoom": 16, "pitch": 62, "bearing": 300}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "soldiers-hill",
+      "geometry": {"type": "Point", "coordinates": [-3.213918, 50.693194]},
+      "properties": {
+        "name": "Soldier's Hill",
+        "group": "Landscape",
+        "osm": "w46615383",
+        "label_height": 8,
+        "photos": ["commons-140051754"],
+        "description": "Open grassland above Salcombe Regis that the National Trust looks after, with a view down the valley to the sea.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["national-trust", "openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.213918, 50.693194], "zoom": 15.8, "pitch": 68, "bearing": 165}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-byes",
+      "geometry": {"type": "Point", "coordinates": [-3.2352, 50.6866]},
+      "properties": {
+        "name": "The Byes",
+        "group": "Landscape",
+        "osm": "w46596296",
+        "label_height": 8,
+        "photos": ["commons-123826203", "commons-118250692"],
+        "description": "Meadows beside the River Sid, with a path that runs from the town into open country. Part of them, Sid Meadows, belongs to the National Trust.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["national-trust", "national-trust-open-land"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2345, 50.6872], "zoom": 16, "pitch": 64, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "river-sid",
+      "geometry": {"type": "Point", "coordinates": [-3.2343, 50.6793]},
+      "properties": {
+        "name": "River Sid",
+        "group": "Landscape",
+        "osm": "w1205845180",
+        "label_height": 5,
+        "photos": ["commons-152432451", "commons-164726354"],
+        "description": "It may be the shortest whole river in England, only 10.5 km from its spring to the sea at Sidmouth. The Alma Bridge crosses it just before the beach and carries the coast path to the foot of Salcombe Hill.",
+        "how": "Its outline is from OpenStreetMap, and the height of the water is from the laser survey of 2022.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2343, 50.6796], "zoom": 17, "pitch": 66, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sidmouth",
+      "geometry": {"type": "Point", "coordinates": [-3.2378, 50.679]},
+      "properties": {
+        "name": "Sidmouth",
+        "group": "Landscape",
+        "label_height": 20,
+        "photos": ["commons-154233050", "commons-35281113", "commons-164782849"],
+        "description": "A seaside town that grew from a fishing village when the sea became fashionable, about 200 years ago. Many of its Georgian and Regency houses are still there. The baby who became Queen Victoria stayed here with her parents in the winter of 1819, and her father died in the town a few weeks later. A folk festival fills the streets each August.",
+        "how": "The houses are measured from the laser survey of 2022. Their windows and doors are guesses. Most are drawn with pale walls, because photographs such as [one from Salcombe Hill](commons-136192310) show that most are.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2375, 50.6795], "zoom": 15.6, "pitch": 62, "bearing": 10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "esplanade",
+      "geometry": {"type": "Point", "coordinates": [-3.238648, 50.677901]},
+      "properties": {
+        "name": "The Esplanade",
+        "group": "Landscape",
+        "osm": "w23380303",
+        "label_height": 6,
+        "photos": ["commons-125440072", "commons-150446552", "commons-136192310"],
+        "description": "The road and promenade along the front of the town, behind a shingle beach. The people of Sidmouth began a sea wall here in 1835. Storms in the early 1990s washed much of the beach away, so rock islands were built offshore to shelter it, and shingle was brought in by lorry.",
+        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "white-1850"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2392, 50.6775], "zoom": 16.6, "pitch": 68, "bearing": 262}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "connaught-gardens",
+      "geometry": {"type": "Point", "coordinates": [-3.245371, 50.675951]},
+      "properties": {
+        "name": "Connaught Gardens",
+        "group": "Gardens",
+        "osm": "w46596357",
+        "label_height": 8,
+        "photos": [
+          "commons-164790522",
+          "commons-55086986",
+          "commons-164534045",
+          "commons-164790577",
+          "commons-125441538",
+          "commons-125441170",
+          "commons-143454725",
+          "commons-137160897",
+          "commons-173118588"
+        ],
+        "description": "Walled gardens on a headland at the west end of the beach. A thatched house, first called Cliff Cottage and later Sea View, stood here from about 1820. The council bought it in the early 1930s, pulled it down and kept some of its walls to shelter the flower beds. The Duke of Connaught, a son of Queen Victoria, opened the gardens in November 1934, when he was 84.",
+        "how": "The heights of the ground, the walls and the roofs are from the laser survey of 2022, every metre. The lawns and beds are traced from how brightly the ground shone in the survey of 2019. Everything finer is from photographs taken in the gardens, most of them in 2023. A [blue plaque](commons-173118588) gives the name Cliff Cottage, and says that the council bought the estate in 1932. Historic England's register says 1930.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["historic-england-gardens", "wikimedia-commons"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.24606, 50.67549], "zoom": 18.7, "pitch": 58, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "peak-hill",
+      "geometry": {"type": "Point", "coordinates": [-3.259, 50.6743]},
+      "properties": {
+        "name": "Peak Hill",
+        "group": "Landscape",
+        "label_height": 12,
+        "photos": ["commons-117489022", "commons-138075405", "commons-130351310"],
+        "description": "The red cliffs that begin beside Jacob's Ladder and climb west out of Sidmouth. The rock is the same mudstone as at Salcombe Hill, on the other side of the town, and here too the sandstone above it is from a much later sea. A shingle beach protects the foot of the cliff from the waves.",
+        "how": "The shape is from the laser survey of 2022, every metre. The colours are from photographs, such as [the red cliff from the beach](commons-130351310), and the cracks and stains are made up.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["gallois-2001"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.259, 50.6743], "zoom": 15.6, "pitch": 72, "bearing": 335}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "high-peak",
+      "geometry": {"type": "Point", "coordinates": [-3.2688, 50.6662]},
+      "properties": {
+        "name": "High Peak",
+        "group": "Landscape",
+        "label_height": 12,
+        "description": "The headland at the west end of Sidmouth's bay. People lived on top of it in the Neolithic, and again after the Romans had left. The sea has taken part of their settlement and is still taking more. The coast path passes through what is left, along the edge of the cliff.",
+        "how": "The shape is from the laser survey of 2022, every metre. The colours are from photographs, such as [the headland from the beach](commons-130351310), and the cracks and stains are made up.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["south-west-coast-path"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-3.2675, 50.6672], "zoom": 15.6, "pitch": 68, "bearing": 268}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "salcombe-regis-thorn",
+      "geometry": {"type": "Point", "coordinates": [-3.20690627, 50.69543951]},
+      "properties": {
+        "name": "Salcombe Regis Thorn",
+        "group": "Landscape",
+        "label_height": 5,
+        "photos": ["commons-124812738"],
+        "description": "A thorn tree at a crossroads, beside a stone that says why. A thorn has stood here since Saxon times, to mark where the manor's ploughed land ended and the common began. The stone was put up in 1939, when a new tree was planted.",
+        "how": "The tree, the stone and the walls are drawn from [a photograph of 2014](commons-124812738), where the official list has them to within a few metres. The tree may be larger now.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["historic-england-list", "environment-agency-lidar"]},
+          "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The stone and the walls, from a photograph"},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}
+        },
+        "view": {"center": [-3.20690627, 50.69543951], "zoom": 19.3, "pitch": 66, "bearing": 255}
+      }
+    }
+  ]
+}

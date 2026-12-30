@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "white-house",
+  "geometry": {"type": "Point", "coordinates": [-0.29452684, 51.4831004]},
+  "properties": {
+    "name": "White House",
+    "group": "Buildings",
+    "building": "palace",
+    "end_date": "1802",
+    "end": "demolished",
+    "description": "A much bigger royal house faced the palace. Frederick, Prince of Wales, took it on in about 1730, and William Kent remodelled it for him with white plaster outside. George III was kept here during his illness of 1788 and 1789.",
+    "today": "There is nothing of the house to see, only lawn. Its kitchens still stand and are open to visitors.",
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "note": "It stood opposite the palace, but we haven't found an open survey of where its walls were",
+        "sources": ["wikipedia"]
+      },
+      "end_date": {"basis": "recorded", "sources": ["wikipedia", "richmond-kew-palaces"], "note": "Richmond council says 1802 or 1803"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.29466576, 51.48323731], "zoom": 17.8, "pitch": 60, "bearing": -28},
+    "still_here": ["royal-kitchens"]
+  }
+}

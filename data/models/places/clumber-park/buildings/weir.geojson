@@ -9,7 +9,7 @@
     "osm": "n2455970967",
     "ele": 28.8,
     "description": "The lake ends at a broad weir under a wooden bridge. The water runs 4 metres down a stone slope, and the River Poulter carries on east out of the park.",
-    "how": "The slope of the weir, its width, the height of the bridge and both water levels are from the laser survey. The walls and their fences are drawn from a photograph taken from the bridge. The walls are drawn thicker than they are, because the banks on the map would cover thinner ones.",
+    "how": "The slope of the weir, its width, the height of the bridge and both water levels are from the laser survey. The walls and their fences are drawn from [a photograph taken from the bridge](commons-107804482). The walls are drawn thicker than they are, because the banks on the map would cover thinner ones.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

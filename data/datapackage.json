@@ -16,13 +16,13 @@
       "credit": "Created by National Trust, SMU, GIS Product Team - 2024",
       "accessed": "2026-12"
     },
-    {"name": "historic-england-list", "used_for": "Locations and list numbers in England", "accessed": "2026-12"},
+    {"name": "historic-england-list", "used_for": "Locations, list numbers and official boundaries in England", "accessed": "2026-12"},
     {
       "name": "historic-environment-scotland-list",
-      "used_for": "Historic Environment Scotland list, locations and list numbers in Scotland",
+      "used_for": "Historic Environment Scotland list, locations, list numbers and official boundaries in Scotland",
       "accessed": "2026-12"
     },
-    {"name": "cadw-list", "used_for": "Cadw list, locations and list numbers in Wales, and Welsh names", "accessed": "2026-12"},
+    {"name": "cadw-list", "used_for": "Cadw list, locations, list numbers and official boundaries in Wales, and Welsh names", "accessed": "2026-12"},
     {
       "name": "northern-ireland-sites-and-monuments-record",
       "used_for": "Northern Ireland state care list, locations and record numbers",
@@ -72,6 +72,15 @@
       "accessed": "2026-12-28"
     },
     {
+      "name": "catalogue-of-life",
+      "title": "Catalogue of Life",
+      "used_for": "Ids of plants in plants.json",
+      "license": "CC-BY-4.0",
+      "path": "https://www.catalogueoflife.org",
+      "credit": "Catalogue of Life (2026), https://doi.org/10.48580/dh22g",
+      "accessed": "2026-12-30"
+    },
+    {
       "name": "charity-and-company-registers",
       "title": "Charity Commission, OSCR and Companies House registers, read on OpenCharities and OpenCompanies",
       "used_for": "Charity and company numbers in organisations.json",
@@ -88,6 +97,35 @@
       "title": "The bodies that look after them",
       "format": "json",
       "mediatype": "application/json"
+    },
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs of places with no model yet, best first",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {"name": "place", "type": "string", "description": "The place's id in places.geojson", "constraints": {"required": true}},
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"},
+          {"name": "commit", "type": "string", "description": "The commit on GitHub that its picture was left in for publishing"}
+        ],
+        "primaryKey": ["place", "id"]
+      }
     }
   ]
 }

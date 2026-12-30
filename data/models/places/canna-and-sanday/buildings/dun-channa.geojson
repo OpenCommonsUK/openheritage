@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dun-channa",
+  "geometry": {"type": "Point", "coordinates": [-6.6090195, 57.04918715]},
+  "properties": {
+    "name": "Dùn Channa",
+    "group": "Landscape",
+    "osm": "n13607437679",
+    "historic": "archaeological_site",
+    "description": "A fort at the far western end of the island: a stack of dark columns, with a wall of dry stone on the only side where people could climb up. Two small buildings stood against the wall.",
+    "how": "The edge and the top of the stack are measured from the laser survey. The columns and the stones of the wall are made up, after photographs from [above](commons-13593041) and from [the cliffs to the south](commons-12410708). The wall is where the record says it was. The two small buildings aren't drawn.",
+    "photos": ["commons-13593041", "commons-12410708"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The columns, and the stones of the wall"},
+      "description": {"basis": "recorded", "sources": ["canmore"]}
+    },
+    "ele": 2.0,
+    "view": {"center": [-6.6090195, 57.04918715], "zoom": 17, "pitch": 60, "bearing": 55}
+  },
+  "model": {"file": "dun-channa.scad", "turn": 0}
+}

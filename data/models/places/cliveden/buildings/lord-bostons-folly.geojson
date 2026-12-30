@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lord-bostons-folly",
+  "geometry": {"type": "Point", "coordinates": [-0.6945461, 51.57125157]},
+  "properties": {
+    "name": "Lord Boston's Folly",
+    "group": "Buildings",
+    "osm": "w556750847",
+    "listing": ["NHLE 1159277"],
+    "start_date": "17XX",
+    "ele": 86,
+    "description": "A sham castle on the skyline, with four flint and brick towers of different shapes. It was made for Lord Boston, who lived at Hedsor, in the late 18th century.",
+    "how": "The places, sizes and heights are from the [laser survey](environment-agency-lidar). The two front towers are from [a view from the path by the church](commons-106703150) and [a second from the same path](commons-106746446).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The backs, the broken top of the six-sided tower, and the walls of the round house"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The list says late 18th century"}
+    },
+    "photos": ["commons-106703150", "commons-106746446"],
+    "view": {"center": [-0.6945902, 51.57122509], "zoom": 18.4, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "lord-bostons-folly.scad"}
+}

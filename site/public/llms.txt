@@ -1,0 +1,45 @@
+# OpenHeritage
+
+> OpenHeritage is a list of about 2,400 heritage places across the UK (castles, historic houses, gardens, churches and coast), which are being modelled publicly and reusably in 3D. Everything can be downloaded, with no key and nothing to sign up for. Most pages have their data as JSON at the same address with `.json` added.
+
+- A place is at /place/{id}. In the lists, `has_model` or a `json_url` says that it has a 3D model. Most places don't have one yet, and their pages give what the list says about them.
+- A building, garden or lake in a place with a model is at /place/{id}/{name}, and a walk at /place/{id}/walk/{name}. A building that is no longer there has `former-` in front of its name. Its `today` says what a visitor finds there now, so don't send anyone to see one.
+- `evidence` says how each thing about a building is known: measured, recorded, photographs, typical or guess. `guessed` lists what shouldn't be relied on.
+- Opening times and prices aren't held. A place's official website has them.
+- Every JSON and GeoJSON file links to the JSON Schema that it follows, in `$schema`.
+- Licence: the data and models are under the Open Database Licence (ODbL) 1.0. Credit "© OpenHeritage contributors" with a link to https://openheritage.uk/sources, or to the place's own /sources page. Each file's `attribution` has the right words. Each photograph has its own licence and isn't part of the data.
+
+## Data
+
+- [Every place](https://openheritage.uk/places.geojson): the whole list as GeoJSON, with positions, who looks after each place and its official list numbers.
+- [Every place, as a spreadsheet](https://openheritage.uk/places.csv): the same list as CSV, one row for each place.
+- [Every organisation](https://openheritage.uk/organisations.json): the bodies that look after the places.
+- [Every kind of plant](https://openheritage.uk/plants.json): the trees and plants that places are drawn with, with botanical names and ids in the Catalogue of Life and Wikidata. `kind` in a place's `plants.geojson` is an `id` from it.
+- [Every contributor](https://openheritage.uk/contributors.json): who has added places or changed the site, by their names on GitHub.
+- [Search](https://openheritage.uk/search.json?q=castle): places, and the buildings, gardens and walks inside them, by name, area, organisation, architect or list number, 100 at a time. A postcode, or `castles near york`, gives the nearest first.
+- [The places in one nation](https://openheritage.uk/nation/wales.json)
+- [The places one organisation looks after](https://openheritage.uk/organisation/cadw.json)
+- [Every tag](https://openheritage.uk/tags.json): what places are, such as castle or woodland, and how many have each.
+- [The places with one tag](https://openheritage.uk/tag/castle.json)
+- [A place](https://openheritage.uk/place/clumber-park.json): the facts about it, the things in it, and links to all of its files. `model_url` is its 3D model (glTF), and `former_model_url` is the one of buildings that have gone.
+- [A building](https://openheritage.uk/place/clumber-park/chapel.json): one GeoJSON feature, with its evidence, sources and photographs. `model_url` is the 3D model of the whole place, and `model` in its properties is the name of this building's node in it.
+- [OpenAPI](https://openheritage.uk/openapi.json): an OpenAPI 3.1 definition of every address with data, and what each one answers.
+- [Guide to the data](https://openheritage.uk/data): every address, what it holds, how sure we are of it and what is missing.
+
+## Contributing
+
+- [Contribute](https://openheritage.uk/contribute): how anyone can add or improve a place with their own agent, in four steps, and how to help without one. Add `?place=` and a place's id for a prompt about that place.
+- [How to contribute](https://github.com/OpenCommonsUK/openheritage/blob/main/CONTRIBUTING.md): correcting a fact, adding a building or starting a place.
+- [Guide for agents](https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md): the rules and commands, step by step, for people's AI agents.
+- [Repository](https://github.com/OpenCommonsUK/openheritage): the data, the models' source files, the pipeline and the site.
+
+## OpenCommons
+
+- [OpenCommons](https://opencommons.uk/llms.txt): the family of UK open data sites that this belongs to.
+
+## Optional
+
+- [Map of places](https://openheritage.uk/places): every place on a map, which needs JavaScript.
+- [Sources](https://openheritage.uk/sources): where the list came from, who to credit and the licence.
+- [Privacy](https://opencommons.uk/privacy): one privacy page for every OpenCommons site.
+- [Sitemap](https://openheritage.uk/sitemap.xml): every page.

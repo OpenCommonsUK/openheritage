@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bell-stone",
+  "geometry": {"type": "Point", "coordinates": [-2.69631703, 51.14665947]},
+  "properties": {
+    "name": "Carved standing stone",
+    "building": "yes",
+    "ele": 100.5,
+    "how": "Drawn from photographs taken [in summer](commons-118663665) and [in spring](commons-157293452). Its height is judged from the fence behind it, and its place from where the photographs were taken.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Where the photographs say they were taken, which may be 10 metres out"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back"},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Buildings",
+    "description": "This stone stands beside the path at the bottom of the north side of the Tor. Near its top is a small bronze window like those in the abbey, with a bell in it. Curling lines are carved below.",
+    "photos": ["commons-118663665", "commons-157293452", "commons-118909823"],
+    "view": {"center": [-2.69630975, 51.14665053], "zoom": 20, "pitch": 60, "bearing": 20}
+  },
+  "model": {"file": "bell-stone.scad", "turn": 15}
+}

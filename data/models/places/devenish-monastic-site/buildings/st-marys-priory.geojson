@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-marys-priory",
+  "geometry": {"type": "Point", "coordinates": [-7.6571854, 54.3700954]},
+  "properties": {
+    "name": "St Mary's Augustinian Priory",
+    "group": "Buildings",
+    "osm": "w198278561;w297372989;w297372991;w297372992;w297372993;w297372995;w297372996;w297373161",
+    "start_date": "14XX",
+    "photos": ["commons-13389728"],
+    "view": {"center": [-7.6571854, 54.3700954], "zoom": 18.8, "pitch": 64, "bearing": 20},
+    "ele": 59.7,
+    "description": "The ruined priory at the top of the hill, from the middle of the 15th century and the early 16th. A square tower stands between the two halves of its church, and the walls of a small cloister are on its north side.",
+    "how": "Its shape and colours are [a scan of the island by Pete the Geek](https://sketchfab.com/3d-models/devenish-island-92dbfd0779044320bcfd192e458f874d), made from photographs, cut out and slimmed down. We set it in place against the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["devenish-scan", "northern-ireland-river-surveys"]},
+      "outline": {"basis": "measured", "sources": ["devenish-scan"]},
+      "heights": {"basis": "measured", "sources": ["devenish-scan"]},
+      "details": {"basis": "photographs", "sources": ["devenish-scan"]},
+      "start_date": {"basis": "recorded", "sources": ["communities-ni-devenish"]}
+    }
+  },
+  "model": {"file": "st-marys-priory.glb", "scan": "devenish-scan"}
+}

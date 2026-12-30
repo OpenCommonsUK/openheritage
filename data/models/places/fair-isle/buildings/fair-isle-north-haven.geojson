@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-north-haven",
+  "geometry": {"type": "Point", "coordinates": [-1.6045, 59.5379]},
+  "properties": {
+    "name": "North Haven and the Good Shepherd",
+    "group": "Buildings",
+    "description": "The island's harbour. Its own boat, the Good Shepherd IV, is hauled up a slip here, out of reach of the sea.",
+    "how": "The line of the quay is OpenStreetMap's coast. The pier, the breakwater, the slip and the ferry in its cradle are drawn from [the harbour from the air](commons-161158004) and [the ferry up its slip](commons-161167141), and their sizes are judged from them.",
+    "photos": ["commons-161158004", "commons-161167141", "commons-168384745", "commons-157627448"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 0.5,
+    "view": {"center": [-1.6045, 59.5379], "zoom": 17.6, "pitch": 55, "bearing": 145}
+  },
+  "model": {"file": "fair-isle-north-haven.scad", "turn": 0}
+}

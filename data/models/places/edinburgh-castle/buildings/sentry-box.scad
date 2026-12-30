@@ -10,7 +10,7 @@ openings() {
 }
 // The wall along the back of the gun's terrace, chest high, from the corner of the sheds to the box.
 module wall(a, b) hull() for (p = [a, b]) translate([p[0], p[1], -4]) cylinder(r = 0.24, h = 5.6, $fn = 8);
-material("warm-rubble") { wall([-4.2, -10.2], [-5, -5.4]); wall([-5, -5.4], [-1.2, -0.7]); }
+material("coursed-golden-rubble") { wall([-4.2, -10.2], [-5, -5.4]); wall([-5, -5.4], [-1.2, -0.7]); }
 material("dark-stone") for (w = [[[-4.2, -10.2], [-5, -5.4]], [[-5, -5.4], [-1.2, -0.7]]]) hull() for (p = w) translate([p[0], p[1], 1.6]) cylinder(r = 0.3, h = 0.1, $fn = 8);
 // A buttress leans on the side of the box.
 material(WALL) rotate(-60) translate([0, -1, 0]) hull() { box([-0.3, -0.9, -1], [0.3, 0.2, 0.9]); box([-0.3, -0.1, 0.9], [0.3, 0.2, 1.8]); }

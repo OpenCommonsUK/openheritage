@@ -1,0 +1,87 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "how": "The edges of the crags are where the ground in the laser survey is steep, and the castle's walls stand above them. Their height is from the same survey, every metre. The cracks and ledges in the rock are made up, and its colour is from photographs.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+    "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+    "rock": {
+      "basis": "recorded",
+      "sources": ["stirling-castle-statement"],
+      "note": "The statement says dolerite, which is between basalt and gabbro in how slowly it cooled. Photographs show rough, broken blocks, as in gabbro, and not the neat columns of basalt."
+    },
+    "colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "castle-rock",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.9477019, 56.1228311], [-3.9475859, 56.1229228], [-3.9479032, 56.1232323], [-3.9480971, 56.1234876], [-3.9483416, 56.1235512],
+            [-3.948551, 56.1237164], [-3.9486037, 56.1239627], [-3.9488997, 56.1242501], [-3.9491029, 56.1244491], [-3.9492635, 56.1246825],
+            [-3.9494207, 56.1248485], [-3.9494062, 56.1251183], [-3.9493527, 56.125254], [-3.9490765, 56.1253594], [-3.9488537, 56.1253292],
+            [-3.9487991, 56.1254424], [-3.9491252, 56.1255272], [-3.9495259, 56.1254984], [-3.9497333, 56.1252255], [-3.9497766, 56.1248878],
+            [-3.949716, 56.1244843], [-3.9495773, 56.1241271], [-3.9492342, 56.1237056], [-3.9489416, 56.1234855], [-3.9486523, 56.1233328],
+            [-3.9483563, 56.1230454], [-3.9481038, 56.1228247], [-3.9477019, 56.1228311]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
+    },
+    {
+      "type": "Feature",
+      "id": "castle-rock-east",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.9487153, 56.1253763], [-3.9488314, 56.1252846], [-3.9485421, 56.1251319], [-3.9482081, 56.1248901], [-3.9477938, 56.1246495],
+            [-3.9475769, 56.1243383], [-3.9472464, 56.1241638], [-3.9469594, 56.124056], [-3.9463843, 56.1238179], [-3.9463062, 56.1238641],
+            [-3.9467239, 56.124172], [-3.9471349, 56.1243453], [-3.9478441, 56.1248509], [-3.9483893, 56.1252916], [-3.9487153, 56.1253763]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
+    },
+    {
+      "type": "Feature",
+      "id": "back-walk-crag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.9484864, 56.1224368], [-3.9483143, 56.1222148], [-3.9476555, 56.1219107], [-3.9472881, 56.1218041], [-3.9472581, 56.1220068],
+            [-3.9476736, 56.1222699], [-3.9478847, 56.1224687], [-3.9480098, 56.1225566], [-3.9484864, 56.1224368]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
+    },
+    {
+      "type": "Feature",
+      "id": "ladies-rock-crag",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-3.946736, 56.1212242], [-3.9460108, 56.1211997], [-3.9459844, 56.1216315], [-3.9467247, 56.1216378], [-3.946736, 56.1212242]]]
+      },
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#635e57"}
+    },
+    {
+      "type": "Feature",
+      "id": "nether-bailey-outcrop",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.9491966, 56.12500991], [-3.94902271, 56.12508127], [-3.94881501, 56.12503191], [-3.94845756, 56.1249094], [-3.94840836, 56.12484484],
+            [-3.94845237, 56.12479688], [-3.94876723, 56.12488701], [-3.9491966, 56.12500991]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#7d7a75"}
+    }
+  ]
+}

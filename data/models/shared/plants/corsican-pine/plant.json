@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Corsican pine",
   "scientificName": "Pinus nigra subsp. laricio",
+  "identifiers": [{"scheme": "col", "id": "7KM6J"}, {"scheme": "wikidata", "id": "Q3905334"}],
   "group": "tree",
   "form": "pine",
   "leaf": "tuft",

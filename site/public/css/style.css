@@ -1,0 +1,1447 @@
+/* Loaded after opencommons.uk/shared/opencommons.css, which has the family's colours, typeface and text sizes. */
+:root {
+  --shade: rgba(0, 0, 0, 0.35);
+  --w: 368px;
+  --max-width: none; /* this site is as wide as the window, and so is the bar at the top */
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+/* Everything below the bar that links the OpenCommons sites. */
+#stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #102c3a;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+.maplibregl-canvas:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+header :focus-visible,
+#caption button:focus-visible,
+#attrib :focus-visible,
+.maplibregl-canvas:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+#stage [hidden] {
+  display: none !important;
+}
+#map {
+  position: absolute;
+  inset: 0;
+}
+a {
+  color: var(--color-link);
+  text-underline-offset: 2px;
+}
+a:hover {
+  color: var(--color-link-hover);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+figure {
+  margin: 0;
+}
+#panel {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 24px var(--shade);
+}
+#main-content {
+  position: relative; /* so that words only for screen readers scroll with the rest, and don't make the page taller */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex: 1;
+  overscroll-behavior: contain;
+}
+#main-content > * {
+  flex: none;
+}
+#grip {
+  display: none;
+}
+/* The blue band is the family's, and only holds the site's name. */
+.site-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.about {
+  padding: 20px 22px 0;
+}
+.site-title a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.site-title span {
+  opacity: 0.7;
+  font-weight: 600;
+}
+/* Plain words, because an outline made it look like a button. */
+.site-title small {
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.skip-link {
+  position: fixed;
+  z-index: 9;
+  left: 12px;
+  top: -4rem;
+  padding: 10px 16px;
+  background: #fff;
+  border-radius: 0 0 4px 4px;
+}
+.skip-link:focus {
+  top: 0;
+}
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+.lead {
+  margin-top: 10px;
+}
+/* A place's names in other languages, each on a line of its own. */
+#names {
+  margin-top: 4px;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+#names span {
+  display: block;
+}
+#detail .names {
+  margin-top: -8px;
+  color: var(--color-muted);
+}
+#websites,
+#tags {
+  margin-top: 10px;
+}
+#tags {
+  font-size: var(--text-sm);
+}
+#websites a {
+  white-space: nowrap;
+}
+.site-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 6px;
+  vertical-align: -3px;
+}
+.btn {
+  background: var(--color-link);
+  color: #fff;
+}
+.btn:hover {
+  background: var(--color-link-hover);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+a.btn:hover {
+  color: #fff;
+}
+.btn {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.btn.two {
+  background: var(--color-accent-bg);
+  color: var(--color-link);
+}
+.btn.two:hover {
+  color: var(--color-link-hover);
+}
+#load {
+  padding: 14px 22px;
+  background: var(--color-panel-bg);
+}
+.bar {
+  height: 6px;
+  background: var(--color-border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 4%;
+  background: var(--color-link);
+  transition: width 0.3s;
+}
+#loadtext {
+  font-size: var(--text-base);
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+#every section,
+#lists section,
+#nearby {
+  padding: 20px 22px 6px;
+}
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+#every ul,
+#lists ul,
+#nearby ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 -10px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 6px 10px;
+  text-align: left;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.row:hover {
+  color: inherit;
+}
+.row:hover,
+.row[aria-pressed='true'] {
+  background: var(--color-panel-bg);
+}
+.row img,
+.row .no {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--color-header-bg);
+  display: block;
+}
+.row .no {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-base);
+}
+/* Until the pictures are there. */
+.row .no:empty {
+  background: var(--color-panel-bg);
+}
+#lists .under {
+  margin: -4px 0 4px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+.row .route {
+  width: 64px;
+  height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: #fff;
+}
+.route svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.route path {
+  fill: none;
+  stroke: var(--color-header-bg);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.row b {
+  display: block;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.row small {
+  display: block;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+/* The last line of a row, which has a link of its own and so can't be inside the row's. The row leaves a line free for it. */
+#every li:has(.whole) {
+  position: relative;
+}
+#every li:has(.whole) small::after {
+  content: '';
+  display: block;
+  height: 1.3em;
+}
+.whole {
+  position: absolute;
+  inset: auto 10px 6px 86px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--color-muted);
+  pointer-events: none;
+}
+/* Quieter than the name of the place it is under. */
+.whole a {
+  color: inherit;
+  text-decoration-color: var(--color-border);
+  pointer-events: auto;
+}
+.whole a:focus-visible {
+  outline-offset: -2px;
+}
+.whole a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentcolor;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.grid button {
+  aspect-ratio: 4/3;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--color-panel-bg);
+}
+.grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+#lists .data-links {
+  margin: 10px 0 14px;
+}
+#lists .acts {
+  margin-top: 12px;
+}
+/* The parts of a place, and under them the kinds of thing in the first. */
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 22px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.tabs a {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+  color: var(--color-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.tabs a:hover {
+  color: var(--color-link);
+}
+.tabs [aria-current] {
+  color: var(--color-link);
+  border-color: var(--color-link);
+}
+.kinds {
+  display: flex;
+  margin: 16px 22px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+.kinds a {
+  flex: 1 1 auto;
+  line-height: 34px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+.kinds a + a {
+  border-left: 1px solid var(--color-border);
+}
+.kinds a:hover {
+  color: var(--color-link);
+}
+.kinds [aria-current] {
+  background: var(--color-accent-bg);
+  color: var(--color-link);
+}
+#lists .kinds:not([hidden]) ~ section {
+  padding-top: 10px;
+}
+/* The switch says it already. */
+.kinds:not([hidden]) ~ section h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#lists .plist {
+  margin: 12px 0 0;
+}
+#home,
+#detail {
+  padding-bottom: 28px;
+}
+/* The site's own links, apart from what is about the place. They are at the bottom of the panel even if there is little above them. */
+footer {
+  margin-top: auto;
+  padding: 16px 22px 20px;
+  background: #f5f5f5;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+#every:not([hidden]) ~ footer {
+  display: none;
+}
+.back {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  width: 100%;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  text-decoration: none;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+/* It scrolls away with the name of the place, and the tabs stay. */
+#home .back {
+  position: static;
+}
+.back::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border: solid;
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(45deg);
+  margin-right: 10px;
+}
+#detail .in {
+  padding: 18px 22px 0;
+  display: grid;
+  gap: 14px;
+}
+#detail h1 {
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  margin: 0;
+}
+#main-content:focus,
+#every h1:focus,
+#detail h1:focus {
+  outline: none;
+}
+#detail h2 {
+  font-size: var(--text-lg);
+  margin-top: 6px;
+}
+.sub {
+  color: var(--color-muted);
+}
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--color-panel-bg);
+}
+.larger {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.larger:focus-visible {
+  outline-offset: -3px;
+}
+#large {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+#large::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+#large > div {
+  position: relative;
+  background: var(--color-bg);
+  border-radius: 6px;
+  overflow: hidden;
+}
+/* As large as leaves room for the credit, and no larger than the picture is. */
+#large img {
+  width: min(var(--width), 100vw - 24px, (100dvh - 130px) * var(--shape));
+}
+#large figcaption {
+  width: 0;
+  min-width: 100%;
+  padding: 10px 16px 14px;
+}
+#large .close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 2px 10px var(--shade);
+}
+#large .close:hover {
+  background: var(--color-accent-bg);
+}
+/* Opened with a mouse or a finger, the button has the focus but needn't show it. */
+#large.pointed .close {
+  outline: none;
+}
+#large svg {
+  width: 16px;
+}
+figcaption {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--color-muted);
+  padding: 8px 22px 0;
+}
+.shots {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-padding: 22px;
+  padding: 10px 22px 6px; /* a scrolling box cuts off the outline of the chosen one without room below */
+}
+.shots button {
+  flex: 0 0 72px;
+  height: 54px;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0.7;
+}
+.shots button[aria-pressed='true'] {
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--color-link);
+}
+.shots img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+dl {
+  display: grid;
+  grid-template-columns: minmax(84px, 34%) 1fr;
+  gap: 7px 14px;
+  font-size: var(--text-base);
+}
+dt {
+  color: var(--color-muted);
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#panel details {
+  border-top: 1px solid var(--color-border);
+  padding-top: 4px;
+}
+#panel summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+#panel summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: var(--text-xl);
+}
+#panel details[open] summary::after {
+  content: '–';
+}
+.src {
+  display: grid;
+  gap: 3px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-base);
+}
+.src b {
+  font-size: var(--text-base);
+}
+.src span {
+  color: var(--color-muted);
+}
+.plist {
+  font-size: var(--text-base);
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+/* The panel of the map of every place. */
+#every .search {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+#every .search input {
+  flex: 1;
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+#every .search button {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--color-accent-bg);
+  color: var(--color-link);
+  font-weight: 600;
+}
+#every .search button:hover {
+  color: var(--color-link-hover);
+}
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 8px 22px 0;
+}
+/* Browsers each draw a menu their own way, so these are words with an arrow, as in .sort on the lists. */
+#filters select {
+  appearance: none;
+  field-sizing: content; /* as wide as what is chosen */
+  max-width: 100%;
+  height: 30px;
+  padding: 0 18px 0 0;
+  border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E")
+    right 2px center / 10px 6px no-repeat;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+#filters select:hover {
+  color: var(--color-link);
+}
+#filters .key {
+  flex-basis: 100%;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+#shown {
+  flex-basis: 100%;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #3b8beb;
+  vertical-align: 1px;
+}
+.modelled-dot {
+  width: 12px;
+  height: 12px;
+  background: #ff6a2b;
+  vertical-align: -1px;
+}
+.pale-dot {
+  background: #fff3d6;
+  box-shadow: 0 0 0 1px #6b6455;
+}
+.maplibregl-popup-content {
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  color: var(--color-text);
+}
+.maplibregl-popup-content b {
+  display: block;
+  margin-right: 20px; /* clear of the X */
+}
+.maplibregl-popup-close-button {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--color-muted);
+}
+.maplibregl-popup-close-button:hover {
+  background: none;
+  color: var(--color-text);
+}
+@media (pointer: coarse) {
+  .maplibregl-popup-close-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+.maplibregl-popup-content p {
+  margin: 4px 0 0;
+}
+.maplibregl-popup-content .muted {
+  color: var(--color-muted);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* What to show, in one row beside the zoom buttons. In a narrow window the tick boxes go under the menus. */
+#tools {
+  --size: 34px;
+  position: absolute;
+  z-index: 3; /* its lists open over the notice about the past */
+  right: calc(12px + var(--size) + 8px);
+  top: 12px;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  gap: 8px;
+  justify-content: flex-end;
+  max-width: calc(100vw - var(--w) - var(--size) - 32px);
+  font-size: 14px;
+  line-height: 1.3;
+}
+#options {
+  display: none;
+}
+#options,
+#toggles,
+#menus,
+.menu > div {
+  background: var(--color-bg);
+  border-radius: 6px;
+  box-shadow: 0 2px 10px var(--shade);
+}
+#toggles,
+#menus {
+  display: flex;
+}
+#toggles label {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: var(--size);
+  padding: 0 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#toggles input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-link);
+  cursor: inherit;
+}
+.menu {
+  position: relative;
+  flex: 1 1 auto;
+}
+.menu + .menu {
+  border-left: 1px solid var(--color-border);
+}
+.menu > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  height: var(--size);
+  padding: 0 9px 0 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.menu > button:hover,
+.menu > button[aria-expanded='true'],
+.menu > div button:hover {
+  background: var(--color-accent-bg);
+}
+.menu > button svg {
+  color: var(--color-muted);
+}
+/* A year that isn't this one is the colour of the notice about it. */
+.menu.past > button {
+  background: #ffe9a3;
+}
+.menu > div {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  min-width: 112px;
+  padding: 4px;
+}
+.menu + .menu > div {
+  left: auto;
+  right: 0;
+}
+.menu > div button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: var(--size);
+  padding: 0 10px;
+  border-radius: 4px;
+}
+.menu > div button span {
+  flex: 1;
+  padding-right: 14px;
+  text-align: left;
+}
+.menu > div button[aria-checked='true'] {
+  color: var(--color-link);
+  font-weight: 600;
+}
+.menu > div button[aria-checked='false'] svg:last-child {
+  visibility: hidden;
+}
+#caption {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--w) + 24px);
+  right: 24px;
+  bottom: 48px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: auto;
+  max-width: 620px;
+  background: var(--color-header-bg);
+  color: #fff;
+  padding: 12px 12px 12px 18px;
+  border-radius: 6px;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  box-shadow: 0 2px 14px var(--shade);
+}
+#caption p {
+  flex: 1;
+}
+#caption button {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-link);
+  font-weight: 600;
+}
+#hint {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--w) + 12px);
+  right: 12px;
+  bottom: 48px;
+  width: fit-content;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  color: var(--color-text);
+  padding-left: 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 2px 10px var(--shade);
+}
+#hint p {
+  padding: 6px 0;
+}
+#hint kbd {
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-panel-bg);
+}
+#hint button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  color: var(--color-muted);
+}
+#hint button:hover {
+  color: var(--color-text);
+}
+#caption:not([hidden]) ~ #hint {
+  display: none; /* they have the same place */
+}
+#attrib {
+  position: absolute;
+  z-index: 2;
+  right: 12px;
+  bottom: 8px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+#attrib a,
+#attrib button {
+  color: #fff;
+  text-decoration: underline;
+}
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: var(--text-base);
+  line-height: 1.1;
+  color: #fff;
+  padding: 8px 8px 15px;
+  will-change: transform;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s;
+  text-shadow:
+    0 0 3px #000,
+    0 0 3px #000,
+    0 1px 6px #000;
+}
+.lab.on {
+  opacity: 1;
+  visibility: visible;
+}
+.lab::after {
+  content: '';
+  position: absolute;
+  left: var(--along, 50%);
+  bottom: calc(var(--up, 0px) * -1);
+  width: 2px;
+  height: calc(12px + var(--up, 0px));
+  background: #fff;
+  box-shadow: 0 0 3px #000;
+}
+.lab.former {
+  color: #fff7e0;
+  font-weight: 500;
+}
+.lab.former i {
+  font-style: normal;
+}
+.lab.former small {
+  display: block;
+  font-size: var(--text-sm);
+  margin-top: 2px;
+}
+.lab.former::after {
+  background: repeating-linear-gradient(#fff7e0 0 3px, transparent 3px 6px);
+}
+.lab.past i {
+  display: none;
+}
+#past {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--w) + 12px);
+  right: 440px; /* the controls */
+  top: 12px;
+  width: fit-content;
+  margin: auto;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: #fff8e1;
+  color: var(--color-text);
+  border: 1px solid #e0b800;
+  padding: 6px 6px 6px 16px;
+  border-radius: 6px;
+  box-shadow: 0 2px 14px var(--shade);
+  line-height: 1.3;
+}
+#past button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background: var(--color-bg);
+  color: var(--color-link);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+.formerbox {
+  background: #fff8e1;
+  color: var(--color-text);
+  border: 1px solid #e0b800;
+  padding: 12px 14px;
+  border-radius: 6px;
+}
+.formerbox button {
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.lab.pin {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 0;
+  pointer-events: none;
+}
+.lab.pin::after {
+  display: none;
+}
+.lab.pin svg {
+  width: 30px;
+  fill: var(--color-header-bg);
+  stroke: #fff;
+  stroke-width: 2;
+  filter: drop-shadow(0 1px 3px #000);
+}
+.lab.sel {
+  color: #fff3a8;
+}
+.maplibregl-ctrl-top-right {
+  top: 12px;
+  right: 12px;
+}
+.maplibregl-ctrl-top-right .maplibregl-ctrl {
+  margin: 0;
+}
+.maplibregl-ctrl-group {
+  border-radius: 6px !important;
+  box-shadow: 0 2px 10px var(--shade) !important;
+}
+.maplibregl-ctrl-group button {
+  width: 34px !important;
+  height: 34px !important;
+}
+.maplibregl-ctrl-group .maplibregl-ctrl-compass .maplibregl-ctrl-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath d='m14.5 2.5 4 12h-8z' fill='%23c62828'/%3E%3Cpath d='m14.5 26.5 4-12h-8z' fill='%23767676'/%3E%3C/svg%3E") !important;
+}
+/* The band with the site's name is as wide as the panel, so that the map beside it is as tall as it can be. */
+@media (min-width: 761px) {
+  :root {
+    --band: 4rem;
+  }
+  body {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / var(--w) minmax(0, 1fr);
+  }
+  body > .opencommons-bar {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  #stage {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  body > header {
+    grid-area: 2 / 1;
+    align-self: start;
+    z-index: 4;
+  }
+  .header-inner {
+    height: var(--band);
+    min-height: 0;
+    padding-block: 0;
+  }
+  #panel {
+    top: var(--band);
+  }
+}
+/* The notice about the past goes under the controls where there isn't room beside them. */
+@media (max-width: 1240px) {
+  #past {
+    right: 58px;
+    top: 56px;
+  }
+}
+@media (max-width: 786px) {
+  #past {
+    top: 98px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --w: 0px;
+  }
+  #panel {
+    top: auto;
+    width: 100%;
+    height: 36%;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+    transition: height 0.25s;
+  }
+  #panel.up {
+    height: 88%;
+  }
+  #panel.down {
+    height: calc(72px + env(safe-area-inset-bottom));
+  }
+  #grip {
+    display: grid;
+    place-items: center;
+    height: 22px;
+    flex: none;
+    position: relative;
+    z-index: 1;
+  }
+  /* A finger can also take hold of it a little lower than it looks. */
+  #grip::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 -10px;
+  }
+  #grip span {
+    width: 44px;
+    height: 5px;
+    border-radius: 3px;
+    background: #8a8a8a;
+    font-size: 0;
+  }
+  /* One blue line: this site's name on the left, the menu of OpenCommons sites on the right. The list of sites opens under both. */
+  .opencommons-bar {
+    background: var(--color-header-bg);
+  }
+  .opencommons-bar-inner {
+    padding-block: 0;
+  }
+  .opencommons-bar-menu > summary {
+    width: fit-content;
+    margin-left: auto;
+    line-height: 40px;
+    font-weight: 500;
+  }
+  .opencommons-bar-menu ul,
+  .opencommons-bar-menu li.opencommons-bar-home {
+    border-color: rgb(255 255 255 / 0.3);
+  }
+  .opencommons-bar-menu ul {
+    margin-top: 0;
+  }
+  .opencommons-bar ~ header {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .header-inner {
+    height: 40px;
+    min-height: 0;
+    padding-block: 0;
+  }
+  .about {
+    padding: 2px 18px 0;
+  }
+  h1 {
+    font-size: 1.75rem;
+  }
+  .back {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+  #every section,
+  #lists section,
+  #nearby,
+  #detail .in {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  #tools {
+    --size: 40px;
+    right: calc(8px + var(--size) + 8px);
+    top: 8px;
+    flex-flow: column;
+    align-items: flex-end;
+  }
+  #options {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: var(--size);
+    padding: 0 10px 0 14px;
+    font-weight: 500;
+  }
+  #options svg {
+    color: var(--color-muted);
+  }
+  .open > #options svg {
+    transform: rotate(180deg);
+  }
+  #menus {
+    order: 1; /* above the tick boxes */
+  }
+  #toggles {
+    order: 2;
+  }
+  #toggles,
+  #menus {
+    width: 100%;
+  }
+  #tools:not(.open) > div {
+    display: none;
+  }
+  .menu > div button {
+    height: 44px;
+  }
+  .maplibregl-ctrl-top-right {
+    top: 8px;
+    right: 8px;
+  }
+  .maplibregl-ctrl-group button {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  #past {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    top: 56px;
+    padding-left: 12px;
+    gap: 10px;
+    justify-content: space-between;
+    font-size: var(--text-base);
+  }
+  .back.all {
+    min-height: 36px;
+  }
+  .tabs,
+  footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .kinds {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+  .kinds a {
+    line-height: 40px;
+  }
+  #filters {
+    padding: 4px 18px 0;
+    row-gap: 0;
+  }
+  #every .search {
+    margin-top: 8px;
+  }
+  #every .search button,
+  #every .search input,
+  #filters select {
+    height: 40px;
+    font-size: 16px; /* anything smaller makes an iPhone zoom in */
+  }
+  .btn,
+  #past button,
+  #caption button {
+    min-height: 40px;
+  }
+  #large .close {
+    width: 40px;
+    height: 40px;
+  }
+  #past .far {
+    display: none;
+  }
+  #panel.up ~ #past,
+  .open ~ #past {
+    display: none;
+  }
+  #panel.up ~ #tools,
+  #panel.up ~ #attrib,
+  #panel.up ~ #hint,
+  #panel.up ~ #caption {
+    display: none;
+  }
+  #caption {
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--sheet, 36%) + 34px);
+    font-size: var(--text-base);
+  }
+  #hint {
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--sheet, 36%) + 34px);
+  }
+  #hint button {
+    width: 40px;
+    height: 40px;
+  }
+  #attrib .far {
+    display: none;
+  }
+  #attrib {
+    right: 8px;
+    bottom: calc(var(--sheet, 36%) + 6px);
+    font-size: 12px;
+  }
+}
+/* On a phone, held either way, the words about a place push the loading bar off the screen, so it goes over the map. It is still in the
+   panel when that is pulled up over the map. */
+@media (max-width: 760px), (max-height: 500px) {
+  #panel:not(.up) #load {
+    position: fixed;
+    top: 40px; /* under the band with the site's name */
+    bottom: 0;
+    left: calc(var(--w) + 24px);
+    right: 24px;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 12px;
+    max-width: 340px;
+    height: fit-content;
+    margin: auto;
+    padding: 16px 18px 18px;
+    background: var(--color-bg);
+    border-radius: 6px;
+    box-shadow: 0 2px 14px var(--shade);
+    pointer-events: none; /* the map can be moved under it */
+  }
+  #panel:not(.up) .bar {
+    height: 12px;
+    border-radius: 6px;
+  }
+  #panel:not(.up) #loadtext {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+@media (max-width: 760px) {
+  #panel:not(.up) #load {
+    bottom: var(--sheet, 36%);
+  }
+}
+/* Two fingers do this on a phone. */
+@media (max-width: 760px) and (pointer: coarse) {
+  .maplibregl-ctrl-zoom-in,
+  .maplibregl-ctrl-zoom-out {
+    display: none !important;
+  }
+  .maplibregl-ctrl-group .maplibregl-ctrl-compass {
+    border-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* The arrow on a link that opens a new window. */
+.new-window {
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.3em;
+  vertical-align: -0.05em;
+  flex: none;
+}

@@ -1,6 +1,6 @@
 # Making a place, from start to finish
 
-This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request. **It is better to be complete than quick**: nobody is waiting, so don't leave something out or send it half right to save time. Do [Before you start](../AGENTS.md#before-you-start) and [Set up](../AGENTS.md#set-up) first.
+This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request. **It is better to be complete than quick**: nobody is waiting, so don't send something half right to save time. Save it by [not making the place bigger than it needs to be](#how-big-a-place-is). Do [Before you start](../AGENTS.md#before-you-start) and [Set up](../AGENTS.md#set-up) first, and read [the lessons](lessons.md) from other places.
 
 ## Two versions
 
@@ -15,13 +15,38 @@ This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](.
 
 **Never call a basic version finished.** A ruin, a stone circle or a cross isn't in it at all, because maps and surveys don't show them as buildings.
 
+## How big a place is
+
+Large areas and long lists of buildings are what make a place slow and expensive to make, so choose both with care. This is for new places. Those already on the map stay as they are.
+
+**The area is a judgement.** Take in the surroundings that add to the setting of the place itself. Anything beyond them is wasteful. For each side, ask what a visitor would miss if the map stopped sooner: if the answer is nothing, stop there.
+
+- **What adds to it**: the ground that explains why the place is there, such as the gorge under a bridge or the moat and the slope below a castle, the way in, the streets or fields right beside it, and what fills the view from it close by.
+- **What doesn't**: the rest of the town, housing estates, farmland that looks the same in every direction, and other places on our list that happen to be near. Those wait for their own turn. If one is inside the area anyway, leave it as `basic` made it, unless it is one of the things you draw.
+- **Examples, not limits**: Clifton Suspension Bridge is 800 metres across, which holds the bridge, the gorge and the nearest streets. Conwy Castle is 1.9 kilometres, with the whole town and four other places on our list, and a new place like it should be much smaller. An estate or an island needs more, because the place itself is large.
+
+**Draw up to six things by hand**, the ones people come for most. What stands round a thing, such as its railing, steps, sign or wall, is part of it and doesn't count separately. Draw more only if people come to see more, as at a large castle or estate.
+
+Say in the place's issue, before you begin, how far you'll go and why, and what you'll draw. The person you work for can ask for more. **None of this limits photographs**: [use plenty](#3-choose-the-photographs).
+
+## Work in passes
+
+An agent reads its whole conversation again at every step, so one long conversation is slow and expensive. For a small place, split the work, and start each pass fresh with a note of one page that the pass before it wrote:
+
+1. **Set up**: the basic version, the photographs, and `survey` to see that the main building stands in the right place.
+2. **Draw** everything on the list, from the photographs and the survey.
+3. **List the faults**, once, without correcting any. This is the pass that is worth a stronger model. `views` makes its pictures.
+4. **Correct them**, take the pictures and write the description of the pull request.
+
+In [Claude Code](https://code.claude.com), `/make-place <slug>` does all of this, and stops before anything is public. Its steps are in [.claude/skills/make-place/SKILL.md](../.claude/skills/make-place/SKILL.md), and its helpers in [.claude/agents](../.claude/agents). With another agent, give it those files to follow. It reads the pictures itself, with one reader instead of the several in [step 6](#6-set-it-beside-its-photographs), so look at them yourself before you say yes.
+
 ## 1. Find out what is there
 
 1. Read the place's line in `data/places.geojson`, its entry in the official list, and its organisation's page if you can open it.
-2. Write down **what people come to see**. Draw all of it, however long that takes, and leave everything else as `basic` made it. A small place has one thing and most have three to six. A castle or a great estate can have thirty. With each, list what stands round it, such as a railing, steps, a sign or a wall. At a small place those are half of what a visitor sees.
+2. Write down **what people come to see**. Choose [up to six things](#how-big-a-place-is), the ones people come for most, and leave everything else as `basic` made it. A small place has one. With each, list what stands round it, such as a railing, steps, a sign or a wall. At a small place those are half of what a visitor sees.
 3. Look for somebody who measured it long ago. The [Royal Commissions' inventories](sources.md#old-surveys), county by county, often give the height, the thickness and the date of each part, and what the carving was before it wore away.
 4. For each, note its OpenStreetMap id, its list number, which open photographs show it and from which sides, and whether the survey covers it.
-5. Correct the place's line first if it is wrong or an id is missing. Its `wikidata` id matters most, because `photos` uses it to find pictures that nobody gave a position. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
+5. Correct the place's line first if it is wrong or an id is missing. Its Wikidata id, in `identifiers`, matters most, because `photos` uses it to find pictures that nobody gave a position. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
 
 **Stop and ask** the person you work for, or in the place's issue, if the pin is somewhere else than the place, if sources disagree about what stands there today, or if there is no open photograph of the main thing.
 
@@ -33,8 +58,8 @@ python3 -m pipeline landscape <slug> --no-photos
 python3 -m pipeline map <slug>
 ```
 
-- `--across` is what a visitor would walk round, with some fields or streets around it. 400 is enough for a cross or a chapel, 600 to 1000 for a castle or an abbey, and 1500 to 3000 for an estate.
-- **Take in the town or village beside it.** If a place stands in one or next to one, make `--across` wide enough to hold it, with its ordinary buildings as `basic` measures them. A castle over an empty field looks wrong when a visitor knows that there is a town there. In a place with more than 500 measured buildings, those outside the `core` are drawn plainly by themselves, so keep the core to what people come for.
+- `--across` is what a visitor would walk round, with some fields or streets around it. 400 is enough for a cross or a chapel, 600 to 800 for most castles and abbeys, and 1500 to 3000 for an estate. [Judge it for each place](#how-big-a-place-is), rather than leaving it at the 800 that you get without `--across`.
+- **Keep the streets beside it.** If a place stands in a town or village or next to one, see that the area holds the nearest streets, with their ordinary buildings as `basic` measures them. A castle over an empty field looks wrong when a visitor knows that there is a town there. The rest of the town stays out, unless it adds to the place. In a place with more than 500 measured houses, or a few dozen office blocks, those outside the `core` are drawn plainly by themselves, so keep the core to what people come for.
 - To run `basic` again, leave out `--across`. The area is in `place.json` by then, even if the first try stopped part of the way, such as when no OpenStreetMap server answered.
 - `--roof` can be `slate`, `roof_tiles`, `thatch` or `lead`, and `--walls` can be `brick`, `stone`, `granite`, `plaster` or `wood`.
 - Look at the map before you draw anything. See that the ground isn't stepped or torn, that the trees are where the pictures show them, and that streams and roads lie on the ground.
@@ -53,9 +78,13 @@ python3 -m pipeline photos <slug>
 python3 -m pipeline landscape <slug> photos
 ```
 
+**Start with ours.** `photos` takes those that openheritage.uk has of the place already, which arrive at once, and asks Wikimedia Commons only for what is missing. So run it before you search for any yourself.
+
+**Use plenty of photographs.** They show what the survey can't, and visitors see them on the place's page. `photos` chooses 12, or 40 for a well-known place. That is a start and not a limit: if there are more good ones, ask for more with [`photos.most`](../AGENTS.md#choose-photographs) in `place.json`. What you draw needs them most, from every side and close up.
+
 Look at every one. Titles are often wrong. Take out those of somewhere else, those that show people closely, and those that say nothing, with `--without <id>`. Never run this for two places at the same time, because Wikimedia Commons refuses quick requests.
 
-It can take an hour, so start it as soon as the photographs are chosen, and carry on. The map opens without them. Until they are here, draw a first version from the survey and from what has been written, but no windows, doors or carving. Those are nearly always wrong before you see a photograph.
+Those from Wikimedia can take an hour, so start it as soon as the photographs are chosen, and carry on. The map opens without them. Until they are here, draw a first version from the survey and from what has been written, but no windows, doors or carving. Those are nearly always wrong before you see a photograph.
 
 If somebody else is getting the photographs for you, put `--no-photos` after every `landscape` that you run. Without it, `landscape` asks Wikimedia for any that aren't here. Copy those that arrive into `build/<slug>/photos/`.
 
@@ -69,13 +98,21 @@ For each thing on your list, with the most important first:
 4. **Preview it**, and hold it beside two photographs from different sides. For at least one, compare it from where the photographer stood. `python3 -m pipeline review` sets the two side by side, for photographs that are in the building's `photos` and have a position in `photos.csv`. That shows whether it faces the right way. The survey can't, because a symmetrical building turned half round looks the same from above.
 5. **Compare it**: `python3 -m pipeline compare <slug> <name>` sets it against the laser survey from above, and says where it is wrong.
 6. **Correct it** until nothing that a photograph shows is plainly wrong. Admitting a fault doesn't excuse it. `evidence` is for what no photograph or source can tell you, and that is a guess.
+7. **Link to what you used** in `how`, such as the photograph that each side was drawn from. [AGENTS.md](../AGENTS.md#5-say-how-you-know) says how.
 
 Draw no more than the photographs show. A plain wall is better than windows that you made up.
 
 - The ground on the map is a height every 2 metres, so a mound or a step that is smaller than about 5 metres across nearly disappears. Make it a part of the shape that stands on it.
 - For walls and roofs that matter, fit your sizes to the laser points themselves. They are in `build/downloads/<slug>/laser/`, and `laspy` reads them.
 - `carved-stone` and `carved-red-sandstone` have no joints. Use them for a cross, a font or anything else cut from one block.
-- The position that a photograph gives can be 10 metres out. Don't move the camera by eye until the picture looks right, because that hides mistakes in the model. Find about ten points in the photograph that you know from the survey, such as the corners of a tower, and work out from them where the camera stood, which way it looked and how wide its lens was. If one point is far off when the rest fit, that is what's wrong. At Holy Trinity, this showed a gateway that was turned by 9 degrees.
+- The position that a photograph gives can be 10 metres out. Don't move the camera by eye until the picture looks right, because that hides mistakes in the model. Find about ten points in the photograph that you know from the survey, such as the corners of a tower, and let `python3 -m pipeline stood <place> <building> <photo> <file>` work out from them where the camera stood, which way it looked and how wide its lens was. The file is a .csv like this, with a line for each point. `x`, `y` and `z` are metres in the building's own shape file, and `across` and `down` are pixels from the top left of the photograph in `build/<place>/photos/`:
+
+  ```csv
+  x,y,z,across,down
+  -10.1,-2.6,15.6,127,31
+  ```
+
+  Choose points that are spread over the picture, at different heights and distances. If the position is give or take more than about 3 metres, add points that are much nearer or further away than the rest, because a long lens far away and a short one close by see nearly the same wall. If one point is far off when the rest fit, that is what's wrong, or you have read it wrongly. At Holy Trinity, this showed a gateway that was turned by 9 degrees. `--numbers` leaves out the picture, for while you put the points right. Put the position that it gives in `photos.csv`, so that `beside` stands there too.
 
 If you need a material, a part or a format that doesn't exist, make it in a pull request of its own, and wait for it. That goes for a colour too, if the thing would look wrong at first sight without it.
 
@@ -136,13 +173,14 @@ Every one of these has to be true:
 - [ ] `python3 -m pipeline tidy` changes nothing, and `python3 -m pipeline check <slug> --online` says everything is fine.
 - [ ] `python3 -m pipeline compare <slug>` has no ✗, or the pull request says why the survey is wrong, such as a tree over the roof or a building that is newer than the survey.
 - [ ] You have read `build/review/report.html`, which `python3 -m pipeline review` makes, and nothing in it surprises you. It sets each model beside its photographs, and is what the reviewer gets.
+- [ ] Everything inside the area [adds to the setting of the place](#how-big-a-place-is), and the pull request says why it is that size. If more than six things are drawn by hand, it says why.
 - [ ] Everything on the list from step 1 is on the map, or the pull request says why it isn't.
 - [ ] The last fresh reader of [the pictures beside the photographs](#6-set-it-beside-its-photographs) found no plain fault in anything that people come to see. A thing with no open photograph has its `details` called a guess.
 - [ ] The last fresh reader of [the pictures of the whole place](#7-look-at-the-whole-place) found no plain fault in the ground, the water, the coast or the edges.
 - [ ] Every building that was drawn faces the right way, seen on the map from where a photographer stood.
 - [ ] Nothing is called `measured` that no survey covers.
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
-- [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`. A very small thing can still come out too small to see: then give it a nearer `view` in the guide.
+- [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/public/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`. A very small thing can still come out too small to see: then give it a nearer `view` in the guide.
 - [ ] The pull request shows a screenshot of the whole place and one of each building that was drawn, from `python3 -m pipeline screenshots <slug>`, as they are now. You looked at every one.
 - [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
@@ -152,7 +190,7 @@ Every one of these has to be true:
 
 **If you changed anything that places share**, such as a material, a shape or the code of the map, send that first in a pull request of its own, and [look at every place on the public map](../AGENTS.md#change-something-shared) with it. A line about grass, written for one place, once stopped the buildings from being drawn in all of them.
 
-Open one pull request with the place's name. Show [a screenshot of the whole place and one of each building](../AGENTS.md#open-the-pull-request), so that somebody can judge it without building it. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
+Open one pull request with the place's name. Show [a screenshot of the whole place and one of each building](../AGENTS.md#open-the-pull-request), so that somebody can judge it without building it. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better. If something you learnt could help at another place, [add it to the lessons](lessons.md#add-what-you-learn) in the same pull request.
 
 [Open the pull request](../AGENTS.md#open-the-pull-request) says how to send it from a fork, and what happens then. Merging publishes it, with its ground, trees and photographs, in about 15 minutes. Then look at the public page, and run `around <slug> --live`.
 

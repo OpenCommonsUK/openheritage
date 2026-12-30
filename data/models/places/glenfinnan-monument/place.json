@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [190600, 780600],
+  "extent": [188000, 777400, 193600, 784200],
+  "core": [189600, 779900, 191200, 781600],
+  "crags": "schist",
+  "bridges": [{"osm": "w23587235", "height": 43.6}],
+  "sun": {"azimuth": 125, "altitude": 46},
+  "materials": {"walls": "plaster", "roof": "slate"},
+  "view": {"center": [-5.436944, 56.869167], "zoom": 15.6, "pitch": 60, "bearing": -20},
+  "sentinel": {
+    "spring": "S2A_30VUJ_20230530_0_L2A",
+    "summer": "S2C_30VUJ_20250817_0_L2A",
+    "autumn": "S2B_30VUJ_20261105_0_L2A",
+    "winter": "S2B_30VUJ_20251230_1_L2A"
+  },
+  "water": ["r153597", "r12554757", "w672378091", "w672378093", "w673726945", "w673726946", "w424243308", "w76257819", "w1453154718"],
+  "planting": [
+    {"osm": ["w96769252", "w23587283", "w1388567370"], "within": 3000, "plant": "silver-birch", "taller_than": 4},
+    {"osm": ["w60120402"], "plant": "spruce", "taller_than": 3},
+    {"osm": ["w927868130", "w684022434", "w684022433", "w684022432"], "within": 200, "plant": "spruce", "taller_than": 3},
+    {"osm": ["w76671615"], "within": 260, "plant": "spruce", "taller_than": 3},
+    {"osm": ["w927835641", "w76671594"], "within": 180, "plant": "spruce", "taller_than": 3},
+    {"osm": ["w928783907"], "within": 450, "plant": "spruce", "taller_than": 3}
+  ],
+  "walks": [
+    {"id": "viaduct-trail", "name": "Glenfinnan Viaduct Trail", "osm": "r20040920"},
+    {"id": "pinewood-trail", "name": "Pinewood Trail", "osm": "r9679526"},
+    {"id": "dragonfly-trail", "name": "Dragonfly Trail", "osm": "r9679527"}
+  ],
+  "guide": [
+    "loch-shiel",
+    "raising-of-the-standard",
+    "river-finnan",
+    "beinn-an-tuim",
+    "fraoch-bheinn",
+    "woods",
+    "monument",
+    "viaduct",
+    "visitor-centre",
+    "church",
+    "war-memorial",
+    "station",
+    "station-platforms",
+    "water-tank",
+    "signal-box",
+    "dining-car",
+    "sleeping-car",
+    "glenfinnan-house",
+    "glenfinnan-house-lawn",
+    "jetty",
+    "river-finnan-bridge",
+    "dragonfly-boardwalk",
+    "princes-house"
+  ],
+  "photos": {"most": 47}
+}

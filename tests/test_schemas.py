@@ -11,15 +11,22 @@ from pipeline.schema import SCHEMAS, load, problems
 FOLLOWS = {
     "/places.geojson": "places",
     "/organisations.json": "organisations",
+    "/plants.json": "plants",
+    "/contributors.json": "contributors",
     "/sources.json": "sources",
     "/nation/wales.json": "nation",
     "/nation/northern-ireland.json": "nation",
     "/organisation/cadw.json": "organisation",
     "/organisation/national-trust.json": "organisation",
+    "/tags.json": "tags",
+    "/tag/castle.json": "tag",
     "/search.json?q=castle": "search",
     "/search.json?q=castle&page=2": "search",
+    "/search.json?q=former+clumber": "search",
+    "/search.json?q=walk+near+clumber+park": "search",
     "/search.json": "search",
     "/place/chirk-castle.json": "place",  # it has no model, so the Worker makes this one
+    "/place/avebury.json": "place",  # and this one has photographs
     f"/{HERE}.json": "place",
     f"/{HERE}/chapel.json": "feature",
     f"/{HERE}/former-clumber-house.json": "feature",
@@ -30,6 +37,7 @@ FOLLOWS = {
     f"/{HERE}/guide.geojson": "features",
     f"/{HERE}/credits.json": "credits",
     f"/{HERE}/sources.json": "credits",
+    f"/{HERE}/history.json": "history",
 }
 
 
@@ -51,6 +59,9 @@ def test_every_answer_follows_the_schema_it_links_to(answers, path):
 def test_the_answers_are_not_empty(answers):
     assert len(answers["/search.json?q=castle"]["body"]["results"]) == 100
     assert answers["/search.json?q=castle&page=2"]["body"]["results"]
+    assert answers["/search.json?q=former+clumber"]["body"]["things"]
+    assert answers["/search.json?q=walk+near+clumber+park"]["body"]["near"]["name"] == "Clumber Park"
+    assert answers["/place/avebury.json"]["body"]["photos"]
     assert answers["/organisation/cadw.json"]["body"]["places"] and answers["/sources.json"]["body"]["sources"]
 
 
@@ -68,4 +79,14 @@ def test_every_schema_is_at_the_address_it_gives_as_its_own(answers):
 
 def test_every_fact_about_a_place_is_in_the_published_schema():
     facts = load("places")["properties"]["features"]["items"]["properties"]["properties"]["properties"]
-    assert set(facts) | {"operator"} == set(load("published-common")["$defs"]["place_facts"]["properties"])
+    assert set(facts) | {"operator", "model_in"} == set(load("published-common")["$defs"]["place_facts"]["properties"])
+
+
+def test_a_search_finds_everything_in_a_place_that_has_an_address(published, answers):
+    """What the search is told comes straight from git, so it has to be the same as what is built."""
+    body = answers[f"/{HERE}.json"]["body"]
+    ids = [thing["url"].split(f"{HERE}/")[1] for thing in body["things"] + body["walks"]]
+    listed = published["things.json"]["clumber-park"]
+    assert sorted(thing["id"] for thing in listed) == sorted(ids)
+    assert next(t for t in listed if t["id"] == "former-clumber-house")["former"] == "Demolished in 1938"
+    assert next(t for t in listed if t["id"] == "chapel")["architect"] == "George Frederick Bodley"

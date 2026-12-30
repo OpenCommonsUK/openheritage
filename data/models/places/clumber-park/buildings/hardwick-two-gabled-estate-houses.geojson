@@ -10,7 +10,7 @@
     "building": "residential",
     "ele": 41.9,
     "description": "Brick estate houses with a gable at each end of the front and a covered way in between.",
-    "how": "Walls and roofs come from the laser survey. The front is drawn from a photograph taken from across the green, so its small details are approximate. The sides and the back are a guess.",
+    "how": "Walls and roofs come from the laser survey. The front is drawn from [a photograph taken from across the green](commons-107804718), so its small details are approximate. The sides and the back are a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

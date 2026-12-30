@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-fire-station",
+  "geometry": {"type": "Point", "coordinates": [-1.6346071, 59.5243446]},
+  "properties": {
+    "name": "Fire Station",
+    "group": "Buildings",
+    "osm": "w191048481",
+    "description": "The island's fire station, a green shed with room for one engine.",
+    "how": "The outline is from OpenStreetMap, and its green cladding and doors are from [a photograph of its front](commons-129477935).",
+    "photos": ["commons-129477935", "commons-157619242"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 55.6,
+    "view": {"center": [-1.6346071, 59.5243446], "zoom": 19, "pitch": 64, "bearing": 215}
+  },
+  "model": {"file": "fair-isle-fire-station.scad", "turn": 56.4}
+}

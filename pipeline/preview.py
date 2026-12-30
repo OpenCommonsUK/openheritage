@@ -13,10 +13,11 @@ import numpy as np
 
 from .build import BUILD, notice
 from .gltf import write_glb
+from .markdown import as_html
 from .place import PLACES, ROOT, Place, places
 from .scene import Scene
 
-SITE = ROOT / "site"
+SITE = ROOT / "site" / "public"
 PREVIEWS = BUILD / "preview"
 AROUND = 40  # metres
 EXAMPLES = 3  # buildings to show for each changed shared thing
@@ -50,8 +51,8 @@ def preview(place, building, parts=None, seen_from=()):
     tags = building.tags
     page = {
         "name": tags["name"],
-        "how": tags["how"],
-        "guessed": building.guessed,
+        "how": as_html(place, tags["how"]),
+        "guessed": [as_html(place, guess) for guess in building.guessed],
         "show": main,
         "ground": tags["ele"],
         "bearing": tags.get("view", {}).get("bearing", 0),

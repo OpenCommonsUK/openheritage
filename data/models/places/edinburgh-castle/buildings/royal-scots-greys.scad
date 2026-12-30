@@ -75,4 +75,4 @@ material("cut-rock") for (c = [0 : 2]) {
   }
 }
 material(WALL) box([-1.75, -0.8, -1.2], [1.75, 0.8, 0.7]);
-material("bronze") { box([-1.8, -0.6, -0.8], [1.8, 0.6, 0.4]); translate([0, 0, 1.92]) scale(1.75) { rider(); translate([0, 0, 2.39]) { translate([0, 0.03, 0.14]) scale([0.95, 1, 1.35]) sphere(r = 0.165, $fn = 20); }; bar([0.12, -0.35, 1.75], [0.35, -0.3, 1.3], 0.05); } }
+material("brown-bronze") { box([-1.8, -0.6, -0.8], [1.8, 0.6, 0.4]); translate([0, 0, 1.92]) scale(1.75) { rider(); translate([0, 0, 2.39]) { translate([0, 0.03, 0.14]) scale([0.95, 1, 1.35]) sphere(r = 0.165, $fn = 20); }; bar([0.12, -0.35, 1.75], [0.35, -0.3, 1.3], 0.05); } }

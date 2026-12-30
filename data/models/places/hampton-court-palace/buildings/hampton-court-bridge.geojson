@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hampton-court-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.34246692, 51.40369748]},
+  "properties": {
+    "name": "Hampton Court Bridge",
+    "group": "Buildings",
+    "osm": "w583428253;w359835910;w359835911;w359835913",
+    "listing": ["NHLE 1358100"],
+    "start_date": "1930/1933",
+    "architect": "Edwin Lutyens",
+    "bridge": "yes",
+    "ele": 4.4,
+    "description": "The road to East Molesey crosses the Thames on three wide arches of concrete, faced with red brick and Portland stone to go with the palace. W. P. Robinson engineered it and Edwin Lutyens designed how it looks, with a broad platform at each corner. It opened in 1933 and is the fourth bridge here.",
+    "how": "From the [laser survey](environment-agency-lidar): the line, the width and the rise of the deck. From a photograph: [the arches, the piers, the parapet and the lamps](commons-54149137).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "wikipedia"], "note": "The number of lamps, and the ends of the bridge"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.34251343, 51.40367456], "zoom": 17.6, "pitch": 66, "bearing": 70},
+    "photos": ["commons-54149137"]
+  },
+  "model": {"file": "hampton-court-bridge.scad", "turn": 66.8}
+}

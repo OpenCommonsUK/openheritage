@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "town-walls-quay",
+  "geometry": {"type": "Point", "coordinates": [-3.82631734, 53.280804]},
+  "properties": {
+    "name": "Town walls along the quay",
+    "group": "Buildings",
+    "osm": "w240020711",
+    "listing": ["Cadw 3233"],
+    "historic": "citywalls",
+    "ele": 10,
+    "description": "This side of the wall faces the river and has houses built against it. At its north end an arch, Porth yr Aden, crosses the road, and a spur of wall ran on into the water to protect the quay.",
+    "how": "The line of the wall is from [OpenStreetMap](openstreetmap). The heights and the towers are measured from the [laser survey](welsh-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "Where the slits are, and the sizes of the arches", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.828126, 53.282167], "zoom": 17.7, "pitch": 66, "bearing": 215},
+    "photos": ["commons-14221275", "commons-156581909"]
+  },
+  "model": {"file": "town-walls-quay.scad", "turn": 0}
+}

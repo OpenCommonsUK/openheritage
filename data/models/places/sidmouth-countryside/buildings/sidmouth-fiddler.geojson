@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sidmouth-fiddler",
+  "geometry": {"type": "Point", "coordinates": [-3.24620124, 50.67570148]},
+  "properties": {
+    "name": "Sidmouth Fiddler",
+    "group": "Buildings",
+    "ele": 18.45,
+    "description": "A bronze fiddler in a top hat plays on the terrace between the shelters, with carved stone planters beside him.",
+    "how": "Drawn from photographs of the [statue](commons-164790456) and the [planters](commons-55087004), with the height of a man as the scale. OpenStreetMap has it a few metres further east.",
+    "evidence": {
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "From photographs that show it in front of the low wall between the shelters"
+      },
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From photographs"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From photographs"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The folds of the clothes, and the flowers in the planters"}
+    },
+    "photos": ["commons-164790456", "commons-133144678", "commons-55087004"],
+    "view": {"center": [-3.24620124, 50.67570148], "zoom": 21, "pitch": 65, "bearing": 300}
+  },
+  "model": {"file": "sidmouth-fiddler.scad", "turn": 13.7}
+}

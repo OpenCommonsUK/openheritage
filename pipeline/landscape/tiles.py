@@ -8,6 +8,7 @@ import json
 import math
 import shutil
 from concurrent.futures import ThreadPoolExecutor
+from itertools import pairwise
 
 import numpy as np
 import rasterio
@@ -16,20 +17,26 @@ from rasterio.transform import from_bounds, from_origin
 from rasterio.warp import Resampling, reproject
 from scipy import ndimage
 from shapely import transform
+from shapely.geometry import box as rectangle
 from shapely.geometry import shape
 
+from ..geo import IRISH
 from ..outline import outline
 from ..shapes import Problem
-from . import COUNTRY, cliffs, country, gardens, jumps, rocks
+from . import COUNTRY, cliffs, country, gardens, jumps, laser, roads, rocks
 from .grids import as_bytes, burn, colour, grown, sample, shape_of
-from .ground import natural_colour
-from .mercator import EDGE, TILE, from_mercator, tiles_over, to_mercator
+from .ground import natural_colour, town
+from .mercator import EDGE, TILE, from_mercator, tiles_over
 from .osm import Osm
 from .satellite import AROUND, FAR, NEAR, SEASONS
 
 # How steeply the ground is taken to fall away under the sea, and the most it falls in metres. A shallower bed shows through
 # the water from far away, as a dotted line where two tiles of ground meet.
 SEABED = 0.02, 15
+BANK = 3  # metres from a retaining wall in which a survey smooths the ground into a bank
+STEP = 1.2  # metres from one side of a retaining wall to the other that make it worth drawing sharply
+PASSAGE = 3, 40  # metres to each side of the middle of a way through a building, and the longest that is drawn level
+DEEP = 1.6  # metres from the water to the bed that is drawn under it
 UNDER_ROCKS = 0.5  # metres that the ground is kept below the lowest stones
 UNDER = 15  # from the next zoom the trees are drawn, so this one is cut twice
 LAKE = "#46575d"  # water around the place, close to how the map draws the water inside it, seen at a slant
@@ -40,6 +47,7 @@ WAVES = 3  # metres above the sea that only land can be
 UNSURE = 400  # metres either side of the coast in the coarse heights within which the satellite says what is sea
 OFFSHORE = 120  # metres from the shore over which the sea in a picture gives way to the painted sea of the whole country
 CLEAR = 120  # how much greener than the open sea, less its red light, shallow water over sand is
+SHORE = 200  # metres from the shore within which the picture of the country is part sea, as its cells are that large
 SCENE_EDGE = 1000  # metres inside the edge of a satellite scene over which it fades
 PASS = 160  # degrees round from north that the sun is when the satellite passes, late in the morning
 SHADY = 10, 24  # degrees up to the skyline on that side at which ground is often in shade, and only blue sky lights it
@@ -55,7 +63,7 @@ def run(job):
     _seasons(job, osm, painted)
     _heights(job, sea)
     _no_jumps(job)
-    cutter = Cutter(job, osm, painted)
+    cutter = Cutter(job, osm, painted, sea)
     folder = job.out / "tiles"
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir()
@@ -76,6 +84,8 @@ def run(job):
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(write, sheets.items()))
     names = sorted(f"{name[0]}/{x}_{y}" for name, tiles in sheets.items() for _, x, y, _ in tiles)
+    if roads.write(job, osm):
+        names.append("roads")  # which tells the map that there is a roads.json too
     (job.out / "tiles.json").write_text(json.dumps(names), encoding="utf-8")
     print(f"  {len(names)} tiles in {len(sheets)} files")
 
@@ -94,6 +104,8 @@ def listing(job):
     tiles = [(*tile, False) for tile in found]
     tiles += [(*tile, True) for tile in tiles_over(job.grid, job.extent, UNDER) + tiles_over(job.grid, job.core, 16)]
     closest = {tile for garden in gardens.of(job.place) for tile in tiles_over(job.grid, garden.reach(), 17)}
+    if job.place.ground_photo:
+        closest |= {tile for zoom in (17, 18) for tile in tiles_over(job.grid, job.settings["ground_photo"]["box"], zoom)}
     return tiles + [(*tile, True) for tile in sorted(closest)]
 
 
@@ -173,10 +185,21 @@ def lakes(colours):
     return ndimage.gaussian_filter(water.astype("f4"), 0.6)
 
 
+def likeness(wanted, picture, land):
+    """What to multiply each colour of a picture by to make it like another one, going by the land in both.
+
+    The two have seas of quite different colours. If those counted, a place that is mostly sea would turn the country red.
+    """
+    inland = ndimage.binary_erosion(land, iterations=SHORE // FAR, border_value=1)
+    if not inland.any():
+        return np.ones(3, "f4")
+    return (wanted[:, inland].mean(1) / picture[:, inland].mean(1)) ** 0.92
+
+
 class Cutter:
     """Holds every picture that tiles are cut from. Each one fades into the coarser one around it."""
 
-    def __init__(self, job, osm, painted):
+    def __init__(self, job, osm, painted, sea):
         self.grid, self.extent, self.core = job.grid, job.extent, job.core
         self.around, self.painted = grown(job.extent, AROUND), painted
         self.ground, self.fine_ground = (np.load(job.work / f"{n}-ground.npy", mmap_mode="r") for n in ("whole", "core"))
@@ -185,8 +208,10 @@ class Cutter:
             for name, box, size in (("whole", job.extent, 1), ("core", job.core, 0.5))
         )
         self.surroundings = self._surroundings(np.load(job.downloads / "satellite.npz"), job, osm)
-        self.country = self._country(np.load(COUNTRY / "country.npz")["picture"])
+        self.country = self._country(np.load(COUNTRY / "country.npz")["picture"], sea)
         self.rock, self.stone = cliffs.beyond(job)[1:] if cliffs.of(job.place) else (None, None)
+        self.photo = np.load(job.work / "ground-photo.npy", mmap_mode="r") if job.place.ground_photo else None
+        self.photo_box = job.settings["ground_photo"]["box"] if job.place.ground_photo else None
         self.gardens = [(g, np.load(job.work / f"garden-{g.name}.npz")) for g in gardens.of(job.place)]
         self.gardens = [(garden, file["picture"], file["shown"]) for garden, file in self.gardens]
 
@@ -206,15 +231,12 @@ class Cutter:
             layer[:] = (layer - mine.mean()) / mine.std() * theirs.std() * 0.95 + theirs.mean()
         return as_bytes(wide * (1 - water) + colour(LAKE) * water)
 
-    def _country(self, picture):
+    def _country(self, picture, sea):
         """The whole country in the same colours as the surroundings, fading into open sea at its edges and at France."""
         picture = picture.astype("f4") / 255
         _, rows, columns = picture.shape
-        west, south, east, north = self.around
-        corners = to_mercator(self.grid, [(west, south), (east, north)])
-        left, right = ((corners[:, 0] - country.BOX[0]) / country.SIZE).astype(int)
-        bottom, top = ((country.BOX[3] - corners[:, 1]) / country.SIZE).astype(int)
-        gain = (self.surroundings.mean((1, 2)) / 255 / picture[:, top:bottom, left:right].mean((1, 2))) ** 0.92
+        same = np.stack([_from_country(layer, self.grid, self.around, FAR) for layer in picture])
+        gain = likeness(self.surroundings / 255, same, ~sea & (self.seen > 0.5))
         land = ndimage.gaussian_filter(((picture[1] > picture[2] * 0.98) & (picture.mean(0) > 0.2)).astype("f4"), 1.2)
         picture *= 1 + (gain[:, None, None] - 1) * ndimage.maximum_filter(land, 3)
         y, x = np.arange(rows)[:, None], np.arange(columns)[None]
@@ -248,6 +270,8 @@ class Cutter:
         if under:  # a little more light on the woodland floor
             dark = (1 - picture.mean(0) / 255 / 0.3).clip(0, 1) * 0.085 * 255
             picture = picture + dark * np.array([1.05, 1.0, 0.72], "f4")[:, None, None]
+        if self.photo is not None and zoom >= 14:
+            picture = _over_photo(picture, self.photo, self.photo_box, east_of, north_of, metres)
         if zoom >= 14:
             for garden in self.gardens:
                 picture = _garden(picture, *garden, east_of, north_of, metres)
@@ -290,6 +314,21 @@ def _over(picture, layer, box, size, fade, x, y, metres, land):
         return picture
     corner = (box[0] + left * size, 0, 0, box[3] - top * size)
     return picture * (1 - shown) + sample(_averaged(part, step), corner, size, x, y) * shown
+
+
+def _over_photo(picture, photo, box, x, y, metres):
+    """A place's own sharp picture of the ground, laid over the rest."""
+    size = (box[2] - box[0]) / photo.shape[2]
+    step = max(1, round(metres / size))
+    top, bottom = (max(0, int((box[3] - v) / size + e * 3 * step)) for v, e in ((y.max(), -1), (y.min(), 1)))
+    left, right = (max(0, int((v - box[0]) / size + e * 3 * step)) for v, e in ((x.min(), -1), (x.max(), 1)))
+    part = photo[:, top:bottom, left:right]
+    if min(part.shape[1:]) < 2:
+        return picture
+    inside = (x > box[0]) & (x < box[2]) & (y > box[1]) & (y < box[3])
+    *layers, shown = sample(_averaged(part, step), (box[0] + left * size, 0, 0, box[3] - top * size), size, x, y)
+    shown = np.where(inside, shown, 0) / 255
+    return picture * (1 - shown) + np.stack(layers) * shown
 
 
 def _garden(picture, garden, painted, shown, x, y, metres):
@@ -372,6 +411,7 @@ def _seasons(job, osm, painted):
         lake = burn([shape.buffer(12) for shape in water], job.extent, 10) > 0
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 10)[5::10, 5::10]
     sunny = 1 - ((skyline(ground, 10) - SHADY[0]) / (SHADY[1] - SHADY[0])).clip(0, 1)
+    sunny *= 1 - town(burn(osm.buildings().values(), job.extent, 1))
     around, wide = grown(job.extent, AROUND), {}
     for name, suffix, step, box, size in (("wide", "-around", 4, around, FAR), ("near", "", 2, job.extent, NEAR)):
         small = {
@@ -389,6 +429,9 @@ def _seasons(job, osm, painted):
             change = 1 + (change - 1) * same * covered(pictures[season + suffix][:3], size)[step // 2 :: step, step // 2 :: step]
             light = change.mean(0)
             strength = STRENGTH[season] * (sunny if name == "near" else 1)
+            if "crags" in job.settings:
+                change = _even(change, wood if name == "near" else np.zeros(light.shape), lake if name == "near" else None)
+                light = change.mean(0)
             change = ((light + (change - light) * strength) * DIM[season]).clip(0.45, 1.75)
             if name == "wide":
                 wide[season] = change.astype("f4")
@@ -401,17 +444,43 @@ def _seasons(job, osm, painted):
                 _save_change(folder / f"{season}_floor.png", change * (1 - wood) + leaves * wood)
 
 
+def _even(change, wood, lake, own=0.2):
+    """The usual change of open land and of woods, with a little of each cell's own.
+
+    On open hills a cloud, its shadow or felled trees in one of the pictures leave stains of pink, blue and green.
+    """
+    dry = np.ones(wood.shape, bool) if lake is None else ~lake
+    found = np.ones_like(change)
+    for here, share in ((dry & (wood <= 0.5), 1 - wood), (dry & (wood > 0.5), wood)):
+        if here.any():
+            found += (np.median(change[:, here], 1)[:, None, None] - 1) * share
+    return np.where(dry, found * (1 - own) + change.clip(0.7, 1.4) * own, change)
+
+
 def _save_change(path, change):
-    """A change of 0 to 2.4 times, as a picture. site/js/ground.js turns it back."""
+    """A change of 0 to 2.4 times, as a picture. site/public/js/ground.js turns it back."""
     Image.fromarray(as_bytes((change / 2.4).clip(0, 1) ** 0.5).transpose(1, 2, 0)).save(path)
 
 
 def _heights(job, sea):
     """The land every 2 m in the place, every 100 m around it, and about every kilometre in the rest of the country."""
     ground = ndimage.uniform_filter(np.load(job.work / "laser.npz")["ground"], 2)[1::2, 1::2]
+    osm = Osm(job.downloads / "osm.json", job.grid)
     if "water" in job.settings:  # a bed, so that the water doesn't lie level with its own surface
-        lake = burn(Osm(job.downloads / "osm.json", job.grid).drawn_water(job.settings, job.extent), job.extent, 2) > 0
-        ground = ground - 1.6 * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
+        lake = burn(osm.drawn_water(job.settings, job.extent, quays=False), job.extent, 2) > 0
+        ground = ground - DEEP * (ndimage.distance_transform_edt(lake) * 2 / 3).clip(0, 1)
+        for dock in osm.drawn_water(job.settings, job.extent, quays=True):  # deep right up to its walls, whatever the tide was
+            wet = burn([dock], job.extent, 2) > 0
+            if wet.any():
+                low = np.percentile(ground[wet], 10)
+                if "tide" in job.settings and dock.intersects(osm.tidal_water(job.settings)):
+                    low = min(low, job.settings["tide"])
+                ground = np.where(wet, np.minimum(ground, low) - DEEP, ground)
+    walls, passages = (
+        [line for line in lines if line.intersects(rectangle(*job.extent))] for lines in (osm.retaining_walls(), osm.passages())
+    )
+    ground = stepped(ground, walls, job.extent, 2)
+    ground = through(ground, passages, job.extent, 2)
     if columns := rocks.shapes(job.place):
         ground = _under_rocks(ground, burn([outline for outline, _ in columns], job.extent, 2) > 0)
     standing = [building for building in job.place.buildings if not building.former]
@@ -424,6 +493,10 @@ def _heights(job, sea):
             cliffs.bare(job.place, ground, job.extent, 2) > 0.4, ndimage.minimum_filter(ground, 3) - UNDER_ROCKS, ground
         )
     if "sea" in job.settings:
+        if job.grid is IRISH and "laser" not in job.settings:  # no survey of the coast, and a coarse map that is land at sea
+            edge = AROUND // FAR
+            here = sea[edge:-edge, edge:-edge].astype("f4")
+            ground = _drowned(ground, ndimage.zoom(here, FAR // 2, order=1) > 0.5, 2, job.settings["sea"])
         ground = _deeper(ground, 2, job.settings["sea"])
     _save_heights(job.out / "ground.png", ground)
     heights = np.load(COUNTRY / "country.npz")["heights"]
@@ -478,10 +551,73 @@ def _no_jumps(job):
     )
 
 
+def stepped(ground, walls, box, size):
+    """The ground without the banks that a survey puts at the foot of each retaining wall, where it smooths the step."""
+    rows, columns = np.indices(ground.shape)
+    x, y = box[0] + (columns + 0.5) * size, box[3] - (rows + 0.5) * size
+    before = ground
+    ground = ground.copy()
+
+    def at(px, py):
+        return ndimage.map_coordinates(before, [(box[3] - py) / size - 0.5, (px - box[0]) / size - 0.5], order=1, mode="nearest")
+
+    for wall in walls:
+        for a, b in pairwise(np.array(wall.coords)[:, :2]):
+            long = float(np.hypot(*(b - a)))
+            if long < size:
+                continue
+            along = (b - a) / long
+            left, right = max(min(a[0], b[0]) - BANK, box[0]), min(max(a[0], b[0]) + BANK, box[2])
+            low, high = max(min(a[1], b[1]) - BANK, box[1]), min(max(a[1], b[1]) + BANK, box[3])
+            near = (x >= left) & (x <= right) & (y >= low) & (y <= high)
+            px, py = x[near], y[near]
+            s, off = (px - a[0]) * along[0] + (py - a[1]) * along[1], (py - a[1]) * along[0] - (px - a[0]) * along[1]
+            foot = a[0] + s * along[0], a[1] + s * along[1]
+            sides = [at(foot[0] - side * (BANK + 1) * along[1], foot[1] + side * (BANK + 1) * along[0]) for side in (1, -1)]
+            mine = np.where(off > 0, *sides)
+            theirs = np.where(off > 0, *sides[::-1])
+            now = ground[near]
+            foot_of_it = (s >= 0) & (s <= long) & (abs(off) < BANK) & (theirs - mine > STEP)
+            ground[near] = np.where(foot_of_it, np.minimum(now, mine), now)
+    return ground
+
+
+def through(ground, passages, box, size):
+    """The ground with a level way through each passage. A survey can't see under a building, so it guesses from either side."""
+    rows, columns = np.indices(ground.shape)
+    cells = np.stack([box[0] + (columns + 0.5) * size, box[3] - (rows + 0.5) * size], -1)
+    before = ground
+    ground = ground.copy()
+    for passage in passages:
+        a, b = np.array(passage.coords[0])[:2], np.array(passage.coords[-1])[:2]
+        long = float(np.hypot(*(b - a)))
+        if not size < long < PASSAGE[1]:
+            continue
+        along = (b - a) / long
+        outside = np.array([a - along * PASSAGE[0], b + along * PASSAGE[0]])
+        where = [(box[3] - outside[:, 1]) / size - 0.5, (outside[:, 0] - box[0]) / size - 0.5]
+        first, last = ndimage.map_coordinates(before, where, order=1, mode="nearest")
+        s = (cells - a) @ along
+        off = abs((cells - a) @ np.array([-along[1], along[0]]))
+        inside = (s > -size) & (s < long + size) & (off < PASSAGE[0])
+        ground[inside] = (first + (last - first) * (s / long).clip(0, 1))[inside]
+    return ground
+
+
 def _under_sea(ground, size, level, known=False):
     """The ground with a bed under the sea, which is flat and about 0 in heights measured from space. The bed is a guess."""
     sea = (ground < max(level, 0) + 0.2) | known
     return np.where(sea, level - np.minimum(ndimage.distance_transform_edt(sea) * size * SEABED[0], SEABED[1]), ground)
+
+
+def _drowned(ground, sea, size, level, bed=3, shore=10):
+    """The ground with a bed where the satellite sees sea and the heights don't. It falls as the laser step's bed does."""
+    land, count = ndimage.label(~sea)
+    if count > 1:  # a scrap of the coarse map left standing in the sea, which the satellite took for land in one picture
+        sea = sea | np.isin(land, 1 + np.flatnonzero(np.bincount(land.ravel())[1:] * size**2 < laser.OPEN_SEA))
+    out = ndimage.distance_transform_edt(np.pad(sea, 1, mode="edge"))[1:-1, 1:-1] * size
+    under = level - np.minimum(out * laser.SEABED[0], laser.SEABED[1] if bed is None else bed)
+    return np.where(sea, ground - (ground - np.minimum(ground, under)) * (out / shore).clip(0, 1), ground).astype(ground.dtype)
 
 
 def _deeper(ground, size, level, bed=3):
@@ -500,6 +636,6 @@ def _under_rocks(ground, rock):
 
 
 def _save_heights(path, heights):
-    """Tenths of a metre above 50 m below the sea, in the red and green of a picture. site/js/terrain.js turns it back."""
+    """Tenths of a metre above 50 m below the sea, in the red and green of a picture. site/public/js/terrain.js turns it back."""
     number = np.round((heights + 50) * 10).clip(0, 65535).astype("uint16")
     Image.fromarray(np.dstack([number >> 8, number & 255, number * 0]).astype("uint8")).save(path, compress_level=9)

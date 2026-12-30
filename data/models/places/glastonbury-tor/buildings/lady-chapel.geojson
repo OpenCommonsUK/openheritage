@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lady-chapel",
+  "geometry": {"type": "Point", "coordinates": [-2.71626771, 51.14666486]},
+  "properties": {
+    "name": "Lady Chapel",
+    "building": "chapel",
+    "ele": 18.6,
+    "how": "Shape and heights from the [laser survey](environment-agency-lidar). The windows, doors and arcades are from photographs of [the south side](commons-7360404), [the west end](commons-134044258), [the inside](commons-141556639) and [the arch at the east end](commons-7360384).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The north side, most of which is drawn like the south side, and the walls inside"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1345447"],
+    "start_date": "1186",
+    "description": "This is the most complete part of the abbey church. It was built within two years of the great fire of 1184, on the site of the old church that burned, and was consecrated in 1186. Its round arches were already old-fashioned. A porch called the Galilee was added later to join it to the great church. The floor has gone, so you look down into the crypt.",
+    "photos": ["commons-7360404", "commons-134044258", "commons-141556639", "commons-7360384", "commons-133983146", "commons-112963792"],
+    "view": {"center": [-2.71623912, 51.14666503], "zoom": 18.4, "pitch": 64, "bearing": 335}
+  },
+  "model": {"file": "lady-chapel.scad", "turn": 3}
+}

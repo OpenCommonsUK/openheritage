@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sutherland-statue",
+  "geometry": {"type": "Point", "coordinates": [-0.6890586, 51.5526499]},
+  "properties": {
+    "name": "Statue of the Duke of Sutherland",
+    "group": "Buildings",
+    "osm": "n2370363318",
+    "listing": ["NHLE 1165759"],
+    "architect": "Matthew Noble",
+    "wikidata": "Q26459240",
+    "start_date": "1866",
+    "ele": 72,
+    "description": "The second Duke of Sutherland, who had the present house built, stands at the far end of the Green Drive looking towards it. Matthew Noble made the statue in 1866.",
+    "how": "The pedestal and the height are from the [laser survey](environment-agency-lidar). [A photograph taken from the lawn](commons-118111153) shows a pale figure in a long robe, standing straight.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The figure and the mouldings, because no open photograph shows them from close by"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-118111153"],
+    "view": {"center": [-0.6890586, 51.5526499], "zoom": 19.4, "pitch": 64, "bearing": 180}
+  },
+  "model": {"file": "sutherland-statue.glb"}
+}

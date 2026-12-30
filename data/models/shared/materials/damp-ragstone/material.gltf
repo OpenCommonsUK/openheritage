@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "damp-ragstone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.259, 0.2047, 0.122, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {"description": "Ragstone that is dark with damp, as at the foot of a wall", "paint": "dampstone", "metres_per_repeat": [3.2, 3.2]}
+    }
+  ]
+}

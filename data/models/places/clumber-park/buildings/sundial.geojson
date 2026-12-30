@@ -12,16 +12,19 @@
     "start_date": "17XX",
     "ele": 36.86,
     "description": "A bronze sundial on a stone pedestal and steps, on the lawn south of the old vicarage with the chapel behind.",
-    "how": "Position from its listing. The shape is drawn from photographs, and sizes are estimates.",
+    "how": "Position from its listing. The [steps and pillar](commons-12929083) and the [top of the pillar, dial and pointer](commons-12935425) are drawn from photographs taken from the south-west and west. The far sides are drawn like the near ones.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["historic-england-list"]},
-      "outline": {"basis": "guess", "note": "Sizes"},
-      "heights": {"basis": "guess", "note": "Height"},
+      "outline": {
+        "basis": "guess",
+        "note": "The shape is from photographs. The size is worked out from the likely height of the camera, and the hollows on the north and east sides are guesses."
+      },
+      "heights": {"basis": "guess", "note": "Worked out from the likely height of the camera"},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "photos": ["commons-12929083", "commons-12935425"],
-    "view": {"center": [-1.06274741, 53.26429683], "zoom": 20.8, "pitch": 70, "bearing": 0}
+    "view": {"center": [-1.06273896, 53.26431176], "zoom": 21.3, "pitch": 70, "bearing": 60}
   },
   "model": {"file": "sundial.scad"}
 }

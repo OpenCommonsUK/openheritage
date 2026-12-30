@@ -12,4 +12,4 @@ material("pink-granite") {
   translate([0, 0, 2.34]) rotate(45) cylinder(r1 = 0.85, r2 = 0.5, h = 5, $fn = 4);
   translate([0, 0, 7.33]) rotate(45) cylinder(r1 = 0.5, r2 = 0.02, h = 0.7, $fn = 4);
 }
-material("bronze") translate([0, -0.62, 3.5]) { box([-0.28, -0.06, 0], [0.28, 0.1, 0.42]); for (i = [-1 : 1]) translate([i * 0.2, 0, 0.42]) cylinder(r1 = 0.09, r2 = 0.02, h = 0.2, $fn = 6); }
+material("brown-bronze") translate([0, -0.62, 3.5]) { box([-0.28, -0.06, 0], [0.28, 0.1, 0.42]); for (i = [-1 : 1]) translate([i * 0.2, 0, 0.42]) cylinder(r1 = 0.09, r2 = 0.02, h = 0.2, $fn = 6); }

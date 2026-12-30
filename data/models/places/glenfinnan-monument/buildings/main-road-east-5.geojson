@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "main-road-east-5",
+  "geometry": {"type": "Point", "coordinates": [-5.39375544, 56.86456049]},
+  "properties": {
+    "name": "Road to the Isles",
+    "osm": "w469897460",
+    "how": "The line is from OpenStreetMap. The width and the white lines are taken to be the same as in [the village](commons-131715718).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "typical", "note": "The width is taken to be the same as in the village"},
+      "heights": {"basis": "guess", "note": "Just above the ground of the map, which no laser survey covers here"},
+      "details": {"basis": "typical", "note": "The white lines are taken to be the same as in the village"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 20.21,
+    "description": "The A830 from Fort William to Mallaig, east of the village.",
+    "view": {"center": [-5.393755, 56.86456], "zoom": 17.2, "pitch": 62, "bearing": -20}
+  },
+  "model": {"file": "main-road-east-5.scad", "turn": 0}
+}

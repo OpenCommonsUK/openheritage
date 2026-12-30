@@ -38,7 +38,7 @@ module windows(from, to, along, sills, wide, high, fill = "sash-window", kind = 
 BASE = -6;
 WHITE = "fresh-white-paint";       // harling, a rough coat of lime
 RED = "clay-pot";       // round the windows and doors
-RUBBLE = "warm-rubble";
+RUBBLE = "coursed-golden-rubble";
 
 // A block of the terrace with stepped gables. `walls` and `roof` are its materials.
 module wing(from, to, eaves, ridge, along, walls, roof = "slate", steps = [1, 1], count = 8) {

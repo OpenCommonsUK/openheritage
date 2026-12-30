@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-centre-yard",
+  "geometry": {"type": "Point", "coordinates": [-2.40271942, 53.3831526]},
+  "properties": {
+    "name": "Visitor centre yard",
+    "man_made": "yard",
+    "ele": 20.96,
+    "description": "Pale gravel in front of the entrance to the visitor centre.",
+    "how": "The ground is from the [laser survey](environment-agency-lidar), and its brightness shows where the gravel is. The [colour of the gravel](commons-151649922) is from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "visitor-centre-yard.scad", "turn": 56.9, "lies_on_ground": true}
+}

@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "pale-blue-render",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.5, 0.6, 0.68, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Render painted a pale blue-grey"}
+    }
+  ]
+}

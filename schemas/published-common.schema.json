@@ -19,6 +19,11 @@
       "pattern": "^https://openheritage\\.uk/",
       "description": "The address of its data."
     },
+    "model_url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/((former-)?buildings|scans)\\.glb$",
+      "description": "The 3D model that it is in, as glTF. The file has every building of the place in it, and model is the name of this one's node."
+    },
     "licence": {
       "type": "string",
       "description": "The licence of this file."
@@ -46,9 +51,24 @@
         "tags": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/tags"},
         "period": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/period"},
         "websites": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/websites"},
-        "listing": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/listing"},
-        "wikidata": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/wikidata"},
-        "osm": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/osm"},
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {"$ref": "repository/common.json#/$defs/identifier/properties/scheme"},
+              "id": {"$ref": "repository/common.json#/$defs/identifier/properties/id"},
+              "type": {"$ref": "repository/common.json#/$defs/identifier/properties/type"},
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Where to read about it. Only given if that list has an address for each entry that never changes."
+              }
+            },
+            "required": ["scheme", "id"]
+          },
+          "description": "Its ids in other lists: official registers first, then Wikidata and OpenStreetMap. Each says whose id it is in scheme, and official ones say what kind of entry it is in type."
+        },
         "wikipedia": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/wikipedia"},
         "part_of": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/part_of"},
         "old_ids": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/old_ids"},
@@ -58,12 +78,43 @@
           "type": "array",
           "items": {"type": "string"},
           "description": "Who looks after it: the names of its organisations, in the same order."
-        }
+        },
+        "area": {
+          "type": "object",
+          "description": "How big it is, in square metres, with a number for each thing that was measured: building is its main building, site is its official boundary, and model is the ground that its 3D model covers.",
+          "properties": {
+            "building": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area/properties/building"},
+            "site": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area/properties/site"},
+            "model": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "description": "The ground that its 3D model covers, with any sea or town round the place. It isn't the size of the place itself. Only given if it has a model."
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        },
+        "model_in": {
+          "type": "object",
+          "description": "The place whose 3D model it is drawn in, if it has none of its own, as Tower Bridge is in the Tower of London's.",
+          "properties": {
+            "place": {"$ref": "repository/common.json#/$defs/slug", "description": "The id of that place."},
+            "name": {"type": "string", "description": "The name of that place."},
+            "thing": {"$ref": "repository/common.json#/$defs/slug", "description": "Its own id in that place's data."},
+            "json_url": {
+              "$ref": "#/$defs/json_url",
+              "description": "The address of its data there, which has its shape, photos and sources."
+            }
+          },
+          "required": ["place", "name", "thing", "json_url"],
+          "additionalProperties": false
+        },
+        "area_source": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area_source"}
       },
       "required": ["name", "organisations", "country", "operator"]
     },
     "listed_place": {
-      "description": "One place, as it is in the lists for a nation, an organisation or a search.",
+      "description": "One place, as it is in the lists for a nation, an organisation, a tag or a search.",
       "allOf": [{"$ref": "#/$defs/place_facts"}],
       "type": "object",
       "properties": {
@@ -72,7 +123,7 @@
         "longitude": {"type": "number"},
         "url": {"$ref": "#/$defs/url"},
         "json_url": {"$ref": "#/$defs/json_url"},
-        "has_model": {"type": "boolean", "description": "Whether it has a 3D model yet."}
+        "has_model": {"type": "boolean", "description": "Whether it has a 3D model yet, of its own or in the model of another place, which model_in then names."}
       },
       "required": ["id", "latitude", "longitude", "url", "json_url", "has_model"]
     },
@@ -82,10 +133,32 @@
       "properties": {
         "name": {"type": "string", "description": "Its usual name. Ordinary buildings don't have one."},
         "full_name": {"type": "string", "description": "For walks: the name of the route on OpenStreetMap."},
-        "osm": {"$ref": "repository/common.json#/$defs/osm_ids"},
-        "openmap_local": {"$ref": "repository/common.json#/$defs/openmap_local_ids"},
-        "listing": {"$ref": "repository/common.json#/$defs/listing"},
-        "wikidata": {"$ref": "repository/common.json#/$defs/wikidata"},
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "enum": ["nhle", "hes", "cadw", "nismr", "dfc", "wikidata", "osm", "openmap_local"],
+                "description": "Whose id it is, as for a place, or openmap_local for a building's shape in Ordnance Survey's OpenMap Local, if it isn't on OpenStreetMap."
+              },
+              "id": {
+                "type": "string",
+                "description": "The id, written as a place's are, such as 1045032 for nhle or way/135475998 for osm. For openmap_local it is made from the shape's position, such as os-436777-322603."
+              },
+              "type": {"$ref": "repository/common.json#/$defs/identifier/properties/type"},
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Where to read about it. Only given if that list has an address for each entry that never changes."
+              }
+            },
+            "required": ["scheme", "id"],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "description": "Its ids in other lists: official registers first, then Wikidata, OpenStreetMap and OpenMap Local. It can have several from one list, if it is mapped as several shapes."
+        },
         "description": {"type": "string", "description": "A few sentences for visitors."},
         "start_date": {
           "$ref": "repository/common.json#/$defs/date",
@@ -101,9 +174,9 @@
         "still_here": {"$ref": "repository/former-building.json#/properties/properties/properties/still_here"},
         "ele": {"$ref": "repository/common.json#/$defs/ele"},
         "height": {"type": "number", "description": "Height in metres."},
-        "how": {"type": "string", "description": "How its shape was worked out."},
+        "how": {"type": "string", "description": "How its shape was worked out, in Markdown. Its links go to the photographs and sources used."},
         "evidence": {"$ref": "repository/common.json#/$defs/evidence"},
-        "guessed": {"type": "array", "items": {"type": "string"}, "description": "What shouldn't be relied on. It is a summary of evidence."},
+        "guessed": {"type": "array", "items": {"type": "string"}, "description": "What shouldn't be relied on. It is a summary of evidence, in Markdown."},
         "sources": {
           "type": "array",
           "items": {"$ref": "repository/common.json#/$defs/slug"},
@@ -128,7 +201,8 @@
         },
         "laps": {"type": "integer", "description": "For walks: how many times to go round, if it is more than once."},
         "url": {"$ref": "#/$defs/url"},
-        "json_url": {"$ref": "#/$defs/json_url"}
+        "json_url": {"$ref": "#/$defs/json_url"},
+        "model_url": {"$ref": "#/$defs/model_url"}
       }
     }
   }

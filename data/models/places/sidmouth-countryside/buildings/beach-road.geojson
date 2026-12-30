@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "beach-road",
+  "geometry": {"type": "Point", "coordinates": [-3.24765881, 50.6756698]},
+  "properties": {
+    "name": "Way down to Jacob's Ladder Beach",
+    "highway": "footway",
+    "osm": "w37032288",
+    "ele": 12.63,
+    "description": "A paved way through a cutting in the red cliff, from Peak Hill Road down to the beach.",
+    "how": "Where it goes is from OpenStreetMap. Its width, its slope, the banks beside it and the ramp above it are from the laser survey of 2022. The tarmac, the stone walls and the timber railing are drawn from [a photograph taken from the gardens](commons-107083157). It is drawn 0.8 m too high, because the ground of the map would hide it otherwise.",
+    "photos": ["commons-107083157"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "note": "How many posts the railing has, and how thick the walls are, is a guess", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "note": "From a photograph", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.24765881, 50.6756698], "zoom": 18.5, "pitch": 60, "bearing": 150}
+  },
+  "model": {"file": "beach-road.scad"}
+}

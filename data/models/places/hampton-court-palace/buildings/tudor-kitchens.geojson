@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tudor-kitchens",
+  "geometry": {"type": "Point", "coordinates": [-0.33804663, 51.40387108]},
+  "properties": {
+    "name": "Tudor kitchens",
+    "group": "Buildings",
+    "building": "palace",
+    "start_date": "1529~",
+    "ele": 9.35,
+    "description": "The kitchens that Henry VIII enlarged to feed several hundred people twice a day, in a string of narrow courts along the north side of the palace. The tall chimneys belong to the great fireplaces.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the parapets, the roofs and the chimneys. From photographs: [the twisted and patterned chimneys](commons-135145098), and [the lane between the courts](commons-193323795).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "rchme-middlesex-1937", "vch-middlesex-2"],
+        "note": "Windows in the narrow courts are a guess"
+      },
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "vch-middlesex-2"]},
+      "start_date": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "view": {"center": [-0.33804929, 51.40387213], "zoom": 18.2, "pitch": 52, "bearing": 170},
+    "photos": ["commons-144034072", "commons-135145098", "commons-193323795"]
+  },
+  "model": {"file": "tudor-kitchens.scad", "turn": -8.6}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cast-house",
+  "geometry": {"type": "Point", "coordinates": [-3.0894891, 51.7770018]},
+  "properties": {
+    "name": "Cast house and foundry",
+    "group": "Buildings",
+    "osm": "w107285784",
+    "wikidata": "Q17743765",
+    "listing": ["Cadw 15296"],
+    "start_date": "1789~",
+    "how": "The walls and roofs follow the laser survey. The arches, round windows and doors are from photographs of [the front](commons-29335460), [the front from the left](commons-134283775) and [the long side](commons-154687450). The roofs had faded to pink in photographs up to 2021. They are bright red again in [a photograph from 2024](commons-169229201), and are drawn like that.",
+    "photos": ["commons-169229201", "commons-29335460", "commons-134283775", "commons-154687450", "commons-105123235", "commons-106495478", "commons-94038300"],
+    "ele": 350,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back walls, which no photograph shows"},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"], "note": "Of the cast house. The foundry is from between 1860 and 1880"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "On the right, iron from the oldest furnace ran out into moulds in the sand of the cast house, built in about 1789. The foundry beside it stands where the works' first engine house was until 1860. Their iron roofs are modern.",
+    "view": {"center": [-3.0894891, 51.7770018], "zoom": 18.8, "pitch": 64, "bearing": -22}
+  },
+  "model": {"file": "cast-house.scad", "turn": 39.76}
+}

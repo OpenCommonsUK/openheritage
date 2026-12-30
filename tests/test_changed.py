@@ -8,7 +8,8 @@ import sys
 
 import pytest
 
-from pipeline import changed
+from pipeline import changed, schema
+from pipeline.check import check
 from pipeline.place import PLACES, ROOT
 
 PRINT = """
@@ -28,9 +29,17 @@ def copy(tmp_path_factory):
     folder = tmp_path_factory.mktemp("copy")
     for name in ("data", "pipeline", "schemas"):
         shutil.copytree(ROOT / name, folder / name, ignore=shutil.ignore_patterns("__pycache__"))
-    for name in ("requirements.txt", "requirements-publish.txt", "requirements-landscape.txt", "site/js/paint.js"):
+    for name in (
+        "requirements.txt",
+        "requirements-publish.txt",
+        "requirements-landscape.txt",
+        "site/public/index.html",
+        "site/worker/pages.js",
+    ):
         (folder / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / name, folder / name)
+    for name in ("site/public/js", "site/public/css"):
+        shutil.copytree(ROOT / name, folder / name)
     (folder / ".gitignore").write_text("__pycache__\n")
     git(folder, "init", "-q")
     git(folder, "add", "-A")
@@ -74,6 +83,14 @@ def every(*kinds):
     return {f"{path.name} {kind}" for path in PLACES.iterdir() if path.is_dir() for kind in kinds}
 
 
+def that_name(thing, *kinds):
+    """The places that have this name in one of their files. There are more as places are added."""
+    word = re.compile(rf"(?<![a-z0-9-]){thing}(?![a-z0-9-])")
+    files = [path for path in PLACES.rglob("*") if path.is_file()]
+    named = {path.relative_to(PLACES).parts[0] for path in files if word.search(path.read_text(errors="ignore"))}
+    return set().union(*(only(slug, *kinds) for slug in named))
+
+
 def only(slug, *kinds):
     return {f"{slug} {kind}" for kind in (*kinds, "checked")}
 
@@ -96,16 +113,23 @@ def only(slug, *kinds):
         ("data/places.geojson", '"name": "Chirk Castle"', '"name": "Chirk"', set()),
         # Shared things reach the places that use them, and a new one reaches none
         (f"{SHARED}/materials/new-stone/material.gltf", "", "{}", set()),
-        (f"{SHARED}/materials/steetley-stone/material.gltf", "", " ", only("clumber-park", "model")),
-        (f"{SHARED}/parts/stone-urn/part.scad", "", " ", only("clumber-park", "model")),
+        (f"{SHARED}/materials/steetley-stone/material.gltf", "", " ", that_name("steetley-stone", "model")),
+        (f"{SHARED}/parts/stone-urn/part.scad", "", " ", that_name("stone-urn", "model")),
         (f"{SHARED}/materials/brick/material.gltf", "", " ", every("model", "checked")),
         (f"{SHARED}/shapes/openheritage-1.scad", "", " ", every("model", "checked")),
-        (f"{SHARED}/plants/oak/plant.json", "", " ", every("model", "checked") | {"tools landscape"}),
+        (f"{SHARED}/plants/new-tree/plant.json", "", "{}", set()),
+        (f"{SHARED}/plants/lavender/plant.json", "", " ", that_name("lavender", "model")),
+        (f"{SHARED}/plants/corsican-pine/plant.json", "", " ", that_name("corsican-pine", "model") | {"tools landscape"}),
         # Code
         ("pipeline/gltf.py", "", "\n", every("model", "checked")),
         ("pipeline/scad.mjs", "", "\n", every("model", "checked")),
         ("pipeline/check.py", "", "\n", every("checked")),
+        ("pipeline/changed.py", "", "\n", set()),
         ("schemas/building.schema.json", "", " ", every("checked")),
+        ("schemas/history.schema.json", "", " ", set()),
+        ("schemas/published-place.schema.json", "", " ", set()),
+        ("requirements.txt", "numpy==", "numpy==1", every("model", "checked")),
+        ("requirements.txt", "pytest==", "pytest==1", set()),
         ("pipeline/landscape/ground.py", "", "\n", {"tools landscape"}),
         ("pipeline/landscape/photos.py", "", "\n", {"tools photo"}),
         ("pipeline/preview.py", "", "\n", set()),
@@ -132,9 +156,23 @@ print("\\n".join(names))
             opened.add(ROOT / name)
     counted = {*changed.code("build.py"), *changed.shared("giants-causeway"), *(PLACES / "giants-causeway").rglob("*")}
     lists = {ROOT / "data" / name for name in ("places.geojson", "organisations.json", "sources.json")}  # only its own lines
-    unused = {path for path in opened if path.parent.parent.name in ("materials", "parts")}  # the whole library is read first
+    unused = {
+        path for path in opened if path.parent.parent.name in ("materials", "parts", "plants")
+    }  # the whole library is read first
     assert (PLACES / "giants-causeway/place.json") in opened and ROOT / "pipeline/mesh.py" in opened
     assert opened - counted - lists - unused - {ROOT / "data/models/shared/shapes/materials.scad"} == set()
+
+
+def test_a_place_is_checked_with_no_schema_that_its_fingerprint_leaves_out(monkeypatch):
+    used, validator, load = set(), schema._validator, schema.load
+    monkeypatch.setattr(schema, "_validator", lambda name: (used.add(name), validator(name))[1])
+    monkeypatch.setattr(schema, "load", lambda name: (used.add(name), load(name))[1])
+    check(["clumber-park", "giants-causeway"], shared=False)
+    counted = {path.name: path.read_text() for path in changed.schemas()}
+    assert "building" in used and {f"{name}.schema.json" for name in used} <= set(counted)
+    links = {link for text in counted.values() for link in re.findall(r'"\$ref": "([^#"]+)', text)}
+    addresses = {json.loads(text).get("$id", "").rpartition("/")[2] for text in counted.values()}
+    assert {link for link in links if "/" not in link} <= addresses  # and none that those link to
 
 
 def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
@@ -150,18 +188,68 @@ def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
         {"places": "giants-causeway", "online": True},
         {"places": "clumber-park", "online": False},
     ]
-    assert said["landscape"] == ""
-    assert sorted(json.loads(said["maps"])) == sorted(path.name for path in PLACES.iterdir() if path.is_dir())
+    assert said["landscape"] == said["steps"] == said["site"] == ""
+    opened = {place for group in json.loads(said["maps"]) for place in group.split()}
+    assert opened == {"giants-causeway", "clumber-park"}  # the only two that are different
 
 
-def test_only_something_that_places_share_opens_the_map_of_every_one(copy):
-    (copy / CLUMBER / "README.md").write_text("words")
-    git(copy, "commit", "-qam", "after")
+VARIED = changed.varied(changed.places())
+
+
+@pytest.mark.parametrize(
+    "name, maps, site, tools",
+    [
+        (f"{CLUMBER}/README.md", ["clumber-park"], False, []),
+        (f"{SHARED}/plants/new-tree/plant.json", [], False, []),  # nothing draws it yet
+        (f"{SHARED}/plants/lavender/plant.json", VARIED, False, []),
+        (f"{SHARED}/materials/new-stone/material.gltf", [], False, []),  # a model names only what it is made of
+        ("site/public/js/paint.js", VARIED, True, []),
+        ("site/public/css/style.css", VARIED, True, []),
+        ("site/public/css/page.css", [], False, []),  # only the other pages of the site use it
+        ("site/worker/pages.js", [], False, []),
+        ("schemas/building.schema.json", [], False, []),
+        ("pipeline/mesh.py", VARIED, False, []),
+        ("pipeline/preview.py", [], False, []),
+        ("pipeline/landscape/ground.py", [], False, ["landscape"]),
+        ("pipeline/landscape/photos.py", [], False, ["photo"]),
+    ],
+)
+def test_only_something_that_places_share_opens_the_maps_of_others(copy, name, maps, site, tools):
+    path = copy / name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text((path.read_text() if path.exists() else "") + "\n")
+    git(copy, "add", "-A")
+    git(copy, "commit", "-qm", "after")
     try:
         said = run(copy, "-c", "import json; from pipeline.changed import since; print(json.dumps(since('HEAD^1')))")
     finally:
         git(copy, "reset", "-q", "--hard", "HEAD^1")
-    assert json.loads(said)["maps"] == ["clumber-park"]
+    found = json.loads(said)
+    assert (found["maps"], found["site"], found["tools"]) == (maps, site, tools)
+
+
+def test_the_code_that_draws_the_map_is_found():
+    found = changed.map_code()
+    for name in ("js/main.js", "js/built.js", "js/numbers.js", "js/tile-worker.js", "css/style.css"):
+        assert f"site/public/{name}" in found
+
+
+def test_a_plant_that_only_the_landscape_has_counts_too():
+    silver_maple = ROOT / SHARED / "plants/silver-maple/plant.json"  # OpenStreetMap says that Clumber Park has one
+    assert silver_maple not in changed.shared("clumber-park")
+    assert silver_maple in changed.shared("clumber-park", ["silver-maple"])
+    assert changed.model("clumber-park", ["silver-maple"]) != changed.model("clumber-park")
+
+
+def test_the_places_to_open_have_everything_between_them(monkeypatch):
+    kinds = {"plain": {"walls"}, "coast": {"walls", "sea"}, "park": {"walls", "lake", "woods"}, "same": {"walls", "sea"}}
+    monkeypatch.setattr(changed, "_kinds", lambda slug: set(kinds[slug]))
+    monkeypatch.setattr(changed, "seconds", {"plain": 1, "coast": 5, "park": 9, "same": 6}.get)
+    assert changed.varied([]) == []
+    assert changed.varied(kinds) == ["coast", "park"]  # the quicker of two that are the same, and nothing twice
+    kinds |= {f"place-{number}": {f"thing {number}"} for number in range(9)}
+    monkeypatch.setattr(changed, "seconds", lambda slug: 100 if slug == "plain" else 1)
+    assert len(changed.varied(kinds)) == changed.SAMPLE and "plain" in changed.varied(kinds)  # it has the most to draw
 
 
 def test_places_are_opened_side_by_side():

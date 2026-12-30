@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "martin-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.07497575, 51.50865903]},
+  "properties": {
+    "name": "Martin Tower",
+    "group": "Buildings",
+    "listing": ["NHLE 1242062"],
+    "building": "tower",
+    "osm": "w369142726",
+    "wikidata": "Q1905145",
+    "how": "Its plan and heights come from the laser survey. The [doorway and sundial](commons-35369983), the [brick drum beside them](commons-193569417) and the [rough stone with neat corners](commons-185508291) are from photographs.",
+    "photos": ["commons-35369983", "commons-193569417", "commons-185508291"],
+    "ele": 7.2,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Sides that no photograph shows are left with few windows, or follow the side that one does"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "description": "The north-east corner of the inner wall, built between 1238 and 1275 and refaced in brick around 1700. The Crown Jewels were kept here from 1669 to 1841.",
+    "start_date": "1238/1275",
+    "view": {"center": [-0.07517926, 51.50861741], "zoom": 19, "pitch": 62, "bearing": 215}
+  },
+  "model": {"file": "martin-tower.scad"}
+}

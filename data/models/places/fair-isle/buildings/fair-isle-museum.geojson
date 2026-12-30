@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-museum",
+  "geometry": {"type": "Point", "coordinates": [-1.6428701, 59.517549]},
+  "properties": {
+    "name": "George Waterston Museum",
+    "group": "Buildings",
+    "osm": "w91760347",
+    "listing": ["HES LB5418"],
+    "wikidata": "Q5546067",
+    "start_date": "1870~",
+    "description": "The old hall of about 1870, now the museum named after George Waterston, who founded the bird observatory.",
+    "how": "The outline is from OpenStreetMap, and its stone, roof, three bays and chimney from the official list. No photograph in our set shows it, so its doors and windows are a guess.",
+    "photos": [],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "typical"},
+      "details": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "openstreetmap"]}
+    },
+    "ele": 25.66,
+    "view": {"center": [-1.6428701, 59.517549], "zoom": 19, "pitch": 64, "bearing": 10}
+  },
+  "model": {"file": "fair-isle-museum.scad", "turn": -22.7}
+}

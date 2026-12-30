@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-air-terminal",
+  "geometry": {"type": "Point", "coordinates": [-1.6286808, 59.5339699]},
+  "properties": {
+    "name": "Airfield Terminal",
+    "group": "Buildings",
+    "osm": "w91737648",
+    "description": "The waiting room beside the gravel airstrip, where the small plane from Shetland lands.",
+    "how": "The outline is from OpenStreetMap, and the front is drawn from [a photograph of it](commons-129478133).",
+    "photos": ["commons-129478133", "commons-157619289"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 72.01,
+    "view": {"center": [-1.6286808, 59.5339699], "zoom": 19, "pitch": 64, "bearing": 100}
+  },
+  "model": {"file": "fair-isle-air-terminal.scad", "turn": 77.6}
+}

@@ -14,7 +14,10 @@ from shapely.geometry import Polygon
 from shapely.geometry import box as rectangle
 from shapely.geometry.polygon import orient
 
+from .houses import SASH
+
 PROUD = 0.04  # metres that a flat window stands in front of its wall, so that the two don't flicker
+RENDERED = "render", "white-render"
 FOOTING = 0.8  # walls start this far below the ground, so no gap shows on a slope
 
 
@@ -35,10 +38,12 @@ class Mesh:
         self.material_index = {name: i for i, name in enumerate(materials)}
         self.points, self.uvs, self.materials, self.features = [], [], [], []
         self.normals = {}  # for the triangles of a rounded shape, the way its surface faces at each corner
+        self.pictures = []  # the photographs wrapped round scans. Their triangles have the material numbers after all the others
         self.ids = []
         self.blocks = None  # the blocks of a joined building, see `hidden`
         self.block = 0
-        self.door = False  # the next long wall with windows gets a door
+        self.door = None  # the material of a door that the next long wall with windows gets
+        self.windows = SASH  # what the windows of measured buildings are like
         self.plain = False  # draw only what shows from a distance: flat windows, and no sills, gutters or chimney shoulders
         self.looks = {}  # the material to draw in place of another, where a place has a stone of its own
         self.stack = "brick"  # what chimneys are built of, unless they say
@@ -81,6 +86,14 @@ class Mesh:
             self.uvs += [uv[0], uv[i], uv[i + 1]]
             self.materials.append(self.material_index[self.looks.get(material, material)])
             self.features.append(len(self.ids) - 1)
+
+    def scan(self, points, uvs, picture):
+        """Every triangle of a scan, with the photograph that is wrapped round it."""
+        self.points += list((points @ self.turn.T + self.offset).reshape(-1, 3))
+        self.uvs += list(uvs.reshape(-1, 2))
+        self.materials += [len(self.material_index) + len(self.pictures)] * len(points)
+        self.features += [len(self.ids) - 1] * len(points)
+        self.pictures.append(picture)
 
     def sheet(self, outlines, at, material, uv=None):
         """A flat polygon with holes, given as (u, z) outlines. `at` turns (u, z) into a point."""
@@ -211,18 +224,19 @@ class Mesh:
 
     def _windows(self, length, ground, top, material, style, bay, storey):
         """Evenly spaced windows. `brick` and `stone` name the lintel; `framed` has a stone surround."""
-        columns = max(1, round(length / bay))
+        like = self.windows
+        columns = max(1, round(length / (bay if like is SASH else like.bay)))
         rows = max(1, round((top - ground) / storey))
         across, up = length / columns, (top - ground) / rows
         framed = style == "framed"
-        width = min(1.25 if framed else 1.02, across * 0.40)
-        door = -1
+        width = min(1.25 if framed and like is SASH else like.width, across * like.share)
+        door, painted = -1, self.door
         if self.door and columns >= 2 and length > 5:
-            door, self.door = columns // 2, False
+            door, self.door = columns // 2, None
         openings = []
         for row in range(rows):
             share = 0.56 if row == 0 or rows == 1 else 0.46 if row == rows - 1 else 0.54
-            height = min(2.3 if framed else 1.62, up * share)
+            height = min(2.3 if framed and like is SASH else like.height, up * share)
             sill = ground + row * up + (up - height) * (0.46 if row == 0 else 0.42)
             for column in range(columns):
                 centre = (column + 0.5) * across
@@ -231,7 +245,7 @@ class Mesh:
                         {
                             "outline": _opening_at(centre, 1.0, ground + 0.12, ground + 2.15),
                             "depth": 0.16,
-                            "back": "door",
+                            "back": painted,
                             "ring": {"width": 0.09, "material": "cream-paint", "proud": 0.03},
                         }
                     )
@@ -239,11 +253,13 @@ class Mesh:
                 window = {
                     "outline": _opening_at(centre, width, sill, sill + height),
                     "depth": 0.11,
-                    "back": "sash-window",
-                    "reveal": "brick" if style == "brick" else material,
+                    "back": like.material,
+                    "reveal": material,
                     "sill": {"material": "ashlar", "proud": 0.07},
                 }
-                if framed:
+                if not like.head:
+                    pass
+                elif framed:
                     window["ring"] = {"width": 0.14, "material": "ashlar", "proud": 0.05}
                 else:
                     window["head"] = "brick-lintel" if style == "brick" else "ashlar"
@@ -316,7 +332,8 @@ class Mesh:
                 self.house(y0, -x1, y1, -x0, z0, eaves, ridge, walls, roof, windows, "x", overhang, hip, bay, storey)
             return
         for a, b in (((x0, y0), (x1, y0)), ((x1, y1), (x0, y1)), ((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))):
-            self.wall(a, b, z0, eaves, walls, windows, bay, storey)
+            blank = a[0] == b[0] and not self.windows.ends and y1 - y0 < x1 - x0
+            self.wall(a, b, z0, eaves, walls, None if blank else windows, bay, storey)
         middle, half = (y0 + y1) / 2, (y1 - y0) / 2
         slope = (ridge - eaves) / max(half, 0.1)
         beyond = overhang if hip else 0.12
@@ -413,6 +430,8 @@ class Mesh:
 
     def chimney(self, x, y, z0, z1, half_x=0.45, half_y=0.35, material=None, pots=2):
         w, d, material = half_x, half_y, material or self.stack
+        if self.looks.get(material) in RENDERED:  # a painted house usually has bare chimneys
+            material = "old-red-brick"
         if self.plain:
             self.box(x - w, y - d, x + w, y + d, z0, z1, material, "shadow")
             for i in range(pots):

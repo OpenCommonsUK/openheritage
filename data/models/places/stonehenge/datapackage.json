@@ -1,0 +1,102 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "stonehenge",
+  "title": "Stonehenge",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-28"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-28"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-28"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
+    {
+      "name": "stevens-1916",
+      "title": "Stonehenge Today and Yesterday, by Frank Stevens, with a plan by Heywood Sumner",
+      "path": "https://www.gutenberg.org/ebooks/19130",
+      "publisher": "Sampson Low, Marston, 1916, copied by Project Gutenberg",
+      "used_for": "Outlines of the stones as they stood and lay in 1916",
+      "license": "LicenseRef-public-domain",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "stones-of-stonehenge",
+      "title": "The Stones of Stonehenge",
+      "path": "https://www.stonesofstonehenge.org.uk/",
+      "publisher": "Simon Banton",
+      "used_for": "Number, kind of rock, height and weight of each stone",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "english-heritage-history",
+      "title": "History of Stonehenge",
+      "path": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/",
+      "publisher": "English Heritage",
+      "used_for": "Dates and history",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "english-heritage-conservation",
+      "title": "Stonehenge: from restoration to conservation",
+      "path": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/conservation/",
+      "publisher": "English Heritage",
+      "used_for": "Which stones fell, and when they were put back",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {"name": "wikipedia", "used_for": "History of the stones and the ground round them", "accessed": "2026-12-28"},
+    {
+      "name": "english-heritage-houses",
+      "title": "Stonehenge: Neolithic houses",
+      "path": "https://www.english-heritage.org.uk/visit/places/stonehenge/things-to-do/neolithic-houses/",
+      "publisher": "English Heritage",
+      "used_for": "How the copies of Neolithic houses were built",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    },
+    {
+      "name": "stonehenge-visitor-centre-dezeen",
+      "title": "Stonehenge Visitor Centre by Denton Corker Marshall opens tomorrow",
+      "path": "https://www.dezeen.com/2013/12/17/stonehenge-visitor-centre-by-denton-corker-marshall-opens-tomorrow/",
+      "publisher": "Dezeen",
+      "used_for": "What the visitor centre is made of, and what is in it",
+      "license": "facts-only",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Laburnum",
+  "scientificName": "Laburnum × watereri",
+  "identifiers": [{"scheme": "col", "id": "3RL8N"}, {"scheme": "wikidata", "id": "Q12317600"}],
+  "group": "tree",
+  "form": "round",
+  "leaf": "broad",
+  "colours": {"spring": "#8fae52", "summer": "#6f8f45", "autumn": "#a59a48", "winter": null},
+  "bark": "#5d5344",
+  "flower": {"colour": "#e8cb2e", "season": "spring", "amount": 0.85}
+}

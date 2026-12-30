@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clifton-tower",
+  "geometry": {"type": "Point", "coordinates": [-2.62657146, 51.45545595]},
+  "properties": {
+    "name": "Clifton tower",
+    "group": "Buildings",
+    "osm": "w379999559",
+    "building": "tower",
+    "start_date": "1836/1864",
+    "description": "The tower on the Bristol side stands at the edge of the cliff. It is not quite a twin of the other: it has tall openings in its sides, and the other has more pointed arches. The Latin words high over the road, Suspensa vix via fit, mean roughly that a hanging road is hard to make.",
+    "how": "The size of the tower, its lean and the walls round it are from the laser survey. The openings, the pale stone at the top and the colours are from photographs of [its side](commons-137812347) and [the top](commons-138292358). The words carved there aren't drawn.",
+    "photos": ["commons-137812347", "commons-138292358", "commons-20119533", "commons-138134931", "commons-189718972", "commons-170024221"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "opencities"], "note": "The height of each opening is judged by eye"},
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["wikipedia"],
+        "note": "The towers were built after work began again in 1836, and the bridge was finished in 1864"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-2.62657146, 51.45545595], "zoom": 17.9, "pitch": 66, "bearing": 35},
+    "ele": 80.0
+  },
+  "model": {"file": "clifton-tower.scad", "turn": 31.64}
+}

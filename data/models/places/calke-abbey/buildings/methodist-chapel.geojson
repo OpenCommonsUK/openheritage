@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "methodist-chapel",
+  "geometry": {"type": "Point", "coordinates": [-1.47632459, 52.812899]},
+  "properties": {
+    "name": "Methodist Chapel",
+    "group": "Buildings",
+    "openmap_local": "os-435387-324066",
+    "building": "chapel",
+    "ele": 101.04,
+    "description": "The Methodist chapel in Main Street has a tall brick front with a curved top. One of the green iron taps that brought the village its water stands by its wall.",
+    "how": "The plan and the heights are measured from the laser survey. The [front, the wall and the tap](commons-12737582) are drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The sides and the back. The front is from a photograph, and the place of the tap is judged from it",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-12737582"],
+    "view": {"center": [-1.47632459, 52.812899], "zoom": 20, "pitch": 70, "bearing": 40}
+  },
+  "model": {"file": "methodist-chapel.scad", "turn": 22}
+}

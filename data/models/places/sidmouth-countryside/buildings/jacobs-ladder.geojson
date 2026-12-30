@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "jacobs-ladder",
+  "geometry": {"type": "Point", "coordinates": [-3.24661991, 50.67531002]},
+  "properties": {
+    "name": "Jacob's Ladder",
+    "group": "Buildings",
+    "osm": "w37032284",
+    "wikidata": "Q26510773",
+    "listing": ["NHLE 1215954"],
+    "ele": 16.07,
+    "description": "A white wooden stair of three flights and 53 steps, from Connaught Gardens down the red cliff to the beach. It has been renewed since it was first built. H. G. Wells set his story The Sea Raiders among the rock pools below. OpenStreetMap had it closed by storm damage in 2026, so look for news before you come.",
+    "how": "Where each flight starts and ends, and how high, is from the laser survey of 2022. The [posts and braces](commons-143454725) and [the flights and handrails](commons-154420507) are drawn from photographs.",
+    "photos": ["commons-143454725", "commons-154420507", "commons-107083157"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "note": "The number of steps is from OpenStreetMap. Which posts are joined by which braces is partly a guess",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["britishlistedbuildings", "wikipedia", "openstreetmap"]}
+    },
+    "view": {"center": [-3.24661991, 50.67531002], "zoom": 19, "pitch": 68, "bearing": 75}
+  },
+  "model": {"file": "jacobs-ladder.scad"}
+}

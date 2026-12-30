@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-stores",
+  "geometry": {"type": "Point", "coordinates": [-1.6403254, 59.5230464]},
+  "properties": {
+    "name": "Stackhoull Stores and Post Office",
+    "group": "Buildings",
+    "osm": "w91758181",
+    "description": "The island's shop and post office, in a long white house beside the road.",
+    "how": "The outline is from OpenStreetMap, and the roofs, porches and windows are judged from [the shop from the road](commons-13586845).",
+    "photos": ["commons-13586845", "commons-107833932"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 40.99,
+    "view": {"center": [-1.6403254, 59.5230464], "zoom": 18.4, "pitch": 64, "bearing": 20}
+  },
+  "model": {"file": "fair-isle-stores.scad", "turn": -31.9}
+}

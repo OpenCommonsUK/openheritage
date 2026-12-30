@@ -1,0 +1,46 @@
+// Which place is on the map, and where its files are. There is none at /places until one is chosen.
+const [, page, slug] = location.pathname.split('/');
+const { files, latest: told, inside } = document.documentElement.dataset;
+// Places that are drawn in the model of another, by their ids: { place, thing, name }. Tower Bridge is in the Tower of London's. The
+// Worker says which, and there are none on a contributor's computer.
+const INSIDE = new Map(Object.entries(JSON.parse(inside || '{}')));
+export const insideOf = (id) => INSIDE.get(id);
+export const modelOf = (id) => INSIDE.get(id)?.place ?? id; // the place whose model shows it
+export const itselfAt = (place, thing) => [...INSIDE.keys()].find((id) => modelOf(id) === place && INSIDE.get(id).thing === thing);
+export let PLACE = page === 'place' && slug ? modelOf(decodeURIComponent(slug)) : null; // openheritage.uk/place/clumber-park
+// Where "Suggest a fix" goes. A copy of the site that takes no suggestions can set it to null, which leaves the link out.
+export const REPOSITORY = 'https://github.com/OpenCommonsUK/openheritage';
+// On openheritage.uk the built files come straight from R2 at files.openheritage.uk, which site/worker/index.js says in the page.
+const homeOf = (place) => new URL(`/place/${encodeURIComponent(place)}/`, files || location.origin);
+let HOME = homeOf(PLACE);
+let latest = told && JSON.parse(told); // the folder that holds each kind of file, and its version, which is also in the page
+export function setPlace(place) {
+  if (place === PLACE) return;
+  PLACE = place;
+  HOME = homeOf(place);
+  latest = null;
+}
+export async function findLatest() {
+  if (latest) return;
+  const r = await fetch(new URL('latest.json', HOME));
+  if (!r.ok) throw new Error(`latest.json ${r.status}`);
+  latest = await r.json();
+}
+export const hasHistory = () => !!latest?.history; // a place on this computer has none, because publishing makes it
+export function file(name) {
+  const [, kind, rest] = name.match(/^(landscape|photo)\/(.+)/) || [, 'model', name];
+  const version = latest.versions?.[kind]; // so that files kept from before a change are never mixed with newer ones
+  return new URL(`${latest[kind]}/${rest}${version ? `?v=${version}` : ''}`, HOME).href;
+}
+export async function json(name) {
+  const r = await fetch(file(name));
+  if (!r.ok) throw new Error(`${name} ${r.status}`);
+  return r.json();
+}
+export * from './flat.js';
+export function unpack(b64, Type) {
+  const s = atob(b64),
+    a = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+  return new Type(a.buffer);
+}

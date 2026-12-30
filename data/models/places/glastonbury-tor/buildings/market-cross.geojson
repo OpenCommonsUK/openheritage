@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "market-cross",
+  "geometry": {"type": "Point", "coordinates": [-2.71799409, 51.14736106]},
+  "properties": {
+    "name": "Market Cross",
+    "osm": "n1690268682",
+    "wikidata": "Q26310072",
+    "building": "yes",
+    "ele": 17.2,
+    "how": "Height from the [laser survey](environment-agency-lidar). Its stages and carving are from [this photograph](commons-68496692).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How many sides the open upper stages have, and the carving on them"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1057910"],
+    "start_date": "1846",
+    "description": "The Market Cross was put up in 1846 to a design by Benjamin Ferrey. An older market cross had stood in the town before it.",
+    "photos": ["commons-68496692", "commons-132467456", "commons-134865475", "commons-152850522"],
+    "view": {"center": [-2.71799414, 51.14736465], "zoom": 19.4, "pitch": 64, "bearing": 20}
+  },
+  "model": {"file": "market-cross.scad", "turn": 0}
+}

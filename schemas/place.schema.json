@@ -9,7 +9,7 @@
     "format": {"const": 1, "description": "The version of this kind of file. It goes up when a change would break old files, and python3 -m pipeline upgrade brings them up to date."},
     "crs": {
       "enum": ["EPSG:27700", "EPSG:2157"],
-      "description": "The metre grid it is built on: the British National Grid (EPSG:27700) in Great Britain, or Irish Transverse Mercator (EPSG:2157) in Northern Ireland. The Channel Islands need their own, which the build does not have yet."
+      "description": "The metre grid it is built on: the British National Grid (EPSG:27700) in Great Britain, or Irish Transverse Mercator (EPSG:2157) in Northern Ireland. The build can't make places in the Isle of Man or the Channel Islands yet."
     },
     "origin": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "The zero point of the build on that grid."},
     "extent": {
@@ -21,6 +21,53 @@
     },
     "core": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4, "description": "The part drawn in most detail."},
     "osm_relation": {"type": "integer", "minimum": 1, "description": "The OpenStreetMap relation with its boundary."},
+    "crags": {
+      "enum": ["basalt", "gabbro", "granite", "rhyolite", "sandstone", "limestone", "slate", "schist", "gneiss", "quartzite"],
+      "description": "The rock that shows on steep hillsides that are rough and unfenced. The ground is then drawn with crags and rushes."
+    },
+    "sheer_coast": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 100,
+      "description": "For a coast of cliffs that no laser survey covers, the metres from the coast at which the national map's height is kept out to the edge, where the land then falls to the sea. It needs `sea`."
+    },
+    "bridges": {
+      "type": "array",
+      "description": "Railway bridges in a place without a laser survey. The ground is banked up at both ends to meet them.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "osm": {"type": "string", "pattern": "^w[0-9]+$", "description": "The bridge on OpenStreetMap."},
+          "height": {"type": "number", "description": "Metres above sea level of the ground under its track, where it meets the banks."}
+        },
+        "required": ["osm", "height"],
+        "additionalProperties": false
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Terraces in a place without a laser survey, where the national map has only a smooth slope. The ground inside each outline is level, at its height. Where two overlap, the later one counts.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "outline": {
+            "type": "array",
+            "minItems": 3,
+            "description": "The longitude and latitude of its corners, in order. The last one is joined to the first.",
+            "items": {
+              "type": "array",
+              "prefixItems": [{"type": "number", "minimum": -180, "maximum": 180}, {"type": "number", "minimum": -90, "maximum": 90}],
+              "items": false,
+              "minItems": 2
+            }
+          },
+          "height": {"type": "number", "description": "Metres above sea level."}
+        },
+        "required": ["outline", "height"],
+        "additionalProperties": false
+      }
+    },
     "sun": {
       "type": "object",
       "description": "Where the sun stands.",
@@ -61,6 +108,16 @@
       "minProperties": 1,
       "additionalProperties": false
     },
+    "ground_photo": {
+      "type": "object",
+      "description": "Where ground.webp in this folder goes: a picture of the ground from straight above, such as a scan by drone gives. It is see-through where there is none. The map draws it as it is, with the shadows that are in it, so set the sun to stand where it did.",
+      "properties": {
+        "box": {"$ref": "#/properties/extent", "description": "Its west, south, east and north edges on the national grid, in metres."},
+        "source": {"$ref": "common.json#/$defs/slug", "description": "The name of its source in datapackage.json."}
+      },
+      "required": ["box", "source"],
+      "additionalProperties": false
+    },
     "water": {
       "description": "The OpenStreetMap ids of the lakes, ponds and rivers to draw. One that is mapped as an area needs only its id, and one id can go without a list. One that is mapped as a line needs its width too. One on a bridge needs its level, because the survey has the ground below.",
       "anyOf": [
@@ -96,6 +153,10 @@
         }
       ]
     },
+    "tide": {
+      "type": "number",
+      "description": "How high to draw the rivers and docks that are tidal=yes on OpenStreetMap, in metres from the same zero as the laser survey. Leave it out to draw them where the survey found them."
+    },
     "no_tree": {
       "type": "array",
       "items": {
@@ -121,6 +182,17 @@
     "sea": {
       "type": "number",
       "description": "How high to draw the sea, in metres from the same zero as the laser survey. Use the height that the survey found it at, so that the shore is where the aerial photograph has it. In England that is the shore in the satellite pictures. Leave it out inland."
+    },
+    "dry": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [{"type": "number", "minimum": -180, "maximum": 180}, {"type": "number", "minimum": -90, "maximum": 90}],
+        "items": false,
+        "minItems": 2
+      },
+      "minItems": 1,
+      "description": "Land that is lower than the sea and that a bank keeps dry, such as the way into a road tunnel. The longitude and latitude of one point in each. No sea is drawn on the low ground around it. Only with `sea`."
     },
     "without_reeds": {
       "type": "array",

@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-north-light",
+  "geometry": {"type": "Point", "coordinates": [-1.6097801, 59.5520945]},
+  "properties": {
+    "name": "North Lighthouse",
+    "group": "Buildings",
+    "osm": "w91765487;w91765482",
+    "listing": ["HES LB5446"],
+    "wikidata": "Q17851868",
+    "start_date": "1891",
+    "architect": "David Alan Stevenson and Charles Alexander Stevenson",
+    "description": "The lighthouse at Skroo, the island's northern tip, built in 1891. Its short tower stands on cliffs, so its light is 80 metres above the sea.",
+    "how": "The outlines of the station, the tower, the keeper's hut and the wall are from OpenStreetMap, and the tower's height of 14 metres and the shape of the station from the official list. Every other height is judged from [the station from the moor](commons-160688466) and [the tower close to](commons-160688481).",
+    "photos": ["commons-160688481", "commons-160688466", "commons-138335722", "commons-129478644", "commons-97595923"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "note": "The tower's height. The rest is judged from photographs"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "openstreetmap"]}
+    },
+    "ele": 68.25,
+    "view": {"center": [-1.6097801, 59.5520945], "zoom": 18.0, "pitch": 64, "bearing": 60}
+  },
+  "model": {"file": "fair-isle-north-light.scad", "turn": 22}
+}

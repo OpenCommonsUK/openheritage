@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [462500, 214200],
+  "extent": [462300, 214000, 462700, 214400],
+  "core": [462300, 214000, 462700, 214400],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "roof_tiles"},
+  "view": {"center": [-1.09562, 51.82336], "zoom": 19.2, "pitch": 66, "bearing": 28},
+  "laser": {"survey": 2022, "flights": [2023, 2020]},
+  "sentinel": {
+    "spring": "S2C_30UXC_20260525_0_L2A",
+    "summer": "S2A_30UXC_20200625_1_L2A",
+    "autumn": "S2B_30UXC_20221018_0_L2A",
+    "winter": "S2C_30UXC_20260214_0_L2A"
+  },
+  "guide": ["tower", "bridge", "moat", "church"],
+  "no_tree": [[-1.095466, 51.823286], [-1.095434, 51.823457]]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "hampton-court-station",
+  "geometry": {"type": "Point", "coordinates": [-0.34279077, 51.40236551]},
+  "properties": {
+    "name": "Hampton Court station",
+    "group": "Buildings",
+    "ele": 8.6,
+    "description": "The branch line from London opened in 1849, and William Tite is believed to have designed this station for it, in red brick with curling gables to go with the palace. It is across the bridge in East Molesey.",
+    "how": "From the [laser survey](environment-agency-lidar): the plan, the ridges and the eaves. From photographs: [the front and the gables](commons-141705364), and [the platform roofs](commons-123475998).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back, and the number of posts under the platform roofs, are a guess"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "osm": "w128732433",
+    "start_date": "1849",
+    "view": {"center": [-0.342775, 51.40241], "zoom": 19, "pitch": 62, "bearing": 95},
+    "photos": ["commons-141705364", "commons-123475998"]
+  },
+  "model": {"file": "hampton-court-station.scad", "turn": 9.2}
+}

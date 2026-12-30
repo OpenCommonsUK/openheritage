@@ -6,6 +6,8 @@ import numpy as np
 from shapely.geometry import shape
 
 from .dates import in_words
+from .markdown import as_html
+from .identifiers import as_tags
 from .outline import outline
 from .place import guesses, organisations
 from .scene import INSIDE
@@ -27,7 +29,7 @@ def make_page(place, scene):
         "other_names": facts.get("other_names", {}),
         "description": facts.get("description", ""),
         "websites": facts.get("websites", []),
-        "wikidata": facts.get("wikidata", ""),
+        "wikidata": as_tags(facts).get("wikidata", ""),
         "organisations": _organisations(facts),
         "location": place.facts["geometry"]["coordinates"],
         "extent": place.settings["extent"],
@@ -40,12 +42,17 @@ def make_page(place, scene):
         "photos": photos,
         "sources": place.package["sources"],
         "rocks": sorted({rock["properties"]["kind"] for rock in place.rocks}),
-        "plants": place.library.plants,
+        "plants": {name: _drawn(plant) for name, plant in place.library.plants.items()},
     }
 
 
+def _drawn(plant):
+    """A kind of plant without its ids in other lists, which are in plants.json. The map doesn't use them."""
+    return {key: value for key, value in plant.items() if key != "identifiers"}
+
+
 def _organisations(facts):
-    """Who looks after it. The map puts each one's icon, site/img/logos/<id>.svg, beside links to its website."""
+    """Who looks after it. The map puts each one's icon, site/public/img/logos/<id>.svg, beside links to its website."""
     known = organisations()
     return [{key: known[slug][key] for key in ("id", "name", "website")} for slug in facts["organisations"]]
 
@@ -106,14 +113,14 @@ def _guide(place, scene):
     found = {}
     for feature in place.guide:
         tags = feature["properties"]
-        entry = _entry(feature["id"], tags) | {"guessed": guesses(tags)}
+        entry = _entry(place, feature["id"], tags, guesses(tags))
         found[entry["id"]] = entry | {"at": feature["geometry"]["coordinates"], "height": tags.get("label_height", 3)}
     boxes = _boxes(scene)
     for building in place.buildings:
         tags = building.tags
         if "group" not in tags:
             continue
-        entry = _entry(building.id, tags) | {"guessed": building.guessed}
+        entry = _entry(place, building.id, tags, building.guessed)
         if building.id in boxes:
             low, high = boxes[building.id]
             ground = tags.get("ele", low[2])
@@ -152,11 +159,11 @@ def _others(place):
     ]
 
 
-def _entry(name, tags):
-    entry = {"id": name}
+def _entry(place, name, tags, guessed):
+    entry = {"id": name, "guessed": [as_html(place, guess) for guess in guessed]}
     for kept in ("name", "group", "osm", "listing", "description", "how", "view", "ground_view"):
         if kept in tags:
-            entry[kept] = tags[kept]
+            entry[kept] = as_html(place, tags[kept]) if kept == "how" else tags[kept]
     entry["photos"] = tags.get("photos", [])
     if start := tags.get("start_date"):
         end = tags.get("end_date")

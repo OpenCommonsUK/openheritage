@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "landing-steps",
+  "geometry": {"type": "Point", "coordinates": [-0.6908461, 51.55193163]},
+  "properties": {
+    "name": "Landing steps",
+    "group": "Buildings",
+    "listing": ["NHLE 1165685"],
+    "ele": 23.97,
+    "description": "Visitors who came to Cliveden by boat stepped out here, between pale blue poles and curling stone balustrades.",
+    "how": "The place is from the official list, and the heights are from the [laser survey](environment-agency-lidar). The shape is from [a photograph taken from the river](commons-36452018).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The exact place, because trees hide the steps from the survey, and the sizes, which are judged from the height of the steps"
+      }
+    },
+    "photos": ["commons-36452018"],
+    "view": {"center": [-0.6908461, 51.55193163], "zoom": 20.3, "pitch": 60, "bearing": 90},
+    "ground_view": {"center": [-0.6909038, 51.55193228], "zoom": 20.4, "pitch": 80, "bearing": 90}
+  },
+  "model": {"file": "landing-steps.scad", "holds_ground": true}
+}

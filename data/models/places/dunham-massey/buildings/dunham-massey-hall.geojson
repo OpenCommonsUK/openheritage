@@ -1,0 +1,52 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dunham-massey-hall",
+  "geometry": {"type": "Point", "coordinates": [-2.39988722, 53.3828556]},
+  "properties": {
+    "name": "Dunham Massey Hall",
+    "group": "Buildings",
+    "osm": "r7924334",
+    "listing": ["NHLE 1356512"],
+    "wikidata": "Q17528076",
+    "building": "yes",
+    "architect": "John Norris",
+    "start_date": "1732/1740",
+    "ele": 24.0,
+    "description": "The home of the Booth family and then the Grey family, Earls of Stamford, until the tenth earl left it to the National Trust in 1976. Most of the brick house was built between 1732 and 1740 by John Norris for George Booth, second Earl of Warrington, round the courts of an older one. The stone centre of the south front and the dormers beside it are from 1905 to 1907, when Compton Hall altered it. From 1917 to 1919 it was a hospital for wounded soldiers.",
+    "how": "Walls, eaves, ridges and chimneys are measured in the [laser survey](environment-agency-lidar). The number of windows in each front, and which are taller or shorter, are from its listing. Two tall chimneys over the kitchen court are placed from photographs, because the survey missed them. The [carved middle of the south front](commons-105877246), the [inner courtyard](commons-110076979), the [kitchen wing](commons-151650207) and the [side towards the moat](commons-168876525) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The east front, and the back of the kitchen court, are from the listing"},
+      "start_date": {"basis": "recorded", "sources": ["british-listed-buildings"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]},
+      "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia"]}
+    },
+    "view": {"center": [-2.399887, 53.382856], "zoom": 18.1, "pitch": 64, "bearing": -22},
+    "photos": [
+      "commons-148967913",
+      "commons-105877246",
+      "commons-110076979",
+      "commons-151650207",
+      "commons-168876525",
+      "commons-110076933",
+      "commons-154770124",
+      "commons-156356891"
+    ]
+  },
+  "model": {
+    "file": "dunham-massey-hall.scad",
+    "turn": 22,
+    "parts": [
+      {"id": "main-house", "name": "Main house"},
+      {
+        "id": "kitchen-court",
+        "name": "Kitchen court",
+        "start_date": "1721~",
+        "description": "The oldest part that can be seen, with stone-framed windows round a cobbled yard."
+      }
+    ]
+  }
+}

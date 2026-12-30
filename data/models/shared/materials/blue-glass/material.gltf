@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "blue-glass",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0759, 0.2428, 0.3993, 1], "metallicFactor": 0, "roughnessFactor": 0.3},
+      "extras": {"description": "Blue tinted glass that nobody can see into"}
+    }
+  ]
+}

@@ -13,7 +13,6 @@ The code that makes landscapes and photographs has fingerprints of its own, from
 made again by itself, but publishing says which were made by older code.
 """
 
-import ast
 import hashlib
 import json
 import re
@@ -23,7 +22,9 @@ import tempfile
 from functools import cache
 from pathlib import Path
 
-from .place import PLACES, ROOT, SHARED, Place, organisations, places, shared_sources
+from .place import PLACES, ROOT, SHARED, Place, history_corrections, organisations, places, shared_sources
+from .scene import TOWN
+from .uses import code, files_in, named, shared, words
 
 HERE = Path(__file__).parent
 LANDSCAPE = HERE / "landscape"
@@ -31,19 +32,11 @@ NOT_MADE_WITH = {"compare.py", "measure.py", "photos.py"}  # in LANDSCAPE, but n
 MADE_WITH = (HERE / "geo.py", HERE / "scene.py", HERE / "survey_shapes.py", ROOT / "requirements-landscape.txt")
 # In place.json, and nothing to do with the ground, trees or water
 NOT_IN_LANDSCAPE = {"$schema", "format", "view", "guide", "materials", "photos"}
-WORD = re.compile(rb"[a-z0-9]+(?:-[a-z0-9]+)*")
-MATERIALS_LIST = "materials.scad"  # names every material, so it says nothing about which are used
-# What the map is drawn from in every place, and what opens it to see that it is still drawn. Every shared material counts,
-# also one that no place uses yet, because the models of each place name them all
-DRAWN_WITH = (
-    "site/index.html",
-    "site/js",
-    "site/css",
-    "site/lib",
-    "data/models/shared",
-    "pipeline/opens.py",
-    "pipeline/camera.py",
-)
+MAP = ("site/public/index.html", "site/public/lib")  # what the map of every place starts from. `map_code` finds the rest
+OPENS = ("pipeline/opens.py", "pipeline/camera.py")  # what opens it to see that it is still drawn
+SITE_FILE = re.compile(r"[\w-]+\.(?:js|css)\b")
+PLANTS = "data/models/shared/plants"
+SAMPLE = 5  # places to open when something that every map is drawn with is different
 SHARE = 120  # seconds of work that are worth a computer of their own
 MOST_SHARES = 10
 
@@ -51,26 +44,36 @@ MOST_SHARES = 10
 # Fingerprints
 
 
-def model(slug):
-    """What a place's models and data files are made from: everything that `build` reads, and the code it uses."""
+def model(slug, grown=()):
+    """What a place's models and data files are made from: everything that `build` reads, and the code it uses.
+
+    `grown` names the plants in its landscape, which only publish.py knows.
+    """
     place = Place(PLACES / slug)
     known, used = shared_sources(), [source["name"] for source in _sources(place)]
     return fingerprint(
         code("build.py"),
-        [ROOT / "requirements.txt"],
-        [path for path in _files(place.folder) if path.suffix != ".md"],
-        sorted(shared(slug)),
+        _libraries(),
+        [path for path in files_in(place.folder) if path.suffix != ".md"],
+        sorted(shared(slug, grown)),
         place.facts,
         [organisations().get(name) for name in place.facts["properties"]["organisations"]],
         [known.get(name) for name in used],
+        history_corrections(slug),
     )
+
+
+def _libraries():
+    """The versions of what the build uses. The programs that only run the tests are left out."""
+    lines = (ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+    return sorted(line for line in lines if line and not line.startswith(("#", "pytest")))
 
 
 def landscape(slug):
     """What somebody wrote that a place's ground, trees and water come from. The words about its buildings aren't in it."""
     place = Place(PLACES / slug)
     settings = {name: value for name, value in place.settings.items() if name not in NOT_IN_LANDSCAPE}
-    gardens = _files(place.folder / "gardens")
+    gardens = files_in(place.folder / "gardens")
     mapped = {thing["id"]: thing["properties"].get("osm") for thing in place.guide}
     walks = []  # each has a file that says where it is and where its line is from
     if place.settings.get("walks"):
@@ -83,6 +86,7 @@ def landscape(slug):
         [path for name in ("buildings", "barriers", "rocks", "woods") if (path := place.folder / f"{name}.geojson").exists()],
         [_footprint(building) for building in place.buildings],
         [building.shape for building in place.buildings if building.shape and not building.former],
+        *([place.ground_photo] if place.ground_photo else []),
         walks,
     )
 
@@ -96,21 +100,36 @@ def photo(slug):
 
 def checked(slug):
     """Everything that `check` and `build` read about a place."""
+    files = [*code("check.py", "osm.py"), *schemas(), ROOT / "site/public/js/paint.js"]
+    return fingerprint(_model(slug), files, files_in(PLACES / slug))
+
+
+def _model(slug):
     try:
-        made = model(slug)
+        return model(slug)
     except (ValueError, KeyError, TypeError, AttributeError, OSError) as error:  # a file is broken, which the check explains
-        made = repr(error)
-    files = [*code("check.py", "osm.py"), *sorted((ROOT / "schemas").rglob("*.json")), ROOT / "site/js/paint.js"]
-    return fingerprint(made, files, _files(PLACES / slug))
+        return repr(error)
+
+
+def schemas():
+    """The schemas that a place's files can be checked with. Others are for what we publish, or for lists about every place."""
+    others = ("published-", *(f"{name}.schema" for name in ("contributors", "history", "organisations", "sources")))
+    return [path for path in sorted((ROOT / "schemas").rglob("*.json")) if not path.name.startswith(others)]
+
+
+def landscape_code():
+    """The files in pipeline/landscape that landscapes are made with."""
+    return [path for path in sorted(LANDSCAPE.glob("*.py")) if path.name not in NOT_MADE_WITH]
 
 
 @cache
-def tools(kind):
-    """The code that makes landscapes, or photographs, and the plants that trees are drawn as."""
+def tools(kind, slug=None):
+    """The code that makes landscapes, or photographs, and the plants that the code names, or the place if there is one."""
     if kind == "photo":
         return fingerprint([LANDSCAPE / "photos.py"])
-    made_with = [path for path in sorted(LANDSCAPE.glob("*.py")) if path.name not in NOT_MADE_WITH]
-    return fingerprint(made_with, MADE_WITH, sorted((SHARED / "plants").rglob("*.json")))
+    made_with = landscape_code()
+    names = words(*made_with) | (words(*files_in(PLACES / slug)) if slug else set())
+    return fingerprint(made_with, MADE_WITH, named("plants", names))
 
 
 WRITTEN = {"landscape": landscape, "photo": photo}
@@ -136,10 +155,6 @@ def _inside(path, size, time):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _files(folder):
-    return [path for path in sorted(folder.rglob("*")) if path.is_file()]
-
-
 def _sources(place):
     return json.loads((place.folder / "datapackage.json").read_text(encoding="utf-8"))["sources"]
 
@@ -153,81 +168,53 @@ def _footprint(building):
     return [building.id, building.ids, building.outlines, building.tags.get("ele"), building.feature["geometry"], drawn, parts]
 
 
-# What a model uses
-
-
-@cache
-def code(*roots):
-    """The files behind these modules: themselves, and everything they import, however deep."""
-    found, waiting = set(), [HERE / name for name in roots]
-    while waiting:
-        path = waiting.pop()
-        if path not in found:
-            found.add(path)
-            waiting += _imported(path)
-    if HERE / "scad.py" in found:
-        found.add(HERE / "scad.mjs")
-    return sorted(found)
-
-
-def _imported(path):
-    """Our own modules that a file names in an `import`, wherever in the file that is."""
-    for line in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-        if isinstance(line, ast.ImportFrom) and line.level:
-            folder = path.parents[line.level - 1].joinpath(*(line.module or "").split("."))
-            for name in (folder, *(folder / each.name for each in line.names)):
-                yield from (file for file in (name.with_suffix(".py"), name / "__init__.py") if file.is_file())
-
-
-@cache
-def _words(*paths):
-    """Every word in these files, where `brown-clay-tile` is one word."""
-    return {word.decode() for path in paths for word in WORD.findall(path.read_bytes())}
-
-
-def shared(slug):
-    """The files in data/models/shared that a place uses.
-
-    A material or part counts if its name is written anywhere in the place's files, in the code that draws or in another
-    part that counts. So a new one leaves every other place alone, and a change to one reaches every place that uses it.
-    Any tree can be any plant, so they all count.
-    """
-    library = [path for path in sorted((SHARED / "shapes").glob("*.scad")) if path.name != MATERIALS_LIST]
-    named = set(_words(*(path for path in code("build.py") if path.suffix == ".py"), *library)) | _words(*_files(PLACES / slug))
-    found = {*library, *_files(SHARED / "plants")}
-    parts = {folder.name: _files(folder) for folder in (SHARED / "parts").iterdir() if folder.is_dir()}
-    while used := named & set(parts):
-        for name in used:
-            files = parts.pop(name)
-            found.update(files)
-            named |= _words(*files)
-    for folder in (SHARED / "materials").iterdir():
-        if folder.name in named:
-            found.update(_files(folder))
-    return found
-
-
 # What a pull request changes
 
 
 def fingerprints():
     """Everything that says what the check, and a try at making a landscape, would come out as."""
-    return {"places": {slug: checked(slug) for slug in places()}, "tools": {kind: tools(kind) for kind in WRITTEN}}
+    return {
+        "places": {slug: checked(slug) for slug in places()},
+        "models": {slug: _model(slug) for slug in places()},
+        "tools": {kind: tools(kind) for kind in WRITTEN},
+    }
+
+
+def map_code():
+    """The files that the map is drawn with, from its page on: every script and style that one of them has the name of.
+
+    So it leaves out those that only the other pages of the site use, such as page.css.
+    """
+    known = {path.name: path for folder in ("js", "css") for path in (ROOT / "site/public" / folder).iterdir()}
+    found, waiting = set(), [ROOT / "site/public/index.html"]
+    while waiting:
+        for name in SITE_FILE.findall(waiting.pop().read_text(encoding="utf-8")):
+            if name in known and known[name] not in found:
+                found.add(known[name])
+                waiting.append(known[name])
+    return sorted(path.relative_to(ROOT).as_posix() for path in found)
 
 
 def since(revision):
     """What to check again after the changes since a git revision, by working out its fingerprints too."""
     now = fingerprints()
     before = _at(revision)
-    files = _git("diff", "--name-only", revision, "HEAD", "--", PLACES.relative_to(ROOT).as_posix()).splitlines()
+
+    def different(*paths, only="ACDMRT"):
+        return _git("diff", "--name-only", f"--diff-filter={only}", revision, "HEAD", "--", *paths).splitlines()
+
+    files = different(PLACES.relative_to(ROOT).as_posix())
     own = {Path(name).relative_to(PLACES.relative_to(ROOT)).parts[0] for name in files} & set(places())
-    builds = [path.relative_to(ROOT).as_posix() for path in code("build.py")]
     slugs = [slug for slug, each in now["places"].items() if before["places"].get(slug) != each]
+    site = bool(different(*MAP, *OPENS, *map_code()))
+    models = [slug for slug, each in now["models"].items() if before.get("models", {}).get(slug) != each]
+    every = site or different(PLANTS, only="CDMRT")  # any landscape can have a plant, but nothing draws one that is new
     return {
         "own": [slug for slug in slugs if slug in own],  # its own files are different, so its ids need looking up again
         "others": [slug for slug in slugs if slug not in own],  # something that it shares is different
-        "landscape": smallest() if before["tools"] != now["tools"] else "",
-        "maps": places() if _git("diff", "--name-only", revision, "HEAD", "--", *DRAWN_WITH, *builds) else sorted(own),
+        "tools": [kind for kind in WRITTEN if before["tools"].get(kind) != now["tools"][kind]],
+        "maps": sorted(own | set(varied(places() if every else models))),
+        "site": site,
     }
 
 
@@ -254,6 +241,41 @@ def smallest():
     return min(places(), key=area, default="")
 
 
+def varied(slugs, most=SAMPLE):
+    """The place with the most to draw, and a few that add every other kind of thing the map can draw, or as many as fit."""
+    left = {slug: _kinds(slug) for slug in sorted(slugs)}
+    chosen, seen, best = [], set(), max(left, key=seconds, default=None)
+    while best and len(chosen) < most:
+        chosen.append(best)
+        seen |= left.pop(best)
+        more = [slug for slug in left if left[slug] - seen]
+        best = max(more, key=lambda slug: (len(left[slug] - seen), -seconds(slug)), default=None)
+    return sorted(chosen)
+
+
+def _kinds(slug):
+    """The kinds of thing that a place has, which are drawn in different ways."""
+    place = Place(PLACES / slug)
+    try:
+        has = {
+            "sea": "sea" in place.settings,
+            "water": place.settings.get("water"),
+            "walks": place.settings.get("walks"),
+            "gardens": files_in(place.folder / "gardens"),
+            "former buildings": any(building.former for building in place.buildings),
+            "rooms": any(building.rooms for building in place.buildings),
+            "paving": any(building.lies_on_ground for building in place.buildings),
+            "in a slope": any(building.holds_ground for building in place.buildings),
+            "measured buildings": place.surveyed,
+            "a town": len(place.surveyed) > TOWN,
+            "wildlife": place.wildlife,
+            **{name: getattr(place, name) for name in ("barriers", "furniture", "rocks", "woods")},
+        }
+    except (ValueError, KeyError, TypeError, AttributeError, OSError):  # a file is broken, which the check explains
+        return set()
+    return {f"on {place.settings.get('crs')}", *(kind for kind, there in has.items() if there)}
+
+
 def in_turn(slugs, most=MOST_SHARES):
     """These places in as many groups as there can be, for work that takes about as long for each."""
     return [slugs[first::most] for first in range(min(most, len(slugs)))]
@@ -268,7 +290,9 @@ def _git(*words):
 
 def seconds(slug):
     """About how long a place takes to check and build. It goes by how much there is to draw."""
-    return 5 + sum(path.stat().st_size for path in _files(PLACES / slug) if path.suffix in (".geojson", ".scad", ".glb")) / 15_000
+    return (
+        5 + sum(path.stat().st_size for path in files_in(PLACES / slug) if path.suffix in (".geojson", ".scad", ".glb")) / 15_000
+    )
 
 
 def shares(slugs, most=MOST_SHARES):

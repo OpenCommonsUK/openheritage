@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cookham-lock",
+  "geometry": {"type": "Point", "coordinates": [-0.6950489, 51.56125457]},
+  "properties": {
+    "name": "Cookham Lock",
+    "group": "Buildings",
+    "osm": "w347636450;w1050507870",
+    "building": "yes",
+    "wikidata": "Q5167054",
+    "ele": 26.6,
+    "description": "Boats go round the weirs of Cookham through this lock, below the hanging woods of Cliveden. The keeper's house stands beside it.",
+    "how": "The plan, the steps in the walls and the heights are from the [laser survey](environment-agency-lidar). The concrete, the gates, the railings and the house are from [a photograph taken from below the lock](commons-130195657).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The upper gates, the sides of the house that the photograph hides, and the small fittings"
+      }
+    },
+    "photos": ["commons-130195657"],
+    "view": {"center": [-0.6950808, 51.56122459], "zoom": 19, "pitch": 60, "bearing": -40},
+    "ground_view": {"center": [-0.6948085, 51.56115527], "zoom": 20, "pitch": 78, "bearing": -57}
+  },
+  "model": {"file": "cookham-lock.scad", "turn": -32.5}
+}

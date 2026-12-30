@@ -31,7 +31,7 @@
               "how": {
                 "type": "string",
                 "minLength": 1,
-                "description": "How the model was worked out: what was measured, what was drawn from photographs, what is a guess."
+                "description": "How the model was worked out: what was measured, what was drawn from photographs, what is a guess. One paragraph of Markdown, with links to the photographs and sources used, such as [the west front](commons-13926973)."
               },
               "evidence": {"$ref": "common.json#/$defs/evidence"},
               "events": {"$ref": "common.json#/$defs/events"},
@@ -41,7 +41,7 @@
               "osm": {"$ref": "common.json#/$defs/osm_ids"},
               "label_height": {"type": "number", "minimum": 0, "description": "Height of its label above the ground, in metres."}
             },
-            "required": ["name", "group", "description", "evidence", "view"],
+            "required": ["name", "group", "description", "how", "evidence", "view"],
             "additionalProperties": false
           }
         },

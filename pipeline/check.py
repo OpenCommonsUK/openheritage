@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter
 from datetime import date
 
 import numpy as np
@@ -11,10 +12,15 @@ from shapely.geometry import box, shape
 from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
-from .gltf import read_glb
+from .gltf import read_glb, read_scan
+from .identifiers import botanical_names
+from .inside import matches
+from .list_photos import LARGEST, MOST, PHOTOS
+from .markdown import faults
 from .outline import outline
 from .place import (
     DATA,
+    HISTORY,
     ORGANISATIONS,
     OTHER_ID,
     PICTURES,
@@ -40,6 +46,7 @@ from .upgrade import PLACE_FILES, SHARED_FILES, out_of_date
 
 TAKEN = {
     "credits",
+    "history",
     "landscape",
     "model",
     "photo",
@@ -47,6 +54,8 @@ TAKEN = {
     "walk",
 }  # openheritage.uk/place/<slug>/ has something else at each of these
 
+MOST_GROUND = 3  # megabytes, for the picture of the ground from above
+SCAN_LICENCES = "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "OGL-UK-3.0"
 MOST_MEGABYTES = {".glb": 10, ".scad": 0.3}  # for one building's shape
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
@@ -54,7 +63,7 @@ TWICE = 0.25  # of the smaller of two buildings, inside the other, from which th
 OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
 
-OTHER_FILES = {"README.md", "LESSONS.md", "photos.csv", "wildlife.csv"}
+OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv"}
 
 OPEN_LICENCES = re.compile(
     r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"
@@ -92,6 +101,7 @@ def check(slugs=None, shared=True):
     if shared:
         check_shared_sources(report)
         check_place_list(report)
+        check_history(report)
         check_shared(report)
     if not report.problems:  # a place can't be drawn while a shared file is broken
         for slug in slugs:
@@ -153,6 +163,44 @@ def check_place_list(report):
                     )
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
+        check_list_photos(package, report)
+    if not report.problems:
+        check_inside(report)
+
+
+def check_inside(report):
+    """Places that are drawn in the model of another. Which thing there they are has to be clear."""
+    for name, found in matches(places()).items():
+        if len(found) > 1:
+            several = " and ".join(f"{thing} in {slug}" for slug, thing in found)
+            report.problem(PLACE_LIST, f"could be {several}. Give its wikidata id only to the one that is the whole of it", name)
+        elif not (picture := PICTURES / f"{name}.webp").exists():
+            report.problem(picture, f"is missing. Lists and the map show it. Make it with: python3 -m pipeline cover {name}")
+
+
+def check_list_photos(package, report):
+    """The photographs of places that have no model yet, in data/photos.csv."""
+    fields = next(r["schema"]["fields"] for r in package["resources"] if r["path"] == PHOTOS.name)
+    check_table(PHOTOS, fields, ("place", "id"), report)
+    counts = Counter()
+    for line, row in enumerate(rows(PHOTOS), 2):
+        slug = row["place"]
+        counts[slug] += 1
+        if slug not in place_list():
+            report.problem(PHOTOS, f"{slug!r} isn't in the list of places. {schema.nearest(slug, place_list())}", f"row {line}")
+        if max(int(row["width"] or 0), int(row["height"] or 0)) > LARGEST:
+            report.problem(PHOTOS, f"is larger than {LARGEST} pixels", f"row {line}")
+    for slug, count in counts.items():
+        if count > MOST:
+            report.problem(PHOTOS, f"{slug} has {count} photographs, and its page has room for {MOST}")
+
+
+def check_history(report):
+    value = load(HISTORY, "history", report)
+    known = places()
+    for slug in value["places"] if value else []:
+        if slug not in known:
+            report.problem(HISTORY, f"{slug!r} has no folder in data/models/places. {schema.nearest(slug, known)}")
 
 
 def check_place_links(features, ids, report):
@@ -188,9 +236,10 @@ def check_organisations(report):
         if name in seen:
             report.problem(ORGANISATIONS, "is in the list twice", name)
         seen.add(name)
-        for entry in [*organisation.get("org_ids", []), organisation.get("wikidata")]:
-            if entry and claimed.setdefault(entry, name) != name:
-                report.problem(ORGANISATIONS, f"{entry} belongs to {claimed[entry]} already", name)
+        for entry in organisation.get("identifiers", []):
+            number = f"{entry['scheme']} {entry['id']}"
+            if claimed.setdefault(number, name) != name:
+                report.problem(ORGANISATIONS, f"{number} belongs to {claimed[number]} already", name)
     return seen
 
 
@@ -241,7 +290,7 @@ def _closed(name):
 
 
 def check_shared(report):
-    painted = set(re.findall(r"^  ([a-z]+): \[", (ROOT / "site/js/paint.js").read_text(encoding="utf-8"), re.MULTILINE))
+    painted = set(re.findall(r"^  ([a-z]+): \[", (ROOT / "site/public/js/paint.js").read_text(encoding="utf-8"), re.MULTILINE))
     for kind, (file, name) in SHARED_FILES.items():
         for folder in sorted((SHARED / kind).iterdir()):
             path = folder / file
@@ -250,17 +299,33 @@ def check_shared(report):
                 continue
             check_slug(folder, report)
             value = load(path, name, report)
+            if value and kind == "plants":
+                check_plant_ids(path, value, report)
             if value and kind == "materials":
                 material = value["materials"][0]
                 if material["name"] != folder.name:
                     report.problem(path, f"is called {material['name']!r}, but its folder is {folder.name!r}. Make them the same")
                 paint = material["extras"].get("paint")
                 if paint and paint not in painted:
-                    report.problem(path, f"paint {paint!r} isn't in site/js/paint.js. Leave it out for a plain colour")
+                    report.problem(path, f"paint {paint!r} isn't in site/public/js/paint.js. Leave it out for a plain colour")
     if not report.problems:
         library = Library()
         for path in sorted((SHARED / "parts").glob("*/part.json")):
             check_part(path.with_name("part.scad"), library, report)
+
+
+def check_plant_ids(path, plant, report):
+    """If a plant stands for several botanical names, each of its ids has to say which one it is for."""
+    names, seen = botanical_names(plant), set()
+    for entry in plant.get("identifiers", []):
+        where, name = f"{entry['scheme']} {entry['id']}", entry.get("name")
+        if len(names) == 1 and name:
+            report.problem(path, "doesn't need a 'name', because there is only one in 'scientificName'", where)
+        elif len(names) > 1 and name not in names:
+            report.problem(path, f"needs a 'name' that says which it is for: {', '.join(names)}", where)
+        if (entry["scheme"], name) in seen:
+            report.problem(path, f"is a second {entry['scheme']} id for the same name", where)
+        seen.add((entry["scheme"], name))
 
 
 def check_part(path, library, report):
@@ -321,6 +386,7 @@ def check_place(folder, report):
     check_guide(place, report)
     check_planting(place, report)
     check_stone(place, report)
+    check_ground_photo(place, report)
     check_rocks(place, report)
     check_woods(place, report)
 
@@ -557,6 +623,7 @@ def check_building(place, building, report):
     for part in building.parts.values():
         if closed := CLOSED_SOURCES.search(json.dumps(part)):
             report.problem(path, _closed(closed[0]), f"part {part['id']}")
+        check_words(place, path, part, f"part {part['id']}, ", report)
     for tag in ("ref:GB:nhle", "HE_ref"):
         if tag in tags:
             report.problem(path, f'write it as "listing": ["NHLE {tags[tag]}"] instead', tag)
@@ -575,6 +642,8 @@ def check_building(place, building, report):
 
     if not model:
         return
+    if building.scan:
+        check_scan(place, building, report)
     if check_shape(place, building, report):
         check_drawing(place, building, report)
 
@@ -596,6 +665,15 @@ def check_facts(place, path, feature, drawn, where, report):
     for field in ("how", "description"):
         if closed := CLOSED_SOURCES.search(tags.get(field, "")):
             report.problem(path, _closed(closed[0]), f"{inside}{field}")
+    check_words(place, path, tags, inside, report)
+
+
+def check_words(place, path, tags, inside, report):
+    """The words that the map shows as "How we made this model" are Markdown, and each link has to go somewhere."""
+    notes = {f"evidence, {what}, note": known["note"] for what, known in tags.get("evidence", {}).items() if "note" in known}
+    for field, text in ({key: tags[key] for key in ("how",) if key in tags} | notes).items():
+        for fault in faults(place, text):
+            report.problem(path, fault, inside + field)
 
 
 def check_evidence(path, tags, drawn, where, report):
@@ -610,6 +688,42 @@ def check_evidence(path, tags, drawn, where, report):
     for name in evidence:
         if name not in about and name not in tags:
             report.problem(path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", where)
+
+
+def check_ground_photo(place, report):
+    path, about = place.folder / "ground.webp", place.settings.get("ground_photo")
+    if about is None:
+        if path.exists():
+            report.problem(path, "isn't used. Say where it goes in 'ground_photo' in place.json")
+        return
+    if not path.exists():
+        report.problem(path, "isn't there. 'ground_photo' in place.json says where it goes")
+    elif path.stat().st_size > MOST_GROUND * 1e6:
+        report.problem(path, f"is {path.stat().st_size / 1e6:.1f} MB. The most is {MOST_GROUND} MB. Make it coarser")
+    if about["source"] not in {source["name"] for source in place.package["sources"]}:
+        report.problem(place.folder / "place.json", f"source {about['source']!r} isn't in datapackage.json", "ground_photo")
+    (west, south, east, north), extent = about["box"], place.settings["extent"]
+    if not (extent[0] <= west < east <= extent[2] and extent[1] <= south < north <= extent[3]):
+        report.problem(place.folder / "place.json", "its box isn't inside the place's extent", "ground_photo")
+
+
+def check_scan(place, building, report):
+    """A scan is somebody else's work, so it needs a source with a licence that lets us use it, and stays apart from our own."""
+    source = next((source for source in place.package["sources"] if source["name"] == building.scan), None)
+    if not source:
+        report.problem(building.path, f"scan {building.scan!r} isn't in this place's datapackage.json. Add it to the sources", "model")
+    elif source.get("license") not in SCAN_LICENCES or "credit" not in source:
+        report.problem(
+            place.folder / "datapackage.json",
+            f"source {building.scan!r} is a scan, so it needs a credit and one of these licences: {', '.join(SCAN_LICENCES)}",
+        )
+    if building.shape.suffix != ".glb":
+        report.problem(building.path, "a scan is a .glb file with its picture inside it", "model")
+    for field in ("parts", "on_top_of_survey"):
+        if building.model.get(field):
+            report.problem(building.path, f"a scan can't have {field!r}", "model")
+    if building.former:
+        report.problem(building.path, "is no longer there, so nobody can have scanned it", "model")
 
 
 def check_shape(place, building, report):
@@ -629,6 +743,8 @@ def check_shape(place, building, report):
             if closed := CLOSED_SOURCES.search(path.read_text(encoding="utf-8")):
                 report.problem(path, _closed(closed[0]))
             scad.draw(path, place.library, building.parts)
+        elif building.scan:
+            read_scan(path)
         else:
             read_glb(path, place.library.materials, building.parts)
     except UnicodeDecodeError:
@@ -729,20 +845,36 @@ def check_tables(place, report):
         if not fields:
             report.problem(path, "isn't described in this place's datapackage.json. Copy the description from clumber-park")
             continue
-        table = rows(path)
-        names = [field["name"] for field in fields]
-        if table and list(table[0]) != names:
-            report.problem(path, f"columns should be: {', '.join(names)}")
-            continue
-        seen = set()
-        for line, row in enumerate(table, 2):
-            for field in fields:
-                if problem := _cell(row[field["name"]], field):
-                    report.problem(path, f"{field['name']} {problem}", f"row {line}")
-            if row[names[0]] in seen:
-                report.problem(path, f"{names[0]} {row[names[0]]} is there twice", f"row {line}")
-            seen.add(row[names[0]])
-            check_licence(path, row["license"], f"row {line}", report)
+        check_table(path, fields, (fields[0]["name"],), report)
+        check_sizes(path, report)
+
+
+def check_sizes(path, report):
+    """Publishing stops at a photograph whose size in a table is larger than the copy that it makes."""
+    for line, row in enumerate(rows(path), 2):
+        sides = [int(side) for side in (row.get("width"), row.get("height")) if side and side.isdigit()]
+        if max(sides, default=0) > LARGEST:
+            what = f"{row['width']} by {row['height']} is too large. Give the size of a copy {LARGEST} pixels at most"
+            report.problem(path, what, f"row {line}")
+
+
+def check_table(path, fields, key, report):
+    """One CSV file against its columns. `key` names those that no two rows have the same."""
+    table = rows(path)
+    names = [field["name"] for field in fields]
+    if table and list(table[0]) != names:
+        report.problem(path, f"columns should be: {', '.join(names)}")
+        return
+    seen = set()
+    for line, row in enumerate(table, 2):
+        for field in fields:
+            if problem := _cell(row[field["name"]], field):
+                report.problem(path, f"{field['name']} {problem}", f"row {line}")
+        same = tuple(row[name] for name in key)
+        if same in seen:
+            report.problem(path, f"{' and '.join(key)} {', '.join(same)} is there twice", f"row {line}")
+        seen.add(same)
+        check_licence(path, row["license"], f"row {line}", report)
 
 
 def _cell(value, field):

@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "post-office",
+  "geometry": {"type": "Point", "coordinates": [-5.4474533, 56.86960994]},
+  "properties": {
+    "name": "Post Office",
+    "building": "shed",
+    "amenity": "post_office",
+    "photos": ["commons-106177469"],
+    "how": "Drawn from [one photograph](commons-106177469), with its door taken to be of the usual height. Where it stands is worked out from where the photograph was taken.",
+    "evidence": {
+      "position": {"basis": "guess", "note": "Within about 20 metres, from the position of the photograph"},
+      "outline": {"basis": "guess", "note": "How far it goes back"},
+      "heights": {"basis": "guess", "note": "Measured against the door"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only its front can be seen"}
+    },
+    "ele": 15.02
+  },
+  "model": {"file": "post-office.scad", "turn": 20}
+}

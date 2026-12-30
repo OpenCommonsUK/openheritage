@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "frog-stone",
+  "geometry": {"type": "Point", "coordinates": [-3.21765737, 50.68281529]},
+  "properties": {
+    "name": "Frog Stone",
+    "group": "Landscape",
+    "osm": "n5787139856",
+    "natural": "stone",
+    "ele": 160.55,
+    "description": "A boulder that looks like a sitting frog, on the edge of the hill above Salcombe Mouth. It is sandstone of the kind at the top of the cliffs, and probably came from the reef on the shore. A Royal Navy helicopter lifted it up here in April 1964.",
+    "how": "The laser survey of 2019 touched the stone in two places, which show where it is. Its shape is drawn to match [a photograph from close by](commons-113407159) and [one from further up the hill](commons-103671809).",
+    "photos": ["commons-113407159", "commons-103671809"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Its size is judged from the bench beside it"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Its height is judged from the bench beside it"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far away the bench stands is judged from one photograph"},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-3.21765737, 50.68281529], "zoom": 19.5, "pitch": 68, "bearing": 75}
+  },
+  "model": {"file": "frog-stone.scad", "turn": -85}
+}

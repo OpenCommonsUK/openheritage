@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ice-house",
+  "geometry": {"type": "Point", "coordinates": [-1.44959122, 52.80004747]},
+  "properties": {
+    "name": "Ice house",
+    "group": "Buildings",
+    "osm": "w25786893",
+    "listing": ["NHLE 1281797"],
+    "ele": 83.65,
+    "description": "Ice was kept in two vaulted rooms under this long grassy mound.",
+    "how": "The cutting, the mound and the heights are from the laser survey. The doorway is drawn from [the official list](historic-england-list), which describes it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "guess", "note": "The mound is measured, but not the arch", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The doorway and the walls beside it. The list says that the arch is segmental, between curved walls",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-132170152"],
+    "view": {"center": [-1.44959122, 52.80004747], "zoom": 20.8, "pitch": 76, "bearing": 160}
+  },
+  "model": {"file": "ice-house.scad", "turn": 172}
+}

@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "harbour-office",
+  "geometry": {"type": "Point", "coordinates": [-3.82623008, 53.28086827]},
+  "properties": {
+    "name": "Harbour Master's Office",
+    "group": "Buildings",
+    "osm": "w790735795",
+    "listing": ["Cadw 3281"],
+    "ele": 7.6,
+    "description": "A small office of the later 19th century, with bay windows on both floors to watch the harbour from.",
+    "how": "The walls and roof are measured from the [laser survey](welsh-lidar). The windows are from [a photograph from the quay](commons-144188432) and [the list of historic buildings](cadw-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.826182, 53.2809023], "zoom": 19.8, "pitch": 62, "bearing": -125},
+    "photos": ["commons-144188432", "commons-81867325"]
+  },
+  "model": {"file": "harbour-office.scad", "turn": 42.1}
+}

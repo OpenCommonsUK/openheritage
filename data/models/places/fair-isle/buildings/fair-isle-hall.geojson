@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-hall",
+  "geometry": {"type": "Point", "coordinates": [-1.6340355, 59.5241646]},
+  "properties": {
+    "name": "Community Hall and School",
+    "group": "Buildings",
+    "osm": "w91768936;w91768940",
+    "description": "The island's community hall, with its primary school behind.",
+    "how": "The outlines are from OpenStreetMap, and the roofs and windows are judged from [the school and hall from the air](commons-157619242).",
+    "photos": ["commons-157619242", "commons-157758460"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 54.58,
+    "view": {"center": [-1.6340355, 59.5241646], "zoom": 18.0, "pitch": 62, "bearing": 200}
+  },
+  "model": {"file": "fair-isle-hall.scad", "turn": -24.3}
+}

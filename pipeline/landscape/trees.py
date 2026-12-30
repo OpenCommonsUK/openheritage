@@ -19,8 +19,14 @@ from .osm import Osm
 RECORDED, WOOD, UNKNOWN, GUESSED = 0, 1, 2, 4
 SHORTEST, TALLEST = 2.2, 42  # metres. Anything taller is a bird, or a pylon
 OVER = 5  # metres that a crown can hang over a road from beside it
+CROWN = 6  # metres round a tree on OpenStreetMap that its crown is taken to reach at least
 SHRUB = 4  # metres. Shorter than this is a shrub
 CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is the face of a cliff, and too steep for any tree
+WIDEST = 14  # metres from its trunk to the edge of its crown. Old oaks in a park reach about this far
+USUAL = 8.5  # metres that any tree may reach. Only a tree that could grow broader goes past it
+BROAD = 0.6  # of its height: how far a tree that goes past it reaches at most
+NARROW = ("conifer", "spruce", "douglas-fir", "larch", "scots-pine", "corsican-pine", "cypress", "irish-yew")  # never go past it
+SLIM = 0.27  # of its height: how far a birch reaches from its trunk. A birch that stands alone doesn't grow broad
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
 # What Forestry England and OpenStreetMap call the plants in data/models/shared/plants.
@@ -45,7 +51,7 @@ STANDS = {
     "Grand Fir": "douglas-fir",
 }
 NEAR = 9  # metres from where a tree is said to be to the top of its crown
-GENERA = {"Tilia": "common-lime", "Quercus": "oak"}
+GENERA = {"Tilia": "common-lime", "Quercus": "oak", "Platanus": "london-plane"}
 WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
 LEAN = np.array([0, 1, -1])  # towards evergreen, by the numbers in WOODLAND. 0 is outside the woods
 
@@ -56,9 +62,11 @@ def run(job):
     osm, box = Osm(job.downloads / "osm.json", job.grid), job.extent
     green = {season: _greenness(seasons[season], laser["canopy"].shape) for season in ("summer", "winter")}
     survey = laser["canopy"].copy()
-    closed = solid(job, osm)
-    survey[closed | (green["summer"] < 0.28) | of_a_cliff(survey, laser["ground"])] = 0
-    survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0)] = 0
+    mapped = _mapped(osm, box)
+    closed = solid(job, osm, mapped)
+    closed |= at_sea(laser["ground"], job.settings)
+    survey[closed | ((green["summer"] < 0.28) & ~mapped) | of_a_cliff(survey, laser["ground"])] = 0
+    survey[not_trees(survey, burn(list(osm.buildings().values()), box, 1) > 0) & ~mapped] = 0
     survey = survey.clip(0, TALLEST)
     canopy = ndimage.grey_closing(survey, size=(3, 3))  # the gaps between the twigs of bare crowns
     row, column = _tops(canopy)
@@ -109,6 +117,7 @@ def run(job):
         name(rule["plant"], chosen, RECORDED, rule.get("every", False))
     stands_there = ~_mistaken(job.settings.get("no_tree", []), job.grid, trunks, len(x))
     x, y, height, spread, kind, known = (each[stands_there] for each in (x, y, height, spread, kind, known))
+    spread = _believable(spread, height, np.isin(kind, [number[name] for name in NARROW]))
     crowns = None
     if any(wood["properties"].get("fills_gaps") for wood in job.place.woods):
         crowns = burn([Point(*at).buffer(size) for *at, size in zip(x, y, spread)], box, 1) > 0
@@ -117,6 +126,8 @@ def run(job):
         x, y, height, spread = (np.r_[one, other] for one, other in zip((x, y, height, spread), more))
         kind, known = np.r_[kind, [number[each] for each in names]], np.r_[known, np.full(len(names), GUESSED)]
         print(f"  {len(names):,} trees added to woods")
+    slim = kind == number["silver-birch"]
+    spread[slim] = np.minimum(spread[slim], np.maximum(height[slim] * SLIM, 0.8))
     np.savez(job.work / "trees.npz", x=x, y=y, height=height, spread=spread, kind=kind, known=known, kinds=np.array(kinds))
     print(f"  {len(x):,} trees: " + ", ".join(f"{n:,} {kinds[k]}" for k, n in Counter(kind.tolist()).most_common(8)))
 
@@ -142,15 +153,28 @@ def keeps(winter, through, wood):
     return winter > through - 0.02 - np.where(unseen, 0.5, 0.1) * LEAN[wood]
 
 
-def solid(job, osm):
+def _mapped(osm, box):
+    """Under the trees that are on OpenStreetMap. Among buildings a satellite can't tell that one is green."""
+    trees = [Point(osm.point(node)).buffer(CROWN) for node in osm.nodes if osm.tags[node].get("natural") == "tree"]
+    return burn(trees, box, 1) > 0
+
+
+def solid(job, osm, mapped=False):
     """Where nothing grows, or where a garden file says what does: buildings, our own models, water and laid-out gardens.
 
     A garden with keeps_trees keeps the ones that the survey found.
     """
-    found = [area.buffer(1.5) for area in osm.buildings().values()]
-    found += [garden.outline(osm).buffer(14) for garden in gardens.of(job.place) if not garden.keeps_trees]
+    laid_out = [garden for garden in gardens.of(job.place) if not garden.keeps_trees]
+    beside = (burn([garden.outline(osm).buffer(14) for garden in laid_out], job.extent, 1) > 0) & ~mapped
+    found = [garden.outline(osm) for garden in laid_out if any("plants" in each["properties"] for each in garden.features)]
+    found += [area.buffer(1.5) for area in osm.buildings().values()]
     found += [water.buffer(-1) for water in osm.drawn_water(job.settings, job.extent)]
-    return (burn(found, job.extent, 1) > 0) | ndimage.binary_dilation(footprints(job), iterations=1)
+    return (burn(found, job.extent, 1) > 0) | beside | ndimage.binary_dilation(footprints(job), iterations=1)
+
+
+def at_sea(ground, settings):
+    """Where the sea is, at a place that has some. Waves and boats there have heights too."""
+    return ground < settings["sea"] + 0.5 if "sea" in settings else np.zeros(ground.shape, bool)
 
 
 def not_trees(survey, buildings):
@@ -253,10 +277,15 @@ def _tops(canopy):
 def _spread(canopy, row, column, height):
     """Each bit of canopy belongs to the nearest treetop. The radius is that of a circle with the same area."""
     leaves = np.argwhere(canopy > 1.8)
-    far, nearest = cKDTree(np.c_[row, column]).query(leaves, distance_upper_bound=9, workers=-1)
+    far, nearest = cKDTree(np.c_[row, column]).query(leaves, distance_upper_bound=WIDEST + 1, workers=-1)
     leaves, nearest = leaves[np.isfinite(far)], nearest[np.isfinite(far)]
     crown = canopy[leaves[:, 0], leaves[:, 1]] > height[nearest] * 0.35  # not the bushes underneath
-    return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, 8.5)
+    return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, WIDEST)
+
+
+def _believable(spread, height, narrow):
+    """A survey that misses treetops in a dense wood gives those it finds the canopy of their neighbours, so a spruce can seem 28 metres across."""
+    return np.minimum(spread, np.where(narrow, USUAL, np.maximum(height * BROAD, USUAL)))
 
 
 def pick(rule, grid, trunks, number, kind, known):

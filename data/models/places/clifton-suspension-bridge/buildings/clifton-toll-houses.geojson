@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clifton-toll-houses",
+  "geometry": {"type": "Point", "coordinates": [-2.62576584, 51.45577205]},
+  "properties": {
+    "name": "Clifton toll houses",
+    "group": "Buildings",
+    "osm": "w377184301;w377184304",
+    "building": "yes",
+    "description": "Two low houses with wide flat roofs, one on each side of the road, where the toll is taken at the Clifton end.",
+    "how": "They stand where OpenStreetMap has them, at the height in the laser survey. The roofs are from [a photograph of the road to the bridge](commons-128598740), which hardly shows the walls and windows, so those are guesses.",
+    "photos": ["commons-128598740", "commons-141847707"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Only the roofs show in open photographs"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.62576584, 51.45577205], "zoom": 18.9, "pitch": 64, "bearing": -120},
+    "ele": 81.37
+  },
+  "model": {"file": "clifton-toll-houses.scad", "turn": 31.64}
+}

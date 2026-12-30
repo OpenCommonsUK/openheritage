@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lifeboat-station",
+  "geometry": {"type": "Point", "coordinates": [-3.82628734, 53.28090964]},
+  "properties": {
+    "name": "Conwy Lifeboat Station",
+    "group": "Buildings",
+    "osm": "w159556579",
+    "wikidata": "Q108283828",
+    "ele": 6.4,
+    "description": "The lifeboat at Conwy is a small inshore boat, kept behind the blue door of this station.",
+    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The front is from [a photograph](commons-144188432).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is plain, because no photograph shows it"}
+    },
+    "view": {"center": [-3.8261843, 53.2809562], "zoom": 19.9, "pitch": 62, "bearing": -60},
+    "photos": ["commons-144188432"]
+  },
+  "model": {"file": "lifeboat-station.scad", "turn": 42.1}
+}

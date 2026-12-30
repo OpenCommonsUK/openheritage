@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "toll-house",
+  "geometry": {"type": "Point", "coordinates": [-3.82240958, 53.28097743]},
+  "properties": {
+    "name": "Telford's toll house",
+    "group": "Buildings",
+    "osm": "w151157602",
+    "listing": ["Cadw 3235"],
+    "building": "yes",
+    "start_date": "1826",
+    "ele": 9,
+    "description": "People paid here to cross the suspension bridge, until the new road bridge opened in 1958. It has the same small towers and battlements as the bridge.",
+    "how": "Its place and heights are measured from the [laser survey](welsh-lidar). The stone, the towers and the windows are from [a photograph](commons-171669071).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is a guess"},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.8224202, 53.2809778], "zoom": 19.6, "pitch": 66, "bearing": 20},
+    "photos": ["commons-171669071"]
+  },
+  "model": {"file": "toll-house.scad", "turn": 36}
+}

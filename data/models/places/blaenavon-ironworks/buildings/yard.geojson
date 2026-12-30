@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "yard",
+  "geometry": {"type": "Point", "coordinates": [-3.0894891, 51.7770018]},
+  "properties": {
+    "name": "Walls and iron in the yard",
+    "group": "Buildings",
+    "osm": "w107285778",
+    "how": "The low walls follow the laser survey. The bricks, iron columns, moulds and rails are from [a photograph of the cast house](commons-94038300) and [one of the whole yard](commons-114716850).",
+    "photos": ["commons-94038300", "commons-106495478", "commons-109028297", "commons-114716850", "commons-106913477", "commons-154687402"],
+    "ele": 350,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The rails are only roughly in place, and there are more of them"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "Low walls show where other cast houses, engines and small furnaces stood. The iron columns, moulds and lengths of tramway were left behind when the works closed.",
+    "view": {"center": [-3.0894891, 51.7770018], "zoom": 18.7, "pitch": 58, "bearing": -20}
+  },
+  "model": {
+    "file": "yard.scad",
+    "turn": 39.76,
+    "parts": [
+      {"id": "cupolas", "name": "Bases of cupola furnaces"},
+      {"id": "columns", "name": "Iron columns and moulds"},
+      {"id": "casting-floors", "name": "Floors of lost cast houses"},
+      {"id": "ruined-walls", "name": "Ruined walls"},
+      {"id": "tramway", "name": "Tramway and gates"},
+      {"id": "long-wall", "name": "Wall of the upper track"}
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "station-store",
+  "geometry": {"type": "Point", "coordinates": [-5.44946892, 56.87237546]},
+  "properties": {
+    "name": "Station store",
+    "osm": "w404312801",
+    "how": "The plan is from OpenStreetMap. The height, roof, colours and doors are from [one photograph of the station](commons-115622171).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Measured in a photograph against the station"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Its back can't be seen"}
+    },
+    "ele": 66.1
+  },
+  "model": {"file": "station-store.scad", "turn": 59.46}
+}

@@ -8,12 +8,13 @@ import pytest
 
 from pipeline import scad, shapes, start
 from pipeline import scene as scene_module
-from pipeline.build import paint, write_map_model
+from pipeline.build import paint, write_map_model, write_pictures
 from pipeline.geo import BRITISH
-from pipeline.gltf import read_glb, write_glb
+from pipeline.gltf import read_glb, read_scan, write_glb
 from pipeline.mesh import Mesh, flat_uv
 from pipeline.place import PLACES, ROOT, Library, Place
 from pipeline.scene import Scene
+from pipeline.shapes import Problem
 from pipeline.survey_shapes import FURNITURE
 
 BLOCK = {"from": [0, 0], "to": [6, 4], "z": [0, 3, 5], "walls": "brick", "roof": "slate"}
@@ -89,7 +90,7 @@ def test_a_plain_house_has_the_same_size_and_windows_in_far_fewer_triangles():
 def test_only_a_town_is_drawn_plainly_and_only_outside_the_core(monkeypatch):
     place = Place(PLACES / "clumber-park")
     counts = {}
-    for most in (len(place.surveyed), 1):
+    for most in (1_000_000, 1):
         monkeypatch.setattr(scene_module, "TOWN", most)
         scene = Scene(place)
         for osm in place.surveyed:
@@ -189,7 +190,7 @@ console.log(JSON.stringify(surfaces(JSON.parse(process.argv[2]), 8).scale));
 def test_the_map_can_draw_every_material():
     """One that it can't would stop the map of every place, because each place's model lists them all."""
     names = [paint(material) for material in Library().materials.values()] + ["not-made-yet"]
-    script = (ROOT / "site/js/paint.js").as_uri()
+    script = (ROOT / "site/public/js/paint.js").as_uri()
     run = subprocess.run(
         ["node", "--input-type=module", "-e", CANVAS, script, json.dumps(names)], capture_output=True, text=True, timeout=60
     )
@@ -209,3 +210,32 @@ def test_a_pattern_runs_on_round_a_round_wall():
     faces = [flat_uv(np.array([(*a, 0), (*b, 0), (*b, 5), (*a, 5)])) for a, b in zip(corners, corners[1:])]
     for left, right in zip(faces, faces[1:]):
         assert left[1] == pytest.approx(right[0], abs=0.01)
+
+
+def test_a_scan_keeps_its_photograph(tmp_path):
+    """Its triangles are drawn with the picture that came with it, in a file apart from our own models."""
+    place = Place(PLACES / "clumber-park")
+    scene = Scene(place)
+    corners = np.array([[[0, 0, 0], [1, 0, 0], [0, 0, 1.0]], [[1, 0, 0], [1, 0, 1], [0, 0, 1.0]]])
+    uvs = np.array([[[0, 0], [1, 0], [0, 1.0]], [[1, 0], [1, 1], [0, 1.0]]])
+    picture = b"\xff\xd8 a photograph"
+    scene.mesh.feature("wall")
+    scene.mesh.face(corners[0], "ashlar")
+    scene.mesh.feature("ruin")
+    scene.mesh.scan(corners, uvs, picture)
+    write_glb(tmp_path / "ruin.glb", scene, ["ruin"])
+    points, where, found = read_scan(tmp_path / "ruin.glb")
+    assert found == picture and np.allclose(where, uvs, atol=1e-6)
+    assert np.allclose(np.ptp(points.reshape(-1, 3), axis=0), [1, 0, 1])
+    write_glb(tmp_path / "wall.glb", scene, ["wall"])
+    assert picture not in (tmp_path / "wall.glb").read_bytes()
+    with pytest.raises(Problem, match="needs one picture"):
+        read_scan(tmp_path / "wall.glb")
+    with pytest.raises(Problem, match="has pictures in it"):
+        read_glb(tmp_path / "ruin.glb", place.library.materials)
+    model = json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    assert model["pictures"] == ["scan-0.jpg"] and len(model["mats"]) == 1
+    assert list(base64.b64decode(model["mat"])) == [0, 1, 1]  # the number after the materials is the first picture
+    steps = np.frombuffer(base64.b64decode(model["uv"]), "<i2").reshape(-1, 3, 2)[1:] / model["org"][1][4]
+    assert np.allclose(steps, uvs, atol=1e-4)
+    assert [path.read_bytes() for path in write_pictures(tmp_path, scene)] == [picture]

@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "york-stone",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.2932, 0.2084, 0.142, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Brown flagstones laid in rows, as in old London streets", "paint": "yorkstone", "metres_per_repeat": [3, 3]}
+    }
+  ]
+}

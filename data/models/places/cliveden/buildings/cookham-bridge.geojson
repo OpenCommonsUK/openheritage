@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cookham-bridge",
+  "geometry": {"type": "Point", "coordinates": [-0.7059613, 51.56231154]},
+  "properties": {
+    "name": "Cookham Bridge",
+    "group": "Buildings",
+    "osm": "w1303163867",
+    "listing": ["NHLE 1303338"],
+    "man_made": "bridge",
+    "wikidata": "Q5167053",
+    "start_date": "1867",
+    "ele": 25.3,
+    "description": "This iron bridge of 1867 carries the road over the Thames on pairs of round iron columns. It took the place of a wooden bridge of 1840, and people paid a toll to cross until 1947.",
+    "how": "The length, the piers and the heights are from the [laser survey](environment-agency-lidar). The girders, pillars and railing are from two views from the river, [one close to the pillars](commons-14357539) and [one of the whole span](commons-168642170).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The ties under the road, and the ends"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "historic-england-list"]}
+    },
+    "photos": ["commons-168642170", "commons-14357539"],
+    "view": {"center": [-0.7059613, 51.56231154], "zoom": 18, "pitch": 68, "bearing": -40},
+    "ground_view": {"center": [-0.7054641, 51.56224066], "zoom": 18.8, "pitch": 82, "bearing": -20}
+  },
+  "model": {"file": "cookham-bridge.scad", "turn": 70}
+}

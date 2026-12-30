@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "forecourt",
+  "keeps_trees": true,
+  "how": "The tarmac between the walls, the slabs of the drive at the left and the paved footway are from photographs of [2024](commons-146777322) and [2025](commons-175151464). The edges of the footway are where the laser survey found the walls and the kerb.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-0.16891855, 51.55728234], [-0.16930466, 51.55731375], [-0.16931157, 51.55728076], [-0.16927439, 51.55727774],
+            [-0.16929174, 51.55719484], [-0.16899, 51.5571703], [-0.16897265, 51.5572532], [-0.16892546, 51.55724936], [-0.16891855, 51.55728234]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "footway",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.16891855, 51.55728234], [-0.16930466, 51.55731375], [-0.16931157, 51.55728076], [-0.16892546, 51.55724936], [-0.16891855, 51.55728234]]]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "drive",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.16898552, 51.55725424], [-0.16903128, 51.55725797], [-0.16904303, 51.55720181], [-0.16899727, 51.55719809], [-0.16898552, 51.55725424]]]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "yard",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-0.16903128, 51.55725797], [-0.16927439, 51.55727774], [-0.16929174, 51.55719484], [-0.16904863, 51.55717506], [-0.16903128, 51.55725797]]]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "blast-furnaces",
+  "geometry": {"type": "Point", "coordinates": [-3.0893031, 51.7772849]},
+  "properties": {
+    "name": "Blast furnaces",
+    "group": "Buildings",
+    "osm": "w107285782;n12735500955",
+    "listing": ["Cadw 15294"],
+    "start_date": "1788/1810~",
+    "how": "The three furnaces and the wall between them follow the laser survey. Their stonework, arches and iron plates are from photographs of [the two later furnaces](commons-109028297), [the great arch](commons-154687337), [all of them from the balance tower](commons-105123342) and [the oldest one](commons-105123203). Each rough stone is a guess.",
+    "photos": [
+      "commons-109028297",
+      "commons-105123146",
+      "commons-154687337",
+      "commons-154687402",
+      "commons-105123342",
+      "commons-105123203",
+      "commons-154687603"
+    ],
+    "ele": 350,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The stones of the rough cores are only like the real ones"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "Three furnaces are left of six that stood against this bank, so that ore, coke and limestone could be tipped in from the terrace above. The oldest, on the left, is from 1788–9. The two on the right came in about 1810. In 1911 most of their squared stone was taken to build a church, which left the rough cores and, on one, the brick lining.",
+    "view": {"center": [-3.0893031, 51.7772849], "zoom": 18.7, "pitch": 66, "bearing": -24}
+  },
+  "model": {
+    "file": "blast-furnaces.scad",
+    "turn": 39.76,
+    "parts": [
+      {"id": "furnace-2", "name": "The oldest furnace", "start_date": "1788/1789"},
+      {"id": "charging-wall", "name": "The wall of the terrace"},
+      {"id": "furnace-4", "name": "Furnace 4", "start_date": "1810~"},
+      {"id": "furnace-5", "name": "Furnace 5", "start_date": "1810~"}
+    ],
+    "holds_ground": true
+  }
+}

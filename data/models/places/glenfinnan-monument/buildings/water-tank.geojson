@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "water-tank",
+  "geometry": {"type": "Point", "coordinates": [-5.44946892, 56.87237546]},
+  "properties": {
+    "name": "Water tank",
+    "group": "Buildings",
+    "man_made": "storage_tank",
+    "description": "The tank that filled steam engines, on concrete walls above the rock.",
+    "photos": ["commons-131403288"],
+    "how": "Drawn from [one photograph](commons-131403288), taken across the tracks from the crossing.",
+    "evidence": {
+      "position": {"basis": "guess", "note": "Worked out from the photograph, within about 5 metres"},
+      "outline": {"basis": "guess", "note": "How deep it is"},
+      "heights": {"basis": "guess", "note": "Measured against the rails"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 66.1,
+    "view": {"center": [-5.449469, 56.872375], "zoom": 19, "pitch": 62, "bearing": -78}
+  },
+  "model": {"file": "water-tank.scad", "turn": 59.46}
+}

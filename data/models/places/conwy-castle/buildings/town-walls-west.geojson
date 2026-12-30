@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "town-walls-west",
+  "geometry": {"type": "Point", "coordinates": [-3.8313432, 53.28159714]},
+  "properties": {
+    "name": "Town walls, from the Upper Gate to the shore",
+    "group": "Buildings",
+    "osm": "w150098557",
+    "listing": ["Cadw 3233"],
+    "historic": "citywalls",
+    "ele": 25,
+    "description": "The highest corner of the town has a round tower. From there the wall runs straight down to the shore, with towers about 48 metres apart. They are open at the back, so that an attacker who took one had nowhere to hide. Thomas Telford cut the Bangor road through one of them in 1827.",
+    "how": "The line of the wall is from [OpenStreetMap](openstreetmap). The heights and the towers are measured from the [laser survey](welsh-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "note": "Where the slits are, and the sizes of the arches", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.8316968, 53.2814829], "zoom": 17.4, "pitch": 63, "bearing": 140},
+    "photos": ["commons-175500129", "commons-168348324"]
+  },
+  "model": {"file": "town-walls-west.scad", "turn": 0}
+}

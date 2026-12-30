@@ -14,9 +14,12 @@ WALLS = {
     "wood": "timber",
     "metal": "cladding",
     "concrete": "concrete",
+    "glass": "glass-wall",
+    "brown_brick": "brown-brick",
+    "yellow_brick": "yellow-brick",
 }
 ROOFS = {"slate": "slate", "roof_tiles": "clay-tile", "metal": "cladding", "lead": "lead", "thatch": "thatch", "glass": "glass"}
-BARRIERS = {"brick": "brick", "stone": "ashlar", "granite": "granite"}
+BARRIERS = {"brick": "brick", "stone": "ashlar", "granite": "granite", "ragstone": "buff-ragstone"}
 WEIR = "weathered-stone"
 USUAL = {"stone": "stone", "brick": "brick", "tiles": "clay-tile"}  # what a place can have its own kind of, and ours
 
@@ -66,8 +69,8 @@ def _block(ring, tags, turn):
     eaves = top - tags.get("roof:height", 0)
     wall, roof = WALLS[tags["building:material"]], ROOFS[tags["roof:material"]]
     windows = {}
-    if tags.get("windows") == "yes":
-        windows = {"windows": wall if wall in ("brick", "stone") else "framed"}
+    if tags.get("windows") == "yes" and wall != "glass-wall":
+        windows = {"windows": "brick" if "brick" in wall else "stone" if wall == "stone" else "framed"}
     frame = {"from": low.tolist(), "to": high.tolist(), "z": [ground - FOOTING, eaves, top], "walls": wall, "roof": roof}
     shape = tags["roof:shape"]
     if shape == "flat":
@@ -91,6 +94,17 @@ def _block(ring, tags, turn):
     ridge = "x" if wide != (tags.get("roof:orientation") == "across") else "y"
     hip = {"hip": min(x1 - x0, y1 - y0) / 2} if shape == "hipped" else {}
     return {"shape": "house", **frame, "ridge": ridge, **hip, **windows}
+
+
+def largest(parts):
+    """The area of the largest block that isn't a chimney, and how far apart its nearest walls are."""
+    sizes = [(0, 0)]
+    for part in parts:
+        if part["shape"] != "chimney":
+            corners = np.array(part["outline"] if "outline" in part else [part["from"][:2], part["to"][:2]])
+            long, wide = np.ptp(corners, axis=0)
+            sizes.append((long * wide, min(long, wide)))
+    return max(sizes)
 
 
 def is_rectangle(ring, tolerance=0.05):

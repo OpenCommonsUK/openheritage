@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-wind-turbines",
+  "geometry": {"type": "Point", "coordinates": [-1.632776, 59.520585]},
+  "properties": {
+    "name": "Wind Turbines",
+    "group": "Buildings",
+    "osm": "n8094147214",
+    "description": "Three wind turbines that, with solar panels and batteries, have given the island power all day and night since 2018.",
+    "how": "The three masts are from OpenStreetMap. Their shape and height are judged from [the turbines seen past the kirk](commons-158548604).",
+    "photos": ["commons-158548604"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "guess"}
+    },
+    "ele": 47.34,
+    "view": {"center": [-1.632776, 59.520585], "zoom": 17.2, "pitch": 66, "bearing": 110}
+  },
+  "model": {"file": "fair-isle-wind-turbines.scad", "turn": 0}
+}

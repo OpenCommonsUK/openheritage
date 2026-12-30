@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gilchrist-memorial",
+  "geometry": {"type": "Point", "coordinates": [-3.0897033, 51.7762652]},
+  "properties": {
+    "name": "Gilchrist memorial",
+    "group": "Buildings",
+    "osm": "n12735500952",
+    "wikidata": "Q29493060",
+    "listing": ["Cadw 15300"],
+    "how": "The place is Cadw's, and the laser survey shows something small there too. The sizes are worked out from [a photograph](commons-154687107). [Another](commons-114265157) shows the pit ponies behind it.",
+    "photos": ["commons-154687107", "commons-114264755", "commons-114265157"],
+    "ele": 350.05,
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["cadw-list", "welsh-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "A pink granite obelisk to Sidney Gilchrist Thomas, who found out at Blaenavon how to make good steel from iron ore with phosphorus in it. His cousin Percy Gilchrist, the works' chemist, did the tests with him. It was moved here in 1960 from Forge Side. The cast iron pit ponies behind it are modern.",
+    "view": {"center": [-3.0897033, 51.7762652], "zoom": 20.2, "pitch": 68, "bearing": 30}
+  },
+  "model": {"file": "gilchrist-memorial.scad", "turn": -34.14}
+}

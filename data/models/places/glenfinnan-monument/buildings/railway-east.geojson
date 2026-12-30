@@ -1,0 +1,18 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "railway-east",
+  "geometry": {"type": "Point", "coordinates": [-5.44490881, 56.87221178]},
+  "properties": {
+    "name": "Railway east of the station",
+    "how": "The line is from OpenStreetMap. Its height is that of the ground, which no laser survey covers here.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Just above the ground of the map"},
+      "details": {"basis": "typical", "note": "Rails and sleepers of the usual size"}
+    },
+    "ele": 61.09
+  },
+  "model": {"file": "railway-east.scad", "turn": 0}
+}

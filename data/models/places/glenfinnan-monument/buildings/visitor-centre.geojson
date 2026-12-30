@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-centre",
+  "geometry": {"type": "Point", "coordinates": [-5.43491006, 56.87000658]},
+  "properties": {
+    "name": "Glenfinnan Visitor Centre",
+    "group": "Buildings",
+    "osm": "w302862057",
+    "building": "yes",
+    "ele": 10.46,
+    "description": "The National Trust for Scotland's visitor centre, across the road from the monument. Its exhibition, in English and Gaelic, tells the story of the rising of 1745 and has a model of the gathering at Glenfinnan.",
+    "how": "The plan is from OpenStreetMap. Heights and windows are judged from photographs of [the front](commons-153703736) and [the end by the path](commons-134370793).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "Judged from photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "national-trust-for-scotland"]}
+    },
+    "photos": ["commons-134370793", "commons-153703736"],
+    "view": {"center": [-5.43491, 56.870007], "zoom": 18.3, "pitch": 62, "bearing": 53}
+  },
+  "model": {"file": "visitor-centre.scad", "turn": 34.62}
+}

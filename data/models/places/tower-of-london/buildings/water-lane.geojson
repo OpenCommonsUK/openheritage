@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "water-lane",
+  "geometry": {"type": "Point", "coordinates": [-0.07716731, 51.50760689]},
+  "properties": {
+    "name": "Water Lane",
+    "group": "Landscape",
+    "osm": "w338315620",
+    "building": "yes",
+    "how": "The line is from OpenStreetMap, and the heights from the laser survey. The [pale stones of the lane](commons-193568791) are from a photograph.",
+    "photos": ["commons-193568791"],
+    "ele": 3.8,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The size of the stones"},
+      "description": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "description": "The cobbled lane between the two lines of walls. The Bloody Tower and Traitors' Gate face each other across it.",
+    "view": {"center": [-0.07716656, 51.50762487], "zoom": 18.8, "pitch": 62, "bearing": 100}
+  },
+  "model": {"file": "water-lane.scad"}
+}

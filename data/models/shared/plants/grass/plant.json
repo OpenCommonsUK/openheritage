@@ -2,6 +2,12 @@
   "format": 1,
   "vernacularName": "Ornamental grass",
   "scientificName": "Miscanthus / Calamagrostis",
+  "identifiers": [
+    {"scheme": "col", "id": "8VZFJ", "name": "Miscanthus"},
+    {"scheme": "wikidata", "id": "Q131542", "name": "Miscanthus"},
+    {"scheme": "col", "id": "8VVTV", "name": "Calamagrostis"},
+    {"scheme": "wikidata", "id": "Q161134", "name": "Calamagrostis"}
+  ],
   "group": "flower",
   "form": "grass",
   "height": 1.4,

@@ -1,0 +1,145 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "canna-harbour",
+      "geometry": {"type": "Point", "coordinates": [-6.4941, 57.0555]},
+      "properties": {
+        "name": "Canna Harbour",
+        "group": "Landscape",
+        "osm": "n3551794923",
+        "description": "The bay between the two islands, and the only safe harbour in the Small Isles for boats in most winds. The ferry from Mallaig, the houses, the café and the church are all round it. At low tide much of it dries out.",
+        "how": "The ground and the cliffs are from the national laser survey, to half a metre. The sea is drawn as it is near high tide, as most photographs show it.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "label_height": 4,
+        "view": {"center": [-6.4965, 57.0565], "zoom": 15.2, "pitch": 68, "bearing": 110},
+        "photos": ["commons-80376039", "commons-80376035", "commons-137198683", "commons-71258590"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "carn-a-ghaill",
+      "geometry": {"type": "Point", "coordinates": [-6.515523, 57.066879]},
+      "properties": {
+        "name": "Carn a' Ghaill",
+        "group": "Landscape",
+        "osm": "n2807363100",
+        "wikidata": "Q24643702",
+        "description": "The highest point of Canna, 210 metres above the sea, on a wide moor. The whole island is made of lava that flowed out about 60 million years ago, one flow on top of another, and the steps in the hillsides are their edges.",
+        "how": "The ground and the cliffs are from the national laser survey, to half a metre.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "geoguide-canna"]}
+        },
+        "label_height": 8,
+        "view": {"center": [-6.5165, 57.064], "zoom": 14.6, "pitch": 70, "bearing": 350},
+        "photos": ["commons-155247007", "commons-80380042"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "compass-hill",
+      "geometry": {"type": "Point", "coordinates": [-6.4893515, 57.0664356]},
+      "properties": {
+        "name": "Compass Hill",
+        "group": "Landscape",
+        "osm": "n2807400027",
+        "wikidata": "Q24653423",
+        "description": "A hill of 139 metres that ends in cliffs over the sea. It is named after its magnetic rocks, which are said to upset compasses.",
+        "how": "The ground and the cliffs are from the national laser survey, to half a metre.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "hidden-scotland"]}
+        },
+        "label_height": 8,
+        "view": {"center": [-6.4865, 57.0655], "zoom": 14.9, "pitch": 74, "bearing": 300},
+        "photos": ["commons-80376008"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coroghon-mor",
+      "geometry": {"type": "Point", "coordinates": [-6.4886, 57.06025]},
+      "properties": {
+        "name": "Coroghon Mòr",
+        "group": "Landscape",
+        "osm": "w1420996953",
+        "description": "A stack of rock that stands beside the beach, with the ruin of a small prison on its top. It is made of pebbles and boulders that rivers rolled here between the flows of lava.",
+        "how": "The shape is from the laser survey, and its colour from photographs [from the south-west](commons-13048835) and [across the bay](commons-13387883).",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "geoguide-canna"]}
+        },
+        "label_height": 30,
+        "view": {"center": [-6.4887, 57.0602], "zoom": 17, "pitch": 74, "bearing": 60},
+        "photos": ["commons-144411872", "commons-13048835", "commons-13387883"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dun-mor",
+      "geometry": {"type": "Point", "coordinates": [-6.47453, 57.0445]},
+      "properties": {
+        "name": "Dùn Mòr",
+        "group": "Landscape",
+        "osm": "w1420996952",
+        "description": "A sea stack off the cliffs of Sanday, with grass on top. Under the columns of dark lava lies a thin band of boulders from an old river bed. Puffins nest here from spring until August.",
+        "how": "The shape is from the laser survey, to half a metre. The bands of rock are where the geologists put them, and the edge of each column is a guess.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["geoguide-canna", "nts-canna"]}
+        },
+        "label_height": 40,
+        "view": {"center": [-6.4745, 57.0445], "zoom": 16.4, "pitch": 74, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dun-beag",
+      "geometry": {"type": "Point", "coordinates": [-6.4726, 57.04473]},
+      "properties": {
+        "name": "Dùn Beag",
+        "group": "Landscape",
+        "osm": "w1420996951",
+        "description": "The smaller stack is nearly all old river bed: about fifteen metres of boulders and pebbles, held together like concrete.",
+        "how": "The shape is from the laser survey, to half a metre. The bands of rock are where the geologists put them.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["geoguide-canna"]}},
+        "label_height": 25,
+        "view": {"center": [-6.4726, 57.0447], "zoom": 16.7, "pitch": 74, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tarbert",
+      "geometry": {"type": "Point", "coordinates": [-6.5565, 57.05688]},
+      "properties": {
+        "name": "Tarbert",
+        "group": "Landscape",
+        "osm": "n3672075438",
+        "description": "The narrow waist of the island, where the two coasts are less than a kilometre apart. Tarbert is a name for such places all over the Highlands, where boats could be dragged across from sea to sea.",
+        "how": "The ground and the cliffs are from the national laser survey, to half a metre.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "label_height": 8,
+        "view": {"center": [-6.5555, 57.059], "zoom": 14.7, "pitch": 68, "bearing": 250},
+        "photos": ["commons-115365742", "commons-12945667"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rubha-nic-eamoin-fort",
+      "geometry": {"type": "Point", "coordinates": [-6.5564636, 57.0515401]},
+      "properties": {
+        "name": "Fort on Rubha nic Eamoin",
+        "group": "Landscape",
+        "osm": "n13607439263",
+        "description": "A headland that people once made safe by building a bank of stone and earth across it, from the cliff edge to a rock face. A second, lower bank lies about twenty metres further out.",
+        "how": "The ground and the cliffs are from the national laser survey, to half a metre.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["highland-her"]}},
+        "label_height": 8,
+        "view": {"center": [-6.5564, 57.0517], "zoom": 16.4, "pitch": 68, "bearing": 190}
+      }
+    }
+  ]
+}

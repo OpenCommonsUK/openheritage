@@ -62,7 +62,7 @@ STEPS = {
     "country": Step(
         "make the picture of the whole country, once for every place", downloads=True, keeps=("country/country.npz",)
     ),
-    "laser": Step("turn the laser survey into heights and brightness", after=("fetch",), settings=("laser",)),
+    "laser": Step("turn the laser survey into heights and brightness", after=("fetch",), settings=("laser", "sea")),
     "trees": Step(
         "find every tree and give it a kind",
         after=("fetch", "satellite", "laser"),
@@ -74,17 +74,17 @@ STEPS = {
     "ground": Step(
         "paint the ground",
         after=("fetch", "satellite", "laser", "trees"),
-        settings=("sun", "water"),
-        files=("gardens/*", "barriers.geojson", "rocks.geojson"),
+        settings=("sun", "water", "ground_photo"),
+        files=("gardens/*", "barriers.geojson", "rocks.geojson", "ground.webp"),
         shared=("plants",),
         code=("gardens", "cliffs"),
     ),
     "tiles": Step(
         "cut the ground into tiles for the map",
         after=("fetch", "satellite", "country", "laser", "ground"),
-        settings=("water", "sea", "jumps"),
+        settings=("water", "sea", "jumps", "ground_photo"),
         files=("gardens/*", "rocks.geojson", "buildings/*"),
-        code=("gardens", "ground", "rocks", "cliffs", "jumps", "../outline"),
+        code=("gardens", "ground", "rocks", "cliffs", "jumps", "roads", "../outline"),
     ),
     "rocks": Step(
         "find the height and colour of every stone, and of the cliffs",
@@ -95,7 +95,7 @@ STEPS = {
     "features": Step(
         "write the plants, water, paths, walks and listings",
         after=("fetch", "laser", "trees"),
-        settings=("walks", "water", "water_reach", "water_colour", "without_reeds", "sea"),
+        settings=("walks", "water", "water_reach", "water_colour", "without_reeds", "sea", "dry"),
         files=("gardens/*", *DRAWN),
         shared=("plants",),
         code=("gardens", "trees"),
@@ -136,7 +136,7 @@ def _made(slug, wanted, photos=True):
     """What this run is made from, for publish.py. Doing only some steps of a landscape can't say, but photographs are one step."""
     kinds = ("photo",) if tuple(wanted) == ("photos",) else () if wanted else ("landscape", "photo") if photos else ("landscape",)
     _say_made(slug, {kind: None for kind in kinds or ("landscape",)})  # until it has finished
-    return {kind: {"from": changed.WRITTEN[kind](slug), "tools": changed.tools(kind)} for kind in kinds}
+    return {kind: {"from": changed.WRITTEN[kind](slug), "tools": changed.tools(kind, slug)} for kind in kinds}
 
 
 def _say_made(slug, made):

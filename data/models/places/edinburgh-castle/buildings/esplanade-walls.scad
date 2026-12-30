@@ -127,7 +127,7 @@ module railings(rows) material("black-iron") for (i = [0 : len(rows) - 2]) {
   for (k = [0 : n]) let (p = a + (b - a) * k / n) bar(p, p + [0, 0, k % 8 == 0 ? 1.55 : 1.36], k % 8 == 0 ? 0.06 : 0.026);
 }
 material(WALL) { wall_along(NORTH); wall_along(SOUTH); wall_along(DITCH_EAST); wall_along(DITCH_NORTH); wall_along(TERRACE); wall_along(DITCH_END); }
-material("warm-rubble") wall_along(BASTION);
+material("coursed-golden-rubble") wall_along(BASTION);
 for (rows = [NORTH, SOUTH, DITCH_EAST, DITCH_NORTH, TERRACE, BASTION]) coping(rows);
 railings(NORTH);
 // The little turrets along the south wall, as [east, north, half their width, top]. They hang over the slope outside the wall.

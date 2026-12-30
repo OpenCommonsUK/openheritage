@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "out-stack",
+  "geometry": {"type": "Point", "coordinates": [-0.873792, 60.860348]},
+  "properties": {
+    "name": "Out Stack",
+    "group": "Landscape",
+    "wikidata": "Q1422297",
+    "osm": "w1190004099",
+    "photos": ["commons-138687908", "commons-141320041", "commons-155245076"],
+    "view": {"center": [-0.8738, 60.8602], "zoom": 16.6, "pitch": 70, "bearing": 0},
+    "ele": 0,
+    "description": "The most northerly rock of Britain, a low dome about 600 m north-east of Muckle Flugga. Beyond it there is no land until the Arctic.",
+    "how": "Its coast is the one on OpenStreetMap, with a slope up to about 12 m wide drawn round it, because the coarse map of the ground stands too high at its edge. Its height of 27 m is from Wikipedia and its shape is from photographs [from the sea](commons-138687908) and [from Hermaness](commons-141320041). A program gave it its cracks, boulders and patches of grass, so where each one lies is made up.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The coast is OpenStreetMap's. The low ledge about 7 m out from it is a guess from photographs"
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikipedia", "wikimedia-commons"],
+        "note": "The height of 27 m is recorded. The shape below it is a guess from photographs"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "out-stack.glb", "turn": 0}
+}

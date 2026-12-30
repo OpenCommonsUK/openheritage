@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "terrace-paths",
+  "geometry": {"type": "Point", "coordinates": [-3.82478617, 53.28017748]},
+  "properties": {
+    "name": "Paths and steps of the east barbican",
+    "ele": 21,
+    "description": "Two lawns with gravel paths between them, and the steps down to the water gate.",
+    "how": "The edges are worked out from [a photograph from above](commons-138073785). [The steps](commons-14567893) are measured from the [laser survey](welsh-lidar).",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-138073785", "commons-14567893"]
+  },
+  "model": {"file": "terrace-paths.scad", "turn": 0, "lies_on_ground": true}
+}

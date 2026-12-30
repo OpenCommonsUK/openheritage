@@ -5,6 +5,7 @@ import json
 import pytest
 
 from pipeline import schema, upgrade
+from pipeline.identifiers import as_tags
 from pipeline.place import DATA, SHARED, read, shared_sources
 from pipeline.upgrade import every_file, format_of, newest, out_of_date, upgraded
 
@@ -89,11 +90,45 @@ def test_a_datapackage_keeps_only_what_the_shared_sources_dont_say():
     ]
 
 
+def test_ids_are_gathered_into_one_list():
+    facts = {"name": "A", "listing": ["NHLE 1000686", "Cadw PGW(Gm)78(CAE)"], "wikidata": "Q1", "osm": "r2", "wikipedia": "en:A"}
+    new = upgraded({"format": 2, "features": [{"id": "a", "properties": facts}, {"id": "b", "properties": {"name": "B"}}]}, "places")
+    a, b = (feature["properties"] for feature in new["features"])
+    assert a == {
+        "name": "A",
+        "identifiers": [
+            {"scheme": "nhle", "id": "1000686"},
+            {"scheme": "cadw", "id": "PGW(Gm)78(CAE)", "type": "park and garden"},
+            {"scheme": "wikidata", "id": "Q1"},
+            {"scheme": "osm", "id": "relation/2"},
+        ],
+        "wikipedia": "en:A",
+    }
+    assert b == {"name": "B"}
+    assert as_tags(a) == {key: facts[key] for key in ("listing", "wikidata", "osm")}
+
+
+def test_an_organisations_ids_are_gathered_into_one_list():
+    trust = {"id": "a", "wikidata": "Q1", "org_ids": ["GB-SC-SC039205", "GB-COH-07447221"]}
+    new = upgraded({"format": 1, "organisations": [trust, {"id": "b"}]}, "organisations")
+    assert new["organisations"] == [
+        {
+            "id": "a",
+            "identifiers": [
+                {"scheme": "GB-SC", "id": "SC039205"},
+                {"scheme": "GB-COH", "id": "07447221"},
+                {"scheme": "wikidata", "id": "Q1"},
+            ],
+        },
+        {"id": "b"},
+    ]
+
+
 def test_names_in_other_languages_are_gathered_next_to_the_name():
     facts = {"name": "Chirk Castle", "country": "Wales", "name:cy": "Castell y Waun"}
     old = {"format": 1, "features": [{"id": "chirk-castle", "properties": facts}, {"id": "iona", "properties": {"name": "Iona"}}]}
     new = upgraded(old, "places")
-    assert new["format"] == 2
+    assert new["format"] == newest("places")
     chirk, iona = (feature["properties"] for feature in new["features"])
     assert list(chirk.items()) == [("name", "Chirk Castle"), ("other_names", {"cy": ["Castell y Waun"]}), ("country", "Wales")]
     assert iona == {"name": "Iona"}

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "home-park-south-gate",
+  "geometry": {"type": "Point", "coordinates": [-0.33399173, 51.40186321]},
+  "properties": {
+    "name": "South gate to Home Park",
+    "group": "Gardens",
+    "ele": 9.7,
+    "description": "The southern one of the pair of iron gates between the Great Fountain Garden and Home Park.",
+    "how": "From the [laser survey](environment-agency-lidar): the place and the height. It is drawn like its twin to the north, from [a photograph of that one](commons-128851361).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "rchme-middlesex-1937"],
+        "note": "The ironwork is simplified, and copied from the north gate"
+      },
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "listing": ["NHLE 1065439"],
+    "view": {"center": [-0.334095, 51.401918], "zoom": 18.8, "pitch": 62, "bearing": 115}
+  },
+  "model": {"file": "home-park-south-gate.scad", "turn": -8.6}
+}

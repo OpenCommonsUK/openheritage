@@ -1,0 +1,9 @@
+# For the files in this folder. SAFETY in site/worker/index.js sends the same ones with everything else.
+/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+/reload.js
+  Cache-Control: public, max-age=604800

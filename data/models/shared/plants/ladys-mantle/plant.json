@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Lady's mantle",
   "scientificName": "Alchemilla mollis",
+  "identifiers": [{"scheme": "col", "id": "BHWZ"}, {"scheme": "wikidata", "id": "Q159091"}],
   "group": "flower",
   "form": "mound",
   "height": 0.42,

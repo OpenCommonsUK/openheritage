@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 import rasterio
+from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box as rectangle
@@ -21,7 +22,8 @@ WIDTHS = {
 }  # fmt: skip
 # Drawn in this order. Grass paths are left as the satellite shows them.
 SURFACES = {
-    "dirt": "#94805f", "gravel": "#b3a588", "sett": "#8d8880", "ballast": "#7f7a73", "wood": "#8d7a5f", "asphalt": "#74736f",
+    "lawn": "#74854f", "dirt": "#94805f", "gravel": "#b3a588", "sett": "#8d8880", "ballast": "#7f7a73", "wood": "#8d7a5f",
+    "asphalt": "#74736f",
 }  # fmt: skip
 MEANING = {
     "asphalt": ("asphalt", "paved", "chipseal", "concrete"),
@@ -31,16 +33,22 @@ MEANING = {
     "wood": ("wood",),
     "grass": ("grass",),
 }
+SMALL = 15000  # square metres. A satellite mixes a lawn below this size with the streets round it, so it comes out too brown
+HOW_MUCH = {"lawn": 0.8, "dirt": 0.55}  # of its colour each surface takes over the ground. Others take 0.86
 USUAL = {"cycleway": "gravel", "footway": "gravel", "track": "gravel", "path": "dirt", "bridleway": "dirt", "steps": "dirt"}
 WATER, UNDER_BUILDINGS, EARTH = "#26382f", "#6d655a", "#a18c69"
+TOWN = 0.05, 0.1  # how much of the land is under buildings where a town begins, and how much more there is well inside it
 LITTER, MOSS = "#5d5236", "#56642f"
 RAILWAYS = {"rail": 3.6, "light_rail": 3.4, "preserved": 3.4, "narrow_gauge": 2.4}  # how wide the ballast of one track is
 ROADS = [road for road, width in WIDTHS.items() if width >= 5]
 ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
 VIVID = 1.5  # how much stronger colours are close to the ground than in a photograph taken through a kilometre of air
 FADE = 12  # metres over which a photograph runs into the painted ground
+EDGE_OF_PHOTO = 3  # metres over which a picture of the ground that a place has of its own does the same
 DRY = 2  # metres above the sea, and so above the waves
 WET_ROCK = 0.62  # how light rock and sand that waves wash over are, next to the same when dry
+CRAGGY = 20, 44  # degrees of slope at which a rough hillside begins to show rock, and at which most of it is rock
+RUSHES, HEATHER = "#a39358", "#5d5638"  # the colours in the grass of a rough hillside, from summer photographs
 SUNLIGHT, SKYLIGHT = (np.array(c, "f4")[:, None, None] for c in ([1.06, 1.0, 0.90], [0.52, 0.58, 0.68]))
 
 
@@ -62,14 +70,18 @@ def run(job):
                 photo = _without_waves(photo, survey["ground"], job.settings["sea"], size)
             shown = shown * (1 - wood)  # it shows the tops of trees, not what is under them
             painted = painted * (1 - shown) + photo * shown
-        earth = painted
+        earth, bare = painted, cliffs.leafless(job.place, painted, box, size)
         if cliffs.of(job.place):
             earth = cliffs.soil(job.place, painted, box, size)
             painted = cliffs.paint(job.place, earth, survey["ground"], box, size)
         if name == "core" and job.place.rocks:
             np.save(job.work / "core-plain.npy", as_bytes(painted))  # the rocks step gives each stone its colour from this
         crowns = smooth_canopy(survey["canopy"])
-        lit = _lit(painted, survey, crowns, water, size, job.settings["sun"])
+        shape = survey
+        if rock := job.settings.get("crags"):
+            painted, lumps = rough(painted, survey["ground"], wood, water, rock, _roads(laid, osm, box, size), bare, size)
+            shape = survey | {"ground": survey["ground"] + lumps}
+        lit = _lit(painted, shape, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
         if name == "whole" and cliffs.of(job.place):  # the map draws a cliff as rock and earth, and mixes them itself
             light, stone = lit / np.maximum(painted, 1e-3), cliffs.stone(job.place, earth, box, size)
@@ -77,9 +89,55 @@ def run(job):
         np.save(job.work / f"{name}-wood.npy", as_bytes(wood))
         seen = _crowns(job, lit, survey["ground"], crowns, water, trees, box, size)
         np.save(job.work / f"{name}-above.npy", as_bytes(seen))
+        if name == "core" and job.place.ground_photo:
+            np.save(job.work / "ground-photo.npy", as_bytes(_ground_photo(job, lit, box, size)))
     for garden in gardens.of(job.place):
         picture, shown = garden.paint(job, lit, survey["brightness"])
         np.savez(job.work / f"garden-{garden.name}.npz", picture=as_bytes(picture), shown=as_bytes(shown))
+
+
+def rough(picture, ground, wood, water, rock, kept, shore, size):
+    """The ground of a rough hillside, and how far its lumps stand out of it in metres, for the light.
+
+    From space, a hillside of crags, rushes and heather is one soft green. Rock is drawn where it is steep, broken up at
+    random, and the grass is as patchy as in photographs. So where each crag and patch is, is a guess. `shore` is how much
+    of each cell is bare rock in a colour of its own, such as a shore that the tide covers. That has no grass on it, and is
+    broken up all over, apart from flat sand.
+    """
+    shape = ground.shape
+    down, right = np.gradient(ndimage.gaussian_filter(ground, 4 / size), size)
+    slope = np.degrees(np.arctan(np.hypot(down, right)))
+    red, green, _ = picture
+    bare = ((red / np.maximum(green, 1e-3) - 0.92) / 0.14).clip(0, 1)  # what looks less green from space
+    large, middling, small = (noise(shape, blur / size, seed) for blur, seed in ((14, 11), (5, 12), (1.7, 13)))
+    steep = (slope - CRAGGY[0]) / (CRAGGY[1] - CRAGGY[0])
+    shown = (1.6 * steep + 0.35 * bare + 0.34 * large + 0.24 * middling + 0.1 * small - 0.55) * 1.8
+    open_ground = (1 - wood) * (1 - water) * (1 - kept)
+    shown = np.where(steep > 0, shown, 0).clip(0, 1) * open_ground
+    # A thin cloud or its shadow in one picture leaves pink and green stains, so its hues are drawn in towards the usual one.
+    bright = np.maximum(picture.mean(0), 1e-3)
+    hue, open_hill = picture / bright, (open_ground > 0.9) & (slope > CRAGGY[0] / 2)
+    usual = np.median(hue[:, open_hill][:, ::50], 1)[:, None, None] if open_hill.any() else hue
+    grassy = open_ground * (1 - shore)
+    drawn_in = 0.65 * grassy
+    picture = bright * (hue * (1 - drawn_in) + usual * drawn_in)
+    patches = 0.45 * large + 0.55 * middling + 0.45 * small
+    grass = picture * (1 + 0.07 * patches * grassy)
+    for tone, much in ((RUSHES, 0.34 * (patches - 0.3).clip(0, 1)), (HEATHER, 0.42 * (-patches - 0.4).clip(0, 1))):
+        much = much * grassy
+        grass = grass * (1 - much) + colour(tone) * much
+    stone = colour(cliffs.COLOURS[rock]) * (0.92 + 0.13 * small + 0.08 * middling)
+    broken = shore * open_ground * ((slope - 1.5) / 4).clip(0, 1)
+    grass = grass * (1 + broken * (0.16 * middling + 0.2 * small).clip(-0.6, 0.6))
+    lumps = np.maximum(shown, 0.6 * broken) * (1.1 * middling + 0.45 * small) + 0.05 * small * open_ground
+    return grass * (1 - 0.85 * shown) + stone * 0.85 * shown, lumps
+
+
+def _roads(laid, osm, box, size):
+    """How much of each cell is a road, a path, a car park or a building, which are never rough."""
+    here = rectangle(*box)
+    shapes = [shape for each in laid.values() for shape in each] + list(osm.buildings().values())
+    return burn([shape.buffer(1.5) for shape in shapes if shape.intersects(here)], box, size).astype("f4")
 
 
 def _photo(path, size, painted, ground):
@@ -96,6 +154,31 @@ def _photo(path, size, painted, ground):
         photo *= (np.median(painted[:, dry], 1) / np.median(photo[:, dry], 1))[:, None, None]
     photo = (photo.mean(0) + (photo - photo.mean(0)) * VIVID).clip(0.01)
     return photo, shown.astype("f4")
+
+
+def _ground_photo(job, lit, box, size):
+    """The place's own picture of the ground, and how much of each cell to take from it, as four layers.
+
+    It has the sunlight and shadows of its day in it already, so it goes over the painted ground when that has been lit.
+    Its colours are drawn half way to those round it, or its edge would show.
+    """
+    about = job.settings["ground_photo"]
+    with Image.open(job.place.ground_photo) as file:
+        layers = np.moveaxis(np.asarray(file.convert("RGBA")), -1, 0).astype("f4") / 255
+    here = about["box"]
+    rows, columns = layers.shape[1:]
+    cell = (here[2] - here[0]) / columns
+    shown = (ndimage.distance_transform_edt(np.pad(layers[3] > 0.5, 1))[1:-1, 1:-1] * cell / EDGE_OF_PHOTO).clip(0, 1)
+    x, y = np.meshgrid(here[0] + (np.arange(0, columns, 8) + 0.5) * cell, here[3] - (np.arange(0, rows, 8) + 0.5) * cell)
+    under, clear = sample(lit, box, size, x, y), shown[::8, ::8] == 1
+    if clear.any():
+        gain = np.median(under[:, clear], 1) / np.median(layers[:3, ::8, ::8][:, clear], 1)
+        gain = np.sqrt(gain)[:, None, None]
+        green = (layers[1] - layers[2]) / np.maximum(layers[:3].max(0), 1e-3)
+        grassy = (green / 0.4).clip(0, 1)  # paths, stones and shadows stay grey
+        layers[:3] *= gain * grassy + gain.mean() * (1 - grassy)
+    layers[3] = shown
+    return layers
 
 
 def _without_waves(photo, ground, sea, size):
@@ -122,6 +205,13 @@ def natural_colour(bands):
     return (np.maximum(bands[:3] - dark, 0) / bright).clip(0, 1.15) ** 0.56
 
 
+def town(built):
+    """How much each 10 m cell is in a town, from the buildings within about 100 m of it. A satellite's picture of a street is
+    mostly roofs and shadows, so it says little about the colour of the ground there."""
+    share = ndimage.gaussian_filter(ndimage.uniform_filter(built.astype("f4"), 10)[5::10, 5::10], 6)
+    return ((share - TOWN[0]) / TOWN[1]).clip(0, 1)
+
+
 def smooth_canopy(canopy):
     return ndimage.gaussian_filter(ndimage.grey_closing(canopy.clip(0, 42), size=(3, 3)), 0.8)
 
@@ -142,6 +232,12 @@ def _painted(job, osm, surfaces, satellite, survey, box, size):
     growing = 0.35 * ((leaf - 0.25) / 0.3).clip(0, 1)
     picture = picture * (1 - growing) + picture.mean(0) * np.array([1, 1.06, 0.66], "f4")[:, None, None] * growing
 
+    # Between the buildings of a town, whatever isn't growing is paved, and as light as the satellite saw it.
+    streets = ndimage.zoom(town(burn(osm.buildings().values(), extent, 1)), 2, order=1)[part]
+    streets = ndimage.zoom(streets, 5 / size, order=1, mode="nearest", grid_mode=True)
+    paved = 0.85 * streets * (1 - (leaf - 0.12) / 0.2).clip(0, 1)
+    light = (0.7 + 0.3 * picture.mean(0) / max(float(picture.mean()), 1e-3)).clip(0.75, 1.2)
+    picture = picture * (1 - paved) + colour(SURFACES["sett"]) * light * paved
     bright = _against_surroundings(survey, size)
     picture = picture * (1 + (bright - 1) * 0.3)
     small, large = noise(shape, 1.6 / size, 2), noise(shape, 6 / size, 1)
@@ -157,7 +253,7 @@ def _painted(job, osm, surfaces, satellite, survey, box, size):
     here = rectangle(*box)
     for surface, shapes in surfaces.items():
         drawn = burn([s for s in shapes if s.intersects(here)], box, size).astype("f4")
-        drawn = ndimage.gaussian_filter(drawn, 0.45 / size) * (0.55 if surface == "dirt" else 0.86)
+        drawn = ndimage.gaussian_filter(drawn, 0.45 / size) * HOW_MUCH.get(surface, 0.86)
         picture = picture * (1 - drawn) + colour(SURFACES[surface]) * (1 + 0.05 * small) * drawn
     wet = burn([s for s in osm.water().values() if s.intersects(here)], box, size).astype("f4")
     wet = ndimage.gaussian_filter(wet, 0.6 / size)
@@ -235,6 +331,9 @@ def surfaces(osm, moved):
         elif area and (road or "area:highway" in tags):
             usual = "asphalt" if (road or tags["area:highway"]) in ROADS else "gravel"
             found.get(_made_of(tags, usual), []).append(osm.area(way))
+        elif osm.closed(way) and (tags.get("landuse") == "grass" or tags.get("leisure") in ("park", "garden")):
+            if osm.area(way).area < SMALL:
+                found["lawn"].append(osm.area(way))
         elif tags.get("railway") in RAILWAYS and not tags.get("bridge") and not tags.get("tunnel"):
             found["ballast"].append(LineString(osm.line(way)).buffer(RAILWAYS[tags["railway"]] / 2))
         elif road in WIDTHS and not tags.get("bridge") and tags.get("tunnel") != "yes":

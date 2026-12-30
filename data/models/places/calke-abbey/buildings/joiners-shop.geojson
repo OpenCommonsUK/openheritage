@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "joiners-shop",
+  "geometry": {"type": "Point", "coordinates": [-1.45676441, 52.80074024]},
+  "properties": {
+    "name": "Joiner's shop and cart sheds",
+    "osm": "w171562470;w171631018",
+    "building": "workshop",
+    "ele": 96.46,
+    "description": "The estate's joiner worked in this brick building in the yard beyond the stables. A long row of cart sheds runs on behind it.",
+    "how": "The plan and the heights are measured from the laser survey. The [south gable and its steps](commons-163295254) and the [west side with the cart sheds](commons-116985114) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The east side, and the number of posts in the cart sheds. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      }
+    },
+    "photos": ["commons-116985114", "commons-163295254"]
+  },
+  "model": {"file": "joiners-shop.scad", "turn": 16}
+}

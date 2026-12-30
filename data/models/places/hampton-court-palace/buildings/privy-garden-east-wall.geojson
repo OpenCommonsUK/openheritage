@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "privy-garden-east-wall",
+  "geometry": {"type": "Point", "coordinates": [-0.33682856, 51.40135974]},
+  "properties": {
+    "name": "East wall of the Privy Garden",
+    "ele": 9.35,
+    "description": "The old brick walls round the palace gardens. Many go back to the Tudor gardens and tiltyard, and have been repaired ever since.",
+    "how": "From OpenStreetMap: the lines. From the [laser survey](environment-agency-lidar): the ground and the heights. From photographs: the brick.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Doorways and buttresses are left out"},
+      "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937"]}
+    },
+    "osm": "w1319563237;w384969280"
+  },
+  "model": {"file": "privy-garden-east-wall.scad", "turn": -8.6}
+}

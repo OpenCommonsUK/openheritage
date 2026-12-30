@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "station-platforms",
+  "geometry": {"type": "Point", "coordinates": [-5.44946892, 56.87237546]},
+  "properties": {
+    "name": "Station platforms",
+    "group": "Buildings",
+    "osm": "w239118648;w239118649;w404312800",
+    "description": "Two platforms on a curve, with a waiting room of painted boards on the far one.",
+    "photos": ["commons-139668491"],
+    "how": "The plans are from OpenStreetMap. The heights are judged from [a photograph along the platforms](commons-139668491), against the usual height of a platform.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "typical", "note": "The usual height of a platform"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 66.1,
+    "view": {"center": [-5.449469, 56.872375], "zoom": 17.8, "pitch": 62, "bearing": -134}
+  },
+  "model": {
+    "file": "station-platforms.scad",
+    "turn": 59.46,
+    "parts": [
+      {"id": "platforms", "name": "Platforms"},
+      {"id": "waiting-room", "name": "Waiting room"},
+      {"id": "crossing", "name": "Crossing"},
+      {"id": "ballast", "name": "Ballast"},
+      {"id": "tracks", "name": "Tracks"}
+    ]
+  }
+}

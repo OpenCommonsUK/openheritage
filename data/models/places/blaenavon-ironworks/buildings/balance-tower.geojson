@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "balance-tower",
+  "geometry": {"type": "Point", "coordinates": [-3.0886853, 51.7772108]},
+  "properties": {
+    "name": "Balance Tower",
+    "group": "Buildings",
+    "osm": "w107285792",
+    "wikidata": "Q17743729",
+    "listing": ["Cadw 15292"],
+    "start_date": "1839",
+    "how": "The height and width follow the laser survey. The front, with its openings and sloping piers, is from [a photograph taken from the yard](commons-134284350), the bridge from [one taken on the hill](commons-105123310) and the iron frame from [the top](commons-108692050). OpenStreetMap has the tower about 6 metres from where the survey does.",
+    "photos": ["commons-134284350", "commons-105123310", "commons-154694459", "commons-105123361", "commons-105123330", "commons-108692050"],
+    "ele": 350,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The inside of the shaft, and how far the piers lean"},
+      "description": {"basis": "recorded", "sources": ["cadw-list"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "description": "A water-powered lift, built in 1839, that raised trams about 24 metres to the level of the hill above. Two cages hung over a wheel, each with a tank under it. Filling the upper tank with water made it heavier, so it sank and pulled the other cage up. Very few towers like it are left.",
+    "view": {"center": [-3.0886853, 51.7772108], "zoom": 18.9, "pitch": 66, "bearing": 50}
+  },
+  "model": {"file": "balance-tower.scad", "turn": 39.76}
+}

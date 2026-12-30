@@ -38,7 +38,8 @@
           "description": {"basis": "recorded", "sources": ["hes-castle"]},
           "start_date": {"basis": "recorded", "sources": ["hes-castle"]}
         },
-        "view": {"center": [-3.2000305, 55.9489046], "zoom": 19.2, "pitch": 55, "bearing": 150}
+        "view": {"center": [-3.2000305, 55.9489046], "zoom": 19.2, "pitch": 55, "bearing": 150},
+        "how": "Its place is from [OpenStreetMap](openstreetmap) and its history from [Historic Environment Scotland](hes-castle). The ground is from the laser survey, and nothing in it is drawn by hand."
       }
     },
     {
@@ -133,26 +134,6 @@
           "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
         },
         "view": {"center": [-3.1956, 55.9476], "zoom": 17.6, "pitch": 64, "bearing": 300}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "flodden-wall",
-      "geometry": {"type": "Point", "coordinates": [-3.19698, 55.9464]},
-      "properties": {
-        "name": "Flodden Wall",
-        "group": "Landscape",
-        "osm": "w60613192",
-        "start_date": "1514/1560",
-        "label_height": 6,
-        "description": "Part of the city's wall, begun after Scotland was beaten at Flodden in 1513 and finished in 1560. The last of its towers is here, at the top of the Vennel.",
-        "how": "The wall is measured from the laser survey.",
-        "evidence": {
-          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-          "description": {"basis": "recorded", "sources": ["wikipedia"]},
-          "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
-        },
-        "view": {"center": [-3.19698, 55.9464], "zoom": 18.2, "pitch": 66, "bearing": 335}
       }
     }
   ]

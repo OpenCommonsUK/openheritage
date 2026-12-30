@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 from jsonschema import Draft202012Validator
 
-from pipeline import serve
+from pipeline import camera, serve
 from pipeline.dates import in_words
 from pipeline.geo import BRITISH, IRISH
 from pipeline.page import EARTH, _mercator, _terms, frame
@@ -77,11 +77,11 @@ def test_frame_puts_the_grid_on_the_web_map(grid, origin):
 def folders(tmp_path, monkeypatch):
     """A site and a build of our own, with nothing built."""
     monkeypatch.setattr(serve, "BUILD", tmp_path / "build")
-    monkeypatch.setattr(serve, "SITE", tmp_path / "site")
+    monkeypatch.setattr(serve, "SITE", tmp_path / "site/public")
     monkeypatch.setattr(serve, "build", lambda slug: None)
     monkeypatch.setattr(serve, "write_walks", lambda folder, place: None)
-    (tmp_path / "site").mkdir()
-    (tmp_path / "site/index.html").write_text("the map")
+    (tmp_path / "site/public").mkdir(parents=True)
+    (tmp_path / "site/public/index.html").write_text("the map")
     (tmp_path / "secret").write_text("no")
     return tmp_path
 
@@ -93,9 +93,47 @@ def pack(path, *names):
     return path
 
 
-def test_map_says_what_is_missing(folders):
+def not_there(address):
+    raise urllib.error.HTTPError(address, 404, "Not Found", {}, None)
+
+
+def test_map_says_what_is_missing(folders, monkeypatch):
+    monkeypatch.setattr(camera, "from_the_web", not_there)
     with pytest.raises(Problem, match="no landscape or photos folder.*--landscape"):
         serve.server("a-place", 0)
+
+
+def test_map_borrows_what_the_public_map_has(folders, monkeypatch, capsys):
+    """Somebody who changes one building needn't make the ground first."""
+    online = {
+        "/place/a-place/latest.json": json.dumps(
+            {"landscape": "landscape", "photo": "photo", "made": {"landscape": {"from": "old"}}}
+        ),
+        "/place/a-place/landscape/plants.json": "the plants",
+        "/place/a-place/photo/thumbs.json": "the photographs",
+    }
+
+    def from_the_web(address):
+        path = address.removeprefix(camera.FILES)
+        return (online[path].encode(), "application/json") if path in online else not_there(address)
+
+    monkeypatch.setattr(camera, "from_the_web", from_the_web)
+    monkeypatch.setattr(serve.changed, "landscape", lambda slug: "new")
+    serving = serve.server("a-place", 0)
+    said = capsys.readouterr().out
+    assert "from the public map" in said and "a garden" in said and "landscape a-place --no-photos" in said
+    threading.Thread(target=serving.serve_forever, daemon=True).start()
+    home = f"http://127.0.0.1:{serving.server_port}/place/a-place"
+    try:
+        assert urllib.request.urlopen(f"{home}/landscape/plants.json").read() == b"the plants"
+        assert urllib.request.urlopen(f"{home}/photos/thumbs.json?v=1").read() == b"the photographs"
+        for path in ("landscape/nothing.json", "nothing.json", "landscape/../../secret"):
+            with pytest.raises(urllib.error.HTTPError, match="404"):
+                urllib.request.urlopen(f"{home}/{path}")
+        assert not (folders / "build/a-place/landscape").exists()  # or the next time would think that it was made here
+    finally:
+        serving.shutdown()
+        serving.server_close()
 
 
 def test_landscape_holds_nothing_else(folders):
@@ -152,8 +190,8 @@ def test_photographs_with_old_names_get_their_new_ones(tmp_path):
 def test_the_ground_is_as_measured_up_to_the_edge_of_a_place():
     """Radar heights around a place include roofs. They must not raise the ground in it, and mustn't leave a step."""
     code = """
-        import { setFrame } from './site/js/flat.js';
-        import { setTerrain, elevGrid } from './site/js/terrain.js';
+        import { setFrame } from './site/public/js/flat.js';
+        import { setTerrain, elevGrid } from './site/public/js/terrain.js';
         const flat = (w, h, metres) => ({ a: new Uint16Array(w * h).fill((metres + 50) * 10), w, h });
         setFrame({ origin: [1000, 2000] });
         setTerrain([1000, 2000, 1400, 2400], [flat(200, 200, 10), flat(344, 344, 14), flat(2, 2, 0)]);

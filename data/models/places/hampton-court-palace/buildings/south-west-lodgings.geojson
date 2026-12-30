@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-west-lodgings",
+  "geometry": {"type": "Point", "coordinates": [-0.33916732, 51.40304425]},
+  "properties": {
+    "name": "South-west lodgings",
+    "osm": "w128739744",
+    "group": "Buildings",
+    "ele": 9.35,
+    "description": "A cluster of gabled brick lodgings with tiled roofs and tall chimneys, at the corner of the palace beside the Lower Orangery.",
+    "how": "From the [laser survey](environment-agency-lidar): the plans and roofs. From a photograph taken in 2015: [the side that faces the Lower Orangery, with its creeper and chimneys](commons-154245884).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The chimneys are judged from a photograph"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The windows on the north, west and south sides are guesses"}
+    },
+    "photos": ["commons-154245884"]
+  },
+  "model": {"file": "south-west-lodgings.scad", "turn": -8.6}
+}

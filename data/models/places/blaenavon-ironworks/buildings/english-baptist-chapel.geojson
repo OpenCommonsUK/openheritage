@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "english-baptist-chapel",
+  "geometry": {"type": "Point", "coordinates": [-3.0839076, 51.7733309]},
+  "properties": {
+    "name": "English Baptist Chapel",
+    "group": "Buildings",
+    "osm": "w107823207;n12735500826",
+    "wikidata": "Q29493034",
+    "building": "chapel",
+    "how": "The walls and roofs follow the laser survey. The front and the side with the steps are from [a photograph](commons-120949822).",
+    "photos": ["commons-120949822"],
+    "ele": 325.6,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The other side and the back"},
+      "description": {"basis": "recorded", "sources": ["wikimedia-commons", "openstreetmap"]}
+    },
+    "description": "A tall chapel painted cream and yellow, with rows of round arches across its front. Blaenavon Evangelical Church uses it now.",
+    "view": {"center": [-3.0839076, 51.7733309], "zoom": 19.1, "pitch": 62, "bearing": 75}
+  },
+  "model": {"file": "english-baptist-chapel.scad", "turn": -37.14}
+}
