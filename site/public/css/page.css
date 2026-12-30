@@ -20,6 +20,7 @@
 }
 /* Plain words, because an outline made it look like a button. */
 .site-title small {
+  margin-left: 0.4rem;
   font-size: 0.8rem;
   font-weight: 400;
   letter-spacing: 0;
