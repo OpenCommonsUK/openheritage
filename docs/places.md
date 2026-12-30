@@ -35,8 +35,8 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Mount Stuart | No | Still the seat of the Marquess of Bute |
 | Windsor Castle, Buckingham Palace, Holyrood Palace, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
 | Lighthouses that nobody can visit, such as the Eddystone, Bell Rock and Beachy Head | Yes | Lighthouses don't have to be open to visitors |
-| A lighthouse with a home beside it, such as Neist Point | Yes | The tower itself is nobody's home, and its page is only about the tower |
-| A lighthouse that is a home, or is joined to one, such as Point Lynas and St Tudwal's | No | It is, or may be, somebody's private home |
+| A lighthouse with a home near it, such as Girdle Ness | Yes | The tower itself is nobody's home, and its page is only about the tower |
+| A lighthouse that is a home, or is joined to one, such as Point Lynas, Lowestoft and Rua Reidh | No | It is, or may be, somebody's private home |
 | Small modern lights on posts and frames, and lightships | No | The list is for lighthouse buildings |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 
