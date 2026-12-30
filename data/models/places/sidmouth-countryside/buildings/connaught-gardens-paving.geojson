@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-paving",
+  "geometry": {"type": "Point", "coordinates": [-3.24621905, 50.67546057]},
+  "properties": {
+    "name": "Paving of the walled gardens",
+    "ele": 18.0,
+    "description": "Flags, crazy paving and rings of cobbles join the tea garden, the pergola and the sunken garden.",
+    "how": "The levels are from the laser survey of 2022, and the edges from how brightly the ground shone in the survey of 2019. Which stone lies where is from photographs of the [tea garden](commons-164534034), the [sunken garden](commons-164790522) and the [north gate](commons-117925421).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The size and place of single stones. The kinds of stone are from photographs"}
+    },
+    "photos": ["commons-164534034", "commons-164790522", "commons-117925421"],
+    "view": {"center": [-3.24624643, 50.67545602], "zoom": 19.3, "pitch": 55, "bearing": 14}
+  },
+  "model": {"file": "connaught-gardens-paving.scad", "turn": 13.7, "lies_on_ground": true}
+}

@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-olive-garden",
+  "geometry": {"type": "Point", "coordinates": [-3.24524972, 50.67594521]},
+  "properties": {
+    "name": "Olive tree garden",
+    "ele": 16.2,
+    "description": "Olive trees grow in a sunken square of flags, round a stone ring that was once a fountain and now holds a birch.",
+    "how": "The levels and the edges are from the laser survey of 2022. The [trees, the ring and the benches](commons-164534047) are from photographs, and an older one shows the [fountain](commons-13859302).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "photographs",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The levels are measured. The walls and the trees are from photographs"
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How many benches and pots there are. The rest is from photographs"}
+    },
+    "photos": ["commons-164534047", "commons-164534052", "commons-137168584", "commons-13859302"],
+    "view": {"center": [-3.2452365, 50.67594843], "zoom": 20, "pitch": 60, "bearing": 20}
+  },
+  "model": {"file": "connaught-gardens-olive-garden.scad", "turn": 20, "holds_ground": true}
+}
