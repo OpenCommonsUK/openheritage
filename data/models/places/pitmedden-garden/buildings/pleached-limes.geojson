@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pleached-limes",
+  "geometry": {"type": "Point", "coordinates": [-2.19288792, 57.34271819]},
+  "properties": {
+    "name": "Clipped limes of the Upper Garden",
+    "group": "Gardens",
+    "ele": 66.6,
+    "start_date": "[1952..1961]",
+    "description": "Limes trained and clipped into flat blocks on bare trunks stand round two sides of each upper parterre.",
+    "how": "Drawn from [the limes round a parterre](commons-127816552), [a row of them](commons-127988265) and [those by the north pavilion](commons-168539650).",
+    "photos": ["commons-127816552", "commons-127988265", "commons-168539650"],
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "A guess. A conifer seen behind the southern limes places that side roughly, and the north is assumed to mirror it"
+      },
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "A guess by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "About 5 metres, on trunks of 1.8 metres, by eye"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "A trunk every 3 metres"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]}
+    }
+  },
+  "model": {"file": "pleached-limes.scad", "turn": 1.08}
+}

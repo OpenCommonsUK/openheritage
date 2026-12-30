@@ -4,6 +4,7 @@ How sure we are of the kind is kept with each tree, as one of the numbers in `KN
 """
 
 import json
+import re
 from collections import Counter
 
 import numpy as np
@@ -25,7 +26,9 @@ CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is 
 WIDEST = 14  # metres from its trunk to the edge of its crown. Old oaks in a park reach about this far
 USUAL = 8.5  # metres that any tree may reach. Only a tree that could grow broader goes past it
 BROAD = 0.6  # of its height: how far a tree that goes past it reaches at most
-NARROW = ("conifer", "spruce", "douglas-fir", "larch", "scots-pine", "corsican-pine", "cypress", "irish-yew")  # never go past it
+# These never go past it.
+NARROW = ("conifer", "spruce", "douglas-fir", "larch", "scots-pine", "corsican-pine", "cypress", "irish-yew",
+          "giant-redwood", "monkey-puzzle", "lombardy-poplar")
 SLIM = 0.27  # of its height: how far a birch reaches from its trunk. A birch that stands alone doesn't grow broad
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
@@ -49,9 +52,31 @@ STANDS = {
     "Wild cherry/gean": "cherry",
     "Small-leaved lime": "common-lime",
     "Grand Fir": "douglas-fir",
+    "European Ash": "ash",
+    "Common alder": "alder",
+    "Hornbeam": "hornbeam",
+    "Horse chestnut": "horse-chestnut",
+    "Holm oak": "holm-oak",
+    "European Holly": "holly",
+    "Wellingtonia": "giant-redwood",
+    "Aspen": "poplar",
+    "Black poplar": "poplar",
+    "Grey poplar": "poplar",
+    "Hybrid poplar": "poplar",
+    "White poplar": "poplar",
+    "other poplar spp": "poplar",
 }
 NEAR = 9  # metres from where a tree is said to be to the top of its crown
-GENERA = {"Tilia": "common-lime", "Quercus": "oak", "Platanus": "london-plane"}
+GENERA = {
+    "Tilia": "common-lime",
+    "Quercus": "oak",
+    "Platanus": "london-plane",
+    "Populus": "poplar",
+    "Sequoiadendron": "giant-redwood",
+    "Araucaria": "monkey-puzzle",
+}
+COPPER = re.compile("Fagus sylvatica.*purpurea", re.IGNORECASE)  # written many ways, such as 'Atropurpurea'
+SHAPED = "pleached"  # the form of a tree that somebody trained, which a tree isn't unless a garden's file says so
 WOODLAND = {"Conifer": 1, "Mixed mainly conifer": 1, "Broadleaved": 2, "Mixed mainly broadleaved": 2}
 LEAN = np.array([0, 1, -1])  # towards evergreen, by the numbers in WOODLAND. 0 is outside the woods
 
@@ -312,13 +337,15 @@ def _mistaken(points, grid, trunks, count):
 
 def _single(osm, plants, number, trees, kind, known):
     """Trees that OpenStreetMap maps one by one, with a species or genus."""
-    latin = {plant["scientificName"]: name for name, plant in plants.items() if plant.get("scientificName")}
+    latin = {plant["scientificName"]: name for name, plant in plants.items() if plant.get("scientificName") and plant["form"] != SHAPED}
     for node in osm.nodes:
         tags = osm.tags[node]
         if tags.get("natural") != "tree":
             continue
         species = tags.get("species") or tags.get("taxon") or ""
         plant = latin.get(species) or GENERA.get(tags.get("genus") or species.split(" ")[0])
+        if COPPER.match(species):
+            plant = "copper-beech"
         far, tree = trees.query(osm.point(node), distance_upper_bound=NEAR)
         if plant and np.isfinite(far):
             kind[tree], known[tree] = number[plant], RECORDED

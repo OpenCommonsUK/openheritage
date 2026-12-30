@@ -1057,15 +1057,15 @@ test('a slash at the end is dropped, because the page finds its files from its a
 });
 
 test('without a files address, built files come from here with their own headers', async () => {
-  const files = { 'place/a-place/latest.json': all, 'place/a-place/model/built.json': 'triangles' };
+  const files = { 'place/a-place/latest.json': all, 'place/a-place/model/map-model.json': 'triangles' };
   const dev = { dev: true };
-  const answer = await ask('/place/a-place/model/built.json', files, dev);
+  const answer = await ask('/place/a-place/model/map-model.json', files, dev);
   assert.equal(await answer.json(), 'triangles');
   assert.equal(answer.headers.get('cache-control'), 'public, max-age=60');
   const again = { ...dev, headers: { 'if-none-match': '"tag"' } };
-  assert.equal((await ask('/place/a-place/model/built.json', files, again)).status, 304);
+  assert.equal((await ask('/place/a-place/model/map-model.json', files, again)).status, 304);
   assert.equal((await ask('/place/a-place/model/gone.json', files, dev)).status, 404);
-  assert.equal((await ask('/place/a-place/model/built.json', files)).status, 404);
+  assert.equal((await ask('/place/a-place/model/map-model.json', files)).status, 404);
 });
 
 test('the page says where the map can find its files', async () => {

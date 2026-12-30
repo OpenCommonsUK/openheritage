@@ -1898,6 +1898,35 @@ const P = {
       }
     },
   ],
+  // box has small leaves, bright where they are new, and yew is nearly black between its needles
+  boxhedge: [
+    1.2,
+    1.2,
+    (g, n) => {
+      g.fillStyle = '#2f4020';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 9000; i++) {
+        g.fillStyle = shade(rnd() < 0.2 ? '#8a9f4c' : '#5f7a36', 0.6 + rnd() * 0.65);
+        g.beginPath();
+        g.ellipse(rnd() * n, rnd() * n, 4, 2.6, rnd() * 3, 0, 7);
+        g.fill();
+      }
+    },
+  ],
+  yewhedge: [
+    1.6,
+    1.6,
+    (g, n) => {
+      g.fillStyle = '#23331e';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 8000; i++) {
+        g.fillStyle = shade('#4a673b', 0.55 + rnd() * 0.75);
+        g.beginPath();
+        g.ellipse(rnd() * n, rnd() * n, 6, 1.4, rnd() * 3, 0, 7);
+        g.fill();
+      }
+    },
+  ],
   hedge: [
     1.6,
     1.6,
@@ -2692,13 +2721,14 @@ const pattern = (name) =>
       speckle(g, n, 1, 0.05);
     },
   ];
+// How often each one repeats in a metre, across and up
+export const repeats = (names) => names.map(pattern).map(([w, h]) => (w === 'bay' ? [1, 1] : [1 / w, 1 / h]));
 export function surfaces(names, n) {
   reseed(77);
   return {
     map: stack(names, n, (k, g, s) => {
       pattern(k)[2](g, s);
     }),
-    scale: names.map(pattern).map(([w, h]) => (w === 'bay' ? [1, 1] : [1 / w, 1 / h])),
   };
 }
 // ---- leaves, flowers and twigs: white-ish shapes with alpha, coloured later by the plant library
@@ -2974,6 +3004,36 @@ const LEAVES = [
   // One tuft of a tree's crown, seen from the side: many small sprays of leaves, dark inside and below, and light on top.
   (g, n) => clump(g, n, 150, 21, 10),
   (g, n) => clump(g, n, 170, 17, 6.5),
+  (g, n) => {
+    // the branch of a monkey puzzle, growing up from the bottom: ropes covered in scales, thick as an arm
+    const rope = (x, y, a, long, bend, thick, light) => {
+      for (let t = 0; t < 1; t += 5 / long) {
+        x += Math.cos(a) * 5;
+        y += Math.sin(a) * 5;
+        a += (bend * 5) / long;
+        const q = light + rnd() * 90 - 30,
+          r = thick * (1 - 0.35 * t);
+        for (const side of [-1, 1]) leaf(g, x, y, r * 1.7, r * 0.85, a + Math.PI / 2 + side * 0.75, q | 0);
+      }
+    };
+    for (let i = 0; i < 9; i++) {
+      const side = i % 2 ? 1 : -1,
+        up = n * (0.9 - i * 0.075);
+      rope(n / 2, up, -Math.PI / 2 + side * 1.15, n * (0.5 - Math.abs(i - 3) * 0.035), -side * 0.75, 17, 125 + rnd() * 30);
+    }
+    rope(n / 2, n, -Math.PI / 2, n * 0.93, 0.1, 21, 160);
+  },
+  (g, n) => {
+    // one candle of a horse chestnut: a cone of small flowers
+    for (let i = 0; i < 260; i++) {
+      const t = Math.sqrt(rnd()), // 0 at the tip
+        q = (185 + rnd() * 70) | 0;
+      g.fillStyle = `rgb(${q},${q},${q})`;
+      g.beginPath();
+      g.ellipse(n / 2 + (rnd() - 0.5) * n * 0.62 * t, n * (0.05 + 0.88 * t), n * 0.035, n * 0.028, rnd() * 3, 0, 7);
+      g.fill();
+    }
+  },
 ];
 export const leaves = (n) => {
   reseed(5);

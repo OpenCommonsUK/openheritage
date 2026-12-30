@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "upper-parterres",
+  "geometry": {"type": "Point", "coordinates": [-2.19288792, 57.34271819]},
+  "properties": {
+    "name": "Parterres of the Upper Garden",
+    "group": "Gardens",
+    "ele": 66.6,
+    "start_date": "[1952..1961]",
+    "description": "Two small parterres of clipped box lie to the north and south of the upper lawn, each with a little tree in the middle.",
+    "how": "Drawn from [the parterre within its limes](commons-127816552) and [a row of limes beside one](commons-127988265). The pattern is simplified.",
+    "photos": ["commons-127816552", "commons-127988265"],
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "A guess, within perhaps ten metres. The northern one is assumed to mirror the southern"
+      },
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "About 18 metres square, by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The pattern is simplified, and the northern one is taken to be the same"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]}
+    }
+  },
+  "model": {"file": "upper-parterres.scad", "turn": 1.08}
+}

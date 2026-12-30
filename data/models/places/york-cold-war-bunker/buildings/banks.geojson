@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "banks",
+  "geometry": {"type": "Point", "coordinates": [-1.11682228, 53.95681457]},
+  "properties": {
+    "name": "Grass banks and left-hand walls",
+    "building": "wall",
+    "ele": 26.3,
+    "how": "Heights of the banks are from the [laser survey](environment-agency-lidar). The survey has lost the [left-hand bank](commons-136812154), so its shape follows the walls in photographs. The [green walls and rails](commons-136812031) of the left-hand yard and the [slab in the grass](commons-136038969) are from photographs. How far the slab runs is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The walls, rails and the left-hand bank are estimated from photographs"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The far end of the concrete slab is a guess"}
+    },
+    "photos": ["commons-136812031", "commons-136812154", "commons-136038969", "commons-47716779"],
+    "osm": "w626945035"
+  },
+  "model": {"file": "banks.scad", "turn": 45.32}
+}

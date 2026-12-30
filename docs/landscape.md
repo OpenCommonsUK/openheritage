@@ -140,6 +140,7 @@ It is ordinary GeoJSON, so you can draw it in [geojson.io](https://geojson.io) o
 - **`front`** is the side of a border that people look from. Low plants go there, and tall ones at the back.
 - **`keeps_trees`**, beside `drawn_as_in`, is for a garden in a wood or among big trees. The trees that the survey found stay, and the ground keeps its own colour outside the lawns, paths and beds. Without it, everything inside the outline is mown grass, and only the plants in the file grow there and for 14 metres around. It suits a very large garden too, whose lawns, gravel walks and beds can then be drawn without planting every tree.
 - **Trained fruit** faces to the left of its row as you walk along it. So with a wall on your right, it stands against the wall and faces out.
+- **Pleached trees**, `pleached-lime` and `pleached-hornbeam`, are a hedge on bare stems. Give `height`, to the top, and `spread`, along the row, both measured from a photograph or the laser survey, and make `spacing` the same as `spread` so that they join up. They lose their leaves in winter, so plant them as a `row`. Clipped hedges, box edging and topiary keep theirs, and come from [the shape library](openscad.md) instead.
 - **`drawn_as_in`** is the date of what you drew it from. Beds change from year to year, and nobody can work this out later.
 - **Its name and OpenStreetMap ids** are in `guide.geojson`, under the same id as the garden's file.
 - **Draw round a hole**, such as a pond in a lawn, with two shapes that meet. A shape can't have a hole in it.

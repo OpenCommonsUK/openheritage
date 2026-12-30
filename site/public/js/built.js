@@ -1,8 +1,9 @@
 // Buildings, walls, bridge, benches: one mesh, every face knows which feature it belongs to.
 import * as THREE from '../lib/three.js';
-import { toFlat, unpack, json, file } from './frame.js';
+import { F, json, file } from './frame.js';
 import { numbered } from './numbers.js';
-import { surfaces } from './paint.js';
+import { surfaces, repeats } from './paint.js';
+import { holds } from './mesh.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
 export let built;
@@ -11,9 +12,9 @@ export const SHADE = `
 uniform highp sampler2DShadow uSh; uniform float uShOn; in vec3 vS;
 float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }`;
 const VS = `
-in vec2 aUv; in float aMat; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec3 aN; out vec3 vS;
+in vec2 aUv; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec4 aN; out vec3 vS; // aN has which way it faces and its material
 uniform float uLift; uniform mat4 uShM;
-void main(){ vP=position; vUv=aUv; vMat=aMat; vN=aN; vS=(uShM*vec4(position+aN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
+void main(){ vP=position; vUv=aUv; vMat=aN.w; vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
 // Words in capitals such as GLASS are materials, listed in numbers.js.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
@@ -205,162 +206,53 @@ void main(){
     drop: () => own?.drop(),
   };
 }
-// The smallest shape without dents that goes round some points, and whether a point is in it.
-function around(points) {
-  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]),
-    side = (list) => {
-      const r = [];
-      for (const p of list) {
-        while (r.length > 1 && cross(r.at(-2), r.at(-1), p) <= 0) r.pop();
-        r.push(p);
-      }
-      return r.slice(0, -1);
-    },
-    sorted = points.sort((a, b) => a[0] - b[0] || a[1] - b[1]),
-    ring = [...side(sorted), ...side(sorted.toReversed())];
-  return (x, y) => ring.every((p, i) => cross(p, ring[(i + 1) % ring.length], [x, y]) >= 0);
-}
-// Worn stone has no flat faces, and nor has a model that was shaded smooth (`rounded`), so light runs smoothly over every edge
-// but a sharp one. Long grass is lit from above, or half of every tuft would be black.
-const WORN = ['carved', 'carvedred', 'weathered', 'palegranite', 'wetrock'],
-  BLADES = ['longgrass', 'drygrass'],
-  SHARP = Math.cos((50 * Math.PI) / 180);
-function soften(mats, mat, fid, rounded, pos, nor, n) {
-  const worn = new Set(WORN.map((k) => mats.indexOf(k))),
-    smooth = (t) => worn.has(mat[t]) || rounded.has(fid[t]),
-    blades = new Set(BLADES.map((k) => mats.indexOf(k))),
-    corners = new Map(); // every face at each point, to the nearest half millimetre
-  const key = (i) => `${Math.round(pos[i] * 2000)},${Math.round(pos[i + 1] * 2000)},${Math.round(pos[i + 2] * 2000)}`;
-  for (let t = 0; t < n; t++)
-    if (blades.has(mat[t]))
-      for (let i = t * 9; i < t * 9 + 9; i += 3) {
-        const x = nor[i] * 0.45,
-          y = nor[i + 1] * 0.45,
-          l = Math.hypot(x, y, 0.9);
-        nor.set([x / l, y / l, 0.9 / l], i);
-      }
-    else if (smooth(t))
-      for (let i = t * 9; i < t * 9 + 9; i += 3) {
-        const k = key(i),
-          at = corners.get(k);
-        if (at) at.push(t);
-        else corners.set(k, [t]);
-      }
-  const flat = nor.slice(),
-    size = (t) => {
-      const [a, b, c, d, e, f] = [3, 4, 5, 6, 7, 8].map((k) => pos[t * 9 + k] - pos[t * 9 + (k % 3)]);
-      return Math.hypot(b * f - c * e, c * d - a * f, a * e - b * d);
-    };
-  for (let t = 0; t < n; t++) {
-    if (!smooth(t) || blades.has(mat[t])) continue; // grass beside a rounded stone is lit from above already
-    const [x, y, z] = flat.subarray(t * 9, t * 9 + 3);
-    for (let i = t * 9; i < t * 9 + 9; i += 3) {
-      const sum = [0, 0, 0];
-      for (const o of corners.get(key(i))) {
-        const [u, v, w] = flat.subarray(o * 9, o * 9 + 3);
-        if (x * u + y * v + z * w < SHARP) continue;
-        const k = size(o);
-        sum[0] += u * k;
-        sum[1] += v * k;
-        sum[2] += w * k;
-      }
-      const l = Math.hypot(...sum);
-      if (l > 0) nor.set([sum[0] / l, sum[1] / l, sum[2] / l], i);
-    }
+// What the map needs of a place's buildings. Places that haven't been built again since there was a map-model.json have built.json.
+async function model() {
+  try {
+    const [J, data] = await Promise.all([json('map-model.json'), bytes('map-model.bin')]);
+    return { J, data };
+  } catch (e) {
+    if (!/ 404$/.test(e.message)) throw e;
+    return { J: await json('built.json') };
   }
+}
+async function bytes(name) {
+  const r = await fetch(file(name));
+  if (!r.ok) throw new Error(`${name} ${r.status}`);
+  return r.arrayBuffer();
+}
+// Has a worker turn that into triangles, which takes seconds on a phone.
+function mesh(J, data, scale) {
+  const worker = new Worker(new URL('./mesh-worker.js', import.meta.url), { type: 'module' });
+  return new Promise((yes, no) => {
+    worker.onmessage = ({ data: { answer, error } }) => (error ? no(new Error(error)) : yes(answer));
+    worker.onerror = (e) => no(new Error(e.message || 'The mesh worker stopped')); // or it could not start
+    worker.postMessage({ frame: { ...F }, J, data, scale }, data ? [data] : []);
+  }).finally(() => worker.terminate());
 }
 export async function loadBuilt(size) {
-  const J = await json('built.json'),
-    pi = unpack(J.pos, Int16Array),
-    uv = unpack(J.uv, Int16Array),
-    org = J.org,
-    mat = unpack(J.mat, Uint8Array),
-    fid = unpack(J.fid, Uint16Array),
-    n = J.n,
-    photographs = await Promise.all((J.pictures || []).map(photograph));
+  const { J, data } = await model(),
+    making = mesh(J, data, repeats(J.mats)),
+    getting = Promise.all((J.pictures || []).map(photograph)),
+    waiting = Promise.all([making, getting]);
+  waiting.catch(() => {}); // it is waited for below, once the materials are painted
   const S = surfaces(J.mats, size),
-    pos = new Float32Array(n * 9),
-    U2 = new Float32Array(n * 6),
-    nor = new Float32Array(n * 9),
-    mm = new Float32Array(n * 3);
-  for (let i = 0; i < n * 3; i++) {
-    const q = org[fid[(i / 3) | 0]],
-      [a, b] = toFlat(q[0] + pi[i * 3] / q[3], q[1] + pi[i * 3 + 1] / q[3]);
-    pos[i * 3] = a;
-    pos[i * 3 + 1] = b;
-    pos[i * 3 + 2] = q[2] + pi[i * 3 + 2] / q[3];
-    const s = S.scale[mat[(i / 3) | 0]] || [1, 1];
-    U2[i * 2] = (uv[i * 2] / q[4]) * s[0];
-    U2[i * 2 + 1] = (uv[i * 2 + 1] / q[4]) * s[1];
-    mm[i] = mat[(i / 3) | 0];
-  }
-  const a = new THREE.Vector3(),
-    b = new THREE.Vector3(),
-    c = new THREE.Vector3();
-  for (let t = 0; t < n; t++) {
-    a.fromArray(pos, t * 9);
-    b.fromArray(pos, t * 9 + 3).sub(a);
-    c.fromArray(pos, t * 9 + 6).sub(a);
-    b.cross(c).normalize();
-    for (let k = 0; k < 3; k++) b.toArray(nor, t * 9 + k * 3);
-  }
-  soften(J.mats, mat, fid, new Set(J.rounded), pos, nor, n);
-  const glass = J.mats.indexOf('glass'),
-    inside = new Set(J.ids.map((k, i) => (k.startsWith('inside-') ? i : -1))),
-    former = new Set(J.ids.map((k, i) => (k.startsWith('former-') ? i : -1))),
-    idx = { solid: [], glass: [], former: [], formerGlass: [], since: [], scans: photographs.map(() => []) },
-    box = J.ids.map(() => [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]);
-  for (let t = 0; t < n; t++) {
-    const q = box[fid[t]];
-    for (let k = 0; k < 9; k++) {
-      const v = pos[t * 9 + k],
-        m = k % 3;
-      if (v < q[m]) q[m] = v;
-      if (v > q[m + 3]) q[m + 3] = v;
-    }
-  }
-  // Where each former building stood. Benches, signs and plants that are there now can't have been there with it.
-  const stood = [...former]
-      .filter((f) => f >= 0)
-      .map((f) => {
-        const ends = new Map(); // the lowest and highest point in each half metre from west to east, as there are very many
-        for (let t = 0; t < n; t++)
-          if (fid[t] === f)
-            for (let k = t * 9; k < t * 9 + 9; k += 3) {
-              const x = Math.floor(pos[k] * 2),
-                e = ends.get(x);
-              if (!e) ends.set(x, [k, k]);
-              else if (pos[k + 1] < pos[e[0] + 1]) e[0] = k;
-              else if (pos[k + 1] > pos[e[1] + 1]) e[1] = k;
-            }
-        return { box: box[f], has: around([...ends.values()].flat().map((k) => [pos[k], pos[k + 1]])) };
-      }),
-    inFormer = (x, y) => stood.some((f) => f.has(x, y)),
-    since = new Set(
-      J.ids.map((k, i) => {
-        const [w, s, , e, n] = box[i];
-        return /^n\d+$/.test(k) && !J.info[k] && inFormer((w + e) / 2, (s + n) / 2) ? i : -1; // furniture has no facts
-      }),
-    );
-  for (let t = 0; t < n; t++) {
-    if (inside.has(fid[t])) continue;
-    const pane = glass >= 0 && mat[t] === glass,
-      standing = since.has(fid[t]) ? idx.since : pane ? idx.glass : idx.solid,
-      ours = former.has(fid[t]) ? (pane ? idx.formerGlass : idx.former) : standing,
-      ix = idx.scans[mat[t] - J.mats.length] || ours; // the numbers after the materials are the pictures of scans
-    ix.push(t * 3, t * 3 + 1, t * 3 + 2);
-  }
+    [{ index, pos, uv, look, feature, box, first, last, sets, stood, ...lists }, photographs] = await waiting,
+    [inside, former, since] = [lists.inside, lists.former, lists.since].map((list) => new Set(list)),
+    inFormer = (x, y) => stood.some(({ ring }) => holds(ring, x, y)),
+    n = index.length / 3,
+    of = (t) => feature[index[t * 3]], // the feature that a triangle belongs to
+    corners = (t) => index.subarray(t * 3, t * 3 + 3);
   const attr = {
     position: new THREE.BufferAttribute(pos, 3),
-    aUv: new THREE.BufferAttribute(U2, 2),
-    aN: new THREE.BufferAttribute(nor, 3),
-    aMat: new THREE.BufferAttribute(mm, 1),
+    aUv: new THREE.BufferAttribute(uv, 2),
+    aN: new THREE.BufferAttribute(look, 4),
   };
   const group = new THREE.Group(),
     mk = (ix, o, name) => {
       const g = new THREE.BufferGeometry();
       for (const k in attr) g.setAttribute(k, attr[k]);
-      g.setIndex(ix);
+      g.setIndex(new THREE.BufferAttribute(ix, 1));
       const m = new THREE.ShaderMaterial({
         glslVersion: THREE.GLSL3,
         vertexShader: VS,
@@ -385,15 +277,16 @@ export async function loadBuilt(size) {
       group.add(M);
       return M;
     };
-  const solid = mk(idx.solid, {}, 'solid'),
-    gl = mk(idx.glass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'glass'),
-    gone = mk(idx.former, {}, 'former'),
-    goneGlass = mk(idx.formerGlass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'former-glass'),
-    now = mk(idx.since, {}, 'since'),
-    hot = mk([], { l: 0.00002, r: 3 }, 'hot'),
+  const solid = mk(sets.solid, {}, 'solid'),
+    gl = mk(sets.glass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'glass'),
+    gone = mk(sets.former, {}, 'former'),
+    goneGlass = mk(sets.formerGlass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'former-glass'),
+    now = mk(sets.since, {}, 'since'),
+    none = new Uint32Array(),
+    hot = mk(none, { l: 0.00002, r: 3 }, 'hot'),
     side = THREE.DoubleSide, // a scan is only a skin, with holes in it
-    scans = photographs.map((photo, i) => mk(idx.scans[i], { photo, side }, 'scan')),
-    hotScan = photographs.length ? mk([], { photo: photographs[0], side, l: 0.00002, r: 3 }, 'hot-scan') : null;
+    scans = photographs.map((photo, i) => mk(sets.scans[i], { photo, side }, 'scan')),
+    hotScan = photographs.length ? mk(none, { photo: photographs[0], side, l: 0.00002, r: 3 }, 'hot-scan') : null;
   // Rooms go over everything else, which a veil makes faint. They only hide each other.
   const veil = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
@@ -406,7 +299,7 @@ export async function loadBuilt(size) {
         depthWrite: false,
       }),
     ),
-    rooms = mk([], { t: 1, w: 1, i: 1, r: 21 }, 'rooms');
+    rooms = mk(none, { t: 1, w: 1, i: 1, r: 21 }, 'rooms');
   veil.frustumCulled = veil.visible = rooms.visible = false;
   veil.renderOrder = 20;
   group.add(veil);
@@ -421,9 +314,11 @@ export async function loadBuilt(size) {
   // How far a face is along a ray, less than 0 if the ray meets its back, or infinity if it misses
   const strike = (t, o, d) => {
     const p = pos,
-      i = t * 9,
-      e1 = [p[i + 3] - p[i], p[i + 4] - p[i + 1], p[i + 5] - p[i + 2]],
-      e2 = [p[i + 6] - p[i], p[i + 7] - p[i + 1], p[i + 8] - p[i + 2]],
+      i = index[t * 3] * 3,
+      j = index[t * 3 + 1] * 3,
+      k = index[t * 3 + 2] * 3,
+      e1 = [p[j] - p[i], p[j + 1] - p[i + 1], p[j + 2] - p[i + 2]],
+      e2 = [p[k] - p[i], p[k + 1] - p[i + 1], p[k + 2] - p[i + 2]],
       h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]],
       A = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2];
     if (Math.abs(A) < 1e-9) return Infinity;
@@ -442,14 +337,13 @@ export async function loadBuilt(size) {
     info: J.info,
     box,
     pos,
-    fid,
+    feature, // of each corner
     former: gone,
     since: now,
     solid,
     scans,
     grounds,
     inFormer,
-    n,
     past: false,
     // Former buildings as they were, or what is there now
     showPast(on) {
@@ -461,10 +355,10 @@ export async function loadBuilt(size) {
       const s = [];
       if (id)
         for (let t = 0; t < n; t++) {
-          const k = J.ids[fid[t]];
-          if (k === id || k.startsWith(id + '/')) s.push(t * 3, t * 3 + 1, t * 3 + 2);
+          const k = J.ids[of(t)];
+          if (k === id || k.startsWith(id + '/')) s.push(...corners(t));
         }
-      const photo = photographs[mat[(s[0] / 3) | 0] - J.mats.length]; // a scan is a feature by itself
+      const photo = photographs[look[s[0] * 4 + 3] - J.mats.length]; // a scan is a feature by itself
       hot.geometry.setIndex(photo ? [] : s);
       hotScan?.geometry.setIndex(photo ? s : []);
       if (photo) hotScan.material.uniforms.uPhoto.value = photo;
@@ -472,7 +366,7 @@ export async function loadBuilt(size) {
     // The rooms with this name, or none
     showInside(id) {
       const s = [];
-      if (id) for (let t = 0; t < n; t++) if (J.ids[fid[t]] === id) s.push(t * 3, t * 3 + 1, t * 3 + 2);
+      if (id) for (let t = 0; t < n; t++) if (J.ids[of(t)] === id) s.push(...corners(t));
       rooms.geometry.setIndex(s);
       veil.visible = rooms.visible = s.length > 0;
     },
@@ -494,7 +388,7 @@ export async function loadBuilt(size) {
         }
         if (lo > hi) continue;
         for (let t = first[f]; t < last[f]; t++) {
-          if (fid[t] !== f) continue;
+          if (of(t) !== f) continue;
           const T = Math.abs(strike(t, o, d));
           if (T > 0.5 && T < best) {
             best = T;
@@ -524,7 +418,7 @@ export async function loadBuilt(size) {
           continue;
         }
         let next = Infinity;
-        for (let t = first[f]; t < last[f]; t++) if (fid[t] === f) next = Math.min(next, Math.abs(strike(t, at, d)));
+        for (let t = first[f]; t < last[f]; t++) if (of(t) === f) next = Math.min(next, Math.abs(strike(t, at, d)));
         if (next === Infinity) break;
         far += next + 0.01;
       }
@@ -537,18 +431,11 @@ export async function loadBuilt(size) {
   function within(f, o) {
     let backs = 0;
     for (let t = first[f]; t < last[f]; t++) {
-      if (fid[t] !== f) continue;
+      if (of(t) !== f) continue;
       const T = strike(t, o, [0, 0, 1]);
       if (T !== Infinity) backs -= Math.sign(T);
     }
     return backs > 0;
-  }
-  const first = J.ids.map(() => n),
-    last = J.ids.map(() => 0);
-  for (let t = 0; t < n; t++) {
-    const f = fid[t];
-    if (t < first[f]) first[f] = t;
-    if (t + 1 > last[f]) last[f] = t + 1;
   }
   return built;
 }

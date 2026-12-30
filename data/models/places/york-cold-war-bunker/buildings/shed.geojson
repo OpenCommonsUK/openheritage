@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "shed",
+  "geometry": {"type": "Point", "coordinates": [-1.11682228, 53.95681457]},
+  "properties": {
+    "name": "Brick shed",
+    "osm": "w626716421",
+    "building": "shed",
+    "ele": 26.3,
+    "how": "Its place and height are from the [laser survey](environment-agency-lidar) and OpenStreetMap. The orange brick, flat roof and barred bays are from [photographs](commons-136812031). The number of bays is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The number of bays is a guess"}
+    },
+    "photos": ["commons-136812031", "commons-136038804", "commons-47716798"]
+  },
+  "model": {"file": "shed.scad", "turn": 45.32}
+}

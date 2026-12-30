@@ -27,6 +27,7 @@ HELP = """commands:
   photos    choose photographs of a place, ours first and then from Wikimedia Commons, and list them in its photos.csv
   areas     measure places in the list: the main building on OpenStreetMap, and the official boundary
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
+  for-agents   leave photographs for whoever draws a place on GitHub, or copy those in a commit to the public address
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   nation    paint the picture of the whole country that is under every place on the map
   map       show a place on the map, on this computer
@@ -68,6 +69,14 @@ def main():
     check.add_argument("places", nargs="*", help="slugs, such as clumber-park. All of them if left out")
     check.add_argument("--shared", action="store_true", help="only the files that places share")
     check.add_argument("--online", action="store_true", help="also ask OpenStreetMap whether its ids still exist")
+
+    check.add_argument(
+        "--build",
+        nargs="+",
+        default=[],
+        metavar="PLACE",
+        help="also build these at the same time, which GitHub does to save time",
+    )
 
     commands.add_parser("tidy", help="put files in the house style and rewrite the pages made from them")
 
@@ -124,6 +133,11 @@ def main():
     given.add_argument("folder", help="a folder that has <slug>/<id>.webp for each one")
     given.add_argument("places", nargs="*", help="slugs. All of them if left out")
     given.add_argument("--send", action="store_true", help="leave them on GitHub, which needs write access")
+
+    given = commands.add_parser("for-agents", help="photographs for whoever draws a place, which no page shows")
+    what = given.add_mutually_exclusive_group(required=True)
+    what.add_argument("--send", nargs=2, metavar=("FOLDER", "TABLE"), help="leave <folder>/<id> on GitHub for each line")
+    what.add_argument("--publish", metavar="COMMIT", help="copy what was left in this commit. GitHub does this")
 
     commands.add_parser("nation", help="paint the picture of the whole country that is under every place on the map")
 
@@ -219,6 +233,7 @@ def main():
         "photos": run_photos,
         "areas": run_areas,
         "list-photos": run_list_photos,
+        "for-agents": run_for_agents,
         "nation": run_nation,
         "map": run_map,
         "beside": run_beside,
@@ -277,14 +292,28 @@ def run_basic(options):
 
 
 def run_check(options):
-    from .check import check
+    from .build import build
+    from .check import check, check_alone
+    from .side_by_side import side_by_side
 
-    unknown = [slug for slug in options.places if slug not in places()]
+    unknown = [slug for slug in [*options.places, *options.build] if slug not in places()]
     if unknown:
         print(f"There is no folder for {', '.join(unknown)} in data/models/places")
         return 2
     slugs = [] if options.shared else options.places or places()
-    report = check(slugs)
+    report = check([])
+    if not report.problems:  # a place can't be drawn while a shared file is broken
+        found, failed = {}, None
+        try:
+            for slug, each in side_by_side(check_alone, slugs, build, options.build):
+                found[slug] = each
+        except Exception as error:
+            failed = error
+        for each in (found[slug] for slug in slugs if slug in found):
+            report.problems += [line for line in each.problems if line not in report.problems]
+            report.notes += [line for line in each.notes if line not in report.notes]
+        if failed and not report.problems:  # the check explains most of what stops a build
+            raise failed
     if options.online and not report.problems:
         from .osm import check_ids
 
@@ -433,10 +462,11 @@ def run_preview(options):
 
 def run_build(options):
     from .build import build
+    from .side_by_side import side_by_side
 
-    for slug in options.places or places():
-        for path in build(slug):
-            print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)")
+    for _, written in side_by_side(build, options.places or places()):
+        for path in written:
+            print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)", flush=True)
     return 0
 
 
@@ -493,6 +523,22 @@ def run_areas(options):
     except Problem as problem:
         print(problem)
         return 1
+
+
+def run_for_agents(options):
+    from . import for_agents
+    from .publish import HOUR, Bucket
+    from .shapes import Problem
+
+    try:
+        if options.publish:
+            print(f"{for_agents.publish(Bucket(), options.publish, HOUR)} new photographs are at the public address")
+        else:
+            folder, table = map(Path, options.send)
+            print(for_agents.send(for_agents.pack(folder, table)))
+    except Problem as problem:
+        return _say(problem)
+    return 0
 
 
 def run_list_photos(options):
@@ -769,10 +815,12 @@ def run_changed(options):
     smallest = changed.smallest() if found["tools"] else ""
     if smallest:
         print(f"The code that makes the {' and '.join(found['tools'])}: tried on {smallest}")
+    print(f"Models that come out different: {', '.join(found['models']) or 'none'}")
     print(f"To open on the map: {', '.join(found['maps']) or 'none'}")
     if options.outputs:
+        build = set(found["models"]) - set(found["maps"])  # those are built where they are opened
         groups = [
-            {"places": " ".join(group), "online": kind == "own"}
+            {"places": " ".join(group), "online": kind == "own", "build": " ".join(slug for slug in group if slug in build)}
             for kind in ("own", "others")
             for group in changed.shares(found[kind])
         ]

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "upper-garden-yews",
+  "geometry": {"type": "Point", "coordinates": [-2.19278814, 57.34271921]},
+  "properties": {
+    "name": "Yews and hedges of the Upper Garden",
+    "group": "Gardens",
+    "ele": 66.6,
+    "start_date": "[1952..1961]",
+    "description": "Clipped yew pyramids stand in two rows on either side of the round pond, with long hedges further out and round-topped ones along the terrace towards the pavilions.",
+    "how": "Drawn from [the view from the stairs](commons-133931582), [the view towards the house](commons-133931594), [a view across the pond](commons-127988426) and [the hedge by the north pavilion](commons-168539650).",
+    "photos": ["commons-133931582", "commons-133931594", "commons-127988426", "commons-168539650", "commons-168539784", "commons-127988409"],
+    "evidence": {
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
+      "position": {"basis": "guess", "sources": ["wikimedia-commons", "openstreetmap"], "note": "Within several metres"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the long hedges run, and their lengths, are a guess"}
+    }
+  },
+  "model": {"file": "upper-garden-yews.scad", "turn": 1.08}
+}

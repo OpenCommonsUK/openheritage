@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sundial",
+  "geometry": {"type": "Point", "coordinates": [-2.19157221, 57.34243881]},
+  "properties": {
+    "name": "Sundial",
+    "group": "Gardens",
+    "ele": 63.8,
+    "start_date": "16XX",
+    "description": "A sundial of the 17th century with a many-sided head of hollow dials, on three square steps. It was moved here in 1958.",
+    "how": "Drawn from [the whole dial](commons-168539842) and [its head](commons-133931965).",
+    "photos": ["commons-168539842", "commons-133931965", "commons-127988409", "commons-168539898"],
+    "evidence": {
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "In the middle of the south-east parterre"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The head is simplified, and the metal pointers are not drawn"}
+    }
+  },
+  "model": {"file": "sundial.scad", "turn": 1.08}
+}

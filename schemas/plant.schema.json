@@ -90,7 +90,17 @@
         "weeping",
         "column",
         "open",
-        "pollard"
+        "pollard",
+        "dome",
+        "candles",
+        "airy",
+        "evergreen",
+        "evergreen-dome",
+        "conical",
+        "fastigiate",
+        "redwood",
+        "monkey-puzzle",
+        "pleached"
       ],
       "description": "Its overall shape."
     },
@@ -100,7 +110,7 @@
       "description": "Metres high when it is grown in a garden and looked after. Needed for plants in a garden file, unless that says how high they are."
     },
     "leaf": {
-      "enum": ["broad", "fine", "tuft", "spray", "twig", "bark", "blossom", "big", "daisy", "spire", "blade", "veg", "sward"],
+      "enum": ["broad", "fine", "tuft", "spray", "twig", "bark", "blossom", "big", "daisy", "spire", "blade", "veg", "sward", "ropes"],
       "description": "The kind of foliage."
     },
     "colours": {

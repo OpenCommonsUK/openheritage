@@ -33,14 +33,45 @@ SHAPES = {
     "chimney": "chimney([0.9, 0.7], 2);",
     "stand": 'material("stone") stand([0, 0], [6, 0]) slab(0.4) square([6, 3]);',
     "slab": 'material("stone") slab(0.4, 0.1) square([6, 3]);',
-    "arch": 'material("stone") for (i = [0 : 3]) translate([i * 3, 0, 0]) slab(1) arch(["flat", "round", "pointed", "segmental"][i], 2, 4);',
+    "arch": 'material("stone") for (i = [0 : 5]) translate([i * 3, 0, 0]) slab(1) arch(["flat", "round", "pointed", "segmental", "four-centred", "circle"][i], 2, 4);',
     "openings": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 1]) opening("round", 1, 2, fill = "door", ring = "ashlar", sill = "ashlar"); }',
     "opening": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 0]) opening("pointed", 2, 3, depth = 2, sides = "ashlar"); }',
+    "sash_window": 'openings() { material("brick") box([0, 0, 0], [9, 1, 4]); translate([2, 0, 1]) sash_window(1, 2, sill = "ashlar", lintel = "brick", keystone = "ashlar"); translate([5, 0, 1]) sash_window(1.2, 2.2, below = [1, 1], kind = "round", fan = 5, ring = "ashlar"); }',
+    "casement_window": 'openings() { material("brick") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 1]) casement_window(1.8, 1.6, lights = 3, transom = 1.1, sides = "brick"); }',
+    "mullioned_window": 'openings() { material("stone") box([0, 0, 0], [6, 1, 4]); translate([3, 0, 1]) mullioned_window(2.4, 2.2, lights = 3, transoms = [1.3], head = "four-centred", hood = true); }',
+    "tracery_window": 'openings() { material("stone") box([0, 0, 0], [24, 1, 6]); for (i = [0 : 5]) translate([2 + i * 4, 0, 1]) tracery_window(2.4, 4, lights = 2 + i % 3, style = ["plain", "Y", "intersecting", "geometric", "reticulated", "perpendicular"][i], hood = true); }',
+    "round_window": 'openings() { material("stone") box([0, 0, 0], [12, 1, 4]); for (i = [0 : 3]) translate([1.5 + i * 3, 0, 1]) round_window(1.4, bars = ["cross", "spokes", "petals", "none"][i], ring = "ashlar"); }',
+    "gable": 'for (i = [0 : 2]) translate([i * 7, 0, 0]) gable(5, 3, 5.5, "brick", kind = ["straight", "stepped", "shaped"][i], finial = i == 0);',
+    "bargeboards": 'for (i = [0 : 1]) translate([i * 8, 0, 0]) bargeboards(5.6, 2.8, 5.5, kind = ["plain", "scalloped"][i], post = i == 1);',
+    "dormer": 'for (i = [0 : 3]) translate([i * 3, 0, 0]) dormer(1.5, 1.3, 1, kind = ["gabled", "hipped", "flat", "sloping"][i]) translate([0, 0, 0.1]) casement_window(1, 1, sides = "white-paint");',
+    "bay": 'for (i = [0 : 2]) translate([i * 4, 0, 0]) bay(3, 1, 2.8, "brick", kind = ["canted", "square", "bow"][i]) translate([0, 0, 0.8]) sash_window($wide - 0.3, 1.7, panes = [1, 1], sides = "brick");',
+    "porch": 'porch(2.4, 1.8, 2.4, 3.8, trim = "ashlar", coping = "ashlar"); translate([5, 0, 0]) porch(2.4, 1.5, 2.3, 3.5, walls = "timber", kind = "posts");',
+    "portico": 'portico(3.4, 1.8, 3); translate([7, 0, 0]) portico(6, 2, 4, columns = 4, order = "ionic", rise = 0);',
+    "pediment": 'pediment(4, 1, field = "render"); translate([6, 0, 0]) pediment(3, 0.8, kind = "curved");',
+    "cornice": 'cornice([[0, 0], [6, 0], [6, 4]], 3); cornice([[10, 0], [16, 0], [16, 4], [10, 4]], 3, kind = "dentils", closed = true); cornice([[20, 0], [26, 0]], 3, kind = "brackets"); cornice([[30, 0], [36, 0]], 3, kind = "plain");',
+    "corner_stones": "corner_stones(4);",
+    "column": 'for (i = [0 : 3]) translate([i * 2, 0, 0]) column(3, 0.25, ["plain", "doric", "ionic", "corinthian"][i], flutes = i == 1);',
+    "pilaster": 'for (i = [0 : 3]) translate([i * 2, 0, 0]) pilaster(0.5, 4, ["plain", "doric", "ionic", "corinthian"][i]);',
+    "railings": 'railings([[0, 0], [3, 0], [3, 2]]); railings([[5, 0, 0], [7, 0, 1]], heads = "none"); railings([[8, 0], [10, 0]], heads = "balls");',
+    "balustrade": 'balustrade([[0, 0], [5, 0], [5, 3]]); balustrade([[7, 0, 0], [10, 0, 1]], kind = "square");',
+    "chimney_stack": 'chimney_stack([0.9, 0.6], 2, bands = [1], foot = 0.4); translate([3, 0, 0]) chimney_stack([1.3, 0.8], 2, cap = "moulded", trim = "ashlar", pots = [3, 2]); translate([6, 0, 0]) chimney_stack([0.6, 0.9], 2, cap = "slab", pots = 0);',
+    "chimney_pot": 'for (i = [0 : 4]) translate([i, 0, 0]) chimney_pot(["round", "square", "crown", "octagonal", "cowl"][i]);',
+    "tudor_chimney": 'tudor_chimney(5, 4, patterns = ["twisted", "octagonal", "ribbed", "round", "diamond"], trim = "ashlar");',
+    "chimney_breast": "chimney_breast(1.8, 0.6, [2, 3], [0.9, 0.5]);",
     "buttress": 'material("stone") buttress(0.8, [[1, 3], [0.5, 6]]);',
     "ruined_wall": 'material("stone") ruined_wall([0, 0], [6, 2], 1.2, [[0, 3], [2, 4.5], [5, 1]]) translate([2, 0]) arch("pointed", 1, 2);',
     "battlements": 'material("stone") battlements([[0, 0], [6, 0], [6, 5]], 0.5, 2, 3, 3.8);',
     "tower": 'tower([for (a = [0 : 30 : 330]) 4 * [cos(a), sin(a)]], -0.5, 9, 10, 10.8, "stone", batter = [0.5, 2], string = 8);',
     "rough_stone": 'material("bare-rock") rough_stone([1.2, 0.4, 3], 7, slope = 0.5);',
+    "hedge": 'hedge([[0, 0], [8, 0], [8, 5, 1]], 1, 2); hedge([[12, 0], [16, 0], [16, 4], [12, 4]], 0.6, 1, closed = true, plant = "yew-hedge");',
+    "edging": "edging([[0, 0], [5, 0], [5, 2], [2, 2], [2, 5], [0, 5]]);",
+    "hedge_arch": "hedge_arch(3, 1, 2.2);",
+    "clipped_cone": "clipped_cone(3, 0.8);",
+    "clipped_pyramid": "clipped_pyramid(3, 1);",
+    "clipped_ball": "clipped_ball(0.5); translate([2, 0, 0]) clipped_ball(0.4, stem = 1);",
+    "clipped_dome": "clipped_dome(1.2, 1.8);",
+    "clipped_tiers": "clipped_tiers(4, 1.2);",
+    "clipped_spiral": "clipped_spiral(2.5, 0.8);",
     "turned": 'material("ashlar") { turned([[0.2, 0], [0.4, 0.5], [0, 1]]); translate([2, 0, 0]) turned([[0.2, 0], [0, 1]], sides = 5); }',
     "dome": 'material("lead") dome(2, 2);',
     "pinnacle": 'material("stone") pinnacle(0.5, 3);',
@@ -58,7 +89,7 @@ def drawn(tmp_path, text, parts=(), wanted=None):
 
 def test_every_module_in_the_library_is_tried():
     source = (scad.LIBRARY / "openheritage-1.scad").read_text()
-    assert set(re.findall(r"^module (\w+)", source, re.MULTILINE)) == set(SHAPES)
+    assert set(re.findall(r"^module ([a-z]\w*)", source, re.MULTILINE)) == set(SHAPES)
 
 
 @pytest.mark.parametrize("name", SHAPES)
@@ -77,7 +108,7 @@ def test_every_module_draws_something_solid(tmp_path, name):
 def test_the_example_in_the_guide_works(tmp_path):
     example = re.search(r"```openscad\n(.*?)```", OPENSCAD, re.DOTALL)[1]
     shapes = drawn(tmp_path, example.removeprefix(HEAD), ["lodge"])
-    assert {"brick", "slate", "sash-window", "door", "ashlar", "clay-pot"} == set(shapes.materials)
+    assert {"brick", "slate", "white-paint", "window-glass", "door", "ashlar", "lead", "shadow", "clay-pot"} == set(shapes.materials)
 
 
 def test_a_window_picture_fits_its_window(tmp_path):
@@ -89,6 +120,36 @@ def test_a_window_picture_fits_its_window(tmp_path):
         assert corners[x - 0.5, 0, 1] == (0, 0)
         assert corners[x + 0.5, 0, 1] == (1, 0)
         assert corners[x, 0, 3] == (0.5, 1)
+
+
+WALL = 'material("brick") box([-3, 0, -1], [3, 1, 5]);'
+
+
+@pytest.mark.parametrize(
+    "window",
+    [
+        "sash_window(1.1, 1.8, sides = \"brick\")",
+        "casement_window(1.2, 1.2, sides = \"brick\")",
+        "mullioned_window(1.5, 1.4)",
+        "tracery_window(2.4, 4.2)",
+        "round_window(1, sides = \"brick\")",
+    ],
+)
+def test_a_window_is_set_back_in_a_hole_or_sits_on_the_wall(tmp_path, window):
+    def glass(text):
+        shapes = drawn(tmp_path, text)
+        points = shapes.points[[name in ("window-glass", "leaded-panes") for name in shapes.materials]]
+        assert len(shapes.points) < 800  # a big house has dozens of them
+        return points[..., 1].min()
+
+    assert glass(f"openings() {{ {WALL} {window}; }}") > 0.05
+    assert -0.05 < glass(f"{WALL} {window};") < 0
+
+
+def test_every_pane_of_a_sash_has_the_whole_sky_in_it(tmp_path):
+    shapes = drawn(tmp_path, f"{WALL} sash_window(1.1, 1.8);")
+    corners = [tuple(uv) for _, name, uvs in shapes.faces(LIBRARY) if name == "window-glass" for uv in np.round(uvs, 3)]
+    assert corners.count((0, 0)) >= 12 and corners.count((1, 1)) >= 12
 
 
 def test_draws_only_the_parts_that_are_wanted(tmp_path):
@@ -113,6 +174,10 @@ def test_draws_only_the_parts_that_are_wanted(tmp_path):
         ('material("stone") box([1, 1, 1], [0, 0, 0]);', "the second corner must be larger"),
         ('material("stone") slab(1) arch("ogee", 1, 2);', '"ogee" isn\'t a kind of arch'),
         ('material("stone") arch("round", 2, 0.5);', "has no room for its curve"),
+        ('sash_window(1, 2, fan = 3);', 'can only have a `fan` in a "round" head'),
+        ('openings() { material("brick") box([-2, 0, 0], [2, 1, 4]); sash_window(1, 2); }', "needs `sides`"),
+        ('tracery_window(2, 4, style = "rococo");', '"rococo" isn\'t a style of tracery'),
+        ('column(3, 0.2, "tuscan");', '"tuscan" isn\'t an order'),
         ("", "draws nothing"),
     ],
 )
