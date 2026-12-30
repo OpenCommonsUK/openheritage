@@ -41,6 +41,7 @@ LASER = (
     ("points-{year}", "national_lidar_programme_point_cloud", "flights", "1"),
     ("fine-ground", "lidar_tiles_dtm", "fine", "0.5"),
     ("fine-surface", "lidar_tiles_dsm", "fine", "0.5"),
+    ("low-tide", "lidar_tiles_dtm", "low_tide", "1"),
 )
 # The national programme leaves out the Isles of Scilly, which the Agency flies by themselves. Those flights have no model of
 # the crowns or picture of the brightness, which the laser step can do without, and "NaN" is how fine a cloud of points is.
@@ -48,7 +49,7 @@ ISLANDS = (
     ("ground", "lidar_composite_dtm", "survey", "1"),
     ("surface", "lidar_composite_last_return_dsm", "survey", "1"),
     ("points-{year}", "lidar_point_cloud", "flights", "NaN"),
-    *LASER[-2:],
+    *LASER[-3:],
 )
 
 

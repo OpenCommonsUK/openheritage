@@ -39,6 +39,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 ## Coasts and islands
 
 - **Take in whole islands, and the headlands that make the skyline from the beach.** The first area at Sidmouth stopped short of Peak Hill, and a fresh reader saw it at once.
+- **If the shore is missing from the survey, look for a flight at low tide.** The newest heights of St Michael's Mount have water over its causeway. One from 2018 has every rock of it, and [`low_tide`](landscape.md#what-a-place-needs) takes the shore from there.
 - **Try the sea at the height that most photographs show.** At the height the survey found, Canna's harbour was mostly mud. At 1.2 metres it looked right.
 - **Draw a sea stack as a building** if it is less than about 60 metres across. In the ground it is a smooth hump.
 - **Without a laser survey, make a drawn rock stand over the national map's ground everywhere.** That map has flat shelves up to 19 metres high on rocks about 100 metres across, and at Muckle Flugga they showed as grey slabs through the model. Read `ground` in `build/work/<slug>/laser.npz` under each point of the rock, and lift the point above it.

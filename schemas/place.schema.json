@@ -85,6 +85,7 @@
       "properties": {
         "survey": {"type": "integer", "description": "The 1 m heights that cover the whole place."},
         "fine": {"type": "integer", "description": "The half-metre heights for the core. The 1 m ones are used if left out."},
+        "low_tide": {"type": "integer", "description": "A flight of the coast at low tide, for the shore, causeways and rocks that were under water in the other heights. Only ground that is lower than 4 metres above `sea` comes from it."},
         "flights": {
           "type": "array",
           "items": {"type": "integer"},

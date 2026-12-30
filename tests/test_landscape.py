@@ -629,6 +629,24 @@ def test_waves_that_stand_by_themselves_in_the_sea_are_not_islands():
     assert bed[25, 105] == 4 and (bed[:, :40] == 10).all()
 
 
+def test_a_flight_at_low_tide_bares_the_shore():
+    from pipeline.landscape import laser
+
+    ground = np.full((200, 300), 1.5, "f4")  # the shore under water
+    ground[:, :40], ground[:, 40:50] = 10, 2  # a cliff, and rocks below it
+    surface = ground.copy()
+    low = np.full((200, 300), -2.3, "f4")  # the sea at low tide
+    low[:, :30], low[:, 30:40], low[:, 40:50] = 10, 12, 2.1  # the cliff has worn back since
+    low[:, 50:100] = -0.5  # a beach
+    low[90:110, 200:220] = -1  # a reef
+    low[0, 60] = np.nan
+    bared, top = laser.bared(ground, surface, low, -1.5 + laser.HIGH_WATER)
+    assert (bared[:, :50] == ground[:, :50]).all() and bared[0, 60] == 1.5
+    assert (bared[1:, 50:100] == -0.5).all() and (top[1:] == bared[1:]).all()
+    bed, _ = laser.under_the_sea(bared, top, -1.5, 1, waves=0)
+    assert bed[100, 210] == -1 and bed[50, 210] < -2
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 

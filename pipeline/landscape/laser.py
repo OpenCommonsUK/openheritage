@@ -20,6 +20,7 @@ GROUND_RETURN = 2  # the class that surveys give to points on the ground
 SEABED = 0.05, 3  # how steeply the ground is taken to fall away under the sea, and the most it falls in metres
 OPEN_SEA = 10_000  # square metres. Smaller water isn't the sea
 WAVES = 2  # metres above the sea. What stands by itself in the sea and is lower is waves, or water at another state of the tide
+HIGH_WATER = 4  # metres above the sea as it is drawn at low tide. The survey's own heights are kept above this
 NEAR_GROUND = 1.5  # metres. A pulse that ends lower than this got through the tree
 
 
@@ -31,9 +32,13 @@ def run(job):
     folder = job.downloads / "laser"
     ground = filled(_grid(folder / "ground", job.extent, COARSE))
     surface = filled(_grid(folder / "surface", job.extent, COARSE))
+    low_tide = any((folder / "low-tide").glob("*.tif"))
+    if low_tide:
+        low = _grid(folder / "low-tide", job.extent, COARSE)
+        ground, surface = bared(ground, surface, low, job.settings.get("sea", 0) + HIGH_WATER)
     coast_survey = job.grid is IRISH and "laser" in job.settings  # that survey has a bed of its own already
     if "sea" in job.settings and not coast_survey:
-        ground, surface = under_the_sea(ground, surface, job.settings["sea"], COARSE)
+        ground, surface = under_the_sea(ground, surface, job.settings["sea"], COARSE, waves=0 if low_tide else WAVES)
     canopy = surface - ground
     if any((folder / "canopy").glob("*.tif")):  # the canopy model finds more of the bare crowns than the surface does
         canopy = np.maximum(canopy, np.nan_to_num(_grid(folder / "canopy", job.extent, COARSE)))
@@ -76,10 +81,20 @@ def in_the_core(folder, extent, box, ground, surface):
     return [filled(np.where(empty, coarse, finer)) for coarse, finer in zip(stretched, fine)]
 
 
-def under_the_sea(ground, surface, level, size):
+def bared(ground, surface, low, top):
+    """The two grids with the shore that a flight at low tide saw, where they have the water that covered it.
+
+    Only what is lower than `top` changes, so that a cliff that has worn back since that flight stays as it is now.
+    """
+    covered = (low < ground) & (ground < top)  # nan, where that flight saw nothing, is never lower
+    return tuple(np.where(covered, low, grid).astype("f4") for grid in (ground, surface))
+
+
+def under_the_sea(ground, surface, level, size, waves=WAVES):
     """The two grids with a bed under the sea, where the survey has only waves. The bed is a guess.
 
-    Pools inland that are lower than the sea are left alone.
+    Pools inland that are lower than the sea are left alone. A flight at low tide has no `waves` that stand above the sea,
+    so what is low there is rocks.
     """
     wet, count = ndimage.label(ndimage.binary_opening(ground < level, np.ones((3, 3))))
     if not count:
@@ -88,7 +103,7 @@ def under_the_sea(ground, surface, level, size):
     sea = np.isin(wet, 1 + np.flatnonzero(sizes >= OPEN_SEA))
     alone, count = ndimage.label(~sea)
     tops = np.concatenate([[np.inf], ndimage.maximum(ground, alone, np.arange(1, count + 1))])
-    sea |= tops[alone] < level + WAVES
+    sea |= tops[alone] < level + waves
     depth = np.minimum(ndimage.distance_transform_edt(sea) * size * SEABED[0], SEABED[1])
     bed = level - ndimage.gaussian_filter(depth, 10 / size)
     ground = np.where(sea, np.minimum(ground, bed), ground).astype("f4")
