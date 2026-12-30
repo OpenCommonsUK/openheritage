@@ -25,6 +25,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Much of the summer of 2026 was a drought**, and `basic` likes its cloudless pictures. Lawns came out brown at Attingham Park, Cliveden and several others. Try June 2025, or the summers of 2024 or 2023, and look at the picture before you use it.
 - **Bright winter grass can turn broadleaved trees into conifers.** It did so to 6,500 at Glastonbury. If a wood is too dark, put it right with `"every": true` in [`planting`](landscape.md#what-a-place-needs).
 - **Look for ponds, lakes and footbridges that are missing.** A pond that isn't in `water` is a dark stain. Bridges have to be drawn, or the road stops at the river.
+- **Water that isn't on OpenStreetMap can be a shape of its own.** At Boarstall Tower the moat isn't mapped, so `moat.scad` draws it in `still-water` over the ground that the survey found flat and lowest, about 0.3 metres above that so that the banks don't show through.
 - **Look at both ends of a bridge from the road.** The ground can dip behind its walls.
 - **A high bridge has holes in the survey's surface**, where the laser went past the deck to the river. Read its heights from the laser points themselves, along the line of the road. `compare` uses the surface, so it calls such a deck too high.
 - **A river with tides was surveyed at low water**, and its mud banks come out dark green. If the river's area isn't `tidal=yes` on OpenStreetMap, `tide` does nothing, so give it a `level` that covers the mud.

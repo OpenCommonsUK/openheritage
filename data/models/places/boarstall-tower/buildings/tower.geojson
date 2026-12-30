@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tower",
+  "geometry": {"type": "Point", "coordinates": [-1.0956125, 51.82335132]},
+  "properties": {
+    "name": "Boarstall Tower",
+    "osm": "w232281149",
+    "wikidata": "Q4931469",
+    "building": "yes",
+    "ele": 95.99,
+    "how": "The plan and heights come from the laser survey. The drawing stands about 1.9 m from its mapped point, where it fits the survey better. Windows, doors, chimneys, spouts and the clock are placed by eye from photographs, such as [the garden front](commons-4549307), [the side by the bridge](commons-104487292) and [from the moat](commons-8397357). The clock is pale blue-green, as in photographs of 2005 and 2007. The size of the door inside the porch is a guess. The low range at the clock end takes its plan and height from the survey; its two windows are judged from the garden side, and its other sides are left plain. The clock end of the tower is in no photograph that shows it, so it is plain too.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Roof, parapets and turrets. Window and door heights are judged from photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The clock end of the tower, the other sides of the low range, and parts of the side by the moat that trees or the porch hide, are left plain. The sizes of the chimneys and of the door in the porch are guesses."
+      }
+    },
+    "listing": ["NHLE 1124280"],
+    "group": "Buildings",
+    "view": {"center": [-1.09558, 51.82338], "zoom": 19.3, "pitch": 60, "bearing": 36},
+    "description": "The stone gatehouse of a manor house that has gone, with a many-sided turret at each corner and a moat on three sides. The National Trust looks after it.",
+    "photos": ["commons-4549307", "commons-172548857", "commons-8397353", "commons-104487292", "commons-8397357", "commons-128606380"]
+  },
+  "model": {"file": "tower.scad", "turn": 148.32}
+}
