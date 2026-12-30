@@ -39,6 +39,6 @@ These fill the gaps in the rules above. They were used to choose the first place
 
 Check each of these on the website of whoever runs the place, not from memory:
 
-- who runs it now, for `organisations`
+- who runs it now, for `organisations`. If they aren't in `data/organisations.json`, add them with a `description`: one or two short sentences on what they are and do, in your own words
 - that visitors can go, and that it hasn't closed
 - that nobody has it as their home

@@ -328,7 +328,7 @@ export function group(all, bar, url, kind, id, shown) {
   ];
   const description = {
     nation: `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`,
-    organisation: `${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
+    organisation: `${it.description ? `${it.description} ` : ''}${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
     tag: `${many(every.length)} tagged “${tagName(it.name)}”, with what each one is, where, and who looks after it.`,
   }[kind];
   const elsewhere = [
@@ -347,6 +347,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
   const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : kind === 'organisation' ? breadcrumb([['/organisations', 'Organisations']]) : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
+${it.description ? `<p>${escaped(it.description)}</p>` : ''}
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}.${kind === 'tag' ? '' : ` <a href="/places?${escaped(seen)}">See them on the map</a>`}</p>
