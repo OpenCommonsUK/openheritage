@@ -13,7 +13,7 @@
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
       "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged by eye"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back of the wall and most of the lean-to behind it are a guess"}
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back of the wall and most of the lean-to behind it are a guess"}
     },
     "group": "Buildings",
     "description": "A rough red sandstone wall runs from the tower to the house next door, with a plank door near its far end. A black cast iron water pump with a white lion's mask stands against it.",

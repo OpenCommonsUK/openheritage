@@ -14,7 +14,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Heights of windows and doors are worked out from photographs"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The back and the far end are not photographed, so they are plain, and lower parts behind are left out. Chimneys are placed roughly"
       }

@@ -16,7 +16,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Heights of openings are judged from photographs"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The river side and the foot of the walls behind are a guess, and so is the exact place and colour of most stones"
       },

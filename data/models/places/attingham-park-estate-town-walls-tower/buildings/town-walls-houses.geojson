@@ -14,7 +14,7 @@
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Heights of windows and doors are worked out from photographs"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The spacing of the hall's windows, porches and pilasters is a guess. No photograph shows the backs, so they are plain, and the block at the far end is mostly from the survey. Chimneys are placed roughly. The paving's edges and joints are not copied from any photograph"
       }
