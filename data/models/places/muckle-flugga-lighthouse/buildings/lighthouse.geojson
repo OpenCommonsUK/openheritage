@@ -14,7 +14,7 @@
     "photos": ["commons-141320012", "commons-195524526", "commons-118451517", "commons-2176348", "commons-9204054"],
     "view": {"center": [-0.88565, 60.85522], "zoom": 18.3, "pitch": 70, "bearing": 10},
     "ele": 49.5,
-    "description": "Britain's most northerly lighthouse, on top of a steep rock off Unst. David and Thomas Stevenson built it, and it was first lit on 1 January 1858. Keepers lived here until it was made automatic in 1995.",
+    "description": "Britain's most northerly lighthouse, on top of a steep rock off Unst. David and Thomas Stevenson built it, and it was first lit on 1 January 1858, in place of a temporary light of October 1854. Keepers lived here until it was made automatic in 1995.",
     "how": "Plans are the outlines on OpenStreetMap. The tower's height of 20 m is recorded, and everything else is measured against it in photographs, such as [the station from Hermaness](commons-141320012), [a close view of the tower](commons-118451517) and [the steps from the south-east](commons-2176348). The height of the terrace above the sea follows from the light being 66 m up. The steps to the landing follow their line on OpenStreetMap, and how far each flight drops is a guess. The green tank is the one in photographs from 2018 on. Before it there was [a rack of silver tanks](commons-2176348).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},

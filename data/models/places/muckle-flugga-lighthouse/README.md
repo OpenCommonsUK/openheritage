@@ -1,6 +1,6 @@
 # Muckle Flugga Lighthouse
 
-Britain's most northerly lighthouse, first lit in 1854 on a steep rock beyond Unst.
+Britain's most northerly lighthouse, on a steep rock beyond Unst. A temporary light shone here from 1854, and the present tower was first lit in 1858.
 
 This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
 
