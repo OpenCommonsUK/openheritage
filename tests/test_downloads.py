@@ -207,6 +207,14 @@ def test_the_list_links_only_to_places_on_the_map():
     assert len(made["features"]) > len(places())
 
 
+def test_the_area_of_a_model_is_in_square_metres(files):
+    assert files["place.json"]["area"] == {"model": 5600 * 6000}  # Clumber Park's `extent`, from side to side and top to bottom
+    made = json.loads(d.every_place({"clumber-park"}))
+    assert {f["id"]: f["properties"]["area"] for f in made["features"] if "area" in f["properties"]} == {
+        "clumber-park": {"model": 5600 * 6000}
+    }
+
+
 def test_a_place_can_be_found_by_an_id_it_used_to_have(monkeypatch):
     barn = {"properties": {"old_ids": ["the-old-barn", "barn"]}}
     monkeypatch.setattr(d, "place_list", lambda: {"the-barn": barn, "a-house": {"properties": {}}})

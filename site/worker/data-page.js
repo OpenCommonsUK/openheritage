@@ -35,6 +35,7 @@ const table = (kind, columns, rows) =>
 const FIELDS = {
   ...listSchema.properties.features.items.properties.properties.properties,
   operator: published.$defs.place_facts.properties.operator,
+  area: published.$defs.place_facts.properties.area,
 };
 const meaning = ({ description, $ref }) =>
   (description || common.$defs[$ref.split('/').pop()].description)
@@ -145,7 +146,7 @@ ${table(
     .sort((a, b) => b[2] - a[2])
     .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
 )}
-<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>.</p></details>
+<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>. The <code>model</code> number in <code>area</code> is the column <code>area_model</code>.</p></details>
 
 ${heading('place')}
 <p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
@@ -184,6 +185,7 @@ ${heading('models')}
 <ul>
 <li><b>The address</b> is <code>model_url</code> in the JSON of a place or a building. Buildings that have gone are in a file of their own, which is <code>former_model_url</code> in the place's JSON.</li>
 <li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
+<li><b>The area</b> that a place's model covers is <code>model</code> under <code>area</code> in the place's JSON, in square metres. It is the whole rectangle on the map, with any sea or town in it, and not the size of the place itself.</li>
 <li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in its own JSON, under <code>properties</code>, and in <code>buildings.geojson</code>.</li>
 <li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
 </ul>

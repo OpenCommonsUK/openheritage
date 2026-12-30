@@ -74,13 +74,16 @@ def test_the_spreadsheet_has_every_place(files):
     rows = list(csv.DictReader(io.StringIO(text.removeprefix("\ufeff"), newline="")))
     places = {f["id"]: f for f in files["places.geojson"]["features"]}
     assert len(rows) == len(places) and {row["id"] for row in rows} == set(places)
-    listed = {field for f in places.values() for field in f["properties"]} - {"organisations", "json_url", "old_ids", "identifiers"}
-    assert listed | {"listing", "wikidata", "osm"} <= set(rows[0])  # a new field needs a column in site/worker/csv.js
+    elsewhere = {"organisations", "json_url", "old_ids", "identifiers", "area"}
+    listed = {field for f in places.values() for field in f["properties"]} - elsewhere
+    # A new field needs a column in site/worker/csv.js
+    assert listed | {"listing", "wikidata", "osm", "area_model"} <= set(rows[0])
     for row in rows:
         place = places[row["id"]]
         facts = place["properties"]
         assert [float(row["longitude"]), float(row["latitude"])] == place["geometry"]["coordinates"]
         assert row["name"] == facts["name"] and row["description"] == facts["description"]
+        assert row["area_model"] == str(facts.get("area", {}).get("model", ""))
         ids = as_tags(facts)
         assert row["listing"] == "; ".join(ids.get("listing", []))
         assert (row["wikidata"], row["osm"]) == (ids.get("wikidata", ""), ids.get("osm", ""))

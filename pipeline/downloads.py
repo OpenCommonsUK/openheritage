@@ -13,7 +13,7 @@ import numpy as np
 from .identifiers import published, with_urls
 from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
-from .place import DATA, Library, guesses, organisations, place_list, read, read_package, sources_in
+from .place import DATA, PLACES, Library, guesses, organisations, place_list, read, read_package, sources_in
 
 SITE = "https://openheritage.uk"
 LICENCE = {
@@ -160,8 +160,8 @@ def every_place(shown):
     """The list of every place, with the address of the data for each one that is `shown` on the map."""
     features = []
     for slug, feature in place_list().items():
-        links = _links(slug) if slug in shown else {}
-        features.append(feature | {"properties": _with_names(feature["properties"]) | links})
+        modelled = _links(slug) | area(read(PLACES / slug / "place.json")) if slug in shown else {}
+        features.append(feature | {"properties": _with_names(feature["properties"]) | modelled})
     top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("places"), **top, "features": features})
 
@@ -207,6 +207,7 @@ def about(place):
         "longitude": longitude,
         **_links(place.slug),
         **_models(place),
+        **area(place.settings),
         "things": _list(
             place, {f["id"]: f["properties"]["name"] for f in place.guide} | {b.id: b.tags["name"] for b in place.buildings}
         ),
@@ -310,6 +311,12 @@ def _models(place):
     """The addresses of a place's 3D models: what stands today, and what has gone if there is any."""
     models = {"model_url": STANDING, "former_model_url": FORMER}
     return {key: _address(place, name) for key, name in models.items() if _has(place, name)}
+
+
+def area(settings):
+    """How big a place is, in square metres, by what was measured. `model` is its whole `extent`, with any sea in it."""
+    west, south, east, north = settings["extent"]
+    return {"area": {"model": round((east - west) * (north - south))}}
 
 
 def _with_links(place, address, feature):
