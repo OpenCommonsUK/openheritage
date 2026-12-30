@@ -11,7 +11,7 @@
     "view": {"center": [-0.8866, 60.854], "zoom": 16.3, "pitch": 68, "bearing": 5},
     "ele": 0,
     "description": "The rock the lighthouse stands on. Its beds of stone lean steeply, so it rises in long slabs and ridges from a sharp point in the south-west to the summit, and falls sheer on the north side.",
-    "how": "Its coast is the one on OpenStreetMap. No laser survey reaches it, so its heights and ridges are read from photographs [from the south-west](commons-95788387), [from the south](commons-2176334) and [from the north](commons-163499987), and are a guess to several metres.",
+    "how": "Its coast is the one on OpenStreetMap. No laser survey reaches it, so its heights and ridges are read from photographs [from the south-west](commons-95788387), [from the south](commons-2176334) and [from the north](commons-163499987), and are a guess to several metres. The shape is worked out by a program from that coast and those heights: beds of rock that lean down to the east-south-east stick out or are worn back, and joints cut across them. Where each ledge, boulder and patch of grass lies is made up.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
@@ -19,5 +19,5 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     }
   },
-  "model": {"file": "muckle-flugga.scad", "turn": 0}
+  "model": {"file": "muckle-flugga.glb", "turn": 0}
 }

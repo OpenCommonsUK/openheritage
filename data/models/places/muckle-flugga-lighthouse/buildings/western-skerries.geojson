@@ -10,7 +10,7 @@
     "view": {"center": [-0.8955, 60.8503], "zoom": 16, "pitch": 70, "bearing": 0},
     "ele": 0,
     "description": "The row of rocks west of the lighthouse. Gannets nest on them in such numbers that they look white from the hill.",
-    "how": "Their coasts are the ones on OpenStreetMap. Their heights and shapes are guessed from photographs, such as [this one from Hermaness](commons-117553856).",
+    "how": "Their coasts are the ones on OpenStreetMap. Their heights and shapes are guessed from photographs, such as [this one from Hermaness](commons-117553856). The shape is worked out by a program from that coast and those heights: beds of rock that lean down to the east-south-east stick out or are worn back, and joints cut across them. Where each ledge, boulder and patch of grass lies is made up.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
@@ -18,5 +18,5 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     }
   },
-  "model": {"file": "western-skerries.scad", "turn": 0}
+  "model": {"file": "western-skerries.glb", "turn": 0}
 }
