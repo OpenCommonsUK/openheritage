@@ -2654,6 +2654,30 @@ const bareTree = (first, leader, rise, limbs, wide) => (g, n) => {
     twigs(g, n / 2, n * (1 - z), side > 0 ? -steep : -Math.PI + steep, reach * 0.3, 11 * (1 - t * 0.6), 0.1, inside);
   }
 };
+const clump = (g, n, many, long, wide) => {
+  for (let i = 0; i < many; i++) {
+    const t = i / many, // from the back to the front
+      a = rnd() * 6.283,
+      q = Math.sqrt(rnd()) * n * (0.4 - 0.1 * t) * (1 + 0.12 * Math.sin(a * 5 + 1)),
+      x = n / 2 + Math.cos(a) * q,
+      y = n / 2 + Math.sin(a) * q * 0.94,
+      light = 78 + 95 * t + 70 * (0.5 - y / n) + rnd() * 22,
+      along = Math.atan2(y - n * 0.62, x - n / 2) + (rnd() - 0.5) * 1.6; // the way that the spray grows
+    for (let k = 0; k < 11; k++) {
+      const u = (k / 10 - 0.35) * long * 1.7,
+        side = k % 2 ? 1 : -1;
+      leaf(
+        g,
+        x + Math.cos(along) * u,
+        y + Math.sin(along) * u,
+        long * (0.75 + rnd() * 0.45),
+        wide * (0.8 + rnd() * 0.4),
+        along + Math.PI / 2 + side * (0.5 + rnd() * 0.6),
+        Math.max(40, Math.min(250, light + rnd() * 34 - 17)) | 0,
+      );
+    }
+  }
+};
 const LEAVES = [
   (g, n) => {
     for (let i = 0; i < 210; i++) {
@@ -2833,6 +2857,9 @@ const LEAVES = [
     const greys = ['#8c8c8c', '#a8a8a8', '#c4c4c4', '#7c7c7c', '#dadada'];
     tuft(g, n, greys, 0.3);
   },
+  // One tuft of a tree's crown, seen from the side: many small sprays of leaves, dark inside and below, and light on top.
+  (g, n) => clump(g, n, 150, 21, 10),
+  (g, n) => clump(g, n, 170, 17, 6.5),
 ];
 export const leaves = (n) => {
   reseed(5);

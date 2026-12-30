@@ -1047,3 +1047,11 @@ def test_a_passage_through_a_building_is_level_with_the_street_at_both_ends():
     ground[8:12] = 9  # what a survey made up under a building, with a street at 5 m on both sides
     cleared = through(ground, [LineString([(21, 24), (21, 16)])], (0, 0, 40, 40), 2)
     assert np.allclose(cleared[:, 10], 5) and np.allclose(cleared[8:12, 3], 9)
+
+
+def test_an_old_oak_that_stands_alone_is_as_wide_as_the_survey_says():
+    trees = pytest.importorskip("pipeline.landscape.trees")
+    up, across = np.mgrid[-30:31, -30:31]
+    canopy = np.where(np.hypot(up, across) <= 12, 20.0, 0)
+    canopy[30, 30] = 21
+    assert trees._spread(canopy, np.array([30]), np.array([30]), np.array([21.0])) == pytest.approx(12, abs=0.2)

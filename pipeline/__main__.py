@@ -22,12 +22,14 @@ HELP = """commands:
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
+  areas     measure the main building of every place in the list, from its outline on OpenStreetMap
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   nation    paint the picture of the whole country that is under every place on the map
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
   waiting   say which places are out of date on the public map
+  making    say which places somebody is making, from the issues on GitHub
   changed   say what a place is made from, or which places are different since a git revision
 """
 
@@ -102,6 +104,8 @@ def main():
         "--without", nargs="+", default=[], metavar="ID", help="take these out for good, and choose others instead"
     )
 
+    commands.add_parser("areas", help="measure the main building of every place in the list, from OpenStreetMap")
+
     given = commands.add_parser("list-photos", help="leave the pictures of data/photos.csv where publishing can get them")
     given.add_argument("folder", help="a folder that has <slug>/<id>.webp for each one")
     given.add_argument("places", nargs="*", help="slugs. All of them if left out")
@@ -173,6 +177,9 @@ def main():
     )
     late.add_argument("--outputs", metavar="FILE", help="add `landscapes` and `kinds`, as JSON, to this file for GitHub")
 
+    held = commands.add_parser("making", help="say which places somebody is making, from the issues on GitHub")
+    held.add_argument("--send", action="store_true", help="label and close issues, and send the list to the site")
+
     differs = commands.add_parser("changed", help="say what places are made from, or which are different since a git revision")
     differs.add_argument("revision", nargs="?", help="such as origin/main. If left out, prints every fingerprint as JSON")
     differs.add_argument("--outputs", metavar="FILE", help="add `shares` and `landscape`, as JSON, to this file for GitHub")
@@ -190,6 +197,7 @@ def main():
         "compare": run_compare,
         "review": run_review,
         "photos": run_photos,
+        "areas": run_areas,
         "list-photos": run_list_photos,
         "nation": run_nation,
         "map": run_map,
@@ -201,6 +209,7 @@ def main():
         "opens": run_opens,
         "publish": run_publish,
         "waiting": run_waiting,
+        "making": run_making,
         "changed": run_changed,
     }
     return commands[options.command](options)
@@ -422,6 +431,17 @@ def run_photos(options):
     return 0
 
 
+def run_areas(options):
+    from .areas import measure
+    from .shapes import Problem
+
+    try:
+        print(f"{measure()} places have the area of their main building")
+    except Problem as problem:
+        print(problem)
+        return 1
+
+
 def run_list_photos(options):
     from .list_photos import pack, send
     from .shapes import Problem
@@ -620,6 +640,23 @@ def run_publish(options):
                 send_list(bucket)
     except Problem as problem:
         return _say(problem)
+    return 0
+
+
+def run_making(options):
+    from . import making
+    from .publish import BRIEFLY, Bucket
+    from .shapes import Problem
+
+    try:
+        bucket = Bucket() if options.send else None  # first, so that no issue is changed if the list can't be sent
+        found = making.tidy(send=options.send)
+        if options.send:
+            bucket.write(making.NAME, making.published(found), BRIEFLY)
+    except Problem as problem:
+        return _say(problem)
+    for each in found:
+        print(f"{each['id']}: issue {each['issue']}")
     return 0
 
 

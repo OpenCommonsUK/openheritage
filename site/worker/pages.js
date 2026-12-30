@@ -488,6 +488,12 @@ const mapOf = ({ name, at: [longitude, latitude], location_accuracy }) => {
 </div>`;
 };
 
+// `held` says who is making it, if anybody is. What they wrote isn't shown, because anybody can open an issue.
+const modelSoon = (place, held) =>
+  held
+    ? `Someone is making a 3D model of this place. ${link(held.issue_url, 'See the latest')}`
+    : `This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a>`;
+
 // A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
 export function facts(all, bar, place, files = '') {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
@@ -519,7 +525,7 @@ export function facts(all, bar, place, files = '') {
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
 ${gallery(place, files)}
-<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
+<p>${modelSoon(place, all.making.get(place.id))} or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
 <div class="facts-and-map">
 <dl class="facts">
   ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
