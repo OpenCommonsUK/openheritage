@@ -13,6 +13,7 @@ import { hasOwn, lists, within } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
+import { withPlace } from './schema-org.js';
 import { nearest } from './search.js';
 import { cropped, smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
@@ -272,12 +273,16 @@ async function page(request, env, slug, latest, id, own) {
   const home = `https://openheritage.uk/place/${slug}`,
     url = own ? `${SITE}/place/${own.id}` : thing ? `${home}/${id}` : home; // what is only known by its OpenStreetMap id counts as part of the place
   const { name, description } = own || thing || place,
-    schema_org = own ? asPlace(thing.schema_org, `${home}/${id}`, url, own) : (thing || place).schema_org,
     title = thing && !own ? `${name}, ${place.name}` : name;
   const [longitude, latitude] = own?.at || [];
   const geo = own ? { latitude, longitude } : place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
   const all = await lists(env);
+  const inList = own || (!thing && all?.byId.get(slug)); // the place in the list that the page is about, if it is about one
+  const said = own ? asPlace(thing.schema_org, `${home}/${id}`, url, own) : (thing || place).schema_org;
+  const drawing = inList && all.shared[inList.id];
+  const image = drawing && !drawing.credit && `${env.FILES || SITE}/place/${inList.id}/share.jpg?v=${drawing.version}`; // of the model, not a photo
+  const schema_org = inList ? withPlace(said, all, inList, image) : said;
   const pictures = [own && [own.id, own.name], [`${slug}/${id}`, title], [slug, place.name]].filter(Boolean); // the first that there is
   const head =
     `<link rel="canonical" href="${url}" />` +
@@ -359,20 +364,14 @@ async function page(request, env, slug, latest, id, own) {
 
 // What search engines are told about a thing in a model, when it is a place in the list with an address of its own. It isn't said to be
 // in the other place, because it needn't be: Tower Bridge isn't in the Tower of London.
-function asPlace(said, from, to, { name, description, websites = [] }) {
-  const { '@graph': [webpage, it] = [], ...rest } = JSON.parse(
+function asPlace(said, from, to, { name, description }) {
+  const { '@graph': [webpage, it, ...others] = [], ...rest } = JSON.parse(
     JSON.stringify(said).replaceAll(`"${from}"`, `"${to}"`).replaceAll(`"${from}#`, `"${to}#`),
   );
   if (!it) return null;
   const { breadcrumb: _, ...page } = webpage;
-  const { containedInPlace: __, sameAs = [], ...facts } = it;
-  return {
-    ...rest,
-    '@graph': [
-      { ...page, name: `${name} - OpenHeritage`, description },
-      { ...facts, name, description, sameAs: [...websites, ...[sameAs].flat()] },
-    ],
-  };
+  const { containedInPlace: __, ...facts } = it;
+  return { ...rest, '@graph': [{ ...page, name: `${name} - OpenHeritage`, description }, facts, ...others] };
 }
 
 // The page of the 3D map, site/public/index.html, with what every address of it needs. `mapWith` says what changes in it, and `drawn` makes

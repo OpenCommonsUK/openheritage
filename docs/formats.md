@@ -59,7 +59,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | File | What it holds |
 | --- | --- |
 | `page.json` | The guide, photographs, credits and position, with dates written in words |
-| `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `site/worker/index.js` puts in it |
+| `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `site/worker/index.js` puts in it. `site/worker/schema-org.js` adds what the list says about the place |
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
 | `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |

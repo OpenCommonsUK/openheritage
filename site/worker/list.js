@@ -95,7 +95,7 @@ export const otherNames = (place) =>
   Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((n) => [lang, n]));
 
 // A place's ids in other lists, which are kept as [{ scheme, id, type, url }].
-const LISTS = { nhle: 'NHLE', hes: 'HES', cadw: 'Cadw', nismr: 'NISMR', dfc: 'DfC' }; // as in pipeline/identifiers.py
+export const LISTS = { nhle: 'NHLE', hes: 'HES', cadw: 'Cadw', nismr: 'NISMR', dfc: 'DfC' }; // as in pipeline/identifiers.py
 export const idFrom = (place, scheme) => place.identifiers?.find((entry) => entry.scheme === scheme);
 export const listed = (place) => (place.identifiers || []).filter((entry) => LISTS[entry.scheme]);
 export const written = ({ scheme, id }) => `${LISTS[scheme]} ${id}`; // such as NHLE 1201161

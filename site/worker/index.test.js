@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import worker from './index.js';
 import { versioned } from './files.js';
-import { forget } from './list.js';
+import { forget, lists } from './list.js';
+import { typesOf, withPlace } from './schema-org.js';
 import { smallMap } from './small-map.js';
 
 // Node has no HTMLRewriter, so this one only lists what would be changed. `npm run dev` shows the real thing.
@@ -457,6 +458,106 @@ test('long lists are in pages', async () => {
     (await (await ask('/search.json?q=mill', files)).json()).next,
     'https://openheritage.uk/search.json?q=mill&page=2',
   );
+});
+
+// What a page tells search engines.
+const told = async (path, files = listed) =>
+  JSON.parse((await (await ask(path, files)).text()).match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1]);
+
+test('search engines are told all that the list says about a place', async () => {
+  const [page, castle] = (await told('/place/b-place'))['@graph'];
+  assert.deepEqual(page.mainEntity, { '@id': castle['@id'] });
+  assert.deepEqual(page.breadcrumb.itemListElement.map((step) => step.name), ['OpenHeritage', 'Wales', 'Bryn Castle']);
+  assert.deepEqual(castle['@type'], ['LandmarksOrHistoricalBuildings', 'Church']);
+  assert.deepEqual(castle.alternateName, [{ '@language': 'cy', '@value': 'Castell y Brŷn' }]);
+  assert.deepEqual(castle.sameAs, ['https://historicengland.org.uk/12', 'https://www.openstreetmap.org/way/34']);
+  assert.deepEqual([castle.identifier[0].propertyID, castle.identifier[0].value], ['NHLE', '12']);
+  assert.deepEqual(castle.additionalProperty.map(({ name, value }) => [name, value]), [
+    ['Looked after by', 'A Trust'],
+    ['Looked after by', 'B Trust'],
+    ['Period', 'Medieval'],
+  ]);
+  assert.equal(castle.additionalProperty[0].url, 'https://openheritage.uk/organisation/a-trust');
+  assert.ok(!('image' in castle)); // it has no photo
+  const [, mill] = (await told('/place/c-place'))['@graph'];
+  assert.deepEqual(mill.address, { '@type': 'PostalAddress', addressRegion: 'Tyrone', addressCountry: 'GB' });
+});
+
+test('a place is only said to be what it is', () => {
+  const types = (tags, more) => typesOf({ tags, ...more }).join();
+  const heritage = 'LandmarksOrHistoricalBuildings';
+  assert.equal(types(['castle', 'chapel', 'bridge', 'parkland']), heritage); // those are in its grounds
+  assert.equal(types(['castle', 'museum']), `${heritage},Museum`);
+  assert.equal(types(['cathedral']), `${heritage},Church`);
+  assert.equal(types(['church', 'ruin']), heritage);
+  assert.equal(types(['church', 'church with a new job']), heritage);
+  assert.equal(types(['coast', 'beach']), 'Place');
+  assert.equal(types(['coast'], { period: 'Victorian' }), heritage); // a pier
+  assert.equal(types(['coast'], { identifiers: [{ scheme: 'hes', id: 'SM1' }] }), heritage);
+  assert.equal(types(undefined), heritage);
+});
+
+test('islands outside the UK have their own country', async () => {
+  const files = structuredClone(listed);
+  files['places.geojson'].features[1].properties.country = 'Sark';
+  assert.equal((await told('/place/b-place', files))['@graph'][1].address.addressCountry, 'GG');
+});
+
+test('search engines are told what is in a list, and who an organisation is', async () => {
+  const [page, trust] = (await told('/organisation/b-trust'))['@graph'];
+  assert.deepEqual(page.breadcrumb.itemListElement.map((step) => step.name), ['OpenHeritage', 'Organisations', 'B Trust']);
+  assert.deepEqual(page.about, { '@id': trust['@id'] });
+  assert.equal(trust.url, 'https://b.example/');
+  assert.deepEqual(trust.identifier.map((one) => one.value), ['205846', '07447221']);
+  assert.equal(page.mainEntity.numberOfItems, 2);
+  assert.deepEqual(page.mainEntity.itemListElement[0], {
+    '@type': 'ListItem',
+    position: 1,
+    name: 'Abbey Mill',
+    url: 'https://openheritage.uk/place/c-place',
+  });
+  for (const [path, first, total] of [
+    ['/organisations', 'A Trust', 2],
+    ['/nations', 'Northern Ireland', 3],
+    ['/tags', 'Church', 2],
+    ['/places/3d', "Saint Mary's <Abbey>", 1],
+    ['/tag/church', 'Bryn Castle', 2],
+  ]) {
+    const { mainEntity: list } = await told(path);
+    assert.deepEqual([list.itemListElement[0].name, list.numberOfItems, list.itemListElement.length], [first, total, total], path);
+  }
+  assert.equal((await told('/nation/wales'))['@graph'][1]['@type'], 'AdministrativeArea');
+  const [last] = listed['places.geojson'].features;
+  const features = Array.from({ length: 101 }, (_, i) => ({ ...last, id: `place-${i}`, properties: { ...last.properties, name: `Mill ${i}` } }));
+  forget();
+  const { mainEntity: second } = (await told('/nation/england?page=2', { ...listed, 'places.geojson': { ...listed['places.geojson'], features } }))['@graph'][0];
+  assert.deepEqual([second.numberOfItems, second.itemListElement.map((one) => one.position)], [101, [101]]);
+});
+
+test('a place with a model has the facts in the list added to what is said about its model', async () => {
+  const all = await lists({ BUILDS: { get: async (key) => (listed[key] ? { httpEtag: key, json: async () => structuredClone(listed[key]) } : null) } });
+  const place = all.byId.get('b-place');
+  const id = 'https://openheritage.uk/place/b-place#place';
+  const said = {
+    '@graph': [
+      { '@type': 'WebPage' },
+      {
+        '@type': 'Place',
+        '@id': id,
+        image: ['a photo'],
+        sameAs: ['https://www.openstreetmap.org/way/34', 'https://x.example/'],
+        containsPlace: [{ name: 'Barn', url: 'https://openheritage.uk/place/b-place/barn' }, { name: 'Bridge', url: 'https://openheritage.uk/place/b-place/bridge' }],
+      },
+      { '@type': '3DModel' },
+    ],
+  };
+  const { '@graph': [page, castle, model] } = withPlace(said, { ...all, elsewhere: new Map([['b-place/bridge', {}]]) }, place, 'a picture');
+  assert.deepEqual(page, { '@type': 'WebPage' });
+  assert.deepEqual(castle['@type'], ['LandmarksOrHistoricalBuildings', 'Church']);
+  assert.deepEqual(castle.image, ['a photo']);
+  assert.deepEqual(castle.sameAs, ['https://historicengland.org.uk/12', 'https://www.openstreetmap.org/way/34', 'https://x.example/']);
+  assert.deepEqual(castle.containsPlace.map((one) => one.name), ['Barn']); // the bridge is a place in the list
+  assert.equal(model.image, 'a picture');
 });
 
 test('a place without a model has a small map, with a pin only if we know just where it is', async () => {
