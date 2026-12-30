@@ -74,15 +74,15 @@ STEPS = {
     "ground": Step(
         "paint the ground",
         after=("fetch", "satellite", "laser", "trees"),
-        settings=("sun", "water"),
-        files=("gardens/*", "barriers.geojson", "rocks.geojson"),
+        settings=("sun", "water", "ground_photo"),
+        files=("gardens/*", "barriers.geojson", "rocks.geojson", "ground.webp"),
         shared=("plants",),
         code=("gardens", "cliffs"),
     ),
     "tiles": Step(
         "cut the ground into tiles for the map",
         after=("fetch", "satellite", "country", "laser", "ground"),
-        settings=("water", "sea", "jumps"),
+        settings=("water", "sea", "jumps", "ground_photo"),
         files=("gardens/*", "rocks.geojson", "buildings/*"),
         code=("gardens", "ground", "rocks", "cliffs", "jumps", "roads", "../outline"),
     ),

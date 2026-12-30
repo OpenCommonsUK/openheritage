@@ -4,7 +4,7 @@ import numpy as np
 
 from . import houses, scad, shapes, survey_shapes
 from .geo import compass
-from .gltf import read_glb
+from .gltf import read_glb, read_scan
 from .markdown import as_html
 from .mesh import Mesh
 
@@ -86,6 +86,9 @@ class Scene:
         mesh, model = self.mesh, building.model
         mesh.feature(name)
         mesh.frame(*self.grid.to_grid(building.anchor), building.tags["ele"], model.get("turn", 0))
+        if building.scan:
+            mesh.scan(*read_scan(building.shape))
+            return
         if building.shape and building.shape.suffix == ".scad":
             faces = scad.draw(building.shape, self.place.library, building.parts, wanted).faces(self.place.library)
         else:

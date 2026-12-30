@@ -39,6 +39,11 @@
       "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/former-buildings\\.glb$",
       "description": "The 3D model of its buildings that are no longer there, as glTF. Only given if it has any."
     },
+    "scans_url": {
+      "type": "string",
+      "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/scans\\.glb$",
+      "description": "3D scans of its buildings by other people, as glTF. Each keeps its own licence, which is on its node. Only given if it has any."
+    },
     "photos": {
       "type": "array",
       "description": "Photographs of it, best first. Only given while it has no model of its own: after that they are in credits.json. Each has its own licence.",

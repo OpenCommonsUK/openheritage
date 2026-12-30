@@ -21,7 +21,7 @@
     },
     "model_url": {
       "type": "string",
-      "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/(former-)?buildings\\.glb$",
+      "pattern": "^https://openheritage\\.uk/place/[a-z0-9-]+/((former-)?buildings|scans)\\.glb$",
       "description": "The 3D model that it is in, as glTF. The file has every building of the place in it, and model is the name of this one's node."
     },
     "licence": {

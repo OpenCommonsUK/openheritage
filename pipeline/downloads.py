@@ -30,8 +30,9 @@ FILES = {
     "history.json": "Every change to the model, when it was made and by whom",
     "buildings.glb": "3D model of the buildings that stand today",
     "former-buildings.glb": "3D model of the buildings that are no longer there",
+    "scans.glb": "3D scans of buildings by other people, each under its own licence",
 }
-STANDING, FORMER = "buildings.glb", "former-buildings.glb"
+STANDING, FORMER, SCANS = "buildings.glb", "former-buildings.glb", "scans.glb"
 ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")
 ROUTE = "The line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground."
 MAPPED = {"outline": {"basis": "recorded", "sources": ["openstreetmap"]}}
@@ -59,7 +60,7 @@ def write_downloads(folder, place):
     for building in place.buildings:
         things[building.id] = feature = _with_links(place, building.id, _building(place, building))
         if "model" in feature["properties"]:
-            feature["properties"]["model_url"] = _address(place, FORMER if building.former else STANDING)
+            feature["properties"]["model_url"] = _address(place, SCANS if building.scan else FORMER if building.former else STANDING)
         (former if building.former else standing).append(feature)
     drawn = {osm for b in place.buildings for osm in b.outlines}
     standing += [_surveyed(osm, parts) for osm, parts in place.surveyed.items() if osm not in drawn]
@@ -307,6 +308,8 @@ def _public(tags):
 
 
 def _has(place, name):
+    if name == SCANS:
+        return any(b.scan for b in place.buildings)
     if not name.startswith("former"):
         return True
     # Something that has gone can be known about without being drawn
@@ -319,7 +322,7 @@ def _links(slug):
 
 def _models(place):
     """The addresses of a place's 3D models: what stands today, and what has gone if there is any."""
-    models = {"model_url": STANDING, "former_model_url": FORMER}
+    models = {"model_url": STANDING, "former_model_url": FORMER, "scans_url": SCANS}
     return {key: _address(place, name) for key, name in models.items() if _has(place, name)}
 
 

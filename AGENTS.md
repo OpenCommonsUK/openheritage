@@ -316,6 +316,8 @@ If you know something about one piece of the building that isn't true of the res
 
 For something carved or scanned, such as a statue, build it in Blender and save it beside the building's file as glTF Binary (`.glb`), up to 10 MB. Then use `"model": {"file": "statue.glb"}`. Name its Blender materials after the folders in `data/models/shared/materials`, and don't put pictures in it. If the building file lists parts, name each object after one. Anything rounded that is shaded smooth in Blender looks smooth on the map too. In Blender, `x` is east, `y` is north and `z` is up, as here.
 
+If somebody has scanned the building already, with an open licence, the map can show the scan itself: see [docs/scans.md](docs/scans.md).
+
 ### 5. Say how you know
 
 `how` says in a sentence or two how the model was worked out. `evidence` says it for each thing, so that a program can read it too:

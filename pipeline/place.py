@@ -156,6 +156,11 @@ class Building:
         return self.path.parent / self.model["file"] if "file" in self.model else None
 
     @property
+    def scan(self):
+        """The source of its shape and the photograph wrapped round it, if somebody else scanned it."""
+        return self.model.get("scan")
+
+    @property
     def parts(self):
         """What is known about each named part, by id."""
         return {part["id"]: part for part in self.model.get("parts", [])}
@@ -251,6 +256,11 @@ class Place:
     def grid(self):
         """The national grid it is built on."""
         return GRIDS[self.settings["crs"]]
+
+    @property
+    def ground_photo(self):
+        """A sharp picture of the ground from straight above, if it has one. place.json says where it goes."""
+        return self.folder / "ground.webp" if "ground_photo" in self.settings else None
 
     @cached_property
     def buildings(self):

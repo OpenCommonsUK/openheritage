@@ -6,6 +6,7 @@ import math
 
 import numpy as np
 import rasterio
+from PIL import Image
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box as rectangle
@@ -43,6 +44,7 @@ ROADS = [road for road, width in WIDTHS.items() if width >= 5]
 ASTRAY = 9  # metres that a road on OpenStreetMap can be from the real one
 VIVID = 1.5  # how much stronger colours are close to the ground than in a photograph taken through a kilometre of air
 FADE = 12  # metres over which a photograph runs into the painted ground
+EDGE_OF_PHOTO = 3  # metres over which a picture of the ground that a place has of its own does the same
 DRY = 2  # metres above the sea, and so above the waves
 WET_ROCK = 0.62  # how light rock and sand that waves wash over are, next to the same when dry
 CRAGGY = 20, 44  # degrees of slope at which a rough hillside begins to show rock, and at which most of it is rock
@@ -87,6 +89,8 @@ def run(job):
         np.save(job.work / f"{name}-wood.npy", as_bytes(wood))
         seen = _crowns(job, lit, survey["ground"], crowns, water, trees, box, size)
         np.save(job.work / f"{name}-above.npy", as_bytes(seen))
+        if name == "core" and job.place.ground_photo:
+            np.save(job.work / "ground-photo.npy", as_bytes(_ground_photo(job, lit, box, size)))
     for garden in gardens.of(job.place):
         picture, shown = garden.paint(job, lit, survey["brightness"])
         np.savez(job.work / f"garden-{garden.name}.npz", picture=as_bytes(picture), shown=as_bytes(shown))
@@ -150,6 +154,31 @@ def _photo(path, size, painted, ground):
         photo *= (np.median(painted[:, dry], 1) / np.median(photo[:, dry], 1))[:, None, None]
     photo = (photo.mean(0) + (photo - photo.mean(0)) * VIVID).clip(0.01)
     return photo, shown.astype("f4")
+
+
+def _ground_photo(job, lit, box, size):
+    """The place's own picture of the ground, and how much of each cell to take from it, as four layers.
+
+    It has the sunlight and shadows of its day in it already, so it goes over the painted ground when that has been lit.
+    Its colours are drawn half way to those round it, or its edge would show.
+    """
+    about = job.settings["ground_photo"]
+    with Image.open(job.place.ground_photo) as file:
+        layers = np.moveaxis(np.asarray(file.convert("RGBA")), -1, 0).astype("f4") / 255
+    here = about["box"]
+    rows, columns = layers.shape[1:]
+    cell = (here[2] - here[0]) / columns
+    shown = (ndimage.distance_transform_edt(np.pad(layers[3] > 0.5, 1))[1:-1, 1:-1] * cell / EDGE_OF_PHOTO).clip(0, 1)
+    x, y = np.meshgrid(here[0] + (np.arange(0, columns, 8) + 0.5) * cell, here[3] - (np.arange(0, rows, 8) + 0.5) * cell)
+    under, clear = sample(lit, box, size, x, y), shown[::8, ::8] == 1
+    if clear.any():
+        gain = np.median(under[:, clear], 1) / np.median(layers[:3, ::8, ::8][:, clear], 1)
+        gain = np.sqrt(gain)[:, None, None]
+        green = (layers[1] - layers[2]) / np.maximum(layers[:3].max(0), 1e-3)
+        grassy = (green / 0.4).clip(0, 1)  # paths, stones and shadows stay grey
+        layers[:3] *= gain * grassy + gain.mean() * (1 - grassy)
+    layers[3] = shown
+    return layers
 
 
 def _without_waves(photo, ground, sea, size):

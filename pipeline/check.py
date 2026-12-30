@@ -12,7 +12,7 @@ from shapely.geometry import box, shape
 from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
-from .gltf import read_glb
+from .gltf import read_glb, read_scan
 from .identifiers import botanical_names
 from .inside import matches
 from .list_photos import LARGEST, MOST, PHOTOS
@@ -54,6 +54,8 @@ TAKEN = {
     "walk",
 }  # openheritage.uk/place/<slug>/ has something else at each of these
 
+MOST_GROUND = 3  # megabytes, for the picture of the ground from above
+SCAN_LICENCES = "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "OGL-UK-3.0"
 MOST_MEGABYTES = {".glb": 10, ".scad": 0.3}  # for one building's shape
 MOST_TRIANGLES = 60_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
@@ -61,7 +63,7 @@ TWICE = 0.25  # of the smaller of two buildings, inside the other, from which th
 OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
 
-OTHER_FILES = {"README.md", "LESSONS.md", "photos.csv", "wildlife.csv"}
+OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv"}
 
 OPEN_LICENCES = re.compile(
     r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"
@@ -384,6 +386,7 @@ def check_place(folder, report):
     check_guide(place, report)
     check_planting(place, report)
     check_stone(place, report)
+    check_ground_photo(place, report)
     check_rocks(place, report)
     check_woods(place, report)
 
@@ -639,6 +642,8 @@ def check_building(place, building, report):
 
     if not model:
         return
+    if building.scan:
+        check_scan(place, building, report)
     if check_shape(place, building, report):
         check_drawing(place, building, report)
 
@@ -685,6 +690,42 @@ def check_evidence(path, tags, drawn, where, report):
             report.problem(path, f"is for {name!r}, which this file doesn't have. {schema.nearest(name, [*about, *tags])}", where)
 
 
+def check_ground_photo(place, report):
+    path, about = place.folder / "ground.webp", place.settings.get("ground_photo")
+    if about is None:
+        if path.exists():
+            report.problem(path, "isn't used. Say where it goes in 'ground_photo' in place.json")
+        return
+    if not path.exists():
+        report.problem(path, "isn't there. 'ground_photo' in place.json says where it goes")
+    elif path.stat().st_size > MOST_GROUND * 1e6:
+        report.problem(path, f"is {path.stat().st_size / 1e6:.1f} MB. The most is {MOST_GROUND} MB. Make it coarser")
+    if about["source"] not in {source["name"] for source in place.package["sources"]}:
+        report.problem(place.folder / "place.json", f"source {about['source']!r} isn't in datapackage.json", "ground_photo")
+    (west, south, east, north), extent = about["box"], place.settings["extent"]
+    if not (extent[0] <= west < east <= extent[2] and extent[1] <= south < north <= extent[3]):
+        report.problem(place.folder / "place.json", "its box isn't inside the place's extent", "ground_photo")
+
+
+def check_scan(place, building, report):
+    """A scan is somebody else's work, so it needs a source with a licence that lets us use it, and stays apart from our own."""
+    source = next((source for source in place.package["sources"] if source["name"] == building.scan), None)
+    if not source:
+        report.problem(building.path, f"scan {building.scan!r} isn't in this place's datapackage.json. Add it to the sources", "model")
+    elif source.get("license") not in SCAN_LICENCES or "credit" not in source:
+        report.problem(
+            place.folder / "datapackage.json",
+            f"source {building.scan!r} is a scan, so it needs a credit and one of these licences: {', '.join(SCAN_LICENCES)}",
+        )
+    if building.shape.suffix != ".glb":
+        report.problem(building.path, "a scan is a .glb file with its picture inside it", "model")
+    for field in ("parts", "on_top_of_survey"):
+        if building.model.get(field):
+            report.problem(building.path, f"a scan can't have {field!r}", "model")
+    if building.former:
+        report.problem(building.path, "is no longer there, so nobody can have scanned it", "model")
+
+
 def check_shape(place, building, report):
     """See that every part of a shape file can be drawn, also those that aren't on the map."""
     path = building.shape
@@ -702,6 +743,8 @@ def check_shape(place, building, report):
             if closed := CLOSED_SOURCES.search(path.read_text(encoding="utf-8")):
                 report.problem(path, _closed(closed[0]))
             scad.draw(path, place.library, building.parts)
+        elif building.scan:
+            read_scan(path)
         else:
             read_glb(path, place.library.materials, building.parts)
     except UnicodeDecodeError:

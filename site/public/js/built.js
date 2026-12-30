@@ -1,6 +1,6 @@
 // Buildings, walls, bridge, benches: one mesh, every face knows which feature it belongs to.
 import * as THREE from '../lib/three.js';
-import { toFlat, unpack, json } from './frame.js';
+import { toFlat, unpack, json, file } from './frame.js';
 import { numbered } from './numbers.js';
 import { surfaces } from './paint.js';
 import { elevFlat } from './terrain.js';
@@ -40,6 +40,23 @@ void main(){
   if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30);
   o=vec4(haze(c,vP),a);
 }`;
+// A scan by somebody else. Its photograph has the light of the day it was taken in it already, so none is added.
+const SCAN = `precision highp float;
+${GLSL}
+uniform sampler2D uPhoto; uniform float uHot; in vec3 vP; in vec2 vUv; out vec4 o;
+void main(){ vec3 c=texture(uPhoto,vUv).rgb; if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30); o=vec4(haze(c,vP),1.); }`;
+async function photograph(name) {
+  const r = await fetch(file(name));
+  if (!r.ok) throw new Error(`${name} ${r.status}`);
+  // Turned over here, because a picture that is ready to draw can't be turned over later
+  const t = new THREE.Texture(await createImageBitmap(await r.blob(), { imageOrientation: 'flipY' }));
+  t.flipY = false;
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  t.anisotropy = 8;
+  t.needsUpdate = true;
+  return t;
+}
 export const SHADOW = { uSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShOn: { value: 0 } };
 // What the sun sees of some shapes, as a picture of how far away they are. `R` is how far it reaches from its middle, in metres.
 function sunPicture(geometries, R, size) {
@@ -106,7 +123,11 @@ export function castShadows(renderer, at, size, H, others = []) {
     return;
   }
   shadow ||= {
-    ...sunPicture([built.solid.geometry, built.former.geometry, built.since.geometry, ...others], 170, size),
+    ...sunPicture(
+      [built.solid, built.former, built.since, ...built.scans].map((m) => m.geometry).concat(others),
+      170,
+      size,
+    ),
     at: null,
   };
   SHADOW.uShOn.value = 1;
@@ -255,7 +276,8 @@ export async function loadBuilt(size) {
     org = J.org,
     mat = unpack(J.mat, Uint8Array),
     fid = unpack(J.fid, Uint16Array),
-    n = J.n;
+    n = J.n,
+    photographs = await Promise.all((J.pictures || []).map(photograph));
   const S = surfaces(J.mats, size),
     pos = new Float32Array(n * 9),
     U2 = new Float32Array(n * 6),
@@ -267,7 +289,7 @@ export async function loadBuilt(size) {
     pos[i * 3] = a;
     pos[i * 3 + 1] = b;
     pos[i * 3 + 2] = q[2] + pi[i * 3 + 2] / q[3];
-    const s = S.scale[mat[(i / 3) | 0]];
+    const s = S.scale[mat[(i / 3) | 0]] || [1, 1];
     U2[i * 2] = (uv[i * 2] / q[4]) * s[0];
     U2[i * 2 + 1] = (uv[i * 2 + 1] / q[4]) * s[1];
     mm[i] = mat[(i / 3) | 0];
@@ -286,7 +308,7 @@ export async function loadBuilt(size) {
   const glass = J.mats.indexOf('glass'),
     inside = new Set(J.ids.map((k, i) => (k.startsWith('inside-') ? i : -1))),
     former = new Set(J.ids.map((k, i) => (k.startsWith('former-') ? i : -1))),
-    idx = { solid: [], glass: [], former: [], formerGlass: [], since: [] },
+    idx = { solid: [], glass: [], former: [], formerGlass: [], since: [], scans: photographs.map(() => []) },
     box = J.ids.map(() => [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]);
   for (let t = 0; t < n; t++) {
     const q = box[fid[t]];
@@ -322,16 +344,10 @@ export async function loadBuilt(size) {
     );
   for (let t = 0; t < n; t++) {
     if (inside.has(fid[t])) continue;
-    const pane = mat[t] === glass,
-      ix = former.has(fid[t])
-        ? pane
-          ? idx.formerGlass
-          : idx.former
-        : since.has(fid[t])
-          ? idx.since
-          : pane
-            ? idx.glass
-            : idx.solid;
+    const pane = glass >= 0 && mat[t] === glass,
+      standing = since.has(fid[t]) ? idx.since : pane ? idx.glass : idx.solid,
+      ours = former.has(fid[t]) ? (pane ? idx.formerGlass : idx.former) : standing,
+      ix = idx.scans[mat[t] - J.mats.length] || ours; // the numbers after the materials are the pictures of scans
     ix.push(t * 3, t * 3 + 1, t * 3 + 2);
   }
   const attr = {
@@ -348,7 +364,7 @@ export async function loadBuilt(size) {
       const m = new THREE.ShaderMaterial({
         glslVersion: THREE.GLSL3,
         vertexShader: VS,
-        fragmentShader: numbered(FS, J.mats),
+        fragmentShader: o.photo ? SCAN : numbered(FS, J.mats),
         side: o.side ?? THREE.FrontSide,
         transparent: !!o.t,
         depthWrite: !o.t || !!o.w,
@@ -356,6 +372,7 @@ export async function loadBuilt(size) {
           ...U,
           ...SHADOW,
           uMap: { value: S.map },
+          uPhoto: { value: o.photo ?? null },
           uHot: { value: 0 },
           uInside: { value: o.i ? 1 : 0 },
           uLift: { value: o.l ?? 0 },
@@ -373,7 +390,10 @@ export async function loadBuilt(size) {
     gone = mk(idx.former, {}, 'former'),
     goneGlass = mk(idx.formerGlass, { t: 1, side: THREE.DoubleSide, r: 6 }, 'former-glass'),
     now = mk(idx.since, {}, 'since'),
-    hot = mk([], { l: 0.00002, r: 3 }, 'hot');
+    hot = mk([], { l: 0.00002, r: 3 }, 'hot'),
+    side = THREE.DoubleSide, // a scan is only a skin, with holes in it
+    scans = photographs.map((photo, i) => mk(idx.scans[i], { photo, side }, 'scan')),
+    hotScan = photographs.length ? mk([], { photo: photographs[0], side, l: 0.00002, r: 3 }, 'hot-scan') : null;
   // Rooms go over everything else, which a veil makes faint. They only hide each other.
   const veil = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
@@ -394,7 +414,7 @@ export async function loadBuilt(size) {
     renderer.state.buffers.depth.setMask(true);
     renderer.clearDepth();
   };
-  hot.material.uniforms.uHot.value = 1;
+  for (const m of [hot, hotScan]) if (m) m.material.uniforms.uHot.value = 1;
   gone.visible = goneGlass.visible = false;
   const grounds = stood.map((f) => groundShadow(gone.geometry, f.box));
   for (const { mesh } of grounds) group.add(mesh);
@@ -426,6 +446,7 @@ export async function loadBuilt(size) {
     former: gone,
     since: now,
     solid,
+    scans,
     grounds,
     inFormer,
     n,
@@ -443,7 +464,10 @@ export async function loadBuilt(size) {
           const k = J.ids[fid[t]];
           if (k === id || k.startsWith(id + '/')) s.push(t * 3, t * 3 + 1, t * 3 + 2);
         }
-      hot.geometry.setIndex(s);
+      const photo = photographs[mat[(s[0] / 3) | 0] - J.mats.length]; // a scan is a feature by itself
+      hot.geometry.setIndex(photo ? [] : s);
+      hotScan?.geometry.setIndex(photo ? s : []);
+      if (photo) hotScan.material.uniforms.uPhoto.value = photo;
     },
     // The rooms with this name, or none
     showInside(id) {
