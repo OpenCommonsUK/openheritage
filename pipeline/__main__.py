@@ -22,6 +22,7 @@ HELP = """commands:
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
+  areas     measure the main building of every place in the list, from its outline on OpenStreetMap
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   nation    paint the picture of the whole country that is under every place on the map
@@ -101,6 +102,8 @@ def main():
     photos.add_argument(
         "--without", nargs="+", default=[], metavar="ID", help="take these out for good, and choose others instead"
     )
+
+    commands.add_parser("areas", help="measure the main building of every place in the list, from OpenStreetMap")
 
     given = commands.add_parser("list-photos", help="leave the pictures of data/photos.csv where publishing can get them")
     given.add_argument("folder", help="a folder that has <slug>/<id>.webp for each one")
@@ -190,6 +193,7 @@ def main():
         "compare": run_compare,
         "review": run_review,
         "photos": run_photos,
+        "areas": run_areas,
         "list-photos": run_list_photos,
         "nation": run_nation,
         "map": run_map,
@@ -420,6 +424,17 @@ def run_photos(options):
             f"They are put in build/{options.place}/photos. Take out any that don't show the place with --without and their ids"
         )
     return 0
+
+
+def run_areas(options):
+    from .areas import measure
+    from .shapes import Problem
+
+    try:
+        print(f"{measure()} places have the area of their main building")
+    except Problem as problem:
+        print(problem)
+        return 1
 
 
 def run_list_photos(options):

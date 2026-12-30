@@ -162,7 +162,6 @@ def test_the_far_side_of_a_wide_place_can_be_counted_to():
         assert length / step_for(length) <= 65535
 
 
-
 def test_organisations_say_where_they_work():
     made = json.loads(d.every_organisation())
     assert problems(made, "published-organisations") == []
@@ -210,9 +209,15 @@ def test_the_list_links_only_to_places_on_the_map():
 def test_the_area_of_a_model_is_in_square_metres(files):
     assert files["place.json"]["area"] == {"model": 5600 * 6000}  # Clumber Park's `extent`, from side to side and top to bottom
     made = json.loads(d.every_place({"clumber-park"}))
-    assert {f["id"]: f["properties"]["area"] for f in made["features"] if "area" in f["properties"]} == {
+    assert {f["id"]: f["properties"]["area"] for f in made["features"] if "model" in f["properties"].get("area", {})} == {
         "clumber-park": {"model": 5600 * 6000}
     }
+
+
+def test_the_area_of_a_model_goes_beside_that_of_the_building():
+    settings = {"extent": [0, 0, 100, 200]}
+    assert d.area({"area": {"building": 50}}, settings) == {"area": {"building": 50, "model": 20000}}
+    assert d.area({}, settings) == {"area": {"model": 20000}}
 
 
 def test_a_place_can_be_found_by_an_id_it_used_to_have(monkeypatch):
