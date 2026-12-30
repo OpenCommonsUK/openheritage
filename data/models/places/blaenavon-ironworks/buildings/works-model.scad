@@ -1,7 +1,7 @@
 use <openheritage-1.scad>
 
 // A model of the works in rusted steel, on a drum of brick. Sizes are from photographs.
-RUST = "carved-red-sandstone";
+RUST = "dark-red-sandstone";
 material("paving") translate([0, 0, -0.3]) cylinder(r = 1.9, h = 0.34, $fn = 32);
 material("orange-brick") translate([0, 0, -0.2]) cylinder(r = 1.2, h = 1.05, $fn = 32);
 material(RUST) {

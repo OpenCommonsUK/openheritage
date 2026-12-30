@@ -15,7 +15,7 @@ material("dark-bronze") {
   hull() { box([-0.32, -0.535, 0.45], [0.32, -0.5, 0.46]); box([-0.32, -0.5, 0.99], [0.32, -0.48, 1]); }
 }
 // The pit ponies, welded from cast iron, that stand along the car park behind it
-module pony(head) material("carved-red-sandstone") {
+module pony(head) material("dark-red-sandstone") {
   hull() { translate([-0.5, 0, 1]) sphere(0.26, $fn = 10); translate([0.45, 0, 1.02]) sphere(0.27, $fn = 10); }
   hull() { translate([0.6, 0, 1.15]) sphere(0.17, $fn = 8); translate([0.95, 0, head]) sphere(0.12, $fn = 8); }
   hull() { translate([0.95, 0, head]) sphere(0.12, $fn = 8); translate([1.25, 0, head - 0.22]) sphere(0.08, $fn = 8); }

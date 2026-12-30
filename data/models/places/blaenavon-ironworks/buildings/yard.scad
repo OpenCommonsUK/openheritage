@@ -54,7 +54,7 @@ part("long-wall") {
   // The wall that holds up the track from the balance tower round to the cottages, with pale coping
   W = [[57.6, -25.8, 13.6], [57.4, -30, 13.1], [57, -34, 12.3], [56, -39, 11.5], [54.4, -43.6, 10.6], [51.4, -46, 10], [47, -47.4, 9.5], [42, -47.8, 8.9], [36, -47.8, 8.3], [31, -47.2, 7.7]];
   for (i = [0 : len(W) - 2]) let (a = W[i], b = W[i + 1]) {
-    material("dark-rubble") hull() for (p = [a, b]) translate([p[0], p[1], 5.6]) cylinder(d = 0.75, h = p[2] - 5.75, $fn = 8);
+    material("rubble") hull() for (p = [a, b]) translate([p[0], p[1], 5.6]) cylinder(d = 0.75, h = p[2] - 5.75, $fn = 8);
     material("lichened-coping") hull() for (p = [a, b]) translate([p[0], p[1], p[2] - 0.15]) cylinder(d = 0.9, h = 0.15, $fn = 8);
   }
 }

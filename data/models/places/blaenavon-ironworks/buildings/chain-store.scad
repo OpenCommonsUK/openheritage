@@ -29,5 +29,6 @@ translate([-AT[0], -AT[1], -UP]) for (a = VAULTS) translate([FRONT, a[0], FLOOR]
     }
     material("shadow") translate([0, 0.7, -1]) linear_extrude(4) translate([-0.85, 0]) square([1.7, 1.25]);
   }
+  material("shadow") translate([-0.85, 0.7, 0.25]) cube([1.7, 1.25, 0.05]);
   material("worn-grey-stone") translate([-1.1, 1.95, -0.05]) cube([2.2, 0.25, 0.4]);
 }
