@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-ward-hill-mast",
+  "geometry": {"type": "Point", "coordinates": [-1.627685, 59.544153]},
+  "properties": {
+    "name": "Ward Hill Mast",
+    "group": "Buildings",
+    "osm": "n1066048668",
+    "description": "A radio mast high on Ward Hill, the island's highest point.",
+    "how": "It stands where OpenStreetMap maps a radio mast. Its height and shape are a guess.",
+    "photos": [],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess"},
+      "heights": {"basis": "guess"},
+      "details": {"basis": "guess"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 157.07,
+    "view": {"center": [-1.627685, 59.544153], "zoom": 19, "pitch": 70, "bearing": 0}
+  },
+  "model": {"file": "fair-isle-ward-hill-mast.scad", "turn": 0}
+}

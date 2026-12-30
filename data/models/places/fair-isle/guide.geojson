@@ -1,0 +1,103 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "sheep-rock",
+      "geometry": {"type": "Point", "coordinates": [-1.611579, 59.524623]},
+      "properties": {
+        "name": "Sheep Rock",
+        "group": "Landscape",
+        "how": "No laser survey covers it. It is drawn from Ordnance Survey's open heights, which reach about 97 metres here, so it looks lower than it is.",
+        "label_height": 20,
+        "photos": ["commons-105589743"],
+        "description": "A great headland on the east side, almost cut off from the island, with a sloping grassy top. It is 132 metres high, and islanders once kept sheep on it.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-1.611579, 59.524623], "zoom": 15.6, "pitch": 68, "bearing": -60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ward-hill",
+      "geometry": {"type": "Point", "coordinates": [-1.632659, 59.5459507]},
+      "properties": {
+        "name": "Ward Hill",
+        "group": "Landscape",
+        "label_height": 25,
+        "photos": ["commons-159444289"],
+        "description": "The highest point of the island, 217 metres above the sea, with moorland all round and high cliffs to the west.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-1.632659, 59.545951], "zoom": 14.8, "pitch": 66, "bearing": -20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "malcolms-head",
+      "geometry": {"type": "Point", "coordinates": [-1.654521, 59.520308]},
+      "properties": {
+        "name": "Malcolm's Head",
+        "group": "Landscape",
+        "label_height": 15,
+        "description": "A hill above the south-west cliffs, with the ruin of a lookout tower from the wars with Napoleon near its top.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-1.654521, 59.520308], "zoom": 15.8, "pitch": 66, "bearing": 70}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "buness",
+      "geometry": {"type": "Point", "coordinates": [-1.601888, 59.533736]},
+      "properties": {
+        "name": "Buness and the puffins",
+        "group": "Landscape",
+        "label_height": 10,
+        "description": "The cliffs east of North Haven, where puffins nest in summer and visitors can watch them from close by.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-1.601888, 59.533736], "zoom": 16.4, "pitch": 66, "bearing": -100}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "airstrip",
+      "geometry": {"type": "Point", "coordinates": [-1.628511, 59.534605]},
+      "properties": {
+        "name": "The airstrip",
+        "group": "Landscape",
+        "label_height": 8,
+        "photos": ["commons-157619289"],
+        "description": "A gravel runway about 500 metres long, where the small plane from the Shetland mainland lands.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-1.628511, 59.534605], "zoom": 16.4, "pitch": 55, "bearing": 30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "plantation",
+      "geometry": {"type": "Point", "coordinates": [-1.62625, 59.53153]},
+      "properties": {
+        "name": "The plantation",
+        "group": "Gardens",
+        "label_height": 4,
+        "photos": ["commons-157609231"],
+        "description": "A small fenced plot of bushes and young trees, on an island that has no woods.",
+        "evidence": {"position": {"basis": "guess", "note": "Judged from a photograph"}, "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-1.62625, 59.53153], "zoom": 19, "pitch": 60, "bearing": 20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "breiti-stack",
+      "geometry": {"type": "Point", "coordinates": [-1.64593, 59.53806]},
+      "properties": {
+        "name": "Breiti Stack",
+        "group": "Landscape",
+        "description": "A tall stack with a sloping grassy top, close under the west cliffs.",
+        "how": "Its outline is on OpenStreetMap. No survey measured it closely, so its height and shape are a guess. It is seen in [a photograph from the air](commons-158583184).",
+        "photos": ["commons-158583184"],
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-1.64593, 59.53806], "zoom": 16.6, "pitch": 66, "bearing": 40}
+      }
+    }
+  ]
+}

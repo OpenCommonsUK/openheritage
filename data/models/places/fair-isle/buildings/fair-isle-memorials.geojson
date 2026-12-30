@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-memorials",
+  "geometry": {"type": "Point", "coordinates": [-1.646824, 59.514849]},
+  "properties": {
+    "name": "War Memorial and El Gran Grifon Cross",
+    "group": "Buildings",
+    "osm": "n12966412938",
+    "description": "The island's war memorial, and an iron cross for the crew of El Gran Grifon, a ship of the Spanish Armada wrecked on Fair Isle in 1588.",
+    "start_date": "1923",
+    "how": "Both stand where OpenStreetMap maps them, and are drawn from [the war memorial](commons-114790815) and [the Spanish cross](commons-114790835).",
+    "photos": ["commons-114790815", "commons-114790835"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 10.01,
+    "view": {"center": [-1.646824, 59.514849], "zoom": 20, "pitch": 68, "bearing": 20}
+  },
+  "model": {"file": "fair-isle-memorials.scad", "turn": 0}
+}

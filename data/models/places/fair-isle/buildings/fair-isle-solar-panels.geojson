@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-solar-panels",
+  "geometry": {"type": "Point", "coordinates": [-1.6346924, 59.52342]},
+  "properties": {
+    "name": "Solar Panels",
+    "group": "Buildings",
+    "osm": "w868372355",
+    "how": "The rows are from OpenStreetMap, and how they stand is judged from [the school from the south](commons-157758460).",
+    "photos": ["commons-157758460", "commons-157619242"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "ele": 49.7,
+    "view": {"center": [-1.6346924, 59.52342], "zoom": 18.6, "pitch": 60, "bearing": 20}
+  },
+  "model": {"file": "fair-isle-solar-panels.scad", "turn": 0}
+}

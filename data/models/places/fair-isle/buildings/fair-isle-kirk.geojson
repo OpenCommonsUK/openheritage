@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fair-isle-kirk",
+  "geometry": {"type": "Point", "coordinates": [-1.6367675, 59.5214137]},
+  "properties": {
+    "name": "Fair Isle Kirk",
+    "group": "Buildings",
+    "osm": "w91744748",
+    "listing": ["HES LB44539"],
+    "wikidata": "Q77772689",
+    "start_date": "1892",
+    "architect": "Sinclair & Hardie",
+    "description": "The Church of Scotland's small white church of 1892, with round-headed windows, a porch at the west end and a bell in a little gable above it.",
+    "how": "The outline is from OpenStreetMap, and the shape of its porch, vestry and boundary wall from the official list. The heights, the bellcote, the windows and the gate piers are judged from [the front of the church](commons-118444819).",
+    "photos": ["commons-118444819", "commons-157758438"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged from photographs, because no laser survey covers the island"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "ele": 41.61,
+    "view": {"center": [-1.6367675, 59.5214137], "zoom": 18.3, "pitch": 66, "bearing": 75}
+  },
+  "model": {"file": "fair-isle-kirk.scad", "turn": -27.8}
+}
