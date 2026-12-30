@@ -124,7 +124,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<form action="\/search"/);
   assert.match(text, /<a href="\/nation\/northern-ireland">Northern Ireland<\/a><span class="muted">1 place</);
-  assert.match(text, /<h2>Organisations<\/h2>[^]*<a href="\/organisations">See all 2 organisations<\/a>/);
+  assert.match(text, /<h2>Organisations<\/h2>[^]*<a href="\/organisations">See all 2<span class="visually-hidden"> organisations<\/span><\/a>/);
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
   assert.match(text, /href="\/places"[^]*See all 3 places on the map/);
@@ -160,7 +160,7 @@ test('the front page has a few of the places with a model, at random, and a link
   for (let i = 0; i < 10; i++) {
     const [text, ids] = await shown('/');
     assert.equal(new Set(ids).size, 4);
-    assert.match(text, /<a href="\/places\/3d">See all 30 places in 3D<\/a>/);
+    assert.match(text, /<a href="\/places\/3d">See all 30<span class="visually-hidden"> places in 3D<\/span><\/a>/);
     picks.add(ids.join());
   }
   assert.ok(picks.size > 1);
@@ -388,7 +388,7 @@ test('every tag is in the cloud, and has a page of the places with it', async ()
   assert.match(wales, /1 place in Wales\./);
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/place/b-place'), /<dt>Tags<\/dt><dd><a href="\/tag\/church">church<\/a><\/dd>/);
-  assert.match(await text('/'), /<h2>Tags<\/h2>[^]*<a href="\/tag\/church">Church<\/a> <span class="muted">2<\/span>[^]*<a href="\/tags">See all 2 tags<\/a>/);
+  assert.match(await text('/'), /<h2>Tags<\/h2>[^]*<a href="\/tags">See all 2<span class="visually-hidden"> tags<\/span><\/a>[^]*<a href="\/tag\/church">Church<\/a> <span class="muted">2<\/span>/);
   const json = async (path) => (await ask(path, listed)).json();
   const { tags } = await json('/tags.json');
   assert.deepEqual(
