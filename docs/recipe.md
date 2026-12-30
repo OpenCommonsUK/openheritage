@@ -29,6 +29,17 @@ Large areas and long lists of buildings are what make a place slow and expensive
 
 Say in the place's issue, before you begin, how far you'll go and why, and what you'll draw. The person you work for can ask for more. **None of this limits photographs**: [use plenty](#3-choose-the-photographs).
 
+## Work in passes
+
+An agent reads its whole conversation again at every step, so one long conversation is slow and expensive. For a small place, split the work, and start each pass fresh with a note of one page that the pass before it wrote:
+
+1. **Set up**: the basic version, the photographs, and `survey` to see that the main building stands in the right place.
+2. **Draw** everything on the list, from the photographs and the survey.
+3. **List the faults**, once, without correcting any. This is the pass that is worth a stronger model. `views` makes its pictures.
+4. **Correct them**, take the pictures and write the description of the pull request.
+
+In [Claude Code](https://code.claude.com), `/make-place <slug>` does all of this, and stops before anything is public. Its steps are in [.claude/skills/make-place/SKILL.md](../.claude/skills/make-place/SKILL.md), and its helpers in [.claude/agents](../.claude/agents). With another agent, give it those files to follow. It reads the pictures itself, with one reader instead of the several in [step 6](#6-set-it-beside-its-photographs), so look at them yourself before you say yes.
+
 ## 1. Find out what is there
 
 1. Read the place's line in `data/places.geojson`, its entry in the official list, and its organisation's page if you can open it.
@@ -67,11 +78,13 @@ python3 -m pipeline photos <slug>
 python3 -m pipeline landscape <slug> photos
 ```
 
+**Start with ours.** `photos` takes those that openheritage.uk has of the place already, which arrive at once. For many places that is about 60, [chosen for drawing from](../AGENTS.md#choose-photographs), and you need no others. It asks Wikimedia Commons only if we have too few. So run it before you search for any yourself. Everything you leave in `photos.csv` shows on the place's page, so take out what doesn't belong there when you have finished drawing.
+
 **Use plenty of photographs.** They show what the survey can't, and visitors see them on the place's page. `photos` chooses 12, or 40 for a well-known place. That is a start and not a limit: if there are more good ones, ask for more with [`photos.most`](../AGENTS.md#choose-photographs) in `place.json`. What you draw needs them most, from every side and close up.
 
 Look at every one. Titles are often wrong. Take out those of somewhere else, those that show people closely, and those that say nothing, with `--without <id>`. Never run this for two places at the same time, because Wikimedia Commons refuses quick requests.
 
-It can take an hour, so start it as soon as the photographs are chosen, and carry on. The map opens without them. Until they are here, draw a first version from the survey and from what has been written, but no windows, doors or carving. Those are nearly always wrong before you see a photograph.
+Those from Wikimedia can take an hour, so start it as soon as the photographs are chosen, and carry on. The map opens without them. Until they are here, draw a first version from the survey and from what has been written, but no windows, doors or carving. Those are nearly always wrong before you see a photograph.
 
 If somebody else is getting the photographs for you, put `--no-photos` after every `landscape` that you run. Without it, `landscape` asks Wikimedia for any that aren't here. Copy those that arrive into `build/<slug>/photos/`.
 
@@ -81,7 +94,7 @@ For each thing on your list, with the most important first:
 
 1. **Measure.** Write the sizes at the top of the `.scad` file, and where each came from. The survey sees the top of the tiles, so put the roof's outside there, not its timbers. If two surveys disagree, something may have changed between them: compare their dates before you believe either. An outline on OpenStreetMap can be 3 or 4 metres out, so for anything beside a road, see first where the brightness of the survey shows the road.
 2. **Say what you expect**, before you look at a picture of your own model: how many windows, how high the ridge is beside the tower, which end is nearer the road.
-3. **Draw it** with [the shape library](openscad.md). `ruined_wall()` is for ruins, `rough_stone()` for standing stones, and a part that is `inside` or `underground` for rooms.
+3. **Draw it** with [the shape library](openscad.md). It has [windows](openscad.md#windows), [gables, dormers, porches, columns and railings](openscad.md#trim), [chimneys](openscad.md#chimneys), and [hedges and topiary](openscad.md#hedges-and-topiary) that need only their sizes and materials. `ruined_wall()` is for ruins, `rough_stone()` for standing stones, and a part that is `inside` or `underground` for rooms.
 4. **Preview it**, and hold it beside two photographs from different sides. For at least one, compare it from where the photographer stood. `python3 -m pipeline review` sets the two side by side, for photographs that are in the building's `photos` and have a position in `photos.csv`. That shows whether it faces the right way. The survey can't, because a symmetrical building turned half round looks the same from above.
 5. **Compare it**: `python3 -m pipeline compare <slug> <name>` sets it against the laser survey from above, and says where it is wrong.
 6. **Correct it** until nothing that a photograph shows is plainly wrong. Admitting a fault doesn't excuse it. `evidence` is for what no photograph or source can tell you, and that is a guess.

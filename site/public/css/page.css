@@ -204,6 +204,10 @@ header .search button:hover {
   vertical-align: -4px;
   object-fit: contain;
 }
+.cube {
+  margin-right: 0.4em;
+  vertical-align: -0.2em;
+}
 h1 .site-icon {
   width: 28px;
   height: 28px;
@@ -1276,6 +1280,7 @@ footer {
 }
 /* One of them, as large as leaves room for its credit, and no larger than the picture is */
 #large {
+  touch-action: pan-y pinch-zoom; /* a swipe goes to the next photo */
   max-width: none;
   max-height: none;
   margin: auto;
@@ -1307,6 +1312,10 @@ footer {
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
+#large .count {
+  float: right;
+  margin-left: 16px;
+}
 #large .close {
   position: absolute;
   top: 8px;
@@ -1321,8 +1330,31 @@ footer {
   color: var(--color-text);
   cursor: pointer;
 }
-#large.pointed .close {
+#large.pointed button {
   outline: none;
+}
+/* They stay in one place, whatever the shape of the photo. */
+#large .before,
+#large .next {
+  position: fixed;
+  top: calc(50% - 22px);
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+#large .next {
+  right: 20px;
+  left: auto;
+}
+#large button[hidden] {
+  display: none;
 }
 #large svg {
   width: 16px;

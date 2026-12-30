@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -22,13 +23,22 @@ print(json.dumps(found | {f"tools {kind}": changed.tools(kind) for kind in ("lan
 """
 CLUMBER, CAUSEWAY = ("data/models/places/clumber-park", "data/models/places/giants-causeway")
 SHARED = "data/models/shared"
+KEPT = [  # in the copy. More places wouldn't show anything else, and every one makes each of these tests slower
+    "boarstall-tower",
+    "clumber-park",
+    "giants-causeway",
+    "glenfinnan-monument",
+    "holy-trinity-goodramgate-york",
+    "kew-palace",
+    "merkland-cross",
+]
 
 
 @pytest.fixture(scope="module")
 def copy(tmp_path_factory):
     folder = tmp_path_factory.mktemp("copy")
     for name in ("data", "pipeline", "schemas"):
-        shutil.copytree(ROOT / name, folder / name, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(ROOT / name, folder / name, ignore=_left_out)
     for name in (
         "requirements.txt",
         "requirements-publish.txt",
@@ -45,6 +55,10 @@ def copy(tmp_path_factory):
     git(folder, "add", "-A")
     git(folder, "commit", "-qm", "before")
     return folder
+
+
+def _left_out(folder, names):
+    return {name for name in names if name == "__pycache__" or (Path(folder) == PLACES and name not in KEPT)}
 
 
 def git(folder, *words):
@@ -80,13 +94,13 @@ def different(copy, before):
 
 
 def every(*kinds):
-    return {f"{path.name} {kind}" for path in PLACES.iterdir() if path.is_dir() for kind in kinds}
+    return {f"{slug} {kind}" for slug in KEPT for kind in kinds}
 
 
 def that_name(thing, *kinds):
     """The places that have this name in one of their files. There are more as places are added."""
     word = re.compile(rf"(?<![a-z0-9-]){thing}(?![a-z0-9-])")
-    files = [path for path in PLACES.rglob("*") if path.is_file()]
+    files = [path for slug in KEPT for path in (PLACES / slug).rglob("*") if path.is_file()]
     named = {path.relative_to(PLACES).parts[0] for path in files if word.search(path.read_text(errors="ignore"))}
     return set().union(*(only(slug, *kinds) for slug in named))
 
@@ -127,6 +141,7 @@ def only(slug, *kinds):
         ("pipeline/changed.py", "", "\n", set()),
         ("schemas/building.schema.json", "", " ", every("checked")),
         ("schemas/history.schema.json", "", " ", set()),
+        ("schemas/places.schema.json", "", " ", set()),
         ("schemas/published-place.schema.json", "", " ", set()),
         ("requirements.txt", "numpy==", "numpy==1", every("model", "checked")),
         ("requirements.txt", "pytest==", "pytest==1", set()),
@@ -185,15 +200,33 @@ def test_a_pull_request_is_told_what_to_check(copy, tmp_path):
         git(copy, "reset", "-q", "--hard", "HEAD^1")
     said = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().splitlines())
     assert json.loads(said["shares"]) == [
-        {"places": "giants-causeway", "online": True},
-        {"places": "clumber-park", "online": False},
+        {"places": "giants-causeway", "online": True, "build": ""},  # its map is opened, and that builds it
+        {"places": "clumber-park", "online": False, "build": ""},
     ]
     assert said["landscape"] == said["steps"] == said["site"] == ""
     opened = {place for group in json.loads(said["maps"]) for place in group.split()}
     assert opened == {"giants-causeway", "clumber-park"}  # the only two that are different
 
 
-VARIED = changed.varied(changed.places())
+def test_a_place_is_built_only_if_it_comes_out_different_and_no_map_is_opened_with_it(copy, tmp_path):
+    def shares(name):
+        path = copy / name
+        path.write_text(path.read_text() + "\n")
+        git(copy, "commit", "-qam", "after")
+        try:
+            run(copy, "-m", "pipeline", "changed", "HEAD^1", "--outputs", str(tmp_path / "out"))
+        finally:
+            git(copy, "reset", "-q", "--hard", "HEAD^1")
+        said = dict(line.split("=", 1) for line in (tmp_path / "out").read_text().splitlines())
+        found = json.loads(said["shares"])
+        return [{place for share in found for place in share[key].split()} for key in ("places", "build")]
+
+    assert shares("pipeline/check.py") == [set(KEPT), set()]
+    assert shares("pipeline/mesh.py") == [set(KEPT), set(KEPT) - set(VARIED)]
+    assert len(VARIED) < len(KEPT)
+
+
+VARIED = changed.varied(KEPT)
 
 
 @pytest.mark.parametrize(
@@ -259,7 +292,7 @@ def test_places_are_opened_side_by_side():
 
 
 def test_work_is_shared_out_evenly(monkeypatch):
-    monkeypatch.setattr(changed, "seconds", {"a": 100, "b": 90, "c": 30, "d": 20}.get)
+    monkeypatch.setattr(changed, "seconds", {"a": 500, "b": 450, "c": 150, "d": 100}.get)
     assert changed.shares([]) == []
     assert changed.shares(["c", "d"]) == [["c", "d"]]
     assert changed.shares(["a", "b", "c", "d"]) == [["a"], ["b"], ["c", "d"]]

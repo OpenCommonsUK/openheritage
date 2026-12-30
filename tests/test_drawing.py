@@ -1,4 +1,3 @@
-import base64
 import json
 import subprocess
 from itertools import pairwise
@@ -154,14 +153,80 @@ def test_the_map_is_told_which_features_are_rounded(tmp_path):
     corners = np.array([[0, 0, 0], [1, 0, 0], [0, 0, 1.0]])
     scene.mesh.feature("wall")
     scene.mesh.face(corners, "ashlar")
-    assert "rounded" not in json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    assert "rounded" not in map_model(tmp_path, scene)[0]
     scene.mesh.feature("stone")
     scene.mesh.face(corners, "bare-rock", None, np.array([[-0.6, -0.8, 0], [0.6, -0.8, 0], [0, -1.0, 0]]))
-    model = json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    model, read = map_model(tmp_path, scene)
     assert [model["ids"][i] for i in model["rounded"]] == ["stone"]
     materials = scene.place.library.materials
     assert model["mats"] == [paint(materials[name]) for name in ("ashlar", "bare-rock")], "and only gets what is drawn"
-    assert list(base64.b64decode(model["mat"])) == [0, 1]
+    assert read["material"] == [0, 1]
+
+
+def map_model(folder, scene):
+    """The map's copy of a scene, as the map reads it: what is in the first file, and each triangle that it draws."""
+    write_map_model(folder, scene)
+    names, triangles = folder / "map-model.json", folder / "map-model.bin"
+    run = subprocess.run(
+        ["node", "--input-type=module", "-e", READS, (ROOT / "site/public/js").as_uri(), names, triangles],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert run.returncode == 0, run.stderr
+    return json.loads(names.read_text(encoding="utf-8")), json.loads(run.stdout)
+
+
+# What mesh.js makes of the files, on a map that is the grid itself, with its corners written out for each triangle
+READS = """
+import { readFileSync } from 'node:fs';
+const [, js, names, triangles] = process.argv;
+const { setFrame } = await import(`${js}/flat.js`);
+const { mesh } = await import(`${js}/mesh.js`);
+setFrame({ fu: [1, 0, 0, 0, 0], fv: [0, 1, 0, 0, 0] });
+const J = JSON.parse(readFileSync(names, 'utf8'));
+const { index, pos, uv, look, feature, sets } = mesh(J, new Uint8Array(readFileSync(triangles)).buffer, J.mats.map(() => [1, 1]));
+const each = (values, wide, from = 0, to = wide) => Array.from(index, (c) => [...values.slice(c * wide + from, c * wide + to)]);
+const firsts = (values) => values.filter((_, i) => i % 3 === 0).map(([value]) => value);
+console.log(JSON.stringify({
+  corners: feature.length, points: each(pos, 3), uvs: each(uv, 2), facing: each(look, 4, 0, 3),
+  material: firsts(each(look, 4, 3, 4)), feature: firsts(each(feature, 1)), solid: [...sets.solid], index: [...index],
+}));
+"""
+
+
+def test_the_map_gets_every_triangle_as_it_was_drawn(tmp_path):
+    scene = Scene(Place(PLACES / "clumber-park"))
+    mesh = scene.mesh
+    mesh.feature("shed")
+    mesh.frame(scene.origin[0] + 200, scene.origin[1] - 100, 30, 25)
+    mesh.house(0, 0, 9, 6, 0, 4, 7, "brick", "slate")
+    mesh.feature("tower")  # with nothing between, so that its numbers come straight after those of the shed
+    mesh.frame(*scene.origin, 0, 0)
+    mesh.cone(0, 0, 40, 40, 0, 90, 12, "ashlar", cap="lead")
+    model, read = map_model(tmp_path, scene)
+    points, uvs, materials, features = mesh.arrays()
+    assert model["triangles"] == len(points) and read["feature"] == features.tolist()
+    assert np.allclose(np.array(read["points"]).reshape(points.shape), points, atol=0.006), "in the same order"
+    moved = np.array(read["uvs"]).reshape(uvs.shape) - uvs
+    assert np.ptp(moved, axis=1).max() < 0.011, "a pattern may begin a whole number of repeats further on, but fits as it did"
+    assert [model["mats"][i] for i in read["material"]] == [
+        paint(scene.place.library.materials[scene.materials[i]]) for i in materials
+    ]
+    assert read["solid"] == read["index"], "and all of it is drawn"
+
+
+def test_corners_are_shared_but_not_round_a_sharp_edge(tmp_path):
+    scene = Scene(Place(PLACES / "clumber-park"))
+    scene.mesh.feature("box")
+    scene.mesh.frame(*scene.origin, 0, 0)
+    scene.mesh.box(0, 0, 2, 3, 0, 4, "ashlar")
+    _, read = map_model(tmp_path, scene)
+    points = scene.mesh.arrays()[0]
+    assert len(points) == 10 and read["corners"] == 5 * 4, "four corners for each side and the top"
+    across = np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
+    exact = np.repeat(across / np.linalg.norm(across, axis=1, keepdims=True), 3, 0)
+    assert np.allclose(np.array(read["facing"]) / 32767, exact, atol=1e-3), "so each side has light of its own"
 
 
 def test_starting_from_an_outline_fits_it():
@@ -182,8 +247,10 @@ const context = new Proxy({ getImageData }, {
   set: (kept, name, value) => ((kept[name] = value), true),
 });
 globalThis.OffscreenCanvas = class { getContext() { return context; } };
-const { surfaces } = await import(process.argv[1]);
-console.log(JSON.stringify(surfaces(JSON.parse(process.argv[2]), 8).scale));
+const { surfaces, repeats } = await import(process.argv[1]);
+const names = JSON.parse(process.argv[2]);
+surfaces(names, 8);
+console.log(JSON.stringify(repeats(names)));
 """
 
 
@@ -233,9 +300,8 @@ def test_a_scan_keeps_its_photograph(tmp_path):
         read_scan(tmp_path / "wall.glb")
     with pytest.raises(Problem, match="has pictures in it"):
         read_glb(tmp_path / "ruin.glb", place.library.materials)
-    model = json.loads(write_map_model(tmp_path / "built.json", scene).read_text())
+    model, read = map_model(tmp_path, scene)
     assert model["pictures"] == ["scan-0.jpg"] and len(model["mats"]) == 1
-    assert list(base64.b64decode(model["mat"])) == [0, 1, 1]  # the number after the materials is the first picture
-    steps = np.frombuffer(base64.b64decode(model["uv"]), "<i2").reshape(-1, 3, 2)[1:] / model["org"][1][4]
-    assert np.allclose(steps, uvs, atol=1e-4)
+    assert read["material"] == [0, 1, 1]  # the number after the materials is the first picture
+    assert np.allclose(np.array(read["uvs"]).reshape(-1, 3, 2)[1:], uvs, atol=1e-4)
     assert [path.read_bytes() for path in write_pictures(tmp_path, scene)] == [picture]

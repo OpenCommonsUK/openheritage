@@ -10,9 +10,11 @@ node_modules/
 # Large source files that someone keeps beside the data, such as laser scans
 data/raw/
 
-# Settings for one editor or agent. What everyone needs goes in AGENTS.md
+# Settings for one editor or agent. What everyone needs goes in AGENTS.md, except the command that makes a place in Claude Code
 .vscode/
 .idea/
 .cursor/
-.claude/
+.claude/*
+!.claude/agents/
+!.claude/skills/
 CLAUDE.md

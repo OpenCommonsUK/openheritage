@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from functools import cache, cached_property
 from pathlib import Path
 
+import numpy as np
 from shapely import transform, union_all
 from shapely.geometry import shape
 
@@ -304,6 +305,19 @@ class Place:
             if blocks:
                 found[name] = transform(union_all(blocks), self.grid.to_grid)
         return found
+
+    @cached_property
+    def walls(self):
+        """How many square metres of wall the measured buildings have, which is what their windows go by."""
+        area = 0
+        for parts in self.surveyed.values():
+            for part in parts:
+                tags, plan = part["properties"], part["geometry"]
+                if tags["building:part"] == "yes":
+                    for rings in [plan["coordinates"]] if plan["type"] == "Polygon" else plan["coordinates"]:
+                        around = self.grid.to_grid([corner[:2] for corner in rings[0]])
+                        area += np.hypot(*np.diff(around, axis=0).T).sum() * (tags["height"] - tags.get("roof:height", 0))
+        return area
 
     def survey_of(self, osm):
         """What the survey measured of a building, with any of its parts that have ids of their own."""

@@ -27,9 +27,9 @@ A map that somebody already has open could still mix the two until they reload i
 | The code in `pipeline/landscape/` | Nothing by itself. See below |
 | Anything else, such as the preview, the check or a schema | Nothing |
 
-Building the models of every place is shared out between up to ten computers. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
+Building the models of every place is shared out between up to ten computers, and each builds up to four at once. [pipeline/changed.py](../pipeline/changed.py) decides all of this, and the tests make each kind of change to see that it reaches what it should.
 
-A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. If it changes the code that makes landscapes, the check also makes the smallest place's ground and trees from the start, or its photographs if that is the code that changed.
+A pull request goes by the same rules. The check only looks at the places that it affects, or at all of them if it changes something they all use. It builds only those whose models would come out different, so a change to a schema or to the check itself builds nothing. If it changes the code that makes landscapes, the check also makes the smallest place's ground and trees from the start, or its photographs if that is the code that changed.
 
 The check also opens maps in a browser, to see that they still work and that the buildings are drawn. It opens each place whose own files are different, with models that it has just built. If the code that draws the map is different, or the models of other places come out different, it also opens up to five of those. They are chosen so that between them they have every kind of thing that the map draws, such as a coast, a town, gardens and former buildings, and the place with the most to draw is always one of them. If the code is different, each is opened a second time with the files that are public now, because that code goes live before any place is built again. It is opened with new models only if they are made from anything that the public ones aren't. [pipeline/opens.py](../pipeline/opens.py) does this, and its pictures are kept with the run for a week. A change to only the other pages of the site opens none. To open every place, run `python3 -m pipeline opens`.
 
@@ -67,7 +67,17 @@ To add some:
 
 To take one down, remove its line and merge that. The picture stays at its address until somebody deletes it from the bucket.
 
-Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. Those that it shares with this list are at the same address already, so nothing has to be downloaded again.
+Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. [`photos`](../AGENTS.md#choose-photographs) puts the ones in this list there first. They are at the same address already, so nothing has to be downloaded again.
+
+## Photographs for whoever draws a place
+
+`files.openheritage.uk/place/<slug>/photo/` can hold many more photographs of a place than its page shows. They were chosen by a program, nobody has looked at them, and they are for drawing from. `photos.csv` there lists them all, with addresses, credits and licences, and `shown` says which ones are on the page. Pages only show what `data/photos.csv` or the place's own `photos.csv` lists, so these stay off them.
+
+There are too many for a pull request to list. To add some, you need write access:
+
+1. Make a table with the columns of `data/photos.csv` without `commit`, and `rank`, a whole number that is lowest for the best. Put each picture in a folder, as `<id>`.
+2. On a branch that is pushed, run `python3 -m pipeline for-agents --send <folder> <table>`. It makes small copies, leaves them on GitHub in a commit that no branch has, and says which. Send no more than about 2,000 at once.
+3. Run the [Photographs for agents workflow](../../../actions/workflows/for-agents.yml) with that commit. It never replaces a picture, and it stops before it copies anything if a line has a place that we don't have or a licence that we can't use.
 
 ## The contributors
 

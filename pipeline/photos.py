@@ -1,6 +1,11 @@
 """Chooses photographs of a place from Wikimedia Commons, and writes them in its photos.csv. Nothing is downloaded.
 
-Wikimedia lets nobody fetch more than a few pictures a minute, so the choice is made first, from what is known about each
+The ones that openheritage.uk has already come first, because there are copies of them, which take no time to fetch. It has two
+sets. data/photos.csv lists those that the pages show, and somebody has looked at each. The other is for whoever draws a place.
+It has those and up to about 60 more, chosen by a program. files.openheritage.uk/place/<place>/photo/photos.csv lists them.
+A place with enough of those needs no others.
+
+Wikimedia lets nobody fetch more than a few pictures a minute, so the others are chosen first, from what is known about each
 one: where it was taken, how large it is, what it is called and what it shows. QLever, a public copy of that at the
 University of Freiburg, answers for a whole place at once. Wikimedia itself is only asked about the few that are chosen,
 for their licences and the names to credit.
@@ -20,7 +25,8 @@ import urllib.request
 from datetime import date
 
 from .identifiers import as_tags
-from .place import DATA, place_list, read
+from .list_photos import PHOTOS
+from .place import DATA, place_list, read, rows
 from .shapes import Problem
 from .tidy import text_of
 
@@ -37,6 +43,8 @@ SAME_SPOT = 10  # metres
 
 QLEVER = "https://qlever.dev/api/wikimedia-commons"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
+FILES = "https://files.openheritage.uk"
+STOCK = FILES + "/place/{}/photo/photos.csv"  # all that we have of a place, for whoever draws it
 AGENT = "openheritage-photos/1.0 (https://openheritage.uk)"  # Wikimedia is stricter with a program that gives no contact
 CUT_OFF = (urllib.error.URLError, TimeoutError, ConnectionError)
 LONGEST_WAIT = 300  # seconds
@@ -84,7 +92,9 @@ DEPICTING = """
 def choose(place, without=(), most=None):
     """Fill a place's photos.csv up to its number. Returns the rows added and how many there are now.
 
-    What is listed already stays. `without` are ids to take out, which are remembered and not chosen again.
+    What is listed already stays. Then come those that we have, and Wikimedia is only searched for what is still missing.
+    That is nothing if our set for agents has the usual number or more, unless it is asked for more still. `without` are ids
+    to take out, which are remembered and not chosen again.
     """
     if not place.folder.exists():
         raise Problem(f"There is no {place.slug} folder yet. Start the place first: python3 -m pipeline start {place.slug}")
@@ -98,21 +108,55 @@ def choose(place, without=(), most=None):
     if without:  # before anything can go wrong online
         _remember(place, left_out)
         _write(place, listed)
-    facts = place_list()[place.slug]
-    found, known = _search(facts, most or settings.get("most"))
-    most = most or settings.get("most") or (MANY if known >= WELL_KNOWN else USUAL)
+    facts, most = place_list()[place.slug], most or settings.get("most")
+    shown, stock = [row for row in rows(PHOTOS) if row["place"] == place.slug], _stock(place.slug)
+    ours = {row["id"]: {name: row[name] for name in COLUMNS} for row in stock + shown}
+    ours = [ours[name] for name in dict.fromkeys(row["id"] for row in shown + stock) if name not in {*listed, *left_out}]
+    if stock:
+        most = most or max(USUAL, len(listed) + len(ours))
+    ours = ours[: max(0, (most or USUAL) - len(listed))]
+    if ours:  # before anything can go wrong online
+        listed |= {row["id"]: row for row in ours}
+        _describe_table(place)
+        _write(place, listed)
+    if most and len(listed) >= most:
+        return ours, len(listed), most
+    found, known = _search(facts, most)
+    most = most or (MANY if known >= WELL_KNOWN else USUAL)
     wanted = most - len(listed)
     if wanted <= 0:
-        return [], len(listed), most
-    skip = {*listed, *left_out}
-    found = [photo for photo in found if photo["id"] not in skip]
-    shortlist = _spread(found, 2 * wanted + 8)
-    described = _described(shortlist)
-    added = [_row(photo) for photo in _spread(described, wanted)]
+        return ours, len(listed), most
+    found, there = [photo for photo in found if photo["id"] not in {*listed, *left_out}], _known(listed, facts)
+    shortlist = _spread(found, 2 * wanted + 8, there)
+    added = [_row(photo) for photo in _spread(_described(shortlist), wanted, there)]
     if added:
         _describe_table(place)
         _write(place, listed | {row["id"]: row for row in added})
-    return added, len(listed) + len(added), most
+    return ours + added, len(listed) + len(added), most
+
+
+def _stock(slug):
+    """What the set for agents has of a place, or nothing if it isn't in it yet."""
+    try:
+        request = urllib.request.Request(STOCK.format(slug), headers={"User-Agent": AGENT})
+        with urllib.request.urlopen(request, timeout=60) as answer:
+            return list(csv.DictReader(io.StringIO(answer.read().decode())))
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return []
+        raise Problem(f"files.openheritage.uk answered {error.code}. Run this again later to carry on") from error
+    except CUT_OFF as error:
+        raise Problem(f"files.openheritage.uk can't be reached: {error}") from error
+
+
+def _known(listed, facts):
+    """What the photographs that a place has already show, so that others can be of its other sides."""
+    name = words(facts["properties"]["name"])
+    return [
+        {"besides": words(row["title"]) - name, "creator": row["creator"]}
+        | ({"at": _metres(facts, float(row["longitude"]), float(row["latitude"]))} if row["longitude"] else {})
+        for row in listed.values()
+    ]
 
 
 def _search(facts, most):
@@ -202,9 +246,11 @@ def _share(name, said, weights):
     return sum(weights[word] for word in name & said) / whole if whole else 0
 
 
-def _spread(photos, count):
-    """The best photographs that aren't alike: other sides, other titles and other photographers."""
+def _spread(photos, count, there=()):
+    """The best photographs that aren't alike, or like those that are there already: other sides, titles and photographers."""
     chosen, left = [], [dict(photo) for photo in photos]
+    for photo in left:
+        photo["score"] -= sum(_alike(photo, other) for other in there)
     while left and len(chosen) < count:
         best = max(left, key=lambda photo: (photo["score"], photo["id"]))
         left.remove(best)

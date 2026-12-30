@@ -25,8 +25,13 @@ FULL_GROUND = [0.55, 3.5];  // windows down to the floor
 
 function between(from, to, count) = [for (i = [0 : count - 1]) from + (to - from) * (i + 0.5) / count];
 
-module sash(width, floor, ring = 0.2, fill = "sash-window")
-  translate([0, 0, floor[0]]) opening("flat", width, floor[1], depth = 0.14, fill = fill, ring = "ashlar", ring_width = ring, sill = "ashlar");
+// With `panes`, a window has real bars. Those that nobody comes close to, or that no photograph shows, are pictures of one,
+// because the whole house can't have more than 60,000 triangles.
+module sash(width, floor, ring = 0.2, fill = "sash-window", panes = undef) translate([0, 0, floor[0]])
+  if (is_undef(panes)) opening("flat", width, floor[1], depth = 0.14, fill = fill, ring = "ashlar", ring_width = ring, sill = "ashlar");
+  else sash_window(width, floor[1], panes, depth = 0.14, ring = "ashlar", ring_width = ring, proud = 0.05, sill = "ashlar");
+SIX = [3, 2];    // panes in each half, counted in a photograph of the front
+THREE = [3, 1];  // on the top floor
 module keystone(top) material("ashlar") slab(0.05, 0.11) polygon([[-0.13, top - 0.02], [0.13, top - 0.02], [0.2, top + 0.36], [-0.2, top + 0.36]]);
 module at(places) for (x = places) translate([x, 0, 0]) children();
 module little_pediment(half, z) material("ashlar") {
@@ -60,7 +65,7 @@ module cut_roofs() material("slate") for (bay = CUT) translate([bay[0], 0, 0]) r
 module dormer() {
   openings() {
     material("basalt") translate([0, 4, 0]) rotate([90, 0, 0]) linear_extrude(3.25) dormer_front(0);
-    translate([0, 0.75, LOW + 0.7]) opening("segmental", 1.1, 1.35, depth = 0.08, fill = "lattice-window", ring = "dark-timber", ring_width = 0.12, rise = 0.25);
+    translate([0, 0.75, LOW + 0.75]) casement_window(1.25, 1.1, panes = [1, 1], depth = 0.06, frame = "basalt", glass = "leaded-panes", ring = "basalt", ring_width = 0.1);
   }
   material("basalt") translate([0, 4, 0]) rotate([90, 0, 0]) linear_extrude(3.4) difference() { dormer_front(0.14); translate([0, -0.14]) dormer_front(0); translate([-3, 0]) square([6, 10.2]); }
 }
@@ -95,19 +100,19 @@ module centrepiece() openings() {
     translate([0, FACE - 0.35, 0]) slab(5) polygon([[STONE[0], EAVES - 0.05], [STONE[1], EAVES - 0.05], [MIDDLE, 12.65]]);
   }
   translate([0, FACE - 0.35, 0]) {
-    at(SIDES) { sash(1.25, GROUND); sash(1.25, FIRST); sash(1.25, SECOND); }
+    at(SIDES) { sash(1.25, GROUND, panes = SIX); sash(1.25, FIRST, panes = SIX); sash(1.25, SECOND, panes = THREE); }
     translate([MIDDLE, 0, 0]) {
       translate([0, 0, 0.45]) opening("round", 1.5, 3.3, depth = 0.3, fill = "shadow", ring = "darkened-stone");
-      sash(1.4, FIRST);
-      sash(1.4, SECOND);
+      sash(1.4, FIRST, panes = SIX);
+      sash(1.4, SECOND, panes = THREE);
     }
   }
 }
 // Pairs of columns on each side of the door, one set on top of another up to the pediment
 // A carved column: fluted, with a leafy band round it at a third of its height
 module fluted(foot, top, r) {
-  turned([[r * 1.35, foot], [r * 1.35, foot + 0.12], [r * 1.1, foot + 0.22]], sides = 16);
-  translate([0, 0, foot + 0.2]) linear_extrude(top - foot - 0.45, scale = 0.86) difference() { circle(r, $fn = 24); for (a = [0 : 45 : 315]) rotate(a + 22.5) translate([r * 1.02, 0]) circle(r * 0.2, $fn = 6); }
+  turned([[r * 1.35, foot], [r * 1.35, foot + 0.12], [r * 1.1, foot + 0.22]], sides = 12);
+  translate([0, 0, foot + 0.2]) linear_extrude(top - foot - 0.45, scale = 0.86) difference() { circle(r, $fn = 16); for (a = [0 : 45 : 315]) rotate(a + 22.5) translate([r * 1.02, 0]) circle(r * 0.2, $fn = 4); }
   translate([0, 0, foot + (top - foot) * 0.3]) turned([[r * 0.95, 0], [r * 1.16, 0.05], [r * 1.1, 0.2], [r * 1.16, 0.35], [r * 0.95, 0.4]], sides = 10);
   turned([[r * 0.85, top - 0.3], [r * 1.05, top - 0.2], [r * 1.4, top - 0.05], [r * 1.4, top]], sides = 8);
 }
@@ -169,8 +174,8 @@ module south() {
   openings() {
     south_walls();
     south_front() {
-      at(OUTER) { sash(1.25, GROUND); sash(1.25, FIRST); sash(1.25, SECOND); }
-      at(INNER) { sash(1.25, GROUND); sash(1.25, FIRST); }
+      at(OUTER) { sash(1.25, GROUND, panes = SIX); sash(1.25, FIRST, panes = SIX); sash(1.25, SECOND, panes = THREE); }
+      at(INNER) { sash(1.25, GROUND, panes = SIX); sash(1.25, FIRST, panes = SIX); }
     }
   }
   south_front() {
@@ -299,7 +304,10 @@ module west() {
       ridge_roof([WEST, -11], [-18, 22], EAVES, 13.1, "y", 0);
       ridge_roof([SOUTH[0], -18.6], [-17.7, -9], EAVES, 13.0, "y", 4.2);
     }
-    front([COURT[0][0] - 0.3, -7.2], [COURT[0][0] - 0.3, 10.6]) at(between(0, 17.8, 4)) { sash(1.2, [1.6, 1.8], fill = "lattice-window"); sash(1.3, [5.4, 2.6]); }
+    front([COURT[0][0] - 0.3, -7.2], [COURT[0][0] - 0.3, 10.6]) at(between(0, 17.8, 4)) {
+      translate([0, 0, 1.6]) mullioned_window(1.2, 1.8, transoms = [1], depth = 0.14, stone = "ashlar", glass = "lattice-window", bar = 0.08, ring = "ashlar", sill = "ashlar");
+      sash(1.3, [5.4, 2.6], panes = [4, 3]);
+    }
     front([WEST, 20], [WEST, -11]) at(between(0, 31, 8)) { sash(1.5, [1.5, 2.3], fill = "lattice-window"); sash(1.5, [4.9, 3], fill = "lattice-window"); sash(1.15, SECOND); }
   }
 }
@@ -308,26 +316,27 @@ module middle() {
   openings() {
     ridge_roof([-18, 10.6], [9.1, 18.5], EAVES, 12.8, "x", 0);
     front([-17.7, 10.6], [9, 10.6]) {
-      at([for (x = between(0, 26.7, 7)) if (abs(x - 13.35) > 1) x]) sash(1.45, [1.5, 7.4], fill = "lattice-window");
+      at([for (x = between(0, 26.7, 7)) if (abs(x - 13.35) > 1) x]) translate([0, 0, 1.5])
+        mullioned_window(1.45, 7.4, transoms = [2.05, 4.05, 6.05], depth = 0.14, stone = "ashlar", glass = "lattice-window", bar = 0.1, ring = "ashlar", sill = "ashlar");
       great_door();
     }
   }
-  front([-17.7, 10.6], [9, 10.6]) {
-    great_frontispiece();
-    // Bars across the tall windows
-    material("ashlar") at([for (x = between(0, 26.7, 7)) if (abs(x - 13.35) > 1) x]) { slab(0.1, 0) translate([-0.05, 1.5]) square([0.1, 7.4]); for (z = [3.4, 5.3, 7.2]) slab(0.1, 0) translate([-0.72, z]) square([1.44, 0.1]); }
-  }
+  front([-17.7, 10.6], [9, 10.6]) great_frontispiece();
 }
 // The door into the Great Hall, up some steps, in a stone front of two storeys with a pediment above the wall
 module great_door() translate([13.35, 0, 0]) {
-  translate([0, 0, 1.3]) opening("flat", 1.5, 2.9, depth = 0.3, fill = "lattice-window", ring = "weathered-stone", ring_width = 0.3);
-  translate([0, 0, 5.6]) opening("flat", 1.55, 2.9, depth = 0.2, fill = "lattice-window", ring = "weathered-stone", ring_width = 0.25);
+  // Two glazed doors, each with a solid panel at its foot
+  translate([0, 0, 1.3]) {
+    casement_window(1.5, 2.9, panes = [1, 1], transom = 0.65, top = [2, 6], depth = 0.3, frame = "white-paint", ring = "weathered-stone", ring_width = 0.3);
+    if (!$hole) material("white-paint") box([-0.72, 0.26, 0.02], [0.72, 0.32, 0.65]);
+  }
+  translate([0, 0, 5.6]) mullioned_window(1.55, 2.9, transoms = [1.75], depth = 0.2, stone = "weathered-stone", glass = "lattice-window", bar = 0.08, ring = "weathered-stone", ring_width = 0.25);
 }
 module great_frontispiece() translate([13.35, 0, 0]) {
   material("weathered-stone") {
     for (side = [-1, 1]) slab(0.1, 0.12) translate([side < 0 ? -2 : 1.05, -0.4]) square([0.95, EAVES + 0.6]);
     slab(0.1, 0.12) translate([-1.1, 8.75]) square([2.2, EAVES - 8.55]);
-    slab(0.1, 0.12) translate([-1.1, 4.5]) square([2.2, 0.9]);
+    slab(0.1, 0.12) translate([-1.1, 4.5]) square([2.2, 1.12]);
     slab(0.4, 0.12) polygon([[-2, EAVES + 0.2], [2, EAVES + 0.2], [0, EAVES + 1.2]]);
   }
   material("darkened-stone") {
@@ -367,6 +376,13 @@ module south_court_side() {
 CHIMNEYS = [[-23.5, 26.5, 15.6], [-21, 15.5, 15.6], [-14.5, 15.5, 15.6], [-22.7, 11, 15.6], [-23.5, 0.7, 15.8], [-21, -10.3, 15.6], [-11, -11.7, 14.8],
   [3.3, -11.8, 14.8], [13.3, -11.5, 15], [-11, 22.4, 15.2], [0, 19.3, 15.4], [10, 14, 15.6], [15.7, 21.8, 15.6]];
 
+// Plain brick, with one thin stone at the top and a row of short pots
+module stack(size, height, pots) {
+  chimney_stack(size, height, cap = "slab", trim = "darkened-stone", pots = 0);
+  long = max(size);
+  material("clay-pot") for (i = [0 : pots - 1]) rotate(size[0] < size[1] ? 90 : 0) translate([((i + 0.5) / pots - 0.5) * long * 0.9, 0, height - 0.02]) cylinder(d1 = 0.28, d2 = 0.22, h = 0.42, $fn = 8);
+}
+
 part("main-house") {
   south();
   east();
@@ -374,7 +390,7 @@ part("main-house") {
   west();
   middle();
   south_court_side();
-  for (c = CHIMNEYS) translate([c[0], c[1], EAVES + 0.4]) chimney(c[1] < -11.6 ? [3, 0.9] : [1.8, 0.9], c[2] - EAVES - 0.7, pots = 4);
+  for (c = CHIMNEYS) translate([c[0], c[1], EAVES + 0.4]) stack(c[1] < -11.6 ? [3, 0.9] : [1.8, 0.9], c[2] - EAVES - 0.7, 4);
 }
 
 // ---------- the kitchen court
@@ -382,11 +398,13 @@ part("main-house") {
 LOW_EAVES = 5.8;
 K_GROUND = [1.0, 1.7];
 K_FIRST = [3.75, 1.65];
-module upper() translate([0, 0, K_FIRST[0]]) opening("segmental", 1.05, K_FIRST[1], depth = 0.12, fill = "sash-window", ring = "ashlar", ring_width = 0.2, sill = "ashlar", rise = 0.16);
+module upper(bars = false) translate([0, 0, K_FIRST[0]])
+  if (bars) sash_window(1.05, K_FIRST[1], [4, 2], kind = "segmental", rise = 0.16, ring = "ashlar", ring_width = 0.2, proud = 0.05, sill = "ashlar");
+  else opening("segmental", 1.05, K_FIRST[1], depth = 0.12, fill = "sash-window", ring = "ashlar", ring_width = 0.2, sill = "ashlar", rise = 0.16);
 module kitchen_door(of) translate([0, 0, 0.1]) opening("flat", 1.15, 2.35, depth = 0.25, fill = of, ring = "ashlar", ring_width = 0.26);
 // A little gable over a window at the edge of the roof
 module gablet() { material("brick") slab(1.2, 0.03) polygon([[-0.95, LOW_EAVES - 0.1], [0.95, LOW_EAVES - 0.1], [0, LOW_EAVES + 0.5]]); material("ashlar") slab(0.9, 0.18) polygon([[-1.1, LOW_EAVES - 0.05], [0, LOW_EAVES + 0.5], [1.1, LOW_EAVES - 0.05], [1.1, LOW_EAVES + 0.07], [0, LOW_EAVES + 0.64], [-1.1, LOW_EAVES + 0.07]]); }
-module mullioned() translate([0, 0, K_GROUND[0]]) opening("flat", 1.6, K_GROUND[1], depth = 0.16, fill = "lattice-window", ring = "ashlar", ring_width = 0.16, sill = "ashlar");
+module mullioned() translate([0, 0, K_GROUND[0]]) mullioned_window(1.6, K_GROUND[1], depth = 0.16, stone = "ashlar", glass = "lattice-window", ring = "ashlar", ring_width = 0.16, sill = "ashlar");
 module pair() translate([0, 0, 0.75]) opening("flat", 1.15, 1.75, depth = 0.14, fill = "sash-window", ring = "ashlar", ring_width = 0.14, sill = "ashlar");
 part("kitchen-court") {
   openings() {
@@ -416,7 +434,7 @@ part("kitchen-court") {
     }
     // Outside
     front([-54.5, -11.5], [-38.5, -11.5]) {
-      at([2.6, 5.3, 7.9, 13.8]) upper();
+      at([2.6, 5.3, 7.9, 13.8]) upper(bars = true);
       at([2.6, 5.3, 7.9]) mullioned();
       translate([14, 0, K_GROUND[0]]) opening("flat", 0.75, 1.5, depth = 0.16, fill = "lattice-window", ring = "ashlar", ring_width = 0.16, sill = "ashlar");
       translate([11.2, 0, 0]) opening("round", 2.5, 3.6, depth = 5, fill = "shadow", ring = "ashlar", ring_width = 0.36, sides = "ashlar");
@@ -445,13 +463,12 @@ part("kitchen-court") {
   }
   // Tall narrow stacks
   for (c = [[-38.1, -9, 1.7, 10.7], [-38.2, -13.7, 1.7, 10.7]]) translate([c[0], c[1], 6.2]) {
-    chimney([0.95, c[2]], c[3] - 6.2, pots = 0);
-    material("clay-pot") for (i = [-1.5 : 1.5]) translate([0, i * c[2] / 4.4, c[3] - 6.21]) cylinder(d1 = 0.28, d2 = 0.22, h = 0.45, $fn = 8);
+    stack([0.95, c[2]], c[3] - 6.2, 4);
   }
   // The two very tall stacks on the north side. The survey found only the shoulder of one, so their heights are worked out
   // from photographs taken from the north and from the west
-  translate([-47.9, 24.1, 6.2]) { material("brick") box([-0.5, -1, 0], [0.5, 1, 5]); translate([0, 0.35, 0]) chimney([1.05, 1.3], 7.7, pots = 2); }
-  translate([-38.4, 24, 6.2]) chimney([2.6, 1], 8.3, pots = 5);
-  translate([-51.7, 0.7, 5.5]) chimney([1.1, 1.1], 5.2, pots = 1);
-  translate([-54.6, -10.7, 0]) chimney([1.1, 1.1], 10.7, pots = 1);
+  translate([-47.9, 24.1, 6.2]) { material("brick") box([-0.5, -1, 0], [0.5, 1, 5]); translate([0, 0.35, 0]) stack([1.05, 1.3], 7.7, 2); }
+  translate([-38.4, 24, 6.2]) stack([2.6, 1], 8.3, 5);
+  translate([-51.7, 0.7, 5.5]) stack([1.1, 1.1], 5.2, 1);
+  translate([-54.6, -10.7, 0]) stack([1.1, 1.1], 10.7, 1);
 }

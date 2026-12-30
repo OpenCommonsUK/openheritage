@@ -20,10 +20,10 @@ part("lodge") {
   openings() {
     house([-4, -3], [4, 3], EAVES, 4.8, walls = "brick", roof = "slate");
     for (along = [1.6, 6.4]) stand(FRONT[0], FRONT[1]) translate([along, 0, 0.9])
-      opening("segmental", 1.1, 1.4, fill = "sash-window", ring = "ashlar", sill = "ashlar");
+      sash_window(1.1, 1.4, panes = [3, 2], sill = "ashlar", lintel = "ashlar");
     stand(FRONT[0], FRONT[1]) translate([4, 0, 0]) opening("flat", 1, 2.1, fill = "door", sides = "ashlar");
   }
-  translate([-2.5, 0, 4]) chimney([0.9, 0.7], 1.8);
+  translate([-2.5, 0, 4]) chimney_stack([0.9, 0.7], 1.8);
 }
 ```
 
@@ -35,6 +35,7 @@ Its building file says `"model": {"file": "lodge.scad", "turn": 12, "parts": [{"
 - **Say things once.** Use loops and modules for anything repeated.
 - **Make solid shapes that overlap a little.** OpenSCAD joins them and removes what is hidden inside.
 - **Start walls half a metre below zero**, so that no gap shows on sloping ground.
+- **Look for a shape here before you draw your own.** Windows, gables, dormers, porches, cornices, columns, railings and chimneys are all here, with settings for the usual kinds. Give them the sizes and materials that your photographs show, and write a module only for what is really unlike them.
 - **Keep curves simple.** 12 to 24 sides are plenty for a column. The most is 60,000 triangles for a building.
 - Text, `import()` and `surface()` don't work, because files can't read anything but this library.
 
@@ -117,7 +118,7 @@ Gives a flat drawing some thickness and stands it upright. Draw it as [distance 
 
 `arch(kind, width, height, rise)`
 
-The outline of a window, door or arch, to use with `slab()`. It is centred on 0 and stands on 0, and `height` is to its very top. `kind` is "flat", "round", "pointed" or "segmental". `rise` is the height of the curved piece.
+The outline of a window, door or arch, to use with `slab()`. It is centred on 0 and stands on 0, and `height` is to its very top. `kind` is "flat", "round", "pointed", "segmental", "four-centred" (the low, wide arch of Tudor buildings) or "circle". `rise` is the height of the curved piece.
 
 ### openings
 
@@ -155,6 +156,150 @@ A parapet with battlements along a path of points on the ground, [x, y], with it
 
 A solid castle tower on an outline of points on the ground, [x, y], anticlockwise, with a flat roof behind battlements. `from` is the foot of its walls, `roof` the height of its roof, and `sill` and `top` the two heights of the battlements, which are `thick`. `batter` is how far the foot of the walls slopes out and how high the slope goes, and works only for an outline without hollows. `string` is the height of a thin band round it.
 
+## Windows
+
+These are drawn piece by piece, so that the frame, the bars and the glass each catch the light. They stand on 0, centred, and face minus y, as an `opening()` does. Inside `openings()` they are set back in a real hole, `depth` deep. Anywhere else, moved to where they go with `stand()`, they sit on the face of the wall, and need no hole.
+
+They share these settings. `kind` and `rise` are the shape of the head, as for `arch()`. `glass` is what is in it. `sides` is what the sides of the hole are made of. `ring` is the material of a raised surround, `ring_width` wide and standing `proud` of the wall. `sill` is the material of a sill, `lintel` of a row of bricks or stones over the head, and `keystone` of a block in the middle of that. Leave out whatever the photograph doesn't show.
+
+A sash of "six over six" takes about 250 triangles, one with no bars 100, a mullioned window 100 to 750 and a traceried one 400 to 600. For more than about a hundred windows, or for those that nobody comes close to, use `opening()` with a picture of one, such as `fill = "sash-window"`, which takes about 40.
+
+### sash_window
+
+`sash_window(width, height, panes = [3, 2], below, fan = 0, kind = "flat", rise, depth = 0.12, frame = "white-paint", glass = "window-glass", sides, ring, ring_width = 0.15, proud = 0.04, sill, lintel, keystone)`
+
+A window whose two halves slide up and down, as in most houses from about 1700 to 1914. The upper half stands a little in front of the lower. `panes` is how many panes of glass each half has, [across, up], so [3, 2] is the Georgian "six over six" and [1, 1] is late Victorian. `below` is for a lower half that is different. `fan` puts that many panes like the slices of a cake in a round head.
+
+### casement_window
+
+`casement_window(width, height, lights = 2, panes = [1, 3], transom, top = [1, 1], kind = "flat", rise, depth = 0.1, frame = "white-paint", glass = "window-glass", sides, ring, ring_width = 0.15, proud = 0.04, sill, lintel, keystone)`
+
+A window with lights side by side that open like doors, as in cottages. `lights` is how many, and `panes` how many panes of glass each has, [across, up]. `transom` is the height of a thicker bar across it, with smaller lights above, whose panes are `top`. For leaded lights, use a `glass` such as "leaded-panes" or "diamond-leads", and `panes = [1, 1]`.
+
+### mullioned_window
+
+`mullioned_window(width, height, lights = 2, transoms = [], head = "flat", kind = "flat", rise, depth = 0.22, stone = "stone", glass = "leaded-panes", bar = 0.12, hood = false, sides, ring, ring_width = 0.15, proud = 0.04, sill, lintel, keystone)`
+
+A stone window of several lights, as in Tudor and Jacobean houses. `lights` is how many side by side, with a mullion, `bar` wide, between them. `transoms` are the heights of the stone bars across it. `head` is the shape at the top of each light: "flat", or any other `kind` of arch. `hood` puts a stone moulding over the window that turns down at its ends.
+
+### tracery_window
+
+`tracery_window(width, height, lights = 3, style = "geometric", kind = "pointed", rise, depth = 0.35, stone = "stone", glass = "leaded-panes", bar = 0.12, hood = false, sides, ring, ring_width = 0.18, proud = 0.05, sill, lintel, keystone)`
+
+A church window with real stone tracery. `lights` is how many tall openings it has, and `style` what fills its head: "Y" or "intersecting" (bars that curve on and cross, about 1300), "geometric" (circles, from about 1250), "reticulated" (a net of ovals, about 1320 to 1350), "perpendicular" (upright panels, about 1350 to 1540) or "plain" (the lights only). It is "pointed" unless `kind` says otherwise, and `rise` is how high its curved head is.
+
+### round_window
+
+`round_window(width, height, bars = "cross", count = 8, depth = 0.15, frame = "white-paint", glass = "window-glass", sides, ring, ring_width = 0.15, proud = 0.04, keystone)`
+
+A round or oval window. `bars` is "cross", "spokes" (as many as `count`), "petals" (a rose window with `count` of them) or "none". Give a `height` for an oval. Its lowest point is at 0.
+
+## Trim
+
+### gable
+
+`gable(width, eaves, ridge, walls, coping = "ashlar", kind = "straight", up = 0.3, thick = 0.4, foot, finial = false)`
+
+The end wall of a pitched roof, where it stands up above the slates. It is centred on 0 in `stand()`, `thick` into the building. `eaves` and `ridge` are the heights of the roof, and the wall stands `up` above them. `kind` is "straight", "stepped" (the crow steps of Scotland) or "shaped" (the curves of a Dutch gable). `coping` is the material along its top. `finial` puts a ball on the point. `foot` is where the wall begins, or the eaves if it is left out.
+
+### bargeboards
+
+`bargeboards(width, eaves, ridge, out = 0.3, boards = "white-paint", kind = "plain", deep = 0.25, post = false)`
+
+The boards along the edges of a roof that hangs over its end wall, as on Victorian lodges. It is centred on 0 in `stand()`. `out` is how far they stand from the wall. `kind` is "plain" or "scalloped", and `post` adds a post at the point that hangs down and stands up.
+
+### dormer
+
+`dormer(width, height, slope, walls = "render", roof = "slate", kind = "gabled", rise, overhang = 0.12)`
+
+A window in a roof. Zero is the middle of the foot of its front, on the slates, and it faces minus y. `height` is to its eaves. `slope` is how steep the main roof is: metres up for each metre back. It goes back until it meets that roof. `kind` is "gabled", "hipped", "flat" or "sloping" (one slope that is less steep than the roof), and `rise` is the height of its own roof. What follows is its window, on 0 in the middle of the front, moved to its sill, and set in a real hole.
+
+### bay
+
+`bay(width, out, height, walls, roof = "lead", kind = "canted", rise = 0.3, foot = -0.5)`
+
+A bay that stands out from a wall, for a window on each of its sides. Zero is the middle of its place on the wall, and `out` how far it comes. `kind` is "canted" (sloping sides), "square" or "bow" (curved). It is solid from `foot` to `height`, with a roof that rises by `rise`. What follows is drawn on every side, in the middle, and in a real hole. There, `$wide` is the width of that side, so `translate([0, 0, 0.8]) sash_window($wide - 0.3, 1.7)` fits them all.
+
+### porch
+
+`porch(width, out, eaves, ridge, walls = "stone", roof = "slate", kind = "walls", door = ["pointed", 1.3, 2.3], trim, coping, base = -0.5)`
+
+A small covered entrance. Zero is the middle of its place on the wall, and it comes `out` towards minus y. `kind` is "walls", with an arch in the front, or "posts", open and made of timber. `eaves` and `ridge` are the heights of its roof. `door` is the arch of the "walls" kind, [kind, width, height]. `coping` gives its gable a stone edge. Draw the door inside by itself.
+
+### portico
+
+`portico(width, out, height, columns = 2, radius = 0.2, order = "doric", stone = "ashlar", rise = 0.7, flutes = false)`
+
+A porch of columns in front of a grand door. Zero is the middle of its place on the wall, at the foot of the columns, and it comes `out` towards minus y. `height` is to the top of the columns. `columns` is how many stand in front, and `order` is as for `column()`. Above them is a beam, then a triangular pediment `rise` high, or a flat top if `rise` is 0.
+
+### pediment
+
+`pediment(width, height, kind = "triangular", stone = "ashlar", field, out = 0.2, deep = 0.05)`
+
+A triangular or curved top for a door, a window or a whole front. It stands on 0 in `stand()`, `width` wide and `height` high at the middle. `kind` is "triangular" or "curved". The middle is `field`, and `out` is how far its edges stand in front of the wall. `deep` is how far it goes back.
+
+### cornice
+
+`cornice(path, top, out = 0.35, high = 0.4, stone = "ashlar", kind = "moulded", closed = false)`
+
+A moulding along the top of a wall. `path` is points on the ground, [x, y], with the outside on the right as you walk along it, and `closed` joins its end to its beginning. `top` is the height of its top, `out` how far it comes and `high` how deep it is. `kind` is "moulded" (three steps), "dentils" (with a row of small blocks), "brackets" (with larger ones, further apart) or "plain" (one square band, for a string course or a plinth).
+
+### corner_stones
+
+`corner_stones(height, stone = "ashlar", long = 0.6, short = 0.32, course = 0.32, proud = 0.03, base = 0)`
+
+Larger stones up the corner of a building, long and short by turns. Zero is the foot of the corner, and the two walls run from it along x and y, so turn it for the other corners. `long` and `short` are how far the stones reach along a wall, and `course` is how high each is.
+
+### column
+
+`column(height, radius, order = "doric", stone = "ashlar", flutes = false, sides = 16)`
+
+A column with its base and its head, standing on 0. `radius` is at the foot, and it narrows towards the top. `order` is "doric" (plain rings), "ionic" (scrolls), "corinthian" (leaves) or "plain" (a shaft with a square block at each end).
+
+### pilaster
+
+`pilaster(width, height, order = "doric", stone = "ashlar", out = 0.1)`
+
+The same as a column, but flat against a wall: centred on 0 in `stand()`, standing on 0, `width` wide and `out` from the wall.
+
+### railings
+
+`railings(path, height = 1.1, iron = "black-iron", gap = 0.13, post = 2.4, heads = "spikes")`
+
+Iron railings along a path of points, [x, y], or [x, y, z] where the ground or the steps rise. `gap` is between the middles of the uprights, and `post` between the thicker posts. `heads` is "spikes", "balls" or "none". Each metre takes about 350 triangles, or 150 with no heads, so make the `gap` larger for a long line that nobody comes close to.
+
+### balustrade
+
+`balustrade(path, height = 0.95, stone = "ashlar", gap = 0.27, pier = 2.8, kind = "turned")`
+
+A stone balustrade along a path of points on the ground, [x, y], or [x, y, z] at the foot of the balusters. `gap` is between the middles of the balusters, and `pier` between the square piers, which also stand at each corner. `kind` is "turned" or "square". Each metre takes about 300 triangles. For one seen from far off, put the `balustrade` material on a thin box.
+
+## Chimneys
+
+### chimney_stack
+
+`chimney_stack(size, height, stone = "brick", cap = "stepped", trim, bands = [], foot = 0, pots = 2, pot = "round", pot_height = 0.5, clay = "clay-pot")`
+
+A chimney with more to it than `chimney()`, standing on 0. `size` is [x, y] and `height` is without the pots. `cap` is its top: "stepped" (courses of brick that come out one by one), "moulded" (a stone cornice) or "slab" (one flat stone). `trim` is what the cap is made of. `bands` are the heights of thin bands round it. `foot` is the height of a thicker foot. `pots` is how many stand in a row along the longer side, or [across, deep], and `pot` is their kind, as for `chimney_pot()`.
+
+### chimney_pot
+
+`chimney_pot(kind = "round", height = 0.5, clay = "clay-pot")`
+
+One chimney pot, standing on 0. `kind` is "round", "square", "crown" (with points round its top), "octagonal" (with a wide foot) or "cowl" (a cap on legs that keeps out the rain).
+
+### tudor_chimney
+
+`tudor_chimney(shafts, height, foot = 1, radius = 0.3, patterns = ["twisted", "octagonal"], stone = "brick", trim)`
+
+The tall brick chimneys of a Tudor house, on 0: a row of `shafts` on one foot. `foot` is the height where they begin and `height` that of their tops. `patterns` are taken in turn: "twisted", "octagonal", "ribbed", "round" or "diamond" (a square set cornerwise). `radius` is of one shaft. The row runs along x.
+
+### chimney_breast
+
+`chimney_breast(width, out, shoulders, stack, stone = "brick", base = -0.5)`
+
+A chimney that climbs the outside of a wall, centred on 0 in `stand()`. `width` and `out` are its size at the ground, and `stack` its size above, [along the wall, out]. It narrows between the two heights of `shoulders`. Put a `chimney_stack()`, moved to the second of them, on top.
+
 ## Stones
 
 ### rough_stone
@@ -162,6 +307,62 @@ A solid castle tower on an outline of points on the ground, [x, y], anticlockwis
 `rough_stone(size, seed, taper = 0.3, slope = 0, sunk = 0.4)`
 
 An uneven stone that stands on 0, for a stone circle, a boulder or a rough marker. `size` is [how wide, how thick, how high]. `taper` is how much narrower it is at the top, from 0 to 1, and `slope` how much lower its top is at one side, in metres. `sunk` is how far it goes on below the ground. Each `seed` makes another shape, which is always the same.
+
+## Hedges and topiary
+
+### hedge
+
+`hedge(path, width, height, closed = false, narrow = 0.1, round = 0.08, plant = "hedge", base = -0.3)`
+
+A clipped hedge along a path of points, each [x, y], or [x, y, height of the ground] where the ground slopes. The path runs down the middle of the hedge, whose top follows the ground. `closed` joins its end to its beginning. `narrow` is how much of its width it loses towards the top, and `round` how far its shoulders are cut off. `plant` is a material: "box-hedge", "yew-hedge", or "hedge" for anything else.
+
+### edging
+
+`edging(outline, width = 0.3, height = 0.35, plant = "box-hedge", base = -0.2)`
+
+A low clipped edging round the inside of a bed or a panel of a parterre, whose `outline` is points on the ground, [x, y]. Put several outlines in a loop for a pattern. What is drawn inside it, such as gravel or flowers, is up to you.
+
+### hedge_arch
+
+`hedge_arch(width, thick, height, opening = [1.3, 2.2], over = 0.5, plant = "hedge", base = -0.3)`
+
+An archway cut through a hedge, in the middle of its place along x. `opening` is [how wide, how high] the way through is, and `over` is how far the leaves rise above the rest of the hedge there, in a curve.
+
+### clipped_cone
+
+`clipped_cone(height, radius, blunt = 0.12, plant = "yew-hedge", sides = 20)`
+
+A clipped cone standing on 0. `blunt` is how wide its tip is beside its foot, from 0 to 1.
+
+### clipped_pyramid
+
+`clipped_pyramid(height, width, blunt = 0.1, plant = "yew-hedge")`
+
+A clipped pyramid or obelisk with four sides, standing on 0. `width` is along one side of its foot.
+
+### clipped_ball
+
+`clipped_ball(radius, stem = 0, plant = "box-hedge", sides = 20)`
+
+A clipped ball. With a `stem` it stands on a bare trunk that high, as a bay or a holly in a tub does.
+
+### clipped_dome
+
+`clipped_dome(radius, height, plant = "yew-hedge", sides = 20)`
+
+A clipped dome or bun standing on 0, whose sides go straight up before they curve over.
+
+### clipped_tiers
+
+`clipped_tiers(height, radius, count = 4, plant = "yew-hedge", sides = 20)`
+
+A tree clipped into a stack of `count` round tiers, each smaller than the one below, on a stem that shows between them.
+
+### clipped_spiral
+
+`clipped_spiral(height, radius, turns = 4, deep = 0.45, plant = "yew-hedge", sides = 20)`
+
+A cone clipped into a spiral that winds up it `turns` times.
 
 ## Round and pointed things
 
@@ -213,6 +414,7 @@ A square bar between two points in the air, each [x, y, z].
 | `blue-green-paint` | Pale blue-green painted boards |
 | `blue-grey-paint` | Blue-grey painted iron |
 | `blue-paint` | Light blue painted iron |
+| `box-hedge` | Clipped box: small bright leaves |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
 | `bright-gold-paint` | Bright gold letters, as on the front of an inn |
@@ -424,6 +626,7 @@ A square bar between two points in the air, each [x, y, z].
 | `worn-tarmac` | Tarmac worn to a pale grey, as on an old main road |
 | `yellow-brick` | Yellow-brown London stock brick |
 | `yellow-paint` | Yellow paint, as on a shop sign |
+| `yew-hedge` | Clipped yew: fine and very dark |
 | `york-stone` | Brown flagstones laid in rows, as in old London streets |
 
 ## Shared parts
