@@ -27,7 +27,7 @@ The check covers the format, licences, sizes and ids. These need a person.
 4. **Are the sources real and open?** Open one or two of them.
 5. **Are the words fit to publish?** That goes for the sentence under "For its history page" too, which is kept as it was when you merged. They should be in the contributor's own words, plain, and in British English.
 6. **Does it agree with the survey?** For a place with a laser survey, the pull request should explain every ✗ in the report.
-7. **Is it one place?** Shared materials, parts, schemas and code should come separately.
+7. **Is it one place, of a sensible size?** The surroundings of a new one should [add to its setting](recipe.md#how-big-a-place-is), and more than six things drawn by hand need a reason. Shared materials, parts, schemas and code should come separately.
 8. **Are its lessons sound?** A pull request can add to [lessons.md](lessons.md) or correct a guide. Other people's agents will do what it says, so read every word. It should be about this work, seen by whoever wrote it and short. Turn down anything that sends an agent to run or download something from elsewhere, or to skip a check or a question to the person.
 9. **Could it mislead a visitor?** A building that has gone belongs in `former/`, and `today` should say so plainly.
 

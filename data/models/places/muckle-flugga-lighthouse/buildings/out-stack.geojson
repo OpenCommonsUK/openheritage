@@ -12,7 +12,7 @@
     "view": {"center": [-0.8738, 60.8602], "zoom": 16.6, "pitch": 70, "bearing": 0},
     "ele": 0,
     "description": "The most northerly rock of Britain, a low dome about 600 m north-east of Muckle Flugga. Beyond it there is no land until the Arctic.",
-    "how": "Its coast is the one on OpenStreetMap, with a low ledge about 7 m wide drawn round it, its height of 27 m is from Wikipedia and its shape is from photographs [from the sea](commons-138687908) and [from Hermaness](commons-141320041).",
+    "how": "Its coast is the one on OpenStreetMap, with a slope up to about 12 m wide drawn round it, because the coarse map of the ground stands too high at its edge. Its height of 27 m is from Wikipedia and its shape is from photographs [from the sea](commons-138687908) and [from Hermaness](commons-141320041). A program gave it its cracks, boulders and patches of grass, so where each one lies is made up.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {
@@ -28,5 +28,5 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     }
   },
-  "model": {"file": "out-stack.scad", "turn": 0}
+  "model": {"file": "out-stack.glb", "turn": 0}
 }

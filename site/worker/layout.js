@@ -122,7 +122,6 @@ ${main}
       <a href="${REPOSITORY}">GitHub</a>
       <a href="https://opencommons.uk/privacy">Privacy</a>
     </nav>
-    <p>👋 <a href="https://jasoncartwright.com/">Jason Cartwright</a></p>
   </div>
 </footer>
 </body>

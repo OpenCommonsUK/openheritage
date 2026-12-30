@@ -386,7 +386,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 [docs/recipe.md](docs/recipe.md) is the whole way from an empty place to a finished one, with what to check before you send it.
 
 1. Check that it is in `data/places.geojson`. If it isn't, check that [it can go in](docs/places.md), then add a line, in order of `id`. If its organisation isn't in `data/organisations.json`, add that too.
-2. Run `python3 -m pipeline basic <slug> --across 600 --walls stone --roof slate`. Say how many metres wide the area should be, and what most buildings there are made of. It chooses the survey and the satellite pictures, measures every ordinary building, and lists its sources. It needs `requirements-landscape.txt`, and takes from two minutes to about fifteen. To begin with an empty place instead, use `start`.
+2. Run `python3 -m pipeline basic <slug> --across 600 --walls stone --roof slate`. Say how many metres wide the area should be, and what most buildings there are made of. Take in only the surroundings that add to the setting of the place, and draw up to six things by hand: [how to judge it](docs/recipe.md#how-big-a-place-is). It chooses the survey and the satellite pictures, measures every ordinary building, and lists its sources. It needs `requirements-landscape.txt`, and takes from two minutes to about fifteen. To begin with an empty place instead, use `start`.
 3. Add any other sources you use to `datapackage.json`, with the date you `accessed` each one. The date can't be worked out later.
 4. Choose photographs, as below.
 5. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
@@ -404,9 +404,9 @@ python3 -m pipeline landscape mousa-broch photos                    # downloads 
 python3 -m pipeline photos mousa-broch --without commons-56617018   # takes one out, and chooses another
 ```
 
-A place needs only its `place.json` for this. It gets 12 photographs, or 40 if very many people have photographed it. To have another number, set `"photos": {"most": 20}` in `place.json`.
+A place needs only its `place.json` for this. It gets 12 photographs, or 40 if very many people have photographed it. More are welcome wherever there are good ones: set `"photos": {"most": 60}` in `place.json`, and run it again.
 
-- **Don't look for more than you need.** Wikimedia sends one to three pictures a minute, so 12 take up to ten minutes and 200 take hours. Never fetch from several computers at once to go faster.
+- **Use as many as show something useful**, but allow time for them. Wikimedia sends one to three pictures a minute, so 12 take up to ten minutes and 200 take hours. Carry on with something else meanwhile. Never fetch from several computers at once to go faster.
 - **Look at every one.** The choice is made from titles and from where the camera stood, and both can be wrong. Take out what doesn't show the place, and it won't be chosen again.
 - **Run it again whenever you like.** What is in `photos.csv` stays, and it only fills the gaps. You can add a photograph by hand too.
 - **A few places have hardly any.** It says so and gives what there is. A photograph of your own helps most there.

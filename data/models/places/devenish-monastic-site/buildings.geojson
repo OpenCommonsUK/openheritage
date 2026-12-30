@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-7.65494925, 54.37024508], [-7.65487809, 54.37025484], [-7.65490272, 54.37031607], [-7.65497388, 54.37030631], [-7.65494925, 54.37024508]]]
+      },
+      "properties": {
+        "osm": "w1042019561",
+        "building:part": "yes",
+        "ele": 47.44,
+        "height": 4.86,
+        "roof:shape": "hipped",
+        "roof:height": 2.42,
+        "building:material": "stone",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-7.65568122, 54.37067988], [-7.65558015, 54.37069387], [-7.65559701, 54.3707354], [-7.65569809, 54.37072141], [-7.65568122, 54.37067988]]]
+      },
+      "properties": {
+        "osm": "w1558306321",
+        "building:part": "yes",
+        "ele": 52.47,
+        "height": 3.92,
+        "roof:shape": "gabled",
+        "roof:height": 1.52,
+        "source:height": "assumed",
+        "building:material": "stone",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-7.65605273, 54.37054653], [-7.65600432, 54.37056031], [-7.65602793, 54.37058858], [-7.65607634, 54.37057479], [-7.65605273, 54.37054653]]]
+      },
+      "properties": {
+        "osm": "w70756502",
+        "building:part": "yes",
+        "ele": 54.38,
+        "height": 25.0,
+        "roof:shape": "gabled",
+        "roof:height": 1.12,
+        "source:height": "assumed",
+        "building:material": "wood",
+        "roof:material": "slate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-7.65500166, 54.37035167], [-7.65483638, 54.37037303], [-7.65485883, 54.37043225], [-7.65502411, 54.37041089], [-7.65500166, 54.37035167]]]
+      },
+      "properties": {
+        "osm": "w70756504",
+        "building:part": "yes",
+        "ele": 48.11,
+        "height": 5.76,
+        "roof:shape": "gabled",
+        "roof:height": 3.74,
+        "building:material": "stone",
+        "windows": "yes",
+        "roof:material": "slate",
+        "door": "yes"
+      }
+    }
+  ]
+}
