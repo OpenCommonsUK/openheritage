@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "west-wing",
+  "geometry": {"type": "Point", "coordinates": [-0.11767642, 51.5109184]},
+  "properties": {
+    "name": "West Wing",
+    "group": "Buildings",
+    "building": "yes",
+    "start_date": "1788",
+    "architect": "William Chambers",
+    "description": "Navy offices moved into this side of the court in 1789. In August 2024 a large fire broke out in the roof here. This wing held only offices, and no works of art.",
+    "how": "Redrawn from [the model that Jason Cartwright made for OpenCities](opencities). The plan and the roofs fit the [laser survey](environment-agency-lidar), which was flown before the fire of 2024. The windows, columns and tower come from photographs of [the front to the court](commons-172021037) and [its middle](commons-151586266), and the brick back from [the gap behind it](commons-142050057).",
+    "photos": ["commons-172021037", "commons-151586266", "commons-142050057"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The number of windows in the brick back is judged from one photograph of part of it."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.11767, 51.51092], "zoom": 18.7, "pitch": 62, "bearing": -116}
+  },
+  "model": {"file": "west-wing.scad", "turn": 26.228, "holds_ground": true}
+}
