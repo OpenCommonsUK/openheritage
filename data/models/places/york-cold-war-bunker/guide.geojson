@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "mound",
+      "geometry": {"type": "Point", "coordinates": [-1.11679955, 53.95691616]},
+      "properties": {
+        "name": "The mound",
+        "group": "Buildings",
+        "description": "Most of the bunker is under this grassed mound. It is a semi-sunken building of mass concrete, and its rooms lie on three levels. They aren't drawn here.",
+        "how": "The shape of the mound is from the [laser survey](environment-agency-lidar).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "english-heritage"]}
+        },
+        "view": {"center": [-1.11679955, 53.95691616], "zoom": 20.3, "pitch": 68, "bearing": 15},
+        "photos": ["commons-47716798", "commons-136812031", "commons-13217929", "commons-136038969"]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "car-park",
+      "geometry": {"type": "Point", "coordinates": [-1.11696405, 53.95666897]},
+      "properties": {
+        "name": "Monument Close",
+        "group": "Landscape",
+        "osm": "w626945046",
+        "description": "The road and parking bays in front of the bunker, laid out with the homes built round it.",
+        "how": "The brick paving, tarmac and footway follow [a photograph of 2014](commons-47716798). Parked cars aren't drawn.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-1.11696405, 53.95666897], "zoom": 20, "pitch": 62, "bearing": 15}
+      }
+    }
+  ]
+}

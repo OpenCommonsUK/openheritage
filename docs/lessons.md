@@ -32,6 +32,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **A high bridge has holes in the survey's surface**, where the laser went past the deck to the river. Read its heights from the laser points themselves, along the line of the road. `compare` uses the surface, so it calls such a deck too high.
 - **A river with tides was surveyed at low water**, and its mud banks come out dark green. If the river's area isn't `tidal=yes` on OpenStreetMap, `tide` does nothing, so give it a `level` that covers the mud.
 - **A pool, a well or a doorway in a slope is buried** unless its model has [`holds_ground`](landscape.md#keep-the-ground-off-a-building).
+- **`holds_ground` lowers the ground for a few metres round the building too**, so a bank beside it has to be drawn. Read the finished ground from `build/<slug>/landscape/ground.png` with `jumps.read`, and let the bank's free edges run just under it, not end in a step. A `lawn` in `gardens/` over the whole mound brings the two greens together, as at York Cold War Bunker.
 - **After you change `levels` in `place.json`, delete `build/downloads/<slug>/laser` and run `landscape` again.** Until then the ground keeps its old heights, and nothing says so.
 
 ## Coasts and islands

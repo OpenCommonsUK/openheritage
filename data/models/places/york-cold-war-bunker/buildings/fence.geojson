@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fence",
+  "geometry": {"type": "Point", "coordinates": [-1.11682228, 53.95681457]},
+  "properties": {
+    "name": "Fence",
+    "building": "wall",
+    "ele": 26.3,
+    "description": "A steel palisade fence with a gate keeps the mound apart from the car park and the homes round it.",
+    "how": "Its line is from [OpenStreetMap](openstreetmap), and the ground under it from the [laser survey](environment-agency-lidar). Its height and its pales are from photographs, such as [the front](commons-47716798), the [right-hand end](commons-99895041) on top of a low green wall, and [the back](commons-136038969).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-47716798", "commons-136038969", "commons-99895041", "commons-47716779", "commons-13217929", "commons-136811848", "commons-14039256"],
+    "group": "Buildings",
+    "view": {"center": [-1.11694552, 53.95678075], "zoom": 20.3, "pitch": 68, "bearing": 15},
+    "osm": "w626945034;w626945039"
+  },
+  "model": {"file": "fence.scad", "turn": 45.32}
+}
