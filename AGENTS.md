@@ -93,7 +93,7 @@ This is for a whole place.
    It may also be drawn in the model of a place beside it, as Tower Bridge is in the Tower of London's. Its page on openheritage.uk then says which map it is part of. It can still have a model of its own, but ask the person you work for first.
 
    If somebody has it, choose another, or offer to help in their issue. An open issue labelled [`making`](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3Amaking) holds its place. It is closed after two weeks with no news, unless a maintainer opened it, so one that is still open counts.
-3. **See that there is enough to draw from.** Look on Wikimedia Commons and Geograph for open photographs that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some.
+3. **See that there is enough to draw from.** Look at the photographs on the place's page on openheritage.uk first, and then on Wikimedia Commons and Geograph, for open ones that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some.
 4. **Ask the person you work for** if this is the right place, together with [the two questions about what is public](#ask-before-anything-is-public). Wait for the answer before you put anything online.
 5. **Say that you are making it**, if they agreed, by opening an issue for this place only. Then nobody else begins the same one. You don't have to wait for a reply.
 
@@ -170,7 +170,7 @@ python3 -m pipeline                 # lists the commands
 | `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one, and so does each that is drawn in another's model, such as `tower-bridge` |
 | `python3 -m pipeline screenshots <place> [<name> ...]` | Takes the pictures that a pull request has to show, from the map: the whole place, and each building drawn for it. With `--send` instead of names, puts them on GitHub and writes the lines to paste |
 | `python3 -m pipeline opens [<place> ...]` | Opens places that are on the public map, with the site's code from here, and says if a browser finds a mistake or doesn't draw the buildings. Leaves pictures in `build/opens/`. With `--built`, it uses the models that `build` left in `build/`, which is how the place will be once it is published again. `--new` builds them itself, and leaves out places whose models would come out the same as the public ones |
-| `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
+| `python3 -m pipeline photos <place>` | Lists photographs of a place in its `photos.csv`: first those that openheritage.uk has already, then others from Wikimedia Commons |
 | `python3 -m pipeline landscape <place>` | Makes the ground, trees and photographs. Takes a few GB of downloads: see [docs/landscape.md](docs/landscape.md). Not needed to work on a building |
 | `python3 -m pipeline waiting` | Says which places are out of date on the public map. Merging puts that right by itself: see [docs/publishing.md](docs/publishing.md) |
 | `python3 -m pytest -q` | Tests the pipeline. Only needed if you changed code. It needs `requirements-landscape.txt`. Add `-n auto --dist loadgroup` to use every core, which takes a third of the time |
@@ -407,12 +407,17 @@ python3 -m pipeline landscape mousa-broch photos                    # downloads 
 python3 -m pipeline photos mousa-broch --without commons-56617018   # takes one out, and chooses another
 ```
 
-A place needs only its `place.json` for this. It gets 12 photographs, or 40 if very many people have photographed it. More are welcome wherever there are good ones: set `"photos": {"most": 60}` in `place.json`, and run it again.
+A place needs only its `place.json` for this. **Ours come first.** openheritage.uk has photographs of most places already, and `landscape` gets them from there at once. There are two sets:
 
-- **Use as many as show something useful**, but allow time for them. Wikimedia sends one to three pictures a minute, so 12 take up to ten minutes and 200 take hours. Carry on with something else meanwhile. Never fetch from several computers at once to go faster.
+- **Those that the pages show**, up to five of each place, which [data/photos.csv](data/photos.csv) lists. Somebody has looked at them.
+- **Those for you to draw from**: the same ones and up to about 60 more, from as many sides as there are. A program chose them, so some show nothing useful. `https://files.openheritage.uk/place/<place>/photo/photos.csv` lists both sets, with addresses, credits and licences, and `shown` says yes for the first. It has fewer places so far, and is growing.
+
+`photos` lists all that we have of the place. If that is 12 or more, it asks nobody else, and those should be all you need. If not, it searches Wikimedia Commons for what is still missing. It then gives a place 12 photographs, or 40 if very many people have photographed it. More are welcome wherever there are good ones: set `"photos": {"most": 60}` in `place.json`, and run it again.
+
+- **Use as many as show something useful**, but allow time for those that aren't ours. Wikimedia sends one to three pictures a minute, so 12 take up to ten minutes and 200 take hours. Carry on with something else meanwhile. Never fetch from several computers at once to go faster.
 - **Look at every one.** The choice is made from titles and from where the camera stood, and both can be wrong. Take out what doesn't show the place, and it won't be chosen again.
 - **Run it again whenever you like.** What is in `photos.csv` stays, and it only fills the gaps. You can add a photograph by hand too.
-- **A few places have hardly any.** It says so and gives what there is. A photograph of your own helps most there.
+- **A few places have hardly any.** It says so and gives what there is. Draw only what they show, call the rest a guess, and ask the person you work for if they can take some.
 - **For drawing a building**, you need its sides more than its best view. If one is missing, look for it on Wikimedia Commons and add that photograph by hand.
 
 ## Change something shared

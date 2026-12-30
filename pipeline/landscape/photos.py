@@ -71,16 +71,21 @@ def _save(job, name, row, data):
     if picture.format == "WEBP" and picture.size == size:
         _path(job, name).write_bytes(data)  # our own copy, which would only lose by being squeezed again
         return True
+    if max(size) > LARGEST:
+        raise Problem(f"Photograph {name} is {size[0]} by {size[1]} in its CSV file. The longer side can be {LARGEST} at most")
+    plain(picture).resize(size, Image.Resampling.LANCZOS).save(_path(job, name), quality=80, method=6)
+    return True
+
+
+def plain(picture):
+    """A picture the right way up, in the colours that every browser expects."""
     picture = ImageOps.exif_transpose(picture)
     if profile := picture.info.get("icc_profile"):
         try:
             picture = ImageCms.profileToProfile(picture, io.BytesIO(profile), ImageCms.createProfile("sRGB"), outputMode="RGB")
         except ImageCms.PyCMSError:
             pass  # a profile that can't be read is no worse than none
-    if max(size) > LARGEST:
-        raise Problem(f"Photograph {name} is {size[0]} by {size[1]} in its CSV file. The longer side can be {LARGEST} at most")
-    picture.convert("RGB").resize(size, Image.Resampling.LANCZOS).save(_path(job, name), quality=80, method=6)
-    return True
+    return picture.convert("RGB")
 
 
 def _thumbnail(path):

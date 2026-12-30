@@ -8,7 +8,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/latest.json      which folder each kind is in, its version, and what it was made from
     place/<slug>/model/           what `build` makes
     place/<slug>/landscape/       the ground, trees and water
-    place/<slug>/photo/           the photographs
+    place/<slug>/photo/           the photographs. Some places have more than they show. for_agents.py sends those and their list
     place/<slug>/history/         every change to the place, with pictures. history.py makes it
     places.geojson                the list of every place
     organisations.json            who looks after them
@@ -54,6 +54,7 @@ NEW = "new"
 HOUR = "public, max-age=3600"
 BRIEFLY = "public, max-age=60"
 KINDS = {
+    ".csv": "text/csv; charset=utf-8",
     ".json": "application/json",
     ".geojson": "application/geo+json",
     ".glb": "model/gltf-binary",
