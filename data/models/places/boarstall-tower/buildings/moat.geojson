@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "moat",
+  "geometry": {"type": "Point", "coordinates": [-1.0956125, 51.82335132]},
+  "properties": {
+    "name": "Moat",
+    "building": "yes",
+    "ele": 95.99,
+    "how": "Drawn where the laser survey is flat and lowest, because the water isn't on OpenStreetMap.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Landscape",
+    "description": "The ditch that guards the gatehouse on three sides.",
+    "view": {"center": [-1.095296, 51.823326], "zoom": 19, "pitch": 60, "bearing": -108},
+    "photos": ["commons-106573868", "commons-106567995"]
+  },
+  "model": {"file": "moat.scad", "turn": 148.32}
+}
