@@ -20,6 +20,7 @@ import {
 import { tagId, tagName } from './tags.js';
 import { elevFlat, elevGrid } from './terrain.js';
 import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
+import { shade, DARK } from './streets.js';
 import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { EVERY, addPlaces, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
@@ -369,8 +370,8 @@ function lay(slug) {
     paint = { 'raster-fade-duration': 0 };
   map.addSource('under', { ...picture, minzoom: UNDER, maxzoom: UNDER });
   map.addSource('ground', { ...picture, minzoom: phone ? COUNTRY : COUNTRY + 1, maxzoom: 19 });
-  map.addLayer({ id: 'under', type: 'raster', source: 'under', paint }, 'roads'); // seen until sharper ground is ready
-  map.addLayer({ id: 'ground', type: 'raster', source: 'ground', paint }, 'roads');
+  map.addLayer({ id: 'under', type: 'raster', source: 'under', paint }, 'water'); // seen until sharper ground is ready
+  map.addLayer({ id: 'ground', type: 'raster', source: 'ground', paint }, 'water');
   const before = hills;
   hills = `hills-${slug}`;
   if (before !== hills) {
@@ -420,10 +421,50 @@ const failed = (e) => {
 // The dots, roads and towns only show from further out than a place opens, or everywhere on the map of them all.
 function upTo() {
   if (S.all) showUpTo();
-  else if (D) showUpTo(Math.min(OUT, D.view.zoom - 1.2));
+  else if (D) showUpTo((view.top = Math.min(OUT, D.view.zoom - 1.2)));
+  if (S.all) {
+    view.top = 24;
+    shade(map, 0);
+  } else if (D) dusk();
   // The ground of the last place stays on the map of them all, and gives way to the streets there as the picture of the country does
   const seen = S.all ? ['interpolate', ['linear'], ['zoom'], 10.5, 1, OUT, 0] : 1;
   for (const id of ['under', 'ground']) if (map.getLayer(id)) map.setPaintProperty(id, 'raster-opacity', seen);
+}
+// Makes the country round a place as dark as the place's own ground, which comes from other pictures, so that one can run into the
+// other. It compares the two over one tile.
+const DUSK = 10; // the zoom of the tile
+async function dusk() {
+  const slug = PLACE,
+    [x, y] = ((at) => [at.x, at.y])(ml.MercatorCoordinate.fromLngLat(D.view.center)).map((v) => Math.floor(v * 2 ** DUSK)),
+    parts = 2 ** (DUSK - COUNTRY), // tiles along the side of one of the country's
+    pixels = (picture, left = 0, top = 0, share = 1) => {
+      const g = new OffscreenCanvas(64, 64).getContext('2d'),
+        side = picture?.width / share;
+      if (picture) g.drawImage(picture, left * side, top * side, side, side, 0, 0, 64, 64);
+      return g.getImageData(0, 0, 64, 64).data;
+    };
+  try {
+    const [ground, country] = await Promise.all([
+        groundTile(DUSK, x, y, 'summer'),
+        nationTile(COUNTRY, Math.floor(x / parts), Math.floor(y / parts)),
+      ]),
+      own = pixels(ground),
+      all = pixels(country, x % parts, y % parts, parts);
+    let light = 0,
+      wanted = 0,
+      n = 0;
+    for (let i = 0; i < own.length; i += 4) {
+      if (own[i + 3] < 250 || all[i + 2] > all[i + 1]) continue; // it has none there, or that is the sea
+      wanted += own[i + 1];
+      light += all[i + 1];
+      n++;
+    }
+    const dark = parseInt(DARK.slice(3, 5), 16);
+    if (S.all || slug !== PLACE) return; // somebody has gone elsewhere since
+    shade(map, n && Math.min(0.7, Math.max(0, (light - wanted) / (light - dark * n))));
+  } catch (e) {
+    console.log(e); // it is only paler
+  }
 }
 // The places around the one that is open, which are under everything else in its panel. The Worker puts them in the page of each place,
 // so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
