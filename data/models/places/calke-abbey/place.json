@@ -44,6 +44,7 @@
   ],
   "planting": [
     {"osm": ["w1588367290"], "within": 16, "plant": "common-lime", "taller_than": 8},
+    {"osm": ["w9227379", "w9227097"], "within": 12, "plant": "horse-chestnut", "taller_than": 5},
     {"osm": ["w25786862", "w334311449", "w171689848"], "plant": "yew", "taller_than": 5}
   ],
   "walks": [

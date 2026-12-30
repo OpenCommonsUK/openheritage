@@ -95,7 +95,7 @@ TRELLIS = [
   [0.04, [[-6.8, 3.2], [-6.1, 0.2], [-3.4, -2.1], [-1.2, -2.9]]],
 ];
 
-material("hedge") for (h = HEDGES) difference() {
+material("yew-hedge") for (h = HEDGES) difference() {
   union() {
     translate([0, 0, -0.4]) linear_extrude(HIGH + 0.28) polygon(h[0]);
     translate([0, 0, HIGH - 0.13]) linear_extrude(0.13) offset(delta = -0.12) polygon(h[0]);

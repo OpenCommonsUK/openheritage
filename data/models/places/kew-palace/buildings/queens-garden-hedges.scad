@@ -47,12 +47,12 @@ FRONT_GROUND = 1.05;  // the ground in front of the palace is higher
 // A hedge along a line of points
 module along(line, wide) for (i = [0 : len(line) - 2]) hull() for (p = [line[i], line[i + 1]]) translate(p) circle(d = wide, $fn = 8);
 
-part("box") material("hedge") translate([0, 0, -0.3]) linear_extrude(BOX + 0.3) {
+part("box") material("box-hedge") translate([0, 0, -0.3]) linear_extrude(BOX + 0.3) {
   for (b = BEDS) difference() { polygon(b); offset(delta = -BOX_WIDE) polygon(b); }
   for (l = LINES) along(l, BOX_WIDE);
 }
+part("tall-hedges") material("yew-hedge") translate([0, 0, -0.4]) linear_extrude(TALL + 0.4) for (l = [ROUND, WEST, EAST]) along(l, TALL_WIDE);
 part("tall-hedges") material("hedge") {
-  translate([0, 0, -0.4]) linear_extrude(TALL + 0.4) for (l = [ROUND, WEST, EAST]) along(l, TALL_WIDE);
   translate([0, 0, -0.4]) linear_extrude(2.45) { along(OUTER, 1); along(SOUTH, 1.1); }
   box([15, -22.1, -0.4], [16.4, -21, 2.35]);
   // The leafy archway that leads to the armillary sphere. The laser didn't see its top, so its height is from a photograph.
@@ -72,14 +72,14 @@ part("hornbeam-walk") for (row = ROWS) {
   away = row[1] - row[0];
   material("dark-timber") for (i = [0 : 10]) translate(row[0] + away * (i + 0.5) / 11) translate([0, 0, -0.4]) cylinder(d1 = 0.24, d2 = 0.17, h = STILTS[0] + 0.9, $fn = 9);
 }
-part("front-beds") material("hedge") translate([0, 0, FRONT_GROUND - 0.3]) linear_extrude(0.85) for (b = FRONT) difference() { polygon(b); offset(delta = -BOX_WIDE) polygon(b); }
+part("front-beds") material("box-hedge") translate([0, 0, FRONT_GROUND - 0.3]) linear_extrude(0.85) for (b = FRONT) difference() { polygon(b); offset(delta = -BOX_WIDE) polygon(b); }
 // A yew clipped into a spiral stands in the middle of each bed in front of the palace, as photographs show
-part("front-beds") for (c = [[-6.95, -53.1], [6.93, -53.45]]) translate([c[0], c[1], FRONT_GROUND]) material("hedge")
+part("front-beds") for (c = [[-6.95, -53.1], [6.93, -53.45]]) translate([c[0], c[1], FRONT_GROUND]) material("yew-hedge")
   for (i = [0 : 7]) translate([0, 0, 0.1 + i * 0.3]) rotate([4, 0, i * 45]) cylinder(r1 = 0.85 - i * 0.095, r2 = 0.72 - i * 0.095, h = 0.26, $fn = 10);
 
 // Low box along the outer sides of the sunken garden's floor, with clipped balls where the paths cross
 SUNKEN = -0.33;
-part("sunken-box") translate([-1.3, -34.55, SUNKEN]) material("hedge") {
+part("sunken-box") translate([-1.3, -34.55, SUNKEN]) material("box-hedge") {
   for (x = [-23.08, -16.45], y = [[17.2, 29.2], [31.6, 43.5]]) box([x - 0.19, y[0], -0.2], [x + 0.19, y[1], 0.62]);
   for (x = [-20.9, -18.45], y = [29.2, 31.7]) translate([x, y, 0.42]) sphere(0.38, $fn = 16);
   for (x = [-23.35, -16.15], y = [28.8, 32.1]) translate([x, y, 0.85]) sphere(0.36, $fn = 16);

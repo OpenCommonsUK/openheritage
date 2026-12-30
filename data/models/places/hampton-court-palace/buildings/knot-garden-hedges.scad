@@ -33,12 +33,14 @@ BEDS = [
   [false, [[8.08, -8.58], [5.97, -8.58], [5.97, -7.49], [6.55, -7.29], [7.01, -6.96], [7.34, -6.5], [7.54, -5.92], [8.08, -5.92]]],
 ];
 
-material("hedge") {
+material("yew-hedge") {
   translate([0, 0, -0.3]) linear_extrude(TALL + 0.3) difference() {
     offset(delta = 0.35) polygon(EDGE);
     offset(delta = -0.35) polygon(EDGE);
     translate([-7.4, -10.5]) square([1.2, 1.5]);       // the way in
   }
+}
+material("box-hedge") {
   for (b = BEDS) translate([0, 0, -0.2]) linear_extrude((b[0] ? LOW + 0.1 : LOW) + 0.2) difference() {
     polygon(b[1]);
     offset(delta = -WIDE) polygon(b[1]);
@@ -49,7 +51,7 @@ material("long-grass") for (b = BEDS) translate([0, 0, -0.2]) linear_extrude(LOW
   offset(delta = -WIDE - 0.04) polygon(b[1]);
   offset(delta = -WIDE - 0.26) polygon(b[1]);
 }
-material("hedge") for (b = BEDS) if (b[0]) translate([0, 0, -0.2]) linear_extrude(LOW + 0.2) difference() {
+material("box-hedge") for (b = BEDS) if (b[0]) translate([0, 0, -0.2]) linear_extrude(LOW + 0.2) difference() {
   offset(delta = -WIDE - 0.5) polygon(b[1]);
   offset(delta = -WIDE - 0.68) polygon(b[1]);
 }

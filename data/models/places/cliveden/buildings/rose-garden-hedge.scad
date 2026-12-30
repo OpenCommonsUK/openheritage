@@ -10,7 +10,7 @@ WEST = [[-19.2, -14], [-20.5, -11.5], [-21.2, -8.5], [-22, -5], [-22.2, -1], [-2
 NORTH_WEST = [[-21.8, 5.4], [-21.2, 7.5], [-20.4, 9.5], [-19, 11.4]];
 
 module hedge(line) for (i = [0 : len(line) - 2]) hull() for (p = [line[i], line[i + 1]]) translate([p[0], p[1], -0.4]) { cylinder(d = THICK, h = HIGH + 0.3, $fn = 12); cylinder(d = THICK - 0.16, h = HIGH + 0.4, $fn = 12); }
-material("hedge") {
+material("yew-hedge") {
   for (line = [EAST, NORTH_EAST, WEST, NORTH_WEST]) hedge(line);
   // A niche for a statue, cut higher than the rest. Where it stands along the hedge is a guess.
   translate([23.9, -2, 0]) { box([0, -1.9, -0.4], [0.9, 1.9, 2.65]); for (y = [-1.9, 1]) box([-0.95, y, -0.4], [0.9, y + 0.9, 2.75]); }

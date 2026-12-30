@@ -119,7 +119,7 @@ module yew(r, cone, heights, n) {
     [wide * cos(turn), wide * sin(turn), rings[k][1] + (k == 0 ? 0 : 0.1 * uneven(k, a, n))]], [[0, 0, rings[0][1] + (cone ? 0 : 0.3)], [0, 0, heights[0]]]);
   foot = len(points) - 2;
   at = function (k, a) k * SIDES + (a + SIDES) % SIDES;
-  material("hedge") polyhedron(points, concat(
+  material("yew-hedge") polyhedron(points, concat(
     [for (a = [0 : SIDES - 1]) [foot, at(0, a), at(0, a + 1)]],
     [for (k = [0 : last - 1], a = [0 : SIDES - 1]) let (o = k % 2) each [[at(k, a), at(k + 1, a - 1 + o), at(k + 1, a + o)], [at(k, a), at(k + 1, a + o), at(k, a + 1)]]],
     [for (a = [0 : SIDES - 1]) [foot + 1, at(last, a + 1), at(last, a)]]));
