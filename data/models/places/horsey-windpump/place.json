@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [645700, 322100],
+  "extent": [645470, 321980, 645830, 322340],
+  "core": [645470, 321980, 645830, 322340],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "brick", "roof": "roof_tiles"},
+  "view": {"center": [1.63901, 52.7411], "zoom": 18.95, "pitch": 77, "bearing": 160},
+  "laser": {"survey": 2022, "flights": [2021, 2018]},
+  "sentinel": {
+    "spring": "S2B_31UDU_20230526_0_L2A",
+    "summer": "S2B_31UDU_20240729_0_L2A",
+    "autumn": "S2B_31UDU_20241024_0_L2A",
+    "winter": "S2A_31UDU_20240126_0_L2A"
+  },
+  "water": ["w328023460", "w328025190", "w328018279", "w328018267", "w328018269", "w328025211"],
+  "jumps": "The marshes and drained fields round the windpump really are at about sea level or below it, as the laser survey shows. The sea itself is 2 kilometres away, behind the dunes, and the only open water is Horsey Mere, its staithe and the dykes.",
+  "guide": ["windpump", "staithe", "pump-house", "tea-room", "staithe-banks", "horsey-mere"]
+}

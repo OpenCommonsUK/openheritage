@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pump-house",
+  "geometry": {"type": "Point", "coordinates": [1.63882413, 52.74108128]},
+  "properties": {
+    "name": "Pump house",
+    "osm": "w352651908",
+    "building": "service",
+    "ele": 0.82,
+    "how": "Heights from the laser survey, with the walls widened to match [the north side](commons-165019712) and [the view from the south](commons-104152719). The [new pumping station built beside the mill in 2025-26](https://www.nationaltrust.org.uk/visit/norfolk/horsey-windpump/a-new-pumping-station-for-horsey) is *not drawn*, because no open photograph or survey shows it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess", "note": "The survey block is too small, so the walls and the lean-to are judged from photographs."},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Level boards, a corrugated sheet roof with moss, grey bargeboards, sign, door and mast follow [the north side](commons-165019712) and [other views](commons-122200199). The places of the moss patches are a guess, and the back of the shed is plain."
+      }
+    },
+    "description": "The black boarded shed of the electric pumping station, across the head of the water from the windpump.",
+    "group": "Buildings",
+    "photos": ["commons-165019712", "commons-104152719", "commons-170543006"]
+  },
+  "model": {
+    "file": "pump-house.scad",
+    "turn": 18.35,
+    "parts": [
+      {"id": "shed", "name": "Pump house"},
+      {
+        "id": "fence",
+        "name": "Fence",
+        "evidence": {
+          "position": {"basis": "guess"},
+          "heights": {"basis": "guess"},
+          "details": {
+            "basis": "photographs",
+            "sources": ["wikimedia-commons"],
+            "note": "Broad black boards as in [this view](commons-122200199), and closed boarding along the head of the water as [seen from the north](commons-165019712). Its line is judged by eye."
+          }
+        }
+      }
+    ]
+  }
+}
