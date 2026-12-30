@@ -35,6 +35,8 @@ void main(){
   if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
   if(abs(vMat-GRASS)<.5){ float w=n1(vP.xy*.09)*.5+n1(vP.xy*.4+7.)*.3+n1(vP.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
   vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s)+uSunCol*.24*l*l*(1.-abs(n.z)); c*=L; float a=1.;
+  float snow=isG>.5||pane||abs(vMat-WATER)<.5||abs(vMat-POND)<.5?0.:tuft?uSnow*(.6+.2*uDeepSnow)*smoothstep(.1,.8,vUv.y):abs(vMat-GRASS)<.5?uSnow*.9:snowOn(normalize(mix(vN*(gl_FrontFacing?1.:-1.),n,.35)+vec3(0.,0.,(l-.45)*.25)),vP);
+  if(snow>0.){ float w=snowDrift(vP.xy*.7+vP.z)*.6+snowDrift(vP.xy*3.1-vP.z)*.4; c=mix(c,snowLit(n,sh)*(.93+.08*w)*mix(1.,.86+.3*l,.7-.4*uDeepSnow),snow); }   // the tiles show faintly through it
   if(uInside>.5) c=pow(t.rgb,vec3(1.05))*vec3(1.02,1.,.97)*(.98+.16*n.z+.16*dot(n.xy,vec2(.8,.6)));   // lamps, not the sun
   if(pane){ vec3 r=reflect(-v,n); float f=.10+.75*pow(1.-max(dot(n,v),0.),4.); vec3 sky=mix(vec3(.42,.47,.42),vec3(.70,.80,.90),smoothstep(-.05,.35,r.z)); c=mix(c*.8,sky,f)+pow(max(dot(r,uSun),0.),90.)*.7*sh; }
   if(isG>.5){ float f=pow(1.-abs(dot(n,v)),3.); vec3 r=reflect(-v,n); float sp=pow(max(dot(r,uSun),0.),60.); float bar=smoothstep(.775,.9,l); c=mix(mix(vec3(.60,.70,.74),vec3(.86,.92,.95),f)*(.55+.5*d),c*1.1,bar)+sp*.8; a=mix(.46+.45*f,1.,bar); }
@@ -45,7 +47,7 @@ void main(){
 const SCAN = `precision highp float;
 ${GLSL}
 uniform sampler2D uPhoto; uniform float uHot; in vec3 vP; in vec2 vUv; out vec4 o;
-void main(){ vec3 c=texture(uPhoto,vUv).rgb; if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30); o=vec4(haze(c,vP),1.); }`;
+void main(){ vec3 c=texture(uPhoto,vUv).rgb; vec3 n=normalize(cross(dFdx(vP),dFdy(vP))); if(dot(n,uEye-vP)<0.) n=-n; c=mix(c,snowLit(n,1.),snowOn(n,vP)); if(uHot>.5) c=mix(c,vec3(.93,1.,.40),.30); o=vec4(haze(c,vP),1.); }`;
 async function photograph(name) {
   const r = await fetch(file(name));
   if (!r.ok) throw new Error(`${name} ${r.status}`);

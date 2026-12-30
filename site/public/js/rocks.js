@@ -60,6 +60,7 @@ void main(){
   float pale=smoothstep(.60,.76,n3(vP*9.+7.)*.75+n3(vP*31.)*.25)*fine*(1.-pool); c=mix(c,vec3(.72,.705,.67)*(.55+.6*dot(c,vec3(.333))),pale*mix(.30,.45,worn));  // lichen
   float l=max(dot(n,uSun),0.), s=.5+.5*n.z; vec3 L=uSunCol*l*.86*mix(shade(),.8,far)*(.55+.45*ao)+uSky*(.46+.34*s)*ao+uSunCol*.10*(.5+.5*dot(n,normalize(vec3(-uSun.xy,.4))))*ao;  // the last is light thrown back by the ground
   c=c*L*1.12; if(pool>0.){ vec3 v=normalize(uEye-vP); c+=pool*uSky*(.06+.75*pow(1.-max(v.z,0.),4.))*ao; }
+  c=mix(c,snowLit(n,shade())*(.6+.4*ao),snowOn(n,vP)*(1.-pool));
   o=vec4(haze(c,vP),1.);
 }`;
 

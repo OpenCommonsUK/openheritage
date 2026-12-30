@@ -69,7 +69,8 @@ void main(){
   // Grass is tufted, and hangs over the rock below it with a line of shade. Soft rock with no grass on it goes on as it is
   float green=smoothstep(-.02,.05,vE.g-vE.r); rock=mix(rock,1.,soft*(1.-green)*smoothstep(.12,.45,vC.a));
   float tuft=n3(vP*vec3(1.7,1.7,1.1))*.6+n3(vP*5.5)*.4; vec3 grass=vE*(.72+.5*tuft)*mix(1.,.72,smoothstep(.12,.32,bare)*near);
-  o=vec4(haze(mix(grass,c,rock),vP),1.);
+  float snow=snowOn(normalize(mix(n,t,.5)),vP); grass=mix(grass,snowLit(n,1.)*(.8+.2*tuft),max(snow,uSnow*.85*smoothstep(0.,.35,n.z)));
+  o=vec4(haze(mix(grass,mix(c,snowLit(n,1.),snow),rock),vP),1.);
 }`;
 
 export async function loadCliffs() {

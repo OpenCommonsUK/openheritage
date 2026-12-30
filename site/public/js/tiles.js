@@ -66,7 +66,7 @@ export function startNation() {
   nation = hire('ground', { frame: { origin: [0, 0] }, folder: `${location.origin}/img/country/*`, packs: PACKS });
   return nation.started;
 }
-export const nationTile = (z, x, y, signal) => nation.ask({ tile: [z, x, y] }, signal);
+export const nationTile = (z, x, y, season, signal) => nation.ask({ tile: [z, x, y, season] }, signal);
 
 let painters = [],
   surveyor;

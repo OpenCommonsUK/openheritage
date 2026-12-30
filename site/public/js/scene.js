@@ -211,6 +211,11 @@ export const seasonFade = (t) => {
   U.uMix.value = t;
   map?.triggerRepaint();
 };
+export const snowFade = (t) => {
+  U.uSnow.value = t;
+  map?.triggerRepaint();
+};
+export const deepSnow = (is) => (U.uDeepSnow.value = +is);
 export const seasonFrom = (a, b) => {
   U.uS0.value = a;
   U.uS1.value = b;

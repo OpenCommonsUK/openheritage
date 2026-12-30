@@ -1,6 +1,6 @@
 // The ground picture: our own tiles, tinted for the season with colour changes measured from four real satellite scenes.
 // It takes long enough to make one that the map would stutter, so it is done in tile-worker.js.
-import { F, toGrid } from './flat.js';
+import { F, toFlat, toGrid } from './flat.js';
 let have, ext, file, keep, streets;
 const cache = new Map(),
   tints = {};
@@ -121,6 +121,55 @@ async function bitmap(name) {
   const r = await fetch(file(name));
   if (!r.ok) throw new Error(`${name} ${r.status}`);
   return createImageBitmap(await r.blob());
+}
+// Snow is asked for as if it were a season. How much shows through it: roads and paths, and the light and dark of everything else.
+const SNOW = { snow: { roads: 0.5, rest: 0.13 }, 'deep-snow': { roads: 0.3, rest: 0.06 } },
+  LIT = [237, 241, 247], // the same two colours as in light.js
+  SHADE = [146, 163, 188],
+  WOOD = [70, 66, 62], // and what stands dark between them
+  ROAD = [128, 131, 136];
+// Each place's picture has its own brightness, so what counts as sunlit is measured, once, in the middle of the place.
+let sunlit;
+const COUNTRYWIDE = 95; // and what it is in the picture of the country
+const lightOf = (d, i) => 0.3 * d[i] + 0.55 * d[i + 1] + 0.15 * d[i + 2];
+async function sunny() {
+  if (!ext) return COUNTRYWIDE;
+  const im = await get(middle()),
+    n = 128,
+    g = canvas(n);
+  g.drawImage(im, 0, 0, n, n);
+  const d = g.getImageData(0, 0, n, n).data,
+    all = [];
+  for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 12 && !isWater(d, i)) all.push(lightOf(d, i));
+  all.sort((a, b) => a - b);
+  return all.length ? all[Math.floor(all.length * 0.7)] : 100;
+}
+function middle() {
+  const z = 14,
+    [u, v] = toFlat((ext[0] + ext[2]) / 2, (ext[1] + ext[3]) / 2);
+  return source(z, Math.floor((F.mx + u * F.scale) * 2 ** z), Math.floor((F.my - v * F.scale) * 2 ** z)).k;
+}
+const isWater = (d, i) => d[i + 2] > d[i + 1] && d[i + 2] > d[i] * 1.1; // what is bluest
+// Covers a picture with snow: white where the sun was on it, and blue where a shadow was.
+function snowed(d, { roads, rest }, bright, soft) {
+  const step = (a, b, v) => {
+    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+  for (let i = 0; i < d.length; i += 4) {
+    if (isWater(d, i)) continue;
+    const light = lightOf(d, i) / bright,
+      top = Math.max(d[i], d[i + 1], d[i + 2]),
+      grey = soft * step(0.17, 0.09, (top - Math.min(d[i], d[i + 1], d[i + 2])) / (top + 1)),
+      sun = step(0.34, 0.92, light),
+      bare = 1 - step(0.1, 0.42, light);
+    for (let k = 0; k < 3; k++) {
+      let c = SHADE[k] + (LIT[k] - SHADE[k]) * sun;
+      c += (WOOD[k] - c) * bare * (1 - rest);
+      c += (ROAD[k] * (0.6 + 0.5 * sun) - c) * grey * roads;
+      d[i + k] = c * (1 - rest) + Math.min(255, light * LIT[k]) * rest;
+    }
+  }
 }
 async function tint(season) {
   return (tints[season] ||= Promise.all(['wide', 'near', 'floor'].map((k) => bitmap(`season/${season}_${k}.png`))));
@@ -338,8 +387,16 @@ async function wholeTile(z, x, y, season, look) {
   g.drawImage(im, (s.ox + s.fx) * T, (s.oy + s.fy) * T, w, w, 0, 0, px, px);
   look?.(g.canvas);
   if (streets && z >= 16) pave(g, px, z, x, y);
-  if (z < 8) {
-    if (!s.dz) mend(g, px, (dx, dy) => have.has(`${z}/${x + dx}_${y + dy}`));
+  const snow = SNOW[season];
+  if (snow) {
+    sunlit ??= await sunny();
+    const D = g.getImageData(0, 0, px, px);
+    snowed(D.data, snow, sunlit, z > 14 ? 1 : 0.4);
+    if (z >= 16) grained(D.data, px, z, 0.22);
+    g.putImageData(D, 0, 0);
+  }
+  if (z < 8 || snow) {
+    if (z < 8 && !s.dz) mend(g, px, (dx, dy) => have.has(`${z}/${x + dx}_${y + dy}`));
     return g.canvas.transferToImageBitmap();
   }
   const [wd, nr, fl] = await tint(season),
@@ -386,7 +443,7 @@ async function wholeTile(z, x, y, season, look) {
       R += (mean - R) * grey;
       G += (mean - G) * grey;
       B += (mean - B) * grey;
-      if (smooth) smooth[i >> 2] = d[i + 2] > d[i + 1] && d[i + 2] > d[i] * 1.1 ? 255 : grey * PAVED * 255; // what is bluest is water
+      if (smooth) smooth[i >> 2] = isWater(d, i) ? 255 : grey * PAVED * 255; // what is bluest is water
     }
     const a = d[i] * R,
       b = d[i + 1] * G,
@@ -396,19 +453,19 @@ async function wholeTile(z, x, y, season, look) {
     d[i + 1] = b * k;
     d[i + 2] = e * k;
   }
-  if (z >= 16) {
-    const m = px / (1 << Math.max(0, 18 - z)), // how many pixels one repeat of the grain covers, always a power of two
-      f = grainAt(m),
-      mix = softLight(z >= 18 ? 0.62 : z === 17 ? 0.5 : 0.3);
-    for (let j = 0, i = 0; j < px; j++)
-      for (let c = 0; c < px; c++, i += 4) {
-        const t = ((j & (m - 1)) * m + (c & (m - 1))) * 4,
-          keep = 1 - smooth[i >> 2] / 255; // tarmac, paving and water have no blades of grass in them
-        d[i] += (mix[(f[t] << 8) | d[i]] - d[i]) * keep;
-        d[i + 1] += (mix[(f[t + 1] << 8) | d[i + 1]] - d[i + 1]) * keep;
-        d[i + 2] += (mix[(f[t + 2] << 8) | d[i + 2]] - d[i + 2]) * keep;
-      }
-  }
+  if (z >= 16) grained(d, px, z, z >= 18 ? 0.62 : z === 17 ? 0.5 : 0.3, smooth);
   g.putImageData(D, 0, 0);
   return g.canvas.transferToImageBitmap();
+}
+// Lays the fine grain over a picture. `smooth` is how much less of it each pixel has.
+function grained(d, px, z, much, smooth) {
+  const m = px / (1 << Math.max(0, 18 - z)), // how many pixels one repeat of the grain covers, always a power of two
+    f = grainAt(m),
+    mix = softLight(much);
+  for (let j = 0, i = 0; j < px; j++)
+    for (let c = 0; c < px; c++, i += 4) {
+      const t = ((j & (m - 1)) * m + (c & (m - 1))) * 4,
+        keep = smooth ? 1 - smooth[i >> 2] / 255 : 1; // tarmac, paving and water have no blades of grass in them
+      for (let k = 0; k < 3; k++) d[i + k] += (mix[(f[t + k] << 8) | d[i + k]] - d[i + k]) * keep;
+    }
 }
