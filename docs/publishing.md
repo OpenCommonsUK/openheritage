@@ -69,6 +69,16 @@ To take one down, remove its line and merge that. The picture stays at its addre
 
 Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. [`photos`](../AGENTS.md#choose-photographs) puts the ones in this list there first. They are at the same address already, so nothing has to be downloaded again.
 
+## Photographs for whoever draws a place
+
+`files.openheritage.uk/place/<slug>/photo/` can hold many more photographs of a place than its page shows. They were chosen by a program, nobody has looked at them, and they are for drawing from. `photos.csv` there lists them all, with addresses, credits and licences, and `shown` says which ones are on the page. Pages only show what `data/photos.csv` or the place's own `photos.csv` lists, so these stay off them.
+
+There are too many for a pull request to list. To add some, you need write access:
+
+1. Make a table with the columns of `data/photos.csv` without `commit`, and `rank`, a whole number that is lowest for the best. Put each picture in a folder, as `<id>`.
+2. On a branch that is pushed, run `python3 -m pipeline for-agents --send <folder> <table>`. It makes small copies, leaves them on GitHub in a commit that no branch has, and says which. Send no more than about 2,000 at once.
+3. Run the [Photographs for agents workflow](../../../actions/workflows/for-agents.yml) with that commit. It never replaces a picture, and it stops before it copies anything if a line has a place that we don't have or a licence that we can't use.
+
 ## The contributors
 
 `openheritage.uk/contributors` ranks people by the places they added, then by their changes, and the same address with `.json` after it has the data. Nobody keeps it by hand. [pipeline/contributors.py](../pipeline/contributors.py) works it out from the start whenever the lists are sent, which is after each merge that publishes something and once a day:

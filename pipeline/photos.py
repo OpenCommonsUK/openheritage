@@ -2,7 +2,7 @@
 
 The ones that openheritage.uk has already come first, because there are copies of them, which take no time to fetch. It has two
 sets. data/photos.csv lists those that the pages show, and somebody has looked at each. The other is for whoever draws a place.
-It has those and up to about 60 more, chosen by a program, and its lists are at files.openheritage.uk/agents/<place>/photos.csv.
+It has those and up to about 60 more, chosen by a program. files.openheritage.uk/place/<place>/photo/photos.csv lists them.
 A place with enough of those needs no others.
 
 Wikimedia lets nobody fetch more than a few pictures a minute, so the others are chosen first, from what is known about each
@@ -43,7 +43,8 @@ SAME_SPOT = 10  # metres
 
 QLEVER = "https://qlever.dev/api/wikimedia-commons"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
-STOCK = "https://files.openheritage.uk/agents/{}/{}"  # our set for whoever draws a place
+FILES = "https://files.openheritage.uk"
+STOCK = FILES + "/place/{}/photo/photos.csv"  # all that we have of a place, for whoever draws it
 AGENT = "openheritage-photos/1.0 (https://openheritage.uk)"  # Wikimedia is stricter with a program that gives no contact
 CUT_OFF = (urllib.error.URLError, TimeoutError, ConnectionError)
 LONGEST_WAIT = 300  # seconds
@@ -137,7 +138,7 @@ def choose(place, without=(), most=None):
 def _stock(slug):
     """What the set for agents has of a place, or nothing if it isn't in it yet."""
     try:
-        request = urllib.request.Request(STOCK.format(slug, "photos.csv"), headers={"User-Agent": AGENT})
+        request = urllib.request.Request(STOCK.format(slug), headers={"User-Agent": AGENT})
         with urllib.request.urlopen(request, timeout=60) as answer:
             return list(csv.DictReader(io.StringIO(answer.read().decode())))
     except urllib.error.HTTPError as error:

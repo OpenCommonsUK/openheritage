@@ -410,7 +410,7 @@ python3 -m pipeline photos mousa-broch --without commons-56617018   # takes one 
 A place needs only its `place.json` for this. **Ours come first.** openheritage.uk has photographs of most places already, and `landscape` gets them from there at once. There are two sets:
 
 - **Those that the pages show**, up to five of each place, which [data/photos.csv](data/photos.csv) lists. Somebody has looked at them.
-- **Those for you to draw from**: the same ones and up to about 60 more, from as many sides as there are. A program chose them, so some show nothing useful. `https://files.openheritage.uk/agents/<place>/photos.csv` lists them, with their addresses, credits and licences. It has fewer places so far, and is growing.
+- **Those for you to draw from**: the same ones and up to about 60 more, from as many sides as there are. A program chose them, so some show nothing useful. `https://files.openheritage.uk/place/<place>/photo/photos.csv` lists both sets, with addresses, credits and licences, and `shown` says yes for the first. It has fewer places so far, and is growing.
 
 `photos` lists all that we have of the place. If that is 12 or more, it asks nobody else, and those should be all you need. If not, it searches Wikimedia Commons for what is still missing. It then gives a place 12 photographs, or 40 if very many people have photographed it. More are welcome wherever there are good ones: set `"photos": {"most": 60}` in `place.json`, and run it again.
 
