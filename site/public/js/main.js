@@ -22,7 +22,7 @@ import { elevFlat, elevGrid } from './terrain.js';
 import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile, COUNTRY, UNDER } from './tiles.js';
 import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
-import { EVERY, addPlaces, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
+import { EVERY, addPlaces, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
 import { addGrades, addresses, chosen, ending, howFar, inShort, links, onMapOf, parts, tabbed } from './guide.js';
 
@@ -414,6 +414,32 @@ function upTo() {
   if (S.all) showUpTo();
   else if (D) showUpTo(Math.min(OUT, D.view.zoom - 1.2));
 }
+// The places around the one that is open, which are under everything else in its panel. The Worker puts them in the page of each place,
+// so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
+let around = null; // the place whose they are to be
+async function nearby(id) {
+  const box = $('nearby');
+  around = id;
+  box.hidden = !id || box.dataset.of !== id || !box.children.length;
+  if (!id || box.dataset.of === id) return;
+  try {
+    const answer = await fetch(homeOf(id));
+    if (!answer.ok) throw new Error(`${id} ${answer.status}`);
+    const page = new DOMParser().parseFromString(await answer.text(), 'text/html');
+    if (around !== id) return; // another place has been opened since
+    box.replaceChildren(...[...page.getElementById('nearby').childNodes].map((n) => document.importNode(n, true)));
+    box.dataset.of = id;
+    box.hidden = !box.children.length;
+  } catch (e) {
+    console.log(e); // the rest of the panel is there without it
+  }
+}
+$('nearby').onclick = (e) => {
+  const id = e.target.closest('[data-place]')?.dataset.place; // the others have no model, and a page with no map
+  if (!id || !live()) return;
+  S.top = 0; // it is a different page, so it starts at the top
+  openPlace(e, id);
+};
 // The Worker puts them in the page of the place that it is asked for.
 function tagsOf(place) {
   const tags = (place?.tags || []).map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) }));
@@ -456,6 +482,7 @@ function enter(id, address = true) {
   $('main-content').scrollTop = 0;
   for (const id of ['names', 'websites']) $(id).hidden = true;
   tagsOf(it);
+  nearby(id);
   $('lists').replaceChildren();
   $('name').textContent = it?.name || '';
   $('lead').textContent = it?.description || '';
@@ -481,6 +508,7 @@ async function everywhere(address = true) {
     if (address) history.pushState(null, '', EVERY);
   }
   wanted = null;
+  nearby(null);
   at = spot();
   shown = thing();
   $('home').hidden = $('detail').hidden = $('tools').hidden = $('hint').hidden = true;
@@ -1002,8 +1030,10 @@ function visit(q, title, replace = false) {
   at = spot();
   shown = thing();
   freshen();
+  const itself = slug && itselfAt(PLACE, slug);
+  nearby(itself || (q ? null : PLACE));
   document.querySelector('link[type="application/json"]')?.setAttribute('href', `${hasData(slug) ? path : HOME}.json`);
-  document.title = `${slug && itselfAt(PLACE, slug) ? title : `${title ? title + ', ' : ''}${D.name}`} - OpenHeritage`;
+  document.title = `${itself ? title : `${title ? title + ', ' : ''}${D.name}`} - OpenHeritage`;
 }
 // Shows what the address says.
 function follows(focus) {

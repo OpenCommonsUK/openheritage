@@ -39,7 +39,7 @@ Most people will want an AI agent for this. Give it this, with the name of the p
 
 It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it. A very small place took an agent about an hour and a half, much of it waiting for downloads. A castle or an estate takes far longer.
 
-When you begin, [say that you are making it](https://github.com/OpenCommonsUK/openheritage/issues/new?template=making.yml), so that nobody else starts the same place. [What's being made now](https://openheritage.uk/contribute#making) lists them all. An issue keeps the place for you until two weeks after your last news.
+When you begin, [say that you are making it](https://github.com/OpenCommonsUK/openheritage/issues/new?template=making.yml), so that nobody else starts the same place. [The open ones](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3Amaking) are the list of what is being made now. An issue keeps the place for you until two weeks after your last news.
 
 ## What we ask
 

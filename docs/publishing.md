@@ -81,13 +81,13 @@ It uses only names and pictures that GitHub shows everyone. The pictures are cop
 
 ## What is being made
 
-Whoever makes a place, maintainers too, opens one issue for it with [the form](../../../issues/new?template=making.yml). The [Making workflow](../../../actions/workflows/making.yml) reads those issues whenever one is opened, changed or closed, and once a day. It sends `making.json`, which the place's page and [the page about contributing](https://openheritage.uk/contribute#making) use. [pipeline/making.py](../pipeline/making.py) has the rules:
+Whoever makes a place, maintainers too, opens one issue for it with [the form](../../../issues/new?template=making.yml). [The open ones](../../../issues?q=is%3Aopen+label%3Amaking) are the only list of what is being made, and the site links to them. The [Making workflow](../../../actions/workflows/making.yml) looks at them whenever one is opened or changed, and once a day. [pipeline/making.py](../pipeline/making.py) has the rules:
 
 - **The labels `making` and `model`** come from the form. An issue opened without the form gets them if its title begins with "Making" and it is clear which place it is about.
 - **Two weeks with no news** closes it, with a comment that says why. A comment from a person counts as news. So does an open pull request that mentions the issue, from whoever opened it. An issue that a maintainer opened has no time limit, so close it if the place is given up.
 - **Merging** a pull request that says `Closes #` and the issue's number closes it.
 
-Anybody can open an issue, so the site shows only which place it is about, the date and a link. `python3 -m pipeline making` prints the list and changes nothing.
+`python3 -m pipeline making` prints what it would do and changes nothing.
 
 ## Undo a change
 
@@ -125,7 +125,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 - **`site/public/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it. Places that are drawn in the model of another, such as Tower Bridge in the Tower of London's, have one too.
 - **`site/public/img/country/`** holds the picture of the whole country, which is the map of all places and is under every one of them. `python3 -m pipeline nation` paints it, and nothing else changes it.
 - **`site/public/img/sites/`** holds the icons beside links to other websites: OpenCharities and OpenCompanies have their own, and `website.svg` is for a website whose owner has no logo in `logos/`.
-- **`site/public/img/share/`** can hold a picture for links to a place that are shared in messages and on social media, 1200 by 630 pixels, as `<slug>.jpg`. A place without one uses `openheritage.jpg`.
+- **Pictures for links that are shared** in messages and on social media are made by [pipeline/share.py](../pipeline/share.py) whenever the lists are sent, 1200 by 630 pixels. A place with a model shows its picture from `site/public/img/places/`, a place without one shows its first photograph, and a building or garden in a model shows its own first photograph. Who took a photograph is written on it. They go to `place/<slug>/share.jpg` and `place/<slug>/share/<name>.jpg` on files.openheritage.uk, and `share.json` lists them. A page without one shows its place's, a nation, organisation or tag shows one of its places', and anything else uses `site/public/img/share/openheritage.jpg`.
 - **Scripts and styles** are at an address with a version in it, such as `/v/3b9eb4646880/js/main.js`, which browsers keep for a year. [site/worker/version.mjs](../site/worker/version.mjs) makes the version from what is in the files, so it only changes when one of them does. Only the version that is live is there. A deploy takes a few seconds to reach all of Cloudflare, so a page can ask for a version that isn't there yet, or has gone. [site/public/reload.js](../site/public/reload.js) then loads the page again until the two match, so nobody gets some old files and some new ones.
 - **Safety headers**, such as the one that stops other sites from showing ours in a frame, are in `site/worker/index.js` and again in `site/public/_headers`, for the files that are served as they are. They turn off the camera, the microphone and the visitor's location. If the map ever needs one of those, change it in both.
 - **[site/public/llms.txt](../site/public/llms.txt)** tells AI assistants what is here. Change it when an address on [the page about the data](https://openheritage.uk/data) changes. `/.well-known/security.txt` comes from the Worker and lasts a year from the last deploy.
@@ -134,7 +134,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
 
 ```sh
-for list in places.geojson organisations.json plants.json contributors.json making.json; do
+for list in places.geojson organisations.json plants.json contributors.json; do
   curl -s --compressed "https://openheritage.uk/$list" -o "/tmp/$list"
   npx wrangler r2 object put --local "openheritage-builds/$list" --file "/tmp/$list"
 done

@@ -20,10 +20,21 @@ export const inScript = (value) => JSON.stringify(value).replaceAll('<', '\\u003
 export const FAVICON = '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />';
 
 // What shows where a link to the page is shared. They are 1200 by 630 pixels, and JPEG because not every app shows WebP.
-export const picture = (path = '/img/share/openheritage.jpg', alt = '3D model of Clumber Park and its chapel') =>
-  `<meta property="og:image" content="${SITE}${path}" /><meta property="og:image:width" content="1200" />` +
+export const picture = (url = `${SITE}/img/share/openheritage.jpg`, alt = '3D model of Clumber Park and its chapel') =>
+  `<meta property="og:image" content="${escaped(url)}" /><meta property="og:image:width" content="1200" />` +
   `<meta property="og:image:height" content="630" /><meta property="og:image:alt" content="${escaped(alt)}" />` +
   '<meta name="twitter:card" content="summary_large_image" />';
+
+// The first of these pages that has a picture of its own, or else the site's. A page is a place, or a thing in one, by the end of its
+// address, and its name goes with it. pipeline/share.py makes the pictures.
+export function shared(all, files, ...pages) {
+  const [page, name] = pages.find(([page]) => all?.shared[page]) || [];
+  if (!page) return picture();
+  const { version, credit } = all.shared[page];
+  const [slug, thing] = page.split('/');
+  const path = `/place/${slug}/share${thing ? `/${thing}` : ''}.jpg`;
+  return picture(`${files || SITE}${path}?v=${version}`, credit ? `${name}. ${credit}` : `3D model of ${name}`);
+}
 
 // Where a page is, and where its data is, if it has any. `shown` is its picture.
 export const about = (path, title, description, data, shown = picture()) =>

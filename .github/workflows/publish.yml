@@ -9,6 +9,7 @@ on:
       - data/**
       - pipeline/**
       - schemas/**
+      - site/public/img/places/** # the pictures for shared links are made from them
       - requirements*.txt
       - .github/workflows/publish.yml
       - .github/workflows/landscape.yml

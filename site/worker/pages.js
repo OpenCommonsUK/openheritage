@@ -5,9 +5,9 @@ import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, belongs, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
 import { LOGOS } from './logos.js';
-import { search } from './search.js';
+import { nearest, search } from './search.js';
 import { cropped } from './small-map.js';
-import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox, shared } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -34,29 +34,34 @@ const inOthers = (place) =>
 
 // A small picture of a place in a list: its model, or its first photo, whose credit is also on the place's own page. Some have neither.
 // `shown` says which places have a picture of their model, in `pictures`, and where the photos come from, in `files`.
-const thumbnail = (place, { pictures, files = '' }) => {
-  const pictured = pictures.has(place.id),
-    photo = !pictured && place.photos[0];
-  if (!photo && !pictured) return '';
-  const src = photo ? files + photoOf(place.id, `${photo.id}-small`) : `/img/places/${place.id}.webp`;
-  const credit = photo ? ` title="${escaped(`Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`)}"` : '';
+const pictureOf = (place, { pictures, files = '' }) => {
+  if (pictures.has(place.id)) return [`/img/places/${place.id}.webp`, ''];
+  const [photo] = place.photos;
+  if (!photo) return [];
+  const credit = `Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`;
+  return [files + photoOf(place.id, `${photo.id}-small`), ` title="${escaped(credit)}"`];
+};
+const thumbnail = (place, shown) => {
+  const [src, credit] = pictureOf(place, shown);
+  if (!src) return '';
   return `<a class="thumbnail" href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}${credit} tabindex="-1" aria-hidden="true"><img src="${src}" alt="" width="112" height="75" loading="lazy" /></a>`;
 };
 
 const NO_PICTURE = '<span class="thumbnail"></span>'; // keeps the names in line where other places in the list have one
 
 // `without` is what the whole page is about, so it isn't said again for each place. `aged` says how old each one is.
-const row = (place, picture, without, aged, miles) => {
+const row = (place, picture, without, aged, away) => {
   const names = inOthers(place);
   const where = [place.council, !['nation', 'both'].includes(without) && place.country].filter(Boolean).join(', ');
   const said = [
-    miles != null && far(miles),
+    away,
     aged && (place.period || UNDATED),
     where,
     !['organisation', 'both'].includes(without) && place.operator.join(', '),
   ];
+  const beside = (names && ` <span class="muted">${names}</span>`) + (place.modelled && without !== '3d' ? ` ${BADGE}` : '');
   return `<li>${picture}
-  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said)}${underDetails(place)}<p>${escaped(place.description)}</p></div>
+  ${entry(placeLink(place), place.description, said, belonging(place), beside)}
 </li>`;
 };
 // "On the Conwy Castle map" or "Part of Windsor Castle", which is said wherever a place is in a list. `attributes` are for the link.
@@ -65,14 +70,14 @@ const linkIn = ({ place: bigger, words }, attributes = ' data-no-prefetch') => {
   const [before, name, after] = words.map(escaped);
   return `${before}<a href="${placeUrl(bigger)}"${bigger.modelled ? attributes : ''}>${name}</a>${after}`;
 };
-// The same on a line of its own, under what else is said of the place.
-const underDetails = (place) => (belongs.has(place) ? `<p class="muted whole">${belonging(place)}</p>` : '');
-// What is said of each place in a list, on one line under its name.
-const underName = (said) => {
-  const spans = said.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`);
-  return spans.length ? `<p class="muted said">${spans.join('')}</p>` : '';
+// The words of anything in a list, in the one order that every list has: its name, what it is, the facts, and whose map it is on.
+// `name`, `whole` and what goes `beside` the name are HTML already.
+const entry = (name, description, facts, whole, beside = '') => {
+  const said = facts.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`).join('');
+  return `<div><b>${name}</b>${beside}${description && `<p>${escaped(description)}</p>`}${said && `<p class="muted said">${said}</p>`}${whole && `<p class="muted whole">${whole}</p>`}</div>`;
 };
 const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
+const closeBy = (miles) => (miles < 0.1 ? 'Under 0.1 miles' : far(miles));
 // `line` makes each line of the list from what is in it and its picture. A list with no pictures at all has no room for them.
 const withPictures = (some, pictures, line) => {
   const any = pictures.some(Boolean);
@@ -112,7 +117,7 @@ const models = (places, pictures) => `<ul class="modelled">
       .map(
         (p) => `<li>
       ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
-      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p>${underDetails(p)}</div>
+      ${entry(placeLink(p), p.description, [[p.council, p.country].filter(Boolean).join(', '), p.operator.join(', ')], belonging(p))}
     </li>`,
       )
       .join('\n    ')}
@@ -217,7 +222,7 @@ ${paged(modelled, url, shown, '3d')}`;
 const thingRow = ({ id, name, kind, date, former, description, place }, picture, miles) => {
   const said = [former && `${former}.`, description].filter(Boolean).join(' ') || (kind === 'walk' ? 'A walk, drawn on the map.' : '');
   return `<li>${picture}
-  <div><b><a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a></b><p class="muted said">${miles == null ? '' : `<span>${far(miles)}</span>`}<span>${linkIn({ place, words: onMapOf(place.name) })}</span>${date ? `<span>${escaped(date)}</span>` : ''}</p>${said && `<p>${escaped(said)}</p>`}</div>
+  ${entry(`<a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a>`, said, [miles != null && far(miles), date], linkIn({ place, words: onMapOf(place.name) }))}
 </li>`;
 };
 
@@ -255,7 +260,7 @@ export async function results(all, bar, url, shown) {
     .join(', ');
   const list = (some) =>
     withPictures(some, some.map(({ one }) => (one.place ? '' : thumbnail(one, shown))), ({ one, miles }, picture) =>
-      one.place ? thingRow(one, picture, miles) : row(one, picture, null, false, miles),
+      one.place ? thingRow(one, picture, miles) : row(one, picture, null, false, miles != null && far(miles)),
     );
   const main = `<h1>Search</h1>
 ${searchBox(FIND, query)}
@@ -403,6 +408,8 @@ export function group(all, bar, url, kind, id, shown) {
     .filter((o) => o.places.length)
     .sort((a, b) => b.places.length - a.places.length);
   const part = parts.find((o) => o.id === url.searchParams.get(other)); // anything else in the address is taken no notice of
+  // For links to this page: the first place with a model, or else with a photograph
+  const pictured = [...every].sort((a, b) => b.modelled - a.modelled).map((p) => [p.id, p.name]);
   const path = `/${kind}/${id}`;
   const showing = part?.places || every;
   const offered = { oldest: 'period', newest: 'period', '3d': 'modelled' }; // only where a place here has one
@@ -486,7 +493,7 @@ ${list}`
   return layout({
     title: `${name} - OpenHeritage`,
     description,
-    head: about(path, name, description, `${path}.json`),
+    head: about(path, name, description, `${path}.json`, shared(all, shown?.files, ...pictured)),
     bar,
     main,
   });
@@ -561,12 +568,6 @@ const mapOf = ({ name, at: [longitude, latitude], location_accuracy }) => {
 </div>`;
 };
 
-// `held` says who is making it, if anybody is. What they wrote isn't shown, because anybody can open an issue.
-const modelSoon = (place, held) =>
-  held
-    ? `Someone is making a 3D model of this place. ${link(held.issue_url, 'See the latest')}`
-    : `This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a>`;
-
 // What the list says about a place, as pairs of what it is and the HTML for it.
 function known(all, place) {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
@@ -603,8 +604,31 @@ export const onMap = (all, place) => ({
   facts: `<dl>${factList(known(all, place).filter(([name]) => ON_MAP.has(name)))}</dl>`,
 });
 
+// The places closest to one, for the panel of the map. There are none if nothing is near. `shown` is as for `thumbnail`.
+export const nearbyOnMap = (all, place, shown) => {
+  const some = nearest(all, place);
+  if (!some.length) return '';
+  const line = ({ one, miles }) => {
+    const [src, credit] = pictureOf(one, shown);
+    const picture = src ? `<img src="${src}" alt=""${credit} width="64" height="48" loading="lazy" />` : '<span class="no"></span>';
+    const said = [closeBy(miles), one.operator.join(', ')].filter(Boolean).join(' · ');
+    return `<li><a class="row" href="${placeUrl(one)}"${one.modelled ? ` data-place="${one.id}" data-no-prefetch` : ''}>${picture}<span><b>${escaped(one.name)}</b><small>${escaped(said)}</small></span></a></li>`;
+  };
+  return `<h2>Nearby</h2>\n<ul>\n${some.map(line).join('\n')}\n</ul>`;
+};
+// The same on the page of a place with no model.
+const nearby = (all, place, shown) => {
+  const some = nearest(all, place);
+  if (!some.length) return '';
+  const list = withPictures(some, some.map(({ one }) => thumbnail(one, shown)), ({ one, miles }, picture) =>
+    row(one, picture, null, false, closeBy(miles)),
+  );
+  return `<h2>Nearby</h2>\n${list}`;
+};
+
 // A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
-export function facts(all, bar, place, files = '') {
+export function facts(all, bar, place, shown) {
+  const files = shown.files || '';
   const names = otherNames(place);
   const path = placeUrl(place);
   const main = `${breadcrumb([[nationOf(place), place.country]])}
@@ -612,18 +636,19 @@ export function facts(all, bar, place, files = '') {
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
 ${gallery(place, files)}
-<p>${modelSoon(place, all.making.get(place.id))} or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
+<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
 <div class="facts-and-map">
 <dl class="facts">
   ${factList(known(all, place))}
 </dl>
 ${mapOf(place)}
 </div>
-${jsonLink(`${path}.json`)}`;
+${jsonLink(`${path}.json`)}
+${nearby(all, place, shown)}`;
   const [longitude, latitude] = place.at;
   const geo = { latitude, longitude };
   const head =
-    about(path, place.name, place.description, `${path}.json`) +
+    about(path, place.name, place.description, `${path}.json`, shared(all, files, [place.id, place.name])) +
     position(geo) +
     MAP_HEAD +
     jsonLd({

@@ -6,13 +6,14 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { REPOSITORY, SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
+import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared } from './layout.js';
 import { alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
 import { hasOwn, lists, within } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
+import { nearest } from './search.js';
 import { cropped, smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
 
@@ -39,7 +40,7 @@ const PAGES = new Set(
     ' ',
   ),
 );
-const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/plants.json': 'plants', '/contributors.json': 'contributors', '/making.json': 'making' }; // and the schema of each
+const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/plants.json': 'plants', '/contributors.json': 'contributors' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
 const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
 
@@ -69,7 +70,7 @@ async function respond(request, env) {
   if (url.pathname === '/openapi.json')
     return Response.json(openapi(), { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
   if (Object.hasOwn(LISTS, url.pathname))
-    return stored(request, env, url.pathname.slice(1), url.pathname === '/making.json' ? MINUTES : HOUR, LISTS[url.pathname]);
+    return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
   if (!slug) return listed(request, env, url);
@@ -86,7 +87,7 @@ async function respond(request, env) {
     if (rest) return json(data.facts(all, place));
     const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
     const there = home && (await current(env, home));
-    return (there && (await page(request, env, home, there, thing, place))) || words(pages.facts(all, await bar(), place, env.FILES));
+    return (there && (await page(request, env, home, there, thing, place))) || words(pages.facts(all, await bar(), place, await thumbnails(env, url, all, nearest(all, place))));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
@@ -97,8 +98,8 @@ async function respond(request, env) {
   if (name === 'history') {
     const changes = latest.history && (await read(env, `${latest.history}/history.json`));
     if (!changes) return missing(env, url);
-    const [links, shown] = await Promise.all([bar(), shared(env, url, slug, changes.place.name)]);
-    return words(history(changes, links, shown));
+    const [links, all] = await Promise.all([bar(), lists(env)]);
+    return words(history(changes, links, shared(all, env.FILES, [slug, changes.place.name])));
   }
   if (/^(walk\/)?[a-z0-9-]+$/.test(name)) {
     const place = (await lists(env))?.elsewhere.get(`${slug}/${name}`); // a place in the list, which has one address
@@ -215,8 +216,8 @@ async function pictured(env, url, places) {
 }
 
 // What a list needs to show a small picture beside each place that has one.
-const thumbnails = async (env, url, all) => ({
-  pictures: await pictured(env, url, all?.places.filter((p) => p.modelled) || []),
+const thumbnails = async (env, url, all, some) => ({
+  pictures: await pictured(env, url, (some?.map(({ one }) => one) || all?.places || []).filter((p) => p.modelled)),
   files: env.FILES,
 });
 
@@ -227,12 +228,6 @@ function pick(places, most = PICKED) {
 }
 
 const inSite = async (env, url, path) => (await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'HEAD' }))).ok;
-
-// The picture for links to a place, or the site's own if it has none.
-async function shared(env, url, slug, name) {
-  const path = `/img/share/${slug}.jpg`;
-  return (await inSite(env, url, path)) ? picture(path, `3D model of ${name}`) : picture();
-}
 
 const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
 const xml = (text) =>
@@ -281,14 +276,15 @@ async function page(request, env, slug, latest, id, own) {
   const [longitude, latitude] = own?.at || [];
   const geo = own ? { latitude, longitude } : place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
-  const shown = await shared(env, request.url, own?.id || slug, own?.name || place.name);
+  const all = await lists(env);
+  const pictures = [own && [own.id, own.name], [`${slug}/${id}`, title], [slug, place.name]].filter(Boolean); // the first that there is
   const head =
     `<link rel="canonical" href="${url}" />` +
     `<link rel="alternate" type="application/json" href="${new URL(url).pathname}.json" title="JSON">` +
     meta('property', 'og:title', title) +
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +
-    shown +
+    shared(all, env.FILES, ...pictures) +
     ((!thing || own) && geo ? position(geo) : '') +
     (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
@@ -315,7 +311,7 @@ async function page(request, env, slug, latest, id, own) {
   }
   const others = Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   const told = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
-  const [links, all] = await Promise.all([bar(), lists(env)]);
+  const links = await bar();
   const tags = all?.byId.get(slug)?.tags; // from the list, because a place's own files don't have them
   const answer = mapWith(env, { title, description, head, bar: links, all })
     .on('html', { element: (e) => void e.setAttribute('data-latest', JSON.stringify(told)) })
@@ -327,6 +323,16 @@ async function page(request, env, slug, latest, id, own) {
   }
   if (tags)
     answer.on('#tags', { element: (e) => void e.removeAttribute('hidden').setInnerContent(pages.tagLinks(tags), { html: true }) });
+  const here = own || (!thing && !id && all?.byId.get(slug)); // the places around it are only on a place's own page
+  if (here) {
+    const around = pages.nearbyOnMap(all, here, await thumbnails(env, request.url, all, nearest(all, here)));
+    answer.on('#nearby', {
+      element: (e) => {
+        e.setAttribute('data-of', here.id);
+        if (around) e.removeAttribute('hidden').setInnerContent(around, { html: true });
+      },
+    });
+  }
   if (thing) {
     const says = own ? itself(`/place/${slug}`, place.name, thing, pages.onMap(all, own)) : alone(`/place/${slug}`, place.name, thing);
     answer

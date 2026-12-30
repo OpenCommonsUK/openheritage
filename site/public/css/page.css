@@ -406,6 +406,13 @@ h1 .site-icon {
 .places p {
   margin: 0.1rem 0 0;
 }
+/* The name in another language, beside the name */
+.places b:has(+ .muted) {
+  margin-right: 0.35rem;
+}
+.places b + .muted {
+  display: inline-block; /* on a narrow screen it goes under the name whole */
+}
 .said span + span::before {
   content: ' · ';
 }

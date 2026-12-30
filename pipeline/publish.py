@@ -15,9 +15,10 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     plants.json                   the kinds of plant, with their ids in other lists
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
-    making.json                   the places that somebody is making. making.py makes it, in a workflow of its own
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
     things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
+    share.json                    the pictures for links that are shared, which are place/<slug>/share.jpg and
+                                  place/<slug>/share/<thing>.jpg. share.py makes them
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -37,7 +38,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import changed, contributors, history, list_photos, things
+from . import changed, contributors, history, list_photos, share, things
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
@@ -57,6 +58,7 @@ KINDS = {
     ".geojson": "application/geo+json",
     ".glb": "model/gltf-binary",
     ".webp": "image/webp",
+    ".jpg": "image/jpeg",
     ".png": "image/png",
     ".pbf": "application/vnd.openstreetmap.data+protobuf",
 }
@@ -99,6 +101,13 @@ class Bucket:
         except self.client.exceptions.NoSuchKey:
             return None, None
         return json.load(answer["Body"]), answer["ETag"]
+
+    def picture(self, name):
+        """What is in a file as it is stored, or None if it isn't there."""
+        try:
+            return self.client.get_object(Bucket=BUCKET, Key=name)["Body"].read()
+        except self.client.exceptions.NoSuchKey:
+            return None
 
     def write(self, name, body, cache, tag=None):
         """`tag` refuses to write over a file that has changed since it was read, or over any file if it is NEW."""
@@ -281,8 +290,11 @@ def send_list(bucket):
     bucket.write("plants.json", every_plant(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
     bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
-    _send_photos(bucket)
+    photos = _send_photos(bucket)
     _send_contributors(bucket)
+    # Last, because the first time takes minutes
+    if pictures := share.send(bucket, shown, photos, lambda name, body: bucket.write(name, body, HOUR)):
+        bucket.write(share.NAME, _json(pictures), BRIEFLY)
 
 
 def _things(bucket, slug):
@@ -294,7 +306,7 @@ def _things(bucket, slug):
 
 
 def _send_photos(bucket):
-    """Send the photographs of places with no model yet that aren't there, and then the list of all that are."""
+    """Send the photographs of places with no model yet that aren't there, and then the list of all that are, which it returns."""
     before = bucket.read(list_photos.NAME)[0] or {}
     there = {(slug, photo["id"]) for slug, photos in before.items() for photo in photos}
     given = list_photos.listed()
@@ -311,6 +323,7 @@ def _send_photos(bucket):
     listed = {slug: photos for slug, photos in shown.items() if photos}
     if listed != before:
         bucket.write(list_photos.NAME, _json(listed), BRIEFLY)
+    return listed
 
 
 def _send_contributors(bucket):

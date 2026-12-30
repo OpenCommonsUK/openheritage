@@ -218,7 +218,7 @@ test('a search finds what is inside places, by its own words and with those of i
   assert.equal(things[0].url, 'https://openheritage.uk/place/a-place/walk/the-lake');
   assert.equal(things[0].place.name, "Saint Mary's <Abbey>");
   const text = await (await ask('/search?q=hall', searched)).text();
-  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p class="muted said"><span>On the <a [^]*?<\/a> map<\/span><\/p><p>Demolished in 1938. Big.<\/p>/);
+  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p>Demolished in 1938. Big.<\/p><p class="muted whole">On the <a [^]*?<\/a> map<\/p>/);
   assert.match(text, /1 thing inside places found/);
   assert.doesNotMatch(text, /class="narrow"/); // there is only one kind
   forget();
@@ -715,6 +715,39 @@ test('each thing in a place has a page of its own', async () => {
   assert.equal((await ask('/place/a-place/the-barn/', files)).headers.get('location'), '/place/a-place/the-barn');
 });
 
+test('the page of a place names the places closest to it', async () => {
+  const files = structuredClone(listed);
+  const [one] = files['places.geojson'].features;
+  const at = (id, north, more) => ({
+    ...structuredClone(one),
+    id,
+    geometry: { type: 'Point', coordinates: [-1, 53 + north / 69.1] }, // miles north of the first
+    properties: { name: id.toUpperCase(), description: 'Old', country: 'England', operator: ['A Trust'], organisations: ['a-trust'], ...more },
+  });
+  const rough = { location_accuracy: 'approximate' };
+  files['places.geojson'].features = [
+    at('here', 0),
+    at('two', 2, { json_url: 'https://openheritage.uk/place/two.json' }),
+    at('beside', 0.02),
+    at('four', 4.2),
+    at('six', 6),
+    at('rough', 1, rough),
+    ...[1.1, 1.2, 4.5].map((miles, i) => at(`more-${i}`, miles)),
+    at('alone', 100),
+  ];
+  Object.assign(files, { 'place/two/latest.json': all, 'place/two/model/pages.json': page, 'place/two/model/page.json': { guide: [], walks: [] } });
+  const near = async (id) => {
+    const text = await (await ask(`/place/${id}`, files)).text();
+    return (text.split('<h2>Nearby</h2>')[1]?.split('</ul>')[0] || '').match(/(?<=>)[A-Z0-9-]{3,}(?=<)|(?<=>)[^<>]*miles?(?=[< ])/g);
+  };
+  assert.deepEqual(await near('here'), ['BESIDE', 'Under 0.1 miles', 'MORE-0', '1.1 miles', 'MORE-1', '1.2 miles', 'TWO', '2.0 miles', 'FOUR', '4.2 miles']);
+  assert.deepEqual((await near('two')).filter((_, i) => i % 2 === 0), ['MORE-1', 'MORE-0', 'BESIDE', 'HERE', 'FOUR']); // on the map
+  assert.deepEqual([await near('rough'), await near('alone')], [null, null]);
+
+  // a page of something inside a place has none
+  assert.doesNotMatch(await (await ask('/place/two/the-barn', files)).text(), /Nearby/);
+});
+
 test('a place that is drawn in the model of another opens there, at its own address', async () => {
   const files = structuredClone(listed);
   const [, , mill] = files['places.geojson'].features;
@@ -1062,20 +1095,33 @@ test('a shared link has a picture', async () => {
     'place/a-place/latest.json': { ...all, history: 'history' },
     'place/a-place/model/pages.json': page,
     'place/a-place/history/history.json': changes,
+    'share.json': {
+      'a-place': { version: '1' },
+      'a-place/the-barn': { version: '2', credit: 'Photo: Sam & Jo, CC0' },
+      'c-place': { version: '3', credit: 'Photo: Jo, CC0' },
+    },
   };
-  for (const [path, name] of [
-    ['/', 'openheritage'],
-    ['/place/b-place', 'openheritage'],
-    ['/place/a-place', 'a-place'],
-    ['/place/a-place/the-barn', 'a-place'],
-    ['/place/a-place/history', 'a-place'],
+  const general = 'openheritage.uk/img/share/openheritage.jpg';
+  const [place, barn, mill] = ['a-place/share.jpg?v=1', 'a-place/share/the-barn.jpg?v=2', 'c-place/share.jpg?v=3'].map(
+    (path) => `files.openheritage.uk/place/${path}`,
+  );
+  for (const [path, picture, alt] of [
+    ['/', general, '3D model of Clumber Park'],
+    ['/place/b-place', general, '3D model of Clumber Park'],
+    ['/place/c-place', mill, 'Abbey Mill. Photo: Jo, CC0'],
+    ['/place/a-place', place, '3D model of A Place'],
+    ['/place/a-place/the-barn', barn, 'The Barn, A Place. Photo: Sam &#38; Jo, CC0'],
+    ['/place/a-place/walk/the-lake', place, '3D model of A Place'],
+    ['/place/a-place/w123', place, '3D model of A Place'],
+    ['/place/a-place/history', place, '3D model of '],
+    ['/organisation/a-trust', place, '3D model of Saint Mary'],
+    ['/nation/northern-ireland', mill, 'Abbey Mill'],
+    ['/nation/wales', general, '3D model of Clumber Park'],
   ]) {
     const text = await (await ask(path, files)).text();
-    assert.match(
-      text,
-      new RegExp(`og:image" content="https://openheritage.uk/img/share/${name}.jpg"[^]*summary_large_image`),
-      path,
-    );
+    assert.ok(text.includes(`og:image" content="https://${picture}"`), path);
+    assert.ok(text.includes(`og:image:alt" content="${alt}`), path);
+    assert.match(text, /summary_large_image/);
   }
   assert.ok(existsSync(site('/img/share/openheritage.jpg')));
 });
@@ -1100,24 +1146,12 @@ test('the options in the address of a map make no difference to its page', async
   assert.equal(winter, plain);
 });
 
-test('a place that somebody is making says so, with a link and nothing from the issue itself', async () => {
-  const one = (id, name) => ({ id, name, issue: 7, issue_url: 'https://github.example/7', since: '2026-12-03' });
-  const files = (...making) => ({ ...listed, 'making.json': { making } });
-  const text = async (path, from) => (forget(), (await ask(path, from)).text());
-  const making = files(one('b-place', 'Bryn Castle'), one('gone', 'Gone'));
-  const page = await text('/place/b-place', making);
-  assert.match(page, /Someone is making a 3D model of this place\. <a href="https:\/\/github\.example\/7">/);
-  assert.doesNotMatch(page, /Make one/);
-  assert.match(await text('/place/c-place', making), /doesn't have a 3D model yet\. <a href="\/contribute\?place=c-place">Make one</);
-  const contribute = await text('/contribute', making);
-  assert.match(contribute, /<a href="\/place\/b-place">Bryn Castle<\/a> <span class="muted">since 3 December<\/span>/);
-  assert.doesNotMatch(contribute, /Gone/);
-  assert.match(await text('/contribute?place=b-place', making), /Someone is working on it already/);
-  assert.match(await text('/contribute', listed), /Nothing at the moment/); // and so it is before the list has been sent
-  assert.match(await text('/contribute?place=b-place', listed), /template=making\.yml&#38;title=Making\+Bryn\+Castle&#38;place=https/);
-  const json = await ask('/making.json', making);
-  assert.equal(json.headers.get('cache-control'), 'public, max-age=300');
-  assert.match(json.headers.get('link'), /schema\/making\.json/);
+test('what is being made is only on GitHub, which the page about contributing links to', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  assert.match(await text('/place/b-place'), /doesn't have a 3D model yet\. <a href="\/contribute\?place=b-place">Make one</);
+  assert.match(await text('/contribute'), /issues\?q=is%3Aissue\+state%3Aopen\+label%3Amaking"/);
+  assert.match(await text('/contribute?place=b-place'), /template=making\.yml&#38;title=Making\+Bryn\+Castle&#38;place=https/);
+  assert.equal((await ask('/making.json', listed)).status, 404);
 });
 
 test('the page about contributing gives an agent one link, and the place that was chosen', async () => {

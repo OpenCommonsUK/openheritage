@@ -1,6 +1,7 @@
-"""Says which places somebody is making now, from the issues on GitHub that say so, for openheritage.uk.
+"""Labels the issues on GitHub that say that somebody is making a place, and closes those that have been given up.
 
-Whoever makes a place opens an issue for it, such as "Making Kinwarton Dovecote". Such an issue
+The open issues are the only list of what is being made. Whoever makes a place opens one for it, such as "Making Kinwarton
+Dovecote". Such an issue
 
     has two labels         `making` and `model`, from the form, or from this if it was opened without the form, because only
                            maintainers can add labels
@@ -9,8 +10,7 @@ Whoever makes a place opens an issue for it, such as "Making Kinwarton Dovecote"
 
 One that a maintainer opened is held until it is closed, however long that takes.
 
-Anybody can write an issue. So nothing in one is ever published or printed: only its number, its date and which place on our
-own list it is about.
+Anybody can write an issue, so nothing in one is ever printed, only its number.
 """
 
 import json
@@ -22,11 +22,10 @@ import urllib.request
 from datetime import UTC, datetime, timedelta
 
 from . import history
-from .downloads import LICENCE, SITE, attribution, renamed, schema_link
+from .downloads import renamed
 from .place import place_list
 from .shapes import Problem
 
-NAME = "making.json"
 MAKING = "making"
 LABELS = {MAKING, "model"}
 MAINTAINERS = {"OWNER", "MEMBER", "COLLABORATOR"}  # what GitHub says of whoever opened an issue
@@ -42,13 +41,11 @@ LAPSED = (
 
 
 def tidy(now=None, send=False):
-    """Label and close issues as they need, and return what is being made: one entry for each place, longest held first."""
+    """Label and close issues as they need, or only say which if not `send`."""
     now = now or datetime.now(UTC)
-    held = {}
     for issue in sorted(_every("issues?state=open"), key=lambda each: each["number"]):
         labels = {label["name"] for label in issue["labels"]}
-        slug = place_of(issue)
-        if "pull_request" in issue or (MAKING not in labels and not (slug and TITLE.match(issue["title"]))):
+        if "pull_request" in issue or (MAKING not in labels and not (TITLE.match(issue["title"]) and place_of(issue))):
             continue
         number = issue["number"]
         if issue["author_association"] not in MAINTAINERS and now - _news(issue) > HELD:
@@ -61,27 +58,6 @@ def tidy(now=None, send=False):
             print(f"Issue {number} is about making a place, so it is labelled {' and '.join(missing)}")
             if send:
                 _change(f"issues/{number}/labels", {"labels": missing})
-        if not slug:
-            print(f"Issue {number} doesn't say which place it is about, so the site doesn't show it")
-        elif slug in held:
-            print(f"Issue {number} is about {slug}, which issue {held[slug]['issue']} has already")
-        else:
-            address = f"{history.GITHUB}/issues/{number}"
-            held[slug] = {**_place(slug), "issue": number, "issue_url": address, "since": issue["created_at"][:10]}
-    return list(held.values())
-
-
-def published(making):
-    """The list, with what every one of our files says about itself."""
-    whole = {
-        **schema_link("making"),
-        "url": f"{SITE}/contribute",
-        "json_url": f"{SITE}/{NAME}",
-        **LICENCE,
-        "attribution": attribution(f"{SITE}/sources"),
-        "making": making,
-    }
-    return json.dumps(whole, ensure_ascii=False, separators=(",", ":")).encode()
 
 
 def place_of(issue):
@@ -135,11 +111,6 @@ def _news(issue):
 
 def _who(issue):
     return (issue["user"] or {}).get("login")
-
-
-def _place(slug):
-    address = f"{SITE}/place/{slug}"
-    return {"id": slug, "name": place_list()[slug]["properties"]["name"], "url": address, "json_url": f"{address}.json"}
 
 
 def _every(path):

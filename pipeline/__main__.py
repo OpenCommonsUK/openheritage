@@ -29,7 +29,7 @@ HELP = """commands:
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
   waiting   say which places are out of date on the public map
-  making    say which places somebody is making, from the issues on GitHub
+  making    label the issues about making a place, and close those with no news
   changed   say what a place is made from, or which places are different since a git revision
 """
 
@@ -177,8 +177,8 @@ def main():
     )
     late.add_argument("--outputs", metavar="FILE", help="add `landscapes` and `kinds`, as JSON, to this file for GitHub")
 
-    held = commands.add_parser("making", help="say which places somebody is making, from the issues on GitHub")
-    held.add_argument("--send", action="store_true", help="label and close issues, and send the list to the site")
+    held = commands.add_parser("making", help="say which issues about making a place need a label, or have had no news")
+    held.add_argument("--send", action="store_true", help="label and close them on GitHub")
 
     differs = commands.add_parser("changed", help="say what places are made from, or which are different since a git revision")
     differs.add_argument("revision", nargs="?", help="such as origin/main. If left out, prints every fingerprint as JSON")
@@ -646,18 +646,12 @@ def run_publish(options):
 
 def run_making(options):
     from . import making
-    from .publish import BRIEFLY, Bucket
     from .shapes import Problem
 
     try:
-        bucket = Bucket() if options.send else None  # first, so that no issue is changed if the list can't be sent
-        found = making.tidy(send=options.send)
-        if options.send:
-            bucket.write(making.NAME, making.published(found), BRIEFLY)
+        making.tidy(send=options.send)
     except Problem as problem:
         return _say(problem)
-    for each in found:
-        print(f"{each['id']}: issue {each['issue']}")
     return 0
 
 

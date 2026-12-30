@@ -13,7 +13,6 @@ FOLLOWS = {
     "/organisations.json": "organisations",
     "/plants.json": "plants",
     "/contributors.json": "contributors",
-    "/making.json": "making",
     "/sources.json": "sources",
     "/nation/wales.json": "nation",
     "/nation/northern-ireland.json": "nation",
