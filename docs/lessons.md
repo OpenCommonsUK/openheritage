@@ -39,6 +39,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Keep the shapes in `rocks.geojson` few and large.** Each one slows the `ground` step. Canna's shore began as 208 and was cut to 33.
 - **Set [`sheer_coast`](landscape.md#what-a-place-needs) where no laser survey covers a coast of cliffs.** Fair Isle's cliffs came out as grassy slopes into the sea.
 - **Leave `crags` off an island that is farmed.** At Fair Isle it greyed the fields and painted out the gravel airstrip. Shapes in `rocks.geojson` drew the cliffs without doing that.
+- **Draw a big wild rock as a `.glb` that a program made, not in OpenSCAD.** Muckle Flugga began as a few thousand flat triangles with coloured slices, and looked like folded paper. A solid field (height inside the coast, with leaning beds and joints pushed in and out), marching cubes and thinning gave ten times the detail in 1.5 MB. Cut the triangles along the edge of each patch of grass or white, and keep the stone's colours close together, or it looks like camouflage.
 - **Give a sea stack broken tops.** Fair Isle's first stacks were smooth domes, which from the sea looked like saucers.
 
 ## What people notice first

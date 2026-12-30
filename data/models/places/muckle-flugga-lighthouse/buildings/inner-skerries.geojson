@@ -9,7 +9,7 @@
     "photos": ["commons-95788387", "commons-133568829"],
     "ele": 0,
     "description": "Sharp stacks and low skerries that carry the line of the rock on to the south-west.",
-    "how": "Their coasts are the ones on OpenStreetMap. Their heights and shapes are guessed from photographs, such as [this one from the south-west](commons-95788387).",
+    "how": "Their coasts are the ones on OpenStreetMap. Their heights and shapes are guessed from photographs, such as [this one from the south-west](commons-95788387). The shape is worked out by a program from that coast and those heights: beds of rock that lean down to the east-south-east stick out or are worn back, and joints cut across them. Where each ledge, boulder and patch of grass lies is made up.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
@@ -17,5 +17,5 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     }
   },
-  "model": {"file": "inner-skerries.scad", "turn": 0}
+  "model": {"file": "inner-skerries.glb", "turn": 0}
 }
