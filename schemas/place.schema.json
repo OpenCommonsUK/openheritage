@@ -25,6 +25,12 @@
       "enum": ["basalt", "gabbro", "granite", "rhyolite", "sandstone", "limestone", "slate", "schist", "gneiss", "quartzite"],
       "description": "The rock that shows on steep hillsides that are rough and unfenced. The ground is then drawn with crags and rushes."
     },
+    "sheer_coast": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 100,
+      "description": "For a coast of cliffs that no laser survey covers, the metres from the coast at which the national map's height is kept out to the edge, where the land then falls to the sea. It needs `sea`."
+    },
     "bridges": {
       "type": "array",
       "description": "Railway bridges in a place without a laser survey. The ground is banked up at both ends to meet them.",

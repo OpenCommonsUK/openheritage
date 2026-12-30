@@ -89,8 +89,8 @@ def _plants(job, osm, canopy):
     names, x, y, height, spread, known, turn = (np.concatenate(column) for column in zip(*groups))
 
     kinds = [name for name in library if name in set(names.tolist())]
-    kind = np.array([kinds.index(name) for name in names.tolist()])
-    form = np.array([FORMS.index(library[name]["form"]) for name in kinds])[kind]
+    kind = np.array([kinds.index(name) for name in names.tolist()], int)  # whole numbers even where there are none
+    form = np.array([FORMS.index(library[name]["form"]) for name in kinds], int)[kind]
     variation = np.arange(len(kind)) * 7919 % VARIATIONS
     west, south, east, north = job.extent
     x, y = x - west, y - south
