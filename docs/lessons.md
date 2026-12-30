@@ -20,6 +20,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **`beside` looks at the middle of the building from the ground.** So it can't match a photograph from the air, or one of a single corner of something large. Draw a terrace or a courtyard in a file of its own, or it moves the middle.
 - **Judge a material on the map, not in the preview.** In the map's sun, pale ragstone goes nearly white and brown stone goes orange. `dark-rubble` turned yellow at Blaenavon, and `brown-rubble` suited it better.
 - **Choose `sun` in `place.json` early**, because it changes how every colour looks.
+- **Look at the opening view in a small window and a large one.** The same `view` puts the camera further back in a taller window. At Town Walls Tower in Shrewsbury, one near street level showed the whole tower in `cover`'s window and cut off its top in that of `screenshots`, and a tree hid it in others. One from higher up, with a `pitch` of 63, was right in both.
 - **Low hedges need dark sides and light tops.** In one light green, the box at Pitmedden could not be told from the grass from above. With `hedge` for the sides and a thin layer of `clipped-top` over them, the patterns can be read from far away.
 
 ## Ground, trees and water

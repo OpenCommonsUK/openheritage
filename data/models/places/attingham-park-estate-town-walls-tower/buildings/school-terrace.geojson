@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "school-terrace",
+  "geometry": {"type": "Point", "coordinates": [-2.75605702, 52.70519668]},
+  "properties": {
+    "name": "School terrace",
+    "osm": "w1080345527",
+    "building": "school",
+    "ele": 61.08,
+    "how": "A low, nearly flat block, at the heights the [laser survey](environment-agency-lidar) measured there. No photograph that was used shows it, so what it looks like is a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"], "note": "Simplified to two rectangles"},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Its look is a guess: plain brick walls and a flat lead roof, or it may be an open terrace"}
+    },
+    "description": "A low flat-topped part of the school on the river side of the garden wall."
+  },
+  "model": {"file": "school-terrace.scad", "turn": 62.23}
+}

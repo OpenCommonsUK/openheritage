@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "town-walls-houses",
+  "geometry": {"type": "Point", "coordinates": [-2.75618774, 52.70536878]},
+  "properties": {
+    "name": "27 to 31 Town Walls",
+    "osm": "w203349397",
+    "building": "school",
+    "ele": 61.08,
+    "how": "Roofs and depths follow the [laser survey](environment-agency-lidar). The windows and doors of [27 and 28](commons-157842205) and of [31](commons-170378711) are placed from square-on photographs, and the stucco hall between them follows [a view down the street](commons-105356124). The stone paving in front is a thin sheet at the heights of the survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Heights of windows and doors are worked out from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The spacing of the hall's windows, porches and pilasters is a guess. No photograph shows the backs, so they are plain, and the block at the far end is mostly from the survey. Chimneys are placed roughly. The paving's edges and joints are not copied from any photograph"
+      }
+    },
+    "group": "Buildings",
+    "description": "A row of brick houses climbing the street from the tower, with a cream stucco hall with a pediment in the middle of it.",
+    "view": {"center": [-2.7565, 52.705471], "zoom": 19.3, "pitch": 75, "bearing": 208},
+    "photos": ["commons-157842205", "commons-170378711", "commons-105356124"]
+  },
+  "model": {"file": "town-walls-houses.scad", "turn": 62.23}
+}
