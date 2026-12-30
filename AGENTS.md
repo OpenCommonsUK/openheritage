@@ -407,7 +407,12 @@ python3 -m pipeline landscape mousa-broch photos                    # downloads 
 python3 -m pipeline photos mousa-broch --without commons-56617018   # takes one out, and chooses another
 ```
 
-A place needs only its `place.json` for this. **Ours come first.** openheritage.uk has photographs of most places already, up to five of each, which [data/photos.csv](data/photos.csv) lists. Somebody has looked at them, and `landscape` gets them from openheritage.uk at once. `photos` lists those, and then searches Wikimedia Commons only for what is still missing, such as another side. It gives a place 12 photographs, or 40 if very many people have photographed it. More are welcome wherever there are good ones: set `"photos": {"most": 60}` in `place.json`, and run it again.
+A place needs only its `place.json` for this. **Ours come first.** openheritage.uk has photographs of most places already, and `landscape` gets them from there at once. There are two sets:
+
+- **Those that the pages show**, up to five of each place, which [data/photos.csv](data/photos.csv) lists. Somebody has looked at them.
+- **Those for you to draw from**: the same ones and up to about 60 more, from as many sides as there are. A program chose them, so some show nothing useful. `https://files.openheritage.uk/agents/<place>/photos.csv` lists them, with their addresses, credits and licences. It has fewer places so far, and is growing.
+
+`photos` lists all that we have of the place. If that is 12 or more, it asks nobody else, and those should be all you need. If not, it searches Wikimedia Commons for what is still missing. It then gives a place 12 photographs, or 40 if very many people have photographed it. More are welcome wherever there are good ones: set `"photos": {"most": 60}` in `place.json`, and run it again.
 
 - **Use as many as show something useful**, but allow time for those that aren't ours. Wikimedia sends one to three pictures a minute, so 12 take up to ten minutes and 200 take hours. Carry on with something else meanwhile. Never fetch from several computers at once to go faster.
 - **Look at every one.** The choice is made from titles and from where the camera stood, and both can be wrong. Take out what doesn't show the place, and it won't be chosen again.

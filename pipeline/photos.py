@@ -1,7 +1,9 @@
 """Chooses photographs of a place from Wikimedia Commons, and writes them in its photos.csv. Nothing is downloaded.
 
-The ones that openheritage.uk has already, which data/photos.csv lists, come first. There are copies of them, so they take no
-time to fetch, and somebody has looked at each.
+The ones that openheritage.uk has already come first, because there are copies of them, which take no time to fetch. It has two
+sets. data/photos.csv lists those that the pages show, and somebody has looked at each. The other is for whoever draws a place.
+It has those and up to about 60 more, chosen by a program, and its lists are at files.openheritage.uk/agents/<place>/photos.csv.
+A place with enough of those needs no others.
 
 Wikimedia lets nobody fetch more than a few pictures a minute, so the others are chosen first, from what is known about each
 one: where it was taken, how large it is, what it is called and what it shows. QLever, a public copy of that at the
@@ -41,6 +43,7 @@ SAME_SPOT = 10  # metres
 
 QLEVER = "https://qlever.dev/api/wikimedia-commons"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
+STOCK = "https://files.openheritage.uk/agents/{}/{}"  # our set for whoever draws a place
 AGENT = "openheritage-photos/1.0 (https://openheritage.uk)"  # Wikimedia is stricter with a program that gives no contact
 CUT_OFF = (urllib.error.URLError, TimeoutError, ConnectionError)
 LONGEST_WAIT = 300  # seconds
@@ -88,8 +91,9 @@ DEPICTING = """
 def choose(place, without=(), most=None):
     """Fill a place's photos.csv up to its number. Returns the rows added and how many there are now.
 
-    What is listed already stays. Then come those that data/photos.csv has, and Wikimedia is only searched for what is
-    still missing. `without` are ids to take out, which are remembered and not chosen again.
+    What is listed already stays. Then come those that we have, and Wikimedia is only searched for what is still missing.
+    That is nothing if our set for agents has the usual number or more, unless it is asked for more still. `without` are ids
+    to take out, which are remembered and not chosen again.
     """
     if not place.folder.exists():
         raise Problem(f"There is no {place.slug} folder yet. Start the place first: python3 -m pipeline start {place.slug}")
@@ -104,8 +108,12 @@ def choose(place, without=(), most=None):
         _remember(place, left_out)
         _write(place, listed)
     facts, most = place_list()[place.slug], most or settings.get("most")
-    ours = [row for row in rows(PHOTOS) if row["place"] == place.slug and row["id"] not in {*listed, *left_out}]
-    ours = [{name: row[name] for name in COLUMNS} for row in ours[: max(0, (most or USUAL) - len(listed))]]
+    shown, stock = [row for row in rows(PHOTOS) if row["place"] == place.slug], _stock(place.slug)
+    ours = {row["id"]: {name: row[name] for name in COLUMNS} for row in stock + shown}
+    ours = [ours[name] for name in dict.fromkeys(row["id"] for row in shown + stock) if name not in {*listed, *left_out}]
+    if stock:
+        most = most or max(USUAL, len(listed) + len(ours))
+    ours = ours[: max(0, (most or USUAL) - len(listed))]
     if ours:  # before anything can go wrong online
         listed |= {row["id"]: row for row in ours}
         _describe_table(place)
@@ -124,6 +132,20 @@ def choose(place, without=(), most=None):
         _describe_table(place)
         _write(place, listed | {row["id"]: row for row in added})
     return ours + added, len(listed) + len(added), most
+
+
+def _stock(slug):
+    """What the set for agents has of a place, or nothing if it isn't in it yet."""
+    try:
+        request = urllib.request.Request(STOCK.format(slug, "photos.csv"), headers={"User-Agent": AGENT})
+        with urllib.request.urlopen(request, timeout=60) as answer:
+            return list(csv.DictReader(io.StringIO(answer.read().decode())))
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return []
+        raise Problem(f"files.openheritage.uk answered {error.code}. Run this again later to carry on") from error
+    except CUT_OFF as error:
+        raise Problem(f"files.openheritage.uk can't be reached: {error}") from error
 
 
 def _known(listed, facts):
