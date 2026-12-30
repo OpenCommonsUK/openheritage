@@ -6,7 +6,7 @@ import re
 import pytest
 
 from pipeline.page import make_page
-from pipeline.pages import pages
+from pipeline.pages import _credit, pages
 from pipeline.place import PLACES, ROOT, Place, organisations
 
 
@@ -47,6 +47,8 @@ def test_a_place_holds_its_things_and_its_data(made):
 def test_the_sources_page_is_about_the_data(made):
     page, data = made["sources"]["schema_org"]["@graph"]
     assert page["url"] == "https://openheritage.uk/place/clumber-park/sources"
+    where = data["spatialCoverage"]  # Google wants a whole Place here, not only its @id
+    assert where["@type"] == "Place" and where["name"] == "Clumber Park" and where["geo"]["latitude"]
     assert data["@type"] == "Dataset" and data["@id"] == made["place"]["schema_org"]["@graph"][2]["@id"]
 
 
@@ -56,8 +58,21 @@ def test_photographs_say_their_licence_and_who_took_them(made):
     for image in chapel["image"]:
         assert image["contentUrl"].startswith("https://openheritage.uk/place/clumber-park/photo/")
         assert image["acquireLicensePage"].startswith("https://")
+        assert image["creator"] == {"@type": "Person", "name": image["creditText"]}
+        assert image["copyrightNotice"] == f"© {image['creditText']}"
     assert "https://creativecommons.org/licenses/by-sa/2.0/" in {image.get("license") for image in chapel["image"]}
     assert "null" not in json.dumps(made)
+
+
+def test_a_photograph_claims_only_the_copyright_we_know_of():
+    assert _credit({"by": "Unknown", "license": "LicenseRef-public-domain"}) == {
+        "creditText": None,
+        "creator": None,
+        "copyrightNotice": "Public domain",
+    }
+    assert _credit({"by": "Unknown", "license": "CC-BY-4.0"})["copyrightNotice"] is None
+    assert _credit({"by": "Andy Li", "license": "CC0-1.0"})["copyrightNotice"] == "No rights reserved (CC0)"
+    assert _credit({"by": "Scottish Government", "license": "CC-BY-2.0"})["creator"]["@type"] == "Organization"
 
 
 def test_the_organisations_icons_are_square():

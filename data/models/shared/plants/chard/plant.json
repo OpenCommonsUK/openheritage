@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Chard",
   "scientificName": "Beta vulgaris",
+  "identifiers": [{"scheme": "col", "id": "LNNK"}, {"scheme": "wikidata", "id": "Q165191"}],
   "group": "vegetable",
   "form": "upright",
   "height": 0.55,

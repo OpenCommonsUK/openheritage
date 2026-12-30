@@ -2,8 +2,9 @@
 import { licence } from '../public/js/credits.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
-import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
+import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
 import { LOGOS } from './logos.js';
+import { search } from './search.js';
 import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -37,14 +38,15 @@ const thumbnail = (place, { pictures, files = '' }) => {
 };
 
 // `without` is what the whole page is about, so it isn't said again for each place. `aged` says how old each one is.
-const row = (place, picture, without, aged) => {
+const row = (place, picture, without, aged, miles) => {
   const names = inOthers(place);
   const where = [place.council, without !== 'nation' && place.country].filter(Boolean).join(', ');
   return `<li>
   <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}<p>${escaped(place.description)}</p></div>
-  <p class="muted">${aged ? `<span>${escaped(place.period || UNDATED)}</span>` : ''}<span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>${picture}
+  <p class="muted">${miles == null ? '' : `<span>${far(miles)}</span>`}${aged ? `<span>${escaped(place.period || UNDATED)}</span>` : ''}<span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>${picture}
 </li>`;
 };
+const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
 const rows = (places, shown, without, aged) => {
   const thumbnails = places.map((place) => thumbnail(place, shown));
   const list = places.map((place, i) => row(place, thumbnails[i], without, aged)).join('\n');
@@ -53,6 +55,9 @@ const rows = (places, shown, without, aged) => {
 
 // The part of a list that is on this page, and links to the pages on either side.
 function paged(places, url, shown, without, aged) {
+  return inPages(places, url, (some) => rows(some, shown, without, aged));
+}
+function inPages(places, url, list) {
   const pages = Math.max(1, Math.ceil(places.length / PAGE)),
     page = Math.min(pages, Math.max(1, parseInt(url.searchParams.get('page'), 10) || 1));
   const to = (n, rel, words) => {
@@ -66,7 +71,7 @@ function paged(places, url, shown, without, aged) {
     pages > 1
       ? `<nav class="pagination" aria-label="Pages"><span>${to(page - 1, 'prev', '← Previous')}</span><span class="muted">Page ${page} of ${pages}</span><span>${to(page + 1, 'next', 'Next →')}</span></nav>`
       : '';
-  return rows(places.slice((page - 1) * PAGE, page * PAGE), shown, without, aged) + turn;
+  return list(places.slice((page - 1) * PAGE, page * PAGE)) + turn;
 }
 
 const jsonLd = (value) =>
@@ -115,7 +120,7 @@ export function home(all, bar, picked, pictures) {
   const main = `<div class="index-layout">
 <div>
   <p class="lede">The UK's castles, historic houses, gardens and coast, modelled publicly and reusably in 3D.</p>
-  ${searchBox('Search places')}
+  ${searchBox(FIND)}
   <h2>Nations</h2>
   <ul class="nations">
     ${shown.map((n) => `<li><a href="/nation/${n.id}">${escaped(n.name)}</a><span class="muted">${many(n.places)}</span></li>`).join('\n    ')}
@@ -178,18 +183,63 @@ ${paged(modelled, url, shown, '3d')}`;
   return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
 }
 
-export function results(all, bar, url, shown) {
+// Something inside a place, in a list with places. Those have pictures, so this one says what it is in.
+const thingRow = ({ id, name, kind, date, former, description, place }, miles) => {
+  const said = [former && `${former}.`, description].filter(Boolean).join(' ') || (kind === 'walk' ? 'A walk, drawn on the map.' : '');
+  return `<li>
+  <div><b><a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a></b>${said && `<p>${escaped(said)}</p>`}</div>
+  <p class="muted">${miles == null ? '' : `<span>${far(miles)}</span>`}<span>In ${placeLink(place)}</span>${date ? `<span>${escaped(date)}</span>` : ''}</p>
+</li>`;
+};
+
+const WITHIN = { places: 'Places', things: 'Inside places' }; // ?in=
+const FIND = 'Place, building or postcode'; // what the search box says
+
+export async function results(all, bar, url, shown) {
   const query = (url.searchParams.get('q') || '').trim().slice(0, 200);
-  const found = search(all, query);
-  const said = found.length ? `${many(found.length)} found` : 'No places match. Try fewer words, or part of a name.';
+  const { places, things, groups, corrected, near, unknown } = await search(all, query);
+  const each = { places, things };
+  const both = places.length > 0 && things.length > 0;
+  const only = both && Object.hasOwn(WITHIN, url.searchParams.get('in') || '') ? url.searchParams.get('in') : null;
+  const order = near ? (a, b) => a.miles - b.miles : (a, b) => a.rank - b.rank; // places come first where they are equal
+  const found = only ? each[only] : [...places, ...things].sort(order);
+  const total = places.length + things.length;
+  const choice = (id, name, n) => {
+    const words = `${name} <span class="muted">${count(n)}</span>`;
+    const to = `/search?${new URLSearchParams({ q: query, ...(id && { in: id }) })}`;
+    return `<a href="${escaped(to)}"${id === only ? ' aria-current="page"' : ''}>${words}</a>`;
+  };
+  const choices = [choice(null, 'Everything', total), ...Object.keys(WITHIN).map((id) => choice(id, WITHIN[id], each[id].length))];
+  const counted = [
+    places.length && many(places.length),
+    things.length && `${count(things.length)} ${things.length === 1 ? 'thing' : 'things'} inside places`,
+  ].filter(Boolean);
+  const said = total
+    ? `${counted.join(' and ')} found${near ? ` within 50 miles of ${escaped(near.name)}, nearest first` : ''}`
+    : groups.length
+      ? ''
+      : unknown
+        ? `Nothing matches, and we don't know where “${escaped(unknown)}” is. Try a full postcode, a council or one of the places here.`
+        : 'Nothing matches. Try fewer words, or part of a name.';
+  const offered = groups
+    .map(([kind, one]) => `${link(`/${kind}/${one.id}`, kind === 'tag' ? capital(tagName(one.name)) : one.name)} <span class="muted">${count(one.places)}</span>`)
+    .join(', ');
+  const list = (some) => {
+    const pictures = some.map(({ one }) => (one.place ? '' : thumbnail(one, shown)));
+    const lines = some.map(({ one, miles }, i) => (one.place ? thingRow(one, miles) : row(one, pictures[i], null, false, miles)));
+    return `<ul class="places${pictures.some(Boolean) ? ' with-thumbnails' : ''}">\n${lines.join('\n')}\n</ul>`;
+  };
   const main = `<h1>Search</h1>
-${searchBox('Search places', query)}
-${query ? `<p class="muted">${said}</p>` : ''}
-${found.length ? paged(found, url, shown) : ''}`;
+${searchBox(FIND, query)}
+${corrected ? `<p>Nothing matches “${escaped(query)}”, so this is for “<b>${escaped(corrected)}</b>”.</p>` : ''}
+${offered ? `<p>Lists: ${offered}</p>` : ''}
+${query && said ? `<p class="muted">${said}</p>` : ''}
+${both ? `<nav class="narrow" aria-label="What to show">${choices.join('')}</nav>` : ''}
+${found.length ? inPages(found, url, list) : ''}`;
   const head = `<meta name="robots" content="noindex" />
 <link rel="alternate" type="application/json" href="/search.json?${escaped(new URLSearchParams({ q: query }))}" title="JSON" />`;
   const title = query ? `${query} - Search - OpenHeritage` : 'Search - OpenHeritage';
-  const description = 'Search heritage places across the UK.';
+  const description = 'Search heritage places across the UK, and the buildings, gardens and walks inside them.';
   return layout({
     title,
     description,
@@ -197,7 +247,7 @@ ${found.length ? paged(found, url, shown) : ''}`;
     bar,
     main,
     ownSearch: true,
-    results: query ? found.length : null,
+    results: query ? total + groups.length : null,
   });
 }
 
@@ -332,7 +382,7 @@ export function group(all, bar, url, kind, id, shown) {
   ];
   const description = {
     nation: `${many(every.length)} in ${it.name}, with what each one is and who looks after it.`,
-    organisation: `${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
+    organisation: `${it.description ? `${it.description} ` : ''}${many(every.length)} looked after by ${it.name}, with what each one is and where.`,
     tag: `${many(every.length)} tagged “${tagName(it.name)}”, with what each one is, where, and who looks after it.`,
   }[kind];
   const elsewhere = [
@@ -351,6 +401,7 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
   const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : kind === 'organisation' ? breadcrumb([['/organisations', 'Organisations']]) : ''}
 <h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
+${it.description ? `<p>${escaped(it.description)}</p>` : ''}
 ${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
 <div class="count">
 <p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}.${kind === 'tag' ? '' : ` <a href="/places?${escaped(seen)}">See them on the map</a>`}</p>
@@ -400,6 +451,17 @@ const gallery = ({ id, photos }, files) => {
 <script type="module" src="${versioned('/js/photos.js')}"></script>`
     : '';
 };
+// Who took a photo and who has the copyright, as far as we know. pipeline/pages.py does the same.
+const NO_COPYRIGHT = { 'CC0-1.0': 'No rights reserved (CC0)', 'LicenseRef-public-domain': 'Public domain' };
+const ORGANISATION = /\b(Archive|Co\.|Government|Journal|Library)(?!\w)/;
+const credit = ({ creator, license }) => {
+  const known = creator && creator !== 'Unknown',
+    copyrightNotice = NO_COPYRIGHT[license] || (known && `© ${creator}`);
+  return {
+    ...(known && { creditText: creator, creator: { '@type': ORGANISATION.test(creator) ? 'Organization' : 'Person', name: creator } }),
+    ...(copyrightNotice && { copyrightNotice }),
+  };
+};
 // The same for search engines, which show who to credit.
 const images = ({ id, photos }) =>
   photos.map((p) => ({
@@ -410,7 +472,7 @@ const images = ({ id, photos }) =>
     height: p.height,
     ...(licence(p.license, () => 1)[0] === 1 && { license: licence(p.license, (url) => url)[0] }),
     acquireLicensePage: p.url,
-    creditText: p.creator,
+    ...credit(p),
   }));
 
 // A small map of where a place is, which site/public/js/place-map.js draws. Without it there is nothing to see. It has the same

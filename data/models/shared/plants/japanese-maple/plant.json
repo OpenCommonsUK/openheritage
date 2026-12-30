@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Japanese maple, with red leaves",
   "scientificName": "Acer palmatum",
+  "identifiers": [{"scheme": "col", "id": "94G9"}, {"scheme": "wikidata", "id": "Q269224"}],
   "group": "tree",
   "form": "shrub",
   "leaf": "broad",

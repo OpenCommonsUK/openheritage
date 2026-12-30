@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Coleus",
   "scientificName": "Coleus scutellarioides",
+  "identifiers": [{"scheme": "col", "id": "5ZLNT"}, {"scheme": "wikidata", "id": "Q10881792"}],
   "group": "flower",
   "form": "mound",
   "height": 0.5,

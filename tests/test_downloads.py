@@ -176,6 +176,24 @@ def test_organisations_say_where_they_work():
     assert sum(o["places"] for o in found.values()) >= len(json.loads(d.every_place(set()))["features"])
 
 
+def test_kinds_of_plant_have_ids_in_other_lists():
+    made = json.loads(d.every_plant())
+    assert problems(made, "published-plants") == []
+    found = {plant["id"]: plant for plant in made["plants"]}
+    assert found["yew"] == {
+        "id": "yew",
+        "vernacularName": "Yew",
+        "scientificName": "Taxus baccata",
+        "group": "tree",
+        "identifiers": [
+            {"scheme": "col", "id": "5527N", "url": "https://www.catalogueoflife.org/data/taxon/5527N"},
+            {"scheme": "wikidata", "id": "Q179729", "url": "https://www.wikidata.org/wiki/Q179729"},
+        ],
+    }
+    assert [entry["name"] for entry in found["oak"]["identifiers"]] == ["Quercus robur"] * 2 + ["Quercus petraea"] * 2
+    assert "identifiers" not in found["broadleaf"]  # it stands for a kind that nobody recorded
+
+
 def test_a_place_names_who_looks_after_it(files):
     assert files["place.json"]["organisations"] == ["national-trust"]
     assert files["place.json"]["operator"] == ["National Trust"]
@@ -187,6 +205,14 @@ def test_the_list_links_only_to_places_on_the_map():
     linked = {f["id"]: f["properties"]["json_url"] for f in made["features"] if "json_url" in f["properties"]}
     assert linked == {"clumber-park": "https://openheritage.uk/place/clumber-park.json"}
     assert len(made["features"]) > len(places())
+
+
+def test_the_area_of_a_model_is_in_square_metres(files):
+    assert files["place.json"]["area"] == {"model": 5600 * 6000}  # Clumber Park's `extent`, from side to side and top to bottom
+    made = json.loads(d.every_place({"clumber-park"}))
+    assert {f["id"]: f["properties"]["area"] for f in made["features"] if "area" in f["properties"]} == {
+        "clumber-park": {"model": 5600 * 6000}
+    }
 
 
 def test_a_place_can_be_found_by_an_id_it_used_to_have(monkeypatch):

@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Rudbeckia",
   "scientificName": "Rudbeckia fulgida",
+  "identifiers": [{"scheme": "col", "id": "6X9QQ"}, {"scheme": "wikidata", "id": "Q450250"}],
   "group": "flower",
   "form": "daisy",
   "height": 0.85,

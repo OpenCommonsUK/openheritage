@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/plants.json",
+  "title": "Published plants",
+  "description": "openheritage.uk/plants.json: every kind of tree and plant that places are drawn with. Made by the build.",
+  "type": "object",
+  "properties": {
+    "$schema": {"$ref": "common.json#/$defs/schema"},
+    "url": {"type": "string", "pattern": "^https://openheritage\\.uk/", "description": "The address of this file."},
+    "licence": {"type": "string", "description": "The licence of this file."},
+    "licence_url": {"type": "string", "format": "uri", "description": "Where to read it."},
+    "attribution": {
+      "type": "string",
+      "pattern": "^(© )?OpenHeritage contributors",
+      "description": "What to write beside anything made from this file. The page it links to has every source and its credit."
+    },
+    "plants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "repository/common.json#/$defs/slug", "description": "What a place's plants.geojson calls it in kind."},
+          "vernacularName": {"type": "string", "description": "Its usual English name."},
+          "scientificName": {
+            "type": "string",
+            "description": "Its botanical name. A kind that stands for several has them all, such as Quercus robur / petraea. One that stands for an unrecorded kind has none."
+          },
+          "group": {
+            "enum": ["bulb", "flower", "fruit", "herb", "tree", "vegetable", "wild"],
+            "description": "What sort of plant it is."
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "enum": ["col", "wikidata"],
+                  "description": "Whose id it is: col for the Catalogue of Life, whose ids GBIF uses too, or wikidata."
+                },
+                "id": {"type": "string", "description": "The id as they write it: 5527N for col and Q179729 for wikidata."},
+                "name": {
+                  "type": "string",
+                  "description": "The botanical name that it is the id of. Only given if scientificName has several."
+                },
+                "url": {"type": "string", "format": "uri", "description": "Where to read about it."}
+              },
+              "required": ["scheme", "id", "url"],
+              "additionalProperties": false
+            },
+            "description": "The ids of its botanical name in other lists. A variety that a list doesn't have is left without one, and isn't given its species' id."
+          }
+        },
+        "required": ["id", "vernacularName", "group"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["url", "licence", "licence_url", "attribution", "plants"],
+  "additionalProperties": false
+}

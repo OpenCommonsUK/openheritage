@@ -14,8 +14,9 @@
 - [Every place](https://openheritage.uk/places.geojson): the whole list as GeoJSON, with positions, who looks after each place and its official list numbers.
 - [Every place, as a spreadsheet](https://openheritage.uk/places.csv): the same list as CSV, one row for each place.
 - [Every organisation](https://openheritage.uk/organisations.json): the bodies that look after the places.
+- [Every kind of plant](https://openheritage.uk/plants.json): the trees and plants that places are drawn with, with botanical names and ids in the Catalogue of Life and Wikidata. `kind` in a place's `plants.geojson` is an `id` from it.
 - [Every contributor](https://openheritage.uk/contributors.json): who has added places or changed the site, by their names on GitHub.
-- [Search](https://openheritage.uk/search.json?q=castle): places by name, area, organisation or list number, 100 at a time.
+- [Search](https://openheritage.uk/search.json?q=castle): places, and the buildings, gardens and walks inside them, by name, area, organisation, architect or list number, 100 at a time. A postcode, or `castles near york`, gives the nearest first.
 - [The places in one nation](https://openheritage.uk/nation/wales.json)
 - [The places one organisation looks after](https://openheritage.uk/organisation/cadw.json)
 - [Every tag](https://openheritage.uk/tags.json): what places are, such as castle or woodland, and how many have each.

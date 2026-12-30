@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Pink",
   "scientificName": "Dianthus",
+  "identifiers": [{"scheme": "col", "id": "447X"}, {"scheme": "wikidata", "id": "Q156099"}],
   "group": "flower",
   "form": "mat",
   "height": 0.3,

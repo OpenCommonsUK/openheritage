@@ -19,6 +19,7 @@
 - [ ] `python3 -m pipeline check` says everything is fine
 - [ ] I looked at every screenshot, and the pull request shows the whole place and each building that I drew or changed
 - [ ] For a whole place: every line of [the list in the recipe](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/recipe.md#8-see-whether-it-is-good-enough) is true, or I say above why it isn't
+- [ ] Anything I learnt that the guides don't say is in [the lessons](https://github.com/OpenCommonsUK/openheritage/blob/main/docs/lessons.md#add-what-you-learn), or there was nothing
 - [ ] Nothing was traced, measured or copied from Google, Bing, Apple or any other closed source
 - [ ] It is my own work, and I release changes to `data/` under the ODbL and changes to code under the MIT licence
 - [ ] If an AI agent helped, I have looked at its pictures and read what it wrote here

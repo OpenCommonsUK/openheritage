@@ -48,7 +48,7 @@
           "properties": {
             "allOf": [{"$ref": "common.json#/$defs/feature_facts"}],
             "properties": {
-              "kind": {"type": "string", "description": "For plants: which one it is, in our own list."},
+              "kind": {"type": "string", "description": "For plants: which one it is, as an id from openheritage.uk/plants.json, which has its ids in other lists."},
               "vernacularName": {"type": "string", "description": "For plants: its English name."},
               "scientificName": {"type": "string", "description": "For plants: its scientific name."},
               "spread": {"type": "number", "description": "For plants: how wide it is, in metres."},

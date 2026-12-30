@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Common lime",
   "scientificName": "Tilia × europaea",
+  "identifiers": [{"scheme": "col", "id": "93LXC"}, {"scheme": "wikidata", "id": "Q163760"}],
   "group": "tree",
   "form": "lime",
   "leaf": "broad",

@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "London plane",
   "scientificName": "Platanus × hispanica",
+  "identifiers": [{"scheme": "col", "id": "4JN38"}, {"scheme": "wikidata", "id": "Q161374"}],
   "group": "tree",
   "form": "spreading",
   "leaf": "broad",

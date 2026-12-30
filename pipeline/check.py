@@ -13,6 +13,7 @@ from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
 from .gltf import read_glb
+from .identifiers import botanical_names
 from .list_photos import LARGEST, MOST, PHOTOS
 from .markdown import faults
 from .outline import outline
@@ -283,6 +284,8 @@ def check_shared(report):
                 continue
             check_slug(folder, report)
             value = load(path, name, report)
+            if value and kind == "plants":
+                check_plant_ids(path, value, report)
             if value and kind == "materials":
                 material = value["materials"][0]
                 if material["name"] != folder.name:
@@ -294,6 +297,20 @@ def check_shared(report):
         library = Library()
         for path in sorted((SHARED / "parts").glob("*/part.json")):
             check_part(path.with_name("part.scad"), library, report)
+
+
+def check_plant_ids(path, plant, report):
+    """If a plant stands for several botanical names, each of its ids has to say which one it is for."""
+    names, seen = botanical_names(plant), set()
+    for entry in plant.get("identifiers", []):
+        where, name = f"{entry['scheme']} {entry['id']}", entry.get("name")
+        if len(names) == 1 and name:
+            report.problem(path, "doesn't need a 'name', because there is only one in 'scientificName'", where)
+        elif len(names) > 1 and name not in names:
+            report.problem(path, f"needs a 'name' that says which it is for: {', '.join(names)}", where)
+        if (entry["scheme"], name) in seen:
+            report.problem(path, f"is a second {entry['scheme']} id for the same name", where)
+        seen.add((entry["scheme"], name))
 
 
 def check_part(path, library, report):

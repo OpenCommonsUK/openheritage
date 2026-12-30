@@ -102,7 +102,7 @@ const listed = {
   },
   'organisations.json': {
     organisations: [
-      { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/' },
+      { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/', description: 'Looks after mills & barns.' },
       {
         id: 'b-trust',
         name: 'B Trust',
@@ -179,7 +179,7 @@ test('a search finds names in any language, however they are typed, and puts the
   assert.deepEqual(await ids('nhle 12'), ['b-place']);
   assert.deepEqual(await ids('rook'), []);
   assert.deepEqual(await ids(' & '), []);
-  assert.match(await (await ask('/search?q=%22%3Cbx%3E', listed)).text(), /value="&#34;&#60;bx&#62;"[^]*No places match/);
+  assert.match(await (await ask('/search?q=%22%3Cbx%3E', listed)).text(), /value="&#34;&#60;bx&#62;"[^]*Nothing matches/);
   const tagged = structuredClone(listed);
   tagged['places.geojson'].features.find(({ id }) => id === 'b-place').properties.tags = ['ha-ha'];
   tagged['places.geojson'].features.find(({ id }) => id === 'a-place').properties.tags = ['hall'];
@@ -188,6 +188,104 @@ test('a search finds names in any language, however they are typed, and puts the
     const { results } = await (await ask(`/search.json?q=${encodeURIComponent(q)}`, tagged)).json();
     assert.deepEqual(results.map(({ id }) => id), ['b-place']); // not everywhere a word begins with ha
   }
+});
+
+const searched = {
+  ...listed,
+  'things.json': {
+    'a-place': [
+      { id: 'the-barn', name: 'The Barn', kind: 'barn', at: [-3, 53.1], architect: 'Ann Wright', description: 'Oak & <thatch>' },
+      { id: 'former-hall', name: 'Old Hall', former: 'Demolished in 1938', description: 'Big.', at: [-3, 53] },
+      { id: 'walk/the-lake', name: 'The Lake', kind: 'walk' },
+    ],
+    'b-place': [{ id: 'gate', name: 'Barn Gate', at: [-3, 53] }], // this one isn't on the map yet
+  },
+};
+const look = async (q, files = searched) => (await ask(`/search.json?q=${encodeURIComponent(q)}`, files)).json();
+const ids = (some) => some.map(({ id }) => id);
+
+test('a search finds what is inside places, by its own words and with those of its place', async () => {
+  assert.deepEqual(ids((await look('barns')).things), ['the-barn']);
+  assert.deepEqual(ids((await look('wright')).things), ['the-barn']);
+  assert.deepEqual(ids((await look('barn st marys')).things), ['the-barn']);
+  assert.deepEqual(ids((await look('demolished')).things), ['former-hall']);
+  assert.deepEqual((await look('st marys abbey')).things, []); // everything in a place isn't what was asked for
+  const { things, things_count } = await look('lake');
+  assert.equal(things_count, 1);
+  assert.equal(things[0].url, 'https://openheritage.uk/place/a-place/walk/the-lake');
+  assert.equal(things[0].place.name, "Saint Mary's <Abbey>");
+  const text = await (await ask('/search?q=hall', searched)).text();
+  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p>Demolished in 1938. Big.<\/p>/);
+  assert.match(text, /1 thing inside places found/);
+  assert.doesNotMatch(text, /class="narrow"/); // there is only one kind
+  forget();
+  assert.deepEqual((await look('barn', listed)).things, []); // it works before there is a list of them
+});
+
+test('a search can show only places, or only what is inside them', async () => {
+  const files = structuredClone(searched);
+  files['things.json']['a-place'][0].name = 'Abbey Barn';
+  const text = async (more) => (await ask(`/search?q=abbey${more}`, files)).text();
+  assert.match(await text(''), /2 places and 1 thing inside places found[^]*\/place\/c-place"[^]*Abbey Barn/);
+  const things = await text('&in=things');
+  assert.match(things, /<a href="\/search\?q=abbey&#38;in=things" aria-current="page">/);
+  assert.doesNotMatch(things, /\/place\/c-place/);
+  assert.doesNotMatch(await text('&in=places'), /Abbey Barn/);
+  assert.match(await text('&in=toString'), /Abbey Barn/);
+});
+
+test('a search forgives plurals, spaces and spelling, but only changes a word that nothing has', async () => {
+  assert.deepEqual(ids((await look('mills')).results), ['c-place']);
+  assert.deepEqual(ids((await look('abbeymill')).results), ['c-place']);
+  const wrong = await look('abbey mlil');
+  assert.deepEqual([wrong.corrected, ids(wrong.results)], ['abbey mill', ['c-place']]);
+  assert.match(await (await ask('/search?q=castel', searched)).text(), /\/place\/b-place/);
+  assert.match(await (await ask('/search?q=tyrnoe', searched)).text(), /Nothing matches “tyrnoe”, so this is for “<b>tyrone<\/b>”/);
+  const none = await look('zxqvwk');
+  assert.deepEqual([none.corrected, none.count, none.things_count], [null, 0, 0]);
+});
+
+test('a search offers the nations, organisations and tags with that name', async () => {
+  assert.deepEqual((await look('churches')).groups, [
+    { kind: 'tag', id: 'church', name: 'church', count: 2, url: 'https://openheritage.uk/tag/church', json_url: 'https://openheritage.uk/tag/church.json' },
+  ]);
+  assert.match(await (await ask('/search?q=wales', searched)).text(), /Lists: <a href="\/nation\/wales">Wales<\/a> <span class="muted">1</);
+});
+
+test('3d in a search leaves out places with no model', async () => {
+  assert.deepEqual(ids((await look('3d abbey')).results), ['a-place']);
+  assert.deepEqual(ids((await look('3D')).results), ['a-place']);
+});
+
+test('a search near somewhere gives the nearest first, and how far away each is', async () => {
+  const files = structuredClone(searched);
+  const [a, b, c] = files['places.geojson'].features;
+  b.geometry.coordinates = [-3, 53.2];
+  c.geometry.coordinates = [-3, 55]; // too far away
+  const near = await look('near st marys abbey', files);
+  assert.equal(near.near.name, a.properties.name);
+  assert.deepEqual(near.results.map(({ id, miles }) => [id, miles]), [['b-place', 13.8]]); // and not the place itself
+  assert.deepEqual(ids((await look('castle near tyrone', files)).results), []);
+  assert.equal((await look('barn near bryn castle', files)).things[0].miles, 6.9);
+  const plain = await look('mill near nowhere', files); // nobody knows where that is, so they are only words
+  assert.deepEqual([plain.near, plain.count], [null, 0]);
+  assert.match(await (await ask('/search?q=mill+near+nowhere', files)).text(), /we don't know where “nowhere” is/);
+});
+
+test('a postcode finds what is near it, and is only a word if it cannot be looked up', async (t) => {
+  const before = bar;
+  t.after(() => (bar = before));
+  const asked = [];
+  globalThis.fetch = (address) => (asked.push(address), bar());
+  t.after(() => (globalThis.fetch = () => bar()));
+  bar = async () => Response.json({ postcode: 'EX10 8LN', latitude: 53, longitude: -3.1 });
+  const found = await look('ex108ln');
+  assert.deepEqual(asked, ['https://openpostcodes.uk/EX108LN.json']);
+  assert.deepEqual([found.near, found.count], [{ name: 'EX10 8LN', latitude: 53, longitude: -3.1 }, 3]);
+  bar = async () => new Response(null, { status: 404 });
+  assert.deepEqual([(await look('ex10 8ln')).near, (await look('ex10 8ln')).count], [null, 0]);
+  bar = async () => { throw new Error('no connection'); };
+  assert.equal((await ask('/search?q=ex10+8ln', searched)).status, 200);
 });
 
 test('lists show a small picture of each place that has one, and leave no room for them where none does', async () => {
@@ -219,7 +317,13 @@ test('a place with no model shows its photos, each with its credit', async () =>
   assert.ok(text.includes(`srcset="${here}-small.webp 480w, ${here}.webp 960w"`));
   assert.match(text, /alt="A &#34;mill&#34;"/);
   assert.match(text, /<a href="https:\/\/p.example\/">Sam &#38; Jo<\/a><span><a href="[^"]+by-sa\/2.0\/">CC BY-SA 2.0</);
-  assert.match(text, /"creditText":"Sam & Jo"/);
+  assert.match(text, /"creditText":"Sam & Jo","creator":{"@type":"Person","name":"Sam & Jo"},"copyrightNotice":"© Sam & Jo"/);
+  const unknown = { 'photos.json': { 'c-place': [{ id: 'commons-1', ...photo, creator: 'Unknown', license: 'LicenseRef-public-domain' }] } };
+  forget();
+  const old = await (await ask('/place/c-place', { ...listed, ...unknown })).text();
+  assert.match(old, /"copyrightNotice":"Public domain"/);
+  assert.doesNotMatch(old, /"creditText"|"creator":/);
+  forget();
   const { photos } = await (await ask('/place/c-place.json', files)).json();
   assert.equal(photos[0].image_url, 'https://openheritage.uk/place/c-place/photo/commons-1.webp');
   assert.equal(await (await ask('/place/c-place/photo/commons-1.webp', files)).json(), 'a picture');
@@ -236,6 +340,10 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.match(wales, /\/place\/b-place/);
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
+  assert.match(await text('/organisation/a-trust'), /<h1>A Trust<\/h1>\s*<p>Looks after mills &#38; barns\.<\/p>/);
+  assert.match(await text('/organisation/a-trust'), /name="description" content="Looks after mills &#38; barns\. 2 places looked after by A Trust/);
+  assert.equal((await (await ask('/organisation/a-trust.json', listed)).json()).description, 'Looks after mills & barns.');
+  assert.doesNotMatch(await text('/organisation/b-trust'), /undefined/); // it has no description
   const both = await text('/organisation/a-trust?nation=wales');
   assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
   assert.doesNotMatch(both, /\/place\/a-place/);

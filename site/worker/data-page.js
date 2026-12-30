@@ -35,6 +35,7 @@ const table = (kind, columns, rows) =>
 const FIELDS = {
   ...listSchema.properties.features.items.properties.properties.properties,
   operator: published.$defs.place_facts.properties.operator,
+  area: published.$defs.place_facts.properties.area,
 };
 const meaning = ({ description, $ref }) =>
   (description || common.$defs[$ref.split('/').pop()].description)
@@ -54,6 +55,7 @@ const SCHEMAS = {
   feature: `/place/${EXAMPLE}/chapel.json`,
   credits: `/place/${EXAMPLE}/credits.json`,
   history: `/place/${EXAMPLE}/history.json`,
+  plants: '/plants.json',
   sources: '/sources.json',
 };
 const SECTIONS = {
@@ -131,7 +133,7 @@ ${files([
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
 <dt>An organisation</dt><dd>${code('/organisation/cadw.json')}. ${code('/organisations.json')} lists every organisation, with how many places it looks after.</dd>
 <dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
-<dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
+<dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time, and 100 of the buildings, gardens and walks inside places. <code>next</code> is the address of the next ones. <code>/search.json?q=castles+near+york</code> gives the nearest first, and a postcode works too.</dd>
 </dl>
 <p>This is one place from the map file:</p>
 ${block(pretty(example))}
@@ -144,7 +146,7 @@ ${table(
     .sort((a, b) => b[2] - a[2])
     .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
 )}
-<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>.</p></details>
+<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>. The <code>model</code> number in <code>area</code> is the column <code>area_model</code>.</p></details>
 
 ${heading('place')}
 <p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
@@ -156,7 +158,8 @@ ${files([
   ['The place, and links to everything in it', `/place/${place.id}.json`],
   ...Object.entries(inside?.files || {}).map(([name, { title }]) => [escaped(title), `/place/${place.id}/${name}`, big(name)]),
 ])}
-<p class="muted small">Sizes are given for big downloads. Plants are many times bigger once opened.</p>`
+<p class="muted small">Sizes are given for big downloads. Plants are many times bigger once opened.</p>
+<p>Each plant has a <code>kind</code>, such as <code>oak</code>. ${code('/plants.json')} lists every kind, with its botanical name and its ids in the <a href="https://www.catalogueoflife.org">Catalogue of Life</a>, which <a href="https://www.gbif.org">GBIF</a> uses too, and Wikidata.</p>`
     : ''
 }
 
@@ -182,6 +185,7 @@ ${heading('models')}
 <ul>
 <li><b>The address</b> is <code>model_url</code> in the JSON of a place or a building. Buildings that have gone are in a file of their own, which is <code>former_model_url</code> in the place's JSON.</li>
 <li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
+<li><b>The area</b> that a place's model covers is <code>model</code> under <code>area</code> in the place's JSON, in square metres. It is the whole rectangle on the map, with any sea or town in it, and not the size of the place itself.</li>
 <li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in its own JSON, under <code>properties</code>, and in <code>buildings.geojson</code>.</li>
 <li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
 </ul>

@@ -11,6 +11,7 @@ import organisation from '../../schemas/published-organisation.schema.json' with
 import organisations from '../../schemas/published-organisations.schema.json' with { type: 'json' };
 import place from '../../schemas/published-place.schema.json' with { type: 'json' };
 import places from '../../schemas/published-places.schema.json' with { type: 'json' };
+import plants from '../../schemas/published-plants.schema.json' with { type: 'json' };
 import search from '../../schemas/published-search.schema.json' with { type: 'json' };
 import sources from '../../schemas/published-sources.schema.json' with { type: 'json' };
 import tag from '../../schemas/published-tag.schema.json' with { type: 'json' };
@@ -37,6 +38,7 @@ const ANSWERS = [
   organisations,
   place,
   places,
+  plants,
   search,
   sources,
   tag,
@@ -66,14 +68,14 @@ const SEARCH = [
   {
     name: 'q',
     in: 'query',
-    description: 'What to look for: words from a name, an area or an organisation, or an official list number.',
+    description: 'What to look for: words from a name, an area, an organisation or a description, an architect, or an official list number. A postcode, or words such as castles near York, gives the nearest first. 3d leaves out places with no 3D model.',
     schema: text,
     example: 'castle',
   },
   {
     name: 'page',
     in: 'query',
-    description: `Which ${PAGE} results to give. \`next\` has the address of the next ones.`,
+    description: `Which ${PAGE} places, and ${PAGE} things inside places, to give. \`next\` has the address of the next ones.`,
     schema: { type: 'integer', minimum: 1, default: 1 },
   },
 ];
@@ -87,8 +89,9 @@ const MODELLED = 'Only for a place with a 3D model, for which `has_model` is tru
 const ADDRESSES = [
   [LISTS, '/places.geojson', 'listPlaces', 'Every place, for maps', 'places', GEOJSON],
   [LISTS, '/places.csv', 'listPlacesAsCsv', 'Every place, as a spreadsheet', null, CSV],
-  [LISTS, '/search.json', 'searchPlaces', 'The places that a search finds', 'search', JSON_TYPE],
+  [LISTS, '/search.json', 'searchPlaces', 'What a search finds: places, what is inside them, and lists', 'search', JSON_TYPE],
   [LISTS, '/organisations.json', 'listOrganisations', 'Every organisation that looks after places', 'organisations', JSON_TYPE],
+  [LISTS, '/plants.json', 'listPlants', 'Every kind of plant that places are drawn with', 'plants', JSON_TYPE],
   [LISTS, '/organisation/{organisation}.json', 'getOrganisation', 'One organisation and its places', 'organisation', JSON_TYPE],
   [LISTS, '/nation/{nation}.json', 'getNation', 'The places in one nation', 'nation', JSON_TYPE],
   [LISTS, '/tags.json', 'listTags', 'Every tag, and how many places have it', 'tags', JSON_TYPE],
