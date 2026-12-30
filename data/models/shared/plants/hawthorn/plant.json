@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Hawthorn",
   "scientificName": "Crataegus monogyna",
+  "identifiers": [{"scheme": "col", "id": "6BB5X"}, {"scheme": "wikidata", "id": "Q161511"}],
   "group": "tree",
   "form": "open",
   "leaf": "fine",

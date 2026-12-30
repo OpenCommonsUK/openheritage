@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Hydrangea",
   "scientificName": "Hydrangea",
+  "identifiers": [{"scheme": "col", "id": "L27TC"}, {"scheme": "wikidata", "id": "Q155997"}],
   "group": "flower",
   "form": "mound",
   "height": 1.3,

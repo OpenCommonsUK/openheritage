@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Delphinium",
   "scientificName": "Delphinium elatum",
+  "identifiers": [{"scheme": "col", "id": "34J8G"}, {"scheme": "wikidata", "id": "Q164246"}],
   "group": "flower",
   "form": "spike",
   "height": 1.7,

@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Weeping birch",
   "scientificName": "Betula pendula 'Youngii'",
+  "identifiers": [{"scheme": "wikidata", "id": "Q4085300"}],
   "group": "tree",
   "form": "weeping",
   "leaf": "fine",

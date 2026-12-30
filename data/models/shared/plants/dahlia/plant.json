@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Dahlia",
   "scientificName": "Dahlia",
+  "identifiers": [{"scheme": "col", "id": "3ZGZ"}, {"scheme": "wikidata", "id": "Q130918"}],
   "group": "flower",
   "form": "daisy",
   "height": 1.1,

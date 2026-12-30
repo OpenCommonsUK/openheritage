@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Strawberry",
   "scientificName": "Fragaria × ananassa",
+  "identifiers": [{"scheme": "col", "id": "6JK32"}, {"scheme": "wikidata", "id": "Q13158"}],
   "group": "fruit",
   "form": "mat",
   "leaf": "broad",

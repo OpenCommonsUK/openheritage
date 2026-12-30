@@ -2,6 +2,11 @@
   "format": 1,
   "vernacularName": "Lawson / Leyland cypress",
   "scientificName": "Chamaecyparis / × Cuprocyparis",
+  "identifiers": [
+    {"scheme": "col", "id": "C6N34", "name": "Chamaecyparis"},
+    {"scheme": "wikidata", "id": "Q147791", "name": "Chamaecyparis"},
+    {"scheme": "wikidata", "id": "Q87185279", "name": "× Cuprocyparis"}
+  ],
   "group": "tree",
   "form": "yew",
   "leaf": "spray",

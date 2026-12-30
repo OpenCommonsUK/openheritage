@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Squash",
   "scientificName": "Cucurbita",
+  "identifiers": [{"scheme": "col", "id": "3X8X"}, {"scheme": "wikidata", "id": "Q5339301"}],
   "group": "vegetable",
   "form": "mat",
   "height": 0.45,

@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Globe thistle",
   "scientificName": "Echinops",
+  "identifiers": [{"scheme": "col", "id": "49M2"}, {"scheme": "wikidata", "id": "Q650106"}],
   "group": "flower",
   "form": "spike",
   "height": 1.3,

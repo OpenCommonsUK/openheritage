@@ -72,6 +72,15 @@
       "accessed": "2026-12-28"
     },
     {
+      "name": "catalogue-of-life",
+      "title": "Catalogue of Life",
+      "used_for": "Ids of plants in plants.json",
+      "license": "CC-BY-4.0",
+      "path": "https://www.catalogueoflife.org",
+      "credit": "Catalogue of Life (2026), https://doi.org/10.48580/dh22g",
+      "accessed": "2026-12-30"
+    },
+    {
       "name": "charity-and-company-registers",
       "title": "Charity Commission, OSCR and Companies House registers, read on OpenCharities and OpenCompanies",
       "used_for": "Charity and company numbers in organisations.json",

@@ -54,6 +54,7 @@ const SCHEMAS = {
   feature: `/place/${EXAMPLE}/chapel.json`,
   credits: `/place/${EXAMPLE}/credits.json`,
   history: `/place/${EXAMPLE}/history.json`,
+  plants: '/plants.json',
   sources: '/sources.json',
 };
 const SECTIONS = {
@@ -156,7 +157,8 @@ ${files([
   ['The place, and links to everything in it', `/place/${place.id}.json`],
   ...Object.entries(inside?.files || {}).map(([name, { title }]) => [escaped(title), `/place/${place.id}/${name}`, big(name)]),
 ])}
-<p class="muted small">Sizes are given for big downloads. Plants are many times bigger once opened.</p>`
+<p class="muted small">Sizes are given for big downloads. Plants are many times bigger once opened.</p>
+<p>Each plant has a <code>kind</code>, such as <code>oak</code>. ${code('/plants.json')} lists every kind, with its botanical name and its ids in the <a href="https://www.catalogueoflife.org">Catalogue of Life</a>, which <a href="https://www.gbif.org">GBIF</a> uses too, and Wikidata.</p>`
     : ''
 }
 

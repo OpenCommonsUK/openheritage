@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Aster",
   "scientificName": "Symphyotrichum",
+  "identifiers": [{"scheme": "col", "id": "7QW7"}, {"scheme": "wikidata", "id": "Q2629596"}],
   "group": "flower",
   "form": "daisy",
   "height": 0.85,

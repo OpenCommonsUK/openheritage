@@ -13,7 +13,7 @@ import numpy as np
 from .identifiers import with_urls
 from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
-from .place import DATA, guesses, organisations, place_list, read, read_package, sources_in
+from .place import DATA, Library, guesses, organisations, place_list, read, read_package, sources_in
 
 SITE = "https://openheritage.uk"
 LICENCE = {
@@ -174,6 +174,16 @@ def every_organisation():
         found.append(with_urls(organisation) | {"places": len(theirs), "countries": sorted(set(theirs))})
     top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("organisations"), **top, "organisations": found})
+
+
+def every_plant():
+    """The kinds of plant that places are drawn with, by the names that their plants.geojson gives in `kind`."""
+    shown = ("vernacularName", "scientificName", "group", "identifiers")
+    kinds = [
+        {"id": name, **with_urls({key: plant[key] for key in shown if key in plant})} for name, plant in Library().plants.items()
+    ]
+    top = {"url": f"{SITE}/plants.json", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
+    return _dump({**schema_link("plants"), **top, "plants": kinds})
 
 
 def renamed():

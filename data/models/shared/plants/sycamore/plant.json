@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Sycamore",
   "scientificName": "Acer pseudoplatanus",
+  "identifiers": [{"scheme": "col", "id": "94HF"}, {"scheme": "wikidata", "id": "Q156944"}],
   "group": "tree",
   "form": "round",
   "leaf": "broad",

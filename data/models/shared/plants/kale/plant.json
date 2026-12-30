@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Kale",
   "scientificName": "Brassica oleracea",
+  "identifiers": [{"scheme": "col", "id": "N82N"}, {"scheme": "wikidata", "id": "Q146212"}],
   "group": "vegetable",
   "form": "rosette",
   "height": 0.8,

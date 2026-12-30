@@ -2,6 +2,12 @@
   "format": 1,
   "vernacularName": "Oak",
   "scientificName": "Quercus robur / petraea",
+  "identifiers": [
+    {"scheme": "col", "id": "4R5YN", "name": "Quercus robur"},
+    {"scheme": "wikidata", "id": "Q165145", "name": "Quercus robur"},
+    {"scheme": "col", "id": "4R5SK", "name": "Quercus petraea"},
+    {"scheme": "wikidata", "id": "Q158608", "name": "Quercus petraea"}
+  ],
   "group": "tree",
   "form": "spreading",
   "leaf": "broad",

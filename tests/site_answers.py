@@ -28,6 +28,7 @@ def publish_into(folder, place):
     files[f"{HERE}/history/history.json"] = history.whole(place, "0" * 40, [CHANGE])
     files["places.geojson"] = json.loads(d.every_place({"clumber-park"}))
     files["organisations.json"] = json.loads(d.every_organisation())
+    files["plants.json"] = json.loads(d.every_plant())
     files["photos.json"] = list_photos.listed()
     files["contributors.json"] = json.loads(contributors.published([]))
     return files | {address(path).removeprefix("/"): read(path) for path in SCHEMAS.glob("*.schema.json")}
