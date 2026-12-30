@@ -24,5 +24,7 @@ export function listing(entry) {
 export const SOFTWARE = [
   ['MapLibre GL JS 6.21.0', 'https://maplibre.org/', 'The map', 'BSD 3-Clause'],
   ['three.js r187', 'https://threejs.org/', 'Buildings, trees and plants in 3D', 'MIT'],
+  ['Maki 8.2.0', 'https://github.com/mapbox/maki', 'Some of the icons on the map', 'CC0 1.0'],
+  ['Temaki 5.13.0', 'https://github.com/rapideditor/temaki', 'Some of the icons on the map', 'CC0 1.0'],
   ['Inter typeface', 'https://rsms.me/inter/', 'Text', 'SIL Open Font License 1.1'],
 ];
