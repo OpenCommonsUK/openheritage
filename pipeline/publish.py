@@ -16,6 +16,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
+    things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -35,7 +36,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import changed, contributors, history, list_photos
+from . import changed, contributors, history, list_photos, things
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
@@ -278,8 +279,17 @@ def send_list(bucket):
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
     bucket.write("plants.json", every_plant(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
+    bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
     _send_photos(bucket)
     _send_contributors(bucket)
+
+
+def _things(bucket, slug):
+    """What is in a place, without anything that hasn't been sent yet."""
+    published = {}
+    for start, kind in ((f"place/{slug}/model/thing/", ""), (f"place/{slug}/landscape/walk/", "walk/")):
+        published |= {kind + name.removeprefix(start).removesuffix(".json"): name for name in bucket.names(start)}
+    return things.things(Place(PLACES / slug), published)
 
 
 def _send_photos(bucket):

@@ -208,6 +208,18 @@ h1 .site-icon {
   width: 28px;
   height: 28px;
 }
+/* What a search shows: everything, only places, or only what is inside them */
+.narrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0;
+}
+.narrow [aria-current] {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
 /* The front page */
 .index-layout .search {
   max-width: none;

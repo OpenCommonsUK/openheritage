@@ -4,7 +4,7 @@ import json
 import subprocess
 
 from pipeline import downloads as d
-from pipeline import contributors, history, list_photos
+from pipeline import contributors, history, list_photos, things
 from pipeline.place import ROOT, read
 from pipeline.schema import SCHEMAS
 
@@ -16,6 +16,10 @@ CHANGE = {"id": "pull-1", "kind": "change", "date": "2026-12-28", "title": "Add 
 def address(path):
     """Where a schema is on the site."""
     return read(path)["$id"].removeprefix("https://openheritage.uk")
+
+
+def _about(files):
+    return files[f"{HERE}/model/place.json"]
 
 
 def publish_into(folder, place):
@@ -30,6 +34,8 @@ def publish_into(folder, place):
     files["organisations.json"] = json.loads(d.every_organisation())
     files["plants.json"] = json.loads(d.every_plant())
     files["photos.json"] = list_photos.listed()
+    there = {thing["url"].split(f"{HERE}/")[1] for thing in [*_about(files)["things"], *_about(files)["walks"]]}
+    files["things.json"] = {"clumber-park": things.things(place, there)}
     files["contributors.json"] = json.loads(contributors.published([]))
     return files | {address(path).removeprefix("/"): read(path) for path in SCHEMAS.glob("*.schema.json")}
 

@@ -1,5 +1,5 @@
 // /contribute: how to add a place or correct one. What a contribution needs is only in the repository's guides, which this links to.
-import { search } from './list.js';
+import { searchPlaces } from './search.js';
 import { versioned } from './files.js';
 import { REPOSITORY as GIT, about, block, escaped, layout, link } from './layout.js';
 
@@ -20,7 +20,7 @@ export const prompt = (place) => {
 // `?place=` is an id, from a link on that place's page, or whatever somebody typed in the box.
 export function contribute(all, bar, url) {
   const asked = (url.searchParams.get('place') || '').trim().slice(0, 200);
-  const found = !asked ? [] : all.byId.has(asked) ? [all.byId.get(asked)] : search(all, asked);
+  const found = !asked ? [] : all.byId.has(asked) ? [all.byId.get(asked)] : searchPlaces(all, asked);
   const exact = found.filter((p) => p.name.toLowerCase() === asked.toLowerCase());
   const place = found.length === 1 ? found[0] : exact.length === 1 ? exact[0] : null;
   const choice = (p) =>

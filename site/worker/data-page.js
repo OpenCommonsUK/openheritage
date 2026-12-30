@@ -132,7 +132,7 @@ ${files([
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
 <dt>An organisation</dt><dd>${code('/organisation/cadw.json')}. ${code('/organisations.json')} lists every organisation, with how many places it looks after.</dd>
 <dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
-<dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
+<dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time, and 100 of the buildings, gardens and walks inside places. <code>next</code> is the address of the next ones. <code>/search.json?q=castles+near+york</code> gives the nearest first, and a postcode works too.</dd>
 </dl>
 <p>This is one place from the map file:</p>
 ${block(pretty(example))}

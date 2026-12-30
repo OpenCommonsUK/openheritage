@@ -1,0 +1,226 @@
+// Searches every place, and the buildings, gardens and walks inside those with a model.
+import { listed, otherNames, plain, written } from './list.js';
+
+const POSTCODES = 'https://openpostcodes.uk';
+const POSTCODE = /^[a-z]{1,2}\d[a-z\d]? ?\d[a-z]{2}$/i;
+const NEAR = /^(.*?)\b(?:near|around|close to) +(.+)$/i;
+const FAR = 50; // miles. Anything further away isn't near
+const SMALL = new Set('a an at by for in near of on the to with'.split(' ')); // these say nothing about what is wanted
+const IN_3D = '3d';
+const GROUPS = 5; // the most nations, organisations and tags to offer
+
+// What somebody asked for:
+//   places, things  what was found, the best first. Each is { rank, one, miles }, and miles are only there if `near` is
+//   groups          nations, organisations and tags with that name, as [kind, it]
+//   corrected       what was searched for instead, if a word seems to be misspelt
+//   near            where distances are from, as { name, at }
+//   unknown         where they should have been from, if we don't know where that is
+export async function search(all, asked) {
+  const query = asked.trim();
+  const [, before, where] = POSTCODE.test(query) ? [null, '', query] : query.match(NEAR) || [];
+  const from = where && (await whereIs(all, where));
+  if (from) {
+    const by = (some) =>
+      some
+        .map((found) => ({ ...found, miles: distance(from.at, placed(found.one)) }))
+        .filter(({ one, miles }) => miles <= FAR && one !== from.itself)
+        .sort((a, b) => a.miles - b.miles);
+    const { places, things, corrected } = words(all, before);
+    const nearby = { places: all.places.map((one) => ({ rank: 0, one })), things: [], corrected: null };
+    const found = wantedIn(before).length ? { places, things, corrected } : nearby;
+    return { ...found, places: by(found.places), things: by(found.things), groups: [], near: from };
+  }
+  return { ...words(all, query), groups: groupsIn(all, query), near: null, unknown: where || null };
+}
+
+const placed = (one) => one.at || one.place.at; // we don't say where a walk is
+
+// Only places, by their words. The page about contributing asks for these.
+export const searchPlaces = (all, query) => look(all.places, query).map(({ one }) => one);
+
+// Looks for the words as they are and, if nothing has them all, for the most similar ones that we know.
+function words(all, query) {
+  const found = (text) => ({ places: look(all.places, text), things: look(all.things, text) });
+  const first = found(query);
+  if (first.places.length || first.things.length) return { ...first, corrected: null };
+  const corrected = respelt(all, query);
+  const second = corrected && found(corrected);
+  return second && (second.places.length || second.things.length) ? { ...second, corrected } : { ...first, corrected: null };
+}
+
+const wantedIn = (query) => plain(query).split(' ').filter(Boolean);
+
+// Everything that has all of the words, or the beginnings of them, in any order. Those with them in the name come first, then
+// those where they are in the facts, then those where they are only in the description.
+function look(some, query) {
+  const all = wantedIn(query);
+  const wanted = all.filter((word) => word !== IN_3D).join(' ');
+  if (!all.length) return [];
+  const in3d = all.includes(IN_3D);
+  const useful = wanted.split(' ').filter((word) => word && !SMALL.has(word));
+  const tests = (useful.length ? useful : wanted.split(' ').filter(Boolean)).map((word) => [` ${word}`, ...singulars(word)]);
+  const has = (text) => tests.every((ways) => ways.some((way) => text.includes(way)));
+  // Whole words come before the beginnings of longer ones, so that a pub is found before anything public
+  const whole = (text) => (tests.every(([start, ...others]) => [`${start} `, ...others].some((way) => text.includes(way))) ? 0 : 0.5);
+  const joined = wanted.replaceAll(' ', '');
+  const found = [];
+  for (const one of some) {
+    if (in3d && one.modelled === false) continue;
+    const { names, facts, everything, own } = wordsOf(one);
+    // Or a search for a place would find everything in it
+    if (own && wanted && !tests.some((ways) => ways.some((way) => own.includes(way)))) continue;
+    const rank = !wanted
+      ? 0
+      : names.includes(` ${wanted} `)
+        ? 0
+        : names.some((name) => name.startsWith(` ${wanted}`) || (joined.length > 4 && name.replaceAll(' ', '') === joined))
+          ? 1
+          : names.some(has)
+            ? 2 + Math.min(...names.filter(has).map(whole))
+            : has(facts)
+              ? 3 + whole(facts)
+              : has(everything)
+                ? 4 + whole(everything)
+                : null;
+    if (rank !== null) found.push({ rank, one });
+  }
+  return found.sort((a, b) => a.rank - b.rank); // they are in order of name already
+}
+
+// "castles" also finds a castle. It has to be the whole word, or "barns" would find Barnsley.
+function singulars(word) {
+  if (word.length < 4 || !word.endsWith('s') || word.endsWith('ss')) return [];
+  const found = [word.slice(0, -1)];
+  if (word.endsWith('ies')) found.push(`${word.slice(0, -3)}y`);
+  if (/(ch|sh|s|x)es$/.test(word)) found.push(word.slice(0, -2));
+  return found.map((one) => ` ${one} `);
+}
+
+const known = new WeakMap(); // the words of each place and thing, ready to be compared. Each has a space on both sides
+function wordsOf(one) {
+  if (!known.has(one)) known.set(one, one.place ? ofThing(one) : ofPlace(one));
+  return known.get(one);
+}
+
+const spaced = (parts) => ` ${plain(parts.flat().filter(Boolean).join(' '))} `;
+
+function ofPlace(place) {
+  const names = [place.name, ...otherNames(place).map(([, name]) => name)];
+  const said = [place.council, place.country, place.period, place.operator, place.tags, listed(place).map(written)];
+  const facts = spaced([names, ...said]);
+  return { names: names.map((name) => spaced([name])), facts, everything: facts + spaced([place.description]) };
+}
+
+function ofThing({ place, name, kind, date, former, architect, artist_name, listing, description }) {
+  const where = [place.name, otherNames(place).map(([, other]) => other), place.council, place.country];
+  const its = [name, kind, former, date, architect, artist_name, listing];
+  const facts = spaced([its, ...where].flat());
+  return { names: [spaced([name])], facts, everything: facts + spaced([description]), own: spaced([its, description].flat()) };
+}
+
+// Nations, organisations and tags that have every word in their names.
+function groupsIn({ nations, organisations, tags }, query) {
+  const wanted = wantedIn(query).filter((word) => !SMALL.has(word));
+  if (!wanted.length) return [];
+  const has = ({ name }) => wanted.every((word) => [` ${word} `, ...singulars(word)].some((way) => spaced([name]).includes(way)));
+  return Object.entries({ nation: nations, organisation: organisations, tag: tags })
+    .flatMap(([kind, some]) => some.filter(has).map((one) => [kind, one]))
+    .sort(([, a], [, b]) => plain(a.name).length - plain(b.name).length || b.places - a.places) // the closest name first
+    .slice(0, GROUPS);
+}
+
+// Spelling
+
+const vocabularies = new WeakMap(); // every word in a name or a fact, and how often it is there, for each version of the lists
+function vocabulary(all) {
+  if (!vocabularies.has(all.places)) {
+    const found = new Map();
+    for (const one of [...all.places, ...all.things])
+      for (const word of wordsOf(one).facts.split(' ')) if (/^[a-z]{4,}$/.test(word)) found.set(word, (found.get(word) || 0) + 1);
+    vocabularies.set(all.places, found);
+  }
+  return vocabularies.get(all.places);
+}
+
+// The query with each word that we have never seen changed to the most similar one that we have, or nothing if that can't be done.
+function respelt(all, query) {
+  const seen = vocabulary(all);
+  const spellings = [...seen.keys()];
+  let changed = false;
+  const right = wantedIn(query).map((word) => {
+    if (word.length < 4 || SMALL.has(word) || /\d/.test(word) || spellings.some((one) => one.startsWith(word))) return word;
+    const most = word.length < 7 ? 1 : 2;
+    let best = [most + 1, 0, null];
+    for (const [one, times] of seen) {
+      const away = difference(word, one, most);
+      if (away < best[0] || (away === best[0] && away <= most && times > best[1])) best = [away, times, one];
+    }
+    if (!best[2]) return word;
+    changed = true;
+    return best[2];
+  });
+  return changed ? right.join(' ') : null;
+}
+
+// How many letters have to be added, left out, changed or swapped with the next to turn one word into the other. It stops
+// counting once there are more than `most`.
+function difference(a, b, most) {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let before = [],
+    last = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const same = a[i - 1] === b[j - 1];
+      row[j] = Math.min(last[j] + 1, row[j - 1] + 1, last[j - 1] + (same ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], before[j - 2] + 1);
+    }
+    if (Math.min(...row) > most) return most + 1;
+    [before, last] = [last, row];
+  }
+  return last[b.length];
+}
+
+// Where things are
+
+// A postcode, a place or thing in the lists, or a council, which is where the middle one of its places is.
+async function whereIs(all, where) {
+  if (POSTCODE.test(where)) return postcode(where);
+  const name = plain(where).replace(/^the /, '');
+  const named = (one) => wordsOf(one).names.includes(` ${name} `);
+  const council = all.places.filter((place) => place.council && plain(place.council) === name);
+  const itself = all.places.find(named) || (!council.length && all.things.find((thing) => thing.at && named(thing)));
+  const one = itself || (!council.length && best(all, where)); // near Bath is near Bath Abbey, which can be found too
+  if (one) return { name: one.name, at: placed(one), itself };
+  if (!council.length) return null;
+  const middle = (i) => council.map(({ at }) => at[i]).sort((a, b) => a - b)[council.length >> 1];
+  return { name: council[0].council, at: [middle(0), middle(1)] };
+}
+
+const best = (all, where) => {
+  const [found] = look(all.places, where);
+  return found?.rank < 3 ? found.one : null;
+};
+
+async function postcode(asked) {
+  const tidy = asked.replace(/ /g, '').toUpperCase();
+  try {
+    const answer = await fetch(`${POSTCODES}/${tidy}.json`, {
+      signal: AbortSignal.timeout(3000),
+      cf: { cacheTtlByStatus: { '200-299': 86400 } },
+    });
+    if (!answer.ok) return null;
+    const { postcode: name, latitude, longitude } = await answer.json();
+    return Number.isFinite(latitude) && Number.isFinite(longitude) ? { name, at: [longitude, latitude] } : null;
+  } catch {
+    return null; // the words are searched for instead
+  }
+}
+
+const RADIUS = 3958.8; // of the Earth, in miles
+function distance([west, south], [east, north]) {
+  const turn = Math.PI / 180;
+  const half = (degrees) => Math.sin((degrees * turn) / 2) ** 2;
+  const part = half(north - south) + Math.cos(south * turn) * Math.cos(north * turn) * half(east - west);
+  return 2 * RADIUS * Math.asin(Math.sqrt(part));
+}
