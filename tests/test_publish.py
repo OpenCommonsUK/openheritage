@@ -12,7 +12,15 @@ from pipeline import publish as p
 from pipeline.shapes import Problem
 
 SCHEMAS = [json.loads(path.read_text())["$id"].split("/", 3)[3] for path in sorted(p.SCHEMAS.glob("*.schema.json"))]
-LISTS = ["places.geojson", "organisations.json", "renamed.json", "things.json", "contributor/a.webp", "contributors.json"]
+LISTS = [
+    "places.geojson",
+    "organisations.json",
+    "plants.json",
+    "renamed.json",
+    "things.json",
+    "contributor/a.webp",
+    "contributors.json",
+]
 
 
 class Pretend:
@@ -114,7 +122,7 @@ def test_the_map_is_pointed_at_a_place_only_once_it_is_all_there(bucket):
     assert set(current(bucket)["versions"]) == {*KINDS, "history"} and set(current(bucket)["made"]) == set(KINDS)
     p.send_list(bucket)
     assert bucket.files["places.geojson"] == b'["a-place"]'
-    assert bucket.order[-6:] == LISTS
+    assert bucket.order[-len(LISTS) :] == LISTS
 
 
 def test_the_lists_are_sent_even_if_github_does_not_answer(bucket, monkeypatch):
@@ -123,7 +131,7 @@ def test_the_lists_are_sent_even_if_github_does_not_answer(bucket, monkeypatch):
 
     monkeypatch.setattr(p.contributors, "contributors", fail)
     p.send_list(bucket)
-    assert bucket.order == LISTS[:4]
+    assert bucket.order == LISTS[:5]
 
 
 def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):

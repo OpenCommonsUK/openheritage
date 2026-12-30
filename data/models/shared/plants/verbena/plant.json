@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Slender vervain",
   "scientificName": "Verbena rigida",
+  "identifiers": [{"scheme": "col", "id": "5B2WG"}, {"scheme": "wikidata", "id": "Q2339187"}],
   "group": "flower",
   "form": "spike",
   "height": 0.5,

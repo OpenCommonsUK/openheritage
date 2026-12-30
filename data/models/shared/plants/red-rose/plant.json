@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Red rose",
   "scientificName": "Rosa",
+  "identifiers": [{"scheme": "col", "id": "63S6D"}, {"scheme": "wikidata", "id": "Q34687"}],
   "group": "flower",
   "form": "shrub",
   "height": 1.05,

@@ -176,6 +176,24 @@ def test_organisations_say_where_they_work():
     assert sum(o["places"] for o in found.values()) >= len(json.loads(d.every_place(set()))["features"])
 
 
+def test_kinds_of_plant_have_ids_in_other_lists():
+    made = json.loads(d.every_plant())
+    assert problems(made, "published-plants") == []
+    found = {plant["id"]: plant for plant in made["plants"]}
+    assert found["yew"] == {
+        "id": "yew",
+        "vernacularName": "Yew",
+        "scientificName": "Taxus baccata",
+        "group": "tree",
+        "identifiers": [
+            {"scheme": "col", "id": "5527N", "url": "https://www.catalogueoflife.org/data/taxon/5527N"},
+            {"scheme": "wikidata", "id": "Q179729", "url": "https://www.wikidata.org/wiki/Q179729"},
+        ],
+    }
+    assert [entry["name"] for entry in found["oak"]["identifiers"]] == ["Quercus robur"] * 2 + ["Quercus petraea"] * 2
+    assert "identifiers" not in found["broadleaf"]  # it stands for a kind that nobody recorded
+
+
 def test_a_place_names_who_looks_after_it(files):
     assert files["place.json"]["organisations"] == ["national-trust"]
     assert files["place.json"]["operator"] == ["National Trust"]

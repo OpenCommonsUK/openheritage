@@ -42,8 +42,13 @@ def make_page(place, scene):
         "photos": photos,
         "sources": place.package["sources"],
         "rocks": sorted({rock["properties"]["kind"] for rock in place.rocks}),
-        "plants": place.library.plants,
+        "plants": {name: _drawn(plant) for name, plant in place.library.plants.items()},
     }
+
+
+def _drawn(plant):
+    """A kind of plant without its ids in other lists, which are in plants.json. The map doesn't use them."""
+    return {key: value for key, value in plant.items() if key != "identifiers"}
 
 
 def _organisations(facts):

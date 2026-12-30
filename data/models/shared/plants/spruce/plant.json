@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Norway spruce",
   "scientificName": "Picea abies",
+  "identifiers": [{"scheme": "col", "id": "4HPZF"}, {"scheme": "wikidata", "id": "Q145992"}],
   "group": "tree",
   "form": "spruce",
   "leaf": "spray",

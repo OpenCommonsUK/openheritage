@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Hardy geranium",
   "scientificName": "Geranium",
+  "identifiers": [{"scheme": "col", "id": "4N5F"}, {"scheme": "wikidata", "id": "Q157211"}],
   "group": "flower",
   "form": "mound",
   "height": 0.48,

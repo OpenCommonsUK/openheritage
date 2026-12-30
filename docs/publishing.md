@@ -123,7 +123,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
 
 ```sh
-for list in places.geojson organisations.json contributors.json; do
+for list in places.geojson organisations.json plants.json contributors.json; do
   curl -s --compressed "https://openheritage.uk/$list" -o "/tmp/$list"
   npx wrangler r2 object put --local "openheritage-builds/$list" --file "/tmp/$list"
 done

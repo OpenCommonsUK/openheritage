@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Salvia",
   "scientificName": "Salvia",
+  "identifiers": [{"scheme": "col", "id": "8W39F"}, {"scheme": "wikidata", "id": "Q157151"}],
   "group": "flower",
   "form": "spike",
   "height": 0.68,

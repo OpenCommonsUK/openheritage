@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Leek",
   "scientificName": "Allium porrum",
+  "identifiers": [{"scheme": "col", "id": "7QJD4"}, {"scheme": "wikidata", "id": "Q21870138"}],
   "group": "vegetable",
   "form": "upright",
   "height": 0.6,

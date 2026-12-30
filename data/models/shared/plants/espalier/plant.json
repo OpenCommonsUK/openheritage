@@ -2,6 +2,14 @@
   "format": 1,
   "vernacularName": "Wall-trained fruit",
   "scientificName": "Prunus, Pyrus, Malus",
+  "identifiers": [
+    {"scheme": "col", "id": "6Y6H", "name": "Prunus"},
+    {"scheme": "wikidata", "id": "Q190545", "name": "Prunus"},
+    {"scheme": "col", "id": "7689", "name": "Pyrus"},
+    {"scheme": "wikidata", "id": "Q434", "name": "Pyrus"},
+    {"scheme": "col", "id": "5KQ9", "name": "Malus"},
+    {"scheme": "wikidata", "id": "Q104819", "name": "Malus"}
+  ],
   "group": "fruit",
   "form": "fan",
   "leaf": "broad",

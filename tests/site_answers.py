@@ -32,6 +32,7 @@ def publish_into(folder, place):
     files[f"{HERE}/history/history.json"] = history.whole(place, "0" * 40, [CHANGE])
     files["places.geojson"] = json.loads(d.every_place({"clumber-park"}))
     files["organisations.json"] = json.loads(d.every_organisation())
+    files["plants.json"] = json.loads(d.every_plant())
     files["photos.json"] = list_photos.listed()
     there = {thing["url"].split(f"{HERE}/")[1] for thing in [*_about(files)["things"], *_about(files)["walks"]]}
     files["things.json"] = {"clumber-park": things.things(place, there)}

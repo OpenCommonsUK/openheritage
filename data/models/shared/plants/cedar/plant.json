@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Cedar",
   "scientificName": "Cedrus",
+  "identifiers": [{"scheme": "col", "id": "C6ML5"}, {"scheme": "wikidata", "id": "Q128550"}],
   "group": "tree",
   "form": "cedar",
   "leaf": "spray",

@@ -1,4 +1,4 @@
-"""The ids of places and organisations in other lists: official registers, Wikidata and OpenStreetMap.
+"""The ids of places, organisations and plants in other lists, such as official registers, Wikidata and OpenStreetMap.
 
 Each is a small record in `identifiers` in data/places.geojson or data/organisations.json. Its address is added when the
 list is published, so that it is written in one place only.
@@ -14,6 +14,7 @@ ADDRESSES = {  # only those that never change
     "nhle": "https://historicengland.org.uk/listing/the-list/list-entry/{}",
     "wikidata": "https://www.wikidata.org/wiki/{}",
     "osm": "https://www.openstreetmap.org/{}",
+    "col": "https://www.catalogueoflife.org/data/taxon/{}",  # the Catalogue of Life, for each plant.json
     "GB-CHC": "https://opencharities.uk/ew/{}",  # organisations' registers have their org-id.guide codes
     "GB-SC": "https://opencharities.uk/sc/{}",
     "GB-NIC": "https://opencharities.uk/ni/{}",
@@ -35,10 +36,17 @@ KINDS = {"n": "node", "w": "way", "r": "relation"}
 
 
 def with_urls(facts):
-    """The facts about a place or an organisation, with the address of each of its ids that has one."""
+    """The facts about a place, an organisation or a plant, with the address of each of its ids that has one."""
     if "identifiers" not in facts:
         return facts
     return facts | {"identifiers": [_with_url(entry) for entry in facts["identifiers"]]}
+
+
+def botanical_names(plant):
+    """Each name in a plant's `scientificName`, in full, because one that stands for two species is `Quercus robur / petraea`."""
+    names = re.split(r" / |, ", plant.get("scientificName", ""))
+    genus = names[0].split(" ")[0]
+    return [f"{genus} {name}" if name[:1].islower() else name for name in names if name]
 
 
 def _with_url(entry):

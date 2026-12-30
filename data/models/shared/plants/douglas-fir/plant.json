@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Douglas fir / grand fir",
   "scientificName": "Pseudotsuga menziesii",
+  "identifiers": [{"scheme": "col", "id": "6WHCL"}, {"scheme": "wikidata", "id": "Q156687"}],
   "group": "tree",
   "form": "spruce",
   "leaf": "spray",

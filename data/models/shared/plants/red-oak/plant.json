@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Red oak",
   "scientificName": "Quercus rubra",
+  "identifiers": [{"scheme": "col", "id": "4R5Z8"}, {"scheme": "wikidata", "id": "Q147525"}],
   "group": "tree",
   "form": "round",
   "leaf": "broad",

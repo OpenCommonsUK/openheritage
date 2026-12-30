@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Beech",
   "scientificName": "Fagus sylvatica",
+  "identifiers": [{"scheme": "col", "id": "3DSK5"}, {"scheme": "wikidata", "id": "Q146149"}],
   "group": "tree",
   "form": "round",
   "leaf": "broad",
