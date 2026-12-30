@@ -11,6 +11,7 @@ import shutil
 import numpy as np
 
 from .identifiers import published, with_urls
+from .inside import drawn_in
 from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
 from .place import DATA, PLACES, Library, guesses, organisations, place_list, read, read_package, sources_in
@@ -157,13 +158,22 @@ _PACKED = {"x": "<u2", "y": "<u2", "h": "<u2", "r": "<u2", "kind": "u1", "basis"
 
 
 def every_place(shown):
-    """The list of every place, with the address of the data for each one that is `shown` on the map."""
-    features = []
+    """The list of every place, with the address of the data for each one that is `shown` on the map, in its own model or another's."""
+    features, inside = [], drawn_in(shown)
     for slug, feature in place_list().items():
-        modelled = _links(slug) | area(read(PLACES / slug / "place.json")) if slug in shown else {}
+        if slug in shown:
+            modelled = _links(slug) | area(read(PLACES / slug / "place.json"))
+        else:
+            modelled = _links(slug) | {"model_in": _model_in(*inside[slug])} if slug in inside else {}
         features.append(feature | {"properties": _with_names(feature["properties"]) | modelled})
     top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("places"), **top, "features": features})
+
+
+def _model_in(slug, thing):
+    """The place whose model another place is drawn in, and what it is called there."""
+    name = place_list()[slug]["properties"]["name"]
+    return {"place": slug, "name": name, "thing": thing, "json_url": _links(f"{slug}/{thing}")["json_url"]}
 
 
 def every_organisation():

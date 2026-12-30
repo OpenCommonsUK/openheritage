@@ -147,6 +147,10 @@ h1 {
 #names span {
   display: block;
 }
+#detail .names {
+  margin-top: -8px;
+  color: var(--color-muted);
+}
 #websites,
 #tags {
   margin-top: 10px;

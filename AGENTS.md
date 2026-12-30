@@ -90,6 +90,8 @@ This is for a whole place.
 
    `"total_count": 0` twice means that nobody has it. A `message` means that the search failed, so look at the [issues](https://github.com/OpenCommonsUK/openheritage/issues) and [pull requests](https://github.com/OpenCommonsUK/openheritage/pulls) yourself.
 
+   It may also be drawn in the model of a place beside it, as Tower Bridge is in the Tower of London's. Its page on openheritage.uk then says which map it is part of. It can still have a model of its own, but ask the person you work for first.
+
    If somebody has it, choose another, or offer to help in their issue. An issue that says somebody is making a place, but has had no news for two weeks, no longer holds it.
 3. **See that there is enough to draw from.** Look on Wikimedia Commons and Geograph for open photographs that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some.
 4. **Ask the person you work for** if this is the right place, together with [the two questions about what is public](#ask-before-anything-is-public). Wait for the answer before you put anything online.
@@ -149,7 +151,7 @@ python3 -m pipeline                 # lists the commands
 | `python3 -m pipeline beside <place> [<name> ...]` | Sets each thing that people come to see beside its photographs, as it is on the map, in `build/beside/`. Every place has to pass [the test](docs/recipe.md#6-set-it-beside-its-photographs) that uses them |
 | `python3 -m pipeline stood <place> <building> <photo> <file>` | Works out where a photographer stood, from about ten points in the photograph that you know on the building, and sets it beside the map from there, in `build/stood/`. [How to choose the points](docs/recipe.md#4-draw-one-thing-at-a-time) |
 | `python3 -m pipeline around <place> [--live]` | Takes pictures of the whole place from every side, its edges, its coast and close to the ground, in `build/around/`, and says if the ground or the sea has a jump that shouldn't be there. Every place has to pass [this test](docs/recipe.md#7-look-at-the-whole-place) too. `--live` looks at the public site |
-| `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one |
+| `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one, and so does each that is drawn in another's model, such as `tower-bridge` |
 | `python3 -m pipeline screenshots <place> [<name> ...]` | Takes the pictures that a pull request has to show, from the map: the whole place, and each building drawn for it. With `--send` instead of names, puts them on GitHub and writes the lines to paste |
 | `python3 -m pipeline opens [<place> ...]` | Opens places that are on the public map, with the site's code from here, and says if a browser finds a mistake or doesn't draw the buildings. Leaves pictures in `build/opens/`. With `--built`, it uses the models that `build` left in `build/`, which is how the place will be once it is published again. `--new` builds them itself, and leaves out places whose models would come out the same as the public ones |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |

@@ -5,7 +5,7 @@ import common from '../../schemas/common.schema.json' with { type: 'json' };
 import listSchema from '../../schemas/places.schema.json' with { type: 'json' };
 import published from '../../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
-import { idFrom, listed, otherNames } from './list.js';
+import { hasOwn, idFrom, listed, otherNames } from './list.js';
 import { REPOSITORY as GIT, SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
@@ -84,7 +84,7 @@ wales.plot()`;
 
 // The place whose files are listed: the one that was asked for, or the usual example.
 export const chosen = ({ places, byId }, url) =>
-  [url.searchParams.get('place'), EXAMPLE].map((id) => byId.get(id)).find((p) => p?.modelled) || places.find((p) => p.modelled);
+  [url.searchParams.get('place'), EXAMPLE].map((id) => byId.get(id)).find((p) => p && hasOwn(p)) || places.find(hasOwn);
 
 // `inside` is the chosen place's own file and `sizes` are how many bytes of its files there are to download, by name.
 // `chapel` is the file of one building. Any of them can be missing.
@@ -116,7 +116,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
 
   const chooser = `<form class="choose" action="/data#place">
 <label for="which">Show the files for</label>
-<select id="which" name="place" autocomplete="off">${modelled.map((p) => `<option value="${p.id}"${p === place ? ' selected' : ''}>${escaped(p.name)}</option>`).join('')}</select>
+<select id="which" name="place" autocomplete="off">${modelled.filter(hasOwn).map((p) => `<option value="${p.id}"${p === place ? ' selected' : ''}>${escaped(p.name)}</option>`).join('')}</select>
 <noscript><button type="submit">Show</button></noscript>
 </form>`;
 

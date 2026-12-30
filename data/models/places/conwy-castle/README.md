@@ -37,9 +37,15 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | The Smallest House in Great Britain | [smallest-house](buildings/smallest-house.geojson) | [w790382178](https://www.openstreetmap.org/way/790382178), Cadw 3317, [Q211480](https://www.wikidata.org/wiki/Q211480) |
 | The quay | [quay](buildings/quay.geojson) | [w159556620](https://www.openstreetmap.org/way/159556620), [w159732555](https://www.openstreetmap.org/way/159732555), [w159732562](https://www.openstreetmap.org/way/159732562), [w159556617](https://www.openstreetmap.org/way/159556617), Cadw 3315 |
 | Town walls along the quay | [town-walls-quay](buildings/town-walls-quay.geojson) | [w240020711](https://www.openstreetmap.org/way/240020711), Cadw 3233 |
-| Town walls, from the Upper Gate to the shore | [town-walls-west](buildings/town-walls-west.geojson) | [w150098557](https://www.openstreetmap.org/way/150098557), Cadw 3233, [Q5166765](https://www.wikidata.org/wiki/Q5166765) |
+| Town walls, from the Upper Gate to the shore | [town-walls-west](buildings/town-walls-west.geojson) | [w150098557](https://www.openstreetmap.org/way/150098557), Cadw 3233 |
 | Town walls, from the castle to the Upper Gate | [town-walls-south](buildings/town-walls-south.geojson) | Cadw 3233 |
 | Upper Gate | [upper-gate](buildings/upper-gate.geojson) | Cadw 3233 |
 | West barbican | [west-barbican](buildings/west-barbican.geojson) | [w151089647](https://www.openstreetmap.org/way/151089647), [w205113982](https://www.openstreetmap.org/way/205113982), Cadw 3250 |
+
+## Gardens and landscape
+
+These are in [guide.geojson](guide.geojson).
+
+- Conwy town walls (`town-walls`)
 
 Another 1794 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
