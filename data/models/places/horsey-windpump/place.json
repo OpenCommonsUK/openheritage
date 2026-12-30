@@ -6,7 +6,7 @@
   "core": [645470, 321980, 645830, 322340],
   "sun": {"azimuth": 218, "altitude": 40},
   "materials": {"walls": "brick", "roof": "roof_tiles"},
-  "view": {"center": [1.63901, 52.7411], "zoom": 18.95, "pitch": 77, "bearing": 160},
+  "view": {"center": [1.63901, 52.741], "zoom": 18.4, "pitch": 78, "bearing": 160},
   "laser": {"survey": 2022, "flights": [2021, 2018]},
   "sentinel": {
     "spring": "S2B_31UDU_20230526_0_L2A",
