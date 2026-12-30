@@ -20,6 +20,7 @@ const PROPER = new RegExp(
     'george gilbert scott',
     'georgian',
     "hadrian's wall",
+    'harry potter',
     'henry viii',
     'humphry repton',
     'iron age',
