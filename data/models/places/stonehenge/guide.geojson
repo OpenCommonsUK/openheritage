@@ -11,6 +11,7 @@
         "group": "Landscape",
         "start_date": "-2999~",
         "description": "The first Stonehenge, dug in about 3000 BC: a round ditch about 100 m across, with banks beside it and two ways in. The great stones came some 500 years later. People were buried here after being cremated, perhaps 150 of them.",
+        "how": "They are in the [laser survey](environment-agency-lidar), which the ground is made from.",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "start_date": {"basis": "recorded", "sources": ["english-heritage-history"]},
@@ -28,6 +29,7 @@
         "group": "Landscape",
         "osm": "w422721477",
         "description": "A ring of 56 pits just inside the bank, about as old as the ditch. They may have held timber posts, or stones. Discs in the grass mark some of them. They are named after John Aubrey, who saw hollows here in the 17th century.",
+        "how": "[OpenStreetMap](openstreetmap) gives their places, and the marker is on one of them. The pits are filled in, and the discs in the grass aren't drawn.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["english-heritage-history", "wikipedia"], "note": "The marker is on hole 30"}
@@ -44,6 +46,7 @@
         "group": "Landscape",
         "osm": "n4755267122",
         "description": "A low ring in the grass, hard to see from the ground. A Station Stone that has gone, Stone 94, once stood here, and a small marker shows where.",
+        "how": "[OpenStreetMap](openstreetmap) gives its place. The ground is from the [laser survey](environment-agency-lidar), in which so low a ring hardly shows. The small marker isn't drawn.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}},
         "view": {"center": [-1.82636709, 51.17918621], "zoom": 19, "pitch": 55, "bearing": -20}
       }
@@ -57,6 +60,7 @@
         "group": "Landscape",
         "osm": "n4755267121",
         "description": "A low ring in the grass by the bank. A Station Stone that has gone, Stone 92, once stood here, and a small marker shows where.",
+        "how": "[OpenStreetMap](openstreetmap) gives its place. The ground is from the [laser survey](environment-agency-lidar), in which so low a ring hardly shows. The small marker isn't drawn.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["stones-of-stonehenge"]}},
         "view": {"center": [-1.8259678, 51.17846085], "zoom": 19, "pitch": 55, "bearing": 160}
       }
@@ -71,6 +75,7 @@
         "osm": "w1190054181",
         "start_date": "-2200~",
         "description": "A way between two low banks and ditches, about 3 km long, that joined Stonehenge to the River Avon. Its last stretch runs straight at the stones, along the line of the midsummer sunrise and the midwinter sunset. It was made two or three hundred years after the great stones were put up.",
+        "how": "[OpenStreetMap](openstreetmap) gives its line. The ground is from the [laser survey](environment-agency-lidar), and the banks are so low that they hardly show.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "start_date": {"basis": "recorded", "sources": ["english-heritage-history"]},
@@ -89,6 +94,7 @@
         "osm": "n3807460972",
         "start_date": "[-8499..-6999]",
         "description": "Three discs mark where huge pine posts stood, more than 5,000 years before the first stones. They were set in pits dug between about 8500 and 7000 BC, and found under what was then the car park.",
+        "how": "[OpenStreetMap](openstreetmap) gives their place. The posts have gone, and the discs that mark them aren't drawn.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "start_date": {"basis": "recorded", "sources": ["english-heritage-history"]},
@@ -107,6 +113,7 @@
         "osm": "w38528246",
         "start_date": "-3629/-3374",
         "description": "Two long banks and ditches, nearly 3 km from end to end and 100 to 150 m apart, dug several hundred years before Stonehenge. In the 1700s William Stukeley took it for a Roman race track, and cursus is Latin for one. Nobody knows what it was for.",
+        "how": "The banks and ditches are in the [laser survey](environment-agency-lidar), which the ground is made from. They are low, and easiest to see from above.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
@@ -124,6 +131,7 @@
         "group": "Landscape",
         "osm": "n9032906102",
         "description": "A line of round burial mounds on the ridge just south of the Cursus.",
+        "how": "The mounds are in the [laser survey](environment-agency-lidar), which the ground is made from.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["openstreetmap"], "note": "The ridge and the line are seen in the laser survey"}
@@ -140,6 +148,7 @@
         "name": "Visitor Centre Grounds",
         "group": "Landscape",
         "description": "Paths lead from the car park past Airman's Cross to the visitor centre, and on to the Neolithic houses. The stones are 2.4 km to the east.",
+        "how": "The car park, roads and paths are from [OpenStreetMap](openstreetmap). How wide the paths are is judged from photographs. Trees that stand alone are from the [laser survey](environment-agency-lidar).",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-1.85785232, 51.18429292], "zoom": 17.4, "pitch": 50, "bearing": 20}
       }
@@ -152,6 +161,7 @@
         "name": "Visitors' Path",
         "group": "Landscape",
         "description": "The paved path that brings visitors closest to the stones, between two low ropes. It crosses the ditch and bank on the north-west side, and the way round the other sides is on grass.",
+        "how": "The path is as wide as the space between the ropes on either side of it, which are on [OpenStreetMap](openstreetmap). Its pale colour is from photographs.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-1.826538, 51.17900841], "zoom": 19.6, "pitch": 62, "bearing": 120}
       }

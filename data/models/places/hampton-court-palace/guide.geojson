@@ -37,6 +37,7 @@
         "osm": "w28472824",
         "start_date": "1689~",
         "description": "The great half circle below the east front, where three walks fan out into the park. Daniel Marot laid it out for William III with thirteen fountains and patterns in low box. Only one fountain is left, among lawns, flower beds and huge clipped yews.",
+        "how": "The walks, lawns and flower beds are traced from the brightness of the [laser survey](environment-agency-lidar), in which gravel is darker than grass. The survey also gives the place and size of each of [the clipped yews](commons-130925824). What grows in the beds is a likely mixture.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "start_date": {"basis": "recorded", "sources": ["wikipedia", "parks-and-gardens-uk"]},
@@ -76,6 +77,7 @@
         "name": "Wilderness",
         "group": "Gardens",
         "description": "Not wild at all: a \"wilderness\" was a place of clipped hedges and winding paths to wander in. The hedges have gone, except the maze, and in spring the grass under the trees is full of daffodils.",
+        "how": "The paths are traced from the brightness of the [laser survey](environment-agency-lidar), and the trees are the ones that it found. [The long grass beside a mown path](commons-134980148) is from a photograph, and how far it reaches is a guess. So is where the daffodils grow.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["parks-and-gardens-uk"], "note": "No open map gives its edges"},
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}
@@ -157,6 +159,7 @@
         "osm": "w3990013",
         "start_date": "1661/1662",
         "description": "Charles II had this canal dug in 1661 and 1662, with an avenue of limes on each side. It runs straight from the east front into Home Park, in the French fashion.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap), and the height of the water is from the [laser survey](environment-agency-lidar). The trees of [the avenue](commons-157068374) are where the survey found them, at their measured heights.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "start_date": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]},
@@ -176,6 +179,7 @@
         "group": "Landscape",
         "osm": "w3991615",
         "description": "Fallow deer graze among old oaks and avenues in what was a royal hunting park for Henry VIII. Its other name is Hampton Court Park.",
+        "how": "The ground is from the [laser survey](environment-agency-lidar), and its colour from [satellite pictures](sentinel-2). The trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights. The deer aren't drawn.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
@@ -194,6 +198,7 @@
         "osm": "w4436122",
         "start_date": "1700~",
         "description": "The gravel walk along the whole east front, from the Flowerpot Gate to the Thames, with a long flower border against the wall.",
+        "how": "In front of the palace its edges are traced from the brightness of the [laser survey](environment-agency-lidar). Its line and its gravel are on [OpenStreetMap](openstreetmap) too.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "start_date": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]},
@@ -212,6 +217,7 @@
         "group": "Landscape",
         "osm": "w3541791",
         "description": "The open green outside the palace gates. The houses along its south side were for people who worked at court, and Christopher Wren spent his last years in one of them.",
+        "how": "The ground is from the [laser survey](environment-agency-lidar), and its colour from [satellite pictures](sentinel-2). The trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights. The houses with pages of their own are drawn by hand, and the others from the survey, with typical windows and doors.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["rchme-middlesex-1937", "wikipedia"]}
@@ -249,6 +255,7 @@
         "name": "West approach",
         "group": "Gardens",
         "description": "The drive from the Trophy Gates runs between lawns to the Great Gatehouse, with the long Barrack Block on the left and the river on the right.",
+        "how": "The drive, the lawns and the paths are traced from the brightness of the [laser survey](environment-agency-lidar), in which tarmac is nearly black. What they are made of is from photographs of [the drive](commons-193323202) and [the forecourt](commons-156912846).",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}

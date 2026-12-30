@@ -1316,6 +1316,17 @@ const closes = (e) => {
   e.preventDefault();
   close();
 };
+// Nothing at all, without its heading, where there is nothing to say
+function howMade({ how, guessed = [] }) {
+  if (!how && !guessed.length) return '';
+  return el(
+    'details',
+    {},
+    el('summary', { textContent: 'How we made this model' }),
+    how ? el('p', { innerHTML: how }) : null, // markdown.py makes this HTML, and the next line's
+    guessed.length ? el('p', { innerHTML: `Guessed: ${guessed.join('. ')}.` }) : null,
+  );
+}
 // `replace` keeps the browser's history as it is, for when it was the address that asked for this.
 function open(q, move = true, replace = false) {
   if (S.walking) stop();
@@ -1361,13 +1372,7 @@ function open(q, move = true, replace = false) {
         ['Since then', p.events && el('div', {}, ...p.events.map((e) => el('div', { textContent: e })))],
         ...(W && (p.model || p.osm) ? describe(p.model || split(p.osm)[0]).rows.filter(([k]) => k !== 'Model') : []),
       ]),
-      el(
-        'details',
-        {},
-        el('summary', { textContent: 'How we made this model' }),
-        p.how ? el('p', { innerHTML: p.how }) : null, // markdown.py makes this HTML, and the next line's
-        p.guessed?.length ? el('p', { innerHTML: `Guessed: ${p.guessed.join('. ')}.` }) : null,
-      ),
+      howMade(p),
       fix(p.name),
     );
     const more = p.photos.filter((i) => D.photos[i] && !D.photos[i].width);

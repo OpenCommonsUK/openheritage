@@ -254,6 +254,7 @@ def test_a_place_can_have_names_in_other_languages(names, good):
         (lambda tags: tags["evidence"].pop("start_date"), "feature walled-garden, evidence: needs to say how 'start_date'"),
         (lambda tags: tags["evidence"]["position"].update(sources=["a-book"]), "source 'a-book' isn't in this place's"),
         (lambda tags: tags["evidence"].update(lawns={"basis": "guess"}), "is for 'lawns', which this file doesn't have"),
+        (lambda tags: tags.pop("how"), "needs 'how': How the model was worked out"),
         (lambda tags: tags.update(how="Traced from Google Earth."), "mentions 'Google', which is copyright"),
     ],
 )
