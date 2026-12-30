@@ -33,7 +33,7 @@
                   "uniqueItems": true
                 },
                 "minProperties": 1,
-                "description": "Names it has in other languages, as lists under each language's code, with the usual one first: cy for Welsh, ga for Irish, gd for Scottish Gaelic, kw for Cornish, sco for Scots. Only names people use, from a source, and never a translation made for this list. Leave out a language if its name is the same as name."
+                "description": "Names it has in other languages, as lists under each language's code, with the usual one first: cy for Welsh, ga for Irish, gd for Scottish Gaelic, kw for Cornish, gv for Manx, sco for Scots. Only names people use, from a source, and never a translation made for this list. Leave out a language if its name is the same as name."
               },
               "organisations": {
                 "type": "array",
@@ -42,7 +42,7 @@
                 "uniqueItems": true,
                 "description": "Who looks after it, as ids from data/organisations.json."
               },
-              "country": {"enum": ["England", "Scotland", "Wales", "Northern Ireland", "Alderney", "Jersey"], "description": "Where it is."},
+              "country": {"enum": ["England", "Scotland", "Wales", "Northern Ireland", "Alderney", "Guernsey", "Isle of Man", "Jersey", "Sark"], "description": "Where it is."},
               "council": {"type": "string", "minLength": 1, "description": "The council area that it is in."},
               "description": {"type": "string", "minLength": 1, "description": "One sentence about it. Write it in your own words."},
               "tags": {
