@@ -1,6 +1,9 @@
 """Chooses photographs of a place from Wikimedia Commons, and writes them in its photos.csv. Nothing is downloaded.
 
-Wikimedia lets nobody fetch more than a few pictures a minute, so the choice is made first, from what is known about each
+The ones that openheritage.uk has already, which data/photos.csv lists, come first. There are copies of them, so they take no
+time to fetch, and somebody has looked at each.
+
+Wikimedia lets nobody fetch more than a few pictures a minute, so the others are chosen first, from what is known about each
 one: where it was taken, how large it is, what it is called and what it shows. QLever, a public copy of that at the
 University of Freiburg, answers for a whole place at once. Wikimedia itself is only asked about the few that are chosen,
 for their licences and the names to credit.
@@ -20,7 +23,8 @@ import urllib.request
 from datetime import date
 
 from .identifiers import as_tags
-from .place import DATA, place_list, read
+from .list_photos import PHOTOS
+from .place import DATA, place_list, read, rows
 from .shapes import Problem
 from .tidy import text_of
 
@@ -84,7 +88,8 @@ DEPICTING = """
 def choose(place, without=(), most=None):
     """Fill a place's photos.csv up to its number. Returns the rows added and how many there are now.
 
-    What is listed already stays. `without` are ids to take out, which are remembered and not chosen again.
+    What is listed already stays. Then come those that data/photos.csv has, and Wikimedia is only searched for what is
+    still missing. `without` are ids to take out, which are remembered and not chosen again.
     """
     if not place.folder.exists():
         raise Problem(f"There is no {place.slug} folder yet. Start the place first: python3 -m pipeline start {place.slug}")
@@ -98,21 +103,37 @@ def choose(place, without=(), most=None):
     if without:  # before anything can go wrong online
         _remember(place, left_out)
         _write(place, listed)
-    facts = place_list()[place.slug]
-    found, known = _search(facts, most or settings.get("most"))
-    most = most or settings.get("most") or (MANY if known >= WELL_KNOWN else USUAL)
+    facts, most = place_list()[place.slug], most or settings.get("most")
+    ours = [row for row in rows(PHOTOS) if row["place"] == place.slug and row["id"] not in {*listed, *left_out}]
+    ours = [{name: row[name] for name in COLUMNS} for row in ours[: max(0, (most or USUAL) - len(listed))]]
+    if ours:  # before anything can go wrong online
+        listed |= {row["id"]: row for row in ours}
+        _describe_table(place)
+        _write(place, listed)
+    if most and len(listed) >= most:
+        return ours, len(listed), most
+    found, known = _search(facts, most)
+    most = most or (MANY if known >= WELL_KNOWN else USUAL)
     wanted = most - len(listed)
     if wanted <= 0:
-        return [], len(listed), most
-    skip = {*listed, *left_out}
-    found = [photo for photo in found if photo["id"] not in skip]
-    shortlist = _spread(found, 2 * wanted + 8)
-    described = _described(shortlist)
-    added = [_row(photo) for photo in _spread(described, wanted)]
+        return ours, len(listed), most
+    found, there = [photo for photo in found if photo["id"] not in {*listed, *left_out}], _known(listed, facts)
+    shortlist = _spread(found, 2 * wanted + 8, there)
+    added = [_row(photo) for photo in _spread(_described(shortlist), wanted, there)]
     if added:
         _describe_table(place)
         _write(place, listed | {row["id"]: row for row in added})
-    return added, len(listed) + len(added), most
+    return ours + added, len(listed) + len(added), most
+
+
+def _known(listed, facts):
+    """What the photographs that a place has already show, so that others can be of its other sides."""
+    name = words(facts["properties"]["name"])
+    return [
+        {"besides": words(row["title"]) - name, "creator": row["creator"]}
+        | ({"at": _metres(facts, float(row["longitude"]), float(row["latitude"]))} if row["longitude"] else {})
+        for row in listed.values()
+    ]
 
 
 def _search(facts, most):
@@ -202,9 +223,11 @@ def _share(name, said, weights):
     return sum(weights[word] for word in name & said) / whole if whole else 0
 
 
-def _spread(photos, count):
-    """The best photographs that aren't alike: other sides, other titles and other photographers."""
+def _spread(photos, count, there=()):
+    """The best photographs that aren't alike, or like those that are there already: other sides, titles and photographers."""
     chosen, left = [], [dict(photo) for photo in photos]
+    for photo in left:
+        photo["score"] -= sum(_alike(photo, other) for other in there)
     while left and len(chosen) < count:
         best = max(left, key=lambda photo: (photo["score"], photo["id"]))
         left.remove(best)

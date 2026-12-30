@@ -24,6 +24,7 @@ import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, season
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
 import { EVERY, addPlaces, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
+import { enlarge } from './lightbox.js';
 import { addGrades, addresses, chosen, ending, howFar, inShort, links, onMapOf, parts, tabbed } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
@@ -1252,28 +1253,23 @@ function credit(p) {
   );
 }
 const whole = (p) => el('img', { src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height });
-// The photo as large as it fits, over the page. The browser closes it with Escape and gives the focus back.
-function enlarge(p, pointed) {
-  const img = whole(p);
-  img.style.setProperty('--width', p.width + 'px');
-  img.style.setProperty('--shape', p.width / p.height);
-  $('photo').replaceChildren(img, credit(p));
-  $('large').classList.toggle('pointed', pointed); // a click by keyboard has no detail
-  $('large').showModal();
-}
-$('large').onkeydown = () => $('large').classList.remove('pointed');
-$('large').onclick = (e) => {
-  if (e.target === $('large') || e.target.closest('.close')) $('large').close(); // the dialog itself is only hit outside the photo
-};
 function shots(ids) {
   const P = ids.map((i) => D.photos[i]).filter((p) => p?.width);
   if (!P.length) return [];
   const f = el('figure'),
     bar = el('div', { className: 'shots' }),
+    large = P.map((p) => ({ src: file(`photo/${p.id}.webp`), alt: p.title, width: p.width, height: p.height, credit: () => credit(p) })),
+    // The one that was showing over the page is the one left here
+    after = (i) => {
+      if (!f.isConnected || bar.children[i]?.getAttribute('aria-pressed') !== 'false') return;
+      show(P[i]);
+      f.querySelector('.larger').focus({ preventScroll: true });
+    },
     show = (p) => {
       const open = el(
         'button',
-        { type: 'button', className: 'larger', title: 'Show larger', onclick: (e) => enlarge(p, e.detail > 0) },
+        // A click by keyboard has no detail
+        { type: 'button', className: 'larger', title: 'Show larger', onclick: (e) => enlarge(large, P.indexOf(p), e.detail > 0, after) },
         whole(p),
       );
       f.replaceChildren(open, credit(p));

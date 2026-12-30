@@ -25,7 +25,7 @@ You don't need this to add or correct a building. It is for starting a place, or
 | `features` | Writes the plants, water, paths, walks and listings |
 | `photos` | Downloads the photographs and makes small copies |
 
-Clumber Park takes about 11 minutes on a computer with four processors, and up to 7 GB of memory. About 3 of the 11 are for downloading 2.7 GB, and the finished files are 58 MB. Photographs take longer the first time, because Wikimedia limits how fast they can be fetched.
+Clumber Park takes about 11 minutes on a computer with four processors, and up to 7 GB of memory. About 3 of the 11 are for downloading 2.7 GB, and the finished files are 58 MB. Photographs that openheritage.uk has already come from there at once. Others take longer the first time, because Wikimedia limits how fast they can be fetched.
 
 **Run it again after any change.** Downloads are kept, and a step is only done again if something it reads has changed: the place's files, the code or an earlier step. To do one step whatever has changed, add its name, such as `landscape clumber-park trees`.
 

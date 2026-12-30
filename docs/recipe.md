@@ -78,11 +78,13 @@ python3 -m pipeline photos <slug>
 python3 -m pipeline landscape <slug> photos
 ```
 
+**Start with ours.** `photos` takes those that openheritage.uk has of the place already, which arrive at once, and asks Wikimedia Commons only for what is missing. So run it before you search for any yourself.
+
 **Use plenty of photographs.** They show what the survey can't, and visitors see them on the place's page. `photos` chooses 12, or 40 for a well-known place. That is a start and not a limit: if there are more good ones, ask for more with [`photos.most`](../AGENTS.md#choose-photographs) in `place.json`. What you draw needs them most, from every side and close up.
 
 Look at every one. Titles are often wrong. Take out those of somewhere else, those that show people closely, and those that say nothing, with `--without <id>`. Never run this for two places at the same time, because Wikimedia Commons refuses quick requests.
 
-It can take an hour, so start it as soon as the photographs are chosen, and carry on. The map opens without them. Until they are here, draw a first version from the survey and from what has been written, but no windows, doors or carving. Those are nearly always wrong before you see a photograph.
+Those from Wikimedia can take an hour, so start it as soon as the photographs are chosen, and carry on. The map opens without them. Until they are here, draw a first version from the survey and from what has been written, but no windows, doors or carving. Those are nearly always wrong before you see a photograph.
 
 If somebody else is getting the photographs for you, put `--no-photos` after every `landscape` that you run. Without it, `landscape` asks Wikimedia for any that aren't here. Copy those that arrive into `build/<slug>/photos/`.
 
