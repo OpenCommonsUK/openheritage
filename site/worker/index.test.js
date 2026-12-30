@@ -1146,24 +1146,12 @@ test('the options in the address of a map make no difference to its page', async
   assert.equal(winter, plain);
 });
 
-test('a place that somebody is making says so, with a link and nothing from the issue itself', async () => {
-  const one = (id, name) => ({ id, name, issue: 7, issue_url: 'https://github.example/7', since: '2026-12-03' });
-  const files = (...making) => ({ ...listed, 'making.json': { making } });
-  const text = async (path, from) => (forget(), (await ask(path, from)).text());
-  const making = files(one('b-place', 'Bryn Castle'), one('gone', 'Gone'));
-  const page = await text('/place/b-place', making);
-  assert.match(page, /Someone is making a 3D model of this place\. <a href="https:\/\/github\.example\/7">/);
-  assert.doesNotMatch(page, /Make one/);
-  assert.match(await text('/place/c-place', making), /doesn't have a 3D model yet\. <a href="\/contribute\?place=c-place">Make one</);
-  const contribute = await text('/contribute', making);
-  assert.match(contribute, /<a href="\/place\/b-place">Bryn Castle<\/a> <span class="muted">since 3 December<\/span>/);
-  assert.doesNotMatch(contribute, /Gone/);
-  assert.match(await text('/contribute?place=b-place', making), /Someone is working on it already/);
-  assert.match(await text('/contribute', listed), /Nothing at the moment/); // and so it is before the list has been sent
-  assert.match(await text('/contribute?place=b-place', listed), /template=making\.yml&#38;title=Making\+Bryn\+Castle&#38;place=https/);
-  const json = await ask('/making.json', making);
-  assert.equal(json.headers.get('cache-control'), 'public, max-age=300');
-  assert.match(json.headers.get('link'), /schema\/making\.json/);
+test('what is being made is only on GitHub, which the page about contributing links to', async () => {
+  const text = async (path) => (await ask(path, listed)).text();
+  assert.match(await text('/place/b-place'), /doesn't have a 3D model yet\. <a href="\/contribute\?place=b-place">Make one</);
+  assert.match(await text('/contribute'), /issues\?q=is%3Aissue\+state%3Aopen\+label%3Amaking"/);
+  assert.match(await text('/contribute?place=b-place'), /template=making\.yml&#38;title=Making\+Bryn\+Castle&#38;place=https/);
+  assert.equal((await ask('/making.json', listed)).status, 404);
 });
 
 test('the page about contributing gives an agent one link, and the place that was chosen', async () => {

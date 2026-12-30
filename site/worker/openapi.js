@@ -6,7 +6,6 @@ import credits from '../../schemas/published-credits.schema.json' with { type: '
 import feature from '../../schemas/published-feature.schema.json' with { type: 'json' };
 import features from '../../schemas/published-features.schema.json' with { type: 'json' };
 import history from '../../schemas/published-history.schema.json' with { type: 'json' };
-import making from '../../schemas/published-making.schema.json' with { type: 'json' };
 import nation from '../../schemas/published-nation.schema.json' with { type: 'json' };
 import organisation from '../../schemas/published-organisation.schema.json' with { type: 'json' };
 import organisations from '../../schemas/published-organisations.schema.json' with { type: 'json' };
@@ -34,7 +33,6 @@ const ANSWERS = [
   feature,
   features,
   history,
-  making,
   nation,
   organisation,
   organisations,
@@ -128,7 +126,6 @@ const ADDRESSES = [
   ].map(([name, ...rest]) => [ONE_PLACE, `/place/{place}/${name}`, ...rest, MODELLED]),
   [ABOUT, '/sources.json', 'listSources', 'Where the lists came from', 'sources', JSON_TYPE],
   [ABOUT, '/contributors.json', 'listContributors', 'Who has added places or changed the site', 'contributors', JSON_TYPE],
-  [ABOUT, '/making.json', 'listBeingMade', 'The places that somebody is making a 3D model of now', 'making', JSON_TYPE],
 ];
 
 const capital = (word) => word[0].toUpperCase() + word.slice(1);

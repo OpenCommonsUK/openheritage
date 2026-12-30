@@ -40,7 +40,7 @@ const PAGES = new Set(
     ' ',
   ),
 );
-const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/plants.json': 'plants', '/contributors.json': 'contributors', '/making.json': 'making' }; // and the schema of each
+const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/plants.json': 'plants', '/contributors.json': 'contributors' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
 const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
 
@@ -70,7 +70,7 @@ async function respond(request, env) {
   if (url.pathname === '/openapi.json')
     return Response.json(openapi(), { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
   if (Object.hasOwn(LISTS, url.pathname))
-    return stored(request, env, url.pathname.slice(1), url.pathname === '/making.json' ? MINUTES : HOUR, LISTS[url.pathname]);
+    return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
   if (!slug) return listed(request, env, url);
