@@ -4,7 +4,7 @@ import json
 import subprocess
 
 from pipeline import downloads as d
-from pipeline import contributors, history, list_photos, things
+from pipeline import contributors, history, list_photos, making, things
 from pipeline.place import ROOT, read
 from pipeline.schema import SCHEMAS
 
@@ -37,6 +37,7 @@ def publish_into(folder, place):
     there = {thing["url"].split(f"{HERE}/")[1] for thing in [*_about(files)["things"], *_about(files)["walks"]]}
     files["things.json"] = {"clumber-park": things.things(place, there)}
     files["contributors.json"] = json.loads(contributors.published([]))
+    files["making.json"] = json.loads(making.published([]))
     return files | {address(path).removeprefix("/"): read(path) for path in SCHEMAS.glob("*.schema.json")}
 
 
