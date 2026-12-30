@@ -78,7 +78,7 @@ python3 -m pipeline photos <slug>
 python3 -m pipeline landscape <slug> photos
 ```
 
-**Start with ours.** `photos` takes those that openheritage.uk has of the place already, which arrive at once, and asks Wikimedia Commons only for what is missing. So run it before you search for any yourself.
+**Start with ours.** `photos` takes those that openheritage.uk has of the place already, which arrive at once. For many places that is about 60, [chosen for drawing from](../AGENTS.md#choose-photographs), and you need no others. It asks Wikimedia Commons only if we have too few. So run it before you search for any yourself. Everything you leave in `photos.csv` shows on the place's page, so take out what doesn't belong there when you have finished drawing.
 
 **Use plenty of photographs.** They show what the survey can't, and visitors see them on the place's page. `photos` chooses 12, or 40 for a well-known place. That is a start and not a limit: if there are more good ones, ask for more with [`photos.most`](../AGENTS.md#choose-photographs) in `place.json`. What you draw needs them most, from every side and close up.
 
