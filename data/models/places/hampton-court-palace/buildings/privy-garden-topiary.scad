@@ -114,7 +114,7 @@ for (p = ROUND) translate(p) {
   material("hedge") turned([[0, 0.75], [0.28, 0.8], [0.46, 1.1], [0.4, 1.42], [0.2, 1.6], [0, 1.64]], 9);
   material("dark-timber") translate([0, 0, -0.2]) cylinder(d = 0.09, h = 1.1, $fn = 5);
 }
-for (b = BORDERS) material("hedge") multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, b[1], 1, b[0]]])
+for (b = BORDERS) material("box-hedge") multmatrix([[1, 0, 0, 0], [0, 1, 0, 0], [0, b[1], 1, b[0]]])
   translate([0, 0, -0.2]) linear_extrude(BOX[1] + 0.2) difference() {
     offset(delta = BOX[0] / 2) polygon(b[2]);
     difference() {
@@ -132,7 +132,7 @@ for (i = [0 : 3]) translate(STATUES[i]) {
   material("cream-paint") translate([0, 0, 1.1]) rotate(i % 2 == 0 ? 90 : -90) figure(1.75, i < 2);
 }
 
-module cone(high, half) material("hedge")
+module cone(high, half) material("yew-hedge")
   turned([[0, -0.2], [half, -0.2], [half, 0.12], [half * 0.22, high * 0.97], [0, high]], 8);
 
 // A standing marble figure about `high` tall. `raised` lifts the right arm.

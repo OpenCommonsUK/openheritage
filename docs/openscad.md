@@ -396,6 +396,7 @@ A square bar between two points in the air, each [x, y, z].
 | --- | --- |
 | `aluminium` | Bare aluminium |
 | `aluminium-lattice` | Sheet painted with a lattice of thin aluminium rods, and clear between them |
+| `army-green-paint` | The dark brownish green paint of army guns and vehicles |
 | `ashlar` | Smooth, finely jointed stone, for sills, cornices and copings |
 | `ballast` | Broken stone under a railway, reddish grey |
 | `balustrade` | Stone balusters with gaps between, for long balustrades seen from far off. Stretched once over its height |
@@ -421,8 +422,10 @@ A square bar between two points in the air, each [x, y, z].
 | `bright-orange-brick` | Bright orange brick in thin courses with pale mortar |
 | `bronze` | Bronze that has weathered to a dark greenish brown, for statues |
 | `brown-brick` | Old brown stock brick with pale mortar |
+| `brown-bronze` | Bronze worn to a light greenish brown, for statues |
 | `brown-clay-tile` | Clay roof tiles that are brown, or have weathered to it |
 | `brown-concrete` | Brown-grey concrete, stained by the weather |
+| `brown-granite` | Pinkish brown granite, dressed smooth, for monuments |
 | `brown-rubble` | Rough reddish brown stones in thin courses with pale joints, as in the old jail at Stirling |
 | `brown-sandstone` | Warm brown sandstone in narrow, even courses |
 | `brown-setts` | Small square setts of brown and grey stone |
@@ -446,6 +449,8 @@ A square bar between two points in the air, each [x, y, z].
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `cobbles` | Small rounded cobbles, grey and brown, as in a stable yard |
 | `concrete` | Plain concrete |
+| `coursed-golden-rubble` | Rough golden brown stones in wandering courses, as in the gatehouse of Edinburgh Castle |
+| `crag` | Dark volcanic rock, broken into slanting shards, with weeds in the cracks, as at Edinburgh Castle |
 | `cream-paint` | Cream painted wood or plaster |
 | `cream-render` | Render painted a warm cream, or lime render of that colour |
 | `cut-rock` | Pale sandstone cut away with picks, such as the walls of a room in a cliff |
@@ -468,6 +473,7 @@ A square bar between two points in the air, each [x, y, z].
 | `dark-stone` | Sandstone blocks darkened by smoke, as in Edinburgh |
 | `dark-thatch` | Straw thatch that has weathered to dark brown |
 | `dark-timber` | Dark stained timber |
+| `dark-verdigris` | Bronze that has gone dark green in the weather, for statues |
 | `darkened-stone` | Sandstone blocks, darkened by soot and weather |
 | `deep-blue-paint` | Deep blue painted wood or iron |
 | `diamond-leads` | Small diamond panes of dark glass set in lead, as in old church windows |
@@ -533,6 +539,7 @@ A square bar between two points in the air, each [x, y, z].
 | `old-clay-tile` | Dark brown clay tiles, old and weathered, with some redder ones |
 | `old-plaster` | Old plaster under many coats of limewash, uneven, patched and dirty in places |
 | `old-red-brick` | Small old bricks in faded orange-red, sooty and uneven, with pale mortar |
+| `old-rubble` | Rough old stones of many colours, pink, grey and buff, laid in no even rows, as in St Margaret's Chapel at Edinburgh |
 | `orange-brick` | Orange-red brick in thin courses with pale mortar |
 | `pale-blue-paint` | Pale blue painted iron |
 | `pale-blue-render` | Render painted a pale blue-grey |
@@ -578,6 +585,7 @@ A square bar between two points in the air, each [x, y, z].
 | `sky-blue-paint` | Pale sky blue paint on iron, as on a river bridge |
 | `slate` | Grey roof slates |
 | `smooth-buff-stone` | Smooth buff sandstone without joints, for columns and mouldings |
+| `sooty-rubble` | Rough brown and grey stones brought roughly to rows, with broad stains of soot and damp, as in the walls of Edinburgh Castle |
 | `sooty-stone` | Sandstone blocks that smoke has turned nearly black |
 | `speckled-granite` | Pale granite with black specks, for carving |
 | `split-branches` | Split branches laid in a chequer pattern, as on rustic summerhouses |

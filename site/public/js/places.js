@@ -1,13 +1,13 @@
 // Every place, as dots on the map, and the panel that lists them at /places. main.js has the map, and opens a place on it.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
 import { KINDS, kindOf } from './kinds.js';
-import { addStreets, addStreetNames } from './streets.js';
+import { addStreets, addStreetNames, goAt } from './streets.js';
 
 export const EVERY = '/places';
 const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
 const DOTS = ['modelled', 'pictures', 'modelled-names', 'kinds', 'near-kinds', 'names', 'dots']; // what can be tapped, the first ones first
 const NEAR = 9; // the zoom from which places that are drawn in another's model show by themselves
-let around = []; // what shows where nothing has been modelled, and how far in each of them ever does
+let around = []; // what shows where nothing has been modelled
 // The country's own towns and roads, because the map has no ground for the others.
 const HERE = {
   type: 'Polygon',
@@ -174,11 +174,7 @@ export function addPlaces(to, opens, pad) {
       'symbol-sort-key': wholeFirst,
     },
   });
-  around = [...streets, 'villages', 'towns', 'keep-off', ...DOTS].map((id) => [
-    id,
-    map.getLayer(id).minzoom ?? 0,
-    map.getLayer(id).maxzoom ?? 24,
-  ]);
+  around = [...streets, 'villages', 'towns', 'keep-off', ...DOTS];
   let over = false;
   map.on('mousemove', (e) => {
     const now = !!under(e.point);
@@ -232,7 +228,7 @@ async function picture(place) {
 // Which zooms the dots, roads and names of towns show at: all of them, or only from further out than a place that is open.
 export function showUpTo(zoom = 24) {
   top = zoom;
-  for (const [id, least, most] of around) map.setLayerZoomRange(id, least, Math.min(most, zoom));
+  goAt(map, around, zoom);
 }
 
 export function loadPlaces() {

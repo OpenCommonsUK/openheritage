@@ -50,7 +50,12 @@ void main(){
   float bands=vSplit>.75?n3(vec3(i*7.,layer,vP.z*9.+n3(vP*2.)*2.))*close:0.; joint*=vSplit>.75?step(.75,h3(vec3(i,floor(vP.z/mix(.35,.6,back)+back*31.),4.))):1.;
   vec3 bent=vP+(vec3(n3(vP*1.3),n3(vP*1.3+5.),n3(vP*1.3+9.))-.5)*1.1; vec4 large=block(bent*vec3(.55,.55,.33)), small=block(bent*vec3(1.7,1.7,1.05)+large.xyz), chips=close>0.?block(mix(vP,bent,.12)*vec3(4.6,4.6,3.4)):vec4(0.,0.,0.,1.);
   float cracks=max(smoothstep(.2,.0,large.w)*.8,smoothstep(.22,.0,small.w)*.55*smoothstep(.3,.6,n3(vP*.6+2.))*mix(1.,.6,close)); cracks=max(cracks,smoothstep(.2,.0,chips.w)*.5*close);
+  // Rock with no columns and no layers breaks into slanting shards. Only some of their edges show, or it would look like paving
+  float broken=1.-smoothstep(.02,.06,vSplit); vec3 way=mix(vP,bent,.3), slant=vec3(dot(way,vec3(.8,.5,.35)),dot(way,vec3(-.5,.8,.1)),dot(way,vec3(-.3,-.2,.93)));
+  vec4 shard=broken>0.?block(slant*vec3(.4,1.1,2.2)+3.):vec4(0.,0.,0.,1.), flake=broken*close>0.?block(slant.zxy*vec3(1.4,3.3,5.)):vec4(0.,0.,0.,1.);
+  cracks=mix(cracks,max(max(smoothstep(.12,.0,large.w)*.8*smoothstep(.35,.6,n3(vP*.4+2.)),smoothstep(.1,.0,shard.w)*.65*smoothstep(.45,.65,n3(vP*.9+12.))),smoothstep(.12,.0,flake.w)*.45*close*smoothstep(.5,.7,n3(vP*1.9+7.))),broken);
   vec3 rough=(large.xyz*1.3+small.xyz*1.4+chips.xyz*1.5*close)*near+(vec3(fine,n3(vP*2.9+9.),n3(vP*2.9+4.))-.5)*.7*near+(vec3(n3(vP*9.),n3(vP*9.+9.),n3(vP*9.+4.))-.5)*.5*close;
+  rough+=broken*(shard.xyz*1.5*near+flake.xyz*.9*close-chips.xyz*1.5*close-small.xyz*.8*near);
   vec3 upright=vec3(along*over*1.1*near+n.xy*(back-.5)*.4*near,0.)+(vec3(n3(vP*5.),n3(vP*5.+9.),n3(vP*5.+4.))-.5)*.35*close;
   vec3 t=normalize(n+mix(rough,upright,columns));
   float lit=clamp((.42+max(dot(t,uSun),0.))/(.42+max(dot(n,uSun),0.)),.35,1.7);
@@ -64,10 +69,13 @@ void main(){
   vec3 worn=normalize(n+vec3(-n.y,n.x,0.)*(runnel-.5)*.7+vec3(0.,0.,(thin-under)*1.1)*near+(large.xyz*.45+(vec3(fine,wear,hairline)-.5)*.5)*near+small.xyz*.35*close);
   lit=mix(lit,clamp((.42+max(dot(worn,uSun),0.))/(.42+max(dot(n,uSun),0.)),.45,1.5),soft); cracks*=1.-.85*soft; pale*=1.-.8*soft;
   vec3 c=vC.rgb*mix(1.,lit,far)*mix(.62+.45*streak+.35*big,bed*(.86+.28*runnel)*(1.-.3*slot),soft);
-  c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(.3,.1,close)*(large.x+small.y)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
+  c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(mix(.3,.1,close),.22,broken)*(large.x+small.y)+broken*(shard.y*.35+flake.x*.2*close)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
   c=mix(c,c*vec3(1.2,.98,.82),rust*mix(.8,.3,soft)); c=mix(c,dot(vC.rgb,vec3(.42))*vec3(1.18,1.17,1.1)*lit,pale*mix(.42,.3,columns));
   // Grass is tufted, and hangs over the rock below it with a line of shade. Soft rock with no grass on it goes on as it is
   float green=smoothstep(-.02,.05,vE.g-vE.r); rock=mix(rock,1.,soft*(1.-green)*smoothstep(.12,.45,vC.a));
+  // Weeds and tufts of grass grow on the small ledges of broken rock
+  float weed=broken*smoothstep(.55,.68,n3(vP*1.5+60.)*.45+n3(vP*5.5+70.)*.4+(big-.5)*.35+(t.z-n.z)*.15+.06)*smoothstep(.05,.3,t.z)*.8;
+  c=mix(c,dot(vE,vec3(.33))*(.6+.6*n3(vP*11.))*mix(vec3(.95,1.,.5),vec3(1.2,1.05,.68),mid),weed);
   float tuft=n3(vP*vec3(1.7,1.7,1.1))*.6+n3(vP*5.5)*.4; vec3 grass=vE*(.72+.5*tuft)*mix(1.,.72,smoothstep(.12,.32,bare)*near);
   float snow=snowOn(normalize(mix(n,t,.5)),vP); grass=mix(grass,snowLit(n,1.)*(.8+.2*tuft),max(snow,uSnow*.85*smoothstep(0.,.35,n.z)));
   o=vec4(haze(mix(grass,mix(c,snowLit(n,1.),snow),rock),vP),1.);

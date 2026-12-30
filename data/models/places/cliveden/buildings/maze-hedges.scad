@@ -19,7 +19,7 @@ HEDGES = [
   [[[-26.59, 12.15], [-26.21, 11.92], [-26.65, 11.13], [-27.2, 11.41], [-27.42, 11.66], [-27.61, 12.22], [-27.38, 15.43], [-26.48, 15.33], [-26.69, 12.43]]]
 ];
 module flat(rings) difference() { polygon(rings[0]); for (i = [1 : 1 : len(rings) - 1]) polygon(rings[i]); }
-material("hedge") for (rings = HEDGES) translate([0, 0, -0.5]) linear_extrude(HIGH + 0.5) flat(rings);
+material("yew-hedge") for (rings = HEDGES) translate([0, 0, -0.5]) linear_extrude(HIGH + 0.5) flat(rings);
 
 // The long eight-sided stone table in the open space at the middle, with the maze's name cut into its side.
 module eight(long, deep, cut) polygon([[-long / 2 + cut, -deep / 2], [long / 2 - cut, -deep / 2], [long / 2, -deep / 2 + cut], [long / 2, deep / 2 - cut], [long / 2 - cut, deep / 2], [-long / 2 + cut, deep / 2], [-long / 2, deep / 2 - cut], [-long / 2, -deep / 2 + cut]]);

@@ -6,7 +6,7 @@
   "properties": {
     "name": "Hedges and yews of the Parterre",
     "ele": 74.4,
-    "how": "Every hedge and yew is from the [laser survey](environment-agency-lidar). The eight pairs of beds were laid over each other to read their shape.",
+    "how": "Every hedge and yew is from the [laser survey](environment-agency-lidar). The eight pairs of beds were laid over each other to read their shape. That the hedges round the beds are box is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},

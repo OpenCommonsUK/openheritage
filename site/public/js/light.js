@@ -13,6 +13,7 @@ export const U = {
   uSnow: { value: 0 }, // 1 when it lies, and between while it comes and goes
   uDeepSnow: { value: 0 }, // 1 where the snow is deeper than usual
   uTime: { value: 0 },
+  uWater: { value: 1 }, // how solid lakes, rivers and the sea are, because the map has its own from far off
 };
 export const GLSL = `
 uniform vec3 uSun,uEye,uHaze,uSunCol,uSky; uniform float uHazeD,uSnow,uDeepSnow;

@@ -136,8 +136,8 @@
         "name": "The ponds",
         "group": "Landscape",
         "osm": "w30861401;w493291938;w30861404;w30861407;w30861390",
-        "description": "A chain of ponds was made in the valley below the house in the 18th century, one below the other. Their banks are planted with horse chestnuts.",
-        "how": "The outlines are from OpenStreetMap and the height of the water is from the laser survey.",
+        "description": "A chain of ponds was made in the valley below the house in the 18th century, one below the other. A line of horse chestnuts runs along the top of the valley, on the south side of Thatch House Pond and Mere Pond.",
+        "how": "The outlines are from OpenStreetMap and the height of the water is from the laser survey. Which trees are the horse chestnuts is a guess: they are drawn beside the path along the top of the valley.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "outline": {"basis": "recorded", "sources": ["openstreetmap"]},

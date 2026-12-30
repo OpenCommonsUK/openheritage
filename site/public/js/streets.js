@@ -4,8 +4,10 @@
 const byZoom = (...stops) => ['interpolate', ['linear'], ['zoom'], ...stops];
 const COMES = 9.5; // the zoom from which it takes over from the picture
 const comes = byZoom(COMES, 0, 11, 1);
-const SEA = '#1d4357'; // rivers and lakes too
+const SEA = '#1d4357', // rivers and lakes too
+  STILL = '#4a5a6c'; // the water of a place in 3D from high above, with the sky in it
 const LAND = '#93a37d';
+export const DARK = '#1e221a';
 const is = (key, ...values) => ['match', ['get', key], values, true, false];
 const ifIs = (kind, yes, no) => ['match', ['get', 'class'], kind, yes, no];
 const name = ['coalesce', ['get', 'name_en'], ['get', 'name']];
@@ -52,7 +54,7 @@ const ROADS = [
   [['primary'], [0.6, 2.6, 8, 28], 0, '#fdf0cd'],
   [['secondary'], [0.6, 2, 7, 24], 0, '#fff'],
   [['tertiary'], [0.6, 1.5, 6, 22], 0, '#fff'],
-  [['minor'], [0, 0.6, 4, 18], 12, '#f1f1e8'],
+  [['minor'], [0, 0, 4, 18], 12, '#f1f1e8'],
   [['service'], [0, 0, 1.8, 10], 13.5, '#e6e6db'],
 ];
 const SHOWN = [7, 12, 15, 18];
@@ -75,7 +77,7 @@ const roadsFrom = [
 ];
 
 // Adds everything but the names. `here` is the shape of the country, which has no ground outside it. The ground of a place that is
-// open goes between the land and the roads, just below the layer called `roads`, and all of it goes below `before`.
+// open goes on the land, just below the layer called `water`, and all of it goes below `before`.
 export function addStreets(map, here, before) {
   const add = (id, type, layer, paint, more = {}) =>
     map.addLayer({ id, type, source: 'around', 'source-layer': layer, paint, ...more }, before);
@@ -89,9 +91,7 @@ export function addStreets(map, here, before) {
   const relief = { 'raster-fade-duration': 0, 'raster-opacity': byZoom(COMES, 1, 12, 0.4, 14.5, 0) };
   map.addLayer({ id: 'relief', type: 'raster', source: 'nation', minzoom: COMES, maxzoom: 14.5, paint: relief }, before);
   // Lakes and rivers come first. The picture's own sea stays longer, because it is paler along the coast
-  const sea = byZoom(9, 0, 10.5, 1),
-    wet = byZoom(8, 0, 9, ifIs('ocean', 0, 0.7), 9.5, ifIs('ocean', 0.33, 1), 10.5, 1);
-  add('water', 'fill', 'water', { 'fill-color': SEA, 'fill-opacity': wet }, { minzoom: 8, filter: surface });
+  const sea = byZoom(9, 0, 10.5, 1);
   add(
     'streams',
     'line',
@@ -108,6 +108,17 @@ export function addStreets(map, here, before) {
     { id: 'elsewhere', type: 'fill', source: 'elsewhere', minzoom: 9, paint: { 'fill-color': SEA, 'fill-opacity': sea } },
     before,
   );
+  // This makes the country as dark as the ground of the place that is open. shade() says how much
+  map.addLayer({ id: 'shade', type: 'background', layout: { visibility: 'none' }, paint: { 'background-color': DARK } }, before);
+  add(
+    'water',
+    'fill',
+    'water',
+    { 'fill-color': SEA, 'fill-opacity': byZoom(8, 0, 9.5, 1) },
+    { minzoom: 8, filter: ['all', surface, ['!', is('class', 'ocean')]] },
+  );
+  // It is apart because a place in 3D has the sea all round it, and only some of its rivers
+  add('open-sea', 'fill', 'water', { 'fill-color': SEA, 'fill-opacity': sea }, { minzoom: 9, filter: is('class', 'ocean') });
   add(
     'buildings',
     'fill',
@@ -127,7 +138,12 @@ export function addStreets(map, here, before) {
     'paths',
     'line',
     'transportation',
-    { 'line-color': '#f4eed8', 'line-opacity': 0.75, 'line-width': byZoom(13, 0.7, 18, 3), 'line-dasharray': [2.5, 1.5] },
+    {
+      'line-color': '#f4eed8',
+      'line-opacity': byZoom(13, 0, 14, 0.75),
+      'line-width': byZoom(13, 0.7, 18, 3),
+      'line-dasharray': [2.5, 1.5],
+    },
     { minzoom: 13, filter: ['all', is('class', 'path', 'track'), surface] },
   );
   add(
@@ -154,8 +170,97 @@ export function addStreets(map, here, before) {
       layout: { ...round, 'line-sort-key': perRoad((road) => -ROADS.indexOf(road), -9) },
     },
   );
-  return ['land', 'uses', 'cover', 'relief', 'water', 'streams', 'elsewhere', 'buildings', 'roads', 'paths', 'railways', 'road-tops'];
+  return [
+    'land',
+    'uses',
+    'cover',
+    'relief',
+    'open-sea',
+    'water',
+    'streams',
+    'elsewhere',
+    'buildings',
+    'roads',
+    'paths',
+    'railways',
+    'road-tops',
+  ];
 }
+
+// Everything here goes when the map comes near a place that is open, at zoom `top`. It fades, so that nothing jumps, and its tiles are
+// asked for a little before any of it can be seen, or they would come in one square at a time.
+const FADES = 0.9, // zooms that it takes
+  EARLY = 1,
+  WET = [13.5, 14.5]; // the zooms between which rivers and lakes go, because the place's own water stops at its edge
+const OPACITY = {
+  background: ['background-opacity'],
+  circle: ['circle-opacity', 'circle-stroke-opacity'],
+  fill: ['fill-opacity'],
+  line: ['line-opacity'],
+  raster: ['raster-opacity'],
+  symbol: ['icon-opacity', 'text-opacity'],
+};
+export const seen = (zoom, top) => Math.min(1, Math.max(0, (top - zoom) / FADES));
+const usual = {}; // how each layer is with no place open: the zooms it shows at, and how solid it is
+export function goAt(map, ids, top) {
+  for (const id of ids) {
+    const layer = map.getLayer(id),
+      was = (usual[id] ||= {
+        zooms: [layer.minzoom ?? 0, layer.maxzoom ?? 24],
+        solid: OPACITY[layer.type].map((key) => [key, map.getPaintProperty(id, key) ?? 1]),
+      }),
+      near = top >= 24,
+      wet = id === 'water' && !near,
+      [from, end] = wet ? WET : [top - FADES, top],
+      early = wet || layer.type === 'symbol' || layer.type === 'circle' ? 0 : EARLY;
+    map.setLayerZoomRange(id, was.zooms[0], Math.min(was.zooms[1], end + early));
+    for (const [key, solid] of was.solid) map.setPaintProperty(id, key, near ? solid : fading(solid, from, end));
+    if (id === 'water') map.setPaintProperty(id, 'fill-color', near ? SEA : byZoom(top - 0.5, SEA, top, STILL));
+  }
+}
+// The same opacity, made less between two zooms until it is nothing. `solid` is a number, or what byZoom gives for numbers.
+function fading(solid, from, end) {
+  const stops = typeof solid === 'number' ? [[0, solid]] : solid.slice(3).flatMap((v, i, all) => (i % 2 ? [] : [[v, all[i + 1]]])),
+    at = (zoom) => {
+      const after = stops.findIndex(([z]) => z > zoom);
+      if (after < 0) return stops.at(-1)[1];
+      if (!after) return stops[0][1];
+      const [[z0, a], [z1, b]] = stops.slice(after - 1);
+      return a + ((b - a) * (zoom - z0)) / (z1 - z0);
+    };
+  return byZoom(...stops.filter(([z]) => z < from).flat(), from, at(from), (from + end) / 2, at((from + end) / 2) / 2, end, 0);
+}
+// How much darker the country has to be to go with a place, from 0 to 1, or nothing when none is open.
+let darker = 0,
+  snowy = false;
+export function shade(map, much) {
+  darker = much;
+  map.setLayoutProperty('shade', 'visibility', much && !snowy ? 'visible' : 'none');
+  if (much) map.setPaintProperty('shade', 'background-opacity', byZoom(10, 0, 11.5, much));
+}
+
+// Under snow all of the land is white, but for the woods, and is as light as the place.
+const COLOURS = {
+  land: ['background-color', LAND, '#edf1f7'],
+  uses: ['fill-color', USES, 'rgba(222,226,233,0.6)'],
+  cover: ['fill-color', COVER, ['match', ['get', 'class'], 'wood', '#a4abb3', 'rock', '#c9ccd2', '#edf1f7']],
+  buildings: ['fill-color', '#c6bba3', '#dfe3ea'],
+};
+const NAMES = ['villages', 'towns', 'names', 'modelled-names', 'hills'], // in white, which can't be read on it
+  INK = { 'text-color': '#17212b', 'text-halo-color': 'rgba(255,255,255,0.85)' },
+  usualInk = {};
+export function whiten(map, on) {
+  if (on === snowy) return;
+  snowy = on;
+  for (const [id, [key, usually, white]] of Object.entries(COLOURS)) map.setPaintProperty(id, key, on ? white : usually);
+  for (const id of NAMES)
+    for (const key in INK) {
+      const usually = (usualInk[id + key] ??= map.getPaintProperty(id, key));
+      map.setPaintProperty(id, key, on ? INK[key] : usually);
+    }
+  shade(map, darker);
+}
+
 const outside = (here) => ({
   type: 'Feature',
   properties: {},

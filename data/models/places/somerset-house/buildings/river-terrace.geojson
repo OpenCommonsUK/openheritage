@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "river-terrace",
+  "geometry": {"type": "Point", "coordinates": [-0.11675446, 51.51054022]},
+  "properties": {
+    "name": "River Terrace",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w60368357;w115809012",
+    "start_date": "1776/1801",
+    "architect": "William Chambers",
+    "description": "The Thames came right up to these rough stone arches until the Victoria Embankment was built in the 1860s. Boats went in through the great arch in the middle to landing places inside the building. On each side a water gate stands between pairs of banded columns, with a lion lying over each pair. The terrace on top is a public walk.",
+    "how": "Redrawn from [the model that Jason Cartwright made for OpenCities](opencities). The length, the levels and the gates fit the [laser survey](environment-agency-lidar). The arches, columns and lions come from photographs of [the arches along the Embankment](commons-151794203), [the terrace from across the road](commons-112705566) and [a water gate](commons-134179738).",
+    "photos": ["commons-134179738", "commons-151794203", "commons-112705566", "commons-115664940"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The lions are simplified. The number of lamps, and what is behind each arch, are partly guesses."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.117117, 51.510386], "zoom": 19, "pitch": 66, "bearing": -40}
+  },
+  "model": {"file": "river-terrace.scad", "turn": 26.228, "holds_ground": true}
+}
