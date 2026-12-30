@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openheritage.uk/schema/county.json",
+  "title": "Published county",
+  "description": "openheritage.uk/nation/<nation>/<id>.json: the places in one county, or whatever other area its council covers.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "common.json#/$defs/schema"
+    },
+    "id": {
+      "$ref": "repository/common.json#/$defs/slug"
+    },
+    "name": {
+      "type": "string"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many places there are."
+    },
+    "url": {
+      "$ref": "common.json#/$defs/url"
+    },
+    "json_url": {
+      "$ref": "common.json#/$defs/json_url",
+      "description": "The address of this file."
+    },
+    "licence": {
+      "$ref": "common.json#/$defs/licence"
+    },
+    "licence_url": {
+      "$ref": "common.json#/$defs/licence_url"
+    },
+    "attribution": {
+      "$ref": "common.json#/$defs/attribution"
+    },
+    "nation": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "repository/common.json#/$defs/slug"},
+        "name": {"type": "string"},
+        "url": {"$ref": "common.json#/$defs/url"},
+        "json_url": {"$ref": "common.json#/$defs/json_url"}
+      },
+      "required": ["id", "name", "url", "json_url"],
+      "additionalProperties": false,
+      "description": "The nation that it is in."
+    },
+    "places": {
+      "type": "array",
+      "items": {"$ref": "common.json#/$defs/listed_place"},
+      "description": "The places, in order of name."
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "count",
+    "url",
+    "json_url",
+    "nation",
+    "places",
+    "licence",
+    "licence_url",
+    "attribution"
+  ],
+  "additionalProperties": false
+}

@@ -1,6 +1,6 @@
 // The addresses of every page, for search engines. /sitemap.xml lists the other sitemaps: one of the pages made from the lists, and
 // one for each place with a model. Each has the address that a page says is its own, so no searches and no later pages of a list.
-import { hasOwn } from './list.js';
+import { hasOwn, pathOf } from './list.js';
 import { SITE } from './layout.js';
 
 const START = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -15,7 +15,7 @@ export function sitemapIndex({ places }) {
   return `${START}<sitemapindex ${XMLNS}>\n${lines.join('\n')}\n</sitemapindex>\n`;
 }
 
-export const pagesSitemap = ({ places, nations, organisations, tags }) =>
+export const pagesSitemap = ({ places, nations, counties, organisations, tags }) =>
   urls([
     '/',
     '/places',
@@ -28,6 +28,7 @@ export const pagesSitemap = ({ places, nations, organisations, tags }) =>
     '/organisations',
     '/nations',
     ...nations.map((n) => `/nation/${n.id}`),
+    ...counties.map((c) => pathOf('county', c)),
     ...organisations.map((o) => `/organisation/${o.id}`),
     ...tags.map((t) => `/tag/${t.id}`),
     ...places.filter((p) => !hasOwn(p)).map((p) => `/place/${p.id}`),

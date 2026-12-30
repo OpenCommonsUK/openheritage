@@ -373,11 +373,47 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.equal((await ask('/nation/wales/?page=2', listed)).headers.get('location'), '/nation/wales?page=2');
 });
 
+test('each county has a page and a file, and every list of places links to it', async () => {
+  const files = structuredClone(listed);
+  const [abbey, castle, mill] = files['places.geojson'].features;
+  abbey.properties.council = 'Tyrone'; // the same name in another nation is another county
+  castle.properties.country = 'Northern Ireland';
+  castle.properties.council = 'Newry, Mourne & Down';
+  const text = async (path) => (await ask(path, files)).text();
+  const newry = '/nation/northern-ireland/newry-mourne-down';
+  const tyrone = await text('/nation/northern-ireland/tyrone');
+  assert.match(tyrone, /<a href="\/nations">Nations and islands<\/a>[^]*<a href="\/nation\/northern-ireland">Northern Ireland<\/a>[^]*<h1>Tyrone<\/h1>/);
+  assert.match(tyrone, /1 place\. <a href="\/places\?nation=northern-ireland&#38;county=tyrone">See it on the map</);
+  assert.match(tyrone, /\/place\/c-place/);
+  assert.doesNotMatch(tyrone, /\/place\/[ab]-place|undefined/);
+  const castles = await text(`${newry}?organisation=b-trust`);
+  assert.match(castles, /1 place looked after by B Trust/);
+  assert.match(castles, new RegExp(`<a href="${newry}" ?>All`));
+  assert.doesNotMatch(castles, /value="area"/); // they are all in the same one
+  const nation = await text('/nation/northern-ireland');
+  assert.match(nation, /<summary>2 counties and council areas<\/summary>/);
+  assert.ok(nation.includes(`<li><a href="${newry}">Newry, Mourne &#38; Down</a> <span class="muted">1</span></li>`));
+  assert.match(nation, /<span><a href="\/nation\/northern-ireland\/tyrone">Tyrone<\/a><\/span><span><a href="\/organisation\/b-trust">b-trust</); // not the nation again
+  assert.match(await text('/search?q=mill'), /<span><a href="\/nation\/northern-ireland\/tyrone">Tyrone<\/a>, <a href="\/nation\/northern-ireland">Northern Ireland<\/a><\/span><span><a href="\/organisation\/b-trust">/);
+  assert.match(await text('/search?q=tyrone'), /Lists: <a href="\/nation\/[^"]+\/tyrone">Tyrone</);
+  assert.match(await text('/place/c-place'), /<dt>Where<\/dt><dd><a href="\/nation\/northern-ireland\/tyrone">Tyrone<\/a>, <a/);
+  assert.match(await text('/nation/northern-ireland/tyrne'), /Were you looking for[^]*\/nation\/[^"]+\/tyrone"/);
+  assert.equal((await ask('/nation/wales/tyrone', files)).status, 404);
+  const json = async (path) => (await ask(path, files)).json();
+  const { id, nation: of, count, places } = await json(`${newry}.json`);
+  assert.deepEqual([id, of.id, count, places[0].id], ['newry-mourne-down', 'northern-ireland', 1, 'b-place']);
+  const { counties } = await json('/nation/northern-ireland.json');
+  assert.deepEqual(counties.map((c) => [c.id, c.count]), [['newry-mourne-down', 1], ['tyrone', 1]]);
+  assert.equal(counties[1].json_url, 'https://openheritage.uk/nation/northern-ireland/tyrone.json');
+  const [, about] = (await told(newry, files))['@graph'];
+  assert.equal(about.containedInPlace['@id'], 'https://openheritage.uk/nation/northern-ireland#nation');
+});
+
 test('the islands that are not in the UK are on the page of nations, and not on the front page', async () => {
   const [one, ...rest] = listed['places.geojson'].features;
   const files = { ...listed, 'places.geojson': { ...listed['places.geojson'], features: [{ ...one, properties: { ...one.properties, country: 'Isle of Man' } }, ...rest] } };
   const text = async (path) => (await ask(path, files)).text();
-  assert.doesNotMatch(await text('/'), /\/nation\/isle-of-man/);
+  assert.doesNotMatch(await text('/'), /<ul class="nations">[^]*\/nation\/isle-of-man[^]*<h2>Organisations/);
   const nations = await text('/nations');
   assert.match(nations, /<h1>Nations and islands<\/h1>[^]*<h2>United Kingdom<\/h2>[^]*\/nation\/wales[^]*<h2>Isle of Man and Channel Islands<\/h2>[^]*<a href="\/nation\/isle-of-man">Isle of Man<\/a><span class="muted">1 place</);
   assert.match(await text('/nation/isle-of-man'), /<a href="\/nations">Nations and islands<\/a>[^]*<h1>Isle of Man<\/h1>/);
@@ -749,6 +785,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/data',
     '/nation/england',
     '/nation/northern-ireland',
+    '/nation/northern-ireland/tyrone',
     '/nation/wales',
     '/nations',
     '/organisation/a-trust',

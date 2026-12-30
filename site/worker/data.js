@@ -1,5 +1,5 @@
 // The same lists as pages.js, for programs. The page at /data describes them.
-import { PAGE, inNation, lookedAfterBy, tagged } from './list.js';
+import { IN, PAGE, findGroup, pathOf } from './list.js';
 import { SITE, photoOf, schema } from './layout.js';
 import { search } from './search.js';
 
@@ -25,16 +25,26 @@ export const facts = ({ terms }, place) => ({
   ...terms,
 });
 
-export function group({ places, nations, organisations, tags, terms }, kind, id) {
-  const it = { nation: nations, organisation: organisations, tag: tags }[kind].find((g) => g.id === id);
-  if (!it) return null;
-  const inside = places.filter({ nation: inNation, organisation: lookedAfterBy, tag: tagged }[kind](id));
+const nationOf = ({ id, name }) => ({ id, name, ...addresses(`/nation/${id}`) });
+const countiesOf = ({ counties }, nation) =>
+  counties
+    .filter((c) => c.nation.id === nation)
+    .map((c) => ({ id: c.id, name: c.name, count: c.places, ...addresses(pathOf('county', c)) }));
+
+export function group(all, kind, id) {
+  const found = findGroup(all, kind, id);
+  if (!found) return null;
+  const { places, terms } = all;
+  const { key, nation, ...it } = found;
+  const inside = places.filter(IN[kind](id));
   return {
     $schema: schema(kind),
     ...it,
     count: inside.length,
-    ...addresses(`/${kind}/${id}`),
+    ...addresses(pathOf(kind, found)),
+    ...(nation && { nation: nationOf(nation) }),
     ...terms,
+    ...(kind === 'nation' && { counties: countiesOf(all, id) }),
     places: inside.map(short),
   };
 }
@@ -78,7 +88,7 @@ export async function results(all, url) {
     error: null,
     results: part(places).map(({ one, miles }) => ({ ...short(one), ...away(miles) })),
     things: part(things).map(({ one, miles }) => ({ ...inside(one), ...away(miles) })),
-    groups: groups.map(([kind, { id, name, places }]) => ({ kind, id, name, count: places, ...addresses(`/${kind}/${id}`) })),
+    groups: groups.map(([kind, one]) => ({ kind, id: one.id, name: one.name, count: one.places, ...addresses(pathOf(kind, one)) })),
     ...all.terms,
   };
 }

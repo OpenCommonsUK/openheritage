@@ -2,6 +2,7 @@
 // What each answer holds isn't written here. It is in the published schemas, which are copied in so that one file has everything.
 // tests/test_openapi.py asks for every address, and fails if one is missing or answers something else.
 import contributors from '../../schemas/published-contributors.schema.json' with { type: 'json' };
+import county from '../../schemas/published-county.schema.json' with { type: 'json' };
 import credits from '../../schemas/published-credits.schema.json' with { type: 'json' };
 import feature from '../../schemas/published-feature.schema.json' with { type: 'json' };
 import features from '../../schemas/published-features.schema.json' with { type: 'json' };
@@ -29,6 +30,7 @@ import { SITE, schema } from './layout.js';
 
 const ANSWERS = [
   contributors,
+  county,
   credits,
   feature,
   features,
@@ -61,6 +63,7 @@ const PARAMETERS = {
   thing: inPath('thing', "The `id` of a building, garden or lake, from the `things` in the place's own file.", 'chapel'),
   walk: inPath('walk', "The `id` of a walk, from the `walks` in the place's own file.", 'parkrun'),
   nation: inPath('nation', 'The name of a nation in small letters, with hyphens for spaces.', 'northern-ireland'),
+  county: inPath('county', 'The `id` of a county or council area, from the `counties` of its nation.', 'mid-ulster'),
   organisation: inPath('organisation', 'The `id` of an organisation, from `/organisations.json`.', 'cadw'),
   tag: inPath('tag', 'The `id` of a tag, from `/tags.json`.', 'castle'),
 };
@@ -93,7 +96,8 @@ const ADDRESSES = [
   [LISTS, '/organisations.json', 'listOrganisations', 'Every organisation that looks after places', 'organisations', JSON_TYPE],
   [LISTS, '/plants.json', 'listPlants', 'Every kind of plant that places are drawn with', 'plants', JSON_TYPE],
   [LISTS, '/organisation/{organisation}.json', 'getOrganisation', 'One organisation and its places', 'organisation', JSON_TYPE],
-  [LISTS, '/nation/{nation}.json', 'getNation', 'The places in one nation', 'nation', JSON_TYPE],
+  [LISTS, '/nation/{nation}.json', 'getNation', 'The places in one nation, and its counties', 'nation', JSON_TYPE],
+  [LISTS, '/nation/{nation}/{county}.json', 'getCounty', 'The places in one county or council area', 'county', JSON_TYPE],
   [LISTS, '/tags.json', 'listTags', 'Every tag, and how many places have it', 'tags', JSON_TYPE],
   [LISTS, '/tag/{tag}.json', 'getTag', 'The places with one tag', 'tag', JSON_TYPE],
   [

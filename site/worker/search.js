@@ -7,11 +7,11 @@ const NEAR = /^(.*?)\b(?:near|around|close to) +(.+)$/i;
 const FAR = 50; // miles. Anything further away isn't near
 const SMALL = new Set('a an at by for in near of on the to with'.split(' ')); // these say nothing about what is wanted
 const IN_3D = '3d';
-const GROUPS = 5; // the most nations, organisations and tags to offer
+const GROUPS = 5; // the most nations, counties, organisations and tags to offer
 
 // What somebody asked for:
 //   places, things  what was found, the best first. Each is { rank, one, miles }, and miles are only there if `near` is
-//   groups          nations, organisations and tags with that name, as [kind, it]
+//   groups          nations, counties, organisations and tags with that name, as [kind, it]
 //   corrected       what was searched for instead, if a word seems to be misspelt
 //   near            where distances are from, as { name, at }
 //   unknown         where they should have been from, if we don't know where that is
@@ -119,12 +119,12 @@ function ofThing({ place, name, kind, date, former, architect, artist_name, list
   return { names: [spaced([name])], facts, everything: facts + spaced([description]), own: spaced([its, description].flat()) };
 }
 
-// Nations, organisations and tags that have every word in their names.
-function groupsIn({ nations, organisations, tags }, query) {
+// Nations, counties, organisations and tags that have every word in their names.
+function groupsIn({ nations, counties, organisations, tags }, query) {
   const wanted = wantedIn(query).filter((word) => !SMALL.has(word));
   if (!wanted.length) return [];
   const has = ({ name }) => wanted.every((word) => [` ${word} `, ...singulars(word)].some((way) => spaced([name]).includes(way)));
-  return Object.entries({ nation: nations, organisation: organisations, tag: tags })
+  return Object.entries({ nation: nations, county: counties, organisation: organisations, tag: tags })
     .flatMap(([kind, some]) => some.filter(has).map((one) => [kind, one]))
     .sort(([, a], [, b]) => plain(a.name).length - plain(b.name).length || b.places - a.places) // the closest name first
     .slice(0, GROUPS);
