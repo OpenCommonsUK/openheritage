@@ -1,8 +1,10 @@
 """The ids of places and organisations in other lists: official registers, Wikidata and OpenStreetMap.
 
 Each is a small record in `identifiers` in data/places.geojson or data/organisations.json. Its address is added when the
-list is published, so that it is written in one place only. Buildings and gardens keep `listing`, `wikidata` and `osm`,
-because those say which shape on the map they are.
+list is published, so that it is written in one place only.
+
+In git, buildings, gardens and walks have `listing`, `wikidata`, `osm` and `openmap_local` instead, because the last two say
+which shape on the map they are. What we publish about them has `identifiers`, as everything else does.
 """
 
 import re
@@ -28,6 +30,7 @@ TYPES = (  # where the number itself says what kind of entry it is. England's do
     ("cadw", r"PGW.*", PARK),
     ("dfc", r"HB.*", BUILDING),
 )
+FIELDS = ("listing", "wikidata", "osm", "openmap_local")  # what `identifiers` takes the place of
 KINDS = {"n": "node", "w": "way", "r": "relation"}
 
 
@@ -62,8 +65,29 @@ def from_tags(tags):
     if "wikidata" in tags:
         found.append({"scheme": "wikidata", "id": tags["wikidata"]})
     if "osm" in tags:
-        found.append({"scheme": "osm", "id": f"{KINDS[tags['osm'][0]]}/{tags['osm'][1:]}"})
+        found += [{"scheme": "osm", "id": f"{KINDS[name[0]]}/{name[1:]}"} for name in tags["osm"].split(";")]
+    if "openmap_local" in tags:
+        found += [{"scheme": "openmap_local", "id": name} for name in tags["openmap_local"].split(";")]
     return found
+
+
+def gathered(tags):
+    """The same facts, with `identifiers` where the first of the ids was."""
+    kept, ids = {}, from_tags(tags)
+    for key, value in tags.items():
+        if key not in FIELDS:
+            kept[key] = value
+        elif ids:
+            kept["identifiers"] = ids
+    return kept
+
+
+def published(tags):
+    """The facts about a building, garden or walk as we publish them. `evidence` for an id is then for `identifiers`."""
+    facts = with_urls(gathered(tags))
+    if "evidence" in facts:
+        facts["evidence"] = {"identifiers" if what in FIELDS else what: known for what, known in facts["evidence"].items()}
+    return facts
 
 
 def _listed(scheme, number):

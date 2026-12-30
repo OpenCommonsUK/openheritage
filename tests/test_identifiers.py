@@ -5,7 +5,7 @@ import json
 import pytest
 
 from pipeline import schema
-from pipeline.identifiers import as_tags, from_tags, with_urls
+from pipeline.identifiers import as_tags, from_tags, published, with_urls
 from pipeline.place import place_list
 
 
@@ -67,6 +67,22 @@ def test_every_place_has_the_same_ids_as_tags():
         plain = [{key: entry[key] for key in ("scheme", "id")} for entry in facts["identifiers"]]
         again = [{key: entry[key] for key in ("scheme", "id")} for entry in from_tags(as_tags(facts))]
         assert again == plain  # which also says that they are in our order, and that nothing is lost
+
+
+def test_what_is_published_about_a_building_has_one_list():
+    known = {"basis": "recorded", "sources": ["historic-england-list"]}
+    tags = {"name": "A", "osm": "w1;r2", "openmap_local": "os-1-2", "listing": ["HES LB1"], "evidence": {"listing": known}}
+    assert published(tags) == {
+        "name": "A",
+        "identifiers": [
+            {"scheme": "hes", "id": "LB1", "type": "listed building"},
+            {"scheme": "osm", "id": "way/1", "url": "https://www.openstreetmap.org/way/1"},
+            {"scheme": "osm", "id": "relation/2", "url": "https://www.openstreetmap.org/relation/2"},
+            {"scheme": "openmap_local", "id": "os-1-2"},
+        ],
+        "evidence": {"identifiers": known},
+    }
+    assert published({"name": "B"}) == {"name": "B"}
 
 
 def test_addresses_are_only_given_where_they_last():
