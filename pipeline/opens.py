@@ -78,7 +78,7 @@ LOOKS = """<script type="module">
     const [a, b, c] = [corner(i), corner(i + 1), corner(i + 2)];
     const [p, q] = [b, c].map((to) => [to[0] - a[0], to[1] - a[1], to[2] - a[2]]);
     const area = Math.hypot(p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]) / 2;
-    const k = built.fid[array[i] / 3];
+    const k = built.feature[array[i]];
     stands.set(k, (stands.get(k) || 0) + area);
   }
   const long = (k) => Math.max(built.box[k][3] - built.box[k][0], built.box[k][4] - built.box[k][1], built.box[k][5] - built.box[k][2], 2);

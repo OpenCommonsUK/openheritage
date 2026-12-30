@@ -1,6 +1,5 @@
 """Builds what the map and other people download. Nothing here is kept in git."""
 
-import base64
 import json
 
 import numpy as np
@@ -34,7 +33,7 @@ def build(slug):
     page = make_page(place, scene)
     written = [write_page(folder / "page.json", page), write_pages(folder / "pages.json", place, page)]
     written += write_pictures(folder, scene)
-    written.append(write_map_model(folder / "built.json", scene))
+    written += write_map_model(folder, scene)
     written += write_downloads(folder, place)
     extras = {
         b.id: {
@@ -82,7 +81,7 @@ def scan_notice(place, name):
 
 
 def write_pictures(folder, scene):
-    """The photographs wrapped round scans, in the order that built.json names them."""
+    """The photographs wrapped round scans, in the order that map-model.json names them."""
     for old in folder.glob("scan-*"):
         old.unlink()
     written = []
@@ -98,8 +97,12 @@ def paint(material):
     return material["extras"].get("paint", plain)
 
 
-def write_map_model(path, scene):
-    """The compact form the map loads: whole numbers, counted from the middle of each feature."""
+def write_map_model(folder, scene):
+    """The compact form the map loads: whole numbers, counted from the middle of each feature.
+
+    map-model.json has the names and what the numbers mean, and map-model.bin has the triangles. site/public/js/mesh.js reads
+    them. The order of the triangles is kept, because where two are in the same place, the last is the one that shows.
+    """
     points, uvs, materials, features = scene.mesh.arrays()
     extras = [scene.place.library.materials[name]["extras"] for name in scene.materials]
     extras += [{}] * len(scene.mesh.pictures)
@@ -124,25 +127,66 @@ def write_map_model(path, scene):
     own = materials < len(scene.materials)
     used = np.unique(materials[own])  # the map paints every one that it is given, which takes memory
     materials = np.where(own, np.searchsorted(used, materials), len(used) + materials.astype(int) - len(scene.materials))
+    order, kept = _shared_corners(small_points, small_uvs, materials, features, _facing(points))
     model = {
         "origin": scene.origin,
         "mats": [paint(scene.place.library.materials[scene.materials[i]]) for i in used],
         "ids": scene.mesh.ids,
-        "n": len(points),
-        "org": frames,
-        "pos": _packed(small_points),
-        "uv": _packed(small_uvs),
-        "mat": _packed(materials.astype("u1")),
-        "fid": _packed(features),
+        "triangles": len(points),
+        "corners": len(kept),
+        "frames": frames,
         "info": scene.info,
     }
     if scene.mesh.normals:  # the map works out how a smooth surface faces, so it only needs to know which features have one
         model["rounded"] = sorted({scene.mesh.features[triangle] for triangle in scene.mesh.normals})
     if scene.mesh.pictures:  # materials with a number after those in `mats`
         model["pictures"] = [f"scan-{i}{PICTURES[kind_of(picture)]}" for i, picture in enumerate(scene.mesh.pictures)]
-    path.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return path
+    names, triangles = folder / "map-model.json", folder / "map-model.bin"
+    names.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    columns = [*small_points.reshape(-1, 3)[kept].T, *small_uvs.reshape(-1, 2)[kept].T]
+    columns += [features[kept // 3], materials[kept // 3]]
+    triangles.write_bytes(_bytes_apart(order, "<u4") + b"".join(_steps(column) for column in columns))
+    return [names, triangles]
 
 
-def _packed(array):
-    return base64.b64encode(array.tobytes()).decode()
+def _facing(points):
+    """Which way each triangle faces, in hundredths."""
+    across = np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
+    return np.round(across / np.maximum(np.linalg.norm(across, axis=1, keepdims=True), 1e-12) * 100).astype("i1")
+
+
+def _shared_corners(points, uvs, materials, features, facing):
+    """Keep each corner once for all the triangles that are the same there. Where they face different ways, an edge is sharp,
+    so its corners are kept for each side.
+
+    Returns the corners of every triangle, in order, and which corner of which triangle each one kept is from. A corner is
+    given as how many corners back it is from the next new one, so 0 is a new one.
+    """
+    each = np.empty(points.size // 3, [("where", "<i2", 4), ("how", "i1", 8)])
+    each["where"][:, :3], each["where"][:, 3] = points.reshape(-1, 3), uvs.reshape(-1, 2)[:, 0]
+    each["how"][:, :2] = uvs.reshape(-1, 2)[:, 1:].copy().view("i1")
+    each["how"][:, 2:4] = np.repeat(features.astype("<u2"), 3)[:, None].view("i1")
+    each["how"][:, 4] = np.repeat(materials, 3).astype("u1").view("i1")
+    each["how"][:, 5:] = np.repeat(facing, 3, 0)
+    same = np.zeros(len(each), int)
+    for half in each.view("<u8").reshape(-1, 2).T:  # sorting whole numbers is many times faster than sorting rows
+        _, part = np.unique(half, return_inverse=True)
+        _, same = np.unique(same * (part.max(initial=0) + 1) + part, return_inverse=True)
+    _, first = np.unique(same, return_index=True)
+    kept = np.sort(first)
+    number = np.empty(len(kept), int)
+    number[np.argsort(first)] = np.arange(len(kept))
+    new = np.zeros(len(each), int)
+    new[kept] = 1
+    return np.cumsum(new) - new - number[same], kept
+
+
+def _steps(values):
+    """How far each number is from the one before, with small steps either way as small numbers: 0, -1, 1, -2, 2."""
+    step = np.diff(values.astype("<i2"), prepend=np.int16(0))  # it goes round from the largest to the smallest, and back
+    return _bytes_apart((step << 1) ^ (step >> 15), "<u2")
+
+
+def _bytes_apart(values, kind):
+    """All the first bytes, then all the second. Most of the second are 0, so they take next to no space when squeezed."""
+    return values.astype(kind).view("u1").reshape(len(values), -1).T.tobytes()

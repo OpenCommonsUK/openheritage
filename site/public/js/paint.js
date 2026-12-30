@@ -2578,13 +2578,14 @@ const pattern = (name) =>
       speckle(g, n, 1, 0.05);
     },
   ];
+// How often each one repeats in a metre, across and up
+export const repeats = (names) => names.map(pattern).map(([w, h]) => (w === 'bay' ? [1, 1] : [1 / w, 1 / h]));
 export function surfaces(names, n) {
   reseed(77);
   return {
     map: stack(names, n, (k, g, s) => {
       pattern(k)[2](g, s);
     }),
-    scale: names.map(pattern).map(([w, h]) => (w === 'bay' ? [1, 1] : [1 / w, 1 / h])),
   };
 }
 // ---- leaves, flowers and twigs: white-ish shapes with alpha, coloured later by the plant library
