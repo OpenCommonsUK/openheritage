@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Holm oak",
+  "scientificName": "Quercus ilex",
+  "identifiers": [{"scheme": "col", "id": "793PC"}, {"scheme": "wikidata", "id": "Q218155"}],
+  "group": "tree",
+  "form": "evergreen-dome",
+  "leaf": "fine",
+  "colours": {"spring": "#7d8656", "summer": "#4d5b3d", "autumn": "#4a583b", "winter": "#455338"},
+  "bark": "#4f463c"
+}

@@ -255,6 +255,96 @@ module rough_stone(size, seed, taper = 0.3, slope = 0, sunk = 0.4) {
   }
 }
 
+// # Hedges and topiary
+
+// A clipped hedge along a path of points, each [x, y], or [x, y, height of the ground] where the ground slopes. The path
+// runs down the middle of the hedge, whose top follows the ground. `closed` joins its end to its beginning. `narrow` is how
+// much of its width it loses towards the top, and `round` how far its shoulders are cut off. `plant` is a material:
+// "box-hedge", "yew-hedge", or "hedge" for anything else.
+module hedge(path, width, height, closed = false, narrow = 0.1, round = 0.08, plant = "hedge", base = -0.3) {
+  assert(len(path) > 1, "hedge() needs at least two points");
+  last = len(path) - 1;
+  way = [for (i = [0 : closed ? last : last - 1]) let (d = _flat(path[(i + 1) % len(path)]) - _flat(path[i])) d / max(norm(d), 0.001)];
+  top = width * (1 - narrow) / 2;
+  cut = min(round, top * 0.6, height * 0.3);
+  ring = [[-width / 2, base], [-top, height - cut], [cut - top, height], [top - cut, height], [top, height - cut], [width / 2, base]];
+  points = [for (i = [0 : last]) let (
+      a = way[i > 0 ? i - 1 : closed ? last : 0], b = way[i < last || closed ? i : last - 1],
+      n = [a[1] + b[1], -a[0] - b[0]] / 2, side = n / max(n * n, 0.3), ground = len(path[i]) > 2 ? path[i][2] : 0)
+      for (r = ring) [path[i][0] + side[0] * r[0], path[i][1] + side[1] * r[0], ground + r[1]]];
+  sides = [for (i = [0 : closed ? last : last - 1], k = [0 : 5]) let (j = (i + 1) % len(path), m = (k + 1) % 6)
+      each [[i * 6 + k, i * 6 + m, j * 6 + k], [i * 6 + m, j * 6 + m, j * 6 + k]]];
+  ends = closed ? [] : [[5, 4, 3, 2, 1, 0], [for (k = [0 : 5]) last * 6 + k]];
+  material(plant) polyhedron(points = points, faces = concat(sides, ends), convexity = 6);
+}
+
+function _flat(point) = [point[0], point[1]];
+
+// A low clipped edging round the inside of a bed or a panel of a parterre, whose `outline` is points on the ground, [x, y].
+// Put several outlines in a loop for a pattern. What is drawn inside it, such as gravel or flowers, is up to you.
+module edging(outline, width = 0.3, height = 0.35, plant = "box-hedge", base = -0.2) material(plant) {
+  translate([0, 0, base]) linear_extrude(height - 0.04 - base) difference() {
+    polygon(outline);
+    offset(delta = -width) polygon(outline);
+  }
+  translate([0, 0, base]) linear_extrude(height - base) difference() {  // the top is a little narrower
+    offset(delta = -min(0.04, width * 0.2)) polygon(outline);
+    offset(delta = min(0.04, width * 0.2) - width) polygon(outline);
+  }
+}
+
+// An archway cut through a hedge, in the middle of its place along x. `opening` is [how wide, how high] the way through is,
+// and `over` is how far the leaves rise above the rest of the hedge there, in a curve.
+module hedge_arch(width, thick, height, opening = [1.3, 2.2], over = 0.5, plant = "hedge", base = -0.3) material(plant)
+  translate([0, thick / 2, 0]) rotate([90, 0, 0]) linear_extrude(thick) difference() {
+    polygon(concat([[-width / 2, base], [width / 2, base]],
+      [for (i = [0 : 12]) let (x = width / 2 - width * i / 12) [x, height + over * cos(180 * x / width)]]));
+    translate([0, base - 0.1]) arch("round", opening[0], opening[1] - base + 0.1);
+  }
+
+// A clipped cone standing on 0. `blunt` is how wide its tip is beside its foot, from 0 to 1.
+module clipped_cone(height, radius, blunt = 0.12, plant = "yew-hedge", sides = 20) material(plant)
+  turned([[radius * 0.94, -0.2], [radius, height * 0.05], [radius * blunt * 1.4, height * 0.95], [radius * blunt * 0.7, height]], sides);
+
+// A clipped pyramid or obelisk with four sides, standing on 0. `width` is along one side of its foot.
+module clipped_pyramid(height, width, blunt = 0.1, plant = "yew-hedge") material(plant)
+  translate([0, 0, -0.2]) rotate(45) cylinder(r1 = width * 0.7071, r2 = width * 0.7071 * blunt, h = height + 0.2, $fn = 4);
+
+// A clipped ball. With a `stem` it stands on a bare trunk that high, as a bay or a holly in a tub does.
+module clipped_ball(radius, stem = 0, plant = "box-hedge", sides = 20) {
+  material(plant) translate([0, 0, stem > 0 ? stem : -radius * 0.15])
+    turned([for (i = [stem > 0 ? 0 : 1 : 7]) let (a = i * 180 / 7 - 90) [max(radius * cos(a), 0), radius * (1 + sin(a))]], sides);
+  if (stem > 0) material("bark") translate([0, 0, -0.2]) cylinder(r = max(0.03, radius * 0.09), h = stem + 0.2 + radius * 0.3, $fn = 6);
+}
+
+// A clipped dome or bun standing on 0, whose sides go straight up before they curve over.
+module clipped_dome(radius, height, plant = "yew-hedge", sides = 20) material(plant)
+  turned(concat([[radius * 0.95, -0.2]], [for (i = [0 : 5]) [radius * cos(i * 17), height * (0.35 + 0.65 * sin(i * 18))]]), sides);
+
+// A tree clipped into a stack of `count` round tiers, each smaller than the one below, on a stem that shows between them.
+module clipped_tiers(height, radius, count = 4, plant = "yew-hedge", sides = 20) {
+  each_one = height / count;
+  material(plant) for (i = [0 : count - 1]) let (r = radius * (1 - 0.72 * i / max(count - 1, 1)))
+    translate([0, 0, i * each_one])
+      turned([[r * 0.8, i == 0 ? -0.2 : each_one * 0.16], [r, each_one * 0.34], [r, each_one * 0.6], [r * 0.72, each_one * (i == count - 1 ? 1 : 0.8)]], sides);
+  material("bark") translate([0, 0, -0.2]) cylinder(r = max(0.04, radius * 0.1), h = height * 0.95, $fn = 6);
+}
+
+// A cone clipped into a spiral that winds up it `turns` times.
+module clipped_spiral(height, radius, turns = 4, deep = 0.45, plant = "yew-hedge", sides = 20) {
+  rows = ceil(turns * 7);
+  function out(i, k) = let (t = i / rows, wave = t * turns - k / sides, at = wave - floor(wave))
+    radius * (1 - 0.86 * t) * (1 - deep * pow(at < 0.72 ? at / 0.72 : (1 - at) / 0.28, 2));
+  material(plant) polyhedron(convexity = 8,
+    points = concat([[0, 0, -0.2]], [for (i = [0 : rows], k = [0 : sides - 1]) let (r = out(i, k), a = k * 360 / sides)
+      [r * cos(a), r * sin(a), i == 0 ? -0.2 : height * 0.97 * i / rows]], [[0, 0, height]]),
+    faces = concat(
+      [for (k = [0 : sides - 1]) [0, 1 + k, 1 + (k + 1) % sides]],
+      [for (i = [0 : rows - 1], k = [0 : sides - 1]) let (a = 1 + i * sides + k, b = 1 + i * sides + (k + 1) % sides)
+        each [[a, a + sides, b], [b, a + sides, b + sides]]],
+      [for (k = [0 : sides - 1]) let (top = 1 + rows * sides) [top + k, top + sides, top + (k + 1) % sides]]));
+}
+
 // # Round and pointed things
 
 // Something turned on a lathe, such as an urn, a column or a finial. `profile` goes from the bottom to the top, each

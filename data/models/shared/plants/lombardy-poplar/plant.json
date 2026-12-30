@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Lombardy poplar",
+  "scientificName": "Populus nigra 'Italica'",
+  "identifiers": [{"scheme": "wikidata", "id": "Q104187864"}],
+  "group": "tree",
+  "form": "fastigiate",
+  "leaf": "broad",
+  "colours": {"spring": "#96ad4c", "summer": "#5c7c37", "autumn": "#cbae42", "winter": null},
+  "bark": "#6d6556"
+}

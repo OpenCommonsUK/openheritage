@@ -23,7 +23,8 @@ SURFACES = {
     "lawn": "#6f8450", "bed": "#4f3d2c", "gravel": "#b9a988", "pebblestone": "#b2aea5", "paving_stones": "#a8a294", "brick": "#8f5f4a", "sett": "#7d7a74",
     "asphalt": "#6c6a66", "earth": "#7a6248", "woodchips": "#8b6f4e", "wood": "#8a7355",
 }  # fmt: skip
-TRAINED = {"espalier", "cordon", "raspberry"}  # grown flat along a wall or wires, so they face the way the row runs
+# Grown flat along a wall, wires or a frame, so they face the way the row runs.
+TRAINED = {"espalier", "cordon", "raspberry", "pleached-lime", "pleached-hornbeam"}
 
 
 def of(place):

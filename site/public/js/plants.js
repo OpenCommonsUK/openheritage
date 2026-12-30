@@ -115,6 +115,8 @@ const CROWN = {
     ...ring(5, 0.38, 0.75, 0.4, 0.17),
     [0, 0, 0.84, 0.36, 0.14],
   ],
+  // the same with upright candles of flowers all over it, as a horse chestnut has. See `candles`
+  candles: () => CROWN.dome(),
   // light and open, with the sky between its clumps, as an ash has
   airy: () => [
     [0.05, 0, 0.7, 0.36, 0.17],
@@ -180,6 +182,42 @@ const CROWN = {
   goblet: () => [[0, 0, 0.72, 0.4, 0.18], ...ring(6, 0.62, 0.66, 0.36, 0.18)],
   // cut back hard at the top of a tall bare trunk, so that small round heads stand on thick knuckles
   pollard: () => [[0, 0, 0.87, 0.46, 0.1], ...ring(6, 0.56, 0.77, 0.4, 0.12), ...ring(3, 0.3, 0.9, 0.36, 0.09, 0.4)],
+  // as a dome, but heavy and dark, with its lowest leaves near the ground, as a holm oak is
+  'evergreen-dome': () => [
+    [0, 0, 0.5, 0.72, 0.38],
+    ...ring(8, 0.62, 0.27, 0.36, 0.18),
+    ...ring(7, 0.58, 0.52, 0.4, 0.19, 0.5),
+    ...ring(5, 0.36, 0.74, 0.4, 0.17),
+    [0, 0, 0.85, 0.36, 0.13],
+  ],
+  // a straight trunk up to the tip, and a crown that narrows all the way, as an alder has
+  conical: () => [
+    [0, 0, 0.42, 0.5, 0.26],
+    ...ring(6, 0.6, 0.27, 0.36, 0.11),
+    ...ring(6, 0.5, 0.44, 0.34, 0.12, 0.5),
+    ...ring(5, 0.35, 0.61, 0.3, 0.11),
+    ...ring(3, 0.18, 0.77, 0.24, 0.1, 0.3),
+    [0, 0, 0.91, 0.16, 0.08],
+  ],
+  // a tall narrow flame whose branches all go straight up, as a Lombardy poplar has
+  fastigiate: () => [
+    [0, 0, 0.5, 0.6, 0.42],
+    ...ring(4, 0.36, 0.2, 0.42, 0.13),
+    ...ring(5, 0.44, 0.38, 0.44, 0.15, 0.5),
+    ...ring(5, 0.4, 0.58, 0.42, 0.15),
+    ...ring(4, 0.24, 0.76, 0.36, 0.12, 0.4),
+    [0.03, 0, 0.87, 0.24, 0.09],
+    [0, 0, 0.94, 0.14, 0.045],
+  ],
+  // a tall cone with a blunt tip, in heavy clumps, on a thick trunk that spreads at its foot, as a giant redwood has
+  redwood: () => [
+    ...Array.from({ length: 12 }, (_, i) => {
+      const z = 0.13 + i * 0.068;
+      return ring(9 - (i >> 1), 0.9 * (1 - z) ** 0.95, z, 0.25 - i * 0.013, 0.046 - i * 0.001, (i % 2) / 2);
+    }).flat(),
+    [0, 0, 0.93, 0.12, 0.04],
+    [0, 0, 0.97, 0.06, 0.025],
+  ],
   yew: () => [
     [0, 0, 0.34, 0.92, 0.32],
     [0, 0, 0.58, 0.72, 0.28],
@@ -199,8 +237,14 @@ function ring(n, r, z, br, bz, o = 0) {
   });
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
-const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard', 'evergreen', 'fir', 'dome', 'airy', 'wood'];
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard', 'evergreen', 'fir', 'dome', 'airy', 'wood',
+  'candles', 'evergreen-dome', 'conical', 'fastigiate', 'redwood', 'monkey-puzzle', 'pleached'];
 const ASP = {
+  candles: 2.4,
+  'evergreen-dome': 2,
+  conical: 3.4,
+  fastigiate: 9,
+  redwood: 7,
   dome: 2.4,
   airy: 2.8,
   wood: 3.6,
@@ -225,6 +269,7 @@ const ASP = {
 // How each form stands in winter: the height of the lowest limb, how far up the trunk goes, how many limbs it has,
 // how steeply they rise (0 flat, 1 upright), and the picture of a whole tree used from further away.
 const BARE = {
+  candles: { first: 0.14, leader: 0.6, limbs: 13, rise: 0.5, far: 'bare-round' },
   dome: { first: 0.14, leader: 0.6, limbs: 13, rise: 0.5, far: 'bare-round' },
   airy: { first: 0.26, leader: 0.7, limbs: 12, rise: 0.62, far: 'bare-round' },
   wood: { first: 0.45, leader: 0.85, limbs: 13, rise: 0.6, far: 'bare-tall' },
@@ -237,6 +282,9 @@ const BARE = {
   pollard: { first: 0.56, leader: 0.72, limbs: 10, rise: 0.45, far: 'bare-round' },
   goblet: { first: 0.3, leader: 0.42, limbs: 7, rise: 0.5, far: 'bare-round' },
   shrub: { first: 0, leader: 0.06, limbs: 9, rise: 0.7, far: 'bare-shrub' },
+  conical: { first: 0.16, leader: 0.94, limbs: 22, rise: 0.34, far: 'bare-tall' },
+  fastigiate: { first: 0.06, leader: 0.93, limbs: 30, rise: 0.95, far: 'bare-tall' },
+  pleached: { far: 'bare-tall' }, // `pleached` draws its own twigs
   weeping: { first: 0.5, leader: 0.8, limbs: 12, rise: 0.12, far: 'bare-round' },
   spruce: { first: 0.12, leader: 0.94, limbs: 24, rise: 0.12, far: 'bare-tall' },
 };
@@ -405,7 +453,89 @@ function column(lod) {
   }
   return S;
 }
+// A monkey puzzle: ropes of stiff scales, in wheels one above the other on a bare straight trunk, that make a dome.
+function monkeyPuzzle(lod) {
+  const S = new Shape(),
+    tiers = lod ? 8 : 13;
+  S.tube([V(0, 0, -0.03), V(0, 0, 0.02), V(0, 0, 0.5), V(0, 0, 0.96)], 0.075, 0.03, lod ? 4 : 8);
+  if (lod === 2) {
+    for (const [r, z, size, many] of [
+      [0.6, 0.42, 0.5, 5],
+      [0.48, 0.67, 0.5, 4],
+      [0, 0.88, 0.5, 1],
+    ])
+      for (let i = 0; i < many; i++) {
+        const a = (i / many) * 6.283 + z * 9;
+        S.puff(V(Math.cos(a) * r, Math.sin(a) * r, z), size, V(Math.cos(a) * r, Math.sin(a) * r, 0.7).normalize(), 0.5 + 0.5 * z);
+      }
+    return S;
+  }
+  for (let t = 0; t < tiers; t++) {
+    const f = t / (tiers - 1),
+      z = 0.28 + 0.67 * f,
+      reach = 0.98 * Math.sqrt(Math.max(0.05, 1 - (Math.max(0, f - 0.15) / 0.9) ** 2)),
+      many = lod ? 5 : 8 - Math.round(f * 3),
+      rise = -0.32 + 0.75 * f; // the lowest hang and the highest reach up
+    for (let i = 0; i < many; i++) {
+      const a = ((i + rnd() * 0.4 + t * 0.41) / many) * 6.283,
+        long = reach * (0.84 + rnd() * 0.2),
+        out = V(Math.cos(a), Math.sin(a), 0),
+        side = V(-out.y, out.x, 0),
+        at = (q) => V(out.x * long * q, out.y * long * q, z + (long * (rise * q + 0.34 * q * q * q)) / 4), // the tip curls up
+        roll = (rnd() - 0.5) * 1.1;
+      for (const [from, to, wide, turn] of [
+        [0, 0.62, 0.22, roll + 0.9],
+        [0.36, 1.04, 0.36, roll],
+      ]) {
+        const p = at(from),
+          q = at(to);
+        S.quad(
+          p.clone().lerp(q, 0.5),
+          V(side.x * Math.cos(turn) * wide, side.y * Math.cos(turn) * wide, (Math.sin(turn) * wide) / 4),
+          q.sub(p).multiplyScalar(0.5),
+          V(out.x * 0.6, out.y * 0.6, 0.75).normalize(),
+          1,
+          Math.min(1, 0.3 + 0.35 * f + 0.45 * to),
+        );
+      }
+    }
+  }
+  return S;
+}
+// A tree trained flat along wires, with its trunk bare and its leaves clipped into one long box with those beside it. It runs along
+// local x, from -1 to 1, and is as thick as `deep` says.
+function pleached(lod) {
+  const S = new Shape(),
+    foot = 0.46,
+    deep = 0.3,
+    many = [330, 90, 18][lod],
+    size = [0.19, 0.32, 0.62][lod];
+  S.tube([V(0, 0, -0.03), V(0.01, 0, 0.25), V(0, 0, 0.97)], 0.075, 0.035, lod ? 4 : 7);
+  if (lod < 2)
+    for (let i = 0; i < 5; i++)
+      for (const d of [-1, 1]) S.quad(V(d * 0.5, 0, foot + 0.05 + i * 0.11), V(0.5, 0, 0), V(0, 0, 0.007), V(0, -1, 0.4), 0, 0.8);
+  for (let i = 0; i < [60, 30, 12][lod]; i++) {
+    const x = -0.95 + 1.9 * ((i * 0.618) % 1),
+      z = foot + 0.05 + 0.11 * (i % 5),
+      lean = (rnd() - 0.5) * 0.12,
+      wide = lod ? 0.3 : 0.2;
+    S.quad(V(x, (rnd() - 0.5) * deep, z + (i % 5 < 4 ? 0.06 : 0.02)), V(wide, (rnd() - 0.5) * wide, 0), V(lean, 0, i % 5 < 4 ? 0.075 : 0.035), V(0, i % 2 ? 0.7 : -0.7, 0.7), 5, 0.9);
+  }
+  for (let i = 0; i < many; i++) {
+    const face = i % 10, // four in ten on each long side, one on top and one below
+      x = -0.95 + 1.9 * ((i * 0.618) % 1),
+      u = rnd(),
+      z = face < 8 ? foot + 0.04 + (0.96 - foot - 0.04) * u : face === 8 ? 0.95 : foot + 0.05,
+      side = i % 2 ? 1 : -1,
+      y = face < 8 ? side * deep * (0.75 + rnd() * 0.2) : (rnd() * 2 - 1) * deep * 0.8,
+      n = face < 8 ? V((rnd() - 0.5) * 0.5, side, 0.35) : V(0, 0, face === 8 ? 1 : -0.6);
+    S.puff(V(x, y, z), size * (0.85 + rnd() * 0.3), n.normalize(), face === 9 ? 0.35 : 0.5 + (0.5 * (z - foot)) / (1 - foot));
+  }
+  return S;
+}
 function tree(form, lod) {
+  if (form === 'monkey-puzzle') return monkeyPuzzle(lod);
+  if (form === 'pleached') return pleached(lod);
   if (form === 'weeping') return weeping(lod);
   if (form === 'column') return column(lod);
   const S = new Shape(),
@@ -474,7 +604,7 @@ function tree(form, lod) {
           return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
         }),
       ),
-    girth = { dome: 0.095, airy: 0.07, wood: 0.06, goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05, pollard: 0.12, fir: 0.06 }[form];
+    girth = { dome: 0.095, candles: 0.095, airy: 0.07, wood: 0.06, goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05, pollard: 0.12, fir: 0.06, 'evergreen-dome': 0.1, conical: 0.065, fastigiate: 0.13, redwood: 0.2 }[form];
   if (BARE[form]) bare(S, form, lod, wide, girth);
   const fork = form === 'willow' ? 0.36 : low; // where its limbs begin
   if (lod < 2 && woody) {
@@ -486,7 +616,7 @@ function tree(form, lod) {
       thin = r * (knobbly ? 0.55 : 0.22);
     if (lod) S.tube([V(0, 0, -0.04), ...up], r, thin, 4);
     else S.tube([V(0, 0, -0.04), V(0, 0, fork * 0.04), V(0, 0, fork * 0.12), V(bend * 0.1, 0, fork * 0.28), ...up], r, thin, 9, 0, 3);
-    if (!lod)
+    if (!lod && form !== 'redwood')
       for (const b of B.slice(1)) {
         const s = V(bend * 0.6, 0, fork * (0.75 + rnd() * 0.3) + 0.02);
         S.tube(
@@ -498,29 +628,51 @@ function tree(form, lod) {
       }
   }
   if (lod === 2) {
-    if (form === 'pine' || form === 'fir' || form === 'wood') S.tube([V(0, 0, -0.03), V(0, 0, low + 0.1)], 0.06, 0.05, 3);
-    puffs(S, B, low, asp, form, 2);
+    if (['pine', 'fir', 'wood', 'redwood'].includes(form)) S.tube([V(0, 0, -0.03), V(0, 0, low + 0.1)], 0.06, 0.05, 3);
+    if (TALLER[form])
+      for (let z = low, w; z < 0.97; z += (w / asp) * 0.95) {
+        w = Math.max(0.16, wide(z) * 1.05);
+        S.puff(V((rnd() - 0.5) * 0.2 * w, (rnd() - 0.5) * 0.2 * w, z + (w / asp) * 0.75), w * 1.12, V(0, 0, 0.5 + z).normalize(), 0.5 + 0.35 * z);
+      }
+    else puffs(S, B, low, asp, form, 2);
     return S;
   }
   // Some evergreens are so dense that no light comes through, so they have a dark middle behind their leaves.
-  const dense = ['yew', 'evergreen', 'fir'].includes(form);
+  const dense = ['yew', 'evergreen', 'fir', 'evergreen-dome', 'redwood'].includes(form);
   if (dense)
     solid(
       S,
-      [form === 'fir' ? low + 0.04 : 0.02, 0.3, 0.62, 0.88].map((z) => [z, wide(Math.max(z, low + 0.04)) * (z > 0.8 ? 0.3 : 0.5)]),
+      [woody ? low + 0.04 : 0.02, 0.3, 0.62, 0.88].map((z) => [z, wide(Math.max(z, low + 0.04)) * (z > 0.8 ? 0.3 : 0.5)]),
       8,
     );
   puffs(S, B, low, asp, form, lod);
+  if (form === 'candles') candles(S, B, low, lod ? 90 : 230);
   return S;
+}
+// Flowers that stand up from the outside of a crown. When it isn't in flower they are drawn as leaves.
+function candles(S, B, low, many) {
+  const inside = (c, b) => Math.hypot((c.x - b[0]) / b[3], (c.y - b[1]) / b[3], (c.z - b[2]) / b[4]) < 0.93;
+  for (let i = 0, put = 0; put < many && i < many * 6; i++) {
+    const b = B[i % B.length],
+      d = dirUp(0.6),
+      c = V(b[0] + d.x * b[3] * 0.96, b[1] + d.y * b[3] * 0.96, b[2] + d.z * b[4] * 0.96);
+    if (B.some((other) => other !== b && inside(c, other))) continue;
+    put++;
+    const turn = rnd() * 3.14;
+    for (const a of [turn, turn + 1.57])
+      S.quad(c, V(Math.cos(a) * 0.024, Math.sin(a) * 0.024, 0), V(0, 0, 0.024), V(d.x, d.y, 0.7).normalize(), 3, 0.7 + (0.3 * (c.z - low)) / (1 - low));
+  }
 }
 // The leaves of a crown, in tufts all over its blobs.
 const MANY = [420, 80, 11],
-  LARGE = [0.165, 0.33, 0.62];
+  LARGE = [0.165, 0.33, 0.62],
+  TALLER = { fastigiate: [2.2, 1.6], redwood: [2.2, 1.35] }; // crowns many times higher than wide need more and larger tufts
 function puffs(S, B, low, asp, form, lod) {
-  const area = B.map((b) => b[3] * (b[3] + b[4] * asp)),
+  const [more, larger] = TALLER[form] ?? [1, 1],
+    area = B.map((b) => b[3] * (b[3] + b[4] * asp)),
     all = area.reduce((a, b) => a + b),
-    N = MANY[lod] * (form === 'yew' || form === 'evergreen' || form === 'fir' ? 1.2 : 1),
-    size = LARGE[lod] * (form === 'pine' ? 0.85 : 1);
+    N = MANY[lod] * (form === 'yew' || form === 'evergreen' || form === 'fir' ? 1.2 : 1) * more,
+    size = LARGE[lod] * (form === 'pine' ? 0.85 : 1) * larger;
   B.forEach((b, i) => {
     // far away, one tuft for each of the larger blobs
     const m = lod === 2 ? +(B.length <= N || i % Math.ceil(B.length / N) === 0) : Math.max(1, Math.round((N * area[i]) / all));
@@ -695,7 +847,7 @@ void main(){
   else if(naked&&kd>.5) p*=0.;
   else if(leaf.a<.5&&woody>.1&&woody<.4) p*=0.; // a bulb, below ground
   else if(kd<.5){ cell=5.; col=bark.rgb; if(woody<.5&&leaf.a<.5) p*=.02; }
-  else { bool flower=(kd>2.5? rr<fl.a : (kd<1.5&&woody>.5&&rr<fl.a*.75));
+  else { bool flower=(kd>2.5? rr<fl.a : (kd<1.5&&woody>.95&&rr<fl.a*.75));
     if(leaf.a<.5){ if(woody>.5){ cell=4.; col=mix(bark.rgb*1.05,vec3(.45,.375,.33),.7); if(kd>1.5&&kd<2.5) cell=4.; } else { col=vec3(.42,.35,.25); p.z*=.12; p.xy*=.5; } }
     else { col=leaf.rgb; if(woody>.5&&s>1.5&&s<2.5){ vec4 su=pal(ty,1.); float w=fract(q*5.31); col=mix(col,su.rgb,w>.62?.62:w*.35); col=mix(col,vec3(.50,.28,.15),fract(q*9.7)*.35*step(.3,distance(su.rgb,leaf.rgb))); } if(flower){ col=fl.rgb; cell=meta.b*255.; } else if(kd>2.5) p=mix(p,vec3(p.xy,p.z*.8),1.); }
     if(kd>1.5&&kd<2.5) vSolid=leaf.a<.5?0.:1.; }
@@ -734,6 +886,8 @@ const LEAVES = [
     'sward',
     'crown',
     'crown-fine',
+    'ropes',
+    'candle',
   ],
   SEASONS = ['spring', 'summer', 'autumn', 'winter'],
   LEAF = Object.fromEntries(LEAVES.map((name, i) => [name, i])),
@@ -779,9 +933,12 @@ export async function loadPlants(opt, library) {
     const m = (9 * NT + i) * 4,
       tall = TREES.includes(t.form);
     pal[m] = LEAF[(tall && { broad: 'crown', fine: 'crown-fine' }[t.leaf]) || t.leaf];
-    pal[m + 1] = tall || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : t.group === 'bulb' ? 64 : 0;
+    // a tree in flower has whole tufts of blossom, unless it has candles
+    pal[m + 1] = t.form === 'candles' ? 235 : tall || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : t.group === 'bulb' ? 64 : 0;
     pal[m + 2] =
-      t.form === 'spike' || t.leaf === 'spire'
+      t.form === 'candles'
+        ? LEAF.candle
+        : t.form === 'spike' || t.leaf === 'spire'
         ? t.id === 'echinops'
           ? LEAF.blossom
           : LEAF.spire

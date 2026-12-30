@@ -163,6 +163,62 @@ A solid castle tower on an outline of points on the ground, [x, y], anticlockwis
 
 An uneven stone that stands on 0, for a stone circle, a boulder or a rough marker. `size` is [how wide, how thick, how high]. `taper` is how much narrower it is at the top, from 0 to 1, and `slope` how much lower its top is at one side, in metres. `sunk` is how far it goes on below the ground. Each `seed` makes another shape, which is always the same.
 
+## Hedges and topiary
+
+### hedge
+
+`hedge(path, width, height, closed = false, narrow = 0.1, round = 0.08, plant = "hedge", base = -0.3)`
+
+A clipped hedge along a path of points, each [x, y], or [x, y, height of the ground] where the ground slopes. The path runs down the middle of the hedge, whose top follows the ground. `closed` joins its end to its beginning. `narrow` is how much of its width it loses towards the top, and `round` how far its shoulders are cut off. `plant` is a material: "box-hedge", "yew-hedge", or "hedge" for anything else.
+
+### edging
+
+`edging(outline, width = 0.3, height = 0.35, plant = "box-hedge", base = -0.2)`
+
+A low clipped edging round the inside of a bed or a panel of a parterre, whose `outline` is points on the ground, [x, y]. Put several outlines in a loop for a pattern. What is drawn inside it, such as gravel or flowers, is up to you.
+
+### hedge_arch
+
+`hedge_arch(width, thick, height, opening = [1.3, 2.2], over = 0.5, plant = "hedge", base = -0.3)`
+
+An archway cut through a hedge, in the middle of its place along x. `opening` is [how wide, how high] the way through is, and `over` is how far the leaves rise above the rest of the hedge there, in a curve.
+
+### clipped_cone
+
+`clipped_cone(height, radius, blunt = 0.12, plant = "yew-hedge", sides = 20)`
+
+A clipped cone standing on 0. `blunt` is how wide its tip is beside its foot, from 0 to 1.
+
+### clipped_pyramid
+
+`clipped_pyramid(height, width, blunt = 0.1, plant = "yew-hedge")`
+
+A clipped pyramid or obelisk with four sides, standing on 0. `width` is along one side of its foot.
+
+### clipped_ball
+
+`clipped_ball(radius, stem = 0, plant = "box-hedge", sides = 20)`
+
+A clipped ball. With a `stem` it stands on a bare trunk that high, as a bay or a holly in a tub does.
+
+### clipped_dome
+
+`clipped_dome(radius, height, plant = "yew-hedge", sides = 20)`
+
+A clipped dome or bun standing on 0, whose sides go straight up before they curve over.
+
+### clipped_tiers
+
+`clipped_tiers(height, radius, count = 4, plant = "yew-hedge", sides = 20)`
+
+A tree clipped into a stack of `count` round tiers, each smaller than the one below, on a stem that shows between them.
+
+### clipped_spiral
+
+`clipped_spiral(height, radius, turns = 4, deep = 0.45, plant = "yew-hedge", sides = 20)`
+
+A cone clipped into a spiral that winds up it `turns` times.
+
 ## Round and pointed things
 
 ### turned
@@ -213,6 +269,7 @@ A square bar between two points in the air, each [x, y, z].
 | `blue-green-paint` | Pale blue-green painted boards |
 | `blue-grey-paint` | Blue-grey painted iron |
 | `blue-paint` | Light blue painted iron |
+| `box-hedge` | Clipped box: small bright leaves |
 | `brick` | Red brick with pale mortar |
 | `brick-lintel` | Flat arch of rubbed brick over a window |
 | `bright-gold-paint` | Bright gold letters, as on the front of an inn |
@@ -424,6 +481,7 @@ A square bar between two points in the air, each [x, y, z].
 | `worn-tarmac` | Tarmac worn to a pale grey, as on an old main road |
 | `yellow-brick` | Yellow-brown London stock brick |
 | `yellow-paint` | Yellow paint, as on a shop sign |
+| `yew-hedge` | Clipped yew: fine and very dark |
 | `york-stone` | Brown flagstones laid in rows, as in old London streets |
 
 ## Shared parts
