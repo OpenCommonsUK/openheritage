@@ -280,21 +280,80 @@ for (b = [[3.2, 5.0, 5.3, 7.6], [9.3, 11.2, 5.3, 7.7], [18.6, 21.0, 5.5, 7.7]]) 
 }
 for (v = [[7, 7, 10.3], [14.3, 6.6, 9.3], [16, 7.3, 9.8]]) material("iron") translate([v[0], v[1], ROOF - 0.1]) cylinder(r = 0.08, h = v[2] - ROOF + 0.1, $fn = 8);
 
-// ---------- back (no photographs: a plain guess) ----------
+// ---------- back ----------
+// Which windows there are, and their order, are seen in a photograph that isn't openly licensed. Their sizes are judged
+// by eye within the measured wall. The balconies stand where the laser survey finds them.
+// Each window begins at its side nearest number 3, and its lights are listed from there: [x, bottom, top, widths].
+LONG = [0.5, 1.7, 0.4, 0.5, 1.7, 0.4, 0.5, 1.6, 0.4];          // the long window at the top
+DOORS = [for (i = [0:9]) 0.77];                                // glazed doors to the main balcony
+BACK = [
+  [21.5, 6.5, 7.75, [0.6, 1.2]], [18.9, 6.5, 7.75, [0.5, 1.5, 0.5]], [15.6, 6.5, 7.75, LONG],
+  [6.7, 6.5, 7.75, [0.5, 0.8]], [4.6, 6.5, 7.75, [0.9, 0.5]],
+  [21.5, 3.6, 4.85, [0.55, 0.55]], [19.9, 3.8, 5.42, [0.65, 1.35, 0.6]], [15.6, 2.92, 5.42, DOORS],
+  [6.1, 3.8, 5.42, [0.5, 0.8, 0.7]], [3.5, 3.4, 4.6, [0.45]], [3.4, 4.95, 5.2, [0.25]],
+  [21.5, 0.75, 1.95, [0.6, 1.2]], [18.9, 0.15, 1.95, [0.6, 0.65, 0.65, 0.6]],
+  [15.1, 0.75, 1.95, [0.4, 1.0, 0.4]], [12.5, 0.75, 1.95, [0.4, 0.95, 0.4]], [10.0, 0.75, 1.95, [0.4, 1.0, 0.4]],
+  [6.7, 0.75, 1.95, [0.6, 2.2, 0.7]],
+];
+GARDEN = [15.2, 7.9, -2.55, -0.35];                            // timber screen of number 2's garden room
+function total(v, n) = n == 0 ? 0 : v[n - 1] + total(v, n - 1);
 function back_windows() = concat(
-  [for (z = [[-2.0, -0.6], [0.8, 2.2], [3.8, 5.3], [6.5, 7.8]], x = [[3.4, 6.6], [17.0, 20.4]]) if (!(z[0] == 0.8 && x[0] == 17.0)) [x[0], x[1], z[0], z[1]]],
-  [[9.4, 15.6, 2.95, 5.4], [9.4, 15.6, 6.4, 7.8], [9.4, 15.6, 0.4, 2.2], [9.4, 15.6, -2.2, -0.5], [17.0, 20.4, 1.0, 2.3]]);
-for (w = back_windows()) {
-  mbx("window-glass", w[0], w[1], D - 0.12, D - 0.08, w[2], w[3]);
-  n = round((w[1] - w[0]) / 1.05);
-  for (i = [0:n]) mbx("fresh-white-paint", w[0] + i*(w[1]-w[0])/n - 0.03, w[0] + i*(w[1]-w[0])/n + 0.03, D - 0.11, D - 0.03, w[2], w[3]);
-  for (z = [w[2] + 0.03, w[3] - 0.03]) mbx("fresh-white-paint", w[0], w[1], D - 0.115, D - 0.035, z - 0.03, z + 0.03);
+  [for (w = BACK) [w[0] - total(w[3], len(w[3])), w[0], w[1], w[2]]], [[GARDEN[1], GARDEN[0], GARDEN[2], GARDEN[3]]]);
+
+module cloth(x0, x1, z0, z1) {   // a curtain drawn to one side, behind the frame
+  n = max(2, round((x1 - x0) / 0.12));
+  s = (x1 - x0) / n;
+  mbx("white-render", x0, x1, D - 0.09, D - 0.07, z0, z1);
+  for (i = [0:n - 1]) mbx("aluminium", x0 + (i + 0.6)*s, x0 + (i + 0.85)*s, D - 0.08, D - 0.066, z0, z1);
 }
-for (t = [[9, 16, 2.9], [16, 20, 0.8]]) {
-  mbx("concrete", t[0], t[1], D - 0.05, D + 1.1, t[2] - 0.18, t[2]);
-  material("black-iron") {
-    bar([t[0] + 0.05, D + 1.05, t[2] + 1], [t[1] - 0.05, D + 1.05, t[2] + 1], 0.05);
-    for (x = [t[0] + 0.05 : (t[1] - t[0] - 0.1) / 6 : t[1]]) bar([x, D + 1.05, t[2] - 0.05], [x, D + 1.05, t[2] + 1], 0.04);
-    for (x = [t[0] + 0.05, t[1] - 0.05]) bar([x, D, t[2] + 1], [x, D + 1.05, t[2] + 1], 0.05);
+for (w = BACK) {
+  n = len(w[3]);
+  end = w[0] - total(w[3], n);
+  mbx("window-glass", end, w[0], D - 0.12, D - 0.08, w[1], w[2]);
+  for (i = [0:n]) mbx("fresh-white-paint", w[0] - total(w[3], i) - 0.03, w[0] - total(w[3], i) + 0.03, D - 0.11, D + 0.01, w[1], w[2]);
+  for (z = [w[1] + 0.03, w[2] - 0.03]) mbx("fresh-white-paint", end, w[0], D - 0.115, D + 0.005, z - 0.03, z + 0.03);
+}
+for (c = [[15.1, 15.55, 6.5], [12.5, 13.0, 6.5], [9.9, 10.4, 6.5], [7.95, 8.3, 6.5]]) cloth(c[0], c[1], c[2] + 0.06, 7.69);
+for (c = [[15.1, 15.55], [13.0, 13.6], [10.3, 10.75], [7.95, 8.4], [19.4, 19.85], [4.15, 4.5]])
+  cloth(c[0], c[1], c[0] < 15.6 && c[0] > 7 ? 2.98 : 3.86, 5.36);
+for (x = [14.75, 13.35, 12.15, 10.8, 9.65, 8.25, 18.45, 16.45]) cloth(x, x + 0.33, x > 16 ? 0.21 : 0.81, 1.89);
+// pale glass panels under the two tall windows
+for (e = [[17.3, 19.9], [4.1, 6.1]]) {
+  mbx("fresh-white-paint", e[0] - 0.03, e[1] + 0.03, D - 0.05, D + 0.01, 2.62, 3.8);
+  mbx("pale-blue-render", e[0] + 0.03, e[1] - 0.03, D - 0.02, D + 0.02, 2.68, 3.77);
+}
+
+// thin course over the main floor, and the edges of the concrete floors
+mbx("lead", 4.0, 20.3, D - 0.05, D + 0.12, 5.5, 5.6);
+for (e = [[15.9, 20.3], [4.0, 7.2]]) mbx("weathered-concrete", e[0], e[1], D - 0.05, D + 0.16, 2.46, 2.6);
+mbx("weathered-concrete", 4.0, 15.4, D - 0.05, D + 0.12, -0.35, -0.2);
+
+// garden room of number 2: warm timber, with small lights along the top
+mbx("window-glass", GARDEN[1], GARDEN[0], D - 0.12, D - 0.08, GARDEN[2], GARDEN[3]);
+for (z = [GARDEN[2] + 0.06, -0.78, GARDEN[3] - 0.05]) mbx("larch-boards", GARDEN[1], GARDEN[0], D - 0.11, D + 0.02, z - 0.05, z + 0.05);
+for (x = [7.95, 9.7, 11.5, 13.35, 15.15]) mbx("larch-boards", x - 0.05, x + 0.05, D - 0.105, D + 0.015, GARDEN[2], GARDEN[3]);
+mbx("larch-boards", 9.75, 9.95, D - 0.1, D, GARDEN[2], -0.78);
+for (c = [[14.75, 15.1], [12.55, 13.25], [10.05, 10.7]]) cloth(c[0], c[1], GARDEN[2] + 0.12, -0.84);
+
+// balconies: concrete floors, wire mesh and a timber handrail. [from, to, floor, how far out]
+for (t = [[7.2, 15.9, 2.9, 1.3], [16.0, 18.7, 0.1, 1.0]]) {
+  y = D + t[3];
+  mbx("weathered-concrete", t[0], t[1], D - 0.05, y, t[2] - 0.2, t[2]);
+  material("aluminium") {   // fine square mesh, drawn several times coarser than it is
+    for (z = [t[2] + 0.18 : 0.13 : t[2] + 0.78]) {
+      bx(t[0] + 0.05, t[1] - 0.05, y - 0.066, y - 0.058, z, z + 0.008);
+      for (x = [t[0] + 0.05, t[1] - 0.06]) bx(x, x + 0.008, D, y - 0.06, z, z + 0.008);
+    }
+    for (x = [t[0] + 0.13 : 0.13 : t[1] - 0.1]) bx(x, x + 0.008, y - 0.066, y - 0.058, t[2] + 0.1, t[2] + 0.82);
+    for (v = [D + 0.13 : 0.13 : y - 0.1], x = [t[0] + 0.05, t[1] - 0.06]) bx(x, x + 0.008, v, v + 0.008, t[2] + 0.1, t[2] + 0.82);
+  }
+  n = round((t[1] - t[0]) / 1.45);
+  material("aluminium") {
+    for (i = [0:n]) let (x = t[0] + 0.06 + i*(t[1] - t[0] - 0.12)/n) bar([x, y - 0.06, t[2] - 0.05], [x, y - 0.06, t[2] + 1], 0.04);
+    for (z = [0.1, 0.82]) bar([t[0] + 0.06, y - 0.06, t[2] + z], [t[1] - 0.06, y - 0.06, t[2] + z], 0.03);
+  }
+  material("dark-timber") {
+    bx(t[0], t[1], y - 0.1, y - 0.02, t[2] + 0.98, t[2] + 1.04);
+    for (x = [t[0], t[1] - 0.08]) bx(x, x + 0.08, D, y - 0.05, t[2] + 0.98, t[2] + 1.039);
   }
 }

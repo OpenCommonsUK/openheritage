@@ -14,14 +14,14 @@
     "start_date": "1939",
     "ele": 73.3,
     "description": "The architect Ernő Goldfinger built this terrace of three houses in 1939, and lived in the middle one, number 2, until he died in 1987. It has a frame of concrete behind its red-brown brick, so the walls carry little and one long window can run across all three houses. Neighbours fought the plan, because old cottages were pulled down for it. One of them was Ian Fleming, who later gave the name Goldfinger to a villain. The National Trust shows number 2 to visitors. Numbers 1 and 3 are private homes.",
-    "how": "The outline, the roof and the heights are measured by laser. The front follows photographs of [the whole of it in 2025](commons-175151372), [the entrance](commons-73227252) and [the windows](commons-73227255), and its colours are those of 2024 and 2025. No open photograph shows the back, so its windows and balcony rails are a guess, and so is what the blocks on the roof are.",
+    "how": "The outline, the roof and the heights are measured by laser. The front follows photographs of [the whole of it in 2025](commons-175151372), [the entrance](commons-73227252) and [the windows](commons-73227255), and its colours are those of 2024 and 2025. The windows and balconies of the back were seen in a photograph that isn't openly licensed, so it isn't shown here. The balconies stand where the laser survey finds them, and the sizes of the windows are judged by eye. What the blocks on the roof are is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "details": {
         "basis": "guess",
-        "note": "The front is from photographs. The windows and rails at the back, and what stands on the roof, are guessed",
+        "note": "Only what stands on the roof is guessed, and the ends of the garden floor at the back, which are hidden by plants. The front is from photographs here. The rest of the back was seen in a photograph that isn't openly licensed, so it isn't shown here, and its sizes are judged by eye",
         "sources": ["wikimedia-commons"]
       },
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
