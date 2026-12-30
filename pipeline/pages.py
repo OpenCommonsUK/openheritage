@@ -4,6 +4,7 @@ It is schema.org's vocabulary, as JSON-LD. site/worker/index.js puts it in the p
 """
 
 import json
+import re
 from urllib.parse import quote
 
 from .downloads import LICENCE, SITE, about
@@ -20,6 +21,8 @@ HERITAGE = "LandmarksOrHistoricalBuildings"
 MORE_EXACTLY = {"parkland": "Park", "church": "Church", "museum": "Museum"}  # a place's tags that schema.org has a type for
 FORMATS = {".geojson": "application/geo+json", ".json": "application/json", ".glb": "model/gltf-binary"}
 MOST_PHOTOS = 6
+NO_COPYRIGHT = {"CC0-1.0": "No rights reserved (CC0)", "LicenseRef-public-domain": "Public domain"}
+ORGANISATION = re.compile(r"\b(Archive|Co\.|Government|Journal|Library)(?!\w)")  # the few that aren't a person's name
 
 
 def write_pages(path, place, page):
@@ -178,7 +181,8 @@ def _data(facts, whole):
         "creditText": facts["attribution"],
         "creator": GROUP,
         "isAccessibleForFree": True,
-        "spatialCoverage": {"@id": whole["@id"]},
+        # In full, because Google doesn't follow an @id here, and the sources page doesn't have the place to follow it to.
+        "spatialCoverage": {"@type": "Place", "name": facts["name"], "geo": whole["geo"]},
         "distribution": [{"@type": "DataDownload", **_download(file)} for file in files],
     }
 
@@ -214,14 +218,27 @@ def _images(facts, ids, photos):
                 "height": photo["height"],
                 "license": _licence(photo["license"]),
                 "acquireLicensePage": photo["url"],
-                "creditText": photo["by"] if photo["by"] != "Unknown" else None,
+                **_credit(photo),
             }
         )
         for name, photo in found[:MOST_PHOTOS]
     ]
 
 
+def _credit(photo):
+    """Who took it and who has the copyright, as far as we know. site/worker/pages.js does the same."""
+    by, spdx = photo["by"], photo["license"]
+    known = by not in ("", "Unknown")
+    return {
+        "creditText": by if known else None,
+        "creator": {"@type": "Organization" if ORGANISATION.search(by) else "Person", "name": by} if known else None,
+        "copyrightNotice": NO_COPYRIGHT.get(spdx) or (f"© {by}" if known else None),
+    }
+
+
 def _licence(spdx):
+    if spdx == "CC0-1.0":
+        return "https://creativecommons.org/publicdomain/zero/1.0/"
     if not spdx.startswith("CC-BY"):
         return None
     kind, version = spdx.removeprefix("CC-").rsplit("-", 1)
