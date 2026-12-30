@@ -9,7 +9,7 @@
       "properties": {
         "name": "Sheep Rock",
         "group": "Landscape",
-        "how": "No laser survey covers it. The heights from space that stand in for one are about half what they should be here, so it looks far lower than it is.",
+        "how": "No laser survey covers it. It is drawn from Ordnance Survey's open heights, which reach about 97 metres here, so it looks lower than it is.",
         "label_height": 20,
         "photos": ["commons-105589743"],
         "description": "A great headland on the east side, almost cut off from the island, with a sloping grassy top. It is 132 metres high, and islanders once kept sheep on it.",
