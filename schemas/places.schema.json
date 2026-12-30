@@ -389,6 +389,11 @@
                     "type": "integer",
                     "exclusiveMinimum": 0,
                     "description": "The ground that its main building covers, without its courtyards. Left out if the outline could be of something else, such as ruins, a fort's walls or the grounds."
+                  },
+                  "site": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "description": "The ground inside its official boundary, as a scheduled monument or a registered park or garden. That can be more or less than visitors see. Left out if it has several boundaries, or if they are of something else."
                   }
                 },
                 "minProperties": 1,
@@ -397,7 +402,10 @@
               },
               "area_source": {
                 "type": "object",
-                "properties": {"building": {"enum": ["OpenStreetMap"]}},
+                "properties": {
+                  "building": {"enum": ["OpenStreetMap"]},
+                  "site": {"enum": ["Cadw", "Historic Environment Scotland", "National Heritage List for England"]}
+                },
                 "minProperties": 1,
                 "additionalProperties": false,
                 "description": "Where the outline that each number in area was measured from came from. model has none, because the outline is ours."

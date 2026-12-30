@@ -21,7 +21,7 @@ from scipy import ndimage
 
 from .grids import EMPTY, filled, mosaic, shape_of
 from .osm import Osm
-from .shelves import shelved
+from .shelves import sheer, shelved
 from .web import FarZip, save
 
 REMOTE = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "GDAL_HTTP_MAX_RETRY": 4, "GDAL_HTTP_RETRY_DELAY": 2}
@@ -119,7 +119,10 @@ def _write(job, folder, surveys, national, kind, box, size):
         ground = patched(ground, national()(box, size), size)
         if (streets := job.downloads / "osm.json").exists():
             more = job.settings.get("bridges", []), job.settings.get("sea")
-            ground = shelved(ground, gaps, Osm(streets, job.grid), box, size, *more)
+            osm = Osm(streets, job.grid)
+            ground = shelved(ground, gaps, osm, box, size, *more)
+            if (inland := job.settings.get("sheer_coast")) and more[1] is not None:
+                ground = sheer(ground, gaps, osm, box, size, inland, more[1])
     surface = np.where(np.isnan(found[1]), ground, np.fmax(found[1], ground))
     for name, grid in (("ground", ground), ("surface", surface)):
         write_tif(folder / f"{kind}{name}" / "surveys.tif", job.grid.crs, box, size, np.nan_to_num(grid, nan=EMPTY)[None])

@@ -68,6 +68,11 @@ async function contents(object) {
 
 export const inNation = (id) => (place) => slugOf(place.country) === id;
 export const lookedAfterBy = (id) => (place) => place.organisations.includes(id);
+// Only the places in the nation and of the organisation that an address asks for, or all of them if it asks for neither.
+export const within = (places, asked) => {
+  const [nation, organisation] = [asked.get('nation'), asked.get('organisation')];
+  return places.filter((p) => (!nation || inNation(nation)(p)) && (!organisation || lookedAfterBy(organisation)(p)));
+};
 export const tagged = (id) => (place) => !!place.tags?.some((tag) => tagId(tag) === id);
 export const otherNames = (place) =>
   Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((n) => [lang, n]));
