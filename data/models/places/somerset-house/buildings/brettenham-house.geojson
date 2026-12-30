@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "brettenham-house",
+  "geometry": {"type": "Point", "coordinates": [-0.11886857, 51.51041699]},
+  "properties": {
+    "name": "Brettenham House",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w183993052",
+    "description": "Tall offices on the other side of the road to Waterloo Bridge.",
+    "how": "The outline comes from [OpenStreetMap](openstreetmap) and the heights from the [laser survey](environment-agency-lidar). The windows are a guess.",
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The windows, their number and the wall's material are guesses."},
+      "description": {"basis": "guess"}
+    },
+    "view": {"center": [-0.118869, 51.510417], "zoom": 17.6, "pitch": 60, "bearing": 64}
+  },
+  "model": {"file": "brettenham-house.scad", "turn": 26.228, "holds_ground": true}
+}

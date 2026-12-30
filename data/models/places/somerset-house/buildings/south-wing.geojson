@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-wing",
+  "geometry": {"type": "Point", "coordinates": [-0.116857, 51.510679]},
+  "properties": {
+    "name": "South Wing",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "r23096607;w533831574",
+    "listing": ["NHLE 1237041"],
+    "start_date": "1786",
+    "architect": "William Chambers; Robert Smirke",
+    "description": "The long front to the river, by William Chambers, was finished in 1786, with a small dome in the middle. An open row of columns stands over each of the two old water gates. The Navy Board worked in the western half and the Stamp Office in the eastern. Robert Smirke built the eastern end from 1829 as part of King's College, to Chambers' design. A bomb destroyed the staircase and 16 rooms in 1940, and Albert Richardson had rebuilt them by 1952.",
+    "how": "Redrawn from [the model that Jason Cartwright made for OpenCities](opencities). The plan, the ridges, the chimneys and the dome fit the [laser survey](environment-agency-lidar). The windows, pilasters, columns, balustrades and figures are placed from photographs of [the middle of the river front](commons-183789217), [the south-west corner](commons-158166549), [the court side](commons-172021154) and [the dome's gable and urns](commons-125196291).",
+    "photos": ["commons-116407954", "commons-172021154", "commons-53500703", "commons-125196291", "commons-158166549"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "Leaves on the capitals and the carving in the gables are simplified. The brick backs of the two ends, which few photographs show, are partly guesses."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.116845, 51.510663], "zoom": 18.2, "pitch": 62, "bearing": -26}
+  },
+  "model": {"file": "south-wing.scad", "turn": 26.228, "holds_ground": true}
+}

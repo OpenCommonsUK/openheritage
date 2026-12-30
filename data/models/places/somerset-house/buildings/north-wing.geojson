@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-wing",
+  "geometry": {"type": "Point", "coordinates": [-0.1175447, 51.51160966]},
+  "properties": {
+    "name": "North Wing",
+    "group": "Buildings",
+    "building": "yes",
+    "osm": "w372841787",
+    "start_date": "1776/1780",
+    "architect": "William Chambers",
+    "description": "Chambers built the front to the Strand first, from 1776 to 1780, after Inigo Jones' drawings for the old palace on this spot. Three vaulted arches lead through to the court. The Royal Academy held its Summer Exhibition in the tall room under the green roof until 1837. The Courtauld Gallery has been here since 1989.",
+    "how": "Redrawn from [the model that Jason Cartwright made for OpenCities](opencities). The plan and the roofs fit the [laser survey](environment-agency-lidar). The columns, arches, statues and arms come from photographs of [the Strand front](commons-10254191), [the same from above](commons-25796920), [the court side](commons-132850298) and [the way through](commons-158084777).",
+    "photos": ["commons-10254191", "commons-25796920", "commons-19738427", "commons-158084777", "commons-132850298"],
+    "ele": 0.0,
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The statues, the arms and the carved heads are simplified. The brick house in the north-west corner is drawn plainly."
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-0.117617, 51.511708], "zoom": 18.9, "pitch": 46, "bearing": 154}
+  },
+  "model": {"file": "north-wing.scad", "turn": 26.228, "holds_ground": true}
+}
