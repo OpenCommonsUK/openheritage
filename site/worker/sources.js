@@ -3,7 +3,7 @@ import list from '../../data/datapackage.json' with { type: 'json' };
 import shared from '../../data/sources.json' with { type: 'json' };
 import { licence, SOFTWARE } from '../public/js/credits.js';
 import { versioned } from './files.js';
-import { SITE, about, breadcrumb, escaped, layout, link, schema } from './layout.js';
+import { OPEN_CODE, SITE, about, breadcrumb, escaped, layout, link, schema } from './layout.js';
 
 const terms = (id) => licence(id, (url, name) => ({ url, name })).map((t) => (t.url ? link(t.url, t.name) : escaped(t)));
 const table = (kind, columns, rows) =>
@@ -61,6 +61,7 @@ export function listSources(bar) {
   const description = 'Where the list of heritage places came from, who to credit and how you can use it.';
   const main = `<h1>${title}</h1>
   <p>The list of places is released under the ${terms('ODbL-1.0')}. If you use it, credit “© OpenHeritage contributors” with a link to this page.</p>
+  <p>${OPEN_CODE}</p>
   <p>A place with a 3D model has a page of its own for the model's sources and photos. It is under “All credits” on the place's map.</p>
   <p>Photos of other places have their credits under them, on each place's page. Each keeps its own licence and is not part of the ODbL data.</p>
   <p>The organisations' icons are their own logos. They belong to them and are not part of the ODbL data.</p>
@@ -101,6 +102,7 @@ const main = ({ name, home, page, small }) => `
   ${breadcrumb([[home, name]])}
   <h1>Sources, credits and licence</h1>
   <p>The model, ground picture and data are released under the ${terms('ODbL-1.0')}. If you use them, credit “© OpenHeritage contributors” with a link to this page. No copyrighted map or photo was traced.</p>
+  <p>${OPEN_CODE}</p>
   <p>The icons beside links to official websites are the logos of those organisations. They belong to them and are not part of the ODbL data.</p>
   <h2>Sources</h2>
   <ul class="sources">
