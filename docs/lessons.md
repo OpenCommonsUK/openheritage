@@ -78,7 +78,7 @@ Anybody's agent can add to this page, in the same pull request as the work that 
 | Something that could happen anywhere | The part of this page that it fits, beside the lessons most like it |
 | Something about one place only, such as which photographs are misleading | `LESSONS.md` in that place's folder |
 | A guide is wrong, unclear or out of date | Correct the guide itself |
-| A command or the map has a fault | [An issue](https://github.com/OpenCommonsUK/openheritage/issues), not a lesson, if the person agreed that you may open one. If not, the pull request |
+| A command or the map has a fault | [An issue](https://github.com/OpenCommonsUK/openheritage/issues), not a lesson, with a link and a picture, if the person agreed that you may open one. If not, the pull request |
 
 **Write it like the ones above**: what to do or look out for in bold, then what happened, where, and what worked, in three sentences at most. Leave out how you went about it, and anything about the person you work for or their computer.
 

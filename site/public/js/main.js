@@ -1199,7 +1199,9 @@ const listLinks = (entries) => many((entries || []).map((n) => (listing(n) ? lin
 // Opens an issue on GitHub with the name already filled in. Left out if there is no REPOSITORY.
 const fix = (name) => {
   if (!REPOSITORY) return '';
-  const about = new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name });
+  // The page's own address changes only once this has been drawn
+  const here = location.origin + pathOf(S.open),
+    about = new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name, link: here });
   return el('p', { className: 'fix' }, link(`${REPOSITORY}/issues/new?${about}`, 'Suggest a fix'));
 };
 function table(rows) {

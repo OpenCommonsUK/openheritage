@@ -211,6 +211,13 @@ For a place that is on the map already. It takes the ground, trees and photograp
 
 1. **Find out what is wrong.** Ask the person what they noticed. If they don't know, run `python3 -m pipeline beside <slug>`, show them the pictures in `build/beside/<slug>/`, and read the place's issue if it has one. Settle on one thing, or a few on the same building. A small pull request is looked at sooner than a big one.
 2. **See that nobody is doing it**, in the place's issue and the open pull requests. If they agreed that you may write in their name, say in a comment on the issue which line you are doing. If there is no issue, you don't have to open one.
+
+   If you do write a fault in an issue, **show it as well as describing it**:
+   - a link to it on the map, such as `https://openheritage.uk/place/clumber-park/chapel`
+   - a picture of the map, beside a photograph of the real thing if you can. `beside` makes both in one picture
+   - under the picture, who took the photograph, its licence and a link to where it came from, which are all in `photos.csv`
+
+   Ask the person to drop the picture into the issue in a web browser, because `gh` can't send one. Not every fault needs a picture. Choose the ones that are hard to put into words.
 3. **Take the pictures from before**, while nothing is changed:
 
    ```sh
