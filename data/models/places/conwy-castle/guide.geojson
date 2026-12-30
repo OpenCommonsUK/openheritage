@@ -21,7 +21,7 @@
           "start_date": {"basis": "recorded", "sources": ["cadw-list"]},
           "description": {"basis": "recorded", "sources": ["cadw-list"]}
         },
-        "view": {"center": [-3.8291, 53.281], "zoom": 16.3, "pitch": 55, "bearing": 60}
+        "view": {"center": [-3.8313, 53.2803], "zoom": 17.3, "pitch": 60, "bearing": 30}
       }
     }
   ]

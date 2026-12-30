@@ -172,6 +172,8 @@ def check_inside(report):
         if len(found) > 1:
             several = " and ".join(f"{thing} in {slug}" for slug, thing in found)
             report.problem(PLACE_LIST, f"could be {several}. Give its wikidata id only to the one that is the whole of it", name)
+        elif not (picture := PICTURES / f"{name}.webp").exists():
+            report.problem(picture, f"is missing. Lists and the map show it. Make it with: python3 -m pipeline cover {name}")
 
 
 def check_list_photos(package, report):
