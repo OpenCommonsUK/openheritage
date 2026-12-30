@@ -1062,20 +1062,33 @@ test('a shared link has a picture', async () => {
     'place/a-place/latest.json': { ...all, history: 'history' },
     'place/a-place/model/pages.json': page,
     'place/a-place/history/history.json': changes,
+    'share.json': {
+      'a-place': { version: '1' },
+      'a-place/the-barn': { version: '2', credit: 'Photo: Sam & Jo, CC0' },
+      'c-place': { version: '3', credit: 'Photo: Jo, CC0' },
+    },
   };
-  for (const [path, name] of [
-    ['/', 'openheritage'],
-    ['/place/b-place', 'openheritage'],
-    ['/place/a-place', 'a-place'],
-    ['/place/a-place/the-barn', 'a-place'],
-    ['/place/a-place/history', 'a-place'],
+  const general = 'openheritage.uk/img/share/openheritage.jpg';
+  const [place, barn, mill] = ['a-place/share.jpg?v=1', 'a-place/share/the-barn.jpg?v=2', 'c-place/share.jpg?v=3'].map(
+    (path) => `files.openheritage.uk/place/${path}`,
+  );
+  for (const [path, picture, alt] of [
+    ['/', general, '3D model of Clumber Park'],
+    ['/place/b-place', general, '3D model of Clumber Park'],
+    ['/place/c-place', mill, 'Abbey Mill. Photo: Jo, CC0'],
+    ['/place/a-place', place, '3D model of A Place'],
+    ['/place/a-place/the-barn', barn, 'The Barn, A Place. Photo: Sam &#38; Jo, CC0'],
+    ['/place/a-place/walk/the-lake', place, '3D model of A Place'],
+    ['/place/a-place/w123', place, '3D model of A Place'],
+    ['/place/a-place/history', place, '3D model of '],
+    ['/organisation/a-trust', place, '3D model of Saint Mary'],
+    ['/nation/northern-ireland', mill, 'Abbey Mill'],
+    ['/nation/wales', general, '3D model of Clumber Park'],
   ]) {
     const text = await (await ask(path, files)).text();
-    assert.match(
-      text,
-      new RegExp(`og:image" content="https://openheritage.uk/img/share/${name}.jpg"[^]*summary_large_image`),
-      path,
-    );
+    assert.ok(text.includes(`og:image" content="https://${picture}"`), path);
+    assert.ok(text.includes(`og:image:alt" content="${alt}`), path);
+    assert.match(text, /summary_large_image/);
   }
   assert.ok(existsSync(site('/img/share/openheritage.jpg')));
 });

@@ -79,6 +79,7 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "write_walks", lambda folder, place: [])
     monkeypatch.setattr(p.things, "things", lambda place, there: sorted(there))
     monkeypatch.setattr(p.list_photos, "listed", lambda: {})
+    monkeypatch.setattr(p.share, "send", lambda *_: None)
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
     monkeypatch.setattr(
         changed, "model", lambda slug, grown=(): [bucket.now[slug, "model"], *(bucket.now.get(name, "one") for name in grown)]

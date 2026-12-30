@@ -6,7 +6,7 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { REPOSITORY, SITE, about, escaped, inScript, photoOf, picture, position, schema } from './layout.js';
+import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared } from './layout.js';
 import { alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
 import { hasOwn, lists, within } from './list.js';
@@ -97,8 +97,8 @@ async function respond(request, env) {
   if (name === 'history') {
     const changes = latest.history && (await read(env, `${latest.history}/history.json`));
     if (!changes) return missing(env, url);
-    const [links, shown] = await Promise.all([bar(), shared(env, url, slug, changes.place.name)]);
-    return words(history(changes, links, shown));
+    const [links, all] = await Promise.all([bar(), lists(env)]);
+    return words(history(changes, links, shared(all, env.FILES, [slug, changes.place.name])));
   }
   if (/^(walk\/)?[a-z0-9-]+$/.test(name)) {
     const place = (await lists(env))?.elsewhere.get(`${slug}/${name}`); // a place in the list, which has one address
@@ -228,12 +228,6 @@ function pick(places, most = PICKED) {
 
 const inSite = async (env, url, path) => (await env.ASSETS.fetch(new Request(new URL(path, url), { method: 'HEAD' }))).ok;
 
-// The picture for links to a place, or the site's own if it has none.
-async function shared(env, url, slug, name) {
-  const path = `/img/share/${slug}.jpg`;
-  return (await inSite(env, url, path)) ? picture(path, `3D model of ${name}`) : picture();
-}
-
 const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
 const xml = (text) =>
   new Response(text, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': MINUTES } });
@@ -281,14 +275,15 @@ async function page(request, env, slug, latest, id, own) {
   const [longitude, latitude] = own?.at || [];
   const geo = own ? { latitude, longitude } : place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
-  const shown = await shared(env, request.url, own?.id || slug, own?.name || place.name);
+  const all = await lists(env);
+  const pictures = [own && [own.id, own.name], [`${slug}/${id}`, title], [slug, place.name]].filter(Boolean); // the first that there is
   const head =
     `<link rel="canonical" href="${url}" />` +
     `<link rel="alternate" type="application/json" href="${new URL(url).pathname}.json" title="JSON">` +
     meta('property', 'og:title', title) +
     meta('property', 'og:description', description) +
     meta('property', 'og:url', url) +
-    shown +
+    shared(all, env.FILES, ...pictures) +
     ((!thing || own) && geo ? position(geo) : '') +
     (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
@@ -315,7 +310,7 @@ async function page(request, env, slug, latest, id, own) {
   }
   const others = Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   const told = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
-  const [links, all] = await Promise.all([bar(), lists(env)]);
+  const links = await bar();
   const tags = all?.byId.get(slug)?.tags; // from the list, because a place's own files don't have them
   const answer = mapWith(env, { title, description, head, bar: links, all })
     .on('html', { element: (e) => void e.setAttribute('data-latest', JSON.stringify(told)) })
