@@ -2,6 +2,7 @@
 import * as THREE from '../lib/three.js';
 import { toFlat, unpack, json } from './frame.js';
 import { reshape } from './evergreens.js';
+import { LOOKS, varied } from './broadleaves.js';
 import { elevGrid } from './terrain.js';
 import { leaves, rnd, reseed } from './paint.js';
 import { U, GLSL } from './light.js';
@@ -13,9 +14,11 @@ class Shape {
     this.n = [];
     this.uv = [];
     this.k = [];
+    this.s = [];
     this.ix = [];
   } // k: kind (0 bark, 1 leaf, 2 solid crown, 3 flower, 4 bark, 5 twigs and 6 a whole tree, only when bare), shade, random
   quad(c, x, y, n, kind, ao, q = rnd()) {
+    this.level();
     const b = this.p.length / 3;
     for (const [i, j] of [
       [-1, -1],
@@ -27,19 +30,46 @@ class Shape {
       this.n.push(n.x, n.y, n.z);
       this.uv.push((i + 1) / 2, (j + 1) / 2);
       this.k.push(kind, ao, q);
+      this.s.push(0, 0);
     }
     this.ix.push(b, b + 1, b + 2, b, b + 2, b + 3);
   }
-  tube(pts, r0, r1, sides, kind = 0) {
+  // A tuft of leaves that always faces the camera, so that it is never seen edge on. Its size is in crown radii.
+  puff(c, size, n, ao) {
+    this.level();
+    const b = this.p.length / 3,
+      q = rnd(),
+      lean = (rnd() - 0.5) * 1.3,
+      flip = rnd() < 0.5 ? -1 : 1;
+    for (const [i, j] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ]) {
+      this.p.push(c.x, c.y, c.z);
+      this.n.push(n.x, n.y, n.z);
+      this.uv.push((i * flip + 1) / 2, (j + 1) / 2);
+      this.k.push(1, ao, q);
+      this.s.push((i * Math.cos(lean) - j * Math.sin(lean)) * size, (i * Math.sin(lean) + j * Math.cos(lean)) * size);
+    }
+    this.ix.push(b, b + 1, b + 2, b, b + 2, b + 3);
+  }
+  // what isn't a puff has no size of its own
+  level() {
+    while (this.s.length < (this.p.length / 3) * 2) this.s.push(0, 0);
+  }
+  tube(pts, r0, r1, sides, kind = 0, foot = 0) {
     const b = this.p.length / 3,
       m = pts.length;
     pts.forEach((c, i) => {
-      const r = r0 + ((r1 - r0) * i) / (m - 1);
+      // With a foot, the trunk spreads where it meets the ground
+      const r = (r0 + ((r1 - r0) * Math.max(0, i - foot)) / (m - 1 - foot)) * (foot ? 1 + 0.55 * Math.exp(-Math.max(0, c.z) * 38) : 1);
       for (let s = 0; s <= sides; s++) {
         const a = (s / sides) * 6.283;
         this.p.push(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r, c.z);
         this.n.push(Math.cos(a), Math.sin(a), 0);
-        this.uv.push((s / sides) * 2, i * 0.8);
+        this.uv.push((s / sides) * 2, foot ? c.z * 4 : i * 0.8);
         this.k.push(kind, 0.55 + (0.45 * i) / (m - 1), 0.5);
       }
     });
@@ -55,6 +85,8 @@ class Shape {
     g.setAttribute('aN', new THREE.Float32BufferAttribute(this.n, 3));
     g.setAttribute('aUv', new THREE.Float32BufferAttribute(this.uv, 2));
     g.setAttribute('aK', new THREE.Float32BufferAttribute(this.k, 3));
+    this.level();
+    g.setAttribute('aS', new THREE.Float32BufferAttribute(this.s, 2));
     g.setIndex(this.ix);
     return g;
   }
@@ -67,8 +99,31 @@ const dirUp = (up) => {
 };
 // crowns are given as blobs in units of [crown radius, crown radius, height]
 const CROWN = {
-  round: () => [[0, 0, 0.66, 0.62, 0.3], ...ring(6, 0.48, 0.5, 0.46, 0.2), ...ring(4, 0.34, 0.78, 0.42, 0.17, 0.5)],
-  spreading: () => [[0, 0, 0.62, 0.58, 0.28], ...ring(7, 0.6, 0.52, 0.42, 0.2), ...ring(4, 0.32, 0.78, 0.4, 0.16, 0.6)],
+  round: () => [[0, 0, 0.6, 0.6, 0.3], ...ring(6, 0.52, 0.36, 0.4, 0.17), ...ring(5, 0.5, 0.58, 0.42, 0.18, 0.5), ...ring(4, 0.3, 0.78, 0.4, 0.17)],
+  // wide and lumpy, with boughs that reach out, as an oak has
+  spreading: () => [
+    [0, 0, 0.6, 0.52, 0.3],
+    ...ring(8, 0.68, 0.34, 0.32, 0.15),
+    ...ring(6, 0.58, 0.56, 0.36, 0.17, 0.5),
+    ...ring(4, 0.3, 0.78, 0.36, 0.16, 0.3),
+  ],
+  // smooth and full nearly to the grass, as a beech or a sycamore standing alone is
+  dome: () => [
+    [0, 0, 0.5, 0.74, 0.38],
+    ...ring(8, 0.6, 0.29, 0.34, 0.15),
+    ...ring(7, 0.6, 0.52, 0.38, 0.18, 0.5),
+    ...ring(5, 0.38, 0.75, 0.4, 0.17),
+    [0, 0, 0.84, 0.36, 0.14],
+  ],
+  // light and open, with the sky between its clumps, as an ash has
+  airy: () => [
+    [0.05, 0, 0.7, 0.36, 0.17],
+    ...ring(5, 0.62, 0.42, 0.29, 0.12),
+    ...ring(5, 0.5, 0.63, 0.3, 0.13, 0.5),
+    ...ring(4, 0.26, 0.85, 0.3, 0.12, 0.2),
+  ],
+  // in a wood: a small crown on top of a tall trunk, with a few leaves lower down
+  wood: () => [[0, 0, 0.76, 0.6, 0.2], ...ring(6, 0.5, 0.64, 0.42, 0.15), ...ring(4, 0.32, 0.85, 0.4, 0.12, 0.5), ...ring(3, 0.4, 0.4, 0.25, 0.09)],
   birch: () => [
     [0, 0, 0.72, 0.44, 0.22],
     ...ring(4, 0.42, 0.48, 0.44, 0.18),
@@ -144,8 +199,11 @@ function ring(n, r, z, br, bz, o = 0) {
   });
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
-const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard', 'evergreen', 'fir'];
+const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard', 'evergreen', 'fir', 'dome', 'airy', 'wood'];
 const ASP = {
+  dome: 2.4,
+  airy: 2.8,
+  wood: 3.6,
   weeping: 1.7,
   column: 4.8,
   open: 2.4,
@@ -167,6 +225,9 @@ const ASP = {
 // How each form stands in winter: the height of the lowest limb, how far up the trunk goes, how many limbs it has,
 // how steeply they rise (0 flat, 1 upright), and the picture of a whole tree used from further away.
 const BARE = {
+  dome: { first: 0.14, leader: 0.6, limbs: 13, rise: 0.5, far: 'bare-round' },
+  airy: { first: 0.26, leader: 0.7, limbs: 12, rise: 0.62, far: 'bare-round' },
+  wood: { first: 0.45, leader: 0.85, limbs: 13, rise: 0.6, far: 'bare-tall' },
   round: { first: 0.24, leader: 0.6, limbs: 11, rise: 0.55, far: 'bare-round' },
   spreading: { first: 0.2, leader: 0.5, limbs: 11, rise: 0.4, far: 'bare-round' },
   birch: { first: 0.26, leader: 0.88, limbs: 13, rise: 0.6, far: 'bare-tall' },
@@ -413,7 +474,7 @@ function tree(form, lod) {
           return Math.abs(t) < 1 ? Math.hypot(b[0], b[1]) + b[3] * Math.sqrt(1 - t * t) : 0;
         }),
       ),
-    girth = { goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05, pollard: 0.12, fir: 0.06 }[form];
+    girth = { dome: 0.095, airy: 0.07, wood: 0.06, goblet: 0.09, willow: 0.1, birch: 0.055, open: 0.075, pine: 0.06, round: 0.085, spreading: 0.1, lime: 0.1, shrub: 0.05, pollard: 0.12, fir: 0.06 }[form];
   if (BARE[form]) bare(S, form, lod, wide, girth);
   const fork = form === 'willow' ? 0.36 : low; // where its limbs begin
   if (lod < 2 && woody) {
@@ -421,7 +482,10 @@ function tree(form, lod) {
       bend = (rnd() - 0.5) * (form === 'open' ? 0.3 : 0.08),
       knobbly = form === 'pollard',
       top = V(bend, bend * 0.6, fork + (knobbly ? 0.08 : 0.22));
-    S.tube([V(0, 0, -0.04), V(bend * 0.4, 0, fork * 0.6), top, V(bend * 1.4, bend, 0.82)], r, r * (knobbly ? 0.55 : 0.22), lod ? 4 : 7);
+    const up = [V(bend * 0.4, 0, fork * 0.6), top, V(bend * 1.4, bend, 0.82)],
+      thin = r * (knobbly ? 0.55 : 0.22);
+    if (lod) S.tube([V(0, 0, -0.04), ...up], r, thin, 4);
+    else S.tube([V(0, 0, -0.04), V(0, 0, fork * 0.04), V(0, 0, fork * 0.12), V(bend * 0.1, 0, fork * 0.28), ...up], r, thin, 9, 0, 3);
     if (!lod)
       for (const b of B.slice(1)) {
         const s = V(bend * 0.6, 0, fork * (0.75 + rnd() * 0.3) + 0.02);
@@ -434,10 +498,8 @@ function tree(form, lod) {
       }
   }
   if (lod === 2) {
-    const pr = [low + 0.01, low + (1 - low) * 0.32, low + (1 - low) * 0.68, 0.97].map((z) => [z, wide(z)]);
-    pr[3][1] = form === 'fir' ? 0.24 : pr[3][1] * 0.55;
-    if (form === 'pine' || form === 'fir') S.tube([V(0, 0, -0.03), V(0, 0, low + 0.1)], 0.06, 0.05, 3);
-    solid(S, pr, 6);
+    if (form === 'pine' || form === 'fir' || form === 'wood') S.tube([V(0, 0, -0.03), V(0, 0, low + 0.1)], 0.06, 0.05, 3);
+    puffs(S, B, low, asp, form, 2);
     return S;
   }
   // Some evergreens are so dense that no light comes through, so they have a dark middle behind their leaves.
@@ -445,59 +507,43 @@ function tree(form, lod) {
   if (dense)
     solid(
       S,
-      [form === 'fir' ? low + 0.04 : 0.02, 0.3, 0.62, 0.88].map((z) => [z, wide(Math.max(z, low + 0.04)) * (z > 0.8 ? 0.4 : 0.62)]),
+      [form === 'fir' ? low + 0.04 : 0.02, 0.3, 0.62, 0.88].map((z) => [z, wide(Math.max(z, low + 0.04)) * (z > 0.8 ? 0.3 : 0.5)]),
       8,
     );
-  const N = lod ? 40 : form === 'yew' ? 260 : dense ? 190 : 130,
-    sz = (lod ? 0.4 : 0.245) * (form === 'pine' ? 0.9 : form === 'goblet' ? 0.85 : 1),
-    area = B.map((b) => b[3] * (b[3] + b[4] * asp)),
-    tot = area.reduce((a, b) => a + b);
+  puffs(S, B, low, asp, form, lod);
+  return S;
+}
+// The leaves of a crown, in tufts all over its blobs.
+const MANY = [420, 80, 11],
+  LARGE = [0.165, 0.33, 0.62];
+function puffs(S, B, low, asp, form, lod) {
+  const area = B.map((b) => b[3] * (b[3] + b[4] * asp)),
+    all = area.reduce((a, b) => a + b),
+    N = MANY[lod] * (form === 'yew' || form === 'evergreen' || form === 'fir' ? 1.2 : 1),
+    size = LARGE[lod] * (form === 'pine' ? 0.85 : 1);
   B.forEach((b, i) => {
-    const m = Math.max(1, Math.round((N * area[i]) / tot));
+    // far away, one tuft for each of the larger blobs
+    const m = lod === 2 ? +(B.length <= N || i % Math.ceil(B.length / N) === 0) : Math.max(1, Math.round((N * area[i]) / all));
     for (let k = 0; k < m; k++) {
-      const d = dirUp(0.72),
-        q = 0.74 + rnd() * 0.26,
+      const d = lod === 2 ? V(0, 0, 0) : dirUp(0.8),
+        q = 0.62 + rnd() * 0.3,
         c = V(b[0] + d.x * b[3] * q, b[1] + d.y * b[3] * q, b[2] + d.z * b[4] * q),
-        out = V(c.x, c.y, (c.z - 0.5) * 1.3).normalize(),
-        n = d
-          .clone()
-          .multiplyScalar(0.55)
-          .add(out.multiplyScalar(0.6))
-          .add(V(0, 0, 0.15))
-          .normalize();
-      const f = d
-          .clone()
-          .add(V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(1.3))
+        up = (c.z - low) / (1 - low), // 0 at the bottom of the crown, 1 at the top
+        n = V(c.x, c.y, (up - 0.42) * 1.5)
+          .normalize()
+          .addScaledVector(d, 0.55)
+          .add(V(0, 0, 0.12))
           .normalize(),
-        x = V(f.y, -f.x, 0.001).normalize(),
-        y = new THREE.Vector3().crossVectors(f, x),
-        a = rnd() * 6.283,
-        X = x
-          .clone()
-          .multiplyScalar(Math.cos(a))
-          .add(y.clone().multiplyScalar(Math.sin(a))),
-        Y = y.multiplyScalar(Math.cos(a)).sub(x.multiplyScalar(Math.sin(a))),
-        s = sz * (0.8 + rnd() * 0.45);
-      if (form === 'willow' && c.z < 0.78) {
+        // Leaves inside the crown and low down get less light than those outside
+        out = Math.min(1, Math.hypot(c.x, c.y, (up - 0.45) * 1.7)),
+        ao = lod === 2 ? 0.62 + 0.38 * up : 0.3 + 0.5 * out * out + 0.3 * up * (0.5 + 0.5 * d.z);
+      if (lod < 2 && form === 'willow' && c.z < 0.78) {
         // its thin branches hang straight down
-        X.set(-c.y, c.x, 0).normalize().multiplyScalar(0.6);
-        Y.set(d.x * 0.1, d.y * 0.1, -1.7);
-      }
-      X.multiplyScalar(s);
-      Y.multiplyScalar(s);
-      X.z /= asp;
-      Y.z /= asp;
-      S.quad(
-        c,
-        X,
-        Y,
-        n,
-        1,
-        Math.min(1, 0.42 + 0.58 * Math.max(0, (c.z - low) / (1 - low)) * (0.6 + 0.4 * Math.min(1, Math.hypot(c.x, c.y) + 0.35))),
-      );
+        const s = size * (0.8 + rnd() * 0.45);
+        S.quad(c, V(-c.y, c.x, 0).normalize().multiplyScalar(0.6 * s), V(d.x * 0.1 * s, d.y * 0.1 * s, (-1.7 * s) / asp), n, 1, Math.min(1, ao));
+      } else S.puff(c, (lod === 2 ? Math.max(b[3], size * 0.8) * 1.15 : size) * (0.75 + rnd() * 0.5), n, Math.min(1, ao));
     }
   });
-  return S;
 }
 function solid(S, prof, sides) {
   // distant crowns: a lumpy closed shell
@@ -637,7 +683,7 @@ function herb(form, lod) {
   return S;
 }
 const VS = `precision highp float; precision highp int;
-in vec3 aN,aK; in vec2 aUv; in vec4 i0,i1; uniform sampler2D uPal; uniform float uS0,uS1,uMix,uFar;
+in vec3 aN,aK; in vec2 aUv,aS; in vec4 i0,i1; uniform sampler2D uPal; uniform float uS0,uS1,uMix,uFar;
 out vec2 vUv; out vec3 vC; flat out float vCell; out float vSoft; out vec3 vP; out float vSolid;
 ${GLSL}
 vec4 pal(float t,float r){ return texelFetch(uPal,ivec2(int(t+.5),int(r+.5)),0); }
@@ -655,8 +701,10 @@ void main(){
     if(kd>1.5&&kd<2.5) vSolid=leaf.a<.5?0.:1.; }
   col*=mix(vec3(.84,.88,.80),vec3(1.14,1.10,1.12),fract(q*13.7))*(.92+.16*fract(aK.z*5.1));
   vec3 w=vec3((p.x*c-p.y*sn)*i1.x,(p.x*sn+p.y*c)*i1.x,p.z*i1.y)+i0.xyz; vec3 n=normalize(vec3(aN.x*c-aN.y*sn,aN.x*sn+aN.y*c,aN.z));
+  if(aS.x!=0.&&dot(p,p)>0.){ mat4 m=projectionMatrix*modelViewMatrix; vec3 across=normalize(vec3(m[0][0],m[1][0],m[2][0])), up=normalize(vec3(m[0][1],m[1][1],m[2][1])), at=(across*aS.x+up*aS.y);
+    float big=min(i1.x,i1.y*.62); w+=at*big; n=normalize(n+at/length(aS)*.55); }
   float d=dot(n,uSun), wrap=max(0.,(d+.42)/1.42); vec3 v=normalize(uEye-w); float back=pow(max(0.,dot(-v,uSun)),3.)*.28*(kd>.5?1.:0.);
-  vC=col*(uSunCol*(wrap*.92+back)*(.35+.65*aK.y)+uSky*(.34+.40*aK.y)*(.72+.28*n.z)); vUv=aUv; vCell=cell; vP=w; vSoft=kd>3.5?(kd<4.5?0.:kd):kd;
+  vC=col*(uSunCol*(wrap*.92+back)*(.35+.65*aK.y)+uSky*(.34+.40*aK.y)*(.72+.28*n.z)+(aS.x!=0.?vec3(.10,.11,.06)+uSunCol*(.17*max(0.,d)+.08*max(0.,n.z)):vec3(0.))); vUv=aUv; vCell=cell; vP=w; vSoft=kd>3.5?(kd<4.5?0.:kd):kd;
   float dist=distance(w,uEye); if(dist>uFar*(.86+.14*q)||(woody>.5&&distance(i0.xyz+vec3(0.,0.,i1.y*.6),uEye)<i1.x*1.1+i1.y*.32)) w=vec3(0.,0.,-9e3);
   gl_Position=projectionMatrix*modelViewMatrix*vec4(w,1.);
 }`;
@@ -684,6 +732,8 @@ const LEAVES = [
     'bare-round',
     'bare-shrub',
     'sward',
+    'crown',
+    'crown-fine',
   ],
   SEASONS = ['spring', 'summer', 'autumn', 'winter'],
   LEAF = Object.fromEntries(LEAVES.map((name, i) => [name, i])),
@@ -700,15 +750,18 @@ export async function loadPlants(opt, library) {
     kind = unpack(J.kind, Uint8Array),
     basis = unpack(J.basis, Uint8Array),
     rot = unpack(J.rot, Uint8Array),
-    runs = reshape(J, { x, y, h, r, kind, basis, rot }, unpack(J.runs, Int32Array));
-  const NT = types.length,
+    look = new Uint8Array(n), // which colours each has. Its kind, unless that isn't recorded
+    each = { x, y, h, r, kind, basis, rot, look },
+    runs = varied(J, each, reshape(J, each, unpack(J.runs, Int32Array)), types.length),
+    looks = [...types, ...LOOKS];
+  const NT = looks.length,
     pal = new Uint8Array(NT * 10 * 4),
     put = (t, row, c, a) => {
       const i = (row * NT + t) * 4;
       if (c) for (let k = 0; k < 3; k++) pal[i + k] = parseInt(c.slice(1 + k * 2, 3 + k * 2), 16);
       pal[i + 3] = a;
     };
-  types.forEach((t, i) => {
+  looks.forEach((t, i) => {
     SEASONS.forEach((name, s) => put(i, s, t.colours[name], t.colours[name] ? 255 : 0));
     const f = t.flower,
       peak = f && SEASONS.indexOf(f.season); // a bulb is only in flower for one season
@@ -725,7 +778,7 @@ export async function loadPlants(opt, library) {
     put(i, 8, t.bark || BARK, 255);
     const m = (9 * NT + i) * 4,
       tall = TREES.includes(t.form);
-    pal[m] = LEAF[t.leaf];
+    pal[m] = LEAF[(tall && { broad: 'crown', fine: 'crown-fine' }[t.leaf]) || t.leaf];
     pal[m + 1] = tall || t.form === 'fan' || t.form === 'cordon' || t.id === 'raspberry' ? 255 : t.group === 'bulb' ? 64 : 0;
     pal[m + 2] =
       t.form === 'spike' || t.leaf === 'spire'
@@ -753,7 +806,7 @@ export async function loadPlants(opt, library) {
     A[i * 4 + 3] = (rot[i] / 255) * 6.28318;
     B[i * 4] = r[i] / 40;
     B[i * 4 + 1] = h[i] / 20;
-    B[i * 4 + 2] = kind[i];
+    B[i * 4 + 2] = look[i];
     B[i * 4 + 3] = rnd();
   }
   const mat = new THREE.ShaderMaterial({
