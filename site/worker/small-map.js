@@ -1,22 +1,37 @@
-// The small map on the front page: every place as a dot on the coast, as one light picture.
+// The small maps on the front page and beside the list of an organisation: places as dots on the coast, as one light picture.
 import { NEARBY, UK } from './land.js';
 
 const WEST = -8.9,
   NORTH = 61,
   SCALE = 100 / 3; // units to a degree of longitude
+const WIDTH = 362,
+  HEIGHT = 700,
+  SHORTEST = 430, // tall enough to tell which part of the UK it is
+  AROUND = 40; // units above and below the places
+const MANY = 300; // more dots than this have to be small
 const down = (latitude) => (Math.log(Math.tan(Math.PI / 4 + (latitude * Math.PI) / 360)) * 180) / Math.PI;
 const at = ([longitude, latitude]) =>
   [(longitude - WEST) * SCALE, (down(NORTH) - down(latitude)) * SCALE].map((n) => Math.round(n)).join(' ');
 
-export function smallMap(places) {
+// Where the map of only some places begins and how tall it is, without the empty sea and land to the north and south of them.
+export function cropped(places) {
+  const heights = places.map((p) => +at(p.at).split(' ')[1]);
+  const first = Math.min(...heights) - AROUND,
+    last = Math.max(...heights) + AROUND;
+  const height = Math.min(HEIGHT, Math.max(SHORTEST, last - first));
+  const top = Math.min(HEIGHT - height, Math.max(0, Math.round((first + last - height) / 2)));
+  return { top, width: WIDTH, height };
+}
+
+export function smallMap(places, { top, height } = { top: 0, height: HEIGHT }) {
   const spots = new Set(places.filter((p) => !p.modelled).map((p) => at(p.at))); // many are too close to tell apart
   const modelled = places.filter((p) => p.modelled).map((p) => at(p.at));
   const dots = (all) => all.map((spot) => `M${spot}h0`).join(''); // a line with no length and round ends is a dot
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 362 700" fill="none" stroke-linecap="round">
-<rect width="362" height="700" fill="#dfe9f1"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${top} ${WIDTH} ${height}" fill="none" stroke-linecap="round">
+<rect width="${WIDTH}" height="${HEIGHT}" fill="#dfe9f1"/>
 <path fill="#eceff1" d="${NEARBY}"/>
 <path fill="#fff" d="${UK}"/>
-<path stroke="#1a5fb4" stroke-opacity=".75" stroke-width="4.5" d="${dots([...spots])}"/>
+<path stroke="#1a5fb4" stroke-opacity=".75" stroke-width="${places.length > MANY ? 4.5 : 9}" d="${dots([...spots])}"/>
 <path stroke="#fff" stroke-width="24" d="${dots(modelled)}"/>
 <path stroke="#d9480f" stroke-width="17" d="${dots(modelled)}"/>
 </svg>

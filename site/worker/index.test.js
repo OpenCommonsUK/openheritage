@@ -215,7 +215,7 @@ test('a search finds what is inside places, by its own words and with those of i
   assert.equal(things[0].url, 'https://openheritage.uk/place/a-place/walk/the-lake');
   assert.equal(things[0].place.name, "Saint Mary's <Abbey>");
   const text = await (await ask('/search?q=hall', searched)).text();
-  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p>Demolished in 1938. Big.<\/p>/);
+  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p class="muted said"><span>In [^]*?<\/p><p>Demolished in 1938. Big.<\/p>/);
   assert.match(text, /1 thing inside places found/);
   assert.doesNotMatch(text, /class="narrow"/); // there is only one kind
   forget();
@@ -294,6 +294,8 @@ test('lists show a small picture of each place that has one, and leave no room f
   forget();
   const text = await (await ask('/search?q=abbey', files)).text();
   assert.match(text, /<ul class="places with-thumbnails">/);
+  assert.match(await (await ask('/organisation/b-trust', files)).text(), /<li><span class="thumbnail"><\/span>\s*<div><b><a href="\/place\/b-place"/); // has no picture
+  assert.doesNotMatch(await (await ask('/nation/wales', files)).text(), /thumbnail/);
   assert.match(text, /href="\/place\/c-place" title="Photo: Sam &#38; Jo, CC BY-SA 2.0"[^>]*><img src="https:\/\/files[^"]+\/commons-1-small.webp"/);
   assert.doesNotMatch(text, /commons-2/); // only the first
   assert.match(text, /href="\/place\/a-place" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="\/img\/places\/a-place.webp"/);
@@ -342,10 +344,13 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
   assert.match(await text('/organisation/a-trust'), /<h1>A Trust<\/h1>\s*<p>Looks after mills &#38; barns\.<\/p>/);
   assert.match(await text('/organisation/a-trust'), /name="description" content="Looks after mills &#38; barns\. 2 places looked after by A Trust/);
+  // Each link has an icon: these two have no logo, so their websites have a globe.
+  assert.match(await text('/organisation/a-trust'), /<li><img class="site-icon" src="\/img\/sites\/website.svg" alt="" [^>]*><a href="https:\/\/www.a.example/);
+  assert.match(await text('/organisation/b-trust'), /sites\/opencharities.svg"[^>]*><a [^>]*>OpenCharities<[^]*sites\/opencompanies.svg"[^>]*><a [^>]*>OpenCompanies</);
   assert.equal((await (await ask('/organisation/a-trust.json', listed)).json()).description, 'Looks after mills & barns.');
   assert.doesNotMatch(await text('/organisation/b-trust'), /undefined/); // it has no description
   const both = await text('/organisation/a-trust?nation=wales');
-  assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
+  assert.match(both, /<a class="small-map" href="\/places\?organisation=a-trust&#38;nation=wales">\s*<img src="\/places.svg\?organisation=a-trust&#38;nation=wales"[^]*1 place in Wales</);
   assert.doesNotMatch(both, /\/place\/a-place/);
   const json = await (await ask('/organisation/b-trust.json', listed)).json();
   assert.deepEqual(
@@ -395,7 +400,7 @@ test('every tag is in the cloud, and has a page of the places with it', async ()
   assert.match(church, /<a href="\/tags">Tags<\/a>[^]*<h1>Church<\/h1>[^]*\/place\/b-place[^]*\/place\/a-place/);
   assert.doesNotMatch(church, /\/place\/c-place|on the map/); // the map can't show one tag
   const wales = await text('/tag/church?nation=wales&sort=oldest');
-  assert.match(wales, /1 place in Wales\./);
+  assert.match(wales, /1 place in Wales</);
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/place/b-place'), /<dt>Tags<\/dt><dd><a href="\/tag\/church">church<\/a><\/dd>/);
   assert.match(await text('/'), /<h2>Tags<\/h2>[^]*<a href="\/tags">See all 2<span class="visually-hidden"> tags<\/span><\/a>[^]*<a href="\/tag\/church">Church<\/a> <span class="muted">2<\/span>/);
@@ -489,7 +494,12 @@ test('the map of every place has its menus filled in, and there is a small pictu
   assert.deepEqual([old.status, old.headers.get('location')], [301, '/places?nation=wales&']);
   const picture = await ask('/places.svg', listed);
   assert.equal(picture.headers.get('content-type'), 'image/svg+xml');
-  assert.match(await picture.text(), /^<svg[^]*<\/svg>\n$/);
+  const whole = await picture.text();
+  assert.match(whole, /^<svg[^]*<\/svg>\n$/);
+  const drawn = async (query) => (await ask(`/places.svg?${query}`, listed)).text();
+  assert.match(await drawn('organisation=b-trust'), /viewBox="0 \d+ 362 430"/); // only the part of the UK that it is in
+  assert.doesNotMatch(await drawn('organisation=b-trust'), /#d9480f" stroke-width="17" d="M/); // neither of its places has a model
+  assert.equal(await drawn('organisation=nobody'), whole);
 });
 
 test('the sources of the list have a page, which every page links to', async () => {

@@ -5,6 +5,7 @@ import { versioned } from './files.js';
 import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
 import { LOGOS } from './logos.js';
 import { search } from './search.js';
+import { cropped } from './small-map.js';
 import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -22,12 +23,15 @@ const BADGE = '<span class="badge">3D model</span>';
 const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
 const UK = ['england', 'scotland', 'wales', 'northern-ireland'];
 
+// Beside a link to another website: the logo of whoever's it is, one of our sister sites' icons, or a globe.
+const siteIcon = (name) => `<img class="site-icon" src="/img/sites/${name}.svg" alt="" width="20" height="20" />`;
+
 const inOthers = (place) =>
   otherNames(place)
     .map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`)
     .join(', ');
 
-// A small picture of a place in a list: its model, or its first photo, whose credit is also on the place's own page. Most have neither.
+// A small picture of a place in a list: its model, or its first photo, whose credit is also on the place's own page. Some have neither.
 // `shown` says which places have a picture of their model, in `pictures`, and where the photos come from, in `files`.
 const thumbnail = (place, { pictures, files = '' }) => {
   const [photo] = place.modelled ? [] : place.photos;
@@ -37,21 +41,36 @@ const thumbnail = (place, { pictures, files = '' }) => {
   return `<a class="thumbnail" href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}${credit} tabindex="-1" aria-hidden="true"><img src="${src}" alt="" width="112" height="75" loading="lazy" /></a>`;
 };
 
+const NO_PICTURE = '<span class="thumbnail"></span>'; // keeps the names in line where other places in the list have one
+
 // `without` is what the whole page is about, so it isn't said again for each place. `aged` says how old each one is.
 const row = (place, picture, without, aged, miles) => {
   const names = inOthers(place);
-  const where = [place.council, without !== 'nation' && place.country].filter(Boolean).join(', ');
-  return `<li>
-  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}<p>${escaped(place.description)}</p></div>
-  <p class="muted">${miles == null ? '' : `<span>${far(miles)}</span>`}${aged ? `<span>${escaped(place.period || UNDATED)}</span>` : ''}<span>${escaped(where)}</span>${without === 'organisation' ? '' : `<span>${escaped(place.operator.join(', '))}</span>`}</p>${picture}
+  const where = [place.council, !['nation', 'both'].includes(without) && place.country].filter(Boolean).join(', ');
+  const said = [
+    miles != null && far(miles),
+    aged && (place.period || UNDATED),
+    where,
+    !['organisation', 'both'].includes(without) && place.operator.join(', '),
+  ];
+  return `<li>${picture}
+  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said)}<p>${escaped(place.description)}</p></div>
 </li>`;
 };
-const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
-const rows = (places, shown, without, aged) => {
-  const thumbnails = places.map((place) => thumbnail(place, shown));
-  const list = places.map((place, i) => row(place, thumbnails[i], without, aged)).join('\n');
-  return `<ul class="places${thumbnails.some(Boolean) ? ' with-thumbnails' : ''}">\n${list}\n</ul>`;
+// What is said of each place in a list, on one line under its name.
+const underName = (said) => {
+  const spans = said.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`);
+  return spans.length ? `<p class="muted said">${spans.join('')}</p>` : '';
 };
+const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
+// `line` makes each line of the list from what is in it and its picture. A list with no pictures at all has no room for them.
+const withPictures = (some, pictures, line) => {
+  const any = pictures.some(Boolean);
+  const lines = some.map((one, i) => line(one, any ? pictures[i] || NO_PICTURE : ''));
+  return `<ul class="places${any ? ' with-thumbnails' : ''}">\n${lines.join('\n')}\n</ul>`;
+};
+const rows = (places, shown, without, aged) =>
+  withPictures(places, places.map((place) => thumbnail(place, shown)), (place, picture) => row(place, picture, without, aged));
 
 // The part of a list that is on this page, and links to the pages on either side.
 function paged(places, url, shown, without, aged) {
@@ -184,11 +203,10 @@ ${paged(modelled, url, shown, '3d')}`;
 }
 
 // Something inside a place, in a list with places. Those have pictures, so this one says what it is in.
-const thingRow = ({ id, name, kind, date, former, description, place }, miles) => {
+const thingRow = ({ id, name, kind, date, former, description, place }, picture, miles) => {
   const said = [former && `${former}.`, description].filter(Boolean).join(' ') || (kind === 'walk' ? 'A walk, drawn on the map.' : '');
-  return `<li>
-  <div><b><a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a></b>${said && `<p>${escaped(said)}</p>`}</div>
-  <p class="muted">${miles == null ? '' : `<span>${far(miles)}</span>`}<span>In ${placeLink(place)}</span>${date ? `<span>${escaped(date)}</span>` : ''}</p>
+  return `<li>${picture}
+  <div><b><a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a></b><p class="muted said">${miles == null ? '' : `<span>${far(miles)}</span>`}<span>In ${placeLink(place)}</span>${date ? `<span>${escaped(date)}</span>` : ''}</p>${said && `<p>${escaped(said)}</p>`}</div>
 </li>`;
 };
 
@@ -224,11 +242,10 @@ export async function results(all, bar, url, shown) {
   const offered = groups
     .map(([kind, one]) => `${link(`/${kind}/${one.id}`, kind === 'tag' ? capital(tagName(one.name)) : one.name)} <span class="muted">${count(one.places)}</span>`)
     .join(', ');
-  const list = (some) => {
-    const pictures = some.map(({ one }) => (one.place ? '' : thumbnail(one, shown)));
-    const lines = some.map(({ one, miles }, i) => (one.place ? thingRow(one, miles) : row(one, pictures[i], null, false, miles)));
-    return `<ul class="places${pictures.some(Boolean) ? ' with-thumbnails' : ''}">\n${lines.join('\n')}\n</ul>`;
-  };
+  const list = (some) =>
+    withPictures(some, some.map(({ one }) => (one.place ? '' : thumbnail(one, shown))), ({ one, miles }, picture) =>
+      one.place ? thingRow(one, picture, miles) : row(one, picture, null, false, miles),
+    );
   const main = `<h1>Search</h1>
 ${searchBox(FIND, query)}
 ${corrected ? `<p>Nothing matches “${escaped(query)}”, so this is for “<b>${escaped(corrected)}</b>”.</p>` : ''}
@@ -386,10 +403,13 @@ export function group(all, bar, url, kind, id, shown) {
     tag: `${many(every.length)} tagged “${tagName(it.name)}”, with what each one is, where, and who looks after it.`,
   }[kind];
   const elsewhere = [
-    it.website && `<a href="${escaped(it.website)}">${escaped(host(it.website))}</a>`,
+    it.website && `${icon(id) || siteIcon('website')}${link(it.website, host(it.website))}`,
     ...(it.identifiers || [])
       .filter(({ scheme }) => scheme.startsWith('GB-')) // the charity and company registers
-      .map(({ scheme, url }) => link(url, scheme === 'GB-COH' ? 'OpenCompanies' : 'OpenCharities')),
+      .map(({ scheme, url }) => {
+        const site = scheme === 'GB-COH' ? 'OpenCompanies' : 'OpenCharities';
+        return siteIcon(site.toLowerCase()) + link(url, site);
+      }),
   ].filter(Boolean);
   const seen = new URLSearchParams({ [kind]: id, ...(part && { [other]: part.id }) });
   const sortForm = `<form class="sort" action="${path}">
@@ -399,17 +419,46 @@ ${part ? `<input type="hidden" name="${other}" value="${part.id}" />` : ''}
 <noscript><button type="submit">Sort</button></noscript>
 </form>
 <script type="module" src="${versioned('/js/sort.js')}"></script>`;
-  const main = `${kind === 'tag' ? breadcrumb([['/tags', 'Tags']]) : kind === 'organisation' ? breadcrumb([['/organisations', 'Organisations']]) : ''}
-<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
-${it.description ? `<p>${escaped(it.description)}</p>` : ''}
-${elsewhere.length ? `<p>${elsewhere.join(' · ')}</p>` : ''}
-<div class="count">
-<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}.${kind === 'tag' ? '' : ` <a href="/places?${escaped(seen)}">See them on the map</a>`}</p>
+  const trail = { organisation: ['/organisations', 'Organisations'], tag: ['/tags', 'Tags'] }[kind];
+  const title = `<h1>${kind === 'organisation' ? icon(id) : ''}${escaped(name)}</h1>
+${it.description ? `<p>${escaped(it.description)}</p>` : ''}`;
+  const onMap = `/places?${escaped(seen)}`;
+  const narrower =
+    parts.length > 1
+      ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}${named.length < parts.length ? '<a href="/organisations">All organisations</a>' : ''}</nav>`
+      : '';
+  const counted = `<div class="count">
+<p>${many(showing.length)}${part ? (kind === 'nation' ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}${kind === 'nation' ? `. <a href="${onMap}">See them on the map</a>` : ''}</p>
 ${showing.length > 1 ? sortForm : ''}
-</div>
-${parts.length > 1 ? `<nav class="choices" aria-label="${kind === 'nation' ? 'Organisations' : 'Nations'}">${choices.join('')}${named.length < parts.length ? '<a href="/organisations">All organisations</a>' : ''}</nav>` : ''}
-${paged([...showing].sort(SORTS[sort][1]), url, shown, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
+</div>`;
+  const list = `${paged([...showing].sort(SORTS[sort][1]), url, shown, kind === 'tag' ? part && 'nation' : part ? 'both' : kind, sort === 'oldest' || sort === 'newest')}
 ${jsonLink(`${path}.json`)}`;
+  // An organisation has a column beside its list, which on a phone goes between its name and the list.
+  const beside = () => {
+    const { width, height } = cropped(showing);
+    return `<aside class="beside">
+<a class="small-map" href="${onMap}">
+<img src="/places.svg?${escaped(seen)}" alt="" width="${width}" height="${height}" />
+<span>See ${showing.length > 1 ? 'them' : 'it'} on the map</span>
+</a>
+${narrower}
+${elsewhere.length ? `<ul class="elsewhere">${elsewhere.map((one) => `<li>${one}</li>`).join('')}</ul>` : ''}
+</aside>`;
+  };
+  const main = `${trail ? breadcrumb([trail]) : ''}
+${
+  kind === 'organisation' && showing.length
+    ? `<div class="with-sidebar">
+<div class="titled">${title}</div>
+${beside()}
+<div class="listed">${counted}
+${list}</div>
+</div>`
+    : `${title}
+${counted}
+${narrower}
+${list}`
+}`;
   return layout({
     title: `${name} - OpenHeritage`,
     description,
