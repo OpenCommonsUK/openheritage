@@ -18,16 +18,12 @@
   opacity: 0.7;
   font-weight: 600;
 }
+/* Plain words, because an outline made it look like a button. */
 .site-title small {
-  display: inline-block;
-  margin-left: 0.25rem;
-  padding: 0.1em 0.5em;
-  border: 1px solid rgb(255 255 255 / 0.6);
-  border-radius: 1em;
-  font-size: 0.75rem;
-  font-weight: 600;
+  margin-left: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 400;
   letter-spacing: 0;
-  vertical-align: 0.15em;
 }
 .header-inner {
   justify-content: space-between;
@@ -514,6 +510,52 @@ h1 .site-icon {
 .facts dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+/* The map beside them, which has no room of its own if there are no scripts to draw it */
+.facts-and-map {
+  display: flex;
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+  margin: 1.5rem 0;
+}
+.facts-and-map .facts {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.place-map {
+  display: none;
+  flex: none;
+  width: 280px;
+}
+@media (scripting: enabled) {
+  .place-map:not([hidden]) {
+    display: block;
+  }
+}
+[data-oc-map] {
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: #f8f4f0; /* the map's own, until it is drawn */
+}
+.place-map p {
+  margin: 0.4rem 0 0;
+}
+.place-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  padding: 0 2px; /* it only just fits on one line */
+  font-size: 10px;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .facts-and-map {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .place-map {
+    width: auto;
+  }
 }
 /* How to contribute */
 .contribute {

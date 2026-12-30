@@ -334,6 +334,21 @@ test('long lists are in pages', async () => {
   );
 });
 
+test('a place without a model has a small map, with a pin only if we know just where it is', async () => {
+  const text = async (path, files = listed) => (await ask(path, files)).text();
+  const known = await text('/place/b-place');
+  assert.match(known, /<div data-oc-map data-lat="53" data-lng="-3" data-zoom="12" role="region" aria-label="[^"]+Bryn Castle">/);
+  assert.match(known, /<script type="module" src="\/v\/[0-9a-f]+\/js\/place-map.js">/);
+  const { features } = listed['places.geojson'];
+  const rough = features.map((f) => ({ ...f, properties: { ...f.properties, location_accuracy: 'approximate' } }));
+  forget();
+  assert.match(
+    await text('/place/b-place', { ...listed, 'places.geojson': { ...listed['places.geojson'], features: rough } }),
+    /data-zoom="11" data-no-pin [^]*only know roughly/,
+  );
+  forget();
+});
+
 test('a place without a model has a page that says so', async () => {
   const text = await (await ask('/place/b-place', listed)).text();
   assert.match(text, /<h1>Bryn Castle<\/h1>[^]*lang="cy">Castell y Brŷn<[^]*doesn't have a 3D model yet/);

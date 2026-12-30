@@ -410,6 +410,19 @@ const images = ({ id, photos }) =>
     creditText: p.creator,
   }));
 
+// A small map of where a place is, which site/public/js/place-map.js draws. Without it there is nothing to see. It has the same
+// attributes as on the other OpenCommons sites, which opencommons.uk/standards describes. A position that is only approximate has no
+// pin, and is seen from further out.
+const MAP_HEAD = `<link rel="preconnect" href="https://maptiles.opencommons.uk" crossorigin />
+<link rel="stylesheet" href="https://opencommons.uk/shared/maplibre-gl.css?v=6.21.0" />
+<script type="module" src="${versioned('/js/place-map.js')}"></script>`;
+const mapOf = ({ name, at: [longitude, latitude], location_accuracy }) => {
+  const rough = location_accuracy === 'approximate';
+  return `<div class="place-map">
+<div data-oc-map data-lat="${latitude}" data-lng="${longitude}" data-zoom="${rough ? 11 : 12}"${rough ? ' data-no-pin' : ''} role="region" aria-label="Map of the area around ${escaped(name)}"></div>${rough ? '\n<p class="muted">We only know roughly where this is.</p>' : ''}
+</div>`;
+};
+
 // A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
 export function facts(all, bar, place, files = '') {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
@@ -441,16 +454,20 @@ export function facts(all, bar, place, files = '') {
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
 ${gallery(place, files)}
-<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map</a></p>
+<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
+<div class="facts-and-map">
 <dl class="facts">
   ${said.map(([name, value]) => `<dt>${name}</dt><dd>${value}</dd>`).join('\n  ')}
 </dl>
+${mapOf(place)}
+</div>
 ${jsonLink(`${path}.json`)}`;
   const [longitude, latitude] = place.at;
   const geo = { latitude, longitude };
   const head =
     about(path, place.name, place.description, `${path}.json`) +
     position(geo) +
+    MAP_HEAD +
     jsonLd({
       '@type': 'LandmarksOrHistoricalBuildings',
       '@id': `${SITE}${path}#place`,
