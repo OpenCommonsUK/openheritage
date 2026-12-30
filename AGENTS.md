@@ -90,7 +90,7 @@ This is for a whole place.
 
    `"total_count": 0` twice means that nobody has it. A `message` means that the search failed, so look at the [issues](https://github.com/OpenCommonsUK/openheritage/issues) and [pull requests](https://github.com/OpenCommonsUK/openheritage/pulls) yourself.
 
-   If somebody has it, choose another, or offer to help in their issue. An open issue labelled [`making`](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3Amaking) holds its place, also if it is labelled `paused`. It is closed after two weeks with no news, so one that is still open counts.
+   If somebody has it, choose another, or offer to help in their issue. An open issue labelled [`making`](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3Amaking) holds its place. It is closed after two weeks with no news, unless a maintainer opened it, so one that is still open counts.
 3. **See that there is enough to draw from.** Look on Wikimedia Commons and Geograph for open photographs that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some.
 4. **Ask the person you work for** if this is the right place, together with [the two questions about what is public](#ask-before-anything-is-public). Wait for the answer before you put anything online.
 5. **Say that you are making it**, if they agreed, by opening an issue for this place only. Then nobody else begins the same one, and [its page](https://openheritage.uk/contribute#making) says that somebody is making it. You don't have to wait for a reply.
@@ -102,7 +102,7 @@ This is for a whole place.
    The dovecote, and the ordinary buildings within 500 metres."
    ```
 
-   Begin the title with "Making" and put the address of the place's page in the body, because that is how the site knows which place it is. The label is added by itself. Without `gh`, use [the form](https://github.com/OpenCommonsUK/openheritage/issues/new?template=making.yml).
+   Begin the title with "Making" and put the address of the place's page in the body, because that is how the site knows which place it is. The labels are added by themselves. Without `gh`, use [the form](https://github.com/OpenCommonsUK/openheritage/issues/new?template=making.yml).
 
    **Give news there at least every two weeks**, in one line, or the issue is closed and somebody else can take the place. You don't have to while you have a pull request open that mentions the issue. If you stop for good, say so and close it.
 

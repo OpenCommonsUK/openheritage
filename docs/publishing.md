@@ -83,9 +83,8 @@ It uses only names and pictures that GitHub shows everyone. The pictures are cop
 
 Whoever makes a place, maintainers too, opens one issue for it with [the form](../../../issues/new?template=making.yml). The [Making workflow](../../../actions/workflows/making.yml) reads those issues whenever one is opened, changed or closed, and once a day. It sends `making.json`, which the place's page and [the page about contributing](https://openheritage.uk/contribute#making) use. [pipeline/making.py](../pipeline/making.py) has the rules:
 
-- **The label `making`** comes from the form. An issue opened without it gets the label if its title begins with "Making" and it is clear which place it is about.
-- **Two weeks with no news** closes it, with a comment that says why. A comment from a person counts as news. So does an open pull request that mentions the issue, from whoever opened it.
-- **The label `paused`** keeps the place with no news, for work that is saved and will be carried on. Only maintainers can add it. Say in the issue what is done and what is left, and take the label off when the work begins again.
+- **The labels `making` and `model`** come from the form. An issue opened without the form gets them if its title begins with "Making" and it is clear which place it is about.
+- **Two weeks with no news** closes it, with a comment that says why. A comment from a person counts as news. So does an open pull request that mentions the issue, from whoever opened it. An issue that a maintainer opened has no time limit, so close it if the place is given up.
 - **Merging** a pull request that says `Closes #` and the issue's number closes it.
 
 Anybody can open an issue, so the site shows only which place it is about, the date and a link. `python3 -m pipeline making` prints the list and changes nothing.

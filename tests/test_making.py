@@ -30,6 +30,7 @@ class GitHub:
                 "labels": labels,
                 "created_at": created,
                 "user": {"login": "maker"},
+                "author_association": "NONE",
             }
             | more
         )
@@ -67,7 +68,7 @@ def pull(state, who="maker", where="OpenCommonsUK/openheritage"):
 
 
 def test_the_list_has_nothing_that_a_stranger_wrote(github):
-    github.add("Making <script> ::error::", FORM.format("https://openheritage.uk/place/merkland-cross"), "making")
+    github.add("Making <script> ::error::", FORM.format("https://openheritage.uk/place/merkland-cross"), "making", "model")
     found = held()
     whole = json.loads(m.published(found))
     assert problems(whole, "published-making") == []
@@ -80,7 +81,6 @@ def test_the_list_has_nothing_that_a_stranger_wrote(github):
             "issue": 1,
             "issue_url": "https://github.com/OpenCommonsUK/openheritage/issues/1",
             "since": "2026-12-29",
-            "paused": False,
         }
     ]
 
@@ -110,12 +110,17 @@ def test_one_opened_without_the_form_is_labelled(github):
     github.add("Merkland Cross: what still looks wrong", "https://openheritage.uk/place/merkland-cross", "model")
     github.add("Making Avebury", pull_request={})
     assert [each["issue"] for each in held()] == [1]
-    assert github.did == [("POST", "issues/1/labels", {"labels": ["making"]})]
+    assert github.did == [("POST", "issues/1/labels", {"labels": ["making", "model"]})]
 
 
 def test_two_weeks_with_no_news_lets_a_place_go(github):
     github.add(
-        "Making Merkland Cross", "", "making", created=OLD, events=[comment(NEW, "Bot"), pull("open", "other"), pull("closed")]
+        "Making Merkland Cross",
+        "",
+        "making",
+        "model",
+        created=OLD,
+        events=[comment(NEW, "Bot"), pull("open", "other"), pull("closed")],
     )
     assert held(send=False) == [] and github.did == []
     assert held() == []
@@ -125,21 +130,27 @@ def test_two_weeks_with_no_news_lets_a_place_go(github):
 
 @pytest.mark.parametrize("event", [comment(NEW), pull("open")])
 def test_news_or_an_open_pull_request_keeps_it(github, event):
-    github.add("Making Merkland Cross", "", "making", created=OLD, events=[comment(OLD), comment(OLD), event])
+    github.add("Making Merkland Cross", "", "making", "model", created=OLD, events=[comment(OLD), comment(OLD), event])
     assert len(held()) == 1 and github.did == []
 
 
 def test_a_pull_request_in_another_repository_does_not(github):
-    github.add("Making Merkland Cross", "", "making", created=OLD, events=[pull("open", where="maker/something")])
+    github.add("Making Merkland Cross", "", "making", "model", created=OLD, events=[pull("open", where="maker/something")])
     assert held() == []
 
 
-def test_one_that_a_maintainer_paused_is_held(github):
-    github.add("Making Merkland Cross", "", "making", "paused", created=OLD)
-    assert [each["paused"] for each in held()] == [True] and github.did == []
+def test_one_that_a_maintainer_opened_is_held(github):
+    github.add("Making Merkland Cross", "", "making", "model", created=OLD, author_association="MEMBER")
+    assert len(held()) == 1 and github.did == []
+
+
+def test_one_with_only_one_of_the_labels_gets_the_other(github):
+    github.add("Making Merkland Cross", "", "making")
+    held()
+    assert github.did == [("POST", "issues/1/labels", {"labels": ["model"]})]
 
 
 def test_the_first_to_say_so_has_the_place(github):
-    github.add("Making Merkland Cross", "", "making")
-    github.add("Making merkland-cross", "", "making")
+    github.add("Making Merkland Cross", "", "making", "model")
+    github.add("Making merkland-cross", "", "making", "model")
     assert [each["issue"] for each in held()] == [1]

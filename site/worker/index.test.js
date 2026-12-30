@@ -1011,10 +1011,10 @@ test('the options in the address of a map make no difference to its page', async
 });
 
 test('a place that somebody is making says so, with a link and nothing from the issue itself', async () => {
-  const one = (id, name, paused) => ({ id, name, paused, issue: 7, issue_url: 'https://github.example/7', since: '2026-12-03' });
+  const one = (id, name) => ({ id, name, issue: 7, issue_url: 'https://github.example/7', since: '2026-12-03' });
   const files = (...making) => ({ ...listed, 'making.json': { making } });
   const text = async (path, from) => (forget(), (await ask(path, from)).text());
-  const making = files(one('b-place', 'Bryn Castle', false), one('gone', 'Gone', false));
+  const making = files(one('b-place', 'Bryn Castle'), one('gone', 'Gone'));
   const page = await text('/place/b-place', making);
   assert.match(page, /Someone is making a 3D model of this place\. <a href="https:\/\/github\.example\/7">/);
   assert.doesNotMatch(page, /Make one/);
@@ -1023,9 +1023,6 @@ test('a place that somebody is making says so, with a link and nothing from the 
   assert.match(contribute, /<a href="\/place\/b-place">Bryn Castle<\/a> <span class="muted">since 3 December<\/span>/);
   assert.doesNotMatch(contribute, /Gone/);
   assert.match(await text('/contribute?place=b-place', making), /Someone is working on it already/);
-  const paused = files(one('b-place', 'Bryn Castle', true));
-  assert.match(await text('/place/b-place', paused), /put it aside for now/);
-  assert.match(await text('/contribute', paused), /<span class="muted">paused</);
   assert.match(await text('/contribute', listed), /Nothing at the moment/); // and so it is before the list has been sent
   assert.match(await text('/contribute?place=b-place', listed), /template=making\.yml&#38;title=Making\+Bryn\+Castle&#38;place=https/);
   const json = await ask('/making.json', making);

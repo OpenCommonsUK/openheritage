@@ -36,14 +36,14 @@ export function contribute(all, bar, url) {
 
   const held = place && all.making.get(place.id);
   if (held)
-    said += `<p>Someone ${held.paused ? 'has begun work on it, and has put it aside for now' : 'is working on it already'}. ${link(held.issue_url, 'Offer to help')}, or choose another place.</p>`;
+    said += `<p>Someone is working on it already. ${link(held.issue_url, 'Offer to help')}, or choose another place.</p>`;
   // The form on GitHub, with the place filled in if one was chosen
   const form = `${GIT}/issues/new?${new URLSearchParams({
     template: 'making.yml',
     ...(place && !held && { title: `Making ${place.name}`, place: `${SITE}/place/${place.id}` }),
   })}`;
   const making = [...all.making.values()].map(
-    (one) => `<li>${link(`/place/${one.id}`, one.name)} <span class="muted">${one.paused ? 'paused' : `since ${day(one.since)}`}</span> ${link(one.issue_url, 'Latest')}</li>`,
+    (one) => `<li>${link(`/place/${one.id}`, one.name)} <span class="muted">since ${day(one.since)}</span> ${link(one.issue_url, 'Latest')}</li>`,
   );
 
   const title = 'Contribute';

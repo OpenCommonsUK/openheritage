@@ -1,7 +1,7 @@
 name: I'm making a place
 description: Tell everyone that you have begun, so that nobody else starts the same one
 title: "Making "
-labels: [making]
+labels: [making, model]
 body:
   - type: markdown
     attributes:

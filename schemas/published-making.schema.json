@@ -56,10 +56,6 @@
             "type": "string",
             "format": "date",
             "description": "When the issue was opened."
-          },
-          "paused": {
-            "type": "boolean",
-            "description": "Whether the work has been put aside for now. The place is still held."
           }
         },
         "required": [
@@ -69,8 +65,7 @@
           "json_url",
           "issue",
           "issue_url",
-          "since",
-          "paused"
+          "since"
         ],
         "additionalProperties": false
       }
