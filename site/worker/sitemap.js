@@ -26,6 +26,7 @@ export const pagesSitemap = ({ places, nations, organisations, tags }) =>
     '/sources',
     '/tags',
     '/organisations',
+    '/nations',
     ...nations.map((n) => `/nation/${n.id}`),
     ...organisations.map((o) => `/organisation/${o.id}`),
     ...tags.map((t) => `/tag/${t.id}`),

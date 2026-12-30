@@ -124,6 +124,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<form action="\/search"/);
   assert.match(text, /<a href="\/nation\/northern-ireland">Northern Ireland<\/a><span class="muted">1 place</);
+  assert.match(text, /<h2>Nations<\/h2>[^]*<a href="\/nations">See all 3<span class="visually-hidden"> nations and islands<\/span><\/a>/);
   assert.match(text, /<h2>Organisations<\/h2>[^]*<a href="\/organisations">See all 2<span class="visually-hidden"> organisations<\/span><\/a>/);
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
@@ -368,6 +369,18 @@ test('each nation and organisation lists its places, and can be narrowed down by
   for (const path of ['/nation/france', '/organisation/nobody', '/nation/france.json', '/nation', '/elsewhere'])
     assert.equal((await ask(path, listed)).status, 404);
   assert.equal((await ask('/nation/wales/?page=2', listed)).headers.get('location'), '/nation/wales?page=2');
+});
+
+test('the islands that are not in the UK are on the page of nations, and not on the front page', async () => {
+  const [one, ...rest] = listed['places.geojson'].features;
+  const files = { ...listed, 'places.geojson': { ...listed['places.geojson'], features: [{ ...one, properties: { ...one.properties, country: 'Isle of Man' } }, ...rest] } };
+  const text = async (path) => (await ask(path, files)).text();
+  assert.doesNotMatch(await text('/'), /\/nation\/isle-of-man/);
+  const nations = await text('/nations');
+  assert.match(nations, /<h1>Nations and islands<\/h1>[^]*<h2>United Kingdom<\/h2>[^]*\/nation\/wales[^]*<h2>Isle of Man and Channel Islands<\/h2>[^]*<a href="\/nation\/isle-of-man">Isle of Man<\/a><span class="muted">1 place</);
+  assert.match(await text('/nation/isle-of-man'), /<a href="\/nations">Nations and islands<\/a>[^]*<h1>Isle of Man<\/h1>/);
+  forget();
+  assert.doesNotMatch(await (await ask('/nations', listed)).text(), /Channel Islands<\/h2>/);
 });
 
 test('the places of a nation or an organisation can be sorted, and the choice is in the address', async () => {
@@ -622,6 +635,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/nation/england',
     '/nation/northern-ireland',
     '/nation/wales',
+    '/nations',
     '/organisation/a-trust',
     '/organisation/b-trust',
     '/organisations',
