@@ -23,7 +23,7 @@
       }
     },
     "photos": ["commons-140008067", "commons-164790522", "commons-164790572", "commons-102966284"],
-    "view": {"center": [-3.24600653, 50.67547732], "zoom": 19.7, "pitch": 60, "bearing": 194}
+    "view": {"center": [-3.24600653, 50.67547732], "zoom": 19.3, "pitch": 56, "bearing": 20}
   },
   "model": {"file": "connaught-gardens-walls.scad", "turn": 13.7}
 }

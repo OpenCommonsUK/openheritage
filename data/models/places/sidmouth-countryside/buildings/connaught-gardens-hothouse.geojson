@@ -16,7 +16,7 @@
       "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The two ends, the back and what grows inside. The front is from a photograph"}
     },
     "photos": ["commons-55086995"],
-    "view": {"center": [-3.2450685, 50.67576179], "zoom": 19.8, "pitch": 62, "bearing": 40}
+    "view": {"center": [-3.2450685, 50.67576179], "zoom": 19.8, "pitch": 60, "bearing": 300}
   },
   "model": {"file": "connaught-gardens-hothouse.scad", "turn": 14}
 }

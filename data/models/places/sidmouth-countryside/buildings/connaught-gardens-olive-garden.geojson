@@ -19,7 +19,7 @@
       "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How many benches and pots there are. The rest is from photographs"}
     },
     "photos": ["commons-164534047", "commons-164534052", "commons-137168584", "commons-13859302"],
-    "view": {"center": [-3.2452365, 50.67594843], "zoom": 20, "pitch": 60, "bearing": 20}
+    "view": {"center": [-3.2452365, 50.67594843], "zoom": 20, "pitch": 56, "bearing": 290}
   },
   "model": {"file": "connaught-gardens-olive-garden.scad", "turn": 20, "holds_ground": true}
 }

@@ -24,7 +24,7 @@
       }
     },
     "photos": ["commons-164534045", "commons-102966284", "commons-164790522", "commons-191411076"],
-    "view": {"center": [-3.24617171, 50.67570082], "zoom": 19.3, "pitch": 60, "bearing": 284}
+    "view": {"center": [-3.24617171, 50.67570082], "zoom": 19.2, "pitch": 58, "bearing": 200}
   },
   "model": {"file": "connaught-gardens-shelters.scad", "turn": 13.7}
 }
