@@ -1,4 +1,5 @@
 // Every place and organisation, from the lists that the pipeline publishes.
+import { onMapOf } from '../public/js/guide.js';
 import { tagId } from '../public/js/tags.js';
 
 export const PAGE = 100; // places in one page of a list
@@ -14,6 +15,8 @@ export const forget = () => (kept = null); // for the tests
 // Some places are only drawn in the model of another, which their `model_in` says, and the rest that are modelled have their own.
 export const hasOwn = (place) => place.modelled && !place.model_in;
 export const drawn = new WeakMap(); // what the first kind are there, with what is searched for
+// The bigger place that each one is drawn in or part of, for those that have one, and how to say so round a link to it.
+export const belongs = new WeakMap();
 export const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
 
 // Nothing if the lists haven't been published.
@@ -40,6 +43,10 @@ export async function lists(env) {
     }))
     .sort((a, b) => byName(a.name, b.name));
   const byId = new Map(places.map((p) => [p.id, p]));
+  for (const p of places) {
+    const [on, whole] = [p.model_in?.place, p.part_of].map((id) => byId.get(id));
+    if (on || whole) belongs.set(p, on ? { place: on, words: onMapOf(on.name) } : { place: whole, words: ['Part of ', whole.name, ''] });
+  }
   const elsewhere = new Map(places.filter((p) => p.model_in).map((p) => [`${p.model_in.place}/${p.model_in.thing}`, p]));
   const things = Object.entries(inside || {}).flatMap(([id, some]) => {
     const place = byId.get(id); // one with no page of its own yet has nothing to open

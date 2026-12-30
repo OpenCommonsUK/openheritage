@@ -62,3 +62,7 @@ export function links(all, now, kind) {
     }));
   return { tabs, kinds: now.things && kinds.length > 1 ? kinds.map((p) => ({ name: p.name, to: p, on: p === now })) : [] };
 }
+
+// What is said of a place that is drawn in the model of another, which it needn't be part of: "On the Conwy Castle map", in three
+// pieces, because the name in the middle is a link to that one.
+export const onMapOf = (name) => ['On the ', name.replace(/^The /, ''), ' map'];

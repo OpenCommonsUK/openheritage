@@ -218,7 +218,7 @@ test('a search finds what is inside places, by its own words and with those of i
   assert.equal(things[0].url, 'https://openheritage.uk/place/a-place/walk/the-lake');
   assert.equal(things[0].place.name, "Saint Mary's <Abbey>");
   const text = await (await ask('/search?q=hall', searched)).text();
-  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p class="muted said"><span>In [^]*?<\/p><p>Demolished in 1938. Big.<\/p>/);
+  assert.match(text, /<a href="\/place\/a-place\/former-hall" data-no-prefetch>Old Hall<\/a><\/b><p class="muted said"><span>On the <a [^]*?<\/a> map<\/span><\/p><p>Demolished in 1938. Big.<\/p>/);
   assert.match(text, /1 thing inside places found/);
   assert.doesNotMatch(text, /class="narrow"/); // there is only one kind
   forget();
@@ -735,7 +735,7 @@ test('a place that is drawn in the model of another opens there, at its own addr
   assert.match(text, /^title Abbey Mill - OpenHeritage$/m);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/c-place"/);
   assert.match(text, /href="\/place\/c-place.json" title="JSON"/);
-  assert.match(text, /^#detail .*Back to A Place.*<h1>Abbey Mill<\/h1>.*Part of the <a href="\/place\/a-place">A Place<\/a> map\..*b-trust/m);
+  assert.match(text, /^#detail .*Back to A Place.*<h1>Abbey Mill<\/h1>.*On the <a href="\/place\/a-place">A Place<\/a> map<\/p>.*b-trust/m);
   assert.doesNotMatch(text, /openheritage.uk\/place\/a-place\/the-barn"/);
 
   // there is one page about it, and links go straight to it
@@ -754,6 +754,21 @@ test('a place that is drawn in the model of another opens there, at its own addr
   assert.deepEqual([ids(results), ids(things ?? [])], [['c-place'], []]);
   assert.deepEqual([results[0].has_model, results[0].model_in.place], [true, 'a-place']);
   assert.match(await (await ask('/places.csv', files)).text(), /^c-place,.*,yes,a-place,/m);
+
+  // every list says whose map it is on, and links to that
+  for (const [path, end] of [['/', '\\.'], ['/search?q=mill', ''], ['/nation/northern-ireland', '']])
+    assert.match(
+      await (await ask(path, files)).text(),
+      new RegExp(`Abbey Mill.*On the <a href="/place/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;</a> map${end}`),
+      path,
+    );
+  assert.match(await (await ask('/places', files)).text(), /On the <a href="\/place\/a-place" data-whole="a-place">/);
+
+  // a place that is only part of another says that instead
+  forget();
+  const part = structuredClone(listed);
+  part['places.geojson'].features[2].properties.part_of = 'b-place';
+  assert.match(await (await ask('/search?q=mill', part)).text(), /Part of <a href="\/place\/b-place">Bryn Castle<\/a></);
 
   // until the model it is in has been published, it has a page like any other place
   forget();

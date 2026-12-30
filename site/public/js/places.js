@@ -289,7 +289,8 @@ function fill() {
       remember();
       goTo(bounds() || country());
     });
-    for (const a of document.querySelectorAll('#every [data-place]')) a.onclick = (e) => follow(e, a.dataset.place);
+    for (const a of document.querySelectorAll('#every [data-place], #every [data-whole]'))
+      a.onclick = (e) => follow(e, a.dataset.place || a.dataset.whole);
   })().catch((error) => {
     filling = null;
     throw error;
