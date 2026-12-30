@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle-paving",
+  "geometry": {"type": "Point", "coordinates": [-3.19932211, 55.94859527]},
+  "properties": {
+    "name": "Roads and courts of the castle",
+    "ele": 120,
+    "how": "The heights are from the [laser survey](scottish-lidar). The setts are drawn from photographs of [the way up to Foog’s Gate](commons-104711853) and [the Half Moon Battery](commons-149500668), and the flagstones from [Crown Square](commons-73229765).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The middle of each road and its surface are from OpenStreetMap, and their edges are a guess"
+      },
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "highway": "pedestrian"
+  },
+  "model": {"file": "castle-paving.scad", "turn": 0, "lies_on_ground": true}
+}

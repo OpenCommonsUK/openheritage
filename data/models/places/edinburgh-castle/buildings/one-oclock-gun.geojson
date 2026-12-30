@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "one-oclock-gun",
+  "geometry": {"type": "Point", "coordinates": [-3.20088824, 55.94916587]},
+  "properties": {
+    "name": "One O'Clock Gun",
+    "group": "Buildings",
+    "osm": "n505014479",
+    "historic": "cannon",
+    "ele": 119.95,
+    "how": "The gun is drawn from [a photograph of one side](commons-134252274), at the usual size of the 105 mm light gun.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The side that the photograph does not show. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["hes-castle", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-defences"], "others": [{"value": "2011", "sources": ["hes-castle"]}]}
+    },
+    "description": "A gun has been fired here at one o'clock since 1861, so that ships at Leith and in the Firth of Forth could set their clocks. It is fired every day but Sundays, Good Friday and Christmas Day. The gun of today is a 105 mm field gun.",
+    "start_date": "2001",
+    "photos": ["commons-134252274"],
+    "view": {"center": [-3.2008891, 55.9491657], "zoom": 20.5, "pitch": 62, "bearing": -52}
+  },
+  "model": {"file": "one-oclock-gun.scad", "turn": -37}
+}

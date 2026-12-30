@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "royal-scots-museum",
+  "geometry": {"type": "Point", "coordinates": [-3.20043045, 55.94818915]},
+  "properties": {
+    "name": "Royal Scots Museum",
+    "group": "Buildings",
+    "osm": "w446654897",
+    "wikidata": "Q50810299",
+    "building": "museum",
+    "ele": 125,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). No open photograph shows the building, so its windows and doors are guesses.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "All the windows and doors"},
+      "description": {"basis": "recorded", "sources": ["hes-military-prison", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-military-prison"]}
+    },
+    "description": "The museum of the Royal Scots, raised in 1633 and once the oldest infantry regiment of the line in the British army. It is in a drill hall of the early 1900s.",
+    "start_date": "190X~",
+    "listing": ["HES SM90130"],
+    "view": {"center": [-3.2003984, 55.9482416], "zoom": 18.8, "pitch": 62, "bearing": 180}
+  },
+  "model": {"file": "royal-scots-museum.scad", "turn": 5.4}
+}

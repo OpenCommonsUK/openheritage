@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cart-sheds",
+  "geometry": {"type": "Point", "coordinates": [-3.20113033, 55.94907186]},
+  "properties": {
+    "name": "Mills Mount Cart Shed",
+    "group": "Buildings",
+    "osm": "w41299978;w41299980",
+    "building": "yes",
+    "ele": 120.3,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). No open photograph shows the building well, so its windows and doors are guesses.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "All the windows and doors"},
+      "description": {"basis": "recorded", "sources": ["hes-castle"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "description": "Built in 1746, after the last Jacobite rising, to serve the large garrison that was here.",
+    "start_date": "1746",
+    "listing": ["HES SM90130"]
+  },
+  "model": {"file": "cart-sheds.scad", "turn": 45}
+}

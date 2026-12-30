@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "72nd-highlanders",
+  "geometry": {"type": "Point", "coordinates": [-3.19813058, 55.94884945]},
+  "properties": {
+    "name": "72nd Highlanders memorial",
+    "group": "Buildings",
+    "osm": "n5337269693",
+    "listing": ["HES LB48237"],
+    "wikidata": "Q77776441",
+    "historic": "memorial",
+    "ele": 107.8,
+    "how": "The height is from the [laser survey](scottish-lidar), and the shape from its description in the [official list](historic-environment-scotland-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The mouldings of the base"},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A pink granite obelisk to the men of the regiment who died in Afghanistan in 1878 to 1880.",
+    "start_date": "1882/1883",
+    "architect": "MacDonald, Field and Company"
+  },
+  "model": {"file": "72nd-highlanders.scad", "turn": 6}
+}

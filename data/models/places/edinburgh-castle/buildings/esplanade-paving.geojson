@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "esplanade-paving",
+  "geometry": {"type": "Point", "coordinates": [-3.19740389, 55.94870376]},
+  "properties": {
+    "name": "Surface of the Esplanade",
+    "ele": 112,
+    "how": "The heights are from the [laser survey](scottish-lidar), and the tarmac is from [a photograph from the far end](commons-112022146).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The middle of each road and its surface are from OpenStreetMap, and their edges are a guess"
+      },
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "highway": "pedestrian"
+  },
+  "model": {"file": "esplanade-paving.scad", "turn": 0, "lies_on_ground": true}
+}

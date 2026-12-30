@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castlehill-paving",
+  "geometry": {"type": "Point", "coordinates": [-3.1957327, 55.94903445]},
+  "properties": {
+    "name": "Surface of Castlehill",
+    "ele": 100,
+    "how": "The heights are from the [laser survey](scottish-lidar). The setts and flagstones are drawn from [a photograph of the street](commons-130356979).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The middle of each road and its surface are from OpenStreetMap, and their edges are a guess"
+      },
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "highway": "pedestrian"
+  },
+  "model": {"file": "castlehill-paving.scad", "turn": 0, "lies_on_ground": true}
+}

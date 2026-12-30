@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ramsay-garden",
+  "geometry": {"type": "Point", "coordinates": [-3.19658877, 55.94927324]},
+  "properties": {
+    "name": "Ramsay Garden",
+    "group": "Buildings",
+    "osm": "w43013024;w43013026;w290611930;w1391247749;w1391247750;w1391247751;w1391247752;w1391247755;w287910015;w287910016",
+    "listing": ["HES LB29593", "HES LB29594", "HES LB29595", "HES LB48247"],
+    "building": "apartments",
+    "ele": 90,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The side towards the lane is drawn from [a photograph in the lane](commons-93288305), the round tower from [one of the corner by the Esplanade](commons-4178248), and the white front from [one of the monument that stands before it](commons-73753938).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The north side, towards the gardens. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "The poet Allan Ramsay built an eight-sided house here about 1734. Professor Patrick Geddes bought it in 1890 and built the red and white flats round it partly as rooms for students of the university.",
+    "start_date": "1733/1894",
+    "architect": "Stewart Henbest Capper; Sydney Mitchell and Wilson",
+    "photos": ["commons-93288305", "commons-4178248"]
+  },
+  "model": {
+    "file": "ramsay-garden.scad",
+    "turn": 26,
+    "parts": [
+      {"id": "geddes", "name": "Houses of the 1890s"},
+      {"id": "lodge", "name": "Ramsay Lodge"},
+      {"id": "terrace", "name": "Nos 1 to 3 and Ramsay Street"}
+    ]
+  }
+}

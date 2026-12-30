@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "colonel-mackenzie",
+  "geometry": {"type": "Point", "coordinates": [-3.19739636, 55.94892666]},
+  "properties": {
+    "name": "Colonel Mackenzie's memorial",
+    "group": "Buildings",
+    "osm": "n5337269697",
+    "listing": ["HES LB48257"],
+    "wikidata": "Q17795478",
+    "historic": "memorial",
+    "ele": 105.2,
+    "how": "The height is from the [laser survey](scottish-lidar). The cross and its rough base are drawn from [a photograph of its front](commons-73770351).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The back and the carving, which is left out. The rest is from [a photograph](commons-73770351)",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A cross on a heap of rough stones for Colonel Kenneth Mackenzie, who served in the army for 42 years, in the Crimea, India and China. Sir John Steell designed it.",
+    "start_date": "1875",
+    "architect": "John Steell",
+    "photos": ["commons-73770351"]
+  },
+  "model": {"file": "colonel-mackenzie.scad", "turn": 6}
+}

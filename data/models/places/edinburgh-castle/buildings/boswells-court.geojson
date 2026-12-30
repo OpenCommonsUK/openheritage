@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "boswells-court",
+  "geometry": {"type": "Point", "coordinates": [-3.19562876, 55.94877938]},
+  "properties": {
+    "name": "Boswell’s Court",
+    "group": "Buildings",
+    "osm": "w42997991;w279449795;w288701490",
+    "listing": ["HES LB28489"],
+    "building": "yes",
+    "ele": 98,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The front is drawn from [a photograph from across the street](commons-130356979).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The sides and the back. The front is from [a photograph](commons-130356979)", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A tall house of about 1600, built for Thomas Lowthian, whose initials are over a door in the close beside it. The Church of Scotland had it altered in 1895 for its yearly assembly. The Witchery restaurant is on the ground floor.",
+    "start_date": "1600~",
+    "photos": ["commons-130356979"]
+  },
+  "model": {"file": "boswells-court.scad", "turn": 10.5, "parts": [{"id": "house", "name": "House"}]}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "camera-obscura",
+  "geometry": {"type": "Point", "coordinates": [-3.19561705, 55.94891876]},
+  "properties": {
+    "name": "Camera Obscura",
+    "group": "Buildings",
+    "osm": "w288667736",
+    "listing": ["HES LB28488"],
+    "building": "yes",
+    "ele": 98.5,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The tower and its white dome are drawn from [a photograph from the castle side](commons-73772294) and [one from down the street](commons-27383837).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The windows of the back. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A lens and a mirror in the little dome throw a moving picture of the city on to a table below. Maria Short opened it in 1853, on top of a house of the 1600s. Patrick Geddes bought it in 1892 and made it a museum about the city and the world, the Outlook Tower.",
+    "wikidata": "Q4211494",
+    "start_date": "16XX/1853",
+    "photos": ["commons-73772294", "commons-27383837"]
+  },
+  "model": {"file": "camera-obscura.scad", "turn": 0}
+}

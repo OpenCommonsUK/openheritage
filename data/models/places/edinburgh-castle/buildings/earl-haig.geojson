@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "earl-haig",
+  "geometry": {"type": "Point", "coordinates": [-3.20175206, 55.94887891]},
+  "properties": {
+    "name": "Statue of Earl Haig",
+    "group": "Buildings",
+    "osm": "n4437637818",
+    "listing": ["HES LB27860"],
+    "wikidata": "Q17813234",
+    "historic": "memorial",
+    "ele": 115.3,
+    "how": "The height is from the [laser survey](scottish-lidar). The horse, the rider and the rough plinth are drawn from [a photograph of one side](commons-56226460).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The side that the photograph does not show. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "Field Marshal Haig on horseback, at one and a half times life size. Sir Dhunjibhoy Bomanji of Bombay gave this statue to the city. It stood on the Esplanade from 1923 until 2011, when it was moved during works for the Tattoo.",
+    "start_date": "1923",
+    "architect": "George Edward Wade",
+    "photos": ["commons-56226460"]
+  },
+  "model": {"file": "earl-haig.scad", "turn": 0}
+}

@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sentry-box",
+  "geometry": {"type": "Point", "coordinates": [-3.20092667, 55.94921761]},
+  "properties": {
+    "name": "Sentry box",
+    "group": "Buildings",
+    "osm": "w258095237",
+    "building": "yes",
+    "ele": 119.9,
+    "how": "It stands where the [laser survey](scottish-lidar) has it, and is drawn from [a photograph with the gun in front](commons-134252274).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Its size"},
+      "description": {"basis": "recorded", "sources": ["hes-defences"]}
+    },
+    "description": "A shelter for a soldier on guard, with a small dome.",
+    "view": {"center": [-3.2009581, 55.9491755], "zoom": 19.8, "pitch": 62, "bearing": -52}
+  },
+  "model": {"file": "sentry-box.scad", "turn": 0}
+}

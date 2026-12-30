@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "governors-house",
+  "geometry": {"type": "Point", "coordinates": [-3.20111642, 55.94862274]},
+  "properties": {
+    "name": "Governor's House",
+    "group": "Buildings",
+    "osm": "w41299983",
+    "building": "house",
+    "ele": 116.5,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). No open photograph shows it from close by, so many of the windows and doors are guesses. What it is like is from [its history](hes-governors-house).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The windows of the back and sides"},
+      "description": {"basis": "recorded", "sources": ["hes-governors-house"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-governors-house"]},
+      "architect": {"basis": "recorded", "sources": ["hes-governors-house"]}
+    },
+    "description": "Three houses in one, finished in 1742: the governor's in the middle, with the master gunner's and the storekeeper's on either side. The wings were made one storey higher later in the century. It is now the officers' mess.",
+    "start_date": "1740/1742",
+    "architect": "Dugal Campbell",
+    "listing": ["HES SM90130"],
+    "view": {"center": [-3.20112, 55.9486242], "zoom": 18.2, "pitch": 62, "bearing": -90}
+  },
+  "model": {"file": "governors-house.scad", "turn": -65}
+}

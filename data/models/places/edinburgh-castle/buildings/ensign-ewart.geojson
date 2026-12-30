@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ensign-ewart",
+  "geometry": {"type": "Point", "coordinates": [-3.19800991, 55.94888297]},
+  "properties": {
+    "name": "Ensign Ewart's tomb",
+    "group": "Buildings",
+    "osm": "n5337269694",
+    "historic": "tomb",
+    "ele": 107.4,
+    "how": "The place and size are from [OpenStreetMap](openstreetmap) and the [laser survey](scottish-lidar).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Its shape, which is a plain block"},
+      "description": {"basis": "recorded", "sources": ["hes-castle", "wikipedia"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-castle"]},
+      "architect": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "description": "The grave of Charles Ewart of the Royal Scots Greys, who captured the eagle of a French regiment at the Battle of Waterloo. He died near Manchester in 1846. His regiment brought him here in 1938, under a block of Swedish granite.",
+    "start_date": "1938",
+    "architect": "William Kininmonth"
+  },
+  "model": {"file": "ensign-ewart.scad", "turn": 6}
+}

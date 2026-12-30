@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "esplanade-slope",
+  "keeps_trees": true,
+  "drawn_as_in": "2016",
+  "how": "The grass between the Esplanade and Johnston Terrace is green in [a view from the south-east](commons-122651589) and [one from the Grassmarket](commons-133277469). In the satellite pictures, which look straight down at a steep slope in full sun, it is nearly white.",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["scottish-lidar"], "note": "The top and foot of the slope"},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.19917536, 55.94821426], [-3.19909339, 55.94827385], [-3.19895436, 55.94822695], [-3.19883551, 55.94824486],
+            [-3.19839507, 55.94828454], [-3.19833292, 55.94832064], [-3.19811897, 55.94835054], [-3.19650821, 55.94857495], [-3.1962675, 55.94837482],
+            [-3.19690216, 55.94825555], [-3.19750449, 55.94813336], [-3.19797905, 55.94797631], [-3.1982968, 55.94789234], [-3.19858738, 55.94779802],
+            [-3.19886127, 55.94780496], [-3.19901763, 55.94790848], [-3.19913722, 55.94807255], [-3.19917536, 55.94821426]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.19915008, 55.94821058], [-3.19908744, 55.94825612], [-3.19895799, 55.94821245], [-3.19883048, 55.94823166],
+            [-3.19838336, 55.94827195], [-3.19832044, 55.9483085], [-3.19811316, 55.94833747], [-3.19651872, 55.9485596], [-3.19630507, 55.94838197],
+            [-3.19691006, 55.94826828], [-3.19751476, 55.9481456], [-3.19799029, 55.94798824], [-3.19830795, 55.94790429], [-3.19859332, 55.94781166],
+            [-3.19884972, 55.94781816], [-3.19899685, 55.94791556], [-3.1991139, 55.94807616], [-3.19915008, 55.94821058]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    }
+  ]
+}
