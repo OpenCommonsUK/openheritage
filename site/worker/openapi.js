@@ -206,8 +206,8 @@ const made = () => ({
       `Castles, historic houses, gardens, churches and coast: where each one is, how old it is and who looks after it. ` +
       `Some also have a 3D model, with files about their buildings, gardens, trees and walks.\n\n` +
       `There is no key and nothing to sign up for, and every answer can be read from any website. Most pages have their ` +
-      `data at the same address with \`.json\` added. New fields may be added, but existing ones keep their names and ` +
-      `meaning. Credit it with the words in \`attribution\`.`,
+      `data at the same address with \`.json\` added. The site is in beta, so addresses and data formats ` +
+      `might change slightly. Credit it with the words in \`attribution\`.`,
     license: { name: 'Open Database License 1.0', url: 'https://opendatacommons.org/licenses/odbl/1-0/' },
   },
   externalDocs: { description: 'Guide to the data', url: `${SITE}/data` },

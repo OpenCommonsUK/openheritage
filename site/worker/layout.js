@@ -68,6 +68,7 @@ export const searchBox = (label, value = '') =>
 // the top. `results` is how many places a search found, and `status` the page's own if it isn't 200, which fivebar counts.
 export const layout = ({ title, description, head = '', bar, main, home, ownSearch = home, results, status }) => {
   const mark = 'Open<span>Heritage</span>';
+  const BETA = '<small>Beta</small>';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -90,7 +91,7 @@ ${head}
 ${bar}
 <header>
   <div class="header-inner">
-    ${home ? `<h1 class="site-title">${mark}</h1>` : `<p class="site-title"><a href="/">${mark}</a></p>`}
+    ${home ? `<h1 class="site-title">${mark} ${BETA}</h1>` : `<p class="site-title"><a href="/">${mark}</a> ${BETA}</p>`}
     ${ownSearch ? '' : searchBox('Search places')}
   </div>
 </header>
