@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "canna-house",
+  "geometry": {"type": "Point", "coordinates": [-6.49719939, 57.05977258]},
+  "properties": {
+    "name": "Canna House",
+    "group": "Buildings",
+    "osm": "w96143058",
+    "wikidata": "Q17829515",
+    "listing": ["HES LB14128"],
+    "building": "house",
+    "start_date": "186X",
+    "description": "The house of the people who owned Canna, built in the 1860s. John Lorne Campbell, who collected Gaelic songs and stories, bought the island in 1938 and lived here with the musician Margaret Fay Shaw. They gave Canna, and the house with its library, to the National Trust for Scotland in 1981.",
+    "how": "The walls, roofs and chimneys are measured from the laser survey. The windows, the porch and the black stone are drawn from photographs of the [front](commons-144416787), the [front and the billiard room](commons-155247182) and the [south-west side](commons-144416854). We have none of the back, so its windows are made up.",
+    "photos": ["commons-144416787", "commons-155247182", "commons-144416854"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The windows at the back, which no photograph shows"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "nts-canna"]}
+    },
+    "ele": 11.0,
+    "view": {"center": [-6.49719939, 57.05977258], "zoom": 18.4, "pitch": 64, "bearing": 322}
+  },
+  "model": {"file": "canna-house.scad", "turn": -56}
+}

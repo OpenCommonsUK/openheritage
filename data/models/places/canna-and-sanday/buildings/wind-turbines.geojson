@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wind-turbines",
+  "geometry": {"type": "Point", "coordinates": [-6.4936958, 57.05074224]},
+  "properties": {
+    "name": "Wind turbines",
+    "osm": "n13743177339;n13743177340;n13743177341;n13743177342;n13743177343;n13743177344",
+    "man_made": "wind_turbine",
+    "description": "Six small wind turbines on the hill of Sanday, which make electricity for the islands.",
+    "how": "Where the six stand and how high they are is measured from the laser survey. No open photograph shows them, so the blades and the cabinets are what is usual for turbines of this size.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "typical", "note": "The width of the masts"},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "typical", "note": "The blades, and which way they face"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 13
+  },
+  "model": {"file": "wind-turbines.scad", "turn": 0}
+}

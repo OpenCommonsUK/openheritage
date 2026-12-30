@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "canna-pier",
+  "geometry": {"type": "Point", "coordinates": [-6.49095725, 57.05634525]},
+  "properties": {
+    "name": "Canna Pier",
+    "group": "Buildings",
+    "osm": "n21071771;w206996553;w206996525",
+    "building": "transportation",
+    "description": "Where the ferry from Mallaig ties up. The white hut nearest the slope has the waiting room. Crews of visiting boats have painted the names of their boats on the rock behind for many years.",
+    "how": "The three buildings are measured from the laser survey, and drawn from photographs of [the waiting room and the shed](commons-13012712) and [the harbour office](commons-144416977). The rock behind them is measured too, but its cracks are made up, and the painted names on [it](commons-150411835) are only white marks here.",
+    "photos": ["commons-13012712", "commons-150411835"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sides that face the rock"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "ele": 3.6,
+    "view": {"center": [-6.49095725, 57.05634525], "zoom": 18, "pitch": 62, "bearing": 60}
+  },
+  "model": {"file": "canna-pier.scad", "turn": -71.1}
+}

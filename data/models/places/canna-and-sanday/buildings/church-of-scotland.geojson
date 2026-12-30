@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church-of-scotland",
+  "geometry": {"type": "Point", "coordinates": [-6.49350323, 57.05869574]},
+  "properties": {
+    "name": "Church of Scotland, Canna",
+    "group": "Buildings",
+    "osm": "w206996526",
+    "wikidata": "Q17829526",
+    "listing": ["HES LB14131"],
+    "building": "church",
+    "start_date": "1914",
+    "architect": "P. MacGregor Chalmers",
+    "description": "A tiny church of rough stone with a tall round tower, like those that stand beside the old monasteries of Ireland. People call it the Rocket Church. Peter MacGregor Chalmers designed it, and it was built from 1912 to 1914. The iron gate, with its cross, birds and fish, looks over the harbour.",
+    "how": "The walls, the roof and the tower are measured from the laser survey. The openings, the lean of the walls and the stone are drawn from photographs of the [west end](commons-196094984), the [north and east sides](commons-131507960) and the [gate](commons-144416696). The survey is hidden by bushes round the churchyard, so where the gate, the cross and the tomb stand is a guess, and so is the south side, which follows the official list.",
+    "photos": ["commons-196094984", "commons-131507960", "commons-4588111", "commons-196094987", "commons-144416696", "commons-155246960"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "historic-environment-scotland-list"],
+        "note": "The south side, and where the gate, the cross and the tomb stand"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikimedia-commons"]}
+    },
+    "ele": 8.7,
+    "view": {"center": [-6.49350323, 57.05869574], "zoom": 18.8, "pitch": 64, "bearing": 62}
+  },
+  "model": {"file": "church-of-scotland.scad", "turn": 22.5}
+}

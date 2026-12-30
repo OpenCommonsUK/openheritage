@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sculptured-cross",
+  "geometry": {"type": "Point", "coordinates": [-6.50509327, 57.05957921]},
+  "properties": {
+    "name": "Sculptured Cross",
+    "group": "Buildings",
+    "osm": "n12966834953",
+    "historic": "wayside_cross",
+    "start_date": "[0700..0900]",
+    "description": "A carved cross from the early Middle Ages, about two metres high, which has lost one arm. It stands in the field where the old village of A' Chill was. Look for the animals on the shaft.",
+    "how": "Where it stands and its height come from the laser survey. Which way it faces is from the hills behind it in its photographs. Its outline is traced from photographs of [the whole cross](commons-148658000) and [its shaft](commons-13983554). The carving is much simpler than the real thing, and where the fence stands is a guess.",
+    "photos": ["commons-148658000", "commons-13983554", "commons-148657998"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The carving, and the line of the fence"},
+      "start_date": {"basis": "recorded", "sources": ["canmore"]},
+      "description": {"basis": "recorded", "sources": ["canmore", "wikimedia-commons"]}
+    },
+    "ele": 20.25,
+    "view": {"center": [-6.50509327, 57.05957921], "zoom": 20.4, "pitch": 60, "bearing": 240}
+  },
+  "model": {"file": "sculptured-cross.scad", "turn": 108}
+}
