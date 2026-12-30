@@ -716,6 +716,28 @@ dd {
   line-height: 1.4;
   color: var(--color-text);
 }
+.maplibregl-popup-content b {
+  display: block;
+  margin-right: 20px; /* clear of the X */
+}
+.maplibregl-popup-close-button {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--color-muted);
+}
+.maplibregl-popup-close-button:hover {
+  background: none;
+  color: var(--color-text);
+}
+@media (pointer: coarse) {
+  .maplibregl-popup-close-button {
+    width: 40px;
+    height: 40px;
+  }
+}
 .maplibregl-popup-content p {
   margin: 4px 0 0;
 }
