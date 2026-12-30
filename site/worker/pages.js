@@ -7,7 +7,7 @@ import { PAGE, belongs, byName, idFrom, inNation, listed, lookedAfterBy, near, o
 import { LOGOS } from './logos.js';
 import { search } from './search.js';
 import { cropped } from './small-map.js';
-import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
+import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox, shared } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -401,6 +401,8 @@ export function group(all, bar, url, kind, id, shown) {
     .filter((o) => o.places.length)
     .sort((a, b) => b.places.length - a.places.length);
   const part = parts.find((o) => o.id === url.searchParams.get(other)); // anything else in the address is taken no notice of
+  // For links to this page: the first place with a model, or else with a photograph
+  const pictured = [...every].sort((a, b) => b.modelled - a.modelled).map((p) => [p.id, p.name]);
   const path = `/${kind}/${id}`;
   const showing = part?.places || every;
   const offered = { oldest: 'period', newest: 'period', '3d': 'modelled' }; // only where a place here has one
@@ -484,7 +486,7 @@ ${list}`
   return layout({
     title: `${name} - OpenHeritage`,
     description,
-    head: about(path, name, description, `${path}.json`),
+    head: about(path, name, description, `${path}.json`, shared(all, shown?.files, ...pictured)),
     bar,
     main,
   });
@@ -621,7 +623,7 @@ ${jsonLink(`${path}.json`)}`;
   const [longitude, latitude] = place.at;
   const geo = { latitude, longitude };
   const head =
-    about(path, place.name, place.description, `${path}.json`) +
+    about(path, place.name, place.description, `${path}.json`, shared(all, files, [place.id, place.name])) +
     position(geo) +
     MAP_HEAD +
     jsonLd({
