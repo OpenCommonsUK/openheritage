@@ -338,7 +338,9 @@ export function group(all, bar, url, kind, id, shown) {
   }[kind];
   const elsewhere = [
     it.website && `<a href="${escaped(it.website)}">${escaped(host(it.website))}</a>`,
-    ...(it.records || []).map((at) => link(at, at.includes('opencompanies') ? 'OpenCompanies' : 'OpenCharities')),
+    ...(it.identifiers || [])
+      .filter(({ scheme }) => scheme.startsWith('GB-')) // the charity and company registers
+      .map(({ scheme, url }) => link(url, scheme === 'GB-COH' ? 'OpenCompanies' : 'OpenCharities')),
   ].filter(Boolean);
   const seen = new URLSearchParams({ [kind]: id, ...(part && { [other]: part.id }) });
   const sortForm = `<form class="sort" action="${path}">

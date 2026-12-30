@@ -155,10 +155,11 @@ def test_organisations_say_where_they_work():
     made = json.loads(d.every_organisation())
     assert problems(made, "published-organisations") == []
     found = {o["id"]: o for o in made["organisations"]}
-    assert found["cadw"]["countries"] == ["Wales"] and found["cadw"]["records"] == []
-    assert found["english-heritage"]["records"] == [
-        "https://opencharities.uk/ew/1140351",
-        "https://opencompanies.uk/company/07447221",
+    assert found["cadw"]["countries"] == ["Wales"] and found["cadw"]["identifiers"][0]["scheme"] == "wikidata"
+    assert found["english-heritage"]["identifiers"] == [
+        {"scheme": "GB-CHC", "id": "1140351", "url": "https://opencharities.uk/ew/1140351"},
+        {"scheme": "GB-COH", "id": "07447221", "url": "https://opencompanies.uk/company/07447221"},
+        {"scheme": "wikidata", "id": "Q936287", "url": "https://www.wikidata.org/wiki/Q936287"},
     ]
     assert sum(o["places"] for o in found.values()) >= len(json.loads(d.every_place(set()))["features"])
 

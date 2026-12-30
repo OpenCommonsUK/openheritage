@@ -220,9 +220,10 @@ def check_organisations(report):
         if name in seen:
             report.problem(ORGANISATIONS, "is in the list twice", name)
         seen.add(name)
-        for entry in [*organisation.get("org_ids", []), organisation.get("wikidata")]:
-            if entry and claimed.setdefault(entry, name) != name:
-                report.problem(ORGANISATIONS, f"{entry} belongs to {claimed[entry]} already", name)
+        for entry in organisation.get("identifiers", []):
+            number = f"{entry['scheme']} {entry['id']}"
+            if claimed.setdefault(number, name) != name:
+                report.problem(ORGANISATIONS, f"{number} belongs to {claimed[number]} already", name)
     return seen
 
 
