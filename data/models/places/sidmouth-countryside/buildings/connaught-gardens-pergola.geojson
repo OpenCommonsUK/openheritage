@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-pergola",
+  "geometry": {"type": "Point", "coordinates": [-3.24621905, 50.67546057]},
+  "properties": {
+    "name": "Pergola",
+    "group": "Buildings",
+    "ele": 18.0,
+    "description": "Two rows of brick piers carry timber beams and climbing plants between the tea garden and the sunken garden. A flint wall with battlements and a wide round arch closes its north end.",
+    "how": "The laser survey gives the place, the length and the height of the beams, and of the wall behind. The [piers and beams](commons-112706328), the [view through it](commons-173693264) and the [north gate](commons-105633697) are from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "How many piers there are, and which plants climb on them. The rest is from photographs"
+      }
+    },
+    "photos": ["commons-112706328", "commons-164790577", "commons-105633697", "commons-173693264"],
+    "view": {"center": [-3.24623959, 50.67545716], "zoom": 19.4, "pitch": 56, "bearing": 75}
+  },
+  "model": {"file": "connaught-gardens-pergola.scad", "turn": 13.7}
+}
