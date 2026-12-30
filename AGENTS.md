@@ -338,7 +338,7 @@ For something carved or scanned, such as a statue, build it in Blender and save 
 - `sources` are names from the place's `datapackage.json`. Only `typical` and `guess` can do without.
 - `others` holds the answers of sources that disagree. Keep them, and use the best one as the fact.
 - A building with a shape needs `position`, `outline`, `heights` and `details`. `start_date`, `end_date` and `architect` need evidence wherever they are given. Any other fact can have it too.
-- Things in `guide.geojson` have `evidence` as well. They need `position`, and `start_date` if it is given. Give their `osm` ids whenever they are mapped, because `check --online` uses them to see that the marker is on the thing itself. Put a lake's marker well inside the water.
+- Things in `guide.geojson` have `how` and `evidence` as well, even a hill or a wood that nobody drew by hand: say what its ground, trees or water are made from, and what isn't drawn. They need `position`, and `start_date` if it is given. Give their `osm` ids whenever they are mapped, because `check --online` uses them to see that the marker is on the thing itself. Put a lake's marker well inside the water.
 - If only some of a thing is a guess, call it a guess and say which part in `note`.
 
 **Link to what you used**, so that a reader can look for themselves. `how` and each `note` in `evidence` are Markdown, and the map shows them under "How we made this model":

@@ -27,6 +27,7 @@
         "label_height": 25,
         "photos": ["commons-159444289"],
         "description": "The highest point of the island, 217 metres above the sea, with moorland all round and high cliffs to the west.",
+        "how": "No laser survey covers it. The ground is from [Ordnance Survey's heights](os-terrain-50), one every 50 metres, and its colour from [satellite pictures](sentinel-2). How sheer the cliffs are is a guess.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
         "view": {"center": [-1.632659, 59.545951], "zoom": 14.8, "pitch": 66, "bearing": -20}
       }
@@ -40,6 +41,7 @@
         "group": "Landscape",
         "label_height": 15,
         "description": "A hill above the south-west cliffs, with the ruin of a lookout tower from the wars with Napoleon near its top.",
+        "how": "No laser survey covers it. The ground is from [Ordnance Survey's heights](os-terrain-50), one every 50 metres, and its colour from [satellite pictures](sentinel-2). How sheer the cliffs are is a guess, and the ruined tower isn't drawn.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
         "view": {"center": [-1.654521, 59.520308], "zoom": 15.8, "pitch": 66, "bearing": 70}
       }
@@ -53,6 +55,7 @@
         "group": "Landscape",
         "label_height": 10,
         "description": "The cliffs east of North Haven, where puffins nest in summer and visitors can watch them from close by.",
+        "how": "No laser survey covers it. The ground is from [Ordnance Survey's heights](os-terrain-50), one every 50 metres, and its colour from [satellite pictures](sentinel-2). The edge of the land is from [OpenStreetMap](openstreetmap). How high and how sheer the cliffs are at that edge is a guess, and the puffins aren't drawn.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-1.601888, 59.533736], "zoom": 16.4, "pitch": 66, "bearing": -100}
       }
@@ -67,6 +70,7 @@
         "label_height": 8,
         "photos": ["commons-157619289"],
         "description": "A gravel runway about 500 metres long, where the small plane from the Shetland mainland lands.",
+        "how": "The runway is only as clear as [satellite pictures](sentinel-2) show it, so its edges are blurred. The ground is from [Ordnance Survey's heights](os-terrain-50), one every 50 metres. [The gravel and the white marks](commons-157619289) on it aren't drawn.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-1.628511, 59.534605], "zoom": 16.4, "pitch": 55, "bearing": 30}
       }
@@ -81,6 +85,7 @@
         "label_height": 4,
         "photos": ["commons-157609231"],
         "description": "A small fenced plot of bushes and young trees, on an island that has no woods.",
+        "how": "It is drawn from [a photograph of 2022](commons-157609231). Where it is was judged from where the photograph was taken. Its size and the number of bushes are guesses.",
         "evidence": {"position": {"basis": "guess", "note": "Judged from a photograph"}, "description": {"basis": "recorded", "sources": ["wikimedia-commons"]}},
         "view": {"center": [-1.62625, 59.53153], "zoom": 19, "pitch": 60, "bearing": 20}
       }

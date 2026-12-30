@@ -41,7 +41,7 @@
               "osm": {"$ref": "common.json#/$defs/osm_ids"},
               "label_height": {"type": "number", "minimum": 0, "description": "Height of its label above the ground, in metres."}
             },
-            "required": ["name", "group", "description", "evidence", "view"],
+            "required": ["name", "group", "description", "how", "evidence", "view"],
             "additionalProperties": false
           }
         },

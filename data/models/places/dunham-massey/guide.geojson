@@ -83,6 +83,7 @@
         "name": "Great Lawn",
         "group": "Gardens",
         "description": "The wide lawn east of the house, with the Orangery on one side and the Winter Garden across the stream. Large old trees stand singly and in groups along its edges.",
+        "how": "The ground is from the [laser survey](environment-agency-lidar), and its colour from [satellite pictures](sentinel-2). The trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "label_height": 5,
         "view": {"center": [-2.398364, 53.383921], "zoom": 17.8, "pitch": 62, "bearing": -60},
@@ -98,6 +99,7 @@
         "group": "Landscape",
         "osm": "w114717120",
         "description": "What is left of the moat that ran right round the house in a painting of 1696. On the north and west it widens into an L-shaped lake, and a channel leads from it past the stables to the old mill.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap), and the height of the water is from the [laser survey](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
@@ -116,6 +118,7 @@
         "group": "Landscape",
         "osm": "w114716187",
         "description": "A low round mound with trees on it, between the moat and the house. It may be what remains of the Massey family's medieval castle. A painting of 1696 shows a summer house on top, and one of 1751 shows an urn in its place. It was lowered about 200 years ago.",
+        "how": "The mound is in the [laser survey](environment-agency-lidar), which the ground is made from. The survey also gives the places and heights of the trees and shrubs on it, and how wide they are is judged from photographs.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
         "label_height": 8,
         "view": {"center": [-2.401063, 53.383157], "zoom": 18.8, "pitch": 62, "bearing": 120}
@@ -131,6 +134,7 @@
         "osm": "w39558799",
         "listing": ["NHLE 1000853"],
         "description": "About 300 acres of grass and old trees where deer have been kept since at least 1353. Oaks, beeches, limes and sweet chestnuts from the plantings of the 1700s still stand. The park has been protected for its wildlife since 1965. A brick wall was built round it between 1748 and 1751.",
+        "how": "The ground is from the [laser survey](environment-agency-lidar). The trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights. Which kind each is comes mostly from [maps of the woods](national-forest-inventory), and is often a guess. The deer aren't drawn.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "wikipedia"]}
@@ -164,6 +168,7 @@
         "group": "Landscape",
         "osm": "w173772045",
         "description": "A grass ride that runs south from the house between old trees to an obelisk dated 1714. It is one of five avenues that fan out from the front of the house.",
+        "how": "The line of the ride is from [OpenStreetMap](openstreetmap). The trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
         "label_height": 22,
         "view": {"center": [-2.399758, 53.380276], "zoom": 17, "pitch": 62, "bearing": 185},
@@ -178,6 +183,7 @@
         "name": "South Avenue",
         "group": "Landscape",
         "description": "The central avenue of the five. It lines up with the front door of the house and cuts south through the park.",
+        "how": "The trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
         "label_height": 22,
         "view": {"center": [-2.396967, 53.379207], "zoom": 16.9, "pitch": 62, "bearing": 155},
@@ -193,6 +199,7 @@
         "group": "Landscape",
         "osm": "w114795841",
         "description": "A pool among the trees just inside the park from Dunham Town, near the start of Smithy Drive.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap), and the height of the water is from the [laser survey](environment-agency-lidar).",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk"]}},
         "label_height": 3,
         "view": {"center": [-2.395347, 53.382808], "zoom": 17.5, "pitch": 62, "bearing": -120},
@@ -208,6 +215,7 @@
         "group": "Landscape",
         "osm": "w114795840",
         "description": "A narrow pool in the woods south of the house, between Langham Grove and the South Avenue.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap), and the height of the water is from the [laser survey](environment-agency-lidar).",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "label_height": 3,
         "view": {"center": [-2.398929, 53.380099], "zoom": 17.5, "pitch": 62, "bearing": -20},
@@ -223,6 +231,7 @@
         "group": "Landscape",
         "osm": "r2320022",
         "description": "A pool with a wooded island, among the trees south-east of the house, a short walk from Old Man Pool.",
+        "how": "The outlines of the pool and its island are from [OpenStreetMap](openstreetmap), and the height of the water is from the [laser survey](environment-agency-lidar). The trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["parks-and-gardens-uk", "openstreetmap"]}
@@ -241,6 +250,7 @@
         "group": "Gardens",
         "osm": "w114794042",
         "description": "Small headstones by the moat for dogs that belonged to the family.",
+        "how": "[OpenStreetMap](openstreetmap) gives their place. The stones aren't drawn yet, only the ground and the trees round them, from the [laser survey](environment-agency-lidar).",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
@@ -258,6 +268,7 @@
         "name": "Whiteoaks Wood",
         "group": "Landscape",
         "description": "A wood in the park. An obelisk of the 1700s stands hidden among its trees.",
+        "how": "The tall trees are where the [laser survey](environment-agency-lidar) found them, at their measured heights. The young trees and holly round the obelisk are drawn as thickly as a photograph shows them, and where each one stands is a guess.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["british-listed-buildings"]}
@@ -276,6 +287,7 @@
         "osm": "w249648328;w1347957572;w1347957571;w1347957570",
         "start_date": "1776",
         "description": "The canal passes the park on a high bank and crosses the River Bollin on an aqueduct of 1776. After very heavy rain on 1 January 2025 the bank burst beside the river, and this stretch was still closed in August 2026. The map shows it as it was before, when the survey was flown in 2021.",
+        "how": "Its outline is from [OpenStreetMap](openstreetmap). The banks and the height of the water are from the [laser survey](environment-agency-lidar), flown in 2021, before the bank burst.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["british-listed-buildings", "wikipedia", "bridgewater-canal-news"]},
@@ -294,6 +306,7 @@
         "name": "River Bollin",
         "group": "Landscape",
         "description": "The river winds through flat meadows below the park wall, and used to turn the wheel of Bollington Mill.",
+        "how": "Its course is from [OpenStreetMap](openstreetmap). The banks and the height of the water are from the [laser survey](environment-agency-lidar).",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
         "label_height": 4,
         "view": {"center": [-2.402819, 53.378109], "zoom": 16.4, "pitch": 62, "bearing": -20},
@@ -308,6 +321,7 @@
         "name": "Dunham Town",
         "group": "Landscape",
         "description": "The estate village at the park's north-east gate, with its church, school, pub and brick farmhouses. The two largest farmhouses date from the middle of the 1700s.",
+        "how": "The ordinary houses are drawn from their outlines on a map and the [laser survey](environment-agency-lidar), and their windows, doors and colours are typical ones. The buildings with pages of their own are drawn by hand.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
         "label_height": 14,
         "view": {"center": [-2.392379, 53.387132], "zoom": 16.6, "pitch": 62, "bearing": 10}
@@ -321,6 +335,7 @@
         "name": "Dunham Woodhouses",
         "group": "Landscape",
         "description": "A hamlet north-west of the park, across the canal. It goes back to the 1400s and is named after an outlying lodge on the estate.",
+        "how": "The ordinary houses are drawn from their outlines on a map and the [laser survey](environment-agency-lidar), and their windows, doors and colours are typical ones.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
         "label_height": 12,
         "view": {"center": [-2.413435, 53.38769], "zoom": 16.4, "pitch": 62, "bearing": -40}
@@ -334,6 +349,7 @@
         "name": "Little Bollington",
         "group": "Landscape",
         "description": "A small village across the River Bollin, in Cheshire. A footpath from the pub crosses the river by the old mill and goes up through the fields to the park.",
+        "how": "The ordinary houses are drawn from their outlines on a map and the [laser survey](environment-agency-lidar), and their windows, doors and colours are typical ones. The buildings with pages of their own are drawn by hand.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
           "description": {"basis": "recorded", "sources": ["wikipedia", "openstreetmap"]}
