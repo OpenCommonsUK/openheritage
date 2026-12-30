@@ -1,6 +1,6 @@
 # Making a place, from start to finish
 
-This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request. **It is better to be complete than quick**: nobody is waiting, so don't leave something out or send it half right to save time. Do [Before you start](../AGENTS.md#before-you-start) and [Set up](../AGENTS.md#set-up) first.
+This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request. **It is better to be complete than quick**: nobody is waiting, so don't leave something out or send it half right to save time. Do [Before you start](../AGENTS.md#before-you-start) and [Set up](../AGENTS.md#set-up) first, and read [the lessons](lessons.md) from other places.
 
 ## Two versions
 
@@ -160,7 +160,7 @@ Every one of these has to be true:
 
 **If you changed anything that places share**, such as a material, a shape or the code of the map, send that first in a pull request of its own, and [look at every place on the public map](../AGENTS.md#change-something-shared) with it. A line about grass, written for one place, once stopped the buildings from being drawn in all of them.
 
-Open one pull request with the place's name. Show [a screenshot of the whole place and one of each building](../AGENTS.md#open-the-pull-request), so that somebody can judge it without building it. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better.
+Open one pull request with the place's name. Show [a screenshot of the whole place and one of each building](../AGENTS.md#open-the-pull-request), so that somebody can judge it without building it. Say what is drawn, what is guessed and what you left out, and add the best picture from `beside` for each main thing, with what the last reader said about it. Give the hours it took, and what had to be corrected after the first try, so that the next place goes better. If something you learnt could help at another place, [add it to the lessons](lessons.md#add-what-you-learn) in the same pull request.
 
 [Open the pull request](../AGENTS.md#open-the-pull-request) says how to send it from a fork, and what happens then. Merging publishes it, with its ground, trees and photographs, in about 15 minutes. Then look at the public page, and run `around <slug> --live`.
 
