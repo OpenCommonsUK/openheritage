@@ -890,6 +890,8 @@ const P = {
     2,
     2,
     (g, n) => {
+      g.fillStyle = '#54381f'; // between the boards
+      g.fillRect(0, 0, n, n);
       for (let i = 0; i < 12; i++) {
         g.fillStyle = shade('#a87247', 0.82 + rnd() * 0.32);
         g.fillRect(0, (i * n) / 12, n, n / 12 - 2);
@@ -1219,6 +1221,8 @@ const P = {
     2,
     2,
     (g, n) => {
+      g.fillStyle = '#414831'; // between the boards
+      g.fillRect(0, 0, n, n);
       for (let i = 0; i < 12; i++) {
         g.fillStyle = shade('#75805a', 0.92 + rnd() * 0.16);
         g.fillRect((i * n) / 12, 0, n / 12 - 2, n);
@@ -2057,6 +2061,8 @@ const P = {
     2,
     2,
     (g, n) => {
+      g.fillStyle = '#21170f'; // between the boards
+      g.fillRect(0, 0, n, n);
       for (let i = 0; i < 10; i++) {
         g.fillStyle = shade('#4a3524', 0.8 + rnd() * 0.4);
         g.fillRect((i * n) / 10, 0, n / 10 - 3, n);

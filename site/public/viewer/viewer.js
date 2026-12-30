@@ -1,12 +1,15 @@
 // Shows one model from a .glb file. `python3 -m pipeline preview` puts this, the model and its libraries in a single page.
 import * as THREE from 'three';
-import { surfaces } from 'paint';
+import { repeats, surfaces } from 'paint';
 
 const TEXTURE_SIZE = 512;
 const KINDS = { SCALAR: 1, VEC2: 2, VEC3: 3 };
 const page = JSON.parse(document.getElementById('model').textContent);
-const pictures = location.hash === '#pictures';
-const stand = page.seenFrom?.[location.hash.match(/^#from-(\d+)$/)?.[1]]; // where a photographer stood
+const [asked, shape] = location.hash.slice(1).split('@'); // such as pictures@1500x1100, or from-0@900x1200
+const pictures = asked === 'pictures';
+const stand = page.seenFrom?.[asked.match(/^from-(\d+)$/)?.[1]]; // where a photographer stood
+// A browser that takes a picture first opens a window that is less high, and would stretch what was drawn for that.
+const [wide, high] = shape?.split('x').map(Number) ?? [innerWidth, innerHeight];
 
 function openGlb(text) {
   const bytes = Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
@@ -37,7 +40,7 @@ function makeMaterial({ pbrMetallicRoughness: look, alphaMode, extras = {} }) {
     map.anisotropy = 8;
     map.needsUpdate = true;
     Object.assign(material, { map, alphaTest: 0.4 });
-    scale = drawn.scale[0];
+    scale = repeats([extras.paint])[0];
   } else {
     material.color.setRGB(red, green, blue);
   }
@@ -138,12 +141,12 @@ function fit(bearing, pitch) {
 }
 
 function drawPictures() {
-  const width = innerWidth / 2;
-  const height = innerHeight / 2;
+  const width = wide / 2;
+  const height = high / 2;
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(devicePixelRatio);
-  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setSize(wide, high, false);
   renderer.setScissorTest(true);
   const views = [
     [page.bearing, 14],
@@ -164,7 +167,7 @@ function drawPictures() {
 // What somebody would see from one spot, looking at the building and zoomed in so that it fills the picture.
 function drawFrom(spot) {
   camera.position.fromArray(spot);
-  camera.aspect = innerWidth / innerHeight;
+  camera.aspect = wide / high;
   const target = middle.clone();
   const corner = new THREE.Vector3();
   let up;
@@ -191,7 +194,7 @@ function drawFrom(spot) {
   camera.far = camera.position.distanceTo(middle) + reach * 12;
   camera.updateProjectionMatrix();
   renderer.setPixelRatio(devicePixelRatio);
-  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setSize(wide, high, false);
   renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.05 - page.ground)]; // footings, seen from lower down
   person.visible = false;
   renderer.render(scene, camera);

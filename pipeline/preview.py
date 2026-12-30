@@ -111,6 +111,7 @@ def find_browser():
 def picture(page, browser, seen_from=None, size=PICTURE):
     """A picture of a preview page from the front, the back, a corner and above, or from one of the places it lists."""
     path = page.with_suffix(".png") if seen_from is None else page.with_name(f"{page.stem}-from-{seen_from}.png")
+    asked = "pictures" if seen_from is None else f"from-{seen_from}"
     path.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as profile:
         command = [
@@ -122,7 +123,7 @@ def picture(page, browser, seen_from=None, size=PICTURE):
             "--enable-unsafe-swiftshader",
         ]
         command += [f"--user-data-dir={profile}", f"--window-size={size[0]},{size[1]}", "--virtual-time-budget=20000"]
-        command += [f"--screenshot={path}", page.as_uri() + ("#pictures" if seen_from is None else f"#from-{seen_from}")]
+        command += [f"--screenshot={path}", f"{page.as_uri()}#{asked}@{size[0]}x{size[1]}"]
         done = subprocess.run(command, capture_output=True, text=True, timeout=180)
     if not path.exists():
         raise RuntimeError(f"The browser couldn't take a picture:\n{done.stderr[-800:]}")
