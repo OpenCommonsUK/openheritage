@@ -20,6 +20,7 @@ const COLUMNS = {
   location_source: (p) => p.location_source,
   location_accuracy: (p) => p.location_accuracy,
   has_model: (p) => (p.modelled ? 'yes' : 'no'),
+  area_model: (p) => p.area?.model,
   url: (p) => `${SITE}/place/${p.id}`,
 };
 
