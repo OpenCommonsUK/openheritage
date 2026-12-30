@@ -134,13 +134,15 @@ test('the front page has a search and lists the nations, organisations and place
   assert.equal((await ask('/')).status, 404); // nothing has been published
 });
 
-test('the front page names the organisations with several places, and the rest are on a page of their own', async () => {
+test('the front page names the eight organisations with the most places, and the rest are on a page of their own', async () => {
   const more = structuredClone(listed);
   Object.assign(more['organisations.json'].organisations[0], { places: 5, type: 'charity' });
   Object.assign(more['organisations.json'].organisations[1], { places: 1, type: 'council' });
+  for (let n = 1; n <= 7; n++) more['organisations.json'].organisations.push({ id: `trust-${n}`, name: `Trust ${n}`, places: 2, type: 'charity' });
   const text = async (path) => (await ask(path, more)).text();
   const front = await text('/');
   assert.match(front, /<a href="\/organisation\/a-trust">A Trust<\/a><span class="muted">5</);
+  assert.equal(front.match(/<li><a href="\/organisation\//g).length, 8);
   assert.doesNotMatch(front, /\/organisation\/b-trust/);
   const all = await text('/organisations');
   assert.match(all, /<h2>Charities<\/h2>[^]*A Trust[^]*<h2>Councils<\/h2>[^]*B Trust/);
