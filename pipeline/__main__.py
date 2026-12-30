@@ -16,8 +16,11 @@ HELP = """commands:
   preview   make a 3D page and a picture of a building
   build     build a place's downloads into build/
   compare   compare a place's drawn buildings with the laser survey, from above
+  survey    print the laser survey over a building, in the axes of its shape, and say if the shape is in the wrong place
+  water     begin a moat or a pond that isn't on OpenStreetMap, from where the laser survey is flat and low
   review    make a page that helps somebody review a change: survey, pictures beside photographs, and guesses
   beside    set what people come to see beside its photographs, as it is on the map
+  views     take pictures of a building on the map from its four sides
   stood     work out where a photographer stood, from points in the photograph that you know
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
@@ -82,6 +85,17 @@ def main():
     compare.add_argument("place", help="a slug, such as clumber-park")
     compare.add_argument("buildings", nargs="*", help="names, such as chapel. All of them if left out")
 
+    survey = commands.add_parser("survey", help="print the laser survey over a building, in the axes of its shape")
+    survey.add_argument("place", help="a slug, such as clumber-park")
+    survey.add_argument("building", help="the building's name, such as chapel")
+
+    water = commands.add_parser("water", help="begin a moat or a pond that isn't on OpenStreetMap, from the laser survey")
+    water.add_argument("place", help="a slug, such as boarstall-tower")
+    water.add_argument("name", help="a plain name for its file, such as moat")
+    water.add_argument(
+        "--at", type=float, nargs=2, metavar=("LATITUDE", "LONGITUDE"), required=True, help="a point near the middle of the water"
+    )
+
     review = commands.add_parser("review", help="make a page that helps somebody review a change")
     review.add_argument(
         "--changed", metavar="REVISION", default="origin/main", help="what to compare with. origin/main if left out"
@@ -123,6 +137,10 @@ def main():
     beside = commands.add_parser("beside", help="set what people come to see beside its photographs, as it is on the map")
     beside.add_argument("place", help="a slug, such as clumber-park")
     beside.add_argument("things", nargs="*", help="names in its guide, such as chapel. All of them if left out")
+
+    views = commands.add_parser("views", help="take pictures of a building on the map from its four sides")
+    views.add_argument("place", help="a slug, such as clumber-park")
+    views.add_argument("building", help="the building's name, such as chapel")
 
     stood = commands.add_parser("stood", help="work out where a photographer stood, from points in the photograph that you know")
     stood.add_argument("place", help="a slug, such as clumber-park")
@@ -195,6 +213,8 @@ def main():
         "build": run_build,
         "landscape": run_landscape,
         "compare": run_compare,
+        "survey": run_survey,
+        "water": run_water,
         "review": run_review,
         "photos": run_photos,
         "areas": run_areas,
@@ -202,6 +222,7 @@ def main():
         "nation": run_nation,
         "map": run_map,
         "beside": run_beside,
+        "views": run_views,
         "stood": run_stood,
         "around": run_around,
         "cover": run_cover,
@@ -320,6 +341,37 @@ def run_compare(options):
     print(*found, sep="\n")
     if any(each.told and not each.good for each in found):
         print("Fix each ✗, or say in the pull request why the survey is wrong")
+    return 0
+
+
+def run_survey(options):
+    from .landscape import Job, survey
+    from .shapes import Problem
+
+    if options.place not in places():
+        print(f"There is no {options.place}. Places: {', '.join(places())}")
+        return 2
+    try:
+        print(survey.survey(Job(options.place), options.building))
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    return 0
+
+
+def run_water(options):
+    from .landscape import Job, survey
+    from .shapes import Problem
+
+    if options.place not in places():
+        print(f"There is no {options.place}. Places: {', '.join(places())}")
+        return 2
+    try:
+        path, area = survey.water(Job(options.place), options.name, options.at)
+    except Problem as problem:
+        print(f"✗ {problem}")
+        return 1
+    print(f"Started {path}, with {area:.0f} m² of water. See that it fits, with: python3 -m pipeline map {options.place}")
     return 0
 
 
@@ -471,6 +523,22 @@ def run_beside(options):
     for line in missing:
         print(f"✗ {line}")
     return 1 if missing else 0
+
+
+def run_views(options):
+    from .shapes import Problem
+    from .views import views
+
+    if options.place not in places():
+        print(f"There is no {options.place}. Places: {', '.join(places())}")
+        return 2
+    try:
+        file, words = views(options.place, options.building)
+    except (Problem, OSError) as problem:
+        print(f"✗ {problem}")
+        return 1
+    print(f"{file.relative_to(ROOT)}, from left to right and then down:\n  " + "\n  ".join(words))
+    return 0
 
 
 def run_stood(options):
