@@ -38,12 +38,12 @@ module rider() {
   translate([0, -0.55, 1.22]) scale([0.85, 0.95, 1.1]) sphere(r = 0.28, $fn = 12);
   // The neck is deep where it meets the chest and arched along its top.
   hull() { translate([0, -0.52, 1.36]) scale([0.65, 1, 1]) sphere(r = 0.25, $fn = 10); translate([0, -0.82, 1.68]) scale([0.6, 1, 1]) sphere(r = 0.18, $fn = 10); }
-  hull() { translate([0, -0.82, 1.68]) scale([0.6, 1, 1]) sphere(r = 0.18, $fn = 10); translate([0, -0.98, 1.92]) scale([0.65, 1, 1]) sphere(r = 0.12, $fn = 10); }
+  hull() { translate([0, -0.82, 1.68]) scale([0.6, 1, 1]) sphere(r = 0.18, $fn = 10); translate([0, -0.98, 2.02]) scale([0.65, 1, 1]) sphere(r = 0.12, $fn = 10); }
   hull() { translate([0, -0.4, 1.52]) box([-0.035, -0.05, 0], [0.035, 0.05, 0.06]); translate([0, -0.72, 1.86]) box([-0.035, -0.03, 0], [0.035, 0.06, 0.05]); }
-  hull() { translate([0, -0.72, 1.86]) box([-0.035, -0.03, 0], [0.035, 0.06, 0.05]); translate([0, -0.92, 2.02]) box([-0.035, -0.03, 0], [0.035, 0.05, 0.04]); }
-  hull() { translate([0, -1.02, 1.92]) scale([0.75, 1, 1]) sphere(r = 0.13, $fn = 10); translate([0, -1.2, 1.74]) scale([0.75, 1, 1]) sphere(r = 0.09, $fn = 10); }
-  hull() { translate([0, -1.2, 1.74]) scale([0.75, 1, 1]) sphere(r = 0.09, $fn = 10); translate([0, -1.35, 1.58]) scale([0.85, 1, 1]) sphere(r = 0.07, $fn = 10); }
-  for (x = [-0.06, 0.06]) translate([x, -0.95, 2.0]) cylinder(r1 = 0.035, r2 = 0.005, h = 0.14, $fn = 6);
+  hull() { translate([0, -0.72, 1.86]) box([-0.035, -0.03, 0], [0.035, 0.06, 0.05]); translate([0, -0.92, 2.12]) box([-0.035, -0.03, 0], [0.035, 0.05, 0.04]); }
+  hull() { translate([0, -1.02, 2.02]) scale([0.75, 1, 1]) sphere(r = 0.13, $fn = 10); translate([0, -1.14, 1.76]) scale([0.75, 1, 1]) sphere(r = 0.09, $fn = 10); }
+  hull() { translate([0, -1.14, 1.76]) scale([0.75, 1, 1]) sphere(r = 0.09, $fn = 10); translate([0, -1.2, 1.5]) scale([0.85, 1, 1]) sphere(r = 0.07, $fn = 10); }
+  for (x = [-0.06, 0.06]) translate([x, -0.95, 2.1]) cylinder(r1 = 0.035, r2 = 0.005, h = 0.14, $fn = 6);
   // Four feet on the ground, a pair a little ahead of the other.
   for (s = [-1, 1]) {
     limb([[s * 0.14, -0.55, 1.08, 0.13], [s * 0.14, -0.57 + s * 0.05, 0.72, 0.075], [s * 0.14, -0.55 + s * 0.08, 0.6, 0.065], [s * 0.14, -0.55 + s * 0.08, 0.18, 0.045], [s * 0.14, -0.6 + s * 0.08, 0.06, 0.06]]);
@@ -52,7 +52,7 @@ module rider() {
   limb([[0, 0.76, 1.45, 0.06], [0, 0.93, 1.36, 0.09], [0, 0.97, 1.1, 0.11], [0, 0.94, 0.8, 0.08], [0, 0.9, 0.62, 0.03]]);
   // A saddle cloth, the reins and the rider.
   translate([0, 0.05, 1.3]) scale([0.95, 0.75, 0.75]) sphere(r = 0.33, $fn = 12);
-  for (x = [-1, 1]) bar([x * 0.1, -0.24, 1.78], [x * 0.07, -1.22, 1.68], 0.02);
+  for (x = [-1, 1]) bar([x * 0.1, -0.24, 1.78], [x * 0.07, -1.13, 1.6], 0.02);
   hull() { translate([0, 0.06, 1.55]) scale([1.1, 0.9, 1]) sphere(r = 0.21, $fn = 10); translate([0, 0.02, 1.85]) scale([1.1, 0.85, 1]) sphere(r = 0.17, $fn = 10); }
   hull() { translate([0, 0.02, 1.85]) scale([1.1, 0.85, 1]) sphere(r = 0.17, $fn = 10); translate([0, 0, 2.11]) scale([1.25, 0.8, 0.8]) sphere(r = 0.19, $fn = 10); }
   translate([0, 0, 2.18]) cylinder(r1 = 0.1, r2 = 0.075, h = 0.1, $fn = 8);
@@ -75,4 +75,5 @@ material("cut-rock") for (c = [0 : 2]) {
   }
 }
 material(WALL) box([-1.75, -0.8, -1.2], [1.75, 0.8, 0.7]);
-material("brown-bronze") { box([-1.8, -0.6, -0.8], [1.8, 0.6, 0.4]); translate([0, 0, 1.92]) scale(1.75) { rider(); translate([0, 0, 2.39]) { translate([0, 0.03, 0.14]) scale([0.95, 1, 1.35]) sphere(r = 0.165, $fn = 20); }; bar([0.12, -0.35, 1.75], [0.35, -0.3, 1.3], 0.05); } }
+material("brown-bronze") { box([-1.8, -0.6, -0.8], [1.8, 0.6, 0.4]); translate([0, 0, 1.92]) scale(1.75) { rider(); translate([0, 0, 2.39]) { // The bearskin is a tall drum with a rounded top, and leaves the face clear below it.
+  hull() { translate([0, 0.01, 0.03]) cylinder(r = 0.14, h = 0.05, $fn = 20); translate([0, 0.03, 0.37]) sphere(r = 0.165, $fn = 20); } }; bar([0.12, -0.35, 1.75], [0.35, -0.3, 1.3], 0.05); } }

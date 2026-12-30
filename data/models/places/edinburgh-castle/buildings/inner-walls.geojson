@@ -7,7 +7,7 @@
     "name": "Walls inside the castle",
     "osm": "w1577041338;w258095239;w284840954;w305011952;w305011953;w305011954;w305011958;w305011959;w305027702;w305027703;w305027704;w305027705;w305040537;w42987695;w511343919;w714452592;w714452593;w761574423;w761574424;w761574425;w934778555;w934778558;w934778560",
     "ele": 118,
-    "how": "Lines from OpenStreetMap, with heights from the laser survey.",
+    "how": "The lines are from [OpenStreetMap](openstreetmap), with heights from the [laser survey](scottish-lidar).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

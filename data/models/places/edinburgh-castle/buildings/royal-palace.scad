@@ -43,7 +43,7 @@ module gabled(from, to, eaves, ridge, along = "x", proud = 0.25, thick = 0.45, e
     material(WALL) translate([end == 0 ? -long / 2 : long / 2 - thick, 0, 0]) rotate([90, 0, 90]) linear_extrude(thick)
       polygon([[-half - 0.1, base], [half + 0.1, base], [half + 0.1, eaves + proud], [0, ridge + proud], [-half - 0.1, eaves + proud]]);
 }
-module stack(at, size, low, high, pots = 3) {
+module stack(at, size, low, high, pots = 2) {
   material(WALL) box([at[0] - size[0] / 2, at[1] - size[1] / 2, low], [at[0] + size[0] / 2, at[1] + size[1] / 2, high]);
   material(WALL) box([at[0] - size[0] / 2 - 0.1, at[1] - size[1] / 2 - 0.1, high - 0.3], [at[0] + size[0] / 2 + 0.1, at[1] + size[1] / 2 + 0.1, high - 0.1]);
   long = size[0] > size[1];
@@ -70,24 +70,24 @@ TOP = 13.3;                            // its parapet
 CLOCK = [-7.2, 7.9];                   // the middle of the clock tower
 STOREYS = [0.8, 3.7, 6.5, 9.2];        // the sills towards the square
 
-module band(from, to, z) stand(from, to) material("dark-stone") box([-0.1, -0.12, z], [norm(to - from) + 0.1, 0.1, z + 0.22]);
+module band(from, to, z) stand(from, to) material("sooty-stone") box([-0.1, -0.12, z], [norm(to - from) + 0.1, 0.1, z + 0.22]);
 // The lead cap of a square turret, which curves in and then up to a point.
 module cap(wide) material("lead") rotate(45) scale(wide / 2 * sqrt(2)) turned([[0, 0], [1.12, 0], [1.1, 0.12], [1.02, 0.5], [0.78, 0.95], [0.42, 1.3], [0.16, 1.5], [0.08, 1.85], [0, 1.95]], 4);
 
 part("palace") {
   openings() {
     flat_block(NORTH[0], NORTH[1], LEADS, TOP - 0.7);
-    windows([NORTH[0][0], NORTH[1][1]], NORTH[0], [3.2], STOREYS, 1.25, 2.1, ring = "dark-stone");
-    windows([NORTH[0][0], NORTH[1][1]], NORTH[0], [6.9], [for (z = STOREYS) z - 0.35], 0.85, 1.65, ring = "dark-stone");
-    windows([NORTH[0][0], NORTH[1][1]], NORTH[0], [13.9, 17.3], [0.6, 3.7, 7], 1.1, 2.4, ring = "dark-stone");
-    windows([NORTH[1][0], NORTH[0][1]], NORTH[1], [2.6, 8.4, 14.6], [-2.4, 2.6, 7.5], 1.25, 2.1, ring = "dark-stone");
+    windows([NORTH[0][0], NORTH[1][1]], NORTH[0], [3.2], STOREYS, 1.25, 2.1, ring = "sooty-stone");
+    windows([NORTH[0][0], NORTH[1][1]], NORTH[0], [6.9], [for (z = STOREYS) z - 0.35], 0.85, 1.65, ring = "sooty-stone");
+    windows([NORTH[0][0], NORTH[1][1]], NORTH[0], [13.9, 17.3], [0.6, 3.7, 7], 1.1, 2.4, ring = "sooty-stone");
+    windows([NORTH[1][0], NORTH[0][1]], NORTH[1], [2.6, 8.4, 14.6], [-2.4, 2.6, 7.5], 1.25, 2.1, ring = "sooty-stone");
     // Windows between them that were walled up.
-    windows([NORTH[1][0], NORTH[0][1]], NORTH[1], [5.5, 11.5], [2.8, 7.7], 1, 1.7, fill = "weathered-stone", ring = "dark-stone");
-    windows(NORTH[1], [NORTH[0][0], NORTH[1][1]], [13.6], [0.8, 3.7, 6.5], 0.9, 1.6, ring = "dark-stone");
+    windows([NORTH[1][0], NORTH[0][1]], NORTH[1], [5.5, 11.5], [2.8, 7.7], 1, 1.7, fill = "weathered-stone", ring = "sooty-stone");
+    windows(NORTH[1], [NORTH[0][0], NORTH[1][1]], [13.6], [0.8, 3.7, 6.5], 0.9, 1.6, ring = "sooty-stone");
   }
   // A small pediment over each of the top windows towards the town, and corbels under them that once held up balconies.
   for (y = [2.6, 8.4, 14.6]) stand([NORTH[1][0], NORTH[0][1]], NORTH[1]) translate([y, 0, 0]) {
-    material("dark-stone") translate([0, 0, 9.75]) slab(0.05, 0.16) polygon([[-0.95, 0], [0.95, 0], [0.95, 0.12], [0, 0.75], [-0.95, 0.12]]);
+    material("sooty-stone") translate([0, 0, 9.75]) slab(0.05, 0.16) polygon([[-0.95, 0], [0.95, 0], [0.95, 0.12], [0, 0.75], [-0.95, 0.12]]);
     material("gold-paint") translate([0, 0, 9.9]) slab(0.02, 0.2) circle(r = 0.17, $fn = 10);
     material(WALL) for (i = [0 : 3]) box([-1.2 + i * 0.12, -0.16 - i * 0.16, 5.4 + i * 0.32], [1.2 - i * 0.12, 0.1, 5.75 + i * 0.32]);
   }
@@ -97,70 +97,73 @@ part("palace") {
   merlons([NORTH[1][0], NORTH[0][1]], NORTH[1], TOP - 0.7, TOP, 1.5, 0.9);
   merlons(NORTH[1], [NORTH[0][0], NORTH[1][1]], TOP - 0.7, TOP, 1.5, 0.9);
   merlons([NORTH[0][0], NORTH[1][1]], NORTH[0], TOP - 0.7, TOP, 1.5, 0.9);
-  // Square turrets on the corners that look over the town.
-  for (at = [[9.9, 18.2, 15.4], [10.1, -1.1, 14.4]]) translate([at[0], at[1], 0]) {
-    material(WALL) box([-1.4, -1.4, LEADS - 3], [1.4, 1.4, at[2]]);
-    material("dark-stone") for (z = [LEADS - 3, at[2] - 0.2]) box([-1.52, -1.52, z], [1.52, 1.52, z + 0.22]);
-    translate([0, 0, at[2]]) cap(2.8);
-    material("shadow") box([1.38, -0.3, LEADS + 0.6], [1.42, 0.3, LEADS + 1.7]);
+  // Slim square turrets on the corners that look over the town, each under a lead cap with a tall finial.
+  for (at = [[10.25, 18.55, 15.4], [10.45, -1.1, 14.4]]) translate([at[0], at[1], 0]) {
+    material(WALL) box([-1.05, -1.05, LEADS - 3], [1.05, 1.05, at[2]]);
+    material("sooty-stone") for (z = [LEADS - 3, at[2] - 0.2]) box([-1.17, -1.17, z], [1.17, 1.17, z + 0.22]);
+    translate([0, 0, at[2]]) cap(2.2);
+    material("lead") { translate([0, 0, at[2] + 2.1]) cylinder(d = 0.1, h = 0.8, $fn = 6); translate([0, 0, at[2] + 2.95]) sphere(r = 0.14, $fn = 8); }
+    material("shadow") box([1.03, -0.3, LEADS + 0.6], [1.07, 0.3, LEADS + 1.7]);
   }
   // Drainpipes down the front.
   stand([NORTH[0][0], NORTH[1][1]], NORTH[0]) material("lead") for (x = [5.2, 8.2, 12.9, 15.7]) { box([x - 0.06, -0.14, 0], [x + 0.06, 0, 11.4]); box([x - 0.2, -0.26, 11], [x + 0.2, 0, 11.4]); }
-  // Two bays stand out from the south wall, each on rows of corbels.
-  for (b = [[5.3, 4.5, 3.6], [16.9, 7.1, 3.2]]) translate([-13.6 + b[0], -20.4, 0]) {
-    openings() { material(WALL) box([-b[2] / 2, -0.7, b[1]], [b[2] / 2, 0.1, 10.4]); for (z = [5, 7.6]) if (z > b[1]) translate([0, -0.7, z]) for (x = [-0.75, 0.75]) translate([x, 0, 0]) opening("flat", 0.85, 1.4, 0.2, fill = "sash-window", ring = "dark-stone", ring_width = 0.15); }
-    material("dark-stone") { for (i = [0 : 2]) box([-b[2] / 2 + 0.1, -0.7 + i * 0.22, b[1] - 0.3 - i * 0.3], [b[2] / 2 - 0.1, 0.1, b[1] - i * 0.3]); box([-b[2] / 2 - 0.1, -0.82, 10.35], [b[2] / 2 + 0.1, 0.1, 10.6]); }
+  // A small ledge on brackets near the west end of the south wall, between two windows.
+  translate([-10.4, -20.4, 0]) material("sooty-stone") {
+    box([-1.3, -0.6, 6.85], [1.3, 0.1, 7.35]);
+    for (x = [-1, 0, 1]) hull() { box([x - 0.15, -0.5, 6.75], [x + 0.15, 0.1, 6.9]); box([x - 0.15, -0.1, 6.3], [x + 0.15, 0.1, 6.45]); }
   }
   // The round stair at the back.
   translate([0.3, 18.4, 0]) {
     material(WALL) translate([0, 0, -3]) cylinder(r = 2, h = 17.4, $fn = 24);
-    material("dark-stone") for (z = [3, 7.4, 11.6, 14.2]) translate([0, 0, z]) cylinder(r = 2.12, h = 0.22, $fn = 24);
+    material("sooty-stone") for (z = [3, 7.4, 11.6, 14.2]) translate([0, 0, z]) cylinder(r = 2.12, h = 0.22, $fn = 24);
     material("lead") translate([0, 0, 14.4]) turned([[2.15, 0], [2.1, 0.5], [1.75, 1.2], [1, 1.8], [0.3, 2.2], [0.08, 2.9], [0, 3]], 16);
   }
-  stack([-4.2, 18.2], [5, 0.9], 10, 15.1, 7);
-  stack([6.9, 18.2], [2.6, 0.9], 10, 15.1, 4);
-  stack([-2, 7.6], [4.2, 1.1], 10, 14.6, 6);
-  stack([1.1, 9.4], [0.9, 3.6], 10, 14.4, 5);
-  stack([-2.4, -0.4], [2.3, 1], 10, 15.1, 4);
-  stack([6.6, -0.6], [4.9, 1], 10, 16.2, 7);
-  // An arch over the lane, from the corner of the palace to the war memorial.
+  stack([-4.2, 18.2], [5, 0.9], 10, 15.1);
+  stack([6.9, 18.2], [2.6, 0.9], 10, 15.1);
+  stack([-2, 7.6], [4.2, 1.1], 10, 14.6);
+  stack([1.1, 9.4], [0.9, 3.6], 10, 14.4);
+  stack([-2.4, -0.4], [2.3, 1], 10, 15.1);
+  stack([6.6, -0.6], [4.9, 1], 10, 16.2);
+  // A thin, flat arch over the lane, from the corner of the palace to the war memorial. It rises 1.2 over its 4.4 span.
   material(WALL) translate([-7.4, 18.6, 0]) rotate(60.5) difference() {
-    slab(0.9) polygon([[-0.4, 4.4], [5.4, 4.4], [5.4, 7.6], [2.4, 7.8], [-0.4, 7.6]]);
-    translate([2.4, -1, 4.3]) slab(4) polygon([for (i = [0 : 12]) [2.2 * cos(i * 15), 2.5 * sin(i * 15)]]);
+    slab(0.9) polygon([[-0.4, 7.2], [5.4, 7.2], [5.4, 9.6], [2.4, 9.8], [-0.4, 9.6]]);
+    R = (2.2 * 2.2 + 1.2 * 1.2) / (2 * 1.2);      // the radius of its curve
+    half = asin(2.2 / R);
+    translate([2.4, -1, 0]) slab(4) polygon(concat([[-2.2, 6]], [for (i = [0 : 12]) let (a = half * (i / 6 - 1)) [R * sin(a), 9.1 - R + R * cos(a)]], [[2.2, 6]]));
   }
   // Two roofs side by side, then one across the south end.
   openings() {
     gabled([-7.8, -11.2], [0.9, -1], 9.6, 13.6, "y", ends = [0, 1]);
-    windows([-7.8, -1], [-7.8, -5.6], [1.5, 3.7], [3.9, 7], 1.05, 2, ring = "dark-stone");
-    windows([-7.8, -1], [-7.8, -5.6], [3.7], [0.8], 1.05, 1.9, ring = "dark-stone");
-    windows([-7.8, -1], [-7.8, -5.6], [1.5], [0], 1.3, 2.6, "shadow", "round", "dark-stone");
+    windows([-7.8, -1], [-7.8, -5.6], [1.5, 3.7], [3.9, 7], 1.05, 2, ring = "sooty-stone");
+    windows([-7.8, -1], [-7.8, -5.6], [3.7], [0.8], 1.05, 1.9, ring = "sooty-stone");
+    windows([-7.8, -1], [-7.8, -5.6], [1.5], [0], 1.3, 2.6, "shadow", "round", "sooty-stone");
   }
   openings() {
     gabled([0.9, -11.2], [10.7, -1], 9.9, 13.6, "y", ends = [0, 1]);
-    windows([10.7, -11.2], [10.7, -1], [2.5, 6.3], [-2.4, 2.6, 6.8], 1.2, 2, ring = "dark-stone");
+    windows([10.7, -11.2], [10.7, -1], [2.5, 6.3], [-2.4, 2.6, 6.8], 1.2, 2, ring = "sooty-stone");
   }
-  stack([1.7, -7], [1.1, 4.4], 9, 16.6, 7);
+  stack([1.7, -7], [1.1, 4.4], 9, 16.6);
   openings() {
     gabled([-13.6, -20.4], [5.2, -10.9], 9.8, 12.3, "x", ends = [0, 1]);
-    windows([-13.6, -20.4], [5.2, -20.4], [1.6, 5.3, 8.8, 12.7, 16.6], [2, 5, 7.6], 0.95, 1.5, ring = "dark-stone");
-    windows([-13.6, -20.4], [5.2, -20.4], [5.3, 9.6, 14], [-1], 0.8, 1.1, ring = "dark-stone");
+    windows([-13.6, -20.4], [5.2, -20.4], [3.2, 5.8, 8.8, 12.7, 16.6], [2, 5, 7.6], 0.95, 1.5, ring = "sooty-stone");
+    windows([-13.6, -20.4], [5.2, -20.4], [5.3, 9.6, 14], [-1], 0.8, 1.1, ring = "sooty-stone");
   }
   openings() {
     material(WALL) translate([0, 0, BASE]) linear_extrude(9.6 - BASE) polygon([[5, -20.3], [8.2, -16.4], [9.8, -12], [10.6, -11], [4, -11]]);
-    windows([5, -20.3], [8.2, -16.4], [2.5], [2.6, 6.6], 1, 1.7, ring = "dark-stone");
-    windows([8.2, -16.4], [9.8, -12], [2.3], [2.6, 6.6], 1, 1.7, ring = "dark-stone");
+    windows([5, -20.3], [8.2, -16.4], [2.5], [2.6, 6.6], 1, 1.7, ring = "sooty-stone");
+    windows([8.2, -16.4], [9.8, -12], [2.3], [2.6, 6.6], 1, 1.7, ring = "sooty-stone");
   }
   material("slate") hull() { translate([0, 0, 9.55]) linear_extrude(0.1) polygon([[5, -20.4], [8.3, -16.4], [9.9, -12], [10.7, -10.9], [4, -10.9]]); box([4, -15.8, 12.1], [5, -15.4, 12.2]); }
   openings() {
     material(WALL) box([-13.6, -11.2, BASE], [-7.6, -5.6, 8]);
-    windows([-7.6, -5.6], [-13.6, -5.6], [1.6, 4.2], [0.8, 4.6], 1.05, 2, ring = "dark-stone");
+    windows([-7.6, -5.6], [-13.6, -5.6], [1.6, 4.2], [0.8, 4.6], 1.05, 2, ring = "sooty-stone");
   }
   material("slate") hull() { box([-13.7, -5.7, 7.95], [-7.7, -5.5, 8.05]); box([-13.7, -15.6, 12.05], [-7.7, -15.4, 12.2]); }
-  stack([5.4, -11.7], [3.3, 1.2], 10, 16.4, 5);
-  stack([5.6, -14], [1.1, 2.2], 10, 16.1, 3);
-  stack([-6.6, -15.1], [1.1, 4], 9, 14.1, 5);
-  stack([-2, -19.4], [1.4, 1.1], 9, 13.7, 2);
-  stack([-12.4, -12.3], [2, 2.8], 8, 16.1, 4);
+  stack([5.4, -11.7], [3.3, 1.2], 10, 16.4);
+  stack([5.6, -14], [1.1, 2.2], 10, 16.1);
+  stack([-6.6, -15.1], [1.1, 4], 9, 14.1);
+  stack([-2, -19.4], [1.4, 1.1], 9, 13.7);
+  stack([-12.4, -12.3], [2, 2.8], 8, 16.1);
 }
 part("clock-tower") translate([CLOCK[0], CLOCK[1], 0]) {
   FLAT = 2.3 * cos(22.5);             // from the middle to each of the eight sides
@@ -168,16 +171,16 @@ part("clock-tower") translate([CLOCK[0], CLOCK[1], 0]) {
     union() {
       material(WALL) rotate(22.5) translate([0, 0, -1]) cylinder(r = 2.42, h = 10.5, $fn = 8);
       material(WALL) rotate(22.5) translate([0, 0, 9.4]) cylinder(r = 2.36, h = 5.1, $fn = 8);
-      material("dark-stone") rotate(22.5) translate([0, 0, 14.4]) cylinder(r = 2.3, h = 6.2, $fn = 8);
+      material("darkened-stone") rotate(22.5) translate([0, 0, 14.4]) cylinder(r = 2.3, h = 6.2, $fn = 8);
     }
-    translate([-FLAT, 0, 0]) rotate(-90) for (z = [2.9, 5.3, 7.4, 11.9]) translate([0, -0.02, z]) opening("flat", 0.75, 1.25, 0.2, fill = "sash-window", ring = "dark-stone", ring_width = 0.14);
-    translate([-FLAT, 0, 0]) rotate(-90) opening("flat", 1.05, 2.2, 0.4, fill = "dark-timber", ring = "dark-stone");
-    for (turn = [-180 : 90 : 90]) rotate(turn) translate([FLAT, 0, 18.3]) rotate(90) slatted("flat", 0.75, 1.35, 0.25, ring = "dark-stone", ring_width = 0.12);
+    translate([-FLAT, 0, 0]) rotate(-90) for (z = [2.9, 5.3, 7.4, 11.9]) translate([0, -0.02, z]) opening("flat", 0.75, 1.25, 0.2, fill = "sash-window", ring = "sooty-stone", ring_width = 0.14);
+    translate([-FLAT, 0, 0]) rotate(-90) opening("flat", 1.05, 2.2, 0.4, fill = "dark-timber", ring = "sooty-stone");
+    for (turn = [-180 : 90 : 90]) rotate(turn) translate([FLAT, 0, 18.3]) rotate(90) slatted("flat", 0.75, 1.35, 0.25, ring = "sooty-stone", ring_width = 0.12);
   }
-  material("dark-stone") for (z = [4.7, 9.4, 14.4, 17.6]) rotate(22.5) translate([0, 0, z]) cylinder(r = 2.52, h = 0.24, $fn = 8);
-  material("dark-stone") rotate(22.5) translate([0, 0, 20.2]) cylinder(r1 = 2.35, r2 = 2.6, h = 0.4, $fn = 8);
+  material("sooty-stone") for (z = [4.7, 9.4, 14.4, 17.6]) rotate(22.5) translate([0, 0, z]) cylinder(r = 2.52, h = 0.24, $fn = 8);
+  material("sooty-stone") rotate(22.5) translate([0, 0, 20.2]) cylinder(r1 = 2.35, r2 = 2.6, h = 0.4, $fn = 8);
   material("lead") rotate(22.5) translate([0, 0, 20.55]) cylinder(r = 2.3, h = 0.2, $fn = 8);
-  material("dark-stone") for (i = [0 : 7]) rotate(45 * i) {
+  material("sooty-stone") for (i = [0 : 7]) rotate(45 * i) {
     box([2.05, -1.02, 20.5], [2.5, 1.02, 21.05]);
     if (i % 2 == 0) box([2.05, -0.62, 21], [2.5, 0.62, 21.7]); else for (y = [-1.02, 0.52]) box([2.05, y, 21], [2.5, y + 0.5, 21.7]);
   }

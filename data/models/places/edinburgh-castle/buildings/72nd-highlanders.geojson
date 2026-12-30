@@ -11,7 +11,7 @@
     "wikidata": "Q77776441",
     "historic": "memorial",
     "ele": 107.8,
-    "how": "The height is from the laser survey, and the shape from the description in the official list.",
+    "how": "The height is from the [laser survey](scottish-lidar), and the shape from its description in the [official list](historic-environment-scotland-list).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

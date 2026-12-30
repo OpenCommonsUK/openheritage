@@ -9,7 +9,7 @@
     "osm": "w545870369;w552866971;w112969428;w761577270;w305011965",
     "ele": 107,
     "description": "The parade ground before the castle, laid out in 1752 to 1753 and made wider in 1816 to 1820. The Royal Edinburgh Military Tattoo has been held here each August since 1950. A bridge crosses the dry ditch to the gate. The ditch may be from the time of Oliver Cromwell.",
-    "how": "The lines and heights of the walls are from the laser survey, and the railings and coping from photographs. The stands for the Tattoo are left out.",
+    "how": "The lines and heights of the walls are from the [laser survey](scottish-lidar). The corner turret and the south wall are drawn from [a photograph along the wall](commons-73770768) and [one from the far end](commons-112022146). The stands for the Tattoo are left out.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

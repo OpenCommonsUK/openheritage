@@ -11,16 +11,12 @@
     "wikidata": "Q17791177",
     "historic": "memorial",
     "ele": 106.85,
-    "how": "Drawn from a photograph. The height is from the laser survey.",
+    "how": "The height is from the [laser survey](scottish-lidar). The figure is drawn from [a photograph from close by](commons-133209795), and the pedestal from [one of the whole statue](commons-73770543).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {
-        "basis": "guess",
-        "note": "The back of the statue, and the lower part of the pedestal. The rest is from photographs",
-        "sources": ["wikimedia-commons"]
-      },
+      "details": {"basis": "guess", "note": "The back of the statue. The rest is from photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "others": [{"value": "1839", "sources": ["hes-castle"]}]},
       "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}

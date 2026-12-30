@@ -10,7 +10,7 @@
     "building": "gatehouse",
     "historic": "tower",
     "ele": 118.5,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The gate is drawn from [a photograph from the road below](commons-133277412), and the tower’s stone roof from [one from above](commons-138089218).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

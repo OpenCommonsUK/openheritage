@@ -6,7 +6,7 @@
   "properties": {
     "name": "Rock below the Palace",
     "ele": 115,
-    "how": "The heights are from the laser survey. The shape of each face of rock is a guess.",
+    "how": "The heights are from the [laser survey](scottish-lidar). The colour and the broken faces are drawn from [a photograph from Johnston Terrace](commons-66807724), and the shape of each face is a guess.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

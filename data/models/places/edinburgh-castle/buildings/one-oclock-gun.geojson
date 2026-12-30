@@ -9,7 +9,7 @@
     "osm": "n505014479",
     "historic": "cannon",
     "ele": 119.95,
-    "how": "Drawn from a photograph, at the usual size of the 105 mm light gun.",
+    "how": "The gun is drawn from [a photograph of one side](commons-134252274), at the usual size of the 105 mm light gun.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

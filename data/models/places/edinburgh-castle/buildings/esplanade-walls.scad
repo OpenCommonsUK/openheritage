@@ -103,8 +103,8 @@ BASTION = [
   [-49.00, -43.10, -49.02, -42.60, -6.50, 1.63, 8.40],
   [-43.25, -42.85, -43.36, -42.35, -6.50, 6.78, 8.40],
   [-37.50, -42.60, -37.70, -42.11, -6.50, 6.82, 8.40],
-  [-35.10, -40.40, -35.88, -40.44, -6.50, -4.76, 9.45],
-  [-39.42, -37.15, -40.09, -37.28, -6.50, 6.79, 9.01],
+  [-35.10, -40.40, -35.88, -40.44, -6.50, -4.76, 8.40],
+  [-39.42, -37.15, -40.09, -37.28, -6.50, 6.79, 8.40],
   [-43.75, -33.90, -44.29, -34.12, -6.50, 6.80, 8.57],
   [-48.08, -30.65, -48.50, -30.96, -6.50, 6.81, 8.14],
   [-52.40, -27.40, -52.70, -27.80, -6.50, 10.40, 7.70],
@@ -117,7 +117,7 @@ DITCH_END = [
 ];
 
 // A smooth coping along the top of a wall.
-module coping(rows, high = 0.12) material("dark-stone") for (i = [0 : len(rows) - 2]) let (a = rows[i], b = rows[i + 1])
+module coping(rows, high = 0.12) material("darkened-stone") for (i = [0 : len(rows) - 2]) let (a = rows[i], b = rows[i + 1])
   hull() for (r = [a, b]) for (p = [[r[0], r[1]], [r[2], r[3]]]) translate([p[0], p[1], r[6] - 0.02]) cylinder(r = 0.07, h = high, $fn = 4);
 // Iron railings with pointed bars, about 1.3 m high.
 module railings(rows) material("black-iron") for (i = [0 : len(rows) - 2]) {
@@ -127,40 +127,49 @@ module railings(rows) material("black-iron") for (i = [0 : len(rows) - 2]) {
   for (k = [0 : n]) let (p = a + (b - a) * k / n) bar(p, p + [0, 0, k % 8 == 0 ? 1.55 : 1.36], k % 8 == 0 ? 0.06 : 0.026);
 }
 material(WALL) { wall_along(NORTH); wall_along(SOUTH); wall_along(DITCH_EAST); wall_along(DITCH_NORTH); wall_along(TERRACE); wall_along(DITCH_END); }
-material("coursed-golden-rubble") wall_along(BASTION);
+// Crosses in the wall, filled with stone only a little darker than it. The second and fourth have a slit.
+CROSS_TOPS = [8.4, 8.45, 8.2, 7.9];   // the top of the wall over each of them
+// The frame of the i-th cross: x along the wall, y into it from its leaning face, z up.
+module on_face(i) { from = [-35.1, -40.4]; to = [-52.4, -27.4]; way = (to - from) / norm(to - from); p = from + way * (4.2 + i * 4.6);
+  stand(p, p + way) translate([0, -0.06 * (CROSS_TOPS[i] - 6.15), 6.15]) rotate([-atan(0.06), 0, 0]) translate([0, 0, -6.15]) children(); }
+module cross_shape(grow = 0) { box([-0.36 - grow, -grow, 5.1 - grow], [0.36 + grow, 0.01, 7.2 + grow]); box([-0.66 - grow, -grow, 5.85 - grow], [0.66 + grow, 0.01, 6.5 + grow]); }
+difference() {
+  material("coursed-golden-rubble") wall_along(BASTION);
+  material("darkened-stone") for (i = [0 : 3]) on_face(i) { box([-0.36, -0.6, 5.1], [0.36, 0.05, 7.2]); box([-0.66, -0.6, 5.85], [0.66, 0.05, 6.5]); }
+}
+for (i = [0 : 3]) on_face(i) {
+  material("darkened-stone") { box([-0.36, 0.047, 5.1], [0.36, 0.2, 7.2]); box([-0.66, 0.047, 5.85], [0.66, 0.2, 6.5]); }
+  if (i % 2 == 1) material("shadow") box([-0.06, 0.035, 5.75], [0.06, 0.06, 6.65]);
+}
 for (rows = [NORTH, SOUTH, DITCH_EAST, DITCH_NORTH, TERRACE, BASTION]) coping(rows);
 railings(NORTH);
 // The little turrets along the south wall, as [east, north, half their width, top]. They hang over the slope outside the wall.
 TURRETS = [[-3.5, -30.6, 1, 5.3], [6.1, -27.8, 0.75, 2.9], [48.3, -19.4, 1, 1.6], [70.6, -14.9, 0.95, 1.8]];
 for (t = TURRETS) translate([t[0], t[1], t[3]]) rotate(12 + 22.5) {
   w = t[2] / cos(22.5);
-  material("pink-sandstone") { translate([0, 0, -4.4]) cylinder(r = w, h = 4, $fn = 8); translate([0, 0, -6]) cylinder(r1 = w * 0.55, r2 = w, h = 1.62, $fn = 8); }
-  material("dark-stone") { translate([0, 0, -0.45]) cylinder(r = w * 1.12, h = 0.2, $fn = 8); translate([0, 0, -0.26]) cylinder(r1 = w * 1.08, r2 = 0.05, h = 0.26 + w * 0.42, $fn = 8); }
+  material("brown-sandstone") { translate([0, 0, -4.4]) cylinder(r = w, h = 4, $fn = 8); translate([0, 0, -6]) cylinder(r1 = w * 0.55, r2 = w, h = 1.62, $fn = 8); }
+  material("darkened-stone") { translate([0, 0, -0.45]) cylinder(r = w * 1.12, h = 0.2, $fn = 8); translate([0, 0, -0.26]) cylinder(r1 = w * 1.08, r2 = 0.05, h = 0.26 + w * 0.42, $fn = 8); }
 }
 // The first of them, beside the ditch, is round, with a ball on its tall cap.
 translate([-24.4, -34.9, 0]) material("sooty-stone") {
   translate([0, 0, -3]) cylinder(r = 0.85, h = 6.5, $fn = 24);
   for (z = [1.4, 3.4]) translate([0, 0, z]) cylinder(r = 0.98, h = 0.16, $fn = 24);
-  translate([0, 0, 3.56]) turned([[1, 0], [0.8, 0.3], [0.55, 0.75], [0.3, 1.05], [0.18, 1.15], [0.13, 1.25], [0.25, 1.38], [0.27, 1.5], [0.2, 1.64], [0.05, 1.72]], 24);
+  translate([0, 0, 3.56]) scale([1, 1, 1.35]) turned([[1, 0], [0.8, 0.3], [0.55, 0.75], [0.3, 1.05], [0.18, 1.15], [0.13, 1.25], [0.25, 1.38], [0.27, 1.5], [0.2, 1.64], [0.05, 1.72]], 24);
+  translate([0, 0, 4.3]) cylinder(r = 0.8, h = 0.09, $fn = 24);
 }
 // The square pier at the corner of the wall beside the gate, with a wider head on corbels.
 translate([-36.3, -40.6, 0]) rotate(-37) {
-  material(WALL) { box([-0.95, -0.95, -5], [0.95, 0.95, 8.9]); box([-1.2, -1.2, 9.1], [1.2, 1.2, 9.85]); }
-  material("dark-stone") { for (a = [0 : 90 : 270], x = [-0.9 : 0.45 : 0.9]) rotate(a) box([x - 0.12, -1.18, 8.6], [x + 0.12, -0.9, 9.12]); box([-1.22, -1.22, 9], [1.22, 1.22, 9.12]); box([-1.32, -1.32, 9.82], [1.32, 1.32, 10]); }
+  material(WALL) { box([-0.95, -0.95, -5], [0.95, 0.95, 9.2]); box([-1.2, -1.2, 9.4], [1.2, 1.2, 10.15]); }
+  material("sooty-stone") { for (a = [0 : 90 : 270], x = [-0.9 : 0.45 : 0.9]) rotate(a) box([x - 0.12, -1.18, 8.9], [x + 0.12, -0.9, 9.42]); box([-1.22, -1.22, 9.3], [1.22, 1.22, 9.42]); box([-1.32, -1.32, 10.12], [1.32, 1.32, 10.3]); }
 }
-// Slits in the wall, shaped like crosses.
-for (i = [0 : 3]) let (from = [-35.1, -40.4], to = [-52.4, -27.4], way = (to - from) / norm(to - from), p = from + way * (4.2 + i * 4.6)) stand(p, p + way) material("shadow") {
-  box([-0.12, -0.14, 5.3], [0.12, 0.2, 7]); box([-0.42, -0.14, 6.05], [0.42, 0.2, 6.3]); }
-for (i = [0 : 3]) let (from = [-35.1, -40.4], to = [-52.4, -27.4], way = (to - from) / norm(to - from), p = from + way * (4.2 + i * 4.6)) stand(p, p + way) material("golden-stone") {
-  box([-0.36, -0.09, 5.1], [0.36, 0.2, 7.2]); box([-0.66, -0.09, 5.85], [0.66, 0.2, 6.5]); }
 // The bridge over the ditch to the gate. The arch is a guess.
 module bridge() { from = -52.6; to = -39.4; rotate([90, 0, 0]) linear_extrude(4.6) difference() {
   polygon([[from, -5], [to, -5], [to, 2.7], [from, 4.45]]); translate([-46.2, -5]) arch("round", 7, 6.6); } }
 translate([0, -8.6, 0]) { material(WALL) bridge();
-  for (y = [-4.6, -0.4]) material("dark-stone") translate([0, y + 0.4, 0]) rotate([90, 0, 0]) linear_extrude(0.4) polygon([[-52.6, 4.3], [-39.4, 2.6], [-39.4, 3.7], [-52.6, 5.4]]); }
+  for (y = [-4.6, -0.4]) material("darkened-stone") translate([0, y + 0.4, 0]) rotate([90, 0, 0]) linear_extrude(0.4) polygon([[-52.6, 4.3], [-39.4, 2.6], [-39.4, 3.7], [-52.6, 5.4]]); }
 
 // The low house at the foot of the wall. It is drawn without its windows, because no photograph shows them.
-module block(points, low, high) { material(WALL) translate([0, 0, low]) linear_extrude(high - low) polygon(points); material("dark-stone") translate([0, 0, high - 0.02]) linear_extrude(0.15) offset(delta = 0.1) polygon(points); }
+module block(points, low, high) { material(WALL) translate([0, 0, low]) linear_extrude(high - low) polygon(points); material("darkened-stone") translate([0, 0, high - 0.02]) linear_extrude(0.15) offset(delta = 0.1) polygon(points); }
 block([[-58.0, -45.9], [-51.9, -45.0], [-53.8, -31.4], [-60.0, -32.3]], -3.47, 8.22);
 block([[-43.7, -43.6], [-38.0, -42.7], [-38.8, -37.3], [-44.5, -38.1]], -7.19, 6.82);
 block([[-49.5, -36.8], [-45.5, -36.2], [-46.2, -31.5], [-50.2, -32.1]], -6.84, 6.83);

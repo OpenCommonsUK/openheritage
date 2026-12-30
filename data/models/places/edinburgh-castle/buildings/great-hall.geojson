@@ -9,14 +9,14 @@
     "osm": "w467503846",
     "building": "yes",
     "ele": 131,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The south side is drawn from [a photograph from Johnston Terrace](commons-66807724) and [one from below the rock](commons-173108211).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
       "details": {
         "basis": "guess",
-        "note": "The north side, towards Crown Square, which is drawn without windows until there is a photograph. The rest is from photographs",
+        "note": "The north side, towards Crown Square, which is drawn without windows because no open photograph shows it. The rest is from [a photograph](commons-66807724)",
         "sources": ["wikimedia-commons"]
       },
       "description": {"basis": "recorded", "sources": ["hes-great-hall"]},

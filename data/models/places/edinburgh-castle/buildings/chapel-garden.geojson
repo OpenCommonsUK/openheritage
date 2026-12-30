@@ -6,7 +6,7 @@
   "properties": {
     "name": "Rock and bushes round St Margaret's Chapel",
     "ele": 133,
-    "how": "The stones and bushes are drawn from photographs, and where each one stands is a guess.",
+    "how": "The stones and bushes are drawn from photographs of [the north side](commons-169009697) and [the south side](commons-38219734) of the chapel, and where each one stands is a guess.",
     "evidence": {
       "position": {"basis": "guess"},
       "outline": {"basis": "guess"},

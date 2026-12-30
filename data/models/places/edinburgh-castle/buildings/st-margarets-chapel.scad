@@ -49,8 +49,10 @@ openings() {
   stand([TO[0], FROM[1]], TO) translate([2.6, 0, 2]) opening("round", 0.42, 1.25, 0.3, fill = "shadow", sides = WALL);
   stand([FROM[0], TO[1]], FROM) translate([2.6, 0, 3.3]) opening("round", 0.42, 1.25, 0.12, fill = "shadow", sides = WALL);
   stand(TO, [FROM[0], TO[1]]) translate([7.6, 0, 1.78]) opening("round", 1.15, 2.05, 0.3, fill = "dark-timber", ring = "darkened-stone", ring_width = 0.32, proud = 0.05);
-  stand([FROM[0], TO[1]], FROM) translate([3.4, 0, 0.8]) opening("flat", 1, 2.2, 0.16, fill = "dark-timber", sides = WALL);
+  // The west door is a dark opening north of the small window, under a flat stone.
+  stand([FROM[0], TO[1]], FROM) translate([1.5, 0, 0.8]) opening("flat", 1, 2.2, 0.4, fill = "shadow", sides = WALL);
 }
+stand([FROM[0], TO[1]], FROM) material("darkened-stone") box([0.75, -0.04, 3], [2.25, 0.15, 3.27]);
 // The roof is of stone slabs, each row lying over the one below. The east end rises above it, and a lightning rod stands on the west end.
 material("sooty-stone") for (side = [-1, 1]) translate([-4.25, 0, 0]) rotate([90, 0, 90]) linear_extrude(8.5) for (i = [0 : 7]) let (a = [side * 2.72 * (1 - i / 8), EAVES - 0.1 + i * 2.4 / 8], b = [side * 2.72 * (1 - (i + 1) / 8), EAVES - 0.1 + (i + 1) * 2.4 / 8])
   polygon([a, a + [side * 0.06, 0.1], b + [0, 0.04], b]);

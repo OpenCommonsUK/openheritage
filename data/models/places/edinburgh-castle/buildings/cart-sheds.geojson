@@ -9,7 +9,7 @@
     "osm": "w41299978;w41299980",
     "building": "yes",
     "ele": 120.3,
-    "how": "Shape and heights are from the laser survey. There was no open photograph of every side, so many of the windows and doors are guesses.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). No open photograph shows the building well, so its windows and doors are guesses.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

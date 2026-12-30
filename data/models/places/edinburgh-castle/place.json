@@ -8,7 +8,7 @@
   "materials": {"walls": "stone", "roof": "slate", "stone": "grey-sandstone"},
   "view": {"center": [-3.200048, 55.948585], "zoom": 16.9, "pitch": 60, "bearing": -20},
   "sentinel": {
-    "spring": "S2A_30VVH_20260430_1_L2A",
+    "spring": "S2C_30VVH_20260528_0_L2A",
     "summer": "S2B_30VVH_20260625_0_L2A",
     "autumn": "S2C_30VVH_20261018_0_L2A",
     "winter": "S2C_30VVH_20260128_0_L2A"
@@ -28,6 +28,7 @@
     "esplanade-walls",
     "portcullis-gate",
     "foogs-gate",
+    "esplanade-slope",
     "dog-cemetery",
     "war-memorial-garden",
     "lang-stairs",

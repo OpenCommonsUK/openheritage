@@ -8,14 +8,14 @@
     "group": "Buildings",
     "osm": "w714452595",
     "ele": 133,
-    "how": "The line, thickness and top of the wall are from the laser survey. The guns and their openings are drawn from photographs, and stand where OpenStreetMap has them.",
+    "how": "The line, thickness and top of the wall are from the [laser survey](scottish-lidar). The bands and openings are drawn from [a view from the south-east](commons-122651589) and [one from the Esplanade](commons-73770768), and the guns from [a photograph on the battery](commons-149500668).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
       "details": {
         "basis": "guess",
-        "note": "The bands round the wall, and the shape of the guns. The rest is from photographs",
+        "note": "The exact shape of the guns, and how far apart the bands are. The rest is from photographs",
         "sources": ["wikimedia-commons"]
       },
       "description": {"basis": "recorded", "sources": ["hes-defences"]},

@@ -9,7 +9,7 @@
     "osm": "w258095237",
     "building": "yes",
     "ele": 119.9,
-    "how": "Drawn from a photograph, where the laser survey found it.",
+    "how": "It stands where the [laser survey](scottish-lidar) has it, and is drawn from [a photograph with the gun in front](commons-134252274).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

@@ -10,7 +10,7 @@
     "wikidata": "Q50810299",
     "building": "museum",
     "ele": 125,
-    "how": "Shape and heights are from the laser survey. There was no open photograph of every side, so many of the windows and doors are guesses.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). No open photograph shows the building, so its windows and doors are guesses.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

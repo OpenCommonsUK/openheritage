@@ -9,7 +9,7 @@
     "osm": "w305011960;w53532866;w53532873;w934778559;w305011955;w1577041339",
     "building": "yes",
     "ele": 128,
-    "how": "The line and heights of the wall are from the laser survey. The gate and the cisterns are drawn from photographs.",
+    "how": "The line and heights of the wall are from the [laser survey](scottish-lidar). The gate is drawn from [a photograph on the way up](commons-169086014) and [one from further back](commons-104711853), and the round cistern from [one of its inner side](commons-149500666).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

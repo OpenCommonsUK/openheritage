@@ -7,7 +7,7 @@
     "name": "Balustrade by the New Barracks",
     "osm": "w258095235",
     "ele": 118,
-    "how": "The line and the height are from the laser survey and OpenStreetMap, and the balustrade is from a photograph.",
+    "how": "The line and the height are from the [laser survey](scottish-lidar) and [OpenStreetMap](openstreetmap), and the balustrade is from [a photograph of the square in front of the barracks](commons-123440840).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

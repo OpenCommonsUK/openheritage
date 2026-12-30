@@ -8,7 +8,7 @@
     "group": "Buildings",
     "osm": "w761574421;w761574426",
     "ele": 100,
-    "how": "The line, thickness and top of the walls are from the laser survey.",
+    "how": "The line, thickness and top of the walls are from the [laser survey](scottish-lidar), and the stone from [a view from the west](commons-122651594) and [one from the gardens](commons-200095626).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

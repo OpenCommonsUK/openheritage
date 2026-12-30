@@ -10,7 +10,7 @@
     "wikidata": "Q17569927",
     "building": "gatehouse",
     "ele": 111.5,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The front is drawn from [a photograph from the bridge](commons-133209806) and [one from the Esplanade](commons-112022146).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

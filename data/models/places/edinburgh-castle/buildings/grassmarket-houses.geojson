@@ -10,7 +10,7 @@
     "building": "yes",
     "ele": 64.2,
     "description": "Houses with shops and a pub under them, on the north side of the Grassmarket below the castle.",
-    "how": "Shape and heights from the laser survey, read every half metre.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The fronts are drawn from [a photograph from across the square](commons-133277469).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

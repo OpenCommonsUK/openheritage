@@ -10,7 +10,7 @@
     "building": "yes",
     "ele": 100,
     "description": "A whisky attraction in a tall building at the top of the Royal Mile, next to Cannonball House.",
-    "how": "Shape and heights from the laser survey, read every half metre.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The end beside Cannonball House is drawn from [a photograph of the street](commons-73752512), and the rest follows it.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

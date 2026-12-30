@@ -10,7 +10,7 @@
     "listing": ["HES LB28488"],
     "building": "yes",
     "ele": 98.5,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The tower and its white dome are drawn from [a photograph from the castle side](commons-73772294) and [one from down the street](commons-27383837).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

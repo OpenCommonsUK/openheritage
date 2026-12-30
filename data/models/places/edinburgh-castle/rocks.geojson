@@ -40,7 +40,7 @@
           ]
         ]
       },
-      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#4b4742", "evidence": {"colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}}}
+      "properties": {"kind": "cliff", "rock": "gabbro", "colour": "#3b3732", "evidence": {"colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}}}
     }
   ]
 }

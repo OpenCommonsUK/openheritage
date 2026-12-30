@@ -10,7 +10,7 @@
     "wikidata": "Q2061784",
     "building": "chapel",
     "ele": 133,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The doorway and its side are drawn from [a photograph from the north](commons-169009697), and the south side and west end from [one from the south-west](commons-38219734).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

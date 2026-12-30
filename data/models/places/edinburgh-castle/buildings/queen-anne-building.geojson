@@ -9,7 +9,7 @@
     "osm": "w467503845",
     "building": "yes",
     "ele": 131,
-    "how": "Shape and heights are from the laser survey. There was no open photograph of every side, so many of the windows and doors are guesses.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The side above the rock is drawn from [a photograph from Johnston Terrace](commons-66807724). No open photograph shows the others.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

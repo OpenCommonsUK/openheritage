@@ -10,7 +10,7 @@
     "wikidata": "Q952412",
     "historic": "cannon",
     "ele": 134.2,
-    "how": "Drawn from photographs, at the size that is recorded for it.",
+    "how": "The gun and its carriage are drawn from [a photograph of one side](commons-54748484), at the size that is [recorded](wikipedia) for it.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

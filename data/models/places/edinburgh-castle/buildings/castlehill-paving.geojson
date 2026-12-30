@@ -2,11 +2,11 @@
   "type": "Feature",
   "format": 2,
   "id": "castlehill-paving",
-  "geometry": {"type": "Point", "coordinates": [-3.19485224, 55.94904298]},
+  "geometry": {"type": "Point", "coordinates": [-3.1957327, 55.94903445]},
   "properties": {
-    "name": "Surface of Castlehill and the Lawnmarket",
+    "name": "Surface of Castlehill",
     "ele": 100,
-    "how": "The street is paved with setts, with flagstones on each side.",
+    "how": "The heights are from the [laser survey](scottish-lidar). The setts and flagstones are drawn from [a photograph of the street](commons-130356979).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {

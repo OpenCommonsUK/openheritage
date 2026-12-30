@@ -10,7 +10,7 @@
     "listing": ["HES LB27962"],
     "building": "yes",
     "ele": 100,
-    "how": "Shape and heights are from the laser survey, and the number of bays from the official list.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The number of bays is from the [official list](historic-environment-scotland-list), and part of the front shows in [a photograph of Castlehill](commons-73772294).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

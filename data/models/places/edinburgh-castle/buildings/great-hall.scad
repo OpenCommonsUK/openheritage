@@ -7,7 +7,7 @@ WALL = "sooty-rubble";
 // A church window whose stone bars are the colour of the building: two lights with a round one above, or for a flat head, a mullion and a transom.
 module traceried(kind, wide, high, depth = 0.35, ring = undef, ring_width = 0.2, sides = undef, stone = undef) {
   opening(kind, wide, high, depth, fill = "shadow", sides = is_undef(sides) ? WALL : sides, ring = ring, ring_width = ring_width);
-  bar = 0.13;
+  bar = 0.12;
   light = (wide - bar) / 2;
   if (!$hole) material(is_undef(stone) ? WALL : stone) translate([0, depth - 0.02, 0]) rotate([90, 0, 0]) linear_extrude(0.16) difference() {
     arch(kind, wide, high);
@@ -70,15 +70,14 @@ material(WALL) box([FROM[0], TO[1] - 0.3, -1], [TO[0], TO[1] + 0.3, EAVES + 0.2]
 openings() {
   material(WALL) box([FROM[0], FROM[1] - 0.3, BASE], [TO[0], FROM[1] + 0.35, EAVES + 0.2]);
   stand([FROM[0], FROM[1] - 0.3], [TO[0], FROM[1] - 0.3]) {
-    for (x = [4.4, 10.4, 16.4, 22.3]) translate([x, 0, 2.9]) traceried("flat", 2.5, 4.3, 0.35, ring = "dark-stone", ring_width = 0.25, stone = "dark-stone");
-    for (x = [3, 8.4, 13.4, 18.6, 23.6]) translate([x, 0, -3.6]) opening("flat", 0.45, 1.2, 0.35, fill = "shadow", ring = "dark-stone", ring_width = 0.12);
+    for (x = [4.4, 10.4, 16.4, 22.3]) translate([x, 0, 2.9]) traceried("flat", 2.5, 4.3, 0.28, ring = "sooty-stone", ring_width = 0.25, stone = "sooty-stone");
+    for (x = [3, 8.4, 13.4, 18.6, 23.6]) translate([x, 0, -3.6]) opening("flat", 0.45, 1.2, 0.35, fill = "shadow", ring = "sooty-stone", ring_width = 0.12);
   }
 }
 stand([FROM[0], FROM[1] - 0.3], [TO[0], FROM[1] - 0.3]) {
-  material("dark-stone") for (x = [4.4, 10.4, 16.4, 22.3]) { box([x - 0.12, 0.02, 2.9], [x + 0.12, 0.3, 7.2]); box([x - 1.25, 0.02, 5.2], [x + 1.25, 0.3, 5.42]); }
-  material("dark-stone") for (z = [0.2, EAVES - 0.15]) box([0, -0.12, z], [26.6, 0.1, z + 0.22]);
+  material("sooty-stone") for (z = [0.2, EAVES - 0.15]) box([0, -0.12, z], [26.6, 0.1, z + 0.22]);
 }
-stand([TO[0], TO[1] + 0.3], [FROM[0], TO[1] + 0.3]) material("dark-stone") box([0, -0.12, EAVES - 0.15], [26.6, 0.1, EAVES + 0.07]);
+stand([TO[0], TO[1] + 0.3], [FROM[0], TO[1] + 0.3]) material("sooty-stone") box([0, -0.12, EAVES - 0.15], [26.6, 0.1, EAVES + 0.07]);
 merlons([TO[0], TO[1] + 0.3], [FROM[0], TO[1] + 0.3], EAVES + 0.15, EAVES + 1, 1.3, 0.8);
 merlons([FROM[0], FROM[1] - 0.3], [TO[0], FROM[1] - 0.3], EAVES + 0.15, EAVES + 0.7, 2.4, 0.5);
 stack([13.9, 0], [2, 3], 8, 16.3, 5);

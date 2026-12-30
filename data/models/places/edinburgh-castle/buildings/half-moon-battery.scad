@@ -93,11 +93,11 @@ module port() material(WALL) hull() {
 }
 module port_out() material(WALL) hull() {
   translate([1.2, 0, 0.3]) rotate([90, 0, 90]) linear_extrude(0.1) arch("segmental", 1.15, 1.2);
-  translate([3.4, 0, 0.3]) rotate([90, 0, 90]) linear_extrude(0.1) arch("segmental", 1.5, 1.35);
+  translate([3.4, 0, 0.3]) rotate([90, 0, 90]) linear_extrude(0.1) arch("segmental", 1.6, 1.75);
 }
 // The cut stones round the opening on the inside, and the stone floor that the gun stands on.
 module port_stones() {
-  material("golden-stone") translate([-0.07, 0, 0]) rotate([90, 0, 90]) linear_extrude(0.2) difference() { arch("segmental", 2.8, 2.08); translate([0, -0.1]) arch("segmental", 2.18, 1.84); }
+  material("weathered-stone") translate([-0.07, 0, 0]) rotate([90, 0, 90]) linear_extrude(0.2) difference() { arch("segmental", 2.8, 2.08); translate([0, -0.1]) arch("segmental", 2.18, 1.84); }
   material("paving") box([-4.4, -1.15, -0.5], [0.2, 1.15, 0.14]);
 }
 // An iron gun on a wheeled iron carriage that slopes up behind, with its muzzle in the opening.
@@ -118,8 +118,8 @@ module gun() material("black-iron") {
 }
 
 // A band of smooth stone round the outside of a wall made by wall_along().
-module string_course(rows, z, lean = 0.06) material("dark-stone") for (i = [0 : len(rows) - 2]) let (at = function(r) let (out = [r[0] - r[2], r[1] - r[3]] / norm([r[0] - r[2], r[1] - r[3]])) [r[0], r[1]] + out * (lean * (r[6] - z) + 0.12))
-  hull() for (r = [rows[i], rows[i + 1]]) translate([at(r)[0], at(r)[1], z]) cylinder(r = 0.14, h = 0.24, $fn = 6);
+module string_course(rows, z, lean = 0.06) material(WALL) for (i = [0 : len(rows) - 2]) let (at = function(r) let (out = [r[0] - r[2], r[1] - r[3]] / norm([r[0] - r[2], r[1] - r[3]])) [r[0], r[1]] + out * (lean * (r[6] - z) + 0.12))
+  hull() for (r = [rows[i], rows[i + 1]]) translate([at(r)[0], at(r)[1], z]) cylinder(r = 0.14, h = 0.16, $fn = 6);
 
 part("wall") {
   string_course(BATTERY, 0.3);

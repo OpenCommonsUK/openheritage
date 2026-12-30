@@ -10,7 +10,7 @@
     "listing": ["HES LB29593", "HES LB29594", "HES LB29595", "HES LB48247"],
     "building": "apartments",
     "ele": 90,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The side towards the lane is drawn from [a photograph in the lane](commons-93288305), the round tower from [one of the corner by the Esplanade](commons-4178248), and the white front from [one of the monument that stands before it](commons-73753938).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

@@ -10,7 +10,7 @@
     "wikidata": "Q6979345",
     "building": "museum",
     "ele": 115,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The side towards the courtyard is drawn from [a photograph of the statue in front of it](commons-56226460), and the roofs and chimneys from [one from the gardens](commons-200095626).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

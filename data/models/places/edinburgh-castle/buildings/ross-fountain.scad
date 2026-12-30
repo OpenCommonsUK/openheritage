@@ -69,6 +69,8 @@ material(GILT) {
   round_it(4, 45) { for (s = [-0.36, 0.36]) translate([2.35, s, 0.75]) rotate([90, 0, 0]) cylinder(r = 0.36, h = 0.05, center = true, $fn = 18); limb([[2.48, 0, 1.35, 0.14], [2.02, 0, 1.95, 0.13], [2.12, 0, 2.6, 0.14]]); }
 }
 }
+// Each jet leaves a lion’s mouth and falls in a curve.
+function jet(a, t) = [2.7 + (1.8 + 0.75 * t) * cos(a), (1.8 + 0.75 * t) * sin(a), 3.95 - 4.55 * t * t];
 // The wide basin, with a lion's head at every bulge of its rim, each with water coming out of its mouth.
 translate([0, 0, 1]) scale([0.84, 0.84, 1]) {
 material(IRON) {
@@ -84,20 +86,20 @@ material(GILT) {
   translate([0, 0, 4.36]) linear_extrude(0.05) { circle(r = 3.18, $fn = 40); for (turn = [0 : 90 : 270]) rotate(turn) translate([2.7, 0]) circle(r = 1.75, $fn = 28); }
 }
 material("glass") translate([0, 0, 4.39]) linear_extrude(0.04) { circle(r = 3, $fn = 40); for (turn = [0 : 90 : 270]) rotate(turn) translate([2.7, 0]) circle(r = 1.55, $fn = 28); }
-material("white-water") round_it(4) for (a = [-60, 0, 60]) translate([2.7 + 1.9 * cos(a), 1.9 * sin(a), -0.6]) cylinder(r1 = 0.05, r2 = 0.025, h = 4.5, $fn = 5);
+material("white-water") round_it(4) for (a = [-60, 0, 60], k = [0 : 6]) bar(jet(a, k / 7), jet(a, (k + 1) / 7), 0.035);
 }
 // The small bowl above it, where Science, Art, Poetry and Industry sit round a pillar.
 material(IRON) {
-  translate([0, 0, 5.35]) scale([1.1, 1.1, 0.78]) turned([[1, 0], [0.6, 0.35], [0.5, 0.7], [0.75, 1], [1.4, 1.35], [1.45, 1.5], [0.7, 1.5], [0.62, 2], [0.42, 3.4], [0.55, 3.75], [0.7, 3.95], [0.4, 4.1], [0.35, 4.3]], 20);
-  round_it(4, 45) translate([0, -0.95, 6.15]) scale(1.75) {
+  translate([0, 0, 5.35]) scale([1.1, 1.1, 0.78]) turned([[0.6, 0], [0.36, 0.35], [0.3, 0.7], [0.45, 1], [0.84, 1.35], [0.87, 1.5], [0.42, 1.5], [0.62, 2], [0.42, 3.4], [0.55, 3.75], [0.7, 3.95], [0.4, 4.1], [0.35, 4.3]], 20);
+  round_it(4, 45) translate([0, -0.95, 6.55]) scale(1.75) {
     hull() { box([-0.27, -0.5, 0.05], [0.27, 0.2, 0.08]); box([-0.24, -0.42, 0.55], [0.24, 0.2, 0.62]); }
     limb([[0, 0.08, 0.6, 0.2], [0, 0.1, 1, 0.19]]);
     for (s = [-1, 1]) limb([[s * 0.13, 0, 0.62, 0.13], [s * 0.15, -0.42, 0.6, 0.11], [s * 0.15, -0.46, 0.1, 0.09]]);
   }
 }
-material(SKIN) round_it(4, 45) translate([0, -0.95, 6.15]) scale(1.75) { translate([0, 0.05, 0.02]) head(1.33); for (s = [-1, 1]) limb([[s * 0.22, 0.08, 1.05, 0.06], [s * 0.3, -0.08, 0.8, 0.05], [s * 0.12, -0.32, 0.78, 0.045]]); for (s = [-0.15, 0.15]) translate([s, -0.55, 0.05]) scale([0.8, 1.6, 0.7]) sphere(r = 0.06, $fn = 8); }
-material(GILT) round_it(4, 45) translate([0, -0.95, 6.15]) scale(1.75) { box([-0.12, -0.42, 0.72], [0.14, -0.36, 0.98]); translate([0, 0.09, 1.38]) sphere(r = 0.115, $fn = 8); }
-material(GILT) { round_it(4) translate([1.4, 0, 6.35]) sphere(r = 0.17, $fn = 8); translate([0, 0, 8.3]) cylinder(r = 0.6, h = 0.12, $fn = 20); }
+material(SKIN) round_it(4, 45) translate([0, -0.95, 6.55]) scale(1.75) { translate([0, 0.05, 0.02]) head(1.33); for (s = [-1, 1]) limb([[s * 0.22, 0.08, 1.05, 0.06], [s * 0.3, -0.08, 0.8, 0.05], [s * 0.12, -0.32, 0.78, 0.045]]); for (s = [-0.15, 0.15]) translate([s, -0.55, 0.05]) scale([0.8, 1.6, 0.7]) sphere(r = 0.06, $fn = 8); }
+material(GILT) round_it(4, 45) translate([0, -0.95, 6.55]) scale(1.75) { box([-0.12, -0.42, 0.72], [0.14, -0.36, 0.98]); translate([0, 0.09, 1.38]) sphere(r = 0.115, $fn = 8); }
+material(GILT) { round_it(4) translate([0.82, 0, 6.45]) sphere(r = 0.14, $fn = 8); translate([0, 0, 8.3]) cylinder(r = 0.6, h = 0.12, $fn = 20); }
 // At the top a woman holds up a horn of plenty, with a cloth that blows round her.
 translate([0, 0, 8.65]) scale(1.62) {
   material(SKIN) {

@@ -9,7 +9,7 @@
     "osm": "w290611982",
     "building": "palace",
     "ele": 131,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The side towards the square and the clock tower are drawn from [a photograph in Crown Square](commons-73229765) and [one of the tower](commons-73229764), and the sides above the rock from [a view from the south-east](commons-122651589).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

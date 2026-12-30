@@ -6,7 +6,7 @@
   "properties": {
     "name": "Wall on the road to the Portcullis Gate",
     "ele": 117,
-    "how": "The wall and the rock are drawn from a photograph, on the ground of the laser survey.",
+    "how": "The wall and the rock are drawn from [a photograph of the road up to the gate](commons-133277412), on the ground of the [laser survey](scottish-lidar).",
     "evidence": {
       "position": {"basis": "guess"},
       "outline": {"basis": "guess"},

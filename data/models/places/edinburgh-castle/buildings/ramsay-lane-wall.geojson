@@ -7,7 +7,7 @@
     "name": "Garden wall on Ramsay Lane",
     "osm": "w279417967",
     "ele": 94,
-    "how": "The line and the height are from the laser survey and OpenStreetMap, and the balustrade is from a photograph.",
+    "how": "The line and the height are from the [laser survey](scottish-lidar) and [OpenStreetMap](openstreetmap), and the balustrade is from [a photograph in the lane](commons-93288305).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

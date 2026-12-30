@@ -9,7 +9,7 @@
     "osm": "w41294347",
     "building": "barracks",
     "ele": 120,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The front is drawn from [a photograph from the square](commons-123440840), and the tall back from [a view from the west](commons-122651594).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

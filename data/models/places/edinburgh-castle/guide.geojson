@@ -135,6 +135,20 @@
         },
         "view": {"center": [-3.1956, 55.9476], "zoom": 17.6, "pitch": 64, "bearing": 300}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "esplanade-slope",
+      "geometry": {"type": "Point", "coordinates": [-3.1977093, 55.9482246]},
+      "properties": {
+        "name": "Slope below the Esplanade",
+        "group": "Landscape",
+        "label_height": 4,
+        "description": "A steep bank of rough grass between the Esplanade and Johnston Terrace, the road that runs round the south side of the rock.",
+        "how": "The shape of the slope is from the [laser survey](scottish-lidar), and its grass from [a view from the south-east](commons-122651589).",
+        "evidence": {"position": {"basis": "measured", "sources": ["scottish-lidar"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-3.1977093, 55.9482246], "zoom": 17.4, "pitch": 60, "bearing": -30}
+      }
     }
   ]
 }

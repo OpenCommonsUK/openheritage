@@ -89,8 +89,8 @@ material("slate") hull() {
 }
 for (i = [0, 2]) let (w = WINGS[i]) material("slate") hull() { box([w[0] + 0.5, 2, EAVES - 0.1], [w[1] - 0.5, w[2] - 0.5, EAVES]); box([w[0] + 3.6, 2, RIDGE - 0.2], [w[1] - 3.6, w[2] - 4, RIDGE - 0.1]); }
 material("lead") box([ENDS[0] + 3.7, WEST + 4.1, RIDGE - 0.2], [ENDS[1] - 3.7, FACE - 3.5, RIDGE]);
-for (x = [-23.9, -9.3, 8.7, 23.1]) { stack([x, 3.7], [1.3, 6.4], EAVES, 21.8, 10); stack([x, -4], [1.3, 6.8], EAVES, 21.8, 10); }
-for (x = [-32.1, 31.4]) for (y = [4.8, -0.5, -5.4]) stack([x, y], [1.2, 3], EAVES - 1, 21.6, 4);
+for (x = [-23.9, -9.3, 8.7, 23.1]) { stack([x, 3.7], [1.3, 6.4], EAVES, 21.8, 0); stack([x, -4], [1.3, 6.8], EAVES, 21.8, 0); }
+for (x = [-32.1, 31.4]) for (y = [4.8, -0.5, -5.4]) stack([x, y], [1.2, 3], EAVES - 1, 21.6, 0);
 // Dormers with flat lead tops, over the windows below.
 module dormer(x, y, turn) translate([x, y, EAVES + 0.7]) rotate(turn) { material("lead") { box([-0.85, 0, 0], [0.85, 2.6, 1.75]); box([-1, -0.12, 1.72], [1, 2.7, 1.85]); } material("sash-window") box([-0.6, -0.04, 0.25], [0.6, 0.1, 1.6]); }
 for (x = [21, 16, 12.8, 8, -8.7, -13.5, -16.7, -21.7]) if (abs(x) < 8.5 || abs(x) > 9.6) dormer(x, FACE - 1, 180);

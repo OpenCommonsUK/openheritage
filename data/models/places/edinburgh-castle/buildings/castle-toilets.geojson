@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle-toilets",
+  "geometry": {"type": "Point", "coordinates": [-3.19879548, 55.94823243]},
+  "properties": {
+    "name": "Toilets below the Half Moon Battery",
+    "osm": "w305011963",
+    "building": "toilets",
+    "ele": 111.29,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The stone and the roof are drawn like the buildings beside it, because it hardly shows in [a view from the south-east](commons-122651589).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "Its windows and doors, which are left out"}
+    }
+  },
+  "model": {"file": "castle-toilets.scad", "turn": 7.35}
+}

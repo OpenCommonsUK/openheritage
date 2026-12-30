@@ -9,7 +9,7 @@
     "osm": "n5337269694",
     "historic": "tomb",
     "ele": 107.4,
-    "how": "The place and size are from OpenStreetMap and the laser survey.",
+    "how": "The place and size are from [OpenStreetMap](openstreetmap) and the [laser survey](scottish-lidar).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

@@ -11,7 +11,7 @@
     "wikidata": "Q7369346",
     "historic": "monument",
     "ele": 50.4,
-    "how": "Drawn from a photograph. The size is from the laser survey.",
+    "how": "The size is from the [laser survey](scottish-lidar). The basins, figures and colours are drawn from [a photograph with the castle behind](commons-164299412).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

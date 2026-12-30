@@ -44,7 +44,7 @@ part("carriage") material("black-iron") {
     for (y = [-0.02, 1.32]) box([side * 0.475 - 0.012, y - 0.12, 0.8], [side * 0.475 + 0.012, y + 0.12, 1.02]); bar([side * 0.42, -1.42, 0.95], [side * 0.42, -1.56, 1], 0.04); }
 }
 // The stone floor that it stands on.
-part("carriage") material("grinshill-stone") box([-2.6, -3, -0.6], [1.9, 3.4, 0.02]);
+part("carriage") material("worn-flagstone") box([-2.6, -3, -0.6], [1.9, 3.4, 0.02]);
 // A small sign on a post beside it.
 part("carriage") translate([1.05, 0.1, 0]) { material("black-iron") { box([-0.08, -0.2, 0], [0.08, 0.2, 0.72]); hull() { box([-0.14, -0.27, 0.7], [-0.12, 0.27, 0.95]); box([0.12, -0.27, 0.7], [0.14, 0.27, 0.72]); } } material("white-paint") hull() { box([-0.09, -0.22, 0.93], [-0.08, 0.22, 0.95]); box([0.13, -0.22, 0.73], [0.15, 0.22, 0.74]); } material("black-iron") for (k = [0 : 4]) let (x = -0.05 + k * 0.035) translate([x, 0, 0.955 - (x + 0.085) * 0.93]) cube([0.02, 0.3 - (k % 2) * 0.08, 0.012], center = true); }
 // The railing on the wall behind it.

@@ -8,7 +8,7 @@
     "osm": "w53532876",
     "building": "yes",
     "ele": 113,
-    "how": "Outline and heights from the laser survey. The rough blank wall along the road is from photographs of the Portcullis Gate.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The rough blank wall along the road is from [a photograph of the way up to the gate](commons-133277412).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

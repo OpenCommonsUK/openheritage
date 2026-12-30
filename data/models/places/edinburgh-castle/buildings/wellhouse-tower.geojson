@@ -9,7 +9,7 @@
     "osm": "w1025631685",
     "historic": "ruins",
     "ele": 49,
-    "how": "The lines and heights of the walls are from the laser survey.",
+    "how": "The lines and heights of the walls are from the [laser survey](scottish-lidar).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

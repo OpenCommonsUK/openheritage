@@ -3,7 +3,7 @@
 
 use <openheritage-1.scad>
 
-WALL = "dark-stone";
+WALL = "darkened-stone";
 // Rows of windows on a wall that runs between two points, with the outside on the right.
 module windows(from, to, along, sills, wide, high, fill = "sash-window", kind = "flat", ring = undef, ring_width = 0.16) stand(from, to) for (x = along, z = sills)
   translate([x, 0, z]) opening(kind, wide, high, 0.15, fill = fill, sides = is_undef(ring) ? WALL : ring, ring = ring, ring_width = ring_width);
@@ -37,7 +37,7 @@ module crow_steps(from, to, eaves, ridge, along = "x", thick = 0.55, ends = [1, 
 
 BASE = -2;
 TOP = 19.4;                  // where the brackets under the parapet begin
-// An old house of grey stone, raised by Maria Short in the 1850s. Its side along the street is harled white below.
+// An old house of dark brown-grey stone, raised by Maria Short in the 1850s. Its side along the street is harled white below.
 // Drawn from photographs commons-73772294, from the west, and commons-27383837, from the east.
 module brackets(from, to, z) stand(from, to) let (long = norm(to - from), n = round(long / 0.8)) for (i = [0 : n - 1]) hull() { box([(i + 0.5) * long / n - 0.2, -0.38, z], [(i + 0.5) * long / n + 0.2, 0.05, z + 0.4]); box([(i + 0.5) * long / n - 0.2, -0.05, z - 0.3], [(i + 0.5) * long / n + 0.2, 0.05, z]); }
 // A little round turret on a corner, on rings that step out.
@@ -54,14 +54,14 @@ rotate(7) {
       material("cream-paint") box([-1.2, 1.82, 0.2], [10.45, 2, 13.4]);
     }
     windows([-1.3, 1.82], [10.4, 1.82], [1.6, 4.1, 6.6, 9.3], [4.4, 7.2, 10], 0.8, 1.5, ring = undef);
-    windows([-1.3, 1.9], [10.4, 1.9], [1.6, 4.1, 6.6, 9.3], [15], 1, 1.9, ring = "dark-stone");
-    windows([-1.2, 9.4], [-1.2, 2.4], [3.6], [7.8, 11.5, 15.5], 1.05, 2.3, ring = "dark-stone");
-    windows([-1.2, 9.4], [-1.2, 2.4], [3.6], [5.8], 1.05, 0.95, ring = "dark-stone");
-    windows([-1.2, 14], [-1.2, 9.4], [2.4], [7.8, 11.5, 14.6], 1, 1.7, ring = "dark-stone");
+    windows([-1.3, 1.9], [10.4, 1.9], [1.6, 4.1, 6.6, 9.3], [15], 1, 1.9, ring = "sooty-stone");
+    windows([-1.2, 9.4], [-1.2, 2.4], [3.6], [7.8, 11.5, 15.5], 1.05, 2.3, ring = "sooty-stone");
+    windows([-1.2, 9.4], [-1.2, 2.4], [3.6], [5.8], 1.05, 0.95, ring = "sooty-stone");
+    windows([-1.2, 14], [-1.2, 9.4], [2.4], [7.8, 11.5, 14.6], 1, 1.7, ring = "sooty-stone");
     translate([-1.2, 5.9, 0.1]) rotate(-90) opening("flat", 1.2, 2.8, 0.4, fill = "shadow", ring = "ashlar", ring_width = 0.25);
     translate([-1.2, 3.2, 0.1]) rotate(-90) opening("flat", 1.7, 2.8, 0.4, fill = "shadow", ring = WALL, ring_width = 0.2);
     translate([7.8, 1.82, 0.1]) opening("flat", 1.2, 2.3, 0.3, fill = "door", ring = "ashlar");
-    windows([10.6, 1.9], [10.6, 9.5], [2], [15.4], 1.3, 1.6, ring = "dark-stone");
+    windows([10.6, 1.9], [10.6, 9.5], [2], [15.4], 1.3, 1.6, ring = "sooty-stone");
   }
   // A carved gable and a sign over the way in, and a stone balcony with battlements on the corner beside it.
   translate([-1.2, 5.9, 3]) rotate(-90) { material("white-paint") box([-1, -0.12, 0.2], [1, 0.05, 0.65]); material("carved-stone") slab(0.05, 0.25) { translate([0, 0.8]) polygon([[-1, 0], [1, 0], [0.95, 0.5], [0, 1.4], [-0.95, 0.5]]); } }
@@ -87,7 +87,7 @@ rotate(7) {
   for (p = [[-0.6, 8.4], [10.1, 2.6], [10.1, 9]]) translate([p[0], p[1], 20]) { material("white-paint") cylinder(r = 0.05, h = 4.4, $fn = 6); material("blue-paint") translate([0, 0, 3]) box([0, -0.02, 0], [1.4, 0.02, 0.95]); material("white-paint") for (s = [[3.05, 3.9], [3.9, 3.05]]) bar([0.05, 0, s[0]], [1.35, 0, s[1]], 0.12); }
   // The timber room that turns the picture of the city down on to a table: white boards with black strips, a white parapet
   // that stands out round it, a dark storey of shingles, and a dark dome with the lens in its lantern.
-  translate([1.6, 5.1, 0]) rotate(22.5) {
+  translate([1.6, 5.1, 0]) scale([1.15, 1.15, 1]) rotate(22.5) {
     material("white-paint") { translate([0, 0, 19.9]) cylinder(r = 2.4, h = 3.2, $fn = 8); translate([0, 0, 22.95]) cylinder(r = 2.62, h = 0.7, $fn = 8); }
     for (a = [0 : 45 : 315]) rotate(a) {
       half = 2.62 * sin(22.5); face = 2.62 * cos(22.5);

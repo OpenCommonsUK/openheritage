@@ -3,7 +3,7 @@
 
 use <openheritage-1.scad>
 
-WALL = "sooty-rubble";
+WALL = "coursed-golden-rubble";
 BASE = -5;
 
 // A row of merlons along a wall from one point to another, with the outside on the right. They stand on `low`.
@@ -51,7 +51,7 @@ module windows(from, to, along, sills, wide, high, fill = "sash-window", kind = 
 FRONT = [[-0.4, 17.8], [-2.6, 9], [-5.6, 0.2], [-8.4, -10.4]];
 TOPS = [6.9, 6.7, 5.6];
 TANK = [1.8, 5.2];
-TRIM = "dark-stone";
+TRIM = "sooty-stone";
 
 module slit(wide, high) opening("flat", wide, high, 0.5, fill = "shadow", ring = TRIM, ring_width = 0.16);
 part("wall") {
@@ -70,20 +70,29 @@ part("tank") translate([TANK[0], TANK[1], 0]) {
   openings() {
     material(WALL) translate([0, 0, BASE]) cylinder(r = 5.1, h = 9.8 - BASE, $fn = 48);
     rotate(-47) translate([5.08, 0, 3.4]) rotate(90) opening("flat", 1.15, 2.3, 0.4, fill = "navy-door", ring = TRIM, ring_width = 0.25);
-    for (a = [-44, 37, 170, 215]) rotate(a) translate([5.08, 0, 7.4]) rotate(90) slit(0.35, 1.2);
+    for (a = [-44, 37, 170, 215]) rotate(a) translate([5.08, 0, 6.8]) rotate(90) slit(0.3, 0.75);
   }
   material(TRIM) translate([0, 0, 8.7]) cylinder(r = 5.25, h = 0.3, $fn = 48);
   material("lead") translate([0, 0, 9.85]) cylinder(r = 4.7, h = 0.1, $fn = 48);
-  material(WALL) difference() { translate([0, 0, 8.9]) cylinder(r = 5.15, h = 1.6, $fn = 48); translate([0, 0, -1]) cylinder(r = 4.65, h = 20, $fn = 48); for (i = [0 : 9]) rotate(i * 36) translate([4, -0.35, 10]) cube([2, 0.7, 2]); }
+  material(WALL) difference() { translate([0, 0, 8.9]) cylinder(r = 5.15, h = 1.6, $fn = 48); translate([0, 0, -1]) cylinder(r = 4.65, h = 20, $fn = 48); for (i = [0 : 7]) rotate(i * 45) translate([4, -0.15, 10]) cube([2, 0.3, 2]); }
+  // A rounded coping that follows the battlements down into the gaps.
+  material("sooty-stone") {
+    difference() { translate([0, 0, 10.48]) rotate_extrude($fn = 48) translate([4.9, 0]) scale([1, 0.4]) circle(r = 0.3, $fn = 10); for (i = [0 : 7]) rotate(i * 45) translate([4, -0.15, 10]) cube([2, 0.3, 2]); }
+    for (i = [0 : 7]) rotate(i * 45) translate([4.62, -0.15, 9.98]) cube([0.56, 0.3, 0.12]);
+  }
 }
 part("cells") translate([1, -6, 0]) rotate(-17) {
-  // Walls round four open cells, with a taller piece standing out from the middle of each side.
+  // Walls round four open cells, with a taller piece standing out from the middle of each side. A square recess with
+  // a frame is in the south face, near the west corner.
+  openings() {
   difference() {
     union() {
       material(WALL) box([-7.4, -7, BASE], [5.4, 5, 9.7]);
       material(WALL) { box([-3.4, -7.8, BASE], [1.4, 5.8, 10.7]); box([-8.2, -3.4, BASE], [6.2, 1.4, 10.7]); }
     }
     material(WALL) for (x = [-6.6, -0.6], y = [-6.2, -0.6]) box([x, y, 6.5], [x + 5.2, y + 4.8, 12]);
+  }
+  stand([-7.4, -7], [-3.4, -7]) translate([1.6, 0, 3.7]) opening("flat", 1.2, 1, 0.3, sides = WALL, ring = TRIM, ring_width = 0.18, proud = 0.06);
   }
   for (b = [[-7.5, -7.1, -3.4, -6.5], [1.4, -7.1, 5.5, -6.5]]) material(TRIM) box([b[0], b[1], 9.65], [b[2], b[3], 9.85]);
   material(TRIM) { box([-3.5, -7.9, 10.65], [1.5, -7.2, 10.85]); box([-8.3, -3.5, 10.65], [-7.6, 1.5, 10.85]); }
@@ -92,7 +101,8 @@ part("gate") {
   A = [0.6, -13.6]; B = [6.1, -15.5]; C = [11.7, -17.5]; D = [12.7, -27];
   openings() {
     stand(A, B) material(WALL) box([0, 0, -2], [norm(B - A) + 0.05, 1.1, 6.1]);
-    stand(A, B) translate([3.1, 0, 0.6]) opening("pointed", 2.9, 3.7, 3, sides = "darkened-stone", ring = TRIM, ring_width = 0.42, proud = 0.12, rise = 1.7);
+    stand(A, B) translate([0.9, 0, 2.6]) slit(0.25, 0.8);
+    stand(A, B) translate([3.1, 0, 0.6]) opening("pointed", 2.9, 3.7, 3, sides = "darkened-stone", ring = WALL, ring_width = 0.42, proud = 0.12, rise = 1.7);
   }
   stand(A, B) material(TRIM) { box([0.7, -0.18, 5.05], [5.4, 0.1, 5.25]); box([-0.05, -0.1, 6.05], [norm(B - A) + 0.05, 1.2, 6.2]); }
   openings() {
@@ -106,13 +116,15 @@ part("gate") {
   }
 }
 // The gate and its walls stand on bare rock, which shows below them. Each piece is [x, y, height, size].
-part("rock") material("crag") for (i = [0 : len(CRAG) - 1], m = [0 : 3]) let (b = CRAG[i], s = rands(-0.8, 0.8, 3, 90 + i * 5 + m), c = [b[0] + s[0] * b[3], b[1] + s[1] * b[3], b[2] - abs(s[2]) * 0.5, b[3] * 0.7], r = rands(-1, 1, 24, 40 + i * 5 + m))
+part("rock") material("crag") for (i = [0 : len(CRAG) - 1], m = [0 : 3]) let (b = CRAG[i], s = rands(-0.8, 0.8, 3, 90 + i * 5 + m), c = [b[0] + s[0] * b[3] * 0.7, b[1] + s[1] * b[3] * 0.7, b[2] - abs(s[2]) * 0.5, b[3] * 0.7], r = rands(-1, 1, 24, 40 + i * 5 + m))
   translate([c[0], c[1], c[2]]) hull() for (k = [0 : 7])
-    translate([c[3] * (cos(k * 45) + 0.3 * r[k]), c[3] * (sin(k * 45) + 0.3 * r[k + 8]), c[3] * (k % 2 == 0 ? 0.35 : -0.5) + 0.35 * r[k + 16]]) cube([0.3, 0.3, 1.6], center = true);
+    translate([c[3] * (cos(k * 45) + 0.2 * r[k]), c[3] * (sin(k * 45) + 0.2 * r[k + 8]), c[3] * (k % 2 == 0 ? 0.3 : -0.5) + 0.25 * r[k + 16]]) scale([1, 1, 1.3]) sphere(r = 0.45, $fn = 7);
 CRAG = [
-  [-9.2, 1, -2.9, 2.0], [-10, -2, -2.5, 2.3], [-9.6, -5, -1.7, 2.4], [-9.4, -8, -2, 2.3], [-9, -10.8, -2, 2.0], [-7.6, -12.6, -1.6, 1.6],
-  [-8, -1, -0.9, 1.9], [-8.6, -6.6, -0.4, 1.9], [-7, 2, -1.2, 1.8], [-6.4, 5, -2.1, 1.5], [-5.4, 13, -2.8, 1.8], [-5, 16, -3.4, 1.9], [-6.2, 10.4, -2.7, 1.5],
-  [9.2, -18.4, 1.7, 1.4], [10.6, -19.6, 1.9, 1.5], [11, -21.6, 1.8, 1.5], [11.6, -23.6, 1.3, 1.4],
+  [-7, 0.7, -2.9, 2.0], [-7.8, -2.4, -2.5, 2.3], [-7.8, -5.4, -0.9, 2.8], [-8.8, -8, -1.2, 2.8], [-9, -10.4, -1.2, 2.7], [-8.2, -11.8, -0.8, 2.5],
+  [-6.6, -1.3, -0.9, 2.0], [-7.8, -6.8, 0.4, 2.6], [-5.8, 1.8, -1.2, 1.8], [-5, 4.8, -2.1, 1.5], [-3.6, 12.6, -2.8, 1.8], [-3, 15.6, -3.4, 1.9], [-4.2, 10, -2.7, 1.5],
+  [9.6, -18.4, 1.7, 1.4], [10.9, -19.6, 1.9, 1.5], [11.2, -21.6, 1.8, 1.5], [11.8, -23.6, 1.3, 1.4],
+  [-5.8, -10.2, 0.9, 2.4], [-5.4, -12.6, 0.8, 2.3], [-3.8, -14.4, 0.9, 2.2], [-1.8, -15.6, 1.2, 1.9], [-6.4, -13.6, -0.1, 2.3],
+  [7.5, -17.3, 1.4, 2.0], [8.5, -18, 1.4, 2.0], [10, -18.8, 1.4, 2.0],
 ];
 part("house") translate([1.7, 19.9, 0]) rotate(-33.5) {
   openings() {
@@ -121,5 +133,5 @@ part("house") translate([1.7, 19.9, 0]) rotate(-33.5) {
     stand([8.9, 2.6], [0, 2.6]) for (x = [2, 6.4]) translate([x, 0, 4.4]) opening("flat", 0.95, 1.7, 0.2, fill = "sash-window", ring = TRIM);
     stand([8.9, -2.6], [8.9, 2.6]) translate([2.6, 0, 3.8]) opening("flat", 1.1, 2.3, 0.2, fill = "door", ring = TRIM);
   }
-  stack([0.6, 0], [1, 1.3], 10.5, 12.9, 2);
+  stack([0.6, 0], [1, 1.3], 10.5, 12, 0);
 }

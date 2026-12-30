@@ -6,7 +6,7 @@
   "properties": {
     "name": "Roads and courts of the castle",
     "ele": 120,
-    "how": "The roads and courts that people walk on inside the castle.",
+    "how": "The heights are from the [laser survey](scottish-lidar). The setts are drawn from photographs of [the way up to Foog’s Gate](commons-104711853) and [the Half Moon Battery](commons-149500668), and the flagstones from [Crown Square](commons-73229765).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {

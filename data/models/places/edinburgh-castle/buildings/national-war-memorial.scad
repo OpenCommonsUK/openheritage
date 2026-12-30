@@ -10,11 +10,11 @@ module limb(points) for (i = [0 : 1 : len(points) - 2]) hull() for (p = [points[
 module head(z, hair = 0.02) {
   translate([0, 0, z - 0.2]) cylinder(r = 0.062, h = 0.15, $fn = 8);
   translate([0, -0.01, z]) {
-    scale([0.82, 1, 1.25]) sphere(r = 0.105, $fn = 12);
+    scale([0.82, 1, 1.25]) sphere(r = 0.105, $fn = 8);
     hull() { translate([0, -0.1, 0.03]) sphere(r = 0.013, $fn = 5); translate([0, -0.123, -0.022]) sphere(r = 0.018, $fn = 5); }
     for (s = [-1, 1]) translate([s * 0.036, -0.09, 0.045]) scale([1.7, 1, 0.7]) sphere(r = 0.017, $fn = 5);
     translate([0, -0.082, -0.092]) sphere(r = 0.03, $fn = 6);
-    hull() { translate([0, 0.03, 0.068]) scale([1.05, 1, 0.75]) sphere(r = 0.106, $fn = 12); translate([0, 0.05, -hair]) sphere(r = 0.095, $fn = 10); }
+    hull() { translate([0, 0.03, 0.068]) scale([1.05, 1, 0.75]) sphere(r = 0.106, $fn = 8); translate([0, 0.05, -hair]) sphere(r = 0.095, $fn = 10); }
     for (s = [-1, 1]) hull() { translate([s * 0.085, 0, 0.05]) sphere(r = 0.035, $fn = 6); translate([s * 0.09, 0.005, 0.03 - hair]) sphere(r = 0.03, $fn = 6); }
   }
 }
@@ -23,8 +23,8 @@ module standing(coat = 0.75, arm = [[0.24, 0, 1.4, 0.07], [0.32, -0.02, 1.12, 0.
   limb([[-0.11, 0.02, 0.85, 0.1], [-0.12, -0.02, 0.45, 0.075], [-0.13, 0.02, 0.08, 0.055], [-0.14, -0.14, 0.07, 0.045]]);
   limb([[0.11, 0.02, 0.85, 0.1], [0.12, 0.02, 0.45, 0.075], [0.13, 0.05, 0.08, 0.055], [0.16, -0.1, 0.07, 0.045]]);
   // The coat or gown, from the shoulders down to `coat`.
-  hull() { translate([0, 0.02, coat]) scale([1, 0.75, 1]) cylinder(r = 0.27, h = 0.02, $fn = 12); translate([0, 0, 1.05]) scale([1, 0.7, 1]) cylinder(r = 0.2, h = 0.02, $fn = 12); }
-  hull() { translate([0, 0, 1.05]) scale([1, 0.7, 1]) cylinder(r = 0.2, h = 0.02, $fn = 12); translate([0, 0, 1.38]) scale([1, 0.6, 1]) cylinder(r = 0.23, h = 0.02, $fn = 12); translate([0, 0, 1.5]) cylinder(r = 0.09, h = 0.02, $fn = 8); }
+  hull() { translate([0, 0.02, coat]) scale([1, 0.75, 1]) cylinder(r = 0.27, h = 0.02, $fn = 8); translate([0, 0, 1.05]) scale([1, 0.7, 1]) cylinder(r = 0.2, h = 0.02, $fn = 8); }
+  hull() { translate([0, 0, 1.05]) scale([1, 0.7, 1]) cylinder(r = 0.2, h = 0.02, $fn = 8); translate([0, 0, 1.38]) scale([1, 0.6, 1]) cylinder(r = 0.23, h = 0.02, $fn = 8); translate([0, 0, 1.5]) cylinder(r = 0.09, h = 0.02, $fn = 8); }
   limb(arm);
   limb(other);
   head(1.68);
@@ -63,13 +63,14 @@ WINGS = [-8.9, 9.8];       // the inner side of each wing
 HALL = -2.5;               // the front of the hall between them
 LEADS = 11.45;
 TOP = 12.8;
-DRESSED = "pink-sandstone"; // the smooth stone round the windows and niches
-FIGURES = "dark-stone";
+DRESSED = "dark-sandstone"; // the smooth grey-brown stone round the windows and niches
+PORCH = "pink-sandstone";   // the porch alone is pink
+FIGURES = "darkened-stone";
 
 // A wall's coping, with a taller, stepped piece at the ends that are named.
 module coping(from, to, ends = [1, 1]) stand(from, to) {
   long = norm(to - from);
-  material("dark-stone") {
+  material("darkened-stone") {
     box([0, -0.15, TOP - 0.05], [long, 0.55, TOP + 0.12]);
     for (e = [0, 1]) if (ends[e] == 1) translate([e == 0 ? 0 : long, 0, 0]) scale([e == 0 ? 1 : -1, 1, 1]) { box([0, -0.15, TOP + 1.15], [2, 0.55, TOP + 1.3]); box([1.9, -0.15, TOP + 0.5], [2.8, 0.55, TOP + 0.65]); }
   }
@@ -79,7 +80,7 @@ module coping(from, to, ends = [1, 1]) stand(from, to) {
 module panes(wide, high, y = 0) {
   material("navy-door") translate([0, y, 0]) slab(0.02, 0.03) arch("round", wide, high);
   material("lead") translate([0, y, 0]) slab(0.02, 0.055) intersection() { arch("round", wide, high); union() {
-    for (z = [-wide : 0.3 : high], s = [-1, 1]) translate([0, z + wide / 2]) rotate(s * 50) square([3 * wide, 0.022], center = true);
+    for (z = [-wide : 0.36 : high], s = [-1, 1]) translate([0, z + wide / 2]) rotate(s * 50) square([3 * wide, 0.022], center = true);
     for (z = [0.9 : 0.9 : high]) translate([-wide / 2, z]) square([wide, 0.05]);
     translate([-0.03, 0]) square([0.06, high]); } }
   material("carved-dark-stone") translate([0, y, 0]) slab(0.02, 0.16) difference() { arch("round", wide, high); arch("round", wide - 0.14, high - 0.07);
@@ -91,7 +92,7 @@ module lit(wide, high) { opening("round", wide, high, 0.35, fill = "shadow", rin
     for (s = [-1, 1]) box([s * (wide / 2 + 0.4) - 0.16, -0.28, high - wide / 2 - 0.25], [s * (wide / 2 + 0.4) + 0.16, 0.05, high - wide / 2 + 0.05]); } } }
 // A carved figure in an arched niche, in a tall frame with a cornice.
 module niche(x) translate([x, 0, 0]) {
-  material("dark-stone") { box([-2, -0.3, 4.1], [2, 0.1, 4.45]); box([-2, -0.4, 10], [2, 0.1, 10.35]); for (s = [-1, 1]) translate([s * 1.55, -0.08, 0]) box([-0.3, -0.14, 4.4], [0.3, 0.2, 9.9]); }
+  material("darkened-stone") { box([-2, -0.3, 4.1], [2, 0.1, 4.45]); box([-2, -0.4, 10], [2, 0.1, 10.35]); for (s = [-1, 1]) translate([s * 1.55, -0.08, 0]) box([-0.3, -0.14, 4.4], [0.3, 0.2, 9.9]); }
   material(DRESSED) box([-1.3, -0.06, 4.4], [1.3, 0.1, 10.02]);
   material("dark-sandstone") translate([0, 0, 5]) slab(0.02, 0.08) arch("round", 1.7, 4.4);
   material("carved-dark-stone") { box([-0.45, -0.5, 5.3], [0.45, 0, 5.7]); translate([0, -0.26, 5.7]) scale([1.15, 0.9, 1.1]) standing(coat = 0.15);
@@ -103,7 +104,7 @@ module niche(x) translate([x, 0, 0]) {
 }
 // A small carved panel, such as a coat of arms.
 module panel(x, z = 6.4) translate([x, 0, z]) {
-  material("dark-stone") { box([-0.65, -0.18, 0], [0.65, 0.1, 1.6]); translate([0, -0.02, 1.58]) slab(0.05, 0.16) polygon([[-0.75, 0], [0.75, 0], [0, 0.45]]); }
+  material("darkened-stone") { box([-0.65, -0.18, 0], [0.65, 0.1, 1.6]); translate([0, -0.02, 1.58]) slab(0.05, 0.16) polygon([[-0.75, 0], [0.75, 0], [0, 0.45]]); }
   material(DRESSED) box([-0.4, -0.24, 0.3], [0.4, 0, 1.3]);
 }
 
@@ -122,24 +123,24 @@ part("hall") {
   // The back, on each side of the shrine.
   coping([EAST, BACK], [4.8, BACK], [1, 0]);
   coping([-4.4, BACK], [WEST, BACK], [0, 1]);
-  for (x = [-11.2, 11.6]) { material(WALL) box([x - 0.65, BACK - 0.5, TOP], [x + 0.65, BACK, TOP + 0.65]); material("dark-stone") box([x - 0.75, BACK - 0.55, TOP + 0.6], [x + 0.75, BACK + 0.15, TOP + 0.75]); }
+  for (x = [-11.2, 11.6]) { material(WALL) box([x - 0.65, BACK - 0.5, TOP], [x + 0.65, BACK, TOP + 0.65]); material("darkened-stone") box([x - 0.75, BACK - 0.55, TOP + 0.6], [x + 0.75, BACK + 0.15, TOP + 0.75]); }
   stand([EAST, BACK], [WEST, BACK]) {
     for (x = [6.5, 30.1]) niche(x);
     for (x = [2.6, 10.4, 26.2, 34]) panel(x);
-    material("dark-stone") box([0, -0.1, 0.6], [37, 0.1, 0.85]);
+    material("darkened-stone") box([0, -0.1, 0.6], [37, 0.1, 0.85]);
   }
   // The ends, each with two windows and a figure between them in one large frame.
   for (side = [[[EAST, FRONT], [EAST, BACK]], [[WEST, BACK], [WEST, FRONT]]]) {
     coping(side[0], side[1]);
     stand(side[0], side[1]) {
-      material("dark-stone") { box([3.2, -0.35, 4], [11.4, 0.1, 4.4]); box([3.2, -0.45, 10.1], [11.4, 0.1, 10.5]); for (x = [3.4, 5.9, 8.7, 11.2]) box([x - 0.22, -0.3, 4.3], [x + 0.22, 0.1, 10.2]); }
+      material("darkened-stone") { box([3.2, -0.35, 4], [11.4, 0.1, 4.4]); box([3.2, -0.45, 10.1], [11.4, 0.1, 10.5]); for (x = [3.4, 5.9, 8.7, 11.2]) box([x - 0.22, -0.3, 4.3], [x + 0.22, 0.1, 10.2]); }
       material(DRESSED) box([3.2, -0.06, 4.3], [11.4, 0.1, 10.2]);
       for (x = [4.65, 9.95]) { material("carved-dark-stone") translate([x, 0, 4.7]) slab(0.02, 0.2) difference() { arch("round", 2.1, 5.15); arch("round", 1.5, 4.75); } translate([x, -0.06, 4.7]) panes(1.5, 4.75); }
       material("carved-dark-stone") { translate([7.3, -0.3, 6]) scale(1.15) standing(coat = 0.15); box([6.8, -0.5, 5.6], [7.8, 0, 6]); hull() { translate([7.3, 0, 8.5]) cylinder(r = 0.6, h = 0.4, $fn = 8); translate([7.3, 0, 9.7]) cylinder(r = 0.1, h = 0.2, $fn = 8); } }
       // The hood over the frame slopes to throw off the rain.
-      material("dark-stone") hull() { box([3.1, -0.5, 10.45], [11.5, 0, 10.5]); box([3.4, -0.05, 11.2], [11.2, 0.1, 11.25]); }
-      material(WALL) box([6.4, 0, 12.6], [8.2, 0.5, 13.5]); material("dark-stone") box([6.3, -0.15, 13.45], [8.3, 0.55, 13.6]);
-      material("dark-stone") { box([-0.05, -0.1, 0.6], [14.6, 0.1, 0.85]); translate([1.5, 0, 7.6]) slab(0.05, 0.15) circle(r = 0.6, $fn = 14); translate([13.1, 0, 7.6]) slab(0.05, 0.15) circle(r = 0.6, $fn = 14); }
+      material("darkened-stone") hull() { box([3.1, -0.5, 10.45], [11.5, 0, 10.5]); box([3.4, -0.05, 11.2], [11.2, 0.1, 11.25]); }
+      material(WALL) box([6.4, 0, 12.6], [8.2, 0.5, 13.5]); material("darkened-stone") box([6.3, -0.15, 13.45], [8.3, 0.55, 13.6]);
+      material("darkened-stone") { box([-0.05, -0.1, 0.6], [14.6, 0.1, 0.85]); translate([1.5, 0, 7.6]) slab(0.05, 0.15) circle(r = 0.6, $fn = 14); translate([13.1, 0, 7.6]) slab(0.05, 0.15) circle(r = 0.6, $fn = 14); }
     }
   }
   // The tops of the two wings, and of the walls that face each other across the porch.
@@ -147,7 +148,7 @@ part("hall") {
   coping([WINGS[0], FRONT], [WINGS[0], HALL], [0, 0]);
   coping([WINGS[1], HALL], [WINGS[1], FRONT], [0, 0]);
   coping([WINGS[0], HALL], [WINGS[1], HALL], [0, 0]);
-  for (x = [-5.5, 6.3]) { material(WALL) box([x - 0.8, HALL, TOP], [x + 0.8, HALL + 0.5, TOP + 0.55]); material("dark-stone") { box([x - 0.9, HALL - 0.15, TOP + 0.5], [x + 0.9, HALL + 0.55, TOP + 0.65]); box([x - 0.3, HALL - 0.12, TOP - 0.5], [x + 0.3, HALL + 0.1, TOP + 0.4]); } }
+  for (x = [-5.5, 6.3]) { material(WALL) box([x - 0.8, HALL, TOP], [x + 0.8, HALL + 0.5, TOP + 0.55]); material("darkened-stone") { box([x - 0.9, HALL - 0.15, TOP + 0.5], [x + 0.9, HALL + 0.55, TOP + 0.65]); box([x - 0.3, HALL - 0.12, TOP - 0.5], [x + 0.3, HALL + 0.1, TOP + 0.4]); } }
   for (x = [WINGS[0] + 4.4, WINGS[1] - 4.4]) stand([WINGS[0], HALL], [WINGS[1], HALL]) translate([x - WINGS[0], 0, 0]) {
     material(DRESSED) translate([0, 0, 7.6]) slab(0.02, 0.1) arch("round", 1.2, 2.8);
     material("sooty-stone") translate([0, 0, 7.7]) slab(0.02, 0.12) arch("round", 0.95, 2.6);
@@ -161,34 +162,34 @@ part("porch") translate([0.2, -7.1, 0]) {
       union() {
         material(WALL) box([-3.2, 0, BASE], [3.2, 5.2, 15]);
         // Smooth stone up both corners, and round the door and the back of the niche.
-        material(DRESSED) { for (s = [-1, 1]) box([s * 2.65 - 0.62, -0.12, BASE], [s * 2.65 + 0.62, 0.3, 12.2]); box([-2.1, -0.05, BASE], [2.1, 0.3, 6.7]); }
+        material(PORCH) { for (s = [-1, 1]) box([s * 2.65 - 0.62, -0.12, BASE], [s * 2.65 + 0.62, 0.3, 12.2]); box([-2.1, -0.05, BASE], [2.1, 0.3, 6.7]); }
       }
-      opening("round", 2.4, 4, 1.4, fill = "dark-timber", ring = DRESSED, ring_width = 0.35, proud = 0.14);
+      opening("round", 2.4, 4, 1.4, fill = "dark-timber", ring = PORCH, ring_width = 0.35, proud = 0.14);
     }
-    material(DRESSED) translate([0, 0.1, 6.8]) { cylinder(r = 1.75, h = 4.1, $fn = 28); translate([0, 0, 4.1]) sphere(r = 1.75, $fn = 28); }
+    material(PORCH) translate([0, 0.1, 6.8]) { cylinder(r = 1.75, h = 4.1, $fn = 20); translate([0, 0, 4.1]) sphere(r = 1.75, $fn = 20); }
   }
   // Three rolls of moulding round the door, a hood above them, and a carved bracket at the top of the arch.
-  material(DRESSED) for (m = [[2.6, 4.1, 0.22], [3.2, 4.4, 0.3]]) slab(0.02, m[2]) difference() { arch("round", m[0] + 0.2, m[1] + 0.1); arch("round", m[0], m[1]); }
+  material(PORCH) for (m = [[2.6, 4.1, 0.22], [3.2, 4.4, 0.3]]) slab(0.02, m[2]) difference() { arch("round", m[0] + 0.2, m[1] + 0.1); arch("round", m[0], m[1]); }
   material("carved-dark-stone") { slab(0.02, 0.4) difference() { arch("round", 3.8, 4.72); arch("round", 3.5, 4.57); translate([-3, -1]) square([6, 3.7]); }
     hull() { box([-0.3, -0.3, 4.05], [0.3, 0, 4.15]); box([-0.45, -0.55, 5], [0.45, 0, 5.15]); } for (x = [-0.25, 0, 0.25]) bar([x * 0.8, -0.32, 4.15], [x * 1.4, -0.56, 4.95], 0.09); }
   // The arch of the niche rests on two carved corbels, and has a fringe of small leaves.
-  material(DRESSED) translate([0, 0, 6.7]) slab(0.02, 0.2) difference() { arch("round", 4.3, 6.1); arch("round", 3.5, 5.95); }
+  material(PORCH) translate([0, 0, 6.7]) slab(0.02, 0.2) difference() { arch("round", 4.3, 6.1); arch("round", 3.5, 5.95); }
   material("carved-dark-stone") translate([0, 0, 6.7]) {
     slab(0.02, 0.42) difference() { arch("round", 4.75, 6.55); arch("round", 4.2, 6.27); translate([-4, -1]) square([8, 5]); }
     for (s = [-1, 1]) hull() { box([s * 2.1 - 0.42, -0.5, 3.95], [s * 2.1 + 0.42, 0, 4.4]); box([s * 2.1 - 0.15, -0.1, 3], [s * 2.1 + 0.15, 0, 3.1]); }
     for (s = [-1, 1], z = [3.4, 3.7, 4.05], x = [-0.25, 0.05, 0.32]) translate([s * (2.1 + x * (z - 2.6)), -0.1 - (z - 3) * 0.33, z]) sphere(r = 0.13, $fn = 6);
-    for (a = [0 : 12 : 180]) translate([1.72 * cos(a), -0.12, 4.2 + 1.72 * sin(a)]) { sphere(r = 0.16, $fn = 7); translate([-0.12 * cos(a), 0, -0.16 * sin(a)]) sphere(r = 0.1, $fn = 6); }
+    for (a = [0 : 15 : 180]) translate([1.72 * cos(a), -0.12, 4.2 + 1.72 * sin(a)]) { sphere(r = 0.16, $fn = 6); translate([-0.12 * cos(a), 0, -0.16 * sin(a)]) sphere(r = 0.1, $fn = 6); }
   }
   // The shaft: leaves at its foot, a twisted stem, and a small canopy.
-  material("carved-stone") translate([0, 0.55, 6.75]) {
+  material("carved-red-sandstone") translate([0, 0.55, 6.75]) {
     turned([[0.2, 0], [0.42, 0.2], [0.5, 0.55], [0.42, 0.95], [0.33, 1.15], [0.27, 2.9], [0.4, 3.05], [0.42, 3.25], [0.3, 3.4], [0.25, 3.8], [0.05, 4]], 14);
-    for (z = [0 : 0.14 : 0.98]) for (a = [0 : 45 : 315]) rotate(a + z * 160) translate([0.44 - abs(z - 0.5) * 0.14, 0, 0.1 + z]) sphere(r = 0.085, $fn = 5);
-    for (z = [1.2 : 0.09 : 2.85], t = [0, 180]) rotate(z * 330 + t) translate([0.3, 0, z]) sphere(r = 0.06, $fn = 5);
+    for (z = [0 : 0.2 : 0.98]) for (a = [0 : 45 : 315]) rotate(a + z * 160) translate([0.44 - abs(z - 0.5) * 0.14, 0, 0.1 + z]) sphere(r = 0.085, $fn = 5);
+    for (z = [1.2 : 0.12 : 2.85], t = [0, 180]) rotate(z * 330 + t) translate([0.3, 0, z]) sphere(r = 0.06, $fn = 5);
   }
   // Four steps under the niche, then a band of flowers.
-  material("dark-stone") for (i = [0 : 3]) box([-2.02, -0.34 + i * 0.09, 6.12 + i * 0.15], [2.02, 0.1, 6.28 + i * 0.15]);
+  material("darkened-stone") for (i = [0 : 3]) box([-2.02, -0.34 + i * 0.09, 6.12 + i * 0.15], [2.02, 0.1, 6.28 + i * 0.15]);
   material("carved-dark-stone") { box([-2.06, -0.3, 5.86], [2.06, 0.1, 6.13]); for (x = [-1.9 : 0.27 : 1.9]) translate([x, -0.31, 5.99]) sphere(r = 0.085, $fn = 6); }
-  material("dark-stone") { box([-2.06, -0.14, 5.22], [2.06, 0.1, 5.87]); for (s = [-1, 1]) box([s * 1.55 - 0.51, -0.14, 4.88], [s * 1.55 + 0.51, 0.1, 5.23]); }
+  material("darkened-stone") { box([-2.06, -0.14, 5.22], [2.06, 0.1, 5.87]); for (s = [-1, 1]) box([s * 1.55 - 0.51, -0.14, 4.88], [s * 1.55 + 0.51, 0.1, 5.23]); }
   material("grey-sandstone") {
     // TO THE GLORY OF GOD & IN
 for (s = [[-1.925, 0.2, -1.802, 0.2], [-1.863, 0, -1.863, 0.2], [-1.678, 0.2, -1.734, 0.164], [-1.734, 0.164, -1.752, 0.1], [-1.752, 0.1, -1.734, 0.036], [-1.734, 0.036, -1.678, 0], [-1.678, 0, -1.621, 0.036], [-1.621, 0.036, -1.603, 0.1], [-1.603, 0.1, -1.621, 0.164], [-1.621, 0.164, -1.678, 0.2], [-1.425, 0.2, -1.302, 0.2], [-1.363, 0, -1.363, 0.2], [-1.252, 0, -1.252, 0.2], [-1.12, 0, -1.12, 0.2], [-1.252, 0.104, -1.12, 0.104], [-1.071, 0, -1.071, 0.2], [-1.071, 0.2, -0.965, 0.2], [-1.071, 0.104, -0.986, 0.104], [-1.071, 0, -0.965, 0], [-0.646, 0.17, -0.703, 0.2], [-0.703, 0.2, -0.766, 0.17], [-0.766, 0.17, -0.787, 0.1], [-0.787, 0.1, -0.766, 0.03], [-0.766, 0.03, -0.703, 0], [-0.703, 0, -0.646, 0.03], [-0.646, 0.03, -0.646, 0.09], [-0.646, 0.09, -0.703, 0.09], [-0.597, 0, -0.597, 0.2], [-0.597, 0, -0.5, 0], [-0.376, 0.2, -0.433, 0.164], [-0.433, 0.164, -0.451, 0.1], [-0.451, 0.1, -0.433, 0.036], [-0.433, 0.036, -0.376, 0], [-0.376, 0, -0.319, 0.036], [-0.319, 0.036, -0.301, 0.1], [-0.301, 0.1, -0.319, 0.164], [-0.319, 0.164, -0.376, 0.2], [-0.252, 0, -0.252, 0.2], [-0.252, 0.2, -0.153, 0.2], [-0.153, 0.2, -0.129, 0.156], [-0.129, 0.156, -0.153, 0.1], [-0.153, 0.1, -0.252, 0.1], [-0.19, 0.1, -0.129, 0], [-0.079, 0.2, -0.016, 0.1], [0.048, 0.2, -0.016, 0.1], [-0.016, 0.1, -0.016, 0], [0.3, 0.2, 0.243, 0.164], [0.243, 0.164, 0.225, 0.1], [0.225, 0.1, 0.243, 0.036], [0.243, 0.036, 0.3, 0], [0.3, 0, 0.357, 0.036], [0.357, 0.036, 0.375, 0.1], [0.375, 0.1, 0.357, 0.164], [0.357, 0.164, 0.3, 0.2], [0.424, 0, 0.424, 0.2], [0.424, 0.2, 0.521, 0.2], [0.424, 0.104, 0.502, 0.104], [0.84, 0.17, 0.784, 0.2], [0.784, 0.2, 0.72, 0.17], [0.72, 0.17, 0.699, 0.1], [0.699, 0.1, 0.72, 0.03], [0.72, 0.03, 0.784, 0], [0.784, 0, 0.84, 0.03], [0.84, 0.03, 0.84, 0.09], [0.84, 0.09, 0.784, 0.09], [0.964, 0.2, 0.907, 0.164], [0.907, 0.164, 0.889, 0.1], [0.889, 0.1, 0.907, 0.036], [0.907, 0.036, 0.964, 0], [0.964, 0, 1.021, 0.036], [1.021, 0.036, 1.039, 0.1], [1.039, 0.1, 1.021, 0.164], [1.021, 0.164, 0.964, 0.2], [1.088, 0, 1.088, 0.2], [1.088, 0.2, 1.168, 0.2], [1.168, 0.2, 1.221, 0.14], [1.221, 0.14, 1.221, 0.06], [1.221, 0.06, 1.168, 0], [1.168, 0, 1.088, 0], [1.539, 0, 1.427, 0.15], [1.427, 0.15, 1.462, 0.2], [1.462, 0.2, 1.49, 0.15], [1.49, 0.15, 1.405, 0.06], [1.405, 0.06, 1.448, 0], [1.448, 0, 1.539, 0.09], [1.728, 0, 1.728, 0.2], [1.788, 0, 1.788, 0.2], [1.788, 0.2, 1.925, 0], [1.925, 0, 1.925, 0.2]]) translate([0, -0.15, 5.6]) hull() for (p = [[s[0], s[1]], [s[2], s[3]]]) translate([p[0], -0.025, p[1]]) cube([0.022, 0.05, 0.022], center = true);
@@ -200,7 +201,7 @@ for (s = [[-0.289, 0.176, -0.256, 0.22], [-0.256, 0.22, -0.256, 0], [-0.102, 0.0
 for (s = [[-0.284, 0.176, -0.251, 0.22], [-0.251, 0.22, -0.251, 0], [-0.097, 0.099, -0.156, 0.158], [-0.156, 0.158, -0.097, 0.22], [-0.097, 0.22, -0.037, 0.158], [-0.037, 0.158, -0.097, 0.099], [-0.037, 0.158, -0.07, 0], [0.037, 0.176, 0.07, 0.22], [0.07, 0.22, 0.07, 0], [0.224, 0.22, 0.172, 0.172], [0.172, 0.172, 0.224, 0.119], [0.224, 0.119, 0.277, 0.172], [0.277, 0.172, 0.224, 0.22], [0.224, 0.119, 0.158, 0.057], [0.158, 0.057, 0.224, 0], [0.224, 0, 0.29, 0.057], [0.29, 0.057, 0.224, 0.119]]) translate([1.55, -0.15, 4.96]) hull() for (p = [[s[0], s[1]], [s[2], s[3]]]) translate([p[0], -0.025, p[1]]) cube([0.024, 0.05, 0.024], center = true);
   }
   // The top: a coping with small steps, a coat of arms, a pinnacle at each corner and two beasts that throw off the rain.
-  material("dark-stone") { box([-3.35, -0.16, 14.9], [3.35, 5.3, 15.15]); box([-1.25, -0.16, 15.1], [1.25, 0.45, 15.5]); box([-0.8, -0.16, 15.4], [0.8, 0.45, 15.8]);
+  material("darkened-stone") { box([-3.35, -0.16, 14.9], [3.35, 5.3, 15.15]); box([-1.25, -0.16, 15.1], [1.25, 0.45, 15.5]); box([-0.8, -0.16, 15.4], [0.8, 0.45, 15.8]);
     box([-0.95, -0.3, 13.35], [0.95, 0.1, 13.55]); box([-0.8, -0.16, 13.5], [0.8, 0.1, 15.1]); }
   material("carved-dark-stone") { translate([0, -0.16, 13.75]) slab(0.02, 0.12) polygon([[-0.5, 1.1], [0.5, 1.1], [0.5, 0.4], [0, 0], [-0.5, 0.4]]);
     for (s = [-1, 1]) { translate([s * 2.95, 0.25, 15.1]) pinnacle(0.4, 2.1);
@@ -234,14 +235,14 @@ part("shrine") {
       translate([4.6, 12.6, 0]) rotate(110) shrine_buttress();
       for (y = [9, 5.35], s = [-1, 1]) translate([s * 4.6, y, 0]) rotate(s * 90) shrine_buttress(15.2);
     }
-    // A coat of arms under a crown hangs on the buttress at each corner, with a beast that throws off the rain above it.
-    for (s = [-1, 1]) translate([s * 4.6, 12.6, 0]) rotate(s * 110) material("carved-dark-stone") {
-      translate([0, -0.85, 7.6]) { hull() { box([-0.7, -0.35, 0.2], [0.7, 0, 2]); box([-0.25, -0.15, -0.5], [0.25, 0, -0.4]); } for (x = [-0.45 : 0.3 : 0.45]) translate([x, -0.25, 2.25 - abs(x) * 0.4]) sphere(r = 0.2, $fn = 7); for (x = [-0.85, 0.85]) hull() { translate([x, -0.2, 0]) sphere(r = 0.18, $fn = 6); translate([x, -0.25, 1.6]) sphere(r = 0.22, $fn = 6); } }
-      hull() { translate([0, -0.4, 12.2]) sphere(r = 0.3, $fn = 8); translate([0, -1.5, 12.5]) sphere(r = 0.18, $fn = 8); }
+    // A coat of arms under a crown hangs on the buttress at each corner.
+    for (s = [-1, 1]) translate([s * 4.6, 12.6, 0]) rotate(s * 110) material(WALL) {
+      translate([0, -0.5, 7.6]) scale([0.64, 1, 1]) { hull() { box([-0.7, -0.35, 0.2], [0.7, 0, 2]); box([-0.25, -0.15, -0.5], [0.25, 0, -0.4]); } for (x = [-0.45 : 0.3 : 0.45]) translate([x, -0.25, 2.25 - abs(x) * 0.4]) sphere(r = 0.2, $fn = 6); for (x = [-0.85, 0.85]) hull() { translate([x, -0.2, 0]) sphere(r = 0.18, $fn = 6); translate([x, -0.25, 1.6]) sphere(r = 0.22, $fn = 6); } }
     }
-    material("sooty-stone") hull() { translate([0, 0, 14.1]) linear_extrude(0.1) offset(delta = -0.55) polygon(APSE); box([-0.05, 5.4, 18.3], [0.05, 11.4, 18.4]); }
+    // The photograph from commons-14638322 shows it well above the pinnacles, a little higher than the survey has it.
+    material("stone-slate") hull() { translate([0, 0, 14.1]) linear_extrude(0.1) offset(delta = -0.55) polygon(APSE); box([-0.05, 5.4, 17.9], [0.05, 12.2, 18]); }
     // A gable with steps stands between the roof of the shrine and the hall, with a carved stone at the top.
-    material("dark-stone") { for (s = [-1, 1], k = [0 : 8]) box([s * (4.3 - k * 0.47) - 0.25, 4.9, 12], [s * (4.3 - k * 0.47) + 0.25, 5.5, 15.4 + k * 0.62]); box([-0.45, 4.9, 12], [0.45, 5.5, 20.9]); translate([0, 5.2, 20.8]) scale(1.25) turned([[0.3, 0], [0.3, 0.4], [0.16, 0.6], [0.24, 0.9], [0.12, 1.2], [0.05, 1.5]], 8); }
+    material("darkened-stone") { for (s = [-1, 1], k = [0 : 8]) box([s * (4.3 - k * 0.47) - 0.25, 4.9, 12], [s * (4.3 - k * 0.47) + 0.25, 5.5, 15.4 + k * 0.62]); box([-0.45, 4.9, 12], [0.45, 5.5, 20.9]); translate([0, 5.2, 20.8]) scale(1.25) turned([[0.3, 0], [0.3, 0.4], [0.16, 0.6], [0.24, 0.9], [0.12, 1.2], [0.05, 1.5]], 8); }
     material("gold-paint") { translate([0, 5.2, 22.4]) cylinder(r = 0.05, h = 1.4, $fn = 6); translate([0, 5.2, 23.4]) rotate([90, 0, 60]) linear_extrude(0.04) polygon([[0, 0], [0.45, 0.1], [0.3, 0.2], [0.45, 0.32], [0, 0.36]]); }
   }
 }

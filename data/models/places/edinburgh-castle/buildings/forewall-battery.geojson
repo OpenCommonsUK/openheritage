@@ -8,7 +8,7 @@
     "group": "Buildings",
     "osm": "w714452594",
     "ele": 132,
-    "how": "The line, thickness and top of the wall are from the laser survey. The guns stand where OpenStreetMap has them, and are drawn like those on the Half Moon Battery.",
+    "how": "The line, thickness and top of the wall are from the [laser survey](scottish-lidar). The guns stand where [OpenStreetMap](openstreetmap) has them, and are drawn like [those on the Half Moon Battery](commons-149500668).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

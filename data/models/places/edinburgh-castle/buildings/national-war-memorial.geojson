@@ -11,7 +11,7 @@
     "building": "chapel",
     "historic": "memorial",
     "ele": 132,
-    "how": "Shape and heights are from the laser survey. Windows, doors, battlements and colours are drawn from photographs, and carving is simplified.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The porch is drawn from [a photograph from Crown Square](commons-108347671), the shrine at the back from [one of its whole width](commons-149500657), and the east end from [one of the corner](commons-14638322).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

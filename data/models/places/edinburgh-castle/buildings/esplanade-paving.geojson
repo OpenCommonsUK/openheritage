@@ -6,7 +6,7 @@
   "properties": {
     "name": "Surface of the Esplanade",
     "ele": 112,
-    "how": "The Esplanade is a wide parade ground of tarmac.",
+    "how": "The heights are from the [laser survey](scottish-lidar), and the tarmac is from [a photograph from the far end](commons-112022146).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {

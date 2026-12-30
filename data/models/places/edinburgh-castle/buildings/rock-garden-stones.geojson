@@ -6,7 +6,7 @@
   "properties": {
     "name": "Stones of the rock garden",
     "ele": 133,
-    "how": "The stones are drawn from photographs, and where each one lies is a guess.",
+    "how": "The stones are drawn from [a photograph of the garden](commons-14638322) and [one from closer by](commons-38429055), and where each one lies is a guess.",
     "evidence": {
       "position": {"basis": "guess"},
       "outline": {"basis": "guess"},

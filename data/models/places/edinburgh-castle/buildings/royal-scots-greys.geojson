@@ -11,7 +11,7 @@
     "wikidata": "Q17813285",
     "historic": "memorial",
     "ele": 62.3,
-    "how": "The size is from the laser survey, and the pose from the description in the official list.",
+    "how": "The size is from the [laser survey](scottish-lidar), the pose from [a photograph from Princes Street](commons-66807729) and the rest from its description in the [official list](historic-environment-scotland-list).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},

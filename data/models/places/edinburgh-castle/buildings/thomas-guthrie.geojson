@@ -11,12 +11,12 @@
     "wikidata": "Q17813224",
     "historic": "memorial",
     "ele": 59,
-    "how": "The size is from the laser survey, and the pose from the description in the official list.",
+    "how": "The size is from the [laser survey](scottish-lidar). The figures are drawn from [a photograph of the front](commons-11526703).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["scottish-lidar"]},
       "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
       "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
-      "details": {"basis": "guess", "note": "The figures. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "guess", "note": "The back. The rest is from photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
       "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
