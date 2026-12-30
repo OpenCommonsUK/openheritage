@@ -412,9 +412,8 @@ function show(place) {
     ...names.map(([lang, textContent]) => el('p', { className: 'muted', lang, textContent })),
     el('p', { textContent: place.description }),
     el('p', { className: 'muted', textContent: place.operator.join(', ') }),
-    ...(place.modelled ? [] : [el('p', { className: 'muted', textContent: 'No 3D model yet' })]),
   );
-  popup = new ml.Popup({ offset: 12, maxWidth: '280px', closeButton: false, focusAfterOpen: false })
+  popup = new ml.Popup({ offset: 12, maxWidth: '280px', focusAfterOpen: false })
     .setLngLat(place.at)
     .setDOMContent(words)
     .addTo(map);
