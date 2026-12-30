@@ -1,0 +1,71 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "devenish-monastic-site",
+  "title": "Devenish Monastic Site",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-30"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-30"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-30"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-30"},
+    {"name": "northern-ireland-river-surveys", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-30"},
+    {"name": "northern-ireland-heights", "used_for": "Shape of the ground where the laser survey has gaps", "accessed": "2026-12-30"},
+    {"name": "global-canopy-height", "used_for": "Heights of trees where no laser survey measured them", "accessed": "2026-12-30"},
+    {
+      "name": "devenish-scan",
+      "title": "Devenish Island, a 3D scan by Pete the Geek",
+      "path": "https://sketchfab.com/3d-models/devenish-island-92dbfd0779044320bcfd192e458f874d",
+      "license": "CC-BY-4.0",
+      "credit": "Devenish Island by Pete the Geek (https://sketchfab.com/pete-the-geek), CC BY 4.0. Cut into pieces, slimmed down and set in place",
+      "used_for": "Shapes and colours of the ruins, tower and museum, and the picture of the ground round them",
+      "accessed": "2026-12-30",
+      "on_map": "Scan: Pete the Geek"
+    },
+    {
+      "name": "communities-ni-devenish",
+      "title": "Devenish ecclesiastical site, Department for Communities",
+      "path": "https://www.communities-ni.gov.uk/heritage-sites/devenish-ecclesiastical-site",
+      "license": "facts-only",
+      "used_for": "Dates",
+      "accessed": "2026-12-30"
+    },
+    {
+      "name": "wikipedia",
+      "path": "https://en.wikipedia.org/wiki/Devenish_Island",
+      "used_for": "The windows of the round tower",
+      "accessed": "2026-12-30"
+    },
+    {"name": "wikimedia-commons", "used_for": "Photographs", "accessed": "2026-12-30"}
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

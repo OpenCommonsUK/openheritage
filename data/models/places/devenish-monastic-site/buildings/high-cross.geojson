@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "high-cross",
+  "geometry": {"type": "Point", "coordinates": [-7.6569516, 54.3698908]},
+  "properties": {
+    "name": "High cross",
+    "group": "Buildings",
+    "osm": "n1313022838",
+    "start_date": "14XX",
+    "view": {"center": [-7.6569516, 54.3698908], "zoom": 20.3, "pitch": 68, "bearing": 20},
+    "ele": 61.07,
+    "description": "A tall, slender stone cross of the 15th century in the priory's graveyard. The real one is finely carved.",
+    "how": "Its shape and colours are [a scan of the island by Pete the Geek](https://sketchfab.com/3d-models/devenish-island-92dbfd0779044320bcfd192e458f874d), made from photographs, cut out and slimmed down. We set it in place against the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["devenish-scan", "northern-ireland-river-surveys"]},
+      "outline": {"basis": "measured", "sources": ["devenish-scan"]},
+      "heights": {"basis": "measured", "sources": ["devenish-scan"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["devenish-scan"],
+        "note": "The scan was made from the air, and is too coarse for the cross. Its carving and the narrow parts of its head don't show"
+      },
+      "start_date": {"basis": "recorded", "sources": ["communities-ni-devenish"]}
+    }
+  },
+  "model": {"file": "high-cross.glb", "scan": "devenish-scan"}
+}

@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "round-tower",
+  "geometry": {"type": "Point", "coordinates": [-7.6560271, 54.370588]},
+  "properties": {
+    "name": "Round Tower",
+    "group": "Buildings",
+    "osm": "w70756502",
+    "wikidata": "Q141769232",
+    "start_date": "11XX",
+    "photos": ["commons-114289338", "commons-13389728"],
+    "view": {"center": [-7.6560271, 54.370588], "zoom": 18.9, "pitch": 72, "bearing": 150},
+    "ele": 54.32,
+    "description": "One of the most complete round towers in Ireland, from the 12th century. It is about 25 m high, with a cap of stone. Four windows near the top face north, south, east and west, each with a carved head above it. The ring in the grass beside it may be the foundation of an earlier tower.",
+    "how": "Its shape and colours are [a scan of the island by Pete the Geek](https://sketchfab.com/3d-models/devenish-island-92dbfd0779044320bcfd192e458f874d), made from photographs, cut out and slimmed down. We set it in place against the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["devenish-scan", "northern-ireland-river-surveys"]},
+      "outline": {"basis": "measured", "sources": ["devenish-scan"]},
+      "heights": {"basis": "measured", "sources": ["devenish-scan"]},
+      "details": {"basis": "photographs", "sources": ["devenish-scan"]},
+      "start_date": {"basis": "recorded", "sources": ["communities-ni-devenish"]}
+    }
+  },
+  "model": {"file": "round-tower.glb", "scan": "devenish-scan"}
+}

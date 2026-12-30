@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "graveyard",
+  "geometry": {"type": "Point", "coordinates": [-7.655067, 54.3708155]},
+  "properties": {
+    "name": "Graveyard",
+    "group": "Buildings",
+    "view": {"center": [-7.655067, 54.3708155], "zoom": 19.3, "pitch": 60, "bearing": 200},
+    "ele": 49.96,
+    "description": "Old gravestones round Teampull Mór, standing and lying flat.",
+    "how": "Its shape and colours are [a scan of the island by Pete the Geek](https://sketchfab.com/3d-models/devenish-island-92dbfd0779044320bcfd192e458f874d), made from photographs, cut out and slimmed down. We set it in place against the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["devenish-scan", "northern-ireland-river-surveys"]},
+      "outline": {"basis": "measured", "sources": ["devenish-scan"]},
+      "heights": {"basis": "measured", "sources": ["devenish-scan"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["devenish-scan"],
+        "note": "Only the stones that stand up are drawn in the round. Those that lie flat are in the picture of the ground"
+      }
+    }
+  },
+  "model": {"file": "graveyard.glb", "scan": "devenish-scan"}
+}
