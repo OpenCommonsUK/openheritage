@@ -407,7 +407,6 @@ A square bar between two points in the air, each [x, y, z].
 | `basalt` | Sawn basalt, dark grey |
 | `basalt-blocks` | Dark grey basalt in squared blocks with pale joints, as in St Edward's Church on Sanday |
 | `basalt-rubble` | Rough basalt of all sizes, dark grey and pinkish brown, in wide joints of pale lime mortar |
-| `begonia-paint` | Crimson pink of begonias, for flowers planted close together in a pattern |
 | `black-boards` | Upright boards stained black, for walls |
 | `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |

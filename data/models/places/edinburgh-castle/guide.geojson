@@ -149,6 +149,34 @@
         "evidence": {"position": {"basis": "measured", "sources": ["scottish-lidar"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-3.1977093, 55.9482246], "zoom": 17.4, "pitch": 60, "bearing": -30}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "chapel-bank",
+      "geometry": {"type": "Point", "coordinates": [-3.200106, 55.948662]},
+      "properties": {
+        "name": "Rock and grass round St Margaret's Chapel",
+        "group": "Landscape",
+        "label_height": 3,
+        "description": "The top of the castle rock shows through the ground beside the chapel, with grass and shrubs round it.",
+        "how": "The ground round the chapel is planted and grassed in [a view of the chapel](commons-38219734) and [one of the war memorial from beside it](commons-14638322).",
+        "evidence": {"position": {"basis": "measured", "sources": ["scottish-lidar"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-3.200106, 55.948662], "zoom": 19, "pitch": 60, "bearing": 0}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "foogs-gate-bank",
+      "geometry": {"type": "Point", "coordinates": [-3.2006691, 55.9486264]},
+      "properties": {
+        "name": "Bank below Foog's Gate",
+        "group": "Landscape",
+        "label_height": 3,
+        "description": "A bank of grass and bare rock between the castle road and the high walls by Foog's Gate.",
+        "how": "The bank is grass with rock showing through in [a view from the road](commons-114602874) and [one from further along it](commons-104711853).",
+        "evidence": {"position": {"basis": "measured", "sources": ["scottish-lidar"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-3.2006691, 55.9486264], "zoom": 19, "pitch": 60, "bearing": 0}
+      }
     }
   ]
 }

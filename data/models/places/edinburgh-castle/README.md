@@ -76,12 +76,16 @@ These are in [guide.geojson](guide.geojson).
 - Castlehill and the Royal Mile (`royal-mile`)
 - Grassmarket (`grassmarket`)
 - Slope below the Esplanade (`esplanade-slope`)
+- Rock and grass round St Margaret's Chapel (`chapel-bank`)
+- Bank below Foog's Gate (`foogs-gate-bank`)
 
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
 
+- Rock and grass round St Margaret's Chapel ([chapel-bank](gardens/chapel-bank.geojson))
 - Slope below the Esplanade ([esplanade-slope](gardens/esplanade-slope.geojson))
+- Bank below Foog's Gate ([foogs-gate-bank](gardens/foogs-gate-bank.geojson))
 - Rock garden below the war memorial ([war-memorial-garden](gardens/war-memorial-garden.geojson))
 
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): Castle Rock.
