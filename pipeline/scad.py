@@ -178,11 +178,12 @@ def _run(files, main, format="off"):
         done = subprocess.run(command, input=question.encode(), capture_output=True, timeout=LONGEST, env={}, cwd=folder)
     except subprocess.TimeoutExpired:
         raise Problem(f"takes more than {LONGEST} seconds to draw. Use fewer sides, smaller loops or no minkowski()") from None
-    if done.returncode:
+    try:  # it stops itself as soon as it has answered, so only a whole answer says that nothing went wrong
+        answer = json.loads(done.stdout)
+    except ValueError:
         if b"memory" in done.stderr:
-            raise Problem(f"needs more than {MOST_MEMORY} MB of memory to draw. Use fewer sides or smaller loops")
-        raise Problem(f"stopped OpenSCAD: {done.stderr.decode(errors='replace').strip()[-300:]}")
-    answer = json.loads(done.stdout)
+            raise Problem(f"needs more than {MOST_MEMORY} MB of memory to draw. Use fewer sides or smaller loops") from None
+        raise Problem(f"stopped OpenSCAD: {done.stderr.decode(errors='replace').strip()[-300:]}") from None
     DRAWN.mkdir(parents=True, exist_ok=True)
     part = kept.with_suffix(f".{uuid4().hex}.part")  # two buildings can draw the same neighbour at the same time
     part.write_text(json.dumps(answer), encoding="utf-8")
