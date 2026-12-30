@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "entrance-steps",
+  "geometry": {"type": "Point", "coordinates": [-1.11682228, 53.95681457]},
+  "properties": {
+    "name": "Steps and sunk yard",
+    "osm": "w626945037;w626945044;w626945038",
+    "building": "wall",
+    "ele": 26.3,
+    "description": "Steps climb the side of the mound to a heavy blast door. The yard beside them holds a steel lattice mast.",
+    "how": "The yard and the run of the steps are placed by the [laser survey](environment-agency-lidar). The sawtooth tops of the [parapets](commons-14039256), the handrails and the [mast](commons-47716805) are from photographs, and their sizes are estimated from them. There are 19 steps, as [OpenStreetMap](openstreetmap) says.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "openstreetmap"],
+        "note": "The mast's size is estimated from [a photograph](commons-47716805)"
+      }
+    },
+    "photos": ["commons-14039256", "commons-47716784", "commons-47716792", "commons-47716805", "commons-136038797", "commons-148756723"],
+    "view": {"center": [-1.11687623, 53.95680843], "zoom": 20.3, "pitch": 68, "bearing": 15},
+    "group": "Buildings"
+  },
+  "model": {"file": "entrance-steps.scad", "turn": 45.32, "holds_ground": true}
+}

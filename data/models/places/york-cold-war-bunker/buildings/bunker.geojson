@@ -1,0 +1,41 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "bunker",
+  "geometry": {"type": "Point", "coordinates": [-1.11682228, 53.95681457]},
+  "properties": {
+    "name": "Entrance block",
+    "osm": "w367904304",
+    "building": "military",
+    "start_date": "1961",
+    "ele": 26.3,
+    "description": "The headquarters of No. 20 Group of the Royal Observer Corps opened on 16 December 1961, to watch for nuclear explosions and fallout. This painted concrete block is the way in. It stood down in 1991 and has been open to visitors since 2006.",
+    "how": "Its size and the three low vents are placed by the [laser survey](environment-agency-lidar). Its door, hoods, pipes, rails and the box on the left are from photographs taken from the [car park](commons-14039256), from the [right](commons-99895041), from the [left](commons-136812031) and [close by](commons-136038969). No photograph shows the back or the top of the flat roof, so those are guesses.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The back wall and the top of the roof are guesses, because no photograph shows them"
+      },
+      "start_date": {"basis": "recorded", "sources": ["english-heritage"]},
+      "description": {"basis": "recorded", "sources": ["english-heritage", "wikipedia"]}
+    },
+    "photos": [
+      "commons-14039256",
+      "commons-47716779",
+      "commons-99895041",
+      "commons-13217929",
+      "commons-136812031",
+      "commons-136812154",
+      "commons-136038969",
+      "commons-136038797",
+      "commons-10584832"
+    ],
+    "view": {"center": [-1.11681176, 53.95684637], "zoom": 20.5, "pitch": 66, "bearing": 15},
+    "group": "Buildings"
+  },
+  "model": {"file": "bunker.scad", "turn": 45.32}
+}
