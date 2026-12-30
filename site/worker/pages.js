@@ -3,6 +3,7 @@ import { licence } from '../public/js/credits.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
 import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, search, slugOf, tagged, written } from './list.js';
+import { LOGOS } from './logos.js';
 import { SITE, about, breadcrumb, escaped, githubLink, inScript, jsonLink, layout, link, photoOf, position, searchBox } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
@@ -13,14 +14,8 @@ const placeLink = (place) =>
   `<a href="${placeUrl(place)}"${place.modelled ? ' data-no-prefetch' : ''}>${escaped(place.name)}</a>`;
 const capital = (text) => text.replace(/^./, (c) => c.toUpperCase());
 export const tagLinks = (tags) => tags.map((tag) => link(`/tag/${tagId(tag)}`, tagName(tag))).join(', ');
-// The organisations that have an icon in site/img/logos/, which docs/logos.md is about. tests/test_pages.py checks that these are the files there.
-const LOGOS = new Set(
-  'cadw churches-conservation-trust department-for-communities english-heritage friends-of-friendless-churches historic-environment-scotland historic-royal-palaces landmark-trust national-trust national-trust-for-scotland'.split(
-    ' ',
-  ),
-);
 const icon = (id) =>
-  LOGOS.has(id) ? `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" />` : '';
+  LOGOS.has(id) ? `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" loading="lazy" />` : '';
 const FEW = 5; // places that an organisation needs before the front page and the nations' pages name it
 const BADGE = '<span class="badge">3D model</span>';
 const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
