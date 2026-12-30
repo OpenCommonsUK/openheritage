@@ -11,6 +11,7 @@ from pipeline.schema import SCHEMAS, load, problems
 FOLLOWS = {
     "/places.geojson": "places",
     "/organisations.json": "organisations",
+    "/plants.json": "plants",
     "/contributors.json": "contributors",
     "/sources.json": "sources",
     "/nation/wales.json": "nation",

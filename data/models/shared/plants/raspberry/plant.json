@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Raspberry canes",
   "scientificName": "Rubus idaeus",
+  "identifiers": [{"scheme": "col", "id": "4TKGB"}, {"scheme": "wikidata", "id": "Q12252383"}],
   "group": "fruit",
   "form": "climber",
   "leaf": "broad",

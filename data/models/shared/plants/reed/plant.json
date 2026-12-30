@@ -2,6 +2,12 @@
   "format": 1,
   "vernacularName": "Reeds and rushes",
   "scientificName": "Phragmites / Typha",
+  "identifiers": [
+    {"scheme": "col", "id": "8W2CS", "name": "Phragmites"},
+    {"scheme": "wikidata", "id": "Q1976487", "name": "Phragmites"},
+    {"scheme": "col", "id": "8W4H8", "name": "Typha"},
+    {"scheme": "wikidata", "id": "Q145707", "name": "Typha"}
+  ],
   "group": "wild",
   "form": "reed",
   "leaf": "blade",

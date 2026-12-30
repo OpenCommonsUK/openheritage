@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Laburnum",
   "scientificName": "Laburnum × watereri",
+  "identifiers": [{"scheme": "col", "id": "3RL8N"}, {"scheme": "wikidata", "id": "Q12317600"}],
   "group": "tree",
   "form": "round",
   "leaf": "broad",

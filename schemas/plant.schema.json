@@ -22,6 +22,42 @@
       "minLength": 1,
       "description": "Its botanical name. Leave it out if the plant stands for an unrecorded kind."
     },
+    "identifiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scheme": {
+            "enum": ["col", "wikidata"],
+            "description": "Whose id it is: col for the Catalogue of Life, whose ids GBIF uses too, or wikidata."
+          },
+          "id": {
+            "type": "string",
+            "description": "The id as they write it: 5527N for col and Q179729 for wikidata."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The botanical name that it is the id of. Only given if scientificName has several, such as Quercus robur / petraea."
+          }
+        },
+        "required": ["scheme", "id"],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {"properties": {"scheme": {"const": "col"}}},
+            "then": {"properties": {"id": {"pattern": "^[0-9A-Z]{1,7}$", "description": "Letters and numbers, such as 5527N."}}}
+          },
+          {
+            "if": {"properties": {"scheme": {"const": "wikidata"}}},
+            "then": {"properties": {"id": {"pattern": "^Q[1-9][0-9]*$", "description": "Such as Q179729."}}}
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "The ids of its botanical name in other lists. Leave out any that isn't for exactly that name."
+    },
     "group": {
       "enum": ["bulb", "flower", "fruit", "herb", "tree", "vegetable", "wild"],
       "description": "What sort of plant it is. A bulb is out of sight in the seasons when it has no leaf colour. Other plants leave dead stems."
@@ -144,6 +180,7 @@
       "additionalProperties": false
     }
   },
+  "dependentRequired": {"identifiers": ["scientificName"]},
   "required": ["format", "vernacularName", "group", "form", "leaf", "colours", "bark"],
   "additionalProperties": false
 }

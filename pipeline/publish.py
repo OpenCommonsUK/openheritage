@@ -12,6 +12,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/history/         every change to the place, with pictures. history.py makes it
     places.geojson                the list of every place
     organisations.json            who looks after them
+    plants.json                   the kinds of plant, with their ids in other lists
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
@@ -37,7 +38,7 @@ from pathlib import Path
 from . import changed, contributors, history, list_photos
 from .build import BUILD, build
 from .check import check
-from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
+from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
 from .place import PLACES, Place, places
 from .schema import SCHEMAS
 from .shapes import Problem
@@ -275,6 +276,7 @@ def send_list(bucket):
     shown = {slug for slug, kinds in latest.items() if {"model", *SLOW} <= set(kinds)}
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
+    bucket.write("plants.json", every_plant(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
     _send_photos(bucket)
     _send_contributors(bucket)

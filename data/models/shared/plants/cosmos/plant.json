@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Cosmos",
   "scientificName": "Cosmos bipinnatus",
+  "identifiers": [{"scheme": "col", "id": "6B7N7"}, {"scheme": "wikidata", "id": "Q575748"}],
   "group": "flower",
   "form": "daisy",
   "height": 1.1,

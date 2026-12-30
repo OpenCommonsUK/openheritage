@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Irish yew",
   "scientificName": "Taxus baccata 'Fastigiata'",
+  "identifiers": [{"scheme": "wikidata", "id": "Q110767650"}],
   "group": "tree",
   "form": "column",
   "leaf": "tuft",

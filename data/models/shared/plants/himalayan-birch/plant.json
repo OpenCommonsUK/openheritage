@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "White-barked Himalayan birch",
   "scientificName": "Betula utilis var. jacquemontii",
+  "identifiers": [{"scheme": "col", "id": "7LBJ6"}, {"scheme": "wikidata", "id": "Q119441522"}],
   "group": "tree",
   "form": "birch",
   "leaf": "fine",

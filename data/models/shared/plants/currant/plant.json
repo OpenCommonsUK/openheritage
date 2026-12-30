@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Currant or gooseberry bush",
   "scientificName": "Ribes",
+  "identifiers": [{"scheme": "col", "id": "79VF"}, {"scheme": "wikidata", "id": "Q22691"}],
   "group": "fruit",
   "form": "shrub",
   "height": 1.1,

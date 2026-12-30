@@ -2,6 +2,12 @@
   "format": 1,
   "vernacularName": "Cordon or low trained fruit",
   "scientificName": "Malus, Pyrus",
+  "identifiers": [
+    {"scheme": "col", "id": "5KQ9", "name": "Malus"},
+    {"scheme": "wikidata", "id": "Q104819", "name": "Malus"},
+    {"scheme": "col", "id": "7689", "name": "Pyrus"},
+    {"scheme": "wikidata", "id": "Q434", "name": "Pyrus"}
+  ],
   "group": "fruit",
   "form": "cordon",
   "leaf": "broad",

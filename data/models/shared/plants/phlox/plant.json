@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Phlox",
   "scientificName": "Phlox paniculata",
+  "identifiers": [{"scheme": "col", "id": "6VC83"}, {"scheme": "wikidata", "id": "Q164553"}],
   "group": "flower",
   "form": "daisy",
   "height": 1.0,

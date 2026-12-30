@@ -39,7 +39,7 @@ const PAGES = new Set(
     ' ',
   ),
 );
-const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/contributors.json': 'contributors' }; // and the schema of each
+const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/plants.json': 'plants', '/contributors.json': 'contributors' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
 const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
 

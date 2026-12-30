@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Silver maple",
   "scientificName": "Acer saccharinum",
+  "identifiers": [{"scheme": "col", "id": "94JH"}, {"scheme": "wikidata", "id": "Q158301"}],
   "group": "tree",
   "form": "round",
   "leaf": "fine",
