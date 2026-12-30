@@ -19,7 +19,11 @@
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons", "wikipedia"], "note": "To about a metre. The rock under the station was not surveyed"},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "wikipedia"],
+        "note": "The tower's 20 m and the light's 66 m above the sea are recorded. Everything else is measured against them by eye in photographs, and the rock under the station was not surveyed"
+      },
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}

@@ -15,8 +15,16 @@
     "how": "Its coast is the one on OpenStreetMap, with a low ledge about 7 m wide drawn round it, its height of 27 m is from Wikipedia and its shape is from photographs [from the sea](commons-138687908) and [from Hermaness](commons-141320041).",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "heights": {"basis": "recorded", "sources": ["wikipedia"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "The coast is OpenStreetMap's. The low ledge about 7 m out from it is a guess from photographs"
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikipedia", "wikimedia-commons"],
+        "note": "The height of 27 m is recorded. The shape below it is a guess from photographs"
+      },
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     }
   },
