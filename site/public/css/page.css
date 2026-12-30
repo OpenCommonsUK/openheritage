@@ -943,8 +943,8 @@ footer {
   vertical-align: -0.15em;
 }
 .ways .flat {
-  margin: 0;
-  padding-inline: 0;
+  margin: 0 -0.5rem 0 -0.25rem;
+  padding: 0.5rem;
 }
 .code {
   position: relative;
