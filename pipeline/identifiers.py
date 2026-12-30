@@ -12,7 +12,7 @@ ADDRESSES = {  # only those that never change
     "nhle": "https://historicengland.org.uk/listing/the-list/list-entry/{}",
     "wikidata": "https://www.wikidata.org/wiki/{}",
     "osm": "https://www.openstreetmap.org/{}",
-    "col": "https://www.catalogueoflife.org/data/taxon/{}",  # the Catalogue of Life, for the kinds of plant in data/models/shared/plants
+    "col": "https://www.catalogueoflife.org/data/taxon/{}",  # the Catalogue of Life, for each plant.json
     "GB-CHC": "https://opencharities.uk/ew/{}",  # organisations' registers have their org-id.guide codes
     "GB-SC": "https://opencharities.uk/sc/{}",
     "GB-NIC": "https://opencharities.uk/ni/{}",
