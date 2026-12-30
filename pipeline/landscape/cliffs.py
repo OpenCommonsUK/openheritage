@@ -30,7 +30,7 @@ COLOURS = {
 }  # fmt: skip
 REACH = 64  # metres above and below the top of a row of columns that the map is told of
 COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they cool
-LAYERS = {"sandstone", "limestone", "chalk", "mudstone", "conglomerate"}  # the ones that settled in level layers
+LAYERS = {"sandstone", "limestone", "chalk", "mudstone"}  # the ones that settled in level layers fine enough to see
 # How much of a cliff splits into columns, from 0 to 1. A little means that it is in layers instead
 SPLIT = dict.fromkeys(COLUMNS, 0.5) | dict.fromkeys(LAYERS, 0.1)
 
@@ -79,19 +79,24 @@ def stone(place, picture, box, size):
     return rock
 
 
+def leafless(place, picture, box, size):
+    """How much of each cell is bare soil or rock on a cliff that has a colour of its own, from 0 to 1."""
+    own = [transform(shape(rock["geometry"]), place.grid.to_grid) for rock in place.rocks if "colour" in rock["properties"]]
+    red, green, _ = picture
+    if not own:
+        return np.zeros_like(red)
+    without = ((red / np.maximum(green, 1e-3) - 0.85) / 0.12).clip(0, 1)
+    inside = ndimage.gaussian_filter(burn(own, box, size).astype("f4"), 1.5 / size)
+    return ndimage.gaussian_filter(without, 1 / size) * inside
+
+
 def soil(place, picture, box, size):
     """The picture with bare soil in the colour of the cliff that it is on, if that cliff has a colour of its own.
 
     Satellites show bare cliffs in the sun as nearly white. What is green stays as it is.
     """
-    own = [transform(shape(rock["geometry"]), place.grid.to_grid) for rock in place.rocks if "colour" in rock["properties"]]
-    if not own:
-        return picture
-    red, green, _ = picture
-    leafless = ((red / np.maximum(green, 1e-3) - 0.85) / 0.12).clip(0, 1)
-    inside = ndimage.gaussian_filter(burn(own, box, size).astype("f4"), 1.5 / size)
-    shown = 0.85 * ndimage.gaussian_filter(leafless, 1 / size) * inside
-    return picture * (1 - shown) + stone(place, picture, box, size) * shown
+    shown = 0.85 * leafless(place, picture, box, size)
+    return picture * (1 - shown) + stone(place, picture, box, size) * shown if shown.any() else picture
 
 
 def paint(place, picture, ground, box, size):

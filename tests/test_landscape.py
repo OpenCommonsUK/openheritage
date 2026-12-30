@@ -956,10 +956,24 @@ def test_rock_shows_on_a_steep_rough_hillside_and_not_on_level_ground_or_roads()
     green[0] = 0.3
     road = none.copy()
     road[50:60] = 1
-    painted, lumps = ground.rough(green, height, none, none, "schist", road, 1)
+    painted, lumps = ground.rough(green, height, none, none, "schist", road, none, 1)
     redder = painted[0] / painted[1] > 0.9
     assert redder[:50, 130:].mean() > 0.4 and lumps[:50, 130:].std() > 5 * lumps[:50, :80].std()
     assert lumps[:, :80].max() < 0.3 and painted[:, 52:58] == pytest.approx(green[:, 52:58])
+
+
+def test_a_rocky_shore_on_a_rough_hillside_keeps_its_colour():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import ground
+
+    height = np.tile(np.arange(200) * 0.05, (120, 1)).astype("f4")  # about 3 degrees
+    picture, none = np.full((3, 120, 200), 0.4, "f4"), np.zeros((120, 200), "f4")
+    picture[0], picture[:, :, :100] = 0.3, 0.2  # grey rock beside green grass
+    shore = none.copy()
+    shore[:, :100] = 1
+    painted, lumps = ground.rough(picture, height, none, none, "basalt", none, shore, 1)
+    assert painted[0, :, :90] / painted[1, :, :90] == pytest.approx(1)
+    assert lumps[:, :90].std() > 3 * lumps[:, 110:].std()
 
 
 def test_the_seasons_of_a_town_are_not_read_from_its_roofs_and_shadows():
