@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "western-skerries",
+  "geometry": {"type": "Point", "coordinates": [-0.895398, 60.84999]},
+  "properties": {
+    "name": "Skerries west of Muckle Flugga",
+    "group": "Landscape",
+    "photos": ["commons-117553856", "commons-2176354", "commons-13648362"],
+    "view": {"center": [-0.8955, 60.8503], "zoom": 16, "pitch": 70, "bearing": 0},
+    "ele": 0,
+    "description": "The row of rocks west of the lighthouse. Gannets nest on them in such numbers that they look white from the hill.",
+    "how": "Their coasts are the ones on OpenStreetMap. Their heights and shapes are guessed from photographs, such as [this one from Hermaness](commons-117553856).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "No survey or record gives their heights"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "western-skerries.scad", "turn": 0}
+}

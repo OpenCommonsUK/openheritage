@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lighthouse",
+  "geometry": {"type": "Point", "coordinates": [-0.885602, 60.855378]},
+  "properties": {
+    "name": "Muckle Flugga Lighthouse",
+    "group": "Buildings",
+    "osm": "w202731229;w202731230;w202731231;w202731232;w1548469297;w1548469298;w1548469299;w817339360;w202731234;w202731235;w202731236;w202731237;w261813777;w261813783;w817339361;w261813763",
+    "listing": ["HES LB17479"],
+    "wikidata": "Q2205850",
+    "start_date": "1857",
+    "architect": "David and Thomas Stevenson",
+    "photos": ["commons-141320012", "commons-195524526", "commons-118451517", "commons-2176348", "commons-9204054"],
+    "view": {"center": [-0.88565, 60.85522], "zoom": 18.3, "pitch": 70, "bearing": 10},
+    "ele": 49.5,
+    "description": "Britain's most northerly lighthouse, on top of a steep rock off Unst. David and Thomas Stevenson built it, and it was first lit on 1 January 1858. Keepers lived here until it was made automatic in 1995.",
+    "how": "Plans are the outlines on OpenStreetMap. The tower's height of 20 m is recorded, and everything else is measured against it in photographs, such as [the station from Hermaness](commons-141320012), [a close view of the tower](commons-118451517) and [the steps from the south-east](commons-2176348). The height of the terrace above the sea follows from the light being 66 m up.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "wikipedia"],
+        "note": "The tower's 20 m and the light's 66 m above the sea are recorded. Everything else is measured against them by eye in photographs, and the rock under the station was not surveyed"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}
+    }
+  },
+  "model": {"file": "lighthouse.scad", "turn": 20}
+}

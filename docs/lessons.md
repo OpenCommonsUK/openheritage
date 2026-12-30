@@ -33,6 +33,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Take in whole islands, and the headlands that make the skyline from the beach.** The first area at Sidmouth stopped short of Peak Hill, and a fresh reader saw it at once.
 - **Try the sea at the height that most photographs show.** At the height the survey found, Canna's harbour was mostly mud. At 1.2 metres it looked right.
 - **Draw a sea stack as a building** if it is less than about 60 metres across. In the ground it is a smooth hump.
+- **Without a laser survey, make a drawn rock stand over the national map's ground everywhere.** That map has flat shelves up to 19 metres high on rocks about 100 metres across, and at Muckle Flugga they showed as grey slabs through the model. Read `ground` in `build/work/<slug>/laser.npz` under each point of the rock, and lift the point above it.
 - **Keep the shapes in `rocks.geojson` few and large.** Each one slows the `ground` step. Canna's shore began as 208 and was cut to 33.
 - **Set [`sheer_coast`](landscape.md#what-a-place-needs) where no laser survey covers a coast of cliffs.** Fair Isle's cliffs came out as grassy slopes into the sea.
 - **Leave `crags` off an island that is farmed.** At Fair Isle it greyed the fields and painted out the gravel airstrip. Shapes in `rocks.geojson` drew the cliffs without doing that.
