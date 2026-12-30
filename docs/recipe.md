@@ -29,6 +29,17 @@ Large areas and long lists of buildings are what make a place slow and expensive
 
 Say in the place's issue, before you begin, how far you'll go and why, and what you'll draw. The person you work for can ask for more. **None of this limits photographs**: [use plenty](#3-choose-the-photographs).
 
+## Work in passes
+
+An agent reads its whole conversation again at every step, so one long conversation is slow and expensive. For a small place, split the work, and start each pass fresh with a note of one page that the pass before it wrote:
+
+1. **Set up**: the basic version, the photographs, and `survey` to see that the main building stands in the right place.
+2. **Draw** everything on the list, from the photographs and the survey.
+3. **List the faults**, once, without correcting any. This is the pass that is worth a stronger model. `views` makes its pictures.
+4. **Correct them**, take the pictures and write the description of the pull request.
+
+In [Claude Code](https://code.claude.com), `/make-place <slug>` does all of this, and stops before anything is public. Its steps are in [.claude/skills/make-place/SKILL.md](../.claude/skills/make-place/SKILL.md), and its helpers in [.claude/agents](../.claude/agents). With another agent, give it those files to follow. It reads the pictures itself, with one reader instead of the several in [step 6](#6-set-it-beside-its-photographs), so look at them yourself before you say yes.
+
 ## 1. Find out what is there
 
 1. Read the place's line in `data/places.geojson`, its entry in the official list, and its organisation's page if you can open it.
