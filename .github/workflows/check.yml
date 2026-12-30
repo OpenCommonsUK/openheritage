@@ -105,9 +105,10 @@ jobs:
           PLACES: ${{ matrix.places }}
           ONLINE: ${{ matrix.online && '--online' || '' }} # only needed when a place's own files are different
         run: python3 -m pipeline check $PLACES $ONLINE
-      - name: Build the places
+      - name: Build those that come out different, apart from the ones that the maps below are opened with
+        if: matrix.build
         env:
-          PLACES: ${{ matrix.places }}
+          PLACES: ${{ matrix.build }}
         run: python3 -m pipeline build $PLACES
 
   maps: # opens places in a browser: those that are different, and a varied few if something that they all share is

@@ -45,6 +45,7 @@ from .downloads import SITE, every_organisation, every_place, every_plant, renam
 from .place import PLACES, Place, places
 from .schema import SCHEMAS
 from .shapes import Problem
+from .side_by_side import side_by_side
 
 ENDPOINT = "https://211195b9bf606f797a6d2dbc0bf41791.r2.cloudflarestorage.com"
 BUCKET = "openheritage-builds"
@@ -206,10 +207,9 @@ def publish_slow(bucket, slug):
 
 
 def _models(bucket, slug, found, made):
-    """Build a place's models, and send them with whatever else was found."""
+    """Send a place's models, which `_ready` has built, with whatever else was found."""
     plants = _plants(bucket, slug, found)
     made = {**{kind: made.get(kind) for kind in found}, "model": {"from": changed.model(slug, plants), "plants": plants}}
-    build(slug)
     found = {**found, "model": models(slug)}
     folder = BUILD / slug / HISTORY
     before, _ = bucket.read(f"place/{slug}/{HISTORY}/{history.NAME}")
@@ -255,15 +255,15 @@ def _remade(bucket, slug, found):
 
 
 def _each(bucket, slugs, do):
-    """Do something with each place that passes the check. Returns what is current for each, or says which went wrong."""
+    """Check and build each place, then do something with it. Returns what is current for each, or says which went wrong."""
     if wrong := check([]).problems:
         raise Problem("Nothing was published. " + "; ".join(wrong))
     send_schemas(bucket)
     current, failed = {}, {}
-    for slug in slugs:
+    for slug, wrong in side_by_side(_ready, slugs):
         try:
-            if wrong := check([slug], shared=False).problems:
-                raise Problem("; ".join(wrong))
+            if wrong:
+                raise Problem(wrong)
             current[slug] = do(slug)
         except Exception as error:  # whatever it is, the other places still have to be sent
             failed[slug] = f"{slug} wasn't published. {error if isinstance(error, Problem) else repr(error)}"
@@ -272,6 +272,16 @@ def _each(bucket, slugs, do):
     if failed:
         raise Problem("\n".join(failed.values()))
     return current
+
+
+def _ready(slug):
+    """Check a place and build its models. Returns what is wrong, or None."""
+    try:
+        if wrong := check([slug], shared=False).problems:
+            return "; ".join(wrong)
+        build(slug)
+    except Exception as error:  # whatever it is, the other places still have to be sent
+        return str(error) if isinstance(error, Problem) else repr(error)
 
 
 def send_schemas(bucket):

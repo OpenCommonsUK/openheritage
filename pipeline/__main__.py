@@ -277,14 +277,20 @@ def run_basic(options):
 
 
 def run_check(options):
-    from .check import check
+    from .check import check, check_alone
+    from .side_by_side import side_by_side
 
     unknown = [slug for slug in options.places if slug not in places()]
     if unknown:
         print(f"There is no folder for {', '.join(unknown)} in data/models/places")
         return 2
     slugs = [] if options.shared else options.places or places()
-    report = check(slugs)
+    report = check([])
+    if not report.problems:  # a place can't be drawn while a shared file is broken
+        found = dict(side_by_side(check_alone, slugs))
+        for each in (found[slug] for slug in slugs):
+            report.problems += [line for line in each.problems if line not in report.problems]
+            report.notes += [line for line in each.notes if line not in report.notes]
     if options.online and not report.problems:
         from .osm import check_ids
 
@@ -433,10 +439,11 @@ def run_preview(options):
 
 def run_build(options):
     from .build import build
+    from .side_by_side import side_by_side
 
-    for slug in options.places or places():
-        for path in build(slug):
-            print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)")
+    for _, written in side_by_side(build, options.places or places()):
+        for path in written:
+            print(f"{path} ({path.stat().st_size / 1e6:.1f} MB)", flush=True)
     return 0
 
 
@@ -769,10 +776,12 @@ def run_changed(options):
     smallest = changed.smallest() if found["tools"] else ""
     if smallest:
         print(f"The code that makes the {' and '.join(found['tools'])}: tried on {smallest}")
+    print(f"Models that come out different: {', '.join(found['models']) or 'none'}")
     print(f"To open on the map: {', '.join(found['maps']) or 'none'}")
     if options.outputs:
+        build = set(found["models"]) - set(found["maps"])  # those are built where they are opened
         groups = [
-            {"places": " ".join(group), "online": kind == "own"}
+            {"places": " ".join(group), "online": kind == "own", "build": " ".join(slug for slug in group if slug in build)}
             for kind in ("own", "others")
             for group in changed.shares(found[kind])
         ]
