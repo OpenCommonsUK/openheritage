@@ -1,0 +1,48 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clifton-suspension-bridge",
+  "geometry": {"type": "Point", "coordinates": [-2.62780851, 51.45497055]},
+  "properties": {
+    "name": "Clifton Suspension Bridge",
+    "group": "Buildings",
+    "osm": "w511802239",
+    "wikidata": "Q162170",
+    "listing": ["NHLE 1205734"],
+    "building": "bridge",
+    "start_date": "1831/1864",
+    "architect": "Isambard Kingdom Brunel, William Henry Barlow and John Hawkshaw",
+    "description": "A road hung 75 m above the river at high water, between towers 214 m apart. Isambard Kingdom Brunel won the job, and building began in 1831, but the money ran out and he never saw it finished. After he died in 1859, his fellow engineers completed it as his memorial, to a changed design by William Henry Barlow and John Hawkshaw. It opened in 1864. The chains came from another of his bridges, at Hungerford in London.",
+    "how": "Fitted to the laser survey from [Jason Cartwright's model for OpenCities](opencities): the line and height of the road, the curve of the chains and where they reach the ground. There are 81 pairs of rods, 8 feet apart, as published. The railings, the posts that curl over the path and the beams below are from photographs of [the deck from outside](commons-138090222) and [the path](commons-83052622).",
+    "photos": [
+      "commons-138090222",
+      "commons-83052622",
+      "commons-83052441",
+      "commons-72240893",
+      "commons-176437957",
+      "commons-8263495",
+      "commons-130556367",
+      "commons-3232730"
+    ],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The railings and everything below the road are judged from photographs"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The lattice of the railings is about half as fine as the real one, and each chain has fewer plates"
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-2.62788, 51.45495], "zoom": 17.1, "pitch": 66, "bearing": -22},
+    "ele": 80.0
+  },
+  "model": {
+    "file": "clifton-suspension-bridge.scad",
+    "turn": 31.64,
+    "parts": [{"id": "deck", "name": "Road, paths and railings"}, {"id": "chains", "name": "Chains and rods"}]
+  }
+}

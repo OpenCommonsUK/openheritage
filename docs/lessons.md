@@ -26,6 +26,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Bright winter grass can turn broadleaved trees into conifers.** It did so to 6,500 at Glastonbury. If a wood is too dark, put it right with `"every": true` in [`planting`](landscape.md#what-a-place-needs).
 - **Look for ponds, lakes and footbridges that are missing.** A pond that isn't in `water` is a dark stain. Bridges have to be drawn, or the road stops at the river.
 - **Look at both ends of a bridge from the road.** The ground can dip behind its walls.
+- **A high bridge has holes in the survey's surface**, where the laser went past the deck to the river. Read its heights from the laser points themselves, along the line of the road. `compare` uses the surface, so it calls such a deck too high.
+- **A river with tides was surveyed at low water**, and its mud banks come out dark green. If the river's area isn't `tidal=yes` on OpenStreetMap, `tide` does nothing, so give it a `level` that covers the mud.
 - **A pool, a well or a doorway in a slope is buried** unless its model has [`holds_ground`](landscape.md#keep-the-ground-off-a-building).
 
 ## Coasts and islands

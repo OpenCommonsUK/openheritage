@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "portway-gallery",
+  "geometry": {"type": "Point", "coordinates": [-2.62716403, 51.45531506]},
+  "properties": {
+    "name": "Roof over the Portway",
+    "group": "Buildings",
+    "building": "yes",
+    "description": "A concrete roof with grass on top, which keeps falling stones off the road at the foot of St Vincent's Rocks.",
+    "how": "The slope of the roof is from the laser survey. The columns and the edge follow [Jason Cartwright's model for OpenCities](opencities) and [a photograph from the bridge](commons-108369035), and how many columns there are is a guess.",
+    "photos": ["commons-108369035", "commons-83052352"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "opencities"],
+        "note": "The number of columns, and everything under the roof, is a guess"
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.62716403, 51.45531506], "zoom": 18, "pitch": 62, "bearing": 70},
+    "ele": 8.1
+  },
+  "model": {"file": "portway-gallery.scad", "turn": 0, "holds_ground": true}
+}

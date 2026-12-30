@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [356500, 173100],
+  "extent": [356100, 172700, 356900, 173500],
+  "core": [356300, 172900, 356700, 173300],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-2.62775, 51.4552], "zoom": 16.95, "pitch": 62, "bearing": -28},
+  "laser": {"survey": 2022, "flights": [2019]},
+  "sentinel": {
+    "spring": "S2A_30UWC_20260527_0_L2A",
+    "summer": "S2B_30UWC_20240729_0_L2A",
+    "autumn": "S2A_30UWC_20261017_1_L2A",
+    "winter": "S2B_30UWC_20260103_0_L2A"
+  },
+  "water": [{"osm": "w164062056", "level": 5.5}],
+  "water_colour": "#6b5c48",
+  "guide": [
+    "clifton-suspension-bridge",
+    "clifton-tower",
+    "leigh-woods-tower",
+    "clifton-toll-houses",
+    "leigh-woods-toll-houses",
+    "clifton-observatory",
+    "giants-cave",
+    "st-vincents-rocks",
+    "clifton-down-camp",
+    "portway-gallery"
+  ]
+}
