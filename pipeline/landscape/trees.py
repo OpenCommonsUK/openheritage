@@ -23,6 +23,9 @@ CROWN = 6  # metres round a tree on OpenStreetMap that its crown is taken to rea
 SHRUB = 4  # metres. Shorter than this is a shrub
 CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is the face of a cliff, and too steep for any tree
 WIDEST = 14  # metres from its trunk to the edge of its crown. Old oaks in a park reach about this far
+USUAL = 8.5  # metres that any tree may reach. Only a tree that could grow broader goes past it
+BROAD = 0.6  # of its height: how far a tree that goes past it reaches at most
+NARROW = ("conifer", "spruce", "douglas-fir", "larch", "scots-pine", "corsican-pine", "cypress", "irish-yew")  # never go past it
 SLIM = 0.27  # of its height: how far a birch reaches from its trunk. A birch that stands alone doesn't grow broad
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
@@ -114,6 +117,7 @@ def run(job):
         name(rule["plant"], chosen, RECORDED, rule.get("every", False))
     stands_there = ~_mistaken(job.settings.get("no_tree", []), job.grid, trunks, len(x))
     x, y, height, spread, kind, known = (each[stands_there] for each in (x, y, height, spread, kind, known))
+    spread = _believable(spread, height, np.isin(kind, [number[name] for name in NARROW]))
     crowns = None
     if any(wood["properties"].get("fills_gaps") for wood in job.place.woods):
         crowns = burn([Point(*at).buffer(size) for *at, size in zip(x, y, spread)], box, 1) > 0
@@ -277,6 +281,11 @@ def _spread(canopy, row, column, height):
     leaves, nearest = leaves[np.isfinite(far)], nearest[np.isfinite(far)]
     crown = canopy[leaves[:, 0], leaves[:, 1]] > height[nearest] * 0.35  # not the bushes underneath
     return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, WIDEST)
+
+
+def _believable(spread, height, narrow):
+    """A survey that misses treetops in a dense wood gives those it finds the canopy of their neighbours, so a spruce can seem 28 metres across."""
+    return np.minimum(spread, np.where(narrow, USUAL, np.maximum(height * BROAD, USUAL)))
 
 
 def pick(rule, grid, trunks, number, kind, known):
