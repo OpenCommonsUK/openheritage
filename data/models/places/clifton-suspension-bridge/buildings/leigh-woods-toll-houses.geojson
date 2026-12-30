@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "leigh-woods-toll-houses",
+  "geometry": {"type": "Point", "coordinates": [-2.62997055, 51.45412214]},
+  "properties": {
+    "name": "Leigh Woods toll houses",
+    "group": "Buildings",
+    "osm": "w377184302;w377184303;w997037372",
+    "building": "yes",
+    "description": "Two small stone houses with leaning walls, where people paid to cross. Drivers still pay a toll, now at barriers. The newer hut beside them is where they can get change.",
+    "how": "They stand where OpenStreetMap has them, at the height in the laser survey, and their shape comes from [Jason Cartwright's model for OpenCities](opencities). The stone, doors and cornice are from [a photograph of both](commons-132331307), and the hut from [another](commons-139734068).",
+    "photos": ["commons-132331307", "commons-139734068"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "opencities"], "note": "The sides and backs are guesses"},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.62995226, 51.45412932], "zoom": 20, "pitch": 78, "bearing": 58},
+    "ele": 80.56
+  },
+  "model": {"file": "leigh-woods-toll-houses.scad", "turn": 31.64}
+}

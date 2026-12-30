@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "leigh-woods-tower",
+  "geometry": {"type": "Point", "coordinates": [-2.62917838, 51.45443301]},
+  "properties": {
+    "name": "Leigh Woods tower",
+    "group": "Buildings",
+    "osm": "w379999560",
+    "building": "tower",
+    "start_date": "1836/1864",
+    "description": "The tower on the Somerset side, 26 m high above the road. It stands on a great block of stone faced in red sandstone. In 2002 it turned out not to be solid: there are 12 vaulted rooms inside, up to 11 m high. Brunel wanted the towers covered in the style of ancient Egypt, but the money ran out and the rough stone was left bare.",
+    "how": "The size of the tower, its lean and the block below are from the laser survey. The openings, the pale stone at the top and the colours are from photographs of [the tower and the red block](commons-130556121) and [its front](commons-132331307). The rooms inside aren't drawn.",
+    "photos": ["commons-130556121", "commons-130556367", "commons-132331307", "commons-138137056", "commons-165578468"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons", "opencities"], "note": "The back of the abutment, which trees hide, is a guess"},
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["wikipedia"],
+        "note": "The towers were built after work began again in 1836, and the bridge was finished in 1864"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-2.62917838, 51.45443301], "zoom": 17.9, "pitch": 66, "bearing": -60},
+    "ele": 80.0
+  },
+  "model": {"file": "leigh-woods-tower.scad", "turn": 31.64}
+}

@@ -1,0 +1,60 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "st-vincents-rocks",
+      "geometry": {"type": "Point", "coordinates": [-2.627789, 51.456937]},
+      "properties": {
+        "name": "St Vincent's Rocks",
+        "group": "Landscape",
+        "osm": "w104254010",
+        "label_height": 6,
+        "description": "Cliffs of limestone on the Bristol side of the Avon Gorge, below the Observatory.",
+        "how": "The shape of [the cliffs](commons-68474007) is from the laser survey, every metre. The cracks in the rock are made up.",
+        "photos": ["commons-68474007", "commons-156935758", "commons-94625389", "commons-189718973"],
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]}
+        },
+        "view": {"center": [-2.62789935, 51.4564531], "zoom": 17.2, "pitch": 68, "bearing": 60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "giants-cave",
+      "geometry": {"type": "Point", "coordinates": [-2.62716435, 51.4563851]},
+      "properties": {
+        "name": "Giant's Cave",
+        "group": "Landscape",
+        "osm": "n1139537705",
+        "label_height": 3,
+        "description": "A cave in the cliff, also called St Vincent's Cave, 76 m above the foot of the gorge. A steep tunnel dug by William West leads down to it from the Observatory, and opened in 1837. It ends at a balcony in the cliff.",
+        "how": "Only its place is marked. [The mouth of the cave and its yellow balcony](commons-137839296) aren't drawn.",
+        "photos": ["commons-137839296", "commons-104952449"],
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
+        "view": {"center": [-2.62716435, 51.4563851], "zoom": 18.1, "pitch": 68, "bearing": 55}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "clifton-down-camp",
+      "geometry": {"type": "Point", "coordinates": [-2.62711581, 51.45704177]},
+      "properties": {
+        "name": "Clifton Down Camp",
+        "group": "Landscape",
+        "osm": "w1200923420",
+        "listing": ["NHLE 1005427"],
+        "label_height": 3,
+        "description": "The banks and ditches of a hill fort, round the hilltop where the Observatory now stands.",
+        "how": "The banks are in the laser survey, which the ground is made from.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["openstreetmap", "historic-england-list"]}
+        },
+        "view": {"center": [-2.627042, 51.45690729], "zoom": 17.6, "pitch": 55, "bearing": -30}
+      }
+    }
+  ]
+}

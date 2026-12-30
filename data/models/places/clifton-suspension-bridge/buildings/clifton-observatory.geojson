@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "clifton-observatory",
+  "geometry": {"type": "Point", "coordinates": [-2.62659978, 51.45667317]},
+  "properties": {
+    "name": "Clifton Observatory",
+    "group": "Buildings",
+    "osm": "w98503059;w1188244999",
+    "wikidata": "Q7075453",
+    "listing": ["NHLE 1282362"],
+    "building": "tower",
+    "start_date": "1766",
+    "description": "A windmill of 1766 that ground corn and then snuff, until it burnt out in a gale in 1777. The artist William West rented it in 1828 and put a camera obscura in the top, which shows the view outside on a white table in the dark. He also dug the tunnel from here to a cave in the cliff.",
+    "how": "The tower and the walls of the low building follow the laser survey, and its round end follows OpenStreetMap. The white top, the windows and the stone are from photographs of [the tower](commons-83052383), [the round end](commons-129517044) and [the café side](commons-165894417).",
+    "photos": ["commons-129517044", "commons-83052383", "commons-165894417", "commons-165894323", "commons-142036725"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Where the doors stand is partly a guess"},
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "events": [{"date": "1777-10-30", "what": "burned", "sources": ["wikipedia"]}],
+    "view": {"center": [-2.62652004, 51.45663133], "zoom": 18.6, "pitch": 64, "bearing": 150},
+    "ele": 102.2
+  },
+  "model": {"file": "clifton-observatory.scad", "turn": 0}
+}
