@@ -6,7 +6,7 @@ import listSchema from '../../schemas/places.schema.json' with { type: 'json' };
 import published from '../../schemas/published-common.schema.json' with { type: 'json' };
 import { versioned } from './files.js';
 import { hasOwn, idFrom, listed, otherNames } from './list.js';
-import { REPOSITORY as GIT, SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
+import { OPEN_CODE, REPOSITORY as GIT, SITE, about, block, escaped, inScript, layout, link, schema } from './layout.js';
 import { LAST_READ } from './sources.js';
 
 const ODBL = 'https://opendatacommons.org/licenses/odbl/1-0/';
@@ -241,6 +241,7 @@ ${block(all.terms.attribution, 'wrap')}
 ${block(`OpenHeritage contributors${at ? ` (${at.getUTCFullYear()})` : ''}. UK heritage places [data set]. OpenCommons. ${SITE}/data`, 'wrap')}
 <p>If you use the files of one place, link to that place's sources instead, such as ${code(`/place/${EXAMPLE}/sources`)}. Every file has the right words in <code>attribution</code>.</p>
 <p>Photographs aren't part of the data. Each has its own licence and credit, in <code>credits.json</code>, or in the place's own file if it has no model yet. The organisations' logos belong to them.</p>
+<p>${OPEN_CODE}</p>
 <p>${link('/sources', 'Sources')} says where the data came from.</p>
 
 ${heading('schemas')}
