@@ -108,6 +108,8 @@ Laser finds a tree and its height, but not what it is. In order, a tree's kind c
 2. what Forestry England says is planted there
 3. whether it keeps its leaves in winter, which only says conifer or broadleaved
 
+The map gives a tree that is only known to be broadleaved one of several looks, guessed from its height, its spread and its neighbours ([broadleaves.js](../site/public/js/broadleaves.js)). The data still says that its kind isn't recorded.
+
 A tree is only looked for where a satellite saw something green, and not where a garden file is, because that says itself what grows there. A tree mapped on OpenStreetMap is looked for all the same, so in a town it is worth mapping the ones that matter.
 
 To see whether a tree keeps its leaves, the pipeline looks at how green the place is in the winter satellite picture and at how much of the laser got through to the ground. The surveys are flown in winter, so nearly all of the light passes a bare tree and about half passes a pine. Green alone isn't enough, because the grass under a bare tree is green too. The first two in the list are also ignored where this says that they can't be right, such as a birch in full leaf in January.
