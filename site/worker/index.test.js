@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import worker from './index.js';
 import { versioned } from './files.js';
 import { forget } from './list.js';
+import { smallMap } from './small-map.js';
 
 // Node has no HTMLRewriter, so this one only lists what would be changed. `npm run dev` shows the real thing.
 globalThis.HTMLRewriter = class {
@@ -513,8 +514,21 @@ test('the map of every place has its menus filled in, and there is a small pictu
   assert.match(whole, /^<svg[^]*<\/svg>\n$/);
   const drawn = async (query) => (await ask(`/places.svg?${query}`, listed)).text();
   assert.match(await drawn('organisation=b-trust'), /viewBox="0 \d+ 362 430"/); // only the part of the UK that it is in
-  assert.doesNotMatch(await drawn('organisation=b-trust'), /#d9480f" stroke-width="17" d="M/); // neither of its places has a model
+  assert.doesNotMatch(await drawn('organisation=b-trust'), /#d9480f" stroke-width="10" d="M/); // neither of its places has a model
   assert.equal(await drawn('organisation=nobody'), whole);
+});
+
+test('the dots of places with a model never overlap on the small picture', () => {
+  const spots = [
+    [-0.076, 51.508],
+    [-0.295, 51.484],
+    [-0.337, 51.403],
+    [-0.689, 51.558],
+    [-0.689, 51.559],
+  ];
+  const places = spots.map((at) => ({ at, modelled: true }));
+  const dots = smallMap(places).match(/#d9480f" stroke-width="10" d="([^"]*)"/)[1];
+  assert.equal(dots.match(/M/g).length, 3); // Kew is too near Hampton Court or the Tower, and the last two are one spot
 });
 
 test('the sources of the list have a page, which every page links to', async () => {
