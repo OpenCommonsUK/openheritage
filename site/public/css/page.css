@@ -406,6 +406,17 @@ h1 .site-icon {
 .said span + span::before {
   content: ' · ';
 }
+/* The place whose map it is on: quieter than the name of the place itself. */
+.places .muted a,
+.modelled .muted a {
+  color: inherit;
+  text-decoration-color: var(--color-border);
+}
+.places .muted a:hover,
+.modelled .muted a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentcolor;
+}
 .with-thumbnails li {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
