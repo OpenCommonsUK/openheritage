@@ -12,11 +12,17 @@ body:
     id: why
     attributes:
       label: What makes it worth doing?
+  - type: input
+    id: link
+    attributes:
+      label: Is it on our list?
+      description: A link to its page, if it has one
+      placeholder: https://openheritage.uk/place/kinwarton-dovecote
   - type: textarea
     id: sources
     attributes:
       label: Are there open photographs or surveys of it?
-      description: Links to Wikimedia Commons or Geograph help. So do photographs you took yourself.
+      description: Links to Wikimedia Commons or Geograph help. So do photographs you took yourself, which you can drop in here.
   - type: checkboxes
     id: help
     attributes:

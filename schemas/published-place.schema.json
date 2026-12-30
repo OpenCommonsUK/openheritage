@@ -41,7 +41,7 @@
     },
     "photos": {
       "type": "array",
-      "description": "Photographs of it, best first. Only given while it has no model: after that they are in credits.json. Each has its own licence.",
+      "description": "Photographs of it, best first. Only given while it has no model of its own: after that they are in credits.json. Each has its own licence.",
       "items": {
         "type": "object",
         "properties": {

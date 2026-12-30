@@ -263,18 +263,28 @@
       "geometry": {"type": "Point", "coordinates": [-3.245371, 50.675951]},
       "properties": {
         "name": "Connaught Gardens",
-        "group": "Landscape",
+        "group": "Gardens",
         "osm": "w46596357",
         "label_height": 8,
-        "photos": ["commons-125441538", "commons-125441170", "commons-143454725"],
-        "description": "Walled gardens on a headland at the west end of the beach. A house called Sea View stood here from about 1820. The council bought it in 1930, pulled it down and kept some of its walls to shelter the flower beds. The Duke of Connaught, a son of Queen Victoria, opened the gardens in November 1934, when he was 84.",
-        "how": "The ground is from the laser survey of 2022, every metre, and its colour from satellite pictures.",
+        "photos": [
+          "commons-164790522",
+          "commons-55086986",
+          "commons-164534045",
+          "commons-164790577",
+          "commons-125441538",
+          "commons-125441170",
+          "commons-143454725",
+          "commons-137160897",
+          "commons-173118588"
+        ],
+        "description": "Walled gardens on a headland at the west end of the beach. A thatched house, first called Cliff Cottage and later Sea View, stood here from about 1820. The council bought it in the early 1930s, pulled it down and kept some of its walls to shelter the flower beds. The Duke of Connaught, a son of Queen Victoria, opened the gardens in November 1934, when he was 84.",
+        "how": "The heights of the ground, the walls and the roofs are from the laser survey of 2022, every metre. The lawns and beds are traced from how brightly the ground shone in the survey of 2019. Everything finer is from photographs taken in the gardens, most of them in 2023. A [blue plaque](commons-173118588) gives the name Cliff Cottage, and says that the council bought the estate in 1932. Historic England's register says 1930.",
         "evidence": {
           "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-          "description": {"basis": "recorded", "sources": ["historic-england-gardens"]},
+          "description": {"basis": "recorded", "sources": ["historic-england-gardens", "wikimedia-commons"]},
           "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
         },
-        "view": {"center": [-3.246, 50.6757], "zoom": 17.9, "pitch": 60, "bearing": 40}
+        "view": {"center": [-3.24606, 50.67549], "zoom": 18.7, "pitch": 58, "bearing": 20}
       }
     },
     {

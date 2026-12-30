@@ -1,6 +1,6 @@
 # The organisations' logos
 
-[site/public/img/logos/](../site/public/img/logos) has a small square icon for 210 of the 216 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
+[site/public/img/logos/](../site/public/img/logos) has a small square icon for 224 of the 230 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
 
 **They aren't open.** Each is the symbol from the organisation's own logo, and belongs to the organisation. The MIT licence and the Open Database License don't cover them.
 
@@ -14,6 +14,8 @@ The other 177 were added on 30 December 2026. Each is the symbol from the organi
 Seven more came with the lighthouses on 30 December 2026: Natural Resources Wales, Northern Lighthouse Board, Plymouth City Council, RSPB, Somerset Council, The Old Lighthouse at Dungeness and Yorkshire Wildlife Trust. All are traced from the website's icon, all but the Northern Lighthouse Board's through Google's favicon service.
 
 Another 16 were added later that day. 13 are traced, from the organisation's own website or, for Glasgow City Council, Mull of Galloway Trust, North Tyneside Council and Sunderland City Council, through Google's favicon service. Those of Kensington and Chelsea Council, Somerset House Trust and Spitalfields Historic Buildings Trust are their own vector drawings. Gainsborough's House Society, Somerset House Trust and Spitalfields Historic Buildings Trust have no symbol, so theirs are the words of the logo. Glasgow's and Sunderland's were traced from pictures only 32 pixels wide, so they are rough.
+
+Another 14 came with the Isle of Man and the Channel Islands, also on 30 December 2026. Those of Jersey Heritage, National Trust for Jersey, National Trust of Guernsey and Paris Musées are their own vector drawings, cut down to the symbol for the two trusts and to the square of words for Paris Musées. The other 10 are traced, from the organisation's own website or, for Chief Pleas of Sark, Isle of Man Government and Ports of Jersey, through Google's favicon service. Guernsey Museums only had its symbol in white, so it has the green of its website.
 
 These 6 have no icon, because we found no logo of theirs that we could get: Avoncroft Museum, Happisburgh Lighthouse Trust, Italian Chapel Preservation Committee, North Ronaldsay Trust, The Withernsea Lighthouse CIO and Whittington Castle Preservation Trust.
 

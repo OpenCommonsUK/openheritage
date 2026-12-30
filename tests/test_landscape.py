@@ -1055,3 +1055,10 @@ def test_an_old_oak_that_stands_alone_is_as_wide_as_the_survey_says():
     canopy = np.where(np.hypot(up, across) <= 12, 20.0, 0)
     canopy[30, 30] = 21
     assert trees._spread(canopy, np.array([30]), np.array([30]), np.array([21.0])) == pytest.approx(12, abs=0.2)
+
+
+def test_only_a_tree_that_could_grow_broad_is_drawn_broad():
+    trees = pytest.importorskip("pipeline.landscape.trees")
+    spread, height = np.array([13.0, 13, 13, 5]), np.array([25.0, 25, 5, 5])
+    spruce = np.array([False, True, False, False])
+    assert trees._believable(spread, height, spruce).tolist() == [13, 8.5, 8.5, 5]

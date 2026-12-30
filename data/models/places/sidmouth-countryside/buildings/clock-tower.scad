@@ -4,10 +4,14 @@ use <openheritage-1.scad>
 //
 // Metres. x runs along the tower (east is +x), y runs across it (north is +y) and z is up.
 // Zero is the path at the top of Jacob's Ladder. Walls and roofs are from the laser survey of 2022, every metre.
-// Everything finer is from photographs taken from the west and the north-west.
+// Everything finer is from photographs, taken from every side but the south.
 
 TOWER = [[1.7, -4.3], [11.6, 2.3], 8.5, 9.4];   // [corner, corner, roof, top of the battlements]
-TEA_ROOM = [[2.05, 2.2], [9.5, 6.2], 5.7, 6.1];  // [corner, corner, roof, top of its wall]
+PLAN = [[1.7, -4.3], [9.9, -4.3], [11.6, -2.6], [11.6, 0.3], [9.4, 2.3], [1.7, 2.3]];   // its east corners are cut off
+TEA_ROOM = [[2.05, 2.2], [10.2, 4.4], 5.2, 5.75];   // [corner, corner, roof, top of its wall]
+BASTION = [11.6, 4.1, 2.35];                    // the round end of the tea room: [x, y, radius]
+CONSERVATORY = [[3, 4.4], [9.5, 7.7], 4.5, 5.55];   // [corner, corner, eaves, ridge]
+FLOOR = 2.45;                                   // the ground beside it
 LEAN_TO = [[-0.5, -3.6], [1.8, 1.4], 1.7, 2.5];
 WALL_TOP = 6.8;
 WALL_ENDS = [[1.6, 2.2], [1.6, 17], [-3.6, 28]];
@@ -22,32 +26,30 @@ FLINT = "flint";
 
 module window(kind, w, h) opening(kind, w, h, depth = 0.2, fill = "sash-window", ring = "brick", ring_width = 0.16);
 
-// Battlements round a flat roof.
-module battlements(r) material(FLINT) difference() {
-  box([r[0].x, r[0].y, r[2] - 0.3], [r[1].x, r[1].y, r[3]]);
-  box([r[0].x + 0.35, r[0].y + 0.35, r[2]], [r[1].x - 0.35, r[1].y - 0.35, r[3] + 1]);
-  for (k = [0.9 : 1.7 : r[1].x - r[0].x - 0.6]) box([r[0].x + k, r[0].y - 1, r[3] - 0.45], [r[0].x + k + 0.7, r[1].y + 1, r[3] + 1]);
-  for (k = [0.9 : 1.55 : r[1].y - r[0].y - 0.6]) box([r[0].x - 1, r[0].y + k, r[3] - 0.45], [r[1].x + 1, r[0].y + k + 0.7, r[3] + 1]);
-}
-
 // The tower: rendered below, bare flint at the top
 openings() {
   union() {
-    material("concrete") box([TOWER[0].x, TOWER[0].y, -1], [TOWER[1].x, TOWER[1].y, 7.4]);
-    material(FLINT) box([TOWER[0].x, TOWER[0].y, 7.38], [TOWER[1].x, TOWER[1].y, TOWER[2]]);
+    material("concrete") translate([0, 0, -1]) linear_extrude(8.4) intersection() { polygon(PLAN); square([5.4, 20], center = true); }
+    material(FLINT) difference() {
+      translate([0, 0, -1]) linear_extrude(TOWER[2] + 1) polygon(PLAN);
+      box([0, -9, -2], [2.7, 9, 7.4]);
+    }
   }
   stand([TOWER[0].x, TOWER[1].y], TOWER[0]) {
     for (along = [1.9, 4.6]) translate([along, 0, 5.7]) window("pointed", 0.6, 1.15);
     translate([3.2, 0, 3.2]) opening("flat", 1.1, 1.15, fill = "sash-window", sides = "concrete", sill = "concrete");
   }
-  stand([TOWER[1].x, TOWER[0].y], TOWER[1]) for (along = [1.9, 4.6]) translate([along, 0, 5.7]) window("pointed", 0.6, 1.15);
+  stand([TOWER[1].x, -2.6], [TOWER[1].x, 0.3]) {
+    translate([1.3, 0, 5.4]) window("pointed", 0.65, 1.25);
+    translate([1.75, 0, 3]) opening("flat", 1.25, 2.1, depth = 0.04, fill = "red-brown-clay-tile", sides = "brick");   // an old opening, bricked up
+  }
   stand(TOWER[0], [TOWER[1].x, TOWER[0].y]) for (along = [2.2, 6]) {
     translate([along, 0, 6.2]) window("pointed", 0.6, 0.95);
     translate([along + 0.2, 0, 3.4]) window("pointed", 0.8, 1.4);
   }
 }
-battlements(TOWER);
-material("lead") box([TOWER[0].x + 0.3, TOWER[0].y + 0.3, TOWER[2] - 0.1], [TOWER[1].x - 0.3, TOWER[1].y - 0.3, TOWER[2] + 0.04]);
+material(FLINT) battlements(PLAN, 0.35, TOWER[2] - 0.3, TOWER[3] - 0.45, TOWER[3], merlon = 1.1, gap = 0.6, closed = true, cap = 0);
+material("lead") translate([0, 0, TOWER[2] - 0.1]) linear_extrude(0.14) offset(delta = -0.3) polygon(PLAN);
 material(FLINT) translate([TOWER[0].x + 0.3, TOWER[1].y - 0.3, TOWER[2] - 1]) cylinder(r = 0.4, h = 2.1, $fn = 10);
 material(FLINT) box([TOWER[0].x, TOWER[0].y, TOWER[3] - 0.1], [TOWER[0].x + 0.5, TOWER[0].y + 0.5, TOWER[3] + 0.6]);
 
@@ -82,7 +84,47 @@ material("iron") {
 
 // The tea room, and the garden wall with its archway
 material(FLINT) box([TEA_ROOM[0].x, TEA_ROOM[0].y, 1], [TEA_ROOM[1].x, TEA_ROOM[1].y, TEA_ROOM[2]]);
-material("lead") box([TEA_ROOM[0].x + 0.4, TEA_ROOM[0].y, TEA_ROOM[2] - 0.05], [TEA_ROOM[1].x - 0.3, TEA_ROOM[1].y - 0.3, TEA_ROOM[2] + 0.05]);
+material("lead") box([TEA_ROOM[0].x, TEA_ROOM[0].y, TEA_ROOM[2] - 0.05], [TEA_ROOM[1].x, TEA_ROOM[1].y - 0.3, TEA_ROOM[2] + 0.05]);
+material(FLINT) battlements([[10.2, TEA_ROOM[1].y], [TEA_ROOM[0].x, TEA_ROOM[1].y]], 0.35, TEA_ROOM[2] - 0.05, TEA_ROOM[2] + 0.2, TEA_ROOM[3], merlon = 0.9, gap = 0.6, cap = 0);
+
+// Its round end, with two narrow windows. Flowers trail over its battlements
+ROUND = [for (i = [0 : 23]) [BASTION.x + BASTION[2] * cos(15 * i), BASTION.y + BASTION[2] * sin(15 * i)]];
+openings() {
+  material(FLINT) translate([0, 0, 1]) linear_extrude(TEA_ROOM[2] - 1) polygon(ROUND);
+  for (a = [45, 90]) translate([BASTION.x, BASTION.y, 0]) rotate(a + 90) translate([0, -BASTION[2] - 0.0, FLOOR + 1.05]) window("pointed", 0.32, 0.9);
+}
+material(FLINT) battlements(ROUND, 0.35, TEA_ROOM[2] - 0.05, TEA_ROOM[2] + 0.2, TEA_ROOM[3], merlon = 0.95, gap = 0.6, closed = true, cap = 0);
+for (i = [0 : 21]) let (a = -40 + i * 9, d = rands(0, 1, 2, i)) translate([BASTION.x + 2.45 * cos(a), BASTION.y + 2.45 * sin(a), TEA_ROOM[2] + 0.1 + 0.3 * d[0]]) {
+  material("climbing-leaves") sphere(r = 0.2 + 0.08 * d[1], $fn = 6);
+  material(i % 2 == 0 ? "red-paint" : "white-paint") translate([0.1 * cos(a), 0.1 * sin(a), 0.14]) sphere(r = 0.09, $fn = 5);
+}
+
+// The white conservatory in front of it, with a hipped glass roof
+module glazed(from, to, count) stand(from, to) {
+  long = norm(to - from);
+  material("white-paint") {
+    box([0, 0, FLOOR - 0.7], [long, 0.1, FLOOR + 0.35]);
+    box([0, 0, CONSERVATORY[2] - 0.22], [long, 0.12, CONSERVATORY[2]]);
+    for (i = [0 : count]) box([max(0, i * long / count - 0.05), -0.02, FLOOR], [min(long, i * long / count + 0.05), 0.12, CONSERVATORY[2]]);
+  }
+  material("glass") box([0.02, 0.04, FLOOR + 0.3], [long - 0.02, 0.06, CONSERVATORY[2] - 0.2]);
+}
+glazed([CONSERVATORY[1].x, CONSERVATORY[0].y], CONSERVATORY[1], 4);
+glazed(CONSERVATORY[1], [CONSERVATORY[0].x, CONSERVATORY[1].y], 8);
+glazed([CONSERVATORY[0].x, CONSERVATORY[1].y], CONSERVATORY[0], 4);
+material("glass") hull() {
+  box([CONSERVATORY[0].x - 0.2, CONSERVATORY[0].y, CONSERVATORY[2]], [CONSERVATORY[1].x + 0.2, CONSERVATORY[1].y + 0.2, CONSERVATORY[2] + 0.03]);
+  box([CONSERVATORY[0].x + 1.4, 5.9, CONSERVATORY[3]], [CONSERVATORY[1].x - 1.4, 5.95, CONSERVATORY[3] + 0.02]);
+}
+material("fresh-white-paint") {
+  bar([CONSERVATORY[0].x + 1.4, 5.93, CONSERVATORY[3] + 0.03], [CONSERVATORY[1].x - 1.4, 5.93, CONSERVATORY[3] + 0.03], 0.1);
+  for (s = [0, 1]) let (x = s == 0 ? CONSERVATORY[0].x - 0.2 : CONSERVATORY[1].x + 0.2, k = s == 0 ? CONSERVATORY[0].x + 1.4 : CONSERVATORY[1].x - 1.4) {
+    bar([x, CONSERVATORY[1].y + 0.2, CONSERVATORY[2] + 0.05], [k, 5.93, CONSERVATORY[3] + 0.04], 0.09);
+    bar([x, CONSERVATORY[0].y, CONSERVATORY[2] + 0.05], [k, 5.93, CONSERVATORY[3] + 0.04], 0.09);
+  }
+  for (i = [0 : 6]) let (x = CONSERVATORY[0].x + 1.4 + i * (6.5 - 2.8) / 6) bar([x, CONSERVATORY[1].y + 0.2, CONSERVATORY[2] + 0.04], [x, 5.93, CONSERVATORY[3] + 0.03], 0.05);
+}
+material("york-stone") for (i = [0, 1]) box([CONSERVATORY[1].x + 0.05, 4.6, 1.5], [CONSERVATORY[1].x + 0.9 - 0.35 * i, 7.4, FLOOR - 0.14 + 0.14 * i]);
 openings() {
   material(FLINT) for (i = [0, 1]) stand(WALL_ENDS[i + 1], WALL_ENDS[i])
     box([-0.2, 0, -1], [norm(WALL_ENDS[i + 1] - WALL_ENDS[i]), 0.5, WALL_TOP]);
@@ -101,15 +143,24 @@ for (i = [0 : 2]) stand(LOW_WALL[i + 1], LOW_WALL[i]) {
 // The end of the high part slopes down to it
 material(FLINT) stand(WALL_ENDS[2], WALL_ENDS[1]) translate([-1.9, 0, 0]) rotate([90, 0, 0]) mirror([0, 0, 1]) linear_extrude(0.5) polygon([[0, 1.5], [2, 1.5], [2, WALL_TOP], [0, 4.6]]);
 
+// Iron gates stand open inside the archway
+material("black-iron") for (s = [-1, 1]) let (y = 13.1 + s * 1.1) {
+  for (i = [0 : 7]) box([2.2 + 0.15 * i, y - 0.02, 1.75], [2.23 + 0.15 * i, y + 0.02, 3.3 + 0.07 * (7 - i)]);
+  for (z = [1.85, 2.5, 3.2]) box([2.2, y - 0.02, z], [3.3, y + 0.02, z + 0.05]);
+}
+
 // A row of cobbles stands on top of the garden wall
 material(FLINT) for (i = [0, 1]) stand(WALL_ENDS[i + 1], WALL_ENDS[i])
   for (k = [0.1 : 0.42 : norm(WALL_ENDS[i + 1] - WALL_ENDS[i]) - 0.3])
     translate([k + 0.15, 0.25, WALL_TOP]) scale([1, 1.3, 1.1]) sphere(r = 0.17, $fn = 6);
 
 // The wall beside the tea garden, with battlements
-material(FLINT) stand(TEA_WALL[0], TEA_WALL[1]) difference() {
-  box([0, 0, 1.5], [norm(TEA_WALL[1] - TEA_WALL[0]), 0.45, 6.3]);
-  for (k = [0.9 : 1.7 : 14]) box([k, -1, 5.8], [k + 1, 1, 7]);
+openings() {
+  material(FLINT) stand(TEA_WALL[0], TEA_WALL[1]) difference() {
+    box([0, 0, 1.5], [norm(TEA_WALL[1] - TEA_WALL[0]), 0.45, 6.3]);
+    for (k = [0.9 : 1.7 : 14]) box([k, -1, 5.8], [k + 1, 1, 7]);
+  }
+  stand(TEA_WALL[0], TEA_WALL[1]) translate([3.6, 0, 3]) opening("pointed", 0.95, 2.05, depth = 1, sides = "brick", ring = "brick", ring_width = 0.2, rise = 0.5);
 }
 
 // The wooden railing on the edge of the path up from the beach. It follows the ground in the survey

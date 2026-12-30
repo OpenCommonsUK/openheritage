@@ -80,7 +80,7 @@ def test_every_schema_is_at_the_address_it_gives_as_its_own(answers):
 
 def test_every_fact_about_a_place_is_in_the_published_schema():
     facts = load("places")["properties"]["features"]["items"]["properties"]["properties"]["properties"]
-    assert set(facts) | {"operator"} == set(load("published-common")["$defs"]["place_facts"]["properties"])
+    assert set(facts) | {"operator", "model_in"} == set(load("published-common")["$defs"]["place_facts"]["properties"])
 
 
 def test_a_search_finds_everything_in_a_place_that_has_an_address(published, answers):

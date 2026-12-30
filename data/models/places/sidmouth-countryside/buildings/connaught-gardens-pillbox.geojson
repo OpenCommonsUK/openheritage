@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-pillbox",
+  "geometry": {"type": "Point", "coordinates": [-3.24642211, 50.67585714]},
+  "properties": {
+    "name": "Pillbox",
+    "ele": 18.55,
+    "description": "A concrete pillbox from the Second World War is built into the bank, with a blue plaque and flower beds in front.",
+    "how": "Drawn from [two](commons-108824569) [photographs](commons-129233632), with the plaque and the flint wall for scale. Trees hide it from the laser survey, which shows only the bank it stands in.",
+    "evidence": {
+      "position": {
+        "basis": "photographs",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "Worked out from photographs and the bank in the laser survey"
+      },
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The sides and the back are inside the bank"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From photographs"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The two ends. The front is from photographs"}
+    },
+    "photos": ["commons-108824569", "commons-129233632"],
+    "view": {"center": [-3.24641489, 50.67585182], "zoom": 20.4, "pitch": 65, "bearing": 325}
+  },
+  "model": {"file": "connaught-gardens-pillbox.scad", "turn": 34, "holds_ground": true}
+}

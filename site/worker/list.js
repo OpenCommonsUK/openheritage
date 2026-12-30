@@ -11,6 +11,9 @@ export const byName = new Intl.Collator('en', { numeric: true }).compare;
 let kept; // reading the lists takes a while, so they are kept between requests, and once a minute we ask if they have changed
 
 export const forget = () => (kept = null); // for the tests
+// Some places are only drawn in the model of another, which their `model_in` says, and the rest that are modelled have their own.
+export const hasOwn = (place) => place.modelled && !place.model_in;
+export const drawn = new WeakMap(); // what the first kind are there, with what is searched for
 export const slugOf = (name) => name.toLowerCase().replaceAll(' ', '-');
 
 // Nothing if the lists haven't been published.
@@ -37,9 +40,15 @@ export async function lists(env) {
     }))
     .sort((a, b) => byName(a.name, b.name));
   const byId = new Map(places.map((p) => [p.id, p]));
+  const elsewhere = new Map(places.filter((p) => p.model_in).map((p) => [`${p.model_in.place}/${p.model_in.thing}`, p]));
   const things = Object.entries(inside || {}).flatMap(([id, some]) => {
     const place = byId.get(id); // one with no page of its own yet has nothing to open
-    return place?.modelled ? some.map((thing) => ({ ...thing, place })) : [];
+    if (!place?.modelled) return [];
+    return some.flatMap((thing) => {
+      const itself = elsewhere.get(`${id}/${thing.id}`); // a place in the list, which is found as that and not twice
+      if (itself) drawn.set(itself, thing);
+      return itself ? [] : [{ ...thing, place }];
+    });
   });
   const nations = new Map();
   for (const { country } of places) nations.set(country, (nations.get(country) || 0) + 1);
@@ -52,6 +61,7 @@ export async function lists(env) {
     until: Date.now() + MINUTE,
     places,
     byId,
+    elsewhere, // places that are drawn in another's model, by where they are in it: tower-of-london/tower-bridge
     making: new Map((held?.making || []).filter(({ id }) => byId.has(id)).map((one) => [one.id, one])),
     things: things.sort((a, b) => byName(a.name, b.name)),
     nations: [...nations].map(([name, count]) => ({ id: slugOf(name), name, places: count })).sort((a, b) => b.places - a.places),

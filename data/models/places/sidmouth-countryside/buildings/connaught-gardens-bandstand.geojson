@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-bandstand",
+  "geometry": {"type": "Point", "coordinates": [-3.24545274, 50.67588908]},
+  "properties": {
+    "name": "Bandstand",
+    "group": "Buildings",
+    "osm": "w744636418",
+    "openmap_local": "os-312096-86990",
+    "ele": 16.45,
+    "description": "Concerts are given on this covered stage beside the great lawn. A wide canopy rises to the front between two brick pavilions, and a verse by John Betjeman is on the wall behind.",
+    "how": "The plan is from OpenStreetMap and the height of the canopy from the laser survey of 2022. The [front](commons-113902015), the [end](commons-191411142) and the [back](commons-137168584) are drawn from photographs.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "Trees hide the two ends, whose roofs are from photographs"
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The doors inside, and how many ribs the canopy has. The rest is from photographs"}
+    },
+    "photos": ["commons-191411142", "commons-113902015", "commons-137168584", "commons-164790381"],
+    "view": {"center": [-3.24545345, 50.67588907], "zoom": 19.6, "pitch": 65, "bearing": 75}
+  },
+  "model": {"file": "connaught-gardens-bandstand.scad", "turn": -68.1}
+}

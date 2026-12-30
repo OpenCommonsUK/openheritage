@@ -22,6 +22,7 @@ These fill the gaps in the rules above. They were used to choose the first place
 - **When it isn't clear whether somebody lives there, leave it out**, unless it is a royal home.
 - **Ships and open-air museums can go in**, if they are kept as heritage and stay in one place.
 - **Part of a place can go in on its own**, if visitors know it by its own name.
+- **The Isle of Man and the Channel Islands** aren't part of the UK, but their places can go in by the same rules. There, nationally known means known across the island and to its visitors. They have no `council`.
 
 ### How the borderline ones were judged
 
@@ -37,6 +38,8 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Lighthouses that nobody can visit, such as the Eddystone, Bell Rock and Beachy Head | Yes | Lighthouses don't have to be open to visitors |
 | A lighthouse with a home near it, such as Girdle Ness | Yes | The tower itself is nobody's home, and its page is only about the tower |
 | A lighthouse that is a home, or is joined to one, such as Point Lynas, Lowestoft and Rua Reidh | No | It is, or may be, somebody's private home |
+| Langness Lighthouse, Sark Lighthouse | No | One has private homes, and the other is joined to the keepers' house |
+| La Seigneurie, Sark | No | The home of the Seigneur, though its gardens open |
 | Small modern lights on posts and frames, and lightships | No | The list is for lighthouse buildings |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 

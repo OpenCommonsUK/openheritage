@@ -4,7 +4,7 @@ Thank you for helping. If you have an AI agent, begin at [openheritage.uk/contri
 
 ## Report a mistake
 
-[Open an issue](../../issues/new/choose) and say what is wrong and how you know. A photograph you took helps a lot.
+[Open an issue](../../issues/new/choose) and say what is wrong and how you know. Add a link to it on the map and a screenshot. A photograph of the real thing helps a lot, if you took it or it has an open licence.
 
 If a building's outline, a path or a tree is in the wrong place, fix it on [OpenStreetMap](https://www.openstreetmap.org) instead. It helps everyone who uses that map, and we pick it up the next time a place is built.
 

@@ -85,7 +85,7 @@ const SEARCH = [
 const LISTS = 'Lists',
   ONE_PLACE = 'One place',
   ABOUT = 'About the data';
-const MODELLED = 'Only for a place with a 3D model, for which `has_model` is true in a search.';
+const MODELLED = 'Only for a place with a 3D model, for which `has_model` is true in a search. One with `model_in` has them at the place that it names.';
 
 // Group, address, name for programs, what it is, the schema of the answer or none, its type, and anything else to say.
 const ADDRESSES = [
@@ -105,7 +105,7 @@ const ADDRESSES = [
     'A place, and links to everything in it',
     'place',
     JSON_TYPE,
-    'Every place has this. `files` has the address of each of its other files, and is empty if it has no 3D model yet.',
+    'Every place has this. `files` has the address of each of its other files, and is empty if it has no 3D model of its own yet. If it is drawn in the model of another place, `model_in` says which.',
   ],
   [ONE_PLACE, '/place/{place}/{thing}.json', 'getThing', 'One building, garden or lake', 'feature', JSON_TYPE, MODELLED],
   [ONE_PLACE, '/place/{place}/walk/{walk}.json', 'getWalk', 'One walk', 'feature', JSON_TYPE, MODELLED],
