@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "change-house",
+  "geometry": {"type": "Point", "coordinates": [-6.50033525, 57.05784776]},
+  "properties": {
+    "name": "Change House",
+    "group": "Buildings",
+    "osm": "w206996546",
+    "listing": ["HES LB14129"],
+    "building": "house",
+    "start_date": "180X~",
+    "description": "A white cottage of about 1800 that was once Canna's inn. An inn where travellers could change horses was called a change house.",
+    "how": "The walls, the roof and the chimneys are measured from the laser survey. The windows and the hedge are drawn from photographs of [the row by the shore](commons-149987443) and [the cottage](commons-13404446).",
+    "photos": ["commons-13404446", "commons-149987443"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons", "historic-environment-scotland-list"], "note": "The back, which no photograph shows"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "ele": 5.35,
+    "view": {"center": [-6.50033525, 57.05784776], "zoom": 19, "pitch": 62, "bearing": 350}
+  },
+  "model": {"file": "change-house.scad", "turn": 32.3}
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "canna-and-sanday",
+  "title": "Canna and Sanday",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-29"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-29"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-29"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-29"},
+    {
+      "name": "scottish-lidar",
+      "used_for": "Shape of the ground, and heights of trees and buildings",
+      "credit": "Crown copyright Scottish Government",
+      "accessed": "2026-12-29"
+    },
+    {"name": "os-terrain-50", "used_for": "Shape of the ground where the laser survey has gaps", "accessed": "2026-12-29"},
+    {"name": "global-canopy-height", "used_for": "Heights of trees where no laser survey measured them", "accessed": "2026-12-29"},
+    {"name": "historic-environment-scotland-list", "used_for": "Listed buildings", "accessed": "2026-12-29"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-29"},
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2026-12-29"},
+    {
+      "name": "geoguide-canna",
+      "title": "Canna and Sanday, in British Tertiary Volcanic Province (Geological Conservation Review 4, by C. H. Emeleus and M. C. Gyopari, 1992), on the Scottish Geology Trust's GeoGuide",
+      "path": "https://geoguide.scottishgeologytrust.org/page/172",
+      "license": "facts-only",
+      "used_for": "Which rocks the cliffs and stacks are made of",
+      "accessed": "2026-12-29"
+    },
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-29"},
+    {"name": "wikipedia", "used_for": "History of the bridge, the school and St Edward's Church", "accessed": "2026-12-29"},
+    {
+      "name": "highland-her",
+      "title": "Highland Historic Environment Record",
+      "path": "https://her.highland.gov.uk/monument/MHG5606",
+      "license": "facts-only",
+      "used_for": "Coroghon Castle, the Punishment Stone, the shrine, the fort on Rubha nic Eamoin and Sgorr nam Ban-naomha",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "canmore",
+      "title": "Canmore, A' Chill",
+      "path": "https://canmore.org.uk/site/10708",
+      "license": "facts-only",
+      "used_for": "The carved cross and the Punishment Stone",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "nts-canna",
+      "title": "Canna, National Trust for Scotland",
+      "path": "https://www.nts.org.uk/visit/places/canna",
+      "license": "facts-only",
+      "used_for": "The people of Canna House, and the puffins of Sanday",
+      "accessed": "2026-12-29"
+    },
+    {
+      "name": "hidden-scotland",
+      "title": "Compass Hill, Hidden Scotland",
+      "path": "https://hiddenscotland.com/listings/compass-hill",
+      "license": "facts-only",
+      "used_for": "The name of Compass Hill",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

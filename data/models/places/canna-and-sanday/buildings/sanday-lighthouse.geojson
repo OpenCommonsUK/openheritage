@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sanday-lighthouse",
+  "geometry": {"type": "Point", "coordinates": [-6.46584227, 57.04712795]},
+  "properties": {
+    "name": "Sanday Lighthouse",
+    "group": "Buildings",
+    "osm": "w207012717;n1556302544",
+    "wikidata": "Q29020903",
+    "man_made": "lighthouse",
+    "description": "A small white light on the cliff at the east end of Sanday. It flashes white every six seconds and marks the way into Canna's harbour.",
+    "how": "The heights, the gallery and the platform are measured from the laser survey. The rest is drawn from photographs taken [from the land](commons-114450809) and [from the sea](commons-13054817). The daymark and the stair are where the survey shows them.",
+    "photos": ["commons-114450809", "commons-13054817"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The east side, and the ladder"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "ele": 27.45,
+    "view": {"center": [-6.46584227, 57.04712795], "zoom": 18.6, "pitch": 68, "bearing": 60}
+  },
+  "model": {"file": "sanday-lighthouse.scad", "turn": 7.5}
+}

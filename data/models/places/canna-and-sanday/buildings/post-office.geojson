@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "post-office",
+  "geometry": {"type": "Point", "coordinates": [-6.50072897, 57.05760922]},
+  "properties": {
+    "name": "Canna Post Office",
+    "group": "Buildings",
+    "osm": "w206996542;n9845509393;n10568981900",
+    "building": "hut",
+    "description": "One of the smallest post offices in Scotland: a hut of green boards with a red letter box on a post. The red telephone box stands a few steps away.",
+    "how": "Where the hut and the telephone box stand, and how high they are, is from the laser survey. They are drawn from photographs of [the door](commons-13567826) and [both together](commons-134172415).",
+    "photos": ["commons-134172415", "commons-13404446"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "That it is one of the smallest is our own judgement"}
+    },
+    "ele": 4.75,
+    "view": {"center": [-6.50072897, 57.05760922], "zoom": 20, "pitch": 60, "bearing": 325}
+  },
+  "model": {"file": "post-office.scad", "turn": 225}
+}

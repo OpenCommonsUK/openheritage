@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "coroghon-barn",
+  "geometry": {"type": "Point", "coordinates": [-6.49064756, 57.06012952]},
+  "properties": {
+    "name": "Coroghon Barn",
+    "group": "Buildings",
+    "osm": "w206996533",
+    "wikidata": "Q17829521",
+    "listing": ["HES LB14130"],
+    "building": "barn",
+    "start_date": "177X~",
+    "description": "A long barn of the late 1700s, built against the slope above the beach. Beasts lived below, and the harvest went in above, straight from the hill. Two doors face each other, so that the wind would blow the chaff from the grain. It had lost its roof when it was surveyed from the air.",
+    "how": "The walls and their height are measured from the laser survey, which shows the barn without a roof. A photograph [of 2005](commons-13387883) still shows the slates. The doors, slits and buttresses are where the official list puts them, and their sizes are guesses.",
+    "photos": ["commons-13387883"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["historic-environment-scotland-list", "wikimedia-commons"],
+        "note": "The sizes of the openings and of the buttresses"
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "scottish-lidar"]}
+    },
+    "ele": 8.0,
+    "view": {"center": [-6.49064756, 57.06012952], "zoom": 18.6, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "coroghon-barn.scad", "turn": -26, "holds_ground": true}
+}
