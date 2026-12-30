@@ -1,5 +1,7 @@
 """Breaks a good place in the ways people do, and sees that the check says something useful."""
 
+import csv
+import io
 import json
 import shutil
 
@@ -158,6 +160,17 @@ def test_photo_table_columns(folder):
     path = folder / "photos.csv"
     path.write_text(path.read_text().replace("CC-BY-SA-2.0", "All rights reserved", 1))
     assert "licence 'All rights reserved' can't be used" in problems(folder)
+
+
+def test_photo_sizes_are_those_of_the_copy(folder):
+    path = folder / "photos.csv"
+    table = path.read_text().splitlines()
+    cells = next(csv.reader([table[1]]))
+    cells[6:8] = ["7828", "5176"]
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerow(cells)
+    path.write_text("\n".join([table[0], out.getvalue().rstrip("\n"), *table[2:]]) + "\n")
+    assert "row 2: 7828 by 5176 is too large" in problems(folder)
 
 
 def test_tidy_leaves_tidy_files_alone():
