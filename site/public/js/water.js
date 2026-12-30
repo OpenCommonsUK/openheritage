@@ -7,7 +7,7 @@ import { U, GLSL } from './light.js';
 const FAR = 40000; // metres from the place to where the painted sea takes over, which is at the horizon
 const VS = `out vec3 vP; in vec2 aAt; out vec2 vAt;
 void main(){ vP=position; vAt=aAt; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
-const FS = `precision highp float; uniform vec3 uDeep; in vec3 vP; in vec2 vAt; out vec4 o; ${GLSL}
+const FS = `precision highp float; uniform vec3 uDeep; uniform float uWater; in vec3 vP; in vec2 vAt; out vec4 o; ${GLSL}
 float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 #ifdef SEA
@@ -27,10 +27,10 @@ void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.
   vec3 c=mix(vec3(.13,.27,.27),vec3(.05,.14,.185),smoothstep(0.,DEEPEST,deep))+.02*n(vP.xy*.013); c=mix(c,sky,clamp(f,0.,.85))+vec3(1.,.95,.85)*s;
   float fine=smoothstep(260.,60.,d), foam=smoothstep(mix(.7,.45,near),.0,deep+.75*(n(vP.xy*.35)-.35)+.35*fine*(n(vP.xy*1.9)-.5)); foam*=mix(.75,.45+.55*n(vP.xy*5.3),fine)*mix(.3,1.,near);
   c=mix(c,vec3(.86,.90,.90),foam*.7);
-  float there=mix(.55,.97,smoothstep(.0,1.4,deep)); there=max(there,foam)*(1.-smoothstep(FAR*.5,FAR,length(vP.xy)))*(1.-smoothstep(5000.,11000.,uEye.z));
+  float there=mix(.55,.97,smoothstep(.0,1.4,deep)); there=max(there,foam)*(1.-smoothstep(FAR*.5,FAR,length(vP.xy)))*(1.-smoothstep(5000.,11000.,uEye.z))*uWater;
   o=vec4(haze(c,vP),there); }
 #else
-  vec3 deep=uDeep+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93); }
+  vec3 deep=uDeep+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93*uWater); }
 #endif`;
 
 function sheet(geometry, defines, uniforms) {

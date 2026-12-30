@@ -9,9 +9,10 @@ import { loadGrass } from './grass.js';
 import { loadRocks } from './rocks.js';
 import { loadCliffs } from './cliffs.js';
 import { loadWater } from './water.js';
+import { seen } from './streets.js';
 export const scene = new THREE.Scene(),
   camera = new THREE.Camera();
-export const view = { eye: [0, 0, 1e5], M: new THREE.Matrix4(), I: new THREE.Matrix4(), w: 1, h: 1, ready: false };
+export const view = { eye: [0, 0, 1e5], M: new THREE.Matrix4(), I: new THREE.Matrix4(), w: 1, h: 1, ready: false, top: 24 };
 let renderer,
   map,
   built,
@@ -126,6 +127,7 @@ export const layer = {
     view.h = map.getCanvas().clientHeight;
     if (!view.ready || (map.getZoom() < 11.5 && !rehearsed)) return;
     U.uEye.value.set(...view.eye);
+    U.uWater.value = 1 - seen(map.getZoom(), view.top);
     clear(args);
     camera.projectionMatrix.copy(m);
     camera.projectionMatrixInverse.copy(view.I);

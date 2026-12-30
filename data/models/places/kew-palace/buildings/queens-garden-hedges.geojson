@@ -7,7 +7,7 @@
     "name": "Hedges of the Queen's Garden",
     "osm": "w1382614300;w1382614301;w1382614302;w1382614303;w1382614304;w1382614305;w1382614306;w1382614307;w1382614308;w1382614309;w1382614310;w1382614311;w1382614312;w1382614292;w1382614293;w1382431777;w1382614299;w1382534976;w1382534977;w1382534978;w1382534979",
     "ele": 5.0,
-    "how": "The lines are OpenStreetMap's, and the laser surveys agree. The heights are measured. The trunks of the hornbeams are a guess.",
+    "how": "The lines are OpenStreetMap's, and the laser surveys agree. The heights are measured. The trunks of the hornbeams are a guess, and so is that the tall dark hedges are yew.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
