@@ -1,6 +1,6 @@
 # Making a place, from start to finish
 
-This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request. **It is better to be complete than quick**: nobody is waiting, so don't leave something out or send it half right to save time. Do [Before you start](../AGENTS.md#before-you-start) and [Set up](../AGENTS.md#set-up) first, and read [the lessons](lessons.md) from other places.
+This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](../AGENTS.md) has the rules and says how each file works. This page says what to do in which order, and when it is good enough. One place is one pull request. **It is better to be complete than quick**: nobody is waiting, so don't send something half right to save time. Save it by [not making the place bigger than it needs to be](#how-big-a-place-is). Do [Before you start](../AGENTS.md#before-you-start) and [Set up](../AGENTS.md#set-up) first, and read [the lessons](lessons.md) from other places.
 
 ## Two versions
 
@@ -15,10 +15,24 @@ This is for a person or an AI agent who makes a whole place alone. [AGENTS.md](.
 
 **Never call a basic version finished.** A ruin, a stone circle or a cross isn't in it at all, because maps and surveys don't show them as buildings.
 
+## How big a place is
+
+Large areas and long lists of buildings are what make a place slow and expensive to make, so choose both with care. This is for new places. Those already on the map stay as they are.
+
+**The area is a judgement.** Take in the surroundings that add to the setting of the place itself. Anything beyond them is wasteful. For each side, ask what a visitor would miss if the map stopped sooner: if the answer is nothing, stop there.
+
+- **What adds to it**: the ground that explains why the place is there, such as the gorge under a bridge or the moat and the slope below a castle, the way in, the streets or fields right beside it, and what fills the view from it close by.
+- **What doesn't**: the rest of the town, housing estates, farmland that looks the same in every direction, and other places on our list that happen to be near. Those wait for their own turn. If one is inside the area anyway, leave it as `basic` made it, unless it is one of the things you draw.
+- **Examples, not limits**: Clifton Suspension Bridge is 800 metres across, which holds the bridge, the gorge and the nearest streets. Conwy Castle is 1.9 kilometres, with the whole town and four other places on our list, and a new place like it should be much smaller. An estate or an island needs more, because the place itself is large.
+
+**Draw up to six things by hand**, the ones people come for most. What stands round a thing, such as its railing, steps, sign or wall, is part of it and doesn't count separately. Draw more only if people come to see more, as at a large castle or estate.
+
+Say in the place's issue, before you begin, how far you'll go and why, and what you'll draw. The person you work for can ask for more. **None of this limits photographs**: [use plenty](#3-choose-the-photographs).
+
 ## 1. Find out what is there
 
 1. Read the place's line in `data/places.geojson`, its entry in the official list, and its organisation's page if you can open it.
-2. Write down **what people come to see**. Draw all of it, however long that takes, and leave everything else as `basic` made it. A small place has one thing and most have three to six. A castle or a great estate can have thirty. With each, list what stands round it, such as a railing, steps, a sign or a wall. At a small place those are half of what a visitor sees.
+2. Write down **what people come to see**. Choose [up to six things](#how-big-a-place-is), the ones people come for most, and leave everything else as `basic` made it. A small place has one. With each, list what stands round it, such as a railing, steps, a sign or a wall. At a small place those are half of what a visitor sees.
 3. Look for somebody who measured it long ago. The [Royal Commissions' inventories](sources.md#old-surveys), county by county, often give the height, the thickness and the date of each part, and what the carving was before it wore away.
 4. For each, note its OpenStreetMap id, its list number, which open photographs show it and from which sides, and whether the survey covers it.
 5. Correct the place's line first if it is wrong or an id is missing. Its Wikidata id, in `identifiers`, matters most, because `photos` uses it to find pictures that nobody gave a position. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
@@ -33,8 +47,8 @@ python3 -m pipeline landscape <slug> --no-photos
 python3 -m pipeline map <slug>
 ```
 
-- `--across` is what a visitor would walk round, with some fields or streets around it. 400 is enough for a cross or a chapel, 600 to 1000 for a castle or an abbey, and 1500 to 3000 for an estate.
-- **Take in the town or village beside it.** If a place stands in one or next to one, make `--across` wide enough to hold it, with its ordinary buildings as `basic` measures them. A castle over an empty field looks wrong when a visitor knows that there is a town there. In a place with more than 500 measured houses, or a few dozen office blocks, those outside the `core` are drawn plainly by themselves, so keep the core to what people come for.
+- `--across` is what a visitor would walk round, with some fields or streets around it. 400 is enough for a cross or a chapel, 600 to 800 for most castles and abbeys, and 1500 to 3000 for an estate. [Judge it for each place](#how-big-a-place-is), rather than leaving it at the 800 that you get without `--across`.
+- **Keep the streets beside it.** If a place stands in a town or village or next to one, see that the area holds the nearest streets, with their ordinary buildings as `basic` measures them. A castle over an empty field looks wrong when a visitor knows that there is a town there. The rest of the town stays out, unless it adds to the place. In a place with more than 500 measured houses, or a few dozen office blocks, those outside the `core` are drawn plainly by themselves, so keep the core to what people come for.
 - To run `basic` again, leave out `--across`. The area is in `place.json` by then, even if the first try stopped part of the way, such as when no OpenStreetMap server answered.
 - `--roof` can be `slate`, `roof_tiles`, `thatch` or `lead`, and `--walls` can be `brick`, `stone`, `granite`, `plaster` or `wood`.
 - Look at the map before you draw anything. See that the ground isn't stepped or torn, that the trees are where the pictures show them, and that streams and roads lie on the ground.
@@ -52,6 +66,8 @@ python3 -m pipeline map <slug>
 python3 -m pipeline photos <slug>
 python3 -m pipeline landscape <slug> photos
 ```
+
+**Use plenty of photographs.** They show what the survey can't, and visitors see them on the place's page. `photos` chooses 12, or 40 for a well-known place. That is a start and not a limit: if there are more good ones, ask for more with [`photos.most`](../AGENTS.md#choose-photographs) in `place.json`. What you draw needs them most, from every side and close up.
 
 Look at every one. Titles are often wrong. Take out those of somewhere else, those that show people closely, and those that say nothing, with `--without <id>`. Never run this for two places at the same time, because Wikimedia Commons refuses quick requests.
 
@@ -144,6 +160,7 @@ Every one of these has to be true:
 - [ ] `python3 -m pipeline tidy` changes nothing, and `python3 -m pipeline check <slug> --online` says everything is fine.
 - [ ] `python3 -m pipeline compare <slug>` has no ✗, or the pull request says why the survey is wrong, such as a tree over the roof or a building that is newer than the survey.
 - [ ] You have read `build/review/report.html`, which `python3 -m pipeline review` makes, and nothing in it surprises you. It sets each model beside its photographs, and is what the reviewer gets.
+- [ ] Everything inside the area [adds to the setting of the place](#how-big-a-place-is), and the pull request says why it is that size. If more than six things are drawn by hand, it says why.
 - [ ] Everything on the list from step 1 is on the map, or the pull request says why it isn't.
 - [ ] The last fresh reader of [the pictures beside the photographs](#6-set-it-beside-its-photographs) found no plain fault in anything that people come to see. A thing with no open photograph has its `details` called a guess.
 - [ ] The last fresh reader of [the pictures of the whole place](#7-look-at-the-whole-place) found no plain fault in the ground, the water, the coast or the edges.

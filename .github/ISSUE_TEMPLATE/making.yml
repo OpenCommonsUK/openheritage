@@ -19,7 +19,7 @@ body:
     id: plan
     attributes:
       label: What will you draw?
-      description: The main things, and how far round them you'll go. Say here too if you'd like photographs or other help.
+      description: The main things, and how far round them you'll go. Take in only the surroundings that add to the place, and draw up to six things unless it needs more. Say here too if you'd like photographs or other help.
   - type: markdown
     attributes:
       value: |
