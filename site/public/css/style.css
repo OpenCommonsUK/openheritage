@@ -310,12 +310,39 @@ h2 {
   line-height: 1.3;
   color: var(--color-muted);
 }
-/* Under the words of the row above it. */
+/* The last line of a row, which has a link of its own and so can't be inside the row's. The row leaves a line free for it. */
+#every li:has(.whole) {
+  position: relative;
+}
+#every li:has(.whole) small::after {
+  content: '';
+  display: block;
+  height: 1.3em;
+}
 .whole {
-  margin: -10px 10px 8px 86px;
+  position: absolute;
+  inset: auto 10px 6px 86px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: var(--text-sm);
   line-height: 1.3;
   color: var(--color-muted);
+  pointer-events: none;
+}
+/* Quieter than the name of the place it is under. */
+.whole a {
+  color: inherit;
+  text-decoration-color: var(--color-border);
+  pointer-events: auto;
+}
+.whole a:focus-visible {
+  outline-offset: -2px;
+}
+.whole a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentcolor;
 }
 .grid {
   display: grid;

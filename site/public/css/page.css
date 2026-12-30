@@ -330,6 +330,9 @@ h1 .site-icon {
 .modelled p {
   margin: 0.25rem 0;
 }
+.modelled .whole {
+  margin-top: -0.15rem;
+}
 .small-map {
   display: block;
   color: var(--color-link);
@@ -405,6 +408,18 @@ h1 .site-icon {
 }
 .said span + span::before {
   content: ' · ';
+}
+/* The place whose map it is on: quieter than the name of the place itself. */
+.places .muted a,
+.modelled .muted a {
+  display: inline-block; /* so that a name isn't broken over two lines */
+  color: inherit;
+  text-decoration-color: var(--color-border);
+}
+.places .muted a:hover,
+.modelled .muted a:hover {
+  color: var(--color-text);
+  text-decoration-color: currentcolor;
 }
 .with-thumbnails li {
   display: grid;

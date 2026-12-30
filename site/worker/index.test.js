@@ -756,10 +756,10 @@ test('a place that is drawn in the model of another opens there, at its own addr
   assert.match(await (await ask('/places.csv', files)).text(), /^c-place,.*,yes,a-place,/m);
 
   // every list says whose map it is on, and links to that
-  for (const [path, end] of [['/', '\\.'], ['/search?q=mill', ''], ['/nation/northern-ireland', '']])
+  for (const path of ['/', '/search?q=mill', '/nation/northern-ireland'])
     assert.match(
       await (await ask(path, files)).text(),
-      new RegExp(`Abbey Mill.*On the <a href="/place/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;</a> map${end}`),
+      /Abbey Mill.*<p class="muted whole">On the <a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a> map<\/p>/,
       path,
     );
   assert.match(await (await ask('/places', files)).text(), /On the <a href="\/place\/a-place" data-whole="a-place">/);
