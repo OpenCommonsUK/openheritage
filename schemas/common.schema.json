@@ -118,7 +118,7 @@
       ],
       "items": false,
       "minItems": 2,
-      "description": "Longitude then latitude, somewhere in the United Kingdom or the Channel Islands."
+      "description": "Longitude then latitude, somewhere in the United Kingdom, the Isle of Man or the Channel Islands."
     },
     "point": {
       "type": "object",

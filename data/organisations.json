@@ -185,6 +185,13 @@
       "website": "https://www.castleofmey.org.uk/"
     },
     {
+      "id": "channel-islands-occupation-society-jersey",
+      "name": "Channel Islands Occupation Society (Jersey)",
+      "type": "charity",
+      "description": "Society that studies the German occupation of the Channel Islands, and restores and opens bunkers in Jersey.",
+      "website": "https://www.ciosjersey.org/"
+    },
+    {
       "id": "charles-dickens-museum",
       "name": "Charles Dickens Museum",
       "type": "charity",
@@ -220,6 +227,14 @@
       "description": "The oldest free public library in the UK, founded in Manchester in 1653 under the will of the merchant Humphrey Chetham.",
       "website": "https://library.chethams.com/",
       "identifiers": [{"scheme": "GB-CHC", "id": "526702"}]
+    },
+    {
+      "id": "chief-pleas-of-sark",
+      "name": "Chief Pleas of Sark",
+      "type": "government",
+      "description": "The parliament and government of Sark.",
+      "website": "https://sarkgov.co.uk/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q9189683"}]
     },
     {
       "id": "chorley-council",
@@ -533,6 +548,20 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1062519"}]
     },
     {
+      "id": "groudle-glen-railway",
+      "name": "Groudle Glen Railway",
+      "type": "charity",
+      "description": "Manx charity whose volunteers rebuilt the railway through Groudle Glen and run its trains.",
+      "website": "https://www.ggr.org.uk/"
+    },
+    {
+      "id": "guernsey-museums",
+      "name": "Guernsey Museums",
+      "type": "government",
+      "description": "The part of the States of Guernsey that runs the island's public museums and looks after about 80 historic sites.",
+      "website": "https://museums.gov.gg/"
+    },
+    {
       "id": "guildford-borough-council",
       "name": "Guildford Borough Council",
       "type": "council",
@@ -677,6 +706,14 @@
       "website": "https://www.irishlights.ie/"
     },
     {
+      "id": "isle-of-man-government",
+      "name": "Isle of Man Government",
+      "type": "government",
+      "description": "The government of the Isle of Man, a self-governing Crown dependency. It owns and runs the island's heritage railways and the Gaiety Theatre.",
+      "website": "https://www.gov.im/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q3112593"}]
+    },
+    {
       "id": "italian-chapel-preservation-committee",
       "name": "Italian Chapel Preservation Committee",
       "type": "charity",
@@ -690,6 +727,21 @@
       "description": "Museum in the cottage at Chawton, Hampshire, where Jane Austen spent her last eight years and wrote or revised all six of her novels.",
       "website": "https://janeaustens.house/",
       "identifiers": [{"scheme": "GB-CHC", "id": "1156458"}]
+    },
+    {
+      "id": "jersey-heritage",
+      "name": "Jersey Heritage",
+      "type": "charity",
+      "description": "Charity that runs Jersey's main museums, castles and historic sites, and the island's archive.",
+      "website": "https://www.jerseyheritage.org/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q3177526"}]
+    },
+    {
+      "id": "jersey-war-tunnels",
+      "name": "Jersey War Tunnels",
+      "type": "company",
+      "description": "Museum in tunnels dug for the German forces that occupied Jersey in the Second World War.",
+      "website": "https://www.jerseywartunnels.com/"
     },
     {
       "id": "kensington-and-chelsea-council",
@@ -758,6 +810,13 @@
       "website": "https://www.lincolnshire.gov.uk/"
     },
     {
+      "id": "little-chapel-foundation",
+      "name": "Little Chapel Foundation",
+      "type": "charity",
+      "description": "Guernsey charity that looks after the Little Chapel and has paid for its repair.",
+      "website": "https://thelittlechapel.gg/"
+    },
+    {
       "id": "liverpool-city-council",
       "name": "Liverpool City Council",
       "type": "council",
@@ -786,6 +845,14 @@
       "type": "company",
       "description": "Private estate on the south Dorset coast that takes in Lulworth Cove, Durdle Door and Lulworth Castle. The Weld family has owned it since 1641.",
       "website": "https://lulworth.com/"
+    },
+    {
+      "id": "manx-national-heritage",
+      "name": "Manx National Heritage",
+      "type": "public-body",
+      "description": "The Isle of Man's national heritage body. It looks after the island's ancient monuments, castles, museums, archives and large areas of land.",
+      "website": "https://manxnationalheritage.im/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q2001380"}]
     },
     {
       "id": "mary-rose-trust",
@@ -856,12 +923,28 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "205846"}, {"scheme": "wikidata", "id": "Q333515"}]
     },
     {
+      "id": "national-trust-for-jersey",
+      "name": "National Trust for Jersey",
+      "type": "charity",
+      "description": "Charity that looks after land and historic buildings in Jersey. It is separate from the National Trust.",
+      "website": "https://www.nationaltrust.je/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q3336952"}]
+    },
+    {
       "id": "national-trust-for-scotland",
       "name": "National Trust for Scotland",
       "type": "charity",
       "description": "Charity that protects historic buildings, gardens, countryside and islands in Scotland, and opens them to visitors.",
       "website": "https://www.nts.org.uk/",
       "identifiers": [{"scheme": "GB-SC", "id": "SC007410"}, {"scheme": "wikidata", "id": "Q599997"}]
+    },
+    {
+      "id": "national-trust-of-guernsey",
+      "name": "National Trust of Guernsey",
+      "type": "charity",
+      "description": "Charity founded in 1960 that looks after land and historic buildings in Guernsey. It is separate from the National Trust.",
+      "website": "https://nationaltrust.gg/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q3336950"}]
     },
     {
       "id": "natural-resources-wales",
@@ -1002,6 +1085,14 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1097618"}]
     },
     {
+      "id": "paris-musees",
+      "name": "Paris Musées",
+      "type": "public-body",
+      "description": "The body that runs the City of Paris's museums, among them Victor Hugo's homes in Paris and Guernsey.",
+      "website": "https://www.parismusees.paris.fr/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q3365279"}]
+    },
+    {
       "id": "pembroke-castle-trust",
       "name": "Pembroke Castle Trust",
       "type": "charity",
@@ -1052,6 +1143,13 @@
       "type": "company",
       "description": "Company that runs Portmeirion, the Italian-style village in north Wales that the architect Clough Williams-Ellis built between 1925 and 1976.",
       "website": "https://portmeirion.wales/"
+    },
+    {
+      "id": "ports-of-jersey",
+      "name": "Ports of Jersey",
+      "type": "public-body",
+      "description": "The body that runs Jersey's airport and harbours, and looks after five lighthouses.",
+      "website": "https://www.ports.je/"
     },
     {
       "id": "portsmouth-city-council",
@@ -1308,6 +1406,14 @@
       "type": "council",
       "description": "District council for Stafford and the surrounding part of Staffordshire.",
       "website": "https://www.staffordbc.gov.uk/"
+    },
+    {
+      "id": "states-of-alderney",
+      "name": "States of Alderney",
+      "type": "government",
+      "description": "The parliament and government of Alderney.",
+      "website": "https://alderney.gov.gg/",
+      "identifiers": [{"scheme": "wikidata", "id": "Q7604031"}]
     },
     {
       "id": "stirling-council",

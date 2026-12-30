@@ -20,11 +20,10 @@ const long = (date) => date.toLocaleDateString('en-GB', { day: 'numeric', month:
 // JSON with short lists on one line, as a person would write it.
 const pretty = (value) =>
   JSON.stringify(value, null, 2).replace(/\[\n\s+([^[\]{}]*?)\n\s+\]/g, (_, inside) => `[${inside.replace(/\s*\n\s*/g, ' ')}]`);
-// Opens a file as a table at flatdata.app, whose icon and badge are in site/public/img/flatdata/.
+// Opens a file as a table at flatdata.app, whose icon is in site/public/img/flatdata/.
 const ICON = '<img src="/img/flatdata/icon.svg" alt="Flat Data icon" width="16" height="16" />';
-const BADGE = '<img src="/img/flatdata/badge.svg" alt="" width="127" height="20" />';
-const flat = (path, what, picture = ICON) =>
-  `<a class="flat" href="https://flatdata.app/${new URL(SITE).host}${escaped(path)}" title="Open in Flat Data" aria-label="Open in Flat Data: ${escaped(what)}">${picture}</a>`;
+const flat = (path, what) =>
+  `<a class="flat" href="https://flatdata.app/${new URL(SITE).host}${escaped(path)}" title="Open in Flat Data" aria-label="Open in Flat Data: ${escaped(what)}">${ICON}</a>`;
 // Flat Data can't read 3D models, and opens a file about one place, building or organisation at the wrong list.
 const FLAT = /\.(csv|geojson)$|\/(organisations|contributors|credits|history)\.json$/;
 const files = (rows) =>
@@ -265,7 +264,7 @@ ${heading('mistake')}
 <div class="ways">
 <section><h2>Get the list</h2>
 <p>Every place, with where it is, how old it is and who looks after it.</p>
-<ul><li><a href="/places.csv">Spreadsheet (CSV)</a></li><li><a href="/places.geojson">Map file (GeoJSON)</a></li><li>${flat('/places.csv', 'every place', BADGE)}</li><li><a href="#list">What is in it</a></li></ul></section>
+<ul><li><a href="/places.csv">Spreadsheet (CSV)</a>&nbsp;${flat('/places.csv', 'every place')}</li><li><a href="/places.geojson">Map file (GeoJSON)</a></li><li><a href="#list">What is in it</a></li></ul></section>
 <section><h2>Check how we know</h2>
 <p>What was measured, what was written down and what is a guess.</p>
 <ul><li><a href="#sure">How sure we are</a></li><li><a href="#missing">What is missing</a></li><li><a href="#credit">How to credit it</a></li></ul></section>

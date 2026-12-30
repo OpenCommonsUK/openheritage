@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-lamps",
+  "geometry": {"type": "Point", "coordinates": [-3.24595004, 50.67566793]},
+  "properties": {
+    "name": "Lamps",
+    "ele": 16,
+    "description": "Black lamp posts in a Victorian style light the walks.",
+    "how": "Their look is from [photographs](commons-55086986). Photographs show a lamp at most of these places, but not exactly where each one stands.",
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "Each is where a photograph shows one nearby, or where a gap in the row suggests one"
+      },
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From photographs"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "About 3.4 metres, from photographs with people in them"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From photographs"}
+    },
+    "photos": ["commons-55086986", "commons-113902015", "commons-13711221"],
+    "view": {"center": [-3.24575218, 50.67567903], "zoom": 20.3, "pitch": 72, "bearing": 60}
+  },
+  "model": {"file": "connaught-gardens-lamps.scad", "turn": 0}
+}
