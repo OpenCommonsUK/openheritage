@@ -803,6 +803,16 @@ def check_tables(place, report):
             report.problem(path, "isn't described in this place's datapackage.json. Copy the description from clumber-park")
             continue
         check_table(path, fields, (fields[0]["name"],), report)
+        check_sizes(path, report)
+
+
+def check_sizes(path, report):
+    """Publishing stops at a photograph whose size in a table is larger than the copy that it makes."""
+    for line, row in enumerate(rows(path), 2):
+        sides = [int(side) for side in (row.get("width"), row.get("height")) if side and side.isdigit()]
+        if max(sides, default=0) > LARGEST:
+            what = f"{row['width']} by {row['height']} is too large. Give the size of a copy {LARGEST} pixels at most"
+            report.problem(path, what, f"row {line}")
 
 
 def check_table(path, fields, key, report):

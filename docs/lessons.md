@@ -57,7 +57,6 @@ Give a reader only pictures that were made after your last change. After about t
 - **Run two or three of these at most at the same time.** Each opens a browser that can take 1 to 2 GB. If you stop one early, see whether its browser is still running, and stop that too, but never the person's own.
 - **`screenshots` takes only the direction from a building's `view`.** If a tree or a roof is in the way, turn the `view`.
 - **Run `check --online` before the end.** It found markers 35 to 276 metres out that `check` alone can't see. For a long wall or road, name only the OpenStreetMap ids near its zero point, or split it.
-- **In `photos.csv`, `width` and `height` are those of a copy 960 pixels at most, not of the original.** If you fill the file in yourself, `check` passes with the larger numbers, but publishing stops at the photographs, as it did for Muckle Flugga.
 
 ## Websites
 
