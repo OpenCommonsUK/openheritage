@@ -55,8 +55,9 @@ const row = (place, picture, without, aged, miles) => {
     where,
     !['organisation', 'both'].includes(without) && place.operator.join(', '),
   ];
+  const beside = (names && ` <span class="muted">${names}</span>`) + (place.modelled && without !== '3d' ? ` ${BADGE}` : '');
   return `<li>${picture}
-  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said)}${underDetails(place)}<p>${escaped(place.description)}</p></div>
+  ${entry(placeLink(place), place.description, said, belonging(place), beside)}
 </li>`;
 };
 // "On the Conwy Castle map" or "Part of Windsor Castle", which is said wherever a place is in a list. `attributes` are for the link.
@@ -65,12 +66,11 @@ const linkIn = ({ place: bigger, words }, attributes = ' data-no-prefetch') => {
   const [before, name, after] = words.map(escaped);
   return `${before}<a href="${placeUrl(bigger)}"${bigger.modelled ? attributes : ''}>${name}</a>${after}`;
 };
-// The same on a line of its own, under what else is said of the place.
-const underDetails = (place) => (belongs.has(place) ? `<p class="muted whole">${belonging(place)}</p>` : '');
-// What is said of each place in a list, on one line under its name.
-const underName = (said) => {
-  const spans = said.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`);
-  return spans.length ? `<p class="muted said">${spans.join('')}</p>` : '';
+// The words of anything in a list, in the one order that every list has: its name, what it is, the facts, and whose map it is on.
+// `name`, `whole` and what goes `beside` the name are HTML already.
+const entry = (name, description, facts, whole, beside = '') => {
+  const said = facts.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`).join('');
+  return `<div><b>${name}</b>${beside}${description && `<p>${escaped(description)}</p>`}${said && `<p class="muted said">${said}</p>`}${whole && `<p class="muted whole">${whole}</p>`}</div>`;
 };
 const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
 // `line` makes each line of the list from what is in it and its picture. A list with no pictures at all has no room for them.
@@ -112,7 +112,7 @@ const models = (places, pictures) => `<ul class="modelled">
       .map(
         (p) => `<li>
       ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
-      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p>${underDetails(p)}</div>
+      ${entry(placeLink(p), p.description, [[p.council, p.country].filter(Boolean).join(', '), p.operator.join(', ')], belonging(p))}
     </li>`,
       )
       .join('\n    ')}
@@ -217,7 +217,7 @@ ${paged(modelled, url, shown, '3d')}`;
 const thingRow = ({ id, name, kind, date, former, description, place }, picture, miles) => {
   const said = [former && `${former}.`, description].filter(Boolean).join(' ') || (kind === 'walk' ? 'A walk, drawn on the map.' : '');
   return `<li>${picture}
-  <div><b><a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a></b><p class="muted said">${miles == null ? '' : `<span>${far(miles)}</span>`}<span>${linkIn({ place, words: onMapOf(place.name) })}</span>${date ? `<span>${escaped(date)}</span>` : ''}</p>${said && `<p>${escaped(said)}</p>`}</div>
+  ${entry(`<a href="${placeUrl(place)}/${id}" data-no-prefetch>${escaped(name)}</a>`, said, [miles != null && far(miles), date], linkIn({ place, words: onMapOf(place.name) }))}
 </li>`;
 };
 
