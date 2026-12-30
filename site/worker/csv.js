@@ -22,7 +22,7 @@ const COLUMNS = {
   has_model: (p) => (p.modelled ? 'yes' : 'no'),
   area_model: (p) => p.area?.model,
   area_building: (p) => p.area?.building,
-  area_source: (p) => p.area_source,
+  area_source: (p) => Object.entries(p.area_source || {}).map(([kind, source]) => `${kind}: ${source}`),
   url: (p) => `${SITE}/place/${p.id}`,
 };
 

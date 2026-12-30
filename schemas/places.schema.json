@@ -396,8 +396,11 @@
                 "description": "How big it is, in square metres. python3 -m pipeline areas measures it. What its 3D model covers is added when it is published."
               },
               "area_source": {
-                "enum": ["OpenStreetMap"],
-                "description": "Where the outline of its main building came from."
+                "type": "object",
+                "properties": {"building": {"enum": ["OpenStreetMap"]}},
+                "minProperties": 1,
+                "additionalProperties": false,
+                "description": "Where the outline that each number in area was measured from came from. model has none, because the outline is ours."
               }
             },
             "required": ["name", "organisations", "country"],

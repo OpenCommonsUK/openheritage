@@ -72,7 +72,7 @@ def measure():
         facts.pop("area_source", None)
         doubtful = shared[name] != 1 or feature["id"] in NOT_IT or "ruin" in facts.get("tags", [])
         if not doubtful and (size := footprint(found.get(name))):
-            facts |= {"area": {"building": size}, "area_source": SOURCE}
+            facts |= {"area": {"building": size}, "area_source": {"building": SOURCE}}
             count += 1
     PLACE_LIST.write_text(text_of(PLACE_LIST, listed), encoding="utf-8")
     return count
