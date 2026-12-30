@@ -34,7 +34,7 @@
         "evidence": {
           "position": {"basis": "measured", "sources": ["openstreetmap"]},
           "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
-          "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Positions may be several metres out"}
+          "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Positions may be several metres out"}
         },
         "photos": ["commons-133931582", "commons-127988426", "commons-133931594"],
         "view": {"center": [-2.19279378, 57.34288079], "bearing": 90, "pitch": 60, "zoom": 18.6}
@@ -49,7 +49,7 @@
         "group": "Gardens",
         "description": "Tall trees close behind the wall, which shelter the Great Garden from the east.",
         "how": "Each tree is placed by eye from [a photograph](commons-168535040). None of them has been measured.",
-        "evidence": {"position": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Where each tree stands is a guess"}},
+        "evidence": {"position": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each tree stands is a guess"}},
         "photos": ["commons-168535040"],
         "view": {"center": [-2.19101071, 57.34255767], "bearing": 90, "pitch": 60, "zoom": 18}
       }

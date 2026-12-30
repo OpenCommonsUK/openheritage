@@ -13,9 +13,9 @@
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap"]},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Which face each door is on is worked out from several photographs, and the south face's is the least sure. The stair, wall, pier and gate are placed by eye"
       },

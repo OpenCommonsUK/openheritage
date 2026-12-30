@@ -13,9 +13,9 @@
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap"]},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The west wing of the cottage, and the windows on faces that no photograph shows, are a guess"
       },

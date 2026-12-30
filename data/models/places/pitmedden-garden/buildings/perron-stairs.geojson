@@ -12,9 +12,9 @@
     "photos": ["commons-127988370", "commons-133931616", "commons-133931629", "commons-197838611", "commons-168539714", "commons-13617915"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap"]},
-      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "The width is from OpenStreetMap; the depth is a guess"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The steps themselves and the niche are a guess"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons", "openstreetmap"], "note": "The width is from OpenStreetMap; the depth is a guess"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The steps themselves and the niche are a guess"},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland", "wikipedia"]}
     },
     "view": {"center": [-2.192389, 57.34272326], "bearing": -90, "pitch": 70, "zoom": 20},

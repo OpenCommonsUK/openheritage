@@ -19,8 +19,8 @@
         "note": "Give or take about two metres. It lies between the walls and the fountain, which are on OpenStreetMap"
       },
       "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes are within about five per cent"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The south panel is taken to be the same as the north one"}
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The south panel is taken to be the same as the north one"}
     }
   },
   "model": {"file": "parterre-lion.scad", "turn": 1.08}

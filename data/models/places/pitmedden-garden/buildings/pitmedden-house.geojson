@@ -12,9 +12,9 @@
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap"]},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye. The photographs suggest that they may be a metre or two low"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye. The photographs suggest that they may be a metre or two low"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The sides away from the garden are partly left blank or guessed, and the flag is left out"
       }

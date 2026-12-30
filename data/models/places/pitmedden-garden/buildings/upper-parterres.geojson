@@ -13,13 +13,13 @@
     "photos": ["commons-127816552", "commons-127988265"],
     "evidence": {
       "position": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons", "openstreetmap"],
         "note": "A guess, within perhaps ten metres. The northern one is assumed to mirror the southern"
       },
-      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "About 18 metres square, by eye"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The pattern is simplified, and the northern one is taken to be the same"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "About 18 metres square, by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The pattern is simplified, and the northern one is taken to be the same"},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]}
     }
   },

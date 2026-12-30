@@ -8,13 +8,13 @@
   "evidence": {
     "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
     "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
-    "layout": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the nearest trees. Where each one stands is a guess"},
+    "layout": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Only the nearest trees. Where each one stands is a guess"},
     "plants": {
       "basis": "guess",
       "sources": ["wikimedia-commons"],
       "note": "The bedding changes every summer. These are the nearest plants that the map can draw to the colours in the photographs"
     },
-    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    "heights": {"basis": "guess", "sources": ["wikimedia-commons"]}
   },
   "features": [
     {

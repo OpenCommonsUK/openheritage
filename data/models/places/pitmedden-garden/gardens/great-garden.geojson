@@ -13,7 +13,7 @@
       "sources": ["wikimedia-commons"],
       "note": "The bedding changes every summer. These are the nearest plants that the map can draw to the colours in the photographs"
     },
-    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    "heights": {"basis": "guess", "sources": ["wikimedia-commons"]}
   },
   "features": [
     {

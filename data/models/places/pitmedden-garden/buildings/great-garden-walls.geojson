@@ -13,8 +13,8 @@
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap"]},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Where the climbing plants begin and end is a guess"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye, beside people and doors"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the climbing plants begin and end is a guess"},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland", "wikipedia"]}
     },
     "ele": 63.8,

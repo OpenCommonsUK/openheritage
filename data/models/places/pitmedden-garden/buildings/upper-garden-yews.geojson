@@ -13,10 +13,10 @@
     "photos": ["commons-133931582", "commons-133931594", "commons-127988426", "commons-168539650", "commons-168539784", "commons-127988409"],
     "evidence": {
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
-      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "Within several metres"},
-      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye"},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Where the long hedges run, and their lengths, are a guess"}
+      "position": {"basis": "guess", "sources": ["wikimedia-commons", "openstreetmap"], "note": "Within several metres"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the long hedges run, and their lengths, are a guess"}
     }
   },
   "model": {"file": "upper-garden-yews.scad", "turn": 1.08}

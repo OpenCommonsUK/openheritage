@@ -13,12 +13,12 @@
     "photos": ["commons-127816552", "commons-127988265", "commons-168539650"],
     "evidence": {
       "position": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons", "openstreetmap"],
         "note": "A guess. A conifer seen behind the southern limes places that side roughly, and the north is assumed to mirror it"
       },
-      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "A guess by eye"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "About 5 metres, on trunks of 1.8 metres, by eye"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "A guess by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "About 5 metres, on trunks of 1.8 metres, by eye"},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "A trunk every 3 metres"},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]}
     }

@@ -11,9 +11,9 @@
     "how": "Drawn from [the view towards the house](commons-133931594), [a view across the pond](commons-134292556) and [the cobbles at the foot of the steps](commons-133931582).",
     "photos": ["commons-133931594", "commons-134292556", "commons-133931582"],
     "evidence": {
-      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "A guess within several metres"},
-      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The length is by eye"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Wall and hedge about 1 metre each, by eye"},
+      "position": {"basis": "guess", "sources": ["wikimedia-commons", "openstreetmap"], "note": "A guess within several metres"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The length is by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Wall and hedge about 1 metre each, by eye"},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Seven steps, with iron rails"}
     }
   },

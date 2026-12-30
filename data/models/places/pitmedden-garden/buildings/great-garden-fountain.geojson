@@ -14,8 +14,8 @@
     "evidence": {
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
       "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "Where the garden's two axes cross, within a metre or two"},
-      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],

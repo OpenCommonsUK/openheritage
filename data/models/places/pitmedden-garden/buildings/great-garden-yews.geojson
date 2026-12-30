@@ -14,10 +14,10 @@
     "evidence": {
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland"]},
       "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"], "note": "Within a few metres"},
-      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
-      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "By eye"},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Sizes by eye"},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "By eye"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The number and spacing of the yews, which gaps have climbers and the ends of the south hedge are guesses from photographs"
       }
