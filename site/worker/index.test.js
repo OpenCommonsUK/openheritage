@@ -102,7 +102,7 @@ const listed = {
   },
   'organisations.json': {
     organisations: [
-      { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/' },
+      { id: 'a-trust', name: 'A Trust', places: 2, website: 'https://www.a.example/', description: 'Looks after mills & barns.' },
       {
         id: 'b-trust',
         name: 'B Trust',
@@ -340,6 +340,10 @@ test('each nation and organisation lists its places, and can be narrowed down by
   assert.match(wales, /\/place\/b-place/);
   assert.doesNotMatch(wales, /\/place\/a-place/);
   assert.match(await text('/organisation/a-trust'), /<a href="https:\/\/www.a.example\/">a.example<\/a>/);
+  assert.match(await text('/organisation/a-trust'), /<h1>A Trust<\/h1>\s*<p>Looks after mills &#38; barns\.<\/p>/);
+  assert.match(await text('/organisation/a-trust'), /name="description" content="Looks after mills &#38; barns\. 2 places looked after by A Trust/);
+  assert.equal((await (await ask('/organisation/a-trust.json', listed)).json()).description, 'Looks after mills & barns.');
+  assert.doesNotMatch(await text('/organisation/b-trust'), /undefined/); // it has no description
   const both = await text('/organisation/a-trust?nation=wales');
   assert.match(both, /1 place in Wales\. <a href="\/places\?organisation=a-trust&#38;nation=wales">/);
   assert.doesNotMatch(both, /\/place\/a-place/);
