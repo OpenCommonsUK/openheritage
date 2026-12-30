@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-hothouse",
+  "geometry": {"type": "Point", "coordinates": [-3.24516774, 50.67573655]},
+  "properties": {
+    "name": "Hothouse",
+    "openmap_local": "os-312121-86975",
+    "ele": 15.5,
+    "description": "A long lean-to of glass on a brick wall, with bright bedding in front of it.",
+    "how": "The place and the slope of the roof are from the laser survey of 2022. The rest is from a [photograph along the front](commons-55086995).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The two ends, the back and what grows inside. The front is from a photograph"}
+    },
+    "photos": ["commons-55086995"],
+    "view": {"center": [-3.2450685, 50.67576179], "zoom": 19.8, "pitch": 60, "bearing": 300}
+  },
+  "model": {"file": "connaught-gardens-hothouse.scad", "turn": 14}
+}

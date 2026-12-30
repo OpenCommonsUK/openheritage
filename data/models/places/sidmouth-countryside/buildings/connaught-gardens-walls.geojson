@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-walls",
+  "geometry": {"type": "Point", "coordinates": [-3.24621905, 50.67546057]},
+  "properties": {
+    "name": "Walls and steps of the sunken garden",
+    "ele": 18.0,
+    "description": "The sunken garden has two long beds between flagged paths, with steps on all four sides and baskets of flowers on posts. Low brick walls hold up its lawns.",
+    "how": "The levels and the tall walls are from the laser survey of 2022. The low walls, the steps and the gate are from photographs looking [north](commons-140008067), [south](commons-164790522) and [across](commons-164790572).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {
+        "basis": "photographs",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The tall walls are measured. The low walls and the steps are from photographs"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The wall along the north side of the tea garden behind its palms, and which flowers are in the baskets"
+      }
+    },
+    "photos": ["commons-140008067", "commons-164790522", "commons-164790572", "commons-102966284"],
+    "view": {"center": [-3.24600653, 50.67547732], "zoom": 19.3, "pitch": 56, "bearing": 20}
+  },
+  "model": {"file": "connaught-gardens-walls.scad", "turn": 13.7}
+}

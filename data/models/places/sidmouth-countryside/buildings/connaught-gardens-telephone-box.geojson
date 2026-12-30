@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-telephone-box",
+  "geometry": {"type": "Point", "coordinates": [-3.24655058, 50.67584497]},
+  "properties": {
+    "name": "Telephone box",
+    "ele": 19.42,
+    "description": "A telephone box from the 1980s among the echiums and palms.",
+    "how": "OpenStreetMap gives its place. The [box](commons-164790268) is drawn from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From a photograph"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From a photograph"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From a photograph"}
+    },
+    "photos": ["commons-164790268"],
+    "view": {"center": [-3.24655058, 50.67584497], "zoom": 21, "pitch": 70, "bearing": 10}
+  },
+  "model": {"file": "connaught-gardens-telephone-box.scad", "turn": 14}
+}

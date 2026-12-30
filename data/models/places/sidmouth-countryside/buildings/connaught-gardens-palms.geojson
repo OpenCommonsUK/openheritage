@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "connaught-gardens-palms",
+  "geometry": {"type": "Point", "coordinates": [-3.24595004, 50.67566793]},
+  "properties": {
+    "name": "Palms and giant viper's bugloss",
+    "ele": 16,
+    "description": "Palms, cabbage trees and tall spires of giant viper's bugloss grow in the mild sea air.",
+    "how": "Drawn from photographs of the [long wall](commons-164534038), the [sunken garden](commons-164790572) and the [great lawn](commons-113902015).",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Placed from photographs, to within a few metres"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From photographs"},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "From photographs"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "How many leaves and spires there are"}
+    },
+    "photos": ["commons-164790268", "commons-164534038", "commons-164790572", "commons-113902015"],
+    "view": {"center": [-3.2456893, 50.67597649], "zoom": 20, "pitch": 70, "bearing": 20}
+  },
+  "model": {"file": "connaught-gardens-palms.scad", "turn": 0}
+}
