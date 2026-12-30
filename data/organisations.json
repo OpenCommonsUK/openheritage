@@ -133,6 +133,13 @@
       "identifiers": [{"scheme": "GB-SC", "id": "SC038573"}]
     },
     {
+      "id": "bridgnorth-town-council",
+      "name": "Bridgnorth Town Council",
+      "type": "council",
+      "description": "Town council for Bridgnorth, a market town above the River Severn in Shropshire.",
+      "website": "https://www.bridgnorthtowncouncil.gov.uk/"
+    },
+    {
       "id": "brighton-and-hove-museums",
       "name": "Brighton & Hove Museums",
       "type": "charity",
@@ -763,6 +770,13 @@
       "type": "university",
       "description": "College of the University of Cambridge, founded by Henry VI in 1441 and known for its chapel and choir.",
       "website": "https://www.kings.cam.ac.uk/"
+    },
+    {
+      "id": "kings-lynn-and-west-norfolk-borough-council",
+      "name": "Borough Council of King's Lynn and West Norfolk",
+      "type": "council",
+      "description": "Borough council for the port of King's Lynn and the west of Norfolk.",
+      "website": "https://www.west-norfolk.gov.uk/"
     },
     {
       "id": "lakeland-arts",
@@ -1685,6 +1699,13 @@
       "type": "charity",
       "description": "Charity that looks after Dove Cottage in Grasmere, Cumbria, where the poet William Wordsworth lived, and a collection of his manuscripts.",
       "website": "https://wordsworth.org.uk/"
+    },
+    {
+      "id": "wybunbury-tower-preservation-trust",
+      "name": "Wybunbury Tower Preservation Trust",
+      "type": "charity",
+      "description": "Local charity formed by villagers to save the leaning church tower at Wybunbury in Cheshire.",
+      "website": "https://www.wybunburytower.org/"
     },
     {
       "id": "york-museums-trust",
