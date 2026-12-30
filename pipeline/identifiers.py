@@ -1,7 +1,7 @@
 """The ids of places, organisations and plants in other lists, such as official registers, Wikidata and OpenStreetMap.
 
-Each is a small record in `identifiers` in data/places.geojson, data/organisations.json or a plant.json. Its address is added
-when the list is published, so that it is written in one place only. Buildings and gardens keep `listing`, `wikidata` and `osm`,
+Each is a small record in `identifiers` in data/places.geojson or data/organisations.json. Its address is added when the
+list is published, so that it is written in one place only. Buildings and gardens keep `listing`, `wikidata` and `osm`,
 because those say which shape on the map they are.
 """
 
@@ -12,7 +12,7 @@ ADDRESSES = {  # only those that never change
     "nhle": "https://historicengland.org.uk/listing/the-list/list-entry/{}",
     "wikidata": "https://www.wikidata.org/wiki/{}",
     "osm": "https://www.openstreetmap.org/{}",
-    "col": "https://www.catalogueoflife.org/data/taxon/{}",  # the Catalogue of Life, for plants
+    "col": "https://www.catalogueoflife.org/data/taxon/{}",  # the Catalogue of Life, for the kinds of plant in data/models/shared/plants
     "GB-CHC": "https://opencharities.uk/ew/{}",  # organisations' registers have their org-id.guide codes
     "GB-SC": "https://opencharities.uk/sc/{}",
     "GB-NIC": "https://opencharities.uk/ni/{}",
