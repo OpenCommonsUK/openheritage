@@ -450,6 +450,17 @@ const gallery = ({ id, photos }, files) => {
 <script type="module" src="${versioned('/js/photos.js')}"></script>`
     : '';
 };
+// Who took a photo and who has the copyright, as far as we know. pipeline/pages.py does the same.
+const NO_COPYRIGHT = { 'CC0-1.0': 'No rights reserved (CC0)', 'LicenseRef-public-domain': 'Public domain' };
+const ORGANISATION = /\b(Archive|Co\.|Government|Journal|Library)(?!\w)/;
+const credit = ({ creator, license }) => {
+  const known = creator && creator !== 'Unknown',
+    copyrightNotice = NO_COPYRIGHT[license] || (known && `© ${creator}`);
+  return {
+    ...(known && { creditText: creator, creator: { '@type': ORGANISATION.test(creator) ? 'Organization' : 'Person', name: creator } }),
+    ...(copyrightNotice && { copyrightNotice }),
+  };
+};
 // The same for search engines, which show who to credit.
 const images = ({ id, photos }) =>
   photos.map((p) => ({
@@ -460,7 +471,7 @@ const images = ({ id, photos }) =>
     height: p.height,
     ...(licence(p.license, () => 1)[0] === 1 && { license: licence(p.license, (url) => url)[0] }),
     acquireLicensePage: p.url,
-    creditText: p.creator,
+    ...credit(p),
   }));
 
 // A small map of where a place is, which site/public/js/place-map.js draws. Without it there is nothing to see. It has the same
