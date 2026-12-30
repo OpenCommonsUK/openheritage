@@ -1,0 +1,65 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "windpump",
+  "geometry": {"type": "Point", "coordinates": [1.639027, 52.7410753]},
+  "properties": {
+    "name": "Horsey Windpump",
+    "osm": "w390517553",
+    "wikidata": "Q5906164",
+    "building": "yes",
+    "man_made": "windpump",
+    "ele": 0.82,
+    "how": "The tower, cap, sails and fantail are sized from the laser survey. Their form follows photographs such as [the sails and gallery from the front](commons-114516215), [the cap and fantail](commons-152298567) and [the tail pole and door](commons-122200199). The cap turns with the wind, and is drawn with the sails facing north-east.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Heights of the windows, and the size of the fantail, are judged from photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Directions of windows, door and the blank plaque are worked out from [several](commons-122200199) [sides](commons-104152719). The gallery stops each side of the front, as [seen here](commons-114516215); how far is judged by eye. The twist of the sails, the number of their bars and slats, the cap's board lines and window and the iron tie plates are simplified."
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia", "national-trust-horsey"]},
+      "building:colour": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "roof:colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "start_date": "1912",
+    "listing": ["NHLE 1373716"],
+    "building:colour": "#8b4a36",
+    "roof:colour": "#f2f2ee",
+    "description": "A brick drainage mill with a white boat-shaped cap, four patent sails and a fantail, standing at the head of the water that leads to Horsey Mere. Dan England of Ludham built it in 1912 where the older Black Mill stood.",
+    "group": "Buildings",
+    "events": [
+      {"date": "1943-07", "what": "damaged", "sources": ["wikipedia"]},
+      {"date": "1961/1964", "what": "restored", "sources": ["wikipedia"]},
+      {"date": "1987-10-15", "what": "damaged", "sources": ["wikipedia"]},
+      {"date": "2016/2019", "what": "restored", "sources": ["national-trust-horsey"]}
+    ],
+    "photos": ["commons-170543006", "commons-103213270", "commons-122200199", "commons-152298567", "commons-104152719", "commons-56327169", "commons-148529463"]
+  },
+  "model": {
+    "file": "windpump.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "mill", "name": "Windpump"},
+      {
+        "id": "hut",
+        "name": "Hut",
+        "evidence": {
+          "outline": {"basis": "guess"},
+          "heights": {"basis": "guess"},
+          "details": {
+            "basis": "photographs",
+            "sources": ["wikimedia-commons"],
+            "note": "A pale hut with a half-round sheet roof on boarded walls, as [seen from the south](commons-104152719) and [beside the tower](commons-122200199). Its size and place are a guess, as the survey hardly sees it."
+          }
+        }
+      }
+    ]
+  }
+}

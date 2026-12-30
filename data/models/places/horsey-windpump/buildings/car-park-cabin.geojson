@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "car-park-cabin",
+  "geometry": {"type": "Point", "coordinates": [1.63844848, 52.74233384]},
+  "properties": {
+    "name": "National Trust office",
+    "osm": "w710620061",
+    "building": "yes",
+    "ele": 0.3,
+    "how": "A plain block with the measured outline and height. The black walls and the pale edge of the flat roof are from [a view from the top of the mill in 2026](commons-193687226). Doors and windows are not drawn.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the colours and the flat roof, seen from far off."}
+    },
+    "photos": ["commons-193687226"]
+  },
+  "model": {"file": "car-park-cabin.scad", "turn": 9.44}
+}

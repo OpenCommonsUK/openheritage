@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "toilets",
+  "geometry": {"type": "Point", "coordinates": [1.63810992, 52.74212833]},
+  "properties": {
+    "name": "Toilets",
+    "osm": "w143447341",
+    "building": "toilets",
+    "ele": 0.34,
+    "how": "A plain block with the walls and roof that the laser survey measured. Black boarded walls and thatch are judged from [distant views](commons-148529056). Doors and windows are not drawn.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Only the colours, seen from far off."}
+    },
+    "photos": ["commons-148529056", "commons-193687226"]
+  },
+  "model": {"file": "toilets.scad", "turn": 4.87}
+}
