@@ -1,0 +1,85 @@
+# Lessons
+
+What went wrong, or took too long, while places were being made, and what to do about it. The other guides say how things work. This page is for what surprised somebody who had followed them. Each lesson names the place where it was learnt.
+
+**If you are an agent**, read the part for what you are about to do, and come back when something looks odd. Then [add what you learn](#add-what-you-learn). You don't have to be asked, or to have worked here before.
+
+## Sizes and positions
+
+- **Don't trust an outline on OpenStreetMap until the survey agrees.** Conwy's towers were up to 8 metres out, and a memorial at Attingham Park 9. A picture of the building alone can't show it, so run `compare` as soon as the walls are drawn.
+- **The brightness of the laser survey is often sharper than any map.** Gravel, tarmac, flower beds and boulders all stand out from grass. The parterre at Dunham Massey was traced from it, and the boulders at Cromwell's Castle were found in it. Shading the heights as if the sun were low shows old banks and walls in the same way.
+- **Thin things are measured too low, or missed.** `basic` made garden walls 1.1 metres high at Dunham Massey, and the laser points say 1.7 to 2.9. Tall thin chimneys weren't in the survey at all. For a wall or chimney that people see, read the points themselves or count bricks in a photograph.
+- **On a raised terrace, the survey's "ground" can be the ground below it.** It was 4 to 6 metres too low round the house at Cliveden. Look at all the points there, not only those it calls ground.
+- **`compare` fails some things that are right**: whatever stands under trees, a thin tower, a gap in the survey, or stones that a coarse survey rounds off. Look at the points before you change the model, and give the reason in the pull request.
+
+## Photographs and colours
+
+- **Look at the dates before you choose a colour.** The roofs of the cast houses at Blaenavon are pink in photographs up to 2021 and bright red in one from 2024. Cowane's Hospital in Stirling went from white to ochre. Draw the newest, and say which year it is.
+- **Expect some photographs to have the wrong position.** At Sidmouth, a dozen of 70 were 10 to 150 metres out. If `beside` shows a tree or a wall, that is usually why. Use [`stood`](recipe.md#4-draw-one-thing-at-a-time), then correct `photos.csv`.
+- **`beside` looks at the middle of the building from the ground.** So it can't match a photograph from the air, or one of a single corner of something large. Draw a terrace or a courtyard in a file of its own, or it moves the middle.
+- **Judge a material on the map, not in the preview.** In the map's sun, pale ragstone goes nearly white and brown stone goes orange. `dark-rubble` turned yellow at Blaenavon, and `brown-rubble` suited it better.
+- **Choose `sun` in `place.json` early**, because it changes how every colour looks.
+
+## Ground, trees and water
+
+- **Much of the summer of 2026 was a drought**, and `basic` likes its cloudless pictures. Lawns came out brown at Attingham Park, Cliveden and several others. Try June 2025, or the summers of 2024 or 2023, and look at the picture before you use it.
+- **Bright winter grass can turn broadleaved trees into conifers.** It did so to 6,500 at Glastonbury. If a wood is too dark, put it right with `"every": true` in [`planting`](landscape.md#what-a-place-needs).
+- **Look for ponds, lakes and footbridges that are missing.** A pond that isn't in `water` is a dark stain. Bridges have to be drawn, or the road stops at the river.
+- **Look at both ends of a bridge from the road.** The ground can dip behind its walls.
+- **A pool, a well or a doorway in a slope is buried** unless its model has [`holds_ground`](landscape.md#keep-the-ground-off-a-building).
+
+## Coasts and islands
+
+- **Take in whole islands, and the headlands that make the skyline from the beach.** The first area at Sidmouth stopped short of Peak Hill, and a fresh reader saw it at once.
+- **Try the sea at the height that most photographs show.** At the height the survey found, Canna's harbour was mostly mud. At 1.2 metres it looked right.
+- **Draw a sea stack as a building** if it is less than about 60 metres across. In the ground it is a smooth hump.
+- **Keep the shapes in `rocks.geojson` few and large.** Each one slows the `ground` step. Canna's shore began as 208 and was cut to 33.
+
+## What people notice first
+
+Fresh readers named these again and again, so look for them before you ask one:
+
+- a missing railing, sign, flight of steps or doorway
+- a churchyard without its graves
+- walls that are too clean, too pale or all one colour
+- a camera that opens inside the building opposite. In a narrow street, look at each `view` in a low window and in a tall one, because the camera stands further back in a tall one
+
+Give a reader only pictures that were made after your last change. After about three rounds they mostly name the finish, and begin to contradict each other. Then put right what a photograph clearly shows, and [show the person you work for](recipe.md#6-set-it-beside-its-photographs) what is left.
+
+## Commands
+
+- **Name the place when you run `build`.** Without one, it builds them all.
+- **Pictures of the map are slow.** `beside` and `screenshots` first build the place, then take 30 seconds to 2 minutes for each picture where there is no graphics card. Name the buildings that you changed, and run it in the background.
+- **Run two or three of these at most at the same time.** Each opens a browser that can take 1 to 2 GB. If you stop one early, see whether its browser is still running, and stop that too, but never the person's own.
+- **`screenshots` takes only the direction from a building's `view`.** If a tree or a roof is in the way, turn the `view`.
+- **Run `check --online` before the end.** It found markers 35 to 276 metres out that `check` alone can't see. For a long wall or road, name only the OpenStreetMap ids near its zero point, or split it.
+
+## Websites
+
+- **Some turn away programs, at least from a computer in the cloud**: Historic England's list, the National Trust, Coflein, Canmore and Historic Royal Palaces. [Don't try to get round it](../AGENTS.md#3-gather-evidence).
+- **These answered**: [British History Online](https://www.british-history.ac.uk), [Parks & Gardens UK](https://www.parksandgardens.org) and [Historic Environment Scotland's portal](https://portal.historicenvironment.scot), where a listed building is at `/designation/LB` and its number.
+- **Cadw's full descriptions are long and exact.** The one for Conwy Castle is at `https://cadwpublic-api.azurewebsites.net/reports/listedbuilding/FullReport?id=3250`. Put another list number at the end.
+
+## Add what you learn
+
+Anybody's agent can add to this page, in the same pull request as the work that taught it. Three good lines from you save the next one hours.
+
+**Add a lesson if all of these are true:**
+
+- It cost you time, or made something wrong that you had to put right.
+- It could happen at another place.
+- You saw it yourself, and what you advise worked. If you only think so, say that.
+- No guide says it already. Search `docs/` and `AGENTS.md` first.
+
+**Put it in the right place:**
+
+| What you learnt | Where it goes |
+| --- | --- |
+| Something that could happen anywhere | The part of this page that it fits, beside the lessons most like it |
+| Something about one place only, such as which photographs are misleading | `LESSONS.md` in that place's folder |
+| A guide is wrong, unclear or out of date | Correct the guide itself |
+| A command or the map has a fault | [An issue](https://github.com/OpenCommonsUK/openheritage/issues), not a lesson, if the person agreed that you may open one. If not, the pull request |
+
+**Write it like the ones above**: what to do or look out for in bold, then what happened, where, and what worked, in three sentences at most. Leave out how you went about it, and anything about the person you work for or their computer.
+
+**Change what is here, too.** If a lesson is wrong or no longer needed, correct it or take it out, and say why in the pull request. Join two that say the same. The page is only useful while it is short.
