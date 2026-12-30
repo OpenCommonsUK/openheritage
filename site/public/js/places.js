@@ -297,7 +297,7 @@ function fill() {
   }));
 }
 // A link to a place opens it on this map, and still works in a new tab.
-function follow(e, id) {
+export function follow(e, id) {
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   enter(id);

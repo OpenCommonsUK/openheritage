@@ -715,6 +715,39 @@ test('each thing in a place has a page of its own', async () => {
   assert.equal((await ask('/place/a-place/the-barn/', files)).headers.get('location'), '/place/a-place/the-barn');
 });
 
+test('the page of a place names the places closest to it', async () => {
+  const files = structuredClone(listed);
+  const [one] = files['places.geojson'].features;
+  const at = (id, north, more) => ({
+    ...structuredClone(one),
+    id,
+    geometry: { type: 'Point', coordinates: [-1, 53 + north / 69.1] }, // miles north of the first
+    properties: { name: id.toUpperCase(), description: 'Old', country: 'England', operator: ['A Trust'], organisations: ['a-trust'], ...more },
+  });
+  const rough = { location_accuracy: 'approximate' };
+  files['places.geojson'].features = [
+    at('here', 0),
+    at('two', 2, { json_url: 'https://openheritage.uk/place/two.json' }),
+    at('beside', 0.02),
+    at('four', 4.2),
+    at('six', 6),
+    at('rough', 1, rough),
+    ...[1.1, 1.2, 4.5].map((miles, i) => at(`more-${i}`, miles)),
+    at('alone', 100),
+  ];
+  Object.assign(files, { 'place/two/latest.json': all, 'place/two/model/pages.json': page, 'place/two/model/page.json': { guide: [], walks: [] } });
+  const near = async (id) => {
+    const text = await (await ask(`/place/${id}`, files)).text();
+    return (text.split('<h2>Nearby</h2>')[1]?.split('</ul>')[0] || '').match(/(?<=>)[A-Z0-9-]{3,}(?=<)|(?<=>)[^<>]*miles?(?=[< ])/g);
+  };
+  assert.deepEqual(await near('here'), ['BESIDE', 'Under 0.1 miles', 'MORE-0', '1.1 miles', 'MORE-1', '1.2 miles', 'TWO', '2.0 miles', 'FOUR', '4.2 miles']);
+  assert.deepEqual((await near('two')).filter((_, i) => i % 2 === 0), ['MORE-1', 'MORE-0', 'BESIDE', 'HERE', 'FOUR']); // on the map
+  assert.deepEqual([await near('rough'), await near('alone')], [null, null]);
+
+  // a page of something inside a place has none
+  assert.doesNotMatch(await (await ask('/place/two/the-barn', files)).text(), /Nearby/);
+});
+
 test('a place that is drawn in the model of another opens there, at its own address', async () => {
   const files = structuredClone(listed);
   const [, , mill] = files['places.geojson'].features;

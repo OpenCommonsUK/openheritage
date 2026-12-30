@@ -218,6 +218,19 @@ async function postcode(asked) {
   }
 }
 
+const NEARBY = 5; // how many places a place's own page names, and how many miles away they can be
+// The places closest to one, as { one, miles }. Those that we only know roughly are left out, because the distance would be wrong.
+export function nearest({ places }, place) {
+  const known = (one) => one.location_accuracy !== 'approximate';
+  if (!known(place)) return [];
+  return places
+    .filter((one) => one !== place && known(one))
+    .map((one) => ({ one, miles: distance(place.at, one.at) }))
+    .filter(({ miles }) => miles <= NEARBY)
+    .sort((a, b) => a.miles - b.miles)
+    .slice(0, NEARBY);
+}
+
 const RADIUS = 3958.8; // of the Earth, in miles
 function distance([west, south], [east, north]) {
   const turn = Math.PI / 180;
