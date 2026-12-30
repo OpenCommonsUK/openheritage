@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "long-row",
+  "geometry": {"type": "Point", "coordinates": [-0.17002081, 51.55604856]},
+  "properties": {
+    "name": "Row of houses behind",
+    "osm": "w854566099",
+    "building": "terrace",
+    "ele": 71.76,
+    "how": "The outline is from OpenStreetMap, with the front wall set back to where the laser survey finds the roofs. The roofs are drawn level, in nine blocks, at the heights that the survey found. The bricks and windows are a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The bricks and the windows, and which way the roofs drain"}
+    }
+  },
+  "model": {"file": "long-row.scad", "turn": 49.7}
+}

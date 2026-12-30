@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "forecourt-walls",
+  "geometry": {"type": "Point", "coordinates": [-0.16898011, 51.55719669]},
+  "properties": {
+    "name": "Forecourt walls",
+    "building": "wall",
+    "ele": 73.3,
+    "how": "The two brick walls and the hedges stand where the laser survey found them. Their bricks, the black barriers and the National Trust's sign are from photographs of [2024](commons-146777322) and [2025](commons-175151464).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-175151464", "commons-175151372", "commons-146777322", "commons-174162331"],
+    "view": {"center": [-0.16914, 51.55722], "zoom": 20.6, "pitch": 60, "bearing": 168}
+  },
+  "model": {"file": "forecourt-walls.scad", "turn": 174}
+}
