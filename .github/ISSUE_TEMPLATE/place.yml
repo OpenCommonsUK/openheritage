@@ -1,5 +1,5 @@
-name: Ask for a place, or say you are making one
-description: Suggest what should be modelled next, or tell others that you have begun
+name: Ask for a place
+description: Suggest what should be modelled next. If you are making it yourself, use "I'm making a place" instead
 labels: [place]
 body:
   - type: input
@@ -24,4 +24,3 @@ body:
       options:
         - label: I can take photographs or measurements
         - label: I can work on the model
-        - label: I am making it now, so nobody else needs to begin

@@ -79,6 +79,17 @@ Once a place has a model, it uses the `photos.csv` in its own folder, and its pa
 
 It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.
 
+## What is being made
+
+Whoever makes a place, maintainers too, opens one issue for it with [the form](../../../issues/new?template=making.yml). The [Making workflow](../../../actions/workflows/making.yml) reads those issues whenever one is opened, changed or closed, and once a day. It sends `making.json`, which the place's page and [the page about contributing](https://openheritage.uk/contribute#making) use. [pipeline/making.py](../pipeline/making.py) has the rules:
+
+- **The label `making`** comes from the form. An issue opened without it gets the label if its title begins with "Making" and it is clear which place it is about.
+- **Two weeks with no news** closes it, with a comment that says why. A comment from a person counts as news. So does an open pull request that mentions the issue, from whoever opened it.
+- **The label `paused`** keeps the place with no news, for work that is saved and will be carried on. Only maintainers can add it. Say in the issue what is done and what is left, and take the label off when the work begins again.
+- **Merging** a pull request that says `Closes #` and the issue's number closes it.
+
+Anybody can open an issue, so the site shows only which place it is about, the date and a link. `python3 -m pipeline making` prints the list and changes nothing.
+
 ## Undo a change
 
 Revert the pull request. The place is made again as it was before, and sent. Files that are no longer made stay where they are until somebody deletes them.
@@ -123,7 +134,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
 
 ```sh
-for list in places.geojson organisations.json plants.json contributors.json; do
+for list in places.geojson organisations.json plants.json contributors.json making.json; do
   curl -s --compressed "https://openheritage.uk/$list" -o "/tmp/$list"
   npx wrangler r2 object put --local "openheritage-builds/$list" --file "/tmp/$list"
 done

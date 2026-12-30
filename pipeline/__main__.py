@@ -29,6 +29,7 @@ HELP = """commands:
   map       show a place on the map, on this computer
   publish   send finished places to the public map. GitHub does this after each merge
   waiting   say which places are out of date on the public map
+  making    say which places somebody is making, from the issues on GitHub
   changed   say what a place is made from, or which places are different since a git revision
 """
 
@@ -176,6 +177,9 @@ def main():
     )
     late.add_argument("--outputs", metavar="FILE", help="add `landscapes` and `kinds`, as JSON, to this file for GitHub")
 
+    held = commands.add_parser("making", help="say which places somebody is making, from the issues on GitHub")
+    held.add_argument("--send", action="store_true", help="label and close issues, and send the list to the site")
+
     differs = commands.add_parser("changed", help="say what places are made from, or which are different since a git revision")
     differs.add_argument("revision", nargs="?", help="such as origin/main. If left out, prints every fingerprint as JSON")
     differs.add_argument("--outputs", metavar="FILE", help="add `shares` and `landscape`, as JSON, to this file for GitHub")
@@ -205,6 +209,7 @@ def main():
         "opens": run_opens,
         "publish": run_publish,
         "waiting": run_waiting,
+        "making": run_making,
         "changed": run_changed,
     }
     return commands[options.command](options)
@@ -635,6 +640,23 @@ def run_publish(options):
                 send_list(bucket)
     except Problem as problem:
         return _say(problem)
+    return 0
+
+
+def run_making(options):
+    from . import making
+    from .publish import BRIEFLY, Bucket
+    from .shapes import Problem
+
+    try:
+        bucket = Bucket() if options.send else None  # first, so that no issue is changed if the list can't be sent
+        found = making.tidy(send=options.send)
+        if options.send:
+            bucket.write(making.NAME, making.published(found), BRIEFLY)
+    except Problem as problem:
+        return _say(problem)
+    for each in found:
+        print(f"{each['id']}: issue {each['issue']}{', paused' if each['paused'] else ''}")
     return 0
 
 
