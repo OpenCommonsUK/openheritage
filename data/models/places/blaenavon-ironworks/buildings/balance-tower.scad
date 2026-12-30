@@ -11,7 +11,7 @@ DECK = 24.6;              // the walkway
 STEM = [-21.4, -14];      // the two sides of the bridge
 END = 76.5;               // where the bridge meets the hill
 STONE = "sooty-stone";
-RUBBLE = "dark-rubble";
+RUBBLE = "brown-rubble";
 SLOTS = [[0.4, 3.3, 3.2], [3.9, 6.6, 3.8], [8, 15.3, 3.8], [16.6, 24, 3.8]]; // the openings: bottom, top and width
 
 function lean(z, i) = FOOT[i] + (HEAD[i] - FOOT[i]) * z / TOP;
@@ -42,7 +42,7 @@ translate([-AT[0], -AT[1], 0]) {
       material("lichened-coping") slab_between(TOP - 0.3, TOP, 0.12);
       for (s = [-1, 1]) {
         pilaster(min(s * 2.9, s * 6.6), max(s * 2.9, s * 6.6), -1, 11.4, 1.1, 0.4);                  // the great lower ones
-        material("darkened-stone") hull() for (z = [11.4, 11.9])
+        material("sooty-stone") hull() for (z = [11.4, 11.9])
           translate([lean(z, 0) - 0.65, MID + min(s * 2.7, s * 6.8), z]) cube([1.5, 4.1, 0.02]);      // their caps
         pilaster(min(s * 2.5, s * 3.1), max(s * 2.5, s * 3.1), 11.9, TOP - 1, 0.3, 0.22);
         pilaster(min(s * 6.4, s * 7.2), max(s * 6.4, s * 7.2), 11.9, TOP - 1, 0.3, 0.22);
@@ -60,7 +60,7 @@ translate([-AT[0], -AT[1], 0]) {
     }
   }
   // The dark shaft behind the lower openings
-  material("shadow") box([58.6, -19.6, 0], [58.8, -15.6, 16]);
+  material("shadow") { box([58.6, -19.6, 0], [58.8, -15.6, 16]); box([55.9, -19.6, 0], [56, -15.6, 7]); };
   // Dressed stones round the arch
   for (y = [STEM[1] - 0.2, STEM[0] - 0.08]) material("weathered-stone") translate([70.4, y + 0.28, 17.9]) rotate([90, 0, 0])
     linear_extrude(0.28) difference() {

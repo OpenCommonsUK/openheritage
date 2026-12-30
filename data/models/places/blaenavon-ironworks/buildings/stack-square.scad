@@ -91,8 +91,8 @@ translate([-AT[0], -AT[1], -UP]) {
   }
   // The foot of the great chimney of the engine house, with the steps and the pump beside it
   part("stack-base") {
-    material("stained-grey-stone") difference() { box([2.4, 0.8, 4.5], [11.6, 9.1, 6.85]); box([3.4, 1.8, 6.55], [10.6, 8.1, 8]); }
-    material("rough-turf") box([3.3, 1.7, 5.5], [10.7, 8.2, 6.7]);
+    material("rubble") difference() { box([2.4, 0.8, 4.5], [11.6, 9.1, 6.7]); box([3.4, 1.8, 6.4], [10.6, 8.1, 8]); }
+    material("rough-turf") box([3.3, 1.7, 5.5], [10.7, 8.2, 6.6]);
     material("concrete") for (i = [0 : 3]) box([12.4 - i * -0.3, 2.4 + i * 0.3, 5], [15 - i * 0.3, 5 - i * 0.3, 6.2 + i * 0.2]);
     material("black-iron") { translate([13.7, 3.7, 6.6]) cylinder(r = 0.09, h = 1.1, $fn = 10); bar([13.7, 3.7, 7.6], [14.3, 3.7, 7.1], 0.05); }
     material("timber") bar([12, 5.6, 5.8], [12, 5.6, 9.2], 0.14);

@@ -26,7 +26,7 @@
       "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
     },
     "description": "The oldest ironworks school known in Wales. Sarah Hopkins founded it in memory of her brother Samuel, one of the ironmasters, and it opened in 1816. The infants' school higher up came in 1849. Today the buildings tell the story of the town and its landscape.",
-    "view": {"center": [-3.0875981, 51.773108], "zoom": 18.4, "pitch": 62, "bearing": -10}
+    "view": {"center": [-3.0875981, 51.773108], "zoom": 18.6, "pitch": 62, "bearing": -140}
   },
   "model": {
     "file": "heritage-centre.scad",

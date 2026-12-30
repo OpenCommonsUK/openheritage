@@ -1,7 +1,7 @@
 use <openheritage-1.scad>
 
 // Walls and roofs are from the 2021 laser survey, windows from photographs. x runs from the west tower to the chancel.
-WALL = "buff-sandstone";
+WALL = "tawny-stone";
 TRIM = "worn-grey-stone";
 ROOF = "slate";
 TOWER = [[-12.6, -3.7], [-5.2, 3.6]];
@@ -43,7 +43,7 @@ material(WALL) box([TOWER[0][0], TOWER[0][1], -1], [TOWER[1][0], TOWER[1][1], TO
 material(TRIM) for (z = [6.2, 10.6, TOWER_TOP - 0.2]) box([TOWER[0][0] - 0.1, TOWER[0][1] - 0.1, z], [TOWER[1][0] + 0.1, TOWER[1][1] + 0.1, z + 0.2]);
 material(WALL) battlements([TOWER[0], [TOWER[1][0], TOWER[0][1]], TOWER[1], [TOWER[0][0], TOWER[1][1]]], 0.4, TOWER_TOP - 0.1, TOWER_TOP + 0.6, 17, merlon = 0.9, gap = 0.7, closed = true);
 translate([(TOWER[0][0] + TOWER[1][0]) / 2, 0, TOWER_TOP]) {
-  material("dark-slate") rotate([0, 0, 45]) cylinder(r1 = 2.3, r2 = 0.05, h = 5.4, $fn = 4);
+  material("slate") rotate([0, 0, 45]) cylinder(r1 = 2.3, r2 = 0.05, h = 5.4, $fn = 4);
   material("gilding") { cylinder(r = 0.04, h = 7.4, $fn = 6); translate([-0.5, -0.03, 6.4]) cube([1, 0.06, 0.3]); }
 }
 C = [[TOWER[0], [TOWER[1][0], TOWER[0][1]], 7.4], [[TOWER[1][0], TOWER[0][1]], TOWER[1], 7.3], [TOWER[1], [TOWER[0][0], TOWER[1][1]], 7.4], [[TOWER[0][0], TOWER[1][1]], TOWER[0], 7.3]];

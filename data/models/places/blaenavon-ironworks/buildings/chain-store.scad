@@ -7,7 +7,7 @@ FRONT = 63.4;
 BACK = 69;
 FLOOR = 11.2;
 VAULTS = [[-41, 5.3, 15], [-46.4, 5.3, 14.8]];  // the middle of each, its width and the height of its top
-WALL = "weathered-stone";
+WALL = "darkened-stone";
 
 module end(wide, top) hull() {
   translate([-wide / 2, 0]) square([wide, 1.4]);
@@ -29,5 +29,5 @@ translate([-AT[0], -AT[1], -UP]) for (a = VAULTS) translate([FRONT, a[0], FLOOR]
     }
     material("shadow") translate([0, 0.7, -1]) linear_extrude(4) translate([-0.85, 0]) square([1.7, 1.25]);
   }
-  material("ashlar") translate([-1.1, 1.95, -0.05]) cube([2.2, 0.25, 0.4]);
+  material("worn-grey-stone") translate([-1.1, 1.95, -0.05]) cube([2.2, 0.25, 0.4]);
 }

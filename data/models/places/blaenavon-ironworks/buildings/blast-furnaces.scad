@@ -2,18 +2,18 @@ use <openheritage-1.scad>
 
 // In the frame of the ironworks (see balance-tower.scad). Heights are above 350 m.
 AT = [30, 16];
-RUBBLE = "dark-rubble";
+RUBBLE = "brown-rubble";
 FACE = "darkened-stone";
 WALL = "brown-rubble";
 BACK = 25.2;              // the masonry runs into the terrace behind
 TERRACE = 18.3;
 
 // A core of rough stones, which narrows from one outline [u0, v0, u1, v1] to another in uneven courses
-module core(low, high, z0, z1, seed, stone = RUBBLE, step = 0.45) {
+module core(low, high, z0, z1, seed, stone = RUBBLE, step = 0.38) {
   n = ceil((z1 - z0) / step);
   for (i = [0 : n - 1]) {
     t = i / n;
-    r = rands(-0.22, 0.22, 48, seed * 100 + i);
+    r = rands(-0.32, 0.32, 48, seed * 100 + i);
     o = [for (k = [0 : 3]) low[k] + (high[k] - low[k]) * t];
     w = o[2] - o[0];
     d = o[3] - o[1];
@@ -44,7 +44,7 @@ translate([-AT[0], -AT[1], 0]) {
   part("furnace-2") {
     difference() {
       union() {
-        faced([3, 11.5, 14.9, BACK], [4, 12.7, 13.6, BACK], -0.5, 12.6);
+        faced([3, 11.5, 14.9, BACK], [4, 12.7, 13.6, BACK], -0.5, 12.6, "sooty-stone");
         faced([4, 12.7, 13.6, BACK], [4.4, 13, 13.2, BACK], 12.6, 14.4, RUBBLE);
         core([4.4, 13.4, 13.1, BACK], [5.2, 15, 12.6, BACK], 14.4, 15.4, 3);
         core([4.2, 18.6, 13.4, BACK], [4.6, 20.4, 12.8, BACK], 15, TERRACE, 4);
@@ -86,14 +86,14 @@ translate([-AT[0], -AT[1], 0]) {
       arch("round", 5.7, 5.8);
       arch("round", 4.5, 5.2);
     }
-    translate([36.6, 12.55, 2]) material("brown-brick") slab(0.3, 0.1) difference() {
+    translate([36.6, 12.55, 2]) material("faded-brick") slab(0.3, 0.1) difference() {
       arch("segmental", 4, 3.7, 1.2);
       arch("segmental", 2.9, 3.1, 0.8);
     }
     material("rail") box([35.6, 13, 2], [37.6, 13.4, 3]);                                       // what is left of the hearth
     translate([37.2, 16.9, 0]) difference() {
       union() {
-        material("brown-brick") turned([[3.5, 11.6], [3.15, 13.4], [3, 15.7]], 24);
+        material("faded-brick") turned([[3.5, 11.6], [3.15, 13.4], [3, 15.7]], 24);
         for (z = [13, 14.2, 15.1]) material("rail") translate([0, 0, z]) cylinder(r = 3.28 - (z - 13) * 0.08, h = 0.14, $fn = 24);
       }
       material("shadow") translate([0, 0, 14.6]) cylinder(r = 2.3, h = 3, $fn = 20);

@@ -87,3 +87,23 @@ stand([W, S], [E, S]) {
   }
   material(STONE) for (z = [0.3, 4.9, 9.8]) translate([0, 0, z]) slab(0.5, 0.1) square([L, 0.25]);
 }
+// The end on the lane behind, with the caretaker's cottage
+stand([W, N], [W, -14.9]) {
+  L = N + 14.9;
+  material(STONE) slab(0.4, 0.12) polygon([[0, 11.2], [L / 2, 18], [L, 11.2], [L, 11.6], [L / 2, 18.5], [0, 11.6]]);
+  crest(L / 2, 18, 2.6);
+  material(STONE) translate([0, 0, 9.4]) slab(0.1, 0.1) square([L, 0.25]);
+  material(BRICK) translate([L / 2, 0, 10.6]) slab(0.05, 0.08) difference() { arch("round", 3.2, 4.8); arch("round", 2.5, 4.4); }
+  for (x = [9, 11.5, 14, 16.2]) window(x, 1.4, 0.8, 1.9, surround = STONE);
+}
+stand([-19.4, 15.4], [-19.4, 4.5]) {
+  for (x = [2, 9]) window(x, 5, 0.8, 1.9, surround = STONE);
+  material("weathered-stone") translate([5.4, 0, 0]) { box([-1.9, -0.8, 4.2], [1.9, 0, 7.3]); }
+  translate([5.4, -0.8, 0]) for (x = [-1.1, 0, 1.1]) window(x, 5, 0.7, 1.8, surround = STONE, band = 0.12);
+  window(2.6, 0.6, 0.9, 2.2, surround = STONE);
+  material(STONE) translate([0, 0, 4]) slab(0.1, 0.08) square([10.9, 0.2]);
+}
+stand([-9, 15.4], [-19.4, 15.4]) {
+  for (x = [-1, 0, 1]) window(5.2 + x, 5, 0.6, 1.8, surround = STONE, band = 0.12);
+  material("dark-timber") for (x = [-3, -1.5, 0, 1.5, 3]) translate([5.2 + x, 0, 7.6]) slab(0.05, 0.06) translate([-0.08, 0]) square([0.16, 3.6 - abs(x) * 0.8]);
+}

@@ -27,7 +27,7 @@ translate([-AT[0], -AT[1], 0]) {
       box([-1.25, -1.25, 5.7], [1.25, 1.25, 5.75]);
       translate([0, 0, 7.2]) cylinder(r = 0.98, h = 0.05, $fn = 20);
     }
-    material(BRICK) difference() {
+    material("worn-brick") difference() {
       translate([0, 0, 7.2]) cylinder(r1 = 0.98, r2 = 0.86, h = STACK_TOP - 7.2, $fn = 20);
       translate([0, 0, 13]) cylinder(r = 0.55, h = 6, $fn = 16);
       translate([0.2, -2, STACK_TOP - 0.35]) cube([2, 4, 2]);
