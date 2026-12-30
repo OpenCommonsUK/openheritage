@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "gatehouse",
+  "geometry": {"type": "Point", "coordinates": [-3.19866989, 55.94847582]},
+  "properties": {
+    "name": "Gatehouse",
+    "group": "Buildings",
+    "osm": "w41299992;w41303926",
+    "wikidata": "Q17569927",
+    "building": "gatehouse",
+    "ele": 111.5,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The front is drawn from [a photograph from the bridge](commons-133209806) and [one from the Esplanade](commons-112022146).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The back of the building and its roofs. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["hes-gatehouse"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-gatehouse"]},
+      "architect": {"basis": "recorded", "sources": ["hes-gatehouse"]}
+    },
+    "description": "A Victorian idea of a castle entrance. It took the place of a plainer gate in 1886 to 1888. The statues of Robert the Bruce and William Wallace were added beside the door in 1929. The motto above it, Nemo me impune lacessit, means that nobody provokes me without being punished.",
+    "start_date": "1886/1888",
+    "architect": "R. Lawson Scott",
+    "listing": ["HES SM90130"],
+    "events": [{"date": "1929", "what": "altered", "sources": ["hes-gatehouse"]}],
+    "photos": ["commons-133209806", "commons-112022146"],
+    "view": {"center": [-3.1986956, 55.948578], "zoom": 17.9, "pitch": 62, "bearing": -70}
+  },
+  "model": {"file": "gatehouse.scad", "turn": 9.3}
+}

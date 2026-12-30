@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-west-walls",
+  "geometry": {"type": "Point", "coordinates": [-3.20122919, 55.94812746]},
+  "properties": {
+    "name": "South and west walls",
+    "group": "Buildings",
+    "osm": "w41299993;w304973504",
+    "ele": 115,
+    "how": "The line, thickness and top of the walls are from the [laser survey](scottish-lidar), and the stone from [a view from the west](commons-122651594).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The openings, which are left out. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "description": "The walls on the edge of the cliffs, from the palace to the New Barracks.",
+    "listing": ["HES SM90130"],
+    "photos": ["commons-173108211"]
+  },
+  "model": {"file": "south-west-walls.scad", "turn": 0}
+}

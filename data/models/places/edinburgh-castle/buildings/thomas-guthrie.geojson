@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "thomas-guthrie",
+  "geometry": {"type": "Point", "coordinates": [-3.20263504, 55.9508111]},
+  "properties": {
+    "name": "Statue of Thomas Guthrie",
+    "group": "Buildings",
+    "osm": "w314600292",
+    "listing": ["HES LB27858"],
+    "wikidata": "Q17813224",
+    "historic": "memorial",
+    "ele": 59,
+    "how": "The size is from the [laser survey](scottish-lidar). The figures are drawn from [a photograph of the front](commons-11526703).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The back. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "The preacher who founded the Ragged Schools, with one hand on a boy's shoulder.",
+    "start_date": "1910",
+    "architect": "Frederick William Pomeroy",
+    "photos": ["commons-11526703"],
+    "view": {"center": [-3.202635, 55.9508111], "zoom": 20.5, "pitch": 62, "bearing": 180}
+  },
+  "model": {"file": "thomas-guthrie.scad", "turn": 195.5}
+}

@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "whisky-experience",
+  "geometry": {"type": "Point", "coordinates": [-3.1959463, 55.94869094]},
+  "properties": {
+    "name": "The Scotch Whisky Experience",
+    "group": "Buildings",
+    "osm": "w303970698",
+    "building": "yes",
+    "ele": 100,
+    "description": "A whisky attraction in a tall building at the top of the Royal Mile, next to Cannonball House.",
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The end beside Cannonball House is drawn from [a photograph of the street](commons-73752512), and the rest follows it.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Only the end beside Cannonball House is in a photograph. The rest of the front, the back and the sides are guesses in the same manner"
+      }
+    },
+    "photos": ["commons-73752512"]
+  },
+  "model": {"file": "whisky-experience.scad", "turn": 8.8, "parts": [{"id": "house", "name": "Building"}]}
+}

@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "staithe",
+  "geometry": {"type": "Point", "coordinates": [1.639027, 52.7410753]},
+  "properties": {
+    "name": "Staithe",
+    "ele": 0.8,
+    "how": "The banks follow the water's edge on OpenStreetMap. The edging and uneven posts are drawn from [a view with boats](commons-95984453) and [a view along the water](commons-148529626), and the split paling fence on the west bank from [the view from the mill](commons-193687226). Boats are not drawn.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap"], "note": "The line of the paling fence, about 3.5 m from the water, is a guess."},
+      "outline": {"basis": "measured", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "note": "The top of the edging is set just over the ground of the bank, so that it shows, which is higher above the water than it looks in photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The spacing and lean of the posts and the height and spacing of the palings are judged by eye."
+      }
+    },
+    "description": "The landing stage for boats: the water that runs from the windpump towards Horsey Mere, edged with timber and marked by white posts.",
+    "group": "Landscape",
+    "photos": ["commons-95984453", "commons-163359298", "commons-165019712", "commons-148529626"]
+  },
+  "model": {"file": "staithe.scad", "turn": 0}
+}

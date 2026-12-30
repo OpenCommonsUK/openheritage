@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-hall",
+  "geometry": {"type": "Point", "coordinates": [-3.19970398, 55.94799854]},
+  "properties": {
+    "name": "Great Hall",
+    "group": "Buildings",
+    "osm": "w467503846",
+    "building": "yes",
+    "ele": 131,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The south side is drawn from [a photograph from Johnston Terrace](commons-66807724) and [one from below the rock](commons-173108211).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The north side, towards Crown Square, which is drawn without windows because no open photograph shows it. The rest is from [a photograph](commons-66807724)",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["hes-great-hall"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-great-hall"]}
+    },
+    "description": "James IV built this hall for feasts and ceremonies, and it was finished about 1511, two years before he was killed at Flodden. Its hammerbeam roof is one of only two late medieval roofs left in Scotland. Oliver Cromwell's army turned the hall into a barracks in 1650, and later it was a hospital. Hippolyte Blanc restored it in 1887 to 1891.",
+    "start_date": "1509/1511",
+    "listing": ["HES SM90130"],
+    "photos": ["commons-173108211", "commons-66807724"]
+  },
+  "model": {"file": "great-hall.scad", "turn": 2.9}
+}

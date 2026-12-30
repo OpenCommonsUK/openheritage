@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "scottish-american-memorial",
+  "geometry": {"type": "Point", "coordinates": [-3.20104256, 55.95104675]},
+  "properties": {
+    "name": "Scottish American Memorial",
+    "group": "Buildings",
+    "osm": "w314600289",
+    "listing": ["HES LB27874"],
+    "wikidata": "Q7435775",
+    "historic": "memorial",
+    "ele": 56.9,
+    "how": "The size is from the [laser survey](scottish-lidar), the pose from its description in the [official list](historic-environment-scotland-list), and the face and collar from [a photograph of the figure’s head](commons-29383118).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The body of the figure, and the frieze, which is a plain strip. Only [the head](commons-29383118) is in an open photograph",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "A young soldier in a kilt looks up at the castle. People of Scottish descent in the United States gave this memorial after the First World War. It is called The Call. Behind him, men from every walk of life follow a pipe band to join the army.",
+    "start_date": "1924/1927",
+    "architect": "Robert Tait McKenzie",
+    "photos": ["commons-29383118"]
+  },
+  "model": {"file": "scottish-american-memorial.scad", "turn": 17}
+}

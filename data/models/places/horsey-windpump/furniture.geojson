@@ -1,0 +1,26 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [1.63759849, 52.7419998]},
+      "properties": {"osm": "n13388300850", "amenity": "bench", "ele": 0.99, "direction": 180.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [1.6386532, 52.7416102]},
+      "properties": {"osm": "n13388300854", "amenity": "bench", "ele": 1.15, "direction": 75.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [1.6388813, 52.7416182]},
+      "properties": {"osm": "n13388300860", "amenity": "bench", "ele": 1.05, "direction": 255.0}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [1.63757269, 52.7418217]},
+      "properties": {"osm": "n13388300863", "amenity": "bench", "ele": 1.4, "direction": 0.0}
+    }
+  ]
+}

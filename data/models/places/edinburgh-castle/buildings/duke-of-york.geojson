@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "duke-of-york",
+  "geometry": {"type": "Point", "coordinates": [-3.19787252, 55.94889329]},
+  "properties": {
+    "name": "Statue of the Duke of York",
+    "group": "Buildings",
+    "osm": "n5337269695",
+    "listing": ["HES LB27883"],
+    "wikidata": "Q17791177",
+    "historic": "memorial",
+    "ele": 106.85,
+    "how": "The height is from the [laser survey](scottish-lidar). The figure is drawn from [a photograph from close by](commons-133209795), and the pedestal from [one of the whole statue](commons-73770543).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The back of the statue. The rest is from photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "others": [{"value": "1839", "sources": ["hes-castle"]}]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "description": "Frederick, the second son of George III, was commander-in-chief of the army until 1827. He may be the duke in the nursery rhyme who marched his men up the hill, though it could be older than he was. Thomas Campbell made the statue, and it was unveiled in 1836.",
+    "start_date": "1836",
+    "architect": "Thomas Campbell",
+    "photos": ["commons-133209795", "commons-73770543"]
+  },
+  "model": {"file": "duke-of-york.scad", "turn": 6}
+}

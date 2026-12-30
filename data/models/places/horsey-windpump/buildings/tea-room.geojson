@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tea-room",
+  "geometry": {"type": "Point", "coordinates": [1.63898053, 52.74161371]},
+  "properties": {
+    "name": "Horsey Shop and Tea Room",
+    "osm": "w128379572",
+    "building": "yes",
+    "amenity": "cafe",
+    "ele": 0.14,
+    "how": "Size and heights from the laser survey. The [north gable](commons-152733270), [south and west sides](commons-170543017), level boards and thick rounded thatch are drawn from photographs. The black tables outside are in [a view from the mill in 2026](commons-193687226), but where each stands is a guess. The east side is left plain.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Windows and signs are simplified, and the thickness of the thatch is judged by eye. The east side is not seen."
+      }
+    },
+    "description": "The National Trust's shop and tea room, a black boarded hut with a thatched roof beside the staithe.",
+    "group": "Buildings",
+    "photos": ["commons-152733270", "commons-170543017", "commons-193687226"]
+  },
+  "model": {"file": "tea-room.scad", "turn": 13.6}
+}

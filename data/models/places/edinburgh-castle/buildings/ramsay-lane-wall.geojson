@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "ramsay-lane-wall",
+  "geometry": {"type": "Point", "coordinates": [-3.19638108, 55.94928873]},
+  "properties": {
+    "name": "Garden wall on Ramsay Lane",
+    "osm": "w279417967",
+    "ele": 94,
+    "how": "The line and the height are from the [laser survey](scottish-lidar) and [OpenStreetMap](openstreetmap), and the balustrade is from [a photograph in the lane](commons-93288305).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far the balustrade goes is a guess"}
+    },
+    "barrier": "wall",
+    "view": {"center": [-3.1963936, 55.9492795], "zoom": 18.4, "pitch": 62, "bearing": -150}
+  },
+  "model": {"file": "ramsay-lane-wall.scad", "turn": 0}
+}

@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "war-memorial-garden",
+  "how": "The edge and the mix of shrubs and low flowers are judged from photographs. Which kinds they are is a guess.",
+  "evidence": {
+    "outline": {"basis": "guess", "note": "The bed was placed by eye from photographs"},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {"basis": "guess"},
+    "heights": {"basis": "guess"},
+    "plants": {"basis": "guess"}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.20013311, 55.94841218], [-3.19982965, 55.94843759], [-3.19983987, 55.94850937], [-3.19975239, 55.94852819],
+            [-3.19965606, 55.94852014], [-3.199658, 55.94858302], [-3.19978676, 55.94860423], [-3.19994671, 55.94859818], [-3.20008897, 55.9485384],
+            [-3.20013311, 55.94841218]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "shrubs-by-the-wall",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.2000446, 55.94844988], [-3.19990086, 55.94846206], [-3.19992458, 55.94850406], [-3.20000757, 55.94849516], [-3.20005195, 55.94848035],
+            [-3.2000446, 55.94844988]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "share": 3, "height": 1.4, "spread": 1.7},
+          {"plant": "shrub", "share": 2, "height": 1.5, "spread": 1.6},
+          {"plant": "evergreen-shrub", "share": 2, "height": 1.0, "spread": 1.4}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 1.25, "front": 330}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flowers-below",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.20005203, 55.94848305], [-3.20000766, 55.94849786], [-3.19992149, 55.94850768], [-3.19985253, 55.94855597],
+            [-3.19990585, 55.94857163], [-3.19999348, 55.9485573], [-3.20006294, 55.94852517], [-3.20005203, 55.94848305]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "share": 3, "height": 0.7, "spread": 1.0},
+          {"plant": "shrub", "share": 2, "height": 0.8, "spread": 1.0},
+          {"plant": "geranium", "share": 1},
+          {"plant": "achillea", "share": 2},
+          {"plant": "sedum", "share": 1},
+          {"plant": "lavender", "share": 1},
+          {"plant": "salvia", "share": 1}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.7, "front": 330}
+      }
+    }
+  ]
+}

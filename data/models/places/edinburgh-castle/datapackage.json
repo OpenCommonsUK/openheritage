@@ -1,0 +1,141 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "edinburgh-castle",
+  "title": "Edinburgh Castle",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-28"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-28"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-28"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-28"},
+    {
+      "name": "scottish-lidar",
+      "used_for": "Shape of the ground, and heights of trees and buildings",
+      "credit": "Crown copyright Scottish Government, SEPA and Fugro (2021)",
+      "accessed": "2026-12-28"
+    },
+    {"name": "historic-environment-scotland-list", "used_for": "Listed buildings", "accessed": "2026-12-28"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-28"},
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2026-12-29"},
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-28"},
+    {"name": "wikipedia", "used_for": "Some of the history of the castle, the gardens and the Old Town", "accessed": "2026-12-29"},
+    {
+      "name": "hes-castle",
+      "title": "Statement of Significance: Edinburgh Castle",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/4edb3972-64ea-498a-957e-b00a00e819b7",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the castle, and most of its dates",
+      "accessed": "2026-12-28",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland"
+    },
+    {
+      "name": "hes-defences",
+      "title": "Statement of Significance: Edinburgh Castle, Defences",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/1419eaf2-a97a-4ee7-aa1f-b00a00ebbb79",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the walls and batteries",
+      "accessed": "2026-12-28",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland"
+    },
+    {
+      "name": "hes-great-hall",
+      "title": "Statement of Significance: Edinburgh Castle, Great Hall",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/35728094-ccc3-4e58-a01e-a8b800a801f9",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History and size of the hall",
+      "accessed": "2026-12-28",
+      "license": "facts-only"
+    },
+    {
+      "name": "hes-governors-house",
+      "title": "Statement of Significance: Edinburgh Castle, Governor's House",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/30796d95-377d-45a0-a306-a8b800a7e43a",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the house",
+      "accessed": "2026-12-28",
+      "license": "facts-only"
+    },
+    {
+      "name": "hes-gatehouse",
+      "title": "Statement of Significance: Edinburgh Castle, Gatehouse",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/6f155de6-c133-4427-96fb-aff000f1bf7a",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the gatehouse",
+      "accessed": "2026-12-28",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland"
+    },
+    {
+      "name": "hes-storehouses",
+      "title": "Statement of Significance: Edinburgh Castle, Ordnance Storehouses, Mortuary and Back Well",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/efb34774-e6d9-463b-9a12-b006009bd920",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the National War Museum's buildings",
+      "accessed": "2026-12-28",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland"
+    },
+    {
+      "name": "hes-queen-anne-building",
+      "title": "Statement of Significance: Edinburgh Castle, Queen Anne Building",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/3c4311e3-ef87-4e27-9aef-b00700d2a7e1",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the building",
+      "accessed": "2026-12-28",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland"
+    },
+    {
+      "name": "hes-new-barracks",
+      "title": "Statement of Significance: Edinburgh Castle, New Barracks",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/bf676c6c-92cd-4ed7-95b7-b00500e83ba5",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the barracks",
+      "accessed": "2026-12-28",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland"
+    },
+    {
+      "name": "hes-military-prison",
+      "title": "Statement of Significance: Edinburgh Castle, Military Prison",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/082a5f2c-5934-4f78-9206-a8b800a8516b",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the prison, and of the drill hall beside it",
+      "accessed": "2026-12-28",
+      "license": "facts-only"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

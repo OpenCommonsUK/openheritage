@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "national-war-museum",
+  "geometry": {"type": "Point", "coordinates": [-3.20170106, 55.9488866]},
+  "properties": {
+    "name": "National War Museum",
+    "group": "Buildings",
+    "osm": "w41299976;w41299975",
+    "wikidata": "Q6979345",
+    "building": "museum",
+    "ele": 115,
+    "how": "The outline and heights are from the [laser survey](scottish-lidar). The side towards the courtyard is drawn from [a photograph of the statue in front of it](commons-56226460), and the roofs and chimneys from [one from the gardens](commons-200095626).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "guess", "note": "The windows of the outer sides"},
+      "description": {"basis": "recorded", "sources": ["hes-storehouses"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-storehouses"]},
+      "architect": {"basis": "recorded", "sources": ["hes-storehouses"]}
+    },
+    "description": "Two storehouses for guns and equipment, built in 1753 to 1754 by William Skinner, who also designed Fort George. In 1897 they became the castle's hospital, and the north one was made a storey higher. They were altered again in 1999 for the museum of Scotland's soldiers and wars, which had begun in the Queen Anne Building in 1933.",
+    "start_date": "1753/1754",
+    "architect": "William Skinner",
+    "listing": ["HES SM90130"],
+    "view": {"center": [-3.2016974, 55.9488914], "zoom": 17.6, "pitch": 62, "bearing": 100}
+  },
+  "model": {"file": "national-war-museum.scad", "turn": 6.7}
+}

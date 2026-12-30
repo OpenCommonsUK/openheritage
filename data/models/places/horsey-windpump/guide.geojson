@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "horsey-mere",
+      "geometry": {"type": "Point", "coordinates": [1.635583, 52.742552]},
+      "properties": {
+        "name": "Horsey Mere",
+        "group": "Landscape",
+        "osm": "w328023460",
+        "description": "A shallow, slightly salty broad less than a mile from the sea, reached by boat from the staithe below the windpump.",
+        "how": "The water follows its outline on OpenStreetMap, and the ground and trees round it come from the laser survey. Boats and birds are not drawn.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [1.63565, 52.7428], "zoom": 16.3, "pitch": 65, "bearing": -60}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "staithe-banks",
+      "geometry": {"type": "Point", "coordinates": [1.6387022, 52.7414451]},
+      "properties": {
+        "name": "Paths and reed beds",
+        "group": "Landscape",
+        "description": "Paths follow both banks of the staithe. Reeds grow beside the west path and along the drainage dyke.",
+        "how": "The paths and the dyke follow OpenStreetMap. The reeds are drawn from photographs, such as [the west bank](commons-148529626), and where each clump stands is made up.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [1.63872, 52.74138], "zoom": 18.6, "pitch": 68, "bearing": 200}
+      }
+    }
+  ]
+}

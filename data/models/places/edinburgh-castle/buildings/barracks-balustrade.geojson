@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "barracks-balustrade",
+  "geometry": {"type": "Point", "coordinates": [-3.20108023, 55.94848832]},
+  "properties": {
+    "name": "Balustrade by the New Barracks",
+    "osm": "w258095235",
+    "ele": 118,
+    "how": "The line and the height are from the [laser survey](scottish-lidar) and [OpenStreetMap](openstreetmap), and the balustrade is from [a photograph of the square in front of the barracks](commons-123440840).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How far the balustrade goes is a guess"}
+    },
+    "barrier": "wall",
+    "view": {"center": [-3.2011399, 55.9485551], "zoom": 18.0, "pitch": 62, "bearing": 90}
+  },
+  "model": {"file": "barracks-balustrade.scad", "turn": 0}
+}

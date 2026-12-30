@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "esplanade-walls",
+  "geometry": {"type": "Point", "coordinates": [-3.19772322, 55.9486737]},
+  "properties": {
+    "name": "The Esplanade",
+    "group": "Buildings",
+    "osm": "w545870369;w552866971;w112969428;w761577270;w305011965",
+    "ele": 107,
+    "description": "The parade ground before the castle, laid out in 1752 to 1753 and made wider in 1816 to 1820. The Royal Edinburgh Military Tattoo has been held here each August since 1950. A bridge crosses the dry ditch to the gate. The ditch may be from the time of Oliver Cromwell.",
+    "how": "The lines and heights of the walls are from the [laser survey](scottish-lidar). The corner turret and the south wall are drawn from [a photograph along the wall](commons-73770768) and [one from the far end](commons-112022146). The stands for the Tattoo are left out.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The arch of the bridge, and the size of the corner turret. The rest is from photographs",
+        "sources": ["wikimedia-commons"]
+      },
+      "description": {"basis": "recorded", "sources": ["hes-castle"]},
+      "start_date": {"basis": "recorded", "sources": ["hes-castle"]}
+    },
+    "start_date": "1753",
+    "listing": ["HES SM90130"],
+    "photos": ["commons-112022146", "commons-73770768"]
+  },
+  "model": {"file": "esplanade-walls.scad", "turn": 0}
+}

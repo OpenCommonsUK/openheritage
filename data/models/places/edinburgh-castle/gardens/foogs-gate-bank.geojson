@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "foogs-gate-bank",
+  "keeps_trees": true,
+  "drawn_as_in": "2016",
+  "how": "The bank is grass with rock showing through in [a view from the road](commons-114602874) and [one from further along it](commons-104711853). In the satellite pictures it is too small to tell from the stone round it.",
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "scottish-lidar"], "note": "The edges are where the paths and walls are"},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.20080747, 55.94851345], [-3.2007252, 55.94844237], [-3.20059824, 55.94847955], [-3.20052098, 55.94857016], [-3.20050831, 55.94867811],
+            [-3.20055939, 55.94877645], [-3.20070403, 55.94879301], [-3.20081414, 55.94872904], [-3.20080747, 55.94851345]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "grass",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-3.2008011, 55.94851455], [-3.200723, 55.94844707], [-3.2006031, 55.94848218], [-3.20052729, 55.94857108], [-3.20051477, 55.94867771],
+            [-3.20056446, 55.94877336], [-3.20070186, 55.9487891], [-3.20080769, 55.94872761], [-3.2008011, 55.94851455]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    }
+  ]
+}
