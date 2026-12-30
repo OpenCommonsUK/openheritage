@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "26-town-walls",
+  "geometry": {"type": "Point", "coordinates": [-2.75593081, 52.70529879]},
+  "properties": {
+    "name": "26 Town Walls",
+    "osm": "w203349393",
+    "building": "school",
+    "ele": 61.08,
+    "how": "Roofs and depths follow the [laser survey](environment-agency-lidar). The windows, door and steps of [the street front](commons-157842246) are placed from a photograph.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "Heights of windows and doors are worked out from photographs"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The back and the far end are not photographed, so they are plain, and lower parts behind are left out. Chimneys are placed roughly"
+      }
+    },
+    "group": "Buildings",
+    "description": "A brick house with a gabled end, white sash windows and steps up to its door, joined to the tower by the garden wall.",
+    "view": {"center": [-2.75588726, 52.70529127], "zoom": 20.3, "pitch": 65, "bearing": 150},
+    "photos": ["commons-157842246", "commons-110249734"]
+  },
+  "model": {"file": "26-town-walls.scad", "turn": 62.23}
+}

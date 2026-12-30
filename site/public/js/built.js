@@ -206,32 +206,22 @@ void main(){
     drop: () => own?.drop(),
   };
 }
-// What the map needs of a place's buildings. Places that haven't been built again since there was a map-model.json have built.json.
-async function model() {
-  try {
-    const [J, data] = await Promise.all([json('map-model.json'), bytes('map-model.bin')]);
-    return { J, data };
-  } catch (e) {
-    if (!/ 404$/.test(e.message)) throw e;
-    return { J: await json('built.json') };
-  }
-}
 async function bytes(name) {
   const r = await fetch(file(name));
   if (!r.ok) throw new Error(`${name} ${r.status}`);
   return r.arrayBuffer();
 }
-// Has a worker turn that into triangles, which takes seconds on a phone.
+// Has a worker turn those into triangles, which takes seconds on a phone.
 function mesh(J, data, scale) {
   const worker = new Worker(new URL('./mesh-worker.js', import.meta.url), { type: 'module' });
   return new Promise((yes, no) => {
     worker.onmessage = ({ data: { answer, error } }) => (error ? no(new Error(error)) : yes(answer));
     worker.onerror = (e) => no(new Error(e.message || 'The mesh worker stopped')); // or it could not start
-    worker.postMessage({ frame: { ...F }, J, data, scale }, data ? [data] : []);
+    worker.postMessage({ frame: { ...F }, J, data, scale }, [data]);
   }).finally(() => worker.terminate());
 }
 export async function loadBuilt(size) {
-  const { J, data } = await model(),
+  const [J, data] = await Promise.all([json('map-model.json'), bytes('map-model.bin')]),
     making = mesh(J, data, repeats(J.mats)),
     getting = Promise.all((J.pictures || []).map(photograph)),
     waiting = Promise.all([making, getting]);

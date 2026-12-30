@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-wall",
+  "geometry": {"type": "Point", "coordinates": [-2.75602939, 52.70533962]},
+  "properties": {
+    "name": "Garden wall and water pump",
+    "osm": "w1374686288",
+    "barrier": "wall",
+    "ele": 61.08,
+    "how": "The wall, its door and the roof behind follow [the view from the house's end](commons-157842246) and [from further off](commons-110249734), and the pump follows [a close photograph](commons-170383384). Sizes are judged from these, and the stones are not copied one for one.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged by eye"},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The back of the wall and most of the lean-to behind it are a guess"}
+    },
+    "group": "Buildings",
+    "description": "A rough red sandstone wall runs from the tower to the house next door, with a plank door near its far end. A black cast iron water pump with a white lion's mask stands against it.",
+    "view": {"center": [-2.75602669, 52.70534283], "zoom": 20.6, "pitch": 70, "bearing": 172},
+    "photos": ["commons-157842246", "commons-110249734", "commons-170383384", "commons-105400148"]
+  },
+  "model": {"file": "garden-wall.scad", "turn": 62.23}
+}

@@ -1,44 +1,13 @@
 // Every place, as dots on the map, and the panel that lists them at /places. main.js has the map, and opens a place on it.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
-import { addStreets, addStreetNames } from './streets.js';
+import { KINDS, kindOf } from './kinds.js';
+import { addStreets, addStreetNames, goAt } from './streets.js';
 
 export const EVERY = '/places';
 const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
-// What a place without a model is, as a small drawing in a box of 24, for the first of its tags that has one.
-const KINDS = [
-  ['church', 'M11 2h2v2h2v2h-2v2l6 5v9h-5v-5h-4v5H5v-9l6-5V6H9V4h2z', 'church', 'abbey or priory', 'holy well', 'round tower'],
-  [
-    'castle',
-    'M4 4h3v2h3V4h4v2h3V4h3v7l-2 1v9h-4v-5a2 2 0 0 0-4 0v5H6v-9l-2-1z',
-    ...['castle', 'fort', 'tower house', 'town walls', 'gatehouse'],
-  ],
-  ['column', 'M12 3 3 8v2h18V8zM5 11h3v7H5zM10.5 11h3v7h-3zM16 11h3v7h-3zM3 19h18v2H3z', 'roman site'],
-  [
-    'stones',
-    'M3 5h18v4h-3v12h-4V9h-4v12H6V9H3z',
-    ...['prehistoric site', 'standing stones', 'carved stone', 'hillfort', 'burial site', 'souterrain'],
-  ],
-  [
-    'house',
-    'M12 3 2.5 11H5v10h5v-6h4v6h5V11h2.5L18 7.2V4h-2.5v1.9z',
-    ...['palace', 'country house', 'historic house', 'public building', 'pub or inn', 'farmhouse'],
-  ],
-  [
-    'tree',
-    'M12 2a6 6 0 0 0-5.5 8.4A4.5 4.5 0 0 0 8 19h3v3h2v-3h3a4.5 4.5 0 0 0 1.5-8.6A6 6 0 0 0 12 2z',
-    ...['garden', 'parkland', 'woodland'],
-  ],
-  [
-    'hill',
-    'M2 20 9 7l4 7 2-3.5L22 20z',
-    ...['hill or mountain', 'coast', 'river or lake', 'island', 'waterfall or gorge', 'nature', 'chalk figure', 'valley'],
-  ],
-];
-const KIND = Object.fromEntries(KINDS.flatMap(([kind, , ...tags]) => tags.map((tag) => [tag, kind])));
-const kindOf = (tags = []) => KIND[tags.find((tag) => KIND[tag])] || 'column';
 const DOTS = ['modelled', 'pictures', 'modelled-names', 'kinds', 'near-kinds', 'names', 'dots']; // what can be tapped, the first ones first
 const NEAR = 9; // the zoom from which places that are drawn in another's model show by themselves
-let around = []; // what shows where nothing has been modelled, and how far in each of them ever does
+let around = []; // what shows where nothing has been modelled
 // The country's own towns and roads, because the map has no ground for the others.
 const HERE = {
   type: 'Polygon',
@@ -91,7 +60,7 @@ export function addPlaces(to, opens, pad) {
   });
   const byZoom = (...stops) => ['interpolate', ['linear'], ['zoom'], ...stops];
   const modelled = ['get', 'modelled'];
-  for (const [name, path] of KINDS) map.addImage(name, badge(path), { pixelRatio: SHARP });
+  for (const [name, ...look] of KINDS) map.addImage(name, badge(...look), { pixelRatio: SHARP });
   map.addSource('around', { type: 'vector', url: 'https://maptiles.opencommons.uk/planet' });
   map.addSource('places', { type: 'geojson', data: chosen() });
   const streets = [...addStreets(map, HERE, 'former-fill'), ...addStreetNames(map, HERE)];
@@ -153,7 +122,7 @@ export function addPlaces(to, opens, pad) {
   Object.assign(names.layout, {
     'text-field': ['get', 'name'],
     'text-variable-anchor': ['top', 'left', 'right', 'bottom'],
-    'text-radial-offset': 1.15,
+    'text-radial-offset': 1.3,
     'text-justify': 'auto',
   });
   map.addLayer({ ...names, id: 'names', source: 'places', minzoom: NEAR, filter: ['!', modelled] });
@@ -205,11 +174,7 @@ export function addPlaces(to, opens, pad) {
       'symbol-sort-key': wholeFirst,
     },
   });
-  around = [...streets, 'villages', 'towns', 'keep-off', ...DOTS].map((id) => [
-    id,
-    map.getLayer(id).minzoom ?? 0,
-    map.getLayer(id).maxzoom ?? 24,
-  ]);
+  around = [...streets, 'villages', 'towns', 'keep-off', ...DOTS];
   let over = false;
   map.on('mousemove', (e) => {
     const now = !!under(e.point);
@@ -233,13 +198,14 @@ const disc = (g, middle, radius, colour) => {
   g.arc(middle, middle, radius, 0, FULL);
   g.fill();
 };
-function badge(path) {
-  const g = drawing(24);
-  disc(g, 12, 12, 'rgba(0,0,0,0.45)');
-  disc(g, 12, 11, PALE);
+function badge(colour, box, path) {
+  const g = drawing(26);
+  disc(g, 13, 13, 'rgba(0,0,0,0.45)');
+  disc(g, 13, 12, PALE);
+  disc(g, 13, 10.8, colour);
   g.translate(5, 5);
-  g.scale(14 / 24, 14 / 24);
-  g.fillStyle = '#1b3a57';
+  g.scale(16 / box, 16 / box);
+  g.fillStyle = '#fff';
   g.fill(new Path2D(path));
   return finished(g);
 }
@@ -262,7 +228,7 @@ async function picture(place) {
 // Which zooms the dots, roads and names of towns show at: all of them, or only from further out than a place that is open.
 export function showUpTo(zoom = 24) {
   top = zoom;
-  for (const [id, least, most] of around) map.setLayerZoomRange(id, least, Math.min(most, zoom));
+  goAt(map, around, zoom);
 }
 
 export function loadPlaces() {

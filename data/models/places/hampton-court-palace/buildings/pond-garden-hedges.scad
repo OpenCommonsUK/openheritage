@@ -37,11 +37,13 @@ SMALL = [[-17.1, -4.9], [-6.9, 17.9]];                // the middle of the yew h
 FLOOR = -1;
 BED = [[-2.88, -2.47], [-1.58, -2.47], [-1.01, -1.80], [1.01, -1.80], [1.58, -2.47], [2.88, -2.47], [2.88, -1.14], [2.30, 0.00], [2.88, 1.14], [2.88, 2.47], [1.58, 2.47], [1.01, 1.80], [-1.01, 1.80], [-1.58, 2.47], [-2.88, 2.47], [-2.88, 1.14], [-2.30, 0.00], [-2.88, -1.14]];
 LILIES = [-12.2, 7.1];
-material("hedge") {
+material("yew-hedge") {
   translate([0, 0, FLOOR - 0.3]) linear_extrude(1.5) difference() {
     translate(SMALL[0] - [0.45, 0.45]) square(SMALL[1] - SMALL[0] + [0.9, 0.9]);
     translate(SMALL[0] + [0.45, 0.45]) square(SMALL[1] - SMALL[0] - [0.9, 0.9]);
   }
+}
+material("box-hedge") {
   for (x = [-15.7, -8.3], y = [[-3.9, 5.6], [7.6, 16.9]]) box([x - 0.35, y[0], FLOOR - 0.2], [x + 0.35, y[1], FLOOR + 0.42]);
   for (y = [-0.2, 13.4]) translate([-12, y, FLOOR - 0.2]) linear_extrude(0.55) difference() {
     offset(delta = 0.35) polygon(BED);
@@ -76,12 +78,12 @@ for (h = HEDGES) translate([0, 0, h[3]]) material("hedge") hull() for (p = [h[0]
   translate([p[0], p[1], -0.4]) rotate(22.5) cylinder(d = HEDGE, h = h[2] + 0.25, $fn = 8);
   translate([p[0], p[1], -0.4]) rotate(22.5) cylinder(d = HEDGE - 0.25, h = h[2] + 0.4, $fn = 8);
 }
-for (y = BLOCKS) translate([y[0], y[1], y[3]]) material("hedge") rotate(45)
+for (y = BLOCKS) translate([y[0], y[1], y[3]]) material("yew-hedge") rotate(45)
   turned([[0, -0.3], [1.2, -0.3], [1.2, 0.05], [0.62, y[2]], [0, y[2]]], 4);
 // Pale flags down the middle, laid with wide joints
 material("paving") for (f = FLAGS) let (n = max(1, round((f[0] - f[1]) / 0.75))) for (i = [0 : n - 1], s = [-1, 1]) let (y = f[0] - (i + 0.5) * (f[0] - f[1]) / n, z = f[2] + (f[3] - f[2]) * (i + 0.5) / n, w = 0.72 + 0.12 * sin(i * 77 + s * 40))
   box([PATH + (s < 0 ? -0.92 : -0.92 + w + 0.06), y - 0.34, z - 0.5], [PATH + (s < 0 ? -0.92 + w : 0.92), y + 0.34, z + 0.07]);
-for (t = TIERS) translate(t) material("hedge")
+for (t = TIERS) translate(t) material("yew-hedge")
   turned([[0, -0.2], [0.75, -0.2], [0.85, 0.12], [0.8, 0.4], [0.6, 0.44], [0.62, 0.7], [0.45, 0.84], [0, 0.88]], 12);
 
 // The pool, with a mossy fountain in the middle
@@ -104,7 +106,7 @@ for (p = POTS) translate(p) {
 
 // The arbour of clipped yew, with a lead Venus looking down the garden
 translate([13.5, -20.4, -0.6]) {
-  material("hedge") difference() {
+  material("yew-hedge") difference() {
     translate([-1.6, -1.2, -0.3]) cube([3.2, 2.6, 2.7]);
     translate([-0.9, -0.7, 0]) cube([1.8, 3, 1.95]);
   }

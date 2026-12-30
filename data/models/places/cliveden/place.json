@@ -79,5 +79,5 @@
     "feathers-pub",
     "lord-bostons-folly"
   ],
-  "planting": [{"osm": ["w223169167"], "within": 5, "plant": "yew", "taller_than": 3}]
+  "planting": [{"osm": ["w845366828"], "plant": "holm-oak", "taller_than": 4}, {"osm": ["w223169167"], "within": 5, "plant": "yew", "taller_than": 3}]
 }

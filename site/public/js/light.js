@@ -11,6 +11,7 @@ export const U = {
   uSunCol: { value: new THREE.Color(1.12, 1.05, 0.94) },
   uSky: { value: new THREE.Color(0.5, 0.56, 0.64) },
   uTime: { value: 0 },
+  uWater: { value: 1 }, // how solid lakes, rivers and the sea are, because the map has its own from far off
 };
 export const GLSL = `
 uniform vec3 uSun,uEye,uHaze,uSunCol,uSky; uniform float uHazeD;
