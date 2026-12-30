@@ -207,11 +207,11 @@ def test_the_list_links_only_to_places_on_the_map():
 
 
 def test_the_area_of_a_model_is_in_square_metres(files):
-    assert files["place.json"]["area"] == {"model": 5600 * 6000}  # Clumber Park's `extent`, from side to side and top to bottom
-    made = json.loads(d.every_place({"clumber-park"}))
-    assert {f["id"]: f["properties"]["area"] for f in made["features"] if "model" in f["properties"].get("area", {})} == {
-        "clumber-park": {"model": 5600 * 6000}
-    }
+    size = 5600 * 6000  # Clumber Park's `extent`, from side to side and top to bottom
+    assert files["place.json"]["area"]["model"] == size
+    listed = json.loads(d.every_place({"clumber-park"}))["features"]
+    areas = {f["id"]: f["properties"].get("area", {}) for f in listed}
+    assert {slug: area["model"] for slug, area in areas.items() if "model" in area} == {"clumber-park": size}
 
 
 def test_the_area_of_a_model_goes_beside_that_of_the_building():

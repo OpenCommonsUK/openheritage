@@ -38,5 +38,6 @@ def test_grounds_ruins_and_lines_are_left_out():
 def test_ruins_and_places_whose_id_is_something_else_have_no_area():
     places = place_list()
     assert set(NOT_IT) <= set(places)
-    assert not [slug for slug in NOT_IT if "area" in places[slug]["properties"]]
-    assert not [slug for slug, f in places.items() if "area" in f["properties"] and "ruin" in f["properties"].get("tags", [])]
+    measured = {slug: f["properties"] for slug, f in places.items() if "building" in f["properties"].get("area", {})}
+    assert not set(NOT_IT) & set(measured)
+    assert not [slug for slug, facts in measured.items() if "ruin" in facts.get("tags", [])]

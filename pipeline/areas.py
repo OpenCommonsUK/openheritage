@@ -1,6 +1,7 @@
-"""Measures the ground that each place's main building covers, from its outline on OpenStreetMap.
+"""Measures how big places are: the ground that the main building covers, and the ground inside the official boundary.
 
-`python3 -m pipeline areas` writes them in data/places.geojson, as `area`. A place gets one if its id on OpenStreetMap is a
+`python3 -m pipeline areas` writes them in data/places.geojson, as `building` and `site` in `area`. The boundaries are from
+boundaries.py. Buildings are from their outlines on OpenStreetMap. A place gets one if its id on OpenStreetMap is a
 building, and nothing says that the outline is of something else. The rest are left blank, because no number is better than a
 wrong one. A castle's outline, for example, can be its walls, its ruins or its grounds, and the map doesn't say which.
 """
@@ -14,6 +15,7 @@ from pyproj import Geod
 from shapely.geometry import LineString, Polygon
 from shapely.ops import polygonize, unary_union
 
+from .boundaries import boundaries
 from .landscape.fetch import OVERPASS
 from .landscape.web import CUT_OFF, ask
 from .place import PLACE_LIST, read
@@ -60,20 +62,29 @@ NOT_IT = {  # places whose id is a building, but not the main one, or only a par
 
 
 def measure():
-    """Write the areas, and return how many there are."""
+    """Write the areas, and return how many there are of each kind."""
     listed = read(PLACE_LIST)
     ids = {f["id"]: _id(f["properties"]) for f in listed["features"] if _id(f["properties"])}
     found = _ask(set(ids.values()))
     shared = Counter(ids.values())
-    count = 0
+    official = boundaries(listed["features"])
+    count = Counter()
     for feature in listed["features"]:
         facts, name = feature["properties"], ids.get(feature["id"])
         facts.pop("area", None)
         facts.pop("area_source", None)
         doubtful = shared[name] != 1 or feature["id"] in NOT_IT or "ruin" in facts.get("tags", [])
-        if not doubtful and (size := footprint(found.get(name))):
-            facts |= {"area": {"building": size}, "area_source": {"building": SOURCE}}
-            count += 1
+        size = None if doubtful else footprint(found.get(name))
+        measured = {"building": (size, SOURCE)} if size else {}
+        if feature["id"] in official:
+            boundary, source = official[feature["id"]]
+            ground = _square_metres(boundary)
+            if ground > (size or 0):  # or it is of something smaller, such as a cellar under the building
+                measured["site"] = ground, source
+        if measured:
+            facts["area"] = {kind: number for kind, (number, _) in measured.items()}
+            facts["area_source"] = {kind: source for kind, (_, source) in measured.items()}
+            count.update(measured.keys())
     PLACE_LIST.write_text(text_of(PLACE_LIST, listed), encoding="utf-8")
     return count
 
@@ -96,7 +107,11 @@ def footprint(thing):
     else:
         outer, inner = (_filled(thing, holes) for holes in (False, True))
         shape = outer.difference(inner)
-    return round(abs(EARTH.geometry_area_perimeter(shape)[0])) or None if shape and shape.is_valid else None
+    return _square_metres(shape) or None if shape and shape.is_valid else None
+
+
+def _square_metres(shape):
+    return round(abs(EARTH.geometry_area_perimeter(shape)[0]))
 
 
 def _filled(relation, holes):

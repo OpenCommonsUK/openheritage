@@ -22,7 +22,7 @@ HELP = """commands:
   cover     take the picture of a place that the front page shows, from the map
   screenshots  take the pictures that a pull request shows: the whole place, and each building
   photos    choose photographs of a place from Wikimedia Commons, and list them in its photos.csv
-  areas     measure the main building of every place in the list, from its outline on OpenStreetMap
+  areas     measure places in the list: the main building on OpenStreetMap, and the official boundary
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   nation    paint the picture of the whole country that is under every place on the map
@@ -103,7 +103,7 @@ def main():
         "--without", nargs="+", default=[], metavar="ID", help="take these out for good, and choose others instead"
     )
 
-    commands.add_parser("areas", help="measure the main building of every place in the list, from OpenStreetMap")
+    commands.add_parser("areas", help="measure the main building and the official boundary of places in the list")
 
     given = commands.add_parser("list-photos", help="leave the pictures of data/photos.csv where publishing can get them")
     given.add_argument("folder", help="a folder that has <slug>/<id>.webp for each one")
@@ -431,7 +431,8 @@ def run_areas(options):
     from .shapes import Problem
 
     try:
-        print(f"{measure()} places have the area of their main building")
+        count = measure()
+        print(f"Measured {count['building']} main buildings and {count['site']} official boundaries")
     except Problem as problem:
         print(problem)
         return 1
