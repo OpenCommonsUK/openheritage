@@ -102,10 +102,32 @@
       "properties": {
         "name": {"type": "string", "description": "Its usual name. Ordinary buildings don't have one."},
         "full_name": {"type": "string", "description": "For walks: the name of the route on OpenStreetMap."},
-        "osm": {"$ref": "repository/common.json#/$defs/osm_ids"},
-        "openmap_local": {"$ref": "repository/common.json#/$defs/openmap_local_ids"},
-        "listing": {"$ref": "repository/common.json#/$defs/listing"},
-        "wikidata": {"$ref": "repository/common.json#/$defs/wikidata"},
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "enum": ["nhle", "hes", "cadw", "nismr", "dfc", "wikidata", "osm", "openmap_local"],
+                "description": "Whose id it is, as for a place, or openmap_local for a building's shape in Ordnance Survey's OpenMap Local, if it isn't on OpenStreetMap."
+              },
+              "id": {
+                "type": "string",
+                "description": "The id, written as a place's are, such as 1045032 for nhle or way/135475998 for osm. For openmap_local it is made from the shape's position, such as os-436777-322603."
+              },
+              "type": {"$ref": "repository/common.json#/$defs/identifier/properties/type"},
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Where to read about it. Only given if that list has an address for each entry that never changes."
+              }
+            },
+            "required": ["scheme", "id"],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "description": "Its ids in other lists: official registers first, then Wikidata, OpenStreetMap and OpenMap Local. It can have several from one list, if it is mapped as several shapes."
+        },
         "description": {"type": "string", "description": "A few sentences for visitors."},
         "start_date": {
           "$ref": "repository/common.json#/$defs/date",

@@ -104,7 +104,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
     id: chapel.id,
     properties: {
       name: facts.name,
-      listing: facts.listing,
+      identifiers: facts.identifiers,
       architect: facts.architect,
       start_date: facts.start_date,
       evidence: { heights: facts.evidence?.heights, start_date: facts.evidence?.start_date },
@@ -241,7 +241,7 @@ ${heading('schemas')}
 <p>Every JSON file links to a <a href="https://json-schema.org">JSON Schema</a> that says what each of its fields can hold. The link is in <code>$schema</code> at the top of the file, and in the <code>Link</code> header.</p>
 <p>${code('/openapi.json')} describes every address here in one file, for programs that read <a href="https://www.openapis.org">OpenAPI</a>. They can write the code to ask for the data, or let an AI agent use it.</p>
 <p>New fields may be added, and while the site is in beta, existing ones might change slightly. If a place's id changes, its old address goes on to the new one.</p>
-<p>In December 2026, <code>identifiers</code> took the place of <code>listing</code>, <code>wikidata</code> and <code>osm</code> in the facts about each place. Buildings and the spreadsheet still have all three. Organisations got <code>identifiers</code> too, in place of <code>org_ids</code>, <code>wikidata</code> and <code>records</code>.</p>
+<p>In December 2026, <code>identifiers</code> took the place of <code>listing</code>, <code>wikidata</code> and <code>osm</code> in the facts about each place, building, garden and walk, and of <code>openmap_local</code> in those about buildings. The spreadsheet still has the first three. Organisations got <code>identifiers</code> too, in place of <code>org_ids</code>, <code>wikidata</code> and <code>records</code>.</p>
 <details><summary>All ${Object.keys(SCHEMAS).length} schemas</summary>
 ${table(
   'schemas',
