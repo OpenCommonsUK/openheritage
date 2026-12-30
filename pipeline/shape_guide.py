@@ -29,10 +29,10 @@ part("lodge") {
   openings() {
     house([-4, -3], [4, 3], EAVES, 4.8, walls = "brick", roof = "slate");
     for (along = [1.6, 6.4]) stand(FRONT[0], FRONT[1]) translate([along, 0, 0.9])
-      opening("segmental", 1.1, 1.4, fill = "sash-window", ring = "ashlar", sill = "ashlar");
+      sash_window(1.1, 1.4, panes = [3, 2], sill = "ashlar", lintel = "ashlar");
     stand(FRONT[0], FRONT[1]) translate([4, 0, 0]) opening("flat", 1, 2.1, fill = "door", sides = "ashlar");
   }
-  translate([-2.5, 0, 4]) chimney([0.9, 0.7], 1.8);
+  translate([-2.5, 0, 4]) chimney_stack([0.9, 0.7], 1.8);
 }
 ```
 
@@ -44,6 +44,7 @@ Its building file says `"model": {"file": "lodge.scad", "turn": 12, "parts": [{"
 - **Say things once.** Use loops and modules for anything repeated.
 - **Make solid shapes that overlap a little.** OpenSCAD joins them and removes what is hidden inside.
 - **Start walls half a metre below zero**, so that no gap shows on sloping ground.
+- **Look for a shape here before you draw your own.** Windows, gables, dormers, porches, cornices, columns, railings and chimneys are all here, with settings for the usual kinds. Give them the sizes and materials that your photographs show, and write a module only for what is really unlike them.
 - **Keep curves simple.** 12 to 24 sides are plenty for a column. The most is 60,000 triangles for a building.
 - Text, `import()` and `surface()` don't work, because files can't read anything but this library.
 
@@ -73,10 +74,14 @@ def openscad_guide():
     """What each module in the library does, from the comment above it."""
     text = OPENSCAD
     source = SHAPE_LIBRARY.read_text(encoding="utf-8")
-    for block in re.split(r"\n\n+", source):
+    begun = False  # what comes before the first heading is about the file
+    for block in re.split(r"\n\n+", source.strip()):
         if title := re.match(r"// # (.+)$", block):
             text += f"\n## {title[1]}\n"
-        elif found := re.match(r"((?://.*\n)+)module (\w+)(\([^{]*?\)) *(?=[{\n]|\w)", block):
+            begun = True
+        elif begun and all(line.startswith("//") for line in block.splitlines()):  # about everything under the heading
+            text += "\n" + " ".join(line.removeprefix("//").strip() for line in block.splitlines()) + "\n"
+        elif found := re.match(r"((?://.*\n)+)module ([a-z]\w*)(\([^{]*?\)) *(?=[{\n]|\w)", block):
             about = " ".join(line.removeprefix("//").strip() for line in found[1].strip().splitlines())
             asks = re.sub(r"\s+", " ", found[3]).replace(" = undef", "")
             text += f"\n### {found[2]}\n\n`{found[2]}{asks}`\n\n{about}\n"

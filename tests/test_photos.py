@@ -67,6 +67,7 @@ def online(monkeypatch, tmp_path):
     monkeypatch.setattr(photos, "_get", answer)
     monkeypatch.setattr(photos, "PHOTOS", tmp_path / "photos.csv")  # none of ours, unless a test says so
     photos.PHOTOS.write_text("place,id\n", encoding="utf-8")
+    monkeypatch.setattr(photos, "_stock", lambda slug: [])
     return there
 
 
@@ -104,6 +105,20 @@ def test_those_we_have_come_first(place, online, ours):
     assert not report.problems
     photos.choose(fresh, without=["commons-101"])
     assert "commons-101" not in Place(place.folder).photos
+
+
+def test_the_set_for_agents_is_enough(place, ours, monkeypatch):
+    def refuse(*_, **__):
+        raise AssertionError("asked Wikimedia")
+
+    shown = photos.rows(photos.PHOTOS)[0]
+    stock = [shown | {"id": f"commons-{number}", "address": "https://example.org"} for number in range(103, 133)]
+    monkeypatch.setattr(photos, "_get", refuse)
+    monkeypatch.setattr(photos, "_stock", lambda slug: stock)
+    added, count, most = photos.choose(place)
+    assert (count, most) == (32, 32)
+    assert [row["id"] for row in added[:4]] == ["commons-101", "commons-102", "commons-103", "commons-104"]
+    assert photos.choose(Place(place.folder), without=["commons-104"])[1] == 31
 
 
 def test_wikimedia_is_only_asked_for_what_is_missing(place, ours, monkeypatch):

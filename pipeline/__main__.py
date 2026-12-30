@@ -27,6 +27,7 @@ HELP = """commands:
   photos    choose photographs of a place, ours first and then from Wikimedia Commons, and list them in its photos.csv
   areas     measure places in the list: the main building on OpenStreetMap, and the official boundary
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
+  for-agents   leave photographs for whoever draws a place on GitHub, or copy those in a commit to the public address
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   nation    paint the picture of the whole country that is under every place on the map
   map       show a place on the map, on this computer
@@ -125,6 +126,11 @@ def main():
     given.add_argument("places", nargs="*", help="slugs. All of them if left out")
     given.add_argument("--send", action="store_true", help="leave them on GitHub, which needs write access")
 
+    given = commands.add_parser("for-agents", help="photographs for whoever draws a place, which no page shows")
+    what = given.add_mutually_exclusive_group(required=True)
+    what.add_argument("--send", nargs=2, metavar=("FOLDER", "TABLE"), help="leave <folder>/<id> on GitHub for each line")
+    what.add_argument("--publish", metavar="COMMIT", help="copy what was left in this commit. GitHub does this")
+
     commands.add_parser("nation", help="paint the picture of the whole country that is under every place on the map")
 
     show = commands.add_parser("map", help="show a place on the map, on this computer")
@@ -219,6 +225,7 @@ def main():
         "photos": run_photos,
         "areas": run_areas,
         "list-photos": run_list_photos,
+        "for-agents": run_for_agents,
         "nation": run_nation,
         "map": run_map,
         "beside": run_beside,
@@ -500,6 +507,22 @@ def run_areas(options):
     except Problem as problem:
         print(problem)
         return 1
+
+
+def run_for_agents(options):
+    from . import for_agents
+    from .publish import HOUR, Bucket
+    from .shapes import Problem
+
+    try:
+        if options.publish:
+            print(f"{for_agents.publish(Bucket(), options.publish, HOUR)} new photographs are at the public address")
+        else:
+            folder, table = map(Path, options.send)
+            print(for_agents.send(for_agents.pack(folder, table)))
+    except Problem as problem:
+        return _say(problem)
+    return 0
 
 
 def run_list_photos(options):

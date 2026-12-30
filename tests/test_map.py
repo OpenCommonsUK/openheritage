@@ -137,8 +137,8 @@ def test_map_borrows_what_the_public_map_has(folders, monkeypatch, capsys):
 
 
 def test_landscape_holds_nothing_else(folders):
-    with pytest.raises(Problem, match="has built.json in it"):
-        serve.server("a-place", 0, pack(folders / "a.zip", "landscape/plants.json", "built.json"))
+    with pytest.raises(Problem, match="has map-model.json in it"):
+        serve.server("a-place", 0, pack(folders / "a.zip", "landscape/plants.json", "map-model.json"))
 
 
 def test_map_serves_the_site_and_the_place(folders):

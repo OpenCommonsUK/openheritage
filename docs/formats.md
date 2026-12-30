@@ -63,10 +63,23 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | `buildings.glb`, `former-buildings.glb` | The models, as glTF |
 | `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
-| `built.json` | Which triangles belong to which building, and what to say about each |
+| `map-model.json`, `map-model.bin` | The models again, as small as they go, for the map. The first has the names, what to say about each building and what the numbers mean. The second has [the triangles](#the-maps-own-copy-of-the-models) |
 | `latest.json` | Which folder holds each kind of file. On the public map it also has [a version for each, and a fingerprint of what it was made from](publishing.md) |
 | `landscape/` | The ground, trees, water and paths. Made by [`landscape`](landscape.md) |
 | `photos/` | Small copies of the photographs, made the same way |
+
+### The map's own copy of the models
+
+`map-model.bin` is only for our map, which reads it with [site/public/js/mesh.js](../site/public/js/mesh.js). Anyone else should take the `.glb` files, which hold the same shapes in a standard format. It is made from the same source files on every build, so it can change whenever the map does. A glTF file of our kind would be several times as large, because it needs a separate mesh for each material of each building.
+
+It has no header. `map-model.json` says how many `triangles` and `corners` there are. The file has, one after another:
+
+1. **Three corners for each triangle**, as 32-bit numbers. Each says how many corners back it is from the next new one, so 0 is the next new one.
+2. **Seven lists with a 16-bit number for each corner**: x, y, z, two for its place on the material's pattern, its feature (a place in `ids`) and its material (a place in `mats`, and after those in `pictures`). Each number is the difference from the one before, with 0, -1, 1, -2 and 2 written as 0, 1, 2, 3 and 4.
+
+In every list, all the lowest bytes come first, then all the next. This makes long runs of zeros, which gzip squeezes to almost nothing.
+
+`frames` has five numbers for each feature: its middle in metres from `origin`, how many steps of x, y and z there are in a metre, and how many of the pattern. A corner is kept once for all the triangles in one plane that meet there, and again for each side of a sharp edge.
 
 ## Why shapes are in OpenSCAD
 

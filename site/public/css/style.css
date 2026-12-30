@@ -523,6 +523,7 @@ figure img {
   outline-offset: -3px;
 }
 #large {
+  touch-action: pan-y pinch-zoom; /* a swipe goes to the next photo */
   max-width: none;
   padding: 0;
   border: 0;
@@ -546,6 +547,10 @@ figure img {
   min-width: 100%;
   padding: 10px 16px 14px;
 }
+#large .count {
+  float: right;
+  margin-left: 16px;
+}
 #large .close {
   position: absolute;
   right: 8px;
@@ -559,12 +564,34 @@ figure img {
   color: var(--color-text);
   box-shadow: 0 2px 10px var(--shade);
 }
-#large .close:hover {
+#large button:hover {
   background: var(--color-accent-bg);
 }
 /* Opened with a mouse or a finger, the button has the focus but needn't show it. */
-#large.pointed .close {
+#large.pointed button {
   outline: none;
+}
+/* They stay in one place, whatever the shape of the photo. */
+#large .before,
+#large .next {
+  position: fixed;
+  top: calc(50% - 22px);
+  left: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 2px 10px var(--shade);
+}
+#large .next {
+  right: 20px;
+  left: auto;
+}
+#large button[hidden] {
+  display: none;
 }
 #large svg {
   width: 16px;
