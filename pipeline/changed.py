@@ -37,7 +37,7 @@ OPENS = ("pipeline/opens.py", "pipeline/camera.py")  # what opens it to see that
 SITE_FILE = re.compile(r"[\w-]+\.(?:js|css)\b")
 PLANTS = "data/models/shared/plants"
 SAMPLE = 5  # places to open when something that every map is drawn with is different
-SHARE = 120  # seconds of work that are worth a computer of their own
+SHARE = 600  # seconds of work that are worth a computer of their own, which does four places at once
 MOST_SHARES = 10
 
 
@@ -113,7 +113,7 @@ def _model(slug):
 
 def schemas():
     """The schemas that a place's files can be checked with. Others are for what we publish, or for lists about every place."""
-    others = ("published-", *(f"{name}.schema" for name in ("contributors", "history", "organisations", "sources")))
+    others = ("published-", *(f"{name}.schema" for name in ("contributors", "history", "organisations", "places", "sources")))
     return [path for path in sorted((ROOT / "schemas").rglob("*.json")) if not path.name.startswith(others)]
 
 
@@ -213,6 +213,7 @@ def since(revision):
         "own": [slug for slug in slugs if slug in own],  # its own files are different, so its ids need looking up again
         "others": [slug for slug in slugs if slug not in own],  # something that it shares is different
         "tools": [kind for kind in WRITTEN if before["tools"].get(kind) != now["tools"][kind]],
+        "models": models,  # the others are only checked, because they would be built just as they were
         "maps": sorted(own | set(varied(places() if every else models))),
         "site": site,
     }
@@ -263,11 +264,12 @@ def _kinds(slug):
             "walks": place.settings.get("walks"),
             "gardens": files_in(place.folder / "gardens"),
             "former buildings": any(building.former for building in place.buildings),
+            "scans": any(building.scan for building in place.buildings),
             "rooms": any(building.rooms for building in place.buildings),
             "paving": any(building.lies_on_ground for building in place.buildings),
             "in a slope": any(building.holds_ground for building in place.buildings),
             "measured buildings": place.surveyed,
-            "a town": len(place.surveyed) > TOWN,
+            "a town": place.walls > TOWN,
             "wildlife": place.wildlife,
             **{name: getattr(place, name) for name in ("barriers", "furniture", "rocks", "woods")},
         }
@@ -289,10 +291,13 @@ def _git(*words):
 
 
 def seconds(slug):
-    """About how long a place takes to check and build. It goes by how much there is to draw."""
-    return (
-        5 + sum(path.stat().st_size for path in files_in(PLACES / slug) if path.suffix in (".geojson", ".scad", ".glb")) / 15_000
-    )
+    """About how long a place takes to check and build, going by how long each kind of file took in all of them.
+
+    What people drew by hand takes longest. A model from another program is large, but there is nothing to work out.
+    """
+    each = {".glb": 8, ".geojson": 170, ".scad": 170}  # seconds for a megabyte
+    files = [path for path in files_in(PLACES / slug) if path.suffix in each]
+    return 7 + sum(path.stat().st_size / 1e6 * (25 if path.name == "buildings.geojson" else each[path.suffix]) for path in files)
 
 
 def shares(slugs, most=MOST_SHARES):
