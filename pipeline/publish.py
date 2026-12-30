@@ -15,7 +15,6 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     plants.json                   the kinds of plant, with their ids in other lists
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
-    making.json                   the places that somebody is making. making.py makes it, in a workflow of its own
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
     things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
     share.json                    the pictures for links that are shared, which are place/<slug>/share.jpg and

@@ -5,7 +5,7 @@ import { REPOSITORY as GIT, SITE, about, block, escaped, layout, link } from './
 
 const guide = (path) => `${GIT}/blob/main/${path}`;
 export const GUIDE = guide('AGENTS.md'); // the one address that people give to their agents
-const day = (date) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const MAKING = `${GIT}/issues?q=is%3Aissue+state%3Aopen+label%3Amaking`; // the only list of what is being made
 const OFFERED = 10; // places to choose from, when several fit
 
 // What to paste into an agent. Every agent gets the same.
@@ -34,17 +34,11 @@ export function contribute(all, bar, url) {
 <ul class="offered">${found.slice(0, OFFERED).map(choice).join('')}</ul>`;
   else if (asked) said = '<p>No places match. Try fewer words, or part of a name.</p>';
 
-  const held = place && all.making.get(place.id);
-  if (held)
-    said += `<p>Someone is working on it already. ${link(held.issue_url, 'Offer to help')}, or choose another place.</p>`;
   // The form on GitHub, with the place filled in if one was chosen
   const form = `${GIT}/issues/new?${new URLSearchParams({
     template: 'making.yml',
-    ...(place && !held && { title: `Making ${place.name}`, place: `${SITE}/place/${place.id}` }),
+    ...(place && { title: `Making ${place.name}`, place: `${SITE}/place/${place.id}` }),
   })}`;
-  const making = [...all.making.values()].map(
-    (one) => `<li>${link(`/place/${one.id}`, one.name)} <span class="muted">since ${day(one.since)}</span> ${link(one.issue_url, 'Latest')}</li>`,
-  );
 
   const title = 'Contribute';
   const description = 'Help put the UK\'s heritage places on the map in 3D. You choose a place, and your AI agent does the drawing. All the data is openly licensed.';
@@ -100,9 +94,8 @@ ${place || !asked ? block(prompt(place), 'wrap') : '<p>Choose a place first, or 
 <li><b>Add a photograph.</b> Many faults are guesses that one good photograph would settle. Put it on ${link('https://commons.wikimedia.org/wiki/Special:UploadWizard', 'Wikimedia Commons')} and link to it from the issue.</li>
 </ul>
 
-<h2 id="making">What's being made now</h2>
-${making.length ? `<ul class="making">\n${making.join('\n')}\n</ul>` : '<p>Nothing at the moment.</p>'}
-<p>Making a place? ${link(form, 'Tell everyone on GitHub')}, so that nobody else starts the same one. Your agent can do this for you. It keeps the place for you until two weeks after your last news.</p>
+<h2 id="making">Say what you're making</h2>
+<p>See ${link(MAKING, 'what others are making now')} first. Then ${link(form, 'say on GitHub which place is yours')}, so that nobody else starts the same one. Your agent can do both for you. It keeps the place for you until two weeks after your last news.</p>
 
 <h2 id="correct">Tell us about a mistake</h2>
 <p>Fill in ${link(`${GIT}/issues/new?template=fix.yml`, 'a short form on GitHub')}, and say how you know. You can also ${link(guide('CONTRIBUTING.md#change-some-words-or-facts'), 'change the words or facts yourself')}.</p>
