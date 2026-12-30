@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "plas-fardre",
+  "geometry": {"type": "Point", "coordinates": [-3.82654668, 53.28062429]},
+  "properties": {
+    "name": "Plas Fardre",
+    "group": "Buildings",
+    "osm": "w240020715",
+    "listing": ["Cadw 3261"],
+    "building": "house",
+    "ele": 12,
+    "description": "A tall 19th-century house with three gables, painted black and white, that looks across a small garden to the castle.",
+    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The front is from [a photograph from the castle](commons-81867325) and [the list of historic buildings](cadw-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The windows at the back are a guess"}
+    },
+    "view": {"center": [-3.8266075, 53.28068], "zoom": 19.4, "pitch": 62, "bearing": -42},
+    "photos": ["commons-81867325", "commons-134384354"]
+  },
+  "model": {"file": "plas-fardre.scad", "turn": 36.8}
+}

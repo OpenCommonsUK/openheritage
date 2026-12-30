@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle-hotel",
+  "geometry": {"type": "Point", "coordinates": [-3.82900355, 53.28125458]},
+  "properties": {
+    "name": "Castle Hotel",
+    "group": "Buildings",
+    "osm": "w786029856",
+    "listing": ["Cadw 3301"],
+    "building": "hotel",
+    "start_date": "1885",
+    "architect": "Douglas & Fordham",
+    "ele": 12.5,
+    "description": "Two older houses and an inn were joined into one hotel in 1885, behind a new front of broken limestone and orange brick by John Douglas of Chester.",
+    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The front is from photographs of [its middle](commons-126605911) and [its upper end](commons-72245532).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The windows at the sides are a guess"},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]},
+      "architect": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.8289605, 53.2813361], "zoom": 19.5, "pitch": 42, "bearing": 140},
+    "photos": ["commons-126605911", "commons-72245532", "commons-140857336"]
+  },
+  "model": {"file": "castle-hotel.scad", "turn": 36.4}
+}

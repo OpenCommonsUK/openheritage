@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "plas-mawr",
+  "geometry": {"type": "Point", "coordinates": [-3.83011287, 53.28127351]},
+  "properties": {
+    "name": "Plas Mawr",
+    "group": "Buildings",
+    "osm": "w159252785;w791942895;w1069785097;w791379721;w791942892;w791942893;w791942894;w1069785107",
+    "listing": ["Cadw 3634"],
+    "wikidata": "Q7201717",
+    "building": "house",
+    "start_date": "1576/1585",
+    "ele": 17,
+    "description": "Robert Wynn, a Welsh merchant, built this great town house between 1576 and 1585. Its white walls and stepped gables hide two courtyards, and its rooms are known for their painted plaster.",
+    "how": "The walls, roofs, turrets and chimneys are measured from the [laser survey](welsh-lidar). The front on the High Street is from [a photograph](commons-149300012), and the windows round the courtyards are from [the list of historic buildings](cadw-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the windows round the courtyards are a guess"},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "view": {"center": [-3.8299907, 53.2812214], "zoom": 19, "pitch": 60, "bearing": -65},
+    "photos": ["commons-149300012", "commons-165736399", "commons-149300056"]
+  },
+  "model": {"file": "plas-mawr.scad", "turn": -45}
+}

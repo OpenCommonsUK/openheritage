@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "visitor-bridge",
+  "geometry": {"type": "Point", "coordinates": [-3.82661685, 53.28019439]},
+  "properties": {
+    "name": "Footbridge to the castle",
+    "osm": "w151089644",
+    "bridge": "yes",
+    "ele": 17.4,
+    "description": "Visitors cross Rose Hill Street on this footbridge to reach the castle.",
+    "how": "The line is from [OpenStreetMap](openstreetmap) and the height from the [laser survey](welsh-lidar). The beams are from [a photograph from Castle Square](commons-106952157).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The railing is a guess"}
+    },
+    "view": {"center": [-3.8266318, 53.2801942], "zoom": 19.5, "pitch": 65, "bearing": 150},
+    "photos": ["commons-106952157"]
+  },
+  "model": {"file": "visitor-bridge.scad", "turn": 0}
+}

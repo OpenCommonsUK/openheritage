@@ -1,0 +1,25 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "liverpool-arms",
+  "geometry": {"type": "Point", "coordinates": [-3.82814343, 53.28204899]},
+  "properties": {
+    "name": "Liverpool Arms",
+    "group": "Buildings",
+    "osm": "w151093794",
+    "listing": ["Cadw 3316"],
+    "building": "pub",
+    "ele": 5,
+    "description": "A pub on the quay that was built right through the medieval town wall, against a tower of the Lower Gate.",
+    "how": "The walls and roof are measured from the [laser survey](welsh-lidar). The windows are from photographs of [the front](commons-191811889) and [the back](commons-177963953).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.8280741, 53.282006], "zoom": 19.8, "pitch": 60, "bearing": 220},
+    "photos": ["commons-191811889", "commons-177963953"]
+  },
+  "model": {"file": "liverpool-arms.scad", "turn": 129.8}
+}

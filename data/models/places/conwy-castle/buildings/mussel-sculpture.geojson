@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "mussel-sculpture",
+  "geometry": {"type": "Point", "coordinates": [-3.82609253, 53.28098455]},
+  "properties": {
+    "name": "Mussel sculpture",
+    "group": "Buildings",
+    "osm": "n12735558855",
+    "ele": 5.2,
+    "description": "A pile of giant mussels, for the shellfish that Conwy's boats still bring in.",
+    "how": "Its place is from [OpenStreetMap](openstreetmap). The shape is from [a photograph](commons-129633655).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "guess", "note": "Worked out from the wall behind it", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-3.8260955, 53.2809845], "zoom": 21, "pitch": 70, "bearing": -140},
+    "photos": ["commons-129633655"]
+  },
+  "model": {"file": "mussel-sculpture.scad", "turn": 0}
+}

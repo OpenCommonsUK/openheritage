@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "town-hall",
+  "geometry": {"type": "Point", "coordinates": [-3.8279569, 53.28172012]},
+  "properties": {
+    "name": "Former town hall and library",
+    "group": "Buildings",
+    "osm": "w151093795",
+    "listing": ["Cadw 3253"],
+    "ele": 6,
+    "description": "Conwy built its town hall here in the late 19th century. Fire destroyed most of it, and in the 1960s it was rebuilt as a library with a block of ribbed concrete on top. Only the front on Castle Street is as it was.",
+    "how": "The walls and roofs are measured from the [laser survey](welsh-lidar). The side towards the quay is from [a photograph](commons-144188546), and the front from [the list of historic buildings](cadw-list).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sizes of the windows on Castle Street are a guess"}
+    },
+    "view": {"center": [-3.8279142, 53.2817747], "zoom": 18.9, "pitch": 62, "bearing": -60},
+    "photos": ["commons-144188546"]
+  },
+  "model": {"file": "town-hall.scad", "turn": 39.8}
+}

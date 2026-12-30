@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "aberconwy-house",
+  "geometry": {"type": "Point", "coordinates": [-3.82845887, 53.2815809]},
+  "properties": {
+    "name": "Aberconwy House",
+    "group": "Buildings",
+    "osm": "w786029839",
+    "listing": ["Cadw 3262"],
+    "wikidata": "Q13132111",
+    "building": "house",
+    "ele": 7.8,
+    "description": "A merchant's house from the 14th century, and the only one of its age left in the town. The two lower floors are stone, and the timbered floor above stands out over the street.",
+    "how": "The walls and roof are measured from the [laser survey](welsh-lidar). The doors, windows and timbers are from photographs of [the front](commons-130779787) and [the steps](commons-72937633).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The back is plain, because no photograph shows it"}
+    },
+    "view": {"center": [-3.8284916, 53.281595], "zoom": 20.1, "pitch": 50, "bearing": 225},
+    "photos": ["commons-130779787", "commons-72937633"]
+  },
+  "model": {"file": "aberconwy-house.scad", "turn": 129}
+}

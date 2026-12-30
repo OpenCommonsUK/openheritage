@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "railway-wall",
+  "geometry": {"type": "Point", "coordinates": [-3.82569335, 53.27964217]},
+  "properties": {
+    "name": "Railway wall below the castle",
+    "ele": 7,
+    "description": "A long wall of dark stone that holds the railway up above the shore.",
+    "how": "The wall and its two round turrets are measured from the [laser survey](welsh-lidar), and are in [a photograph from the air](commons-122537521).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-122537521"]
+  },
+  "model": {"file": "railway-wall.scad", "turn": 0, "holds_ground": true}
+}
