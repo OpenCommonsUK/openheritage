@@ -11,7 +11,7 @@ Adding a field that can be left out doesn't break anything, so it needs none of 
 """
 
 from . import schema
-from .identifiers import from_tags
+from .identifiers import from_tags, gathered
 from .place import (
     DATA,
     HISTORY,
@@ -68,15 +68,6 @@ def places_2_to_3(value):
 
     England's numbers don't say what kind of entry they are, so this leaves `type` out of them.
     """
-
-    def gathered(facts):
-        kept, ids = {}, from_tags(facts)
-        for key, text in facts.items():
-            if key not in ("listing", "wikidata", "osm"):
-                kept[key] = text
-            elif ids:
-                kept["identifiers"] = ids
-        return kept
 
     return {**value, "features": [{**f, "properties": gathered(f["properties"])} for f in value["features"]]}
 

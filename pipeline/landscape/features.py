@@ -326,6 +326,20 @@ def _title(name):
 # ---------- water
 
 
+def _dry(job, ground):
+    """Where the map keeps the sea off land that is lower than it, as one point in each hollow, in metres from the origin."""
+    points = job.grid.to_grid(job.settings["dry"])
+    low, _ = ndimage.label(ground < job.settings["sea"])
+    size = (job.extent[2] - job.extent[0]) / ground.shape[1]
+    for name, (x, y) in zip(job.settings["dry"], points):
+        hollow = low[int((job.extent[3] - y) / size), int((x - job.extent[0]) / size)]
+        if not hollow:
+            raise SystemExit(f"`dry` in place.json: the ground at {name} is not lower than the sea")
+        if any((edge == hollow).any() for edge in (low[0], low[-1], low[:, 0], low[:, -1])):
+            raise SystemExit(f"`dry` in place.json: the low ground at {name} goes on to the edge of the place, so it may be the sea")
+    return np.round(points - job.origin, 1).tolist()
+
+
 def _water(job, osm, ground):
     """Lakes and rivers as sheets of triangles, at the heights that the laser found them, and how high the sea is.
 
@@ -334,6 +348,8 @@ def _water(job, osm, ground):
     laser found the tide at two heights.
     """
     sea = {"sea": job.settings["sea"]} if "sea" in job.settings else {}
+    if "dry" in job.settings:
+        sea["dry"] = _dry(job, ground)
     water = osm.water_levels(job.settings, job.extent) if "water" in job.settings else []
     quays = unary_union(osm.drawn_water(job.settings, job.extent, quays=True)) if water else None
     if not water:

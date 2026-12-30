@@ -5,6 +5,7 @@ import json
 
 import numpy as np
 import pytest
+from pipeline.identifiers import FIELDS
 
 from pipeline import downloads as d
 from pipeline import schema
@@ -100,11 +101,22 @@ def test_walks_come_out_where_they_were_drawn(place, tmp_path):
 
 def test_no_building_is_listed_twice_or_left_out(place, files):
     listed = files["buildings.geojson"]["features"]
-    ids = [osm for f in listed for osm in f["properties"].get("osm", "").split(";") if osm]
+    entries = [entry for f in listed for entry in f["properties"].get("identifiers", [])]
+    ids = [each["id"][0] + each["id"].partition("/")[2] for each in entries if each["scheme"] == "osm"]
     assert len({f["id"] for f in listed}) == len(listed)
     assert set(place.measured) <= set(ids)
     surveyed = [f["id"] for f in listed if f["id"] in place.measured]
     assert not set(surveyed) & {osm for b in place.buildings for osm in b.osm}
+
+
+def test_everything_has_its_ids_in_one_list(files):
+    for name, file in files.items():
+        for feature in file.get("features", [file] if name.startswith("thing/") else []):
+            facts = feature["properties"]
+            for each in (facts, *facts.get("parts", [])):
+                assert not {*FIELDS} & {*each, *each.get("evidence", {})}, (name, feature["id"])
+    chapel = files["thing/chapel.json"]["properties"]["identifiers"]
+    assert {"scheme": "osm", "id": "way/135475998", "url": "https://www.openstreetmap.org/way/135475998"} in chapel
 
 
 def test_buildings_that_have_gone_are_kept_apart(files):
