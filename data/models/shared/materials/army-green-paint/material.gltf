@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "army-green-paint",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0343, 0.0452, 0.0273, 1], "metallicFactor": 0, "roughnessFactor": 0.5},
+      "extras": {"description": "The dark brownish green paint of army guns and vehicles"}
+    }
+  ]
+}

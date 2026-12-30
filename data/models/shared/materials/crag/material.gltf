@@ -1,0 +1,14 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "crag",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.0497, 0.0395, 0.0296, 1], "metallicFactor": 0, "roughnessFactor": 0.95},
+      "extras": {
+        "description": "Dark volcanic rock, broken into slanting shards, with weeds in the cracks, as at Edinburgh Castle",
+        "paint": "crag",
+        "metres_per_repeat": [6, 6]
+      }
+    }
+  ]
+}
