@@ -46,4 +46,4 @@ export const alone = (home, place, { name, description }) =>
 // The same for something that is a place in the list itself. `facts` are what the list says about it, from pages.js.
 export const itself = (home, place, { description }, { name, names, facts }) =>
   `<a class="back" href="${home}">Back to ${escaped(place)}</a><div class="in"><h1>${escaped(name)}</h1>` +
-  `${names && `<p class="names">${names}</p>`}<p class="part-of">Part of the ${link(home, place)} map.</p><p>${escaped(description)}</p>${facts}</div>`;
+  `${names && `<p class="names">${names}</p>`}<p class="part-of">Part of ${link(home, place)}</p><p>${escaped(description)}</p>${facts}</div>`;

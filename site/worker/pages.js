@@ -2,7 +2,7 @@
 import { licence } from '../public/js/credits.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
-import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, written } from './list.js';
+import { PAGE, byName, idFrom, inNation, listed, lookedAfterBy, near, otherNames, slugOf, tagged, wholes, written } from './list.js';
 import { LOGOS } from './logos.js';
 import { search } from './search.js';
 import { cropped } from './small-map.js';
@@ -55,12 +55,14 @@ const row = (place, picture, without, aged, miles) => {
     !['organisation', 'both'].includes(without) && place.operator.join(', '),
   ];
   return `<li>${picture}
-  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said)}<p>${escaped(place.description)}</p></div>
+  <div><b>${placeLink(place)}</b>${place.modelled && without !== '3d' ? ` ${BADGE}` : ''}${names && `<p class="muted">${names}</p>`}${underName(said, partOf(place))}<p>${escaped(place.description)}</p></div>
 </li>`;
 };
-// What is said of each place in a list, on one line under its name.
-const underName = (said) => {
-  const spans = said.filter(Boolean).map((one) => `<span>${escaped(one)}</span>`);
+// Said wherever a place is in a list, with a link to the bigger one.
+const partOf = (place) => (wholes.has(place) ? `Part of ${placeLink(wholes.get(place))}` : '');
+// What is said of each place in a list, on one line under its name. `last` is HTML already.
+const underName = (said, last) => {
+  const spans = [...said.filter(Boolean).map(escaped), last].filter(Boolean).map((one) => `<span>${one}</span>`);
   return spans.length ? `<p class="muted said">${spans.join('')}</p>` : '';
 };
 const far = (miles) => (miles < 0.1 ? 'Here' : `${miles < 9.95 ? miles.toFixed(1) : Math.round(miles)} ${miles.toFixed(1) === '1.0' ? 'mile' : 'miles'}`);
@@ -103,7 +105,7 @@ const models = (places, pictures) => `<ul class="modelled">
       .map(
         (p) => `<li>
       ${pictures.has(p.id) ? `<a href="${placeUrl(p)}" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" /></a>` : ''}
-      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.</p></div>
+      <div><b>${placeLink(p)}</b><p>${escaped(p.description)}</p><p class="muted">${escaped([p.council, p.country].filter(Boolean).join(', '))}. ${escaped(p.operator.join(', '))}.${wholes.has(p) ? ` ${partOf(p)}.` : ''}</p></div>
     </li>`,
       )
       .join('\n    ')}
@@ -644,6 +646,10 @@ export function map(all, url, pictures) {
     pictures.has(p.id)
       ? `<img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" />`
       : '<span class="no">3D</span>';
+  const inWhole = (p) => {
+    const whole = wholes.get(p); // beside the link to the place, because a link can't be inside another
+    return whole ? `<p class="whole">Part of <a href="${placeUrl(whole)}" data-whole="${whole.id}">${escaped(whole.name)}</a></p>` : '';
+  };
   const main = `<div class="about">
 <h1 tabindex="-1">Places</h1>
 ${searchBox('Search places')}
@@ -656,7 +662,7 @@ ${menu('organisation', 'All organisations', [...all.organisations].sort((a, b) =
 <section id="in3d"${modelled.length ? '' : ' hidden'}>
 <h2>Places in 3D</h2>
 <ul>
-${modelled.map((p) => `<li><a class="row" href="${placeUrl(p)}" data-place="${p.id}">${thumbnail(p)}<span><b>${escaped(p.name)}</b><small>${escaped([p.council, p.country].filter(Boolean).join(', '))}</small></span></a></li>`).join('\n')}
+${modelled.map((p) => `<li><a class="row" href="${placeUrl(p)}" data-place="${p.id}">${thumbnail(p)}<span><b>${escaped(p.name)}</b><small>${escaped([p.council, p.country].filter(Boolean).join(', '))}</small></span></a>${inWhole(p)}</li>`).join('\n')}
 </ul>
 </section>
 <noscript><p>The map needs JavaScript. The <a href="/">front page</a> has the same places as lists.</p></noscript>`;

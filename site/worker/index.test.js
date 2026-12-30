@@ -735,7 +735,7 @@ test('a place that is drawn in the model of another opens there, at its own addr
   assert.match(text, /^title Abbey Mill - OpenHeritage$/m);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/c-place"/);
   assert.match(text, /href="\/place\/c-place.json" title="JSON"/);
-  assert.match(text, /^#detail .*Back to A Place.*<h1>Abbey Mill<\/h1>.*Part of the <a href="\/place\/a-place">A Place<\/a> map\..*b-trust/m);
+  assert.match(text, /^#detail .*Back to A Place.*<h1>Abbey Mill<\/h1>.*Part of <a href="\/place\/a-place">A Place<\/a><\/p>.*b-trust/m);
   assert.doesNotMatch(text, /openheritage.uk\/place\/a-place\/the-barn"/);
 
   // there is one page about it, and links go straight to it
@@ -754,6 +754,15 @@ test('a place that is drawn in the model of another opens there, at its own addr
   assert.deepEqual([ids(results), ids(things ?? [])], [['c-place'], []]);
   assert.deepEqual([results[0].has_model, results[0].model_in.place], [true, 'a-place']);
   assert.match(await (await ask('/places.csv', files)).text(), /^c-place,.*,yes,a-place,/m);
+
+  // every list says which place it is part of, and links to that
+  for (const [path, end] of [['/', '\\.'], ['/search?q=mill', ''], ['/nation/northern-ireland', '']])
+    assert.match(
+      await (await ask(path, files)).text(),
+      new RegExp(`Abbey Mill.*Part of <a href="/place/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;</a>${end}`),
+      path,
+    );
+  assert.match(await (await ask('/places', files)).text(), /Part of <a href="\/place\/a-place" data-whole="a-place">/);
 
   // until the model it is in has been published, it has a page like any other place
   forget();

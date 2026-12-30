@@ -1549,8 +1549,8 @@ function open(q, move = true, replace = false) {
   if (replace !== null) visit(q, title, replace);
   if (q.key !== false) inn.querySelector('h1')?.focus({ preventScroll: true });
 }
-// For what is a place in the list itself: whose map it is on, and what the list says about it. site/worker/inside.js does the same.
-const partOf = () => el('p', { className: 'part-of' }, 'Part of the ', el('a', { href: withOptions(HOME), 'data-path': HOME, textContent: D.name, onclick: closes }), ' map.');
+// For what is a place in the list itself: which place it is part of, and what the list says about it. site/worker/inside.js does the same.
+const partOf = () => el('p', { className: 'part-of' }, 'Part of ', el('a', { href: withOptions(HOME), 'data-path': HOME, textContent: D.name, onclick: closes }));
 const listed = new Map(); // the file of each such place, once it has been asked for
 function listFacts(id) {
   const box = el('div');
