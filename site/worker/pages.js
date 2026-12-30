@@ -17,7 +17,7 @@ const capital = (text) => text.replace(/^./, (c) => c.toUpperCase());
 export const tagLinks = (tags) => tags.map((tag) => link(`/tag/${tagId(tag)}`, tagName(tag))).join(', ');
 const icon = (id) =>
   LOGOS.has(id) ? `<img class="site-icon" src="/img/logos/${id}.svg" alt="" width="20" height="20" loading="lazy" />` : '';
-const FEW = 5; // places that an organisation needs before the front page and the nations' pages name it
+const FEW = 5; // places that an organisation needs before the nations' pages name it
 const BADGE = '<span class="badge">3D model</span>';
 const TITLE = 'OpenHeritage - UK heritage places in 3D'; // of the front page
 const UK = ['england', 'scotland', 'wales', 'northern-ireland'];
@@ -90,6 +90,7 @@ const models = (places, pictures) => `<ul class="modelled">
       .join('\n    ')}
   </ul>`;
 
+const TOP_ORGANISATIONS = 8; // on the front page, in two columns
 const TOP_TAGS = 15; // on the front page
 const mostUsed = (tags) => [...tags].sort((a, b) => b.places - a.places);
 
@@ -117,7 +118,7 @@ export function home(all, bar, picked, pictures) {
   const shown = nations.filter((n) => UK.includes(n.id)),
     others = nations.filter((n) => !UK.includes(n.id));
   const common = mostUsed(all.tags).slice(0, TOP_TAGS);
-  const larger = organisations.filter((o) => o.places >= FEW);
+  const larger = organisations.slice(0, TOP_ORGANISATIONS); // they are in order of how many places they have
   const main = `<div class="index-layout">
 <div>
   <p class="lede">The UK's castles, historic houses, gardens and coast, modelled publicly and reusably in 3D.</p>
@@ -127,7 +128,7 @@ export function home(all, bar, picked, pictures) {
     ${shown.map((n) => `<li><a href="/nation/${n.id}">${escaped(n.name)}</a><span class="muted">${many(n.places)}</span></li>`).join('\n    ')}
   </ul>
   ${others.length ? `<p class="muted">Also ${others.map((n) => link(`/nation/${n.id}`, n.name)).join(' and ')}.</p>` : ''}
-  ${larger.length < organisations.length ? headed('Organisations', '/organisations', organisations.length, 'organisations') : '<h2>Organisations</h2>'}
+  ${headed('Organisations', '/organisations', organisations.length, 'organisations')}
   <ul class="organisations">
     ${bodies(larger)}
   </ul>
@@ -489,6 +490,12 @@ const mapOf = ({ name, at: [longitude, latitude], location_accuracy }) => {
 </div>`;
 };
 
+// `held` says who is making it, if anybody is. What they wrote isn't shown, because anybody can open an issue.
+const modelSoon = (place, held) =>
+  held
+    ? `Someone is making a 3D model of this place. ${link(held.issue_url, 'See the latest')}`
+    : `This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a>`;
+
 // What the list says about a place, as pairs of what it is and the HTML for it.
 function known(all, place) {
   const organisations = place.organisations.map((id) => all.organisations.find((o) => o.id === id)).filter(Boolean);
@@ -534,7 +541,7 @@ export function facts(all, bar, place, files = '') {
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
 ${gallery(place, files)}
-<p>This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
+<p>${modelSoon(place, all.making.get(place.id))} or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
 <div class="facts-and-map">
 <dl class="facts">
   ${factList(known(all, place))}

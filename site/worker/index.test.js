@@ -134,13 +134,15 @@ test('the front page has a search and lists the nations, organisations and place
   assert.equal((await ask('/')).status, 404); // nothing has been published
 });
 
-test('the front page names the organisations with several places, and the rest are on a page of their own', async () => {
+test('the front page names the eight organisations with the most places, and the rest are on a page of their own', async () => {
   const more = structuredClone(listed);
   Object.assign(more['organisations.json'].organisations[0], { places: 5, type: 'charity' });
   Object.assign(more['organisations.json'].organisations[1], { places: 1, type: 'council' });
+  for (let n = 1; n <= 7; n++) more['organisations.json'].organisations.push({ id: `trust-${n}`, name: `Trust ${n}`, places: 2, type: 'charity' });
   const text = async (path) => (await ask(path, more)).text();
   const front = await text('/');
   assert.match(front, /<a href="\/organisation\/a-trust">A Trust<\/a><span class="muted">5</);
+  assert.equal(front.match(/<li><a href="\/organisation\//g).length, 8);
   assert.doesNotMatch(front, /\/organisation\/b-trust/);
   const all = await text('/organisations');
   assert.match(all, /<h2>Charities<\/h2>[^]*A Trust[^]*<h2>Councils<\/h2>[^]*B Trust/);
@@ -1056,6 +1058,26 @@ test('the options in the address of a map make no difference to its page', async
   );
   assert.match(plain, /<link rel="canonical" href="https:\/\/openheritage\.uk\/place\/a-place\/the-barn" \/>/);
   assert.equal(winter, plain);
+});
+
+test('a place that somebody is making says so, with a link and nothing from the issue itself', async () => {
+  const one = (id, name) => ({ id, name, issue: 7, issue_url: 'https://github.example/7', since: '2026-12-03' });
+  const files = (...making) => ({ ...listed, 'making.json': { making } });
+  const text = async (path, from) => (forget(), (await ask(path, from)).text());
+  const making = files(one('b-place', 'Bryn Castle'), one('gone', 'Gone'));
+  const page = await text('/place/b-place', making);
+  assert.match(page, /Someone is making a 3D model of this place\. <a href="https:\/\/github\.example\/7">/);
+  assert.doesNotMatch(page, /Make one/);
+  assert.match(await text('/place/c-place', making), /doesn't have a 3D model yet\. <a href="\/contribute\?place=c-place">Make one</);
+  const contribute = await text('/contribute', making);
+  assert.match(contribute, /<a href="\/place\/b-place">Bryn Castle<\/a> <span class="muted">since 3 December<\/span>/);
+  assert.doesNotMatch(contribute, /Gone/);
+  assert.match(await text('/contribute?place=b-place', making), /Someone is working on it already/);
+  assert.match(await text('/contribute', listed), /Nothing at the moment/); // and so it is before the list has been sent
+  assert.match(await text('/contribute?place=b-place', listed), /template=making\.yml&#38;title=Making\+Bryn\+Castle&#38;place=https/);
+  const json = await ask('/making.json', making);
+  assert.equal(json.headers.get('cache-control'), 'public, max-age=300');
+  assert.match(json.headers.get('link'), /schema\/making\.json/);
 });
 
 test('the page about contributing gives an agent one link, and the place that was chosen', async () => {

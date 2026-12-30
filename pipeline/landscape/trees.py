@@ -22,6 +22,7 @@ OVER = 5  # metres that a crown can hang over a road from beside it
 CROWN = 6  # metres round a tree on OpenStreetMap that its crown is taken to reach at least
 SHRUB = 4  # metres. Shorter than this is a shrub
 CLIFF, SHEER = 4, 6  # metres. Ground that climbs more than this in 2 metres is the face of a cliff, and too steep for any tree
+WIDEST = 14  # metres from its trunk to the edge of its crown. Old oaks in a park reach about this far
 SLIM = 0.27  # of its height: how far a birch reaches from its trunk. A birch that stands alone doesn't grow broad
 # How close together trees can stand: (from this height, to this height), in metres.
 BANDS = ((SHORTEST, 6), (6, 12), (12, 20), (20, 60))
@@ -272,10 +273,10 @@ def _tops(canopy):
 def _spread(canopy, row, column, height):
     """Each bit of canopy belongs to the nearest treetop. The radius is that of a circle with the same area."""
     leaves = np.argwhere(canopy > 1.8)
-    far, nearest = cKDTree(np.c_[row, column]).query(leaves, distance_upper_bound=9, workers=-1)
+    far, nearest = cKDTree(np.c_[row, column]).query(leaves, distance_upper_bound=WIDEST + 1, workers=-1)
     leaves, nearest = leaves[np.isfinite(far)], nearest[np.isfinite(far)]
     crown = canopy[leaves[:, 0], leaves[:, 1]] > height[nearest] * 0.35  # not the bushes underneath
-    return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, 8.5)
+    return np.sqrt(np.bincount(nearest[crown], minlength=len(row)) / np.pi).clip(0.8, WIDEST)
 
 
 def pick(rule, grid, trunks, number, kind, known):

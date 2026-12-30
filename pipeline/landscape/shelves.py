@@ -31,6 +31,9 @@ UNDER = 0.5  # metres under the sea that the ground beyond the coast is at least
 STEEPEST = 1 / 50  # how much a railway falls for each metre along it, on the banks at the ends of a bridge
 REACH = 400  # metres from a bridge that its banks can go on
 UP, DOWN = 1.0, 0.7  # metres that a cutting rises, and a bank falls, for each metre out
+LOW_COAST, CLIFF_IN = 6, 10  # metres above the sea where a coast begins to be a cliff, and over how many more it becomes one
+SHORE_KEPT = 30  # metres round a beach, a slipway or a pier in which the land still slopes down to it
+FACE = 6  # metres from the coast to the top of a cliff
 
 
 def shelved(ground, gaps, osm, box, size, bridges=(), sea=None):
@@ -147,6 +150,35 @@ def _beyond_the_coast(osm, box, size):
     if not sea.any():
         return sea
     return ndimage.distance_transform_edt(~sea) < ndimage.distance_transform_edt(~land)
+
+
+def sheer(ground, gaps, osm, box, size, inland, sea):
+    """A coast of cliffs where no survey measured it, which the national map lets slope down to the water.
+
+    The land keeps the height that it has `inland` metres from the coast on OpenStreetMap, out to the edge, and falls there.
+    Beaches, slipways and piers stay as they were, and so does land that is nowhere much higher than the sea.
+    """
+    wet = _beyond_the_coast(osm, box, size)
+    if not wet.any():
+        return ground
+    away = ndimage.distance_transform_edt(~wet) * size
+    near = (away < inland) & ~wet
+    far, nearest = ndimage.distance_transform_edt(away < inland, return_indices=True)
+    land = ndimage.label(~wet)[0]
+    # Not across water, and not to a stack from land a long way behind it
+    reached = near & (far * size < 2 * inland) & (land[tuple(nearest)] == land)
+    level = np.where(reached, np.maximum(ground[tuple(nearest)], ground), ground)
+    high = ((level - sea - LOW_COAST) / CLIFF_IN).clip(0, 1)
+    low = [osm.shape(name) for name in osm.ways if _is_low(osm.tags[name])]
+    if (shores := burn(low, box, size) > 0).any():
+        high *= ((ndimage.distance_transform_edt(~shores) * size - SHORE_KEPT) / SHORE_KEPT).clip(0, 1)
+    foot = sea - UNDER
+    face = foot + (level - foot) * (away / FACE).clip(0, 1)
+    return np.where(reached & gaps, ground + high * (face - ground), ground).astype("f4")
+
+
+def _is_low(tags):
+    return tags.get("natural") == "beach" or tags.get("leisure") == "slipway" or tags.get("man_made") in ("pier", "quay")
 
 
 def _shelf(ground, on, heights, half, size):
