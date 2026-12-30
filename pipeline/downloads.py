@@ -10,10 +10,10 @@ import shutil
 
 import numpy as np
 
-from .identifiers import with_urls
+from .identifiers import published, with_urls
 from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
-from .place import DATA, guesses, organisations, place_list, read, read_package, sources_in
+from .place import DATA, PLACES, Library, guesses, organisations, place_list, read, read_package, sources_in
 
 SITE = "https://openheritage.uk"
 LICENCE = {
@@ -83,7 +83,7 @@ def write_walks(folder, place):
     for walk in wanted:
         if route := routes.get(walk["osm"]):
             lines = [np.reshape(part, (-1, 2)) + place.settings["origin"] for part in route["parts"]]
-            facts = {key: walk[key] for key in ("name", "osm", "laps") if key in walk}
+            facts = published({key: walk[key] for key in ("name", "osm", "laps") if key in walk})
             facts |= {"full_name": route["full"], "distance": walk.get("distance", route["km"]), "mapped_distance": route["km"]}
             walks[walk["id"]] = _with_links(
                 place,
@@ -160,8 +160,8 @@ def every_place(shown):
     """The list of every place, with the address of the data for each one that is `shown` on the map."""
     features = []
     for slug, feature in place_list().items():
-        links = _links(slug) if slug in shown else {}
-        features.append(feature | {"properties": _with_names(feature["properties"]) | links})
+        modelled = _links(slug) | area(feature["properties"], read(PLACES / slug / "place.json")) if slug in shown else {}
+        features.append(feature | {"properties": _with_names(feature["properties"]) | modelled})
     top = {"type": "FeatureCollection", "url": f"{SITE}/places.geojson", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("places"), **top, "features": features})
 
@@ -174,6 +174,16 @@ def every_organisation():
         found.append(with_urls(organisation) | {"places": len(theirs), "countries": sorted(set(theirs))})
     top = {"url": f"{SITE}/organisations.json", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
     return _dump({**schema_link("organisations"), **top, "organisations": found})
+
+
+def every_plant():
+    """The kinds of plant that places are drawn with, by the names that their plants.geojson gives in `kind`."""
+    shown = ("vernacularName", "scientificName", "group", "identifiers")
+    kinds = [
+        {"id": name, **with_urls({key: plant[key] for key in shown if key in plant})} for name, plant in Library().plants.items()
+    ]
+    top = {"url": f"{SITE}/plants.json", **LICENCE, "attribution": attribution(f"{SITE}/sources")}
+    return _dump({**schema_link("plants"), **top, "plants": kinds})
 
 
 def renamed():
@@ -197,6 +207,7 @@ def about(place):
         "longitude": longitude,
         **_links(place.slug),
         **_models(place),
+        **area(place.facts["properties"], place.settings),
         "things": _list(
             place, {f["id"]: f["properties"]["name"] for f in place.guide} | {b.id: b.tags["name"] for b in place.buildings}
         ),
@@ -243,7 +254,7 @@ def attribution(page):
 def _building(place, building):
     properties = _known(place, building.feature, building.guessed)
     if building.parts:
-        properties["parts"] = [facts_with_addresses(place, part) for part in building.parts.values()]
+        properties["parts"] = [published(facts_with_addresses(place, part)) for part in building.parts.values()]
     measured = any(map(place.survey_of, building.outlines))
     if building.model or measured:
         node = building.id if measured or not building.on_top else f"{building.id}/details"  # as scene.py names them
@@ -265,7 +276,7 @@ def _surveyed(osm, parts):
         "type": "Feature",
         "id": osm,
         "geometry": surveyed(parts),
-        "properties": facts | {"how": MEASURED.format(MAPS[kind]), "guessed": guessed, "model": osm},
+        "properties": published(facts) | {"how": MEASURED.format(MAPS[kind]), "guessed": guessed, "model": osm},
     }
 
 
@@ -276,7 +287,7 @@ def _kind(name, plant):
 
 def _known(place, feature, guessed):
     """The facts about something, with short lists of what is a guess and of every source."""
-    facts = _public(facts_with_addresses(place, feature["properties"]))
+    facts = published(_public(facts_with_addresses(place, feature["properties"])))
     guessed = [with_addresses(place, guess) for guess in guessed]
     return facts | {"guessed": guessed, "sources": list(dict.fromkeys(sources_in(feature)))}
 
@@ -300,6 +311,12 @@ def _models(place):
     """The addresses of a place's 3D models: what stands today, and what has gone if there is any."""
     models = {"model_url": STANDING, "former_model_url": FORMER}
     return {key: _address(place, name) for key, name in models.items() if _has(place, name)}
+
+
+def area(facts, settings):
+    """A place's `area` from the list, with the ground that its model covers: its whole `extent`, with any sea in it."""
+    west, south, east, north = settings["extent"]
+    return {"area": facts.get("area", {}) | {"model": round((east - west) * (north - south))}}
 
 
 def _with_links(place, address, feature):

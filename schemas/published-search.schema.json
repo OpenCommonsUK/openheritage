@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openheritage.uk/schema/search.json",
   "title": "Published search",
-  "description": "openheritage.uk/search.json?q=<words>: the places that a search finds, 100 at a time.",
+  "description": "openheritage.uk/search.json?q=<words>: the places that a search finds, and the buildings, gardens and walks inside them, 100 of each at a time.",
   "type": "object",
   "properties": {
     "$schema": {
@@ -12,10 +12,30 @@
       "type": "string",
       "description": "What was searched for."
     },
+    "corrected": {
+      "type": ["string", "null"],
+      "description": "What was searched for instead, if nothing matched and a word seemed to be misspelt, or null."
+    },
+    "near": {
+      "type": ["object", "null"],
+      "description": "Where distances are measured from, if the search was a postcode or had near in it, as in castles near York. Then the nearest come first, up to 50 miles away.",
+      "properties": {
+        "name": {"type": "string", "description": "The postcode, place or council."},
+        "latitude": {"type": "number"},
+        "longitude": {"type": "number"}
+      },
+      "required": ["name", "latitude", "longitude"],
+      "additionalProperties": false
+    },
     "count": {
       "type": "integer",
       "minimum": 0,
       "description": "How many places were found, on every page together."
+    },
+    "things_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many things inside places were found, on every page together."
     },
     "count_capped": {
       "type": "boolean",
@@ -38,8 +58,63 @@
     "results": {
       "type": "array",
       "maxItems": 100,
-      "items": {"$ref": "common.json#/$defs/listed_place"},
+      "items": {
+        "allOf": [{"$ref": "common.json#/$defs/listed_place"}],
+        "properties": {"miles": {"$ref": "#/$defs/miles"}}
+      },
       "description": "The places on this page, the best match first."
+    },
+    "things": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "description": "Its id in the place. A walk's begins with walk/."},
+          "name": {"type": "string"},
+          "kind": {"type": "string", "description": "What it is, such as chapel or walk, if we know."},
+          "former": {"type": "string", "description": "What happened to it and when, if it is no longer there."},
+          "description": {"type": "string"},
+          "latitude": {"type": "number"},
+          "longitude": {"type": "number"},
+          "url": {"$ref": "common.json#/$defs/url"},
+          "json_url": {"$ref": "common.json#/$defs/json_url"},
+          "place": {
+            "type": "object",
+            "description": "The place that it is in.",
+            "properties": {
+              "id": {"$ref": "repository/common.json#/$defs/slug"},
+              "name": {"type": "string"},
+              "url": {"$ref": "common.json#/$defs/url"},
+              "json_url": {"$ref": "common.json#/$defs/json_url"}
+            },
+            "required": ["id", "name", "url", "json_url"],
+            "additionalProperties": false
+          },
+          "miles": {"$ref": "#/$defs/miles"}
+        },
+        "required": ["id", "name", "url", "json_url", "place"],
+        "additionalProperties": false
+      },
+      "description": "The buildings, gardens and walks on this page, the best match first. Only places with a 3D model have any."
+    },
+    "groups": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {"enum": ["nation", "organisation", "tag"]},
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "count": {"type": "integer", "minimum": 0, "description": "How many places it has."},
+          "url": {"$ref": "common.json#/$defs/url"},
+          "json_url": {"$ref": "common.json#/$defs/json_url"}
+        },
+        "required": ["kind", "id", "name", "count", "url", "json_url"],
+        "additionalProperties": false
+      },
+      "description": "Nations, organisations and tags whose names match, the same on every page."
     },
     "licence": {
       "$ref": "common.json#/$defs/licence"
@@ -53,15 +128,23 @@
   },
   "required": [
     "query",
+    "corrected",
+    "near",
     "count",
+    "things_count",
     "count_capped",
     "page",
     "next",
     "error",
     "results",
+    "things",
+    "groups",
     "licence",
     "licence_url",
     "attribution"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "miles": {"type": "number", "minimum": 0, "description": "How far it is in a straight line, if the search was for what is near somewhere."}
+  }
 }

@@ -35,6 +35,7 @@ const table = (kind, columns, rows) =>
 const FIELDS = {
   ...listSchema.properties.features.items.properties.properties.properties,
   operator: published.$defs.place_facts.properties.operator,
+  area: published.$defs.place_facts.properties.area,
 };
 const meaning = ({ description, $ref }) =>
   (description || common.$defs[$ref.split('/').pop()].description)
@@ -54,6 +55,7 @@ const SCHEMAS = {
   feature: `/place/${EXAMPLE}/chapel.json`,
   credits: `/place/${EXAMPLE}/credits.json`,
   history: `/place/${EXAMPLE}/history.json`,
+  plants: '/plants.json',
   sources: '/sources.json',
 };
 const SECTIONS = {
@@ -104,7 +106,7 @@ export function dataPage(all, bar, { place, inside, sizes = {}, chapel }) {
     id: chapel.id,
     properties: {
       name: facts.name,
-      listing: facts.listing,
+      identifiers: facts.identifiers,
       architect: facts.architect,
       start_date: facts.start_date,
       evidence: { heights: facts.evidence?.heights, start_date: facts.evidence?.start_date },
@@ -131,7 +133,7 @@ ${files([
 <dt>A nation</dt><dd>${nations.map((n) => `${link(`/nation/${n.id}.json`, n.name)}&nbsp;${flat(`/nation/${n.id}.json`, n.name)} (${count(n.places)})`).join(', ')}</dd>
 <dt>An organisation</dt><dd>${code('/organisation/cadw.json')}. ${code('/organisations.json')} lists every organisation, with how many places it looks after.</dd>
 <dt>A tag</dt><dd>${code('/tag/castle.json')}. ${code('/tags.json')} lists every tag, with how many places have it.</dd>
-<dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time. <code>next</code> is the address of the next 100.</dd>
+<dt>A search</dt><dd>${code('/search.json?q=castle')} gives 100 places at a time, and 100 of the buildings, gardens and walks inside places. <code>next</code> is the address of the next ones. <code>/search.json?q=castles+near+york</code> gives the nearest first, and a postcode works too.</dd>
 </dl>
 <p>This is one place from the map file:</p>
 ${block(pretty(example))}
@@ -144,7 +146,7 @@ ${table(
     .sort((a, b) => b[2] - a[2])
     .map(([name, field, n]) => [`<code>${name}</code>`, escaped(meaning(field)), count(n)]),
 )}
-<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>.</p></details>
+<p>In the spreadsheet, a cell with several answers has semicolons between them, and <code>identifiers</code> is three columns: <code>listing</code>, <code>wikidata</code> and <code>osm</code>. The numbers in <code>area</code> are the columns <code>area_building</code> and <code>area_model</code>.</p></details>
 
 ${heading('place')}
 <p>Add <code>.json</code> to the address of a place, building, garden, walk, nation, organisation or tag to get its data. ${link('/place/chirk-castle', 'Chirk Castle')} is at ${code('/place/chirk-castle.json')}.</p>
@@ -156,7 +158,8 @@ ${files([
   ['The place, and links to everything in it', `/place/${place.id}.json`],
   ...Object.entries(inside?.files || {}).map(([name, { title }]) => [escaped(title), `/place/${place.id}/${name}`, big(name)]),
 ])}
-<p class="muted small">Sizes are given for big downloads. Plants are many times bigger once opened.</p>`
+<p class="muted small">Sizes are given for big downloads. Plants are many times bigger once opened.</p>
+<p>Each plant has a <code>kind</code>, such as <code>oak</code>. ${code('/plants.json')} lists every kind, with its botanical name and its ids in the <a href="https://www.catalogueoflife.org">Catalogue of Life</a>, which <a href="https://www.gbif.org">GBIF</a> uses too, and Wikidata.</p>`
     : ''
 }
 
@@ -182,6 +185,7 @@ ${heading('models')}
 <ul>
 <li><b>The address</b> is <code>model_url</code> in the JSON of a place or a building. Buildings that have gone are in a file of their own, which is <code>former_model_url</code> in the place's JSON.</li>
 <li><b>Sizes</b> are in metres, and up is <code>y</code>.</li>
+<li><b>The area</b> that a place's model covers is <code>model</code> under <code>area</code> in the place's JSON, in square metres. It is the whole rectangle on the map, with any sea or town in it, and not the size of the place itself.</li>
 <li><b>Each building</b> is a node of its own. Its name is the <code>model</code> of the same building in its own JSON, under <code>properties</code>, and in <code>buildings.geojson</code>.</li>
 <li><b>To put one on a map</b>, use <code>crs</code> and <code>origin</code> in the file's <code>asset.extras</code>. A node is <code>x</code> metres east of the origin and <code>z</code> metres south of it.</li>
 </ul>
@@ -218,6 +222,7 @@ ${heading('missing')}
 <li><b>3D models:</b> only ${count(modelled.length)} of ${count(places.length)} places have one.</li>
 <li><b>Other owners:</b> the list has places looked after by ${organisations.length} organisations. Private homes aren't in it, and most council sites aren't yet.</li>
 <li><b>Age:</b> ${without('period')} places don't have a <code>period</code>, mostly coast and countryside. The rest are broad, and not all have been checked.</li>
+<li><b>Size:</b> ${count(places.filter((p) => p.area?.building).length)} places say how much ground their main building covers, in square metres. We don't give the size of ruins or grounds, because the outlines we have don't say which they are.</li>
 <li><b>Position:</b> ${count(holds('location_accuracy'))} are marked as approximate.</li>
 <li><b>Official list numbers:</b> ${count(places.filter((p) => !listed(p).length).length)} places don't have one. That means we haven't matched it, not that the place isn't protected.</li>
 <li><b>Opening times and prices</b> aren't included. Check the place's own website.</li>
@@ -241,7 +246,7 @@ ${heading('schemas')}
 <p>Every JSON file links to a <a href="https://json-schema.org">JSON Schema</a> that says what each of its fields can hold. The link is in <code>$schema</code> at the top of the file, and in the <code>Link</code> header.</p>
 <p>${code('/openapi.json')} describes every address here in one file, for programs that read <a href="https://www.openapis.org">OpenAPI</a>. They can write the code to ask for the data, or let an AI agent use it.</p>
 <p>New fields may be added, and while the site is in beta, existing ones might change slightly. If a place's id changes, its old address goes on to the new one.</p>
-<p>In December 2026, <code>identifiers</code> took the place of <code>listing</code>, <code>wikidata</code> and <code>osm</code> in the facts about each place. Buildings and the spreadsheet still have all three. Organisations got <code>identifiers</code> too, in place of <code>org_ids</code>, <code>wikidata</code> and <code>records</code>.</p>
+<p>In December 2026, <code>identifiers</code> took the place of <code>listing</code>, <code>wikidata</code> and <code>osm</code> in the facts about each place, building, garden and walk, and of <code>openmap_local</code> in those about buildings. The spreadsheet still has the first three. Organisations got <code>identifiers</code> too, in place of <code>org_ids</code>, <code>wikidata</code> and <code>records</code>.</p>
 <details><summary>All ${Object.keys(SCHEMAS).length} schemas</summary>
 ${table(
   'schemas',

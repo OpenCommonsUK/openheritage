@@ -660,6 +660,24 @@ def test_the_map_is_told_how_high_the_sea_is():
     assert "sea" not in _water(SimpleNamespace(settings={}), None, None)
 
 
+def test_the_sea_stays_out_of_a_hollow_behind_a_bank():
+    from pipeline.landscape.features import _water
+
+    ground = np.full((10, 10), 3.0)
+    ground[:, 7:] = -1  # the sea, which goes on to the edge
+    ground[4:6, 2:4] = -2  # the way into a tunnel
+    grid = SimpleNamespace(to_grid=np.array)
+    settings = {"sea": 0.8, "dry": [[103, 205]]}
+    job = SimpleNamespace(settings=settings, grid=grid, extent=(100, 200, 110, 210), origin=np.array([100, 200]))
+    assert _water(job, None, ground)["dry"] == [[3, 5]]
+    settings["dry"] = [[101, 201]]
+    with pytest.raises(SystemExit, match="not lower than the sea"):
+        _water(job, None, ground)
+    settings["dry"] = [[108, 205]]
+    with pytest.raises(SystemExit, match="edge of the place"):
+        _water(job, None, ground)
+
+
 def _river(tmp_path):
     """A pond 100 m long whose far half is 1 m lower, below a weir, then a river that falls 4 m in 200 m."""
     from pipeline.landscape.osm import Osm
@@ -1029,3 +1047,11 @@ def test_a_passage_through_a_building_is_level_with_the_street_at_both_ends():
     ground[8:12] = 9  # what a survey made up under a building, with a street at 5 m on both sides
     cleared = through(ground, [LineString([(21, 24), (21, 16)])], (0, 0, 40, 40), 2)
     assert np.allclose(cleared[:, 10], 5) and np.allclose(cleared[8:12, 3], 9)
+
+
+def test_an_old_oak_that_stands_alone_is_as_wide_as_the_survey_says():
+    trees = pytest.importorskip("pipeline.landscape.trees")
+    up, across = np.mgrid[-30:31, -30:31]
+    canopy = np.where(np.hypot(up, across) <= 12, 20.0, 0)
+    canopy[30, 30] = 21
+    assert trees._spread(canopy, np.array([30]), np.array([30]), np.array([21.0])) == pytest.approx(12, abs=0.2)

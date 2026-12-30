@@ -1,10 +1,11 @@
 // /contribute: how to add a place or correct one. What a contribution needs is only in the repository's guides, which this links to.
-import { search } from './list.js';
+import { searchPlaces } from './search.js';
 import { versioned } from './files.js';
-import { REPOSITORY as GIT, about, block, escaped, layout, link } from './layout.js';
+import { REPOSITORY as GIT, SITE, about, block, escaped, layout, link } from './layout.js';
 
 const guide = (path) => `${GIT}/blob/main/${path}`;
 export const GUIDE = guide('AGENTS.md'); // the one address that people give to their agents
+const day = (date) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const OFFERED = 10; // places to choose from, when several fit
 
 // What to paste into an agent. Every agent gets the same.
@@ -20,7 +21,7 @@ export const prompt = (place) => {
 // `?place=` is an id, from a link on that place's page, or whatever somebody typed in the box.
 export function contribute(all, bar, url) {
   const asked = (url.searchParams.get('place') || '').trim().slice(0, 200);
-  const found = !asked ? [] : all.byId.has(asked) ? [all.byId.get(asked)] : search(all, asked);
+  const found = !asked ? [] : all.byId.has(asked) ? [all.byId.get(asked)] : searchPlaces(all, asked);
   const exact = found.filter((p) => p.name.toLowerCase() === asked.toLowerCase());
   const place = found.length === 1 ? found[0] : exact.length === 1 ? exact[0] : null;
   const choice = (p) =>
@@ -32,6 +33,18 @@ export function contribute(all, bar, url) {
     said = `<p>${found.length > OFFERED ? `${found.length.toLocaleString('en-GB')} places match. These are the first ${OFFERED}` : 'Which one'}:</p>
 <ul class="offered">${found.slice(0, OFFERED).map(choice).join('')}</ul>`;
   else if (asked) said = '<p>No places match. Try fewer words, or part of a name.</p>';
+
+  const held = place && all.making.get(place.id);
+  if (held)
+    said += `<p>Someone is working on it already. ${link(held.issue_url, 'Offer to help')}, or choose another place.</p>`;
+  // The form on GitHub, with the place filled in if one was chosen
+  const form = `${GIT}/issues/new?${new URLSearchParams({
+    template: 'making.yml',
+    ...(place && !held && { title: `Making ${place.name}`, place: `${SITE}/place/${place.id}` }),
+  })}`;
+  const making = [...all.making.values()].map(
+    (one) => `<li>${link(`/place/${one.id}`, one.name)} <span class="muted">since ${day(one.since)}</span> ${link(one.issue_url, 'Latest')}</li>`,
+  );
 
   const title = 'Contribute';
   const description = 'Help put the UK\'s heritage places on the map in 3D. You choose a place, and your AI agent does the drawing. All the data is openly licensed.';
@@ -86,6 +99,10 @@ ${place || !asked ? block(prompt(place), 'wrap') : '<p>Choose a place first, or 
 <li><b>Tell us what you know.</b> If you've been to the place, comment on its issue with what you saw.</li>
 <li><b>Add a photograph.</b> Many faults are guesses that one good photograph would settle. Put it on ${link('https://commons.wikimedia.org/wiki/Special:UploadWizard', 'Wikimedia Commons')} and link to it from the issue.</li>
 </ul>
+
+<h2 id="making">What's being made now</h2>
+${making.length ? `<ul class="making">\n${making.join('\n')}\n</ul>` : '<p>Nothing at the moment.</p>'}
+<p>Making a place? ${link(form, 'Tell everyone on GitHub')}, so that nobody else starts the same one. Your agent can do this for you. It keeps the place for you until two weeks after your last news.</p>
 
 <h2 id="correct">Tell us about a mistake</h2>
 <p>Fill in ${link(`${GIT}/issues/new?template=fix.yml`, 'a short form on GitHub')}, and say how you know. You can also ${link(guide('CONTRIBUTING.md#change-some-words-or-facts'), 'change the words or facts yourself')}.</p>

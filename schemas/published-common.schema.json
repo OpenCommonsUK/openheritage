@@ -78,7 +78,22 @@
           "type": "array",
           "items": {"type": "string"},
           "description": "Who looks after it: the names of its organisations, in the same order."
-        }
+        },
+        "area": {
+          "type": "object",
+          "description": "How big it is, in square metres, with a number for each thing that was measured: building is its main building, and model is the ground that its 3D model covers.",
+          "properties": {
+            "building": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area/properties/building"},
+            "model": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "description": "The ground that its 3D model covers, with any sea or town round the place. It isn't the size of the place itself. Only given if it has a model."
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        },
+        "area_source": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area_source"}
       },
       "required": ["name", "organisations", "country", "operator"]
     },
@@ -102,10 +117,32 @@
       "properties": {
         "name": {"type": "string", "description": "Its usual name. Ordinary buildings don't have one."},
         "full_name": {"type": "string", "description": "For walks: the name of the route on OpenStreetMap."},
-        "osm": {"$ref": "repository/common.json#/$defs/osm_ids"},
-        "openmap_local": {"$ref": "repository/common.json#/$defs/openmap_local_ids"},
-        "listing": {"$ref": "repository/common.json#/$defs/listing"},
-        "wikidata": {"$ref": "repository/common.json#/$defs/wikidata"},
+        "identifiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "scheme": {
+                "enum": ["nhle", "hes", "cadw", "nismr", "dfc", "wikidata", "osm", "openmap_local"],
+                "description": "Whose id it is, as for a place, or openmap_local for a building's shape in Ordnance Survey's OpenMap Local, if it isn't on OpenStreetMap."
+              },
+              "id": {
+                "type": "string",
+                "description": "The id, written as a place's are, such as 1045032 for nhle or way/135475998 for osm. For openmap_local it is made from the shape's position, such as os-436777-322603."
+              },
+              "type": {"$ref": "repository/common.json#/$defs/identifier/properties/type"},
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "Where to read about it. Only given if that list has an address for each entry that never changes."
+              }
+            },
+            "required": ["scheme", "id"],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "description": "Its ids in other lists: official registers first, then Wikidata, OpenStreetMap and OpenMap Local. It can have several from one list, if it is mapped as several shapes."
+        },
         "description": {"type": "string", "description": "A few sentences for visitors."},
         "start_date": {
           "$ref": "repository/common.json#/$defs/date",

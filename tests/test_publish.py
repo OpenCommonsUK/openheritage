@@ -12,7 +12,15 @@ from pipeline import publish as p
 from pipeline.shapes import Problem
 
 SCHEMAS = [json.loads(path.read_text())["$id"].split("/", 3)[3] for path in sorted(p.SCHEMAS.glob("*.schema.json"))]
-LISTS = ["places.geojson", "organisations.json", "renamed.json", "contributor/a.webp", "contributors.json"]
+LISTS = [
+    "places.geojson",
+    "organisations.json",
+    "plants.json",
+    "renamed.json",
+    "things.json",
+    "contributor/a.webp",
+    "contributors.json",
+]
 
 
 class Pretend:
@@ -68,7 +76,8 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p.history, "write", remember)
     monkeypatch.setattr(p.contributors, "contributors", lambda: (b"[]", {"contributor/a.webp": b"a face"}))
     monkeypatch.setattr(p, "write_plants", lambda folder, place: (folder / "plants.geojson").write_text("{}"))
-    monkeypatch.setattr(p, "write_walks", lambda folder, place: None)
+    monkeypatch.setattr(p, "write_walks", lambda folder, place: [])
+    monkeypatch.setattr(p.things, "things", lambda place, there: sorted(there))
     monkeypatch.setattr(p.list_photos, "listed", lambda: {})
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
     monkeypatch.setattr(
@@ -113,7 +122,7 @@ def test_the_map_is_pointed_at_a_place_only_once_it_is_all_there(bucket):
     assert set(current(bucket)["versions"]) == {*KINDS, "history"} and set(current(bucket)["made"]) == set(KINDS)
     p.send_list(bucket)
     assert bucket.files["places.geojson"] == b'["a-place"]'
-    assert bucket.order[-5:] == LISTS
+    assert bucket.order[-len(LISTS) :] == LISTS
 
 
 def test_the_lists_are_sent_even_if_github_does_not_answer(bucket, monkeypatch):
@@ -122,7 +131,7 @@ def test_the_lists_are_sent_even_if_github_does_not_answer(bucket, monkeypatch):
 
     monkeypatch.setattr(p.contributors, "contributors", fail)
     p.send_list(bucket)
-    assert bucket.order == LISTS[:3]
+    assert bucket.order == LISTS[:5]
 
 
 def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
@@ -139,6 +148,20 @@ def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
     bucket.now["a-place", "model"] = "one"  # the change was undone in git
     p.publish(bucket, ["a-place"])
     assert current(bucket) == first
+
+
+def test_what_is_said_about_walks_is_sent_with_the_models(bucket, monkeypatch):
+    def write_walks(folder, place):
+        (folder / "lake.json").write_bytes((folder / "walks.json").read_bytes())
+        return [folder / "lake.json"]
+
+    p.publish(bucket, ["a-place"])
+    assert not [name for name in bucket.files if "/walk/" in name]  # it has no landscape yet
+    monkeypatch.setattr(p, "write_walks", write_walks)
+    bucket.files["place/a-place/landscape/walks.json"] = b'["a line"]'
+    p.publish(bucket, ["a-place"])
+    assert json.loads(bucket.files["place/a-place/landscape/walk/lake.json"]) == ["a line"]
+    assert "landscape" not in current(bucket)["made"]
 
 
 def test_models_leave_the_landscape_alone(bucket):

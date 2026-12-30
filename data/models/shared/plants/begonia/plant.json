@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Bedding begonia",
   "scientificName": "Begonia",
+  "identifiers": [{"scheme": "col", "id": "7NQM3"}, {"scheme": "wikidata", "id": "Q158617"}],
   "group": "flower",
   "form": "mound",
   "height": 0.3,

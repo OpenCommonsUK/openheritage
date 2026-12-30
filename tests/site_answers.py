@@ -4,7 +4,7 @@ import json
 import subprocess
 
 from pipeline import downloads as d
-from pipeline import contributors, history, list_photos
+from pipeline import contributors, history, list_photos, making, things
 from pipeline.place import ROOT, read
 from pipeline.schema import SCHEMAS
 
@@ -18,6 +18,10 @@ def address(path):
     return read(path)["$id"].removeprefix("https://openheritage.uk")
 
 
+def _about(files):
+    return files[f"{HERE}/model/place.json"]
+
+
 def publish_into(folder, place):
     """What the pipeline really publishes, with Clumber Park as the only place that has a model."""
     files = {f"{HERE}/model/{path.relative_to(folder).as_posix()}": read(path) for path in d.write_downloads(folder, place)}
@@ -28,8 +32,12 @@ def publish_into(folder, place):
     files[f"{HERE}/history/history.json"] = history.whole(place, "0" * 40, [CHANGE])
     files["places.geojson"] = json.loads(d.every_place({"clumber-park"}))
     files["organisations.json"] = json.loads(d.every_organisation())
+    files["plants.json"] = json.loads(d.every_plant())
     files["photos.json"] = list_photos.listed()
+    there = {thing["url"].split(f"{HERE}/")[1] for thing in [*_about(files)["things"], *_about(files)["walks"]]}
+    files["things.json"] = {"clumber-park": things.things(place, there)}
     files["contributors.json"] = json.loads(contributors.published([]))
+    files["making.json"] = json.loads(making.published([]))
     return files | {address(path).removeprefix("/"): read(path) for path in SCHEMAS.glob("*.schema.json")}
 
 

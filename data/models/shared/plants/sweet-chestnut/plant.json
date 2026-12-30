@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Sweet chestnut",
   "scientificName": "Castanea sativa",
+  "identifiers": [{"scheme": "col", "id": "5XCVW"}, {"scheme": "wikidata", "id": "Q22699"}],
   "group": "tree",
   "form": "round",
   "leaf": "broad",

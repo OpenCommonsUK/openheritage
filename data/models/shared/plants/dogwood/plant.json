@@ -2,6 +2,12 @@
   "format": 1,
   "vernacularName": "Dogwood, grown for its red winter stems",
   "scientificName": "Cornus alba / sanguinea",
+  "identifiers": [
+    {"scheme": "col", "id": "YGGQ", "name": "Cornus alba"},
+    {"scheme": "wikidata", "id": "Q158228", "name": "Cornus alba"},
+    {"scheme": "col", "id": "YGMF", "name": "Cornus sanguinea"},
+    {"scheme": "wikidata", "id": "Q161416", "name": "Cornus sanguinea"}
+  ],
   "group": "flower",
   "form": "upright",
   "height": 1.5,

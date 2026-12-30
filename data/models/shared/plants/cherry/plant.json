@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Wild cherry",
   "scientificName": "Prunus avium",
+  "identifiers": [{"scheme": "col", "id": "4N8P4"}, {"scheme": "wikidata", "id": "Q165137"}],
   "group": "tree",
   "form": "round",
   "leaf": "broad",

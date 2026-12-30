@@ -12,9 +12,12 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     place/<slug>/history/         every change to the place, with pictures. history.py makes it
     places.geojson                the list of every place
     organisations.json            who looks after them
+    plants.json                   the kinds of plant, with their ids in other lists
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
+    making.json                   the places that somebody is making. making.py makes it, in a workflow of its own
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
+    things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -27,15 +30,17 @@ import gzip
 import hashlib
 import json
 import os
+import tempfile
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
-from . import changed, contributors, history, list_photos
+from . import changed, contributors, history, list_photos, things
 from .build import BUILD, build
 from .check import check
-from .downloads import SITE, every_organisation, every_place, renamed, write_plants, write_walks
+from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
 from .place import PLACES, Place, places
 from .schema import SCHEMAS
 from .shapes import Problem
@@ -200,7 +205,20 @@ def _models(bucket, slug, found, made):
     folder = BUILD / slug / HISTORY
     before, _ = bucket.read(f"place/{slug}/{HISTORY}/{history.NAME}")
     history.write(folder, Place(PLACES / slug), before, _remade(bucket, slug, found) if before else [])
+    if "landscape" not in found:
+        _send_walks(bucket, slug)
     return send(bucket, slug, {**found, HISTORY: files(folder)}, made)
+
+
+def _send_walks(bucket, slug):
+    """Send again what we say about each walk. Its line is from the landscape that is there, which may be older than the rest."""
+    there = f"place/{slug}/landscape/"
+    if not (routes := bucket.read(f"{there}walks.json")[0]):
+        return
+    with tempfile.TemporaryDirectory() as folder:
+        (Path(folder) / "walks.json").write_bytes(_json(routes))
+        for path in write_walks(Path(folder), Place(PLACES / slug)):
+            bucket.write(f"{there}walk/{path.name}", path.read_bytes(), HOUR)
 
 
 def _plants(bucket, slug, found):
@@ -260,9 +278,19 @@ def send_list(bucket):
     shown = {slug for slug, kinds in latest.items() if {"model", *SLOW} <= set(kinds)}
     bucket.write("places.geojson", every_place(shown), BRIEFLY)
     bucket.write("organisations.json", every_organisation(), BRIEFLY)
+    bucket.write("plants.json", every_plant(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
+    bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
     _send_photos(bucket)
     _send_contributors(bucket)
+
+
+def _things(bucket, slug):
+    """What is in a place, without anything that hasn't been sent yet."""
+    published = {}
+    for start, kind in ((f"place/{slug}/model/thing/", ""), (f"place/{slug}/landscape/walk/", "walk/")):
+        published |= {kind + name.removeprefix(start).removesuffix(".json"): name for name in bucket.names(start)}
+    return things.things(Place(PLACES / slug), published)
 
 
 def _send_photos(bucket):

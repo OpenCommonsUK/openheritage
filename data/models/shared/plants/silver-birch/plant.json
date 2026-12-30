@@ -2,6 +2,12 @@
   "format": 1,
   "vernacularName": "Birch",
   "scientificName": "Betula pendula / pubescens",
+  "identifiers": [
+    {"scheme": "col", "id": "LPCQ", "name": "Betula pendula"},
+    {"scheme": "wikidata", "id": "Q156895", "name": "Betula pendula"},
+    {"scheme": "col", "id": "LPDF", "name": "Betula pubescens"},
+    {"scheme": "wikidata", "id": "Q157624", "name": "Betula pubescens"}
+  ],
   "group": "tree",
   "form": "birch",
   "leaf": "fine",

@@ -79,6 +79,16 @@ Once a place has a model, it uses the `photos.csv` in its own folder, and its pa
 
 It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.
 
+## What is being made
+
+Whoever makes a place, maintainers too, opens one issue for it with [the form](../../../issues/new?template=making.yml). The [Making workflow](../../../actions/workflows/making.yml) reads those issues whenever one is opened, changed or closed, and once a day. It sends `making.json`, which the place's page and [the page about contributing](https://openheritage.uk/contribute#making) use. [pipeline/making.py](../pipeline/making.py) has the rules:
+
+- **The labels `making` and `model`** come from the form. An issue opened without the form gets them if its title begins with "Making" and it is clear which place it is about.
+- **Two weeks with no news** closes it, with a comment that says why. A comment from a person counts as news. So does an open pull request that mentions the issue, from whoever opened it. An issue that a maintainer opened has no time limit, so close it if the place is given up.
+- **Merging** a pull request that says `Closes #` and the issue's number closes it.
+
+Anybody can open an issue, so the site shows only which place it is about, the date and a link. `python3 -m pipeline making` prints the list and changes nothing.
+
 ## Undo a change
 
 Revert the pull request. The place is made again as it was before, and sent. Files that are no longer made stay where they are until somebody deletes them.
@@ -110,7 +120,8 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 - **Files in `site/public/`** are served as they are.
 - **[site/worker/index.js](../site/worker/index.js)** answers for everything else: the page of each place with a model, with its name and description filled in, and the [data files](data.md).
 - **[site/worker/inside.js](../site/worker/inside.js)** puts the list of what is in a place in its page, for search engines, agents and anyone whose map doesn't load. The map's script then draws the same list with pictures. The words of both come from [site/public/js/guide.js](../site/public/js/guide.js).
-- **[site/worker/pages.js](../site/worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson` and `organisations.json`, so a change to either list shows within about ten minutes of being published.
+- **[site/worker/search.js](../site/worker/search.js)** is the search. What is inside each place comes from `things.json`, which [pipeline/things.py](../pipeline/things.py) makes from git whenever the lists are sent.
+- **[site/worker/pages.js](../site/worker/pages.js)** makes the front page, the search, the map of every place, and a page for each nation, organisation and place without a model. They come from the published `places.geojson`, `organisations.json` and `things.json`, so a change to any of them shows within about ten minutes of being published.
 - **`site/public/img/places/`** holds a picture of each place's model for the front page, 800 by 450 pixels, as `<slug>.webp`. The front page shows four places at random, and changes them every five minutes. `python3 -m pipeline cover <slug>` takes it from the map on your computer, and `check` asks for it.
 - **`site/public/img/country/`** holds the picture of the whole country, which is the map of all places and is under every one of them. `python3 -m pipeline nation` paints it, and nothing else changes it.
 - **`site/public/img/share/`** can hold a picture for links to a place that are shared in messages and on social media, 1200 by 630 pixels, as `<slug>.jpg`. A place without one uses `openheritage.jpg`.
@@ -122,7 +133,7 @@ To use an edit that you have just made on OpenStreetMap, run the workflow a day 
 To run it on your computer, use `npm ci` and `npm run dev`. It has an empty bucket of its own, so for a working map use `python3 -m pipeline map` instead. For the front page and the other lists, put the published ones in that bucket first:
 
 ```sh
-for list in places.geojson organisations.json contributors.json; do
+for list in places.geojson organisations.json plants.json contributors.json making.json; do
   curl -s --compressed "https://openheritage.uk/$list" -o "/tmp/$list"
   npx wrangler r2 object put --local "openheritage-builds/$list" --file "/tmp/$list"
 done

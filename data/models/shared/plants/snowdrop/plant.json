@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Snowdrop",
   "scientificName": "Galanthus nivalis",
+  "identifiers": [{"scheme": "col", "id": "6JVSD"}, {"scheme": "wikidata", "id": "Q109995"}],
   "group": "bulb",
   "form": "mat",
   "height": 0.16,

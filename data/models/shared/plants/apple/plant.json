@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Apple",
   "scientificName": "Malus domestica",
+  "identifiers": [{"scheme": "col", "id": "VK8LK"}, {"scheme": "wikidata", "id": "Q18674606"}],
   "group": "fruit",
   "form": "goblet",
   "leaf": "broad",

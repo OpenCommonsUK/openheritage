@@ -25,6 +25,10 @@ With an agent, give it this:
 
 > Help me to make my first contribution to OpenHeritage. Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md
 
+## Pass on what you learnt
+
+If you or your agent found out something the hard way, or a guide is wrong, add it to [the lessons](docs/lessons.md#add-what-you-learn) or correct the guide, in the same pull request. Agents that come after yours will read it.
+
 ## Add a whole place
 
 Most places have no model yet. A place is its ground, trees and ordinary buildings, which are made from open surveys by one command, and the few things that people come to see, which somebody has to draw.
@@ -34,6 +38,8 @@ Most people will want an AI agent for this. Give it this, with the name of the p
 > Help me to add Kinwarton Dovecote to OpenHeritage. Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md
 
 It needs an agent that can run programs on a computer, and not only a chat. Before you send its work, look at the pictures and compare them with photographs, because you are the one who sends it. A very small place took an agent about an hour and a half, much of it waiting for downloads. A castle or an estate takes far longer.
+
+When you begin, [say that you are making it](https://github.com/OpenCommonsUK/openheritage/issues/new?template=making.yml), so that nobody else starts the same place. [What's being made now](https://openheritage.uk/contribute#making) lists them all. An issue keeps the place for you until two weeks after your last news.
 
 ## What we ask
 

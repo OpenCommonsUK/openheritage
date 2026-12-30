@@ -39,7 +39,7 @@ const PAGES = new Set(
     ' ',
   ),
 );
-const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/contributors.json': 'contributors' }; // and the schema of each
+const LISTS = { '/places.geojson': 'places', '/organisations.json': 'organisations', '/plants.json': 'plants', '/contributors.json': 'contributors', '/making.json': 'making' }; // and the schema of each
 // Every JSON answer names its schema twice: in its own `$schema`, and in this header, which is what JSON Schema recommends.
 const describedBy = (address) => `<${address}>; rel="describedby"; type="application/schema+json"`;
 
@@ -68,7 +68,8 @@ async function respond(request, env) {
   if (url.pathname === '/.well-known/security.txt') return securityTxt();
   if (url.pathname === '/openapi.json')
     return Response.json(openapi(), { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
-  if (Object.hasOwn(LISTS, url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR, LISTS[url.pathname]);
+  if (Object.hasOwn(LISTS, url.pathname))
+    return stored(request, env, url.pathname.slice(1), url.pathname === '/making.json' ? MINUTES : HOUR, LISTS[url.pathname]);
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
   if (!slug) return listed(request, env, url);
@@ -147,7 +148,7 @@ async function listed(request, env, url) {
         'access-control-allow-origin': '*',
       },
     });
-  if (path === '/search.json') return json(data.results(all, url));
+  if (path === '/search.json') return json(await data.results(all, url));
   if (path === '/sources.json') return json(listSourcesData(all));
   if (path === '/tags.json') return json(data.everyTag(all));
   if (ending) {
@@ -159,7 +160,7 @@ async function listed(request, env, url) {
     const picked = pick(all.places.filter((p) => p.modelled));
     return words(pages.home(all, links, picked, await pictured(env, url, picked)));
   }
-  if (path === '/search') return words(pages.results(all, links, url, await thumbnails(env, url, all)));
+  if (path === '/search') return words(await pages.results(all, links, url, await thumbnails(env, url, all)));
   if (path === '/places') return everywhere(request, env, all, links, url);
   if (path === '/places/3d') return words(pages.inThreeD(all, links, url, await thumbnails(env, url, all)));
   if (path === '/contribute') return words(contribute(all, links, url));

@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Rhubarb",
   "scientificName": "Rheum × hybridum",
+  "identifiers": [{"scheme": "wikidata", "id": "Q15600583"}],
   "group": "vegetable",
   "form": "bigleaf",
   "height": 0.78,

@@ -1,0 +1,26 @@
+name: I'm making a place
+description: Tell everyone that you have begun, so that nobody else starts the same one
+title: "Making "
+labels: [making, model]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please open one issue for each place, when you begin it. [Places that somebody has already](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3Amaking) are in a list.
+  - type: input
+    id: place
+    attributes:
+      label: Which place?
+      description: The address of its page on openheritage.uk
+      placeholder: https://openheritage.uk/place/kinwarton-dovecote
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: What will you draw?
+      description: The main things, and how far round them you'll go. Say here too if you'd like photographs or other help.
+  - type: markdown
+    attributes:
+      value: |
+        This keeps the place for you until two weeks after your last news, so add a comment now and then. While you have a pull request open that mentions this issue, you don't need to. Write `Closes #` and this issue's number in the pull request, and it closes by itself when that is merged.

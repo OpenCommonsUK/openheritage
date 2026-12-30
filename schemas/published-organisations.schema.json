@@ -22,6 +22,7 @@
           "id": {"$ref": "repository/common.json#/$defs/slug", "description": "What places.geojson calls it in organisations."},
           "name": {"type": "string"},
           "type": {"enum": ["charity", "public-body", "government", "council", "church", "university", "company"]},
+          "description": {"type": "string", "description": "What it is and does, in one or two short sentences. Left out if nobody has written one."},
           "website": {"type": "string", "format": "uri"},
           "identifiers": {
             "type": "array",

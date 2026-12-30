@@ -208,6 +208,18 @@ h1 .site-icon {
   width: 28px;
   height: 28px;
 }
+/* What a search shows: everything, only places, or only what is inside them */
+.narrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.75rem 0;
+}
+.narrow [aria-current] {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
 /* The front page */
 .index-layout .search {
   max-width: none;
@@ -216,6 +228,47 @@ h1 .site-icon {
   margin: 1.75rem 0 0.5rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--color-border);
+}
+/* For screen readers only */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* A heading with "See all" at the other end of its line */
+.headed {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.75rem 0 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.index-layout .headed h2 {
+  margin: 0;
+  border: 0;
+}
+.headed a {
+  position: relative; /* keeps the words for screen readers with the link */
+  flex: none;
+  padding: 0.25rem 0;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.headed a:hover {
+  text-decoration: underline;
+}
+.headed a::after {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0.15em 0.1em 0.4em;
+  border: solid;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
 }
 .nations,
 .organisations,

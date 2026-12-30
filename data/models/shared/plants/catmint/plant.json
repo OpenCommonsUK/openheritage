@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Catmint",
   "scientificName": "Nepeta",
+  "identifiers": [{"scheme": "col", "id": "8VZPY"}, {"scheme": "wikidata", "id": "Q303820"}],
   "group": "flower",
   "form": "mound",
   "height": 0.55,

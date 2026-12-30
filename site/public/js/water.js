@@ -22,7 +22,8 @@ void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.
   float far=smoothstep(250.,1100.,d), up=max(dot(r,uSun),0.), s=pow(up,mix(240.,60.,far))*mix(1.6,.22,far)+pow(up,24.)*.10;
 #ifdef SEA
   float past=max(abs(vAt.x-.5),abs(vAt.y-.5))-.5; // beyond the place nobody measured, and the edge would be drawn out as stripes
-  float deep=mix(texture(uDepth,vAt).r,1.,smoothstep(-.012,0.,past))*DEEPEST, near=1.-smoothstep(250.,1500.,d);
+  vec2 ground=texture(uDepth,vAt).rg; if(past<0. && ground.g>.5) discard; // low land behind a bank
+  float deep=mix(ground.r,1.,smoothstep(-.012,0.,past))*DEEPEST, near=1.-smoothstep(250.,1500.,d);
   vec3 c=mix(vec3(.13,.27,.27),vec3(.05,.14,.185),smoothstep(0.,DEEPEST,deep))+.02*n(vP.xy*.013); c=mix(c,sky,clamp(f,0.,.85))+vec3(1.,.95,.85)*s;
   float fine=smoothstep(260.,60.,d), foam=smoothstep(mix(.7,.45,near),.0,deep+.75*(n(vP.xy*.35)-.35)+.35*fine*(n(vP.xy*1.9)-.5)); foam*=mix(.75,.45+.55*n(vP.xy*5.3),fine)*mix(.3,1.,near);
   c=mix(c,vec3(.86,.90,.90),foam*.7);
@@ -64,9 +65,9 @@ function lake({ v, z, i, level, colour }) {
 }
 
 // One flat sheet, which shows wherever the ground is lower. How deep it is there decides its colour and where it breaks.
-function sea(level) {
-  const { data, width, height, at, deepest } = depthsBelow(level),
-    depths = new THREE.DataTexture(data, width, height, THREE.RedFormat);
+function sea(level, dry) {
+  const { data, width, height, at, deepest } = depthsBelow(level, dry),
+    depths = new THREE.DataTexture(data, width, height, THREE.RGFormat);
   depths.minFilter = depths.magFilter = THREE.LinearFilter;
   depths.unpackAlignment = 1;
   depths.needsUpdate = true;
@@ -85,6 +86,6 @@ export async function loadWater() {
   const water = await json('landscape/water.json'),
     group = new THREE.Group();
   if (water.i.length) group.add(lake(water));
-  if (water.sea !== undefined) group.add(sea(water.sea));
+  if (water.sea !== undefined) group.add(sea(water.sea, water.dry));
   return group;
 }

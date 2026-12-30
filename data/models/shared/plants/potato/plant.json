@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Potato",
   "scientificName": "Solanum tuberosum",
+  "identifiers": [{"scheme": "col", "id": "4Y4K6"}, {"scheme": "wikidata", "id": "Q10998"}],
   "group": "vegetable",
   "form": "mound",
   "height": 0.55,

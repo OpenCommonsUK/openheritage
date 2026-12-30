@@ -8,8 +8,9 @@
 2. **Other places that are nationally known and regularly open to visitors**, whoever runs them: a council, a charity, a church, a university or a company.
 3. **Never anybody's private home**, even one that opens to visitors, such as Chatsworth.
 4. **Royal homes are the exception.** They can go in if they open to visitors, even though members of the Royal Family live or stay there.
+5. **Lighthouses can go in even if nobody can visit them**, such as the Eddystone, but never one that is somebody's home.
 
-The last three rules are for places that none of the ten bodies looks after.
+The last four rules are for places that none of the ten bodies looks after.
 
 ## Proposed
 
@@ -33,12 +34,16 @@ These fill the gaps in the rules above. They were used to choose the first place
 | Eilean Donan | No | The family who own it still stay there |
 | Mount Stuart | No | Still the seat of the Marquess of Bute |
 | Windsor Castle, Buckingham Palace, Holyrood Palace, Balmoral, Sandringham, the Castle of Mey | Yes | Royal homes that open to visitors for all or part of the year |
+| Lighthouses that nobody can visit, such as the Eddystone, Bell Rock and Beachy Head | Yes | Lighthouses don't have to be open to visitors |
+| A lighthouse with a home near it, such as Girdle Ness | Yes | The tower itself is nobody's home, and its page is only about the tower |
+| A lighthouse that is a home, or is joined to one, such as Point Lynas, Lowestoft and Rua Reidh | No | It is, or may be, somebody's private home |
+| Small modern lights on posts and frames, and lightships | No | The list is for lighthouse buildings |
 | Leeds Town Hall, Auchindrain, Newport Transporter Bridge | Not yet | Closed to visitors when checked in December 2026 |
 
 ## Before adding one
 
 Check each of these on the website of whoever runs the place, not from memory:
 
-- who runs it now, for `organisations`
-- that visitors can go, and that it hasn't closed
+- who runs it now, for `organisations`. If they aren't in `data/organisations.json`, add them with a `description`: one or two short sentences on what they are and do, in your own words
+- that visitors can go, and that it hasn't closed, unless it is a lighthouse
 - that nobody has it as their home

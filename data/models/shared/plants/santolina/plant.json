@@ -2,6 +2,7 @@
   "format": 1,
   "vernacularName": "Cotton lavender",
   "scientificName": "Santolina chamaecyparissus",
+  "identifiers": [{"scheme": "col", "id": "6XJTW"}, {"scheme": "wikidata", "id": "Q1543811"}],
   "group": "herb",
   "form": "mound",
   "height": 0.4,
