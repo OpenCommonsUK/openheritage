@@ -1,6 +1,6 @@
 # The organisations' logos
 
-[site/public/img/logos/](../site/public/img/logos) has a small square icon for 194 of the 216 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
+[site/public/img/logos/](../site/public/img/logos) has a small square icon for 210 of the 216 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
 
 **They aren't open.** Each is the symbol from the organisation's own logo, and belongs to the organisation. The MIT licence and the Open Database License don't cover them.
 
@@ -13,8 +13,8 @@ The other 177 were added on 30 December 2026. Each is the symbol from the organi
 
 Seven more came with the lighthouses on 30 December 2026: Natural Resources Wales, Northern Lighthouse Board, Plymouth City Council, RSPB, Somerset Council, The Old Lighthouse at Dungeness and Yorkshire Wildlife Trust. All are traced from the website's icon, all but the Northern Lighthouse Board's through Google's favicon service.
 
-These 10 have no icon, because we found no symbol that is theirs and can be read when it is small: Avoncroft Museum, Gainsborough's House Society, Glasgow City Council, Italian Chapel Preservation Committee, Kensington and Chelsea Council, Scottish Storytelling Centre, Somerset House Trust, Spitalfields Historic Buildings Trust, Tamworth Borough Council and Whittington Castle Preservation Trust.
+Another 16 were added later that day. 13 are traced, from the organisation's own website or, for Glasgow City Council, Mull of Galloway Trust, North Tyneside Council and Sunderland City Council, through Google's favicon service. Those of Kensington and Chelsea Council, Somerset House Trust and Spitalfields Historic Buildings Trust are their own vector drawings. Gainsborough's House Society, Somerset House Trust and Spitalfields Historic Buildings Trust have no symbol, so theirs are the words of the logo. Glasgow's and Sunderland's were traced from pictures only 32 pixels wide, so they are rough.
 
-Nobody has made icons yet for the other 12 that came with the lighthouses: Ardnamurchan Lighthouse Trust, Covesea Lighthouse Community Company, Happisburgh Lighthouse Trust, Irish Lights, Mull of Galloway Trust, North Ronaldsay Trust, North Tyneside Council, Shetland Amenity Trust, Sunderland City Council, The Harwich Society, The Withernsea Lighthouse CIO and Trinity Buoy Wharf Trust.
+These 6 have no icon, because we found no logo of theirs that we could get: Avoncroft Museum, Happisburgh Lighthouse Trust, Italian Chapel Preservation Committee, North Ronaldsay Trust, The Withernsea Lighthouse CIO and Whittington Castle Preservation Trust.
 
 To add one, save it as `<id>.svg`, with the organisation's `id` from `data/organisations.json` and a square `viewBox`. Leave the space round it transparent. Add its `id` to [site/worker/logos.js](../site/worker/logos.js) too, in alphabetical order. A link without an icon is shown without one.
