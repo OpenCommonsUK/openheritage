@@ -25,6 +25,7 @@ import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './
 import { EVERY, addPlaces, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
 import { enlarge } from './lightbox.js';
+import { sayView, readView } from './camera-link.js';
 import { addGrades, addresses, chosen, ending, howFar, inShort, links, onMapOf, parts, tabbed } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
@@ -243,7 +244,7 @@ async function makeMap() {
     },
   });
   // Before anything is drawn, or the map would jump aside for the panel later. A new map takes no padding itself.
-  map.jumpTo(D ? camera(opening || D.view) : { ...country(map, pad), padding: pad() });
+  map.jumpTo(camera(D ? opening || linked(D.view) : linked({ ...country(map, pad), back: 0 })));
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'top-right');
   compass();
   map.touchZoomRotate.enable();
@@ -262,7 +263,12 @@ async function makeMap() {
   map.on('movestart', (e) => {
     if (!e.aimed) aim = null;
     if (e.originalEvent) touched = true;
+    if (e.originalEvent || e.aimed || e.compass || e.own) own = true;
+    else if (e.going) own = false;
   });
+  // Dragging the compass says nothing about where it came from
+  for (const turn of ['rotatestart', 'pitchstart']) map.on(turn, (e) => !e.going && !S.walking && (own = true));
+  map.on('moveend', keepView);
   map.on('dragstart', () => S.walking && stop(false));
   map.getCanvas().addEventListener('webglcontextlost', () => {
     $('load').hidden = false;
@@ -305,7 +311,7 @@ async function bring(slug) {
   loading = false;
   lay(slug);
   if (direct && !touched) {
-    const { center } = opening || D.view;
+    const { center } = opening || linked(D.view);
     map.jumpTo({ elevation: elevFlat(...lngLatToFlat(...center)) }); // as high as the ground there, which takes longer to load
   }
   names();
@@ -346,7 +352,8 @@ async function bring(slug) {
     open({ ...S.open, key: false }, S.early, null);
     $('main-content').scrollTop = top;
   } else follows(false);
-  if (!S.moved) go(D.view, 6500);
+  if (!S.moved) go(linked(D.view), 6500);
+  if (arriving && touched) keepView(); // it wasn't kept while this was loading
   arriving = false;
   hint();
 }
@@ -414,6 +421,9 @@ const failed = (e) => {
 function upTo() {
   if (S.all) showUpTo();
   else if (D) showUpTo(Math.min(OUT, D.view.zoom - 1.2));
+  // The ground of the last place stays on the map of them all, and gives way to the streets there as the picture of the country does
+  const seen = S.all ? ['interpolate', ['linear'], ['zoom'], 10.5, 1, OUT, 0] : 1;
+  for (const id of ['under', 'ground']) if (map.getLayer(id)) map.setPaintProperty(id, 'raster-opacity', seen);
 }
 // The places around the one that is open, which are under everything else in its panel. The Worker puts them in the page of each place,
 // so for a place that was opened from another one's page they come from there. The page of a building or a photo has none.
@@ -453,7 +463,7 @@ function enter(id, address = true) {
     slug = modelOf(id);
   if (!live()) return location.assign(path);
   if (S.all) {
-    from = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+    from = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), own };
     S.all = false;
     $('every').hidden = true;
     $('tools').hidden = false;
@@ -471,7 +481,7 @@ function enter(id, address = true) {
     takeOptions();
     S.moved = false;
     follows(true);
-    if (W && !S.moved) go(D.view);
+    if (W && !S.moved) go(address ? D.view : linked(D.view));
     if (W) hint();
     return;
   }
@@ -522,12 +532,12 @@ async function everywhere(address = true) {
   document.title = 'Map of places - OpenHeritage';
   upTo();
   if (small.matches && $('panel').classList.contains('down')) sheetTo('');
-  const flat = { pitch: 0, bearing: 0 },
-    fly = (v, ms = 2500) => go({ ...flat, ...v }, ms, 0);
+  const flat = { pitch: 0, bearing: 0, back: 0 },
+    fly = (v, ms = 2500) => go({ ...flat, ...v }, ms);
   try {
     const view = await showPlaces(fly);
     if (!S.all) return; // a place was chosen meanwhile
-    if (view || back) fly(view || from || country(), back ? 2500 : 0);
+    if (view || back) fly(linked(view || from || country()), back ? 2500 : 0);
     if (back) $('every').querySelector('h1').focus({ preventScroll: true });
   } catch (e) {
     console.log(e);
@@ -544,6 +554,7 @@ function arrive() {
   takeOptions();
   if (thing() !== shown) return follows(true);
   at = spot(); // only the options changed, so the panel and the camera stay as they are
+  keepView();
   freshen();
 }
 document.querySelector('.back.all').onclick = (e) => {
@@ -575,16 +586,40 @@ function far() {
 let opening = null, // the view of what the address says, if that isn't the whole place, for when there is a map
   arriving = false, // while a place that the map opened on is finished, so there is nowhere to fly from
   touched = false; // somebody has moved the map
-// A view, a little further out on smaller screens.
+// A view, a little further out on smaller screens unless it says how far `back`.
 const smaller = () => (small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0),
-  camera = (v, back = smaller()) => ({ ...v, zoom: v.zoom - back, padding: pad() });
-// Move the camera to a view.
-function go(v, ms = 3200, back = smaller()) {
+  camera = ({ own, back = smaller(), ...v }) => ({ ...v, zoom: v.zoom - back, padding: pad() });
+// Move the camera to a view. If it is the visitor's `own`, and not that of what is open, the address says it.
+function go(v, ms = 3200) {
   if (!map) return void (opening = v);
   if (arriving && touched) return; // it stays where they put it
-  const to = camera(v, back);
-  if (still.matches || arriving) map.jumpTo(to);
-  else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 });
+  const to = camera(v),
+    why = v.own ? { own: true } : { going: true };
+  if (still.matches || arriving) map.jumpTo(to, why);
+  else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 }, why);
+}
+// Once a visitor has moved the map, where the camera is stays in the address after the #, so that a link shows exactly the same.
+// The address of a view that comes with a place or a building needs nothing more. Moving isn't a step that Back undoes.
+let own = false, // whether the camera is where the visitor put it
+  keeping;
+// The shorter side of the part of the map that the panel leaves free, in pixels. What fits in it here has to fit on other screens.
+const room = () => {
+  const { left, bottom } = pad();
+  return Math.max(100, Math.min($('stage').clientWidth - left, $('stage').clientHeight - bottom));
+};
+const viewHere = () => readView(location.hash, room()),
+  linked = (v) => viewHere() || v, // what the address says goes before the view that something comes with
+  hashHere = () => (viewHere() ? location.hash : ''); // and not that of the skip link
+function keepView() {
+  clearTimeout(keeping);
+  keeping = setTimeout(() => {
+    // Browsers only allow so many changes to the address, so it waits until the map is still
+    if (map.isMoving() || S.walking || (busy && !S.all)) return;
+    const hash = own
+      ? sayView({ ...map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }, room())
+      : '';
+    if (hash !== hashHere()) history.replaceState(history.state, '', location.pathname + location.search + hash);
+  }, 300);
 }
 // Keeps the camera out of buildings and above stones, however far somebody zooms in. Where it would be inside something, or
 // a wall would be less than 3 metres in front of it, it stays further back.
@@ -611,6 +646,7 @@ function outside({ center, zoom, pitch, bearing, elevation }) {
 // on a building, this goes straight to that spot instead, and keeps to it until the pointer or the map is moved.
 function wheel(event) {
   const e = event.originalEvent;
+  if (e.deltaY) own = touched = true; // MapLibre doesn't say that a move came from the wheel
   if (!W || !view.ready || map.getZoom() < 15 || !e.deltaY || e.shiftKey) return;
   if (!aim || Math.hypot(e.clientX - aim.x, e.clientY - aim.y) > 10) {
     const box = map.getCanvas().getBoundingClientRect(),
@@ -751,7 +787,7 @@ function pace() {
     a.sort((x, y) => x - y);
     const m = a[22];
     a = [];
-    if (m < 42 || lvl >= 4) return;
+    if (m < 42 || lvl >= 4 || (lvl && !opt)) return; // there are no plants to draw less of until a place has been opened
     lvl++;
     if (lvl === 1) map.setPixelRatio(Math.max(1, map.getPixelRatio() * 0.66));
     else if (lvl === 2) {
@@ -1013,21 +1049,22 @@ function freshen() {
 // A visitor chose an option, which is a step that Back undoes.
 function chose() {
   const address = withOptions(location.pathname);
-  if (address !== location.pathname + location.search) history.pushState(history.state, '', address);
+  if (address !== location.pathname + location.search) history.pushState(history.state, '', address + hashHere());
   at = spot();
   freshen();
 }
 const thing = () => location.pathname + JSON.stringify(history.state),
   spot = () => thing() + location.search;
 let at, shown; // the whole address that is on the screen, and the thing in it
-function visit(q, title, replace = false) {
+function visit(q, title, replace = false, stays = replace) {
+  // `stays` is whether the camera does
   const slug = q && slugOf(q),
     path = pathOf(q),
     address = withOptions(path),
     // what has no address is remembered with the visit instead, so that Back and Forward still work
     state = !q || slug ? null : q.photo ? { photo: q.photo } : q.id ? { id: q.id } : { plant: 1 };
   if (path + JSON.stringify(state) + address.slice(path.length) !== spot())
-    history[replace ? 'replaceState' : 'pushState'](state, '', address);
+    history[replace ? 'replaceState' : 'pushState'](state, '', address + (stays ? hashHere() : ''));
   at = spot();
   shown = thing();
   freshen();
@@ -1050,7 +1087,8 @@ function follows(focus) {
 }
 addEventListener('popstate', () => {
   $('large').close();
-  if (spot() !== at) arrive(); // it also happens when the skip link is used
+  if (spot() !== at) arrive();
+  else if (viewHere() && live()) go(viewHere()); // somebody changed it by hand. It also happens when the skip link is used
 });
 // A link that opens something here, and still works in a new tab.
 const to = (q) => ({
@@ -1331,7 +1369,7 @@ function close(replace = false) {
   if (S.walk) walk(null);
   if (map) place();
   visit(null, '', replace);
-  if (was && W) go(D.view);
+  if (was && W) go(linked(D.view));
   else {
     S.moved = false; // it goes there once everything has loaded
     opening = null;
@@ -1372,7 +1410,13 @@ function open(q, move = true, replace = false) {
         onclick: closes,
       }),
     ];
-  let title;
+  let title,
+    goes = false;
+  const show = (v) => {
+    if (!move) return;
+    goes = true;
+    go(replace === false ? v : linked(v));
+  };
   if (S.walk && !q.walk) walk(null);
   const head = (t, s) => {
       title = t;
@@ -1420,7 +1464,7 @@ function open(q, move = true, replace = false) {
       S.pastHere = true;
     }
     mark(null);
-    if (move) go(p.view);
+    show(p.view);
   } else if (q.walk) {
     const w = D.walks.find((x) => x.id === q.walk);
     S.sel = 'w:' + w.id;
@@ -1451,7 +1495,7 @@ function open(q, move = true, replace = false) {
           a = [Math.min(a[0], p[i]), Math.min(a[1], p[i + 1]), Math.max(a[2], p[i]), Math.max(a[3], p[i + 1])];
         }
       const cam = map.cameraForBounds([gridToLngLat(a[0], a[1]), gridToLngLat(a[2], a[3])], { padding: 30 });
-      go({
+      show({
         center: gridToLngLat((a[0] + a[2]) / 2, (a[1] + a[3]) / 2),
         zoom: Math.min(15.4, cam.zoom + (small.matches ? 0.7 : 0)),
         pitch: 48,
@@ -1500,7 +1544,7 @@ function open(q, move = true, replace = false) {
             onclick: () => {
               pin.uv = lngLatToFlat(...p.at);
               if (small.matches) sheetTo('');
-              go({ center: p.at, zoom: 19, pitch: 60, bearing: map.getBearing() });
+              go({ center: p.at, zoom: 19, pitch: 60, bearing: map.getBearing(), own: true });
               place(); // for when the map is already there
             },
           }),
@@ -1550,7 +1594,7 @@ function open(q, move = true, replace = false) {
           textContent: 'Go closer',
           onclick: () => {
             const g = flatToLngLat(p.at[0], p.at[1]);
-            map.flyTo({ center: g, zoom: 19, pitch: 70, padding: pad(), duration: still.matches ? 0 : 2000 });
+            map.flyTo({ center: g, zoom: 19, pitch: 70, padding: pad(), duration: still.matches ? 0 : 2000 }, { own: true });
           },
         }),
       ),
@@ -1564,7 +1608,7 @@ function open(q, move = true, replace = false) {
     inn.append(table([['OpenStreetMap', osmLinks(f.osm)], ['Listing', listLinks(f.listing)], ...f.rows]), fix(f.title));
     if (f.tags.length) inn.append(el('details', {}, el('summary', { textContent: 'All OpenStreetMap tags' }), table(f.tags)));
     mark({ geo: f.geo, built: f.built });
-    if (move) go(viewOf(q.id));
+    if (move) show(viewOf(q.id));
   }
   const slug = slugOf(q);
   if (hasData(slug)) inn.append(dataLink(pathOf(q)));
@@ -1577,7 +1621,7 @@ function open(q, move = true, replace = false) {
   $('main-content').scrollTop = 0;
   if (small.matches && $('panel').classList.contains('down')) sheetTo('');
   if (map) place();
-  if (replace !== null) visit(q, title, replace);
+  if (replace !== null) visit(q, title, replace, replace || !goes);
   if (q.key !== false) inn.querySelector('h1')?.focus({ preventScroll: true });
 }
 // For what is a place in the list itself: whose map it is on, and what the list says about it. site/worker/inside.js does the same.

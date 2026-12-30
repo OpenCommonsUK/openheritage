@@ -100,15 +100,12 @@ jobs:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
       - run: pip install -r requirements.txt
-      - name: Check the places
+      - name: Check the places, and build those that come out different, apart from the ones that their maps are opened with
         env:
           PLACES: ${{ matrix.places }}
+          BUILD: ${{ matrix.build && format('--build {0}', matrix.build) || '' }}
           ONLINE: ${{ matrix.online && '--online' || '' }} # only needed when a place's own files are different
-        run: python3 -m pipeline check $PLACES $ONLINE
-      - name: Build the places
-        env:
-          PLACES: ${{ matrix.places }}
-        run: python3 -m pipeline build $PLACES
+        run: python3 -m pipeline check $PLACES $ONLINE $BUILD
 
   maps: # opens places in a browser: those that are different, and a varied few if something that they all share is
     name: maps of ${{ matrix.places }}

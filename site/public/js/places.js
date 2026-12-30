@@ -1,5 +1,6 @@
 // Every place, as dots on the map, and the panel that lists them at /places. main.js has the map, and opens a place on it.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
+import { addStreets, addStreetNames } from './streets.js';
 
 export const EVERY = '/places';
 const ORANGE = '#ff6a2b'; // a place with a model, as on the front page
@@ -35,9 +36,9 @@ const KINDS = [
 ];
 const KIND = Object.fromEntries(KINDS.flatMap(([kind, , ...tags]) => tags.map((tag) => [tag, kind])));
 const kindOf = (tags = []) => KIND[tags.find((tag) => KIND[tag])] || 'column';
-const DOTS = ['modelled', 'pictures', 'modelled-names', 'names', 'dots']; // what can be tapped, the first ones first
+const DOTS = ['modelled', 'pictures', 'modelled-names', 'kinds', 'near-kinds', 'names', 'dots']; // what can be tapped, the first ones first
 const NEAR = 9; // the zoom from which places that are drawn in another's model show by themselves
-const AROUND = ['roads', 'towns', ...DOTS]; // what shows where nothing has been modelled
+let around = []; // what shows where nothing has been modelled, and how far in each of them ever does
 // The country's own towns and roads, because the map has no ground for the others.
 const HERE = {
   type: 'Polygon',
@@ -88,36 +89,12 @@ export function addPlaces(to, opens, pad) {
     },
     paint: { 'text-color': '#fff', 'text-halo-color': 'rgba(8,24,34,0.8)', 'text-halo-width': 1.3, ...paint },
   });
-  const named = (offset, ...rest) => {
-    const { layout, ...others } = text(...rest);
-    return { ...others, layout: { ...layout, 'text-field': ['get', 'name'], 'text-anchor': 'top', 'text-offset': [0, offset] } };
-  };
   const byZoom = (...stops) => ['interpolate', ['linear'], ['zoom'], ...stops];
   const modelled = ['get', 'modelled'];
   for (const [name, path] of KINDS) map.addImage(name, badge(path), { pixelRatio: SHARP });
   map.addSource('around', { type: 'vector', url: 'https://maptiles.opencommons.uk/planet' });
   map.addSource('places', { type: 'geojson', data: chosen() });
-  map.addLayer(
-    {
-      id: 'roads',
-      type: 'line',
-      source: 'around',
-      'source-layer': 'transportation',
-      minzoom: 7,
-      filter: [
-        'all',
-        ['match', ['get', 'class'], ['motorway', 'trunk', 'primary', 'secondary', 'tertiary'], true, false],
-        ['within', HERE],
-      ],
-      layout: { 'line-cap': 'round', 'line-join': 'round' },
-      paint: {
-        'line-color': '#fff',
-        'line-opacity': byZoom(7, 0.2, 11, 0.5),
-        'line-width': byZoom(7, 0.6, 12, ['match', ['get', 'class'], ['motorway', 'trunk'], 3, 'primary', 2, 1.2]),
-      },
-    },
-    'former-fill',
-  );
+  const streets = [...addStreets(map, HERE, 'former-fill'), ...addStreetNames(map, HERE)];
   map.addLayer({
     id: 'dots',
     type: 'circle',
@@ -131,35 +108,14 @@ export function addPlaces(to, opens, pad) {
       'circle-stroke-width': byZoom(4, 0.3, 8, 1),
     },
   });
-  // From nearer, a drawing of what each one is and then its name, where there is room. The others stay dots.
-  const names = named(1.1, 13);
-  Object.assign(names.layout, {
-    'icon-image': ['get', 'kind'],
-    'icon-size': byZoom(6.5, 0.72, 11, 1.1),
-    'icon-padding': 1,
-    'text-field': ['step', ['zoom'], '', 9, ['get', 'name']],
-    'text-optional': true,
-  });
-  map.addLayer({ ...names, id: 'names', source: 'places', minzoom: 6.5, filter: ['!', modelled] });
-  map.addLayer({
-    ...text(byZoom(5, 12, 11, 16), { 'text-opacity': 0.9 }),
-    id: 'towns',
-    source: 'around',
-    'source-layer': 'place',
-    filter: [
-      'all',
-      ['within', HERE],
-      [
-        'step',
-        ['zoom'],
-        ['==', ['get', 'class'], 'city'],
-        7.5,
-        ['match', ['get', 'class'], ['city', 'town'], true, false],
-        10.5,
-        ['match', ['get', 'class'], ['city', 'town', 'village'], true, false],
-      ],
-    ],
-  });
+  // From nearer, a drawing of what each one is, where there is room. The others stay dots.
+  const kinds = {
+    type: 'symbol',
+    source: 'places',
+    filter: ['!', modelled],
+    layout: { 'icon-image': ['get', 'kind'], 'icon-size': byZoom(6.5, 0.72, 11, 1.1), 'icon-padding': 1 },
+  };
+  map.addLayer({ ...kinds, id: 'kinds', minzoom: 6.5, maxzoom: NEAR });
   map.addLayer({
     id: 'modelled',
     type: 'circle',
@@ -172,6 +128,37 @@ export function addPlaces(to, opens, pad) {
       'circle-stroke-width': 1.5,
     },
   });
+  // The names of towns come before those of places, which come before those of villages and parts of towns
+  const settled = (id, size, minzoom, ...classes) => {
+    const layer = text(size, { 'text-opacity': 0.9 });
+    Object.assign(layer.layout, { 'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.8 });
+    map.addLayer({
+      ...layer,
+      id,
+      source: 'around',
+      'source-layer': 'place',
+      minzoom,
+      filter: [
+        'all',
+        ['within', HERE],
+        ['step', ['zoom'], ...classes.map((v) => (Array.isArray(v) ? ['match', ['get', 'class'], v, true, false] : v))],
+      ],
+    });
+  };
+  settled('villages', byZoom(10.5, 14, 14, 15), 10.5, ['village'], 12, ['village', 'suburb', 'hamlet'], 14, [
+    ...['village', 'suburb', 'hamlet', 'quarter', 'neighbourhood', 'isolated_dwelling'],
+  ]);
+  // Their names, beside whichever side has room
+  const names = text(13);
+  Object.assign(names.layout, {
+    'text-field': ['get', 'name'],
+    'text-variable-anchor': ['top', 'left', 'right', 'bottom'],
+    'text-radial-offset': 1.15,
+    'text-justify': 'auto',
+  });
+  map.addLayer({ ...names, id: 'names', source: 'places', minzoom: NEAR, filter: ['!', modelled] });
+  // The name of a whole city says nothing about the few streets that fit on the screen from 14
+  settled('towns', byZoom(5, 12, 11, 16), 0, ['city'], 7.5, ['city', 'town'], 14, ['town']);
   // One that is drawn in the model of another is only a dot until the map is near, and gives way to that one, so the Tower of London
   // shows before Tower Bridge does
   const whole = ['!', ['get', 'inside']],
@@ -189,14 +176,40 @@ export function addPlaces(to, opens, pad) {
     'symbol-sort-key': wholeFirst,
   });
   map.addLayer({ ...beside, id: 'modelled-names', source: 'places', filter: ['all', modelled, near] });
+  // The map keeps names off pictures but not off dots, so each dot has a picture that can't be seen. The drawings are above them, or
+  // each would be kept off its own dot.
+  map.addImage('nothing', { width: 10, height: 10, data: new Uint8Array(400) });
+  map.addLayer({
+    id: 'keep-off',
+    type: 'symbol',
+    source: 'places',
+    minzoom: NEAR,
+    layout: { 'icon-image': 'nothing', 'icon-size': ['case', modelled, 1.8, 1], 'icon-padding': 0, 'icon-overlap': 'always' },
+  });
+  map.addLayer({
+    ...kinds,
+    id: 'near-kinds',
+    minzoom: NEAR,
+    layout: { ...kinds.layout, 'icon-overlap': ['step', ['zoom'], 'never', 14, 'always'] },
+  });
   // Its picture covers the orange dot, unless another one is in the way
   map.addLayer({
     id: 'pictures',
     type: 'symbol',
     source: 'places',
     filter: ['all', ['get', 'pictured'], near],
-    layout: { 'icon-image': ['get', 'id'], 'icon-size': byZoom(4, 0.44, 5.3, 0.56, 8, 1), 'icon-padding': 0, 'symbol-sort-key': wholeFirst },
+    layout: {
+      'icon-image': ['get', 'id'],
+      'icon-size': byZoom(4, 0.44, 5.3, 0.56, 8, 1),
+      'icon-padding': 0,
+      'symbol-sort-key': wholeFirst,
+    },
   });
+  around = [...streets, 'villages', 'towns', 'keep-off', ...DOTS].map((id) => [
+    id,
+    map.getLayer(id).minzoom ?? 0,
+    map.getLayer(id).maxzoom ?? 24,
+  ]);
   let over = false;
   map.on('mousemove', (e) => {
     const now = !!under(e.point);
@@ -249,7 +262,7 @@ async function picture(place) {
 // Which zooms the dots, roads and names of towns show at: all of them, or only from further out than a place that is open.
 export function showUpTo(zoom = 24) {
   top = zoom;
-  for (const id of AROUND) map.setLayerZoomRange(id, map.getLayer(id).minzoom, zoom);
+  for (const [id, least, most] of around) map.setLayerZoomRange(id, least, Math.min(most, zoom));
 }
 
 export function loadPlaces() {
@@ -383,7 +396,7 @@ function remember(place) {
   if (location.pathname !== EVERY) return;
   const said = { nation: picked('nation'), organisation: picked('organisation'), place },
     query = new URLSearchParams(Object.entries(said).filter(([, v]) => v));
-  history.replaceState(null, '', query.size ? `?${query}` : EVERY);
+  history.replaceState(null, '', (query.size ? `?${query}` : EVERY) + location.hash); // main.js keeps the camera after the #
 }
 
 // The place nearest to a point on the screen, with a little room for fingers. One with a model wins.
@@ -422,10 +435,7 @@ function show(place) {
     el('p', { textContent: place.description }),
     el('p', { className: 'muted', textContent: place.operator.join(', ') }),
   );
-  popup = new ml.Popup({ offset: 12, maxWidth: '280px', focusAfterOpen: false })
-    .setLngLat(place.at)
-    .setDOMContent(words)
-    .addTo(map);
+  popup = new ml.Popup({ offset: 12, maxWidth: '280px', focusAfterOpen: false }).setLngLat(place.at).setDOMContent(words).addTo(map);
   remember(place.id);
   popup.on('close', () => remember());
 }

@@ -70,6 +70,7 @@ def bucket(tmp_path, monkeypatch):
 
     monkeypatch.setattr(p, "build", build)
     monkeypatch.setattr(p, "check", check)
+    monkeypatch.setattr("pipeline.side_by_side.CORES", 1)  # another process would have the real ones
     monkeypatch.setattr(p, "places", lambda: PLACES)
     monkeypatch.setattr(p, "Place", lambda folder: None)
     monkeypatch.setattr(p, "served", lambda current: {})

@@ -10,8 +10,9 @@ export function reshape(J, each, runs) {
     pines = PINES.map((id) => J.kinds.indexOf(id)).filter((k) => k >= 0),
     all = Array.from({ length: runs.length / 4 }, (_, i) => runs.subarray(i * 4, i * 4 + 4));
   if (pine < 0 || unknown < 0) return runs;
-  const evergreen = J.forms.push('evergreen') - 1,
-    fir = J.forms.push('fir') - 1,
+  const number = (form) => (J.forms.includes(form) ? J.forms.indexOf(form) : J.forms.push(form) - 1),
+    evergreen = number('evergreen'),
+    fir = number('fir'),
     { kind, h } = each,
     among = new Set(); // squares with recorded pines in them, and those beside
   for (const [cell, , from, many] of all)

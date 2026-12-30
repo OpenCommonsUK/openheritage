@@ -27,38 +27,6 @@ function unpack(data, { triangles, corners }) {
   return { index, x, y, z, u, v, feature: new Uint16Array(feature.buffer), material };
 }
 
-// built.json, which places had before. Every triangle has corners of its own. Once no place has one, this can go.
-function fromBuilt(J) {
-  const read = (text, Type) => {
-      const letters = atob(text),
-        bytes = new Uint8Array(letters.length);
-      for (let i = 0; i < bytes.length; i++) bytes[i] = letters.charCodeAt(i);
-      return new Type(bytes.buffer);
-    },
-    [pos, uv, feature, material] = [
-      read(J.pos, Int16Array),
-      read(J.uv, Int16Array),
-      read(J.fid, Uint16Array),
-      read(J.mat, Uint8Array),
-    ],
-    corners = J.n * 3,
-    spread = (from, wide, shared, at) => {
-      const values = new from.constructor(corners);
-      for (let c = 0; c < corners; c++) values[c] = from[Math.trunc(c / shared) * wide + at];
-      return values;
-    };
-  return {
-    index: new Uint32Array(corners).map((_, c) => c),
-    x: spread(pos, 3, 1, 0),
-    y: spread(pos, 3, 1, 1),
-    z: spread(pos, 3, 1, 2),
-    u: spread(uv, 2, 1, 0),
-    v: spread(uv, 2, 1, 1),
-    feature: spread(feature, 1, 3, 0),
-    material: spread(material, 1, 3, 0),
-  };
-}
-
 // Worn stone has no flat faces, and nor has a model that was shaded smooth (`rounded`), so light runs smoothly over every edge
 // but a sharp one. Long grass is lit from above, or half of every tuft would be black.
 const WORN = ['carved', 'carvedred', 'weathered', 'palegranite', 'wetrock'],
@@ -165,14 +133,13 @@ export const holds = (ring, x, y) =>
 
 // `J` is map-model.json and `scale` how often each material's pattern repeats in a metre. The answer has only plain lists.
 export function mesh(J, data, scale) {
-  const raw = data ? unpack(data, J) : fromBuilt(J),
+  const raw = unpack(data, J),
     { index, feature, material } = raw,
-    frames = J.frames || J.org,
     n = feature.length,
     pos = new Float32Array(n * 3),
     uv = new Float32Array(n * 2);
   for (let c = 0; c < n; c++) {
-    const [x, y, z, steps, fine] = frames[feature[c]],
+    const [x, y, z, steps, fine] = J.frames[feature[c]],
       [a, b] = toFlat(x + raw.x[c] / steps, y + raw.y[c] / steps),
       s = scale[material[c]] || [1, 1]; // a scan's picture has none
     pos[c * 3] = a;

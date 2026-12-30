@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "great-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.1920065, 57.34272715]},
+      "properties": {
+        "name": "Great Garden",
+        "group": "Gardens",
+        "start_date": "1675",
+        "description": "The sunken garden that Sir Alexander Seton began in 1675, with four parterres of clipped box. The National Trust for Scotland laid them out again in the 1950s, taking designs from an old bird's-eye view of the gardens at Holyrood.",
+        "how": "The walls follow OpenStreetMap, and the parterres were traced from [photographs](commons-28149068) flattened into plans. The levels and heights are by eye, and the planting is as it looks in one summer.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["openstreetmap"]},
+          "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
+          "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Planting changes from year to year"},
+          "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland", "wikipedia"]}
+        },
+        "photos": ["commons-133931910", "commons-28149068", "commons-168535040"],
+        "view": {"center": [-2.1920065, 57.34272715], "bearing": 55, "pitch": 58, "zoom": 18.3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "upper-garden",
+      "geometry": {"type": "Point", "coordinates": [-2.19279378, 57.34288079]},
+      "properties": {
+        "name": "Upper Garden",
+        "group": "Gardens",
+        "description": "The terrace between the house and the Great Garden, with a round pond and clipped yews. From its edge you look down on the whole pattern of the parterres.",
+        "how": "The edges are the walls on OpenStreetMap. The yews, borders and pond are placed by eye from [the terrace](commons-133931582) and [the pond](commons-127988426).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["openstreetmap"]},
+          "outline": {"basis": "photographs", "sources": ["openstreetmap", "wikimedia-commons"]},
+          "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Positions may be several metres out"}
+        },
+        "photos": ["commons-133931582", "commons-127988426", "commons-133931594"],
+        "view": {"center": [-2.19279378, 57.34288079], "bearing": 90, "pitch": 60, "zoom": 18.6}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-wood",
+      "geometry": {"type": "Point", "coordinates": [-2.19101071, 57.34255767]},
+      "properties": {
+        "name": "Trees behind the east wall",
+        "group": "Gardens",
+        "description": "Tall trees close behind the wall, which shelter the Great Garden from the east.",
+        "how": "Each tree is placed by eye from [a photograph](commons-168535040). None of them has been measured.",
+        "evidence": {"position": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where each tree stands is a guess"}},
+        "photos": ["commons-168535040"],
+        "view": {"center": [-2.19101071, 57.34255767], "bearing": 90, "pitch": 60, "zoom": 18}
+      }
+    }
+  ]
+}

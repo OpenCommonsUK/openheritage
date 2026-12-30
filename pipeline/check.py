@@ -111,6 +111,11 @@ def check(slugs=None, shared=True):
     return report
 
 
+def check_alone(slug):
+    """Check one place without the shared files, for side_by_side.py."""
+    return check([slug], shared=False)
+
+
 class NotANumber(Exception):
     """Python writes NaN and Infinity into JSON without a word, and nothing else can read them."""
 
@@ -711,7 +716,9 @@ def check_scan(place, building, report):
     """A scan is somebody else's work, so it needs a source with a licence that lets us use it, and stays apart from our own."""
     source = next((source for source in place.package["sources"] if source["name"] == building.scan), None)
     if not source:
-        report.problem(building.path, f"scan {building.scan!r} isn't in this place's datapackage.json. Add it to the sources", "model")
+        report.problem(
+            building.path, f"scan {building.scan!r} isn't in this place's datapackage.json. Add it to the sources", "model"
+        )
     elif source.get("license") not in SCAN_LICENCES or "credit" not in source:
         report.problem(
             place.folder / "datapackage.json",

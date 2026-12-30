@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "vernacularName": "Alder",
+  "scientificName": "Alnus glutinosa",
+  "identifiers": [{"scheme": "col", "id": "C2Q2"}, {"scheme": "wikidata", "id": "Q156904"}],
+  "group": "tree",
+  "form": "conical",
+  "leaf": "broad",
+  "colours": {"spring": "#6f8a3f", "summer": "#48642f", "autumn": "#566b34", "winter": null},
+  "bark": "#574c42"
+}

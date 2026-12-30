@@ -11,6 +11,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Thin things are measured too low, or missed.** `basic` made garden walls 1.1 metres high at Dunham Massey, and the laser points say 1.7 to 2.9. Tall thin chimneys weren't in the survey at all. For a wall or chimney that people see, read the points themselves or count bricks in a photograph.
 - **On a raised terrace, the survey's "ground" can be the ground below it.** It was 4 to 6 metres too low round the house at Cliveden. Look at all the points there, not only those it calls ground.
 - **`compare` fails some things that are right**: whatever stands under trees, a thin tower, a gap in the survey, or stones that a coarse survey rounds off. Look at the points before you change the model, and give the reason in the pull request.
+- **A photograph can be flattened into a plan.** No laser survey covers Pitmedden Garden. Four corners of a parterre whose size was known from OpenStreetMap gave the place of the camera, the photograph was then drawn as if from above, and the pattern of the hedges was traced from that. Try a second photograph from another side, to see that it gives the same plan.
 
 ## Photographs and colours
 
@@ -20,6 +21,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Judge a material on the map, not in the preview.** In the map's sun, pale ragstone goes nearly white and brown stone goes orange. `dark-rubble` turned yellow at Blaenavon, and `brown-rubble` suited it better.
 - **Choose `sun` in `place.json` early**, because it changes how every colour looks.
 - **Look at the opening view in a small window and a large one.** The same `view` puts the camera further back in a taller window. At Town Walls Tower in Shrewsbury, one near street level showed the whole tower in `cover`'s window and cut off its top in that of `screenshots`, and a tree hid it in others. One from higher up, with a `pitch` of 63, was right in both.
+- **Low hedges need dark sides and light tops.** In one light green, the box at Pitmedden could not be told from the grass from above. With `hedge` for the sides and a thin layer of `clipped-top` over them, the patterns can be read from far away.
 
 ## Ground, trees and water
 
@@ -31,6 +33,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **A high bridge has holes in the survey's surface**, where the laser went past the deck to the river. Read its heights from the laser points themselves, along the line of the road. `compare` uses the surface, so it calls such a deck too high.
 - **A river with tides was surveyed at low water**, and its mud banks come out dark green. If the river's area isn't `tidal=yes` on OpenStreetMap, `tide` does nothing, so give it a `level` that covers the mud.
 - **A pool, a well or a doorway in a slope is buried** unless its model has [`holds_ground`](landscape.md#keep-the-ground-off-a-building).
+- **`holds_ground` lowers the ground for a few metres round the building too**, so a bank beside it has to be drawn. Read the finished ground from `build/<slug>/landscape/ground.png` with `jumps.read`, and let the bank's free edges run just under it, not end in a step. A `lawn` in `gardens/` over the whole mound brings the two greens together, as at York Cold War Bunker.
+- **After you change `levels` in `place.json`, delete `build/downloads/<slug>/laser` and run `landscape` again.** Until then the ground keeps its old heights, and nothing says so.
 
 ## Coasts and islands
 
