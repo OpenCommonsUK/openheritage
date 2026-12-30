@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "muckle-flugga",
+  "geometry": {"type": "Point", "coordinates": [-0.885307, 60.854396]},
+  "properties": {
+    "name": "Muckle Flugga",
+    "group": "Landscape",
+    "wikidata": "Q1335373",
+    "photos": ["commons-95788387", "commons-2176334", "commons-163499987", "commons-95788399"],
+    "view": {"center": [-0.8866, 60.854], "zoom": 16.3, "pitch": 68, "bearing": 5},
+    "ele": 0,
+    "description": "The rock the lighthouse stands on. Its beds of stone lean steeply, so it rises in long slabs and ridges from a sharp point in the south-west to the summit, and falls sheer on the north side.",
+    "how": "Its coast is the one on OpenStreetMap. No laser survey reaches it, so its heights and ridges are read from photographs [from the south-west](commons-95788387), [from the south](commons-2176334) and [from the north](commons-163499987), and are a guess to several metres.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "note": "The summit follows from the light being 66 m above the sea"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    }
+  },
+  "model": {"file": "muckle-flugga.scad", "turn": 0}
+}
