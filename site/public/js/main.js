@@ -7,6 +7,9 @@ import {
   setPlace,
   findLatest,
   hasHistory,
+  insideOf,
+  itselfAt,
+  modelOf,
   setFrame,
   flatToLngLat,
   gridToLngLat,
@@ -86,6 +89,7 @@ async function words() {
   const others = Object.entries(D.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   $('names').replaceChildren(...others.map(([lang, textContent]) => el('span', { lang, textContent })));
   $('names').hidden = !others.length;
+  if (placeOf(PLACE)) tagsOf(placeOf(PLACE)); // another place in the same model may have been chosen
   $('lead').textContent = `${D.description} Tap any building, path, wood or tree to find out what it is.`;
   const official = (D.websites || []).map(website);
   if (official.length) $('websites').replaceChildren(many(official));
@@ -410,9 +414,16 @@ function upTo() {
   if (S.all) showUpTo();
   else if (D) showUpTo(Math.min(OUT, D.view.zoom - 1.2));
 }
-// Opens a place that has a model. `address` is whether it needs a step in the browser's history, or has one already.
-function enter(slug, address = true) {
-  const path = homeOf(slug);
+// The Worker puts them in the page of the place that it is asked for.
+function tagsOf(place) {
+  const tags = (place?.tags || []).map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) }));
+  $('tags').replaceChildren(...(tags.length ? [many(tags)] : []));
+  $('tags').hidden = !tags.length;
+}
+// Opens a place that has a model or is in one. `address` is whether it needs a step in the browser's history, or has one already.
+function enter(id, address = true) {
+  const path = homeOf(id),
+    slug = modelOf(id);
   if (!live()) return location.assign(path);
   if (S.all) {
     from = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
@@ -437,17 +448,14 @@ function enter(slug, address = true) {
     if (W) hint();
     return;
   }
-  const it = placeOf(slug);
+  const it = placeOf(id);
   $('detail').hidden = true;
   $('home').hidden = false;
   $('home').querySelector('.about').after($('load'));
   $('load').hidden = false;
   $('main-content').scrollTop = 0;
   for (const id of ['names', 'websites']) $(id).hidden = true;
-  // The Worker puts them in the page of the place that it is asked for.
-  const tags = (it?.tags || []).map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) }));
-  $('tags').replaceChildren(...(tags.length ? [many(tags)] : []));
-  $('tags').hidden = !tags.length;
+  tagsOf(it);
   $('lists').replaceChildren();
   $('name').textContent = it?.name || '';
   $('lead').textContent = it?.description || '';
@@ -501,8 +509,8 @@ async function everywhere(address = true) {
 // Shows what the address says, after Back or Forward.
 function arrive() {
   if (location.pathname === EVERY) return everywhere(false);
-  const slug = decodeURIComponent(location.pathname.split('/')[2]);
-  if (S.all || slug !== wanted) return enter(slug, false);
+  const id = decodeURIComponent(location.pathname.split('/')[2]);
+  if (S.all || modelOf(id) !== wanted) return enter(id, false);
   if (!D) return; // it is loading, and looks at the address when it can
   takeOptions();
   if (thing() !== shown) return follows(true);
@@ -861,7 +869,8 @@ function place() {
   }
 }
 
-// ---------- addresses: /place/clumber-park/chapel opens the chapel, and Back closes it again
+// ---------- addresses: /place/clumber-park/chapel opens the chapel, and Back closes it again. What is a place in the list itself has
+// an address of its own, such as /place/tower-bridge in the model of the Tower of London
 const homeOf = (slug) => `/place/${encodeURIComponent(slug)}`;
 let HOME = homeOf(PLACE);
 const UNNAMED = /^([nwr]\d+|os-\d+-\d+)$/; // an id on OpenStreetMap, or our own for an outline from Ordnance Survey
@@ -945,8 +954,14 @@ const OPTIONS = {
 const asked = (name) => new URLSearchParams(location.search).get(name);
 const isFormer = (path) => D.guide.some((p) => p.former && path === `${HOME}/${p.id}`);
 const pathOf = (q) => {
-  const slug = q && slugOf(q);
-  return slug ? `${HOME}/${slug}` : HOME;
+  const slug = q && slugOf(q),
+    itself = slug && itselfAt(PLACE, slug);
+  return itself ? homeOf(itself) : slug ? `${HOME}/${slug}` : HOME;
+};
+// The opposite of slugOf: what the address says is open, or nothing if it is the place.
+const slugHere = () => {
+  const [, , place, ...rest] = location.pathname.split('/').map(decodeURIComponent);
+  return insideOf(place)?.thing ?? rest.join('/');
 };
 function takeOptions() {
   for (const [name, { take }] of Object.entries(OPTIONS)) take(asked(name));
@@ -988,12 +1003,12 @@ function visit(q, title, replace = false) {
   shown = thing();
   freshen();
   document.querySelector('link[type="application/json"]')?.setAttribute('href', `${hasData(slug) ? path : HOME}.json`);
-  document.title = `${title ? title + ', ' : ''}${D.name} - OpenHeritage`;
+  document.title = `${slug && itselfAt(PLACE, slug) ? title : `${title ? title + ', ' : ''}${D.name}`} - OpenHeritage`;
 }
 // Shows what the address says.
 function follows(focus) {
   if (S.all) return;
-  const slug = decodeURIComponent(location.pathname.slice(HOME.length + 1)),
+  const slug = slugHere(),
     s = history.state,
     q = slug ? named(slug) : s?.photo || (s?.id && W) ? s : null;
   at = spot();
@@ -1184,7 +1199,9 @@ const listLinks = (entries) => many((entries || []).map((n) => (listing(n) ? lin
 // Opens an issue on GitHub with the name already filled in. Left out if there is no REPOSITORY.
 const fix = (name) => {
   if (!REPOSITORY) return '';
-  const about = new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name });
+  // The page's own address changes only once this has been drawn
+  const here = location.origin + pathOf(S.open),
+    about = new URLSearchParams({ template: 'fix.yml', title: `${D.name}: ${name}`, place: D.name, building: name, link: here });
   return el('p', { className: 'fix' }, link(`${REPOSITORY}/issues/new?${about}`, 'Suggest a fix'));
 };
 function table(rows) {
@@ -1294,6 +1311,11 @@ function close(replace = false) {
     opening = null;
   }
 }
+const closes = (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  close();
+};
 // `replace` keeps the browser's history as it is, for when it was the address that asked for this.
 function open(q, move = true, replace = false) {
   if (S.walking) stop();
@@ -1310,11 +1332,7 @@ function open(q, move = true, replace = false) {
         href: withOptions(HOME),
         'data-path': HOME,
         textContent: `Back to ${D.name}`,
-        onclick: (e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          close();
-        },
+        onclick: closes,
       }),
     ];
   let title;
@@ -1325,12 +1343,15 @@ function open(q, move = true, replace = false) {
     },
     para = (t) => t && inn.append(el('p', { textContent: t }));
   if (q.place) {
-    const p = D.guide.find((x) => x.id === q.place);
+    const p = D.guide.find((x) => x.id === q.place),
+      itself = itselfAt(PLACE, p.id);
     S.sel = 'p:' + p.id;
     kids.push(...shots(p.photos));
-    head(p.name, [p.date, !p.former && p.grade && 'Listed Grade ' + p.grade].filter(Boolean).join('. '));
+    head(itself ? insideOf(itself).name : p.name, [p.date, !p.former && p.grade && 'Listed Grade ' + p.grade].filter(Boolean).join('. '));
     if (p.former) inn.append(formerNote(p));
+    if (itself) inn.append(partOf());
     para(p.description);
+    if (itself) inn.append(listFacts(itself));
     const acts = [p.former?.drawn_as_in && whenButton(p), p.inside && insideButton(p)].filter(Boolean);
     if (acts.length) inn.append(el('div', { className: 'acts' }, ...acts));
     inn.append(
@@ -1515,7 +1536,7 @@ function open(q, move = true, replace = false) {
     if (move) go(viewOf(q.id));
   }
   const slug = slugOf(q);
-  if (hasData(slug)) inn.append(dataLink(`${HOME}/${slug}`));
+  if (hasData(slug)) inn.append(dataLink(pathOf(q)));
   kids.push(inn);
   box.replaceChildren(...kids);
   sayWhen();
@@ -1527,6 +1548,38 @@ function open(q, move = true, replace = false) {
   if (map) place();
   if (replace !== null) visit(q, title, replace);
   if (q.key !== false) inn.querySelector('h1')?.focus({ preventScroll: true });
+}
+// For what is a place in the list itself: whose map it is on, and what the list says about it. site/worker/inside.js does the same.
+const partOf = () => el('p', { className: 'part-of' }, 'Part of the ', el('a', { href: withOptions(HOME), 'data-path': HOME, textContent: D.name, onclick: closes }), ' map.');
+const listed = new Map(); // the file of each such place, once it has been asked for
+function listFacts(id) {
+  const box = el('div');
+  const show = (it) => {
+    const names = Object.entries(it.other_names || {}).flatMap(([lang, all]) => all.map((name) => el('span', { lang, textContent: name })));
+    if (names.length) box.closest('.in')?.querySelector('h1').after(el('p', { className: 'names' }, many(names)));
+    const [, lang, title] = it.wikipedia?.match(/^([a-z-]+):(.+)$/) || [];
+    const wiki = lang && link(`https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`, 'Wikipedia');
+    const elsewhere = (it.identifiers || []).filter(({ scheme }) => scheme === 'wikidata').map(({ url }) => link(url, 'Wikidata'));
+    box.replaceChildren(
+      table([
+        ['Looked after by', many(it.organisations.map((slug, i) => el('a', { href: `/organisation/${slug}`, textContent: it.operator[i] })))],
+        ['Tags', it.tags && many(it.tags.map((tag) => el('a', { href: `/tag/${tagId(tag)}`, textContent: tagName(tag) })))],
+        ['Official website', it.websites && many(it.websites.map((url) => link(url, host(url))))],
+        ['Read more', many([...(wiki ? [wiki] : []), ...elsewhere])],
+      ]),
+    );
+  };
+  const kept = listed.get(id);
+  if (kept) queueMicrotask(() => show(kept)); // after it is in the panel
+  else
+    fetch(`${homeOf(id)}.json`)
+      .then((answer) => (answer.ok ? answer.json() : Promise.reject(new Error(`${id}.json ${answer.status}`))))
+      .then((it) => {
+        listed.set(id, it);
+        show(it);
+      })
+      .catch((e) => console.log(e)); // the rest of the panel is there without it
+  return box;
 }
 const time = (km) => {
   const m = Math.round((km / 4.5) * 12) * 5;

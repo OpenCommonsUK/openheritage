@@ -94,6 +94,21 @@
           "minProperties": 1,
           "additionalProperties": false
         },
+        "model_in": {
+          "type": "object",
+          "description": "The place whose 3D model it is drawn in, if it has none of its own, as Tower Bridge is in the Tower of London's.",
+          "properties": {
+            "place": {"$ref": "repository/common.json#/$defs/slug", "description": "The id of that place."},
+            "name": {"type": "string", "description": "The name of that place."},
+            "thing": {"$ref": "repository/common.json#/$defs/slug", "description": "Its own id in that place's data."},
+            "json_url": {
+              "$ref": "#/$defs/json_url",
+              "description": "The address of its data there, which has its shape, photos and sources."
+            }
+          },
+          "required": ["place", "name", "thing", "json_url"],
+          "additionalProperties": false
+        },
         "area_source": {"$ref": "repository/places.json#/properties/features/items/properties/properties/properties/area_source"}
       },
       "required": ["name", "organisations", "country", "operator"]
@@ -108,7 +123,7 @@
         "longitude": {"type": "number"},
         "url": {"$ref": "#/$defs/url"},
         "json_url": {"$ref": "#/$defs/json_url"},
-        "has_model": {"type": "boolean", "description": "Whether it has a 3D model yet."}
+        "has_model": {"type": "boolean", "description": "Whether it has a 3D model yet, of its own or in the model of another place, which model_in then names."}
       },
       "required": ["id", "latitude", "longitude", "url", "json_url", "has_model"]
     },

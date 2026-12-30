@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "town-walls",
+      "geometry": {"type": "Point", "coordinates": [-3.830885, 53.281175]},
+      "properties": {
+        "name": "Conwy town walls",
+        "group": "Buildings",
+        "listing": ["Cadw CN014"],
+        "wikidata": "Q5166765",
+        "start_date": "1283/1287",
+        "label_height": 14,
+        "photos": ["commons-168348324", "commons-168348348", "commons-156581909"],
+        "description": "Edward I's builders walled the town in the same few years as they built the castle, from 1283 to 1287. Nearly all of it still stands, with 21 towers, and the castle fills the last corner. Each side has more about it: from the castle to the Upper Gate, from there to the shore, and along the quay.",
+        "how": "Drawn in three pieces. The line of the wall is from [OpenStreetMap](openstreetmap). The heights and the towers are measured from the [laser survey](welsh-lidar).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+          "start_date": {"basis": "recorded", "sources": ["cadw-list"]},
+          "description": {"basis": "recorded", "sources": ["cadw-list"]}
+        },
+        "view": {"center": [-3.8313, 53.2803], "zoom": 17.3, "pitch": 60, "bearing": 30}
+      }
+    }
+  ]
+}

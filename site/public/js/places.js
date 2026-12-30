@@ -36,6 +36,7 @@ const KINDS = [
 const KIND = Object.fromEntries(KINDS.flatMap(([kind, , ...tags]) => tags.map((tag) => [tag, kind])));
 const kindOf = (tags = []) => KIND[tags.find((tag) => KIND[tag])] || 'column';
 const DOTS = ['modelled', 'pictures', 'modelled-names', 'names', 'dots']; // what can be tapped, the first ones first
+const NEAR = 9; // the zoom from which places that are drawn in another's model show by themselves
 const AROUND = ['roads', 'towns', ...DOTS]; // what shows where nothing has been modelled
 // The country's own towns and roads, because the map has no ground for the others.
 const HERE = {
@@ -171,6 +172,11 @@ export function addPlaces(to, opens, pad) {
       'circle-stroke-width': 1.5,
     },
   });
+  // One that is drawn in the model of another is only a dot until the map is near, and gives way to that one, so the Tower of London
+  // shows before Tower Bridge does
+  const whole = ['!', ['get', 'inside']],
+    wholeFirst = ['case', whole, 0, 1],
+    near = ['step', ['zoom'], whole, NEAR, true];
   // Its name goes on whichever side has room. The pictures are in a layer above, because the map finds room for those first.
   const beside = text(byZoom(5, 12, 8, 14), {}, 'Noto Sans Bold');
   Object.assign(beside.layout, {
@@ -180,15 +186,16 @@ export function addPlaces(to, opens, pad) {
     'text-radial-offset': ['step', ['zoom'], 1.32, 5, 1.52, 6, 1.75, 7, 1.97],
     'text-justify': 'auto',
     'text-padding': 1,
+    'symbol-sort-key': wholeFirst,
   });
-  map.addLayer({ ...beside, id: 'modelled-names', source: 'places', filter: modelled });
+  map.addLayer({ ...beside, id: 'modelled-names', source: 'places', filter: ['all', modelled, near] });
   // Its picture covers the orange dot, unless another one is in the way
   map.addLayer({
     id: 'pictures',
     type: 'symbol',
     source: 'places',
-    filter: ['get', 'pictured'],
-    layout: { 'icon-image': ['get', 'id'], 'icon-size': byZoom(4, 0.44, 5.3, 0.56, 8, 1), 'icon-padding': 0 },
+    filter: ['all', ['get', 'pictured'], near],
+    layout: { 'icon-image': ['get', 'id'], 'icon-size': byZoom(4, 0.44, 5.3, 0.56, 8, 1), 'icon-padding': 0, 'symbol-sort-key': wholeFirst },
   });
   let over = false;
   map.on('mousemove', (e) => {
@@ -334,10 +341,10 @@ const wanted = () =>
 
 const chosen = () => ({
   type: 'FeatureCollection',
-  features: wanted().map(({ id, at, name, modelled, kind, pictured = false }) => ({
+  features: wanted().map(({ id, at, name, modelled, kind, model_in, pictured = false }) => ({
     type: 'Feature',
     geometry: { type: 'Point', coordinates: at },
-    properties: { id, name, modelled, kind, pictured },
+    properties: { id, name, modelled, kind, inside: !!model_in, pictured },
   })),
 });
 function refresh() {
@@ -387,7 +394,8 @@ function under({ x, y }, room = 6) {
   ];
   const away = (f) => {
     const p = map.project(f.geometry.coordinates);
-    return Math.hypot(p.x - x, p.y - y) - (f.properties.modelled ? 1000 : 0);
+    const { modelled, inside } = f.properties;
+    return Math.hypot(p.x - x, p.y - y) - (modelled ? 1000 : 0) + (inside && map.getZoom() < NEAR ? 500 : 0);
   };
   return map.queryRenderedFeatures(box, { layers: DOTS }).sort((a, b) => away(a) - away(b))[0];
 }

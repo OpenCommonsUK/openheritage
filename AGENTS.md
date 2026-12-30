@@ -90,6 +90,8 @@ This is for a whole place.
 
    `"total_count": 0` twice means that nobody has it. A `message` means that the search failed, so look at the [issues](https://github.com/OpenCommonsUK/openheritage/issues) and [pull requests](https://github.com/OpenCommonsUK/openheritage/pulls) yourself.
 
+   It may also be drawn in the model of a place beside it, as Tower Bridge is in the Tower of London's. Its page on openheritage.uk then says which map it is part of. It can still have a model of its own, but ask the person you work for first.
+
    If somebody has it, choose another, or offer to help in their issue. An open issue labelled [`making`](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3Amaking) holds its place. It is closed after two weeks with no news, unless a maintainer opened it, so one that is still open counts.
 3. **See that there is enough to draw from.** Look on Wikimedia Commons and Geograph for open photographs that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some.
 4. **Ask the person you work for** if this is the right place, together with [the two questions about what is public](#ask-before-anything-is-public). Wait for the answer before you put anything online.
@@ -162,7 +164,7 @@ python3 -m pipeline                 # lists the commands
 | `python3 -m pipeline beside <place> [<name> ...]` | Sets each thing that people come to see beside its photographs, as it is on the map, in `build/beside/`. Every place has to pass [the test](docs/recipe.md#6-set-it-beside-its-photographs) that uses them |
 | `python3 -m pipeline stood <place> <building> <photo> <file>` | Works out where a photographer stood, from about ten points in the photograph that you know on the building, and sets it beside the map from there, in `build/stood/`. [How to choose the points](docs/recipe.md#4-draw-one-thing-at-a-time) |
 | `python3 -m pipeline around <place> [--live]` | Takes pictures of the whole place from every side, its edges, its coast and close to the ground, in `build/around/`, and says if the ground or the sea has a jump that shouldn't be there. Every place has to pass [this test](docs/recipe.md#7-look-at-the-whole-place) too. `--live` looks at the public site |
-| `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one |
+| `python3 -m pipeline cover <place> [<name>]` | Takes the picture that the front page shows, from the map, seen as it opens or from something in the guide. Every place with a model needs one, and so does each that is drawn in another's model, such as `tower-bridge` |
 | `python3 -m pipeline screenshots <place> [<name> ...]` | Takes the pictures that a pull request has to show, from the map: the whole place, and each building drawn for it. With `--send` instead of names, puts them on GitHub and writes the lines to paste |
 | `python3 -m pipeline opens [<place> ...]` | Opens places that are on the public map, with the site's code from here, and says if a browser finds a mistake or doesn't draw the buildings. Leaves pictures in `build/opens/`. With `--built`, it uses the models that `build` left in `build/`, which is how the place will be once it is published again. `--new` builds them itself, and leaves out places whose models would come out the same as the public ones |
 | `python3 -m pipeline photos <place>` | Chooses photographs of a place from Wikimedia Commons and lists them in its `photos.csv` |
@@ -209,6 +211,13 @@ For a place that is on the map already. It takes the ground, trees and photograp
 
 1. **Find out what is wrong.** Ask the person what they noticed. If they don't know, run `python3 -m pipeline beside <slug>`, show them the pictures in `build/beside/<slug>/`, and read the place's issue if it has one. Settle on one thing, or a few on the same building. A small pull request is looked at sooner than a big one.
 2. **See that nobody is doing it**, in the place's issue and the open pull requests. If they agreed that you may write in their name, say in a comment on the issue which line you are doing. If there is no issue, you don't have to open one.
+
+   If you do write a fault in an issue, **show it as well as describing it**:
+   - a link to it on the map, such as `https://openheritage.uk/place/clumber-park/chapel`
+   - a picture of the map, beside a photograph of the real thing if you can. `beside` makes both in one picture
+   - under the picture, who took the photograph, its licence and a link to where it came from, which are all in `photos.csv`
+
+   Ask the person to drop the picture into the issue in a web browser, because `gh` can't send one. Not every fault needs a picture. Choose the ones that are hard to put into words.
 3. **Take the pictures from before**, while nothing is changed:
 
    ```sh
@@ -381,7 +390,7 @@ Don't add buildings that are gone to OpenStreetMap, which only maps what is ther
 5. Add buildings, beginning with the one the place is known for. One good building is enough for a first pull request.
 6. If you learnt something that would help the next person, [add it](docs/lessons.md#add-what-you-learn).
 
-Places in Northern Ireland are built on their own grid, Irish Transverse Mercator, and `start` chooses it. The build has no grid for the Channel Islands yet, so places there can be listed but not modelled.
+Places in Northern Ireland are built on their own grid, Irish Transverse Mercator, and `start` chooses it. The build has no grid for the Isle of Man or the Channel Islands yet, so places there can be listed but not modelled.
 
 The ground, trees and photographs come next, and [docs/landscape.md](docs/landscape.md) says how.
 

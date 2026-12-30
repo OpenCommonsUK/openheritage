@@ -14,6 +14,7 @@ from shapely.validation import explain_validity
 from . import scad, schema, survey_shapes, tidy
 from .gltf import read_glb
 from .identifiers import botanical_names
+from .inside import matches
 from .list_photos import LARGEST, MOST, PHOTOS
 from .markdown import faults
 from .outline import outline
@@ -161,6 +162,18 @@ def check_place_list(report):
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
         check_list_photos(package, report)
+    if not report.problems:
+        check_inside(report)
+
+
+def check_inside(report):
+    """Places that are drawn in the model of another. Which thing there they are has to be clear."""
+    for name, found in matches(places()).items():
+        if len(found) > 1:
+            several = " and ".join(f"{thing} in {slug}" for slug, thing in found)
+            report.problem(PLACE_LIST, f"could be {several}. Give its wikidata id only to the one that is the whole of it", name)
+        elif not (picture := PICTURES / f"{name}.webp").exists():
+            report.problem(picture, f"is missing. Lists and the map show it. Make it with: python3 -m pipeline cover {name}")
 
 
 def check_list_photos(package, report):

@@ -35,6 +35,6 @@ def test_out_at_sea_is_only_rough():
     assert np.isfinite(BRITISH.to_grid([3.5, 56.0])).all()
 
 
-def test_every_country_but_the_channel_islands_has_a_grid():
+def test_every_nation_of_the_uk_has_a_grid():
     countries = {feature["properties"]["country"] for feature in place_list().values()}
-    assert {country for country in countries if not grid_of(country)} == {"Alderney", "Jersey"}
+    assert {country for country in countries if not grid_of(country)} == {"Alderney", "Guernsey", "Isle of Man", "Jersey", "Sark"}

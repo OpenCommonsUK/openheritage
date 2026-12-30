@@ -13,7 +13,13 @@ body:
     id: building
     attributes:
       label: Which building or part of it?
-      description: Its name, or a link to it on the map
+      description: Its name
+  - type: input
+    id: link
+    attributes:
+      label: Where is it on the map?
+      description: Open it on the map, and copy the address from the top of the browser
+      placeholder: https://openheritage.uk/place/clumber-park/chapel
   - type: textarea
     id: wrong
     attributes:
@@ -21,7 +27,12 @@ body:
     validations:
       required: true
   - type: textarea
+    id: picture
+    attributes:
+      label: What does it look like?
+      description: Drop in a screenshot of the map. A photograph of the real thing beside it helps most, if you took it or it has an open licence. Say who took it, which licence it has and where it is from.
+  - type: textarea
     id: evidence
     attributes:
       label: How do you know?
-      description: A visit, a book, a link, or a photograph you took. Please don't use Google Maps or Street View, because we can't use anything that comes from them.
+      description: A visit, a book or a link. Please don't use Google Maps or Street View, because we can't use anything that comes from them.

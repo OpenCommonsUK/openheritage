@@ -124,6 +124,7 @@ test('the front page has a search and lists the nations, organisations and place
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<form action="\/search"/);
   assert.match(text, /<a href="\/nation\/northern-ireland">Northern Ireland<\/a><span class="muted">1 place</);
+  assert.match(text, /<h2>Nations<\/h2>[^]*<a href="\/nations">See all 3<span class="visually-hidden"> nations and islands<\/span><\/a>/);
   assert.match(text, /<h2>Organisations<\/h2>[^]*<a href="\/organisations">See all 2<span class="visually-hidden"> organisations<\/span><\/a>/);
   assert.match(text, /<a href="\/place\/a-place" data-no-prefetch>Saint Mary's &#60;Abbey&#62;<\/a>/);
   assert.doesNotMatch(text, /\/place\/b-place/);
@@ -368,6 +369,18 @@ test('each nation and organisation lists its places, and can be narrowed down by
   for (const path of ['/nation/france', '/organisation/nobody', '/nation/france.json', '/nation', '/elsewhere'])
     assert.equal((await ask(path, listed)).status, 404);
   assert.equal((await ask('/nation/wales/?page=2', listed)).headers.get('location'), '/nation/wales?page=2');
+});
+
+test('the islands that are not in the UK are on the page of nations, and not on the front page', async () => {
+  const [one, ...rest] = listed['places.geojson'].features;
+  const files = { ...listed, 'places.geojson': { ...listed['places.geojson'], features: [{ ...one, properties: { ...one.properties, country: 'Isle of Man' } }, ...rest] } };
+  const text = async (path) => (await ask(path, files)).text();
+  assert.doesNotMatch(await text('/'), /\/nation\/isle-of-man/);
+  const nations = await text('/nations');
+  assert.match(nations, /<h1>Nations and islands<\/h1>[^]*<h2>United Kingdom<\/h2>[^]*\/nation\/wales[^]*<h2>Isle of Man and Channel Islands<\/h2>[^]*<a href="\/nation\/isle-of-man">Isle of Man<\/a><span class="muted">1 place</);
+  assert.match(await text('/nation/isle-of-man'), /<a href="\/nations">Nations and islands<\/a>[^]*<h1>Isle of Man<\/h1>/);
+  forget();
+  assert.doesNotMatch(await (await ask('/nations', listed)).text(), /Channel Islands<\/h2>/);
 });
 
 test('the places of a nation or an organisation can be sorted, and the choice is in the address', async () => {
@@ -622,6 +635,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/nation/england',
     '/nation/northern-ireland',
     '/nation/wales',
+    '/nations',
     '/organisation/a-trust',
     '/organisation/b-trust',
     '/organisations',
@@ -699,6 +713,54 @@ test('each thing in a place has a page of its own', async () => {
   assert.doesNotMatch(text, /geo.position|ICBM/); // that is where the whole place is
   for (const path of ['/place/a-place/no-barn', '/place/a-place/constructor']) assert.equal((await ask(path, files)).status, 404);
   assert.equal((await ask('/place/a-place/the-barn/', files)).headers.get('location'), '/place/a-place/the-barn');
+});
+
+test('a place that is drawn in the model of another opens there, at its own address', async () => {
+  const files = structuredClone(listed);
+  const [, , mill] = files['places.geojson'].features;
+  Object.assign(mill.properties, {
+    url: 'https://openheritage.uk/place/c-place',
+    json_url: 'https://openheritage.uk/place/c-place.json',
+    model_in: { place: 'a-place', name: 'A Place', thing: 'the-barn', json_url: 'https://openheritage.uk/place/a-place/the-barn.json' },
+  });
+  const guide = [{ id: 'the-barn', name: 'The Barn', group: 'Buildings' }];
+  Object.assign(files, {
+    'place/a-place/latest.json': all,
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': { guide, walks: [] },
+    'place/a-place/model/thing/the-barn.json': { id: 'the-barn' },
+    'things.json': { 'a-place': [{ id: 'the-barn', name: 'The Barn', kind: 'barn' }] },
+  });
+  const text = await (await ask('/place/c-place', files)).text();
+  assert.match(text, /^title Abbey Mill - OpenHeritage$/m);
+  assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/c-place"/);
+  assert.match(text, /href="\/place\/c-place.json" title="JSON"/);
+  assert.match(text, /^#detail .*Back to A Place.*<h1>Abbey Mill<\/h1>.*Part of the <a href="\/place\/a-place">A Place<\/a> map\..*b-trust/m);
+  assert.doesNotMatch(text, /openheritage.uk\/place\/a-place\/the-barn"/);
+
+  // there is one page about it, and links go straight to it
+  const long = await ask('/place/a-place/the-barn?season=winter', files);
+  assert.deepEqual([long.status, new URL(long.headers.get('location'), 'https://openheritage.uk').href], [301, 'https://openheritage.uk/place/c-place?season=winter']);
+  assert.equal((await ask('/place/a-place/the-barn.json', files)).status, 200); // its shape and photos
+  const around = await (await ask('/place/a-place', files)).text();
+  assert.match(around, /href="\/place\/c-place"/);
+  assert.doesNotMatch(around, /href="\/place\/a-place\/the-barn"/);
+  const sitemap = await (await ask('/sitemap-pages.xml', files)).text();
+  assert.match(sitemap, /place\/c-place</);
+  assert.doesNotMatch(await (await ask('/sitemap-place-a-place.xml', files)).text(), /the-barn/);
+
+  // it counts as being in 3D, and a search finds it once
+  const { results, things } = await look('barn', files);
+  assert.deepEqual([ids(results), ids(things ?? [])], [['c-place'], []]);
+  assert.deepEqual([results[0].has_model, results[0].model_in.place], [true, 'a-place']);
+  assert.match(await (await ask('/places.csv', files)).text(), /^c-place,.*,yes,a-place,/m);
+
+  // until the model it is in has been published, it has a page like any other place
+  forget();
+  delete files['place/a-place/latest.json'];
+  const alone = await ask('/place/c-place', files);
+  assert.equal(alone.status, 200);
+  assert.match(await alone.text(), /Abbey Mill/);
 });
 
 test('a place lists what is in it before the map starts', async () => {

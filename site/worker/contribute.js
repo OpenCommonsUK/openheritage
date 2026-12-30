@@ -13,7 +13,7 @@ export const prompt = (place) => {
   const task = !place
     ? 'Help me to make my first contribution to OpenHeritage.'
     : place.modelled
-      ? `Help me to improve the 3D model of ${place.name} (${place.id}) in OpenHeritage.`
+      ? `Help me to improve the 3D model of ${place.name} ${place.model_in ? `(${place.model_in.thing} in ${place.model_in.place})` : `(${place.id})`} in OpenHeritage.`
       : `Help me to add ${place.name} (${place.id}) to OpenHeritage.`;
   return `${task} Follow the guide at ${GUIDE}`;
 };
