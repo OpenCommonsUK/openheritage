@@ -1,5 +1,6 @@
 // Photos as large as they fit, over the page, with ways to the next and the one before: the arrow keys, two buttons and a swipe.
-// photos.js uses it on a place's page, and main.js on the map. page.css and style.css each say how it looks.
+// A place's page and the map both use it, and each has its own styles for it. No file is named here, because pipeline/changed.py takes
+// a name in the map's code to mean that the map uses that file.
 const box = document.createElement('dialog');
 box.id = 'large';
 box.setAttribute('aria-label', 'Photo');
