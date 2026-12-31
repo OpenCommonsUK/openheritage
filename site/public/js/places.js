@@ -1,5 +1,6 @@
 // Every place, as dots on the map, and the panel that lists them at /places. main.js has the map, and opens a place on it.
 import * as ml from 'https://opencommons.uk/shared/maplibre-gl.mjs?v=6.21.0';
+import { learnInside } from './frame.js';
 import { KINDS, kindOf } from './kinds.js';
 import { addStreets, addStreetNames, goAt } from './streets.js';
 
@@ -242,6 +243,7 @@ export function loadPlaces() {
       kind: kindOf(properties.tags),
       ...properties,
     }));
+    learnInside(places);
     map.getSource('places').setData(chosen());
     const pictures = places.filter((p) => p.modelled).map(picture);
     Promise.allSettled(pictures).then(() => map.getSource('places').setData(chosen()));
@@ -250,6 +252,7 @@ export function loadPlaces() {
     throw error;
   }));
 }
+export const allHere = () => places.length > 0; // the list has come
 export const placeOf = (id) => places.find((p) => p.id === id);
 
 // The panel is in the page already at /places. On the page of a place, it comes from there the first time it is asked for.

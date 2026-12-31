@@ -330,7 +330,7 @@ async function page(request, env, slug, latest, id, own) {
   const folders = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
   const links = await bar();
   const tags = all?.byId.get(slug)?.tags; // from the list, because a place's own files don't have them
-  const answer = mapWith(env, { title, description, head, bar: links, all, latest: folders })
+  const answer = mapWith(env, { title, description, head, bar: links, all, slug, latest: folders })
     .on('#name', { element: (e) => void e.setInnerContent(place.name) })
     .on('#lead', { element: (e) => void e.setInnerContent(place.description) });
   if (others.length) {
@@ -386,22 +386,25 @@ function asPlace(said, from, to, { name, description }) {
 
 // The page of the 3D map, site/public/index.html, with what every address of it needs. `mapWith` says what changes in it, and `drawn` makes
 // the answer.
-const mapWith = (env, { title, description, head, bar, all, latest }) =>
+const mapWith = (env, { title, description, head, bar, all, slug, latest }) =>
   new HTMLRewriter()
     .on('title', { element: (e) => void e.setInnerContent(`${title} - OpenHeritage`) })
     .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', description) })
     .on('.skip-link', { element: (e) => void e.after(bar, { html: true }) })
-    .on('head', { element: (e) => void e.append(head + settings(env, all, latest), { html: true }) })
+    .on('head', { element: (e) => void e.append(head, { html: true }) })
+    // At the bottom, so that a browser has something to show before it gets to this
+    .on('script[src$="/main.js"]', { element: (e) => void e.before(settings(env, all, slug, latest), { html: true }) })
     .on('script[src^="/js/"]', { element: (e) => void e.setAttribute('src', versioned(e.getAttribute('src'))) })
     .on('link[href^="/js/"], link[href^="/css/"]', {
       element: (e) => void e.setAttribute('href', versioned(e.getAttribute('href'))),
     });
 // What the map needs to know before it starts, as JSON in the page: where the built files are, the folder of each kind for the place that is
-// open, and the places that are drawn in another's model, with which one and what they are in it. site/public/js/frame.js reads it, and so
-// do pipeline/opens.py and pipeline/camera.py.
-function settings(env, all, latest) {
-  const inside = [...(all?.elsewhere.values() || [])].map(({ id, name, model_in: { place, thing } }) => [id, { place, thing, name }]);
-  const told = { files: env.FILES || undefined, latest, inside: Object.fromEntries(inside) };
+// open, and the other places in the list that are drawn in its model, with what they are in it. The map gets the rest of those from
+// places.geojson. site/public/js/frame.js reads this, and so do pipeline/opens.py and pipeline/camera.py.
+function settings(env, all, slug, latest) {
+  const others = [...(all?.elsewhere.values() || [])].filter(({ model_in }) => model_in.place === slug);
+  const inside = others.map(({ id, name, model_in: { place, thing } }) => [id, { place, thing, name }]);
+  const told = { files: env.FILES || undefined, latest, inside: inside.length ? Object.fromEntries(inside) : undefined };
   return `<script type="application/json" id="settings">${inScript(told)}</script>`;
 }
 async function drawn(request, env, answer, headers) {
