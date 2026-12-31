@@ -26,7 +26,10 @@ WALLS = {
 }
 LASER = (  # in data/sources.json
     "environment-agency-lidar",
+    "belfast-survey",
+    "lough-neagh-survey",
     "northern-ireland-coastal-survey",
+    "northern-ireland-historic-environment-surveys",
     "northern-ireland-river-surveys",
     "scottish-lidar",
     "welsh-lidar",

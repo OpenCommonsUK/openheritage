@@ -1,8 +1,8 @@
 """Scotland's laser surveys, from the Scottish Remote Sensing Portal, under the Open Government Licence.
 
-They were flown for different bodies between 2011 and 2026, and none covers the whole country. Two sets there aren't
-used, because their licence forbids commercial use: the ones flown for Historic Environment Scotland, and the points
-(but not the heights) of phase 2.
+They were flown for different bodies between 2011 and 2026, and none covers the whole country. Some there aren't used,
+because their licence forbids commercial use: four of the seven sets flown for Historic Environment Scotland (hes_2010,
+hes-2010s10, hes-2016-2017 and luing), and the points (but not the heights) of phase 2.
 """
 
 import re
@@ -25,12 +25,29 @@ SURVEYS = (
         "orkney-islands-council-23/laz",
         "Crown copyright Orkney Islands Council (2023)",
     ),
+    (
+        "historic-environment-orkney-2017",
+        "hes/hes-2017sp3/{}",
+        "hes/hes-2017sp3/laz",
+        "© Historic Environment Scotland (2017)",
+    ),
     ("hebrides-2019-25cm", "outer-hebrides/2019/{}/25cm", "outer-hebrides/2019/laz/16ppm", "© SEPA (2019)"),
     ("hebrides-2019", "outer-hebrides/2019/{}/50cm", "outer-hebrides/2019/laz/4ppm", "© SEPA (2019)"),
     ("phase-6", "phase-6/{}", "phase-6/laz", f"{CROWN}, SEPA and Fugro (2022)"),
     ("phase-5", "phase-5/{}", "phase-5/laz", f"{CROWN}, SEPA and Fugro (2021)"),
     ("phase-4", "phase-4/{}", "phase-4/laz", f"{CROWN}, SEPA and Fugro (2020)"),
     ("phase-3", "phase-3/{}", "phase-3/laz", f"{CROWN}, SEPA and Fugro (2020)"),
+    # Every 25 cm, but with no points, so they come after the newer surveys that have some
+    (
+        "historic-environment-2017",
+        "hes/hes-2017/{}",
+        None,
+        (
+            "Contains Historic Environment Scotland data © Historic Environment Scotland - Scottish Charity No. SC045925 "
+            "© Crown copyright and database right 2017"
+        ),
+    ),
+    ("historic-environment-2016", "hes/hes-2016/{}", None, "© HES (2021)"),
     ("phase-2", "phase-2/{}", None, "Copyright Scottish Government and SEPA (2014)"),
     ("phase-1", "phase-1/{}", "phase-1/laz", f"{CROWN}, SEPA and Scottish Water (2012)"),
 )

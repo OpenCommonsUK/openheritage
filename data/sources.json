@@ -2,6 +2,15 @@
   "format": 1,
   "sources": [
     {
+      "name": "belfast-survey",
+      "title": "LiDAR of Belfast, 2006",
+      "path": "https://www.data.gov.uk/dataset/lidar-belfast-city-2006",
+      "publisher": "Department for Infrastructure (Rivers), flown by Cyient Europe",
+      "license": "OGL-UK-3.0",
+      "credit": "Belfast City LIDAR is provided by the Department for Infrastructure (Rivers) with the permission of the copyright owner, Cyient Europe Limited, and licensed under the Open Government Licence v3.0",
+      "on_map": "Cyient Europe"
+    },
+    {
       "name": "cadw-list",
       "title": "Guardianship Monuments, Scheduled Monuments, Listed Buildings and Registered Parks and Gardens",
       "path": "https://datamap.gov.wales",
@@ -76,6 +85,15 @@
       "credit": "Each photo is credited to the person who took it."
     },
     {
+      "name": "lough-neagh-survey",
+      "title": "LiDAR of the environs of Lough Neagh, 2017",
+      "path": "https://www.data.gov.uk/dataset/lidar-lough-neagh-environs-2017",
+      "publisher": "Department for Infrastructure (Rivers)",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Department for Infrastructure (Rivers) data, © Crown copyright. Licensed under the Open Government Licence v3.0",
+      "on_map": "DfI Rivers"
+    },
+    {
       "name": "national-forest-inventory",
       "title": "National Forest Inventory Great Britain",
       "path": "https://data-forestry.opendata.arcgis.com/",
@@ -99,6 +117,15 @@
       "publisher": "Land & Property Services, Ordnance Survey of Northern Ireland",
       "license": "OGL-UK-3.0",
       "credit": "Contains Land & Property Services data, © Crown copyright and database right. Licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "northern-ireland-historic-environment-surveys",
+      "title": "LiDAR of 39 ancient sites in Northern Ireland, 2008 to 2014",
+      "path": "https://www.data.gov.uk/search?q=historic+environment+division+lidar",
+      "publisher": "Department for Communities, Historic Environment Division",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains Department for Communities data, © Crown copyright. Licensed under the Open Government Licence v3.0",
+      "on_map": "Department for Communities"
     },
     {
       "name": "northern-ireland-listed-buildings",
