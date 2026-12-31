@@ -12,7 +12,7 @@
   "view": {"center": [-3.825501, 53.280409], "zoom": 17.2, "pitch": 64, "bearing": -25},
   "sentinel": {
     "spring": "S2B_30UVE_20260526_0_L2A",
-    "summer": "S2A_30UVE_20260712_1_L2A",
+    "summer": "S2B_30UVE_20210721_1_L2A",
     "autumn": "S2A_30UVE_20261017_0_L2A",
     "winter": "S2A_30UVE_20250116_0_L2A"
   },
