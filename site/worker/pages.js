@@ -3,9 +3,9 @@ import { licence } from '../public/js/credits.js';
 import { onMapOf } from '../public/js/guide.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
-import { IN, PAGE, belongs, byName, countyOf, findGroup, groupsOf, idFrom, listed, near, otherNames, pathOf, slugOf, written } from './list.js';
+import { IN, PAGE, SHOWN, belongs, byName, countyOf, findGroup, groupsOf, idFrom, listed, near, otherNames, pathOf, slugOf, written } from './list.js';
 import { LOGOS } from './logos.js';
-import { OPENCOMMONS, inHead, listPage, placePage, wikipedia } from './schema-org.js';
+import { OPENCOMMONS, inHead, listPage, photosPage, placePage, wikipedia } from './schema-org.js';
 import { nearest, search } from './search.js';
 import { cropped } from './small-map.js';
 import { SITE, about, breadcrumb, escaped, githubLink, jsonLink, layout, link, photoOf, position, searchBox, shared, videoOf } from './layout.js';
@@ -591,20 +591,24 @@ const website = (url, organisations) => {
 };
 
 // Photos of a place, the first one the largest. site/public/js/photos.js opens them larger, and without it they are links to the whole photo.
-// `files` is where the pictures come from.
-const gallery = ({ id, photos }, files) => {
+// `files` is where the pictures come from. A place's own page shows the first few, with a link to the rest on the last of them. The others are
+// in a <template>, which loads nothing, so that the large photos still go through them all. `every` shows them all, on a page of their own.
+const gallery = ({ id, photos }, files, every) => {
+  const shown = every ? photos : photos.slice(0, SHOWN),
+    rest = photos.slice(shown.length);
   const figure = (p, i) => {
     const whole = files + photoOf(id, p.id),
       small = files + photoOf(id, `${p.id}-small`),
       sizes = i ? '(max-width: 640px) 46vw, 270px' : '(max-width: 640px) 94vw, 550px';
     return `<figure>
-  <a href="${whole}" data-no-prefetch${p.year ? ` data-year="${p.year}"` : ''}><img${i > 4 ? ' loading="lazy"' : ''} src="${whole}" srcset="${small} ${Math.min(480, p.width)}w, ${whole} ${p.width}w" sizes="${sizes}" alt="${escaped(p.title)}" width="${p.width}" height="${p.height}" /></a>
-  <figcaption>${link(p.url, p.creator)}<span>${licence(p.license, link)[0]}</span></figcaption>
+  <a href="${whole}" data-no-prefetch${p.year ? ` data-year="${p.year}"` : ''}><img${i >= SHOWN ? ' loading="lazy"' : ''} src="${whole}" srcset="${small} ${Math.min(480, p.width)}w, ${whole} ${p.width}w" sizes="${sizes}" alt="${escaped(p.title)}" width="${p.width}" height="${p.height}" /></a>
+  ${i === shown.length - 1 && rest.length ? `<a class="all-photos" href="/place/${id}/photos">Show all ${count(photos.length)} photos</a>\n  ` : ''}<figcaption>${link(p.url, p.creator)}<span>${licence(p.license, link)[0]}</span></figcaption>
 </figure>`;
   };
+  const figures = photos.map(figure);
   return photos.length
-    ? `<div class="gallery ${photos.length > 5 ? 'of-many' : `of-${photos.length}`}">\n${photos.map(figure).join('\n')}\n</div>
-<script type="module" src="${versioned('/js/photos.js')}"></script>`
+    ? `<div class="gallery ${shown.length > SHOWN ? 'of-many' : `of-${shown.length}`}">\n${figures.slice(0, shown.length).join('\n')}\n</div>
+${rest.length ? `<template id="more-photos">\n${figures.slice(shown.length).join('\n')}\n</template>\n` : ''}<script type="module" src="${versioned('/js/photos.js')}"></script>`
     : '';
 };
 
@@ -695,12 +699,32 @@ const nearby = (all, place, shown) => {
   return `<h2>Nearby</h2>\n${list}`;
 };
 
+// The pages that a place is under: its nation and its county.
+const above = (place) => [[nationOf(place), place.country], ...(place.council ? [[`/nation/${countyOf(place)}`, place.council]] : [])];
+
+// Every photo of a place whose own page only has room for the first few.
+export function photos(all, bar, place, files = '') {
+  const [home, title] = [placeUrl(place), `Photos of ${place.name}`];
+  const path = `${home}/photos`;
+  const description = `${count(place.photos.length)} photos of ${place.name}, each with who took it and its licence.`;
+  const trail = [...above(place), [home, place.name]];
+  const main = `${breadcrumb(trail)}
+<h1>${escaped(title)}</h1>
+<p>${count(place.photos.length)} photos, each with who took it and its licence.</p>
+${gallery(place, files, true)}
+${jsonLink(`${home}.json`)}`;
+  const head =
+    about(path, title, description, `${home}.json`, shared(all, files, [place.id, place.name])) +
+    photosPage({ path, name: title, description, trail, place });
+  return layout({ title: `${title} - OpenHeritage`, description, head, bar, main });
+}
+
 // A place that is in the list but has no 3D model yet. Once it has one, the map is at this address instead.
 export function facts(all, bar, place, shown) {
   const files = shown.files || '';
   const names = otherNames(place);
   const path = placeUrl(place);
-  const trail = [[nationOf(place), place.country], ...(place.council ? [[`/nation/${countyOf(place)}`, place.council]] : [])];
+  const trail = above(place);
   const main = `${breadcrumb(trail)}
 <h1>${escaped(place.name)}</h1>
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}

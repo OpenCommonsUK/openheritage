@@ -1,6 +1,6 @@
 // The addresses of every page, for search engines. /sitemap.xml lists the other sitemaps: one of the pages made from the lists, and
 // one for each place with a model. Each has the address that a page says is its own, so no searches and no later pages of a list.
-import { hasOwn, pathOf } from './list.js';
+import { hasMore, hasOwn, pathOf } from './list.js';
 import { SITE } from './layout.js';
 
 const START = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -32,6 +32,7 @@ export const pagesSitemap = ({ places, nations, counties, organisations, tags })
     ...organisations.map((o) => `/organisation/${o.id}`),
     ...tags.map((t) => `/tag/${t.id}`),
     ...places.filter((p) => !hasOwn(p)).map((p) => `/place/${p.id}`),
+    ...places.filter(hasMore).map((p) => `/place/${p.id}/photos`),
   ]);
 
 // A place, and everything in it that has a page. `pages` is its pages.json, or nothing if that hasn't been published. What is a place

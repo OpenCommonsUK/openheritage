@@ -9,7 +9,7 @@ import { history } from './history.js';
 import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared, videoOf } from './layout.js';
 import { alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
-import { hasOwn, lists, within } from './list.js';
+import { SHOWN, hasOwn, lists, within } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
 import { listsOf } from './place-file.js';
@@ -94,10 +94,14 @@ async function respond(request, env) {
     const now = !place && (await read(env, 'renamed.json'))?.[slug];
     if (now && all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
     if (rest === '/') return moved(url, `/place/${slug}`, 301);
-    if (!place || (rest && rest !== '.json')) return missing(env, url);
-    if (rest) return json(data.facts(all, place));
+    const album = /^\/photos(\.json)?$/.test(rest);
+    if (!place || (rest && rest !== '.json' && !album)) return missing(env, url);
+    if (rest === '/photos.json') return moved(url, `/place/${slug}.json`, 301); // which has the photos too
+    if (rest === '.json') return json(data.facts(all, place));
     const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
     const there = home && (await current(env, home));
+    if (album && (there || place.photos.length <= SHOWN)) return moved(url, `/place/${slug}`, 301); // they are all there
+    if (album) return words(pages.photos(all, await bar(), place, env.FILES));
     if (there) {
       const both = await listsOf(env, slug, home);
       const answer = await page(request, env, both, home, there, thing, both?.byId.get(slug) || place);
@@ -111,6 +115,8 @@ async function respond(request, env) {
   if (!rest) return page(request, env, await listsOf(env, slug), slug, latest);
   if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
   const name = rest.slice(1);
+  // Where every photo was before it had a model. Now the map shows some, and the page of sources lists them all.
+  if (name === 'photos') return moved(url, `/place/${slug}/sources`, 301);
   if (name === 'history') {
     const changes = latest.history && (await read(env, `${latest.history}/history.json`));
     if (!changes) return missing(env, url);

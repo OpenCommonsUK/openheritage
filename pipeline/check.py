@@ -53,6 +53,7 @@ TAKEN = {
     "landscape",
     "model",
     "photo",
+    "photos",
     "sources",
     "walk",
 }  # openheritage.uk/place/<slug>/ has something else at each of these
