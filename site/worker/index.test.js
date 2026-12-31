@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import worker from './index.js';
+import { prompt as givenToAgents } from './contribute.js';
 import { versioned } from './files.js';
 import { forget, lists } from './list.js';
 import { placeFile } from './place-file.js';
@@ -1518,16 +1519,19 @@ test('what is being made is only on GitHub, which the page about contributing li
   assert.equal((await ask('/making.json', listed)).status, 404);
 });
 
-test('the page about contributing gives an agent one link, and the place that was chosen', async () => {
+test('the page about contributing gives an agent the guide, and the page of the place that was chosen', async () => {
   const text = async (path) => (await ask(path, listed)).text();
   const prompt = async (path) => (await text(path)).match(/<code>(.*?)<\/code>/s)[1];
-  const guide = 'https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md';
-  for (const at of ['/contribute', '/contribute?place=b-place', '/contribute?place=a-place'])
-    assert.equal((await prompt(at)).split('https://').length, 2); // only the one link
-  assert.match(await prompt('/contribute'), /^Help me to make my first contribution/);
-  assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Follow the guide at ${guide}`));
-  assert.match(await prompt('/contribute?place=a-place'), /^Help me to improve the 3D model of/);
-  assert.match(await prompt('/contribute?place=bryn+castle'), /^Help me to add Bryn Castle \(b-place\)/); // by its name
+  const guide = 'Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md';
+  const make = `Help me to make a 3D model of Bryn Castle (https://openheritage.uk/place/b-place) for OpenHeritage. ${guide}`;
+  assert.equal(await prompt('/contribute'), `Help me to make my first contribution to OpenHeritage. ${guide}`);
+  assert.equal(await prompt('/contribute?place=b-place'), make);
+  assert.equal(await prompt('/contribute?place=bryn+castle'), make); // by its name
+  const improve = await prompt('/contribute?place=a-place');
+  assert.match(improve, /^Help me to improve the 3D model of .+ \(https:\/\/openheritage\.uk\/place\/a-place\) in OpenHeritage\. /);
+  assert.ok(improve.endsWith(guide));
+  const bridge = { id: 'tower-bridge', name: 'Tower Bridge', modelled: true, model_in: { place: 'tower-of-london', thing: 'tower-bridge' } };
+  assert.ok(givenToAgents(bridge).includes('/place/tower-bridge, drawn as tower-bridge in tower-of-london) in OpenHeritage.'));
   assert.match(await text('/contribute'), /js\/suggest\.js/);
   assert.match(await text('/contribute?place=nowhere-at-all'), /No places match/);
   assert.doesNotMatch(await text('/contribute?place=%3Cscript%3Ealert(1)'), /<script>alert/);
