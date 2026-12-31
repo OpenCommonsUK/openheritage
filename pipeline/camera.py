@@ -107,7 +107,7 @@ class Live(Sends):
 
     def page(self):
         # Its files are asked for here too, because their own site only lets the public one read them
-        return re.sub(r'data-files="[^"]*"', "", from_the_web(f"{PUBLIC}{urlsplit(self.path).path}")[0].decode())
+        return re.sub(r'"files":"[^"]*",?', "", from_the_web(f"{PUBLIC}{urlsplit(self.path).path}")[0].decode())
 
     def do_GET(self):
         parts = urlsplit(self.path)
