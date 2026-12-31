@@ -24,3 +24,9 @@ Avoncroft Museum's and Whittington Castle Preservation Trust's were added later 
 These 3 have no icon, because we found no logo of theirs that we could get: Happisburgh Lighthouse Trust, Italian Chapel Preservation Committee and The Withernsea Lighthouse CIO.
 
 To add one, save it as `<id>.svg`, with the organisation's `id` from `data/organisations.json` and a square `viewBox`. Leave the space round it transparent. Add its `id` to [site/worker/logos.js](../site/worker/logos.js) too, in alphabetical order. A link without an icon is shown without one.
+
+## Agents and models
+
+[site/public/img/agents/](../site/public/img/agents) has the icons on `openheritage.uk/contributors` and `openheritage.uk/contributors/agents`. They come from [Lobe Icons](https://github.com/lobehub/lobe-icons) 1.107.0, whose drawings are under the MIT licence, copyright LobeHub. The logos themselves belong to their makers. We drew `by-hand.svg` and `other.svg`, which is for any that has no icon here.
+
+To add one, save it there with a square `viewBox`, and add the start of the name that people write to `ICONS` in [site/worker/contributors.js](../site/worker/contributors.js).

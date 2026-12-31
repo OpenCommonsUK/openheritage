@@ -49,6 +49,7 @@ The whole map runs on your computer too, with `python3 -m pipeline map clumber-p
 - **Everything in data/:** [Open Database License 1.0](data/LICENSE.md). Use it for anything, credit OpenHeritage contributors with a link to [the sources](https://openheritage.uk/sources), and share improvements to the data the same way.
 - **Scans by other people**, which building files name under `scan`, and the pictures of the ground that came with them keep their own licences. Each place's `datapackage.json` says whose they are. See [docs/scans.md](docs/scans.md).
 - **The organisations' icons** in [site/public/img/logos/](site/public/img/logos) are their own logos and aren't covered by either licence. See [docs/logos.md](docs/logos.md).
+- **The icons of AI agents and models** in [site/public/img/agents/](site/public/img/agents) are their makers' logos, as drawn by [Lobe Icons](https://github.com/lobehub/lobe-icons). See [docs/logos.md](docs/logos.md#agents-and-models).
 - **Photographs** aren't kept here. Each one listed in a `photos.csv` has its own licence and credit.
 
 The way contributing works here is modelled on [OpenCities](https://github.com/william-wei-zhu/opencities).

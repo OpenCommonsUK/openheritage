@@ -47,6 +47,41 @@
           "additionalProperties": false
         }
       }
+    },
+    "people": {
+      "type": "object",
+      "description": "How many tokens somebody used before pull requests began to say so, by their name on GitHub. The contributors page uses it in place of what those pull requests say.",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9-]{1,39}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "up_to": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "The number of the last pull request that it covers. It covers every one of theirs that was merged, from the first to this."
+          },
+          "agent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "The program that all of them were made with."
+          },
+          "tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999999999999,
+            "description": "The tokens of all the conversations that the pull requests came from, each conversation once, counted as AGENTS.md says. That includes work in them that was never merged."
+          }
+        },
+        "required": [
+          "up_to",
+          "agent",
+          "tokens"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
