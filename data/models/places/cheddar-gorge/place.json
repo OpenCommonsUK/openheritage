@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [346900, 154200],
+  "extent": [346100, 153600, 347700, 154700],
+  "core": [346300, 153700, 347500, 154500],
+  "sun": {"azimuth": 270, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "roof_tiles"},
+  "view": {"center": [-2.759483, 51.284827], "zoom": 16.3, "pitch": 64, "bearing": 150},
+  "laser": {"survey": 2022, "flights": [2021], "cliffs": [2015]},
+  "sentinel": {
+    "spring": "S2B_30UWB_20230526_0_L2A",
+    "summer": "S2C_30UWB_20260624_0_L2A",
+    "autumn": "S2B_30UWB_20221018_0_L2A",
+    "winter": "S2C_30UWB_20250130_0_L2A"
+  },
+  "jumps": "The south side of the gorge has cliffs up to about 100 metres high, too sharp for the heights from space. The laser survey measured them, and photographs show them",
+  "photos": {
+    "left_out": [
+      "commons-106449768",
+      "commons-114541477",
+      "commons-121458696",
+      "commons-121458708",
+      "commons-130653730",
+      "commons-136287933",
+      "commons-151929767",
+      "commons-156170495",
+      "commons-56117454"
+    ]
+  },
+  "water": ["w85961973", "w156886422", "w1306447769", "w1306447766", {"osm": "w122044622", "width": 3}],
+  "guide": [
+    "pinnacles",
+    "horseshoe-bend",
+    "north-side-crags",
+    "old-quarry",
+    "goughs-cave",
+    "lion-rock",
+    "coxs-cave",
+    "mill-ponds",
+    "goughs-cave-building",
+    "cheddar-sign-building",
+    "jacobs-ladder",
+    "lookout-tower",
+    "waterfall",
+    "from-the-pinnacles",
+    "cliffs-from-the-north-side"
+  ],
+  "no_tree": [[-2.7699415, 51.2812743], [-2.7698657, 51.2810231]]
+}

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cheddar-sign-building",
+  "geometry": {"type": "Point", "coordinates": [-2.76573671, 51.28208603]},
+  "properties": {
+    "name": "Cheddar sign",
+    "osm": "w85965907",
+    "group": "Buildings",
+    "building": "yes",
+    "ele": 30.9,
+    "description": "A small cream building at the bend below the cliffs, with CHEDDAR along its roof in orange letters as tall as a person.",
+    "how": "The outline is from OpenStreetMap, and the height of the lower roof from the laser survey. Trees hang over the upper roof, so its height is between what the survey says and what the photograph shows. The letters, windows and round corner are from [a photograph of 2025](commons-176449913).",
+    "photos": ["commons-176449913"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Trees hide the end towards the car park"}
+    }
+  },
+  "model": {"file": "cheddar-sign-building.scad", "turn": 59.7}
+}

@@ -1,0 +1,186 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "pinnacles",
+      "geometry": {"type": "Point", "coordinates": [-2.756052, 51.28547]},
+      "properties": {
+        "name": "The Pinnacles",
+        "group": "Landscape",
+        "label_height": 6,
+        "photos": ["commons-47719984", "commons-112727949", "commons-55931692"],
+        "description": "The highest cliffs of the gorge, on its south side, cut into towers and fins by deep upright cracks in the limestone. Their tops stand about 130 metres above the road, which bends round their foot.",
+        "how": "The shape is from the points of two laser surveys, read every half metre, because the usual heights leave out the thinnest rocks. The beds, cracks and plants on the rock are made up to match photographs, such as [this one from the road](commons-47719984).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["countryfile-cheddar", "bgs-mendips", "environment-agency-lidar"]}
+        },
+        "view": {"center": [-2.757054, 51.285382], "zoom": 17, "pitch": 66, "bearing": 140}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "horseshoe-bend",
+      "geometry": {"type": "Point", "coordinates": [-2.758423, 51.285778]},
+      "properties": {
+        "name": "Horseshoe Bend",
+        "group": "Landscape",
+        "label_height": 4,
+        "photos": ["commons-155173612", "commons-155211682", "commons-126810515"],
+        "description": "The road turns back on itself here, between the tall cliffs of the south side and the broken crags of the north. No river runs through this part of the gorge. The water that cut it now flows through caves below.",
+        "how": "The shape is from the points of two laser surveys, read every half metre, because the usual heights leave out the thinnest rocks. The beds, cracks and plants on the rock are made up to match photographs. The road is from OpenStreetMap.",
+        "evidence": {
+          "position": {
+            "basis": "photographs",
+            "sources": ["wikimedia-commons"],
+            "note": "Where the name belongs, from the places where photographs with it were taken"
+          },
+          "description": {"basis": "recorded", "sources": ["bgs-mendips"]}
+        },
+        "view": {"center": [-2.758421, 51.285643], "zoom": 17.4, "pitch": 60, "bearing": 170}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-side-crags",
+      "geometry": {"type": "Point", "coordinates": [-2.763212, 51.284893]},
+      "properties": {
+        "name": "Crags of the north side",
+        "group": "Landscape",
+        "label_height": 4,
+        "photos": ["commons-56151370", "commons-176449935", "commons-168966574", "commons-56151390"],
+        "description": "The north side is gentler than the south, because its slopes follow the beds of limestone, which tilt down to the south-west. Grass and trees grow on the ledges between the crags. Goats that live wild graze here.",
+        "how": "The shape is from the points of two laser surveys, read every half metre, because the usual heights leave out the thinnest rocks. The beds, cracks and plants on the rock are made up to match photographs. How steeply the beds slope is from [the British Geological Survey](bgs-mendips).",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["bgs-mendips", "national-trust-cheddar"]}
+        },
+        "view": {"center": [-2.762773, 51.284356], "zoom": 16.9, "pitch": 62, "bearing": -20}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "old-quarry",
+      "geometry": {"type": "Point", "coordinates": [-2.761927, 51.285216]},
+      "properties": {
+        "name": "Old quarry",
+        "group": "Landscape",
+        "osm": "w891240352",
+        "label_height": 3,
+        "photos": ["commons-157380864", "commons-53261896"],
+        "description": "Limestone was cut from this side of the gorge until a landslide and protests from the public closed the quarry, by 1912. Its flat floor and straight faces still show.",
+        "how": "The shape is from the points of two laser surveys, read every half metre, because the usual heights leave out the thinnest rocks. The beds, cracks and plants on the rock are made up to match photographs. The edge of the quarry is from OpenStreetMap.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["bgs-mendips"]}},
+        "view": {"center": [-2.761925, 51.285081], "zoom": 17.4, "pitch": 62, "bearing": -10}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lion-rock",
+      "geometry": {"type": "Point", "coordinates": [-2.766471, 51.282507]},
+      "properties": {
+        "name": "Lion Rock",
+        "group": "Landscape",
+        "osm": "n6083451966",
+        "label_height": 3,
+        "photos": ["commons-68881095"],
+        "description": "A crag above the road at the foot of the gorge, on the edge of the village. Its outline is said to look like a lion lying down.",
+        "how": "The shape is from the points of two laser surveys, read every half metre, because the usual heights leave out the thinnest rocks. The beds, cracks and plants on the rock are made up to match photographs.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-2.766397, 51.282399], "zoom": 17.8, "pitch": 62, "bearing": 0}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "goughs-cave",
+      "geometry": {"type": "Point", "coordinates": [-2.765558, 51.281955]},
+      "properties": {
+        "name": "Gough's Cave",
+        "group": "Landscape",
+        "osm": "n31414693",
+        "wikidata": "Q4274798",
+        "label_height": 3,
+        "photos": ["commons-52579409"],
+        "description": "The largest show cave in the gorge, cut by an underground river more than 120,000 years ago. The skeleton called Cheddar Man, about 10,000 years old, was found just inside in 1903. The entrance is behind the buildings against the cliff.",
+        "how": "Only the buildings in front of the entrance are drawn. The cave itself isn't, because we have no open survey of it.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["bgs-mendips", "wikipedia"]}
+        },
+        "view": {"center": [-2.765601, 51.281955], "zoom": 18.3, "pitch": 58, "bearing": 170}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coxs-cave",
+      "geometry": {"type": "Point", "coordinates": [-2.768924, 51.281735]},
+      "properties": {
+        "name": "Cox's Cave",
+        "group": "Landscape",
+        "osm": "n31414695",
+        "wikidata": "Q5179851",
+        "label_height": 3,
+        "photos": [],
+        "description": "A smaller cave full of stalactites and stalagmites, found in 1837 by George Cox. It is beside the road, below the woods.",
+        "how": "The marker is at the entrance on OpenStreetMap. The building in front is measured from the laser survey, and the cave isn't drawn.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["bgs-mendips"]}},
+        "view": {"center": [-2.768924, 51.281735], "zoom": 18.3, "pitch": 58, "bearing": 170}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mill-ponds",
+      "geometry": {"type": "Point", "coordinates": [-2.768255, 51.282018]},
+      "properties": {
+        "name": "Ponds of the Cheddar Yeo",
+        "group": "Landscape",
+        "osm": "w85961973;w156886422",
+        "label_height": 2,
+        "photos": ["commons-139047864", "commons-139043493", "commons-139033989"],
+        "description": "The river that made the caves comes out of the rock at the foot of the gorge, and fills these ponds. From here it runs down through the village.",
+        "how": "The edges of the water are from OpenStreetMap, and its height from the laser survey.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["bgs-mendips", "wikipedia"]}
+        },
+        "view": {"center": [-2.769182, 51.281706], "zoom": 17.4, "pitch": 55, "bearing": 50}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-pinnacles",
+      "geometry": {"type": "Point", "coordinates": [-2.7562109, 51.2855407]},
+      "properties": {
+        "name": "Down the gorge from the Pinnacles",
+        "group": "Viewpoints",
+        "photos": ["commons-56117410", "commons-56117419"],
+        "description": "The road is far below, between the crags of the north side and the towers of the south. Beyond the end of the gorge are the Somerset Levels and Cheddar Reservoir. The edge has no fence.",
+        "how": "The spot is where [the road below](commons-56117410) was photographed, near the highest point. [The gorge from the top](commons-56117419) was taken a little further west. The eyes are 5 metres up, because the map's rock is a little rougher than the real edge.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.7562109, 51.2855407], "to": [-2.7616321, 51.2847232], "height": 5}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cliffs-from-the-north-side",
+      "geometry": {"type": "Point", "coordinates": [-2.7633985, 51.2848825]},
+      "properties": {
+        "name": "The south cliffs from the north side",
+        "group": "Viewpoints",
+        "photos": ["commons-150585574", "commons-29721907"],
+        "description": "From the crags of the north side, the whole line of the south cliffs can be seen across the gorge, with the road winding along their foot.",
+        "how": "The spot is close to where [the cliffs across the gorge](commons-150585574) were photographed. The eyes are 4 metres up, because the map's rock is a little rougher than the real edge.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons", "openstreetmap"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.7633985, 51.2848825], "to": [-2.7584793, 51.2848336], "height": 4}
+      }
+    }
+  ]
+}

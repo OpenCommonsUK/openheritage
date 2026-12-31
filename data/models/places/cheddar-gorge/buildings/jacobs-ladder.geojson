@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "jacobs-ladder",
+  "geometry": {"type": "Point", "coordinates": [-2.76993151, 51.28132251]},
+  "properties": {
+    "name": "Jacob's Ladder",
+    "osm": "w132954577",
+    "group": "Buildings",
+    "building": "yes",
+    "ele": 20.94,
+    "description": "A straight flight of 274 steps up the south side of the gorge, to the lookout tower and the walk along the top of the cliffs.",
+    "how": "The line of the steps is from OpenStreetMap, on the ground of the laser survey, which climbs 51 metres. With the 274 steps that [the owner counts](cheddar-gorge-walk), each is about 18 centimetres high. Their colour and handrails are from [a photograph from the foot](commons-189364917).",
+    "photos": ["commons-189364917"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How wide the steps are"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The number of steps is from the owner's website. OpenStreetMap says 262"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.7698725, 51.2810005], "zoom": 19.6, "pitch": 72, "bearing": 172}
+  },
+  "model": {"file": "jacobs-ladder.scad", "lies_on_ground": true}
+}

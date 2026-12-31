@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lookout-tower",
+  "geometry": {"type": "Point", "coordinates": [-2.77022111, 51.28049919]},
+  "properties": {
+    "name": "Lookout Tower",
+    "osm": "n31414375",
+    "group": "Buildings",
+    "building": "tower",
+    "ele": 70.8,
+    "start_date": "1936",
+    "description": "A green steel tower at the top of Jacob's Ladder, with 48 more steps up to a covered platform. It looks over the gorge, the Somerset Levels and Cheddar Reservoir. A wooden tower, called the White Tower, opened here in 1908, and this one took its place in 1936. It was closed for repairs for some years from 2017.",
+    "how": "The legs, braces, mesh and platform are drawn from [a photograph of 2026](commons-194963047). The laser survey gives where it stands, how wide it is and the height of its roof. The heights between are in proportion to the photograph. The stair inside is hard to see, so it is a plain spiral with [the 48 steps](cheddar-gorge-walk) that have been counted.",
+    "photos": ["commons-194963047", "commons-141978214"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "About 3 metres west of the point on OpenStreetMap"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The roof is measured. The platform and rails are from the photograph"
+      },
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The way that the stair turns, and which side the doorway is on"},
+      "start_date": {"basis": "recorded", "sources": ["weston-mercury-tower"]}
+    }
+  },
+  "model": {"file": "lookout-tower.scad"}
+}
