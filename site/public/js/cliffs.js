@@ -67,17 +67,19 @@ void main(){
   float lit=clamp((.42+max(dot(t,uSun),0.))/(.42+max(dot(n,uSun),0.)),.35,1.7);
   // Weather: dark and rusty streaks run down the face, and pale lichen grows in spots
   float streak=n3(vP*vec3(.7,.7,.05)), rust=smoothstep(.5,.85,n3(vP*vec3(.5,.5,.05)+11.))*smoothstep(.45,.75,n3(vP*.045+3.)), pale=smoothstep(.55,.75,fine*.55+mid*.45+(n3(vP*7.)-.5)*.3*close);
-  // Mud and sand settled in level layers. Soft ones wear back and leave a line of shade below the hard ones
-  float soft=smoothstep(.04,.08,vSplit)*(1.-smoothstep(.12,.2,vSplit)), level=vP.z+2.5*n3(vec3(vP.xy*.015,3.))+.35*(mid-.5);
-  float thick=n3(vec3(vP.xy*.012,level*.75)), thin=n3(vec3(vP.xy*.03,level*2.6+20.)), under=n3(vec3(vP.xy*.03,level*2.6+20.45)), hairline=n3(vec3(vP.xy*.05,level*9.));
+  // Mud and sand settled in level layers. From a distance they are hardly there: broad bands a little lighter or darker than the
+  // next, and here and there a soft one that has worn back and left a line of shade. No layer can be followed all along a cliff
+  float soft=smoothstep(.04,.08,vSplit)*(1.-smoothstep(.12,.2,vSplit)), level=vP.z+5.*n3(vec3(vP.xy*.015,3.))+1.2*(big-.5)+.35*(mid-.5), shown=smoothstep(.5,.78,n3(vP*vec3(.05,.05,.13)+23.)*.7+big*.3);
+  float thick=n3(vec3(vP.xy*.02,level*.2)), thin=n3(vec3(vP.xy*.03,level*2.6+20.)), under=n3(vec3(vP.xy*.03,level*2.6+20.45)), hairline=n3(vec3(vP.xy*.05,level*9.));
   float runnel=n3(vec3(vP.xy*.45,level*.05)), wear=n3(vP*1.7+3.);
-  float bed=.62+.36*thick+.3*thin+.16*(hairline-.5)*near, slot=smoothstep(.05,.4,under-thin)*smoothstep(.3,.65,n3(vP*vec3(.12,.12,.4)+9.))*near;
-  vec3 worn=normalize(n+vec3(-n.y,n.x,0.)*(runnel-.5)*.7+vec3(0.,0.,(thin-under)*1.1)*near+(large.xyz*.45+(vec3(fine,wear,hairline)-.5)*.5)*near+small.xyz*.35*close);
-  lit=mix(lit,clamp((.42+max(dot(worn,uSun),0.))/(.42+max(dot(n,uSun),0.)),.45,1.5),soft); cracks*=1.-.85*soft; pale*=1.-.8*soft;
+  float bed=.86+.2*(thick-.5)+.14*(big-.5)+.12*(mid-.5)+.2*(wear-.5)*near+(.3*(thin-.5)+.12*(hairline-.5)*near)*shown, slot=smoothstep(.05,.4,under-thin)*shown*near;
+  vec3 worn=normalize(n+vec3(-n.y,n.x,0.)*(runnel-.5)*.55+vec3(0.,0.,(thin-under)*.9*shown)*near+(large.xyz*.45+small.xyz*.2+(vec3(fine,wear,hairline)-.5)*.8)*near);
+  lit=mix(lit,clamp((.42+max(dot(worn,uSun),0.))/(.42+max(dot(n,uSun),0.)),.45,1.5),soft); cracks*=1.-.6*soft; pale*=1.-.8*soft;
   vec3 c=vC.rgb*mix(1.,lit,far)*mix(.62+.45*streak+.35*big,bed*(.86+.28*runnel)*(1.-.3*slot),soft);
-  c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(mix(.3,.1,close),.22,broken)*(large.x+small.y)+broken*(shard.y*.35+flake.x*.2*close)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
+  c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(mix(.3,.1,close),.22,broken)*(1.-.75*soft)*(large.x+small.y)+broken*(shard.y*.35+flake.x*.2*close)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
   c=mix(c,c*vec3(1.2,.98,.82),rust*mix(.8,.3,soft)); c=mix(c,dot(vC.rgb,vec3(.42))*vec3(1.18,1.17,1.1)*lit,pale*mix(.42,.3,columns));
-  // Hard limestone lies in thick beds, which upright joints cut into blocks. Each stands a little in or out of the face
+  // Hard limestone lies in thick beds, which upright joints cut into blocks. The face is mostly plain, pale rock. The upright joints
+  // are what shows from a distance, as clefts between buttresses. The beds are fine lines that begin and end, never a grid
   float hard=smoothstep(.2,.25,vSplit)*(1.-smoothstep(.35,.4,vSplit));
   if(hard>0.){
     vec3 w=vP+(vec3(n3(vP*.13),n3(vP*.13+7.),n3(vP*.13+15.))-.5)*2.2+(vec3(mid,n3(vP*.8+5.),n3(vP*.8+11.))-.5)*.4+(vec3(fine,n3(vP*2.9+5.),n3(vP*2.9+11.))-.5)*.16; float px=d*.0009;
@@ -86,21 +88,22 @@ void main(){
     vec2 bed=slab(w,n,uBeds,1.15,beds.x), split=slab(w,n,east,1.7,bed.x+30.), cleft=slab(w,n,north,2.1,bed.x+60.);
     vec2 thin=slab(w,n,uBeds,.42,bed.x+90.), chip=slab(w,n,normalize(east+north*.4),.6,thin.x+7.);
     vec3 whole=h33(vec3(beds.x,rift.x,rent.x)+.5), stone=h33(vec3(bed.x,split.x,cleft.x)+9.5), bit=h33(vec3(thin.x,chip.x,bed.x)+40.5);
-    float some=smoothstep(.3,.62,n3(vP*.31+21.)), few=smoothstep(.4,.65,n3(vP*.7+33.));
+    float some=smoothstep(.42,.68,n3(vP*.17+21.)*.65+mid*.35), few=smoothstep(.4,.65,n3(vP*.7+33.));
     #define CRACK(x,wd) (smoothstep((wd)+px,0.,x)*(wd)/((wd)+px))
-    float deep=max(CRACK(rift.y,.42)*smoothstep(.25,.6,n3(vP*vec3(.1,.1,.03)+3.)),max(CRACK(rent.y,.36)*smoothstep(.3,.6,n3(vP*vec3(.1,.1,.03)+13.)),CRACK(beds.y,.34)*smoothstep(.25,.55,n3(vP*.09+31.))));
-    float fissure=max(CRACK(bed.y,.13)*mix(.35,1.,some),max(CRACK(split.y,.1),CRACK(cleft.y,.1))*some)*near, line=max(CRACK(thin.y,.045),CRACK(chip.y,.035)*.7)*few*close;
-    vec3 set=n+((whole-.5)*.75+(stone-.5)*.6*near+(bit-.5)*.5*few*close+(vec3(fine,n3(vP*2.9+9.),n3(vP*2.9+4.))-.5)*.55*near+(vec3(n3(vP*9.),n3(vP*9.+9.),n3(vP*9.+4.))-.5)*.35*close);
+    float deep=max(CRACK(rift.y,.34)*smoothstep(.45,.7,n3(vP*vec3(.1,.1,.03)+3.)),max(CRACK(rent.y,.3)*smoothstep(.45,.7,n3(vP*vec3(.1,.1,.03)+13.)),CRACK(beds.y,.2)*.75*smoothstep(.45,.7,n3(vP*.11+31.))));
+    float fissure=max(CRACK(bed.y,.09)*some*.85,max(CRACK(split.y,.08),CRACK(cleft.y,.08))*some)*near, line=max(CRACK(thin.y,.045),CRACK(chip.y,.035)*.7)*few*close;
+    vec3 swell=vec3(n3(vP*vec3(.3,.3,.14)+61.),n3(vP*vec3(.3,.3,.14)+67.),n3(vP*.3+71.))-.5;   // the face bulges and hollows, mostly up and down
+    vec3 set=n+(swell*.6+(whole-.5)*.42+(stone-.5)*mix(.2,.6,some)*near+(bit-.5)*.5*few*close+(vec3(fine,n3(vP*2.9+9.),n3(vP*2.9+4.))-.5)*.55*near+(vec3(n3(vP*9.),n3(vP*9.+9.),n3(vP*9.+4.))-.5)*.35*close);
     set=normalize(set); float shine=clamp((.42+max(dot(set,uSun),0.))/(.42+max(dot(n,uSun),0.)),.5,1.5);
     // Rain washes some of it pale, and leaves dark stains down the rest. Iron colours a few of the joints
-    float wash=n3(vP*vec3(.5,.5,.035)+17.)*.6+n3(vP*vec3(1.6,1.6,.09)+5.)*.4, stain=smoothstep(.5,.75,wash+(big-.5)*.3), iron=smoothstep(.6,.85,n3(vP*vec3(.3,.3,.1)+51.)*.75+n3(vP*vec3(1.3,1.3,.5)+53.)*.25)*(.4+.6*max(fissure,smoothstep(.8,.0,bed.y)));
-    vec3 r=vC.rgb*mix(1.,shine,far)*(.86+.2*whole.x+.16*(stone.y-.5)*near+.1*(bit.z-.5)*close)*(1.-.42*stain)*(.93+.16*fine);
-    r*=(1.-.72*deep)*(1.-.62*fissure)*(1.-.4*line)*(1.+.16*near*smoothstep(.3,.1,bed.y)*smoothstep(.05,.14,bed.y)); r=mix(r,r*vec3(1.16,.98,.76),iron*.6);
+    float wash=n3(vP*vec3(.3,.3,.06)+17.)*.55+n3(vP*vec3(1.6,1.6,.16)+5.)*.25+mid*.2, stain=smoothstep(.45,.8,wash+(big-.5)*.3), iron=smoothstep(.6,.85,n3(vP*vec3(.3,.3,.1)+51.)*.75+n3(vP*vec3(1.3,1.3,.5)+53.)*.25)*(.4+.6*max(fissure,smoothstep(.8,.0,bed.y)));
+    vec3 r=vC.rgb*mix(1.,shine,far)*(.98+.07*(whole.x-.5)+.22*(big-.5)+.1*(stone.y-.5)*some*near+.1*(bit.z-.5)*close)*(1.-.26*stain)*(.93+.16*fine);
+    r*=(1.-.6*deep)*(1.-.45*fissure)*(1.-.35*line)*(1.+.08*some*near*smoothstep(.3,.1,bed.y)*smoothstep(.05,.14,bed.y)); r=mix(r,r*vec3(1.16,.98,.76),iron*.6);
     r=mix(r,dot(vC.rgb,vec3(.38))*vec3(1.12,1.12,1.08)*shine,smoothstep(.56,.72,mid*.5+n3(vP*5.)*.5)*.4*near);
-    // Grass, ivy and small ferns root in the cracks and on the ledges
-    float seam=smoothstep(1.2,.0,beds.y)*.2*step(.35,h3(vec3(beds.x,rift.x,2.)))+smoothstep(.45,.0,bed.y)*.1+smoothstep(.8,.0,rift.y)*.14, root=n3(vP*vec3(.17,.17,.24)+40.)*.62+n3(vP*.9+44.)*.24+(n3(vP*4.3+70.)*.6+n3(vP*13.+70.)*.4)*.24*near+.12*(1.-near)+seam+max(n.z,0.)*.22;
-    vec3 leaf=dot(vE,vec3(.33))*mix(vec3(.58,.74,.36),vec3(.95,.98,.55),n3(vP*1.3+80.))*(.42+.5*n3(vP*6.)+.5*n3(vP*17.)*close+.25*(1.-close));
-    c=mix(c,mix(r,leaf,smoothstep(.76,.84,root)*.92),hard);
+    // Grass, ivy and small ferns hang in big patches from the ledges and down the clefts, and leave the steepest rock clean
+    float seam=smoothstep(1.2,.0,rift.y)*.08, root=n3(vP*vec3(.075,.075,.05)+40.)*.5+n3(vP*vec3(.24,.24,.17)+47.)*.24+n3(vP*.9+44.)*.14+(n3(vP*4.3+70.)*.6+n3(vP*13.+70.)*.4)*.24*near+.12*(1.-near)+seam+smoothstep(.1,.6,n.z)*.2;
+    vec3 leaf=dot(vE,vec3(.33))*mix(vec3(.58,.74,.36),vec3(.95,.98,.55),n3(vP*1.3+80.))*(.55+.5*n3(vP*6.)+.5*n3(vP*17.)*close+.25*(1.-close));
+    c=mix(c,mix(r,leaf,smoothstep(.69,.79,root)*.92),hard);
   }
   // Grass is tufted, and hangs over the rock below it with a line of shade. Soft rock with no grass on it goes on as it is
   float green=smoothstep(-.02,.05,vE.g-vE.r); rock=mix(rock,1.,soft*(1.-green)*smoothstep(.12,.45,vC.a));
