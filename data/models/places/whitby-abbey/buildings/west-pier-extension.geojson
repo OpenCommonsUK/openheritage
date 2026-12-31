@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "west-pier-extension",
+  "geometry": {"type": "Point", "coordinates": [-0.61364274, 54.49152303]},
+  "properties": {
+    "name": "West Pier extension",
+    "osm": "w288861504",
+    "man_made": "breakwater",
+    "ele": 0,
+    "how": "The line, the width and the heights are from the [laser survey](environment-agency-lidar). The posts, the rails and the light follow photographs on Geograph of [the outer side](https://www.geograph.org.uk/photo/2638692) and [the deck](https://www.geograph.org.uk/photo/1434270).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["geograph"],
+        "note": "How far apart the posts are, the shape of the footbridge, and how the wall goes on under the sea"
+      }
+    }
+  },
+  "model": {"file": "west-pier-extension.scad", "turn": 0, "holds_ground": true}
+}

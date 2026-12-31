@@ -54,20 +54,22 @@ module gate_front() polygon([[GATE[0], FOOT], [GATE[2], FOOT], [GATE[2], GATE_EA
 
 part("arch") {
   mid = GATE_MIDDLE; half = (GATE[2] - GATE[0]) / 2;
-  material(STONE) translate([0, GATE[3], 0]) rotate([90, 0, 0]) linear_extrude(GATE[3] - GATE[1]) difference() {
-    gate_front();
-    translate([mid, -0.1]) arch("pointed", 2.7, 3.5, 1.5);
-    translate([mid - 1.35, -2]) square([2.7, 2]);
-  }
-  // both ends: an outer ring round the arch, a round panel above it, and coping
-  for (e = [[[GATE[2], GATE[3]], [GATE[0], GATE[3]]], [[GATE[0], GATE[1]], [GATE[2], GATE[1]]]]) stand(e[0], e[1]) translate([half, 0, 0]) {
-    material("golden-stone") {
-      slab(0.05, 0.08) difference() { arch("pointed", 3.5, 4, 1.9); translate([0, -0.1]) arch("pointed", 3.1, 3.8, 1.75); }
-      slab(0.05, 0.06) translate([0, 5.7]) difference() { circle(r = 0.68, $fn = 24); circle(r = 0.54, $fn = 24); }
+  ENDS = [[[GATE[2], GATE[3]], [GATE[0], GATE[3]]], [[GATE[0], GATE[1]], [GATE[2], GATE[1]]]];
+  openings() {
+    union() {
+      material(STONE) translate([0, GATE[3], 0]) rotate([90, 0, 0]) linear_extrude(GATE[3] - GATE[1]) difference() {
+        gate_front();
+        translate([mid, -0.1]) arch("pointed", 2.7, 3.5, 1.5);
+        translate([mid - 1.35, -2]) square([2.7, 2]);
+      }
+      for (e = ENDS) stand(e[0], e[1]) translate([half, 0, 0]) gable(half * 2, GATE_EAVES, GATE_RIDGE, STONE, TRIM, up = 0.12, thick = 0.3);
     }
-    material("shadow") slab(0.02, 0.015) translate([0, 5.7]) circle(r = 0.55, $fn = 24);
-    gable(half * 2, GATE_EAVES, GATE_RIDGE, STONE, TRIM, up = 0.12, thick = 0.3);
+    // the round window over each end of the arch, deep in its stone ring
+    for (e = ENDS) stand(e[0], e[1]) translate([half, 0, 5.15])
+      round_window(1.1, bars = "cross", depth = 0.3, frame = "darkened-stone", glass = "window-glass", sides = "golden-stone", ring = TRIM, ring_width = 0.2, proud = 0.07);
   }
+  for (e = ENDS) stand(e[0], e[1]) translate([half, 0, 0]) material("golden-stone")
+    slab(0.05, 0.08) difference() { arch("pointed", 3.5, 4, 1.9); translate([0, -0.1]) arch("pointed", 3.1, 3.8, 1.75); }
   material(ROOF) for (s = [-1, 1]) hull() {
     box([mid + s * (half + 0.12) - 0.03, GATE[1] + 0.25, GATE_EAVES - 0.16], [mid + s * (half + 0.12) + 0.03, GATE[3] - 0.25, GATE_EAVES - 0.06]);
     box([mid - 0.03, GATE[1] + 0.25, GATE_RIDGE - 0.1], [mid + 0.03, GATE[3] - 0.25, GATE_RIDGE]);

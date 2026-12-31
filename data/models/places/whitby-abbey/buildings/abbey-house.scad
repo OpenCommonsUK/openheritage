@@ -9,7 +9,7 @@ STONE = "warm-rubble";
 TRIM = "smooth-buff-stone";
 SLATE = "slate";
 TILE = "clay-tile";
-RED = "orange-brick";         // the toothed brick under the eaves
+RED = "red-limewash";          // the toothed brick under the eaves
 FOOT = -1.5;
 
 OLD = [-16, -5.1, 7.5, 5.3];  // the old range
@@ -59,14 +59,14 @@ module tall_stack(x, y, size) translate([x, y, 0]) {
     box([-size.x / 2, -size.y / 2, 12], [size.x / 2, size.y / 2, 15.2]);
     for (sx = [-1, 1]) for (i = [0 : 3]) translate([sx * size.x / 2, -size.y / 2 + 0.08 + i * (size.y - 0.16) / 3, 12.1]) box([-0.05, -0.07, 0], [0.05, 0.07, 2.9]);
     for (sy = [-1, 1]) for (i = [0 : 3]) translate([-size.x / 2 + 0.08 + i * (size.x - 0.16) / 3, sy * size.y / 2, 12.1]) box([-0.07, -0.05, 0], [0.07, 0.05, 2.9]);
-    for (k = [[0.1, 14.95], [0.2, 15.1], [0.3, 15.25]]) box([-size.x / 2 - k[0], -size.y / 2 - k[0], k[1]], [size.x / 2 + k[0], size.y / 2 + k[0], k[1] + 0.2]);
+    for (k = [[0.07, 15.02], [0.15, 15.14], [0.24, 15.26]]) box([-size.x / 2 - k[0], -size.y / 2 - k[0], k[1]], [size.x / 2 + k[0], size.y / 2 + k[0], k[1] + 0.16]);
   }
 }
 
 // A row of brick teeth under an eave, from p to q with the outside on the right
 module teeth(p, q, top = EAVES - 0.1) material(RED) {
   long = norm(q - p);
-  stand(p, q) { box([0, -0.12, top - 0.22], [long, 0.05, top]); for (i = [0 : floor(long / 0.3) - 1]) translate([0.08 + i * 0.3, 0, top - 0.42]) box([0, -0.07, 0], [0.15, 0.05, 0.22]); }
+  stand(p, q) { box([0, -0.16, top - 0.26], [long, 0.05, top]); for (i = [0 : floor(long / 0.3) - 1]) translate([0.08 + i * 0.3, 0, top - 0.48]) box([0, -0.12, 0], [0.15, 0.05, 0.22]); }
 }
 
 part("old-range") {
@@ -136,8 +136,8 @@ part("east-block") {
   // the oriel over the conservatory
   translate([EAST, -3.6, 0]) rotate(90) { bay(2.3, 0.65, 8.7, STONE, roof = "lead", rise = 0.1, foot = 4.9) translate([0, 0, 1.4 + 4.9]) white_lights(max($wide - 0.25, 0.35), 1.5, $wide > 1 ? 2 : 1); }
   material(TRIM) for (z = [5.6, 8]) box([EAST - 0.05, SOUTH, z], [EAST + 0.09, 1.5, z + 0.13]);
-  tall_stack(16.5, -4.3, [1.2, 2.3]);
-  tall_stack(18.8, 1.25, [2.3, 1.15]);
+  tall_stack(16.5, -4.3, [0.8, 1.85]);
+  tall_stack(18.8, 1.25, [1.8, 0.8]);
 }
 
 part("north-range") {
@@ -162,15 +162,18 @@ part("north-range") {
   // brick teeth up the gable, and a brick ring at its top
   mid = (a[1] + a[3]) / 2;
   material(RED) {
-    for (s = [-1, 1]) {
-      bar([a[2] + 0.03, mid + s * 3.5, EAVES - 0.35], [a[2] + 0.03, mid, RIDGE - 0.3], 0.2);
-      for (i = [0 : 13]) translate([a[2], mid + s * (3.25 - i * 0.245), EAVES - 0.4 + i * 0.245]) box([-0.05, -0.07, -0.12], [0.08, 0.07, 0.05]);
+    // a broad band under the slates, with teeth along its lower edge
+    stand([a[2], a[1]], [a[2], a[3]]) translate([(a[3] - a[1]) / 2, 0, 0]) {
+      slab(0.05, 0.16) difference() {
+        polygon([[-3.42, 8.62], [-3.42, 9.04], [0, RIDGE - 0.08], [3.42, 9.04], [3.42, 8.62], [0, RIDGE - 0.5]]);
+      }
+      for (s = [-1, 1], i = [0 : 13]) translate([s * (3.25 - i * 0.24), 0, 8.5 + i * 0.234]) box([-0.06, -0.12, 0], [0.06, 0.05, 0.34]);
     }
-    translate([a[2], mid, 11.3]) rotate([0, 90, 0]) difference() { translate([0, 0, -0.05]) cylinder(r = 0.24, h = 0.12, $fn = 16); translate([0, 0, -0.1]) cylinder(r = 0.14, h = 0.3, $fn = 12); }
+    translate([a[2], mid, 11.3]) rotate([0, 90, 0]) difference() { translate([0, 0, -0.05]) cylinder(r = 0.27, h = 0.16, $fn = 16); translate([0, 0, -0.1]) cylinder(r = 0.14, h = 0.3, $fn = 12); }
   }
   translate([17.8, a[3] - 0.3, EAVES + 0.25]) rotate(180) dormer(1.5, 1.7, 1, walls = STONE, roof = SLATE, kind = "gabled", rise = 0.8) casement_window(0.75, 1.4, lights = 2, panes = [1, 4], sides = STONE);
-  tall_stack(15.9, 9.2, [1.1, 2.7]);
-  tall_stack(18.7, 6.1, [2.3, 1.15]);
+  tall_stack(15.9, 9.2, [0.8, 2.2]);
+  tall_stack(18.6, 6.15, [1.75, 0.8]);
 }
 
 // The white glasshouse at the foot of the east side

@@ -4,7 +4,7 @@
   "origin": [490300, 511200],
   "extent": [489800, 510800, 490700, 511800],
   "core": [490100, 511000, 490500, 511400],
-  "sun": {"azimuth": 218, "altitude": 40},
+  "sun": {"azimuth": 145, "altitude": 38},
   "materials": {"walls": "stone", "roof": "roof_tiles"},
   "view": {"center": [-0.60745, 54.48822], "zoom": 17.7, "pitch": 66, "bearing": -28},
   "laser": {"survey": 2022, "fine": 2016, "flights": [2020]},
@@ -37,6 +37,8 @@
     "st-marys-church",
     "st-marys-churchyard",
     "199-steps",
+    "east-pier-lighthouse",
+    "west-pier-lighthouse",
     "east-cliff",
     "abbey-pond",
     "view-over-the-pond"

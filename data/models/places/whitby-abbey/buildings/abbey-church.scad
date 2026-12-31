@@ -4,8 +4,8 @@ use <openheritage-1.scad>
 // from 56 m above the sea. Plans and tops of walls are from the laser surveys of 2016 and 2020, and the aerial photograph of
 // 2012. Heights of the openings are read from photographs, between the ground and a top that was measured.
 
-STONE = "tawny-stone";
-DARK = "pink-stone";  // the redder blocks in the arches and piers
+STONE = "stained-rubble";
+DARK = "brown-sandstone";  // the redder blocks in the arches and piers
 PALE = "weathered-stone";
 FOOT = -1.6;        // below the lowest ground, which is about -0.3 at the west end
 CAPITAL = 5.0;      // where the arches of the arcades begin
@@ -29,7 +29,7 @@ function broken(tops, rough) = [for (i = [0 : len(tops) - 1]) each i == len(tops
   a = tops[i], b = tops[i + 1], n = max(1, round((b[0] - a[0]) / 1.5)), r = rands(-rough, rough, n * 2, round(a[0] * 7 + a[1] * 13)))
   [for (k = [0 : n - 1]) each k == 0 ? [a] : [[lerp(a[0], b[0], (k - 0.04) / n), lerp(a[1], b[1], k / n) + r[k * 2 - 2]], [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n) + r[k * 2]]]]];
 
-module layered(p, q, thick, rough_tops, step = 0.4, base = FOOT, rough = 0.16) {
+module layered(p, q, thick, rough_tops, step = 0.4, base = FOOT, rough = 0.24) {
   long = norm(q - p);
   tops = broken(rough_tops, rough);
   module piece(a, b) translate([0, b, 0]) rotate([90, 0, 0]) linear_extrude(b - a) difference() {
@@ -192,32 +192,37 @@ module turret(at, foot, shoulder, eaves, tip, wide = 2.15, r = 1.05) material(ST
 }
 
 // ---- The east front ----
+module corner(y) material(STONE) translate([0, y, 0]) {
+  for (b = [[1.75, 2.9, 2.6], [1.3, 2.45, 10.6], [1.0, 2.2, 19.3]]) translate([48.4, -b[1] / 2, FOOT]) cube([1.0 + b[0], b[1], b[2] - FOOT]);
+  for (k = [-1, 1]) translate([50.4, k * 1.1, 2.6]) cylinder(r = 0.16, h = 16.6, $fn = 6);
+}
 part("east-front") {
   E0 = [49.2, -9.6];   // outside is east, so it is walked from south to north
   E1 = [49.95, 2.0];
   E2 = [50.6, 7.1];
   MID = 5.85;           // between the turrets
-  layered(E0, E1, 1.7, [[0, 20.8], [1.4, 20.8], [MID, 26.3], [MID + 4.4, 20.8], [11.63, 20.8]], 0.5) {
+  layered(E0, E1, 1.7, [[0, 20.8], [1.4, 20.8], [MID, 26.3], [MID + 4.4, 20.8], [11.63, 20.8]], 0.7) {
     at(MID) {
-      for (k = [-1, 1]) { at(k * 3.1, 4.0) arch("pointed", 0.85, 4.8, 0.8); at(k * 3.1, 11.3) arch("pointed", 0.9, 6.7, 0.85); at(k * 1.75, 20.35) arch("pointed", 0.75, 1.75, 0.7); }
+      for (k = [-1, 1]) { at(k * 3.1, 4.0) arch("pointed", 0.85, 4.8, 0.8); at(k * 3.1, 11.3) arch("pointed", 0.9, 6.7, 0.85); at(k * 1.8, 20.35) arch("pointed", 1.0, 2.2, 0.85); }
       at(0, 4.0) arch("pointed", 1.3, 5.2, 1.1); at(0, 11.3) arch("pointed", 1.35, 7.1, 1.15); at(0, 20.35) arch("pointed", 0.9, 3.3, 0.8);
     }
     at(MID) {
-      for (k = [-1, 1]) { at(k * 3.1, 3.8) arch("pointed", 1.9, 5.6, 1.6); at(k * 3.1, 11.1) arch("pointed", 1.9, 7.5, 1.6); at(k * 1.75, 20.3) arch("pointed", 1.25, 2.1, 1.0); }
+      for (k = [-1, 1]) { at(k * 3.1, 3.8) arch("pointed", 1.9, 5.6, 1.6); at(k * 3.1, 11.1) arch("pointed", 1.9, 7.5, 1.6); at(k * 1.8, 20.3) arch("pointed", 1.45, 2.55, 1.15); }
       at(0, 3.8) arch("pointed", 2.3, 6.1, 1.9); at(0, 11.1) arch("pointed", 2.3, 8.1, 1.9); at(0, 20.3) arch("pointed", 1.5, 3.7, 1.2);
     }
     at(MID) {
-      for (k = [-1, 1]) { at(k * 3.1, 3.8) arch("pointed", 1.9, 5.6, 1.6); at(k * 3.1, 11.1) arch("pointed", 1.9, 7.5, 1.6); at(k * 1.75, 20.3) arch("pointed", 1.1, 2.0, 0.9); }
+      for (k = [-1, 1]) { at(k * 3.1, 3.8) arch("pointed", 1.9, 5.6, 1.6); at(k * 3.1, 11.1) arch("pointed", 1.9, 7.5, 1.6); at(k * 1.8, 20.3) arch("pointed", 1.45, 2.5, 1.15); }
       at(0, 3.8) arch("pointed", 2.3, 6.1, 1.9); at(0, 11.1) arch("pointed", 2.3, 8.1, 1.9); at(0, 20.3) arch("pointed", 1.4, 3.6, 1.1);
     }
   }
-  for (k = [-1, 1]) { moulding(E0, E1, MID + k * 3.1, 3.8, "pointed", 1.9, 5.6, 1.6); moulding(E0, E1, MID + k * 3.1, 11.1, "pointed", 1.9, 7.5, 1.6); moulding(E0, E1, MID + k * 1.75, 20.3, "pointed", 1.25, 2.1, 1.0, false); }
+  for (k = [-1, 1]) { moulding(E0, E1, MID + k * 3.1, 3.8, "pointed", 1.9, 5.6, 1.6); moulding(E0, E1, MID + k * 3.1, 11.1, "pointed", 1.9, 7.5, 1.6); moulding(E0, E1, MID + k * 1.8, 20.3, "pointed", 1.45, 2.55, 1.15, false); }
   moulding(E0, E1, MID, 3.8, "pointed", 2.3, 6.1, 1.9); moulding(E0, E1, MID, 11.1, "pointed", 2.3, 8.1, 1.9); moulding(E0, E1, MID, 20.3, "pointed", 1.5, 3.7, 1.2, false);
   moulding([50.1, 2.0], E2, 2.7, 3.6, "pointed", 1.7, 5.2, 1.5);
   string(E0, E1, 3.5, 0.5, 11.2);
   string(E0, E1, 10.6, 0.5, 11.2);
   string(E0, E1, 20.05, 0.5, 11.2);
   material("black-iron") stand(E0, E1) translate([MID - 0.75, 0.8, 14.9]) cube([1.5, 0.12, 0.12]);
+  corner(-9.1); corner(1.35);
   turret([48.35, -9.1], 1.5, 19.4, 22.6, 24.4);
   turret([49.2, 1.35], 1.5, 19.4, 23.0, 25.3);
   // the end of the north aisle

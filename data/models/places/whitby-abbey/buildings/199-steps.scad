@@ -6,7 +6,7 @@ use <openheritage-1.scad>
 
 FOOT = -12.8;               // the street at the bottom, 15.2 m above the sea
 RISE = 27.1 / 199;          // from there to the top, 42.3 m above the sea
-TREAD = "worn-flagstone";
+TREAD = "carved-grey-stone";
 WALL = "stained-rubble";
 COPING = "lichened-sandstone";
 IRON = "black-iron";

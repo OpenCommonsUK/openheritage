@@ -13,7 +13,7 @@
         "label_height": 4,
         "photos": ["commons-35184253", "commons-62806811", "commons-175548434"],
         "description": "A long pond in the grass south-east of the church. Photographers come here for the reflection of the east front on a still day.",
-        "how": "The outline is from OpenStreetMap, and the level of the water from the [laser survey](environment-agency-lidar). The map draws ripples on it, and no reflections. Of the reeds and long grass round it, which [photographs](commons-35184253) show, only a few are drawn.",
+        "how": "The outline is from OpenStreetMap, and the level of the water from the [laser survey](environment-agency-lidar). The reeds and long grass stand where [photographs](commons-35184253) show them, but how wide and high they grow is a guess. The map draws ripples on the water, and no reflections.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
         "view": {"center": [-0.6058781, 54.4878567], "zoom": 18, "pitch": 68, "bearing": -50}
       }
