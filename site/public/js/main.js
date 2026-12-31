@@ -1706,7 +1706,7 @@ function open(q, move = true, replace = false) {
     );
     para(
       [
-        'The kind of tree is recorded in OpenStreetMap for this tree or row. Its size is measured by laser.',
+        'The kind is recorded for this tree or row, in OpenStreetMap, a list of trees or a photograph. Its size is measured by laser.',
         'Forestry England records this kind as the main one in this block of wood. The tree itself, its place and its height are measured by laser.',
         'The laser measured this tree, but nobody has recorded its kind. The woodland survey only says whether the wood is broadleaved or conifer.',
         'The garden is known to grow this, but the exact spot is a guess.',

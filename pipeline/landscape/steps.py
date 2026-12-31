@@ -72,7 +72,7 @@ STEPS = {
         "find every tree and give it a kind",
         after=("fetch", "satellite", "laser"),
         settings=("water", "planting", "no_tree"),
-        files=("gardens/*", "woods.geojson", *DRAWN),
+        files=("gardens/*", "woods.geojson", "trees.csv", *DRAWN),
         shared=("plants", "parts", "materials"),
         code=("gardens", "ground", "woods", "../scene", "../mesh", "../shapes"),
     ),
