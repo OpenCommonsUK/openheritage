@@ -2,7 +2,7 @@
 
 Every file keeps one address, and only files that have changed are sent. Copies are kept for up to an hour, so after a change
 some of a place's files could be old and some new. To stop them being mixed, `latest.json` holds a version for each kind of
-file, and the map adds it to the addresses it asks for, as in `photo/thumbs.json?v=3b9eb46468804a59`. R2 takes no notice of
+file, and the map adds it to the addresses it asks for, as in `photo/thumbs.json?v=3b9eb4`. R2 takes no notice of
 that, but a new version is never answered with an old copy. `latest.json` is written last.
 
     place/<slug>/latest.json      which folder each kind is in, its version, and what it was made from
@@ -453,7 +453,7 @@ def _get(address):
 
 def version(tags):
     """A short name that is different whenever anything in the folder is."""
-    return hashlib.sha256("".join(f"{name}\0{tag}\n" for name, tag in tags.items()).encode()).hexdigest()[:16]
+    return hashlib.sha256("".join(f"{name}\0{tag}\n" for name, tag in tags.items()).encode()).hexdigest()[:6]
 
 
 def _json(value):
