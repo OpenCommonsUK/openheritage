@@ -1,6 +1,7 @@
 // Cliffs, drawn from a height every metre over ground that is kept below them. The survey has nothing smaller, so the columns,
 // the broken rock between them, the stains and the ledges of grass are made up, to look like photographs of basalt.
-// So are the layers of mudstone, sandstone and the like, which look like photographs of the red cliffs of Devon.
+// So are the layers of mudstone, sandstone and the like, which look like photographs of the red cliffs of Devon,
+// and the blocks of limestone, which look like photographs of Cheddar Gorge.
 import * as THREE from '../lib/three.js';
 import { toFlat, unpack, json } from './frame.js';
 import { U, GLSL } from './light.js';
@@ -9,9 +10,9 @@ const VS = `in vec4 aN,aC; in vec3 aE; uniform float uReach; out vec3 vP,vN,vE; 
 void main(){ vP=position; vN=vec3(aN.xy,sqrt(max(.02,1.-dot(aN.xy,aN.xy)))); vC=aC; vE=aE; vSplit=aN.z; vBelow=aN.w*uReach; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`;
 // `vC` is the colour of the rock with sunlight already on it, and how much of the ground is rock. `vE` is the colour of the earth
 // and grass there. `vSplit` is 1 where the rock is all upright columns, about a half where some layers are,
-// a tenth where the rock lies in level beds and has no columns, and 0 where it is only broken.
+// 0.3 where hard beds are split into blocks by upright joints, a tenth where soft rock lies in level beds, and 0 where it is only broken.
 // `vBelow` is how many metres it is up to the top of a row of tall columns.
-const FS = `precision highp float; uniform float uWide; uniform vec2 uLean; in vec3 vP,vN,vE; in vec4 vC; in float vSplit,vBelow; out vec4 o;
+const FS = `precision highp float; uniform float uWide; uniform vec2 uLean; uniform vec3 uBeds; in vec3 vP,vN,vE; in vec4 vC; in float vSplit,vBelow; out vec4 o;
 ${GLSL}
 float h3(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 vec3 h33(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }
@@ -23,6 +24,11 @@ vec4 block(vec3 p){ vec3 i=floor(p-.5), f=p-i, who=vec3(0.); float a=9.,b=9.;
   return vec4(who-.5,sqrt(b)-sqrt(a)); }
 float j(float i,float k){ return i+.42*h3(vec3(i,k,3.)); }
 float lie(float i){ return i+.8*h3(vec3(i,6.,4.)); }
+// Hard rock between cracks that are about "wide" metres apart and face "way": which piece this is, and how many metres it is
+// along the face to its edge. A crack that runs along the face isn't seen, so it is far away
+vec2 slab(vec3 p,vec3 n,vec3 way,float wide,float k){ float s=dot(p,way)/wide, i=floor(s), a=i+.75*h3(vec3(i,k,1.));
+  if(s<a){ i-=1.; a=i+.75*h3(vec3(i,k,1.)); } float b=i+1.+.75*h3(vec3(i+1.,k,1.)), lean=dot(n,way);
+  return vec2(i,min(s-a,b-s)*wide/sqrt(max(1.-lean*lean,.02))+3.*smoothstep(.8,.97,abs(lean))); }
 void main(){
   vec3 n=normalize(vN); float d=distance(uEye,vP), far=smoothstep(900.,250.,d), near=smoothstep(420.,140.,d), close=smoothstep(110.,30.,d);
   float big=n3(vP*.21), mid=n3(vP*.8), fine=n3(vP*2.9), ledges=n3(vP*vec3(.13,.13,.55)+7.);
@@ -35,7 +41,7 @@ void main(){
   if(flow<low){ layer-=1.; high=low; low=lie(layer); }
   if(vSplit>.75) layer=0.;                                                                  // tall columns stand in one flow
   float kind=h3(vec3(layer,2.,9.)), up=(flow-low)/(high-low), some=n3(vec3(vP.xy*.022,layer*3.7));
-  float reach=mix(.15,.7,kind)*smoothstep(.25,.6,some)+(vSplit-.55)*2.2*step(.75,vSplit), columns=smoothstep(.04,-.04,up-reach+(mid-.5)*.14)*step(.2,vSplit);
+  float reach=mix(.15,.7,kind)*smoothstep(.25,.6,some)+(vSplit-.55)*2.2*step(.75,vSplit), columns=smoothstep(.04,-.04,up-reach+(mid-.5)*.14)*step(.4,vSplit);
   // Columns stand side by side along the face, which is taken to look one of eight ways
   float turn=floor((atan(n.y,n.x)+.4*(n3(vP*.09)-.5))/.7854+.5)*.7854, wide=vSplit>.75?uWide*1.05:mix(.55,.95,kind); vec2 along=vec2(-sin(turn),cos(turn));
   vec2 foot=vP.xy-vP.z*(vSplit>.75?uLean:vec2(h3(vec3(layer,4.,1.)),h3(vec3(layer,5.,1.)))*.24-.12);   // they lean by about six degrees
@@ -71,6 +77,31 @@ void main(){
   vec3 c=vC.rgb*mix(1.,lit,far)*mix(.62+.45*streak+.35*big,bed*(.86+.28*runnel)*(1.-.3*slot),soft);
   c*=mix(1.,mix((1.-.5*cracks)*(1.+mix(mix(.3,.1,close),.22,broken)*(large.x+small.y)+broken*(shard.y*.35+flake.x*.2*close)),(1.-.72*gap)*(1.-.42*shade)*(1.-joint)*(.82+.4*back)*(1.-.2*smoothstep(.45,.85,bands)),columns),near);
   c=mix(c,c*vec3(1.2,.98,.82),rust*mix(.8,.3,soft)); c=mix(c,dot(vC.rgb,vec3(.42))*vec3(1.18,1.17,1.1)*lit,pale*mix(.42,.3,columns));
+  // Hard limestone lies in thick beds, which upright joints cut into blocks. Each stands a little in or out of the face
+  float hard=smoothstep(.2,.25,vSplit)*(1.-smoothstep(.35,.4,vSplit));
+  if(hard>0.){
+    vec3 w=vP+(vec3(n3(vP*.13),n3(vP*.13+7.),n3(vP*.13+15.))-.5)*2.2+(vec3(mid,n3(vP*.8+5.),n3(vP*.8+11.))-.5)*.4+(vec3(fine,n3(vP*2.9+5.),n3(vP*2.9+11.))-.5)*.16; float px=d*.0009;
+    vec3 east=vec3(.985,.174,0.), north=vec3(-.174,.985,0.);
+    vec2 beds=slab(w,n,uBeds,4.6,2.), rift=slab(w,n,east,5.5,5.), rent=slab(w,n,north,7.,8.);
+    vec2 bed=slab(w,n,uBeds,1.15,beds.x), split=slab(w,n,east,1.7,bed.x+30.), cleft=slab(w,n,north,2.1,bed.x+60.);
+    vec2 thin=slab(w,n,uBeds,.42,bed.x+90.), chip=slab(w,n,normalize(east+north*.4),.6,thin.x+7.);
+    vec3 whole=h33(vec3(beds.x,rift.x,rent.x)+.5), stone=h33(vec3(bed.x,split.x,cleft.x)+9.5), bit=h33(vec3(thin.x,chip.x,bed.x)+40.5);
+    float some=smoothstep(.3,.62,n3(vP*.31+21.)), few=smoothstep(.4,.65,n3(vP*.7+33.));
+    #define CRACK(x,wd) (smoothstep((wd)+px,0.,x)*(wd)/((wd)+px))
+    float deep=max(CRACK(rift.y,.42)*smoothstep(.25,.6,n3(vP*vec3(.1,.1,.03)+3.)),max(CRACK(rent.y,.36)*smoothstep(.3,.6,n3(vP*vec3(.1,.1,.03)+13.)),CRACK(beds.y,.34)*smoothstep(.25,.55,n3(vP*.09+31.))));
+    float fissure=max(CRACK(bed.y,.13)*mix(.35,1.,some),max(CRACK(split.y,.1),CRACK(cleft.y,.1))*some)*near, line=max(CRACK(thin.y,.045),CRACK(chip.y,.035)*.7)*few*close;
+    vec3 set=n+((whole-.5)*.75+(stone-.5)*.6*near+(bit-.5)*.5*few*close+(vec3(fine,n3(vP*2.9+9.),n3(vP*2.9+4.))-.5)*.55*near+(vec3(n3(vP*9.),n3(vP*9.+9.),n3(vP*9.+4.))-.5)*.35*close);
+    set=normalize(set); float shine=clamp((.42+max(dot(set,uSun),0.))/(.42+max(dot(n,uSun),0.)),.5,1.5);
+    // Rain washes some of it pale, and leaves dark stains down the rest. Iron colours a few of the joints
+    float wash=n3(vP*vec3(.5,.5,.035)+17.)*.6+n3(vP*vec3(1.6,1.6,.09)+5.)*.4, stain=smoothstep(.5,.75,wash+(big-.5)*.3), iron=smoothstep(.6,.85,n3(vP*vec3(.3,.3,.1)+51.)*.75+n3(vP*vec3(1.3,1.3,.5)+53.)*.25)*(.4+.6*max(fissure,smoothstep(.8,.0,bed.y)));
+    vec3 r=vC.rgb*mix(1.,shine,far)*(.86+.2*whole.x+.16*(stone.y-.5)*near+.1*(bit.z-.5)*close)*(1.-.42*stain)*(.93+.16*fine);
+    r*=(1.-.72*deep)*(1.-.62*fissure)*(1.-.4*line)*(1.+.16*near*smoothstep(.3,.1,bed.y)*smoothstep(.05,.14,bed.y)); r=mix(r,r*vec3(1.16,.98,.76),iron*.6);
+    r=mix(r,dot(vC.rgb,vec3(.38))*vec3(1.12,1.12,1.08)*shine,smoothstep(.56,.72,mid*.5+n3(vP*5.)*.5)*.4*near);
+    // Grass, ivy and small ferns root in the cracks and on the ledges
+    float seam=smoothstep(1.2,.0,beds.y)*.2*step(.35,h3(vec3(beds.x,rift.x,2.)))+smoothstep(.45,.0,bed.y)*.1+smoothstep(.8,.0,rift.y)*.14, root=n3(vP*vec3(.17,.17,.24)+40.)*.62+n3(vP*.9+44.)*.24+(n3(vP*4.3+70.)*.6+n3(vP*13.+70.)*.4)*.24*near+.12*(1.-near)+seam+max(n.z,0.)*.22;
+    vec3 leaf=dot(vE,vec3(.33))*mix(vec3(.58,.74,.36),vec3(.95,.98,.55),n3(vP*1.3+80.))*(.42+.5*n3(vP*6.)+.5*n3(vP*17.)*close+.25*(1.-close));
+    c=mix(c,mix(r,leaf,smoothstep(.76,.84,root)*.92),hard);
+  }
   // Grass is tufted, and hangs over the rock below it with a line of shade. Soft rock with no grass on it goes on as it is
   float green=smoothstep(-.02,.05,vE.g-vE.r); rock=mix(rock,1.,soft*(1.-green)*smoothstep(.12,.45,vC.a));
   // Weeds and tufts of grass grow on the small ledges of broken rock
@@ -106,6 +137,7 @@ export async function loadCliffs() {
         uReach: { value: J.reach ?? 1 },
         uWide: { value: J.wide ?? 0.7 },
         uLean: { value: new THREE.Vector2(0, -0.1) },
+        uBeds: { value: new THREE.Vector3(...(J.beds ?? [0, 0, 1])) },
       },
     }),
     squares = J.squares.map(([left, up, first, count]) => {

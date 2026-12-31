@@ -42,6 +42,7 @@ LASER = (
     ("fine-ground", "lidar_tiles_dtm", "fine", "0.5"),
     ("fine-surface", "lidar_tiles_dsm", "fine", "0.5"),
     ("low-tide", "lidar_tiles_dtm", "low_tide", "1"),
+    ("cliffs-{year}", "lidar_point_cloud", "cliffs", "NaN"),
 )
 # The national programme leaves out the Isles of Scilly, which the Agency flies by themselves. Those flights have no model of
 # the crowns or picture of the brightness, which the laser step can do without, and "NaN" is how fine a cloud of points is.
@@ -49,7 +50,7 @@ ISLANDS = (
     ("ground", "lidar_composite_dtm", "survey", "1"),
     ("surface", "lidar_composite_last_return_dsm", "survey", "1"),
     ("points-{year}", "lidar_point_cloud", "flights", "NaN"),
-    *LASER[-3:],
+    *LASER[-4:],
 )
 
 
@@ -166,9 +167,10 @@ def _laser(job, points=True):
     tiles = _tiles(job.grid, job.extent) if years else []
     wanted = []
     for folder, product, which, fineness in _products(tiles):
-        if which == "flights" and not points:  # the rest is enough to compare a building with
+        if which in ("flights", "cliffs") and not points:  # the rest is enough to compare a building with
             continue
-        for year in years[which] if which == "flights" and which in years else [years.get(which)]:
+        named = years.get(which)
+        for year in named if isinstance(named, list) else [named]:
             path = job.downloads / "laser" / folder.format(year=year)
             if year and all(OURS.match(file.name) for file in path.glob("*")):
                 wanted.append((path, product, str(year), fineness))
@@ -256,7 +258,7 @@ def _tile(path, tile):
             part.unlink(missing_ok=True)
             raise Problem(f"{tile['label']} would not download. Run this step again to carry on")
         time.sleep(10)
-    if path.name.startswith("points"):
+    if path.name.startswith(("points", "cliffs")):
         part.rename(done)
     else:
         with zipfile.ZipFile(part) as file:

@@ -13,7 +13,7 @@ from shapely import transform
 from shapely.geometry import box, mapping
 
 from pipeline.check import Report, check_place
-from pipeline.landscape import cliffs, rocks
+from pipeline.landscape import cliffs, faces, rocks
 from pipeline.landscape.tiles import UNDER_ROCKS, _under_rocks
 from pipeline.place import PLACES, ROOT, Place
 
@@ -148,6 +148,55 @@ def test_bare_soil_on_a_cliff_takes_its_colour_and_grass_does_not(cliff):
     assert after[2, 60, 70] < 0.3 and after[0, 60, 70] > 0.6, "bare soil, though it isn't steep"
     assert np.allclose(after[:, 60, 20], picture[:, 60, 20], atol=0.01), "grass"
     assert np.allclose(after[:, 60, 150], picture[:, 60, 150], atol=0.01), "outside the outline"
+
+
+def test_hard_limestone_is_in_blocks_and_has_no_soil_of_its_colour(cliff):
+    cliff.place.rocks[0]["properties"] |= {"rock": "limestone", "colour": "#a3a19b"}
+    assert cliffs.columnar(cliff.place, cliff.box, 1)[100, 50] == pytest.approx(0.3)
+    picture = np.zeros((3, 200, 200), "f4") + np.array([0.9, 0.9, 0.8], "f4")[:, None, None]
+    assert (cliffs.soil(cliff.place, picture, cliff.box, 1) == picture).all(), "thin grass on it isn't painted as rock"
+
+
+def test_which_way_is_up_from_beds_that_slope():
+    assert cliffs.upright(0, 90) == [0, 0, 1]
+    assert cliffs.upright(90, 90) == pytest.approx([1, 0, 0], abs=1e-4)
+    assert cliffs.upright(20, 180) == pytest.approx([0, -0.342, 0.9397], abs=1e-4), "they rise to the north, so this leans south"
+
+
+def _survey(heights, box, classes=1, returns=1):
+    """Points every 40 cm on ground whose height at an x and y is `heights`."""
+    x, y = (each.ravel() for each in np.meshgrid(np.arange(box[0] + 0.2, box[2], 0.4), np.arange(box[1] + 0.2, box[3], 0.4)))
+    ones = np.ones_like(x)
+    return np.stack([x, y, heights(x, y), ones * classes, ones, ones * returns], -1)
+
+
+def test_a_pinnacle_that_the_survey_took_off_is_put_back(cliff):
+    def rock(x, y):  # the same cliff, with a pillar 10 m across and 25 m high standing at its foot
+        slope = np.interp(2199.5 - y, [90, 110], [60, 20])
+        return np.where((abs(x - 1050) < 5) & (abs(y - 2086) < 5), 45, slope)
+
+    points = _survey(rock, cliff.box)
+    ground, share = faces.read(cliff.ground, cliff.box, [points])
+    top = round((2200 - 2087) / faces.SIZE), round(50 / faces.SIZE)
+    assert cliff.ground[113, 50] == 20 and ground[top] == pytest.approx(45, abs=0.5) and share[top] == 1
+    assert ground[top[0], 300] == pytest.approx(20, abs=0.1) and share[top[0], 300] == 0, "the rest is as it was"
+    assert ground[20, 100] == 60, "and so is level ground"
+
+
+def test_a_tree_or_a_building_by_a_cliff_is_not_rock(cliff):
+    def tall(x, y):
+        slope = np.interp(2199.5 - y, [90, 110], [60, 20])
+        return np.where((abs(x - 1050) < 5) & (abs(y - 2086) < 5), 45, slope)
+
+    building = _survey(tall, cliff.box)
+    building[building[:, 2] == 45, 3] = faces.BUILDING
+    tree = _survey(tall, cliff.box)
+    crown = tree[:, 2] == 45
+    tree[crown, 2] += np.random.default_rng(1).uniform(-8, 3, crown.sum())
+    tree[crown, 5] = np.random.default_rng(2).integers(1, 4, crown.sum())  # some of a pulse goes on through the leaves
+    for points in (building, tree):
+        ground, share = faces.read(cliff.ground, cliff.box, [points])
+        assert ground[226, 100] == pytest.approx(20, abs=0.5) and share[226, 100] < 0.1
 
 
 def test_a_row_of_columns_can_stop_below_broken_rock(cliff):

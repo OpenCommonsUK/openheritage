@@ -62,7 +62,12 @@ STEPS = {
     "country": Step(
         "make the picture of the whole country, once for every place", downloads=True, keeps=("country/country.npz",)
     ),
-    "laser": Step("turn the laser survey into heights and brightness", after=("fetch",), settings=("laser", "sea", "felled")),
+    "laser": Step(
+        "turn the laser survey into heights and brightness",
+        after=("fetch",),
+        settings=("laser", "sea", "felled"),
+        code=("faces",),
+    ),
     "trees": Step(
         "find every tree and give it a kind",
         after=("fetch", "satellite", "laser"),

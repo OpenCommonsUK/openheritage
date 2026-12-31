@@ -14,6 +14,7 @@ from shapely.geometry import Polygon
 
 from ..geo import IRISH
 from ..shapes import Problem
+from . import faces
 from .grids import burn, cells, filled, grown, mosaic, shape_of
 
 COARSE, FINE = 1, 0.5  # metres to a cell
@@ -22,6 +23,7 @@ SEABED = 0.05, 3  # how steeply the ground is taken to fall away under the sea, 
 OPEN_SEA = 10_000  # square metres. Smaller water isn't the sea
 WAVES = 2  # metres above the sea. What stands by itself in the sea and is lower is waves, or water at another state of the tide
 HIGH_WATER = 4  # metres above the sea as it is drawn at low tide. The survey's own heights are kept above this
+FIELDS = "x", "y", "z", "classification", "return_number", "number_of_returns"  # what is read of each point on a cliff
 NEAR_GROUND = 1.5  # metres. A pulse that ends lower than this got through the tree
 
 
@@ -40,27 +42,53 @@ def run(job):
     coast_survey = job.grid is IRISH and "laser" in job.settings  # that survey has a bed of its own already
     if "sea" in job.settings and not coast_survey:
         ground, surface = under_the_sea(ground, surface, job.settings["sea"], COARSE, waves=0 if low_tide else WAVES)
+    rock = _faces(job, folder, ground) if "cliffs" in job.settings.get("laser", {}) else None
+    if rock:
+        face, share = (each.reshape(each.shape[0] // 2, 2, -1, 2).mean((1, 3)) for each in rock)
+        ground = np.where(share > 0, face, ground).astype("f4")
+        surface = np.maximum(surface, ground)
     canopy = surface - ground
     if any((folder / "canopy").glob("*.tif")):  # the canopy model finds more of the bare crowns than the surface does
-        canopy = np.maximum(canopy, np.nan_to_num(_grid(folder / "canopy", job.extent, COARSE)))
+        crowns = np.nan_to_num(_grid(folder / "canopy", job.extent, COARSE))
+        canopy = np.maximum(canopy, np.where(share > 0.1, 0, crowns) if rock else crowns)  # to it, a pinnacle is a tree
     canopy = without_felled(canopy, job, job.extent, COARSE)
     years = job.settings.get("laser", {}).get("flights") or sorted(
         each.name.removeprefix("points-") for each in folder.glob("points-*")
     )
     flights = [_brightness(folder, year, job.extent) for year in years]
     brightness, flight = joined(flights, ground.shape, COARSE)
-    clouds = [cloud for year in years for cloud in _files(folder, year)]
+    clouds = [cloud for year in years for cloud in _files(folder, f"points-{year}")]
     through = _through(clouds, job.extent, ground)
     np.savez(
         job.work / "laser.npz", ground=ground, canopy=canopy, brightness=brightness, flight=flight, through=through.astype("f4")
     )
-    _core(job, folder, years, ground, surface)
+    _core(job, folder, years, ground, surface, rock)
 
 
-def _core(job, folder, years, ground, surface):
+def _faces(job, folder, ground):
+    """The ground read from the points on its cliffs: those of the usual flights, and of the ones named in `cliffs`."""
+    settings = job.settings["laser"]
+    names = [f"points-{year}" for year in settings.get("flights", [])] + [f"cliffs-{year}" for year in settings["cliffs"]]
+    clouds = []
+    for files in (_files(folder, name) for name in names):
+        chunks = [
+            np.stack([np.asarray(chunk[name]) for name in FIELDS], -1)
+            for chunk, _ in _clouds(files, job.extent, COARSE, lambda chunk: np.ones(len(chunk), bool))
+        ]
+        clouds += [np.concatenate(chunks)] if chunks else []
+    ground, share = faces.read(ground, job.extent, clouds)
+    print(f"  cliffs: {(share > 0.5).sum() * faces.SIZE**2:,.0f} square metres read from the points themselves", flush=True)
+    return ground, share
+
+
+def _core(job, folder, years, ground, surface, rock=None):
     box = job.core
     ground, surface = in_the_core(folder, job.extent, box, ground, surface)
-    flights = [_points(_files(folder, year), box, FINE) for year in years]
+    if rock:
+        top, left = round((job.extent[3] - box[3]) / FINE), round((box[0] - job.extent[0]) / FINE)
+        face, share = (each[top : top + ground.shape[0], left : left + ground.shape[1]] for each in rock)
+        ground = np.where(share > 0, face, ground)
+    flights = [_points(_files(folder, f"points-{year}"), box, FINE) for year in years]
     brightness, flight = joined(flights, ground.shape, FINE)
     canopy = without_felled(np.nan_to_num(surface - ground).clip(0, 45), job, box, FINE)
     np.savez(job.work / "laser-core.npz", ground=ground, canopy=canopy, brightness=_soft(brightness), flight=flight)
@@ -119,16 +147,16 @@ def under_the_sea(ground, surface, level, size, waves=WAVES):
     return ground, np.where(sea | stray, ground, surface).astype("f4")
 
 
-def _files(folder, year):
+def _files(folder, name):
     """A flight's clouds of points: zipped in England, and as they are in Scotland."""
-    return [file for file in sorted((folder / f"points-{year}").glob("*")) if file.suffix in (".zip", ".laz")]
+    return [file for file in sorted((folder / name).glob("*")) if file.suffix in (".zip", ".laz")]
 
 
 def _brightness(folder, year, box):
     """How bright the ground is in one flight, from the picture of it if there is one and from its points if not."""
     if any((folder / f"brightness-{year}").glob("*.tif")):
         return _grid(folder / f"brightness-{year}", box, COARSE)
-    return _points(_files(folder, year), box, COARSE)
+    return _points(_files(folder, f"points-{year}"), box, COARSE)
 
 
 def _grid(folder, box, size):
