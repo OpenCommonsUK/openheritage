@@ -46,21 +46,22 @@ def leave(tmp_path, monkeypatch):
     def git(what, *words):
         return left[words[0].partition(":")[2]].read_bytes() if what == "show" else b""
 
-    def leave(*given):
+    def leave(bucket, *given):
         for row in given:
             Image.new("RGB", (1200, 600), "red").save(tmp_path / row["id"], "JPEG")
         (tmp_path / "table.csv").write_text(for_agents._text(given, list(ROW)), encoding="utf-8")
         left.update(for_agents.pack(tmp_path, tmp_path / "table.csv"))
+        bucket.update({for_agents._name(row): b"" for row in given})
         return "a" * 40
 
     monkeypatch.setattr(for_agents, "_git", git)
     return leave
 
 
-def test_they_are_copied_and_listed_after_those_on_the_page(leave):
+def test_they_are_listed_after_those_on_the_page(leave):
     bucket = Bucket()
-    assert for_agents.publish(bucket, leave(ROW), "") == 1
-    assert for_agents.publish(bucket, leave(ROW, ROW | {"id": "commons-2", "rank": "1"}), "") == 1
+    assert for_agents.publish(bucket, leave(bucket, ROW), "") == 1
+    assert for_agents.publish(bucket, leave(bucket, ROW, ROW | {"id": "commons-2", "rank": "1"}), "") == 2
     listed = list(csv.DictReader(io.StringIO(bucket["place/clumber-park/photo/photos.csv"].decode())))
     assert [row["id"] for row in listed] == ["commons-9", "commons-2", "commons-1"]
     assert listed[0]["address"] == "https://files.openheritage.uk/place/clumber-park/photo/commons-9.webp"
@@ -73,11 +74,16 @@ def test_they_are_copied_and_listed_after_those_on_the_page(leave):
     "wrong",
     [{"place": "../model"}, {"license": "CC-BY-NC-4.0"}, {"creator": ""}, {"source": "https://example.org/"}, {"rank": "x"}],
 )
-def test_nothing_is_copied_if_a_line_is_wrong(leave, wrong):
+def test_nothing_is_listed_if_a_line_is_wrong(leave, wrong):
     bucket = Bucket()
     with pytest.raises(Problem):
-        for_agents.publish(bucket, leave(ROW, ROW | {"id": "commons-2"} | wrong), "")
-    assert not bucket
+        for_agents.publish(bucket, leave(bucket, ROW, ROW | {"id": "commons-2"} | wrong), "")
+    assert not [name for name in bucket if name.endswith(".csv")]
+
+
+def test_a_picture_that_was_not_sent_is_not_listed(leave):
+    with pytest.raises(Problem, match="aren't there"):
+        for_agents.publish(Bucket(), leave({}, ROW), "")
 
 
 def test_a_commit_has_a_whole_name(leave):
