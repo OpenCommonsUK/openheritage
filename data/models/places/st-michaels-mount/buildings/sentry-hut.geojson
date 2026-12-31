@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "sentry-hut",
+  "geometry": {"type": "Point", "coordinates": [-5.47844039, 50.11679905]},
+  "properties": {
+    "name": "Sentry hut",
+    "ele": 45.0,
+    "group": "Buildings",
+    "description": "A lookout of rough granite blocks, just big enough for one person, in the wall of the terrace above the wood. It looks over the harbour and the causeway.",
+    "how": "The shape is from [a photograph beside it](commons-110533216) and [another](commons-55104030). Its place is worked out from what they show behind it and the walls in the [laser survey](environment-agency-lidar).",
+    "evidence": {
+      "position": {"basis": "guess", "sources": ["wikimedia-commons", "environment-agency-lidar"], "note": "It may be several metres out."},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged by eye."},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged by eye. The ground is measured."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The number and shape of the blocks are approximate."}
+    },
+    "photos": ["commons-110533216", "commons-55104030", "commons-172541168"]
+  },
+  "model": {"file": "sentry-hut.scad", "turn": 0}
+}

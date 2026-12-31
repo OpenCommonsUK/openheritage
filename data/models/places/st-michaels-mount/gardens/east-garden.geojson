@@ -1,0 +1,2136 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "east-garden",
+  "drawn_as_in": "[2012..2021]",
+  "how": "The lawns, paths and beds are traced from two photographs taken from the castle, [one in May](commons-55104184) and [one in autumn](commons-155668357), flattened with the heights of the laser survey and set to the lawns that shine brightly in it. They can be a metre or so out. The kinds of plant are the nearest that the map can draw, and which grows where within a bed is made up.",
+  "keeps_trees": true,
+  "evidence": {
+    "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+    "surface": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "layout": {
+      "basis": "photographs",
+      "sources": ["wikimedia-commons", "environment-agency-lidar"],
+      "note": "Traced from photographs that were flattened with the laser survey"
+    },
+    "plants": {
+      "basis": "guess",
+      "sources": ["wikimedia-commons"],
+      "note": "The palms and agaves are where photographs show them. The rest is the sort of planting that they show"
+    },
+    "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "edge",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47773652, 50.11635413], [-5.4777214, 50.11641576], [-5.47768102, 50.11647635], [-5.47760814, 50.11653251], [-5.4775265, 50.11658354],
+            [-5.47742936, 50.11663324], [-5.47734187, 50.11668085], [-5.47729829, 50.11665876], [-5.47724715, 50.11662881],
+            [-5.47714649, 50.11659134], [-5.47708478, 50.11651222], [-5.47707632, 50.11639551], [-5.47712728, 50.11632651],
+            [-5.47723442, 50.11626032], [-5.47737279, 50.11623908], [-5.47741075, 50.11624154], [-5.4774304, 50.11630033], [-5.47753686, 50.11628274],
+            [-5.47757865, 50.11629948], [-5.47762278, 50.11630985], [-5.47773652, 50.11635413]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "well-lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47760119, 50.11637983], [-5.47757081, 50.11640335], [-5.47755906, 50.11643509], [-5.47754676, 50.11645788],
+            [-5.47753324, 50.11647403], [-5.47751532, 50.11646943], [-5.47751033, 50.11646342], [-5.47751336, 50.11644089],
+            [-5.47752907, 50.11641805], [-5.47753266, 50.11640225], [-5.47751262, 50.11638243], [-5.47751461, 50.11636168],
+            [-5.47753896, 50.11635016], [-5.47758051, 50.11634441], [-5.47759577, 50.11636195], [-5.47760119, 50.11637983]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "long-lawn-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47745977, 50.11641648], [-5.47745012, 50.11643834], [-5.47742342, 50.11645623], [-5.47738315, 50.11647809],
+            [-5.47736329, 50.11649397], [-5.47734954, 50.11649708], [-5.47735972, 50.11648328], [-5.4774134, 50.11645284], [-5.47743527, 50.11642524],
+            [-5.47745244, 50.11641123], [-5.47745977, 50.11641648]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "long-lawn-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47749391, 50.11634708], [-5.47747919, 50.11637436], [-5.47746769, 50.11639007], [-5.47745913, 50.11638763],
+            [-5.47746422, 50.11636139], [-5.47748048, 50.11633482], [-5.47749391, 50.11634708]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "oval-lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47739458, 50.11638604], [-5.47737811, 50.11640895], [-5.47735828, 50.11642484], [-5.47733069, 50.11643017],
+            [-5.47732367, 50.11641059], [-5.47733873, 50.11638774], [-5.47735824, 50.11636637], [-5.47738914, 50.11636814],
+            [-5.47739458, 50.11638604]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "low-lawn-north",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47727668, 50.11638058], [-5.47726326, 50.11640806], [-5.47725422, 50.11643696], [-5.47724134, 50.11643285],
+            [-5.47724484, 50.11640396], [-5.47725951, 50.11637473], [-5.47727668, 50.11638058]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "low-lawn-south",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47731649, 50.1163317], [-5.47730268, 50.11635274], [-5.47727071, 50.11635549], [-5.47726541, 50.11634036], [-5.47730213, 50.11632577],
+            [-5.47731649, 50.1163317]
+          ]
+        ]
+      },
+      "properties": {"kind": "lawn"}
+    },
+    {
+      "type": "Feature",
+      "id": "castle-road",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4776759, 50.11647151], [-5.47760429, 50.11652697], [-5.47752239, 50.11657805], [-5.47742727, 50.11662619], [-5.47733992, 50.11667279],
+            [-5.47731315, 50.11665204], [-5.47740092, 50.11660522], [-5.47749475, 50.11655772], [-5.47757348, 50.11650862],
+            [-5.47763965, 50.11645738], [-5.47767402, 50.1164047], [-5.47768786, 50.11635183], [-5.47772921, 50.1163563], [-5.47771456, 50.11641225],
+            [-5.4776759, 50.11647151]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "pebblestone"}
+    },
+    {
+      "type": "Feature",
+      "id": "steps-from-the-castle",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4775983, 50.1164363], [-5.47758989, 50.11641531], [-5.47757343, 50.11640792], [-5.47758222, 50.11639981], [-5.47760336, 50.1164093],
+            [-5.47761204, 50.11643098], [-5.47763137, 50.1164423], [-5.47765891, 50.11644147], [-5.47765962, 50.11645135], [-5.47762573, 50.11645236],
+            [-5.4775983, 50.1164363]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "steps-between-the-lawns",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47747985, 50.1164295], [-5.4774641, 50.11640687], [-5.47742538, 50.11639927], [-5.4773993, 50.1163802], [-5.47739539, 50.11636096],
+            [-5.47736104, 50.11636046], [-5.47732137, 50.11636699], [-5.47728087, 50.11637008], [-5.47723199, 50.11636241],
+            [-5.47718288, 50.11635834], [-5.47712406, 50.11633087], [-5.47713109, 50.11632416], [-5.47718767, 50.11635058],
+            [-5.47723429, 50.11635444], [-5.47728164, 50.11636188], [-5.47731906, 50.11635903], [-5.47735959, 50.11635235],
+            [-5.47740647, 50.11635303], [-5.47741127, 50.11637671], [-5.47743247, 50.1163922], [-5.47747324, 50.11640021], [-5.47749184, 50.11642693],
+            [-5.4775006, 50.11645172], [-5.47751553, 50.11646967], [-5.47750443, 50.11647349], [-5.47748871, 50.11645457], [-5.47747985, 50.1164295]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "round-paving",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47726252, 50.11646003], [-5.47724285, 50.11644755], [-5.47725267, 50.11644115], [-5.47726821, 50.11645101], [-5.4772995, 50.11645085],
+            [-5.47732347, 50.11644008], [-5.47733147, 50.11644745], [-5.47730395, 50.11645981], [-5.47726252, 50.11646003]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "steps-to-the-square-lawn",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47748746, 50.11631095], [-5.47749945, 50.11629036], [-5.47751123, 50.1162932], [-5.47750082, 50.11631107], [-5.47751099, 50.11633014],
+            [-5.47753367, 50.11634591], [-5.47752443, 50.1163514], [-5.47749996, 50.11633438], [-5.47748746, 50.11631095]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "steps-beside-the-terraces",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47759982, 50.11632547], [-5.47755973, 50.11630367], [-5.47756965, 50.11629613], [-5.47761113, 50.11631867],
+            [-5.47764201, 50.11634565], [-5.47766105, 50.11637255], [-5.47764706, 50.11637664], [-5.47762869, 50.11635068],
+            [-5.47759982, 50.11632547]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "paving_stones"}
+    },
+    {
+      "type": "Feature",
+      "id": "bed-1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47772447, 50.11635259], [-5.47772517, 50.11635388], [-5.47772332, 50.11635457], [-5.47769196, 50.11635117],
+            [-5.47769074, 50.11634998], [-5.47769482, 50.11634245], [-5.47769659, 50.11634183], [-5.47772447, 50.11635259]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-2",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47767243, 50.11640427], [-5.47764905, 50.11644017], [-5.47764278, 50.11644075], [-5.47764191, 50.11643942],
+            [-5.47766389, 50.11639938], [-5.47767258, 50.11640073], [-5.47767243, 50.11640427]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-3",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47769056, 50.11635023], [-5.47768625, 50.11635152], [-5.47768139, 50.1163661], [-5.47765421, 50.11636016], [-5.47764585, 50.11634817],
+            [-5.47765734, 50.11632736], [-5.47765934, 50.11632724], [-5.47769466, 50.11634104], [-5.47769056, 50.11635023]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-4",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47764553, 50.11637707], [-5.47764764, 50.11637765], [-5.47766257, 50.116373], [-5.4776558, 50.11636251], [-5.47765667, 50.11636119],
+            [-5.47768107, 50.1163667], [-5.47764837, 50.11642557], [-5.47760889, 50.11641604], [-5.4776361, 50.11636666], [-5.47763841, 50.11636704],
+            [-5.47764553, 50.11637707]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-5",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47762458, 50.11645315], [-5.47763362, 50.11645407], [-5.47762824, 50.11646447], [-5.47760549, 50.11648211],
+            [-5.47757684, 50.11647599], [-5.47759698, 50.11643817], [-5.47759912, 50.11643824], [-5.47762458, 50.11645315]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-6",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47763268, 50.11644118], [-5.4776136, 50.11643037], [-5.47760953, 50.11641731], [-5.4776486, 50.11642596], [-5.47764123, 50.11644052],
+            [-5.47763268, 50.11644118]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-7",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4775723, 50.11650785], [-5.47755661, 50.11651764], [-5.47755423, 50.11651745], [-5.47757571, 50.11647674], [-5.47757762, 50.11647636],
+            [-5.47760314, 50.11648217], [-5.47760345, 50.11648373], [-5.4775723, 50.11650785]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-8",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47761902, 50.11631306], [-5.47762147, 50.1163125], [-5.47765654, 50.11632615], [-5.47765594, 50.11632941], [-5.47765403, 50.11632979],
+            [-5.4776162, 50.1163212], [-5.47761532, 50.11631986], [-5.47761902, 50.11631306]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-9",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47760193, 50.11638359], [-5.4776054, 50.11637937], [-5.47759991, 50.1163615], [-5.47759568, 50.11635597], [-5.47760651, 50.11633598],
+            [-5.47760818, 50.11633526], [-5.47762722, 50.11635123], [-5.47763663, 50.1163648], [-5.47762321, 50.11638899], [-5.47760268, 50.11638485],
+            [-5.47760193, 50.11638359]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-10",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4776451, 50.11634643], [-5.47761938, 50.11632406], [-5.47761973, 50.11632255], [-5.47765491, 50.11633024], [-5.47764704, 50.11634584],
+            [-5.4776451, 50.11634643]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-11",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47759684, 50.11643682], [-5.47759023, 50.11644854], [-5.47756054, 50.11644177], [-5.47757312, 50.1164099], [-5.47758838, 50.11641605],
+            [-5.47759684, 50.11643682]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-12",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47760499, 50.11640904], [-5.47758309, 50.11639841], [-5.47760111, 50.11638461], [-5.47762276, 50.11639011],
+            [-5.47760917, 50.11641432], [-5.47760693, 50.11641381], [-5.47760499, 50.11640904]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-13",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47752948, 50.11647718], [-5.47753699, 50.11647525], [-5.47755054, 50.11645905], [-5.47755986, 50.11644239],
+            [-5.47759005, 50.11644888], [-5.4775583, 50.11650778], [-5.47751828, 50.11649891], [-5.47752948, 50.11647718]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-14",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47755145, 50.11652085], [-5.47748901, 50.11655909], [-5.47748567, 50.11655788], [-5.47751735, 50.11649966],
+            [-5.47755744, 50.11650809], [-5.47755145, 50.11652085]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-15",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47758614, 50.11634494], [-5.4775811, 50.11634175], [-5.47757464, 50.11634235], [-5.47755955, 50.11633844], [-5.47757373, 50.11631331],
+            [-5.47759858, 50.11632621], [-5.47760732, 50.11633397], [-5.47759977, 50.11634761], [-5.47758614, 50.11634494]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-16",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47752814, 50.11640192], [-5.47752511, 50.11641712], [-5.47750943, 50.11643995], [-5.47750743, 50.11645358],
+            [-5.47750531, 50.11645442], [-5.47750217, 50.11645129], [-5.47750052, 50.11644611], [-5.47752472, 50.11640174],
+            [-5.47752642, 50.11640102], [-5.47752814, 50.11640192]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-17",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47751236, 50.11647198], [-5.47752857, 50.11647573], [-5.47752961, 50.11647689], [-5.4775031, 50.11652541], [-5.47750119, 50.11652579],
+            [-5.47746303, 50.11651713], [-5.47746244, 50.11651591], [-5.47749126, 50.11646322], [-5.47749401, 50.11646325], [-5.47750354, 50.1164744],
+            [-5.47751236, 50.11647198]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-18",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47744812, 50.11657996], [-5.47743108, 50.11657664], [-5.47742998, 50.11657547], [-5.47746147, 50.11651775],
+            [-5.47746347, 50.11651728], [-5.47750149, 50.11652588], [-5.47750221, 50.11652716], [-5.47748309, 50.11656216],
+            [-5.47744812, 50.11657996]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-19",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47756405, 50.11629681], [-5.47756463, 50.11629824], [-5.47755805, 50.11630363], [-5.47756388, 50.11630741], [-5.4775629, 50.11630903],
+            [-5.47753347, 50.11630209], [-5.47754157, 50.11628818], [-5.47756405, 50.11629681]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-20",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47752352, 50.1163523], [-5.47752373, 50.11635401], [-5.47751136, 50.11635998], [-5.4775095, 50.11636344], [-5.47750128, 50.11636174],
+            [-5.47751042, 50.11634452], [-5.47751241, 50.11634464], [-5.47752352, 50.1163523]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-21",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47755579, 50.11634472], [-5.47753559, 50.11634738], [-5.47753498, 50.11634523], [-5.47751685, 50.11633226],
+            [-5.47753389, 50.11630277], [-5.47757022, 50.11631088], [-5.47757311, 50.11631279], [-5.47755579, 50.11634472]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-22",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47750843, 50.11638219], [-5.47752563, 50.11639984], [-5.47750963, 50.11642941], [-5.47750798, 50.11643013],
+            [-5.47749362, 50.11642677], [-5.47747776, 50.11640388], [-5.47750118, 50.11636217], [-5.47751006, 50.1163645], [-5.47750843, 50.11638219]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-23",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47747819, 50.11642975], [-5.4774871, 50.11645488], [-5.47749215, 50.1164613], [-5.47747725, 50.11648877], [-5.47747559, 50.11648949],
+            [-5.47743739, 50.11648092], [-5.47743627, 50.11647986], [-5.47746821, 50.11642171], [-5.47747311, 50.11642252],
+            [-5.47747819, 50.11642975]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-24",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47744486, 50.11654813], [-5.47744272, 50.11654879], [-5.47740388, 50.11653933], [-5.47743674, 50.11648086],
+            [-5.47747623, 50.11649039], [-5.47744486, 50.11654813]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-25",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47741974, 50.11659417], [-5.47739711, 50.11660517], [-5.47737262, 50.11659965], [-5.4773715, 50.11659858], [-5.47740287, 50.11654094],
+            [-5.47740452, 50.11654022], [-5.47744272, 50.11654879], [-5.47744384, 50.11654986], [-5.47741974, 50.11659417]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-26",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47739572, 50.11660659], [-5.47735806, 50.11662579], [-5.47735724, 50.11662459], [-5.47737093, 50.11659987],
+            [-5.47739587, 50.11660502], [-5.47739572, 50.11660659]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-27",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4775028, 50.11631145], [-5.47751286, 50.11629345], [-5.47750972, 50.11629143], [-5.47750992, 50.11629016], [-5.47753564, 50.11628573],
+            [-5.47754019, 50.11628727], [-5.477518, 50.11632916], [-5.47751158, 50.11632786], [-5.4775028, 50.11631145]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-28",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47749836, 50.11633472], [-5.47751038, 50.1163438], [-5.4774861, 50.11638824], [-5.47747668, 50.11638693], [-5.47747558, 50.11638575],
+            [-5.47748315, 50.11637525], [-5.47749812, 50.11634678], [-5.47748175, 50.11633225], [-5.47747666, 50.1163337], [-5.47746026, 50.1163605],
+            [-5.47745606, 50.11638123], [-5.47745414, 50.11638184], [-5.47744603, 50.11637996], [-5.47744544, 50.11637874],
+            [-5.47747716, 50.11632097], [-5.47749249, 50.11632396], [-5.47749836, 50.11633472]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-29",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47746215, 50.11640762], [-5.47746982, 50.11641815], [-5.47745349, 50.11644776], [-5.47744643, 50.11644677],
+            [-5.47744549, 50.11644561], [-5.47745404, 50.11643936], [-5.47746399, 50.11641643], [-5.47745371, 50.11640867],
+            [-5.47744929, 50.11640945], [-5.47743191, 50.11642362], [-5.47741904, 50.11643981], [-5.4774134, 50.11643919], [-5.47743273, 50.11640241],
+            [-5.47746215, 50.11640762]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-30",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47747478, 50.11639978], [-5.47743906, 50.11639223], [-5.47744478, 50.11638033], [-5.47745522, 50.11638217],
+            [-5.47745568, 50.11638916], [-5.4774662, 50.11639259], [-5.47747064, 50.11639198], [-5.47747538, 50.11638683], [-5.47748487, 50.11638891],
+            [-5.4774788, 50.11640162], [-5.47747643, 50.11640183], [-5.47747478, 50.11639978]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-31",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47742611, 50.1164583], [-5.47744376, 50.11644656], [-5.47745268, 50.11644844], [-5.47742133, 50.11650696], [-5.47741942, 50.11650734],
+            [-5.47738126, 50.11649869], [-5.47738067, 50.11649746], [-5.47739203, 50.11647681], [-5.47742611, 50.1164583]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-32",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47738917, 50.11656605], [-5.47738703, 50.11656671], [-5.4773482, 50.11655724], [-5.47738105, 50.11649878], [-5.47742054, 50.1165083],
+            [-5.47738917, 50.11656605]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-33",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47735679, 50.11662541], [-5.47735465, 50.11662607], [-5.47731581, 50.1166166], [-5.47734867, 50.11655814], [-5.47738815, 50.11656767],
+            [-5.47735679, 50.11662541]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-34",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47730105, 50.11665673], [-5.47729586, 50.11665293], [-5.47731524, 50.11661778], [-5.47735533, 50.11662636],
+            [-5.47735493, 50.11662835], [-5.47731156, 50.1166517], [-5.47733246, 50.1166687], [-5.47733165, 50.11667109], [-5.47732949, 50.11667114],
+            [-5.47730105, 50.11665673]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-35",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47748924, 50.11629339], [-5.47749124, 50.11629479], [-5.47745991, 50.11635196], [-5.47741983, 50.11634354],
+            [-5.47744185, 50.11630141], [-5.47748924, 50.11629339]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-36",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47742411, 50.11639997], [-5.47743232, 50.11640238], [-5.47742653, 50.11641167], [-5.47738771, 50.11640234],
+            [-5.47739848, 50.11638704], [-5.47739837, 50.11638378], [-5.47739981, 50.11638291], [-5.47742411, 50.11639997]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-37",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47743387, 50.11639135], [-5.47741284, 50.11637602], [-5.47740968, 50.11636018], [-5.47741958, 50.1163437], [-5.47745921, 50.11635311],
+            [-5.47743858, 50.1163913], [-5.47743387, 50.11639135]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-38",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47738644, 50.1164038], [-5.47738852, 50.11640323], [-5.47742572, 50.11641162], [-5.47742684, 50.11641269], [-5.47740415, 50.11645436],
+            [-5.47737955, 50.11646783], [-5.47735562, 50.11646248], [-5.4773545, 50.11646141], [-5.47738644, 50.1164038]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-39",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47735702, 50.11648122], [-5.47734552, 50.11649631], [-5.47734585, 50.11649836], [-5.47734834, 50.11649966],
+            [-5.47736584, 50.11649611], [-5.4773861, 50.11648002], [-5.47738843, 50.11647914], [-5.47738998, 50.11648016], [-5.4773616, 50.11653041],
+            [-5.47732212, 50.11652088], [-5.47735371, 50.11646286], [-5.47735562, 50.11646248], [-5.4773779, 50.11646759], [-5.47737801, 50.11646912],
+            [-5.47735702, 50.11648122]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-40",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47733071, 50.11658905], [-5.47732857, 50.11658971], [-5.47728973, 50.11658024], [-5.47732259, 50.11652178],
+            [-5.47736207, 50.11653131], [-5.47733071, 50.11658905]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-41",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47726157, 50.1166336], [-5.47728916, 50.11658143], [-5.47732925, 50.11659], [-5.47729787, 50.11664885], [-5.47728285, 50.11664604],
+            [-5.47726157, 50.1166336]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-42",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4774263, 50.11630088], [-5.47742981, 50.116303], [-5.47744062, 50.11630221], [-5.47743623, 50.11631072], [-5.47739602, 50.11630156],
+            [-5.47741404, 50.11626946], [-5.47741607, 50.11627028], [-5.4774263, 50.11630088]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-43",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47740892, 50.11635614], [-5.47740663, 50.11635195], [-5.47737083, 50.11635144], [-5.47736921, 50.11635053],
+            [-5.47739627, 50.11630226], [-5.47743591, 50.11631167], [-5.47741109, 50.11635657], [-5.47740892, 50.11635614]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-44",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47735956, 50.11642741], [-5.47737019, 50.11642958], [-5.47737111, 50.11643081], [-5.47733956, 50.11648852], [-5.47733765, 50.1164889],
+            [-5.47729949, 50.11648025], [-5.4772989, 50.11647902], [-5.47731016, 50.11645845], [-5.47733305, 50.11644781], [-5.47732477, 50.1164394],
+            [-5.47732151, 50.1164383], [-5.47732471, 50.11643185], [-5.47733168, 50.11643279], [-5.47735956, 50.11642741]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-45",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4773074, 50.1165476], [-5.47730526, 50.11654826], [-5.47726643, 50.1165388], [-5.47729928, 50.11648033], [-5.47733877, 50.11648986],
+            [-5.4773074, 50.1165476]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-46",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47727502, 50.11660696], [-5.47727288, 50.11660763], [-5.47723404, 50.11659816], [-5.4772669, 50.1165397], [-5.47730638, 50.11654922],
+            [-5.47727502, 50.11660696]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-47",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47724999, 50.11662682], [-5.47722413, 50.11661683], [-5.47723403, 50.11659912], [-5.4772739, 50.11660827], [-5.47726125, 50.11663195],
+            [-5.477259, 50.11663209], [-5.47724999, 50.11662682]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-48",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47740608, 50.11624395], [-5.47741474, 50.11626634], [-5.47741041, 50.11627423], [-5.47737032, 50.11626566],
+            [-5.47738207, 50.11624276], [-5.47740608, 50.11624395]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-49",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47737848, 50.11633316], [-5.47737634, 50.11633382], [-5.4773375, 50.11632435], [-5.47737036, 50.11626589], [-5.47740984, 50.11627541],
+            [-5.47737848, 50.11633316]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-50",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47735343, 50.11636283], [-5.47735536, 50.11636434], [-5.47733229, 50.11639011], [-5.47730545, 50.1163843], [-5.47731342, 50.11636882],
+            [-5.47735343, 50.11636283]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-51",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47735965, 50.11635128], [-5.47732209, 50.11635741], [-5.47732024, 50.11635693], [-5.47733719, 50.1163254], [-5.47737722, 50.11633427],
+            [-5.4773687, 50.11635094], [-5.47735965, 50.11635128]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-52",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47731986, 50.11640945], [-5.47732598, 50.11642915], [-5.47731984, 50.11644037], [-5.47729905, 50.11644959],
+            [-5.47727329, 50.11644382], [-5.47730511, 50.11638468], [-5.47733164, 50.1163908], [-5.47731986, 50.11640945]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-53",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47730394, 50.11646089], [-5.47730716, 50.11646006], [-5.47730855, 50.11646128], [-5.47728099, 50.11651161], [-5.4772409, 50.11650318],
+            [-5.47726272, 50.11646145], [-5.47730394, 50.11646089]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-54",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47724894, 50.11657061], [-5.4772468, 50.11657127], [-5.47720796, 50.1165618], [-5.47724082, 50.11650334], [-5.4772803, 50.11651286],
+            [-5.47724894, 50.11657061]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-55",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47718669, 50.11660319], [-5.47718595, 50.1166019], [-5.47720752, 50.11656291], [-5.47724759, 50.11657164], [-5.47722376, 50.11661622],
+            [-5.47718669, 50.11660319]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-56",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4773728, 50.11624185], [-5.47738029, 50.1162423], [-5.47738142, 50.11624358], [-5.47735484, 50.11629207], [-5.47731475, 50.11628365],
+            [-5.47733317, 50.11624812], [-5.4773728, 50.11624185]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-57",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47732035, 50.11633276], [-5.47731931, 50.11632962], [-5.47730376, 50.11632329], [-5.47730053, 50.11632328], [-5.4772933, 50.11632605],
+            [-5.47729119, 50.11632507], [-5.47731467, 50.1162838], [-5.47735415, 50.11629333], [-5.4773213, 50.11635179], [-5.4773101, 50.11634857],
+            [-5.47732035, 50.11633276]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-58",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47728045, 50.11637112], [-5.47731066, 50.1163689], [-5.47731236, 50.11636982], [-5.47728908, 50.11641114], [-5.47726878, 50.11640612],
+            [-5.47728089, 50.11638037], [-5.47727921, 50.11637835], [-5.47726583, 50.1163738], [-5.47726511, 50.11637264], [-5.4772679, 50.11636924],
+            [-5.47728045, 50.11637112]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-59",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47731939, 50.11635731], [-5.4772819, 50.11636077], [-5.47727465, 50.11635887], [-5.47727594, 50.11635777], [-5.47730423, 50.11635524],
+            [-5.47731036, 50.1163495], [-5.47732144, 50.1163521], [-5.47731939, 50.11635731]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-60",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47725074, 50.11643886], [-5.4772514, 50.11644042], [-5.47724119, 50.11644769], [-5.47726211, 50.11646133], [-5.47725669, 50.1164705],
+            [-5.47721706, 50.1164611], [-5.4772346, 50.11642881], [-5.47723738, 50.11642909], [-5.47723834, 50.11643473], [-5.47725074, 50.11643886]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-61",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47726782, 50.11640766], [-5.47726998, 50.11640697], [-5.47728939, 50.11641216], [-5.4772682, 50.11644903], [-5.47725469, 50.11644048],
+            [-5.47725829, 50.1164376], [-5.47726782, 50.11640766]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-62",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47722563, 50.11652916], [-5.4772235, 50.11652982], [-5.47718466, 50.11652035], [-5.47721751, 50.11646189], [-5.477257, 50.11647141],
+            [-5.47722563, 50.11652916]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-63",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47719325, 50.11658852], [-5.47719111, 50.11658918], [-5.47715227, 50.11657972], [-5.47718513, 50.11652125],
+            [-5.47722462, 50.11653078], [-5.47719325, 50.11658852]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-64",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47730768, 50.11625184], [-5.47732711, 50.11625605], [-5.47732806, 50.11625718], [-5.47729671, 50.11631471],
+            [-5.47729489, 50.11631542], [-5.47725685, 50.11630686], [-5.47725575, 50.1163057], [-5.47728286, 50.11625599], [-5.47730768, 50.11625184]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-65",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47726693, 50.11635667], [-5.47726516, 50.11635817], [-5.47723052, 50.11635226], [-5.47725604, 50.11630682],
+            [-5.47729567, 50.11631623], [-5.47728958, 50.11632753], [-5.47726156, 50.1163393], [-5.47726693, 50.11635667]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-66",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47725427, 50.11637295], [-5.47725531, 50.1163743], [-5.47724079, 50.11640327], [-5.47723852, 50.11642133], [-5.47723171, 50.11643372],
+            [-5.4772298, 50.1164341], [-5.47719165, 50.11642544], [-5.47719105, 50.11642421], [-5.47722256, 50.11636661], [-5.47722447, 50.11636623],
+            [-5.47725427, 50.11637295]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-67",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47719955, 50.1164928], [-5.47719742, 50.11649346], [-5.47715858, 50.11648399], [-5.47719143, 50.11642553], [-5.47723092, 50.11643506],
+            [-5.47719955, 50.1164928]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-68",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47723617, 50.11626298], [-5.47728004, 50.11625609], [-5.47728205, 50.11625687], [-5.47727224, 50.11627395], [-5.477235, 50.11626574],
+            [-5.47723407, 50.11626452], [-5.47723617, 50.11626298]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "dianthus", "height": 0.3, "share": 3},
+          {"plant": "geranium", "height": 0.4, "share": 2},
+          {"plant": "tree-aloe", "height": 0.9, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-69",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-5.47723183, 50.11626566], [-5.47727239, 50.11627488], [-5.47723953, 50.11633335], [-5.47720004, 50.11632382], [-5.47723183, 50.11626566]]]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.7, "share": 2},
+          {"plant": "shrub", "height": 1.3, "share": 2},
+          {"plant": "grass", "height": 1.1},
+          {"plant": "catmint", "height": 0.5, "share": 2}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-70",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47718017, 50.11636001], [-5.47718197, 50.1163593], [-5.47722376, 50.1163633], [-5.47720792, 50.11639255], [-5.4771679, 50.11638368],
+            [-5.47718017, 50.11636001]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-71",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47718874, 50.11634958], [-5.47718674, 50.11634798], [-5.47719988, 50.11632483], [-5.47723984, 50.11633384],
+            [-5.47722952, 50.11635278], [-5.47718874, 50.11634958]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "sedum", "height": 0.35, "share": 2},
+          {"plant": "santolina", "height": 0.45, "share": 2},
+          {"plant": "agave", "height": 0.7},
+          {"plant": "dianthus", "height": 0.25, "share": 2},
+          {"plant": "rough-grass", "height": 0.5}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-72",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47717625, 50.11645135], [-5.47717411, 50.11645201], [-5.47713527, 50.11644255], [-5.47716813, 50.11638408],
+            [-5.47720762, 50.11639361], [-5.47717625, 50.11645135]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-73",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47722647, 50.11626897], [-5.47722847, 50.11626881], [-5.47722926, 50.11627], [-5.47721461, 50.11629663], [-5.47719168, 50.11629208],
+            [-5.47719163, 50.11629049], [-5.47722647, 50.11626897]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "evergreen-shrub", "height": 1.3, "share": 2},
+          {"plant": "agapanthus", "height": 0.8, "share": 3},
+          {"plant": "geranium", "height": 0.45, "share": 2},
+          {"plant": "rough-grass", "height": 0.6}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bed-74",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.47715079, 50.11633202], [-5.47715019, 50.11633079], [-5.47716228, 50.11630868], [-5.47718905, 50.1162921], [-5.47721348, 50.11629722],
+            [-5.47718667, 50.11634771], [-5.47718455, 50.11634779], [-5.47715079, 50.11633202]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "bed",
+        "plants": [
+          {"plant": "santolina", "height": 0.5, "share": 3},
+          {"plant": "lavender", "height": 0.6, "share": 2},
+          {"plant": "agave", "height": 0.8},
+          {"plant": "sedum", "height": 0.4, "share": 2},
+          {"plant": "grass", "height": 1.0}
+        ],
+        "layout": {"pattern": "drifts", "spacing": 0.5, "front": 110}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-1",
+      "geometry": {"type": "Point", "coordinates": [-5.47748354, 50.11641569]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 4, "spread": 2.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-2",
+      "geometry": {"type": "Point", "coordinates": [-5.47747163, 50.11642505]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 3.2, "spread": 2.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-3",
+      "geometry": {"type": "Point", "coordinates": [-5.47738982, 50.11631954]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 5, "spread": 2.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-4",
+      "geometry": {"type": "Point", "coordinates": [-5.47736962, 50.11631115]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 5.4, "spread": 2.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-5",
+      "geometry": {"type": "Point", "coordinates": [-5.47737849, 50.11629829]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 4.6, "spread": 2.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-6",
+      "geometry": {"type": "Point", "coordinates": [-5.47735296, 50.11629365]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 5, "spread": 2.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-7",
+      "geometry": {"type": "Point", "coordinates": [-5.47723178, 50.11637826]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 4.4, "spread": 2.4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-8",
+      "geometry": {"type": "Point", "coordinates": [-5.4772134, 50.116395]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 4.8, "spread": 2.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-9",
+      "geometry": {"type": "Point", "coordinates": [-5.47719522, 50.11637575]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 3.8, "spread": 2.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-10",
+      "geometry": {"type": "Point", "coordinates": [-5.47727017, 50.11648327]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 3.2, "spread": 2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "cabbage-palm-11",
+      "geometry": {"type": "Point", "coordinates": [-5.47717014, 50.11633872]},
+      "properties": {"kind": "plants", "plants": [{"plant": "cabbage-palm", "height": 4.6, "spread": 2.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-1",
+      "geometry": {"type": "Point", "coordinates": [-5.47742894, 50.11647311]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 1.116, "spread": 1.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-2",
+      "geometry": {"type": "Point", "coordinates": [-5.47740079, 50.11649015]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 1.054, "spread": 1.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-3",
+      "geometry": {"type": "Point", "coordinates": [-5.47745874, 50.11645962]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 0.992, "spread": 1.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-4",
+      "geometry": {"type": "Point", "coordinates": [-5.47762911, 50.11633935]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 1.24, "spread": 2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-5",
+      "geometry": {"type": "Point", "coordinates": [-5.47766591, 50.11640303]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 1.054, "spread": 1.7}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-6",
+      "geometry": {"type": "Point", "coordinates": [-5.47755966, 50.11650068]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 1.116, "spread": 1.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-7",
+      "geometry": {"type": "Point", "coordinates": [-5.47730102, 50.11648414]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 1.24, "spread": 2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-8",
+      "geometry": {"type": "Point", "coordinates": [-5.47740979, 50.11634413]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 0.9299999999999999, "spread": 1.5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-9",
+      "geometry": {"type": "Point", "coordinates": [-5.4775083, 50.11648692]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 1.116, "spread": 1.8}]}
+    },
+    {
+      "type": "Feature",
+      "id": "agave-10",
+      "geometry": {"type": "Point", "coordinates": [-5.47735173, 50.11645023]},
+      "properties": {"kind": "plants", "plants": [{"plant": "agave", "height": 0.992, "spread": 1.6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-1",
+      "geometry": {"type": "Point", "coordinates": [-5.47731592, 50.11630376]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 2.8, "spread": 6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-2",
+      "geometry": {"type": "Point", "coordinates": [-5.47725384, 50.11629662]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 1.8, "spread": 4}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-3",
+      "geometry": {"type": "Point", "coordinates": [-5.47761139, 50.11636508]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 2.6, "spread": 4.2}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-4",
+      "geometry": {"type": "Point", "coordinates": [-5.47740435, 50.11642346]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 1.6, "spread": 1.9}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-5",
+      "geometry": {"type": "Point", "coordinates": [-5.4771989, 50.11644582]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 3, "spread": 5}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-6",
+      "geometry": {"type": "Point", "coordinates": [-5.47721937, 50.11653517]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 3.4, "spread": 6}]}
+    },
+    {
+      "type": "Feature",
+      "id": "shrub-7",
+      "geometry": {"type": "Point", "coordinates": [-5.47713235, 50.1164928]},
+      "properties": {"kind": "plants", "plants": [{"plant": "evergreen-shrub", "height": 2.8, "spread": 5}]}
+    }
+  ]
+}

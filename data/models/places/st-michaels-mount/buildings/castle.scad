@@ -5,7 +5,8 @@ WALL = "ragstone";            // the older work: small rough stones, grey and bu
 NEW = "granite-courses";           // the work of the 1870s
 DRESS = "pale-granite";
 BUFF = "golden-stone";       // the orange-lichened parapets of the Lady Chapel
-FLAT = "weathered-concrete"; // flat roofs and terraces
+FLAT = "pale-granite"; // flat roofs and terraces
+COURT = "pale-granite";      // the smooth floor of the south-east court
 
 // The ground as built (ground.png) less 0.5 m, every 2 m from x -32, y -26. Walls end here, so none hangs below the rock.
 GROUND = [
@@ -91,7 +92,8 @@ module flue(p, z0, top, r = 0.55, sides = 8, stone = DRESS) {
 }
 
 // ---------- church ----------
-C_N = [ for (x = [-10, -6.5, 5.5, 8]) [9.9 - x, 68.4, 1.2, 2.9, 2, "pointed"] ];
+C_N = [ for (x = [-3.4, -0.2, 4.6, 7.6]) [9.9 - x, 67.8, 1.1, 2.4, 2, "pointed"] ];  // commons-202902297
+DOOR = -8.4;               // the middle of the great north door
 C_S = [ for (x = [-10, -6.5, 5.5, 8]) [x + 14, 68.4, 1.2, 2.9, 2, "pointed"] ];
 C_E = [ [3.15, 68.3, 1.2, 3, 2, "pointed"], [6.35, 68.3, 1.2, 3, 2, "pointed"] ];
 module church() {
@@ -102,11 +104,29 @@ module church() {
         gable(9.5, 72.3, 75, WALL, coping = DRESS, up = 0.4, thick = 0.5, foot = 66);
     }
     holes([9.9, 6], [-14, 6], C_N);
+    stand([9.9, 6], [-14, 6]) {
+      translate([9.9 - DOOR, 0, 66]) opening("pointed", 2, 2.7, depth = 0.7, fill = "shadow", sides = DRESS, ring = DRESS, ring_width = 0.3);
+      translate([0.9, 0, 64.7]) opening("pointed", 1, 2.1, depth = 0.6, fill = "shadow", sides = DRESS, ring = DRESS);
+    }
     holes([-14, -3.5], [9.9, -3.5], C_S);
     holes([10, -3.5], [10, 6], C_E);
     stand([10, -3.5], [10, 6]) translate([4.75, 0, 71.7]) opening("circle", 2.1, 2.1, depth = 0.25, fill = "leaded-panes", sides = DRESS, ring = DRESS);
   }
   bars([9.9, 6], [-14, 6], C_N); bars([-14, -3.5], [9.9, -3.5], C_S); bars([10, -3.5], [10, 6], C_E);
+  // the north door: a square moulded frame round the arch, on a platform with steps and balustrades
+  material(DRESS) stand([9.9, 6], [-14, 6]) translate([9.9 - DOOR, 0, 0]) {
+    for (i = [0 : 1]) for (x = [-1, 1]) box([x * (1.75 + i * 0.3) - 0.15, -0.14 - i * 0.12, 66], [x * (1.75 + i * 0.3) + 0.15, 0.05, 69.6 + i * 0.3]);
+    for (i = [0 : 1]) box([-1.9 - i * 0.3, -0.14 - i * 0.12, 69.3 + i * 0.3], [1.9 + i * 0.3, 0.05, 69.6 + i * 0.3]);
+  }
+  material("worn-flagstone") {
+    box([DOOR - 2.3, 5.9, 60], [DOOR + 1.6, 8, 65.95]);
+    for (i = [0 : 6]) box([DOOR + 1.55, 5.95, 60], [DOOR + 1.9 + i * 0.34, 7.9, 65.75 - i * 0.18]);
+  }
+  balustrade([[DOOR - 2.2, 7.85, 65.95], [DOOR + 1.6, 7.85, 65.95], [DOOR + 4, 7.85, 64.75]], height = 1, stone = DRESS, gap = 0.32, pier = 3);
+  // stones that stand out over the heads of the windows
+  material(DRESS) for (f = [[[9.9, 6], [-14, 6], C_N], [[-14, -3.5], [9.9, -3.5], C_S], [[10, -3.5], [10, 6], C_E]]) stand(f[0], f[1]) for (w = f[2])
+    for (k = [-1, 1]) { bar([w[0] + k * (w[2] / 2 + 0.2), -0.08, w[1] + w[3] * 0.62], [w[0] + k * w[2] * 0.3, -0.08, w[1] + w[3] * 0.93], 0.16);
+      bar([w[0] + k * w[2] * 0.3, -0.08, w[1] + w[3] * 0.93], [w[0], -0.08, w[1] + w[3] + 0.28], 0.16); }
   // wheel tracery of the rose window
   material(DRESS) translate([9.88, 1.25, 72.75]) for (a = [0 : 30 : 150]) rotate([a, 0, 0]) cube([0.1, 2.1, 0.09], center = true);
   house([-13.6, -3.1], [-2.6, 5.55], 72.2, 74, walls = WALL, roof = "slate", overhang = 0, base = 71.5);
@@ -135,19 +155,19 @@ module union_flag(w, h) {
 BELL = [1.1, 75.8, 1.1, 1.8, 2, "pointed"];
 module tower_() {
   openings() {
-    block(-3, -3, 3, 5, 66, 80.6);
-    holes([-3, -3], [3, -3], [[3, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
-    holes([3, 5], [-3, 5], [[4, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
-    holes([3, -3], [3, 5], [[3, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
-    holes([-3, 5], [-3, -3], [[4, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
+    block(-2.9, -2.5, 2.6, 4.85, 66, 80.6);
+    holes([-2.9, -2.5], [2.6, -2.5], [[2.8, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
+    holes([2.6, 4.85], [-2.9, 4.85], [[3.6, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
+    holes([2.6, -2.5], [2.6, 4.85], [[2.8, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
+    holes([-2.9, 4.85], [-2.9, -2.5], [[3.6, BELL[1], BELL[2], BELL[3], 2, "pointed"]], fill = "louvres");
   }
-  bars([-3, -3], [3, -3], [[3, 75.8, 1.1, 1.8, 2, "pointed"]]);
-  bars([3, -3], [3, 5], [[3, 75.8, 1.1, 1.8, 2, "pointed"]]);
-  bars([-3, 5], [-3, -3], [[4, 75.8, 1.1, 1.8, 2, "pointed"]]);
-  paving(-3, -3, 3, 5, 80.55);
-  crenels(rect(-3, -3, 3, 5, 0.12), 80.6, 0.8, merlon = 0.9, gap = 0.55);
-  block(1.1, 2.9, 3.5, 6.4, 60, 82.2);
-  crenels(rect(1.1, 2.9, 3.5, 6.4, 0.1), 82.2, 0.9, merlon = 0.6, gap = 0.4);
+  bars([-2.9, -2.5], [2.6, -2.5], [[2.8, 75.8, 1.1, 1.8, 2, "pointed"]]);
+  bars([2.6, -2.5], [2.6, 4.85], [[2.8, 75.8, 1.1, 1.8, 2, "pointed"]]);
+  bars([-2.9, 4.85], [-2.9, -2.5], [[3.6, 75.8, 1.1, 1.8, 2, "pointed"]]);
+  paving(-2.9, -2.5, 2.6, 4.85, 80.55);
+  crenels(rect(-2.9, -2.5, 2.6, 4.85, 0.12), 80.6, 0.8, merlon = 0.9, gap = 0.55);
+  block(1.1, 2.9, 3.5, 6.04, 72, 82.2);
+  crenels(rect(1.1, 2.9, 3.5, 6.04, 0.1), 82.2, 0.9, merlon = 0.6, gap = 0.4);
   material("white-paint") bar([2.3, 4.6, 82], [2.3, 4.6, 88.5], 0.14);
   translate([3.9, 4.6, 87.5]) union_flag(3, 1.8);
 }
@@ -158,7 +178,8 @@ W_N = [ [4, 69.6, 1.8, 1.7, 3], [3.2, 65.4, 1.2, 1.7, 2] ];
 W_NN = [ [2.5, 69.6, 1.8, 1.6, 3], [2.5, 58.2, 1.8, 3, 3, "round"], [1.2, 54, 0.9, 1.4, 2] ];
 W_S = [ [2.1, 68.2, 1.2, 1.8, 2, "pointed"], [2.1, 59.5, 0.7, 1.2, 1] ];
 module west_range() {
-  openings() { block(-19, -5, -12, 16, 54, 72.05);
+  block(-14.1, -5, -12, -2.9, 54, 68.7);  // the low corner between the library and the hall
+  openings() { union() { block(-19, -5, -14, 16, 54, 72.05); block(-14.1, -3, -12, 5.9, 54, 72.05); block(-14.1, 5.8, -13.1, 16, 54, 72.05); block(-13.2, 5.8, -12.3, 11.2, 54, 70.2); }
     holes([-19, 8], [-19, -1], W_C);
     stand([-19, 8], [-19, -1]) translate([3.6, 0, 61.6]) opening("pointed", 1.3, 2.3, depth = 0.5, fill = "door", sides = DRESS, ring = DRESS, ring_width = 0.3);
   }
@@ -166,7 +187,7 @@ module west_range() {
   material(DRESS) stand([-19, 8], [-19, -1]) { box([1.3, -0.14, 62], [2.6, 0.05, 63.3]); box([0, -0.2, 64.6], [9, 0.05, 64.85]); }
   // small slits in the merlons
   material("window-glass") stand([-19.12, 8], [-19.12, -1]) for (a = [1 : 1.7 : 8]) box([a, -0.03, 71.7], [a + 0.3, 0.1, 72.05]);
-  crenels(rect(-19, -5, -12, 16), 72.05, 0.55);
+  crenels([[-19.1, -5.1], [-13.9, -5.1], [-13.9, -3.1], [-11.9, -3.1], [-11.9, 6], [-13, 6], [-13, 16.1], [-19.1, 16.1]], 72.05, 0.55);
   // north tower with shaped gables
   openings() {
     union() {
@@ -216,20 +237,21 @@ module south_west() {
   bars([-20, -4.6], [-20, -11], SW_W); bars([-20, -11], [-14, -11], SW_S);
   openings() {
     union() {
-      house([-14.2, -13.3], [-3.6, -4.6], 66.5, 70, walls = WALL, roof = "slate", along = "y", base = 49);
-      stand([-14.2, -13.3], [-3.6, -13.3]) translate([5.3, 0, 0]) gable(10.6, 66.5, 70, WALL, coping = DRESS, up = 0.35, foot = 49);
+      house([-14.2, -13.05], [-3.6, -4.6], 66.5, 70, walls = WALL, roof = "slate", along = "y", base = 49);
+      stand([-14.2, -13.05], [-3.6, -13.05]) translate([5.3, 0, 0]) gable(10.6, 66.5, 70, WALL, coping = DRESS, up = 0.35, foot = 49);
     }
-    holes([-14.2, -13.3], [-3.6, -13.3], LIB_S);
+    holes([-14.2, -13.05], [-3.6, -13.05], LIB_S);
   }
-  bars([-14.2, -13.3], [-3.6, -13.3], LIB_S);
+  bars([-14.2, -13.05], [-3.6, -13.05], LIB_S);
   flue([-8.9, -5.2], 69, 72.6, 0.45);
 }
 
 // ---------- Chevy Chase Room and its plain south wall ----------
 CH_S = [ for (x = [-4, -1, 2, 4.6]) [x + 6, 64.6, 0.6, 1.3, 1, "round"], [5, 61.3, 0.6, 1.2, 1, "round"], [8.4, 61.6, 0.6, 1.2, 1, "round"],
          [3, 56.5, 0.8, 1.1, 1], [8, 56.5, 0.8, 1.1, 1] ];
+G_E = [ [2.9, 63.3, 2.6, 1.3, 4] ];
 module chevy() {
-  openings() { block(-6, -15.7, 12, -8, 32, 66.4);
+  openings() { block(-6, -15.7, 12, -9, 32, 66.4);
     holes([-6, -15.7], [12, -15.7], CH_S);
     stand([-6, -15.7], [12, -15.7]) translate([14.3, 0, 58.6]) opening("round", 3.2, 3.6, depth = 1.6, fill = "shadow", sides = DRESS, ring = DRESS, ring_width = 0.35);
   }
@@ -238,11 +260,29 @@ module chevy() {
     material(DRESS) for (i = [0 : 2]) box([-0.7 - i * 0.25, -0.3 - i * 0.22, 62.9 + i * 0.3], [0.7 + i * 0.25, 0.1, 63.25 + i * 0.3]);
     bay(2.6, 0.95, 66.4, DRESS, rise = 0.5, foot = 63.7) translate([0, 0, 64.2]) mullioned_window($wide - 0.2, 1.6, lights = 2, stone = DRESS);
   }
-  house([-5.55, -15.25], [11.55, -9], 66.7, 68.6, walls = WALL, roof = "slate", overhang = 0, base = 66);
-  crenels(rect(-6, -15.7, 12, -8), 66.4, 1);
+  house([-5.55, -15.25], [11.55, -9.6], 66.7, 68.6, walls = WALL, roof = "slate", overhang = 0, base = 66);
+  crenels(rect(-6, -15.7, 12, -9), 66.4, 1);
+  // the gabled end on the court, with its oriel, a wide window below and an eight-sided chimney
+  openings() {
+    union() {
+      material(NEW) box([11.6, -15.7, 55], [12.35, -8, 66.6]);
+      material(NEW) box([11.6, -9.2, 66], [12.35, -8, 67.2]);
+      stand([12.35, -15.7], [12.35, -8]) translate([2.9, 0, 0]) gable(5.8, 66.6, 69.7, NEW, coping = DRESS, up = 0.3, thick = 0.75, foot = 62);
+    }
+    holes([12.35, -15.7], [12.35, -8], G_E);
+  }
+  bars([12.35, -15.7], [12.35, -8], G_E);
+  stand([12.35, -15.7], [12.35, -8]) translate([2.9, 0, 0]) {
+    material(DRESS) for (i = [0 : 1]) box([-0.8 - i * 0.2, -0.16 - i * 0.18, 64.95 + i * 0.2], [0.8 + i * 0.2, 0.1, 65.2 + i * 0.2]);
+    bay(2.1, 0.45, 67.4, DRESS, rise = 0.3, foot = 65.35) translate([0, 0, 65.55]) mullioned_window($wide - 0.16, 1.6, lights = 2, stone = DRESS);
+    material(DRESS) { box([-0.16, 0.2, 69.8], [0.16, 0.5, 70.7]); translate([0, 0.35, 70.7]) cylinder(r1 = 0.24, r2 = 0.05, h = 0.4, $fn = 6); }
+  }
+  flue([11.3, -9.4], 65.5, 71.9, 0.42);
   translate([6, -13, 68]) chimney_stack([1.1, 0.8], 4, stone = WALL, cap = "moulded", trim = DRESS, pots = 1);
-  // two small wings on the north side, and the courtyard floor
-  for (x = [-2, 2.4]) house([x, -8.3], [x + 3.4, -5.3], 65.8, 67.3, walls = WALL, roof = "slate", along = "y", base = 55);
+  // three small wings on the north side, and the courtyard floor
+  house([-3.9, -9.2], [-0.4, -5.3], 66.9, 68.7, walls = WALL, roof = "slate", along = "y", base = 55);
+  house([7.1, -10.5], [10.7, -7], 66.7, 68.9, walls = WALL, roof = "slate", along = "y", base = 55);
+  block(2, -9.3, 5.7, -7, 55, 66.8); paving(2, -9.3, 5.7, -7, 66.9);
   block(-3.8, -8.2, 12.3, -5.2, 50, 63);
 }
 
@@ -269,7 +309,7 @@ module lady_chapel() {
   openings() {
     material(NEW) translate([0, 0, 52]) linear_extrude(13.1) polygon(TER);
     for (w = ARCH_N) stand([25.8, 14.6], [13, 14.6]) translate([w[0], 0, w[1]]) opening("pointed", w[2], w[3], depth = 1.4, fill = "shadow", sides = DRESS, ring = DRESS, ring_width = 0.35);
-    for (a = [7.6, 11]) stand([13, 3.6], [26.6, 3.6]) translate([a, 0, 62.9]) opening("segmental", 2.2, 1.75, depth = 1, fill = "shadow", sides = DRESS, ring = DRESS);
+    for (a = [6.9, 9.4, 11.9]) stand([13, 3.6], [26.6, 3.6]) translate([a, 0, 62.75]) opening("four-centred", 1.9, 1.5, depth = 1, fill = "shadow", sides = DRESS, ring = DRESS);
   }
   material(FLAT) translate([0, 0, 65]) linear_extrude(0.16) offset(delta = -0.25) polygon(TER);
   balustrade([[19.2, 3.8, 65.1], [26.5, 3.8, 65.1], [27.8, 6.1, 65.1], [27.8, 12.2, 65.1], [25.7, 14.4, 65.1], [13, 14.4, 65.1]], height = 1.1, stone = DRESS, gap = 0.45, pier = 3.4, kind = "square");
@@ -326,25 +366,51 @@ module lady_chapel() {
 NT = concat([ for (x = [-4.8, -1.4, 2, 5.4]) for (d = [-0.45, 0.45]) [9 - x + d, 60.8, 0.65, 2.1, 1, "pointed"] ],
             [ for (x = [-4.8, -1.4, 2, 5.4]) [9 - x, 56.8, 1, 1.4, 2] ]);
 function row(at, z, w = 1.1, h = 1.4, n = 2) = [ for (a = at) [a, z, w, h, n] ];
-SA_N = concat(row([2, 5.8], 60.8), row([2, 5.8], 56.5), row([4], 52));
-SA_W = concat(row([2, 5.3, 8.6], 60.8), row([2, 5.3, 8.6], 56.5), row([3.5, 7], 52));
-SB_N = concat(row([1.8, 5], 60), row([1.8, 5], 55.5), row([3.4], 51));
-SB_E = concat(row([2, 5.4], 60), row([2, 5.4], 55.5));
+SA_N = [ [1, 59, 1.15, 1.1, 2], [2.1, 62.5, 0.6, 1.2, 1], [2.7, 56.7, 1.1, 1.25, 2], [4.9, 56.8, 1.15, 1.3, 2] ];
+SA_W = [ [2.3, 62.3, 1.15, 1.1, 2], [6.1, 62.3, 0.6, 1.1, 1], [8.7, 62.3, 1.15, 1.1, 2], [1.8, 58.9, 0.6, 1.05, 1], [6.1, 58.9, 0.6, 1.05, 1] ];
+SB_N = concat(row([3.2, 6.2], 61.4, 1.15, 1.1), row([3.2, 6.2], 58.4, 1.15, 1.15));
+SB_E = concat(row([2, 5.4], 61.4, 1.15, 1.1), row([2, 5.4], 58.4, 1.15, 1.15));
+module service_front() {
+  // the north front: a stepped gable that carries a chimney, two shallow bays on corbels and a buttress
+  material(NEW) translate([0, 27.02, 0]) rotate([90, 0, 0]) linear_extrude(0.7)
+    polygon([[-13.6, 64], [-13.6, 65.6], [-13.1, 65.6], [-12.4, 67.2], [-11.95, 68.6], [-11.05, 68.6], [-10.6, 67.2], [-9.9, 65.6], [-9.4, 65.6], [-9.4, 64]]);
+  material(NEW) box([-12.1, 25.2, 64], [-10.9, 27, 68.6]);
+  flue([-11.5, 26.1], 67.6, 71, 0.42, 8, NEW);
+  stand([-7, 27], [-15, 27]) {
+    for (b = [[2.1, 1.5], [6, 1.7]]) translate([b[0], 0, 0]) {
+      material(DRESS) for (i = [0 : 1]) box([-b[1] / 2 - 0.35 + i * 0.1, -0.2 - i * 0.16, 61 + i * 0.35], [b[1] / 2 + 0.35 - i * 0.1, 0.1, 61.4 + i * 0.35]);
+      bay(b[1], 0.42, 64.3, NEW, rise = 0.25, foot = 61.75) translate([0, 0, 62.4]) mullioned_window($wide - 0.15, 1.3, lights = b[0] < 3 ? 1 : 2, stone = DRESS);
+    }
+    translate([3.75, 0, 0]) material(DRESS) buttress(0.75, [[0.75, 57], [0.45, 60.4]], base = 44);
+    material(DRESS) for (z = [61, 64.35]) box([0, -0.1, z], [8, 0.05, z + 0.2]);
+  }
+  material(DRESS) stand([-15.05, 27], [-15.05, 16.5]) box([0, -0.1, 64.35], [10.4, 0.05, 64.55]);
+  // the corner turret
+  material(NEW) translate([-14.9, 26.8, 60.3]) { cylinder(r1 = 0.25, r2 = 0.85, h = 0.9, $fn = 8); translate([0, 0, 0.9]) cylinder(r = 0.85, h = 4.8, $fn = 8); }
+  material(DRESS) for (z = [61, 64.35, 65.3]) translate([-14.9, 26.8, z]) cylinder(r = 0.98, h = 0.2, $fn = 8);
+  crenels([ for (i = [0 : 7]) [-14.9 + 0.85 * cos(i * 45), 26.8 + 0.85 * sin(i * 45)] ], 65.6, 0.75, stone = NEW, merlon = 0.4, gap = 0.26);
+  // the long pier of masonry down the crag
+  material(WALL) hull() { box([-14.4, 26, 53.5], [-13.2, 27.5, 53.6]); box([-14.7, 26, 40], [-12.8, 28.8, 40.1]); }
+  // two low blocks with battlements against the west side
+  for (y = [[17, 20.2], [21.3, 24.2]]) { block(-17.5, y[0], -15, y[1], 50, 60.1, NEW); crenels([[-15, y[0]], [-17.5, y[0]], [-17.5, y[1]], [-15, y[1]]], 60.1, 0.7, false, NEW, 0.7, 0.4); }
+}
 module north_range() {
   openings() { block(-15, 5.5, 9, 17, 50, 64.65); holes([9, 17], [-7, 17], NT); }
   bars([9, 17], [-7, 17], NT);
   paving(-15, 5.9, 9, 17, 64.68);
-  material(WALL) box([-6.8, 16.55, 64.3], [9, 16.95, 65.6]);
-  material(DRESS) { box([-6.85, 16.45, 65.55], [9.05, 17.05, 65.75]); box([-6.8, 16.9, 64.45], [9, 17.08, 64.65]); }
+  material("worn-flagstone") box([-6.8, 6.1, 64.6], [8.8, 16.5, 64.76]);
+  material(DRESS) box([-6.8, 16.45, 64.3], [9, 17.08, 64.75]);
+  balustrade([[-6.8, 16.75, 64.72], [8.8, 16.75, 64.72]], height = 1, stone = DRESS, gap = 0.36, pier = 5.2);
   openings() { block(-15.05, 16.5, -7, 27, 40, 64.65, NEW);
     holes([-7, 27], [-15, 27], SA_N); holes([-15, 27], [-15, 16.5], SA_W); }
   bars([-7, 27], [-15, 27], SA_N); bars([-15, 27], [-15, 16.5], SA_W);
   openings() { block(-7.2, 19.5, 0, 26.95, 40, 64.1, NEW);
-    holes([0, 27], [-7, 27], SB_N); holes([0, 19.5], [0, 27], SB_E); holes([-7, 19.5], [0, 19.5], concat(row([2, 5], 60), row([2, 5], 55.5))); }
-  bars([0, 27], [-7, 27], SB_N); bars([0, 19.5], [0, 27], SB_E); bars([-7, 19.5], [0, 19.5], concat(row([2, 5], 60), row([2, 5], 55.5)));
+    holes([0, 27], [-7, 27], SB_N); holes([0, 19.5], [0, 27], SB_E); holes([-7, 19.5], [0, 19.5], SB_N); }
+  bars([0, 27], [-7, 27], SB_N); bars([0, 19.5], [0, 27], SB_E); bars([-7, 19.5], [0, 19.5], SB_N);
   paving(-15, 16.6, -7, 27, 64.7); paving(-7.2, 19.5, 0, 27, 64.15);
   crenels([[-7.1, 27], [-15.05, 27], [-15.05, 17]], 64.65, 0.8, false, NEW, 0.9, 0.55);
   crenels([[0, 19.6], [0, 26.95], [-6.9, 26.95]], 64.1, 0.8, false, NEW, 0.9, 0.55);
+  service_front();
   // the stair up to the terrace, on the east side of the service wing
   for (i = [0 : 11]) block(0.1, 25 - (i + 1) * 0.62, 1.9, 25 - i * 0.62, 40, 57 + (i + 1) * 0.4, DRESS);
   material(WALL) hull() { box([1.9, 24.6, 40], [2.2, 25, 58]); box([1.9, 17.4, 40], [2.2, 17.8, 62.6]); }
@@ -378,7 +444,9 @@ module south_east() {
   bars([17, -19], [26, -19], SE_S); bars([17, -19], [26, -19], SE_T);
   openings() { block(12, -15.5, 25.95, 4.2, 32, 62.57, NEW); holes([25.97, -19], [25.97, 4], SE_E); }
   bars([25.97, -19], [25.97, 4], SE_E);
-  material(FLAT) { box([15.8, -18.8, 62.45], [25.8, -7, 62.69]); box([12.1, -15.3, 62.45], [25.7, 4, 62.67]); }
+  material(COURT) { box([15.8, -18.8, 62.45], [25.8, -7, 62.69]); box([12.1, -15.3, 62.45], [25.7, 4, 62.67]); }
+  // round steps up to the two corner turrets (commons-55104150)
+  for (c = [[17.2, -18.8], [25, -18]]) for (i = [0 : 2]) material(DRESS) intersection() { translate([c[0], c[1], 62.6]) cylinder(r = 3.15 - i * 0.4, h = 0.22 + i * 0.2, $fn = 24); translate([15.9, -18.7, 62]) cube([9.8, 8, 2]); }
   crenels([[19, -19.1], [24, -19.1]], 62.65, 1.1, false, NEW, 0.9, 0.5);
   crenels([[26.1, -19], [26.1, 3.6]], 62.65, 1.1, false, NEW, 0.9, 0.5);
   material(DRESS) for (z = [55.2, 58.9]) { box([25.9, -6.5, z], [26.14, 4.3, z + 0.25]); box([25.9, -18, z], [26.14, -12, z + 0.25]); box([18.5, -19.14, z - 1.2], [24, -18.9, z - 0.95]); }
@@ -412,8 +480,18 @@ module south_east() {
   crenels([for (i = [0 : 15]) RT + (RR + 0.85) * [cos(i * 22.5), sin(i * 22.5)]], 62.8, 0.85, stone = NEW, merlon = 0.9, gap = 0.6);
   openings() { material(NEW) ring(2.8, 62, 4.3); for (a = [-56.25, 33.75]) holes(facet(a, 2.8)[0], facet(a, 2.8)[1], [[0.55, 63.6, 0.6, 1.4, 1, "round"]]); }
   crenels([for (i = [0 : 15]) RT + 2.9 * [cos(i * 22.5), sin(i * 22.5)]], 66.3, 1, stone = NEW, merlon = 0.75, gap = 0.45);
-  flue([23.6, -13.2], 63, 74.8, 0.68);
-  flue([23.8, -6.2], 63, 74, 0.68);
+  // Two great chimneys beside it, each on a sloping buttress with an archway through (commons-130378336, commons-113963508)
+  for (k = [[1, 75], [-1, 74]]) translate([RT[0] - 0.55, RT[1] + k[0] * 3.75, 0]) scale([1, k[0], 1]) {
+    material(NEW) difference() {
+      translate([-0.8, 0, 0]) rotate([90, 0, 90]) linear_extrude(1.6)
+        polygon([[-1.4, 62], [3.3, 62], [3.3, 64.1], [2.9, 64.5], [0.85, 68], [0.85, 68.4], [-0.85, 68.4], [-0.85, 67.2], [-1.4, 66.6]]);
+      translate([-1, -0.75, 62.65]) rotate([90, 0, 90]) linear_extrude(2) polygon([[-0.42, 0], [0.42, 0], [0.42, 1.8], [0.25, 2.25], [0, 2.45], [-0.25, 2.25], [-0.42, 1.8]]);
+    }
+    // weathered courses on the slope
+    material(DRESS) for (i = [0 : 5]) hull() { translate([-0.86, 0.95 + i * 0.36, 67.85 - i * 0.62]) cube([1.72, 0.1, 0.12]); translate([-0.86, 1.36 + i * 0.36, 67.1 - i * 0.62]) cube([1.72, 0.1, 0.1]); }
+    material(DRESS) translate([-0.9, -0.95, 68.3]) cube([1.8, 1.9, 0.2]);
+    flue([0, 0], 68.3, k[1], 0.68);
+  }
   // the recessed link with its three traceried windows
   openings() { block(10, -16, 15.8, -10, 32, 63.1, NEW); holes([10, -16], [15.8, -16], [for (a = [1.4, 2.9, 4.4]) [a, 58.8, 1.25, 3.2, 2, "pointed"]]);
     holes([10, -16], [15.8, -16], [[2, 55, 0.9, 1.4, 2], [4, 55, 0.9, 1.4, 2]]); }

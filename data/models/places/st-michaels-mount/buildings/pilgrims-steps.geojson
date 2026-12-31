@@ -1,0 +1,31 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "pilgrims-steps",
+  "geometry": {"type": "Point", "coordinates": [-5.47756872, 50.11739738]},
+  "properties": {
+    "name": "The Pilgrims' Steps",
+    "ele": 14.0,
+    "osm": "w1107960656;n10795465513",
+    "group": "Buildings",
+    "description": "Rough granite steps climb through the wood from the village, on the way that pilgrims took to the priory. Above them is the Giant's Well, a round pit with a low wall. In the legend, the giant Cormoran was killed when he fell into it.",
+    "how": "The line of the steps and the place of the well are from OpenStreetMap, and the height of each step from the [laser survey](environment-agency-lidar). The stones and the rope follow [the steps from below](commons-113968418), and the wall [the well](commons-130378135).",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The width of the steps and of the well."},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ground is measured. The height of the well's wall is judged from the photograph."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How many steps there are is worked out from the slope, not counted."}
+    },
+    "photos": ["commons-113968418", "commons-55104022", "commons-130378135"]
+  },
+  "model": {
+    "file": "pilgrims-steps.scad",
+    "turn": 0,
+    "parts": [{"id": "steps", "name": "Steps"}, {"id": "well", "name": "Giant's Well"}],
+    "lies_on_ground": true
+  }
+}

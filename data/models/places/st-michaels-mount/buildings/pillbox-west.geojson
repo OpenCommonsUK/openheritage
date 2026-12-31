@@ -11,12 +11,12 @@
     "group": "Buildings",
     "ele": 14.6,
     "description": "On the point below the gun batteries. A small concrete gun post, one of three left from 1940 and 1941, when the island was fortified against invasion.",
-    "how": "The outline is from OpenStreetMap and the height from the [laser survey](environment-agency-lidar). The gun slits are a guess.",
+    "how": "The outline and height are read from the [laser survey](environment-agency-lidar). They put it about three metres west of where OpenStreetMap has it. The entrance, the slits and the turf follow [the only close photograph of one](commons-144311962).",
     "evidence": {
-      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The gun slits, and the turf on the roof, which photographs show on one of the three."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Which walls have gun slits is a guess, and so is where the entrance is."},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     }
   },

@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "harbour-boats",
+  "geometry": {"type": "Point", "coordinates": [-5.47770218, 50.11923768]},
+  "properties": {
+    "name": "Boats in the harbour",
+    "ele": 0.0,
+    "group": "Buildings",
+    "description": "Small fishing and pleasure boats that belong in the harbour. When the tide goes out they are left lying on the sand.",
+    "how": "The kinds of boat, their colours and roughly where they lie follow [the harbour from the castle](commons-139027541) and [the same day from the quay](commons-139027534). The sand they lie on is from the [laser survey](environment-agency-lidar) at low tide.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "As on one day. Boats come and go."},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged by eye."},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged by eye. The sand is measured."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Simplified, without names or numbers."}
+    },
+    "photos": ["commons-139027541", "commons-139027534", "commons-109042639"]
+  },
+  "model": {"file": "harbour-boats.scad", "turn": 0}
+}

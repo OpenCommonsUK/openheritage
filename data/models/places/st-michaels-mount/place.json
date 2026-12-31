@@ -18,22 +18,28 @@
   },
   "guide": [
     "castle",
+    "pilgrims-steps",
     "causeway",
     "harbour",
+    "harbour-boats",
     "harbour-front",
     "change-house",
     "gun-battery",
     "dairy",
     "lodge",
     "tramway-yard",
+    "graveyard-stones",
     "elizabeth-terrace",
+    "sentry-hut",
     "pillbox-east",
     "pillbox-south",
     "pillbox-west",
     "castle-crags",
     "wood",
     "chapel-rock",
-    "garden-walls"
+    "east-garden",
+    "garden-walls",
+    "garden-stonework"
   ],
   "felled": [
     [
@@ -96,5 +102,18 @@
       [-5.478058, 50.117873], [-5.47813, 50.117907]
     ]
   ],
-  "no_tree": [[-5.479064, 50.1167], [-5.47905, 50.116692]]
+  "no_tree": [
+    [-5.479064, 50.1167], [-5.47905, 50.116692], [-5.477382, 50.116274], [-5.477328, 50.116302], [-5.477245, 50.116314], [-5.477502, 50.116387],
+    [-5.477104, 50.116489], [-5.477123, 50.116561], [-5.477193, 50.11637], [-5.477644, 50.117562], [-5.477629, 50.117553], [-5.477573, 50.117555],
+    [-5.477614, 50.117544]
+  ],
+  "walks": [
+    {
+      "id": "up-to-the-castle",
+      "name": "Over the causeway and up to the castle",
+      "osm": "w156343450;w43580757;w93330969;w960111626;w960062250;w55079801;w1107960656;w1329412005;w1329412004;w1157884475;w93326632;w960079127;w960079128;w292490374"
+    },
+    {"id": "st-michaels-way", "name": "The end of St Michael's Way", "osm": "r17684067"},
+    {"id": "coast-path", "name": "South West Coast Path at Marazion", "osm": "r2374632"}
+  ]
 }

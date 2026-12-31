@@ -89,8 +89,11 @@ module steps(a, b, low, high, wide = 1.5) {
 }
 
 module bollard(p, z) {
-  material("pale-granite") translate([p[0], p[1], z - 0.1])
-    turned([[0.24, 0], [0.2, 0.55], [0.26, 0.65], [0.2, 0.8], [0, 0.84]], sides = 10);
+  // an iron tube with a wide lip and a rough lump of granite in the top (commons-109344239)
+  translate([p[0], p[1], z - 0.1]) {
+    material("rail") turned([[0.21, 0], [0.19, 0.12], [0.18, 0.62], [0.29, 0.74], [0.29, 0.79], [0, 0.79]], sides = 12);
+    material("pale-granite") translate([0, 0, 0.76]) scale([1, 0.92, 0.65]) sphere(r = 0.21, $fn = 8);
+  }
 }
 
 module ladder(p, turnto, top) {

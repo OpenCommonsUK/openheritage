@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-stonework",
+  "geometry": {"type": "Point", "coordinates": [-5.47742731, 50.11641198]},
+  "properties": {
+    "name": "Walls and steps of the east garden",
+    "ele": 18.0,
+    "group": "Gardens",
+    "description": "Low walls of dry stone hold up the lawns and beds on the slope under the castle, with rough granite steps between them. A round stone well stands on the highest lawn.",
+    "how": "The lawns, steps and well are traced from [a photograph taken from the castle](commons-155668357), flattened with the [laser survey](environment-agency-lidar). The walls follow [the same view in May](commons-55104184).",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"]},
+      "outline": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "environment-agency-lidar"],
+        "note": "Traced from photographs, so it can be a metre or so out."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ground is measured. How far each wall stands above it is judged from photographs."
+      },
+      "details": {"basis": "guess", "note": "The shape of each stone is made up."}
+    },
+    "photos": ["commons-155668357", "commons-55104184", "commons-113963356"]
+  },
+  "model": {"file": "garden-stonework.scad", "turn": 0, "lies_on_ground": true}
+}
