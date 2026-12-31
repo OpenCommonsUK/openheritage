@@ -10,5 +10,5 @@ for (const folder of ['css', 'js', 'lib'])
 mkdirSync(at('build'), { recursive: true });
 writeFileSync(
   at('build/site-version.js'),
-  `export const VERSION = '${hash.digest('hex').slice(0, 12)}';\nexport const BUILT = '${new Date().toISOString()}';\n`,
+  `export const VERSION = '${hash.digest('hex').slice(0, 6)}';\nexport const BUILT = '${new Date().toISOString()}';\n`,
 );

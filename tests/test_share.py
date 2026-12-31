@@ -79,6 +79,13 @@ def test_each_is_made_once_and_again_when_it_changes(bucket, tmp_path):
     assert bucket.order == ["place/a-place/share.jpg"]
 
 
+def test_a_shorter_version_draws_nothing_again(bucket):
+    short = send(bucket)
+    longer = {page: {**about, "version": about["version"] + "0123456789"} for page, about in short.items()}
+    bucket.files[share.NAME] = json.dumps(longer).encode()
+    assert send(bucket) == short and bucket.order == []
+
+
 def test_a_tall_photograph_is_all_shown_in_the_middle():
     with Image.open(io.BytesIO(share.draw(webp("red"), "Photo: Jo, CC0"))) as picture:
         assert picture.format == "JPEG" and picture.size == share.SIZE

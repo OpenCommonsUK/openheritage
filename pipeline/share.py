@@ -52,8 +52,8 @@ def send(bucket, shown, photos, write):
         page, (source, by) = each
         ours = isinstance(source, Path)
         body = source.read_bytes() if ours else None
-        made = hashlib.sha256(repr((DRAWN, hashlib.sha256(body).hexdigest() if ours else source, by)).encode()).hexdigest()[:12]
-        if before.get(page, {}).get("version") != made:
+        made = hashlib.sha256(repr((DRAWN, hashlib.sha256(body).hexdigest() if ours else source, by)).encode()).hexdigest()[:6]
+        if before.get(page, {}).get("version", "")[:6] != made:  # older ones were longer
             if not (body := body or bucket.picture(source)):
                 return page, None
             write(address(page), draw(body, by))

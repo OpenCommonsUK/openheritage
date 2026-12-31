@@ -1232,7 +1232,7 @@ test('a page that is not there offers what its address seems to be about', async
 });
 
 test('a file that is not there gets a short answer', async () => {
-  for (const path of ['/wp-login.php', '/place/a-place/photo/8.webp', '/v/0123456789ab/js/main.js'])
+  for (const path of ['/wp-login.php', '/place/a-place/photo/8.webp', '/v/012345/js/main.js'])
     assert.equal(await (await ask(path, listed)).text(), 'Not found\n');
 });
 
@@ -1277,7 +1277,7 @@ test('scripts and styles are kept for a year, but only at the address of this ve
   const now = await ask(versioned('/js/main.js'));
   assert.equal(await now.text(), 'site /js/main.js');
   assert.match(now.headers.get('cache-control'), /immutable/);
-  for (const path of ['/v/0123456789ab/js/main.js', versioned('/index.html'), versioned('/js/../index.html')]) {
+  for (const path of ['/v/012345/js/main.js', versioned('/index.html'), versioned('/js/../index.html')]) {
     const old = await ask(path);
     assert.deepEqual([old.status, old.headers.get('cache-control')], [404, 'no-store']);
   }
@@ -1289,11 +1289,11 @@ test('scripts and styles are kept for a year, but only at the address of this ve
 });
 
 test('scripts and styles of another version come from the bucket', async () => {
-  const kept = { 'site/0123456789ab/js/main.js': 'old', 'site/0123456789ab/secret.json': 'no' };
-  const old = await ask('/v/0123456789ab/js/main.js', kept);
+  const kept = { 'site/012345/js/main.js': 'old', 'site/012345/secret.json': 'no' };
+  const old = await ask('/v/012345/js/main.js', kept);
   assert.equal(await old.json(), 'old');
   assert.ok(old.headers.get('x-frame-options'));
-  for (const path of ['/v/0123456789ab/js/map.js', '/v/0123456789ab/secret.json', '/v/0123456789ab/js/../secret.json'])
+  for (const path of ['/v/012345/js/map.js', '/v/012345/secret.json', '/v/012345/js/../secret.json'])
     assert.equal((await ask(path, kept)).status, 404, path);
 });
 
