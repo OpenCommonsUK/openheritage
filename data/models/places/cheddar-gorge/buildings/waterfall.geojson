@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "waterfall",
+  "geometry": {"type": "Point", "coordinates": [-2.77030771, 51.2813061]},
+  "properties": {
+    "name": "Waterfall on the Cheddar Yeo",
+    "osm": "w1306447768;w1306447771;w1306447770;w1306447772",
+    "group": "Buildings",
+    "building": "yes",
+    "ele": 19.65,
+    "description": "The Cheddar Yeo comes out of the rock at the foot of the gorge, fills two old mill ponds and falls over a pair of curved weirs beside the road.",
+    "how": "The lines of the weirs are from OpenStreetMap, and the heights of the water from the laser survey. The falling water, the stone wall and the white railing are from photographs of [the upper fall](commons-107093784) and [both falls](commons-107093805).",
+    "photos": ["commons-107093805", "commons-107093784"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The height of the basin between the falls is only roughly known, because the laser hardly sees moving water"
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "view": {"center": [-2.770351, 51.2813211], "zoom": 20.6, "pitch": 66, "bearing": 37}
+  },
+  "model": {"file": "waterfall.scad"}
+}

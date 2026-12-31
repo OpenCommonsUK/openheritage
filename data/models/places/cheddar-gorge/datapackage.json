@@ -1,0 +1,119 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "cheddar-gorge",
+  "title": "Cheddar Gorge",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-31"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-31"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-31"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-31"},
+    {"name": "environment-agency-lidar", "used_for": "Shape of the ground, and heights of trees and buildings", "accessed": "2026-12-31"},
+    {"name": "historic-england-list", "used_for": "Listed buildings", "accessed": "2026-12-31"},
+    {"name": "national-forest-inventory", "used_for": "Which woods are broadleaved, conifer or mixed", "accessed": "2026-12-31"},
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2026-12-31"},
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-31"},
+    {"name": "wikipedia", "used_for": "The caves, the number of steps and who owns each side", "accessed": "2026-12-31"},
+    {
+      "name": "bgs-mendips",
+      "title": "Foundations of the Mendips: Cheddar Gorge",
+      "path": "https://www2.bgs.ac.uk/mendips/localities/cheddar.html",
+      "publisher": "British Geological Survey",
+      "used_for": "The rock, how its beds slope, and the caves",
+      "license": "facts-only",
+      "credit": "Facts retold in our own words.",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "ubss-cheddar",
+      "title": "The evolution of Cheddar Gorge, in Proceedings 17(2)",
+      "path": "https://www.ubss.org.uk/resources/proceedings/vol17/UBSS_Proc_17_2_121-128.pdf",
+      "publisher": "University of Bristol Spelaeological Society",
+      "used_for": "How the beds and joints of the limestone run",
+      "license": "facts-only",
+      "credit": "Facts retold in our own words.",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "national-trust-cheddar",
+      "title": "National Trust: Cheddar Gorge",
+      "path": "https://www.nationaltrust.org.uk/visit/somerset/cheddar-gorge",
+      "publisher": "National Trust",
+      "used_for": "The goats and sheep that graze the gorge",
+      "license": "facts-only",
+      "credit": "Facts retold in our own words.",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "cheddar-gorge-walk",
+      "title": "Cliff-top walk",
+      "path": "https://www.cheddargorge.co.uk/explorer/cliff-top-walk",
+      "publisher": "Cheddar Gorge & Caves",
+      "used_for": "The number of steps up Jacob's Ladder and the tower",
+      "license": "facts-only",
+      "credit": "Facts retold in our own words.",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "weston-mercury-tower",
+      "title": "Century-old lookout tower opens after £100k restoration works",
+      "path": "https://www.thewestonmercury.co.uk/news/20511885.century-old-lookout-tower-opens-100k-restoration-works/",
+      "publisher": "Weston Mercury",
+      "used_for": "History of the lookout tower",
+      "license": "facts-only",
+      "credit": "Facts retold in our own words.",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "ribapix-cheddar",
+      "title": "Gough's Cave buildings, Cheddar Gorge",
+      "path": "https://www.ribapix.com/",
+      "publisher": "RIBA",
+      "used_for": "Who designed the buildings at Gough's Cave, and when",
+      "license": "facts-only",
+      "credit": "Facts retold in our own words.",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "countryfile-cheddar",
+      "title": "Walk: Cheddar Gorge, Somerset",
+      "path": "https://www.countryfile.com/walks/cheddar-gorge-somerset",
+      "publisher": "BBC Countryfile Magazine",
+      "used_for": "That the highest point is called the Pinnacles",
+      "license": "facts-only",
+      "credit": "Facts retold in our own words.",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

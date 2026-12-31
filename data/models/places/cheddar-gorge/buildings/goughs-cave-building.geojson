@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "goughs-cave-building",
+  "geometry": {"type": "Point", "coordinates": [-2.76584386, 51.2818902]},
+  "properties": {
+    "name": "Gough's Cave entrance buildings",
+    "osm": "w1306851528;w1306851529;w85965917;w85965940;w1306854908;w85965887",
+    "group": "Buildings",
+    "building": "retail",
+    "ele": 29.5,
+    "start_date": "1934",
+    "architect": "Geoffrey Jellicoe and Russell Page",
+    "description": "The shops, restaurant, terrace and ticket office in front of Gough's Cave, against the foot of the cliff. They began in 1934 as one of the first modern buildings by the landscape architect Geoffrey Jellicoe, and have been much altered since.",
+    "how": "Outlines and the heights of the roofs are from the laser survey. The terrace, the glass fronts and the ticket office are from photographs [looking down the road in 2009](commons-52579409) and [from the terrace in 2026](commons-194962991). The tall end is from [a photograph looking up the road](commons-126949785). The parasols are from the first of them. OpenStreetMap has one more building at the north-east end, where the laser survey shows only cliff, so nothing is drawn there.",
+    "photos": ["commons-52579409", "commons-194962991", "commons-126949785"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The windows of the tall end towards the road, and what is under the ticket office, which no open photograph shows well"
+      },
+      "start_date": {"basis": "recorded", "sources": ["ribapix-cheddar"]},
+      "architect": {"basis": "recorded", "sources": ["ribapix-cheddar"]}
+    },
+    "view": {"center": [-2.7657447, 51.2819628], "zoom": 19.6, "pitch": 62, "bearing": 200}
+  },
+  "model": {"file": "goughs-cave-building.scad", "turn": 43}
+}
