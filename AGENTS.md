@@ -16,6 +16,7 @@ Read [Work with the person who sent you](#work-with-the-person-who-sent-you) and
 | Carry on with work that was begun | Your notes in `build/notes.md`, `git status` and `git log`, then the part that you had reached |
 | Answer the comments on a pull request | [After you send it](#after-you-send-it) |
 | Find laser surveys, or see whether one covers a place | [docs/laser-surveys.md](docs/laser-surveys.md), for all of the UK, with licences and gaps |
+| See a place in England from straight above | [docs/aerial-photos.md](docs/aerial-photos.md), photographs that you may trace |
 | Find out why something looks wrong or takes so long | [docs/lessons.md](docs/lessons.md), what others learnt the hard way |
 
 Every one of these ends with [What a complete pull request has](#what-a-complete-pull-request-has) and [Open the pull request](#open-the-pull-request). Don't stop before that unless the person wants to.
