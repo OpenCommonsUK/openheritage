@@ -9,6 +9,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Don't trust an outline on OpenStreetMap until the survey agrees.** Conwy's towers were up to 8 metres out, and a memorial at Attingham Park 9. A picture of the building alone can't show it, so run `compare` as soon as the walls are drawn.
 - **The brightness of the laser survey is often sharper than any map.** Gravel, tarmac, flower beds and boulders all stand out from grass. The parterre at Dunham Massey was traced from it, and the boulders at Cromwell's Castle were found in it. Shading the heights as if the sun were low shows old banks and walls in the same way.
 - **Thin things are measured too low, or missed.** `basic` made garden walls 1.1 metres high at Dunham Massey, and the laser points say 1.7 to 2.9. Tall thin chimneys weren't in the survey at all. For a wall or chimney that people see, read the points themselves or count bricks in a photograph.
+- **Fit a cone to a round tower that tapers.** At Horsey Windpump, `start` and `survey` made an unusable block of the tower. A circle fitted to the laser points at several heights gave its middle, its width and its slope to within 5 cm.
 - **On a raised terrace, the survey's "ground" can be the ground below it.** It was 4 to 6 metres too low round the house at Cliveden. Look at all the points there, not only those it calls ground.
 - **`compare` fails some things that are right**: whatever stands under trees, a thin tower, a gap in the survey, or stones that a coarse survey rounds off. Look at the points before you change the model, and give the reason in the pull request.
 - **A photograph can be flattened into a plan.** No laser survey covers Pitmedden Garden. Four corners of a parterre whose size was known from OpenStreetMap gave the place of the camera, the photograph was then drawn as if from above, and the pattern of the hedges was traced from that. Try a second photograph from another side, to see that it gives the same plan.
@@ -27,6 +28,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 ## Ground, trees and water
 
 - **Much of the summer of 2026 was a drought**, and `basic` likes its cloudless pictures. Lawns came out brown at Attingham Park, Cliveden and several others. Try June 2025, or the summers of 2024 or 2023, and look at the picture before you use it.
+- **Look at the satellite picture of each season round the building itself.** At Horsey Windpump, one summer had a drought, the next choice had thin cloud that looked like frost, and the newest pictures showed a building site beside the mill. Older ones from 2023 and 2024 were right.
+- **`gravel` in a garden file comes out patchy and brown.** For the smooth grey paths at Horsey Windpump, `asphalt` was closer to the photographs.
 - **Bright winter grass can turn broadleaved trees into conifers.** It did so to 6,500 at Glastonbury. If a wood is too dark, put it right with `"every": true` in [`planting`](landscape.md#what-a-place-needs).
 - **A small patch of grass among stone comes out as bare sand.** The satellite pictures are too coarse to tell it from the paving, and a steep slope in full sun looks white in them. At Edinburgh Castle, a garden file with only an `outline` and a `lawn`, and `"keeps_trees": true`, turned three such banks green.
 - **Look for ponds, lakes and footbridges that are missing.** A pond that isn't in `water` is a dark stain. Bridges have to be drawn, or the road stops at the river.
@@ -38,6 +41,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **A pool, a well or a doorway in a slope is buried** unless its model has [`holds_ground`](landscape.md#keep-the-ground-off-a-building).
 - **`holds_ground` lowers the ground for a few metres round the building too**, so a bank beside it has to be drawn. Read the finished ground from `build/<slug>/landscape/ground.png` with `jumps.read`, and let the bank's free edges run just under it, not end in a step. A `lawn` in `gardens/` over the whole mound brings the two greens together, as at York Cold War Bunker.
 - **After you change `levels` in `place.json`, delete `build/downloads/<slug>/laser` and run `landscape` again.** Until then the ground keeps its old heights, and nothing says so.
+- **After you change `extent`, move the place's downloads out of `build/downloads/<slug>` and run `landscape` again**, or it goes on with those of the old area. This was needed at Horsey Windpump.
 
 ## Coasts and islands
 
