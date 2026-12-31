@@ -41,10 +41,12 @@ const inOthers = (place) =>
     .map(([lang, name]) => `<span lang="${escaped(lang)}">${escaped(name)}</span>`)
     .join(', ');
 
+// The picture of a place's model, small enough for a list. small-pictures.mjs makes them.
+const smallPicture = (place) => `/img/places/small/${place.id}.webp`;
 // A small picture of a place in a list: its model, or its first photo, whose credit is also on the place's own page. Some have neither.
 // `shown` says which places have a picture of their model, in `pictures`, and where the photos come from, in `files`.
 const pictureOf = (place, { pictures, files = '' }) => {
-  if (pictures.has(place.id)) return [`/img/places/${place.id}.webp`, ''];
+  if (pictures.has(place.id)) return [smallPicture(place), ''];
   const [photo] = place.photos;
   if (!photo) return [];
   const credit = `Photo: ${photo.creator}, ${licence(photo.license, (_, name) => name)[0]}`;
@@ -761,7 +763,7 @@ export function map(all, url, pictures) {
   const modelled = all.places.filter((p) => p.modelled);
   const thumbnail = (p) =>
     pictures.has(p.id)
-      ? `<img src="/img/places/${p.id}.webp" alt="" width="800" height="450" loading="lazy" />`
+      ? `<img src="${smallPicture(p)}" alt="" width="320" height="180" loading="lazy" />`
       : '<span class="no">3D</span>';
   // Beside the link to the place, because a link can't be inside another
   const inWhole = (p) => (belongs.has(p) ? `<p class="whole">${belonging(p, ` data-whole="${belongs.get(p).place.id}"`)}</p>` : '');
