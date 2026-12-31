@@ -1,9 +1,13 @@
 {
   "type": "FeatureCollection",
   "format": 1,
-  "how": "The bands follow the mapped cliffs and coast on OpenStreetMap. The [summit ridge](commons-93558468) and [western face](commons-36548069) show how sharply An t-Aigeach falls to the sea. The summit follows hill 10428 in the Database of British and Irish Hills at 95 m, rather than the 122 m on OpenStreetMap. The notches along the crest, projecting ribs and low rocks at the foot are estimates from those photographs and OS Terrain 50. The [cliffs below the cottages](commons-146992306) show shorter ledges here too.",
+  "how": "The bands follow the mapped cliffs and coast on OpenStreetMap. The [summit ridge](commons-93558468) and [western face](commons-36548069) show how sharply An t-Aigeach falls to the sea. The summit follows hill 10428 in the Database of British and Irish Hills at 95 m, rather than the 122 m on OpenStreetMap. The notches along the crest, projecting ribs and low rocks at the foot are estimates from those photographs and OS Terrain 50. The [cliffs below the cottages](commons-146992306) show shorter ledges here too. The rounded turf above the western face, clefts, rock ribs and fallen blocks are estimated from the two views of the ridge. The position of exposed basalt, darker vegetation and thin patches of grass on the slopes is inferred from steepness and ground colour.",
   "evidence": {
-    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "outline": {
+      "basis": "recorded",
+      "sources": ["openstreetmap"],
+      "note": "OpenStreetMap gives the coast and cliff lines. The shapes of individual outcrops and the distribution of rough grass are guesses."
+    },
     "heights": {
       "basis": "guess",
       "sources": ["dobih", "os-terrain-50", "wikimedia-commons"],
