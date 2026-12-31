@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "st-marys-churchyard",
+  "geometry": {"type": "Point", "coordinates": [-0.60924337, 54.48922559]},
+  "properties": {
+    "name": "St Mary's Churchyard",
+    "ele": 50,
+    "group": "Buildings",
+    "description": "Rows of worn gravestones stand in the grass on the cliff top round St Mary's Church. Bram Stoker stayed in Whitby in 1890, and in *Dracula* Mina and Lucy spend much of their holiday sitting here.",
+    "how": "Each stone stands where the Environment Agency's [aerial photograph](environment-agency-aerial-photo) of 2012 shows its shadow, and its height is worked out from how long the shadow is. A program read the shadows, so a few stones will be missing or wrong. The stones follow [a photograph taken among them](commons-82349384).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-aerial-photo"]},
+      "outline": {"basis": "guess", "note": "How wide and thick each stone is, and the shape of its top"},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-aerial-photo", "environment-agency-lidar"],
+        "note": "The stones from the lengths of their shadows, and the ground from the laser survey"
+      },
+      "description": {"basis": "recorded", "sources": ["english-heritage", "university-of-hull"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "No photograph of ours shows the stones close up in good light"}
+    },
+    "photos": ["commons-82349384", "commons-82349380"],
+    "view": {"center": [-0.6093, 54.4893], "zoom": 18.4, "pitch": 66, "bearing": 150}
+  },
+  "model": {"file": "st-marys-churchyard.scad", "turn": 0}
+}

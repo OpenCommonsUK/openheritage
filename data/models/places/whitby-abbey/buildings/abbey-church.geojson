@@ -1,0 +1,66 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-church",
+  "geometry": {"type": "Point", "coordinates": [-0.60757636, 54.48830764]},
+  "properties": {
+    "name": "Whitby Abbey",
+    "osm": "w98740802;w968146914;w968146915;w968146916;w968146917;w968146918;w968146919;w968146920;w968146921;w968146922;w968146923;w968146924;w968146925;w968146926;w968146927;w968146928;w968146929;w968146930;w968146931;w968146932;w968146933;w968146934;w968146935;w968146936;w968146938;w968146939;w968146940;w968146941;w968146942;w968146943;w968146944;w968146945;w968146948;w968146949;w968146950;w968146951;w968146952;w968146953;w968146955;w968146956;w968146957;w968146958;w968146959",
+    "wikidata": "Q1469493",
+    "historic": "church ruins",
+    "ele": 56.0,
+    "group": "Buildings",
+    "listing": ["NHLE 1316347", "NHLE 1017941"],
+    "start_date": "1225~",
+    "how": "Every wall stands where the [laser survey](environment-agency-lidar) found it and is as high, and the plan of the piers is from the Environment Agency's aerial photograph of 2012. The openings are drawn from photographs of [the south side of the choir](commons-24899736), [its north side](commons-173051848), [the east front](commons-110971459), [the transept and the south side from further away](commons-133533076) and [the west front](commons-82349382).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "environment-agency-aerial-photo", "openstreetmap"],
+        "note": "The low walls to the south run where OpenStreetMap has them"
+      },
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The west side of the north transept, how high the low walls stand, the tracery of the nave's two large windows and the carving, which is left out. The rest is from [photographs](commons-24899736)"
+      },
+      "description": {"basis": "recorded", "sources": ["english-heritage"]},
+      "start_date": {"basis": "recorded", "sources": ["english-heritage"], "others": [{"value": "122X", "sources": ["wikipedia"]}]}
+    },
+    "description": "Hild founded the first monastery on this headland in about 657, and the Synod of Whitby met there in 664. These ruins are of the third church, begun in about 1225. Its east end and north transept still stand almost to their full height, while the nave wasn't finished until the 15th century. The abbey was closed in 1539. After that the church fell piece by piece: the south transept in 1736, much of the nave in 1763 and the central tower in 1830. German warships damaged the west front in 1914.",
+    "photos": [
+      "commons-35184253",
+      "commons-110971459",
+      "commons-24899757",
+      "commons-24899736",
+      "commons-28045408",
+      "commons-173051396",
+      "commons-173051140",
+      "commons-173051848",
+      "commons-173050309",
+      "commons-204276890",
+      "commons-133533076",
+      "commons-28045499",
+      "commons-175071913",
+      "commons-62806810",
+      "commons-82349382"
+    ],
+    "view": {"center": [-0.60738, 54.48826], "zoom": 18.3, "pitch": 68, "bearing": -12},
+    "events": [{"date": "1914", "what": "damaged", "sources": ["english-heritage"]}]
+  },
+  "model": {
+    "file": "abbey-church.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "choir", "name": "Choir"},
+      {"id": "east-front", "name": "East front"},
+      {"id": "north-transept", "name": "North transept"},
+      {"id": "crossing", "name": "Crossing"},
+      {"id": "nave", "name": "Nave"},
+      {"id": "west-front", "name": "West front"},
+      {"id": "low-walls", "name": "Low walls to the south"}
+    ]
+  }
+}
