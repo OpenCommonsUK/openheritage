@@ -19,6 +19,7 @@ globalThis.HTMLRewriter = class {
       prepend: (html) => (note(html), content),
       getAttribute: () => `/one of ${selector}`,
       after: (html) => note(html),
+      before: (html) => note('before', html),
     };
     element({ ...content, removeAttribute: (name) => (note('without', name), content) });
     return this;
@@ -860,6 +861,7 @@ test('a place shows the map once everything is published', async () => {
   assert.match(text, /<script type="application\/ld\+json">{"name":"\\u003c\/script>","@graph":.+}<\/script>/);
   assert.match(text, /<meta name="geo.position" content="51.5; -0.12" \/><meta name="ICBM" content="51.5, -0.12" \/>/);
   assert.equal(settingsIn(text).files, 'https://files.openheritage.uk');
+  assert.match(text, /^script\[src\$="\/main.js"\] before <script type="application\/json" id="settings">/m);
   assert.match(text, /og:description" content="Bricks &#38; &#34;mortar&#34;"/);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place"/);
   assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place.json" title="JSON">'));
@@ -960,13 +962,14 @@ test('a place that is drawn in the model of another opens there, at its own addr
   assert.match(text, /^#detail .*Back to A Place.*<h1>Abbey Mill<\/h1>.*On the <a href="\/place\/a-place">A Place<\/a> map<\/p>.*b-trust/m);
   assert.doesNotMatch(text, /openheritage.uk\/place\/a-place\/the-barn"/);
 
-  // the map is told whose model it is in, and nothing in a name can end that early
+  // the map is told whose model it is in, on the pages of that model only, and nothing in a name can end that early
   mill.properties.name = 'Abbey </script> Mill';
   forget();
-  for (const path of ['/place/c-place', '/place/a-place', '/places']) {
+  for (const path of ['/place/c-place', '/place/a-place']) {
     const { inside } = settingsIn(await (await ask(path, files)).text());
     assert.deepEqual(inside, { 'c-place': { place: 'a-place', thing: 'the-barn', name: 'Abbey </script> Mill' } }, path);
   }
+  assert.equal(settingsIn(await (await ask('/places', files)).text()).inside, undefined);
   mill.properties.name = 'Abbey Mill';
   forget();
 

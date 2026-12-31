@@ -23,7 +23,7 @@ import { startNation, nationTile, startTiles, prepareTiles, groundTile, hillTile
 import { shade, whiten, DARK } from './streets.js';
 import { layer, loadScene, unloadScene, view, screenOf, rayAt, groundHit, seasonFrom, seasonFade, snowFade, deepSnow } from './scene.js';
 import { hit, prepare, describe, split, drawn, mapped, view as viewOf } from './features.js';
-import { EVERY, addPlaces, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
+import { EVERY, addPlaces, allHere, follow as openPlace, showUpTo, loadPlaces, placeOf, showPlaces, hidePlaces, tapPlace, country } from './places.js';
 import { licence, listing } from './credits.js';
 import { enlarge } from './lightbox.js';
 import { sayView, readView } from './camera-link.js';
@@ -516,7 +516,8 @@ function tagsOf(place) {
 function enter(id, address = true) {
   const path = homeOf(id),
     slug = modelOf(id);
-  if (!live()) return location.assign(path);
+  // Until the list has come, nothing here knows whose model shows another place, but that place's own page does
+  if (!live() || (address && !allHere())) return location.assign(path);
   if (S.all) {
     from = { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), own };
     S.all = false;

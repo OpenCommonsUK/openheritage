@@ -3,7 +3,11 @@ const [, page, slug] = location.pathname.split('/');
 // What site/worker/index.js says in the page. There is nothing on a contributor's computer.
 const { files, latest: told, inside } = JSON.parse(document.getElementById('settings')?.textContent || '{}');
 // Places that are drawn in the model of another, by their ids: { place, thing, name }. Tower Bridge is in the Tower of London's.
+// The page has those in the model that it opens, and the others come with the list of every place, before anybody can go to them.
 const INSIDE = new Map(Object.entries(inside || {}));
+export function learnInside(places) {
+  for (const { id, name, model_in } of places) if (model_in) INSIDE.set(id, { place: model_in.place, thing: model_in.thing, name });
+}
 export const insideOf = (id) => INSIDE.get(id);
 export const modelOf = (id) => INSIDE.get(id)?.place ?? id; // the place whose model shows it
 export const itselfAt = (place, thing) => [...INSIDE.keys()].find((id) => modelOf(id) === place && INSIDE.get(id).thing === thing);
