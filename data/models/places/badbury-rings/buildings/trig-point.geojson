@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "trig-point",
+  "geometry": {"type": "Point", "coordinates": [-2.05032619, 50.82739565]},
+  "properties": {
+    "name": "Trig point",
+    "osm": "n3083641179",
+    "man_made": "survey_point",
+    "ele": 95,
+    "how": "A [laser return](environment-agency-lidar) at 96.22 metres above sea level, just west of the [mapped point](openstreetmap), suggests the position and height. The taper and low holes are visible in [two](commons-124893189) [photographs](commons-124893201). The widths, orientation and hidden faces are estimates. The concrete finish approximates the surface in the photographs.",
+    "evidence": {
+      "man_made": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "position": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "An isolated high point near the mapped location may be the top."
+      },
+      "heights": {"basis": "guess", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Landscape",
+    "description": "The concrete surveying pillar stands on the north-east rim of the fort. Its four sides taper towards a flat top.",
+    "photos": ["commons-124893189", "commons-124893201"],
+    "view": {"center": [-2.05032619, 50.82739565], "zoom": 22.7, "pitch": 66, "bearing": 32}
+  },
+  "model": {"file": "trig-point.scad", "turn": 0}
+}
