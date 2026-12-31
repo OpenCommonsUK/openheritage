@@ -5,7 +5,7 @@ import worker from './index.js';
 import { versioned } from './files.js';
 import { forget, lists } from './list.js';
 import { placeFile } from './place-file.js';
-import { typesOf, withPlace } from './schema-org.js';
+import { typesOf, withCreators, withPlace } from './schema-org.js';
 import { smallMap } from './small-map.js';
 
 // Node has no HTMLRewriter, so this one only lists what would be changed. `npm run dev` shows the real thing.
@@ -332,6 +332,26 @@ test('lists show a small picture of each place that has one, and leave no room f
   assert.match(without, /<ul class="places">/);
   assert.doesNotMatch(without, /thumbnail/);
   forget();
+});
+
+test('each person of a joint credit is a creator, and the credit stays as it was', async () => {
+  const photo = { title: 'A mill', license: 'CC-BY-SA-2.0', url: 'https://p.example/', width: 960, height: 640 };
+  const creators = ['Jo and Steve Turner', 'Kabelleger / David Gubler', 'Landscapes and Aviation'];
+  const files = { ...listed, 'photos.json': { 'c-place': creators.map((creator, i) => ({ id: `commons-${i}`, ...photo, creator })) } };
+  forget();
+  const text = await (await ask('/place/c-place', files)).text();
+  const both = '"creator":[{"@type":"Person","name":"Jo Turner"},{"@type":"Person","name":"Steve Turner"}]';
+  assert.ok(text.includes(`"creditText":"Jo and Steve Turner",${both},"copyrightNotice":"© Jo and Steve Turner"`));
+  for (const one of creators.slice(1)) assert.ok(text.includes(`"creator":{"@type":"Person","name":"${one}"}`));
+
+  // What the pipeline wrote has one creator for each photo
+  const by = (name) => ({ '@graph': [{ image: [{ creditText: name, creator: { '@type': 'Person', name } }] }] });
+  assert.ok(JSON.stringify(withCreators(by('Jo and Steve Turner'))).includes(both));
+  assert.deepEqual(withCreators(by('Sam')), by('Sam'));
+  const things = { 'the-barn': { name: 'The Barn', description: 'Oak', schema_org: by('Jo and Steve Turner') } };
+  forget();
+  const barn = await ask('/place/a-place/the-barn', { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': { ...page, things } });
+  assert.ok((await barn.text()).includes(both));
 });
 
 test('a place with no model shows its photos, each with its credit', async () => {
