@@ -164,10 +164,13 @@ def published(slug):
         raise Problem(f"The public map answered {error.code} for {slug}") from error
     except OSError as error:
         raise Problem(f"The public map can't be reached: {error}") from error
-    told = re.search(r'data-latest="([^"]*)"', page)
-    if not told:
+    settings = re.search(r'<script type="application/json" id="settings">(.*?)</script>', page)
+    latest = json.loads(settings[1]).get("latest") if settings else None
+    if not latest and (before := re.search(r'data-latest="([^"]*)"', page)):  # how pages said it until January 2027
+        latest = json.loads(html.unescape(before[1]))
+    if not latest:
         raise NotOnline(f"{slug} has no map on the public site yet")
-    return json.loads(html.unescape(told[1]))
+    return latest
 
 
 def opens(slug, built=False):

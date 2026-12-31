@@ -42,6 +42,8 @@ const page = {
   sources: { name: 'Sources', description: 'Who made it', schema_org: { name: 'data' } },
   walks: { 'the-lake': { name: 'The Lake', description: 'All the way round', schema_org: { name: 'walk' } } },
 };
+// What the page tells the map.
+const settingsIn = (text) => JSON.parse(text.match(/<script type="application\/json" id="settings">(.*?)<\/script>/)[1]);
 const all = { model: 'model', landscape: 'landscape', photo: 'photo', versions: { model: '1', landscape: '2', photo: '3' } };
 function ask(path, files = {}, options = {}) {
   const env = {
@@ -857,7 +859,7 @@ test('a place shows the map once everything is published', async () => {
   assert.match(text, /^#name A Place$/m);
   assert.match(text, /<script type="application\/ld\+json">{"name":"\\u003c\/script>","@graph":.+}<\/script>/);
   assert.match(text, /<meta name="geo.position" content="51.5; -0.12" \/><meta name="ICBM" content="51.5, -0.12" \/>/);
-  assert.match(text, /^html data-files https:\/\/files.openheritage.uk$/m);
+  assert.equal(settingsIn(text).files, 'https://files.openheritage.uk');
   assert.match(text, /og:description" content="Bricks &#38; &#34;mortar&#34;"/);
   assert.match(text, /rel="canonical" href="https:\/\/openheritage.uk\/place\/a-place"/);
   assert.ok(text.includes('<link rel="alternate" type="application/json" href="/place/a-place.json" title="JSON">'));
@@ -957,6 +959,16 @@ test('a place that is drawn in the model of another opens there, at its own addr
   assert.match(text, /href="\/place\/c-place.json" title="JSON"/);
   assert.match(text, /^#detail .*Back to A Place.*<h1>Abbey Mill<\/h1>.*On the <a href="\/place\/a-place">A Place<\/a> map<\/p>.*b-trust/m);
   assert.doesNotMatch(text, /openheritage.uk\/place\/a-place\/the-barn"/);
+
+  // the map is told whose model it is in, and nothing in a name can end that early
+  mill.properties.name = 'Abbey </script> Mill';
+  forget();
+  for (const path of ['/place/c-place', '/place/a-place', '/places']) {
+    const { inside } = settingsIn(await (await ask(path, files)).text());
+    assert.deepEqual(inside, { 'c-place': { place: 'a-place', thing: 'the-barn', name: 'Abbey </script> Mill' } }, path);
+  }
+  mill.properties.name = 'Abbey Mill';
+  forget();
 
   // there is one page about it, and links go straight to it
   const long = await ask('/place/a-place/the-barn?season=winter', files);
@@ -1142,7 +1154,7 @@ test('without a files address, built files come from here with their own headers
 
 test('the page says where the map can find its files', async () => {
   const files = { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': page };
-  const found = async () => JSON.parse((await (await ask('/place/a-place', files)).text()).match(/^html data-latest (.+)$/m)[1]);
+  const found = async () => settingsIn(await (await ask('/place/a-place', files)).text()).latest;
   const [model, landscape, photo] = ['model', 'landscape', 'photo'].map((kind) => `/place/a-place/${kind}`);
   assert.deepEqual(await found(), { model, landscape, photo, versions: all.versions });
   files['place/a-place/latest.json'] = { model: 'model' };

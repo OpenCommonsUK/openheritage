@@ -40,9 +40,14 @@ def test_a_map_that_never_opens_is_a_fault():
 
 def test_the_public_page_says_where_the_files_are(monkeypatch):
     latest = {"model": "/place/a/model", "versions": {"model": "1"}}
-    page = f'<html data-latest="{html.escape(json.dumps(latest))}">'
-    monkeypatch.setattr(opens, "from_the_web", lambda address: (page.encode(), "text/html"))
-    assert opens.published("a") == latest
+    settings = '<script type="application/json" id="settings">{}</script>'
+    pages = [settings.format(json.dumps({"latest": latest})), f'<html data-latest="{html.escape(json.dumps(latest))}">']
+    for page in pages:
+        monkeypatch.setattr(opens, "from_the_web", lambda address, page=page: (page.encode(), "text/html"))
+        assert opens.published("a") == latest
+    monkeypatch.setattr(opens, "from_the_web", lambda address: (settings.format("{}").encode(), "text/html"))
+    with pytest.raises(opens.NotOnline):
+        opens.published("a")
 
 
 def test_a_place_that_is_not_online_yet_is_no_fault_but_a_broken_site_is(monkeypatch):
