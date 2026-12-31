@@ -364,7 +364,8 @@ test('a place with no model shows its videos, which load nothing but a picture u
   const here = 'https://files.openheritage.uk/place/c-place/video/commons-1';
   assert.ok(text.includes(`muted playsinline preload="none" poster="${here}.webp"`));
   assert.ok(text.includes(`<source src="${here}.webm" type="video/webm" />`));
-  assert.match(text, /A mill, 2020. By <a href="https:\/\/p.example\/">Sam &#38; Jo<\/a>, <a href="[^"]+by\/3.0\/">CC BY 3.0<\/a>. We removed the sound./);
+  assert.match(text, /A mill, 2020. By <a href="https:\/\/p.example\/">Sam &#38; Jo<\/a>, <a href="[^"]+by\/3.0\/">CC BY 3.0<\/a>.<\/figcaption>/);
+  assert.match(await (await ask('/sources', files)).text(), /The videos had sound, which we removed/);
   const { videos } = await (await ask('/place/c-place.json', files)).json();
   assert.equal(videos[0].video_url, `${here}.webm`);
   assert.deepEqual(videos[0].still_urls, [`${here}-01.webp`, `${here}-02.webp`]);
