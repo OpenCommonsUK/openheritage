@@ -25,7 +25,7 @@
       },
       "heights": {"basis": "recorded", "sources": ["hes-aberlemno-churchyard"], "note": "About 2.3 m"},
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The depth of the carving is a guess, and so are the narrow sides. The most worn figures may be wrong in places"
       },
