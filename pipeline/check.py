@@ -8,7 +8,7 @@ from datetime import date
 import numpy as np
 from shapely import box as boxes
 from shapely import intersects, polygons, transform, union_all
-from shapely.geometry import box, shape
+from shapely.geometry import Point, Polygon, box, shape
 from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
@@ -20,6 +20,7 @@ from .markdown import faults
 from .outline import outline
 from .place import (
     DATA,
+    EYE,
     HISTORY,
     ORGANISATIONS,
     OTHER_ID,
@@ -33,6 +34,7 @@ from .place import (
     Library,
     Place,
     features,
+    is_viewpoint,
     place_list,
     places,
     read_package,
@@ -62,6 +64,7 @@ MOST_ACROSS = 400  # metres from a building's zero point
 TWICE = 0.25  # of the smaller of two buildings, inside the other, from which they are likely to be the same one
 OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
+NEAREST = 5  # metres from a viewpoint to what it looks at
 
 OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv"}
 
@@ -834,6 +837,8 @@ def check_guide(place, report):
             return
         ids.add(feature["id"])
         check_facts(place, path, feature, False, f"feature {feature['id']}", report)
+        if is_viewpoint(feature["properties"]):
+            check_viewpoint(place, path, feature, report)
     if "guide" not in place.settings:
         return
     path = place.folder / "place.json"
@@ -842,6 +847,44 @@ def check_guide(place, report):
     for name in place.settings["guide"]:
         if name not in ids:
             report.problem(path, f"{name!r} isn't in the guide or among the buildings with a 'group'. Remove it or fix the id")
+
+
+def check_viewpoint(place, path, feature, report):
+    """Somebody has to be able to stand there, with something to look at."""
+    where, view = f"feature {feature['id']}", feature["properties"]["view"]
+    if view["from"] != feature["geometry"]["coordinates"][:2]:
+        report.problem(path, "stands at one point in 'geometry' and at another in 'from' of its 'view'. Make them the same", where)
+        return
+    stands, looks = (np.array(place.grid.to_grid(view[end])) for end in ("from", "to"))
+    if np.hypot(*(looks - stands)) < NEAREST:
+        report.problem(path, f"looks at something less than {NEAREST} m away. Its 'to' only has to be in the right direction", where)
+    if not box(*place.settings["extent"]).contains(Point(stands)):
+        report.problem(path, "stands outside the place's 'extent'. Longitude comes before latitude", where)
+        return
+    for name in _over(place, Point(stands), view.get("height", EYE)):
+        report.problem(path, f"stands inside {name}, or under it. Move it, or give a 'height' that is above it", where)
+
+
+def _over(place, spot, height):
+    """The buildings that have something above a camera so many metres from the ground."""
+    for name, plan in place.plans.items():
+        if plan.contains(spot):
+            blocks = [f["properties"] for f in place.surveyed[name] if "height" in f["properties"]]
+            if any(tags["height"] > height for tags in blocks):
+                yield name
+    for building in place.buildings:
+        if building.former or not building.model:
+            continue
+        if not transform(shape(outline(place, building)), place.grid.to_grid).contains(spot):
+            continue
+        scene = Scene(place)
+        scene.building(building)
+        triangles = scene.mesh.arrays()[0]
+        above = triangles[..., 2].max(axis=1) > building.tags["ele"] + height
+        middle = np.array([spot.x, spot.y]) - scene.origin
+        over = [Polygon(flat).contains(Point(middle)) for flat in triangles[above][..., :2]]
+        if any(over):
+            yield building.id
 
 
 def check_tables(place, report):

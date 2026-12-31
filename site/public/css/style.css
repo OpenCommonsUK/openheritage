@@ -274,6 +274,14 @@ h2 {
   font-weight: 700;
   font-size: var(--text-base);
 }
+.rays svg {
+  display: block;
+  width: 28px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
 /* Until the pictures are there. */
 .row .no:empty {
   background: var(--color-panel-bg);
@@ -1054,6 +1062,18 @@ dd {
   height: calc(12px + var(--up, 0px));
   background: #fff;
   box-shadow: 0 0 3px #000;
+}
+.lab.viewpoint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.lab .rays svg {
+  width: 18px;
+  filter: drop-shadow(0 0 2px #000);
+}
+.snowy .lab .rays svg {
+  filter: drop-shadow(0 0 2px #fff);
 }
 .lab.former {
   color: #fff7e0;

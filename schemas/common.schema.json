@@ -139,6 +139,22 @@
       "required": ["center", "zoom", "pitch", "bearing"],
       "additionalProperties": false
     },
+    "viewpoint": {
+      "type": "object",
+      "description": "What somebody sees who stands at a viewpoint: where they stand, how high the camera is and what it looks at.",
+      "properties": {
+        "from": {"$ref": "#/$defs/position", "description": "Where to stand. Longitude, then latitude."},
+        "height": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 100,
+          "description": "Metres from the ground to the camera. 1.6 if left out, which is somebody's eyes. More for the top of a wall or a tower."
+        },
+        "to": {"$ref": "#/$defs/position", "description": "What to look at. Longitude, then latitude."}
+      },
+      "required": ["from", "to"],
+      "additionalProperties": false
+    },
     "ele": {"type": "number", "minimum": -10, "maximum": 1350, "description": "Height of the ground above sea level in metres."},
     "direction": {"type": "number", "minimum": -360, "maximum": 360, "description": "Compass direction in degrees clockwise from north."},
     "sources": {
