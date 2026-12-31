@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "old-sea-cliff",
+      "geometry": {"type": "Point", "coordinates": [-3.8955, 57.76802]},
+      "properties": {
+        "name": "Old sea cliff",
+        "group": "Landscape",
+        "description": "The steep slope that curves round the chapel is a sea cliff that the sea no longer reaches. It makes a natural amphitheatre, which opens towards the Moray Firth. Gorse and small trees cover it now.",
+        "how": "The slope and the height of the bushes are from the laser survey. Gorse and hawthorn are drawn because [photographs](commons-139114047) show them, but where each bush stands is made up.",
+        "evidence": {"position": {"basis": "measured", "sources": ["scottish-lidar"]}, "description": {"basis": "recorded", "sources": ["hes-statement"]}},
+        "photos": ["commons-139114047", "commons-144565074"],
+        "view": {"center": [-3.8958, 57.7675], "zoom": 17.6, "pitch": 70, "bearing": -10}
+      }
+    }
+  ]
+}

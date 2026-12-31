@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "chapel",
+  "geometry": {"type": "Point", "coordinates": [-3.8958413, 57.7672433]},
+  "properties": {
+    "name": "Chapel remains",
+    "group": "Buildings",
+    "listing": ["HES SM90320"],
+    "start_date": "12XX~",
+    "ele": 8.0,
+    "description": "Low grassy banks are all that shows of a chapel about 12 m long and 6.5 m wide, probably built in the 13th century and dedicated to the Virgin Mary. Its stone walls are still there under the turf. The banks around it mark a burial ground, where people were already being buried by about AD 900. There is a tradition that babies who died unbaptised were laid to rest here until the end of the 19th century. The original stone stood just west of the chapel, and its foot was dug up there in 2001.",
+    "how": "The turf is drawn from the points of the laser survey, one height every 80 cm, because the rest of the map's ground is too coarse to show banks this low. Nothing is made higher than it is. The photograph of [the chapel from the east](commons-144565114) shows the same mounds.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The colour of the grass"},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list"], "note": "From one carved stone found there"},
+      "description": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "hes-statement"]},
+      "listing": {"basis": "recorded", "sources": ["historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-144565114", "commons-139114047"],
+    "view": {"center": [-3.8958413, 57.7672433], "zoom": 19.3, "pitch": 62, "bearing": -120}
+  },
+  "model": {"file": "chapel.glb", "turn": 0, "lies_on_ground": true}
+}

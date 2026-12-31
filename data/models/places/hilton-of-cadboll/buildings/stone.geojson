@@ -1,0 +1,42 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "stone",
+  "geometry": {"type": "Point", "coordinates": [-3.8964478, 57.7669467]},
+  "properties": {
+    "name": "Hilton of Cadboll Stone (modern copy)",
+    "group": "Buildings",
+    "osm": "n9397043364",
+    "start_date": "2000~",
+    "ele": 7.699999809265137,
+    "description": "This is a modern copy. The real stone, carved by Picts about AD 800, is in the National Museum of Scotland in Edinburgh, and its broken foot is shown at Balintore. It stood beside the chapel until 1674, when it broke. Two years later the cross on it was cut away to make a gravestone, which may never have been used. Barry Grove carved the copy by hand from 2000, and finished the side with the cross by 2005. The side facing west has a woman riding to a hunt, with trumpeters, hounds and a deer. The other has a cross worked out from thousands of broken pieces.",
+    "how": "There is no laser measurement of this stone, because it is too thin for the survey to have hit. Its place, height and thickness are worked out from three photographs, of [the hunt](commons-144565052), [the cross](commons-144565074) and [the stone from the chapel](commons-144565114), by matching the skyline behind it to the laser survey. The scale is the width of [the original](national-museums-scotland). The carving is a plain version. It shows where each panel is and what it holds, but it doesn't copy the sculptor's work line by line.",
+    "evidence": {
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "scottish-lidar"],
+        "note": "To within about 2 metres. OpenStreetMap has it 15 metres further north-east"
+      },
+      "outline": {
+        "basis": "recorded",
+        "sources": ["national-museums-scotland", "wikimedia-commons"],
+        "note": "The original is 1.44 m wide, and the copy is said to be the same size"
+      },
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "3.3 m, to within about 10 cm"},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Simplified on purpose. The panels of beasts and people on the cross side are the sculptor's own, and are filled with plain curls here"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["hes-statement", "wikipedia"],
+        "note": "It was put up in 2000, and the side with the cross was carved from 2003 to 2005"
+      },
+      "description": {"basis": "recorded", "sources": ["hes-statement", "wikipedia", "historic-environment-scotland-list"]}
+    },
+    "photos": ["commons-144565052", "commons-144565074", "commons-12549304", "commons-144565114", "commons-13559361"],
+    "view": {"center": [-3.896404, 57.7669593], "zoom": 21.6, "pitch": 77, "bearing": 62}
+  },
+  "model": {"file": "stone.scad", "turn": -90}
+}
