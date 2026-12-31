@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Cabbage palm",
+  "scientificName": "Cordyline australis",
+  "identifiers": [{"scheme": "col", "id": "YCSS"}],
+  "group": "tree",
+  "form": "palm",
+  "height": 4,
+  "leaf": "blade",
+  "colours": {"spring": "#7f9556", "summer": "#7f9556", "autumn": "#7f9556", "winter": "#778a52"},
+  "bark": "#8a7c69"
+}

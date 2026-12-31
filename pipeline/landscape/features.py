@@ -33,7 +33,7 @@ CELL = 64  # metres along the squares that the map draws plants in
 FORMS = ("round", "spreading", "birch", "pine", "spruce", "cedar", "yew", "lime", "shrub", "goblet", "mound", "spike", "daisy",
          "grass", "rosette", "bigleaf", "upright", "climber", "fan", "cordon", "mat", "reed", "weeping", "column", "open",
          "willow", "pollard", "dome", "candles", "airy", "evergreen", "evergreen-dome", "conical", "fastigiate", "redwood", "monkey-puzzle",
-         "pleached")  # fmt: skip
+         "pleached", "palm")  # fmt: skip
 VARIATIONS = 3  # of each shape
 TIDE = 5  # metres above the sea in the survey that a high tide can reach
 GUESSED = 4  # as in KNOWN in pipeline/downloads.py
@@ -230,7 +230,11 @@ def _walk(job, osm, walk):
 
     A long route that goes on far beyond the place, such as a national trail, is cut at the place's edge.
     """
-    tags, ways = osm.tags.get(walk["osm"], {}), [way for way, _ in osm.members.get(walk["osm"], [])]
+    named = walk["osm"]
+    if named[0] == "w":  # not a route there, so place.json names the paths it takes
+        tags, ways = {}, named.split(";")
+    else:
+        tags, ways = osm.tags.get(named, {}), [way for way, _ in osm.members.get(named, [])]
     pieces = [osm.line(way) for way in ways if way in osm.ways]
     if len(pieces) < len(ways):
         cut = [LineString(piece).intersection(rectangle(*job.extent)) for piece in pieces]
