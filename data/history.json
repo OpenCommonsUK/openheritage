@@ -117,6 +117,7 @@
       "pull-138": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 8070000}},
       "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
     },
+    "hilton-of-cadboll": {"pull-385": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 770000}}},
     "holy-trinity-goodramgate-york": {
       "pull-100": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
