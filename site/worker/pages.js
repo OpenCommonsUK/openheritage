@@ -214,9 +214,9 @@ export function home(all, bar, picked, pictures) {
     <h2>Add a place</h2>
     <p>Most places have no 3D model yet. You can make one with an AI agent, or correct what is here.</p>
     <p><a href="/contribute">How to contribute</a></p>
+    <p><a href="/contributors">Contributors</a></p>
     <p>${githubLink('OpenHeritage on GitHub')}</p>
   </div>
-  <p class="under-invite"><a href="/contributors">Contributors</a></p>
   ${inNumbers(all)}
 </aside>
 </div>`;

@@ -137,11 +137,11 @@ test('the front page has a search and lists the nations, organisations and place
   assert.equal((await ask('/')).status, 404); // nothing has been published
 });
 
-test('the front page has figures under the link to the contributors, without those that are nothing', async () => {
+test('the front page has figures under the box with the contributors, without those that are nothing', async () => {
   const figures = async (files) => {
     forget();
     const text = await (await ask('/', files)).text();
-    const box = text.match(/href="\/contributors">Contributors<\/a><\/p>\s*<div class="stats-panel numbers">[^]*?<\/dl>/)[0];
+    const box = text.match(/href="\/contributors">Contributors<\/a><\/p>\s*<p>.*<\/p>\s*<\/div>\s*<div class="stats-panel numbers">[^]*?<\/dl>/)[0];
     return [...box.matchAll(/<dt>(.*?)<\/dt>\s*<dd>(.*?)<\/dd>/g)].map(([, name, n]) => `${name.replace(/<[^>]+>/g, '')}: ${n}`);
   };
   assert.deepEqual(await figures(listed), ['Places: 3', 'Places in 3D: 1', 'Organisations: 2']);
