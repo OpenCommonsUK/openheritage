@@ -29,7 +29,7 @@
       "architect": {"basis": "recorded", "sources": ["wikipedia"]},
       "description": {"basis": "recorded", "sources": ["wikipedia", "westhofen-1890"]}
     },
-    "view": {"center": [-3.38438701, 55.99170603], "zoom": 15.8, "pitch": 68, "bearing": 76},
+    "view": {"center": [-3.383733, 55.992469], "zoom": 16.4, "pitch": 76, "bearing": 35},
     "ele": 0.0
   },
   "model": {"file": "south-viaduct.scad", "turn": 103.895}
