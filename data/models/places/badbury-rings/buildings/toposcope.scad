@@ -10,7 +10,7 @@ disc = 0.26;
 height = foot + 3 * course - 0.012;
 
 material("concrete") box([-0.55, -0.55, -0.5], [0.55, 0.55, foot]);
-material("speckled-granite")
+material("pale-granite")
   for (i = [0 : 2]) {
     width = base - i * (base - top) / 3;
     translate([0, 0, foot + i * course])
