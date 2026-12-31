@@ -653,7 +653,7 @@ let standing = null, // the viewpoint that the camera was sent to, for as long a
   measured = false; // and how high it is
 // The camera of a viewpoint: on the spot, turned to what it is for. The others are as they come. The map can't look up, or quite level,
 // so it looks at the ground a few metres ahead, and what is far away is in the top half of the picture.
-function stand({ from, to, height, ...v }) {
+function stand({ from, to, height = 1.6, ...v }) {
   if (!from) return v;
   if (!framed) return { center: from, zoom: 19, pitch: 60, bearing: 0, back: 0 }; // there is no map to show it on yet
   const [a, b] = [from, to].map((at) => lngLatToFlat(...at)),
