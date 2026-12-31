@@ -7,18 +7,22 @@
     "name": "Old crane and landing",
     "osm": "n3649395022;w334724369;w360390131;w334724365",
     "ele": 6.0,
-    "how": "OpenStreetMap locates the crane, the pier and the 25 steps. The [crane above the landing](commons-156580710) shows the frame, drum and jib. Their sizes and direction, the pier width and its height above the sea are estimates.",
+    "how": "OpenStreetMap locates the crane, the pier and the 25 steps. The [crane above the landing](commons-156580710) shows the frame, drum and jib. Their sizes and direction, the pier width and its height above the sea are estimates. The pale concrete apron connects the path to the top step. The [view across the bay](commons-122899688) shows the lower landing. The slope beneath the steps, the extent of the concrete and the foundations are estimated.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "guess", "sources": ["openstreetmap"]},
-      "heights": {"basis": "guess", "sources": ["os-terrain-50", "openstreetmap"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["os-terrain-50", "openstreetmap"],
+        "note": "The upper path is modelled at 6 m and the landing at 1.8 m. The intermediate heights keep the ground beneath the stair."
+      },
       "details": {"basis": "guess", "sources": ["openstreetmap", "wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["openstreetmap", "wikimedia-commons"]}
     },
     "group": "Buildings",
     "description": "A disused crane stands beside the steps down to the landing in Moonen Bay.",
     "view": {"center": [-6.78301416, 57.42300304], "zoom": 20, "pitch": 64, "bearing": 100},
-    "photos": ["commons-156580710"]
+    "photos": ["commons-156580710", "commons-122899688"]
   },
   "model": {"file": "landing-crane.scad", "turn": 0}
 }
