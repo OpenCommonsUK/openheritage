@@ -23,7 +23,7 @@ Every place looked after by the main heritage bodies is in one list, [data/place
 | [pipeline/](pipeline) | The Python that checks the files and turns them into 3D |
 | [site/public/](site/public) | The map, and the page that previews a model |
 | [site/worker/](site/worker) | The part of [openheritage.uk](https://openheritage.uk) that runs on Cloudflare |
-| [docs/](docs) | [Shapes](docs/openscad.md), [file formats](docs/formats.md), [sources](docs/sources.md), [landscape](docs/landscape.md), [laser surveys](docs/laser-surveys.md), [lessons](docs/lessons.md) and [reviewing](docs/reviewing.md) |
+| [docs/](docs) | [Shapes](docs/openscad.md), [file formats](docs/formats.md), [sources](docs/sources.md), [landscape](docs/landscape.md), [laser surveys](docs/laser-surveys.md), [photographs from the air](docs/aerial-photos.md), [lessons](docs/lessons.md) and [reviewing](docs/reviewing.md) |
 
 To use the data in a map or program of your own, read [openheritage.uk/data](https://openheritage.uk/data).
 
