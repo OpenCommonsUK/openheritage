@@ -10,7 +10,7 @@
     "building": "yes",
     "man_made": "lighthouse",
     "ele": 27.0,
-    "how": "The main walls follow OpenStreetMap. The short return at the west end of the cottages is estimated from the cliff front. I scaled the [lantern and galleries](commons-73270573) against the tower’s recorded 19 m and estimated the terrace at 27 m from the light’s elevation of 43 m. The [cliff front](commons-146992306), [courtyard](commons-73271510), [approach](commons-73270574) and [foghorn](commons-153824662) give the details. There is no laser survey here, so the height and steepness of the cliffs are guesses. The [hut by the entrance](commons-73271509) stands on a lower shelf. The intermediate rock ledges and cliff foot are estimated from the mapped cliff and shore. Several photographs share coordinates or point to the wrong side, so their viewpoints are estimated from the visible faces and approach path.",
+    "how": "The main walls follow OpenStreetMap. The short return at the west end of the cottages is estimated from the cliff front. I scaled the [lantern and galleries](commons-73270573) against the tower’s recorded 19 m and estimated the terrace at 27 m from the light’s elevation of 43 m. The [cliff front](commons-146992306), [courtyard](commons-73271510), [approach](commons-73270574) and [foghorn](commons-153824662) give the details. There is no laser survey here, so the height and steepness of the cliffs are guesses. The [hut by the entrance](commons-73271509) stands on a lower shelf. The intermediate rock ledges and cliff foot are estimated from the mapped cliff and shore. Several photographs share coordinates or point to the wrong side, so their viewpoints are estimated from the visible faces and approach path. The [entrance](commons-73271509) shows the pale picket gate, weathered wall and ochre coping. The caps follow the wall on OpenStreetMap.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {
@@ -23,7 +23,11 @@
         "sources": ["wikipedia", "wikimedia-commons", "os-terrain-50"],
         "note": "The 19 m tower and 43 m focal height are recorded. The height of the light within the lantern, courtyard level and other dimensions are estimated from photographs."
       },
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The pane divisions, ladder position, gallery rail spacing, gate proportions, wall finish and weathering are estimated from photographs."
+      },
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
       "man_made": {"basis": "recorded", "sources": ["openstreetmap"]},

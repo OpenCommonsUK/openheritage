@@ -7,12 +7,16 @@
     "name": "Steps from the car park",
     "osm": "w35259499;w334724372;w334724367;w334724374",
     "ele": 75.63,
-    "how": "OpenStreetMap records the lines of the four flights, 28, 46 and 39 steps on the lower three, and handrails and ramps on the last two. The ten treads at the top, widths, material colours and railing design are estimates. The rises fit the coarse ground model and are approximate.",
+    "how": "OpenStreetMap records the lines of the four flights, 28, 46 and 39 steps on the lower three, and handrails and ramps on the last two. The ten treads at the top, widths, material colours and railing design are estimates. The rises fit the coarse ground model and are approximate. The 28 steps are mapped as paving stones and the other flights as concrete.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "guess", "sources": ["openstreetmap"]},
       "heights": {"basis": "guess", "sources": ["os-terrain-50", "openstreetmap"]},
-      "details": {"basis": "guess", "sources": ["openstreetmap"]}
+      "details": {
+        "basis": "guess",
+        "sources": ["openstreetmap"],
+        "note": "The projecting edges of the treads, ramp widths, post spacing and fittings are estimates."
+      }
     }
   },
   "model": {"file": "approach-steps.scad", "turn": 0}

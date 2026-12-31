@@ -7,15 +7,28 @@ module flight(a,b,count,rail) {
   run=norm([d.x,d.y]);
   step=run/count;
   translate(a+[0,0,0.16]) rotate(atan2(d.y,d.x)) {
-    material("weathered-concrete") for (j=[0:count-1])
-      translate([j*step,-width/2,(j+1)*d.z/count-1.09]) cube([step+0.04,width,1.28]);
+    rise=d.z/count;
+    pitch=atan2(d.z,run);
+    // Recessed joints, darker risers and separate worn nosings. Concrete except way 334724372.
+    for (j=[0:count-1]) let(top=(j+1)*rise+0.19) {
+      material("weathered-concrete")
+        translate([j*step,-width/2,top-1.42]) cube([step,width,1.35]);
+      material(count==28 ? "worn-flagstone" : "concrete")
+        translate([j*step-0.017,-width/2-0.014,top-0.075]) cube([step-0.009,width+0.028,0.075]);
+    }
     if (rail) {
-      material("concrete") bar([0,-0.62,0.09],[run,-0.62,d.z+0.09],0.48);
+      // A sloping strip alongside the steps. The side and the spacing of the posts are estimates.
+      material("weathered-concrete") translate([0,-0.66,0.23]) rotate([0,-pitch,0])
+        translate([0,-0.23,-0.24]) cube([norm(d),0.46,0.24]);
+      material("concrete") bar([0,-0.87,0.26],[run,-0.87,d.z+0.26],0.085);
+      posts=ceil(run/1.85);
       material("iron") {
-        bar([0,0.75,1.19],[run,0.75,d.z+1.19],0.08);
-        for (j=[0:ceil(run/2)]) let(t=j/ceil(run/2))
-          bar([run*t,0.75,d.z*t],[run*t,0.75,d.z*t+1.19],0.075);
+        bar([0,0.75,1.28],[run,0.75,d.z+1.28],0.066);
+        for (j=[0:posts]) let(t=j/posts)
+          bar([run*t,0.75,d.z*t],[run*t,0.75,d.z*t+1.28],0.06);
       }
+      material("black-iron") for (j=[0:posts]) let(t=j/posts)
+        translate([run*t,0.75,d.z*t+1.24]) cylinder(h=0.075,r=0.055,$fn=8);
     }
   }
 }
