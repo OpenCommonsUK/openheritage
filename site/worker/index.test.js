@@ -429,7 +429,7 @@ test('each county has a page and a file, and every list of places links to it', 
   const castles = await text(`${newry}?organisation=b-trust`);
   assert.match(castles, /1 place looked after by B Trust/);
   assert.match(castles, new RegExp(`<a href="${newry}" ?>All`));
-  assert.doesNotMatch(castles, /value="area"/); // they are all in the same one
+  assert.doesNotMatch(castles, /value="county"/); // they are all in the same one
   const nation = await text('/nation/northern-ireland');
   assert.match(nation, /<summary>2 counties and council areas<\/summary>/);
   assert.ok(nation.includes(`<li><a href="${newry}">Newry, Mourne &#38; Down</a> <span class="muted">1</span></li>`));
@@ -466,14 +466,14 @@ test('the places of a nation or an organisation can be sorted, and the choice is
   const order = async (path) => [...(await text(path)).matchAll(/<b><a href="\/place\/([a-c])/g)].map(([, id]) => id).join('');
   assert.match(await text('/organisation/b-trust'), /ew\/205846"[^>]*>OpenCharities<[^]*company\/07447221"[^>]*>OpenCompanies</);
   assert.equal(await order('/organisation/b-trust'), 'cb');
-  assert.equal(await order('/organisation/b-trust?sort=area'), 'cb'); // Tyrone, then Wales, which stands in for its area
+  assert.equal(await order('/organisation/b-trust?sort=county'), 'cb'); // Tyrone, then Wales, which stands in for its area
   assert.equal(await order('/organisation/a-trust'), 'ba');
-  assert.equal(await order('/organisation/a-trust?sort=area'), 'ab');
+  assert.equal(await order('/organisation/a-trust?sort=county'), 'ab');
   assert.equal(await order('/organisation/a-trust?sort=3d'), 'ab');
   assert.equal(await order('/organisation/a-trust?sort=constructor'), 'ba');
-  const sorted = await text('/organisation/a-trust?sort=area');
-  assert.match(sorted, /<option value="area" selected>Area<\/option>/);
-  assert.match(sorted, /<a href="\/organisation\/a-trust\?nation=wales&#38;sort=area">Wales/);
+  const sorted = await text('/organisation/a-trust?sort=county');
+  assert.match(sorted, /<option value="county" selected>County<\/option>/);
+  assert.match(sorted, /<a href="\/organisation\/a-trust\?nation=wales&#38;sort=county">Wales/);
   assert.match(sorted, /rel="canonical" href="https:\/\/openheritage.uk\/organisation\/a-trust"/);
   assert.doesNotMatch(await text('/organisation/b-trust'), /3D models first/); // it has none
   assert.equal(await order('/organisation/a-trust?sort=oldest'), 'ba'); // Medieval, then Georgian
@@ -482,6 +482,26 @@ test('the places of a nation or an organisation can be sorted, and the choice is
   assert.equal(await order('/organisation/b-trust?sort=newest'), 'bc');
   assert.match(await text('/organisation/b-trust?sort=newest'), /<span>Medieval<\/span>[^]*<span>Undated<\/span>/);
   assert.match(await text('/organisation/a-trust?nation=wales'), /1 place in Wales/);
+});
+
+test('places can be sorted by how big they are, and those with no known size are last both ways', async () => {
+  const files = structuredClone(listed);
+  const [a, b, c] = files['places.geojson'].features.map(({ properties }) => properties);
+  a.area = { building: 1129, model: 9_000_000 };
+  b.area = { building: 262, site: 99_151 };
+  for (const p of [a, b, c]) p.organisations = ['b-trust'];
+  const text = async (sort) => (await ask(`/organisation/b-trust?sort=${sort}`, files)).text();
+  const order = (page) => [...page.matchAll(/<b><a href="\/place\/([a-c])/g)].map(([, id]) => id).join('');
+  const biggest = await text('area');
+  assert.equal(order(biggest), 'bac');
+  assert.match(biggest, /<option value="area" selected>Biggest area<\/option><option value="smallest">Smallest area</);
+  assert.match(biggest, /<span>Site 9\.9 hectares<\/span>[^]*<span>Main building 1,129 m²<\/span>[^]*<span>Area not known<\/span>/);
+  assert.equal(order(await text('smallest')), 'abc');
+  c.area = { model: 9_000_000 }; // which is the size of the map, and not of the place
+  forget();
+  assert.equal(order(await text('area')), 'bac');
+  forget();
+  assert.doesNotMatch(await (await ask('/organisation/b-trust', listed)).text(), /Biggest area/); // none has a size
 });
 
 test('every tag is in the cloud, and has a page of the places with it', async () => {
