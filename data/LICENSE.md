@@ -8,4 +8,4 @@ You can use it for anything, including commercially, if you:
 - **share alike**: if you publish an improved version of the data, use the same licence
 - **keep it open**: if you publish it with technical restrictions, also publish a version without them
 
-The sources keep their own licences, which `datapackage.json` names. Photographs aren't included, and each has its own licence and credit in `photos.csv`.
+The sources keep their own licences, which `datapackage.json` names. Photographs and videos aren't included, and each has its own licence and credit in `photos.csv` or `videos.csv`.

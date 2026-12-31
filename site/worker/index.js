@@ -6,7 +6,7 @@ import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { siteFile, versioned } from './files.js';
 import { history } from './history.js';
-import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared } from './layout.js';
+import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared, videoOf } from './layout.js';
 import { alone, inside, itself } from './inside.js';
 import { addGrades } from '../public/js/guide.js';
 import { hasOwn, lists, within } from './list.js';
@@ -79,6 +79,8 @@ async function respond(request, env) {
   const latest = await current(env, slug);
   const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+)\.webp$/)?.[1];
   if (photo) return stored(request, env, photoOf(slug, photo).slice(1), HOUR); // a place can have some before it has a model
+  const video = rest?.match(/^\/video\/([A-Za-z0-9-]+\.web[mp])$/)?.[1];
+  if (video && !env.FILES) return stored(request, env, videoOf(slug, video).slice(1)); // as for the map's files, below
   if (!latest) {
     const all = await lists(env);
     const now = (await read(env, 'renamed.json'))?.[slug];

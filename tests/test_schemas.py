@@ -29,6 +29,7 @@ FOLLOWS = {
     "/search.json": "search",
     "/place/chirk-castle.json": "place",  # it has no model, so the Worker makes this one
     "/place/avebury.json": "place",  # and this one has photographs
+    "/place/kenilworth-castle.json": "place",  # and this one a video
     f"/{HERE}.json": "place",
     f"/{HERE}/chapel.json": "feature",
     f"/{HERE}/former-clumber-house.json": "feature",
@@ -64,6 +65,7 @@ def test_the_answers_are_not_empty(answers):
     assert answers["/search.json?q=former+clumber"]["body"]["things"]
     assert answers["/search.json?q=walk+near+clumber+park"]["body"]["near"]["name"] == "Clumber Park"
     assert answers["/place/avebury.json"]["body"]["photos"]
+    assert answers["/place/kenilworth-castle.json"]["body"]["videos"]
     assert answers["/organisation/cadw.json"]["body"]["places"] and answers["/sources.json"]["body"]["sources"]
 
 

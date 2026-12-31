@@ -27,6 +27,7 @@ HELP = """commands:
   photos    choose photographs of a place, ours first and then from Wikimedia Commons, and list them in its photos.csv
   areas     measure places in the list: the main building on OpenStreetMap, and the official boundary
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
+  list-videos  leave the videos of places with no model yet, which data/videos.csv lists, for publishing, without sound
   for-agents   leave photographs for whoever draws a place on GitHub, or copy those in a commit to the public address
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   nation    paint the picture of the whole country that is under every place on the map
@@ -134,6 +135,11 @@ def main():
     given.add_argument("places", nargs="*", help="slugs. All of them if left out")
     given.add_argument("--send", action="store_true", help="leave them on GitHub, which needs write access")
 
+    given = commands.add_parser("list-videos", help="leave the videos of data/videos.csv where publishing can get them")
+    given.add_argument("folder", help="a folder that has <slug>/<id>.webm for each one")
+    given.add_argument("places", nargs="*", help="slugs. All of them if left out")
+    given.add_argument("--send", action="store_true", help="leave them on GitHub, which needs write access")
+
     given = commands.add_parser("for-agents", help="photographs for whoever draws a place, which no page shows")
     what = given.add_mutually_exclusive_group(required=True)
     what.add_argument("--send", nargs=2, metavar=("FOLDER", "TABLE"), help="leave <folder>/<id> on GitHub for each line")
@@ -233,6 +239,7 @@ def main():
         "photos": run_photos,
         "areas": run_areas,
         "list-photos": run_list_photos,
+        "list-videos": run_list_videos,
         "for-agents": run_for_agents,
         "nation": run_nation,
         "map": run_map,
@@ -489,6 +496,7 @@ def run_landscape(options):
 
 
 def run_photos(options):
+    from .list_videos import stills
     from .photos import choose
     from .shapes import Problem
 
@@ -503,6 +511,9 @@ def run_photos(options):
         print(f"\nAdded {len(added)}, so the place has {count}")
     else:
         print(f"The place has {count} photographs already" if count else "Found none")
+    if several := stills(options.place):
+        print(f"There is a video of it too. {len(several)} stills from it are for you to draw from, and not for photos.csv:")
+        print("\n".join(f"  {address}" for address in several))
     if count < most:
         print(f"It could have {most}, but no others have an open licence and say that they are of this place")
     if added:
@@ -552,6 +563,20 @@ def run_list_photos(options):
     except Problem as problem:
         return _say(problem)
     print(f"{'Sent' if options.send else 'Packed'} {len(packed) // 2} photographs, with a small copy of each")
+    return 0
+
+
+def run_list_videos(options):
+    from .list_videos import pack, send
+    from .shapes import Problem
+
+    try:
+        packed = pack(Path(options.folder), options.places)
+        if options.send:
+            send(packed)
+    except Problem as problem:
+        return _say(problem)
+    print(f"{'Sent' if options.send else 'Packed'} {len(packed)} files in build/list-videos: videos in pieces, and stills")
     return 0
 
 

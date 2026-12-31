@@ -16,6 +16,7 @@ from .gltf import read_glb, read_scan
 from .identifiers import botanical_names
 from .inside import matches
 from .list_photos import LARGEST, MOST, PHOTOS
+from .list_videos import VIDEOS, WIDEST
 from .markdown import faults
 from .outline import outline
 from .place import (
@@ -174,6 +175,7 @@ def check_place_list(report):
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
         check_list_photos(package, report)
+        check_list_videos(package, report)
     if not report.problems:
         check_inside(report)
 
@@ -203,6 +205,20 @@ def check_list_photos(package, report):
     for slug, count in counts.items():
         if count > MOST:
             report.problem(PHOTOS, f"{slug} has {count} photographs, and its page has room for {MOST}")
+
+
+def check_list_videos(package, report):
+    """The videos of places that have no model yet, in data/videos.csv."""
+    fields = next(r["schema"]["fields"] for r in package["resources"] if r["path"] == VIDEOS.name)
+    check_table(VIDEOS, fields, ("place", "id"), report)
+    for line, row in enumerate(rows(VIDEOS), 2):
+        slug = row["place"]
+        if slug not in place_list():
+            report.problem(VIDEOS, f"{slug!r} isn't in the list of places. {schema.nearest(slug, place_list())}", f"row {line}")
+        if int(row["width"] or 0) > WIDEST:
+            report.problem(VIDEOS, f"is wider than {WIDEST} pixels", f"row {line}")
+        if int(row["cover"] or 0) > int(row["seconds"] or 0):
+            report.problem(VIDEOS, "has its cover after the end", f"row {line}")
 
 
 def check_history(report):
