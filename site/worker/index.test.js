@@ -326,7 +326,7 @@ test('lists show a small picture of each place that has one, and leave no room f
   assert.doesNotMatch(await (await ask('/nation/wales', files)).text(), /thumbnail/);
   assert.match(text, /href="\/place\/c-place" title="Photo: Sam &#38; Jo, CC BY-SA 2.0"[^>]*><img src="https:\/\/files[^"]+\/commons-1-small.webp"/);
   assert.doesNotMatch(text, /commons-2/); // only the first
-  assert.match(text, /href="\/place\/a-place" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="\/img\/places\/a-place.webp"/);
+  assert.match(text, /href="\/place\/a-place" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="\/img\/places\/small\/a-place.webp"/);
   forget();
   const without = await (await ask('/nation/wales', listed)).text();
   assert.match(without, /<ul class="places">/);
@@ -1110,6 +1110,7 @@ test('a place that is drawn in the model of another opens there, at its own addr
       path,
     );
   assert.match(await (await ask('/places', files)).text(), /On the <a href="\/place\/a-place" data-whole="a-place">/);
+  assert.match(await (await ask('/places', files)).text(), /<img src="\/img\/places\/small\/a-place.webp"/);
 
   // a place that is only part of another says that instead
   forget();
