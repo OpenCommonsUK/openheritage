@@ -77,7 +77,7 @@ const AHEAD = inScript({
 });
 
 export const searchBox = (label, value = '') =>
-  `<form action="/search" class="search" role="search">
+  `<form action="/search" class="search" role="search" aria-label="Site">
     <input type="search" name="q" value="${escaped(value)}" placeholder="${label}" aria-label="${label}" autocomplete="off" />
     <button type="submit">Search</button>
   </form>`;
