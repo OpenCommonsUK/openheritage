@@ -16,7 +16,7 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Which walls have gun slits is a guess, and so is where the entrance is."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Which walls have gun slits is a guess, and so is where the entrance is."},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "view": {"center": [-5.478769, 50.115809], "zoom": 20, "pitch": 60, "bearing": 170}
