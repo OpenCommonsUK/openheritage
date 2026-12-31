@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "vernacularName": "Krantz aloe",
+  "scientificName": "Aloe arborescens",
+  "identifiers": [{"scheme": "col", "id": "C3DN"}],
+  "group": "flower",
+  "form": "spike",
+  "height": 1.1,
+  "leaf": "blade",
+  "colours": {"spring": "#6f8a5c", "summer": "#6f8a5c", "autumn": "#6f8a5c", "winter": "#6f8a5c"},
+  "bark": "#7a6c55",
+  "flower": {"colour": "#e8662a", "season": "winter", "amount": 0.6}
+}

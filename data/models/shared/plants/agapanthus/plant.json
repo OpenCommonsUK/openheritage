@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "vernacularName": "Agapanthus",
+  "scientificName": "Agapanthus praecox",
+  "identifiers": [{"scheme": "col", "id": "65KRL"}],
+  "group": "flower",
+  "form": "spike",
+  "height": 0.9,
+  "leaf": "blade",
+  "colours": {"spring": "#6d8f45", "summer": "#6d8f45", "autumn": "#6d8f45", "winter": "#6a8545"},
+  "bark": "#6a5a48",
+  "flower": {"colour": "#7b86cf", "season": "summer", "amount": 0.6}
+}

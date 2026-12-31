@@ -238,7 +238,7 @@ function ring(n, r, z, br, bz, o = 0) {
 }
 // Forms with a trunk or stems of wood. They are drawn from further away than the rest, and stand bare in winter.
 const TREES = ['round', 'spreading', 'birch', 'pine', 'spruce', 'cedar', 'yew', 'lime', 'shrub', 'goblet', 'weeping', 'column', 'open', 'willow', 'pollard', 'evergreen', 'fir', 'dome', 'airy', 'wood',
-  'candles', 'evergreen-dome', 'conical', 'fastigiate', 'redwood', 'monkey-puzzle', 'pleached'];
+  'candles', 'evergreen-dome', 'conical', 'fastigiate', 'redwood', 'monkey-puzzle', 'pleached', 'palm'];
 const ASP = {
   candles: 2.4,
   'evergreen-dome': 2,
@@ -533,9 +533,47 @@ function pleached(lod) {
   }
   return S;
 }
+// A cabbage palm: one bare trunk, often forked, with a ball of stiff leaves like swords at the end of each fork.
+function palm(lod) {
+  const S = new Shape(),
+    heads = 1 + ((rnd() * 3) | 0),
+    fork = 0.36 + rnd() * 0.12,
+    many = [64, 26, 1][lod],
+    first = rnd() * 6.283;
+  S.tube([V(0, 0, -0.03), V(0.02, 0, 0.1), V(0, 0.02, fork)], 0.11, 0.08, lod ? 4 : 7);
+  for (let h = 0; h < heads; h++) {
+    const a = first + (h / heads) * 6.283,
+      out = heads === 1 ? 0.04 : 0.42 + rnd() * 0.1,
+      c = V(Math.cos(a) * out, Math.sin(a) * out, 0.79 - h * 0.07),
+      long = heads === 1 ? 0.92 : 0.56;
+    S.tube([V(0, 0.02, fork - 0.02), V(c.x * 0.7, c.y * 0.7, (fork + c.z) / 2), c], 0.075, 0.06, lod ? 3 : 6);
+    if (lod === 2) {
+      S.puff(c, long * 1.05, V(c.x, c.y, 0.8).normalize(), 0.8);
+      continue;
+    }
+    for (let i = 0; i < many; i++) {
+      const turn = i * 2.4,
+        rise = 1 - (1.62 * (i + 0.5)) / many, // from straight up to hanging down
+        flat = Math.sqrt(Math.max(0, 1 - rise * rise)),
+        d = V(Math.cos(turn) * flat, Math.sin(turn) * flat, rise * 0.27),
+        reach = long * (0.85 + rnd() * 0.2),
+        wide = lod ? 0.2 : 0.12;
+      S.quad(
+        V(c.x + d.x * reach * 0.5, c.y + d.y * reach * 0.5, c.z + d.z * reach * 0.5),
+        V(-Math.sin(turn) * wide, Math.cos(turn) * wide, 0),
+        V(d.x * reach * 0.5, d.y * reach * 0.5, d.z * reach * 0.5),
+        V(d.x * 0.7, d.y * 0.7, 0.55 + rise * 0.4).normalize(),
+        1,
+        Math.min(1, 0.68 + 0.32 * rise),
+      );
+    }
+  }
+  return S;
+}
 function tree(form, lod) {
   if (form === 'monkey-puzzle') return monkeyPuzzle(lod);
   if (form === 'pleached') return pleached(lod);
+  if (form === 'palm') return palm(lod);
   if (form === 'weeping') return weeping(lod);
   if (form === 'column') return column(lod);
   const S = new Shape(),
