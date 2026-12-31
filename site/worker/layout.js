@@ -93,7 +93,6 @@ export const layout = ({ title, description, head = '', bar, main, home, ownSear
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="text-scale" content="scale" />
-<script src="/reload.js"></script>
 <title>${escaped(title)}</title>
 <meta name="description" content="${escaped(description)}" />
 ${FAVICON}
