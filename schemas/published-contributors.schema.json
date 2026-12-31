@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openheritage.uk/schema/contributors.json",
   "title": "Published contributors",
-  "description": "openheritage.uk/contributors.json: the people who have added places or changed the site, from the pull requests on GitHub. Made each time something is published, and once a day.",
+  "description": "openheritage.uk/contributors.json: the people who have added places or changed the site, from the pull requests on GitHub, and the AI agents and models that they used. Made each time something is published, and once a day.",
   "type": "object",
   "properties": {
     "$schema": {
@@ -54,28 +54,7 @@
             "type": "array",
             "description": "The places that they made the first 3D model of, newest first.",
             "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "$ref": "repository/common.json#/$defs/slug"
-                },
-                "name": {
-                  "type": "string"
-                },
-                "url": {
-                  "$ref": "common.json#/$defs/url"
-                },
-                "json_url": {
-                  "$ref": "common.json#/$defs/json_url"
-                }
-              },
-              "required": [
-                "id",
-                "name",
-                "url",
-                "json_url"
-              ],
-              "additionalProperties": false
+              "$ref": "#/$defs/place"
             }
           },
           "changes": {
@@ -87,6 +66,43 @@
             "type": "string",
             "format": "date",
             "description": "When the last of them was accepted."
+          },
+          "models": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The AI models that they used, the one in most changes first. Only the changes that say what they were made with count.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "model": {
+                  "$ref": "#/$defs/model"
+                },
+                "version": {
+                  "$ref": "#/$defs/version"
+                },
+                "changes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "How many of the changes it was used in. A change that two models made together counts for both."
+                }
+              },
+              "required": [
+                "model",
+                "changes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "by_hand": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of their changes say that they were made without AI."
+          },
+          "tokens": {
+            "$ref": "#/$defs/tokens"
+          },
+          "changes_with_tokens": {
+            "$ref": "#/$defs/changes_with_tokens"
           }
         },
         "required": [
@@ -99,6 +115,90 @@
         ],
         "additionalProperties": false
       }
+    },
+    "agents": {
+      "type": "array",
+      "description": "The agents that the changes were made with, the one in most changes first. Only the changes where it is known count, and each counts for one agent.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60,
+            "description": "The program that did the work, such as Claude Code. Left out for changes that only name a model, and for those made by hand."
+          },
+          "by_hand": {
+            "const": true,
+            "description": "These changes were made without AI."
+          },
+          "people": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many people used it."
+          },
+          "changes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many changes were made with it."
+          },
+          "changes_with_several_models": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of the changes more than one model made together."
+          },
+          "changes_with_models": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "How many of the changes say which model made them."
+          },
+          "tokens": {
+            "$ref": "#/$defs/tokens"
+          },
+          "changes_with_tokens": {
+            "$ref": "#/$defs/changes_with_tokens"
+          },
+          "models": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The models that it ran, the one in most changes first.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "model": {
+                  "$ref": "#/$defs/model"
+                },
+                "version": {
+                  "$ref": "#/$defs/version"
+                },
+                "places_added": {
+                  "type": "array",
+                  "description": "The places whose first 3D model it helped to make, newest first.",
+                  "items": {
+                    "$ref": "#/$defs/place"
+                  }
+                },
+                "changes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "How many of the changes it was used in. A change that two models made together counts for both."
+                }
+              },
+              "required": [
+                "model",
+                "places_added",
+                "changes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "people",
+          "changes"
+        ],
+        "additionalProperties": false
+      }
     }
   },
   "required": [
@@ -108,7 +208,56 @@
     "licence",
     "licence_url",
     "attribution",
-    "contributors"
+    "contributors",
+    "agents"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "place": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "repository/common.json#/$defs/slug"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "common.json#/$defs/url"
+        },
+        "json_url": {
+          "$ref": "common.json#/$defs/json_url"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url",
+        "json_url"
+      ],
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "How many tokens the models used, in the changes where it is known: input and output, without the input that was only read again from a cache. It can include work that went with those changes and was never merged."
+    },
+    "changes_with_tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "In how many of the changes the tokens are known."
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Its name without the version, such as Claude Opus."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Such as 5.6. Left out if nobody said."
+    }
+  }
 }

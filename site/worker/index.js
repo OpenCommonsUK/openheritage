@@ -1,7 +1,7 @@
 import { BUILT } from '../../build/site-version.js';
 import { csv } from './csv.js';
 import { contribute } from './contribute.js';
-import { contributors } from './contributors.js';
+import { agents, contributors } from './contributors.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
 import { keptFile, siteFile, versioned } from './files.js';
@@ -40,7 +40,7 @@ const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
 const PAGES = new Set(
-  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json /tags /tags.json /organisations /nations'.split(
+  '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /contributors/agents /sources /sources.json /tags /tags.json /organisations /nations'.split(
     ' ',
   ),
 );
@@ -203,6 +203,10 @@ async function listed(request, env, url) {
   if (path === '/contributors') {
     const people = await read(env, 'contributors.json');
     return people ? words(contributors(people, links)) : missing(env, url);
+  }
+  if (path === '/contributors/agents') {
+    const people = await read(env, 'contributors.json');
+    return people?.agents ? words(agents(people, links)) : missing(env, url);
   }
   if (path === '/data') return words(dataPage(all, links, await examples(env, chosen(all, url))));
   if (path === '/sources') return words(listSources(links));

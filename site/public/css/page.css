@@ -1127,45 +1127,156 @@ footer {
   }
 }
 /* Who has contributed */
+.contributors {
+  table-layout: fixed;
+}
+.contributors th {
+  vertical-align: bottom;
+}
+.contributors td {
+  vertical-align: top;
+}
 .contributors .num {
   text-align: right;
-}
-.contributors .num:first-child {
-  width: 2.5rem;
-  text-align: left;
 }
 .contributors .who {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
-  align-items: center;
   gap: 0.75rem;
 }
-.contributors img {
+.contributors .who > img:not(.mark) {
   display: block;
   border-radius: 50%;
 }
 .contributors p {
   margin: 0;
 }
+.people th {
+  width: 9%;
+}
+.people th:first-child {
+  width: 5%;
+  text-align: left;
+}
+.people td:first-child {
+  text-align: left;
+}
+.people th:nth-child(2) {
+  width: 36%;
+}
+.people th:nth-child(3) {
+  width: 26%;
+}
+.people th:last-child {
+  width: 15%;
+}
+.people .used {
+  display: none;
+}
+/* The icon of an AI agent or a model, from site/public/img/agents/ */
+.mark {
+  display: block;
+  flex: none;
+}
+.model {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 500;
+  vertical-align: top;
+}
+.wide .model + p {
+  padding-left: calc(20px + 0.45rem);
+}
+.models th {
+  width: 14%;
+}
+.models th:first-child {
+  width: 70%;
+}
+.models th:nth-child(2) {
+  width: 16%;
+}
+.models .who {
+  grid-template-columns: 28px minmax(0, 1fr);
+}
+.agent {
+  margin: 2rem 0 1.5rem;
+}
+.agent-name {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+.index-layout .agent-name h2,
+.agent-name p {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.agents {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.agents li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+.agents .muted {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
 @media (max-width: 640px) {
   .contributors th,
   .contributors td {
     padding-inline: 0.35rem;
   }
-  .contributors .num:first-child {
-    width: 1.25rem;
+  .contributors th:first-child,
+  .contributors td:first-child {
     padding-left: 0;
   }
-  .contributors .num:last-child {
+  .contributors .num:last-child,
+  .people .num:nth-child(5) {
     padding-right: 0;
+  }
+  .contributors .wide {
+    display: none;
+  }
+  .contributors th:nth-child(n) {
+    width: auto;
+  }
+  .contributors th.num:nth-child(n) {
+    width: 4.6rem;
+  }
+  .people th.num:first-child {
+    width: 1.6rem;
   }
   .contributors .who {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 0.5rem;
   }
-  .contributors img {
+  .contributors .who > img:not(.mark) {
     width: 32px;
     height: 32px;
+  }
+  .models .who {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+  .models .mark {
+    width: 24px;
+    height: 24px;
+  }
+  .people .used {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem 0.75rem;
+    margin: 0.2rem 0 0.25rem;
+    font-size: var(--text-sm);
   }
 }
 /* What changed in a place's model */

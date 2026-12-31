@@ -101,6 +101,7 @@ Sending needs `pip install cryptography` and a key, in `~/.config/openheritage-p
 
 - **A place** counts for whoever sent the pull request that added its `place.json`.
 - **A change** is any pull request that was merged into `main`, also one that is only about the site. Commits without one don't count.
+- **The models, the agents and the tokens** are what the pull requests say under "Built using", as for [the history of a place](#the-history-of-each-place), or what `data/history.json` says instead. Those that say nothing aren't guessed at, so both pages say how many changes a number is from if it isn't from all of them. For pull requests from before they began to say it, `people` in `data/history.json` can have one total for somebody. It is used in place of what those pull requests say about tokens. Someone's most used model is the one in most of their changes. `openheritage.uk/contributors/agents` is made from the same file.
 - **Bots** are left out, and so are the accounts in `AGENTS`, which GitHub counts as people.
 
 It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.

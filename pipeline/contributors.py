@@ -2,21 +2,24 @@
 
 It is worked out from the start each time the lists are sent, so nobody keeps it. GitHub knows who sent each pull request, and
 git knows which of them added a place. A change is a pull request that was merged into main, whatever is in it, and it counts
-for whoever sent it, also if an agent did the work. Only what GitHub shows everyone is used: a name there and its picture.
+for whoever sent it, also if an agent did the work. What each was made with, for the same page and for /contributors/agents, is what
+history.py reads for the history of a place: "Built using" in the pull request, or data/history.json. Only what GitHub shows everyone is used: a name there and its picture.
 """
 
 import io
 import json
+from collections import Counter
 
 from . import history
 from .downloads import LICENCE, SITE, attribution, renamed, schema_link
-from .place import PLACES, ROOT, place_list, places
+from .place import HISTORY, PLACES, ROOT, place_list, places, read
 from .shapes import Problem
 
 NAME = "contributors.json"
 FILES = "https://files.openheritage.uk"
 PAGE = 100  # pull requests in one answer, which is the most that GitHub gives
 SIZE = 96  # pixels, twice what the page shows
+NO_TOTAL = {"up_to": 0}
 AGENTS = {"claude"}  # GitHub says that these are people. It knows its other bots
 
 
@@ -26,7 +29,8 @@ def contributors():
     places_of = {}
     for slug, number in _added().items():
         places_of.setdefault(number, []).append(slug)
-    people, pictures = {}, {}
+    said, totals = _said(), read(HISTORY).get("people", {})
+    people, pictures, used = {}, {}, []
     for number, pull in sorted(merged.items(), key=lambda each: each[1]["merged_at"], reverse=True):
         who = pull["user"]
         if not who or who["type"] != "User" or who["login"].lower() in AGENTS:
@@ -41,15 +45,98 @@ def contributors():
                 about["picture"] = f"{FILES}/{name}"
         person = people[who["login"]]
         person["changes"] += 1
-        person["places_added"] += [_place(slug) for slug in places_of.get(number, [])]
+        added = [_place(slug) for slug in places_of.get(number, [])]
+        person["places_added"] += added
+        built = said.get(number) or history.built_using(pull.get("body") or "") or {}
+        if number <= (total := totals.get(who["login"], NO_TOTAL))["up_to"] and "by_hand" not in built:
+            built = {"agent": total["agent"], **built}
+            if built["agent"].casefold() == total["agent"].casefold():
+                built = {**built, "tokens": 0}  # those of all these changes are added up already
+        if built:
+            used.append({"by": who["login"], "places_added": added, **built})
     score = lambda person: (len(person["places_added"]), person["changes"])
     ranked = sorted(people.values(), key=score, reverse=True)
     scores = [score(person) for person in ranked]
     # Two people who have done the same have the same rank
-    return published([{"rank": scores.index(score(person)) + 1, **person} for person in ranked]), pictures
+    listed = [
+        {
+            "rank": scores.index(score(person)) + 1,
+            **person,
+            **made_with([each for each in used if each["by"] == person["name"]], totals),
+        }
+        for person in ranked
+    ]
+    return published(listed, agents(used, totals)), pictures
 
 
-def published(people):
+def made_with(used, totals):
+    """The models that somebody used, the one in most changes first, and the tokens in the changes that say how many."""
+    models = _models(used)
+    found = {
+        "models": [{key: value for key, value in model.items() if key != "places_added"} for model in models],
+        "by_hand": sum("by_hand" in each for each in used),
+        **_tokens(used, totals),
+    }
+    return {key: value for key, value in found.items() if value}
+
+
+def agents(used, totals):
+    """Every agent, the one in most changes first, with its models. Changes made by hand are together, as if by an agent."""
+    groups = {}
+    for each in used:
+        groups.setdefault((each.get("agent", "").casefold(), "by_hand" in each), []).append(each)
+    found = []
+    for (name, by_hand), changes in groups.items():
+        about = {
+            "agent": changes[0]["agent"] if name else None,
+            "by_hand": by_hand,
+            "people": len({each["by"] for each in changes}),
+            "changes": len(changes),
+            "changes_with_several_models": sum(len(_named(each)) > 1 for each in changes),
+            "changes_with_models": sum("models" in each for each in changes),
+            **_tokens(changes, totals),
+            "models": _models(changes),
+        }
+        found.append({key: value for key, value in about.items() if value})
+    return sorted(found, key=lambda agent: agent["changes"], reverse=True)
+
+
+def _tokens(used, totals):
+    """The tokens in these changes, and how many of them that is. A change with 0 is in the total for all that somebody did before."""
+    counted = [each for each in used if "tokens" in each]
+    before = {each["by"] for each in counted if not each["tokens"]}
+    tokens = sum(each["tokens"] for each in counted) + sum(totals[name]["tokens"] for name in before)
+    return {"tokens": tokens, "changes_with_tokens": len(counted)}
+
+
+def _named(each):
+    """The models of a change, each once, by what tells them apart. People don't all write a name with the same capitals."""
+    models = each.get("models", [])
+    return {(model["model"].casefold(), model.get("version", "").casefold()): model for model in reversed(models)}
+
+
+def _models(used):
+    """The models in these changes. One that two models made together counts for both."""
+    names, changes, added = {}, Counter(), {}
+    for each in used:
+        for key, model in _named(each).items():
+            names.setdefault(key, model)
+            changes[key] += 1
+            added.setdefault(key, []).extend(each["places_added"])
+    return [{**names[key], "places_added": added[key], "changes": number} for key, number in changes.most_common()]
+
+
+def _said():
+    """What data/history.json says that pull requests were made with, by their numbers. It wins over what they say themselves."""
+    entries = [entry for place in read(HISTORY)["places"].values() for entry in place.items()]
+    return {
+        int(name.removeprefix("pull-")): said["built_using"]
+        for name, said in entries
+        if name.startswith("pull-") and "built_using" in said
+    }
+
+
+def published(people, agents=()):
     """The list, with what every one of our files says about itself."""
     whole = {
         **schema_link("contributors"),
@@ -58,6 +145,7 @@ def published(people):
         **LICENCE,
         "attribution": attribution(f"{SITE}/sources"),
         "contributors": people,
+        "agents": [*agents],
     }
     return json.dumps(whole, ensure_ascii=False, separators=(",", ":")).encode()
 

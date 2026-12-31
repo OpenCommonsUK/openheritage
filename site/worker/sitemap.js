@@ -22,6 +22,7 @@ export const pagesSitemap = ({ places, nations, counties, organisations, tags })
     '/places/3d',
     '/contribute',
     '/contributors',
+    '/contributors/agents',
     '/data',
     '/sources',
     '/tags',
