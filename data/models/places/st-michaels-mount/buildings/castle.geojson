@@ -20,7 +20,7 @@
         "note": "Wall feet follow the ground under them, not a measured foot of each wall. Chimneys, turret tops and window heights are judged from photographs."
       },
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "Window numbers and positions are approximate, and are a guess where walls are hidden, as inside the courts. The stair beside the service wing and the carving on the chapel gable are a guess."
       },
