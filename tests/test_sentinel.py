@@ -99,3 +99,11 @@ def test_what_is_never_clear_is_taken_from_the_darkest_day(land):
     order, which = sentinel.choose(judged, land, {})
     assert len(order) > 1
     assert which[30, 30] == min(range(len(order)), key=lambda at: looks[order[at]][1, 30, 30])
+
+
+def test_every_part_of_a_square_has_a_few_days_to_choose_from():
+    side, whole = shapely.box(0, 0, 0.4, 1), shapely.box(0, 0, 1, 1)
+    scenes = [(f"side {at}", side) for at in range(9)] + [(f"whole {at}", whole) for at in range(9)]
+    taken = sentinel.enough(scenes)
+    assert [name.split()[0] for name in taken] == ["side"] * sentinel.A_YEAR + ["whole"] * sentinel.A_YEAR
+    assert sentinel.enough([]) == []

@@ -11,6 +11,7 @@ The map isn't made from this copy, but from the four whole pictures that a place
 """
 
 import json
+import os
 import subprocess
 import sys
 import warnings
@@ -66,7 +67,7 @@ HAZE = 150  # how much more a hazy one has brightened in blue, all over, than th
 BRIGHT = 900  # how much brighter than on most days a judged cell is under cloud or snow. Bare fields differ by about 500
 SHADE = 0.55  # how dark it is in infrared, as a share of most days, in the shadow of a cloud
 LUSH = 1.5  # what greenness counts for in spring and summer, so that a drought is only shown if there is nothing else
-A_YEAR = 8  # pictures of each year that are judged
+A_YEAR = 4  # pictures of each part of a square, from each year, that are judged
 MOST = 8  # pictures that one square is put together from
 WORTH = 0.001  # the share of the land that one more picture has to clear
 OLDER = 0.01  # what a year of age counts for, as a share of the land
@@ -147,14 +148,35 @@ def _search(square, season):
             "datetime": f"{year - (first > last)}-{first}T00:00:00Z/{year}-{last}T23:59:59Z",
             "query": {"grid:code": {"eq": f"MGRS-{square}"}, "eo:cloud_cover": {"lt": 80}},
             "sortby": [{"field": "properties.eo:cloud_cover", "direction": "asc"}],
-            "limit": A_YEAR,
+            "limit": 60,
         }
+        scenes = []
         for scene in json.loads(ask(SEARCH, json.dumps(question).encode()))["features"]:
             # From 2022 the satellites' numbers begin at 1000. A few files in the archive haven't had that taken off.
             about = scene["properties"]
             if about.get("earthsearch:boa_offset_applied") or about["s2:processing_baseline"] < "04":
-                found.append(scene["id"])
+                scenes.append((scene["id"], shapely.geometry.shape(scene["geometry"])))
+        found += enough(scenes)
     return found
+
+
+def enough(scenes):
+    """The first of these pictures that show each part of the square a few times.
+
+    The satellites' paths cross most squares, so many pictures have only one side of it. Without this, a strip that few paths
+    reach could be left with one cloudy day.
+    """
+    if not scenes:
+        return []
+    west, south, east, north = shapely.total_bounds([outline for _, outline in scenes])
+    points = shapely.points(*(each.ravel() for each in np.meshgrid(np.linspace(west, east, 22), np.linspace(south, north, 22))))
+    times, taken = np.zeros(len(points), int), []
+    for name, outline in scenes:
+        inside = shapely.contains(outline, points)
+        if (times[inside] < A_YEAR).any():
+            times += inside
+            taken.append(name)
+    return taken
 
 
 def _box(corner):
@@ -322,9 +344,9 @@ def finish(folder, where=OURS):
     with ThreadPoolExecutor(16) as pool:
         every = [(season, square) for season in SEASONS for square in names()]
         found = list(pool.map(lambda each: json.loads(ask(f"{where}/{each[0]}-{each[1]}.json")), every))
-    for season in SEASONS:
-        for kind in ("", "-dates"):
-            _join(folder, where, season, kind)
+        list(
+            pool.map(lambda each: _join(folder, where, *each), [(season, kind) for season in SEASONS for kind in ("", "-dates")])
+        )
     for each in found:
         each["address"] = f"{OURS}/{each['season']}-{each['square']}.tif"
     about = {"made": date.today().isoformat(), "credit": CREDIT, "bands": ["red", "green", "blue", "infrared"]}
@@ -354,7 +376,8 @@ def _join(folder, where, season, kind):
 
 
 def _gdal(*words):
-    done = subprocess.run([str(word) for word in words], capture_output=True, text=True, check=False)
+    quick = {name: str(value) for name, value in REMOTE.items()}  # without it, each file is asked about several times
+    done = subprocess.run([str(word) for word in words], capture_output=True, text=True, check=False, env=os.environ | quick)
     if done.returncode:
         raise Problem(f"{words[0]} stopped: {done.stderr.strip()[-500:]}")
 
@@ -362,7 +385,7 @@ def _gdal(*words):
 def pictures(folder, joined, places):
     """A picture of each place in the four seasons, from above, with the day that each was taken."""
     (folder / "place").mkdir(exist_ok=True)
-    with rasterio.Env(**REMOTE), ThreadPoolExecutor(12) as pool:
+    with rasterio.Env(**REMOTE), ThreadPoolExecutor(32) as pool:
         list(
             pool.map(
                 lambda each: _picture(folder / "place" / f"{each[0]}.jpg", joined, *each[1]["geometry"]["coordinates"]),
@@ -376,10 +399,11 @@ def _picture(path, joined, longitude, latitude):
 
     from .ground import natural_colour
 
+    zone = min(max(int(longitude // 6) + 31, min(SQUARES)), max(SQUARES))  # its own zone, as moving squares is slow
     sheet = Image.new("RGB", (2 * PANEL, 2 * PANEL))
     draw, font = ImageDraw.Draw(sheet), ImageFont.load_default(24)
     for at, season in enumerate(SEASONS):
-        with rasterio.open(joined / f"{season}.vrt") as source:
+        with rasterio.open(joined / f"{season}-zone-{zone}.vrt") as source:
             (x,), (y,) = transform("EPSG:4326", source.crs, [longitude], [latitude])
             box = x - ACROSS / 2, y - ACROSS / 2, x + ACROSS / 2, y + ACROSS / 2
             bands = source.read(
@@ -390,7 +414,7 @@ def _picture(path, joined, longitude, latitude):
                 out_shape=(3, PANEL, PANEL),
                 resampling=Resampling.cubic,
             )
-        with rasterio.open(joined / f"{season}-dates.vrt") as source:
+        with rasterio.open(joined / f"{season}-dates-zone-{zone}.vrt") as source:
             day = str(next(source.sample([(x, y)]))[0])
         left, top = at % 2 * PANEL, at // 2 * PANEL
         sheet.paste(Image.fromarray(as_bytes(natural_colour(bands.astype("f4"))).transpose(1, 2, 0)), (left, top))
