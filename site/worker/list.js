@@ -14,6 +14,9 @@ let kept; // reading the lists takes a while, so they are kept between requests,
 export const forget = () => (kept = null); // for the tests
 // Some places are only drawn in the model of another, which their `model_in` says, and the rest that are modelled have their own.
 export const hasOwn = (place) => place.modelled && !place.model_in;
+// The page of a place with no model shows this many photos, and one that has more has a page for them all, /place/<slug>/photos.
+export const SHOWN = 5;
+export const hasMore = (place) => !place.modelled && place.photos.length > SHOWN;
 export const drawn = new WeakMap(); // what the first kind are there, with what is searched for
 // The bigger place that each one is drawn in or part of, for those that have one, and how to say so round a link to it.
 export const belongs = new WeakMap();

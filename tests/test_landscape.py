@@ -1046,6 +1046,23 @@ def test_rock_shows_on_a_steep_rough_hillside_and_not_on_level_ground_or_roads()
     assert lumps[:, :80].max() < 0.3 and painted[:, 52:58] == pytest.approx(green[:, 52:58])
 
 
+def test_fainter_heather_keeps_the_rock_and_the_relief():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import ground
+
+    height = np.tile(np.maximum(np.arange(200) - 100, 0), (120, 1)).astype("f4")
+    green, none = np.full((3, 120, 200), 0.4, "f4"), np.zeros_like(height)
+    green[0] = 0.3
+    args = green, height, none, none, "basalt", none, none, 1
+    usual, relief = ground.rough(*args)
+    faint, lumps = ground.rough(*args, grass_patches=0.2)
+    plain, _ = ground.rough(*args, grass_patches=0)
+    assert plain[:, :, :80] == pytest.approx(green[:, :, :80])
+    assert 0 < faint[1, :, :80].std() < usual[1, :, :80].std()
+    assert plain[0, :, 130:].std() > 0.01
+    assert np.array_equal(lumps, relief)
+
+
 def test_a_rocky_shore_on_a_rough_hillside_keeps_its_colour():
     pytest.importorskip("scipy")
     from pipeline.landscape import ground
@@ -1128,3 +1145,19 @@ def test_only_a_tree_that_could_grow_broad_is_drawn_broad():
     spread, height = np.array([13.0, 13, 13, 5]), np.array([25.0, 25, 5, 5])
     spruce = np.array([False, True, False, False])
     assert trees._believable(spread, height, spruce).tolist() == [13, 8.5, 8.5, 5]
+
+
+def test_no_plants(tmp_path, monkeypatch):
+    """A bare headland has no first plant to start a run."""
+    from pipeline.landscape import features
+
+    empty = np.array([])
+    np.savez(tmp_path / "trees.npz", kinds=np.array([], str), kind=np.array([], int), x=empty, y=empty,
+             height=empty, spread=empty, known=empty)
+    np.savez(tmp_path / "laser-core.npz", brightness=empty)
+    place = SimpleNamespace(library=SimpleNamespace(plants={}))
+    job = SimpleNamespace(work=tmp_path, place=place, settings={}, extent=(0, 0, 800, 800), origin=(400, 400))
+    monkeypatch.setattr(features.gardens, "of", lambda place: [])
+    packed = features._plants(job, SimpleNamespace(drawn_water=lambda *args, **kwargs: []), empty)
+    assert packed["n"] == packed["nruns"] == 0
+    assert packed["runs"] == ""

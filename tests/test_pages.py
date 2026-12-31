@@ -104,6 +104,14 @@ def test_the_organisations_icons_are_square():
         assert "<script" not in icon and "<image" not in icon, name
 
 
+def test_the_agents_icons_are_square_and_there():
+    icons = {path.stem: path.read_text(encoding="utf-8") for path in (ROOT / "site" / "public" / "img" / "agents").glob("*.svg")}
+    worker = (ROOT / "site" / "worker" / "contributors.js").read_text(encoding="utf-8")
+    assert {*re.findall(r"^  \[/.*, '([^']+)'\],$", worker, re.M), "by-hand", "other"} == set(icons)
+    for name, icon in icons.items():
+        assert 'viewBox="0 0 24 24"' in icon and "<script" not in icon and "<image" not in icon, name
+
+
 def test_the_map_is_told_who_looks_after_a_place(clumber):
     trust = {"id": "national-trust", "name": "National Trust", "website": "https://www.nationaltrust.org.uk/"}
     assert make_page(*clumber)["organisations"] == [trust]

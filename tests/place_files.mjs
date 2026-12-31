@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as data from '../site/worker/data.js';
 import { forget, lists } from '../site/worker/list.js';
-import { facts, nearbyOnMap, onMap } from '../site/worker/pages.js';
+import { facts, nearbyOnMap, onMap, photos } from '../site/worker/pages.js';
 import { listsOf } from '../site/worker/place-file.js';
 import { aboutPlace } from '../site/worker/schema-org.js';
 
@@ -26,6 +26,7 @@ const says = (all, id) => {
   const drawnHere = [...all.elsewhere].filter(([, one]) => one.model_in.place === id).map(([at, one]) => [at, one.id, one.name]);
   return JSON.stringify([
     facts(all, '', place, shown),
+    photos(all, '', place, shown.files),
     nearbyOnMap(all, place, shown),
     onMap(all, place),
     data.facts(all, place),

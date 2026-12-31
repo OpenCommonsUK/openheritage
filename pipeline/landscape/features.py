@@ -103,7 +103,7 @@ def _plants(job, osm, canopy):
         column[order] for column in (x, y, height, spread, known, turn, kind, form, variation, square)
     )
     shape = form * VARIATIONS + variation
-    starts = np.flatnonzero(np.r_[True, (np.diff(square) != 0) | (np.diff(shape) != 0)])
+    starts = np.flatnonzero(np.r_[len(x) > 0, (np.diff(square) != 0) | (np.diff(shape) != 0)])
     runs = np.c_[square[starts], shape[starts], starts, np.diff(np.r_[starts, len(x)])]
     print(f"  {len(x):,} plants of {len(kinds)} kinds")
     return {

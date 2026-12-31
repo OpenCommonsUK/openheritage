@@ -363,6 +363,34 @@ test('a place with no model shows its photos, each with its credit', async () =>
   assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /gallery/);
 });
 
+test('a place with more photos than its page has room for has a page for them all', async () => {
+  const photo = (n) => ({ id: `commons-${n}`, title: `Mill ${n}`, creator: 'Sam', license: 'CC-BY-SA-2.0', url: `https://p.example/${n}`, width: 960, height: 640 });
+  const some = (n) => ({ ...listed, 'photos.json': { 'c-place': Array.from({ length: n }, (_, i) => photo(i + 1)) } });
+  const seen = (html) => html.match(/<div class="gallery.*?<\/div>/s)[0].match(/<figure>/g).length;
+  forget();
+  const text = await (await ask('/place/c-place', some(7))).text();
+  assert.match(text, /<div class="gallery of-5">/);
+  assert.equal(seen(text), 5);
+  assert.match(text, /<a class="all-photos" href="\/place\/c-place\/photos">Show all 7 photos<\/a>\s*<figcaption><a href="https:\/\/p.example\/5">/);
+  assert.equal(text.match(/<template id="more-photos">(.*?)<\/template>/s)[1].match(/<figure>/g).length, 2); // for the large photos
+  const every = await (await ask('/place/c-place/photos', some(7))).text();
+  assert.match(every, /<div class="gallery of-many">/);
+  assert.equal(seen(every), 7);
+  assert.doesNotMatch(every, /all-photos|<template/);
+  assert.match(every, /<link rel="canonical" href="https:\/\/openheritage.uk\/place\/c-place\/photos"/);
+  assert.match(every, /"@type":"ImageGallery"/);
+  assert.match(await (await ask('/sitemap-pages.xml', some(7))).text(), /place\/c-place\/photos</);
+  assert.equal((await ask('/place/c-place/photos.json', some(7))).headers.get('location'), '/place/c-place.json');
+  forget();
+  assert.doesNotMatch(await (await ask('/place/c-place', some(5))).text(), /all-photos|<template/);
+  assert.doesNotMatch(await (await ask('/sitemap-pages.xml', some(5))).text(), /\/photos</);
+  assert.equal((await ask('/place/c-place/photos', some(5))).headers.get('location'), '/place/c-place');
+  assert.equal((await ask('/place/x-place/photos', some(5))).status, 404);
+  const modelled = await ask('/place/a-place/photos', { ...listed, 'place/a-place/latest.json': all });
+  assert.equal(modelled.headers.get('location'), '/place/a-place/sources');
+  forget();
+});
+
 test('a place with no model shows its videos, which load nothing but a picture until they are played', async () => {
   const video = { id: 'commons-1', title: 'A mill', creator: 'Sam & Jo', year: 2020, license: 'CC-BY-3.0', url: 'https://p.example/', width: 1920, height: 1080, seconds: 65, stills: 2 };
   const files = { ...listed, 'videos.json': { 'c-place': [video] } };
@@ -803,8 +831,30 @@ const person = (rank, name, places, changes, more = {}) => ({
 });
 const people = {
   contributors: [
-    person(1, 'someone', ['a', 'b', 'c', 'd', 'e', 'f'], 1200, { picture: 'https://files.example/someone.webp' }),
+    person(1, 'someone', ['a', 'b', 'c', 'd', 'e', 'f'], 1200, {
+      picture: 'https://files.example/someone.webp',
+      models: [{ model: 'Claude Opus', version: '5.6', changes: 3 }],
+      by_hand: 1,
+      tokens: 29730000,
+      changes_with_tokens: 1,
+    }),
     person(2, 'other', [], 1),
+  ],
+  agents: [
+    {
+      agent: 'Claude Code',
+      people: 1,
+      changes: 3,
+      changes_with_several_models: 1,
+      changes_with_models: 3,
+      tokens: 29730000,
+      changes_with_tokens: 1,
+      models: [
+        { model: 'Claude Opus', version: '5.6', changes: 3, places_added: [{ id: 'a', name: 'The <a>' }] },
+        { model: 'My <Model>', changes: 1, places_added: [] },
+      ],
+    },
+    { by_hand: true, people: 1, changes: 1 },
   ],
 };
 
@@ -818,11 +868,26 @@ test('the contributors are listed with their places and changes', async () => {
   );
   assert.match(
     text,
-    /<a href="\/place\/d" data-no-prefetch>The &#60;d&#62;<\/a> and 2 more<\/p>[^]*>6<\/td>\n<td class="num">1,200</,
+    /<a href="\/place\/d" data-no-prefetch>The &#60;d&#62;<\/a> and 2 more<\/p>[^]*<img class="mark" src="\/img\/agents\/claude\.svg"[^>]*><span>Claude Opus 5\.6<\/span><\/span><p class="muted">in 3 changes<\/p><\/td>\n<td class="num">6<\/td>\n<td class="num">1,200</,
   );
-  assert.match(text, />other<\/a><\/b><\/div><\/div><\/td>\n<td class="num">0<\/td>\n<td class="num">1</);
+  assert.match(text, />other<\/a><\/b><\/div><\/div><\/td>\n<td class="wide"><span class="muted">Not known<\/span><\/td>\n<td class="num">0<\/td>\n<td class="num">1</);
+  assert.match(text, /<td class="num wide">29\.7 million<p class="muted">in 1 change<\/p>/);
+  assert.match(text, /<a href="\/contributors\/agents">/);
+  const { agents: _, ...before } = people;
+  const without = { ...listed, 'contributors.json': before }; // as it was published until the agents were added
+  assert.doesNotMatch(await (await ask('/contributors', without)).text(), /contributors\/agents/);
+  assert.equal((await ask('/contributors/agents', without)).status, 404);
   assert.match((await ask('/contributors.json', files)).headers.get('link'), /schema\/contributors\.json/);
   assert.equal((await ask('/contributors', listed)).status, 404); // until it has been published
+});
+
+test('the agents are listed with their models, and changes made by hand', async () => {
+  const text = await (await ask('/contributors/agents', { ...listed, 'contributors.json': people })).text();
+  assert.match(text, /claude-code\.svg[^]*<h2>Claude Code<\/h2><p class="muted">3 changes · 1 person · 29\.7 million tokens in 1 change<\/p>/);
+  assert.match(text, /<b>Claude Opus 5\.6<\/b><p class="muted"><a href="\/place\/a" data-no-prefetch>The &#60;a&#62;<\/a><\/p>/);
+  assert.match(text, /agents\/other\.svg"[^>]*><div><b>My &#60;Model&#62;<\/b><\/div>/);
+  assert.match(text, /by-hand\.svg[^]*<h2>By hand<\/h2><p class="muted">1 change · 1 person<\/p>/);
+  assert.match(text, /<dd>3 of 1,201<\/dd>/);
 });
 
 test('the sitemaps list every page once, at the address it says is its own', async () => {
@@ -846,6 +911,7 @@ test('the sitemaps list every page once, at the address it says is its own', asy
     '/',
     '/contribute',
     '/contributors',
+    '/contributors/agents',
     '/data',
     '/nation/england',
     '/nation/northern-ireland',

@@ -239,6 +239,10 @@ export const placePage = (all, place, trail) => {
   return inHead({ '@graph': [words, about] });
 };
 
+// The page with every photo of a place.
+export const photosPage = ({ path, name, description, trail, place }) =>
+  inHead(page('ImageGallery', path, name, description, trail, { about: named(place), image: images(place) }));
+
 // A page that is a list. `items` are the names and paths of what this page of it shows, `total` is how many there are on all of its
 // pages, and `before` how many are on those before it. `of` is the kind and the nation, county or organisation that the page is about.
 export function listPage({ path, name, description, trail, items, total = items.length, before = 0, of: [kind, it] = [] }) {

@@ -57,7 +57,7 @@ What an entry says is kept from then on, so editing a merged pull request change
 
 ## Photographs of places with no model yet
 
-The page of a place that has no model shows its photographs, up to five for nearly all of them. Where there is much to see it can have up to 60. Rows are full if there are 5, 9, 13 and so on. Lists show the first one small beside the place, or the picture of its model once it has one. [data/photos.csv](../data/photos.csv) lists them, best first, with who to credit. The pictures are too big for git, so they are left on GitHub in a commit that no branch has, which the list names, and publishing takes from there any that it hasn't sent yet. It never asks Wikimedia for them.
+The page of a place that has no model shows the first five of its photographs. Nearly all have no more than that. Where there is much to see it can have up to 60, and then a button leads to all of them at `/place/<slug>/photos`. Make the first five as different from each other as you can. Rows there are full if there are 5, 9, 13 and so on. Lists show the first one small beside the place, or the picture of its model once it has one. [data/photos.csv](../data/photos.csv) lists them, best first, with who to credit. The pictures are too big for git, so they are left on GitHub in a commit that no branch has, which the list names, and publishing takes from there any that it hasn't sent yet. It never asks Wikimedia for them.
 
 To add some:
 
@@ -101,6 +101,7 @@ Sending needs `pip install cryptography` and a key, in `~/.config/openheritage-p
 
 - **A place** counts for whoever sent the pull request that added its `place.json`.
 - **A change** is any pull request that was merged into `main`, also one that is only about the site. Commits without one don't count.
+- **The models, the agents and the tokens** are what the pull requests say under "Built using", as for [the history of a place](#the-history-of-each-place), or what `data/history.json` says instead. Those that say nothing aren't guessed at, so both pages say how many changes a number is from if it isn't from all of them. For pull requests from before they began to say it, `people` in `data/history.json` can have one total for somebody. It is used in place of what those pull requests say about tokens. Someone's most used model is the one in most of their changes. `openheritage.uk/contributors/agents` is made from the same file.
 - **Bots** are left out, and so are the accounts in `AGENTS`, which GitHub counts as people.
 
 It uses only names and pictures that GitHub shows everyone. The pictures are copied to `contributor/` on files.openheritage.uk, so that GitHub isn't told who looks at the page.

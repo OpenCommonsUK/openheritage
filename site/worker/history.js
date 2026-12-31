@@ -1,4 +1,5 @@
 // /place/<slug>/history: every change to the model of a place, newest first. pipeline/history.py makes the data.
+import { tokens as count } from './contributors.js';
 import { about, breadcrumb, escaped, jsonLink, layout, link } from './layout.js';
 
 const long = (date) =>
@@ -8,9 +9,6 @@ const picture = ({ title, url, width, height }) =>
   `<figure><a href="${escaped(url)}"><img src="${escaped(url)}" width="${width}" height="${height}" alt="3D model: ${escaped(title)}" loading="lazy" decoding="async" /></a><figcaption>${escaped(title)}</figcaption></figure>`;
 
 const and = (names) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
-
-const count = (tokens) =>
-  tokens < 1e6 ? tokens.toLocaleString('en-GB') : `${(tokens / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million`;
 
 // "Built using Claude Opus 5.6 in Claude Code, with 1.6 million tokens"
 const built = ({ agent, models = [], tokens, by_hand }) => {

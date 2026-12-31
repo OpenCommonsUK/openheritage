@@ -131,7 +131,7 @@ const ADDRESSES = [
     ['scans.glb', 'getScans', '3D scans of buildings by other people, each under its own licence', null, GLB],
   ].map(([name, ...rest]) => [ONE_PLACE, `/place/{place}/${name}`, ...rest, MODELLED]),
   [ABOUT, '/sources.json', 'listSources', 'Where the lists came from', 'sources', JSON_TYPE],
-  [ABOUT, '/contributors.json', 'listContributors', 'Who has added places or changed the site', 'contributors', JSON_TYPE],
+  [ABOUT, '/contributors.json', 'listContributors', 'Who has added places or changed the site, and the AI agents and models that they used', 'contributors', JSON_TYPE],
 ];
 
 const capital = (word) => word[0].toUpperCase() + word.slice(1);
