@@ -144,6 +144,7 @@ def main():
     what = given.add_mutually_exclusive_group(required=True)
     what.add_argument("--send", nargs=2, metavar=("FOLDER", "TABLE"), help="send <folder>/<id> for each line, which needs a key")
     what.add_argument("--publish", metavar="COMMIT", help="list the photographs in this commit. GitHub does this")
+    what.add_argument("--aerial", metavar="FOLDER", help="send <folder>/<place>.tif for each line of data/aerial.csv, which needs a key")
 
     commands.add_parser("nation", help="paint the picture of the whole country that is under every place on the map")
 
@@ -542,7 +543,9 @@ def run_for_agents(options):
     from .shapes import Problem
 
     try:
-        if options.publish:
+        if options.aerial:
+            print(f"{for_agents.send_aerial(Path(options.aerial))} photographs from straight above are at the public address")
+        elif options.publish:
             print(f"{for_agents.publish(Bucket(), options.publish, HOUR, BRIEFLY)} photographs are listed at the public address")
         else:
             folder, table = map(Path, options.send)

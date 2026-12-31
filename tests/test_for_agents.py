@@ -97,3 +97,21 @@ def test_all_that_are_there_are_counted_once(leave):
 def test_a_commit_has_a_whole_name(leave):
     with pytest.raises(Problem):
         for_agents.publish(Bucket(), "--upload-pack=x", "", "")
+
+
+def test_a_photograph_from_straight_above_is_the_size_that_its_line_says(tmp_path, monkeypatch):
+    monkeypatch.setattr(for_agents, "AERIAL", tmp_path / "aerial.csv")
+    monkeypatch.setattr(for_agents, "_signer", lambda: None)
+    sent = []
+    monkeypatch.setattr(for_agents, "_put", lambda *given: sent.append((given[0], given[3])))
+    (tmp_path / "aerial.csv").write_text("place,resolution,across\nclumber-park,0.2,400\n", encoding="utf-8")
+    Image.new("RGB", (2000, 2000)).save(tmp_path / "clumber-park.tif")
+    assert for_agents.send_aerial(tmp_path) == 1
+    assert sent == [("/place/clumber-park/aerial.tif", "image/tiff")]
+    Image.new("RGB", (1000, 1000)).save(tmp_path / "clumber-park.tif")
+    with pytest.raises(Problem, match="1000 pixels across"):
+        for_agents.send_aerial(tmp_path)
+    (tmp_path / "clumber-park.tif").unlink()
+    with pytest.raises(Problem, match="There is no"):
+        for_agents.send_aerial(tmp_path)
+    assert len(sent) == 1

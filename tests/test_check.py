@@ -8,10 +8,10 @@ import shutil
 import pytest
 
 from pipeline import schema
-from pipeline.check import Report, check_place, check_place_links, check_place_names, check_video_tags
+from pipeline.check import Report, check_aerial, check_place, check_place_links, check_place_names, check_video_tags
 from pipeline.downloads import _building
 from pipeline.page import make_page
-from pipeline.place import PLACES, Place, full_source, place_list
+from pipeline.place import DATA, PLACES, Place, full_source, place_list
 from pipeline.scene import Scene
 from pipeline.tidy import data_files, tidy_text
 from pipeline.upgrade import newest
@@ -358,3 +358,14 @@ def test_a_drawn_building_replaces_its_surveyed_parts(folder):
 
     assert left("w1") == (["w3"], 2)
     assert left("w2") == (["w1", "w3"], 2)
+
+
+def test_a_photograph_from_straight_above_is_of_a_place_that_we_have(tmp_path, monkeypatch):
+    line = "2012-09-03,,0.1,490000,511000,400,,OGL-UK-3.0,© Environment Agency"
+    monkeypatch.setattr("pipeline.check.AERIAL", tmp_path / "aerial.csv")
+    package = json.loads((DATA / "datapackage.json").read_text(encoding="utf-8"))
+    names = [field["name"] for resource in package["resources"] if resource["name"] == "aerial" for field in resource["schema"]["fields"]]
+    (tmp_path / "aerial.csv").write_text(f"{','.join(names)}\nclumber-park,{line}\nnowhere-at-all,{line}\n", encoding="utf-8")
+    report = Report()
+    check_aerial(package, report)
+    assert len(report.problems) == 1 and "'nowhere-at-all' isn't in the list of places" in report.problems[0]
