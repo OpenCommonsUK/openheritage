@@ -158,6 +158,22 @@
       "type": "number",
       "description": "How high to draw the rivers and docks that are tidal=yes on OpenStreetMap, in metres from the same zero as the laser survey. Leave it out to draw them where the survey found them."
     },
+    "felled": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Outlines of woods that a storm blew down or somebody felled after the laser survey. No tree is drawn there, and the ground has the colour of open land instead of a woodland floor.",
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "description": "The longitude and latitude of its corners, in order. The last one is joined to the first.",
+        "items": {
+          "type": "array",
+          "prefixItems": [{"type": "number", "minimum": -180, "maximum": 180}, {"type": "number", "minimum": -90, "maximum": 90}],
+          "items": false,
+          "minItems": 2
+        }
+      }
+    },
     "no_tree": {
       "type": "array",
       "items": {

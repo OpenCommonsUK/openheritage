@@ -10,10 +10,11 @@ import zipfile
 
 import numpy as np
 from scipy import ndimage
+from shapely.geometry import Polygon
 
 from ..geo import IRISH
 from ..shapes import Problem
-from .grids import cells, filled, grown, mosaic, shape_of
+from .grids import burn, cells, filled, grown, mosaic, shape_of
 
 COARSE, FINE = 1, 0.5  # metres to a cell
 GROUND_RETURN = 2  # the class that surveys give to points on the ground
@@ -42,6 +43,7 @@ def run(job):
     canopy = surface - ground
     if any((folder / "canopy").glob("*.tif")):  # the canopy model finds more of the bare crowns than the surface does
         canopy = np.maximum(canopy, np.nan_to_num(_grid(folder / "canopy", job.extent, COARSE)))
+    canopy = without_felled(canopy, job, job.extent, COARSE)
     years = job.settings.get("laser", {}).get("flights") or sorted(
         each.name.removeprefix("points-") for each in folder.glob("points-*")
     )
@@ -60,8 +62,14 @@ def _core(job, folder, years, ground, surface):
     ground, surface = in_the_core(folder, job.extent, box, ground, surface)
     flights = [_points(_files(folder, year), box, FINE) for year in years]
     brightness, flight = joined(flights, ground.shape, FINE)
-    canopy = np.nan_to_num(surface - ground).clip(0, 45)
+    canopy = without_felled(np.nan_to_num(surface - ground).clip(0, 45), job, box, FINE)
     np.savez(job.work / "laser-core.npz", ground=ground, canopy=canopy, brightness=_soft(brightness), flight=flight)
+
+
+def without_felled(canopy, job, box, size):
+    """The heights above the ground with no trees where `felled` says that they have gone since the survey."""
+    outlines = [Polygon(job.grid.to_grid(outline)) for outline in job.settings.get("felled", [])]
+    return np.where(burn(outlines, box, size), 0, canopy) if outlines else canopy
 
 
 def in_the_core(folder, extent, box, ground, surface):
