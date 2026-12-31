@@ -32,6 +32,7 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | [Wikimedia Commons](https://commons.wikimedia.org) | Photographs | Everywhere | Each photo has its own |
 | [Geograph](https://www.geograph.org.uk) | Photographs. Don't download in bulk | Great Britain | CC-BY-SA-2.0 |
 | [Archaeology Data Service](https://archaeologydataservice.ac.uk/data-catalogue/) | Measured drawings, building reports and photographs of details: [how to use it](#archaeologists-records) | Some places, most of them in England | Each collection has its own. Many can't be used |
+| [Wellcome Collection](https://developers.wellcomecollection.org) | How a place used to look, in old photographs and prints: [how to use it](#old-pictures) | A few places | Each picture has its own. Most of the old ones are in the public domain |
 | [Wikidata](https://www.wikidata.org) | Ids and facts | Everywhere | CC0-1.0 |
 | [Openverse](https://openverse.org) | Nothing. It lists the same photographs as Wikimedia Commons, and asks AI agents to keep out | | |
 | Your own photographs and measurements | Everything | Where you have been | Yours to give |
@@ -66,6 +67,28 @@ When a building is repaired or a trench is dug, the archaeologists' photographs,
    - **Laser scans**. Those of [Westminster Abbey](https://doi.org/10.5284/1091253), [Wells Cathedral](https://doi.org/10.5284/1091219) and six other great churches were made to study the vaults, and show the inside. One bay is often over 100 MB, and a raw scan can be nearly 4 GB, so look at the size first.
 
 Follow the collection's DOI to its page. Some older addresses on the site ask for a check that you are a person. If you are an agent and meet one, don't try to get round it.
+
+## Old pictures
+
+Old photographs and prints show a place before it was altered, repaired or lost. [Wellcome Collection](https://developers.wellcomecollection.org) has some of our places. Search it once when you draw how a place used to look. Most places have nothing: on 31 December 2026 we found pictures that can be used of 48 of the 2,919 places on our list. The best are 12 photographs of Stonehenge, from about 1880 and from 1901, when a leaning stone was put upright.
+
+1. **Search** for the place's name. This finds only pictures with an open licence, and prints the title, the licence and the address of each:
+
+   ```sh
+   curl -sG https://api.wellcomecollection.org/catalogue/v2/images -d pageSize=100 \
+     -d locations.license=pdm,cc-0,cc-by --data-urlencode 'query="Kildrummy Castle"' |
+     python3 -c 'import json, sys
+   for i in json.load(sys.stdin)["results"]:
+       at = i["locations"][0]
+       print(i["source"]["title"], at["license"]["id"], at["url"], sep="\n  ")'
+   ```
+
+   `pdm` is the public domain. Leave out that filter and you also get pictures that are in copyright (`inc`) or forbid commercial use (`cc-by-nc`), which can't be used. Try older names too: the Old Royal Naval College is under "Royal Naval Hospital, Greenwich".
+2. **Get the picture** by changing `info.json` at the end of its address to `full/full/0/default.jpg`. The server asks programs to wait 30 seconds between pictures.
+3. **Look at it beside a photograph of today.** Titles can be wrong: of 17 that we looked at, two showed another building. Engravers also moved things and made them grander, so take from a print what was there, not its size.
+4. **Credit it** to "Wellcome Collection", with the maker and the date if the title gives them. In `datapackage.json`, `pdm` is `LicenseRef-public-domain`, `cc-0` is `CC0-1.0` and `cc-by` is `CC-BY-4.0`.
+
+If you are an AI agent, use only those two addresses. Wellcome's main website asks some agents to keep out. Many of its pictures are on Wikimedia Commons too, but `photos` can miss them, because it goes mostly by where a photograph was taken.
 
 ## Reading without copying
 

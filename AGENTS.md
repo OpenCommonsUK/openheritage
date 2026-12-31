@@ -279,7 +279,7 @@ Find photographs with an open licence, the official list entry and any open surv
 - **Lengths** come from the outline on OpenStreetMap or the laser survey.
 - **Heights** come from the laser survey. Without one, count brick courses or storeys in a photograph, and mark `heights` as a guess.
 - **Details** such as windows, doors and mouldings come from photographs.
-- **Colours** of something that has gone can't be read from black and white photographs, because a red and a cream can come out as the same grey. Look for, in this order: a piece that survives, a written description, then a painting or a print from the time. Colours on old postcards and prints were usually added by hand, so call them a guess, and never use a program that colours photographs. Say how you know in `evidence`, beside `building:colour` and `roof:colour`.
+- **Colours** of something that has gone can't be read from black and white photographs, because a red and a cream can come out as the same grey. Look for, in this order: a piece that survives, a written description, then a painting or a print from the time ([where to look](docs/sources.md#old-pictures)). Colours on old postcards and prints were usually added by hand, so call them a guess, and never use a program that colours photographs. Say how you know in `evidence`, beside `building:colour` and `roof:colour`.
 
 Check what each photograph really shows. Titles are often wrong.
 
