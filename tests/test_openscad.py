@@ -108,7 +108,9 @@ def test_every_module_draws_something_solid(tmp_path, name):
 def test_the_example_in_the_guide_works(tmp_path):
     example = re.search(r"```openscad\n(.*?)```", OPENSCAD, re.DOTALL)[1]
     shapes = drawn(tmp_path, example.removeprefix(HEAD), ["lodge"])
-    assert {"brick", "slate", "white-paint", "window-glass", "door", "ashlar", "lead", "shadow", "clay-pot"} == set(shapes.materials)
+    assert {"brick", "slate", "white-paint", "window-glass", "door", "ashlar", "lead", "shadow", "clay-pot"} == set(
+        shapes.materials
+    )
 
 
 def test_a_window_picture_fits_its_window(tmp_path):
@@ -128,11 +130,11 @@ WALL = 'material("brick") box([-3, 0, -1], [3, 1, 5]);'
 @pytest.mark.parametrize(
     "window",
     [
-        "sash_window(1.1, 1.8, sides = \"brick\")",
-        "casement_window(1.2, 1.2, sides = \"brick\")",
+        'sash_window(1.1, 1.8, sides = "brick")',
+        'casement_window(1.2, 1.2, sides = "brick")',
         "mullioned_window(1.5, 1.4)",
         "tracery_window(2.4, 4.2)",
-        "round_window(1, sides = \"brick\")",
+        'round_window(1, sides = "brick")',
     ],
 )
 def test_a_window_is_set_back_in_a_hole_or_sits_on_the_wall(tmp_path, window):
@@ -174,7 +176,7 @@ def test_draws_only_the_parts_that_are_wanted(tmp_path):
         ('material("stone") box([1, 1, 1], [0, 0, 0]);', "the second corner must be larger"),
         ('material("stone") slab(1) arch("ogee", 1, 2);', '"ogee" isn\'t a kind of arch'),
         ('material("stone") arch("round", 2, 0.5);', "has no room for its curve"),
-        ('sash_window(1, 2, fan = 3);', 'can only have a `fan` in a "round" head'),
+        ("sash_window(1, 2, fan = 3);", 'can only have a `fan` in a "round" head'),
         ('openings() { material("brick") box([-2, 0, 0], [2, 1, 4]); sash_window(1, 2); }', "needs `sides`"),
         ('tracery_window(2, 4, style = "rococo");', '"rococo" isn\'t a style of tracery'),
         ('column(3, 0.2, "tuscan");', '"tuscan" isn\'t an order'),
@@ -423,3 +425,19 @@ def test_two_materials_in_one_flat_wall_keep_their_pattern(tmp_path):
     of = np.array(shapes.materials)
     assert size[front & (of == "brick")].sum() == pytest.approx(7)
     assert size[front & (of == "stone")].sum() == pytest.approx(29)
+
+
+def test_it_never_waits_for_node_to_close(monkeypatch, tmp_path):
+    """Node waits for its other thread as it closes, and once in thousands of times the two wait for each other for ever."""
+    monkeypatch.setattr(scad, "DRAWN", tmp_path)
+    run, ended = scad.subprocess.run, []
+
+    def watched(command, **options):
+        done = run(command, **options)
+        ended.append(done.returncode)
+        return done
+
+    scad.node()
+    monkeypatch.setattr(scad.subprocess, "run", watched)
+    assert scad._run({"/a.scad": "cube(1);"}, "/a.scad")[0]
+    assert ended == [-9]  # stopped, not closed

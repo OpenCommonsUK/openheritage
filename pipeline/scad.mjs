@@ -26,4 +26,5 @@ try {
 }
 const answer = Buffer.from(JSON.stringify({ mesh, says: says.slice(0, 5000) }))
 for (let at = 0; at < answer.length; ) at += writeSync(1, answer, at)
-process.exit(0)
+// Not process.exit(), which waits for V8's other thread. That can be waiting for this one, and then neither ever ends
+process.kill(process.pid, 'SIGKILL')
