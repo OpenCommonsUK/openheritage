@@ -578,6 +578,7 @@ A square bar between two points in the air, each [x, y, z].
 | `sage-paint` | Boards painted in a pale grey green, for doors and gates |
 | `sarsen` | Pale grey sandstone in rough blocks, patched with dark lichen, such as the great stones of Stonehenge |
 | `sash-window` | White sash window. Stretched once over the opening |
+| `sea-turf` | Thin olive and straw-coloured grass on a rock in the sea, dried by the salt |
 | `setts` | Dark grey stone setts, as in a Scottish street |
 | `shadow` | Near black, for the inside of dark openings |
 | `short-grass` | Grass that is grazed or mown, for a mound in a field |
