@@ -30,6 +30,7 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | [Cadw](https://cadw.gov.wales) and [Historic Environment Scotland](https://portal.historicenvironment.scot) records | Dates and list numbers | Wales and Scotland | OGL-UK-3.0 for the open data |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Photographs | Everywhere | Each photo has its own |
 | [Geograph](https://www.geograph.org.uk) | Photographs. Don't download in bulk | Great Britain | CC-BY-SA-2.0 |
+| [Archaeology Data Service](https://archaeologydataservice.ac.uk/data-catalogue/) | Measured drawings, building reports and photographs of details: [how to use it](#archaeologists-records) | Some places, most of them in England | Each collection has its own. Many can't be used |
 | [Wikidata](https://www.wikidata.org) | Ids and facts | Everywhere | CC0-1.0 |
 | [Openverse](https://openverse.org) | Nothing. It lists the same photographs as Wikimedia Commons, and asks AI agents to keep out | | |
 | Your own photographs and measurements | Everything | Where you have been | Yours to give |
@@ -44,6 +45,26 @@ Somebody has often measured a place already. Read these for the sizes, dates and
 - **Northern Ireland**: the [Historic Environment Division's records](https://www.communities-ni.gov.uk/topics/historic-environment)
 
 Some websites ask AI agents to keep out, in `robots.txt`. If you are one, do as they ask, and use another source.
+
+## Archaeologists' records
+
+When a building is repaired or a trench is dug, the archaeologists' photographs, drawings and reports often go to the [Archaeology Data Service](https://archaeologydataservice.ac.uk). Look there once for each place, before you draw it. Most places have nothing: on 31 December 2026 we found collections that name 83 of the 2,919 places on our list.
+
+1. **Search** [its catalogue](https://archaeologydataservice.ac.uk/data-catalogue/) for the place's name. If you can't run a web page, ask DataCite, which lists the same collections. This finds those with "Cleeve Abbey" in the title:
+
+   ```sh
+   curl -sG https://api.datacite.org/dois -d prefix=10.5284 -d 'page[size]=50' \
+     --data-urlencode 'query=titles.title:"Cleeve Abbey" AND types.resourceTypeGeneral:Dataset'
+   ```
+
+2. **Read the licence on the collection's own page**, because DataCite's can be wrong. Many newer ones are CC BY 4.0, and some are under the Open Government Licence. Those can be used, with the credit. A collection under the service's own "Terms of Use and Access" is for research and teaching only, and some are "NC". Take no photographs, drawings or scans from those. If the page names no licence, the service's own terms apply.
+3. **Look under Downloads** for:
+   - **Measured drawings**, as `.dwg` or `.dxf`, such as [those of Cleeve Abbey](https://doi.org/10.5284/1138327).
+   - **Reports**, which give dates, materials and what was altered.
+   - **Photographs** of windows, stonework, roofs and rooms. Many show a trench, a repair or scaffolding, so few suit the place's page.
+   - **Laser scans**. Those of [Westminster Abbey](https://doi.org/10.5284/1091253), [Wells Cathedral](https://doi.org/10.5284/1091219) and six other great churches were made to study the vaults, and show the inside. One bay is often over 100 MB, and a raw scan can be nearly 4 GB, so look at the size first.
+
+Follow the collection's DOI to its page. Some older addresses on the site ask for a check that you are a person. If you are an agent and meet one, don't try to get round it.
 
 ## Reading without copying
 
