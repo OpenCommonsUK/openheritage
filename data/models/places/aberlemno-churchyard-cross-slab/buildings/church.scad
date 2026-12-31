@@ -51,7 +51,7 @@ openings() {
   stand([AISLE[1], AISLE_END], [AISLE[0], AISLE_END]) translate([3.5, 0, 1.25]) square_window(1.2, 1.2);
   // The low block: a window to the north, and the door to the west
   stand([7, 3], [4, 3]) translate([1.55, 0, 1.75]) square_window(0.75, 1.4, 1);
-  stand([4, 3], [4, 0]) translate([2.4, 0, 0.1]) door(0.95, 2.1, "dark-red-paint");
+  stand([4, 3], [4, 0]) translate([2.4, 0, 0.1]) door(0.95, 2.1, "black-boards");
   // The vestry's door
   stand([11, 7.1], [11, 4]) translate([2.45, 0, 0.2]) door(0.9, 2.05, "black-boards");
   // Its window
