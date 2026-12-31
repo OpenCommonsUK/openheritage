@@ -10,11 +10,11 @@ The counts are from 31 December 2026, at the pin of each place in [our list](../
 | --- | --- | --- | --- | --- |
 | [England](#england) | Nearly all of it, 2017 to 2023 | 1 m | Yes | All 1,756, except about 3 |
 | [Wales](#wales) | All of it, 2020 to 2023 | 1 m | No | 290 of 292 |
-| [Scotland](#scotland) | Parts of it, 2011 to 2026 | 25 cm to 1 m | Mostly | 420 of 561, 22 of them only in surveys that `fetch` doesn't read |
-| [Northern Ireland](#northern-ireland) | The coast, and some valleys and towns, 2004 to 2021 | 12.5 cm to 1 m | Some | 93 of 242, and up to 33 more in surveys that `fetch` doesn't read |
+| [Scotland](#scotland) | Parts of it, 2011 to 2026 | 25 cm to 1 m | Mostly | 420 of 561 |
+| [Northern Ireland](#northern-ireland) | The coast, and some valleys and towns, 2004 to 2021 | 12.5 cm to 1 m | Some | 125 of 242 |
 | [Isle of Man, Jersey and Guernsey](#isle-of-man-jersey-and-guernsey) | None that we found | | | None of 68 |
 
-In England and Wales the count is of places inside a tile, and a tile can have gaps. Elsewhere it is of heights that were read, except for some of the 33.
+In England and Wales the count is of places inside a tile, and a tile can have gaps. Elsewhere it is of heights that were read.
 
 ## Words
 
@@ -79,9 +79,9 @@ Many surveys, all in one public store, and none of them covers the whole country
 | `outer-hebrides/2019` | 2019 | Parts of the Outer Hebrides | Open |
 | `phase-1`, `phase-3` to `phase-6` | From 2011 | River valleys, towns and much of the Central Belt and the south | Open |
 | `phase-2` | 2012 to 2014 | 66 more areas | Heights are open. **The points forbid commercial use** |
-| `hes/hes-2016` | 2016 | Kilmartin Glen, Iona, Inchmahome, Inchcolm, Holyrood Park and small islands | Open. `fetch` doesn't read it |
-| `hes/hes-2017` | 2017 | Lochleven, Kilchurn, Craigmillar, Hermitage, Dunstaffnage and Inverlochy castles, and Bonawe | Open. `fetch` doesn't read it |
-| `hes/hes-2017sp3` | 2017 | Skara Brae, Brodgar, Maeshowe and others in Orkney | Open. `fetch` doesn't read it |
+| `hes/hes-2016` | 2016 | Kilmartin Glen, Iona, Inchmahome, Inchcolm, Holyrood Park and small islands | Open |
+| `hes/hes-2017` | 2017 | Lochleven, Kilchurn, Craigmillar, Hermitage, Dunstaffnage and Inverlochy castles, and Bonawe | Open |
+| `hes/hes-2017sp3` | 2017 | Skara Brae, Brodgar, Maeshowe and others in Orkney | Open |
 | `hes/hes_2010`, `hes/hes-2010s10`, `hes/hes-2016-2017`, `hes/luing` | 2010 to 2020 | Stirling, Edinburgh, St Kilda, the Antonine Wall, Luing and others | **Forbids commercial use**, so it can't be used here |
 
 "Open" is the Open Government Licence. The licences are from the portal's [own catalogue](https://api.remotesensing.data.gov.scot/search/collection/scotland-gov/*), which has the credit for each survey too, under `useConstraints`. [scotland.py](../pipeline/landscape/scotland.py) has the credits of those that `fetch` reads.
@@ -95,12 +95,12 @@ There is no survey of the whole country, only these. All are under the Open Gove
 | Survey | What it covers | How to get it | `fetch` |
 | --- | --- | --- | --- |
 | [Coast, 2021](https://opendata-daerani.hub.arcgis.com/maps/a8cc7cc1603443139e41b9c6ef5b67f1) | The whole coast, from low tide to about 200 metres inland, with a photograph from the air | A cloud of points for Esri's viewer. [northern_ireland.py](../pipeline/landscape/northern_ireland.py) reads it | Reads it if `laser` in `place.json` is `{"survey": 2021}` |
-| [River valleys and towns, 2004 to 2014](https://www.data.gov.uk/search?q=osni+lidar) | About 70 areas, such as Armagh, Derry, Downpatrick and Enniskillen. Many have the ground only | One zip for each area, up to 2.8 GB. [rivers.py](../pipeline/landscape/rivers.py) lists most, and reads one tile without the rest | Reads most |
-| [Belfast, 2006](https://www.data.gov.uk/dataset/lidar-belfast-city-2006) | The city, every 50 cm | Four zips. Give the credit to Cyient Europe Ltd that its note asks for | No |
-| [Lough Neagh, 2017](https://www.data.gov.uk/dataset/lidar-lough-neagh-environs-2017) | The land round the lough, every metre, with points | Zips by quarter | No |
-| Historic Environment Division, [2008](https://www.data.gov.uk/dataset/historic-environment-division-lidar-2008), [2009](https://www.data.gov.uk/dataset/historic-environment-division-lidar-2009), [2012](https://www.data.gov.uk/dataset/historic-environment-division-lidar), [2013](https://www.data.gov.uk/dataset/historic-environment-division-lidar-2013) and [2014](https://www.data.gov.uk/dataset/historic-environment-division-lidar-20141) | 39 ancient sites, mostly every 12.5 or 20 cm, such as Navan Fort, Dunluce, Devenish, Inch Abbey, Dundrum, Grey Abbey, Scrabo and Mount Stewart | One zip for each site | No |
+| [River valleys and towns, 2004 to 2014](https://www.data.gov.uk/search?q=osni+lidar) | About 70 areas, such as Armagh, Derry, Downpatrick and Enniskillen. Many have the ground only | One zip for each area, up to 2.8 GB. [rivers.py](../pipeline/landscape/rivers.py) lists them, with the three below, and reads one tile without the rest | Yes |
+| [Belfast, 2006](https://www.data.gov.uk/dataset/lidar-belfast-city-2006) | The city, every 50 cm | Four zips. Give the credit to Cyient Europe Ltd that its note asks for | Yes |
+| [Lough Neagh, 2017](https://www.data.gov.uk/dataset/lidar-lough-neagh-environs-2017) | The land round the lough, every metre, with points | Zips by quarter | Its heights, not its points |
+| Historic Environment Division, [2008](https://www.data.gov.uk/dataset/historic-environment-division-lidar-2008), [2009](https://www.data.gov.uk/dataset/historic-environment-division-lidar-2009), [2012](https://www.data.gov.uk/dataset/historic-environment-division-lidar), [2013](https://www.data.gov.uk/dataset/historic-environment-division-lidar-2013) and [2014](https://www.data.gov.uk/dataset/historic-environment-division-lidar-20141) | 39 ancient sites, mostly every 12.5 or 20 cm, such as Navan Fort, Dunluce, Devenish, Inch Abbey, Dundrum, Grey Abbey, Scrabo and Mount Stewart | One zip for each site | Yes |
 
-**Gaps**: most of the country away from the coast and the rivers, such as the tops of the Mournes. The only open heights there are Land & Property Services', [every 10 metres](https://www.data.gov.uk/search?q=osni+10m+dtm), which show no buildings. In the river surveys, some tiles of Ballyclare, which has Antrim and Templepatrick in it, are cut short, so expect errors there.
+**Gaps**: most of the country away from the coast and the rivers, such as the tops of the Mournes. The only open heights there are Land & Property Services', [every 10 metres](https://www.data.gov.uk/search?q=osni+10m+dtm), which show no buildings. In the survey of Ballyclare, which has Antrim and Templepatrick in it, 87 of the 112 files of the surface are cut short, so for most of it there is only the ground. Castle Balfour and the Grange standing stones are inside the outline of a survey, but it is empty there.
 
 ## Isle of Man, Jersey and Guernsey
 

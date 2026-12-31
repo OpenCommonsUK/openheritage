@@ -92,7 +92,8 @@ def credit(job):
         name = SURVEYS[country]
         if country == "Northern Ireland" and "laser" in job.settings:
             name = "northern-ireland-coastal-survey"
-        used[name] = SHAPES
+        # A country whose surveys have several owners says which of them each is from
+        used |= dict.fromkeys([survey.get("source", name) for survey in surveys] or [name], SHAPES)
         if country == "Scotland":  # each survey there has owners of its own
             credits_[name] = ". ".join(dict.fromkeys(survey["credit"] for survey in surveys))
     if sum(survey["share"] for survey in surveys) < 0.995 and country != "England":
