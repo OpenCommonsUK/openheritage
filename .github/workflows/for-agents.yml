@@ -1,6 +1,6 @@
 name: Photographs for agents
 
-# Copies photographs that were left in a commit to files.openheritage.uk, beside those that pages show. docs/publishing.md explains it.
+# Lists photographs that were sent to files.openheritage.uk, with the credits that were left in a commit. docs/publishing.md explains it.
 
 on:
   workflow_dispatch:
@@ -17,7 +17,7 @@ concurrency: # two at once could each write a place's table without the other's 
   queue: max
 
 jobs:
-  copy:
+  list:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -32,7 +32,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-publish.txt
-      - name: Copy them
+      - name: List them
         env:
           COMMIT: ${{ inputs.commit }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

@@ -28,7 +28,7 @@ HELP = """commands:
   areas     measure places in the list: the main building on OpenStreetMap, and the official boundary
   list-photos  leave the photographs of places with no model yet, which data/photos.csv lists, for publishing
   list-videos  leave the videos of places with no model yet, which data/videos.csv lists, for publishing, without sound
-  for-agents   leave photographs for whoever draws a place on GitHub, or copy those in a commit to the public address
+  for-agents   send photographs for whoever draws a place, or list those that a commit has the credits of
   landscape make a place's ground, trees and photographs into build/, from laser surveys and satellite pictures
   nation    paint the picture of the whole country that is under every place on the map
   map       show a place on the map, on this computer
@@ -142,8 +142,8 @@ def main():
 
     given = commands.add_parser("for-agents", help="photographs for whoever draws a place, which no page shows")
     what = given.add_mutually_exclusive_group(required=True)
-    what.add_argument("--send", nargs=2, metavar=("FOLDER", "TABLE"), help="leave <folder>/<id> on GitHub for each line")
-    what.add_argument("--publish", metavar="COMMIT", help="copy what was left in this commit. GitHub does this")
+    what.add_argument("--send", nargs=2, metavar=("FOLDER", "TABLE"), help="send <folder>/<id> for each line, which needs a key")
+    what.add_argument("--publish", metavar="COMMIT", help="list the photographs in this commit. GitHub does this")
 
     commands.add_parser("nation", help="paint the picture of the whole country that is under every place on the map")
 
@@ -543,7 +543,7 @@ def run_for_agents(options):
 
     try:
         if options.publish:
-            print(f"{for_agents.publish(Bucket(), options.publish, HOUR)} new photographs are at the public address")
+            print(f"{for_agents.publish(Bucket(), options.publish, HOUR)} photographs are listed at the public address")
         else:
             folder, table = map(Path, options.send)
             print(for_agents.send(for_agents.pack(folder, table)))

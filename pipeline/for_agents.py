@@ -2,21 +2,28 @@
 
 There are tens of thousands, chosen by a program. They are beside the ones that pages show, at
 files.openheritage.uk/place/<place>/photo/<id>.webp. photos.csv there lists them all, says whose they are, and which ones the
-place's page shows. Git doesn't list them, and pages only show what git lists. Whoever has some leaves them on GitHub in a
-commit that no branch has, as `list-photos` does, together with their lines of that table. The workflow "Photographs for
-agents" copies them from there.
+place's page shows. Git doesn't list them, and pages only show what git lists. Whoever has some sends the pictures straight to those
+addresses, signed with a key that site/worker/upload.js knows, and leaves their lines of that table on GitHub in a commit that
+no branch has. The workflow "Photographs for agents" adds the lines to the table.
 
-What is in such a commit was never in a pull request. So only photographs are taken from it, for places that we have, with a
-licence that we can use, and they never replace a file that is there.
+What is in such a commit was never in a pull request. So lines are only taken for pictures that are there, of places that we
+have, with a licence that we can use.
 """
 
+import base64
 import csv
+import hashlib
 import io
+import os
 import re
 import subprocess
+import time
+import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 from .aside import aside
+from .downloads import SITE
 from .list_photos import LARGEST, PACKED
 from .list_photos import PHOTOS as SHOWN
 from .photos import COLUMNS, FILES, spdx
@@ -25,8 +32,8 @@ from .shapes import Problem
 
 TABLE = "photos.csv"
 LISTED = [*COLUMNS, "shown", "rank", "address"]  # `shown` is yes for those on the place's page. The lowest rank is the best
-MOST = 1_000_000  # bytes in one picture. They have about 120,000
-MESSAGE = "Photographs for agents, to be published [skip ci]"
+KEY = "~/.config/openheritage-photo.key"  # <its name in upload.js>:<the private half, in base64>
+MESSAGE = "Credits of photographs for agents, to be published [skip ci]"
 
 
 def pack(folder, table):
@@ -52,11 +59,49 @@ def pack(folder, table):
 
 
 def send(packed):
-    return aside(packed, MESSAGE)[0]
+    """Put the pictures at their public addresses, then leave their table on GitHub. Returns the commit that has it."""
+    sign = _signer()
+    given = rows(packed[TABLE])
+    with ThreadPoolExecutor(12) as pool:
+        list(pool.map(lambda row: _put(f"/{_name(row)}", packed[f"{row['id']}.webp"].read_bytes(), sign), given))
+    return aside({TABLE: packed[TABLE]}, MESSAGE)[0]
+
+
+def _signer():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+    path = os.path.expanduser(KEY)
+    if not os.path.exists(path):
+        raise Problem(f"Sending photographs needs a key in {KEY}. docs/publishing.md says how to make one")
+    with open(path, encoding="ascii") as file:
+        name, _, secret = file.read().strip().partition(":")
+    key = Ed25519PrivateKey.from_private_bytes(base64.b64decode(secret))
+
+    def sign(path, picture):
+        now = int(time.time())
+        said = f"{path}\n{now}\n{hashlib.sha256(picture).hexdigest()}"
+        return f"Photo {name}:{now}:{base64.b64encode(key.sign(said.encode())).decode()}"
+
+    return sign
+
+
+def _put(path, picture, sign):
+    for wait in (2, 10, 30, None):
+        headers = {"Authorization": sign(path, picture), "User-Agent": "openheritage-pipeline", "Content-Type": "image/webp"}
+        try:
+            with urllib.request.urlopen(urllib.request.Request(SITE + path, picture, headers, method="PUT"), timeout=60):
+                return
+        except urllib.error.HTTPError as error:
+            if wait is None or error.code < 500 and error.code != 429:
+                raise Problem(f"The site wouldn't take {path}: {error.code} {error.read(200).decode(errors='replace')}") from None
+        except OSError as error:
+            if wait is None:
+                raise Problem(f"{path} couldn't be sent: {error}") from None
+        time.sleep(wait)
 
 
 def publish(bucket, commit, cache):
-    """Copy the photographs in a commit to the public address, and list them there. Returns how many were new."""
+    """Add the lines in a commit to the tables at the public address. Returns how many photographs they are."""
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise Problem("That isn't the whole name of a commit")
     _git("fetch", "--quiet", "--depth=1", "origin", commit)
@@ -66,24 +111,16 @@ def publish(bucket, commit, cache):
     places = list(dict.fromkeys(row["place"] for row in given))
     with ThreadPoolExecutor(16) as pool:
         there = {name for names in pool.map(lambda slug: bucket.names(f"place/{slug}/photo/"), places) for name in names}
-    new = [(_name(row), row["id"]) for row in given if _name(row) not in there]
-
-    def copy(each):
-        name, photo = each
-        picture = _git("show", f"{commit}:{photo}.webp")
-        if picture[:4] != b"RIFF" or picture[8:12] != b"WEBP" or len(picture) > MOST:
-            raise Problem(f"{photo} isn't a small WebP picture")
-        bucket.write(name, picture, cache)
-
-    with ThreadPoolExecutor(16) as pool:
-        list(pool.map(copy, new))
+    lacking = [_name(row) for row in given if _name(row) not in there]
+    if lacking:
+        raise Problem(f"{len(lacking)} pictures aren't there, such as {lacking[0]}")
     for slug in places:
         name = f"place/{slug}/photo/{TABLE}"
         before = bucket.picture(name) if name in there else None
         listed = {row["id"]: row for row in csv.DictReader(io.StringIO((before or b"").decode()))}
         listed |= {row["id"]: row for row in given if row["place"] == slug}
         bucket.write(name, _table(slug, listed.values()).encode(), cache)
-    return len(new)
+    return len(given)
 
 
 def _table(slug, listed):

@@ -17,6 +17,7 @@ import { withPlace } from './schema-org.js';
 import { nearest } from './search.js';
 import { cropped, smallMap } from './small-map.js';
 import { listSources, listSourcesData, sources } from './sources.js';
+import { upload } from './upload.js';
 
 // Answers for openheritage.uk. Files in site/public/ are served without this, except for site/public/index.html, which is the 3D map.
 const BAR = 'https://opencommons.uk/shared/bar'; // links to the other OpenCommons sites, which every one of them shows
@@ -64,9 +65,11 @@ export default {
 };
 
 async function respond(request, env) {
+  const url = new URL(request.url);
+  const taken = request.method === 'PUT' && (await upload(request, env, url));
+  if (taken) return taken;
   if (request.method !== 'GET' && request.method !== 'HEAD')
     return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
-  const url = new URL(request.url);
   if (url.pathname.startsWith('/v/')) {
     const kept = keptFile(url);
     return kept ? stored(request, env, kept) : (await siteFile(request, env, url)) || missing(env, url);
