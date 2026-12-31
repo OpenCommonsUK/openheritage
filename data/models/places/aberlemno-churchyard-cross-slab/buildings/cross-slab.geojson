@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cross-slab",
+  "geometry": {"type": "Point", "coordinates": [-2.78137619, 56.68930207]},
+  "properties": {
+    "name": "Aberlemno Churchyard Cross Slab",
+    "group": "Buildings",
+    "osm": "n2375630162",
+    "listing": ["HES SM90003"],
+    "start_date": "0500~/0800~",
+    "ele": 130.55,
+    "description": "A Pictish stone, carved on both sides and as tall as a doorway. The side facing the road has a cross standing out from it, covered in knots and spirals, with beasts wound together on either side. The side facing the church has Pictish symbols at the top, and below them a battle in three rows, with men on horses and men on foot. At the bottom right a man falls, with a bird at his face.",
+    "how": "We found no 3D scan of this stone with an open licence, so the carving is worked out from photographs, two of [the cross](commons-155252893) and two of [the battle](commons-155252900). Each pair was squared up to the size that Historic Environment Scotland gives. The large shapes, the symbols and the figures were then traced by hand. On the cross side, the fine knots and spirals come from the light and shade in the photographs. The raised parts are drawn in a lighter colour than the rest, so that they can be seen when the stone is in the shade. How deep each part is cut is judged by eye from [a photograph taken from the side](commons-168619805).",
+    "evidence": {
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "scottish-lidar"],
+        "note": "5 metres out from the church's west wall, to within about half a metre. OpenStreetMap has it 2 metres nearer"
+      },
+      "outline": {
+        "basis": "recorded",
+        "sources": ["hes-aberlemno-churchyard", "wikimedia-commons"],
+        "note": "The record gives 1.3 m wide at the foot, 0.9 m at the top and 0.2 m thick. The shape between is from photographs"
+      },
+      "heights": {"basis": "recorded", "sources": ["hes-aberlemno-churchyard"], "note": "About 2.3 m"},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The depth of the carving is a guess, and so are the narrow sides. The most worn figures may be wrong in places"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["hes-aberlemno-stones"],
+        "note": "Historic Environment Scotland dates the Aberlemno stones to about AD 500 to 800"
+      },
+      "description": {"basis": "recorded", "sources": ["hes-aberlemno-churchyard", "wikimedia-commons"]}
+    },
+    "photos": ["commons-155252893", "commons-155252900", "commons-168619805", "commons-168619784", "commons-169473148"],
+    "view": {"center": [-2.7813161, 56.6893146], "zoom": 22.1, "pitch": 78, "bearing": 68}
+  },
+  "model": {"file": "cross-slab.glb", "turn": -75.4}
+}
