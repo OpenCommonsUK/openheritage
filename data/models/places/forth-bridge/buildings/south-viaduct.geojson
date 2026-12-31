@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-viaduct",
+  "geometry": {"type": "Point", "coordinates": [-3.38438701, 55.99170603]},
+  "properties": {
+    "name": "South approach viaduct",
+    "group": "Buildings",
+    "building": "bridge",
+    "start_date": "1882/1890",
+    "architect": "John Fowler and Benjamin Baker",
+    "description": "The longer of the two approach viaducts carries the railway out from the Edinburgh shore.",
+    "how": "The approach runs from the outer cantilever to the end of the bridge outline on OpenStreetMap. The stone piers are visible in the [view from the water](commons-119477176). The track level and width are from cross-sections through the 2021 Scottish laser survey. The [southern approach](commons-189355855) shows the crossed lattice and bands of stone near the water. The same pattern is assumed on the north side.",
+    "photos": ["commons-72914249", "commons-119477176", "commons-119477273", "commons-38450687", "commons-189355855"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap", "scottish-lidar"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"], "note": "Track level from the surface grid. Pier height and girder depth are estimates."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The span spacing, pier profiles and height of the girders are estimates. The end abutment and finer bracing are omitted."
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia"]}
+    },
+    "view": {"center": [-3.38438701, 55.99170603], "zoom": 15.8, "pitch": 68, "bearing": 76},
+    "ele": 0.0
+  },
+  "model": {"file": "south-viaduct.scad", "turn": 103.895}
+}
