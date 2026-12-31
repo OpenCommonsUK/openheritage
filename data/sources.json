@@ -85,6 +85,14 @@
       "credit": "Each photo is credited to the person who took it."
     },
     {
+      "name": "london-public-realm-trees",
+      "title": "London Public Realm Trees, November 2025",
+      "path": "https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m",
+      "publisher": "Greater London Authority, from the boroughs, the Royal Parks and others",
+      "license": "OGL-UK-3.0",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. Greater London Authority, London Public Realm Trees, 2025"
+    },
+    {
       "name": "lough-neagh-survey",
       "title": "LiDAR of the environs of Lough Neagh, 2017",
       "path": "https://www.data.gov.uk/dataset/lidar-lough-neagh-environs-2017",

@@ -354,6 +354,12 @@ class Place:
         return {row["id"]: row for row in rows(path)} if path.exists() else {}
 
     @cached_property
+    def trees(self):
+        """Trees that somebody has listed one by one, with their species."""
+        path = self.folder / "trees.csv"
+        return rows(path) if path.exists() else []
+
+    @cached_property
     def wildlife(self):
         path = self.folder / "wildlife.csv"
         return rows(path) if path.exists() else []

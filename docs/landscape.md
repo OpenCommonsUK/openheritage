@@ -110,9 +110,11 @@ If the jump is really there, such as a sea stack that is too thin to see from sp
 
 Laser finds a tree and its height, but not what it is. In order, a tree's kind comes from:
 
-1. a `planting` line, or a tree mapped on OpenStreetMap
+1. a `planting` line, a tree in the place's `trees.csv`, or one mapped on OpenStreetMap
 2. what Forestry England says is planted there
 3. whether it keeps its leaves in winter, which only says conifer or broadleaved
+
+**`trees.csv`** is for a list of trees that somebody has made by standing beside each one, such as a council's or a park's. Look for one in any town. [Hampton Court's](../data/models/places/hampton-court-palace/trees.csv) is the example, and its `datapackage.json` describes the columns. In London, [London Public Realm Trees](https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m) has over a million, with the Royal Parks'. Write the scientific name as the list has it. A tree is matched to the nearest top that the laser found within 5 metres, whatever the winter picture says, and one of a kind that isn't in the library is left as it was. Many councils' lists have no open licence, so read it first.
 
 The map gives a tree that is only known to be broadleaved one of several looks, guessed from its height, its spread and its neighbours ([broadleaves.js](../site/public/js/broadleaves.js)). The data still says that its kind isn't recorded.
 
