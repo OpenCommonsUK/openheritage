@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "headland",
+      "geometry": {"type": "Point", "coordinates": [-6.7828906, 57.4300935]},
+      "properties": {
+        "name": "An t-Aigeach and the lighthouse",
+        "group": "Viewpoints",
+        "photos": ["commons-93558468", "commons-27921378"],
+        "description": "The path dips below An t-Aigeach and curves round its grassy side to the lighthouse. On the other side the ridge drops almost straight into the sea.",
+        "how": "The viewpoint is marked on OpenStreetMap. The [path below the ridge](commons-93558468) and [lighthouse beyond the cliffs](commons-27921378) show the view from this side of the headland.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"from": [-6.7828906, 57.4300935], "to": [-6.78496655, 57.42632917]}
+      }
+    }
+  ]
+}

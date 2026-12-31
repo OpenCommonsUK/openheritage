@@ -1,10 +1,14 @@
 {
   "type": "FeatureCollection",
   "format": 1,
-  "how": "Bands around the cliffs and shore on OpenStreetMap. The [columns below the station](commons-82742235) and [sea face](commons-146992306) give the rock and colour. The cliff heights and steepness are estimates from OS Terrain 50 and photographs.",
+  "how": "The bands follow the mapped cliffs and coast on OpenStreetMap. The [summit ridge](commons-93558468) and [western face](commons-36548069) show how sharply An t-Aigeach falls to the sea. The summit follows hill 10428 in the Database of British and Irish Hills at 95 m, rather than the 122 m on OpenStreetMap. The slopes, ledges and [columns below the station](commons-82742235) are estimated from photographs and OS Terrain 50.",
   "evidence": {
     "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
-    "heights": {"basis": "guess"},
+    "heights": {
+      "basis": "guess",
+      "sources": ["dobih", "os-terrain-50", "wikimedia-commons"],
+      "note": "Only the summit height is taken from the hill database. The narrow crest and the shore below it are interpolated."
+    },
     "rock": {"basis": "photographs", "sources": ["wikimedia-commons"]},
     "colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}
   },

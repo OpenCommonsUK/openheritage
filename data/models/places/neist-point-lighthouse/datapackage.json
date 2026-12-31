@@ -18,6 +18,16 @@
       "path": "https://en.wikipedia.org/wiki/Neist_Point_Lighthouse",
       "used_for": "Date, designer, tower height and elevation of the light",
       "accessed": "2026-12-31"
+    },
+    {
+      "name": "dobih",
+      "title": "Database of British and Irish Hills v17.4",
+      "path": "https://github.com/thomaswilsonxyz/wainwright-peaks/blob/main/data/british-and-irish-hills-v-17-4.csv",
+      "publisher": "Database of British and Irish Hills",
+      "license": "CC-BY-4.0",
+      "credit": "Contains data from the Database of British and Irish Hills v17.4, CC BY 4.0. Summit used to estimate the ridge profile.",
+      "used_for": "Position and height of An t-Aigeach, hill 10428",
+      "accessed": "2026-12-31"
     }
   ],
   "resources": [

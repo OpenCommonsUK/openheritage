@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "approach-steps",
+  "geometry": {"type": "Point", "coordinates": [-6.77966099, 57.4292382]},
+  "properties": {
+    "name": "Steps from the car park",
+    "osm": "w35259499;w334724372;w334724367;w334724374",
+    "ele": 75.63,
+    "how": "OpenStreetMap records the lines of the four flights, 28, 46 and 39 steps on the lower three, and handrails and ramps on the last two. The ten treads at the top, widths, material colours and railing design are estimates. The rises fit the coarse ground model and are approximate.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["os-terrain-50", "openstreetmap"]},
+      "details": {"basis": "guess", "sources": ["openstreetmap"]}
+    }
+  },
+  "model": {"file": "approach-steps.scad", "turn": 0}
+}

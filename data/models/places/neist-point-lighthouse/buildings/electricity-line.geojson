@@ -1,0 +1,20 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "electricity-line",
+  "geometry": {"type": "Point", "coordinates": [-6.78244779, 57.426956]},
+  "properties": {
+    "name": "Electricity line to the lighthouse",
+    "osm": "w360390128",
+    "ele": 33.89,
+    "how": "OpenStreetMap gives the pole positions, timber, two wires and the transformer at the end. The [poles beside the courtyard](commons-105788866) and [line by the gate](commons-73270574) give their proportions. Pole heights, fittings, wire thickness and sag are estimates. The ground follows OS Terrain 50 and the estimated slopes of the headland.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "sources": ["openstreetmap"]},
+      "heights": {"basis": "guess", "sources": ["os-terrain-50", "openstreetmap"]},
+      "details": {"basis": "guess", "sources": ["openstreetmap", "wikimedia-commons"]}
+    },
+    "photos": ["commons-105788866", "commons-73270574"]
+  },
+  "model": {"file": "electricity-line.scad", "turn": 0}
+}
