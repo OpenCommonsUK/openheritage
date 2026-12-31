@@ -25,7 +25,9 @@
       },
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
-      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
+      "man_made": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "wikipedia", "historic-environment-scotland-list"]}
     },
     "group": "Buildings",
     "listing": ["HES LB465"],
