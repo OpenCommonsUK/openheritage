@@ -37,6 +37,13 @@ These are in [guide.geojson](guide.geojson).
 - The wood (`wood`)
 - Chapel Rock (`chapel-rock`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The Mount from the causeway (`mount-from-the-causeway`)
+- The causeway from the castle (`causeway-from-the-castle`)
+
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): The crags, shore-rocks.
 
 Another 125 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
