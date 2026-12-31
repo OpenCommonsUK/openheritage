@@ -392,6 +392,9 @@ h1 .site-icon {
 .under-invite {
   margin: 0.75rem 0 0;
 }
+.numbers {
+  margin-top: 1.25rem;
+}
 /* Lists of places */
 .places li {
   padding: 0.8rem 0;

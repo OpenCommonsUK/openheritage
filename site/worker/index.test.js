@@ -137,6 +137,22 @@ test('the front page has a search and lists the nations, organisations and place
   assert.equal((await ask('/')).status, 404); // nothing has been published
 });
 
+test('the front page has figures under the link to the contributors, without those that are nothing', async () => {
+  const figures = async (files) => {
+    forget();
+    const text = await (await ask('/', files)).text();
+    const box = text.match(/href="\/contributors">Contributors<\/a><\/p>\s*<div class="stats-panel numbers">[^]*?<\/dl>/)[0];
+    return [...box.matchAll(/<dt>(.*?)<\/dt>\s*<dd>(.*?)<\/dd>/g)].map(([, name, n]) => `${name.replace(/<[^>]+>/g, '')}: ${n}`);
+  };
+  assert.deepEqual(await figures(listed), ['Places: 3', 'Places in 3D: 1', 'Organisations: 2']);
+  const more = {
+    ...listed,
+    'things.json': { 'a-place': [{ id: 'the-barn', name: 'The Barn', at: [-3, 53] }] },
+    'photos.json': { 'b-place': [{ id: 'one' }, { id: 'both' }], 'c-place': [{ id: 'both' }] },
+  };
+  assert.deepEqual(await figures(more), ['Places: 3', 'Places in 3D: 1', 'Buildings, gardens and walks: 1', 'Organisations: 2', 'Photos: 2']);
+});
+
 test('the front page names the eight organisations with the most places, and the rest are on a page of their own', async () => {
   const more = structuredClone(listed);
   Object.assign(more['organisations.json'].organisations[0], { places: 5, type: 'charity' });
@@ -171,7 +187,7 @@ test('the front page has a few of the places with a model, at random, and a link
   assert.ok(picks.size > 1);
   assert.equal((await shown('/places/3d'))[1].length, 30);
   forget();
-  assert.doesNotMatch(await (await ask('/', listed)).text(), /places\/3d/); // the only one is already there
+  assert.doesNotMatch(await (await ask('/', listed)).text(), /places\/3d">See all/); // the only one is already there
 });
 
 test('a search finds names in any language, however they are typed, and puts the best first', async () => {
