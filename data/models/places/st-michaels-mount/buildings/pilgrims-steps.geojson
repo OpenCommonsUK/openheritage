@@ -20,7 +20,8 @@
       },
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How many steps there are is worked out from the slope, not counted."}
     },
-    "photos": ["commons-113968418", "commons-55104022", "commons-130378135"]
+    "photos": ["commons-113968418", "commons-55104022", "commons-130378135"],
+    "view": {"center": [-5.477527, 50.117399], "zoom": 20, "pitch": 62, "bearing": 159}
   },
   "model": {
     "file": "pilgrims-steps.scad",

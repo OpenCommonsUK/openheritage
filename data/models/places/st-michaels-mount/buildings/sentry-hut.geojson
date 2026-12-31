@@ -15,7 +15,8 @@
       "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Judged by eye. The ground is measured."},
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The number and shape of the blocks are approximate."}
     },
-    "photos": ["commons-110533216", "commons-55104030", "commons-172541168"]
+    "photos": ["commons-110533216", "commons-55104030", "commons-172541168"],
+    "view": {"center": [-5.478449, 50.116795], "zoom": 20.8, "pitch": 62, "bearing": 29}
   },
   "model": {"file": "sentry-hut.scad", "turn": 0}
 }

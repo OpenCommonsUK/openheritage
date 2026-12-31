@@ -501,7 +501,7 @@ module south_east() {
   crenels([[11.9, -16.1], [15.5, -16.1]], 63.1, 0.7, false, NEW, 0.8, 0.45);
 }
 
-translate([0, 0, -57]) {
+translate([0, 0, -57.15]) {  // the survey puts it all 15 cm lower than the heights written here
   part("church") difference() { church(); under_ground(); }
   part("tower") difference() { tower_(); under_ground(); }
   part("west-range") difference() { west_range(); under_ground(); }
