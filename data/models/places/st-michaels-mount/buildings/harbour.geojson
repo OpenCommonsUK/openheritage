@@ -1,0 +1,45 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "harbour",
+  "geometry": {"type": "Point", "coordinates": [-5.47783204, 50.11909884]},
+  "properties": {
+    "name": "Harbour",
+    "osm": "w59232603;w59232606",
+    "man_made": "pier",
+    "ele": 0.0,
+    "how": "The line, width and height of each pier are read from the [laser survey](environment-agency-lidar). The granite blocks, the setted walkways and the steps follow [the harbour at low tide](commons-136773592) and [the view from the castle](commons-137180572). The quay in front of the houses follows the survey and [the harbour front](commons-172508250). The walls of the west pier are smoothed.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The foot of the walls, below the harbour floor, is a guess."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Where the steps, ladders, bollards, post and slipway stand is judged by eye."
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["historic-england-list"],
+        "note": "A harbour of the 15th century, rebuilt in 1726-27; the west pier was lengthened in the 1820s."
+      }
+    },
+    "listing": ["NHLE 1143786"],
+    "start_date": "14XX",
+    "group": "Buildings",
+    "description": "Two granite piers that almost close round the harbour, dry at low tide. The west pier has a high wall against the open sea, and the east one meets the causeway beside its root.",
+    "photos": [
+      "commons-137180572",
+      "commons-137180578",
+      "commons-139969806",
+      "commons-137180426",
+      "commons-103080289",
+      "commons-136773592",
+      "commons-137846158",
+      "commons-51678284"
+    ],
+    "events": [{"date": "1727", "what": "rebuilt", "sources": ["wikipedia"]}, {"date": "1823", "what": "extended", "sources": ["wikipedia"]}],
+    "view": {"center": [-5.477832, 50.119099], "zoom": 17.7, "pitch": 62, "bearing": 160}
+  },
+  "model": {"file": "harbour.scad", "turn": 0, "holds_ground": true}
+}

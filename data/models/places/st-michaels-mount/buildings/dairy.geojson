@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dairy",
+  "geometry": {"type": "Point", "coordinates": [-5.47778727, 50.11755546]},
+  "properties": {
+    "name": "Dairy",
+    "osm": "w292490373",
+    "building": "yes",
+    "ele": 14.0,
+    "how": "The width of the octagon is that of the outline on OpenStreetMap, moved 0.8 m east to where the [laser survey](environment-agency-lidar) has its roof. The annexe's place and height are from the survey too. The shape follows [the dairy from the west](commons-102976402), [from the east](commons-55103559) and [from the cobbled way](commons-9136899).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["openstreetmap", "environment-agency-lidar"],
+        "note": "The annexe's outline is rough, read from the survey among trees."
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The survey sees the roof among the trees. The height of the walls is judged from [a photograph](commons-9136899)."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The sides of the windows that no photograph shows, the door in the link and the size of the chimney are a guess. The wall beside it is not drawn."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "About the 1870s."}
+    },
+    "listing": ["NHLE 1143794"],
+    "start_date": "187X~",
+    "group": "Buildings",
+    "description": "A small eight-sided dairy of granite among the trees, with stepped buttresses, a steep stone roof and a stone lantern on top, modelled on the abbot's kitchen at Glastonbury. A low flat-roofed annexe with a tapering chimney is joined to it.",
+    "photos": ["commons-9136899", "commons-117070430", "commons-172541667", "commons-102976402", "commons-55103559"],
+    "view": {"center": [-5.477789, 50.117544], "zoom": 20, "pitch": 66, "bearing": 120}
+  },
+  "model": {"file": "dairy.scad", "turn": 0}
+}

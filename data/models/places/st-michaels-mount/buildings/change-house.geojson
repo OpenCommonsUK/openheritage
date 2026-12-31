@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "change-house",
+  "geometry": {"type": "Point", "coordinates": [-5.47667798, 50.11862063]},
+  "properties": {
+    "name": "The Change House and houses by the landing",
+    "osm": "w93330965;w93330984;w156343446;w93330973",
+    "building": "yes",
+    "group": "Buildings",
+    "description": "A white house with a hipped roof, a white gable with a round-headed window, and granite ranges round the landing.",
+    "how": "The plan and heights are read from the [laser survey](environment-agency-lidar). The fronts follow [the white house](commons-110533739), [the Change House](commons-110533851) and [the view up from the quay](commons-28556831).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Heights of the chimneys, windows and doors are judged from photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The harbour side of the Change House, the back of the white house and the long sides of the south range are guesses."
+      }
+    },
+    "photos": ["commons-28556831", "commons-110533739", "commons-110533851", "commons-95984986"],
+    "ele": 4.2,
+    "view": {"center": [-5.476677, 50.118612], "zoom": 19.2, "pitch": 64, "bearing": 110}
+  },
+  "model": {"file": "change-house.scad", "turn": -25}
+}

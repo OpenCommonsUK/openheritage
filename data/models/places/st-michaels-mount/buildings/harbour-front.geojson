@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "harbour-front",
+  "geometry": {"type": "Point", "coordinates": [-5.47764945, 50.11851054]},
+  "properties": {
+    "name": "Houses on the harbour front",
+    "osm": "w93330962;w93330966;w591898047;w93330970;w93330960",
+    "building": "yes",
+    "group": "Buildings",
+    "description": "The row along the quay: a granite house, a white house with square bays, and a long cream building with dark blue doors.",
+    "how": "The plan, eaves and ridges are read from the [laser survey](environment-agency-lidar). The fronts follow [the row from the harbour wall](commons-172508250) and [from the harbour entrance](commons-154435788), and the granite front [a view along the quay](commons-196463669).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Heights of the chimneys, windows and doors are judged from photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The backs, the buildings behind the row and their openings are mostly guesses."
+      }
+    },
+    "photos": ["commons-172508250", "commons-154435788", "commons-196463669", "commons-95984986"],
+    "ele": 3.5,
+    "view": {"center": [-5.477721, 50.118526], "zoom": 18.9, "pitch": 66, "bearing": 165}
+  },
+  "model": {"file": "harbour-front.scad", "turn": 10}
+}

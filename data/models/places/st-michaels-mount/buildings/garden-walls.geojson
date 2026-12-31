@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-walls",
+  "geometry": {"type": "Point", "coordinates": [-5.4776224, 50.1162082]},
+  "properties": {
+    "name": "Terraced gardens",
+    "osm": "w1225219153",
+    "ele": 20.0,
+    "how": "The levels are read from the [laser survey](environment-agency-lidar). The walls, paths, beds, shelter and urns follow [the gardens from the castle](commons-160773059) and [the terraces close up](commons-14125468).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The ends of the walls and the lawn are judged from photographs."},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The heights of the walls above each level are judged from photographs."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The planting changes from year to year; the clumps drawn are not particular plants."
+      }
+    },
+    "group": "Gardens",
+    "description": "Three narrow walled terraces on the steep slope below the castle, faced with brick and granite to hold the warmth, with a small slate-roofed shelter and a square lawn beside them.",
+    "photos": ["commons-160773059", "commons-110083622", "commons-9125499", "commons-13586677", "commons-137823323", "commons-14125468", "commons-95984985"]
+  },
+  "model": {"file": "garden-walls.scad", "turn": 8}
+}

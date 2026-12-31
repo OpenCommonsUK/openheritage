@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "drawn_as_in": "2022",
+  "how": "The outlines go round the steep ground in the laser survey, and rock is drawn wherever the ground inside them is steep. The cracks and broken blocks are made up. The colour is taken from [the crags under the castle](commons-77163627).",
+  "evidence": {
+    "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+    "rock": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+    "colour": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "castle-crags",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4798738, 50.1163836], [-5.4798115, 50.1166823], [-5.4793544, 50.116939], [-5.4789486, 50.1171311], [-5.4783836, 50.1170581],
+            [-5.4776875, 50.1171059], [-5.4769986, 50.1172525], [-5.4768725, 50.1170584], [-5.4770354, 50.1166037], [-5.4772851, 50.1163803],
+            [-5.477625, 50.1162441], [-5.4783133, 50.1160885], [-5.4788659, 50.115991], [-5.4792964, 50.11614], [-5.4798738, 50.1163836]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "granite", "colour": "#a8a195"}
+    },
+    {
+      "type": "Feature",
+      "id": "shore-rocks",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-5.4807115, 50.1163584], [-5.4803219, 50.116775], [-5.4802344, 50.1174974], [-5.4797458, 50.117512], [-5.4796285, 50.1172456],
+            [-5.47977, 50.1168815], [-5.4798661, 50.1166627], [-5.4800511, 50.1165132], [-5.4796559, 50.1162732], [-5.4796455, 50.1161295],
+            [-5.4789691, 50.1158709], [-5.4782996, 50.1159], [-5.4774711, 50.1160508], [-5.4770626, 50.116207], [-5.4764513, 50.1164592],
+            [-5.4763006, 50.1163108], [-5.4770457, 50.1159736], [-5.4771268, 50.1151615], [-5.4782176, 50.1147689], [-5.4797793, 50.1150819],
+            [-5.4803834, 50.1156935], [-5.4807115, 50.1163584]
+          ]
+        ]
+      },
+      "properties": {"kind": "cliff", "rock": "granite", "colour": "#978d80"}
+    }
+  ]
+}

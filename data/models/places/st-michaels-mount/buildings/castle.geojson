@@ -1,0 +1,93 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle",
+  "geometry": {"type": "Point", "coordinates": [-5.47820169, 50.11647873]},
+  "properties": {
+    "name": "St Michael's Mount Castle",
+    "osm": "w55079805",
+    "wikidata": "Q1431121",
+    "building": "yes",
+    "historic": "castle",
+    "ele": 57,
+    "how": "The masses, roofs and heights are from the laser survey. Windows, parapets and chimneys are drawn by eye from photographs: [the whole castle from the air](commons-95984985), [the entrance front](commons-109344348) and [the south-east wing](commons-103076676). Window positions are approximate.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "Wall feet follow the ground under them, not a measured foot of each wall. Chimneys, turret tops and window heights are judged from photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Window numbers and positions are approximate, and are a guess where walls are hidden, as round the north-west service wing and inside the courts. The stair beside the service wing and the carving on the chapel gable are a guess."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "A priory church with its tower on the summit of the island, wrapped in the rooms of a fortress that became a house. A priory was built here in about 1135 for the abbot of Mont-Saint-Michel in Normandy. An earl held it for 23 weeks against the king's men in 1473 and 1474. The south-east wing, which drops five storeys down the crag, was added in the 1870s.",
+    "photos": [
+      "commons-95984985",
+      "commons-109344348",
+      "commons-103076676",
+      "commons-87793536",
+      "commons-115008495",
+      "commons-115008425",
+      "commons-203160344",
+      "commons-133506528",
+      "commons-115008270",
+      "commons-136444875",
+      "commons-110083689",
+      "commons-14119570",
+      "commons-53512438",
+      "commons-47687692",
+      "commons-114562096",
+      "commons-77163627"
+    ],
+    "view": {"center": [-5.47805, 50.11635], "zoom": 19, "pitch": 66, "bearing": -40},
+    "listing": ["NHLE 1143795", "NHLE 1310728"],
+    "start_date": "1135~",
+    "events": [
+      {"date": "13XX", "what": "rebuilt", "sources": ["historic-england-list"]},
+      {"date": "187X~", "what": "extended", "sources": ["historic-england-list"]}
+    ]
+  },
+  "model": {
+    "file": "castle.scad",
+    "turn": 10,
+    "parts": [
+      {
+        "id": "church",
+        "name": "Church",
+        "start_date": "13XX/14XX",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["historic-england-list"]}}
+      },
+      {
+        "id": "tower",
+        "name": "Church tower",
+        "start_date": "13XX/14XX",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["historic-england-list"]}}
+      },
+      {"id": "west-range", "name": "West range and entrance"},
+      {"id": "south-west-block", "name": "South-west block and library"},
+      {"id": "chevy-chase-room", "name": "Chevy Chase Room"},
+      {"id": "rooms", "name": "Rooms round the church"},
+      {"id": "lady-chapel", "name": "Lady Chapel (Blue Drawing Rooms)"},
+      {
+        "id": "north-range",
+        "name": "North terrace and service wing",
+        "start_date": "1873/1878",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["historic-england-list"]}}
+      },
+      {
+        "id": "south-east-wing",
+        "name": "South-east wing",
+        "start_date": "1873/1878",
+        "evidence": {"start_date": {"basis": "recorded", "sources": ["historic-england-list"]}}
+      }
+    ]
+  }
+}

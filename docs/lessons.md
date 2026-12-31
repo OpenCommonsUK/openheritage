@@ -13,6 +13,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **On a raised terrace, the survey's "ground" can be the ground below it.** It was 4 to 6 metres too low round the house at Cliveden. Look at all the points there, not only those it calls ground.
 - **`compare` fails some things that are right**: whatever stands under trees, a thin tower, a gap in the survey, or stones that a coarse survey rounds off. Look at the points before you change the model, and give the reason in the pull request.
 - **A photograph can be flattened into a plan.** No laser survey covers Pitmedden Garden. Four corners of a parterre whose size was known from OpenStreetMap gave the place of the camera, the photograph was then drawn as if from above, and the pattern of the hedges was traced from that. Try a second photograph from another side, to see that it gives the same plan.
+- **`start` sets a `turn`. Set it to 0 if you type positions straight from the grid.** The piers of St Michael's Mount stood 71 degrees out, which the preview can't show. `compare` and one picture from straight above do.
 
 ## Photographs and colours
 
@@ -20,7 +21,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Expect some photographs to have the wrong position.** At Sidmouth, a dozen of 70 were 10 to 150 metres out. If `beside` shows a tree or a wall, that is usually why. Use [`stood`](recipe.md#4-draw-one-thing-at-a-time), then correct `photos.csv`.
 - **`beside` looks at the middle of the building from the ground.** So it can't match a photograph from the air, or one of a single corner of something large. Draw a terrace or a courtyard in a file of its own, or it moves the middle.
 - **On a very large building, count what repeats.** The river front of Somerset House came to 150,000 triangles at first. Wedge stones round the windows, balusters, cornice brackets and real sashes were most of them. Pictures of windows, three-sided balusters and only the wedge stones that stand out brought it to 57,000, and from the ground it looks the same.
-- **Judge a material on the map, not in the preview.** In the map's sun, pale ragstone goes nearly white and brown stone goes orange. `dark-rubble` turned yellow at Blaenavon, and `brown-rubble` suited it better.
+- **Judge a material on the map, not in the preview.** In the map's sun, pale ragstone goes nearly white and brown stone goes orange. `dark-rubble` turned yellow at Blaenavon, and `brown-rubble` suited it better. Look at it on a whole wall, not a test panel: a granite that matched on a panel looked like slate on St Michael's Mount.
 - **Choose `sun` in `place.json` early**, because it changes how every colour looks.
 - **Look at the opening view in a small window and a large one.** The same `view` puts the camera further back in a taller window. At Town Walls Tower in Shrewsbury, one near street level showed the whole tower in `cover`'s window and cut off its top in that of `screenshots`, and a tree hid it in others. One from higher up, with a `pitch` of 63, was right in both.
 - **Low hedges need dark sides and light tops.** In one light green, the box at Pitmedden could not be told from the grass from above. With `hedge` for the sides and a thin layer of `clipped-top` over them, the patterns can be read from far away.
@@ -55,6 +56,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Leave `crags` off an island that is farmed.** At Fair Isle it greyed the fields and painted out the gravel airstrip. Shapes in `rocks.geojson` drew the cliffs without doing that.
 - **Draw a big wild rock as a `.glb` that a program made, not in OpenSCAD.** Muckle Flugga began as a few thousand flat triangles with coloured slices, and looked like folded paper. A solid field (height inside the coast, with leaning beds and joints pushed in and out), marching cubes and thinning gave ten times the detail in 1.5 MB. Cut the triangles along the edge of each patch of grass or white, and keep the stone's colours close together, or it looks like camouflage.
 - **Give a sea stack broken tops.** Fair Isle's first stacks were smooth domes, which from the sea looked like saucers.
+- **Ask what has changed since the survey, such as trees that a storm blew down.** At St Michael's Mount much of the wood fell in January 2026. Two clear Sentinel-2 pictures, from the summers before and after, show where: the canopy was dark in red light and then wasn't. Those trees went in `no_tree`.
 
 ## What people notice first
 
