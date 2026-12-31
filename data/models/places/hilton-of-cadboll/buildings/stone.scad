@@ -221,7 +221,8 @@ module cross_side() {
 }
 
 // The cut-back ground of the carving is darker than what stands out, as the shade in it is in photographs.
-RAISED = "carved-stone";
+// What stands out is a plain colour, because the grain of our other stones hides carving as fine as this.
+RAISED = "cream-render";
 GROUND = "weathered-sandstone";
 material(RAISED) {
   box([-W / 2, -T / 2 + 0.005, -0.5], [W / 2, T / 2 - 0.005, H]);

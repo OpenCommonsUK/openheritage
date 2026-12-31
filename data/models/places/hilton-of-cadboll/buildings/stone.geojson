@@ -36,7 +36,7 @@
       "description": {"basis": "recorded", "sources": ["hes-statement", "wikipedia", "historic-environment-scotland-list"]}
     },
     "photos": ["commons-144565052", "commons-144565074", "commons-12549304", "commons-144565114", "commons-13559361"],
-    "view": {"center": [-3.896404, 57.7669593], "zoom": 21.8, "pitch": 80, "bearing": 62}
+    "view": {"center": [-3.896404, 57.7669593], "zoom": 21.6, "pitch": 77, "bearing": 62}
   },
   "model": {"file": "stone.scad", "turn": -90}
 }
