@@ -589,7 +589,7 @@ const gallery = ({ id, photos }, files) => {
 };
 
 // Videos of a place. Nothing but the picture is loaded until somebody presses play, because a video can be 150 MB. We took the sound
-// out of each, and the licences ask us to say that they were changed.
+// out of each, and the licences ask us to say so, which /sources does.
 const films = ({ id, videos }, files) =>
   videos
     .map((v) => {
@@ -599,7 +599,7 @@ const films = ({ id, videos }, files) =>
     <source src="${at('webm')}" type="video/webm" />
     <a href="${at('webm')}">${escaped(v.title)}</a>
   </video>
-  <figcaption>${escaped(v.title)}${v.year ? `, ${v.year}` : ''}. By ${link(v.url, v.creator)}, ${licence(v.license, link)[0]}. We removed the sound.</figcaption>
+  <figcaption>${escaped(v.title)}${v.year ? `, ${v.year}` : ''}. By ${link(v.url, v.creator)}, ${licence(v.license, link)[0]}.</figcaption>
 </figure>`;
     })
     .join('\n');
