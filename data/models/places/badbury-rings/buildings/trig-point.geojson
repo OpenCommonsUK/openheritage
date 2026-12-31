@@ -10,6 +10,7 @@
     "ele": 95,
     "how": "A [laser return](environment-agency-lidar) at 96.22 metres above sea level, just west of the [mapped point](openstreetmap), suggests the position and height. The taper and low holes are visible in [two](commons-124893189) [photographs](commons-124893201). The widths, orientation and hidden faces are estimates.",
     "evidence": {
+      "man_made": {"basis": "recorded", "sources": ["openstreetmap"]},
       "position": {
         "basis": "guess",
         "sources": ["environment-agency-lidar", "openstreetmap"],
