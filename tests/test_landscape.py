@@ -1128,3 +1128,19 @@ def test_only_a_tree_that_could_grow_broad_is_drawn_broad():
     spread, height = np.array([13.0, 13, 13, 5]), np.array([25.0, 25, 5, 5])
     spruce = np.array([False, True, False, False])
     assert trees._believable(spread, height, spruce).tolist() == [13, 8.5, 8.5, 5]
+
+
+def test_no_plants(tmp_path, monkeypatch):
+    """A bare headland has no first plant to start a run."""
+    from pipeline.landscape import features
+
+    empty = np.array([])
+    np.savez(tmp_path / "trees.npz", kinds=np.array([], str), kind=np.array([], int), x=empty, y=empty,
+             height=empty, spread=empty, known=empty)
+    np.savez(tmp_path / "laser-core.npz", brightness=empty)
+    place = SimpleNamespace(library=SimpleNamespace(plants={}))
+    job = SimpleNamespace(work=tmp_path, place=place, settings={}, extent=(0, 0, 800, 800), origin=(400, 400))
+    monkeypatch.setattr(features.gardens, "of", lambda place: [])
+    packed = features._plants(job, SimpleNamespace(drawn_water=lambda *args, **kwargs: []), empty)
+    assert packed["n"] == packed["nruns"] == 0
+    assert packed["runs"] == ""
