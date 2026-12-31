@@ -1,6 +1,6 @@
 use <openheritage-1.scad>
 
-// Half the distance from the cantilever to the end of the mapped deck.
+// Half the length of the ten steel spans. The masonry extends south along -x.
 HALF = 256.1;
 RAIL = 50.4;
 RED = "red-paint";
@@ -38,3 +38,60 @@ translate([-HALF,0,RAIL]) {
     bar([0,y,-2],[length,y,-2],1.6);
   }
 }
+
+// Westhofen (1890), General Description and Plate III, fig. 1.
+// Ten 168 ft steel spans are followed by four granite arches at 66 ft
+// centres and 34 ft of abutments. The division between ends is estimated.
+FT = 0.3048;
+PITCH = 66*FT;
+END = 17*FT;
+MASONRY = 4*PITCH+2*END;
+LAND = 100;  // 2021 survey: track bed consistently near 50.2 m here
+WIDTH = 8.4;
+BASE = 32;  // below the surveyed ground at each of the five supports
+CROWN = 47.8;
+CLEAR = 17.4;
+RISE = 4.6;
+
+// Local x is distance toward Dalmeny from the last steel span.
+module archway(extra = 0) {
+  translate([0,BASE-1])
+    arch("segmental", CLEAR+2*extra, CROWN-BASE+1+extra, RISE+extra, $fn=32);
+}
+
+module granite_approach() {
+  material("granite-courses") rotate([90,0,0])
+    linear_extrude(height=WIDTH,center=true) difference() {
+      translate([0,BASE]) square([MASONRY,RAIL-0.65-BASE]);
+      for (i = [0:3]) translate([END+(i+0.5)*PITCH,0]) archway();
+    }
+  for (side = [-1,1]) {
+    // Projecting arch rings, a continuous string course and low parapets.
+    material("granite") for (i = [0:3])
+      translate([END+(i+0.5)*PITCH,side*WIDTH/2,0]) rotate([90,0,0])
+        linear_extrude(height=0.25,center=true) intersection() {
+          translate([-PITCH/2,CROWN-RISE]) square([PITCH,RISE+1]);
+          difference() {
+            archway(0.65);
+            archway();
+          }
+        }
+    material("granite") translate([0,side*(WIDTH/2-0.18)-0.36,RAIL-0.8])
+      cube([MASONRY,0.72,0.34],center=false);
+    material("granite-courses") translate([0,side*(WIDTH/2-0.24)-0.24,RAIL-0.65])
+      cube([MASONRY,0.48,1.58]);
+    material("granite") translate([0,side*(WIDTH/2-0.24)-0.31,RAIL+0.93])
+      cube([MASONRY,0.62,0.17]);
+  }
+  // The bank rises sharply over the last few metres. Bed the track
+  // into it beyond the masonry, with the same gauge as the steel spans.
+  material("granite-rubble") translate([MASONRY,-WIDTH/2,46])
+    cube([LAND-MASONRY,WIDTH,RAIL-0.65-46]);
+  material("ballast") translate([0,-3.72,RAIL-0.65]) cube([LAND,7.44,0.65]);
+  material("dark-timber") for (x = [0.35:0.65:LAND-0.25], y = [-2,2])
+    translate([x,y,RAIL]) cube([0.24,2.65,0.12],center=true);
+  material("iron") for (y = [-2.72,-1.28,1.28,2.72])
+    translate([0,y,RAIL]) cube([LAND,0.18,0.2]);
+}
+
+translate([-HALF,0,0]) mirror([1,0,0]) granite_approach();
