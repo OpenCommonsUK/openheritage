@@ -25,6 +25,8 @@ ORGANISATIONS = DATA / "organisations.json"
 SOURCES = DATA / "sources.json"
 HISTORY = DATA / "history.json"
 
+VIEWPOINTS = "Viewpoints"  # the group in the guide of spots to look from
+EYE = 1.6  # metres from the ground to somebody's eyes
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 OTHER_ID = re.compile(r"[nwr]\d+|q\d+|(nhle|lb|sm|cadw)-?\d+")  # what people might name a file after instead
 
@@ -358,6 +360,16 @@ class Place:
     @cached_property
     def guide(self):
         return features(self.folder / "guide.geojson")
+
+
+def is_viewpoint(tags):
+    """Whether something in the guide is a spot to look from, and not a thing to look at."""
+    return tags.get("group") == VIEWPOINTS
+
+
+def viewpoint(view):
+    """A viewpoint's `view`, with its height even if that is the usual one."""
+    return {"from": view["from"], "height": view.get("height", EYE), "to": view["to"]}
 
 
 def places():

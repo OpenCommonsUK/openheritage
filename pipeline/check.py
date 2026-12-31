@@ -8,7 +8,7 @@ from datetime import date
 import numpy as np
 from shapely import box as boxes
 from shapely import intersects, polygons, transform, union_all
-from shapely.geometry import box, shape
+from shapely.geometry import Point, Polygon, box, shape
 from shapely.validation import explain_validity
 
 from . import scad, schema, survey_shapes, tidy
@@ -16,10 +16,12 @@ from .gltf import read_glb, read_scan
 from .identifiers import botanical_names
 from .inside import matches
 from .list_photos import LARGEST, MOST, PHOTOS
+from .list_videos import VIDEOS, WIDEST
 from .markdown import faults
 from .outline import outline
 from .place import (
     DATA,
+    EYE,
     HISTORY,
     ORGANISATIONS,
     OTHER_ID,
@@ -33,6 +35,7 @@ from .place import (
     Library,
     Place,
     features,
+    is_viewpoint,
     place_list,
     places,
     read_package,
@@ -62,6 +65,7 @@ MOST_ACROSS = 400  # metres from a building's zero point
 TWICE = 0.25  # of the smaller of two buildings, inside the other, from which they are likely to be the same one
 OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
+NEAREST = 5  # metres from a viewpoint to what it looks at
 
 OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv"}
 
@@ -69,6 +73,7 @@ OPEN_LICENCES = re.compile(
     r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"
     r"|LicenseRef-(public-domain|Copernicus|per-photo)|facts-only"
 )
+NOT_ENGLISH = "non-english name"  # the tag of a place with a name in another language
 NEED_EVIDENCE = ("start_date", "end_date", "architect")
 CLOSED_SOURCES = re.compile(
     r"google|street ?view|bing (maps|aerial)|apple (maps|look)|mapbox|esri|digimap|mastermap|what3words", re.IGNORECASE
@@ -160,6 +165,7 @@ def check_place_list(report):
                 report.problem(PLACE_LIST, "is in the list twice. Each place needs its own id", feature["id"])
             seen.add(feature["id"])
         check_place_links(value["features"], seen, report)
+        check_place_names(value["features"], report)
         for feature in value["features"]:
             for slug in feature["properties"]["organisations"]:
                 if known and slug not in known:
@@ -169,6 +175,7 @@ def check_place_list(report):
     if package:
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
         check_list_photos(package, report)
+        check_list_videos(package, report)
     if not report.problems:
         check_inside(report)
 
@@ -198,6 +205,20 @@ def check_list_photos(package, report):
     for slug, count in counts.items():
         if count > MOST:
             report.problem(PHOTOS, f"{slug} has {count} photographs, and its page has room for {MOST}")
+
+
+def check_list_videos(package, report):
+    """The videos of places that have no model yet, in data/videos.csv."""
+    fields = next(r["schema"]["fields"] for r in package["resources"] if r["path"] == VIDEOS.name)
+    check_table(VIDEOS, fields, ("place", "id"), report)
+    for line, row in enumerate(rows(VIDEOS), 2):
+        slug = row["place"]
+        if slug not in place_list():
+            report.problem(VIDEOS, f"{slug!r} isn't in the list of places. {schema.nearest(slug, place_list())}", f"row {line}")
+        if int(row["width"] or 0) > WIDEST:
+            report.problem(VIDEOS, f"is wider than {WIDEST} pixels", f"row {line}")
+        if int(row["cover"] or 0) > int(row["seconds"] or 0):
+            report.problem(VIDEOS, "has its cover after the end", f"row {line}")
 
 
 def check_history(report):
@@ -230,6 +251,14 @@ def check_place_links(features, ids, report):
                 report.problem(PLACE_LIST, f"used to be {old!r}, but a place has that id now, so old links would go astray", name)
             elif was.setdefault(old, name) != name:
                 report.problem(PLACE_LIST, f"used to be {old!r}, but so did {was[old]}. Only one of them can have it", name)
+
+
+def check_place_names(features, report):
+    """Places with a name in another language, which the tag has to find."""
+    for feature in features:
+        facts = feature["properties"]
+        if facts.get("other_names") and NOT_ENGLISH not in facts.get("tags", []):
+            report.problem(PLACE_LIST, f"has other_names, so it needs the tag {NOT_ENGLISH!r} too", feature["id"])
 
 
 def check_organisations(report):
@@ -834,6 +863,8 @@ def check_guide(place, report):
             return
         ids.add(feature["id"])
         check_facts(place, path, feature, False, f"feature {feature['id']}", report)
+        if is_viewpoint(feature["properties"]):
+            check_viewpoint(place, path, feature, report)
     if "guide" not in place.settings:
         return
     path = place.folder / "place.json"
@@ -842,6 +873,44 @@ def check_guide(place, report):
     for name in place.settings["guide"]:
         if name not in ids:
             report.problem(path, f"{name!r} isn't in the guide or among the buildings with a 'group'. Remove it or fix the id")
+
+
+def check_viewpoint(place, path, feature, report):
+    """Somebody has to be able to stand there, with something to look at."""
+    where, view = f"feature {feature['id']}", feature["properties"]["view"]
+    if view["from"] != feature["geometry"]["coordinates"][:2]:
+        report.problem(path, "stands at one point in 'geometry' and at another in 'from' of its 'view'. Make them the same", where)
+        return
+    stands, looks = (np.array(place.grid.to_grid(view[end])) for end in ("from", "to"))
+    if np.hypot(*(looks - stands)) < NEAREST:
+        report.problem(path, f"looks at something less than {NEAREST} m away. Its 'to' only has to be in the right direction", where)
+    if not box(*place.settings["extent"]).contains(Point(stands)):
+        report.problem(path, "stands outside the place's 'extent'. Longitude comes before latitude", where)
+        return
+    for name in _over(place, Point(stands), view.get("height", EYE)):
+        report.problem(path, f"stands inside {name}, or under it. Move it, or give a 'height' that is above it", where)
+
+
+def _over(place, spot, height):
+    """The buildings that have something above a camera so many metres from the ground."""
+    for name, plan in place.plans.items():
+        if plan.contains(spot):
+            blocks = [f["properties"] for f in place.surveyed[name] if "height" in f["properties"]]
+            if any(tags["height"] > height for tags in blocks):
+                yield name
+    for building in place.buildings:
+        if building.former or not building.model:
+            continue
+        if not transform(shape(outline(place, building)), place.grid.to_grid).contains(spot):
+            continue
+        scene = Scene(place)
+        scene.building(building)
+        triangles = scene.mesh.arrays()[0]
+        above = triangles[..., 2].max(axis=1) > building.tags["ele"] + height
+        middle = np.array([spot.x, spot.y]) - scene.origin
+        over = [Polygon(flat).contains(Point(middle)) for flat in triangles[above][..., :2]]
+        if any(over):
+            yield building.id
 
 
 def check_tables(place, report):

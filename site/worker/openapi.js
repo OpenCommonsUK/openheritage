@@ -60,7 +60,7 @@ const inPath = (name, description, example) => ({ name, in: 'path', required: tr
 const PLACE = inPath('place', 'The `id` of a place, from the list or a search.', 'clumber-park');
 const PARAMETERS = {
   place: PLACE,
-  thing: inPath('thing', "The `id` of a building, garden or lake, from the `things` in the place's own file.", 'chapel'),
+  thing: inPath('thing', "The `id` of a building, garden, lake or viewpoint, from the `things` or `viewpoints` in the place's own file.", 'chapel'),
   walk: inPath('walk', "The `id` of a walk, from the `walks` in the place's own file.", 'parkrun'),
   nation: inPath('nation', 'The name of a nation in small letters, with hyphens for spaces.', 'northern-ireland'),
   county: inPath('county', 'The `id` of a county or council area, from the `counties` of its nation.', 'mid-ulster'),
@@ -109,7 +109,7 @@ const ADDRESSES = [
     JSON_TYPE,
     'Every place has this. `files` has the address of each of its other files, and is empty if it has no 3D model of its own yet. If it is drawn in the model of another place, `model_in` says which.',
   ],
-  [ONE_PLACE, '/place/{place}/{thing}.json', 'getThing', 'One building, garden or lake', 'feature', JSON_TYPE, MODELLED],
+  [ONE_PLACE, '/place/{place}/{thing}.json', 'getThing', 'One building, garden, lake or viewpoint', 'feature', JSON_TYPE, MODELLED],
   [ONE_PLACE, '/place/{place}/walk/{walk}.json', 'getWalk', 'One walk', 'feature', JSON_TYPE, MODELLED],
   // The words for these are the titles in pipeline/downloads.py
   ...[

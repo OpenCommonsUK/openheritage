@@ -43,6 +43,13 @@ These are in [guide.geojson](guide.geojson).
 - Chapel Rock (`chapel-rock`)
 - East garden (`east-garden`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The Mount from the causeway (`mount-from-the-causeway`)
+- The causeway from the castle (`causeway-from-the-castle`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

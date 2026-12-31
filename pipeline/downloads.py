@@ -14,7 +14,19 @@ from .identifiers import published, with_urls
 from .inside import drawn_in
 from .markdown import facts_with_addresses, with_addresses
 from .outline import outline, surveyed
-from .place import DATA, PLACES, Library, guesses, organisations, place_list, read, read_package, sources_in
+from .place import (
+    DATA,
+    PLACES,
+    Library,
+    guesses,
+    is_viewpoint,
+    organisations,
+    place_list,
+    read,
+    read_package,
+    sources_in,
+    viewpoint,
+)
 
 SITE = "https://openheritage.uk"
 LICENCE = {
@@ -33,7 +45,7 @@ FILES = {
     "scans.glb": "3D scans of buildings by other people, each under its own licence",
 }
 STANDING, FORMER, SCANS = "buildings.glb", "former-buildings.glb", "scans.glb"
-ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")
+ONLY_FOR_OUR_MAP = ("group", "view", "ground_view", "label_height")  # but a viewpoint keeps the first two
 ROUTE = "The line follows the paths that OpenStreetMap volunteers have recorded for this route. Check signs on the ground."
 MAPPED = {"outline": {"basis": "recorded", "sources": ["openstreetmap"]}}
 MEASURED = "The shape comes from an outline on {} and a laser survey."
@@ -210,6 +222,8 @@ def _with_names(facts):
 def about(place):
     """One place: its facts, and where to find everything else."""
     longitude, latitude = place.facts["geometry"]["coordinates"]
+    things = {f["id"]: f["properties"]["name"] for f in place.guide if not is_viewpoint(f["properties"])}
+    viewpoints = {f["id"]: f["properties"]["name"] for f in place.guide if is_viewpoint(f["properties"])}
     return {
         **schema_link("place"),
         "id": place.slug,
@@ -219,10 +233,9 @@ def about(place):
         **_links(place.slug),
         **_models(place),
         **area(place.facts["properties"], place.settings),
-        "things": _list(
-            place, {f["id"]: f["properties"]["name"] for f in place.guide} | {b.id: b.tags["name"] for b in place.buildings}
-        ),
+        "things": _list(place, things | {b.id: b.tags["name"] for b in place.buildings}),
         "walks": _list(place, {f"walk/{w['id']}": w["name"] for w in place.settings.get("walks", [])}),
+        **({"viewpoints": _list(place, viewpoints)} if viewpoints else {}),
         "files": {name: {"title": title, "url": _address(place, name)} for name, title in FILES.items() if _has(place, name)},
         **_licence(place),
     }
@@ -304,7 +317,8 @@ def _known(place, feature, guessed):
 
 
 def _public(tags):
-    return {key: value for key, value in tags.items() if key not in ONLY_FOR_OUR_MAP}
+    known = {key: value for key, value in tags.items() if key not in ONLY_FOR_OUR_MAP}
+    return known | {"group": tags["group"], "view": viewpoint(tags["view"])} if is_viewpoint(tags) else known
 
 
 def _has(place, name):

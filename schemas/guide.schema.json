@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://openheritage.uk/schema/repository/guide.json",
   "title": "Guide",
-  "description": "Things to see that are not single buildings: gardens, avenues, lakes and views.",
+  "description": "Things to see that are not single buildings: gardens, avenues and lakes, and viewpoints, which are spots to stand and look from.",
   "allOf": [{"$ref": "https://geojson.org/schema/FeatureCollection.json"}],
   "type": "object",
   "properties": {
@@ -20,7 +20,10 @@
             "type": "object",
             "properties": {
               "name": {"type": "string", "minLength": 1, "description": "Its usual name. It comes first, so people can tell what the file is."},
-              "group": {"$ref": "common.json#/$defs/group"},
+              "group": {
+                "enum": ["Buildings", "Gardens", "Landscape", "Viewpoints"],
+                "description": "Which list of the guide it goes in. A viewpoint is a spot that people go to for what they see from it. Most places have none to three."
+              },
               "listing": {"$ref": "common.json#/$defs/listing"},
               "wikidata": {"$ref": "common.json#/$defs/wikidata"},
               "start_date": {
@@ -36,12 +39,15 @@
               "evidence": {"$ref": "common.json#/$defs/evidence"},
               "events": {"$ref": "common.json#/$defs/events"},
               "photos": {"$ref": "common.json#/$defs/photos"},
-              "view": {"$ref": "common.json#/$defs/view", "description": "Where the camera goes when someone picks it."},
+              "view": {"description": "Where the camera goes when someone picks it: center, zoom, pitch and bearing, or from and to for a viewpoint."},
               "ground_view": {"$ref": "common.json#/$defs/view", "description": "A view from eye level."},
               "osm": {"$ref": "common.json#/$defs/osm_ids"},
               "label_height": {"type": "number", "minimum": 0, "description": "Height of its label above the ground, in metres."}
             },
             "required": ["name", "group", "description", "how", "evidence", "view"],
+            "if": {"properties": {"group": {"const": "Viewpoints"}}, "required": ["group"]},
+            "then": {"properties": {"view": {"$ref": "common.json#/$defs/viewpoint"}}},
+            "else": {"properties": {"view": {"$ref": "common.json#/$defs/view"}}},
             "additionalProperties": false
           }
         },

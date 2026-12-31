@@ -1,12 +1,12 @@
 // The same lists as pages.js, for programs. The page at /data describes them.
 import { IN, PAGE, findGroup, pathOf } from './list.js';
-import { SITE, photoOf, schema } from './layout.js';
+import { FILES, SITE, photoOf, schema, stillOf, videoOf } from './layout.js';
 import { search } from './search.js';
 
 const addresses = (path) => ({ url: SITE + path, json_url: `${SITE}${path}.json` });
 
 // A place with the same fields as in a place's own file. One without a model has nothing in it that has a page.
-const plain = ({ at: [longitude, latitude], modelled, photos, id, url, json_url, ...facts }) => ({
+const plain = ({ at: [longitude, latitude], modelled, photos, videos, id, url, json_url, ...facts }) => ({
   id,
   ...facts,
   latitude,
@@ -19,6 +19,17 @@ export const facts = ({ terms }, place) => ({
   $schema: schema('place'),
   ...plain(place),
   ...(place.photos.length && { photos: place.photos.map((p) => ({ ...p, image_url: `${SITE}${photoOf(place.id, p.id)}` })) }),
+  ...(place.videos.length && {
+    videos: place.videos.map(({ stills, ...v }) => {
+      const at = (name) => FILES + videoOf(place.id, name); // not from the site itself, because a browser asks for a video in parts
+      return {
+        ...v,
+        video_url: at(`${v.id}.webm`),
+        cover_url: at(`${v.id}.webp`),
+        still_urls: Array.from({ length: stills }, (_, i) => at(stillOf(v.id, i + 1))),
+      };
+    }),
+  }),
   things: [],
   walks: [],
   files: {},

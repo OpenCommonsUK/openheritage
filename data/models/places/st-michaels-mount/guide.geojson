@@ -71,6 +71,40 @@
         "view": {"center": [-5.47745, 50.11638], "zoom": 19, "pitch": 55, "bearing": 290},
         "how": "The lawns, beds and steps are traced from [a photograph taken from the castle](commons-155668357), flattened with the [laser survey](environment-agency-lidar), and can be a metre or so out. The plants follow [the garden in summer](commons-113963356) and [in May](commons-55104184). Which plant stands exactly where is a guess."
       }
+    },
+    {
+      "type": "Feature",
+      "id": "mount-from-the-causeway",
+      "geometry": {"type": "Point", "coordinates": [-5.4752853, 50.1209081]},
+      "properties": {
+        "name": "The Mount from the causeway",
+        "group": "Viewpoints",
+        "photos": ["commons-169188289", "commons-62105085"],
+        "description": "The way that everybody comes on foot, with the harbour ahead and the castle on top of the rock. The sea covers the causeway for much of each day, so you can only stand here around low tide.",
+        "how": "The spot is about halfway along the causeway, in the middle of its paving. [The causeway with the harbour behind it](commons-169188289) and [the castle above its paving](commons-62105085) were photographed a little closer to the island.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-5.4752853, 50.1209081], "to": [-5.47820169, 50.11647873]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "causeway-from-the-castle",
+      "geometry": {"type": "Point", "coordinates": [-5.47823, 50.11672]},
+      "properties": {
+        "name": "The causeway from the castle",
+        "group": "Viewpoints",
+        "photos": ["commons-169191007", "commons-137436774"],
+        "description": "Below are the roofs of the harbour, and beyond them the causeway bends across the bay to Marazion. When the tide is in, only the sea is there.",
+        "how": "The spot is on the north side of the castle, close to where [the harbour and the causeway](commons-169191007) were photographed. We moved it a few metres, so that our trees don't hide the harbour.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-5.47823, 50.11672], "to": [-5.4757, 50.1215]}
+      }
     }
   ]
 }

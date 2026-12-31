@@ -16,6 +16,7 @@ const PROPER = new RegExp(
     'edward i',
     'edwardian',
     'edwin lutyens',
+    'english',
     'french',
     'george gilbert scott',
     'georgian',

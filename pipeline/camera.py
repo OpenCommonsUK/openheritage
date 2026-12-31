@@ -30,7 +30,7 @@ SENDS = """<style>
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   while (!window.heritage) await wait(200);
   await wait(1500); // for it to go to the thing in the address
-  const { map } = window.heritage;
+  const { map, stand } = window.heritage;
   // What is laid over the ground, and the other places. The public site can still be one that hasn't got them all
   const laid = ['sel-fill', 'sel-line', 'towns', 'dots', 'kinds', 'near-kinds', 'names', 'modelled', 'modelled-names', 'pictures'];
   for (const { id, source } of map.getStyle().layers)
@@ -48,7 +48,7 @@ SENDS = """<style>
     if (shot.view) {
       map.setCenterClampedToGround(true); // an eye before this one may have changed both
       map.setVerticalFieldOfView(usual);
-      map.jumpTo({ ...shot.view, ...still });
+      map.jumpTo({ ...(shot.view.from ? stand(shot.view) : shot.view), ...still });
     } else if (shot.eye) {
       map.setMaxZoom(26);
       map.setMaxPitch(179);
@@ -135,7 +135,7 @@ def from_the_web(address):
 def pictures(slug, shots, thing=None, live=False, window=WINDOW, wait=WAIT, built=False):
     """Pictures of the map of a place, one for each shot, as wide and high as the window or nearly.
 
-    A shot is empty for the map as it opens, or as it opens on `thing`. It can have a `view`, as in the guide, or an `eye`
+    A shot is empty for the map as it opens, or as it opens on `thing`. It can have a `view`, as anything in the guide has, or an `eye`
     at a longitude and latitude, that looks `at` something with a height above the sea too. Then it needs the height of the
     `ground` where that stands, in case the map has none, that of the `sea` if there is one, and the `angle` in degrees that the window shows from bottom to top.
     `up` is how many metres the eye is above the ground, if it isn't a person's, or `high` is its height above the sea. `live` is for the map on the public site. Each has to

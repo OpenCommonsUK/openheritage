@@ -69,6 +69,19 @@ To take one down, remove its line and merge that. The picture stays at its addre
 
 Once a place has a model, it uses the `photos.csv` in its own folder, and its page is the map. [`photos`](../AGENTS.md#choose-photographs) puts the ones in this list there first. They are at the same address already, so nothing has to be downloaded again.
 
+## Videos of places with no model yet
+
+The page of such a place can also show videos, under its photographs. [data/videos.csv](../data/videos.csv) lists them, with who to credit. They play without sound, and nothing but a picture loads until somebody presses play. `files.openheritage.uk/place/<slug>/video/` has each one as `<id>.webm`, that picture as `<id>.webp`, and 24 stills in the video's own size, from `<id>-01.webp`, for whoever draws the place. The place's `.json` has all the addresses.
+
+To add one, you need write access and [FFmpeg](https://ffmpeg.org/download.html):
+
+1. Get a WebM copy no wider than 1920 pixels, as `<slug>/<id>.webm`. Wikimedia Commons makes one of most videos. Leave its sound in. **Watch all of it**, and see that its licence was really given: many videos there were copied from YouTube, and the page says if somebody checked.
+2. Add its line to `data/videos.csv`. `cover` is the second that shows the place best.
+3. Commit and push that to your branch, then run `python3 -m pipeline list-videos <folder> <slugs> --send`. It takes the sound out without touching the picture, makes the stills and leaves everything on GitHub, as `list-photos` does.
+4. Commit the list again, and open a pull request.
+
+Once a place has a model, its page is the map, which doesn't show videos yet. They stay at their addresses.
+
 ## Photographs for whoever draws a place
 
 `files.openheritage.uk/place/<slug>/photo/` can hold many more photographs of a place than its page shows. They were chosen by a program, nobody has looked at them, and they are for drawing from. `photos.csv` there lists them all, with addresses, credits and licences, and `shown` says which ones are on the page. Pages only show what `data/photos.csv` or the place's own `photos.csv` lists, so these stay off them.

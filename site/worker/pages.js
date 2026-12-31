@@ -8,7 +8,7 @@ import { LOGOS } from './logos.js';
 import { OPENCOMMONS, inHead, listPage, placePage, wikipedia } from './schema-org.js';
 import { nearest, search } from './search.js';
 import { cropped } from './small-map.js';
-import { SITE, about, breadcrumb, escaped, githubLink, jsonLink, layout, link, photoOf, position, searchBox, shared } from './layout.js';
+import { SITE, about, breadcrumb, escaped, githubLink, jsonLink, layout, link, photoOf, position, searchBox, shared, videoOf } from './layout.js';
 
 const count = (n) => n.toLocaleString('en-GB');
 const many = (n) => `${count(n)} ${n === 1 ? 'place' : 'places'}`;
@@ -169,7 +169,7 @@ function inNumbers({ places, things, organisations }) {
   const figures = [
     [link('/places', 'Places'), places.length],
     [link('/places/3d', 'Places in 3D'), places.filter((p) => p.modelled).length],
-    ['Buildings, gardens and walks', things.length],
+    ['Buildings, gardens and walks', things.filter(({ kind }) => kind !== 'viewpoint').length],
     [link('/organisations', 'Organisations'), organisations.length],
     ['Photos', photos.size],
   ].filter(([, n]) => n);
@@ -588,6 +588,22 @@ const gallery = ({ id, photos }, files) => {
     : '';
 };
 
+// Videos of a place. Nothing but the picture is loaded until somebody presses play, because a video can be 150 MB. We took the sound
+// out of each, and the licences ask us to say that they were changed.
+const films = ({ id, videos }, files) =>
+  videos
+    .map((v) => {
+      const at = (kind) => files + videoOf(id, `${v.id}.${kind}`);
+      return `<figure class="video">
+  <video controls muted playsinline preload="none" poster="${at('webp')}" width="${v.width}" height="${v.height}" aria-label="${escaped(v.title)}">
+    <source src="${at('webm')}" type="video/webm" />
+    <a href="${at('webm')}">${escaped(v.title)}</a>
+  </video>
+  <figcaption>${escaped(v.title)}${v.year ? `, ${v.year}` : ''}. By ${link(v.url, v.creator)}, ${licence(v.license, link)[0]}. We removed the sound.</figcaption>
+</figure>`;
+    })
+    .join('\n');
+
 // A small map of where a place is, which site/public/js/place-map.js draws. Without it there is nothing to see. It has the same
 // attributes as on the other OpenCommons sites, which opencommons.uk/standards describes. A position that is only approximate has no
 // pin, and is seen from further out.
@@ -670,6 +686,7 @@ export function facts(all, bar, place, shown) {
 ${names.length ? `<p class="names">${inOthers(place)}</p>` : ''}
 <p class="lede">${escaped(place.description)}</p>
 ${gallery(place, files)}
+${films(place, files)}
 <p>${CUBE}This place doesn't have a 3D model yet. <a href="/contribute?place=${place.id}">Make one</a> or <a href="/places?place=${place.id}">see it on the map of every place</a></p>
 <div class="facts-and-map">
 <dl class="facts">

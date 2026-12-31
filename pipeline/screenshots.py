@@ -1,12 +1,13 @@
-"""Takes a screenshot of a whole place and one of each building drawn for it, to show in a pull request."""
+"""Takes a screenshot of a whole place, one of each building drawn for it and one from each viewpoint, to show in a pull request."""
 
 import re
+from functools import partial
 
 from .aside import aside
 from .beside import _from_there
 from .build import BUILD
 from .camera import cut, pictures
-from .place import PLACES, Place
+from .place import PLACES, Place, is_viewpoint
 from .shapes import Problem
 
 SCREENSHOTS = BUILD / "screenshots"
@@ -25,25 +26,32 @@ def screenshots(slug, names=()):
     from PIL import Image
 
     place = Place(PLACES / slug)
-    drawn = _drawn(place)
+    drawn = _drawn(place) | _viewpoints(place)
     if unknown := [name for name in names if name not in drawn]:
         raise Problem(f"There is no {', '.join(unknown)} drawn in {slug}. It has: {', '.join(sorted(drawn))}")
     folder = SCREENSHOTS / slug
     folder.mkdir(parents=True, exist_ok=True)
     wanted = [*names] if names and (folder / f"{OVERVIEW}.jpg").exists() else [OVERVIEW, *(names or drawn)]
-    shots = [{} if name == OVERVIEW else _shot(place, drawn[name]) for name in wanted]
+    shots = [{} if name == OVERVIEW else drawn[name][1]() for name in wanted]
     taken = []
     for name, picture in zip(wanted, pictures(slug, shots, window=WINDOW), strict=True):
         taken.append(folder / f"{name}.jpg")
         cut(picture, *SIZE).resize(SIZE, Image.Resampling.LANCZOS).save(taken[-1], quality=82, optimize=True)
     here = [name for name in (OVERVIEW, *drawn) if (folder / f"{name}.jpg").exists()]
-    titles = [f"The whole of {place.facts['properties']['name']}" if n == OVERVIEW else drawn[n].tags["name"] for n in here]
+    titles = [f"The whole of {place.facts['properties']['name']}" if n == OVERVIEW else drawn[n][0] for n in here]
     (folder / WORDS).write_text(words(titles, [f"{name}.jpg" for name in here]), encoding="utf-8")
     return folder / WORDS, taken
 
 
 def _drawn(place):
-    return {each.slug: each for each in place.buildings if each.model and not each.former}
+    """The name of each building, and what works out the shot that shows it."""
+    found = [each for each in place.buildings if each.model and not each.former]
+    return {each.slug: (each.tags["name"], partial(_shot, place, each)) for each in found}
+
+
+def _viewpoints(place):
+    found = {each["id"]: each["properties"] for each in place.guide if is_viewpoint(each["properties"])}
+    return {name: (tags["name"], partial(dict, view=tags["view"])) for name, tags in found.items()}
 
 
 def _shot(place, building):
@@ -61,7 +69,7 @@ def words(titles, addresses):
     ]
     out = [overview, ""]
     if each:
-        out += ["| Each building | |", "| --- | --- |"]
+        out += ["| Each building and viewpoint | |", "| --- | --- |"]
         out += [f"| {' | '.join((each[i : i + 2] + [''])[:2])} |" for i in range(0, len(each), 2)]
     return "\n".join(out).rstrip() + "\n"
 

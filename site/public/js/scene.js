@@ -191,11 +191,11 @@ export function rayAt(px, py) {
     l = Math.hypot(...d);
   return { o, d: d.map((v) => v / l) };
 }
-export function groundHit(ray, max = 20000) {
+export function groundHit(ray, max = 20000, lowest = 0) {
   let a = 0,
     step = 4;
   for (let t = 0; t < max; t += step) {
-    const z = ray.o[2] + ray.d[2] * t - Math.max(elevFlat(ray.o[0] + ray.d[0] * t, ray.o[1] + ray.d[1] * t), 0);
+    const z = ray.o[2] + ray.d[2] * t - Math.max(elevFlat(ray.o[0] + ray.d[0] * t, ray.o[1] + ray.d[1] * t), lowest);
     if (z < 0) {
       let b = t;
       for (let i = 0; i < 14; i++) {
