@@ -14,12 +14,14 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 
 ## Good open sources
 
+[Laser surveys](laser-surveys.md) has more on those, for each country: what they cover, how to fetch them and where there are none.
+
 | Source | Good for | Covers | Licence |
 | --- | --- | --- | --- |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Outlines, names, ids, paths | Everywhere | ODbL-1.0 |
 | [National LIDAR Programme](https://environment.data.gov.uk/survey) | Heights and the shape of the ground | England | OGL-UK-3.0 |
 | [DataMapWales LiDAR](https://datamap.gov.wales) | Heights and the shape of the ground | Wales | OGL-UK-3.0 |
-| [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot) | Heights and the shape of the ground | Parts of Scotland | OGL-UK-3.0 for most. The surveys flown for Historic Environment Scotland and the points of phase 2 forbid commercial use, so `fetch` leaves them out |
+| [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot) | Heights and the shape of the ground | Parts of Scotland | OGL-UK-3.0 for most. Some of those flown for Historic Environment Scotland, and the points of phase 2, forbid commercial use: [which ones](laser-surveys.md#scotland) |
 | [OSNI river surveys](https://www.data.gov.uk/search?q=osni+lidar) | Heights and the shape of the ground | Along rivers in Northern Ireland | OGL-UK-3.0 |
 | [OS Terrain 50](https://osdatahub.os.uk/downloads/open/Terrain50) | The shape of the ground, every 50 metres, where there is no laser survey | Great Britain | OGL-UK-3.0 |
 | [OS OpenMap Local](https://osdatahub.os.uk/downloads/open/OpenMapLocal) | Outlines of ordinary buildings that nobody has drawn on OpenStreetMap. `basic` uses it by itself | Great Britain | OGL-UK-3.0 |
