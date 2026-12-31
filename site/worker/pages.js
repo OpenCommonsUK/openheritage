@@ -163,6 +163,24 @@ const nationList = (some) => `<ul class="nations">
     ${some.map((n) => `<li><a href="/nation/${n.id}">${escaped(n.name)}</a><span class="muted">${many(n.places)}</span></li>`).join('\n    ')}
   </ul>`;
 
+// The box of figures that the other OpenCommons sites have on their front pages. What there is none of is left out.
+function inNumbers({ places, things, organisations }) {
+  const photos = new Set(places.flatMap((p) => p.photos.map((photo) => photo.id))); // one can be of two places
+  const figures = [
+    [link('/places', 'Places'), places.length],
+    [link('/places/3d', 'Places in 3D'), places.filter((p) => p.modelled).length],
+    ['Buildings, gardens and walks', things.length],
+    [link('/organisations', 'Organisations'), organisations.length],
+    ['Photos', photos.size],
+  ].filter(([, n]) => n);
+  return `<div class="stats-panel numbers">
+    <h2 class="visually-hidden">In numbers</h2>
+    <dl>
+      ${figures.map(([name, n]) => `<dt>${name}</dt>\n      <dd>${count(n)}</dd>`).join('\n      ')}
+    </dl>
+  </div>`;
+}
+
 export function home(all, bar, picked, pictures) {
   const { places, nations, organisations } = all;
   const description = `Heritage places across the UK in 3D. Search ${count(places.length)} castles, houses, gardens, churches and stretches of coast.`;
@@ -196,9 +214,10 @@ export function home(all, bar, picked, pictures) {
     <h2>Add a place</h2>
     <p>Most places have no 3D model yet. You can make one with an AI agent, or correct what is here.</p>
     <p><a href="/contribute">How to contribute</a></p>
+    <p><a href="/contributors">Contributors</a></p>
     <p>${githubLink('OpenHeritage on GitHub')}</p>
   </div>
-  <p class="under-invite"><a href="/contributors">Contributors</a></p>
+  ${inNumbers(all)}
 </aside>
 </div>`;
   const head =
