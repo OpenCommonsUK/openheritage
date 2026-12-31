@@ -1,4 +1,4 @@
 place,id,title,creator,year,license,source,width,height,seconds,cover,commit
-kenilworth-castle,commons-114366912,Kenilworth Castle from the air,ThePsychoNBK,2017,CC-BY-3.0,https://commons.wikimedia.org/wiki/File:Kenilworth_Castle_drone_Footage_.webm,1920,1014,65,12,
-pevensey-castle,commons-100639732,The inner bailey of Pevensey Castle from the air,Beautiful Landmarks,2016,CC-BY-3.0,https://commons.wikimedia.org/wiki/File:Aerial_video_of_Pevensey_Castle%27s_inner_bailey.webm,1920,1080,227,216,
-rhuddlan-castle,commons-124464394,Rhuddlan Castle and town from the air,Llywelyn2000,2022,CC-BY-SA-4.0,"https://commons.wikimedia.org/wiki/File:Castell_Rhuddlan_o%27r_awyr_-_drone_view_of_Rhuddlan_Castle_and_town,_Wales_01.webm",1080,606,103,58,
+kenilworth-castle,commons-114366912,Kenilworth Castle from the air,ThePsychoNBK,2017,CC-BY-3.0,https://commons.wikimedia.org/wiki/File:Kenilworth_Castle_drone_Footage_.webm,1920,1014,65,12,560e022a0219b81199d5fdfd20a06586cada52b8
+pevensey-castle,commons-100639732,The inner bailey of Pevensey Castle from the air,Beautiful Landmarks,2016,CC-BY-3.0,https://commons.wikimedia.org/wiki/File:Aerial_video_of_Pevensey_Castle%27s_inner_bailey.webm,1920,1080,227,216,560e022a0219b81199d5fdfd20a06586cada52b8
+rhuddlan-castle,commons-124464394,Rhuddlan Castle and town from the air,Llywelyn2000,2022,CC-BY-SA-4.0,"https://commons.wikimedia.org/wiki/File:Castell_Rhuddlan_o%27r_awyr_-_drone_view_of_Rhuddlan_Castle_and_town,_Wales_01.webm",1080,606,103,58,560e022a0219b81199d5fdfd20a06586cada52b8
