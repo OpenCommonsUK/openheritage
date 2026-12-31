@@ -696,6 +696,17 @@ def test_a_long_walk_is_cut_at_the_edge_of_the_place():
     assert east("r1") == 100 and east("r2") == 150, "a walk that is all here may leave and come back"
 
 
+def test_a_walk_can_be_the_paths_it_takes():
+    from pipeline.landscape.features import _walk
+
+    lines = {"w1": np.array([[50.0, 50], [80, 50]]), "w2": np.array([[20.0, 50], [50, 50]]), "w3": np.array([[0.0, 0], [0, 9]])}
+    osm = SimpleNamespace(tags={"w1": {"name": "Steps"}}, ways=lines, line=lines.get, members={})
+    job = SimpleNamespace(extent=[0, 0, 100, 100], origin=np.array([0, 0]))
+    made = _walk(job, osm, {"osm": "w1;w2", "name": "Up the hill"})
+    assert made["full"] == "Up the hill" and len(made["parts"]) == 1, "it has our name, and the two paths make one line"
+    assert {made["parts"][0][0], made["parts"][0][-2]} == {20, 80}
+
+
 def test_the_sea_lies_over_its_bed():
     from pipeline.landscape.tiles import _under_sea
 

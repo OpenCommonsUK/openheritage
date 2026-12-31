@@ -188,6 +188,18 @@
           "items": {"$ref": "repository/common.json#/$defs/photo"},
           "description": "Photographs of it, as ids from photos in credits.json."
         },
+        "group": {"const": "Viewpoints", "description": "Only given for a viewpoint, a spot that people go to for what they see from it."},
+        "view": {
+          "type": "object",
+          "description": "Only given for a viewpoint: where you stand, how high your eyes are and what you look at.",
+          "properties": {
+            "from": {"$ref": "repository/common.json#/$defs/viewpoint/properties/from"},
+            "height": {"type": "number", "description": "Metres from the ground to the eyes or the camera."},
+            "to": {"$ref": "repository/common.json#/$defs/viewpoint/properties/to"}
+          },
+          "required": ["from", "height", "to"],
+          "additionalProperties": false
+        },
         "model": {"type": "string", "description": "The name of its node in the .glb file."},
         "parts": {
           "type": "array",

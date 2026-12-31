@@ -93,7 +93,7 @@
     },
     "things": {
       "type": "array",
-      "description": "Every building, garden and other thing here that has a page of its own.",
+      "description": "Every building, garden and other thing here that has a page of its own, but not its walks and viewpoints.",
       "items": {
         "type": "object",
         "properties": {
@@ -118,6 +118,30 @@
     "walks": {
       "type": "array",
       "description": "The walks, which have pages too.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://openheritage\\.uk/",
+            "description": "The page on the map."
+          },
+          "json_url": {
+            "type": "string",
+            "pattern": "^https://openheritage\\.uk/",
+            "description": "The address of its data."
+          }
+        },
+        "required": ["name", "url", "json_url"],
+        "additionalProperties": false
+      }
+    },
+    "viewpoints": {
+      "type": "array",
+      "description": "Spots to stand and look from, which have pages too. Only given if it has any.",
       "items": {
         "type": "object",
         "properties": {

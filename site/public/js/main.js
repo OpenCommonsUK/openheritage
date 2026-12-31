@@ -27,7 +27,7 @@ import { EVERY, addPlaces, follow as openPlace, showUpTo, loadPlaces, placeOf, s
 import { licence, listing } from './credits.js';
 import { enlarge } from './lightbox.js';
 import { sayView, readView } from './camera-link.js';
-import { addGrades, addresses, chosen, ending, howFar, inShort, links, onMapOf, parts, tabbed } from './guide.js';
+import { addGrades, addresses, chosen, ending, howFar, inShort, isViewpoint, links, onMapOf, parts, tabbed } from './guide.js';
 
 const $ = (id) => document.getElementById(id),
   el = (tag, props = {}, ...kids) => {
@@ -135,6 +135,8 @@ async function start() {
 // The map itself, with the whole country on it. There is only one, and places come and go on it.
 let begun;
 const FURTHEST = 3,
+  STEEPEST = 84, // degrees. At 90 it would look level
+  LEVEL = ((90 - STEEPEST) * Math.PI) / 180,
   CLOSEST = 23.9, // about 4 metres from the ground. Layers can only show below 24
   clamp = (n, least, most) => Math.min(most, Math.max(least, n));
 const BLANK = { type: 'FeatureCollection', features: [] };
@@ -165,7 +167,7 @@ async function makeMap() {
   map = new ml.Map({
     container: 'map',
     attributionControl: false,
-    maxPitch: 84,
+    maxPitch: STEEPEST,
     maxZoom: CLOSEST,
     minZoom: FURTHEST,
     transformCameraUpdate: outside,
@@ -270,6 +272,7 @@ async function makeMap() {
   });
   // Dragging the compass says nothing about where it came from
   for (const turn of ['rotatestart', 'pitchstart']) map.on(turn, (e) => !e.going && !S.walking && (own = true));
+  map.on('moveend', () => (landing = null));
   map.on('moveend', keepView);
   map.on('dragstart', () => S.walking && stop(false));
   map.getCanvas().addEventListener('webglcontextlost', () => {
@@ -302,10 +305,12 @@ async function bring(slug) {
   await words();
   if (other()) return;
   setFrame(D.frame);
+  framed = true;
   whenSwitch();
   const direct = !begun, // the address was this place's, so the map opens on it
     base = begin();
   await startTiles(D.extent, phone);
+  measured = !other();
   const scones = D.organisations?.some((o) => o.id === 'national-trust');
   step(scones ? 'Baking the scones' : 'Loading the map');
   await base;
@@ -315,8 +320,8 @@ async function bring(slug) {
   loading = false;
   lay(slug);
   if (direct && !touched) {
-    const { center } = opening || linked(D.view);
-    map.jumpTo({ elevation: elevFlat(...lngLatToFlat(...center)) }); // as high as the ground there, which takes longer to load
+    const to = camera(opening || linked(D.view)); // a viewpoint needs the heights to say where that is
+    map.jumpTo({ ...to, elevation: elevFlat(...lngLatToFlat(...to.center)) }); // as high as the ground there, which takes longer to load
   }
   names();
   upTo();
@@ -344,7 +349,7 @@ async function bring(slug) {
   far();
   $('load').hidden = true;
   ready();
-  window.heritage = { map, W, S, go, open, view, D };
+  window.heritage = { map, W, S, go, open, stand, view, D };
   loadPlaces().catch((e) => console.log(e)); // the others, for when somebody looks further out
   if (S.all) return; // and it is there if somebody comes back to it
   if (S.past) {
@@ -407,6 +412,8 @@ function clear() {
   for (const l of L.splice(0)) l.n.remove();
   pin.uv = null;
   unloadScene();
+  framed = measured = false;
+  standing = null;
   D = W = FE = TH = whenMenu = null;
   Object.assign(S, { sel: null, walk: null, open: null, inside: null, moved: false, top: 0, list: null, kind: null });
   const when = $('when').cloneNode(false); // without its menu, and what that listens for
@@ -562,7 +569,7 @@ async function everywhere(address = true) {
     if (S.walking) stop();
     if (S.past) showPast(false);
     showInside(null);
-    S.sel = S.open = null;
+    S.sel = S.open = standing = null;
     mark(null);
     if (S.walk) walk(null);
     S.all = true;
@@ -617,13 +624,16 @@ document.querySelector('.back.all').onclick = (e) => {
 const ready = () => W && prepareTiles(D.extent, groundLook(), phone);
 const tiles = () => `ground://${PLACE}/{z}/{x}/{y}?${groundLook()}`;
 function pad() {
-  return small.matches ? { left: 0, top: 0, right: 0, bottom: sheet() } : { left: 368, top: 0, right: 0, bottom: 0 };
+  // The panel of a phone covers the ground in front of a viewpoint. Above the panel there wouldn't be room for what it is for.
+  return small.matches ? { left: 0, top: 0, right: 0, bottom: standing ? 0 : sheet() } : { left: 368, top: 0, right: 0, bottom: 0 };
 }
 function sheet() {
   return small.matches ? Math.min($('panel').offsetHeight, $('stage').clientHeight * 0.46) : 0;
 }
 function fit() {
   document.documentElement.style.setProperty('--sheet', $('panel').offsetHeight + 'px');
+  if (standing && map?.isMoving()) return; // it is on its way there, and this would stop it
+  if (standing && W && !own) return void map.jumpTo(camera(standing.view), { going: true }); // or a taller window would be further back
   map?.setPadding(pad());
 }
 function far() {
@@ -638,9 +648,39 @@ function far() {
 let opening = null, // the view of what the address says, if that isn't the whole place, for when there is a map
   arriving = false, // while a place that the map opened on is finished, so there is nowhere to fly from
   touched = false; // somebody has moved the map
+let standing = null, // the viewpoint that the camera was sent to, for as long as that is open
+  framed = false, // whether metres on the ground can be worked out for this place yet,
+  measured = false; // and how high it is
+// The camera of a viewpoint: on the spot, turned to what it is for. The others are as they come. The map can't look up, or quite level,
+// so it looks at the ground a few metres ahead, and what is far away is in the top half of the picture.
+function stand({ from, to, height = 1.6, ...v }) {
+  if (!from) return v;
+  if (!framed) return { center: from, zoom: 19, pitch: 60, bearing: 0, back: 0 }; // there is no map to show it on yet
+  const [a, b] = [from, to].map((at) => lngLatToFlat(...at)),
+    ahead = [b[0] - a[0], b[1] - a[1]],
+    far = Math.hypot(...ahead),
+    turn = Math.atan2(...ahead),
+    high = (at) => (measured ? elevFlat(...at) : 0),
+    eye = [...a, high(a) + height],
+    down = Math.max(Math.atan2(eye[2] - high(b), far), LEVEL),
+    way = [Math.sin(turn) * Math.cos(down), Math.cos(turn) * Math.cos(down), -Math.sin(down)],
+    hit = measured && groundHit({ o: eye, d: way }, 20000, -Infinity),
+    t = hit ? hit.t : height / Math.sin(down), // as if it were flat, until the heights are there
+    center = flatToLngLat(a[0] + way[0] * t, a[1] + way[1] * t);
+  return {
+    center,
+    zoom: Math.log2(screens() / (512 * F.scale * t)),
+    pitch: 90 - (down * 180) / Math.PI,
+    bearing: (turn * 180) / Math.PI,
+    back: 0,
+  };
+}
 // A view, a little further out on smaller screens unless it says how far `back`.
 const smaller = () => (small.matches ? 0.75 : $('stage').clientWidth < 1000 ? 0.35 : 0),
-  camera = ({ own, back = smaller(), ...v }) => ({ ...v, zoom: v.zoom - back, padding: pad() });
+  camera = (view) => {
+    const { own, back = smaller(), ...v } = stand(view);
+    return { ...v, zoom: v.zoom - back, padding: pad() };
+  };
 // Move the camera to a view. If it is the visitor's `own`, and not that of what is open, the address says it.
 function go(v, ms = 3200) {
   if (!map) return void (opening = v);
@@ -648,8 +688,20 @@ function go(v, ms = 3200) {
   const to = camera(v),
     why = v.own ? { own: true } : { going: true };
   if (still.matches || arriving) map.jumpTo(to, why);
-  else map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 }, why);
+  else {
+    const low = map.getCenterElevation();
+    map.flyTo({ ...to, duration: ms, essential: true, curve: 1.3 }, why);
+    if (v.from && measured) landing = { low, high: elevFlat(...lngLatToFlat(...to.center)), start: performance.now(), ms };
+  }
 }
+// The map only knows how high the ground is where it has loaded it, and until then a flight ends as high as where it began. That is
+// nothing from far away, but a long drop for somebody standing there. So this says how high the ground is on the way to a viewpoint.
+let landing = null;
+const lands = () => {
+  if (!landing) return {};
+  const left = 1 - clamp((performance.now() - landing.start) / landing.ms, 0, 1);
+  return { elevation: landing.high + (landing.low - landing.high) * left ** 3 };
+};
 // Once a visitor has moved the map, where the camera is stays in the address after the #, so that a link shows exactly the same.
 // The address of a view that comes with a place or a building needs nothing more. Moving isn't a step that Back undoes.
 let own = false, // whether the camera is where the visitor put it
@@ -675,8 +727,10 @@ function keepView() {
 }
 // Keeps the camera out of buildings and above stones, however far somebody zooms in. Where it would be inside something, or
 // a wall would be less than 3 metres in front of it, it stays further back.
-function outside({ center, zoom, pitch, bearing, elevation }) {
-  if (!W || zoom < 15) return {};
+function outside({ center, zoom, pitch, bearing, elevation: loaded }) {
+  const known = lands(),
+    { elevation = loaded } = known;
+  if (!W || zoom < 15) return known;
   const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
     back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
     away = screens() / (512 * 2 ** zoom * F.scale),
@@ -692,7 +746,7 @@ function outside({ center, zoom, pitch, bearing, elevation }) {
       if (low <= 0) break;
       far += Math.max(0.2, low / 2);
     }
-  return far > away ? { zoom: zoom - Math.log2(far / away) } : {};
+  return far > away ? { ...known, zoom: zoom - Math.log2(far / away) } : known;
 }
 // By itself the map zooms towards the ground behind the pointer, and so past anything tall. When the wheel or trackpad starts
 // on a building, this goes straight to that spot instead, and keeps to it until the pointer or the map is moved.
@@ -856,6 +910,13 @@ function pace() {
 }
 
 // ---------- names on the map
+// The sign of a viewpoint: somebody's spot, and what opens out in front of it.
+const rays = () =>
+  el('span', {
+    className: 'rays',
+    innerHTML:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="19" r="2.6"/><path d="M6.6 16.4 1.9 14M8.6 13.6 5.4 8.2M12 12.4V4M15.4 13.6l3.2-5.4M17.4 16.4l4.7-2.4"/></svg>',
+  });
 const L = [];
 let box; // that they are in
 const OUT = 12.4; // the zoom from which the names in a place show, and the other places don't
@@ -873,13 +934,14 @@ function names() {
   box.append(pin.n);
   L.push(pin);
   // Where there isn't room for every name, what people take the most photographs of is named first.
-  const known = [...D.guide].sort((a, b) => b.photos.length - a.photos.length);
+  // Viewpoints come after all of those.
+  const known = [...D.guide].sort((a, b) => isViewpoint(a) - isViewpoint(b) || b.photos.length - a.photos.length);
   for (const p of D.guide) {
     add(
       el(
         'button',
         {
-          className: 'lab' + (p.former ? ' former' : ''),
+          className: 'lab' + (p.former ? ' former' : isViewpoint(p) ? ' viewpoint' : ''),
           type: 'button',
           tabIndex: -1,
           onclick: (e) => {
@@ -887,7 +949,7 @@ function names() {
             open({ place: p.id });
           },
         },
-        ...(p.former ? [el('i', { textContent: 'Site of ' }), p.name, el('small', { textContent: ending(p) })] : [p.name]),
+        ...(p.former ? [el('i', { textContent: 'Site of ' }), p.name, el('small', { textContent: ending(p) })] : isViewpoint(p) ? [rays(), p.name] : [p.name]),
       ),
       { place: p, uv: lngLatToFlat(...p.at), z0: OUT, z1: 30, p: 20 + known.indexOf(p) },
     );
@@ -931,7 +993,8 @@ function place() {
   for (const l of L) {
     let s = null;
     const sel = l.place && S.sel === 'p:' + l.place.id;
-    if (!S.all && (S.names || l === pin || sel) && z >= l.z0 && z < l.z1 && !(l.place?.former && !S.past && z < 14)) {
+    const here = sel && l.place === standing; // the camera is on it
+    if (!S.all && !here && (S.names || l === pin || sel) && z >= l.z0 && z < l.z1 && !(l.place?.former && !S.past && z < 14)) {
       if (l.ll) {
         const q = map.project(l.ll);
         s = [q.x, q.y];
@@ -1237,7 +1300,7 @@ function showList(id) {
 function lists() {
   const box = $('lists'),
     on = box.contains(document.activeElement) && document.activeElement.getAttribute('href'); // a link that the page came with
-  const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no', textContent: '3D' });
+  const first = (p) => p.photos.map((i) => pic(i)).find(Boolean) || el('span', { className: 'no' }, isViewpoint(p) ? rays() : '3D');
   const order = [...new Set(D.guide.flatMap((p) => p.photos))],
     rank = (i) => {
       const n = order.indexOf(i);
@@ -1416,7 +1479,7 @@ function close(replace = false) {
   if (S.walking) stop();
   if (S.pastHere) showPast(false);
   showInside(null);
-  S.sel = S.open = null;
+  S.sel = S.open = standing = null;
   $('lists').before($('load'));
   $('detail').hidden = true;
   $('home').hidden = false;
@@ -1437,12 +1500,12 @@ const closes = (e) => {
   close();
 };
 // Nothing at all, without its heading, where there is nothing to say
-function howMade({ how, guessed = [] }) {
+function howMade({ how, guessed = [], ...p }) {
   if (!how && !guessed.length) return '';
   return el(
     'details',
     {},
-    el('summary', { textContent: 'How we made this model' }),
+    el('summary', { textContent: isViewpoint(p) ? 'How we chose this viewpoint' : 'How we made this model' }),
     how ? el('p', { innerHTML: how }) : null, // markdown.py makes this HTML, and the next line's
     guessed.length ? el('p', { innerHTML: `Guessed: ${guessed.join('. ')}.` }) : null,
   );
@@ -1454,6 +1517,7 @@ function open(q, move = true, replace = false) {
   S.moved = true;
   S.open = q;
   S.early = !map;
+  if (replace !== null) standing = null;
   if ($('detail').hidden) S.top = $('main-content').scrollTop;
   const box = $('detail'),
     inn = el('div', { className: 'in' }),
@@ -1520,6 +1584,10 @@ function open(q, move = true, replace = false) {
       S.pastHere = true;
     }
     mark(null);
+    if (move && isViewpoint(p)) {
+      standing = p;
+      S.early ||= !measured; // it goes there again once it is known how high that is
+    }
     show(p.view);
   } else if (q.walk) {
     const w = D.walks.find((x) => x.id === q.walk);
@@ -1606,10 +1674,14 @@ function open(q, move = true, replace = false) {
           }),
         ),
       );
-    const at = D.guide.filter((x) => x.photos.includes(p.id));
-    if (at.length)
+    const all = D.guide.filter((x) => x.photos.includes(p.id));
+    for (const [title, at] of [
+      ['Shows', all.filter((x) => !isViewpoint(x))],
+      ['Seen from', all.filter(isViewpoint)],
+    ]) {
+      if (!at.length) continue;
       inn.append(
-        el('h2', { textContent: 'Shows' }),
+        el('h2', { textContent: title }),
         el(
           'div',
           { className: 'acts' },
@@ -1618,6 +1690,7 @@ function open(q, move = true, replace = false) {
           ),
         ),
       );
+    }
   } else if (q.plant) {
     const p = q.plant,
       t = p.type;
@@ -1675,7 +1748,8 @@ function open(q, move = true, replace = false) {
   box.hidden = false;
   $('home').hidden = true;
   $('main-content').scrollTop = 0;
-  if (small.matches && $('panel').classList.contains('down')) sheetTo('');
+  const covers = goes && standing && $('panel').classList.contains('up'); // the whole of what it is there to show
+  if (small.matches && (covers || $('panel').classList.contains('down'))) sheetTo('');
   if (map) place();
   if (replace !== null) visit(q, title, replace, replace || !goes);
   if (q.key !== false) inn.querySelector('h1')?.focus({ preventScroll: true });

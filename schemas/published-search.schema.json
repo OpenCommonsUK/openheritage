@@ -72,7 +72,7 @@
         "properties": {
           "id": {"type": "string", "description": "Its id in the place. A walk's begins with walk/."},
           "name": {"type": "string"},
-          "kind": {"type": "string", "description": "What it is, such as chapel or walk, if we know."},
+          "kind": {"type": "string", "description": "What it is, such as chapel, walk or viewpoint, if we know."},
           "former": {"type": "string", "description": "What happened to it and when, if it is no longer there."},
           "description": {"type": "string"},
           "latitude": {"type": "number"},

@@ -192,7 +192,7 @@ data/models/places/<slug>/
   gardens/<name>.geojson               one garden, with its beds, paths and plants
   rocks.geojson                        rocks and cliffs that are drawn more finely than the ground
   woods.geojson                        woods that the survey of tree heights misses
-  guide.geojson                        gardens, avenues, lakes and views
+  guide.geojson                        gardens, avenues, lakes and viewpoints
   buildings.geojson, barriers.geojson  shapes measured by laser (made)
   furniture.geojson                    benches, gates and signs
   photos.csv, wildlife.csv             photographs and their credits

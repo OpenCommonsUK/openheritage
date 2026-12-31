@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "vernacularName": "Century plant",
+  "scientificName": "Agave americana",
+  "identifiers": [{"scheme": "col", "id": "662XT"}],
+  "group": "herb",
+  "form": "rosette",
+  "height": 0.9,
+  "leaf": "blade",
+  "colours": {"spring": "#8fa49a", "summer": "#8fa49a", "autumn": "#8fa49a", "winter": "#869a92"},
+  "bark": "#7d7a66"
+}

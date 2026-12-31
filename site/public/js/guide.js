@@ -15,6 +15,9 @@ function sections(guide) {
     things: guide.filter((p) => p.group === g),
   }));
 }
+// Spots to look from, which are in the guide beside the things to look at.
+const VIEWPOINTS = 'Viewpoints';
+export const isViewpoint = (p) => p?.group === VIEWPOINTS;
 // Gives each thing the grade that it is listed at. `listed` is the official list entries at the place.
 export function addGrades(guide, listed) {
   const grades = new Map(listed.map((l) => [l.listing, l.grade]));
