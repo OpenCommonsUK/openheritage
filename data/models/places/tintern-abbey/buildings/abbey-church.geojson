@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-church",
+  "geometry": {"type": "Point", "coordinates": [-2.67702101, 51.69680776]},
+  "properties": {
+    "name": "Abbey church",
+    "osm": "r13300946",
+    "listing": ["Cadw 24037"],
+    "wikidata": "Q1439379",
+    "ele": 11.35,
+    "how": "The walls stand where the [laser survey](welsh-lidar) found them, and are as high. Windows, arches and doors were scaled between those heights from photographs of [the west front](commons-131947795), [the south side](commons-130739966), [the north side](commons-154433836), [the view from the north-east](commons-15358619) and [the arches inside](commons-7444746).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The sizes of the windows and arches are read from photographs, and can be a few tenths of a metre out. The tracery is simpler than the real stone, and that of [the north transept](commons-72241926) and the outsides of the north chapels are partly guessed. No scaffolding is drawn"
+      },
+      "description": {"basis": "recorded", "sources": ["cadw-list", "wikipedia", "cadw-visit"]},
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "group": "Buildings",
+    "start_date": "1269~",
+    "events": [{"date": "1536", "what": "closed", "sources": ["cadw-list"]}],
+    "description": "The great church of the monks was begun in about 1269, beside an older and smaller one, and finished in about 1320. Roger Bigod, the lord of Chepstow, paid for much of it. When Henry VIII closed the abbey in 1536 the lead was sold from its roof, but nearly all of the walls still stand, up to the points of their gables. The arches on the north side of the nave are the largest piece that has fallen. Much of the inside is closed while the stone is repaired, and there is scaffolding that isn't drawn here, so see Cadw's website before you visit.",
+    "photos": [
+      "commons-131947795",
+      "commons-131947806",
+      "commons-130739966",
+      "commons-154433836",
+      "commons-15358619",
+      "commons-144773641",
+      "commons-28782254",
+      "commons-72240529",
+      "commons-109473657",
+      "commons-109473650",
+      "commons-7444746",
+      "commons-72241926"
+    ],
+    "view": {"center": [-2.67706264, 51.69681541], "zoom": 18.3, "pitch": 62, "bearing": -28}
+  },
+  "model": {"file": "abbey-church.scad", "turn": -17}
+}

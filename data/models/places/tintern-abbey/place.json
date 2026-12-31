@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [353300, 200000],
+  "extent": [352800, 199450, 353900, 200550],
+  "core": [353100, 199800, 353500, 200200],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "slate"},
+  "view": {"center": [-2.6769882, 51.69687674], "zoom": 18.1, "pitch": 62, "bearing": -25},
+  "sentinel": {
+    "spring": "S2A_30UWC_20260430_1_L2A",
+    "summer": "S2A_30UWC_20230524_0_L2A",
+    "autumn": "S2B_30UWC_20261017_0_L2A",
+    "winter": "S2B_30UWC_20260103_0_L2A"
+  },
+  "guide": ["abbey-church", "cloister-ranges", "infirmary", "abbots-lodging", "guest-hall"]
+}
