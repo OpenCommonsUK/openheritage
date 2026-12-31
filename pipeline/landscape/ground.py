@@ -79,7 +79,10 @@ def run(job):
         crowns = smooth_canopy(survey["canopy"])
         shape = survey
         if rock := job.settings.get("crags"):
-            painted, lumps = rough(painted, survey["ground"], wood, water, rock, _roads(laid, osm, box, size), bare, size)
+            painted, lumps = rough(
+                painted, survey["ground"], wood, water, rock, _roads(laid, osm, box, size), bare, size,
+                grass_patches=job.settings.get("grass_patches", 1),
+            )
             shape = survey | {"ground": survey["ground"] + lumps}
         lit = _lit(painted, shape, crowns, water, size, job.settings["sun"])
         np.save(job.work / f"{name}-ground.npy", as_bytes(lit))
@@ -96,11 +99,11 @@ def run(job):
         np.savez(job.work / f"garden-{garden.name}.npz", picture=as_bytes(picture), shown=as_bytes(shown))
 
 
-def rough(picture, ground, wood, water, rock, kept, shore, size):
+def rough(picture, ground, wood, water, rock, kept, shore, size, *, grass_patches=1):
     """The ground of a rough hillside, and how far its lumps stand out of it in metres, for the light.
 
     From space, a hillside of crags, rushes and heather is one soft green. Rock is drawn where it is steep, broken up at
-    random, and the grass is as patchy as in photographs. So where each crag and patch is, is a guess. `shore` is how much
+    random. `grass_patches` controls the colour of the rushes and heather. `shore` is how much
     of each cell is bare rock in a colour of its own, such as a shore that the tide covers. That has no grass on it, and is
     broken up all over, apart from flat sand.
     """
@@ -119,12 +122,12 @@ def rough(picture, ground, wood, water, rock, kept, shore, size):
     hue, open_hill = picture / bright, (open_ground > 0.9) & (slope > CRAGGY[0] / 2)
     usual = np.median(hue[:, open_hill][:, ::50], 1)[:, None, None] if open_hill.any() else hue
     grassy = open_ground * (1 - shore)
-    drawn_in = 0.65 * grassy
+    drawn_in = 0.65 * grassy * grass_patches
     picture = bright * (hue * (1 - drawn_in) + usual * drawn_in)
     patches = 0.45 * large + 0.55 * middling + 0.45 * small
-    grass = picture * (1 + 0.07 * patches * grassy)
+    grass = picture * (1 + 0.07 * patches * grassy * grass_patches)
     for tone, much in ((RUSHES, 0.34 * (patches - 0.3).clip(0, 1)), (HEATHER, 0.42 * (-patches - 0.4).clip(0, 1))):
-        much = much * grassy
+        much = much * grassy * grass_patches
         grass = grass * (1 - much) + colour(tone) * much
     stone = colour(cliffs.COLOURS[rock]) * (0.92 + 0.13 * small + 0.08 * middling)
     broken = shore * open_ground * ((slope - 1.5) / 4).clip(0, 1)

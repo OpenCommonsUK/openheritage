@@ -1046,6 +1046,23 @@ def test_rock_shows_on_a_steep_rough_hillside_and_not_on_level_ground_or_roads()
     assert lumps[:, :80].max() < 0.3 and painted[:, 52:58] == pytest.approx(green[:, 52:58])
 
 
+def test_fainter_heather_keeps_the_rock_and_the_relief():
+    pytest.importorskip("scipy")
+    from pipeline.landscape import ground
+
+    height = np.tile(np.maximum(np.arange(200) - 100, 0), (120, 1)).astype("f4")
+    green, none = np.full((3, 120, 200), 0.4, "f4"), np.zeros_like(height)
+    green[0] = 0.3
+    args = green, height, none, none, "basalt", none, none, 1
+    usual, relief = ground.rough(*args)
+    faint, lumps = ground.rough(*args, grass_patches=0.2)
+    plain, _ = ground.rough(*args, grass_patches=0)
+    assert plain[:, :, :80] == pytest.approx(green[:, :, :80])
+    assert 0 < faint[1, :, :80].std() < usual[1, :, :80].std()
+    assert plain[0, :, 130:].std() > 0.01
+    assert np.array_equal(lumps, relief)
+
+
 def test_a_rocky_shore_on_a_rough_hillside_keeps_its_colour():
     pytest.importorskip("scipy")
     from pipeline.landscape import ground
