@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "summit-rocks",
+  "geometry": {"type": "Point", "coordinates": [-5.47820169, 50.11647873]},
+  "properties": {
+    "name": "Rocks at the castle's entrance",
+    "osm": "w777174584",
+    "natural": "bare_rock",
+    "ele": 57,
+    "how": "The blocks are as high and as wide as the bumps in the [laser survey](environment-agency-lidar). Their look follows [the entrance front](commons-109344348) and [the steps up to it](commons-103077146).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The joints between the blocks and the position of each step are guesses."}
+    },
+    "photos": ["commons-109344348", "commons-103077146", "commons-160773008", "commons-115008270"],
+    "view": {"center": [-5.478551, 50.116468], "zoom": 20.2, "pitch": 58, "bearing": 88}
+  },
+  "model": {"file": "summit-rocks.scad", "turn": 10}
+}

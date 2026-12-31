@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "tramway-yard",
+  "geometry": {"type": "Point", "coordinates": [-5.47816307, 50.11826123]},
+  "properties": {
+    "name": "Tramway yard",
+    "osm": "w93330957;w1006421790",
+    "building": "yes",
+    "ele": 3.8,
+    "how": "The house, the walls and the yard are from the [laser survey](environment-agency-lidar). The rails, the truck and the pipe follow [the yard in 2026](commons-202902380) and [the truck in 2012](commons-59479380).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The tops of the chimneys are judged from photographs."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "Most of the line runs in a tunnel up to the castle, which is not drawn. The windows away from the yard are guesses."
+      }
+    },
+    "photos": ["commons-202902380", "commons-59479380"],
+    "group": "Buildings",
+    "wikidata": "Q28406104",
+    "description": "The foot of a narrow railway that carries goods up to the castle. Behind the white house the rails go into a tunnel in the rock, and a cable pulls the truck up. It isn't for passengers.",
+    "view": {"center": [-5.478121, 50.118262], "zoom": 20, "pitch": 45, "bearing": 12}
+  },
+  "model": {"file": "tramway-yard.scad", "turn": 5.5}
+}

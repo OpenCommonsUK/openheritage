@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "shore-boulders",
+  "geometry": {"type": "Point", "coordinates": [-5.47639383, 50.12049145]},
+  "properties": {
+    "name": "Shore boulders",
+    "natural": "stone",
+    "ele": 0.0,
+    "how": "Each boulder stands where the [laser survey](environment-agency-lidar) has a bump of 20 centimetres or more. They follow [the shore beside the causeway](commons-202902337).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The survey gives where each boulder is and about how big. Its shape is made up, and so is which ones have weed on them."
+      }
+    },
+    "photos": ["commons-202902337", "commons-169191112"]
+  },
+  "model": {"file": "shore-boulders.scad", "turn": 0, "lies_on_ground": true}
+}

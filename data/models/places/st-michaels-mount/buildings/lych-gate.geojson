@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lych-gate",
+  "geometry": {"type": "Point", "coordinates": [-5.47687569, 50.11845277]},
+  "properties": {
+    "name": "Lych gate",
+    "osm": "w156343447",
+    "building": "yes",
+    "ele": 4.6,
+    "how": "The plan and the roof are from the [laser survey](environment-agency-lidar), and the arch follows [this photograph](commons-130378060).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The tops of the chimneys are judged from photographs."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The side towards the graveyard is a guess."}
+    },
+    "photos": ["commons-130378060", "commons-149925342"],
+    "view": {"center": [-5.476875, 50.118444], "zoom": 20.3, "pitch": 66, "bearing": 190}
+  },
+  "model": {"file": "lych-gate.scad", "turn": 12}
+}

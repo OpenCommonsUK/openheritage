@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lodge",
+  "geometry": {"type": "Point", "coordinates": [-5.47720781, 50.1182089]},
+  "properties": {
+    "name": "Gateway Lodge",
+    "osm": "w156343449",
+    "building": "yes",
+    "ele": 6,
+    "how": "The plan and the roofs are from the [laser survey](environment-agency-lidar). The gable, porch and gateway follow [the front beside the drive](commons-149925399) and [the view from the harbour](commons-133507427).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The tops of the chimneys are judged from photographs."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The sides towards the wood are guesses."}
+    },
+    "photos": ["commons-149925399", "commons-133507427", "commons-55103436", "commons-137180176", "commons-160753840"],
+    "group": "Buildings",
+    "description": "A granite lodge in the style of the 16th century, with a tall chimney, an upstairs bay window and a stepped gateway beside it. The way up to the castle begins here.",
+    "view": {"center": [-5.477152, 50.118211], "zoom": 19.6, "pitch": 62, "bearing": 225}
+  },
+  "model": {"file": "lodge.scad", "turn": 10.6}
+}
