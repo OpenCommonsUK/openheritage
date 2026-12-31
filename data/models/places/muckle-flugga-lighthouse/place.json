@@ -10,7 +10,7 @@
   "jumps": "Out Stack and Muckle Flugga are bare rocks standing out of the open sea, too small to show in heights measured from space every 100 metres. Both are on OpenStreetMap.",
   "materials": {"walls": "stone", "roof": "slate"},
   "guide": ["lighthouse", "muckle-flugga", "out-stack", "western-skerries", "inner-skerries", "hermaness-stacks"],
-  "photos": {"most": 35},
+  "photos": {"most": 40},
   "view": {"center": [-0.8862, 60.8544], "zoom": 16.2, "pitch": 68, "bearing": 8},
   "sentinel": {
     "spring": "S2C_30VXN_20250519_0_L2A",
