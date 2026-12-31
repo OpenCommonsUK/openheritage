@@ -11,6 +11,7 @@ from pipeline.geo import BRITISH, IRISH
 from pipeline.landscape import fetch, heights, laser, openstreetmap, rivers, scotland, web
 from pipeline.landscape.grids import shape_of
 from pipeline.landscape.heights import Survey, write_tif
+from pipeline.place import ROOT
 
 BOX = (325000, 572000, 325200, 572100)
 
@@ -75,7 +76,9 @@ def test_scottish_sheets_of_every_size_are_found(monkeypatch, tmp_path):
 
 def test_no_survey_that_forbids_commercial_use_is_read():
     folders = [folder for _, heights_, points, _ in scotland.SURVEYS for folder in (heights_, points) if folder]
-    assert not [folder for folder in folders if folder.startswith("hes")]
+    # Historic Environment Scotland's others are under the Non-Commercial Government Licence
+    allowed = ("hes/hes-2016/{}", "hes/hes-2017/{}", "hes/hes-2017sp3/{}", "hes/hes-2017sp3/laz")
+    assert not [folder for folder in folders if folder.startswith("hes") and folder not in allowed]
     assert "phase-2/laz" not in folders
 
 
@@ -184,8 +187,18 @@ def river(monkeypatch, on_the_web, zipped):
         "R_05_03_2012/DSM_1m/rest.zip": zipped({"D2.asc": sheet((x + 60, y), 1, level + 1000)}),
         "R_05_03_2012/DSM_PointCloud/d2_raw.xyz": "1 2 3",
     }
-    monkeypatch.setattr(rivers, "ADDRESS", on_the_web("R_05_03_2012.zip", zipped(files)).replace("R_05_03_2012", "{}"))
-    monkeypatch.setattr(rivers, "SURVEYS", {"R_05_03_2012": (222, 346, 228, 347), "Far_01_01_2009": (300, 400, 301, 401)})
+    monkeypatch.setattr(rivers, "ADDRESS", on_the_web("R_05_03_2012.zip", zipped(files)).replace("R_05_03_2012", "{1}"))
+    surveys = {"R_05_03_2012": flown(2012, (222, 346, 228, 347)), "Far_01_01_2009": flown(2009, (300, 400, 301, 401))}
+    monkeypatch.setattr(rivers, "SURVEYS", surveys)
+    return near_the_corner(x, y)
+
+
+def flown(year, box):
+    return "lpslidar", year, box, "northern-ireland-river-surveys"
+
+
+def near_the_corner(x, y):
+    """A box of 100 by 40 metres on the new Irish grid, 10 metres in from a corner on the old one."""
     old = rivers.Transformer.from_crs(IRISH.crs, rivers.OLD_GRID, always_xy=True)
     west, south = (round(at) for at in old.transform(x + 10, y + 10, direction="INVERSE"))
     return west, south, west + 100, south + 40
@@ -197,6 +210,62 @@ def test_a_river_survey_is_read_in_metres_and_without_a_seam(river):
     assert not np.isnan(ground).any()
     assert ground[20, 5] == pytest.approx(45) and ground[20, 95] == pytest.approx(46)
     assert (surface - ground)[20, [5, 95]] == pytest.approx([9, 0])
+
+
+def test_the_ground_is_kept_where_the_file_of_the_surface_stops_part_way(tmp_path, monkeypatch, on_the_web, zipped):
+    """Most of Ballyclare's do, and two are empty. Reading them used to fail."""
+    x, y = 312000, 387000
+    cut = sheet((x, y), 1, np.full((60, 130), 58.25))
+    files = {
+        "B/DTM_1M/J1287dtm.asc": sheet((x, y), 1, np.full((60, 130), 50)),
+        "B/DSM_1M/J1287dsm.asc": cut[: len(cut) // 2],  # it is written from the north
+        "B/DSM_1M/J1288dsm.asc": "",
+    }
+    monkeypatch.setattr(rivers, "ADDRESS", on_the_web("B.zip", zipped(files)).replace("B.zip", "{1}.zip"))
+    monkeypatch.setattr(rivers, "SURVEYS", {"B": flown(2009, (311, 383, 335, 397))})
+    monkeypatch.setattr(rivers, "BARE", {"B"})
+    box = near_the_corner(x, y)
+    found = rivers.surveys(SimpleNamespace(extent=box, grid=IRISH))
+    assert [each.has_tops for each in found] == [True, False]
+    whole, bare = (each.read(box, 1) for each in found)
+    assert (whole[1] - whole[0])[2, 50] == pytest.approx(8.25) and np.isnan(whole[:, 38, 50]).all()
+    assert not np.isnan(bare).any() and bare[1, 38, 50] == pytest.approx(50)
+
+
+@pytest.mark.parametrize(
+    "name, kind",
+    [
+        ("Navan/20cm DTM ESRI Grids/281000_344000.asc", "ground"),
+        ("Tullaghoge/0.2m_DTM_ESRI_Grids/280750_373000.asc", "ground"),
+        ("Bonamargy/20cm_DSM_ESRI_grids_ING/311750_440750.asc", "surface"),
+        ("Bonamargy/20cm_DSM_ESRI_grids_ITM/711750_940750.asc", None),  # the same again, on the new grid
+        ("Mount Stewart/0.5m DTM-DSM ESRI grids/Mount Stewart_0.5m_dsm.asc", "surface"),
+        ("BelfastCityLidar_SouthEast_18032006/DSM_SouthEast/J3267_DEM.asc", "surface"),
+        ("Lough Neagh South West_DTM_28042017/DTM/286356.asc", "ground"),
+        ("Lough Neagh North East_DSM_28042017/LiDAR_DSM/306371.asc", "surface"),
+        ("Bangor_04_04_2007/DSM_0_5m/J3878DSM.grd", "surface"),
+        ("Ballymena_23_04_2009/Point_Clouds/DTM/dtm_D04_D09.zip", None),
+        ("Clandeboye/20cm DTM ESRI Grids.zip", None),
+    ],
+)
+def test_the_heights_are_found_however_a_survey_names_them(name, kind):
+    assert [each for each, wanted in rivers.KINDS.items() if wanted.search(name)] == [kind] * (kind is not None)
+
+
+def test_fine_heights_are_averaged_and_gaps_are_left_out():
+    fine = np.arange(36.0).reshape(6, 6)
+    fine[0, 0] = np.nan
+    fine[4:, 4:] = np.nan
+    heights_, cell = rivers.thinned(fine, 0.5, 1)
+    assert cell == 1 and heights_.shape == (3, 3)
+    assert heights_[0, 0] == pytest.approx((1 + 6 + 7) / 3) and np.isnan(heights_[2, 2])
+    assert rivers.thinned(fine, 1, 1)[0] is fine
+
+
+def test_every_survey_of_northern_ireland_says_who_to_credit():
+    sources = {each["name"] for each in json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))["sources"]}
+    assert set(rivers.CREDITS) <= sources
+    assert {source for _, _, _, source in rivers.SURVEYS.values()} == set(rivers.CREDITS)
 
 
 @pytest.mark.parametrize("zipped", [False, True])

@@ -45,6 +45,7 @@ class Survey:
     surface: list | None
     points: tuple = ()  # where its .laz files are
     credit: str = ""
+    source: str = ""  # its name in data/sources.json, where a country has more than one
 
     @property
     def has_tops(self):
@@ -106,7 +107,8 @@ def _write(job, folder, surveys, national, kind, box, size):
             measured |= gaps & ~np.isnan(new[0]) & survey.has_tops
             if not kind:
                 tops = "" if survey.has_tops else ", of the ground but not of what stands on it"
-                told.append({"name": survey.name, "share": round(float(share), 3), "credit": survey.credit})
+                about = {"name": survey.name, "share": round(float(share), 3), "credit": survey.credit}
+                told.append(about | ({"source": survey.source} if survey.source else {}))
                 print(f"  {survey.name} covers {share:.0%} of the place{tops}. Credit: {survey.credit}", flush=True)
         if share > WORTH:
             used.append(survey)
@@ -258,11 +260,18 @@ def square(x, y, size=10_000):
 
 
 def ascii_grid(data):
-    """An ESRI ASCII grid as its west edge, south edge, size of cell and heights, with nan for none."""
+    """An ESRI ASCII grid as its west edge, south edge, size of cell and heights, with nan for none.
+
+    A file that stops part way has nan from there on. It is written from the north, and its last number may be cut in two.
+    """
     about, end = heading(data)
     cell = about["cellsize"]
     west, south = (about.get(f"{axis}llcorner", about.get(f"{axis}llcenter", 0) - cell / 2) for axis in "xy")
-    grid = np.array(data[end:].split(), "f8").reshape(int(about["nrows"]), int(about["ncols"]))
+    rows, columns = int(about["nrows"]), int(about["ncols"])
+    values = data[end:].split()
+    if (missing := rows * columns - len(values)) > 0:
+        values = values[:-1] + [b"nan"] * (missing + 1)
+    grid = np.array(values, "f8").reshape(rows, columns)
     grid[(grid == about.get("nodata_value", EMPTY)) | (grid <= -90)] = np.nan
     return west, south, cell, grid
 
