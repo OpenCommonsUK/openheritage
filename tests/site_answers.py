@@ -11,6 +11,7 @@ from pipeline.schema import SCHEMAS
 HERE = "place/clumber-park"
 WALK = {"id": "r1", "full": "The run", "km": 2.9, "parts": [[0, 0, 100, 50, 100, 80]]}
 CHANGE = {"id": "pull-1", "kind": "change", "date": "2026-12-28", "title": "Add it", "url": "https://github.com/"}
+CHANGE["built_using"] = {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
 
 
 def address(path):
