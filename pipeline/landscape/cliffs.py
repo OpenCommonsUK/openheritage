@@ -30,9 +30,10 @@ COLOURS = {
 }  # fmt: skip
 REACH = 64  # metres above and below the top of a row of columns that the map is told of
 COLUMNS = {"basalt"}  # the ones that usually split into upright columns as they cool
-LAYERS = {"sandstone", "limestone", "chalk", "mudstone"}  # the ones that settled in level layers fine enough to see
-# How much of a cliff splits into columns, from 0 to 1. A little means that it is in layers instead
-SPLIT = dict.fromkeys(COLUMNS, 0.5) | dict.fromkeys(LAYERS, 0.1)
+BLOCKS = {"limestone"}  # hard beds a metre or more thick, which upright joints cut into blocks
+LAYERS = {"sandstone", "chalk", "mudstone"}  # the ones that settled in level layers fine enough to see
+# How much of a cliff splits into columns, from 0 to 1. A little means that it is in layers or blocks instead
+SPLIT = dict.fromkeys(COLUMNS, 0.5) | dict.fromkeys(BLOCKS, 0.3) | dict.fromkeys(LAYERS, 0.1)
 
 
 def of(place):
@@ -81,7 +82,11 @@ def stone(place, picture, box, size):
 
 def leafless(place, picture, box, size):
     """How much of each cell is bare soil or rock on a cliff that has a colour of its own, from 0 to 1."""
-    own = [transform(shape(rock["geometry"]), place.grid.to_grid) for rock in place.rocks if "colour" in rock["properties"]]
+    own = [  # hard limestone doesn't crumble into soil of its own colour. What grows round it is thin grass
+        transform(shape(rock["geometry"]), place.grid.to_grid)
+        for rock in place.rocks
+        if "colour" in rock["properties"] and rock["properties"]["rock"] not in BLOCKS
+    ]
     red, green, _ = picture
     if not own:
         return np.zeros_like(red)
@@ -118,8 +123,16 @@ def write(job):
     widths = [rock["properties"].get("width") for rock in job.place.rocks if rock["properties"]["kind"] == "cliff"]
     wide = float(np.mean([width for width in widths if width] or [0.7]))
     content = packed(box, job.origin, *heights(box, ground, rock), columns, below, wide, stone, earth)
+    if lean := next((rock["properties"]["dip"] for rock in job.place.rocks if "dip" in rock["properties"]), None):
+        content["beds"] = upright(**lean)
     path.write_text(json.dumps(content, separators=(",", ":")), encoding="utf-8")
     print(f"  cliffs: {content['n']:,} heights")
+
+
+def upright(angle, towards):
+    """Which way is straight up from beds that slope down `towards` a bearing: east, north and up."""
+    angle, towards = np.radians([angle, towards])
+    return [round(float(each), 4) for each in (np.sin(angle) * np.sin(towards), np.sin(angle) * np.cos(towards), np.cos(angle))]
 
 
 def beyond(job):

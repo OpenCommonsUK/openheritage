@@ -76,6 +76,16 @@
                 "maximum": 5,
                 "description": "Metres across a column, on average. A cliff has it only where the face is tall columns, side by side."
               },
+              "dip": {
+                "type": "object",
+                "properties": {
+                  "angle": {"type": "number", "minimum": 0, "maximum": 90, "description": "Degrees from level."},
+                  "towards": {"type": "number", "minimum": 0, "exclusiveMaximum": 360, "description": "The bearing that they slope down to, such as 180 for south."}
+                },
+                "required": ["angle", "towards"],
+                "additionalProperties": false,
+                "description": "How the beds of a limestone cliff slope, from a geologist's account or map. They are level if left out. All the limestone in a place has the first one given."
+              },
               "height": {
                 "type": "number",
                 "minimum": 1,
@@ -116,8 +126,8 @@
         },
         {
           "propertyNames": {
-            "enum": ["outline", "heights", "rock", "colour", "width", "height"],
-            "description": "What the evidence is for: outline, heights (of the ground), rock, colour, width or height (of the columns)."
+            "enum": ["outline", "heights", "rock", "colour", "dip", "width", "height"],
+            "description": "What the evidence is for: outline, heights (of the ground), rock, colour, dip (of the beds), width or height (of the columns)."
           }
         }
       ]

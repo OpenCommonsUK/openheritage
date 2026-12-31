@@ -91,6 +91,12 @@
           "items": {"type": "integer"},
           "minItems": 1,
           "description": "The years of the national programme, for the height of trees and the brightness of the ground. Name the best first."
+        },
+        "cliffs": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "uniqueItems": true,
+          "description": "Read the heights of cliffs from the laser points of `flights`, and from those of the older flights with these years. For a place whose crags or pinnacles were taken off with the trees. An empty list uses only `flights`."
         }
       },
       "required": ["survey"],
