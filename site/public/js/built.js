@@ -6,19 +6,21 @@ import { surfaces, repeats } from './paint.js';
 import { holds } from './mesh.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
+import { AGE, WEATHER, ageUniforms } from './weather.js';
 export let built;
 // How much sun gets to a place that needs `vS`, its place in the shadow picture.
 export const SHADE = `
 uniform highp sampler2DShadow uSh; uniform float uShOn; in vec3 vS;
 float shade(){ if(uShOn<.5) return 1.; vec3 q=vS; vec2 e=abs(q.xy-.5); float k=smoothstep(.5,.44,max(e.x,e.y)); if(k<=0.) return 1.; float s=0.,t=1./float(textureSize(uSh,0).x); for(int i=0;i<4;i++){ vec2 d=vec2(float(i&1)-.5,float(i>>1)-.5)*1.3*t; s+=texture(uSh,vec3(q.xy+d,q.z-.0006)); } return mix(1.,s*.25,k); }`;
-const VS = `
+const VS = (mats) => `${AGE(mats)}
 in vec2 aUv; out vec3 vP; out vec2 vUv; flat out float vMat; out vec3 vN; in vec4 aN; out vec3 vS; // aN has which way it faces and its material
 uniform float uLift; uniform mat4 uShM;
-void main(){ vP=position; vUv=aUv; vMat=aN.w; vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
+void main(){ vP=position; vUv=aUv; vMat=aN.w; age(int(aN.w),position); vN=aN.xyz/32767.; vS=(uShM*vec4(position+vN*.09,1.)).xyz*.5+.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); gl_Position.z-=uLift*gl_Position.w; }`;
 // Words in capitals such as GLASS are materials, listed in numbers.js.
 const FS = `precision highp float; precision highp sampler2DArray;
 ${GLSL}
 ${SHADE}
+${WEATHER}
 uniform sampler2DArray uMap; uniform float uHot,uInside; in vec3 vP; in vec2 vUv; flat in float vMat; in vec3 vN; out vec4 o;
 float h1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n1(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
@@ -33,6 +35,7 @@ void main(){
   bool tuft=abs(vMat-LONG)<.5||abs(vMat-DRY)<.5; if(tuft) sh=.35+.65*sh;
   vec3 c=pow(t.rgb,vec3(1.05)); if(tuft) c*=mix(.5,1.12,smoothstep(0.,.7,vUv.y));   // dark down among the stems
   if(!pane&&isG<.5){ float w=n1(vec2(vP.x+vP.y,vP.z)*.55)*.6+n1(vec2(vP.x-vP.y,vP.z*.35)*2.3)*.4; c*=.88+.22*w; }   // weathering
+  if(vAge.x>0.&&uInside<.5) c=weather(c,normalize(vN),vP,l,dist);
   if(abs(vMat-GRASS)<.5){ float w=n1(vP.xy*.09)*.5+n1(vP.xy*.4+7.)*.3+n1(vP.xy*1.9+3.)*.2; c*=mix(vec3(.80,.92,.70),vec3(1.12,1.04,.88),w); }   // no lawn is one green
   vec3 L=uSunCol*d*.86*sh+uSky*(.42+.38*s)+uSunCol*.24*l*l*(1.-abs(n.z)); c*=L; float a=1.;
   float snow=isG>.5||pane||abs(vMat-WATER)<.5||abs(vMat-POND)<.5?0.:tuft?uSnow*(.6+.2*uDeepSnow)*smoothstep(.1,.8,vUv.y):abs(vMat-GRASS)<.5?uSnow*.9:snowOn(normalize(mix(vN*(gl_FrontFacing?1.:-1.),n,.35)+vec3(0.,0.,(l-.45)*.25)),vP);
@@ -240,14 +243,15 @@ export async function loadBuilt(size) {
     aUv: new THREE.BufferAttribute(uv, 2),
     aN: new THREE.BufferAttribute(look, 4),
   };
-  const group = new THREE.Group(),
+  const aged = ageUniforms(size > 256 ? 4096 : 2048), // a phone's painted patterns are smaller too
+    group = new THREE.Group(),
     mk = (ix, o, name) => {
       const g = new THREE.BufferGeometry();
       for (const k in attr) g.setAttribute(k, attr[k]);
       g.setIndex(new THREE.BufferAttribute(ix, 1));
       const m = new THREE.ShaderMaterial({
         glslVersion: THREE.GLSL3,
-        vertexShader: VS,
+        vertexShader: VS(J.mats),
         fragmentShader: o.photo ? SCAN : numbered(FS, J.mats),
         side: o.side ?? THREE.FrontSide,
         transparent: !!o.t,
@@ -255,6 +259,7 @@ export async function loadBuilt(size) {
         uniforms: {
           ...U,
           ...SHADOW,
+          ...aged,
           uMap: { value: S.map },
           uPhoto: { value: o.photo ?? null },
           uHot: { value: 0 },
