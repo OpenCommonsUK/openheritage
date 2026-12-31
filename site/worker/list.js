@@ -6,8 +6,8 @@ export const PAGE = 100; // places in one page of a list
 const MINUTE = 60_000;
 const FILES = ['places.geojson', 'organisations.json'];
 // The rest works without these: photos and videos of places with no model yet and what is inside those with one, both by place, and the
-// pictures for links that are shared
-const EXTRAS = ['photos.json', 'things.json', 'share.json', 'videos.json'];
+// pictures for links that are shared. Last is how many photos there are with those that no page shows
+const EXTRAS = ['photos.json', 'things.json', 'share.json', 'videos.json', 'photo-count.json'];
 export const byName = new Intl.Collator('en', { numeric: true }).compare;
 let kept; // reading the lists takes a while, so they are kept between requests, and once a minute we ask if they have changed
 
@@ -34,7 +34,7 @@ export async function lists(env) {
     await Promise.all(objects.map((object) => object?.body?.cancel?.()));
     return kept;
   }
-  const [found, bodies, photos, inside, shared, videos] = await Promise.all(objects.map((object) => object && contents(object)));
+  const [found, bodies, photos, inside, shared, videos, counted] = await Promise.all(objects.map((object) => object && contents(object)));
   const places = found.features
     .map(({ id, geometry, properties }) => ({
       id,
@@ -78,6 +78,7 @@ export async function lists(env) {
     byId,
     elsewhere, // places that are drawn in another's model, by where they are in it: tower-of-london/tower-bridge
     shared: shared || {},
+    photos: counted?.photos,
     things: things.sort((a, b) => byName(a.name, b.name)),
     nations: [...nations].map(([name, count]) => ({ id: slugOf(name), name, places: count })).sort((a, b) => b.places - a.places),
     counties: [...counties.values()].sort((a, b) => byName(a.name, b.name)),

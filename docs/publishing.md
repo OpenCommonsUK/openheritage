@@ -50,9 +50,10 @@ If a run says that a place was sent but visitors don't get it, the files are on 
 `openheritage.uk/place/<slug>/history` lists every change to a place's model, and the same address with `.json` after it has the data. Nobody keeps it by hand. Each time a place is published, [pipeline/history.py](../pipeline/history.py) looks in git for what was merged since the last time and adds it:
 
 - **A pull request that changed the place's files** says what is under "For its history page" in it, or its title if that is empty. If it says "Nothing.", or "Nothing that a visitor can see is different.", it is left out. Its screenshots are copied to `place/<slug>/history/`, because GitHub doesn't promise to keep them. Without any, the picture for the front page is used, if the same pull request made a new one.
+- **What it was made with** is under "Built using" in the same pull request: the agent, each model with its version, and the [number of tokens](../AGENTS.md#open-the-pull-request), or "By hand". Without any, the page says nothing about it. Only plain names of up to 60 letters are taken, and no more than five models.
 - **A change to something shared**, such as a material, is only listed if the models, or the ground and trees, came out different.
 
-What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. Leave out what nobody could see on the map.
+What an entry says is kept from then on, so editing a merged pull request changes nothing. To correct one or leave it out, add it to [data/history.json](../data/history.json) under the place, by its id in `history.json`, such as `pull-88`. `title` and `built_using` say something else instead, and `hidden` leaves it out. Leave out what nobody could see on the map.
 
 ## Photographs of places with no model yet
 
@@ -90,7 +91,7 @@ There are too many for a pull request to list. To add some, you need write acces
 
 1. Make a table with the columns of `data/photos.csv` without `commit`, and `rank`, a whole number that is lowest for the best. Put each picture in a folder, as `<id>`.
 2. On a branch that is pushed, run `python3 -m pipeline for-agents --send <folder> <table>`. It makes small copies and sends them straight to their addresses. Then it leaves the table on GitHub, in a commit that no branch has, and says which. Send no more than about 2,000 at once.
-3. Run the [Photographs for agents workflow](../../../actions/workflows/for-agents.yml) with that commit. It adds the lines to the `photos.csv` of each place. It stops before it writes anything if a picture isn't there, or if a line has a place that we don't have or a licence that we can't use.
+3. Run the [Photographs for agents workflow](../../../actions/workflows/for-agents.yml) with that commit. It adds the lines to the `photos.csv` of each place. It stops before it writes anything if a picture isn't there, or if a line has a place that we don't have or a licence that we can't use. Then it counts every photograph that is at the public address, for the front page.
 
 Sending needs `pip install cryptography` and a key, in `~/.config/openheritage-photo.key` as `<name>:<private half>`, an Ed25519 key in base64. The public half goes in `site/worker/upload.js` under the same name, and works once that is merged. Never share the private half. All that a key can do is add a small WebP picture to the photographs of a place that we have. It can't replace or delete anything. To shut one out, take its line away.
 

@@ -33,6 +33,12 @@ API = f"https://api.github.com/repos/{REPOSITORY}"
 FILES = "https://files.openheritage.uk"
 NAME = "history.json"
 HEADING = "For its history page"  # in .github/pull_request_template.md
+TOOLS = "Built using"  # the heading there with the lines "Agent:", "Model:", "Version:" and "Tokens:"
+TOOL = re.compile(r"[ \t]*(?:[-*][ \t]+)?(agent|model|version|tokens)[ \t]*:(.*)", re.IGNORECASE)
+NAME_OF_TOOL = re.compile(r"\w[\w .+()'-]{0,59}")  # strangers write these, so nothing that could be an address or a tag
+BY_HAND = re.compile(r"by hand\b", re.IGNORECASE)
+MOST_MODELS = 5
+NUMBER = re.compile(r"[1-9]\d{0,2}(?:,\d{3}){1,3}|[1-9]\d{0,11}")  # of tokens, such as 1,580,000
 # What a pull request says there when nobody could see a difference, such as "Nothing that a visitor can see is different."
 NOTHING = re.compile(r"Nothing(?:$|[.,:;]| (?:that )?(?:a )?visitors?\b)", re.IGNORECASE)
 MOST_WORDS = 300  # letters in what an entry says
@@ -118,6 +124,8 @@ def _change(name, commit, place, folder):
     entry = {"id": name, "kind": "change", "date": commit["date"], "title": said or title}
     if by:
         entry["by"] = by["login"]
+    if built := built_using(text):
+        entry["built_using"] = built
     entry["url"] = url
     if pictures := _pictures(text, name, folder, place) or _cover(commit, name, folder, place):
         entry["pictures"] = pictures
@@ -126,11 +134,41 @@ def _change(name, commit, place, folder):
 
 def sentence(text):
     """What a pull request says for the history page, as plain words, or nothing."""
-    text = re.sub(r"<!--.*?-->", "", text.replace("\r\n", "\n"), flags=re.DOTALL)
-    found = re.search(rf"^## {HEADING}[ \t]*\n(.*?)(?=^#|\Z)", text, flags=re.DOTALL | re.MULTILINE)
-    first = next((part for part in found[1].split("\n\n") if part.strip()), "") if found else ""
+    first = next((part for part in _under(HEADING, text).split("\n\n") if part.strip()), "")
     words = " ".join(re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", first).replace("**", "").replace("`", "").split())
     return words if len(words) <= MOST_WORDS else words[:MOST_WORDS].rsplit(" ", 1)[0] + "…"
+
+
+def built_using(text):
+    """The agent, the models and the tokens that a pull request says it was made with, or None if it doesn't say.
+
+    Each version belongs to the model above it. Anything that isn't a plain name, or a plain number of tokens, is left out.
+    """
+    agent, models, tokens = None, [], None
+    lines = _under(TOOLS, text).replace("**", "").replace("`", "").splitlines()
+    for kind, value in (found.groups() for line in lines if (found := TOOL.fullmatch(line))):
+        kind, value = kind.lower(), " ".join(value.split())
+        plain = NAME_OF_TOOL.fullmatch(value)
+        if kind == "model":  # also one without a plain name, so that its version doesn't go to the model before it
+            models.append({"model": value} if plain else {})
+        elif kind == "tokens":
+            tokens = tokens or (int(value.replace(",", "")) if NUMBER.fullmatch(value) else None)
+        elif plain and kind == "agent":
+            agent = agent or value
+        elif plain and kind == "version" and models:
+            models[-1].setdefault("version", value)
+    models = [each for each in models if "model" in each][:MOST_MODELS]
+    if agent or models:
+        said = {"agent": agent, "models": models, "tokens": tokens}
+        return {key: value for key, value in said.items() if value}
+    return {"by_hand": True} if any(BY_HAND.match(line.strip()) for line in lines) else None
+
+
+def _under(heading, text):
+    """What is under a heading of a pull request, without the comments of the template."""
+    text = re.sub(r"<!--.*?-->", "", text.replace("\r\n", "\n"), flags=re.DOTALL)
+    found = re.search(rf"^## {heading}[ \t]*\n(.*?)(?=^#|\Z)", text, flags=re.DOTALL | re.MULTILINE)
+    return found[1] if found else ""
 
 
 def _rebuilt(entries, place, own, since, remade):

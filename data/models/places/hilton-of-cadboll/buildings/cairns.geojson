@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cairns",
+  "geometry": {"type": "Point", "coordinates": [-3.8974292, 57.7670668]},
+  "properties": {
+    "name": "Jane Durham Memorial",
+    "group": "Buildings",
+    "osm": "n12945536522",
+    "ele": 7.85,
+    "start_date": "199X~",
+    "description": "Two cairns stand on either side of the path to the stone, between a pair of hawthorns. They remember Jane Durham (1924–1997), who wanted a copy of the stone carved for the place that it came from, and died before it was made. Each cairn has a plaque.",
+    "how": "The cairns, the low walls and the footbridge are measured by eye in [one photograph from the west](commons-141964979), whose position is known roughly.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "About 1.6 m"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "How long the walls are, and the back of everything, are guesses"},
+      "start_date": {"basis": "guess", "note": "After 1997, the year on the plaques"},
+      "description": {"basis": "recorded", "sources": ["highland-her", "tarbat-bulletin"]}
+    },
+    "photos": ["commons-141964979"],
+    "view": {"center": [-3.8974292, 57.7670668], "zoom": 20.8, "pitch": 72, "bearing": 80}
+  },
+  "model": {"file": "cairns.scad", "turn": 0}
+}

@@ -156,6 +156,8 @@ test('the front page has figures under the box with the contributors, without th
     'videos.json': { 'c-place': [{ id: 'film' }] },
   };
   assert.deepEqual(await figures(more), ['Places: 3', 'Places in 3D: 1', 'Buildings, gardens and walks: 1', 'Organisations: 2', 'Photos &amp; videos: 3']);
+  const counted = { ...more, 'photo-count.json': { photos: 1200 } }; // with those for agents, which no page shows
+  assert.equal((await figures(counted)).at(-1), 'Photos &amp; videos: 1,201');
 });
 
 test('the front page names the eight organisations with the most places, and the rest are on a page of their own', async () => {
@@ -754,6 +756,7 @@ const changes = {
       date: '2026-12-28',
       title: 'Drew the <script>',
       by: 'someone',
+      built_using: { agent: 'Claude <Code>', models: [{ model: 'Claude Sonnet', version: '5.6' }, { model: 'Claude Opus' }], tokens: 1584032 },
       url: 'https://x.example/1',
       pictures: [1, 2, 3].map((n) => ({
         title: `Picture ${n}`,
@@ -774,6 +777,7 @@ test('a place has a page of every change to its model', async () => {
     text,
     /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/,
   );
+  assert.match(text, / · Built using Claude Sonnet 5\.6 and Claude Opus in Claude &#60;Code&#62;, with 1\.6 million tokens · /);
   assert.match(text, /<a href="https:\/\/x\.example\/2">Moss &#38; lichen<\/a>/);
   assert.match(text, /2 more pictures/);
   assert.equal(text.match(/<img /g).length, 3);

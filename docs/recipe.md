@@ -46,7 +46,8 @@ In [Claude Code](https://code.claude.com), `/make-place <slug>` does all of this
 2. Write down **what people come to see**. Choose [up to six things](#how-big-a-place-is), the ones people come for most, and leave everything else as `basic` made it. A small place has one. With each, list what stands round it, such as a railing, steps, a sign or a wall. At a small place those are half of what a visitor sees.
 3. Look for somebody who measured it long ago. The [Royal Commissions' inventories](sources.md#old-surveys), county by county, often give the height, the thickness and the date of each part, and what the carving was before it wore away.
 4. For each, note its OpenStreetMap id, its list number, which open photographs show it and from which sides, and whether the survey covers it. [Laser surveys](laser-surveys.md) says what there is in each country, and where there is none.
-5. Correct the place's line first if it is wrong or an id is missing. Its Wikidata id, in `identifiers`, matters most, because `photos` uses it to find pictures that nobody gave a position. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
+5. **Look for a scan** that somebody has made of the place or of one of the things on your list, and that has an open licence. The map can show it as it is, instead of a drawing. [Look for one first](scans.md#look-for-one-first) says how to search and what counts as open. Say in the place's issue what you found, even if it was nothing.
+6. Correct the place's line first if it is wrong or an id is missing. Its Wikidata id, in `identifiers`, matters most, because `photos` uses it to find pictures that nobody gave a position. Give it `websites`, its page for visitors on the website of whoever runs it. The map links to it, and `check` asks for it. If two organisations share a place, give both pages, with the one that lets people in first.
 
 **Stop and ask** the person you work for, or in the place's issue, if the pin is somewhere else than the place, if sources disagree about what stands there today, or if there is no open photograph of the main thing.
 
@@ -194,6 +195,7 @@ Every one of these has to be true:
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
 - [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/public/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`. A very small thing can still come out too small to see: then give it a nearer `view` in the guide.
 - [ ] The pull request shows a screenshot of the whole place and one of each building that was drawn, from `python3 -m pipeline screenshots <slug>`, as they are now. You looked at every one.
+- [ ] The pull request says [which agent, model and version made it](../AGENTS.md#open-the-pull-request), under "Built using".
 - [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
 - [ ] A visitor couldn't be misled. What has gone is in `former/`, and what is closed or on private land says so.

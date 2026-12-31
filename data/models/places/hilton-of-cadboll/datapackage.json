@@ -1,0 +1,89 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "hilton-of-cadboll",
+  "title": "Hilton of Cadboll",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {"name": "openstreetmap", "used_for": "Outlines and names of buildings", "accessed": "2026-12-31"},
+    {"name": "sentinel-2", "used_for": "Ground colour, and how it changes over the year", "accessed": "2026-12-31"},
+    {"name": "esa-worldcover", "used_for": "Picture of the whole country", "accessed": "2026-12-31"},
+    {"name": "copernicus-dem", "used_for": "Hills of the whole country", "accessed": "2026-12-31"},
+    {
+      "name": "scottish-lidar",
+      "used_for": "Shape of the ground, and heights of trees and buildings",
+      "credit": "Crown copyright Scottish Government, SEPA and Scottish Water (2012)",
+      "accessed": "2026-12-31"
+    },
+    {"name": "wikimedia-commons", "used_for": "Photographs, and what buildings look like", "accessed": "2026-12-31"},
+    {"name": "historic-environment-scotland-list", "used_for": "The chapel, its size and dates, and the burial ground", "accessed": "2026-12-31"},
+    {
+      "name": "hes-statement",
+      "title": "Statement of Significance: Hilton of Cadboll (PIC299)",
+      "path": "https://app-hes-pubs-prod-neu-01.azurewebsites.net/api/file/571d1288-9685-4af6-9bd6-ab1000e16aa8",
+      "publisher": "Historic Environment Scotland",
+      "used_for": "History of the stone, the chapel and the copy",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic Environment Scotland 2019",
+      "accessed": "2026-12-31"
+    },
+    {"name": "wikipedia", "used_for": "Where the parts of the original are, and when the copy was carved", "accessed": "2026-12-31"},
+    {
+      "name": "national-museums-scotland",
+      "title": "Hilton of Cadboll stone",
+      "path": "https://www.nms.ac.uk/explore/stories/scottish-history-and-archaeology/hilton-of-cadboll-stone/",
+      "publisher": "National Museums Scotland",
+      "used_for": "Size of the original stone",
+      "license": "facts-only",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "highland-her",
+      "title": "Memorial to Jane Durham (MHG49242)",
+      "path": "https://her.highland.gov.uk/Monument/MHG49242",
+      "publisher": "Highland Council",
+      "used_for": "What the cairns are for",
+      "license": "facts-only",
+      "accessed": "2026-12-31"
+    },
+    {
+      "name": "tarbat-bulletin",
+      "title": "Tarbat Discovery Programme, Bulletin 3",
+      "path": "https://www.york.ac.uk/archaeology/staff/sites/tarbat/bulletins/bulletin3/durham.html",
+      "publisher": "University of York",
+      "used_for": "Who Jane Durham was",
+      "license": "facts-only",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}

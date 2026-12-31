@@ -7,14 +7,17 @@ there and needn't ask Wikimedia.
 """
 
 import csv
+import json
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 from .aside import aside
-from .place import DATA, ROOT, rows
+from .place import DATA, ROOT, place_list, rows
 from .shapes import Problem
 
 PHOTOS = DATA / "photos.csv"
 NAME = "photos.json"
+COUNT = "photo-count.json"
 MOST = 5  # for one place
 LARGEST = 960  # pixels along the longer side, as in landscape/photos.py
 SMALL = 480  # pixels across, for a phone or a small one on the page
@@ -80,6 +83,17 @@ def fetch(wanted):
         _git("fetch", "--quiet", "--depth=1", "origin", commit)
     found = {name: _git("show", f"{commit}:{name}") for photo, commit in commits.items() if commit for name in names(photo)}
     return {name: picture for name, picture in found.items() if picture}
+
+
+def send_count(bucket, cache):
+    """Send how many photographs are at the public address, for the front page. They are all counted again each time, whether a
+    page shows them or they are for agents, so it is right whoever sent them. One that two places have is counted once."""
+    with ThreadPoolExecutor(16) as pool:
+        found = pool.map(lambda slug: bucket.names(f"place/{slug}/photo/"), place_list())
+        pictures = {name.rpartition("/")[2] for names in found for name in names if name.endswith(".webp")}
+    photos = sum(not name.endswith("-small.webp") for name in pictures)
+    bucket.write(COUNT, json.dumps({"photos": photos}).encode(), cache)
+    return photos
 
 
 def _git(*words):

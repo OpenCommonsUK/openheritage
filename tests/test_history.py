@@ -24,6 +24,14 @@ A lot of detail.
 <!-- One sentence. -->
 The **chapel** has [its spire](https://example.org) again.
 
+## Built using
+
+<!-- What made this. -->
+Agent: Claude Code
+Model: Claude Opus
+Version: 5.6
+Tokens: 1,580,000
+
 ## What it looks like
 
 ![The whole of A Place]({SHOT}/overview.jpg)<br>The whole of A Place
@@ -107,6 +115,7 @@ def test_a_pull_request_becomes_an_entry_with_its_sentence_and_pictures(repo):
     whole = repo.write()
     (entry,) = whole["entries"]
     assert (entry["id"], entry["title"], entry["by"]) == ("pull-7", "The chapel has its spire again.", "someone")
+    assert entry["built_using"] == {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 1_580_000}
     assert [p["title"] for p in entry["pictures"]] == ["The whole of A Place", "St Mary's [west]"]
     assert [p["width"] for p in entry["pictures"]] == [1200, 800]
     assert sorted(path.name for path in repo.folder.glob("*.webp")) == ["pull-7-overview.webp", "pull-7-st-mary.webp"]
@@ -186,6 +195,51 @@ def test_part_of_git_is_not_enough(repo, tmp_path, monkeypatch):
 )
 def test_the_sentence_is_found(body, said):
     assert h.sentence(body) == said
+
+
+@pytest.mark.parametrize(
+    ("lines", "built"),
+    [
+        ("Agent: Codex\r\nModel:\r\nVersion:\r\n", {"agent": "Codex"}),
+        (
+            "- **Model:** `Claude Sonnet`\n- **Version:** 5.6\n- **Model:** Claude Opus\n- **Version:** 5.6",
+            {"models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]},
+        ),
+        ("Agent:\nModel: GPT\nVersion:", {"models": [{"model": "GPT"}]}),
+        ("Version: 5.6", None),
+        ("Agent: Codex\nTokens: 950000", {"agent": "Codex", "tokens": 950_000}),
+        ("Agent: Codex\nTokens: about 2 million", {"agent": "Codex"}),
+        ("Agent: Codex\nTokens: 1,58,000", {"agent": "Codex"}),
+        ("Tokens: 950000", None),
+        ("By hand.", {"by_hand": True}),
+        ("Agent:\nModel:\nVersion:", None),
+        ("Words that say nothing", None),
+        ("Agent: https://example.org\nModel: <b>Best</b>\nVersion: 1", None),
+        ("Model: Claude Opus\nModel: [Buy](https://example.org)\nVersion: 9", {"models": [{"model": "Claude Opus"}]}),
+        ("Agent: " + "a" * 61, None),
+        ("Model: A\n" * 9, {"models": [{"model": "A"}] * 5}),
+    ],
+)
+def test_what_it_was_built_using_is_found(lines, built):
+    assert h.built_using(f"## Built using\n\n{lines}\n\n## Next\n\nAgent: Another") == built
+
+
+def test_what_it_was_built_using_can_be_corrected(repo):
+    repo.merge(1, repo.place / "a", "1", title="First")
+    before = repo.write()
+    assert "built_using" not in before["entries"][0]
+    repo.corrections["pull-1"] = {"built_using": {"by_hand": True}}
+    (entry,) = repo.write(before)["entries"]
+    assert (entry["title"], entry["built_using"]) == ("First", {"by_hand": True})
+
+
+def test_the_template_asks_what_it_was_built_using():
+    from pipeline.place import ROOT
+
+    template = (ROOT / ".github/pull_request_template.md").read_text(encoding="utf-8")
+    assert f"## {h.TOOLS}\n" in template and h.built_using(template) is None
+    filled = template.replace("\nAgent:\n", "\nAgent: Claude Code\n")
+    assert h.built_using(filled) == {"agent": "Claude Code"}
 
 
 def test_the_template_asks_for_the_sentence():
