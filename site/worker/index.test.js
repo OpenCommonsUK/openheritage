@@ -1288,6 +1288,15 @@ test('scripts and styles are kept for a year, but only at the address of this ve
   }
 });
 
+test('scripts and styles of another version come from the bucket', async () => {
+  const kept = { 'site/0123456789ab/js/main.js': 'old', 'site/0123456789ab/secret.json': 'no' };
+  const old = await ask('/v/0123456789ab/js/main.js', kept);
+  assert.equal(await old.json(), 'old');
+  assert.ok(old.headers.get('x-frame-options'));
+  for (const path of ['/v/0123456789ab/js/map.js', '/v/0123456789ab/secret.json', '/v/0123456789ab/js/../secret.json'])
+    assert.equal((await ask(path, kept)).status, 404, path);
+});
+
 test('a shared link has a picture', async () => {
   const files = {
     ...listed,

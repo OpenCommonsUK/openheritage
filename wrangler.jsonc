@@ -4,8 +4,8 @@
   "name": "openheritage",
   "main": "site/worker/index.js",
   "account_id": "211195b9bf606f797a6d2dbc0bf41791",
-  // Works out the version that is in the addresses of the site's scripts and styles.
-  "build": { "command": "node site/worker/version.mjs", "watch_dir": "site/public" },
+  // Works out the version that is in the addresses of the site's scripts and styles, and keeps a copy of them on R2.
+  "build": { "command": "node site/worker/version.mjs && node site/worker/keep.mjs", "watch_dir": "site/public" },
   "compatibility_date": "2026-12-17",
   // Logs keep 1 request in 10.
   "observability": { "enabled": true, "head_sampling_rate": 0.1 },
