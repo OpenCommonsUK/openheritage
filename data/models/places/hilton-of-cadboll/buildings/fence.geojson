@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "fence",
+  "geometry": {"type": "Point", "coordinates": [-3.8958413, 57.7672433]},
+  "properties": {
+    "name": "Fence round the chapel",
+    "ele": 8.0,
+    "how": "The posts and wires are drawn from photographs of [the chapel](commons-144565114) and [the stone](commons-144565052). The line follows the edge of the mown grass, which shows in the brightness of the laser survey.",
+    "evidence": {
+      "position": {"basis": "photographs", "sources": ["wikimedia-commons", "scottish-lidar"], "note": "To within about 3 metres"},
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "scottish-lidar"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The south-east side and the number of wires. No photograph shows where the gate is, so none is drawn"
+      }
+    },
+    "photos": ["commons-144565114", "commons-144565052", "commons-139114047"]
+  },
+  "model": {"file": "fence.scad", "turn": 0}
+}
