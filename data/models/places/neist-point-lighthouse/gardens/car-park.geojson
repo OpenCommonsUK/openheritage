@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "car-park",
+  "keeps_trees": true,
+  "how": "The car park boundary and the approach road follow OpenStreetMap. The gravel colour, surface and width of the strip of tarmac are estimates. No individual spaces are marked in the source.",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "surface": {"basis": "guess", "sources": ["openstreetmap"]},
+    "layout": {"basis": "recorded", "sources": ["openstreetmap"]}
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.77916758, 57.4297313], [-6.77902869, 57.4295902], [-6.77896299, 57.4296068], [-6.77889458, 57.4296501], [-6.77884369, 57.4296595],
+            [-6.7787163, 57.42975909], [-6.77885709, 57.4298053], [-6.77889328, 57.429819], [-6.77916758, 57.4297313]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "parking",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.77916758, 57.4297313], [-6.77902869, 57.4295902], [-6.77896299, 57.4296068], [-6.77889458, 57.4296501], [-6.77884369, 57.4296595],
+            [-6.7787163, 57.42975909], [-6.77885709, 57.4298053], [-6.77889328, 57.429819], [-6.77916758, 57.4297313]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "gravel"}
+    },
+    {
+      "type": "Feature",
+      "id": "road",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.77887175, 57.42977407], [-6.77887498, 57.42977282], [-6.77909539, 57.42967382], [-6.77910383, 57.42966737],
+            [-6.77910395, 57.42966665], [-6.77908529, 57.42964769], [-6.77907248, 57.42964706], [-6.77905919, 57.42965037],
+            [-6.77884032, 57.42974869], [-6.77878832, 57.42976602], [-6.77878807, 57.42976611], [-6.77876336, 57.42977454],
+            [-6.77881729, 57.42979224], [-6.77881818, 57.42979193], [-6.77887175, 57.42977407]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}

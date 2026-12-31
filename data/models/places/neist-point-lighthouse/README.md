@@ -13,11 +13,25 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Old crane and landing | [landing-crane](buildings/landing-crane.geojson) | [n3649395022](https://www.openstreetmap.org/node/3649395022), [w334724369](https://www.openstreetmap.org/way/334724369), [w360390131](https://www.openstreetmap.org/way/360390131), [w334724365](https://www.openstreetmap.org/way/334724365) |
 | Steps from the car park | [approach-steps](buildings/approach-steps.geojson) | [w35259499](https://www.openstreetmap.org/way/35259499), [w334724372](https://www.openstreetmap.org/way/334724372), [w334724367](https://www.openstreetmap.org/way/334724367), [w334724374](https://www.openstreetmap.org/way/334724374) |
 
+## Gardens and landscape
+
+These are in [guide.geojson](guide.geojson).
+
+- Lighthouse car park (`car-park`)
+- Path below An t-Aigeach (`coastal-path`)
+
 ## Viewpoints
 
 These are in [guide.geojson](guide.geojson).
 
 - An t-Aigeach and the lighthouse (`headland`)
+
+## Laid out in detail
+
+Every bed, path and plant in these gardens has been drawn by hand.
+
+- Lighthouse car park ([car-park](gardens/car-park.geojson))
+- Path below An t-Aigeach ([coastal-path](gardens/coastal-path.geojson))
 
 Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): cliffs-1.
 

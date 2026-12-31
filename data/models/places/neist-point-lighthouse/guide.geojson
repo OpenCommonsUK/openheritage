@@ -15,6 +15,35 @@
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
         "view": {"from": [-6.7828906, 57.4300935], "to": [-6.78496655, 57.42632917]}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "car-park",
+      "geometry": {"type": "Point", "coordinates": [-6.77895401, 57.42970642]},
+      "properties": {
+        "name": "Lighthouse car park",
+        "group": "Landscape",
+        "description": "Waterstein Road ends at the car park. The path leaves the west side and leads to the first flight of steps.",
+        "how": "The car park boundary and the approach road follow OpenStreetMap. The gravel colour, surface and width of the strip of tarmac are estimates. No individual spaces are marked in the source.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-6.77895401, 57.42970642], "zoom": 19.5, "bearing": -115, "pitch": 49},
+        "osm": "w264881011"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "coastal-path",
+      "geometry": {"type": "Point", "coordinates": [-6.78241303, 57.42669622]},
+      "properties": {
+        "name": "Path below An t-Aigeach",
+        "group": "Landscape",
+        "description": "The paved path curves below An t-Aigeach. Near the lighthouse a branch leads down to the old landing.",
+        "how": "The centre lines follow OpenStreetMap. The width is estimated from [the path over the headland](commons-93558468). Pale paving represents the light surface in that photograph and [the approach to the crane](commons-156580710).",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["openstreetmap"]}},
+        "view": {"center": [-6.78241303, 57.42669622], "zoom": 17.3, "bearing": -160, "pitch": 49},
+        "osm": "w35259500;w334724368;w87956172;w334724375;w22725987;w1303548603;w582944689",
+        "photos": ["commons-93558468", "commons-156580710"]
+      }
     }
   ]
 }

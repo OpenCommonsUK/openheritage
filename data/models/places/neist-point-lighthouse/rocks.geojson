@@ -1,7 +1,7 @@
 {
   "type": "FeatureCollection",
   "format": 1,
-  "how": "The bands follow the mapped cliffs and coast on OpenStreetMap. The [summit ridge](commons-93558468) and [western face](commons-36548069) show how sharply An t-Aigeach falls to the sea. The summit follows hill 10428 in the Database of British and Irish Hills at 95 m, rather than the 122 m on OpenStreetMap. The slopes, ledges and [columns below the station](commons-82742235) are estimated from photographs and OS Terrain 50.",
+  "how": "The bands follow the mapped cliffs and coast on OpenStreetMap. The [summit ridge](commons-93558468) and [western face](commons-36548069) show how sharply An t-Aigeach falls to the sea. The summit follows hill 10428 in the Database of British and Irish Hills at 95 m, rather than the 122 m on OpenStreetMap. The notches along the crest, projecting ribs and low rocks at the foot are estimates from those photographs and OS Terrain 50. The [cliffs below the cottages](commons-146992306) show shorter ledges here too.",
   "evidence": {
     "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
     "heights": {
