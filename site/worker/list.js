@@ -4,11 +4,13 @@ import { tagId } from '../public/js/tags.js';
 
 export const PAGE = 100; // places in one page of a list
 const MINUTE = 60_000;
+const OLD = 10 * MINUTE; // lists that nobody has asked about for this long aren't used while new ones are fetched
 const FILES = ['places.geojson', 'organisations.json'];
 // The rest works without these: photos and videos of places with no model yet and what is inside those with one, both by place, and the
 // pictures for links that are shared
 const EXTRAS = ['photos.json', 'things.json', 'share.json', 'videos.json'];
 export const byName = new Intl.Collator('en', { numeric: true }).compare;
+let asking; // whether new ones are being fetched
 let kept; // reading the lists takes a while, so they are kept between requests, and once a minute we ask if they have changed
 
 export const forget = () => (kept = null); // for the tests
@@ -21,9 +23,23 @@ export const slugOf = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 // A county, or whatever area the council covers there, is known by its nation as well, as its address is: england/nottinghamshire.
 export const countyOf = (place) => place.council && `${slugOf(place.country)}/${slugOf(place.council)}`;
 
-// Nothing if the lists haven't been published.
+// Nothing if the lists haven't been published. When it is time to ask for new ones, `env.later` does that after the page is sent.
 export async function lists(env) {
-  if (kept?.until > Date.now()) return kept;
+  const now = Date.now();
+  if (kept?.until > now) return kept;
+  if (!env.later || !kept || kept.until + OLD < now) return fetched(env);
+  if (!asking) {
+    asking = true;
+    env.later(
+      fetched(env)
+        .catch((error) => console.error('The lists were not read again', error))
+        .finally(() => (asking = false)),
+    );
+  }
+  return kept;
+}
+
+async function fetched(env) {
   const objects = await Promise.all([...FILES, ...EXTRAS].map((key) => env.BUILDS.get(key)));
   if (FILES.some((_, i) => !objects[i])) return null;
   const etags = objects.map((object) => object?.httpEtag).join();

@@ -1378,6 +1378,56 @@ test('the pages of a place are the same from its own small file as from the list
   assert.equal(moved.headers.get('location'), '/place/a-place');
 });
 
+test('Cloudflare can show an old copy of a page while a new one is made, and browsers are not told', async () => {
+  const headers = async (path) => (await ask(path, listed)).headers;
+  const place = await headers('/place/b-place');
+  assert.equal(place.get('cache-control'), 'public, max-age=300');
+  assert.equal(place.get('cloudflare-cdn-cache-control'), 'public, max-age=300, stale-while-revalidate=86400');
+  for (const path of ['/place/b-place.json', '/place/nowhere', '/places.csv'])
+    assert.equal((await headers(path)).get('cloudflare-cdn-cache-control'), null, path);
+});
+
+test('nobody waits for newer lists, unless the ones there are very old', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: 0 });
+  let now = structuredClone(listed),
+    asked = 0;
+  const jobs = [];
+  const get = async (key) => {
+    asked++;
+    return now[key] ? { httpEtag: JSON.stringify(now[key]), json: async () => now[key] } : null;
+  };
+  const env = { BUILDS: { get }, later: (job) => jobs.push(job) };
+  const name = async () => (await lists(env)).byId.get('b-place').name;
+  const rename = (to) => {
+    now = structuredClone(now);
+    now['places.geojson'].features[1].properties.name = to;
+  };
+  assert.equal(await name(), 'Bryn Castle');
+  rename('New');
+  assert.equal(await name(), 'Bryn Castle');
+  assert.equal(jobs.length, 0);
+  t.mock.timers.tick(61_000);
+  asked = 0;
+  assert.deepEqual([await name(), await name()], ['Bryn Castle', 'Bryn Castle']);
+  assert.equal(jobs.length, 1);
+  await jobs[0];
+  assert.equal(asked, 6); // each list once
+  assert.equal(await name(), 'New');
+  rename('Newer');
+  t.mock.timers.tick(3_600_000);
+  assert.equal(await name(), 'Newer');
+  assert.equal(jobs.length, 1);
+});
+
+test('the page of something with only an id has the lists of what is in its place', async () => {
+  const files = {
+    'place/a-place/latest.json': all,
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': { guide: [{ id: 'the-barn', name: 'The Barn', group: 'Barns' }] },
+  };
+  for (const path of ['/place/a-place', '/place/a-place/w123']) assert.match(await (await ask(path, files)).text(), /#lists [^]*The Barn/);
+});
+
 test('security.txt says where to report something, for the next year', async () => {
   const answer = await ask('/.well-known/security.txt');
   assert.match(answer.headers.get('content-type'), /^text\/plain/);

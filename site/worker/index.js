@@ -39,6 +39,9 @@ const UNNAMED = /^([nwr]\d+|os-\d+-\d+)$/; // anything else on the map can be op
 const HOUR = 'public, max-age=3600';
 const PICKED = 4; // places with a model on the front page
 const MINUTES = 'public, max-age=300'; // pages made from the lists
+// Added for Cloudflare's own copy of a page. For a day after that is out of date, whoever asks gets it at once, while the Worker makes a
+// new one for the next. A deploy still clears all copies. Browsers aren't told, or they would show their old copy even after that.
+const KEPT = 'stale-while-revalidate=86400';
 const PAGES = new Set(
   '/ /search /search.json /places /places.svg /places.csv /places/3d /data /contribute /contributors /sources /sources.json /tags /tags.json /organisations /nations'.split(
     ' ',
@@ -58,9 +61,12 @@ const SAFETY = {
 };
 
 export default {
-  async fetch(request, env) {
-    const answer = await respond(request, env);
+  async fetch(request, env, ctx) {
+    const answer = await respond(request, { ...env, later: ctx && ((work) => ctx.waitUntil(work)) });
     for (const [name, value] of Object.entries(SAFETY)) answer.headers.set(name, value);
+    const [type, kept] = ['content-type', 'cache-control'].map((name) => answer.headers.get(name) || '');
+    if (type.startsWith('text/html') && kept.startsWith('public'))
+      answer.headers.set('cloudflare-cdn-cache-control', `${kept}, ${KEPT}`);
     return answer;
   },
 };
@@ -83,13 +89,16 @@ async function respond(request, env) {
   if (/^\/schema\/(repository\/)?[a-z-]+\.json$/.test(url.pathname)) return stored(request, env, url.pathname.slice(1), HOUR);
   const [, slug, rest] = url.pathname.match(/^\/place\/([a-z0-9-]+)(\.json|\/.*)?$/) || [];
   if (!slug) return listed(request, env, url);
-  const latest = await current(env, slug);
   const photo = rest?.match(/^\/photo\/([A-Za-z0-9-]+)\.webp$/)?.[1];
   if (photo) return stored(request, env, photoOf(slug, photo).slice(1), HOUR); // a place can have some before it has a model
   const video = rest?.match(/^\/video\/([A-Za-z0-9-]+\.web[mp])$/)?.[1];
   if (video && !env.FILES) return stored(request, env, videoOf(slug, video).slice(1)); // as for the map's files, below
+  // Whatever a page needs is asked for at once, because each answer takes a while to come.
+  const isPage = !rest || /^\/(walk\/)?[a-z0-9-]+$/.test(rest);
+  const links = isPage && bar();
+  const [latest, known] = await Promise.all([current(env, slug), isPage && listsOf(env, slug)]);
   if (!latest) {
-    const all = await listsOf(env, slug);
+    const all = known || (await listsOf(env, slug));
     const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
     const now = !place && (await read(env, 'renamed.json'))?.[slug];
     if (now && all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
@@ -97,30 +106,27 @@ async function respond(request, env) {
     if (!place || (rest && rest !== '.json')) return missing(env, url);
     if (rest) return json(data.facts(all, place));
     const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
-    const there = home && (await current(env, home));
+    const [there, both] = home ? await Promise.all([current(env, home), listsOf(env, slug, home)]) : [];
     if (there) {
-      const both = await listsOf(env, slug, home);
-      const answer = await page(request, env, both, home, there, thing, both?.byId.get(slug) || place);
+      const answer = await page(request, env, both, links, home, there, thing, both?.byId.get(slug) || place);
       if (answer) return answer;
     }
-    return words(pages.facts(all, await bar(), place, await thumbnails(env, url, all, nearest(all, place))));
+    return words(pages.facts(all, await links, place, await thumbnails(env, url, all, nearest(all, place))));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
   if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
-  if (!rest) return page(request, env, await listsOf(env, slug), slug, latest);
+  if (!rest) return page(request, env, known, links, slug, latest);
   if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
   const name = rest.slice(1);
   if (name === 'history') {
     const changes = latest.history && (await read(env, `${latest.history}/history.json`));
     if (!changes) return missing(env, url);
-    const [links, all] = await Promise.all([bar(), listsOf(env, slug)]);
-    return words(history(changes, links, shared(all, env.FILES, [slug, changes.place.name])));
+    return words(history(changes, await links, shared(known, env.FILES, [slug, changes.place.name])));
   }
-  if (/^(walk\/)?[a-z0-9-]+$/.test(name)) {
-    const all = await listsOf(env, slug);
-    const place = all?.elsewhere.get(`${slug}/${name}`); // a place in the list, which has one address
-    return place ? moved(url, `/place/${place.id}`, 301) : page(request, env, all, slug, latest, name);
+  if (isPage) {
+    const place = known?.elsewhere.get(`${slug}/${name}`); // a place in the list, which has one address
+    return place ? moved(url, `/place/${place.id}`, 301) : page(request, env, known, links, slug, latest, name);
   }
   if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
   // Every page has its data at the same address with .json after it.
@@ -273,17 +279,19 @@ async function read(env, key) {
 }
 
 // The map's page, with the name and description of the place, or of one thing or walk in it, already there for search engines and
-// link previews. The map opens whatever is in the address. `all` is what the lists say, or at least what they say of this place. `own` is the
-// place in the list that the thing is, if it is one, whose page this is then. Returns nothing if that isn't in the model that is published.
-async function page(request, env, all, slug, latest, id, own) {
+// link previews. The map opens whatever is in the address. `all` is what the lists say, or at least what they say of this place, and
+// `links` is the bar, which can still be on its way. `own` is the place in the list that the thing is, if it is one, whose page this is
+// then. Returns nothing if that isn't in the model that is published.
+async function page(request, env, all, links, slug, latest, id, own) {
   const built = (name) => read(env, `${latest.model}/${name}`);
+  const whole = !id || UNNAMED.test(id); // the page has the lists of what is in the place
+  const [described, panel, listed, routes] = await Promise.all([
+    built('pages.json'),
+    ...(whole || id === 'sources' ? [built('page.json')] : []),
+    ...(!whole ? [] : [read(env, `${latest.landscape}/listed.json`), read(env, `${latest.landscape}/walks.json`)]),
+  ]);
   // A place that was published before there was a pages.json only has its own page.
-  const {
-    place,
-    things,
-    walks,
-    sources: credits,
-  } = (await built('pages.json')) || { place: await built('page.json'), things: {}, walks: {} };
+  const { place, things, walks, sources: credits } = described || { place: panel || (await built('page.json')), things: {}, walks: {} };
   const [of, key] = id?.startsWith('walk/') ? [walks, id.slice(5)] : [things, id];
   const thing = id === 'sources' ? credits : key && Object.hasOwn(of, key) ? of[key] : null;
   if (own && !thing) return null;
@@ -312,7 +320,6 @@ async function page(request, env, all, slug, latest, id, own) {
     (schema_org ? `<script type="application/ld+json">${inScript(schema_org)}</script>` : '');
   const headers = new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' });
   if (id === 'sources') {
-    const [page, links] = await Promise.all([built('page.json'), bar()]);
     const version = latest.versions?.photo;
     // The same address that the map uses, so that a browser only gets it once.
     const small = `${env.FILES || ''}/${latest.photo}/thumbs.json${version ? `?v=${version}` : ''}`;
@@ -323,8 +330,8 @@ async function page(request, env, all, slug, latest, id, own) {
         title: `${title} - OpenHeritage`,
         description,
         head,
-        bar: links,
-        page,
+        bar: await links,
+        page: panel,
         small,
       }),
       {
@@ -334,9 +341,8 @@ async function page(request, env, all, slug, latest, id, own) {
   }
   const others = Object.entries(place.other_names || {}).flatMap(([lang, names]) => names.map((name) => [lang, name]));
   const folders = Object.fromEntries(Object.entries(latest).map(([k, v]) => [k, k === 'versions' ? v : `/${v}`]));
-  const links = await bar();
   const tags = all?.byId.get(slug)?.tags; // from the list, because a place's own files don't have them
-  const answer = mapWith(env, { title, description, head, bar: links, all, slug, latest: folders })
+  const answer = mapWith(env, { title, description, head, bar: await links, all, slug, latest: folders })
     .on('#name', { element: (e) => void e.setInnerContent(place.name) })
     .on('#lead', { element: (e) => void e.setInnerContent(place.description) });
   if (others.length) {
@@ -363,15 +369,10 @@ async function page(request, env, all, slug, latest, id, own) {
         element: (e) => void e.removeAttribute('hidden').setInnerContent(says, { html: true }),
       });
   } else {
-    const [about, listed, walks] = await Promise.all([
-      built('page.json'),
-      read(env, `${latest.landscape}/listed.json`),
-      read(env, `${latest.landscape}/walks.json`),
-    ]);
-    if (about?.guide) {
-      addGrades(about.guide, listed || []);
+    if (panel?.guide) {
+      addGrades(panel.guide, listed || []);
       const to = (id) => `/place/${all?.elsewhere.get(`${slug}/${id}`)?.id || `${slug}/${id}`}`;
-      const list = inside(`/place/${slug}`, about, walks || [], !!latest.history, new URL(request.url).searchParams.get('list'), to);
+      const list = inside(`/place/${slug}`, panel, routes || [], !!latest.history, new URL(request.url).searchParams.get('list'), to);
       answer.on('#lists', { element: (e) => void e.setInnerContent(list, { html: true }) });
     }
   }
