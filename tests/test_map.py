@@ -200,3 +200,23 @@ def test_the_ground_is_as_measured_up_to_the_edge_of_a_place():
     command = ["node", "--input-type=module", "-e", code]
     heights = json.loads(subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     assert heights == pytest.approx([10, 10, 10, 10.03, 12, 14, 14], abs=0.01)
+
+
+@pytest.mark.parametrize("most", [200, 100, 70])
+def test_the_ground_for_the_weather_is_where_the_survey_has_it(most):
+    """It says how far each part of a wall is above the ground, and a phone gets fewer points of it."""
+    code = f"""
+        import {{ setFrame }} from './site/public/js/flat.js';
+        import {{ setTerrain, elevGrid, groundPicture }} from './site/public/js/terrain.js';
+        const slope = {{ a: Uint16Array.from({{ length: 40000 }}, (_, i) => 500 + (i % 200) * 5 + Math.floor(i / 200) * 3), w: 200, h: 200 }};
+        setFrame({{ origin: [1000, 2000] }});
+        setTerrain([1000, 2000, 1400, 2400], [slope, {{ a: new Uint16Array(4), w: 2, h: 2 }}, {{ a: new Uint16Array(4), w: 2, h: 2 }}]);
+        const {{ data, width, height, at: [west, north, step] }} = groundPicture({most});
+        const c = 20, r = 31; // the middle of one of its points
+        const both = [data[r * width + c] / 10 - 50, elevGrid(west + (c + 0.5) * step, north - (r + 0.5) * step)];
+        console.log(JSON.stringify([...both, Math.max(width, height)]));
+    """
+    command = ["node", "--input-type=module", "-e", code]
+    ours, survey, long = json.loads(subprocess.run(command, cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    assert ours == pytest.approx(survey, abs=0.01)
+    assert long <= most

@@ -70,6 +70,16 @@ export function depthsBelow(level, dry = [], deepest = 3) {
   const at = (x, y) => [(x - ext[0]) / (ext[2] - ext[0]), (ext[3] - y) / (ext[3] - ext[1])]; // where local grid metres are in it
   return { data, width: est.w, height: est.h, at, deepest };
 }
+// The survey of the place as a picture, with heights as they are stored, for a shader to read. It leaves some out if there are
+// more than `most` along a side. `at` is its west and north edge in local grid metres, and how far apart its points are.
+export function groundPicture(most) {
+  const step = Math.ceil(Math.max(est.w, est.h) / most),
+    [width, height] = [Math.ceil(est.w / step), Math.ceil(est.h / step)],
+    data = step > 1 ? new Uint16Array(width * height) : est.a,
+    aside = step - 1; // the first point kept is the west and north one of its square, which is this many metres off its middle
+  if (step > 1) for (let r = 0; r < height; r++) for (let c = 0; c < width; c++) data[r * width + c] = est.a[r * step * est.w + c * step];
+  return { data, width, height, at: [ext[0] - aside, ext[3] + aside, step * 2] };
+}
 export const elevFlat = (u, v) => elevGrid(...toGrid(u, v));
 export function elevMerc(mx, my) {
   const u = (mx - F.mx) / F.scale,

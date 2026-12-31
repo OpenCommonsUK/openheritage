@@ -425,7 +425,7 @@ A place needs only its `place.json` for this. **Ours come first.** openheritage.
 A new material, part or plant goes in its own folder in `data/models/shared/`. The shape library is in `data/models/shared/shapes/`.
 
 - Add a **material** or **part** only when a second place needs it, or when nothing there comes close.
-- A **material** is a glTF file. Without `paint` it is a plain colour, which is enough to begin with. A pattern has to be added to `site/public/js/paint.js` too.
+- A **material** is a glTF file. Without `paint` it is a plain colour, which is enough to begin with. A pattern has to be added to `site/public/js/paint.js` too. If it is stone or brick, add it to the list in `site/public/js/weather.js` as well, and the map puts rain, damp, moss and lichen on it. Then paint only the stone itself.
 - A **part** is a `part.scad` with a module in it, and a `part.json` with its description. The [urn](data/models/shared/parts/stone-urn/part.scad) is an example.
 - The **shape library** can have new modules, each with a comment above it. Never change what an old one draws, because buildings depend on it. That needs a new version, such as `openheritage-2.scad`, beside the old one.
 - Say in the pull request which buildings use it. The check makes previews of a few of them.
