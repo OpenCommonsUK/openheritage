@@ -598,12 +598,12 @@ const gallery = ({ id, photos }, files) => {
       small = files + photoOf(id, `${p.id}-small`),
       sizes = i ? '(max-width: 640px) 46vw, 270px' : '(max-width: 640px) 94vw, 550px';
     return `<figure>
-  <a href="${whole}" data-no-prefetch${p.year ? ` data-year="${p.year}"` : ''}><img src="${whole}" srcset="${small} ${Math.min(480, p.width)}w, ${whole} ${p.width}w" sizes="${sizes}" alt="${escaped(p.title)}" width="${p.width}" height="${p.height}" /></a>
+  <a href="${whole}" data-no-prefetch${p.year ? ` data-year="${p.year}"` : ''}><img${i > 4 ? ' loading="lazy"' : ''} src="${whole}" srcset="${small} ${Math.min(480, p.width)}w, ${whole} ${p.width}w" sizes="${sizes}" alt="${escaped(p.title)}" width="${p.width}" height="${p.height}" /></a>
   <figcaption>${link(p.url, p.creator)}<span>${licence(p.license, link)[0]}</span></figcaption>
 </figure>`;
   };
   return photos.length
-    ? `<div class="gallery of-${photos.length}">\n${photos.map(figure).join('\n')}\n</div>
+    ? `<div class="gallery ${photos.length > 5 ? 'of-many' : `of-${photos.length}`}">\n${photos.map(figure).join('\n')}\n</div>
 <script type="module" src="${versioned('/js/photos.js')}"></script>`
     : '';
 };

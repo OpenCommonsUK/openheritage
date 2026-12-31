@@ -1290,6 +1290,13 @@ footer {
 .of-4 figure:last-child > a {
   aspect-ratio: 8 / 3;
 }
+/* More than five, all the same size but the first */
+.of-many {
+  grid-template-columns: repeat(4, 1fr);
+}
+.of-many figure:first-child {
+  grid-column: span 2;
+}
 @media (max-width: 640px) {
   .gallery:not(.of-1) {
     grid-template-columns: 1fr 1fr;
