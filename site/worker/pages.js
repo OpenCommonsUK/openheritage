@@ -58,13 +58,14 @@ const thumbnail = (place, shown) => {
 
 const NO_PICTURE = '<span class="thumbnail"></span>'; // keeps the names in line where other places in the list have one
 
-// `without` has the kinds of list that the whole page is about, so they aren't said again for each place. `aged` says how old each one is.
-const row = (place, picture, without, aged, away) => {
+// `without` has the kinds of list that the whole page is about, so they aren't said again for each place. `fact` says what they are sorted by,
+// such as how old each one is.
+const row = (place, picture, without, fact, away) => {
   const names = inOthers(place);
   const where = without.includes('county') ? '' : without.includes('nation') ? countyLink(place) : whereLinks(place);
   const said = [
     away,
-    aged && (place.period || UNDATED),
+    fact?.(place),
     where,
     !without.includes('organisation') && whoLinks(place),
   ];
@@ -93,12 +94,12 @@ const withPictures = (some, pictures, line) => {
   const lines = some.map((one, i) => line(one, any ? pictures[i] || NO_PICTURE : ''));
   return `<ul class="places${any ? ' with-thumbnails' : ''}">\n${lines.join('\n')}\n</ul>`;
 };
-const rows = (places, shown, without = [], aged = false) =>
-  withPictures(places, places.map((place) => thumbnail(place, shown)), (place, picture) => row(place, picture, without, aged));
+const rows = (places, shown, without = [], fact) =>
+  withPictures(places, places.map((place) => thumbnail(place, shown)), (place, picture) => row(place, picture, without, fact));
 
 // The part of a list that is on this page, and links to the pages on either side.
-function paged(places, url, shown, without, aged) {
-  return inPages(places, url, (some) => rows(some, shown, without, aged));
+function paged(places, url, shown, without, fact) {
+  return inPages(places, url, (some) => rows(some, shown, without, fact));
 }
 const whichPage = (some, url) => {
   const pages = Math.max(1, Math.ceil(some.length / PAGE));
@@ -290,7 +291,7 @@ export async function results(all, bar, url, shown) {
     .join(', ');
   const list = (some) =>
     withPictures(some, some.map(({ one }) => (one.place ? '' : thumbnail(one, shown))), ({ one, miles }, picture) =>
-      one.place ? thingRow(one, picture, miles) : row(one, picture, [], false, miles != null && far(miles)),
+      one.place ? thingRow(one, picture, miles) : row(one, picture, [], null, miles != null && far(miles)),
     );
   const main = `<h1>Search</h1>
 ${searchBox(FIND, query)}
@@ -421,11 +422,28 @@ ${jsonLink('/tags.json')}`;
 const AGES = ['Prehistoric', 'Roman', 'Early medieval', 'Medieval', 'Tudor and Stuart', 'Georgian', 'Victorian', '20th century'];
 const UNDATED = 'Undated'; // mostly coast and countryside, which go last whichever way round the ages are
 const byAge = (way) => (a, b) => !a.period - !b.period || way * (AGES.indexOf(a.period) - AGES.indexOf(b.period));
+const age = (place) => place.period || UNDATED;
+// How big a place is: the ground inside its official boundary, or else under its main building. Not what its model covers, which has
+// the country or the town round it as well.
+const sizeOf = ({ area }) => area?.site || area?.building;
+const bySize = (way) => (a, b) => !sizeOf(a) - !sizeOf(b) || (sizeOf(a) ? way * (sizeOf(a) - sizeOf(b)) : 0);
+const HECTARE = 10_000; // square metres
+const inWords = (metres) => {
+  if (metres < HECTARE) return `${count(metres)} m²`;
+  const hectares = metres / HECTARE;
+  const said = hectares < 9.95 ? Number(hectares.toFixed(1)) : count(Math.round(hectares));
+  return `${said} ${said === 1 ? 'hectare' : 'hectares'}`;
+};
+const size = (place) =>
+  sizeOf(place) ? `${place.area.site ? 'Site' : 'Main building'} ${inWords(sizeOf(place))}` : 'Area not known';
+// What each is called, how it compares two places, and what it says about each one.
 const SORTS = {
   name: ['Name', () => 0],
-  area: ['Area', (a, b) => byName(a.council || a.country, b.council || b.country)],
-  oldest: ['Oldest first', byAge(1)],
-  newest: ['Newest first', byAge(-1)],
+  county: ['County', (a, b) => byName(a.council || a.country, b.council || b.country)],
+  area: ['Biggest area', bySize(-1), size],
+  smallest: ['Smallest area', bySize(1), size],
+  oldest: ['Oldest first', byAge(1), age],
+  newest: ['Newest first', byAge(-1), age],
   '3d': ['3D models first', (a, b) => b.modelled - a.modelled],
 };
 
@@ -458,9 +476,10 @@ export function group(all, bar, url, kind, id, shown) {
   const pictured = [...every].sort((a, b) => b.modelled - a.modelled).map((p) => [p.id, p.name]);
   const path = pathOf(kind, it);
   const showing = part?.places || every;
-  const offered = { oldest: 'period', newest: 'period', '3d': 'modelled' }; // only where a place here has one
+  const [dated, modelled] = [(p) => p.period, (p) => p.modelled];
+  const offered = { area: sizeOf, smallest: sizeOf, oldest: dated, newest: dated, '3d': modelled }; // only where a place here has one
   const sorts = Object.keys(SORTS).filter((key) =>
-    key === 'area' ? kind !== 'county' : !offered[key] || showing.some((p) => p[offered[key]]),
+    key === 'county' ? kind !== 'county' : !offered[key] || showing.some(offered[key]),
   );
   const asked = url.searchParams.get('sort');
   const sort = sorts.includes(asked) ? asked : 'name';
@@ -517,8 +536,9 @@ ${it.description ? `<p>${escaped(it.description)}</p>` : ''}`;
 <p>${many(showing.length)}${part ? (area ? ` looked after by ${escaped(part.name)}` : ` in ${escaped(part.name)}`) : ''}${area ? `. <a href="${onMap}">See ${showing.length > 1 ? 'them' : 'it'} on the map</a>` : ''}</p>
 ${showing.length > 1 ? sortForm : ''}
 </div>`;
-  const inOrder = [...showing].sort(SORTS[sort][1]);
-  const list = `${paged(inOrder, url, shown, [kind, part && other], sort === 'oldest' || sort === 'newest')}
+  const [, compare, fact] = SORTS[sort];
+  const inOrder = [...showing].sort(compare);
+  const list = `${paged(inOrder, url, shown, [kind, part && other], fact)}
 ${jsonLink(`${path}.json`)}`;
   // An organisation has a column beside its list, which on a phone goes between its name and the list.
   const beside = () => {
@@ -670,7 +690,7 @@ const nearby = (all, place, shown) => {
   const some = nearest(all, place);
   if (!some.length) return '';
   const list = withPictures(some, some.map(({ one }) => thumbnail(one, shown)), ({ one, miles }, picture) =>
-    row(one, picture, [], false, closeBy(miles)),
+    row(one, picture, [], null, closeBy(miles)),
   );
   return `<h2>Nearby</h2>\n${list}`;
 };
