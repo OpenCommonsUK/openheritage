@@ -33,6 +33,6 @@ Every bed, path and plant in these gardens has been drawn by hand.
 - Lighthouse car park ([car-park](gardens/car-park.geojson))
 - Path below An t-Aigeach ([coastal-path](gardens/coastal-path.geojson))
 
-Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): cliffs-1.
+Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): coastal-basalt-1, coastal-basalt-2, cliffs-1.
 
 Another 3 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

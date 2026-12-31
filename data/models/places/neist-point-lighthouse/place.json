@@ -384,5 +384,6 @@
     },
     {"id": "landing", "name": "Branch to the landing", "osm": "w582944689;w334724369;w334724365"}
   ],
-  "crags": "basalt"
+  "crags": "basalt",
+  "grass_patches": 0.18
 }
