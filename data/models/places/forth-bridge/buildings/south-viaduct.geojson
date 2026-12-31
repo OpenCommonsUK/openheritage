@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-viaduct",
+  "geometry": {"type": "Point", "coordinates": [-3.38438701, 55.99170603]},
+  "properties": {
+    "name": "South approach viaduct",
+    "group": "Buildings",
+    "building": "bridge",
+    "start_date": "1882/1890",
+    "architect": "John Fowler and Benjamin Baker",
+    "description": "Four granite arches carry the railway from the South Queensferry bank to the ten steel spans of the southern approach.",
+    "how": "[Westhofen’s 1890 account and Plate III](westhofen-1890) give ten steel spans, four granite arches at 66 ft centres and 34 ft of abutments. The [view from the water](commons-119477176) and [southern approach](commons-189355855) show the steelwork and stone piers. The [view along the tracks](commons-140943904) shows the transition from ballast to the steel span. The OpenStreetMap railway alignment and the 2021 Scottish laser survey locate the bank. The track continues 100 m south of the last steel span to meet the surveyed ground.",
+    "photos": ["commons-72914249", "commons-119477176", "commons-119477273", "commons-38450687", "commons-189355855", "commons-140943904"],
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap", "scottish-lidar"]},
+      "outline": {"basis": "recorded", "sources": ["openstreetmap", "westhofen-1890", "scottish-lidar"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["scottish-lidar"],
+        "note": "The survey places the track near 50.4 m and the bank near 50.2 m at the southern end. Pier heights, girder depth and arch crowns are estimated."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "westhofen-1890"],
+        "note": "The arch openings and rise, division of the abutments, stone courses, parapets, pier profiles and finer bracing are estimates. The track alignment is simplified to a straight line."
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "westhofen-1890"]}
+    },
+    "view": {"center": [-3.38438701, 55.99170603], "zoom": 15.8, "pitch": 68, "bearing": 76},
+    "ele": 0.0
+  },
+  "model": {"file": "south-viaduct.scad", "turn": 103.895}
+}
