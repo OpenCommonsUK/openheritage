@@ -153,8 +153,9 @@ test('the front page has figures under the box with the contributors, without th
     ...listed,
     'things.json': { 'a-place': [{ id: 'the-barn', name: 'The Barn', at: [-3, 53] }] },
     'photos.json': { 'b-place': [{ id: 'one' }, { id: 'both' }], 'c-place': [{ id: 'both' }] },
+    'videos.json': { 'c-place': [{ id: 'film' }] },
   };
-  assert.deepEqual(await figures(more), ['Places: 3', 'Places in 3D: 1', 'Buildings, gardens and walks: 1', 'Organisations: 2', 'Photos: 2']);
+  assert.deepEqual(await figures(more), ['Places: 3', 'Places in 3D: 1', 'Buildings, gardens and walks: 1', 'Organisations: 2', 'Photos &amp; videos: 3']);
 });
 
 test('the front page names the eight organisations with the most places, and the rest are on a page of their own', async () => {
