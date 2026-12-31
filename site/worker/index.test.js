@@ -756,6 +756,7 @@ const changes = {
       date: '2026-12-28',
       title: 'Drew the <script>',
       by: 'someone',
+      built_using: { agent: 'Claude <Code>', models: [{ model: 'Claude Sonnet', version: '5.6' }, { model: 'Claude Opus' }], tokens: 1584032 },
       url: 'https://x.example/1',
       pictures: [1, 2, 3].map((n) => ({
         title: `Picture ${n}`,
@@ -776,6 +777,7 @@ test('a place has a page of every change to its model', async () => {
     text,
     /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/,
   );
+  assert.match(text, / · Built using Claude Sonnet 5\.6 and Claude Opus in Claude &#60;Code&#62;, with 1\.6 million tokens · /);
   assert.match(text, /<a href="https:\/\/x\.example\/2">Moss &#38; lichen<\/a>/);
   assert.match(text, /2 more pictures/);
   assert.equal(text.match(/<img /g).length, 3);

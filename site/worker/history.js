@@ -7,11 +7,24 @@ const long = (date) =>
 const picture = ({ title, url, width, height }) =>
   `<figure><a href="${escaped(url)}"><img src="${escaped(url)}" width="${width}" height="${height}" alt="3D model: ${escaped(title)}" loading="lazy" decoding="async" /></a><figcaption>${escaped(title)}</figcaption></figure>`;
 
-const entry = ({ id, date, title, by, url, pictures = [], because = [] }) => {
+const and = (names) => names.join(', ').replace(/, ([^,]*)$/, ' and $1');
+
+const count = (tokens) =>
+  tokens < 1e6 ? tokens.toLocaleString('en-GB') : `${(tokens / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million`;
+
+// "Built using Claude Opus 5.6 in Claude Code, with 1.6 million tokens"
+const built = ({ agent, models = [], tokens, by_hand }) => {
+  if (by_hand) return 'Built by hand';
+  const names = and(models.map(({ model, version }) => [model, version].filter(Boolean).join(' ')));
+  return `Built using ${escaped([names, agent].filter(Boolean).join(' in '))}${tokens ? `, with ${count(tokens)} tokens` : ''}`;
+};
+
+const entry = ({ id, date, title, by, built_using, url, pictures = [], because = [] }) => {
   const [first, ...rest] = pictures;
   const facts = [
     `<time datetime="${date}">${long(date)}</time>`,
     by && `By ${link(`https://github.com/${by}`, by)}`,
+    built_using && built(built_using),
     url && link(url, 'See the change on GitHub'),
   ];
   return `<li id="${escaped(id)}">

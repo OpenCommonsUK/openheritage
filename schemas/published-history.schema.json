@@ -86,6 +86,10 @@
             "type": "string",
             "description": "Who sent it: their name on GitHub."
           },
+          "built_using": {
+            "$ref": "repository/history.json#/$defs/built_using",
+            "description": "What it was made with, as the pull request says. Left out if it doesn't say."
+          },
           "url": {
             "type": "string",
             "format": "uri",
