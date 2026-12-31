@@ -5,7 +5,7 @@
 
 use <openheritage-1.scad>
 
-STONE = "mixed-stone";
+STONE = "warm-rubble";
 TRIM = "smooth-buff-stone";
 SLATE = "slate";
 TILE = "clay-tile";
@@ -175,14 +175,15 @@ part("north-range") {
 
 // The white glasshouse at the foot of the east side
 part("conservatory") translate([EAST, -2.1, 0]) {
-  RIM = [[0, -3.4], [2.2, -3.1], [3.7, -1.7], [4.3, 0.2], [3.6, 2], [2, 3.2], [0, 3.5]];
-  material("white-paint") { translate([0, 0, -0.5]) linear_extrude(1.1) polygon(RIM); translate([0, 0, 2.1]) linear_extrude(0.12) polygon(RIM); }
+  // the roof falls from 53.4 to 52.5 m above the sea, on the laser points of 2020
+  RIM = [[0, -5.1], [1.6, -5], [3.4, -3.8], [4.7, -2], [4.7, -0.6], [3, 1.6], [0, 2.7]];
+  material("white-paint") { translate([0, 0, -0.5]) linear_extrude(1.1) polygon(RIM); translate([0, 0, 2.85]) linear_extrude(0.12) polygon(RIM); }
   for (i = [0 : 5]) let (p = RIM[i], q = RIM[i + 1], long = norm(q - p)) {
-    material("glass") stand(p, q) box([0.02, 0.06, 0.55], [long - 0.02, 0.1, 2.15]);
-    material("white-paint") stand(p, q) box([-0.06, 0, 0.5], [0.06, 0.12, 2.15]);
-    material("white-paint") bar([p.x, p.y, 2.25], [0, p.y * 0.35, 3.8], 0.09);
-    material("white-paint") let (m = (p + q) / 2) bar([m.x, m.y, 2.25], [0, m.y * 0.35, 3.8], 0.07);
-    material("window-glass") hull() for (k = [[p.x, p.y, 2.2], [q.x, q.y, 2.2], [0, p.y * 0.35, 3.75], [0, q.y * 0.35, 3.75]]) translate(k) cube(0.03, center = true);
+    material("glass") stand(p, q) box([0.02, 0.06, 0.55], [long - 0.02, 0.1, 2.9]);
+    material("white-paint") stand(p, q) box([-0.06, 0, 0.5], [0.06, 0.12, 2.9]);
+    material("white-paint") bar([p.x, p.y, 3], [0, p.y * 0.45, 4.05], 0.09);
+    material("white-paint") let (m = (p + q) / 2) bar([m.x, m.y, 3], [0, m.y * 0.45, 4.05], 0.07);
+    material("window-glass") hull() for (k = [[p.x, p.y, 2.95], [q.x, q.y, 2.95], [0, p.y * 0.45, 4], [0, q.y * 0.45, 4]]) translate(k) cube(0.03, center = true);
   }
 }
 

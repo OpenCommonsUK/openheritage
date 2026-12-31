@@ -54,7 +54,7 @@ part("arches") {
   }
 }
 
-// The wall by the lane, which climbs to the east: 59 to 59.9 m above the sea
-part("lane-wall") material("stained-rubble") {
-  hull() { box([-9.6, 1.25, -1], [-9.5, 1.8, 1.75]); box([9.4, 1.25, -1], [9.5, 1.8, 2.65]); }
-}
+// The wall by the lane, which bows out behind the arches: [x, y, its top]. Its ends meet the wall in abbey-lane-wall.scad
+LANE = [[-9.8, 1.12, 1.55], [-8.6, 1.6, 1.68], [-5, 1.9, 1.98], [0, 1.95, 2.22], [5, 2, 2.5], [7.2, 1.8, 2.6], [8.22, 1.28, 2.65]];
+part("lane-wall") material("stained-rubble") for (i = [0 : len(LANE) - 2]) hull() for (k = [LANE[i], LANE[i + 1]])
+  translate([k.x - 0.03, k.y - 0.45, -1.5]) cube([0.06, 0.45, k.z + 1.5]);

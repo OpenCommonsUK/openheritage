@@ -4,7 +4,7 @@
 
 use <openheritage-1.scad>
 
-STONE = "tawny-stone";
+STONE = "darkened-stone";
 TRIM = "worn-grey-stone";
 CAP = "darkened-stone";
 ROOF = "aluminium";          // sheet metal, which is nearly white in the aerial photograph. This is the nearest colour
@@ -35,8 +35,8 @@ module white_window(wide, high, panes = 4, kind = "flat", rise = undef) casement
   panes = [wide > 1.2 ? 2 : 3, round(high / 0.42)], kind = kind, rise = rise, depth = 0.16, sides = TRIM);
 module dark_window(wide, high) opening("round", wide, high, depth = 0.3, fill = "leaded-panes", sides = TRIM, ring = TRIM, ring_width = 0.16, proud = 0.03);
 // A flat Norman buttress, not a sloping one.
-module strip(wide, out, top) {
-  material("mixed-stone") box([-wide / 2, -out, FOOT], [wide / 2, 0.1, top]);
+module strip(wide, out, top, stone = STONE) {
+  material(stone) box([-wide / 2, -out, FOOT], [wide / 2, 0.1, top]);
   material(CAP) hull() { box([-wide / 2 - 0.03, -out - 0.04, top - 0.03], [wide / 2 + 0.03, 0.1, top]); box([-wide / 2, -0.01, top], [wide / 2, 0.1, top + 0.3]); }
 }
 module pipe(top) material(WHITE) box([-0.045, -0.13, 0], [0.045, 0, top]);
@@ -157,8 +157,8 @@ module chancel_part() {
     for (x = [20.6, 23.4]) on_north(x, c[3], 3.4) dark_window(0.65, 1.7);
   }
   // Flat buttresses on the east wall and its corners.
-  for (y = [-1.95, 0.45]) on_east(c[2], y, 0) strip(0.6, 0.22, 5.6);
-  for (y = [c[1] + 0.45, c[3] - 0.45]) on_east(c[2], y, 0) strip(0.9, 0.25, 5.6);
+  for (y = [-1.95, 0.45]) on_east(c[2], y, 0) strip(0.6, 0.22, 5.6, "stained-rubble");
+  for (y = [c[1] + 0.45, c[3] - 0.45]) on_east(c[2], y, 0) strip(0.9, 0.25, 5.6, "stained-rubble");
   for (x = [c[2] - 0.45, 21.2, 17.4]) { on_south(x, c[1], 0) strip(0.8, 0.2, 5.4); if (x > 19) on_north(x, c[3], 0) strip(0.8, 0.2, 5.4); }
   // The row of little arches under the battlements.
   for (y = [c[1], c[3]]) material(TRIM) {
@@ -198,7 +198,7 @@ module south_part() {
   for (x = [mid - 2.15, mid + 2.15]) on_south(x, t[1], 0) material(STONE) buttress(0.85, [[0.8, 3.4], [0.45, 5.8]], base = FOOT);
   for (x = [t[0] + 0.45, t[2] - 0.45]) on_south(x, t[1], 0) material(STONE) buttress(0.9, [[0.7, 3.4], [0.4, 5.8]], base = FOOT);
   on_east(t[2], t[1] + 1, 0) material(STONE) buttress(0.95, [[0.7, 6]], base = FOOT);
-  for (y = [-12.7, -9.4]) on_east(t[2], y, 0) strip(0.75, 0.25, 6);
+  for (y = [-12.7, -9.4]) on_east(t[2], y, 0) strip(0.75, 0.25, 6, "stained-rubble");
   for (y = [-9.3, -6.5]) on_west(t[0], y, 0) strip(0.75, 0.25, 6);
   for (y = [-9.9, -12.2]) on_west(t[0], y, 0) pipe(7);
   material(TRIM) { box([t[2] - 0.1, t[1], 7.05], [t[2] + 0.1, -6, 7.22]); box([t[0] - 0.1, t[1], 7.05], [t[0] + 0.1, -6, 7.22]); box([t[2] - 0.1, t[1], 3.45], [t[2] + 0.07, -6, 3.55]); }

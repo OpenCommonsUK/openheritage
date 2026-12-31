@@ -6,10 +6,11 @@
 
 use <openheritage-1.scad>
 
-STONE = "tawny-stone";
+STONE = "warm-rubble";       // blocks of brown and tawny sandstone
 TRIM = "smooth-buff-stone";
 PALE = "golden-stone";       // the new stone of the plinth and the gate
 PAVED = "pink-granite";       // the smooth reddish surface of the border
+COBBLES = "old-rubble";       // a pattern whose stones are as large as the cobbles, 15 to 30 cm
 METAL = "grey-paint";        // edge of the new roof
 
 UP = 0.7;                    // from zero to the paving by the door
@@ -31,6 +32,13 @@ OUTER = [-21.9, -46.4, 21.9, 0.1];     // the paved border
 GATE = [-2.1, 1.5];                    // middles of the two gate piers
 GATE_Y = -46.75;
 STATUE = [-0.25, -25];                 // middle of its plinth
+
+// The stone paths north of the court, from the aerial photograph and the laser's ground: the two edges at each step, 
+// [x, y, z, x, y, z], measured from zero
+WALK = [[1.06, -96.42, 1.12, -2.79, -96.45, 1.13], [1.18, -93.57, 0.97, -2.78, -93.57, 0.99], [1.3, -90.72, 0.73, -2.77, -90.69, 0.86], [1.43, -87.88, 0.65, -2.76, -87.81, 0.87], [1.55, -85.03, 0.64, -2.75, -84.93, 0.8], [1.67, -82.18, 0.58, -2.74, -82.05, 0.68], [1.79, -79.34, 0.62, -2.73, -79.17, 0.62], [1.74, -76.3, 0.6, -2.66, -76.14, 0.56], [1.69, -73.25, 0.5, -2.59, -73.12, 0.53], [1.64, -70.21, 0.45, -2.51, -70.1, 0.49], [1.59, -67.17, 0.46, -2.44, -67.08, 0.51], [1.63, -64.08, 0.49, -2.35, -63.97, 0.56], [1.67, -60.98, 0.47, -2.26, -60.87, 0.57], [1.71, -57.89, 0.49, -2.16, -57.76, 0.59], [1.75, -54.79, 0.51, -2.07, -54.66, 0.51], [1.79, -51.7, 0.61, -1.98, -51.56, 0.54], [1.84, -48.61, 0.61, -1.88, -48.45, 0.56], [1.83, -46.58, 0.55, -1.7, -46.56, 0.53]];
+ACROSS = [[21.53, -71.77, 0.86, 21.69, -67.95, 0.8], [18.74, -71.76, 0.76, 18.87, -67.89, 0.75], [15.96, -71.75, 0.74, 16.05, -67.83, 0.72], [13.17, -71.73, 0.75, 13.23, -67.77, 0.72], [10.38, -71.72, 0.72, 10.41, -67.71, 0.68], [7.6, -71.71, 0.75, 7.58, -67.65, 0.64], [4.81, -71.7, 0.62, 4.76, -67.59, 0.63], [2.03, -71.69, 0.54, 1.94, -67.53, 0.48], [-2.05, -71.89, 0.46, -2.15, -67.83, 0.5], [-4.88, -71.87, 0.76, -5, -67.78, 0.61], [-7.7, -71.85, 0.82, -7.85, -67.73, 0.77], [-10.53, -71.83, 0.94, -10.7, -67.69, 0.87], [-13.36, -71.81, 1.04, -13.55, -67.64, 1.03], [-16.14, -71.8, 1.18, -16.17, -67.6, 1.13], [-18.92, -71.79, 1.3, -18.79, -67.56, 1.21]];
+LANE = [[-17.4, -92.16, 1.59, -22.4, -92.16, 1.68], [-17.4, -86.56, 1.48, -22.4, -86.56, 1.57], [-17.1, -78.56, 1.32, -22.15, -78.56, 1.45], [-17.2, -72.56, 1.22, -22.15, -72.56, 1.35], [-17.4, -66.56, 1.15, -22.15, -66.56, 1.25], [-17.5, -58.56, 1.13, -22.15, -58.56, 1.17], [-17.4, -52.56, 1.08, -22.15, -52.56, 1.08], [-17.4, -46.76, 1.01, -22.15, -46.76, 1.06]];
+VERGE = [[2.22, -94.06, 0.99, 1.02, -93.98, 0.99], [2.35, -91.15, 0.84, 1.15, -91.07, 0.75], [2.49, -88.24, 0.84, 1.28, -88.16, 0.65], [2.62, -85.32, 0.82, 1.42, -85.25, 0.64], [2.75, -82.41, 0.76, 1.55, -82.33, 0.58], [2.88, -79.5, 0.83, 1.68, -79.42, 0.57], [2.95, -75.97, 0.76, 1.66, -75.83, 0.51], [3.03, -72.44, 0.67, 1.64, -72.24, 0.46]];
 
 // Heights of the laid surfaces, as planes through the laser points
 function border(x, y) = 0.1 - 0.009 * x;
@@ -147,7 +155,7 @@ translate([0, 0, UP]) part("back-screen") {
     box([RIGHT - 4, DEEP - WALL, -1], [RIGHT, DEEP, TOP]);
     box([LEFT + 4.9, DEEP - WALL, -1], [RIGHT - 3.9, DEEP, 4.2]);
   }
-  material("blue-glass") box([LEFT + 4.9, DEEP - 0.5, 4.1], [RIGHT - 3.9, DEEP - 0.3, 10.5]);
+  material("window-glass") box([LEFT + 4.9, DEEP - 0.5, 4.1], [RIGHT - 3.9, DEEP - 0.3, 10.5]);
   material(METAL) for (i = [0 : 10]) let (x = LEFT + 5 + i * 2.95) box([x - 0.08, DEEP - 0.55, 4.1], [x + 0.08, DEEP - 0.1, 10.5]);
   material("silvered-timber") for (z = [4.2, 7.2]) box([LEFT + 4.9, DEEP - 0.55, z], [RIGHT - 3.9, DEEP - 0.15, z + 0.35]);
 }
@@ -164,8 +172,8 @@ translate([0, 0, UP]) part("bridge") {
 }
 
 translate([0, 0, UP]) part("court") {
-  sheet(COURT, "cobble", "cobbles");
-  sheet([GATE[0] + 0.6, OUTER[1] - 1, GATE[1] - 0.6, COURT[1] + 0.1], "cobble", "cobbles");
+  sheet(COURT, "cobble", COBBLES);
+  sheet([GATE[0] + 0.6, OUTER[1] - 1, GATE[1] - 0.6, COURT[1] + 0.1], "cobble", COBBLES);
   E = 0.45;   // width of the stone edge
   for (r = [[OUTER[0], OUTER[1], COURT[0] - E, OUTER[3]], [COURT[2] + E, OUTER[1], OUTER[2], OUTER[3]], [COURT[0] - E, COURT[3] + E, COURT[2] + E, OUTER[3]],
             [COURT[0] - E, OUTER[1], GATE[0] - 0.05, COURT[1] - E], [GATE[1] + 0.05, OUTER[1], COURT[2] + E, COURT[1] - E]]) sheet(r, "border", PAVED);
@@ -228,4 +236,26 @@ translate([0, 0, UP]) part("gladiator") translate([STATUE.x, STATUE.y, cobble(ST
     limb([0.06, 0.04, 0.46], [0.02, 0.38, 0.1], 0.085, 0.05);
     limb([0.02, 0.41, 0.09], [0.02, 0.33, 0.02], 0.045, 0.035);
   }
+}
+
+// Paths of long worn stones, laid across the way that people walk
+module path(steps, m) material(m) for (i = [0 : len(steps) - 2]) {
+  a = steps[i]; b = steps[i + 1];
+  top = [[a[0], a[1], a[2]], [a[3], a[4], a[5]], [b[3], b[4], b[5]], [b[0], b[1], b[2]]];
+  // walked round clockwise from above, or the other way, so that every face looks outwards
+  left = (top[1].x - top[0].x) * (top[3].y - top[0].y) - (top[1].y - top[0].y) * (top[3].x - top[0].x) > 0;
+  p = left ? top : [top[3], top[2], top[1], top[0]];
+  polyhedron(points = concat([for (q = p) [q.x, q.y, q.z - 0.6]], p),
+    faces = [[0, 1, 2, 3], [4, 7, 6], [4, 6, 5], [0, 4, 5, 1], [1, 5, 6, 2], [2, 6, 7, 3], [3, 7, 4, 0]]);
+}
+part("paths") { path(WALK, "old-rubble"); path(ACROSS, "old-rubble"); path(LANE, "old-rubble"); path(VERGE, "cobbles"); }
+
+// The gabled archway between the house and the wall, under the bridge
+translate([0, 0, UP]) part("yard-arch") translate([-20.85, 0.45, 0]) material("golden-stone") {
+  slab(0.6, 0) difference() {
+    polygon([[-1.45, -1], [1.45, -1], [1.45, 4.1], [0, 5.65], [-1.45, 4.1]]);
+    translate([0, -0.1]) arch("pointed", 1.9, 3.8, 1.5);
+    translate([-0.95, -2]) square([1.9, 2]);
+  }
+  for (s = [-1, 1]) bar([s * 1.5, 0.3, 4.1], [0, 0.3, 5.7], 0.3);
 }

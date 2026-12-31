@@ -11,7 +11,10 @@
     "how": "Each stone stands where the Environment Agency's [aerial photograph](environment-agency-aerial-photo) of 2012 shows its shadow, and its height is worked out from how long the shadow is. A program read the shadows, so a few stones will be missing or wrong. The stones follow [a photograph taken among them](commons-82349384).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-aerial-photo"]},
-      "outline": {"basis": "guess", "note": "How wide and thick each stone is, and the shape of its top"},
+      "outline": {
+        "basis": "guess",
+        "note": "How wide and thick each stone is, which way it leans and the shape of its top, all in the style of [the stones in this photograph](commons-82349380)"
+      },
       "heights": {
         "basis": "measured",
         "sources": ["environment-agency-aerial-photo", "environment-agency-lidar"],

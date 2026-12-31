@@ -12,29 +12,10 @@
         "osm": "w25749733",
         "label_height": 4,
         "photos": ["commons-35184253", "commons-62806811", "commons-175548434"],
-        "description": "A long pond in the grass south-east of the church. On a still day the east front is reflected in it, which makes this one of the best-known views of the abbey.",
-        "how": "The outline is from OpenStreetMap, and the level of the water from the [laser survey](environment-agency-lidar). The reeds and long grass round it, which [photographs](commons-35184253) show, are only partly drawn.",
+        "description": "A long pond in the grass south-east of the church. Photographers come here for the reflection of the east front on a still day.",
+        "how": "The outline is from OpenStreetMap, and the level of the water from the [laser survey](environment-agency-lidar). The map draws ripples on it, and no reflections. Of the reeds and long grass round it, which [photographs](commons-35184253) show, only a few are drawn.",
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
         "view": {"center": [-0.6058781, 54.4878567], "zoom": 18, "pitch": 68, "bearing": -50}
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "199-steps",
-      "geometry": {"type": "Point", "coordinates": [-0.6113833, 54.4889446]},
-      "properties": {
-        "name": "199 Steps",
-        "group": "Landscape",
-        "osm": "w5190495",
-        "label_height": 4,
-        "photos": ["commons-56464439"],
-        "description": "This long flight of stone steps climbs from the old town by the harbour to St Mary's Church and the abbey. Bram Stoker's *Dracula* mentions it.",
-        "how": "The line of the steps is from OpenStreetMap, and the slope from the [laser survey](environment-agency-lidar). It is drawn as a path: the single steps, the rails and the lamps in [this photograph](commons-56464439) aren't.",
-        "evidence": {
-          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-          "description": {"basis": "recorded", "sources": ["english-heritage", "openstreetmap"]}
-        },
-        "view": {"center": [-0.6113833, 54.4889446], "zoom": 18, "pitch": 62, "bearing": 75}
       }
     },
     {
@@ -47,7 +28,7 @@
         "label_height": 6,
         "photos": ["commons-56331602"],
         "description": "The headland ends in cliffs about 50 metres high, with a shelf of rock at their foot that the tide covers. The first monastery was on this headland in about 657.",
-        "how": "The cliffs and the shelf of rock are the [laser survey](environment-agency-lidar)'s, which was flown when the tide was low. The sea is drawn higher than that, at about the middle of the tide, which is a guess. The colour of the rock is from a satellite picture.",
+        "how": "The cliffs and the shelf of rock are the [laser survey](environment-agency-lidar)'s, which was flown when the tide was low. The sea is drawn higher than that, at about the middle of the tide, which is a guess. How the rock was chosen is in the cliff's own notes: its lower third is [shale](yorkshire-coast-geology), and its colour is a guess.",
         "evidence": {
           "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
           "description": {"basis": "recorded", "sources": ["english-heritage", "environment-agency-lidar"]}

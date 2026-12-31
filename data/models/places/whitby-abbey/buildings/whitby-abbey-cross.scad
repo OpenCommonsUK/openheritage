@@ -4,19 +4,21 @@
 
 use <openheritage-1.scad>
 
-STONE = "gravestone";
-SHAFT = "carved-grey-stone";  // in one piece
+STONE = "weathered-stone";
+SHAFT = "carved-stone";      // pale, and in one piece
 WORN = "lichened-sandstone";
+PATCH = "weathered-sandstone";
 TOP = 4.9;
 
-// One round step, made of long worn stones: its radius, foot and top.
+// One round step, made of long worn stones: its radius, foot and top. Their edges are rubbed round, and no two lie level.
 module ring(r, from, to, count, seed) {
-  sizes = rands(-0.05, 0.04, count, seed);
-  drop = rands(-0.03, 0.02, count, seed + 5);
-  for (i = [0 : count - 1]) let (a = 360 / count * i, b = 360 / count * 0.985)
-    material(WORN) translate([0, 0, from]) rotate(a) linear_extrude(to - from + drop[i])
-      polygon(concat([[0, 0]], [for (k = [0 : 3]) (r + sizes[i]) * [cos(b * k / 3), sin(b * k / 3)]]));
-  material(STONE) translate([0, 0, from]) cylinder(r = r - 0.1, h = to - from - 0.04, $fn = 24);
+  out = rands(-0.09, 0.05, count + 1, seed);
+  sunk = rands(-0.07, 0.01, count, seed + 5);
+  wide = rands(-0.12, 0.12, count + 1, seed + 9);
+  at = function (i) 360 / count * (i + (i == count ? wide[0] : wide[i]));
+  for (i = [0 : count - 1]) let (a = at(i), b = at(i + 1) - at(i) - 1.2, top = to + sunk[i], e = [out[i], (out[i] + out[i + 1]) / 2, out[i + 1]])
+    material(i % 4 == seed % 4 ? PATCH : WORN) hull() for (k = [0 : 3]) let (turn = a + b * k / 3, far = r + e[min(k, 2)])
+      rotate(turn) { box([0, -0.005, from], [far, 0.005, from + 0.02]); box([0, -0.005, from], [far - 0.015, 0.005, top - 0.07]); box([0, -0.005, from], [far - 0.08, 0.005, top]); }
 }
 // A square block with its corners cut off: half its width at the foot and the top.
 module eight(low, high, from, to, cut = 0.3) hull() for (p = [[low, from], [high, to]]) translate([0, 0, p[1]]) linear_extrude(0.01)
@@ -29,22 +31,26 @@ ring(1.04, 0.2, 0.5, 8, 3);
 ring(0.74, 0.4, 0.68, 6, 4);
 // The socket, in two worn courses.
 material(STONE) {
-  rotate(4) eight(0.47, 0.44, 0.6, 0.92, cut = 0.12);
-  rotate(-3) eight(0.42, 0.37, 0.9, 1.24, cut = 0.16);
+  rotate(5) eight(0.43, 0.4, 0.6, 0.84, cut = 0.18);
+  rotate(5) eight(0.4, 0.33, 0.84, 0.91, cut = 0.2);
+  rotate(-4) eight(0.35, 0.33, 0.88, 1.12, cut = 0.2);
+  rotate(-4) eight(0.33, 0.2, 1.12, 1.24, cut = 0.24);
 }
-// The shaft narrows upwards, with a shallow hollow down each side.
+// The slender shaft narrows upwards. Its corners are worn round, and a shallow hollow runs down each side.
 difference() {
-  material(SHAFT) eight(0.215, 0.15, 1.2, 4.3, cut = 0.22);
+  material(SHAFT) for (p = [[0.168, 0.158, 1.15, 2, 0], [0.158, 0.147, 1.99, 2.8, 0.7], [0.147, 0.136, 2.79, 3.6, -0.4], [0.136, 0.125, 3.59, 4.32, 0.5]])
+    rotate(p[4]) eight(p[0], p[1], p[2], p[3], cut = 0.27);
   material(SHAFT) for (a = [0 : 90 : 270]) rotate(a) hull() {
-    translate([0.235, 0, 1.6]) sphere(r = 0.05, $fn = 8);
-    translate([0.172, 0, 4.15]) sphere(r = 0.04, $fn = 8);
+    translate([0.19, 0, 1.6]) sphere(r = 0.045, $fn = 8);
+    translate([0.147, 0, 4.1]) sphere(r = 0.032, $fn = 8);
   }
 }
 // The moulded cap, and what is left of the head.
-material(SHAFT) {
-  eight(0.16, 0.225, 4.26, 4.36, cut = 0.29);
-  eight(0.225, 0.215, 4.36, 4.48, cut = 0.29);
-  eight(0.18, 0.14, 4.48, 4.55, cut = 0.29);
-  hull() { translate([0, 0, 4.5]) box([-0.1, -0.09, 0], [0.09, 0.08, 0.2]); translate([-0.01, 0.01, TOP - 0.2]) box([-0.09, -0.07, 0], [0.08, 0.06, 0.03]); }
-  hull() { translate([-0.02, 0, TOP - 0.2]) box([-0.1, -0.07, 0], [0.09, 0.06, 0.05]); translate([-0.05, 0, TOP - 0.04]) box([-0.04, -0.04, 0], [0.03, 0.04, 0.04]); }
+material(STONE) {
+  eight(0.13, 0.185, 4.28, 4.35, cut = 0.29);
+  eight(0.185, 0.19, 4.35, 4.4, cut = 0.29);
+  eight(0.19, 0.165, 4.4, 4.5, cut = 0.29);
+  rotate(8) eight(0.1, 0.085, 4.48, 4.68, cut = 0.25);
+  hull() { translate([0, 0, 4.66]) sphere(r = 0.085, $fn = 8); translate([-0.045, 0.01, 4.76]) sphere(r = 0.075, $fn = 8); }
+  hull() { translate([-0.045, 0.01, 4.76]) sphere(r = 0.07, $fn = 8); translate([-0.05, 0.01, TOP - 0.04]) sphere(r = 0.04, $fn = 8); }
 }
