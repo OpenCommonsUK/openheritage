@@ -10,11 +10,13 @@ const OFFERED = 10; // places to choose from, when several fit
 
 // What to paste into an agent. Every agent gets the same.
 export const prompt = (place) => {
+  const page = place && `${SITE}/place/${place.id}`;
+  const within = place?.model_in ? `, drawn as ${place.model_in.thing} in ${place.model_in.place}` : '';
   const task = !place
     ? 'Help me to make my first contribution to OpenHeritage.'
     : place.modelled
-      ? `Help me to improve the 3D model of ${place.name} ${place.model_in ? `(${place.model_in.thing} in ${place.model_in.place})` : `(${place.id})`} in OpenHeritage.`
-      : `Help me to add ${place.name} (${place.id}) to OpenHeritage.`;
+      ? `Help me to improve the 3D model of ${place.name} (${page}${within}) in OpenHeritage.`
+      : `Help me to make a 3D model of ${place.name} (${page}) for OpenHeritage.`;
   return `${task} Follow the guide at ${GUIDE}`;
 };
 
