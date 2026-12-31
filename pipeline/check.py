@@ -74,6 +74,7 @@ OPEN_LICENCES = re.compile(
     r"|LicenseRef-(public-domain|Copernicus|per-photo)|facts-only"
 )
 NOT_ENGLISH = "non-english name"  # the tag of a place with a name in another language
+VIDEO = "video"  # the tag of a place with a video
 NEED_EVIDENCE = ("start_date", "end_date", "architect")
 CLOSED_SOURCES = re.compile(
     r"google|street ?view|bing (maps|aerial)|apple (maps|look)|mapbox|esri|digimap|mastermap|what3words", re.IGNORECASE
@@ -166,6 +167,7 @@ def check_place_list(report):
             seen.add(feature["id"])
         check_place_links(value["features"], seen, report)
         check_place_names(value["features"], report)
+        check_video_tags(value["features"], {row["place"] for row in rows(VIDEOS)}, report)
         for feature in value["features"]:
             for slug in feature["properties"]["organisations"]:
                 if known and slug not in known:
@@ -259,6 +261,16 @@ def check_place_names(features, report):
         facts = feature["properties"]
         if facts.get("other_names") and NOT_ENGLISH not in facts.get("tags", []):
             report.problem(PLACE_LIST, f"has other_names, so it needs the tag {NOT_ENGLISH!r} too", feature["id"])
+
+
+def check_video_tags(features, filmed, report):
+    """Places with a video have a tag for it, and no others do."""
+    for feature in features:
+        tagged = VIDEO in feature["properties"].get("tags", [])
+        if feature["id"] in filmed and not tagged:
+            report.problem(PLACE_LIST, f"has a video in data/videos.csv, so it needs the tag {VIDEO!r} too", feature["id"])
+        elif tagged and feature["id"] not in filmed:
+            report.problem(PLACE_LIST, f"has the tag {VIDEO!r}, but no video in data/videos.csv", feature["id"])
 
 
 def check_organisations(report):

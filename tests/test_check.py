@@ -8,7 +8,7 @@ import shutil
 import pytest
 
 from pipeline import schema
-from pipeline.check import Report, check_place, check_place_links, check_place_names
+from pipeline.check import Report, check_place, check_place_links, check_place_names, check_video_tags
 from pipeline.downloads import _building
 from pipeline.page import make_page
 from pipeline.place import PLACES, Place, full_source, place_list
@@ -212,6 +212,15 @@ def test_a_place_with_a_name_in_another_language_has_the_tag():
     assert report.problems == []
     check_place_names([place("c", other_names=names, tags=["castle"]), place("d", other_names=names)], report)
     assert [problem.count("needs the tag 'non-english name'") for problem in report.problems] == [1, 1]
+
+
+def test_a_place_has_the_video_tag_if_it_has_a_video_and_only_then():
+    report = Report()
+    check_video_tags([place("a", tags=["castle", "video"]), place("b", tags=["castle"]), place("c")], {"a"}, report)
+    assert report.problems == []
+    check_video_tags([place("a", tags=["castle"]), place("b", tags=["video"])], {"a"}, report)
+    assert ["needs the tag 'video'" in problem for problem in report.problems] == [True, False]
+    assert "no video in data/videos.csv" in report.problems[1]
 
 
 @pytest.mark.parametrize(
