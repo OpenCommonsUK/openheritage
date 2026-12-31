@@ -6,10 +6,7 @@
 // aren't secret. To shut one out, take its line away.
 import { lists } from './list.js';
 
-const KEYS = {
-  'the-cloud': 'o2kioTNspYii7sex+rUJq8drkREne916IRiz/SGfzpk=',
-  'the-aerial-thread': 'Bu7kB3TUIeUgGDHo87NV0/G5k5QRn+gmB+ma9Y1IUyQ=',
-};
+const KEYS = { 'the-cloud': 'o2kioTNspYii7sex+rUJq8drkREne916IRiz/SGfzpk=' };
 // What it takes. `most` is in bytes, and `begins` is how such a file starts.
 const TAKEN = [
   // They have about 120,000
