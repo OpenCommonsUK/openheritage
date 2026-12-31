@@ -18,7 +18,7 @@ from .shapes import Problem
 PHOTOS = DATA / "photos.csv"
 NAME = "photos.json"
 COUNT = "photo-count.json"
-MOST = 5  # for one place
+MOST = 60  # for one place. Nearly all have up to 5
 LARGEST = 960  # pixels along the longer side, as in landscape/photos.py
 SMALL = 480  # pixels across, for a phone or a small one on the page
 PACKED = ROOT / "build" / "list-photos"
