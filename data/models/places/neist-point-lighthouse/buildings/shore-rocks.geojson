@@ -17,7 +17,8 @@
         "sources": ["wikimedia-commons"],
         "note": "The joints, staining and individual boulders are estimates. No survey measures them here."
       }
-    }
+    },
+    "view": {"center": [-6.78456631, 57.42683918], "zoom": 17.9, "bearing": 157, "pitch": 68}
   },
   "model": {"file": "shore-rocks.scad", "turn": 0}
 }
