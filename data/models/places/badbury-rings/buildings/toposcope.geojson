@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "toposcope",
+  "geometry": {"type": "Point", "coordinates": [-2.05247643, 50.82643131]},
+  "properties": {
+    "name": "Toposcope",
+    "ele": 100.1,
+    "how": "A single [laser return](environment-agency-lidar) at 101.05 metres near the mapped viewpoint suggests the location and height. The [stepped stone base](commons-139794549) and [blue plate](commons-174338904) give the proportions. The widths, orientation and fixings are estimates. The granite finish approximates the weathered stone in the photographs. The lettering is omitted.",
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "An isolated high point near the mapped location may be the top."
+      },
+      "heights": {"basis": "guess", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "guess"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "group": "Landscape",
+    "description": "A blue disc on three courses of stone marks the clearing near the summit. The lines on the disc point towards landmarks beyond the fort.",
+    "photos": ["commons-139794549", "commons-174338904", "commons-157989089"],
+    "view": {"center": [-2.05247643, 50.82643131], "zoom": 22.7, "pitch": 66, "bearing": 35}
+  },
+  "model": {"file": "toposcope.scad", "turn": 0}
+}
