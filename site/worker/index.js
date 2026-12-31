@@ -4,7 +4,7 @@ import { contribute } from './contribute.js';
 import { contributors } from './contributors.js';
 import * as data from './data.js';
 import { NEEDS, chosen, dataPage } from './data-page.js';
-import { siteFile, versioned } from './files.js';
+import { keptFile, siteFile, versioned } from './files.js';
 import { history } from './history.js';
 import { REPOSITORY, SITE, about, escaped, inScript, photoOf, position, schema, shared, videoOf } from './layout.js';
 import { alone, inside, itself } from './inside.js';
@@ -67,7 +67,10 @@ async function respond(request, env) {
   if (request.method !== 'GET' && request.method !== 'HEAD')
     return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
   const url = new URL(request.url);
-  if (url.pathname.startsWith('/v/')) return (await siteFile(request, env, url)) || missing(env, url);
+  if (url.pathname.startsWith('/v/')) {
+    const kept = keptFile(url);
+    return kept ? stored(request, env, kept) : (await siteFile(request, env, url)) || missing(env, url);
+  }
   if (url.pathname === '/.well-known/security.txt') return securityTxt();
   if (url.pathname === '/openapi.json')
     return Response.json(openapi(), { headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*' } });
