@@ -1,7 +1,7 @@
 ---
 name: place-maker
 description: Coordinates the making of one place for the /make-place command. Not for anything else.
-tools: Agent, Bash, Read, Write, Edit
+tools: Agent, Bash, Read, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---
 
