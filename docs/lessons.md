@@ -29,6 +29,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 
 ## Ground, trees and water
 
+- **Look at the whole of a satellite picture before you name it in `sentinel`.** The map shows 17 km round the place. At St Michael's Mount a picture that was clear over the island had clouds inland, and they turned the moors white on the map. The shore needs low tide too, so look at both.
 - **Much of the summer of 2026 was a drought**, and `basic` likes its cloudless pictures. Lawns came out brown at Attingham Park, Cliveden and several others. Try June 2025, or the summers of 2024 or 2023, and look at the picture before you use it.
 - **Look at the satellite picture of each season round the building itself.** At Horsey Windpump, one summer had a drought, the next choice had thin cloud that looked like frost, and the newest pictures showed a building site beside the mill. Older ones from 2023 and 2024 were right.
 - **`gravel` in a garden file comes out patchy and brown.** For the smooth grey paths at Horsey Windpump, `asphalt` was closer to the photographs.
