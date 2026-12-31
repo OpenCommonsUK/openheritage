@@ -1,0 +1,65 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [0.5427639, 51.00129413], [0.5428509, 51.00126272], [0.5428564, 51.00123552], [0.54279899, 51.00122303], [0.5427259, 51.00125242],
+            [0.5427639, 51.00129413]
+          ]
+        ]
+      },
+      "properties": {
+        "osm": "w83149931",
+        "building:part": "yes",
+        "ele": 5.22,
+        "height": 1.61,
+        "roof:shape": "flat",
+        "building:material": "brick",
+        "windows": "yes",
+        "roof:material": "lead"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[0.54428482, 51.00321225], [0.54442648, 51.00323459], [0.54441008, 51.00327601], [0.54426841, 51.00325367], [0.54428482, 51.00321225]]]
+      },
+      "properties": {
+        "osm": "w83149932",
+        "building:part": "yes",
+        "ele": 9.22,
+        "height": 3.92,
+        "roof:shape": "gabled",
+        "roof:height": 1.52,
+        "source:height": "assumed",
+        "building:material": "brick",
+        "windows": "yes",
+        "roof:material": "roof_tiles",
+        "door": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[0.54280858, 51.00330528], [0.54323732, 51.00337212], [0.54319802, 51.00347248], [0.54276928, 51.00340563], [0.54280858, 51.00330528]]]
+      },
+      "properties": {
+        "osm": "w83149940",
+        "building:part": "yes",
+        "ele": 12.23,
+        "height": 3.81,
+        "roof:shape": "gabled",
+        "roof:height": 1.54,
+        "building:material": "metal",
+        "roof:material": "metal"
+      }
+    }
+  ]
+}

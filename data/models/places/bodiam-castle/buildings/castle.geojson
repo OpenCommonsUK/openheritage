@@ -1,0 +1,46 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle",
+  "geometry": {"type": "Point", "coordinates": [0.54354109, 51.00226623]},
+  "properties": {
+    "name": "Bodiam Castle",
+    "osm": "r1246123",
+    "wikidata": "Q639208",
+    "building": "castle",
+    "historic": "castle",
+    "start_date": "1385~",
+    "ele": 8.9,
+    "how": "The [laser survey](environment-agency-lidar) gives the heights above the courtyard. The [aerial photograph](environment-agency-aerial-photo) shows the ruined ranges. Photographs show the [gatehouse](commons-90397974), [postern](commons-137760379) and [courtyard](commons-137760716).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"]},
+      "heights": {
+        "basis": "guess",
+        "sources": ["environment-agency-lidar"],
+        "note": "The main walls and towers are measured. Low ruins, parapet steps and bridge levels are approximate."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The spacing of the battlements, openings and corbels is approximate. The interior walls are simplified and the rooms, stairs and carvings are omitted."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The licence to fortify the castle dates from 1385. Building followed."}
+    },
+    "group": "Buildings",
+    "listing": ["NHLE 1044134"],
+    "description": "Four round towers rise straight from the moat. Look for the twin towers over the north entrance and the smaller gate opposite, where a drawbridge once led across the water.",
+    "view": {"center": [0.54354109, 51.00226623], "zoom": 18.45, "pitch": 64, "bearing": 163},
+    "photos": [
+      "commons-90397974",
+      "commons-137760379",
+      "commons-137760716",
+      "commons-137760166",
+      "commons-138189532",
+      "commons-137760053",
+      "commons-137760387",
+      "commons-72073666"
+    ]
+  },
+  "model": {"file": "castle.scad", "turn": 0}
+}
