@@ -38,8 +38,6 @@ An agent reads its whole conversation again at every step, so one long conversat
 3. **List the faults**, once, without correcting any. This is the pass that is worth a stronger model. `views` makes its pictures.
 4. **Correct them**, take the pictures and write the description of the pull request.
 
-In [Claude Code](https://code.claude.com), `/make-place <slug>` does all of this, and stops before anything is public. Its steps are in [.claude/skills/make-place/SKILL.md](../.claude/skills/make-place/SKILL.md), and its helpers in [.claude/agents](../.claude/agents). With another agent, give it those files to follow. It reads the pictures itself, with one reader instead of the several in [step 6](#6-set-it-beside-its-photographs), so look at them yourself before you say yes.
-
 ## 1. Find out what is there
 
 1. Read the place's line in `data/places.geojson`, its entry in the official list, and its organisation's page if you can open it.
