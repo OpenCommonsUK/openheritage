@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "shore-rocks",
+  "geometry": {"type": "Point", "coordinates": [-6.78456631, 57.42683918]},
+  "properties": {
+    "name": "Boulders below An t-Aigeach",
+    "ele": 0.5,
+    "how": "The [northern face](commons-93558468) shows fallen rock at the foot of the crag. The rocks follow the mapped coast. Their positions, sizes and tidal staining are estimated from that view and the [broken blocks](commons-95804480).",
+    "photos": ["commons-93558468", "commons-95804480"],
+    "evidence": {
+      "position": {"basis": "guess", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "sources": ["openstreetmap", "wikimedia-commons"]},
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The joints, staining and individual boulders are estimates. No survey measures them here."
+      }
+    },
+    "view": {"center": [-6.78456631, 57.42683918], "zoom": 17.9, "bearing": 157, "pitch": 68}
+  },
+  "model": {"file": "shore-rocks.scad", "turn": 0}
+}

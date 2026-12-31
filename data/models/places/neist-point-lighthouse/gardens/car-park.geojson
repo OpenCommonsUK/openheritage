@@ -1,0 +1,79 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "id": "car-park",
+  "keeps_trees": true,
+  "how": "The car park boundary and the approach road follow OpenStreetMap. The gravel colour, surface and width of the strip of tarmac are estimates. No individual spaces are marked in the source. A short arm connects the mapped service road at the entrance. The flared junction, loose stone and worn verge are estimates.",
+  "evidence": {
+    "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+    "surface": {"basis": "guess", "sources": ["openstreetmap"]},
+    "layout": {
+      "basis": "guess",
+      "sources": ["openstreetmap"],
+      "note": "A short arm connects the mapped service road at the entrance. The flared junction, loose stone and worn verge are estimates."
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "outline",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.77916758, 57.4297313], [-6.77902869, 57.4295902], [-6.77896299, 57.4296068], [-6.77889458, 57.4296501], [-6.77884369, 57.4296595],
+            [-6.7787163, 57.42975909], [-6.77885709, 57.4298053], [-6.77889328, 57.429819], [-6.77916758, 57.4297313]
+          ]
+        ]
+      },
+      "properties": {"kind": "outline"}
+    },
+    {
+      "type": "Feature",
+      "id": "verge",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.77916758, 57.4297313], [-6.77902869, 57.4295902], [-6.77896299, 57.4296068], [-6.77889458, 57.4296501], [-6.77884369, 57.4296595],
+            [-6.7787163, 57.42975909], [-6.77885709, 57.4298053], [-6.77889328, 57.429819], [-6.77916758, 57.4297313]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "earth"}
+    },
+    {
+      "type": "Feature",
+      "id": "parking",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.77915939, 57.42973006], [-6.779026, 57.42959454], [-6.77896681, 57.4296095], [-6.77889927, 57.42965225], [-6.77889882, 57.42965251],
+            [-6.77889831, 57.42965274], [-6.77889777, 57.42965294], [-6.77889719, 57.4296531], [-6.77889658, 57.42965324], [-6.77884761, 57.42966228],
+            [-6.77872506, 57.42975808], [-6.77886029, 57.42980246], [-6.77886062, 57.42980258], [-6.77889357, 57.42981505],
+            [-6.77915939, 57.42973006]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "pebblestone"}
+    },
+    {
+      "type": "Feature",
+      "id": "road",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-6.7791038, 57.4296665], [-6.77908537, 57.42964778], [-6.77906889, 57.42964754], [-6.77905951, 57.42965028], [-6.77887603, 57.4297326],
+            [-6.77886924, 57.42973394], [-6.77885326, 57.42973336], [-6.77883792, 57.42973526], [-6.77882373, 57.42973981],
+            [-6.77881315, 57.42974638], [-6.77880302, 57.42976067], [-6.77876336, 57.42977454], [-6.77881729, 57.42979224],
+            [-6.77883584, 57.42978711], [-6.7788628, 57.42978988], [-6.77889975, 57.42981693], [-6.77894283, 57.42980316], [-6.77890576, 57.42977434],
+            [-6.77890822, 57.4297603], [-6.77891128, 57.42975672], [-6.7790951, 57.42967395], [-6.7791038, 57.4296665]
+          ]
+        ]
+      },
+      "properties": {"kind": "path", "surface": "asphalt"}
+    }
+  ]
+}
