@@ -23,12 +23,13 @@ Use `.venv/bin/python` if it is there, and `python3` if not. `python` below mean
 
 1. If `git status` shows changes, stop and say so. Then `git fetch origin main` and `git switch -c <slug> origin/main`.
 2. `mkdir -p build/notes/<slug>`. Find the place's line in `data/places.geojson` with `grep`.
-3. `python -m pipeline basic <slug> --across 400 --walls <what most walls are> --roof <what most roofs are>`. Take more than 400 metres only if the place itself is larger. It ends with a ✗ about the front page's picture, which comes later.
-4. `python -m pipeline photos <slug>`, then `python -m pipeline landscape <slug>`. `photos` lists the ones that openheritage.uk has already first, and those arrive at once. This takes minutes, and photographs from Wikimedia can take longer. Never run it twice at the same time, because Wikimedia Commons refuses quick requests.
-5. Put all the photographs on one sheet, with their ids, and look at it. Take out those that don't show the place, with `photos <slug> --without <id>`. **Stop and say so if none shows the main building from outside.**
-6. Find the main building's id in the place's `README.md`, and `python -m pipeline start <slug> <name> --osm <id>`.
-7. `python -m pipeline survey <slug> <name> > build/notes/<slug>/survey.txt`. If its last lines have a ✗, change the building's `geometry` to move the shape, and run it again. Do this before anybody draws. If there is no laser survey, stop and say so.
-8. `python -m pipeline views <slug> <name>`, and look at the sheet it makes. Put right what is wrong round the building:
+3. Look for a 3D scan of the place with an open licence, as "Look for one first" and "See whether you can use it" in `docs/scans.md` say. A few searches are enough. Write what you found in `build/notes/<slug>/scans.md`. **If one can be used, stop and say so**, with its link, maker and licence, because the person may have to fetch it and there is less to draw. If not, or if that file was there before you began, go on.
+4. `python -m pipeline basic <slug> --across 400 --walls <what most walls are> --roof <what most roofs are>`. Take more than 400 metres only if the place itself is larger. It ends with a ✗ about the front page's picture, which comes later.
+5. `python -m pipeline photos <slug>`, then `python -m pipeline landscape <slug>`. `photos` lists the ones that openheritage.uk has already first, and those arrive at once. This takes minutes, and photographs from Wikimedia can take longer. Never run it twice at the same time, because Wikimedia Commons refuses quick requests.
+6. Put all the photographs on one sheet, with their ids, and look at it. Take out those that don't show the place, with `photos <slug> --without <id>`. **Stop and say so if none shows the main building from outside.**
+7. Find the main building's id in the place's `README.md`, and `python -m pipeline start <slug> <name> --osm <id>`.
+8. `python -m pipeline survey <slug> <name> > build/notes/<slug>/survey.txt`. If its last lines have a ✗, change the building's `geometry` to move the shape, and run it again. Do this before anybody draws. If there is no laser survey, stop and say so.
+9. `python -m pipeline views <slug> <name>`, and look at the sheet it makes. Put right what is wrong round the building:
    - Brown or pink grass is from a drought. Choose another summer in `sentinel` in `place.json`, delete `build/downloads/<slug>/satellite.npz` and run `landscape <slug> --no-photos` again.
    - Water that is missing: add its id to `water` in `place.json`. If it isn't on OpenStreetMap, `python -m pipeline water <slug> <name> --at <latitude> <longitude>`.
 
@@ -60,6 +61,7 @@ If one stops half way, start it again once, and tell it what is left. If it stop
 End with this, in 200 words at most:
 
 - What is drawn, what is guessed, and which faults are left.
+- Which scans you found, from `build/notes/<slug>/scans.md`, or that there were none. This goes in the place's issue later.
 - Where the pictures are: `build/screenshots/<slug>/` and `build/views/<slug>/`.
 - That the description of the pull request is in `build/notes/<slug>/pull-request.md`, and that after a yes, "Open the pull request" in `AGENTS.md` says how to send it.
 
