@@ -647,6 +647,17 @@ def test_a_flight_at_low_tide_bares_the_shore():
     assert bed[100, 210] == -1 and bed[50, 210] < -2
 
 
+def test_trees_felled_since_the_survey_are_gone():
+    from pipeline.landscape import laser
+
+    outline = [[100, 100], [150, 100], [150, 150], [100, 150]]
+    job = SimpleNamespace(grid=SimpleNamespace(to_grid=lambda points: points), settings={"felled": [outline]})
+    canopy = np.full((200, 200), 12, "f4")
+    left = laser.without_felled(canopy, job, (0, 0, 200, 200), 1)
+    assert (left[51:99, 101:149] == 0).all() and (left[:49] == 12).all() and (left[:, :99] == 12).all()
+    assert (laser.without_felled(canopy, SimpleNamespace(settings={}), (0, 0, 200, 200), 1) == 12).all()
+
+
 def test_waves_in_the_survey_become_a_sea_bed():
     from pipeline.landscape.laser import under_the_sea
 

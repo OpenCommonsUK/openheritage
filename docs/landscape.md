@@ -53,6 +53,7 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 - **`without_reeds`** lists water that has no reeds, if photographs show it, such as a moat between walls. They are otherwise drawn wherever the laser survey found something low at the water's edge.
 - **`planting`** says what grows where, if you know better than the survey does. For example, that the trees along an avenue are limes. Give it OpenStreetMap ways with `osm`, or the longitude and latitude of single trees with `at`, when a photograph shows what they are. It leaves out trees that look wrong from space: a lime where the tree is green in winter. Ivy, or grass under bare trees, can cause that. If a source or photographs show that the pictures are wrong, add `"every": true`. `taller_than` and `shorter_than` pick out old trees, or young ones planted among them.
 - **`no_tree`** is the longitude and latitude of trees to leave out, where a photograph shows that none stands. A branch of a great oak that hangs over a road can pass for a tree of its own.
+- **`felled`** is for a wood that a storm blew down, or that was felled, after the laser survey. Give the longitude and latitude of the corners of each part that has gone. No tree is drawn there, and the ground looks like open land instead of a dark woodland floor. Choose pictures from after it fell in `sentinel` too.
 
 ## Outside England
 
