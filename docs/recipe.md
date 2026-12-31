@@ -195,6 +195,7 @@ Every one of these has to be true:
 - [ ] You looked at the map, not only the previews: the whole place, each entry in the guide from its `view`, one view from the ground, and one on a narrow screen. Nothing floats, sinks, flickers or stands in a road.
 - [ ] `python3 -m pipeline cover <slug>` has taken the picture for the front page, `site/public/img/places/<slug>.webp`, from the finished map. You looked at it, and it shows what people come for. If the whole place doesn't, add the name of something in the guide, such as `cover clumber-park chapel`. A very small thing can still come out too small to see: then give it a nearer `view` in the guide.
 - [ ] The pull request shows a screenshot of the whole place and one of each building that was drawn, from `python3 -m pipeline screenshots <slug>`, as they are now. You looked at every one.
+- [ ] The pull request says [which agent, model and version made it](../AGENTS.md#open-the-pull-request), under "Built using".
 - [ ] The link to the official website is there, and opens the page about this place.
 - [ ] Nothing in the browser's console is an error.
 - [ ] A visitor couldn't be misled. What has gone is in `former/`, and what is closed or on private land says so.

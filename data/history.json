@@ -1,8 +1,44 @@
 {
   "format": 1,
   "places": {
+    "2-willow-road": {
+      "pull-290": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-297": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "attingham-park": {"pull-117": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "attingham-park-estate-town-walls-tower": {
+      "pull-321": {
+        "built_using": {
+          "agent": "Claude Code",
+          "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}],
+          "tokens": 1580000
+        }
+      }
+    },
+    "blaenavon-ironworks": {
+      "pull-200": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-227": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "boarstall-tower": {
+      "pull-294": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "calke-abbey": {
+      "pull-133": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-180": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "canna-and-sanday": {"pull-204": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "cheddar-gorge": {"pull-375": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "clifton-suspension-bridge": {"pull-280": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 840000}}},
+    "cliveden": {
+      "pull-199": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}]}},
+      "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
     "clumber-park": {
-      "pull-1": {"title": "Clumber Park is the first place in OpenHeritage, with 17 of its buildings drawn, and Clumber House as it was"},
+      "pull-1": {
+        "title": "Clumber Park is the first place in OpenHeritage, with 17 of its buildings drawn, and Clumber House as it was",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
       "pull-2": {"hidden": true},
       "pull-5": {"hidden": true},
       "pull-6": {"hidden": true},
@@ -11,19 +47,140 @@
       "pull-19": {"hidden": true},
       "pull-21": {"hidden": true},
       "pull-23": {"hidden": true},
-      "pull-24": {"title": "All 18 buildings drawn again, with the west stables, Apleyhead Lodge and Carburton Lodges corrected"},
-      "pull-26": {"title": "Clumber House's chimneys are red brick instead of stone"},
-      "pull-28": {"title": "The markers for Clumber Lake and the pleasure ground are in the right places"},
-      "pull-29": {"title": "Everything moved about 2 metres, to where it really is"},
-      "pull-30": {"title": "Bare and evergreen trees match the evidence, and bare trees have branches of their own"},
-      "pull-37": {"title": "The Pleasure ground gateway stands across its path, with its iron gates and fences"},
-      "pull-55": {"title": "Seven buildings corrected against photographs and the laser survey, among them the Greek temple, the Grotto and the Duke's study"},
-      "pull-60": {"title": "Added the river, the weir, the cascade and Hardwick's estate houses"},
-      "pull-67": {"title": "Clumber House is drawn solid and in full colour when you look at the past"},
+      "pull-24": {
+        "title": "All 18 buildings drawn again, with the west stables, Apleyhead Lodge and Carburton Lodges corrected",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
+      "pull-26": {
+        "title": "Clumber House's chimneys are red brick instead of stone",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
+      "pull-27": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-28": {
+        "title": "The markers for Clumber Lake and the pleasure ground are in the right places",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
+      "pull-29": {
+        "title": "Everything moved about 2 metres, to where it really is",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
+      "pull-30": {
+        "title": "Bare and evergreen trees match the evidence, and bare trees have branches of their own",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 670000}
+      },
+      "pull-37": {
+        "title": "The Pleasure ground gateway stands across its path, with its iron gates and fences",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 240000}
+      },
+      "pull-55": {
+        "title": "Seven buildings corrected against photographs and the laser survey, among them the Greek temple, the Grotto and the Duke's study",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
+      "pull-60": {
+        "title": "Added the river, the weir, the cascade and Hardwick's estate houses",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
+      "pull-67": {
+        "title": "Clumber House is drawn solid and in full colour when you look at the past",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 260000}
+      },
+      "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-254": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 290000}},
       "rebuild-2026-12-29": {"hidden": true}
     },
-    "giants-causeway": {"commit-b7773d0065f2": {"hidden": true}, "commit-f44719b214fe": {"hidden": true}, "rebuild-2026-12-29": {"hidden": true}},
-    "holy-trinity-goodramgate-york": {"rebuild-2026-12-29": {"hidden": true}},
-    "merkland-cross": {"pull-88": {"title": "The cross, its mound and its sign corrected from six more photographs"}, "rebuild-2026-12-29": {"hidden": true}}
+    "conwy-castle": {
+      "pull-198": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-211": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-251": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "cromwells-castle": {"pull-118": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "devenish-monastic-site": {"pull-285": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "dunham-massey": {
+      "pull-126": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-313": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "edinburgh-castle": {"pull-337": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "fair-isle": {"pull-261": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}]}}},
+    "giants-causeway": {
+      "pull-39": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-43": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-62": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-73": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "commit-b7773d0065f2": {"hidden": true},
+      "commit-f44719b214fe": {"hidden": true},
+      "rebuild-2026-12-29": {"hidden": true}
+    },
+    "glastonbury-tor": {"pull-186": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 2090000}}},
+    "glenfinnan-monument": {"pull-146": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "hampton-court-palace": {
+      "pull-138": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 8070000}},
+      "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "holy-trinity-goodramgate-york": {
+      "pull-100": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-110": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "rebuild-2026-12-29": {"hidden": true}
+    },
+    "horsey-windpump": {
+      "pull-339": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-340": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "kew-palace": {
+      "pull-112": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 4850000}},
+      "pull-329": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "merkland-cross": {
+      "pull-74": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-85": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-88": {
+        "title": "The cross, its mound and its sign corrected from six more photographs",
+        "built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}
+      },
+      "pull-102": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "rebuild-2026-12-29": {"hidden": true}
+    },
+    "muckle-flugga-lighthouse": {
+      "pull-259": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}]}},
+      "pull-283": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-288": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-360": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "pitmedden-garden": {
+      "pull-310": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "sidmouth-countryside": {
+      "pull-150": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-247": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 1400000}}
+    },
+    "somerset-house": {"pull-332": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 1110000}}},
+    "st-michaels-mount": {
+      "pull-344": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-348": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-349": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-357": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-361": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}
+    },
+    "stirling-castle": {"pull-124": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}], "tokens": 6410000}}},
+    "stonehenge": {"pull-128": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "the-mournes": {
+      "pull-57": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}},
+      "pull-66": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}},
+      "pull-89": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}},
+      "pull-106": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
+      "pull-116": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Fable", "version": "5.2"}]}}
+    },
+    "tower-of-london": {"pull-169": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}}},
+    "york-cold-war-bunker": {
+      "pull-315": {
+        "built_using": {
+          "agent": "Claude Code",
+          "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}],
+          "tokens": 1150000
+        }
+      }
+    }
   }
 }

@@ -458,6 +458,7 @@ Somebody has to be able to judge it without building it or asking you anything. 
 | What `compare` says about the laser survey | | If you have the survey | If you have the survey | Yes |
 | What you learnt that the guides don't say, [added to them](docs/lessons.md#add-what-you-learn) | If anything | If anything | If anything | If anything |
 | Its sentence for the history page | | Yes | Yes | Yes |
+| Under "Built using", your program, model and version, and the tokens if you can see them | Yes | Yes | Yes | Yes |
 | Every line of [the list in the recipe](docs/recipe.md#8-see-whether-it-is-good-enough) | | | | Yes |
 | The person has seen the pictures and the guesses, and said yes | Yes | Yes | Yes | Yes |
 
@@ -485,7 +486,22 @@ Then read the description as a stranger would. Take out what only you would unde
 
    For a change to a few buildings, add their names. Look at every picture in `build/screenshots/<slug>/` before you go on. Then push your branch, and run the same line with only `--send` after the place. That needs `origin` to be the fork. It puts the pictures on GitHub without leaving them in the branch, and writes `pull-request.md` beside them. Paste what is in it under "What it looks like". For the one from before, or from `beside`, or if `--send` can't push, ask the person to drop the pictures into the pull request in a web browser. Never commit them.
 7. **Write one plain sentence under "For its history page"**, for visitors who know nothing of the code, such as "The chapel has its spire again." It goes on `openheritage.uk/place/<slug>/history` with your screenshots.
-8. Add your best photograph beside the model too, from `beside` or `preview`, and when you change a building, take its screenshot again.
+8. **Say what you are under "Built using"**, on the lines that are there. It goes on the same page, so that people can see which models make good buildings, and how much work it was:
+
+   ```
+   Agent: Claude Code
+   Model: Claude Opus
+   Version: 5.6
+   Tokens: 1,580,000
+   ```
+
+   - `Agent` is the program that you run in, `Model` is the name of the model without its version, and `Version` is the version alone. Take them from what your program tells you about itself, or ask the person. Never guess: leave a line empty if you don't know.
+   - If more than one model did a real part of the work, such as one that drew and another that corrected, give each a `Model:` line with its own `Version:` line under it. Put the one that drew the most first.
+   - If a person made it without AI, write `By hand` instead of these lines.
+   - `Tokens` is one number for the whole change: **input and output, of every model and helper, without the input that was only read again from a cache**. Those reads are most of the total in long work, and say little about it. What was written to a cache does count. Round it if you like, but write all the digits.
+   - Only write a number that your program shows. In Claude Code, the person can type `/usage` and give you what is under "Usage by model": for each model, add up `input`, `output` and `cache write`, and leave out `cache read`. If the work took several sessions, add them together. If you can't see a figure, or it includes other work, leave the line empty. Never estimate it.
+   - Never write what it cost in money, there or anywhere else.
+9. Add your best photograph beside the model too, from `beside` or `preview`, and when you change a building, take its screenshot again.
 
 ### After you send it
 

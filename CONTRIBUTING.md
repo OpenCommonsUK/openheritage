@@ -49,4 +49,6 @@ When you begin, [say that you are making it](https://github.com/OpenCommonsUK/op
 4. **Send your own work.** By opening a pull request, you agree that your changes to `data/` are released under the [Open Database License](data/LICENSE.md) and your changes to code under the [MIT licence](LICENSE), and you confirm that you have the right to do that.
 5. **Keep people out of it.** No names or pictures of private people, and nothing about how a building is secured.
 
+If an AI agent helped, the pull request says which program, model and version, under "Built using", and how many tokens it took if the agent can see that. Your agent [fills that in](AGENTS.md#open-the-pull-request), and it goes on the history page of the place. If you made it without AI, write "By hand" there.
+
 A maintainer looks at every pull request before it is merged, and may ask for changes. [docs/reviewing.md](docs/reviewing.md) says what they look at. A place appears on the map about 15 minutes after it is merged.

@@ -65,4 +65,6 @@ End with this, in 200 words at most:
 - Where the pictures are: `build/screenshots/<slug>/` and `build/views/<slug>/`.
 - That the description of the pull request is in `build/notes/<slug>/pull-request.md`, and that after a yes, "Open the pull request" in `AGENTS.md` says how to send it.
 
-Never say what the work cost, in tokens or in money, in a file, a commit or a pull request.
+- That the line `Tokens:` in it is empty, and that `/usage` shows them the numbers to add up for it, as "Open the pull request" says.
+
+Never say what the work cost in money, in a file, a commit or a pull request. The number of tokens goes on its line under "Built using" and nowhere else.

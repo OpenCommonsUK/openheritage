@@ -20,6 +20,7 @@ import tags from '../../schemas/published-tags.schema.json' with { type: 'json' 
 // Pieces that those are made of
 import common from '../../schemas/published-common.schema.json' with { type: 'json' };
 import inGit from '../../schemas/common.schema.json' with { type: 'json' };
+import historyInGit from '../../schemas/history.schema.json' with { type: 'json' };
 import formerInGit from '../../schemas/former-building.schema.json' with { type: 'json' };
 import placesInGit from '../../schemas/places.schema.json' with { type: 'json' };
 import sourcesInGit from '../../schemas/sources.schema.json' with { type: 'json' };
@@ -46,7 +47,7 @@ const ANSWERS = [
   tag,
   tags,
 ];
-const PIECES = [common, inGit, formerInGit, placesInGit, sourcesInGit, geoFeature, geoCollection];
+const PIECES = [common, inGit, historyInGit, formerInGit, placesInGit, sourcesInGit, geoFeature, geoCollection];
 const FILES = new Map([...ANSWERS, ...PIECES].map((file) => [file.$id, file]));
 
 const JSON_TYPE = 'application/json',

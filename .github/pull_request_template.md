@@ -10,6 +10,15 @@
 
 <!-- For a place: one plain sentence for visitors on what is different, such as "The chapel has its spire again." It goes on openheritage.uk/place/<slug>/history with your screenshots. If nobody can see a difference, write "Nothing." and it is left out. Left empty, the title of this pull request is used. -->
 
+## Built using
+
+<!-- What made this, for the history page. An AI agent fills this in: the program, the model and its version, such as "Claude Code", "Claude Opus" and "5.6". If several models did a real part of it, add a "Model:" and a "Version:" line for each, the one that drew the most first. "Tokens" is the number that all of them used for this, counted as AGENTS.md says. Leave empty what you don't know, and never guess. If a person made it without AI, write "By hand" instead. -->
+
+Agent:
+Model:
+Version:
+Tokens:
+
 ## What it looks like
 
 <!-- For a place: a screenshot of the whole of it, and one of each building that you drew or changed. `python3 -m pipeline screenshots <slug>` takes them, and with --send it writes the lines to paste here. For something that was drawn already, add one from before. For anything else that can be seen, a picture before and after. -->
