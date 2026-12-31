@@ -356,6 +356,24 @@ test('a place with no model shows its photos, each with its credit', async () =>
   assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /gallery/);
 });
 
+test('a place with no model shows its videos, which load nothing but a picture until they are played', async () => {
+  const video = { id: 'commons-1', title: 'A mill', creator: 'Sam & Jo', year: 2020, license: 'CC-BY-3.0', url: 'https://p.example/', width: 1920, height: 1080, seconds: 65, stills: 2 };
+  const files = { ...listed, 'videos.json': { 'c-place': [video] } };
+  forget();
+  const text = await (await ask('/place/c-place', files)).text();
+  const here = 'https://files.openheritage.uk/place/c-place/video/commons-1';
+  assert.ok(text.includes(`muted playsinline preload="none" poster="${here}.webp"`));
+  assert.ok(text.includes(`<source src="${here}.webm" type="video/webm" />`));
+  assert.match(text, /A mill, 2020. By <a href="https:\/\/p.example\/">Sam &#38; Jo<\/a>, <a href="[^"]+by\/3.0\/">CC BY 3.0<\/a>. We removed the sound./);
+  const { videos } = await (await ask('/place/c-place.json', files)).json();
+  assert.equal(videos[0].video_url, `${here}.webm`);
+  assert.deepEqual(videos[0].still_urls, [`${here}-01.webp`, `${here}-02.webp`]);
+  assert.ok(!('stills' in videos[0]));
+  assert.ok(!('videos' in (await (await ask('/search.json?q=mill', files)).json()).results[0]));
+  forget();
+  assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /<video/);
+});
+
 test('each nation and organisation lists its places, and can be narrowed down by the other', async () => {
   const text = async (path) => (await ask(path, listed)).text();
   const wales = await text('/nation/wales');

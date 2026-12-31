@@ -5,9 +5,9 @@ import { tagId } from '../public/js/tags.js';
 export const PAGE = 100; // places in one page of a list
 const MINUTE = 60_000;
 const FILES = ['places.geojson', 'organisations.json'];
-// The rest works without these: photos of places with no model yet and what is inside those with one, both by place, and the
+// The rest works without these: photos and videos of places with no model yet and what is inside those with one, both by place, and the
 // pictures for links that are shared
-const EXTRAS = ['photos.json', 'things.json', 'share.json'];
+const EXTRAS = ['photos.json', 'things.json', 'share.json', 'videos.json'];
 export const byName = new Intl.Collator('en', { numeric: true }).compare;
 let kept; // reading the lists takes a while, so they are kept between requests, and once a minute we ask if they have changed
 
@@ -34,13 +34,14 @@ export async function lists(env) {
     await Promise.all(objects.map((object) => object?.body?.cancel?.()));
     return kept;
   }
-  const [found, bodies, photos, inside, shared] = await Promise.all(objects.map((object) => object && contents(object)));
+  const [found, bodies, photos, inside, shared, videos] = await Promise.all(objects.map((object) => object && contents(object)));
   const places = found.features
     .map(({ id, geometry, properties }) => ({
       id,
       at: geometry.coordinates,
       modelled: 'json_url' in properties,
       photos: photos?.[id] || [],
+      videos: videos?.[id] || [],
       ...properties,
     }))
     .sort((a, b) => byName(a.name, b.name));

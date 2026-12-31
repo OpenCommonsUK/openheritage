@@ -64,6 +64,33 @@
         "additionalProperties": false
       }
     },
+    "videos": {
+      "type": "array",
+      "description": "Videos of it, without their sound. Only given while it has no model of its own. Each has its own licence.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "repository/common.json#/$defs/photo"},
+          "title": {"type": "string"},
+          "creator": {"type": "string", "description": "Who to credit."},
+          "year": {"type": "integer", "description": "When it was made."},
+          "license": {"$ref": "repository/common.json#/$defs/spdx"},
+          "url": {"type": "string", "description": "The page it is from."},
+          "video_url": {"type": "string", "pattern": "^https://files\\.openheritage\\.uk/", "description": "Our copy of it, as WebM."},
+          "cover_url": {"type": "string", "pattern": "^https://files\\.openheritage\\.uk/", "description": "The picture that shows before it plays."},
+          "still_urls": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^https://files\\.openheritage\\.uk/"},
+            "description": "Pictures from it, evenly spread and as large as it is, for drawing the place from."
+          },
+          "width": {"type": "integer", "description": "Pixels."},
+          "height": {"type": "integer"},
+          "seconds": {"type": "integer", "description": "How long it lasts."}
+        },
+        "required": ["id", "title", "creator", "license", "url", "video_url", "cover_url", "still_urls", "width", "height", "seconds"],
+        "additionalProperties": false
+      }
+    },
     "things": {
       "type": "array",
       "description": "Every building, garden and other thing here that has a page of its own.",

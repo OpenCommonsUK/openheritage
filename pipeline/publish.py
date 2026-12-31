@@ -16,6 +16,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
+    videos.json                   the videos of places with no model yet, which are in place/<slug>/video/ with stills from them
     things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
     share.json                    the pictures for links that are shared, which are place/<slug>/share.jpg and
                                   place/<slug>/share/<thing>.jpg. share.py makes them
@@ -38,7 +39,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import changed, contributors, history, list_photos, share, things
+from . import changed, contributors, history, list_photos, list_videos, share, things
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
@@ -63,6 +64,7 @@ KINDS = {
     ".webp": "image/webp",
     ".jpg": "image/jpeg",
     ".png": "image/png",
+    ".webm": "video/webm",
     ".pbf": "application/vnd.openstreetmap.data+protobuf",
 }
 SQUEEZED = (".glb", ".bin", ".geojson")  # Cloudflare squeezes JSON as it goes out, but not models, and plants are 40 MB before
@@ -303,6 +305,7 @@ def send_list(bucket):
     bucket.write("renamed.json", renamed(), BRIEFLY)
     bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
     photos = _send_photos(bucket)
+    _send_videos(bucket)
     _send_contributors(bucket)
     # Last, because the first time takes minutes
     if pictures := share.send(bucket, shown, photos, lambda name, body: bucket.write(name, body, HOUR)):
@@ -336,6 +339,25 @@ def _send_photos(bucket):
     if listed != before:
         bucket.write(list_photos.NAME, _json(listed), BRIEFLY)
     return listed
+
+
+def _send_videos(bucket):
+    """The same for videos, one at a time, because each can be 150 MB."""
+    before = bucket.read(list_videos.NAME)[0] or {}
+    there = {(slug, video["id"]) for slug, videos in before.items() for video in videos}
+    listed = {}
+    for slug, videos in list_videos.listed().items():
+        for video in videos:
+            if (slug, video["id"]) not in there:
+                files = list_videos.fetch(video["id"])
+                if not files:
+                    print(f"{video['id']} in data/videos.csv isn't on GitHub, so it wasn't sent", flush=True)
+                    continue
+                for name, body in files.items():
+                    bucket.write(f"place/{slug}/video/{name}", body, HOUR)
+            listed.setdefault(slug, []).append(video)
+    if listed != before:
+        bucket.write(list_videos.NAME, _json(listed), BRIEFLY)
 
 
 def _send_contributors(bucket):
