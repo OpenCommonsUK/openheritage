@@ -1,0 +1,112 @@
+name: Sentinel-2
+
+# Makes our own copy of the satellite pictures of the whole country in four seasons. Run it about once a year.
+
+on:
+  workflow_dispatch:
+    inputs:
+      squares:
+        description: The squares to make again, such as "30UXC 29UPA". Leave it empty for all of them
+        required: false
+        default: ''
+  pull_request: # makes one small square to see that it works, but doesn't send it
+    paths:
+      - .github/workflows/sentinel-2.yml
+      - pipeline/landscape/sentinel.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentinel-2-${{ github.ref }}
+
+jobs:
+  try:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-landscape.txt
+      - run: python3 -m pipeline.landscape.sentinel make squares 30VXM summer
+
+  list:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      squares: ${{ steps.list.outputs.squares }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-landscape.txt
+      - id: list
+        env:
+          ASKED: ${{ inputs.squares }}
+        run: echo "squares=$(python3 -m pipeline.landscape.sentinel list $ASKED)" >> "$GITHUB_OUTPUT"
+
+  make:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: publish # holds the key to R2, and only lets main use it
+    strategy:
+      fail-fast: false
+      max-parallel: 8 # leaves computers for pull requests
+      matrix:
+        square: ${{ fromJSON(needs.list.outputs.squares) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-landscape.txt
+      - name: Make the square
+        env:
+          SQUARE: ${{ matrix.square }}
+        run: python3 -m pipeline.landscape.sentinel make squares "$SQUARE"
+      - name: Send it to R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline.landscape.sentinel send squares
+
+  finish: # what is about all of them, which needs every square to be there
+    needs: make
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: publish
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q gdal-bin
+      - run: pip install -r requirements-landscape.txt
+      - run: python3 -m pipeline.landscape.sentinel finish whole
+      - name: Send it to R2
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 -m pipeline.landscape.sentinel send whole
