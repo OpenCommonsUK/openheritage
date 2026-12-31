@@ -41,7 +41,7 @@
       "architect": {"basis": "recorded", "sources": ["wikipedia"]},
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "view": {"center": [-3.39125934, 56.00603294], "zoom": 15.8, "pitch": 68, "bearing": 76},
+    "view": {"center": [-3.38981, 56.006309], "zoom": 16.5, "pitch": 76, "bearing": 118},
     "ele": 0.0
   },
   "model": {"file": "outer-cantilever.scad", "turn": 103.895}

@@ -44,7 +44,7 @@
       "architect": {"basis": "recorded", "sources": ["wikipedia"]},
       "description": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "view": {"center": [-3.38883277, 56.0009755], "zoom": 14.2, "pitch": 68, "bearing": 76},
+    "view": {"center": [-3.386333, 55.998797], "zoom": 14.9, "pitch": 78, "bearing": 16},
     "ele": 0.0
   },
   "model": {"file": "forth-bridge.scad", "turn": 103.895}
