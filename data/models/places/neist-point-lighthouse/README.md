@@ -1,0 +1,15 @@
+# Neist Point Lighthouse
+
+Lighthouse of 1909 at the most westerly tip of Skye, below a great cliff.
+
+This page is written by `python3 -m pipeline tidy`. Edit the files it lists instead.
+
+## Buildings
+
+| Name | File | Ids |
+| --- | --- | --- |
+| Neist Point Lighthouse | [lighthouse](buildings/lighthouse.geojson) | [w264881014](https://www.openstreetmap.org/way/264881014), [w241645046](https://www.openstreetmap.org/way/241645046), [w241645047](https://www.openstreetmap.org/way/241645047), [w241645048](https://www.openstreetmap.org/way/241645048), [w1267363294](https://www.openstreetmap.org/way/1267363294), [w264881015](https://www.openstreetmap.org/way/264881015), HES LB465, [Q15261568](https://www.wikidata.org/wiki/Q15261568) |
+
+Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): cliffs-1.
+
+Another 3 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

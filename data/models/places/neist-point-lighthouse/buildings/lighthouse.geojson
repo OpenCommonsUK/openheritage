@@ -1,0 +1,48 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "lighthouse",
+  "geometry": {"type": "Point", "coordinates": [-6.78823836, 57.42338529]},
+  "properties": {
+    "name": "Neist Point Lighthouse",
+    "osm": "w264881014;w241645046;w241645047;w241645048;w1267363294;w264881015",
+    "wikidata": "Q15261568",
+    "building": "yes",
+    "man_made": "lighthouse",
+    "ele": 27.0,
+    "how": "The main walls follow OpenStreetMap. The short return at the west end of the cottages is estimated from the cliff front. I scaled the [lantern and galleries](commons-73270573) against the tower’s recorded 19 m and estimated the terrace at 27 m from the light’s elevation of 43 m. The [cliff front](commons-146992306), [courtyard](commons-73271510), [approach](commons-73270574) and [foghorn](commons-153824662) give the details. There is no laser survey here, so the height and steepness of the cliffs are guesses. The [hut by the entrance](commons-73271509) stands on a lower shelf. The intermediate rock ledges and cliff foot are estimated from the mapped cliff and shore. Several photographs share coordinates or point to the wrong side, so their viewpoints are estimated from the visible faces and approach path.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "guess",
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "Mapped outlines squared to the courtyard, with a short return added from the photographs."
+      },
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikipedia", "wikimedia-commons", "os-terrain-50"],
+        "note": "The 19 m tower and 43 m focal height are recorded. The height of the light within the lantern, courtyard level and other dimensions are estimated from photographs."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "start_date": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["historic-environment-scotland-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "listing": ["HES LB465"],
+    "start_date": "1909",
+    "architect": "David Alan Stevenson",
+    "photos": [
+      "commons-146992306",
+      "commons-73271510",
+      "commons-73270573",
+      "commons-73270574",
+      "commons-153824662",
+      "commons-73270566",
+      "commons-73271509",
+      "commons-83399573"
+    ],
+    "view": {"center": [-6.78803381, 57.42330464], "zoom": 18.45, "pitch": 62, "bearing": -156},
+    "description": "David Alan Stevenson designed the lighthouse and the three keepers’ houses around the courtyard. The light first shone on 1 November 1909. The lighthouse is closed to the public."
+  },
+  "model": {"file": "lighthouse.scad", "turn": -17}
+}
