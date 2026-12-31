@@ -87,3 +87,15 @@ def test_squares_have_to_be_ours():
     assert sentinel.names(["30UXC"]) == ["30UXC"]
     with pytest.raises(Problem, match="30UXX"):
         sentinel.names(["30UXX"])
+
+
+def test_what_is_never_clear_is_taken_from_the_darkest_day(land):
+    looks = {NEWEST: look(), NEW: look(), OLD: look()}
+    for each, blue in zip(looks.values(), (6000, 5000, 900)):
+        each[0, 20:40, 20:40], each[1, 20:40, 20:40] = CLOUD, blue
+    looks[NEWEST][0, 60:, 60:] = looks[NEW][0, :10, :10] = CLOUD  # so that more than one is used
+    looks[OLD][0, :10, 60:] = CLOUD
+    judged, _ = sentinel.judge(looks, land)
+    order, which = sentinel.choose(judged, land, {})
+    assert len(order) > 1
+    assert which[30, 30] == min(range(len(order)), key=lambda at: looks[order[at]][1, 30, 30])
