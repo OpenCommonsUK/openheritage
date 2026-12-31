@@ -5,9 +5,9 @@ use <openheritage-1.scad>
 OUTLINE = [[46.9, -31.6], [-20.5, 61.6], [-38.6, 73.3], [-45.2, 81.4], [-59.7, 152.6], [-62.6, 166.8], [-75.2, 173.0], [-57.6, 59.6], [-50.0, 46.3], [-5.5, -0.1], [45.6, -62.6], [67.0, -80.2], [80.4, -94.9], [70.4, -108.3], [74.6, -119.8], [100.1, -105.7], [83.9, -86.1], [86.3, -78.2]];
 
 // how high the deck is at two distances north: it climbs towards the sea
-module deck(low) hull() { translate([-150, -130, low]) cube([300, 1, 6.2 - low]); translate([-150, 175, low]) cube([300, 1, 8 - low]); }
+module deck(low) hull() { translate([-150, -130, low]) cube([300, 1, 6.9 - low]); translate([-150, 175, low]) cube([300, 1, 8.5 - low]); }
 intersection() {
-  material("stained-grey-stone") translate([0, 0, -5]) linear_extrude(14) polygon(OUTLINE);
+  material("stained-grey-stone") translate([0, 0, -5]) linear_extrude(15) polygon(OUTLINE);
   material("worn-flags") deck(-5);
 }
 // a low parapet round the edge
