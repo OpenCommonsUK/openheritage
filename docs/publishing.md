@@ -90,7 +90,7 @@ There are too many for a pull request to list. To add some, you need write acces
 
 1. Make a table with the columns of `data/photos.csv` without `commit`, and `rank`, a whole number that is lowest for the best. Put each picture in a folder, as `<id>`.
 2. On a branch that is pushed, run `python3 -m pipeline for-agents --send <folder> <table>`. It makes small copies and sends them straight to their addresses. Then it leaves the table on GitHub, in a commit that no branch has, and says which. Send no more than about 2,000 at once.
-3. Run the [Photographs for agents workflow](../../../actions/workflows/for-agents.yml) with that commit. It adds the lines to the `photos.csv` of each place. It stops before it writes anything if a picture isn't there, or if a line has a place that we don't have or a licence that we can't use.
+3. Run the [Photographs for agents workflow](../../../actions/workflows/for-agents.yml) with that commit. It adds the lines to the `photos.csv` of each place. It stops before it writes anything if a picture isn't there, or if a line has a place that we don't have or a licence that we can't use. Then it counts every photograph that is at the public address, for the front page.
 
 Sending needs `pip install cryptography` and a key, in `~/.config/openheritage-photo.key` as `<name>:<private half>`, an Ed25519 key in base64. The public half goes in `site/worker/upload.js` under the same name, and works once that is merged. Never share the private half. All that a key can do is add a small WebP picture to the photographs of a place that we have. It can't replace or delete anything. To shut one out, take its line away.
 

@@ -2,6 +2,7 @@
 
 import csv
 import io
+import json
 
 import pytest
 from PIL import Image
@@ -60,8 +61,8 @@ def leave(tmp_path, monkeypatch):
 
 def test_they_are_listed_after_those_on_the_page(leave):
     bucket = Bucket()
-    assert for_agents.publish(bucket, leave(bucket, ROW), "") == 1
-    assert for_agents.publish(bucket, leave(bucket, ROW, ROW | {"id": "commons-2", "rank": "1"}), "") == 2
+    assert for_agents.publish(bucket, leave(bucket, ROW), "", "") == 1
+    assert for_agents.publish(bucket, leave(bucket, ROW, ROW | {"id": "commons-2", "rank": "1"}), "", "") == 2
     listed = list(csv.DictReader(io.StringIO(bucket["place/clumber-park/photo/photos.csv"].decode())))
     assert [row["id"] for row in listed] == ["commons-9", "commons-2", "commons-1"]
     assert listed[0]["address"] == "https://files.openheritage.uk/place/clumber-park/photo/commons-9.webp"
@@ -77,15 +78,22 @@ def test_they_are_listed_after_those_on_the_page(leave):
 def test_nothing_is_listed_if_a_line_is_wrong(leave, wrong):
     bucket = Bucket()
     with pytest.raises(Problem):
-        for_agents.publish(bucket, leave(bucket, ROW, ROW | {"id": "commons-2"} | wrong), "")
+        for_agents.publish(bucket, leave(bucket, ROW, ROW | {"id": "commons-2"} | wrong), "", "")
     assert not [name for name in bucket if name.endswith(".csv")]
 
 
 def test_a_picture_that_was_not_sent_is_not_listed(leave):
     with pytest.raises(Problem, match="aren't there"):
-        for_agents.publish(Bucket(), leave({}, ROW), "")
+        for_agents.publish(Bucket(), leave({}, ROW), "", "")
+
+
+def test_all_that_are_there_are_counted_once(leave):
+    others = ("clumber-park/photo/commons-9.webp", "clumber-park/photo/commons-9-small.webp", "kew-palace/photo/commons-1.webp")
+    bucket = Bucket({f"place/{name}": b"" for name in others})
+    for_agents.publish(bucket, leave(bucket, ROW), "", "")
+    assert json.loads(bucket["photo-count.json"]) == {"photos": 2}
 
 
 def test_a_commit_has_a_whole_name(leave):
     with pytest.raises(Problem):
-        for_agents.publish(Bucket(), "--upload-pack=x", "")
+        for_agents.publish(Bucket(), "--upload-pack=x", "", "")

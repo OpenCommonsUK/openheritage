@@ -24,7 +24,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .aside import aside
 from .downloads import SITE
-from .list_photos import LARGEST, PACKED
+from .list_photos import LARGEST, PACKED, send_count
 from .list_photos import PHOTOS as SHOWN
 from .photos import COLUMNS, FILES, spdx
 from .place import ROOT, place_list, rows
@@ -100,8 +100,8 @@ def _put(path, picture, sign):
         time.sleep(wait)
 
 
-def publish(bucket, commit, cache):
-    """Add the lines in a commit to the tables at the public address. Returns how many photographs they are."""
+def publish(bucket, commit, cache, briefly):
+    """Add the lines in a commit to the tables at the public address, and count all that are there. Returns how many lines."""
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise Problem("That isn't the whole name of a commit")
     _git("fetch", "--quiet", "--depth=1", "origin", commit)
@@ -120,6 +120,7 @@ def publish(bucket, commit, cache):
         listed = {row["id"]: row for row in csv.DictReader(io.StringIO((before or b"").decode()))}
         listed |= {row["id"]: row for row in given if row["place"] == slug}
         bucket.write(name, _table(slug, listed.values()).encode(), cache)
+    send_count(bucket, briefly)
     return len(given)
 
 
