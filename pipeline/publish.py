@@ -16,6 +16,7 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     contributors.json             who has added places or changed the site. contributors.py makes it
     contributor/<name>.webp       their pictures
     photos.json                   the photographs of places with no model yet, which are in place/<slug>/photo/ like the others
+    photo-count.json              how many photographs there are at all, with those for agents
     videos.json                   the videos of places with no model yet, which are in place/<slug>/video/ with stills from them
     things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
     share.json                    the pictures for links that are shared, which are place/<slug>/share.jpg and
@@ -313,6 +314,7 @@ def send_list(bucket):
     bucket.write("renamed.json", renamed(), BRIEFLY)
     bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
     photos = _send_photos(bucket)
+    list_photos.send_count(bucket, BRIEFLY)
     videos = _send_videos(bucket)
     _send_contributors(bucket)
     # After the rest, because the first time takes minutes

@@ -538,12 +538,12 @@ def run_areas(options):
 
 def run_for_agents(options):
     from . import for_agents
-    from .publish import HOUR, Bucket
+    from .publish import BRIEFLY, HOUR, Bucket
     from .shapes import Problem
 
     try:
         if options.publish:
-            print(f"{for_agents.publish(Bucket(), options.publish, HOUR)} photographs are listed at the public address")
+            print(f"{for_agents.publish(Bucket(), options.publish, HOUR, BRIEFLY)} photographs are listed at the public address")
         else:
             folder, table = map(Path, options.send)
             print(for_agents.send(for_agents.pack(folder, table)))

@@ -23,6 +23,7 @@ def test_a_page_says_the_same_from_its_own_file_as_from_the_lists(tmp_path):
         "videos.json": json.dumps(list_videos.listed()).encode(),
         "share.json": json.dumps(shared).encode(),
         "things.json": b"{}",
+        "photo-count.json": b"{}",
     }
     for name, body in lists.items():
         (tmp_path / name).write_bytes(body)

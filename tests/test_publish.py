@@ -18,6 +18,7 @@ LISTS = [
     "plants.json",
     "renamed.json",
     "things.json",
+    "photo-count.json",
     "contributor/a.webp",
     "contributors.json",
 ]
@@ -138,7 +139,7 @@ def test_the_lists_are_sent_even_if_github_does_not_answer(bucket, monkeypatch):
 
     monkeypatch.setattr(p.contributors, "contributors", fail)
     p.send_list(bucket)
-    assert bucket.order == LISTS[:5]
+    assert bucket.order == LISTS[:6]
 
 
 def test_only_what_changed_is_sent_and_then_there_is_a_new_version(bucket):
