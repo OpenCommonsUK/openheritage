@@ -15,6 +15,7 @@ Read [Work with the person who sent you](#work-with-the-person-who-sent-you) and
 | Add one building to a place | [Set up](#set-up), then [Add or improve a building](#add-or-improve-a-building) |
 | Carry on with work that was begun | Your notes in `build/notes.md`, `git status` and `git log`, then the part that you had reached |
 | Answer the comments on a pull request | [After you send it](#after-you-send-it) |
+| Find laser surveys, or see whether one covers a place | [docs/laser-surveys.md](docs/laser-surveys.md), for all of the UK, with licences and gaps |
 | Find out why something looks wrong or takes so long | [docs/lessons.md](docs/lessons.md), what others learnt the hard way |
 
 Every one of these ends with [What a complete pull request has](#what-a-complete-pull-request-has) and [Open the pull request](#open-the-pull-request). Don't stop before that unless the person wants to.
@@ -93,7 +94,7 @@ This is for a whole place.
    It may also be drawn in the model of a place beside it, as Tower Bridge is in the Tower of London's. Its page on openheritage.uk then says which map it is part of. It can still have a model of its own, but ask the person you work for first.
 
    If somebody has it, choose another, or offer to help in their issue. An open issue labelled [`making`](https://github.com/OpenCommonsUK/openheritage/issues?q=is%3Aopen+label%3Amaking) holds its place. It is closed after two weeks with no news, unless a maintainer opened it, so one that is still open counts.
-3. **See that there is enough to draw from.** Look at the photographs on the place's page on openheritage.uk first, and then on Wikimedia Commons and Geograph, for open ones that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some.
+3. **See that there is enough to draw from.** Look at the photographs on the place's page on openheritage.uk first, and then on Wikimedia Commons and Geograph, for open ones that show the main thing from at least two sides. If there aren't any, choose another place, or ask whoever sent you to take some. Look too at whether [a laser survey covers it](docs/laser-surveys.md), above all in Scotland and Northern Ireland. Without one, every height has to come from photographs.
 4. **Ask the person you work for** if this is the right place, together with [the two questions about what is public](#ask-before-anything-is-public). Wait for the answer before you put anything online.
 5. **Say that you are making it**, if they agreed, by opening an issue for this place only. Then nobody else begins the same one. You don't have to wait for a reply.
 

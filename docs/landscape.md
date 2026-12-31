@@ -57,6 +57,8 @@ Clumber Park takes about 11 minutes on a computer with four processors, and up t
 
 ## Outside England
 
+What `fetch` does in each country. [Laser surveys](laser-surveys.md) has all the open ones, with those that it doesn't read, and where there are none.
+
 - **The coast of Northern Ireland** was surveyed from the air in 2021, with a laser and a camera, from the low tide line to about 200 metres inland. `fetch` gets both, with the national survey's heights every 10 metres for the ground behind, and the listed buildings. The shadows of cliffs and clouds are taken out of the photograph, because the map casts its own. [northern_ireland.py](../pipeline/landscape/northern_ireland.py) says how.
 - **The rest of Northern Ireland** has laser surveys along its rivers, flown between 2004 and 2014. `fetch` gets those, and the national heights every 10 metres for the rest. [rivers.py](../pipeline/landscape/rivers.py) lists them.
 - **Scotland** has many surveys, and none covers it all. `fetch` takes the best that isn't empty at the place, and fills its gaps from the next. [scotland.py](../pipeline/landscape/scotland.py) lists them in order.
