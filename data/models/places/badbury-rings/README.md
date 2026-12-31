@@ -18,3 +18,9 @@ These are in [guide.geojson](guide.geojson).
 - The three ramparts (`ramparts`)
 - Western entrance (`west-entrance`)
 - Southern ditch (`south-ditch`)
+
+## Laid out in detail
+
+Every bed, path and plant in these gardens has been drawn by hand.
+
+- The three ramparts ([ramparts](gardens/ramparts.geojson))
