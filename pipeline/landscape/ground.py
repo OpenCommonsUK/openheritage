@@ -122,7 +122,7 @@ def rough(picture, ground, wood, water, rock, kept, shore, size, *, grass_patche
     hue, open_hill = picture / bright, (open_ground > 0.9) & (slope > CRAGGY[0] / 2)
     usual = np.median(hue[:, open_hill][:, ::50], 1)[:, None, None] if open_hill.any() else hue
     grassy = open_ground * (1 - shore)
-    drawn_in = 0.65 * grassy
+    drawn_in = 0.65 * grassy * grass_patches
     picture = bright * (hue * (1 - drawn_in) + usual * drawn_in)
     patches = 0.45 * large + 0.55 * middling + 0.45 * small
     grass = picture * (1 + 0.07 * patches * grassy * grass_patches)
