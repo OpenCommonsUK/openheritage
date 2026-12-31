@@ -220,7 +220,9 @@ async function postcode(asked) {
 
 const NEARBY = 5; // how many places a place's own page names, and how many miles away they can be
 // The places closest to one, as { one, miles }. Those that we only know roughly are left out, because the distance would be wrong.
-export function nearest({ places }, place) {
+// `near` has the answer already if this comes from the place's own file.
+export function nearest({ places, near }, place) {
+  if (near) return near.of === place.id ? near.places : [];
   const known = (one) => one.location_accuracy !== 'approximate';
   if (!known(place)) return [];
   return places
@@ -228,7 +230,8 @@ export function nearest({ places }, place) {
     .map((one) => ({ one, miles: distance(place.at, one.at) }))
     .filter(({ miles }) => miles <= NEARBY)
     .sort((a, b) => a.miles - b.miles)
-    .slice(0, NEARBY);
+    .slice(0, NEARBY)
+    .map(({ one, miles }) => ({ one, miles: Math.round(miles * 10000) / 10000 }));
 }
 
 const RADIUS = 3958.8; // of the Earth, in miles

@@ -43,6 +43,9 @@ class Pretend:
         self.files[name] = body
         self.order.append(name)
 
+    def delete(self, name):
+        del self.files[name]
+
 
 KINDS = ("model", "landscape", "photo")
 
@@ -82,6 +85,7 @@ def bucket(tmp_path, monkeypatch):
     monkeypatch.setattr(p.list_photos, "listed", lambda: {})
     monkeypatch.setattr(p.list_videos, "listed", lambda: {})
     monkeypatch.setattr(p.share, "send", lambda *_: None)
+    monkeypatch.setattr(p.place_files, "made", lambda lists: {})
     monkeypatch.setattr(p, "every_place", lambda shown: json.dumps(sorted(shown)).encode())
     monkeypatch.setattr(
         changed, "model", lambda slug, grown=(): [bucket.now[slug, "model"], *(bucket.now.get(name, "one") for name in grown)]

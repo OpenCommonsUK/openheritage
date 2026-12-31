@@ -46,11 +46,8 @@ export async function lists(env) {
     }))
     .sort((a, b) => byName(a.name, b.name));
   const byId = new Map(places.map((p) => [p.id, p]));
-  for (const p of places) {
-    const [on, whole] = [p.model_in?.place, p.part_of].map((id) => byId.get(id));
-    if (on || whole) belongs.set(p, on ? { place: on, words: onMapOf(on.name) } : { place: whole, words: ['Part of ', whole.name, ''] });
-  }
-  const elsewhere = new Map(places.filter((p) => p.model_in).map((p) => [`${p.model_in.place}/${p.model_in.thing}`, p]));
+  belongings(places, byId);
+  const elsewhere = drawnElsewhere(places);
   const things = Object.entries(inside || {}).flatMap(([id, some]) => {
     const place = byId.get(id); // one with no page of its own yet has nothing to open
     if (!place?.modelled) return [];
@@ -89,6 +86,17 @@ export async function lists(env) {
     terms: { licence, licence_url, attribution },
   });
 }
+
+// Notes which bigger place each of these belongs to.
+export function belongings(places, byId) {
+  for (const p of places) {
+    const [on, whole] = [p.model_in?.place, p.part_of].map((id) => byId.get(id));
+    if (on || whole) belongs.set(p, on ? { place: on, words: onMapOf(on.name) } : { place: whole, words: ['Part of ', whole.name, ''] });
+  }
+}
+// Those that are drawn in another's model, by where they are in it.
+export const drawnElsewhere = (places) =>
+  new Map(places.filter((p) => p.model_in).map((p) => [`${p.model_in.place}/${p.model_in.thing}`, p]));
 
 async function contents(object) {
   if (object.httpMetadata?.contentEncoding !== 'gzip') return object.json();
