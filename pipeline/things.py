@@ -9,6 +9,7 @@ import json
 from shapely.geometry import shape
 
 from .dates import in_words
+from .place import is_viewpoint
 
 NAME = "things.json"
 KEPT = ("name", "description", "architect", "artist_name", "listing")
@@ -31,6 +32,8 @@ def _thing(name, feature, former):
     words = [tags[key].replace("_", " ").replace(";", " ") for key in KINDS if tags.get(key, "yes") not in VAGUE]
     if "bridge" in tags:
         words = ["bridge", *words]
+    if is_viewpoint(tags):
+        words = ["viewpoint"]
     if words:
         thing["kind"] = " ".join(dict.fromkeys(words))
     if "start_date" in tags:

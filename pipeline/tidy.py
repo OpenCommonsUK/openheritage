@@ -2,7 +2,7 @@
 
 import json
 
-from .place import HISTORY, MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Library, Place, places, read
+from .place import HISTORY, MODELS, ORGANISATIONS, PLACE_LIST, PLACES, SOURCES, Library, Place, is_viewpoint, places, read
 from .scad import LIBRARY, materials_file
 from .shape_guide import OPENSCAD_GUIDE, openscad_guide
 
@@ -77,9 +77,10 @@ def place_index(place):
                 f"| {b.tags['name']} | [{b.slug}]({b.path.relative_to(place.folder).as_posix()}) | {_ids(b)} |" for b in found
             ]
             lines.append("")
-    if place.guide:
-        lines += ["## Gardens and landscape", "", "These are in [guide.geojson](guide.geojson).", ""]
-        lines += [f"- {f['properties']['name']} (`{f['id']}`)" for f in place.guide] + [""]
+    for title, spots in (("Gardens and landscape", False), ("Viewpoints", True)):
+        if found := [f for f in place.guide if is_viewpoint(f["properties"]) == spots]:
+            lines += [f"## {title}", "", "These are in [guide.geojson](guide.geojson).", ""]
+            lines += [f"- {f['properties']['name']} (`{f['id']}`)" for f in found] + [""]
     if gardens := sorted((place.folder / "gardens").glob("*.geojson")):
         lines += ["## Laid out in detail", "", "Every bed, path and plant in these gardens has been drawn by hand.", ""]
         names = {feature["id"]: feature["properties"]["name"] for feature in place.guide}

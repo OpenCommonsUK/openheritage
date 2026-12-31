@@ -120,6 +120,18 @@ If you need a material, a part or a format that doesn't exist, make it in a pull
 
 Put everything that a visitor would look for in `guide.geojson` or in its building file, with a `group`. Write a sentence or two about each in your own words, from sources that you name. Set `view` so that the thing fills the picture and is seen from its best side. Then put the names in order in `guide` in `place.json`, as somebody would walk round. Start with what people come for, because the page lists the group of the first entry first: Landscape at the Giant's Causeway, Gardens at Clumber Park.
 
+### Choosing viewpoints
+
+A viewpoint puts the visitor on a spot where people stop to look, as the symbol on an Ordnance Survey map does. It goes in `guide.geojson` with the group `Viewpoints`, after everything else in the guide, and [its `view` says where somebody stands and what they look at](formats.md#inside-the-files).
+
+- **None is a good answer.** Add one only if the view is something people go there for. Three is the most.
+- **Start from photographs.** If several people took the same view, that is the spot. `photos.csv` often says where they stood. Name the photograph in `photos`, and in `how` say how you found the spot.
+- **It has to be somewhere a visitor can stand**, and say so in the description if it is only open at times, or only at low tide.
+- **What it shows has to be drawn well**, near and far. If the best view is of something that is only a rough block, leave it out.
+- **The map can't look up.** It looks at least 6 degrees down, so the top of the picture is about 12 degrees above level. Something 20 m high has to be about 100 m away, or its top is cut off.
+- **On a wall, a bridge or a tower**, give a `height` that is above it, because the height is from the ground. `check` says if the camera would be inside a building.
+- **Look at each one yourself**, on a wide screen and a narrow one. A tree may stand in the way where the photograph has none. Moving a few metres usually helps. `screenshots` takes a picture from each.
+
 ## 6. Set it beside its photographs
 
 Nothing before this step looks at what a visitor sees. `check` reads the files, and `compare` sees heights from above. The first three landmarks that were turned down had passed both: a cross in the wrong red without the railing round it, a tower in the wrong stone without its doorway, and a bridge that the guide described and nobody had drawn. Each fault could be seen in a photograph that the maker already had, and each maker had written it down and sent the place anyway.

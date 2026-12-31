@@ -169,7 +169,7 @@ function inNumbers({ places, things, organisations }) {
   const figures = [
     [link('/places', 'Places'), places.length],
     [link('/places/3d', 'Places in 3D'), places.filter((p) => p.modelled).length],
-    ['Buildings, gardens and walks', things.length],
+    ['Buildings, gardens and walks', things.filter(({ kind }) => kind !== 'viewpoint').length],
     [link('/organisations', 'Organisations'), organisations.length],
     ['Photos', photos.size],
   ].filter(([, n]) => n);

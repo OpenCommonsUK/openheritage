@@ -9,6 +9,7 @@ import json
 import re
 
 from .downloads import FORMER, LICENCE, SCANS, SITE, STANDING, about
+from .place import is_viewpoint
 
 GROUP = {
     "@type": "Organization",
@@ -39,7 +40,9 @@ def pages(place, page):
     things, walks = {}, {walk["id"]: _walk(facts, here, walk) for walk in page["walks"]}
     for entry in [*page["guide"], *page["others"]]:
         things[entry["id"]] = _thing(place, facts, here, entry, buildings.get(entry["id"]), page["photos"])
-    whole["containsPlace"] = [{key: thing["about"][key] for key in ("@type", "@id", "name", "url")} for thing in things.values()]
+    spots = {entry["id"] for entry in page["guide"] if is_viewpoint(entry)}  # to look from, and not a part of the place
+    parts = [thing["about"] for name, thing in things.items() if name not in spots]
+    whole["containsPlace"] = [{key: part[key] for key in ("@type", "@id", "name", "url")} for part in parts]
     data = _data(facts, whole)
     graph = [_webpage(facts["url"], facts["name"], facts["description"], whole), whole, data, _model(facts, whole)]
     return {

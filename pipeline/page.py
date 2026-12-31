@@ -9,7 +9,7 @@ from .dates import in_words
 from .markdown import as_html
 from .identifiers import as_tags
 from .outline import outline
-from .place import guesses, organisations
+from .place import guesses, is_viewpoint, organisations, viewpoint
 from .scene import INSIDE
 
 EARTH = 40075016.68557849  # metres round the equator on the web map
@@ -114,7 +114,11 @@ def _guide(place, scene):
     for feature in place.guide:
         tags = feature["properties"]
         entry = _entry(place, feature["id"], tags, guesses(tags))
-        found[entry["id"]] = entry | {"at": feature["geometry"]["coordinates"], "height": tags.get("label_height", 3)}
+        height = 3
+        if is_viewpoint(tags):
+            entry["view"] = viewpoint(tags["view"])
+            height = entry["view"]["height"]
+        found[entry["id"]] = entry | {"at": feature["geometry"]["coordinates"], "height": tags.get("label_height", height)}
     boxes = _boxes(scene)
     for building in place.buildings:
         tags = building.tags
