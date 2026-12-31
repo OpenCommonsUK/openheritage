@@ -165,13 +165,13 @@ const nationList = (some) => `<ul class="nations">
 
 // The box of figures that the other OpenCommons sites have on their front pages. What there is none of is left out.
 function inNumbers({ places, things, organisations }) {
-  const photos = new Set(places.flatMap((p) => p.photos.map((photo) => photo.id))); // one can be of two places
+  const pictures = new Set(places.flatMap((p) => [...p.photos, ...p.videos].map(({ id }) => id))); // one can be of two places
   const figures = [
     [link('/places', 'Places'), places.length],
     [link('/places/3d', 'Places in 3D'), places.filter((p) => p.modelled).length],
     ['Buildings, gardens and walks', things.filter(({ kind }) => kind !== 'viewpoint').length],
     [link('/organisations', 'Organisations'), organisations.length],
-    ['Photos', photos.size],
+    ['Photos &amp; videos', pictures.size],
   ].filter(([, n]) => n);
   return `<div class="stats-panel numbers">
     <h2 class="visually-hidden">In numbers</h2>

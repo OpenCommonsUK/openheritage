@@ -1,6 +1,6 @@
 # The organisations' logos
 
-[site/public/img/logos/](../site/public/img/logos) has a small square icon for 224 of the 230 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
+[site/public/img/logos/](../site/public/img/logos) has a small square icon for 230 of the 233 organisations in [data/organisations.json](../data/organisations.json). The site puts one beside an organisation's name in lists and on its own page, and beside a link to its website, to show whose site it is.
 
 **They aren't open.** Each is the symbol from the organisation's own logo, and belongs to the organisation. The MIT licence and the Open Database License don't cover them.
 
@@ -17,6 +17,10 @@ Another 16 were added later that day. 13 are traced, from the organisation's own
 
 Another 14 came with the Isle of Man and the Channel Islands, also on 30 December 2026. Those of Jersey Heritage, National Trust for Jersey, National Trust of Guernsey and Paris Musées are their own vector drawings, cut down to the symbol for the two trusts and to the square of words for Paris Musées. The other 10 are traced, from the organisation's own website or, for Chief Pleas of Sark, Isle of Man Government and Ports of Jersey, through Google's favicon service. Guernsey Museums only had its symbol in white, so it has the green of its website.
 
-These 6 have no icon, because we found no logo of theirs that we could get: Avoncroft Museum, Happisburgh Lighthouse Trust, Italian Chapel Preservation Committee, North Ronaldsay Trust, The Withernsea Lighthouse CIO and Whittington Castle Preservation Trust.
+Four more were added on 31 December 2026, all traced. King's Lynn and West Norfolk's is the coat of arms from the logo on its website, in the blue of the website's icon. North Ronaldsay Trust's is the icon of its older website, [northronaldsaytrust.com](https://northronaldsaytrust.com/), which is white on black, so it was turned round. Wybunbury Tower Preservation Trust's is the drawing of the tower from its logo, without the words. Bridgnorth Town Council's came through Google's favicon service, where the top of the shield is cut off.
+
+Avoncroft Museum's and Whittington Castle Preservation Trust's were added later that day, from logos saved by hand because their websites didn't answer us. Avoncroft's is its own vector drawing, cut down to the building beside the name. It was only in white, so it has a near-black that we chose. Whittington's is traced from the gatehouse above the name, in the gold of the logo.
+
+These 3 have no icon, because we found no logo of theirs that we could get: Happisburgh Lighthouse Trust, Italian Chapel Preservation Committee and The Withernsea Lighthouse CIO.
 
 To add one, save it as `<id>.svg`, with the organisation's `id` from `data/organisations.json` and a square `viewBox`. Leave the space round it transparent. Add its `id` to [site/worker/logos.js](../site/worker/logos.js) too, in alphabetical order. A link without an icon is shown without one.
