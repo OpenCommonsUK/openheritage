@@ -20,6 +20,7 @@ from .list_videos import VIDEOS, WIDEST
 from .markdown import faults
 from .outline import outline
 from .place import (
+    AERIAL,
     DATA,
     EYE,
     HISTORY,
@@ -179,6 +180,7 @@ def check_place_list(report):
         check_sources(DATA / "datapackage.json", read_package(DATA / "datapackage.json"), report)
         check_list_photos(package, report)
         check_list_videos(package, report)
+        check_aerial(package, report)
     if not report.problems:
         check_inside(report)
 
@@ -222,6 +224,16 @@ def check_list_videos(package, report):
             report.problem(VIDEOS, f"is wider than {WIDEST} pixels", f"row {line}")
         if int(row["cover"] or 0) > int(row["seconds"] or 0):
             report.problem(VIDEOS, "has its cover after the end", f"row {line}")
+
+
+def check_aerial(package, report):
+    """The photographs from straight above that files.openheritage.uk has, in data/aerial.csv."""
+    fields = next(r["schema"]["fields"] for r in package["resources"] if r["path"] == AERIAL.name)
+    check_table(AERIAL, fields, ("place",), report)
+    for line, row in enumerate(rows(AERIAL), 2):
+        slug = row["place"]
+        if slug not in place_list():
+            report.problem(AERIAL, f"{slug!r} isn't in the list of places. {schema.nearest(slug, place_list())}", f"row {line}")
 
 
 def check_history(report):

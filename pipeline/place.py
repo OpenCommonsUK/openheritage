@@ -22,6 +22,7 @@ PLACES = MODELS / "places"
 SHARED = MODELS / "shared"
 PLACE_LIST = DATA / "places.geojson"
 ORGANISATIONS = DATA / "organisations.json"
+AERIAL = DATA / "aerial.csv"
 SOURCES = DATA / "sources.json"
 HISTORY = DATA / "history.json"
 

@@ -8,6 +8,7 @@ const base64 = (buffer) => btoa(String.fromCharCode(...new Uint8Array(buffer)));
 const keys = { 'a-mac': base64(await crypto.subtle.exportKey('raw', publicKey)) };
 const PICTURE = new TextEncoder().encode('RIFF....WEBPVP8 and so on');
 const PATH = '/place/a-place/photo/commons-1.webp';
+const ABOVE = '/place/a-place/aerial.tif';
 const places = { features: [{ id: 'a-place', geometry: { coordinates: [0, 51] }, properties: { name: 'A Place', country: 'England', organisations: [] } }] };
 
 async function send({ path = PATH, picture = PICTURE, signedPath = path, signed = picture, key = 'a-mac', late = 0, files = {} } = {}) {
@@ -36,6 +37,15 @@ test('a signed photograph is kept once, and never replaced', async () => {
   assert.equal(files['place/a-place/photo/commons-1.webp'], first);
 });
 
+test('a photograph from straight above can be larger, and is kept once', async () => {
+  const files = {};
+  const picture = new Uint8Array(2_000_000);
+  picture.set(new TextEncoder().encode('II*\0'));
+  assert.equal((await send({ files, path: ABOVE, picture })).status, 201);
+  assert.equal((await send({ files, path: ABOVE, picture })).status, 200);
+  assert.equal(files[ABOVE.slice(1)].byteLength, 2_000_000);
+});
+
 test('nothing else is kept', async () => {
   const files = {};
   const wrong = [
@@ -47,9 +57,11 @@ test('nothing else is kept', async () => {
     [{ picture: new TextEncoder().encode('<html></html>') }, 415],
     [{ picture: new Uint8Array(1_000_001) }, 413],
     [{ path: '/place/nowhere/photo/commons-1.webp' }, 404],
+    [{ path: ABOVE }, 415],
+    [{ path: ABOVE, picture: new Uint8Array(40_000_001) }, 413],
   ];
   for (const [what, status] of wrong) assert.equal((await send({ files, ...what })).status, status, JSON.stringify(what).slice(0, 80));
-  for (const path of ['/place/a-place/photo/photos.csv', '/place/a-place/latest.json', '/places.geojson', '/place/a-place/photo/commons-1-small.webp'])
+  for (const path of ['/place/a-place/photo/photos.csv', '/place/a-place/latest.json', '/places.geojson', '/place/a-place/photo/commons-1-small.webp', '/place/a-place/aerial.jpg'])
     assert.equal(await send({ files, path }), null);
   assert.deepEqual(files, {});
 });
