@@ -40,18 +40,12 @@ openings() {
   north(3.5, BN, 0.8) sash(1.1, 1.4, [2, 2], "black-iron");
   for (x = [-2.5, 2, 6.5], z = [1, 3.6]) translate([x, BS, z]) sash(1, 1.3, [2, 2], "white-render");
 }
-// shallow square bays, upstairs and down (x of the middle of each)
-module oriel(x, foot, top) {
-  w = 2.3; o = 0.45;
-  openings() {
-    material("white-render") translate([x - w / 2, BN - 0.2, foot]) cube([w, o + 0.2, top - foot]);
-    for (dx = [-0.55, 0.55]) north(x + dx, BN + o, top - foot > 2.5 ? 0.8 : foot + 0.55)
-      sash(0.85, 1.4, [2, 2], "black-iron", 0.1);
-  }
-  material("lead") translate([x - w / 2 - 0.08, BN - 0.1, top - 0.02]) cube([w + 0.16, o + 0.2, 0.12]);
-}
-for (x = [7.1, 0.5, -3.4]) oriel(x, 2.95, 5.25);
-for (x = [7.1, 1.2, -3.6]) oriel(x, -0.5, 2.45);
+// square bays, upstairs and down, with windows on their three sides (x of the middle of each)
+module oriel(x, foot, top, wide = 2.3, out = 0.75) north(x, BN, 0)
+  bay(wide, out, top, "white-render", roof = "lead", kind = "square", rise = 0.22, foot = foot)
+    translate([0, 0, foot > 0 ? foot + 0.55 : 0.75]) casement_window($wide - 0.14, 1.55, lights = $wide > 1 ? 2 : 1, panes = [2, 3], frame = "grey-paint", depth = 0.08, sill = "grey-paint");
+for (x = [7.1, 0.5, -3.4]) oriel(x, 2.95, 5.4);
+for (x = [7.1, 1.2, -3.6]) oriel(x, -0.5, 2.5);
 // the hood over the ground floor, between the bays
 material("lead") translate([BW + 0.1, BN - 0.1, 2.55]) rotate([0, 90, 0]) linear_extrude(12.2)
   polygon([[0, 0], [0.05, 0.75], [-0.1, 0.75], [-0.38, 0]]);

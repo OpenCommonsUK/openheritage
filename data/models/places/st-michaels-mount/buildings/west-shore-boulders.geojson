@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "west-shore-boulders",
+  "geometry": {"type": "Point", "coordinates": [-5.47954288, 50.11760807]},
+  "properties": {
+    "name": "West shore boulders",
+    "natural": "stone",
+    "ele": 0.0,
+    "how": "Each boulder stands where the [laser survey](environment-agency-lidar) has a bump of 20 centimetres or more. They follow [the west shore seen from above](commons-169191035).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "note": "The survey gives where each boulder is and about how big. Its shape is made up, and so is which ones have weed on them."
+      }
+    },
+    "photos": ["commons-169191035"]
+  },
+  "model": {"file": "west-shore-boulders.scad", "turn": 0, "lies_on_ground": true}
+}

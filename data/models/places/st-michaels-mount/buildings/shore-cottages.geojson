@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "shore-cottages",
+  "geometry": {"type": "Point", "coordinates": [-5.47626166, 50.11828224]},
+  "properties": {
+    "name": "Granite range by the east shore",
+    "osm": "w93330980",
+    "building": "yes",
+    "ele": 5.8,
+    "how": "The plan and the roofs are from the [laser survey](environment-agency-lidar), and the dormers, gable and windows follow [the side towards the wood](commons-9324075).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"], "note": "The tops of the chimneys are judged from photographs."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The windows of the side towards the sea are guesses."}
+    },
+    "photos": ["commons-9324075", "commons-137823260"],
+    "view": {"center": [-5.47626, 50.118264], "zoom": 19.3, "pitch": 62, "bearing": 20}
+  },
+  "model": {"file": "shore-cottages.scad", "turn": -26}
+}

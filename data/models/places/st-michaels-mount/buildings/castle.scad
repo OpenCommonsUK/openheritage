@@ -1,7 +1,7 @@
 use <openheritage-1.scad>
 
 // Heights are metres above the sea (laser survey); x runs east along the church, y north.
-WALL = "granite-courses";    // the older work: grey with some buff, close to the wings
+WALL = "ragstone";            // the older work: small rough stones, grey and buff
 NEW = "granite-courses";           // the work of the 1870s
 DRESS = "pale-granite";
 BUFF = "golden-stone";       // the orange-lichened parapets of the Lady Chapel
@@ -160,13 +160,12 @@ W_S = [ [2.1, 68.2, 1.2, 1.8, 2, "pointed"], [2.1, 59.5, 0.7, 1.2, 1] ];
 module west_range() {
   openings() { block(-19, -5, -12, 16, 54, 72.05);
     holes([-19, 8], [-19, -1], W_C);
-    stand([-19, 8], [-19, -1]) translate([3.6, 0, 58.2]) opening("pointed", 1.6, 2.8, depth = 0.5, fill = "door", sides = DRESS, ring = DRESS, ring_width = 0.3);
+    stand([-19, 8], [-19, -1]) translate([3.6, 0, 61.6]) opening("pointed", 1.3, 2.3, depth = 0.5, fill = "door", sides = DRESS, ring = DRESS, ring_width = 0.3);
   }
   bars([-19, 8], [-19, -1], W_C);
   material(DRESS) stand([-19, 8], [-19, -1]) { box([1.3, -0.14, 62], [2.6, 0.05, 63.3]); box([0, -0.2, 64.6], [9, 0.05, 64.85]); }
-  // small slits in the merlons and the steps up to the door
+  // small slits in the merlons
   material("window-glass") stand([-19.12, 8], [-19.12, -1]) for (a = [1 : 1.7 : 8]) box([a, -0.03, 71.7], [a + 0.3, 0.1, 72.05]);
-  material(DRESS) for (i = [0 : 6]) box([-21.6 + i * 0.37, 2.9, 54], [-19, 5.9, 55.8 + i * 0.4]);
   crenels(rect(-19, -5, -12, 16), 72.05, 0.55);
   // north tower with shaped gables
   openings() {
@@ -359,19 +358,19 @@ module turret(c, z0, faces) {
   p = octagon(c, R8);
   side = 2 * R8 * sin(22.5);
   openings() {
-    material(NEW) translate([0, 0, z0]) linear_extrude(65.2 - z0) polygon(p);
-    for (i = faces) holes(p[i], p[(i + 1) % 8], [[side / 2, 56.3, 0.8, 2.2, 1, "flat"], [side / 2, 60.6, 0.85, 2.5, 1, "round"]]);
+    material(NEW) translate([0, 0, z0]) linear_extrude(63.3 - z0) polygon(p);
+    for (i = faces) holes(p[i], p[(i + 1) % 8], [[side / 2, 56.3, 0.8, 2.2, 1, "flat"], [side / 2, 60, 0.85, 2.3, 1, "round"]]);
   }
-  for (i = faces) bars(p[i], p[(i + 1) % 8], [[side / 2, 57.5, 0.8, 0.1, 1, "flat"], [side / 2, 61.9, 0.85, 0.1, 1, "flat"]]);
-  material(DRESS) for (z = [55.5, 59.4, 64.2]) translate([0, 0, z]) linear_extrude(0.3) polygon(octagon(c, R8 + 0.18));
-  crenels(octagon(c, R8 + 0.12), 65.2, 0.95, stone = NEW, merlon = 0.75, gap = 0.45);
+  for (i = faces) bars(p[i], p[(i + 1) % 8], [[side / 2, 57.5, 0.8, 0.1, 1, "flat"], [side / 2, 61.2, 0.85, 0.1, 1, "flat"]]);
+  material(DRESS) for (z = [55.5, 59.2, 62.7]) translate([0, 0, z]) linear_extrude(0.3) polygon(octagon(c, R8 + 0.18));
+  crenels(octagon(c, R8 + 0.12), 63.3, 0.95, stone = NEW, merlon = 0.75, gap = 0.45);
 }
 SE_S = [ for (z = [46, 50.3, 54.6, 58.2]) for (a = [1.4, 3, 4.6]) [a, z, 0.9, z > 57 ? 1.7 : 1.9, 1] ];
 SE_T = [ for (a = [1.4, 3, 4.6]) [a, 61.4, 0.8, 1.4, 1, "round"] ];
 SE_E = concat(
   [ for (z = [52.3, 56.1, 59.9]) each [[15.1, z, 0.9, 1.8, 2], [17.3, z, 1.6, 1.8, 3], [19.8, z, 1.6, 1.8, 3], [22, z, 0.9, 1.8, 2]] ],
   [ for (z = [50, 54, 58]) [4, z, 1.2, 1.8, 2] ]);
-RT = [26.5, -9.5]; RR = 3.3;
+RT = [25.75, -10.1]; RR = 3.3;
 function facet(a, r) = [RT + r * cos(11.25) * [cos(a), sin(a)] + 0.55 * [sin(a), -cos(a)], RT + r * cos(11.25) * [cos(a), sin(a)] - 0.55 * [sin(a), -cos(a)]];
 module ring(r, z0, h) { translate([RT[0], RT[1], z0]) cylinder(r = r, h = h, $fn = 16); }
 module south_east() {
@@ -394,7 +393,10 @@ module south_east() {
   // the corbelled foot of the south-east turret, and the buttress below it
   material(NEW) translate([25, -18, 52.8]) rotate(22.5) cylinder(r1 = 1.1, r2 = R8, h = 2.8, $fn = 8);
   // the sloping buttress under the south-east turret, down to the crag
-  material(NEW) hull() { box([23.4, -20.6, 32], [26.8, -17.4, 44]); box([23.8, -19.5, 53], [26.2, -17.4, 53.6]); }
+  for (s = [[23.2, 26.8, 21.2, 20.7, 47], [23.6, 26.4, 20.4, 19.9, 50.4], [24, 26, 19.7, 19, 53.4]]) {
+    material(NEW) hull() { box([s[0] - 0.25, -s[2], 32], [s[1] + 0.25, -17, 44]); box([s[0], -s[3], s[4] - 0.7], [s[1], -17, s[4] - 0.6]); }
+    material(DRESS) hull() { box([s[0] - 0.06, -s[3] - 0.08, s[4] - 0.62], [s[1] + 0.06, -17, s[4] - 0.56]); box([s[0] - 0.06, -s[3] + 0.8, s[4]], [s[1] + 0.06, -17, s[4] + 0.06]); }
+  }
   block(16, -21, 18.4, -19, 32, 51, NEW);
   // the lean-to porch at the foot of the east face
   openings() { lean_to([25.8, -17.6], [29, -12.4], 47.4, 50, walls = NEW, roof = "slate", up = "-x", base = 32);
