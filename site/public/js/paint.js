@@ -1997,6 +1997,26 @@ const P = {
       }
     },
   ],
+  seaturf: [
+    1.5,
+    1.5,
+    (g, n) => {
+      g.fillStyle = '#5b5a36';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 9000; i++) {
+        const x = rnd() * n,
+          y = rnd() * n,
+          a = rnd() * 6.3,
+          l = 8 + rnd() * 16;
+        g.strokeStyle = shade(['#6a693d', '#7c7746', '#4f5230', '#958a5c'][(rnd() * 4) | 0], 0.8 + rnd() * 0.35);
+        g.lineWidth = 1 + rnd() * 1.6;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l);
+        g.stroke();
+      }
+    },
+  ],
   greybronze: [
     1,
     1,
