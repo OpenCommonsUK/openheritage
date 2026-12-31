@@ -63,7 +63,7 @@ export function listSources(bar) {
   <p>The list of places is released under the ${terms('ODbL-1.0')}. If you use it, credit “© OpenHeritage contributors” with a link to this page.</p>
   <p>${OPEN_CODE}</p>
   <p>A place with a 3D model has a page of its own for the model's sources and photos. It is under “All credits” on the place's map.</p>
-  <p>Photos and videos of other places have their credits under them, on each place's page. The videos had sound, which we removed. Each keeps its own licence and is not part of the ODbL data.</p>
+  <p>Photos and videos of other places have their credits under them, on each place's page. Sound is removed from videos. Each keeps its own licence and is not part of the ODbL data.</p>
   <p>The organisations' icons are their own logos. They belong to them and are not part of the ODbL data.</p>
   <p>To download the data and see how to use it, go to ${link('/data', 'Data')}.</p>
   <h2>Sources</h2>
