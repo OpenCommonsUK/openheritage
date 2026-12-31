@@ -8,6 +8,9 @@ no branch has. The workflow "Photographs for agents" adds the lines to the table
 
 What is in such a commit was never in a pull request. So lines are only taken for pictures that are there, of places that we
 have, with a licence that we can use.
+
+Some places also have one photograph from straight above, at files.openheritage.uk/place/<place>/aerial.tif. data/aerial.csv lists
+those, so they need no commit: `send_aerial` puts each at its address.
 """
 
 import base64
@@ -27,7 +30,7 @@ from .downloads import SITE
 from .list_photos import LARGEST, PACKED, send_count
 from .list_photos import PHOTOS as SHOWN
 from .photos import COLUMNS, FILES, spdx
-from .place import ROOT, place_list, rows
+from .place import AERIAL, ROOT, place_list, rows
 from .shapes import Problem
 
 TABLE = "photos.csv"
@@ -67,6 +70,29 @@ def send(packed):
     return aside({TABLE: packed[TABLE]}, MESSAGE)[0]
 
 
+def send_aerial(folder):
+    """Put <folder>/<place>.tif at its public address, for each line of data/aerial.csv. Returns how many."""
+    listed = [(f"/place/{row['place']}/aerial.tif", folder / f"{row['place']}.tif", row) for row in rows(AERIAL)]
+    for _, path, row in listed:
+        if not path.exists():
+            raise Problem(f"There is no {path}")
+        side = _pixels_across(path)
+        if side != round(int(row["across"]) / float(row["resolution"])):
+            raise Problem(f"{path} is {side} pixels across, which isn't what data/aerial.csv says")
+    sign = _signer()
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda one: _put(one[0], one[1].read_bytes(), sign, "image/tiff"), listed))
+    return len(listed)
+
+
+def _pixels_across(path):
+    from PIL import Image
+
+    Image.MAX_IMAGE_PIXELS = None  # they are ours, and the largest is more than it allows
+    with Image.open(path) as picture:
+        return picture.width
+
+
 def _signer():
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -85,11 +111,11 @@ def _signer():
     return sign
 
 
-def _put(path, picture, sign):
+def _put(path, picture, sign, kind="image/webp"):
     for wait in (2, 10, 30, None):
-        headers = {"Authorization": sign(path, picture), "User-Agent": "openheritage-pipeline", "Content-Type": "image/webp"}
+        headers = {"Authorization": sign(path, picture), "User-Agent": "openheritage-pipeline", "Content-Type": kind}
         try:
-            with urllib.request.urlopen(urllib.request.Request(SITE + path, picture, headers, method="PUT"), timeout=60):
+            with urllib.request.urlopen(urllib.request.Request(SITE + path, picture, headers, method="PUT"), timeout=300):
                 return
         except urllib.error.HTTPError as error:
             if wait is None or error.code < 500 and error.code != 429:

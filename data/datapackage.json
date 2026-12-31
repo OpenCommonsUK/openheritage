@@ -16,6 +16,15 @@
       "credit": "Created by National Trust, SMU, GIS Product Team - 2024",
       "accessed": "2026-12"
     },
+    {
+      "name": "environment-agency-vertical-aerial-photography",
+      "title": "Vertical Aerial Photography",
+      "used_for": "Photographs from straight above, for whoever draws a place in England",
+      "license": "OGL-UK-3.0",
+      "path": "https://www.data.gov.uk/dataset/vertical-aerial-photography",
+      "credit": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "accessed": "2026-12"
+    },
     {"name": "historic-england-list", "used_for": "Locations, list numbers and official boundaries in England", "accessed": "2026-12"},
     {
       "name": "historic-environment-scotland-list",
@@ -154,6 +163,37 @@
           {"name": "commit", "type": "string", "description": "The commit on GitHub that it was left in for publishing"}
         ],
         "primaryKey": ["place", "id"]
+      }
+    },
+    {
+      "name": "aerial",
+      "path": "aerial.csv",
+      "title": "Photographs from straight above that files.openheritage.uk has, at /place/<place>/aerial.tif",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {"name": "place", "type": "string", "description": "The place's id in places.geojson", "constraints": {"required": true}},
+          {"name": "from", "type": "date", "description": "The day it was taken, or the first if it took several", "constraints": {"required": true}},
+          {"name": "to", "type": "date", "description": "The last day, if it took several"},
+          {"name": "resolution", "type": "number", "description": "Metres to a pixel", "constraints": {"required": true}},
+          {
+            "name": "west",
+            "type": "integer",
+            "description": "Its western edge, in metres on the British National Grid (EPSG:27700)",
+            "constraints": {"required": true}
+          },
+          {"name": "south", "type": "integer", "description": "Its southern edge, in metres on the same grid", "constraints": {"required": true}},
+          {"name": "across", "type": "integer", "description": "The length of each side, in metres", "constraints": {"required": true}},
+          {
+            "name": "empty",
+            "type": "integer",
+            "description": "How much of it is black because the flight stopped there, in percent, if it is 1 or more"
+          },
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "credit", "type": "string", "description": "The credit that it needs", "constraints": {"required": true}}
+        ],
+        "primaryKey": ["place"]
       }
     }
   ]

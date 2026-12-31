@@ -5,10 +5,28 @@ The Environment Agency has photographed parts of England from straight above, sh
 They are best for the plan of a ruin, the shape of a roof, and where walls, paths, beds and trees stand. They show nothing of a wall's face, so you still need photographs from the ground.
 
 - **Licence**: [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Credit: "© Environment Agency copyright and/or database right 2022. All rights reserved."
-- **How many places**: on 31 December 2026, 339 of our 1,756 places in England were inside a flight made in ordinary light, and 267 of those at 25 cm to a pixel or finer. Only 114 had one that fine from 2015 or later.
+- **How many places**: on 31 December 2026, 271 of our 1,756 places in England had one made in ordinary light, 203 of them at 25 cm to a pixel or finer. Only 66 had one that fine from 2015 or later.
 - **Look and download by hand**: [environment.data.gov.uk/survey](https://environment.data.gov.uk/survey). No account is needed.
 
-## See whether there is one
+## Take ours first
+
+We have a copy of one for each place in [data/aerial.csv](../data/aerial.csv), in a format that ordinary programs can read. If your place is there, this is all you need:
+
+```sh
+curl -fo above.tif https://files.openheritage.uk/place/whitby-abbey/aerial.tif
+```
+
+It is a [GeoTIFF](https://www.ogc.org/standards/geotiff/), so mapping programs put it in the right spot, and most others open it as a picture. North is up. The table says when it was taken, how many metres a pixel is, and where its south-west corner is on the British National Grid. It is a square with the place's pin in the middle, 400 metres across or more. Most are clear. Some are hazy, in deep winter shadow or black where the flight stopped, and `empty` says how much is black.
+
+To see part of it as sharp as it is, cut that out by its pixels, as left, top, right and bottom:
+
+```sh
+python3 -c 'from PIL import Image; Image.open("above.tif").crop((1500, 1500, 3000, 3000)).save("above.jpg")'
+```
+
+The rest of this page is for a place that isn't in the table, or for another year, a wider piece or the infrared layer.
+
+## See whether there is another
 
 Ask the Agency's index about a spot, in metres on the British National Grid. This is Whitby Abbey:
 
@@ -23,6 +41,7 @@ Each line is a flight: its date, its kind, metres to a pixel and the file. If th
 - `RGB` and `RGBN` are ordinary colour, and the ones to use. `RGBN` has infrared as a fourth layer.
 - `IR` in front means that it was flown in a flood, often in poor light. Leave `NIR` and `NightTime`.
 - Take the finest one, unless something there has changed since. Many are from 2006 to 2014.
+- A line is no promise. Some flights stop inside the square that the index gives, so the place itself can be black. That was so for about one in five of ours. Some files are coarser than the index says, and `ecwread`, below, gives their real size. It can't open a few from 2020 and later, which are in a newer kind of ECW.
 
 ## Download it
 
@@ -34,11 +53,11 @@ curl -s https://environment.data.gov.uk/tiles/collections/survey/search -H "Cont
   python3 -c 'import json, sys; [print(t["uri"]) for t in json.load(sys.stdin)["results"] if "vertical" in t["label"]]'
 ```
 
-A zip is often 100 to 600 MB, and a few addresses on the list don't work. Keep it in `build/`, which Git leaves out, and unpack only the file that the index named.
+A zip is often 100 to 600 MB, and it is sometimes sent with files missing or not at all. If the file you want isn't in it, wait a minute and ask again. Keep it in `build/`, which Git leaves out, and unpack only the file that the index named.
 
 ## Open it
 
-The files are ECW, a closed format that most programs can't read, ours among them. If `gdalinfo --formats | grep ECW` finds something, `gdal_translate` can cut out the piece you want.
+The Agency's files are ECW, a closed format that most programs can't read, ours among them. If `gdalinfo --formats | grep ECW` finds something, `gdal_translate` can cut out the piece you want.
 
 If not, an old library whose source is public can be built on Linux in about a minute. **If you are an agent, ask the person you work for first**, and leave these photographs out if they or your tools say no. The library has its own licence, in the `License.txt` that comes with it, so don't add it to this repository.
 
@@ -82,6 +101,8 @@ int main(int count, char **given) {
     if (n > north) n = north;
     int across = (e - w) / size + 0.5, down = (n - s) / size + 0.5;
     int left = (w - west) / size + 0.5, top = (north - n) / size + 0.5;
+    if (left + across > file->nSizeX) across = file->nSizeX - left;
+    if (top + down > file->nSizeY) down = file->nSizeY - top;
     if (e <= w || n <= s || across < 1 || down < 1 || file->nBands < 3) return fprintf(stderr, "nothing there\n"), 1;
     if (NCScbmSetFileView(view, 3, bands, left, top, left + across - 1, top + down - 1, across, down)) return 1;
     unsigned char *row = malloc(across * 3);
