@@ -8,7 +8,7 @@ import shutil
 import pytest
 
 from pipeline import schema
-from pipeline.check import Report, check_place, check_place_links
+from pipeline.check import Report, check_place, check_place_links, check_place_names
 from pipeline.downloads import _building
 from pipeline.page import make_page
 from pipeline.place import PLACES, Place, full_source, place_list
@@ -203,6 +203,15 @@ def test_good_links_between_places_pass():
     features = [place("lighthouse", part_of="lundy"), place("lundy", old_ids=["lundy-island"])]
     check_place_links(features, {"lighthouse", "lundy"}, report)
     assert report.problems == []
+
+
+def test_a_place_with_a_name_in_another_language_has_the_tag():
+    names = {"cy": ["Castell y Waun"]}
+    report = Report()
+    check_place_names([place("a", other_names=names, tags=["castle", "non-english name"]), place("b")], report)
+    assert report.problems == []
+    check_place_names([place("c", other_names=names, tags=["castle"]), place("d", other_names=names)], report)
+    assert [problem.count("needs the tag 'non-english name'") for problem in report.problems] == [1, 1]
 
 
 @pytest.mark.parametrize(
