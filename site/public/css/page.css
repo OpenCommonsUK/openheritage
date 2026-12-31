@@ -1340,7 +1340,7 @@ footer {
   min-width: 0;
   margin: 0;
 }
-.gallery figure > a {
+.gallery figure > a:first-child {
   position: relative;
   flex: 1;
   aspect-ratio: 4 / 3;
@@ -1349,7 +1349,7 @@ footer {
 .gallery figure:first-child {
   grid-row: span 2;
 }
-.gallery figure:first-child > a {
+.gallery figure:first-child > a:first-child {
   aspect-ratio: auto;
 }
 .gallery img {
@@ -1376,6 +1376,25 @@ footer {
 .gallery figcaption a {
   color: inherit;
 }
+/* On the last photo, when there are more on a page of their own. Its margins and height come to nothing, so the photo keeps its size. */
+.gallery .all-photos {
+  z-index: 1;
+  align-self: flex-end;
+  height: 2.25rem;
+  margin: -2.75rem 0.5rem 0.5rem;
+  padding: 0 0.75rem;
+  border-radius: 6px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 2.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gallery .all-photos:hover {
+  color: var(--color-link);
+}
 /* Fewer than five */
 .of-1 {
   grid-template-columns: 1fr;
@@ -1391,14 +1410,14 @@ footer {
 .of-2 figure:first-child {
   grid-row: auto;
 }
-.of-1 figure:first-child > a,
-.of-2 figure:first-child > a {
+.of-1 figure:first-child > a:first-child,
+.of-2 figure:first-child > a:first-child {
   aspect-ratio: 4 / 3;
 }
 .of-4 figure:last-child {
   grid-column: 2 / -1;
 }
-.of-4 figure:last-child > a {
+.of-4 figure:last-child > a:first-child {
   aspect-ratio: 8 / 3;
 }
 /* More than five, all the same size but the first */
@@ -1415,7 +1434,7 @@ footer {
   .gallery figure:first-child {
     grid-column: 1 / -1;
   }
-  .gallery figure:first-child > a {
+  .gallery figure:first-child > a:first-child {
     aspect-ratio: 4 / 3;
   }
   .of-4 figure:last-child {
