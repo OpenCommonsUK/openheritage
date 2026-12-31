@@ -116,7 +116,7 @@ We found no open laser survey of any of them, or of Alderney and Sark.
 
 - **[Coastal monitoring programmes](https://coastalmonitoring.org/cco/)**: the coast of England and parts of Wales, flown again and again since 2004. Open Government Licence, with the credit in each file's details. Needs a free account.
 - **[Tellus South West](https://doi.org/10.5285/e2a742df-3772-481a-97d6-0de5133f4812)**: Cornwall and Devon west of Exmouth, flown in summer 2013, every metre. Open Government Licence. Needs a free account.
-- **[Archaeology Data Service](https://archaeologydataservice.ac.uk)**: single surveys, such as the New Forest, the Forest of Dean and Warton Crag. Each has its own terms, which we haven't checked, so read them first.
+- **[Archaeology Data Service](https://archaeologydataservice.ac.uk)**: single surveys, such as the New Forest, the Forest of Dean and Warton Crag. Each has its own licence, and many can't be used: [how to tell](sources.md#archaeologists-records).
 
 ## Before you use one that isn't here
 
