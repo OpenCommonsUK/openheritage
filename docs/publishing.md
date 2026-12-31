@@ -20,7 +20,7 @@ A map that somebody already has open could still mix the two until they reload i
 | A change to | Builds again |
 | --- | --- |
 | A place's files, its line in `data/places.geojson` or its part of `data/history.json` | That place |
-| Its gardens, rocks, walks, area, settings or measured buildings, or the shape or position of a building | Its ground and trees too |
+| Its gardens, rocks, walks, area, settings, list of trees or measured buildings, or the shape or position of a building | Its ground and trees too |
 | Which photographs it has | Its photographs too |
 | A shared material, part or plant | The places whose files, or the code that draws, have its name in them, and those where the plant grows. A new one affects none |
 | The shape library, or the code that `build` uses | The models of **every place** |

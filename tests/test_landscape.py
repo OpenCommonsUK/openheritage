@@ -302,6 +302,14 @@ def test_a_listed_tree_gets_its_plant_and_two_never_share_one():
     assert known.tolist() == [0, 2, 0, 2] and found == 2
 
 
+def test_a_tree_with_a_recorded_kind_is_told_from_one_that_is_only_broadleaved():
+    from pipeline.landscape.trees import GUESSED, RECORDED, UNKNOWN, _named
+
+    number = {"broadleaf": 0, "conifer": 1, "oak": 2}
+    kind, known = np.array([2, 0, 1, 2, 0]), np.array([RECORDED, RECORDED, RECORDED, GUESSED, UNKNOWN])
+    assert _named(kind, known, number).tolist() == [True, False, False, False, False]
+
+
 def test_names_that_are_not_written_as_ours_are_known():
     from pipeline.landscape.trees import _latin, _plant_of
 
