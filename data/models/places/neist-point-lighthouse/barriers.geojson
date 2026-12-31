@@ -112,8 +112,11 @@
     },
     {
       "type": "Feature",
-      "geometry": {"type": "LineString", "coordinates": [[-6.7828977, 57.422997], [-6.7829494, 57.42298329], [-6.78300039, 57.42293709]]},
-      "properties": {"osm": "w360390126", "barrier": "wall", "height": 1.4, "ele": [1.38, 1.29], "source:height": "assumed", "material": "stone", "width": 0.4}
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-6.7828977, 57.422997], [-6.7829494, 57.42298329], [-6.78297489, 57.42296019], [-6.78300039, 57.42293709]]
+      },
+      "properties": {"osm": "w360390126", "barrier": "wall", "height": 1.4, "ele": [1.4, 1.4, 1.67], "source:height": "assumed", "material": "stone", "width": 0.4}
     }
   ]
 }
