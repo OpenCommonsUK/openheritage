@@ -21,6 +21,7 @@ The line along the bottom of the map credits OpenStreetMap and every source with
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Outlines, names, ids, paths | Everywhere | ODbL-1.0 |
 | [National LIDAR Programme](https://environment.data.gov.uk/survey) | Heights and the shape of the ground | England | OGL-UK-3.0 |
 | [Environment Agency's photographs from the air](https://environment.data.gov.uk/survey) | Plans of ruins, roofs, paths and gardens from straight above: [how to use them](aerial-photos.md) | Parts of England | OGL-UK-3.0 |
+| [Sentinel-2 satellites](https://files.openheritage.uk/sources/sentinel-2/index.json) | Woods, fields, water and colours in each season, but not buildings. We keep a copy: [how to use it](satellite.md) | Everywhere | Copernicus terms, `LicenseRef-Copernicus` |
 | [DataMapWales LiDAR](https://datamap.gov.wales) | Heights and the shape of the ground | Wales | OGL-UK-3.0 |
 | [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot) | Heights and the shape of the ground | Parts of Scotland | OGL-UK-3.0 for most. Some of those flown for Historic Environment Scotland, and the points of phase 2, forbid commercial use: [which ones](laser-surveys.md#scotland) |
 | [OSNI river surveys](https://www.data.gov.uk/search?q=osni+lidar) | Heights and the shape of the ground | Along rivers in Northern Ireland | OGL-UK-3.0 |
