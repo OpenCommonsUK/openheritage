@@ -20,6 +20,8 @@ that, but a new version is never answered with an old copy. `latest.json` is wri
     things.json                   every building, garden and walk with an address of its own, for the search. things.py makes it
     share.json                    the pictures for links that are shared, which are place/<slug>/share.jpg and
                                   place/<slug>/share/<thing>.jpg. share.py makes them
+    place/<slug>/page.json        what the lists say about one place, for its page. place_files.py makes them
+    place-files.json              the version of each of those
     renamed.json                  the ids that places used to have, and what they are now
     schema/<name>.json            what each published file can hold, which it links to
     schema/repository/<name>.json what the files in git can hold, which the others use
@@ -39,11 +41,11 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import changed, contributors, history, list_photos, list_videos, share, things
+from . import changed, contributors, history, list_photos, list_videos, place_files, share, things
 from .build import BUILD, build
 from .check import check
 from .downloads import SITE, every_organisation, every_place, every_plant, renamed, write_plants, write_walks
-from .place import PLACES, Place, places
+from .place import PLACES, Place, place_list, places
 from .schema import SCHEMAS
 from .shapes import Problem
 from .side_by_side import side_by_side
@@ -122,6 +124,10 @@ class Bucket:
         if name.endswith(SQUEEZED):
             extra["ContentEncoding"] = "gzip"
         self.client.put_object(Bucket=BUCKET, Key=name, Body=body, ContentType=kind, CacheControl=cache, **extra)
+
+
+    def delete(self, name):
+        self.client.delete_object(Bucket=BUCKET, Key=name)
 
 
 def squeezed(name, body):
@@ -299,17 +305,23 @@ def send_list(bucket):
     """Send the lists of places and organisations, with links to the places that have everything the map needs."""
     latest = _latest(bucket, places())
     shown = {slug for slug, kinds in latest.items() if {"model", *SLOW} <= set(kinds)}
-    bucket.write("places.geojson", every_place(shown), BRIEFLY)
-    bucket.write("organisations.json", every_organisation(), BRIEFLY)
+    place_files.forget(bucket, place_list())
+    lists = {"places.geojson": every_place(shown), "organisations.json": every_organisation()}
+    for name, body in lists.items():
+        bucket.write(name, body, BRIEFLY)
     bucket.write("plants.json", every_plant(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
     bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
     photos = _send_photos(bucket)
-    _send_videos(bucket)
+    videos = _send_videos(bucket)
     _send_contributors(bucket)
-    # Last, because the first time takes minutes
+    # After the rest, because the first time takes minutes
     if pictures := share.send(bucket, shown, photos, lambda name, body: bucket.write(name, body, HOUR)):
         bucket.write(share.NAME, _json(pictures), BRIEFLY)
+    pictures = pictures or bucket.read(share.NAME)[0] or {}
+    # Last, because these are made from what was sent just now
+    lists |= {list_photos.NAME: _json(photos), list_videos.NAME: _json(videos), share.NAME: _json(pictures)}
+    print(f"{place_files.send(bucket, lists, BRIEFLY)} files for the pages of places sent", flush=True)
 
 
 def _things(bucket, slug):
@@ -358,6 +370,7 @@ def _send_videos(bucket):
             listed.setdefault(slug, []).append(video)
     if listed != before:
         bucket.write(list_videos.NAME, _json(listed), BRIEFLY)
+    return listed
 
 
 def _send_contributors(bucket):

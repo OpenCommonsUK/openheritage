@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import worker from './index.js';
 import { versioned } from './files.js';
 import { forget, lists } from './list.js';
+import { placeFile } from './place-file.js';
 import { typesOf, withPlace } from './schema-org.js';
 import { smallMap } from './small-map.js';
 
@@ -1335,6 +1336,46 @@ test('a shared link has a picture', async () => {
     assert.match(text, /summary_large_image/);
   }
   assert.ok(existsSync(site('/img/share/openheritage.jpg')));
+});
+
+test('the pages of a place are the same from its own small file as from the lists', async () => {
+  const changed = structuredClone(listed);
+  const photo = { title: 'A castle', creator: 'Jo', license: 'CC0-1.0', url: 'https://p.example/', width: 960, height: 640 };
+  const [abbey, castle, mill] = changed['places.geojson'].features;
+  mill.properties.model_in = { place: 'a-place', name: 'Abbey', thing: 'the-barn' };
+  castle.properties.part_of = 'a-place';
+  abbey.geometry.coordinates = [-3, 53.02];
+  const published = {
+    ...changed,
+    'share.json': { 'a-place': { version: '1' }, 'a-place/the-barn': { version: '2', credit: 'Photo: Jo, CC0' }, 'c-place': { version: '3' } },
+    'photos.json': { 'b-place': [{ id: 'commons-1', ...photo }, { id: 'commons-2', ...photo }] },
+  };
+  const others = {
+    'place/a-place/latest.json': { ...all, history: 'history' },
+    'place/a-place/model/pages.json': page,
+    'place/a-place/model/page.json': { guide: [{ id: 'the-barn', name: 'The Barn', group: 'Barns' }], sources: [], photos: {} },
+    'place/a-place/history/history.json': changes,
+    'renamed.json': { 'old-place': 'a-place' },
+  };
+  const whole = await lists({ BUILDS: { get: async (key) => key in published ? { json: async () => structuredClone(published[key]) } : null } });
+  const small = Object.fromEntries(whole.places.map((p) => [`place/${p.id}/page.json`, JSON.parse(JSON.stringify(placeFile(whole, p)))]));
+  const paths = ['a-place', 'b-place', 'c-place', 'b-place.json', 'a-place/the-barn', 'a-place/walk/the-lake', 'a-place/sources', 'a-place/history'];
+  for (const path of paths) {
+    forget();
+    const before = await ask(`/place/${path}`, { ...published, ...others });
+    forget();
+    const after = await ask(`/place/${path}`, { ...small, ...others }); // with no lists at all
+    assert.equal(after.status, path === 'a-place/the-barn' ? 301 : 200, path);
+    assert.equal(after.status, before.status, path);
+    assert.equal(await after.text(), await before.text(), path);
+  }
+  forget();
+  // Files of another format, or none, leave it to the lists
+  const old = { ...small['place/b-place/page.json'], format: 0, place: null };
+  const text = await (await ask('/place/b-place', { ...published, ...others, 'place/b-place/page.json': old })).text();
+  assert.match(text, /<h1>Bryn Castle<\/h1>/);
+  const moved = await ask('/place/old-place', { ...published, ...others, ...small });
+  assert.equal(moved.headers.get('location'), '/place/a-place');
 });
 
 test('security.txt says where to report something, for the next year', async () => {

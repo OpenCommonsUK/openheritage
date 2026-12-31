@@ -12,6 +12,7 @@ import { addGrades } from '../public/js/guide.js';
 import { hasOwn, lists, within } from './list.js';
 import { openapi } from './openapi.js';
 import * as pages from './pages.js';
+import { listsOf } from './place-file.js';
 import { pagesSitemap, placeSitemap, sitemapIndex } from './sitemap.js';
 import { withPlace } from './schema-org.js';
 import { nearest } from './search.js';
@@ -88,32 +89,38 @@ async function respond(request, env) {
   const video = rest?.match(/^\/video\/([A-Za-z0-9-]+\.web[mp])$/)?.[1];
   if (video && !env.FILES) return stored(request, env, videoOf(slug, video).slice(1)); // as for the map's files, below
   if (!latest) {
-    const all = await lists(env);
-    const now = (await read(env, 'renamed.json'))?.[slug];
-    if (all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
-    if (rest === '/') return moved(url, `/place/${slug}`, 301);
+    const all = await listsOf(env, slug);
     const place = all?.byId.get(slug); // it has no model yet, so all there is to show is what the list says
+    const now = !place && (await read(env, 'renamed.json'))?.[slug];
+    if (now && all?.byId.has(now)) return moved(url, `/place/${now}${rest || ''}`, 301);
+    if (rest === '/') return moved(url, `/place/${slug}`, 301);
     if (!place || (rest && rest !== '.json')) return missing(env, url);
     if (rest) return json(data.facts(all, place));
     const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
     const there = home && (await current(env, home));
-    return (there && (await page(request, env, home, there, thing, place))) || words(pages.facts(all, await bar(), place, await thumbnails(env, url, all, nearest(all, place))));
+    if (there) {
+      const both = await listsOf(env, slug, home);
+      const answer = await page(request, env, both, home, there, thing, both?.byId.get(slug) || place);
+      if (answer) return answer;
+    }
+    return words(pages.facts(all, await bar(), place, await thumbnails(env, url, all, nearest(all, place))));
   }
   if (rest?.endsWith('/')) return moved(url, url.pathname.replace(/\/+$/, ''), 301);
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
   if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
-  if (!rest) return page(request, env, slug, latest);
+  if (!rest) return page(request, env, await listsOf(env, slug), slug, latest);
   if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
   const name = rest.slice(1);
   if (name === 'history') {
     const changes = latest.history && (await read(env, `${latest.history}/history.json`));
     if (!changes) return missing(env, url);
-    const [links, all] = await Promise.all([bar(), lists(env)]);
+    const [links, all] = await Promise.all([bar(), listsOf(env, slug)]);
     return words(history(changes, links, shared(all, env.FILES, [slug, changes.place.name])));
   }
   if (/^(walk\/)?[a-z0-9-]+$/.test(name)) {
-    const place = (await lists(env))?.elsewhere.get(`${slug}/${name}`); // a place in the list, which has one address
-    return place ? moved(url, `/place/${place.id}`, 301) : page(request, env, slug, latest, name);
+    const all = await listsOf(env, slug);
+    const place = all?.elsewhere.get(`${slug}/${name}`); // a place in the list, which has one address
+    return place ? moved(url, `/place/${place.id}`, 301) : page(request, env, all, slug, latest, name);
   }
   if (Object.hasOwn(DATA, name)) return stored(request, env, `${latest[DATA[name]]}/${name}`, HOUR, schemaOf(name));
   // Every page has its data at the same address with .json after it.
@@ -266,9 +273,9 @@ async function read(env, key) {
 }
 
 // The map's page, with the name and description of the place, or of one thing or walk in it, already there for search engines and
-// link previews. The map opens whatever is in the address. `own` is the place in the list that the thing is, if it is one, whose page this
-// is then. Returns nothing if that isn't in the model that is published.
-async function page(request, env, slug, latest, id, own) {
+// link previews. The map opens whatever is in the address. `all` is what the lists say, or at least what they say of this place. `own` is the
+// place in the list that the thing is, if it is one, whose page this is then. Returns nothing if that isn't in the model that is published.
+async function page(request, env, all, slug, latest, id, own) {
   const built = (name) => read(env, `${latest.model}/${name}`);
   // A place that was published before there was a pages.json only has its own page.
   const {
@@ -288,7 +295,6 @@ async function page(request, env, slug, latest, id, own) {
   const [longitude, latitude] = own?.at || [];
   const geo = own ? { latitude, longitude } : place.schema_org?.['@graph']?.find((one) => one['@id'] === `${home}#place`)?.geo;
   const meta = (attribute, key, content) => `<meta ${attribute}="${key}" content="${escaped(content)}" />`;
-  const all = await lists(env);
   const inList = own || (!thing && all?.byId.get(slug)); // the place in the list that the page is about, if it is about one
   const said = own ? asPlace(thing.schema_org, `${home}/${id}`, url, own) : (thing || place).schema_org;
   const drawing = inList && all.shared[inList.id];

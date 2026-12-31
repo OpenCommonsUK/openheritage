@@ -10,6 +10,12 @@ on:
       - pipeline/**
       - schemas/**
       - site/public/img/places/** # the pictures for shared links are made from them
+      - site/public/js/guide.js # this and those below make the small file of each place
+      - site/public/js/tags.js
+      - site/worker/list.js
+      - site/worker/place-file.js
+      - site/worker/place-files.mjs
+      - site/worker/search.js
       - requirements*.txt
       - .github/workflows/publish.yml
       - .github/workflows/landscape.yml
