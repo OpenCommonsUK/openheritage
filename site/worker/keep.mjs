@@ -87,10 +87,6 @@ if (process.env.WORKERS_CI && import.meta.url === pathToFileURL(process.argv[1])
   for (const folder of ['css', 'js', 'lib'])
     for (const name of readdirSync(at(`site/public/${folder}`)))
       if (name.split('.').pop() in TYPES) files[`${folder}/${name}`] = readFileSync(at(`site/public/${folder}/${name}`));
-  try {
-    await keep(r2(account, process.env.CLOUDFLARE_API_TOKEN), VERSION, files);
-  } catch (error) {
-    // The site can go live without its copy, because site/public/reload.js still covers for one that is missing.
-    console.warn(`This version's scripts and styles were not kept. ${error.message}`);
-  }
+  // If this fails, so does the deploy. The site then stays as it was, and the next merge tries again.
+  await keep(r2(account, process.env.CLOUDFLARE_API_TOKEN), VERSION, files);
 }
