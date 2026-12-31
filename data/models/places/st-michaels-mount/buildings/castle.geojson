@@ -10,7 +10,7 @@
     "building": "yes",
     "historic": "castle",
     "ele": 57,
-    "how": "The masses, roofs and heights are from the laser survey. Windows, parapets and chimneys are drawn by eye from photographs: [the whole castle from the air](commons-95984985), [the entrance front](commons-109344348) and [the south-east wing](commons-103076676). Window positions are approximate.",
+    "how": "The masses, roofs and heights are from the laser survey. Windows, parapets and chimneys are drawn by eye from photographs: [the whole castle from the air](commons-95984985), [the entrance front](commons-109344348) and [the south-east wing](commons-103076676), and [the north-west wing](commons-55104035) from [below](commons-172541157). The terrace court follows [a view across it](commons-130378336), and the church door [the north terrace](commons-202902297). Window positions are approximate.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -22,7 +22,7 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "Window numbers and positions are approximate, and are a guess where walls are hidden, as round the north-west service wing and inside the courts. The stair beside the service wing and the carving on the chapel gable are a guess."
+        "note": "Window numbers and positions are approximate, and are a guess where walls are hidden, as inside the courts. The stair beside the service wing and the carving on the chapel gable are a guess."
       },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
@@ -45,7 +45,12 @@
       "commons-53512438",
       "commons-47687692",
       "commons-114562096",
-      "commons-77163627"
+      "commons-77163627",
+      "commons-55104035",
+      "commons-172541157",
+      "commons-55104085",
+      "commons-130378336",
+      "commons-202902297"
     ],
     "view": {"center": [-5.47805, 50.11635], "zoom": 19, "pitch": 66, "bearing": -40},
     "listing": ["NHLE 1143795", "NHLE 1310728"],

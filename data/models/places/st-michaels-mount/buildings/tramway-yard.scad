@@ -31,9 +31,12 @@ translate([0, 0, -3.8]) {
     }
   }
   openings() {
-    material("granite-rubble") box([-0.9, -6.8, 2.8], [2.2, -6, 7.5]);
-    stand([2.2, -6], [-0.9, -6]) translate([1.45, 0, G]) opening("flat", 1.7, 2.1, depth = 0.6, fill = "shadow", sides = "sooty-stone");
+    material("granite-rubble") box([-0.9, -7.6, 2.8], [2.2, -6, 7.5]);
+    stand([2.2, -6], [-0.9, -6]) translate([1.45, 0, G]) opening("flat", 1.7, 2.1, depth = 1.45, fill = "shadow", sides = "sooty-stone");
   }
+  // the stone over the tunnel's mouth, and its green gate standing open against the house (commons-59479380)
+  material("granite") box([-0.4, -6.08, G + 2.08], [1.95, -5.9, G + 2.42]);
+  translate([1.62, -5.95, G]) rotate(78) material("dark-green-paint") { for (i = [0 : 9]) box([i * 0.16, 0, 0.06], [i * 0.16 + 0.11, 0.03, 1.95]); for (z = [0.3, 1.6]) box([0, 0.03, z], [1.56, 0.08, z + 0.1]); }
   // the black pipe along the wall on the west side
   for (i = [0 : 4]) let (a = [[-0.55, -6], [-1.5, -1], [-2.4, 3], [-3.1, 7], [-4.6, 13]], z = 5.4 - i * 0.12) if (i < 4) material("black-iron") bar([a[i][0] + 0.3, a[i][1], z], [a[i + 1][0] + 0.3, a[i + 1][1], z - 0.12], 0.3);
 }

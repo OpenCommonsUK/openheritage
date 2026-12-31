@@ -6,7 +6,7 @@
   "properties": {
     "name": "Gun battery",
     "ele": 50.0,
-    "how": "The walls' lines and heights are from the [laser survey](environment-agency-lidar). The guns, stones and flagpole follow [the battery from the castle](commons-196471609) and [a gun close up](commons-53512424), and the upper battery [its cobbles and blocks](commons-44444931) and [the view down on it](commons-102975556).",
+    "how": "The walls' lines and heights are from the [laser survey](environment-agency-lidar). The guns, stones and flagpole follow [the battery from the castle](commons-196471609) and [a gun close up](commons-53512424), and the upper battery [its cobbles and blocks](commons-44444931) and [the view down on it](commons-102975556). The southern battery and the pillar follow [the view from the castle roof](commons-113968275) and [the pillar close up](commons-113968328).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
@@ -18,12 +18,12 @@
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "The number of guns and gaps is as near as the photographs show. The line of the upper battery is judged from a low ridge in the survey and may be a few metres out. The smaller platform's floor and wall are a guess."
+        "note": "The number of guns and gaps is as near as the photographs show. The line of the upper battery is judged from a low ridge in the survey and may be a few metres out."
       }
     },
     "listing": ["NHLE 1310674", "NHLE 1143756"],
     "group": "Buildings",
-    "description": "Small cannons on wooden carriages look out over Mount's Bay through gaps in low granite walls west of the castle, one battery close under the castle and another further out beside a flagpole. A smaller walled platform lies to the south.",
+    "description": "Small cannons on wooden carriages look out over Mount's Bay through gaps in low granite walls west of the castle. One battery is close under the castle, another further out beside a flagpole, and a third to the south below an old stone pillar.",
     "photos": [
       "commons-196471609",
       "commons-53512417",
@@ -32,7 +32,11 @@
       "commons-53512424",
       "commons-130378198",
       "commons-44444931",
-      "commons-102975556"
+      "commons-102975556",
+      "commons-113968275",
+      "commons-113968328",
+      "commons-172541259",
+      "commons-113963600"
     ],
     "view": {"center": [-5.478883, 50.116611], "zoom": 19.1, "pitch": 45, "bearing": 200}
   },
@@ -48,7 +52,8 @@
           "outline": {"basis": "photographs", "sources": ["wikimedia-commons", "environment-agency-lidar"], "note": "Where exactly its walls run is judged."}
         }
       },
-      {"id": "west", "name": "West platform", "evidence": {"details": {"basis": "guess"}}}
+      {"id": "west", "name": "South-west battery"},
+      {"id": "pillar", "name": "Stone pillar"}
     ]
   }
 }

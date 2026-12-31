@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "graveyard-stones",
+  "geometry": {"type": "Point", "coordinates": [-5.47667921, 50.11825174]},
+  "properties": {
+    "name": "Graveyard",
+    "ele": 5.0,
+    "osm": "w1118676650",
+    "group": "Buildings",
+    "description": "The islanders' own graveyard, behind a covered gateway near the harbour. Granite crosses, headstones and kerbed graves stand in the grass under the trees.",
+    "how": "The edge of the graveyard is from OpenStreetMap and its ground from the [laser survey](environment-agency-lidar). The kinds of stone follow [photographs](commons-113923202) [taken](commons-14119133) [inside it](commons-53512531). Where each one stands is made up.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {"basis": "guess", "note": "How many stones there are, and where."},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The ground is measured. The stones' heights are judged from photographs."
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The kinds of stone, without what is written on them."}
+    },
+    "photos": ["commons-113923202", "commons-14119133", "commons-53512531"]
+  },
+  "model": {"file": "graveyard-stones.scad", "turn": 0}
+}

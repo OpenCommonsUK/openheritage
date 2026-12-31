@@ -70,12 +70,19 @@ part("upper") translate([0, 0, UPPER]) {
     polygon([at(151411.8, 29860), at(151422.6, 29860.8), at(151421, 29858.6), at(151416, 29857), at(151411.8, 29854.6)]);
 }
 
-// the small walled platform further south
-WEST = [at(151401.5, 29821.5), at(151396, 29819.6), at(151392, 29822), at(151393, 29828), at(151396, 29831.5)];
-part("west") {
-  for (i = [0:len(WEST)-2]) {
-    material("granite-rubble") hull() for (p = [WEST[i], WEST[i+1]]) translate([p[0], p[1], -3]) cylinder(r = 0.35, h = 6.85, $fn = 8);
-    material("granite") hull() for (p = [WEST[i], WEST[i+1]]) translate([p[0], p[1], 3.8]) cylinder(r = 0.42, h = 0.2 + 0.003 * i, $fn = 8);
+// The battery further south, with three guns to the south, four to the west and a plain wall to the north (commons-113968275)
+SW = at(151395.4, 29820.5);
+part("west") translate([0, 0, 2.6]) {
+  battery_wall(at(151392.6, 29831.2), SW, 4);
+  battery_wall(SW, at(151402.9, 29822.5), 3);
+  material("granite-courses") {
+    translate([SW[0] - 0.75, SW[1] - 0.65, -3]) cube([0.95, 0.95, 3 + TOP]);
+    hull() for (p = [at(151392.4, 29831.4), at(151396.7, 29831.7)]) translate([p[0], p[1], -3]) cylinder(r = 0.38, h = 3 + TOP - 0.1, $fn = 8);
   }
-  material("pebbles") translate([0, 0, -2]) linear_extrude(5.0) polygon(concat(WEST, [at(151400.5, 29828)]));
+  material("bare-earth") translate([0, 0, -2]) linear_extrude(2 + FLOOR) polygon([at(151392.8, 29831), SW, at(151402.7, 29822.8), at(151401, 29826), at(151398.5, 29828.5), at(151396.6, 29831.4)]);
+}
+// the old stone pillar on its base, on the rocks above that battery (commons-113968328, commons-172541259)
+part("pillar") translate([5.4, -22.4, 5]) {
+  material("granite") hull() { translate([-0.95, -0.8, -0.7]) cube([1.9, 1.6, 0.9]); translate([-0.8, -0.65, 0.2]) cube([1.6, 1.35, 0.2]); }
+  material("worn-grey-stone") rotate([1.5, 2, 18]) hull() { translate([-0.19, -0.17, 0.3]) cube([0.38, 0.34, 0.1]); translate([-0.15, -0.14, 1.95]) cube([0.31, 0.28, 0.08]); }
 }

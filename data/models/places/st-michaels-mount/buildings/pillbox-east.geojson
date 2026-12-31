@@ -11,15 +11,16 @@
     "group": "Buildings",
     "ele": 11.2,
     "description": "On the grass above the eastern shore. A small concrete gun post, one of three left from 1940 and 1941, when the island was fortified against invasion.",
-    "how": "The outline is from OpenStreetMap and the height from the [laser survey](environment-agency-lidar). The gun slits are a guess.",
+    "how": "The outline and height are read from the [laser survey](environment-agency-lidar). The entrance, the slits and the turf follow [the only close photograph of one](commons-144311962).",
     "evidence": {
-      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
-      "outline": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "details": {"basis": "guess", "note": "The gun slits, and the turf on the roof, which photographs show on one of the three."},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "Which walls have gun slits is a guess."},
       "start_date": {"basis": "recorded", "sources": ["wikipedia"]}
     },
-    "view": {"center": [-5.476531, 50.116403], "zoom": 20, "pitch": 60, "bearing": 130}
+    "view": {"center": [-5.476531, 50.116403], "zoom": 20, "pitch": 60, "bearing": 130},
+    "photos": ["commons-144311962"]
   },
   "model": {"file": "pillbox-east.scad", "turn": 0}
 }
