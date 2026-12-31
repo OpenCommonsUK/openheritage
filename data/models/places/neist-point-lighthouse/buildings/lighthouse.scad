@@ -17,7 +17,15 @@ module opening_at(x, y, angle, z = 1, door = false, w = 1.15, h = 1.8) {
       translate([side*(w/2+0.19),0,(i+0.4)*h/4]) cube([0.38,0.12,0.21], center=true);
     if (door) {
       material(Y) translate([-0.78,-0.05,0]) cube([1.56,0.1,2.65]);
+      // Ochre boarded door and three-light fanlight, commons-130282954.
       material("shadow") translate([-0.56,-0.09,0]) cube([1.12,0.08,2.4]);
+      material(Y) for (j=[0:5]) translate([-0.53+j*0.178,-0.15,0.12]) cube([0.171,0.06,1.86]);
+      material("window-glass") for (j=[0:2]) translate([-0.52+j*0.36,-0.14,2.02]) cube([0.32,0.05,0.32]);
+      material(B) {
+        translate([-0.15,-0.2,0.94]) cube([0.3,0.064,0.047]);
+        translate([-0.035,-0.2,0.8]) cube([0.07,0.05,0.14]);
+      }
+      material("weathered-stone") translate([-0.63,-0.34,0]) cube([1.26,0.34,0.12]);
     } else sash_window(w,h, panes=[2,2], ring=Y, ring_width=0.2, sill=Y);
   }
 }
@@ -128,6 +136,11 @@ translate([-1.65,-27,0]) {
     translate([0,1,3.15]) sphere(0.37);
     translate([0,1,3.15]) rotate([90,0,0]) cylinder(r1=0.37,r2=0.77,h=3.7);
     translate([0,-2.7,3.15]) rotate([90,0,0]) cylinder(r=0.85,h=0.18);
+  }
+  rotate(-46) material(B) {
+    for (y=[-2.67,-1.62,0.79]) translate([0,y,3.15]) rotate([90,0,0])
+      cylinder(h=0.075,r=y<-2 ? 0.87 : y<-1 ? 0.74 : 0.45);
+    for (a=[0:30:330]) translate([0.79*cos(a),-2.9,3.15+0.79*sin(a)]) rotate([90,0,0]) cylinder(h=0.043,r=0.036,$fn=6);
   }
   rotate(-46) material("shadow") translate([0,-2.89,3.15]) rotate([90,0,0]) cylinder(r=0.72,h=0.03);
 }

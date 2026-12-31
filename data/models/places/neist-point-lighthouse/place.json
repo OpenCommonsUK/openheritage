@@ -352,8 +352,6 @@
   "photos": {
     "left_out": [
       "commons-105789033",
-      "commons-114361276",
-      "commons-11897734",
       "commons-153824822",
       "commons-156021906",
       "commons-35819481",
@@ -368,11 +366,10 @@
       "commons-95792654",
       "commons-95792670",
       "commons-95804479",
-      "commons-95804480",
       "commons-95806267",
       "commons-9987648"
     ],
-    "most": 40
+    "most": 60
   },
   "guide": ["lighthouse", "headland", "car-park", "coastal-path", "landing-crane"],
   "jumps": "An t-Aigeach rises to 95 m above the shore in the Database of British and Irish Hills (10428). OpenStreetMap maps the cliff on both sides of the crest. The narrow ridge in commons-93558468 is smoothed away in the heights from space. Its profile between the summit and the sea is estimated.",

@@ -7,17 +7,18 @@
     "name": "Steps from the car park",
     "osm": "w35259499;w334724372;w334724367;w334724374",
     "ele": 75.63,
-    "how": "OpenStreetMap records the lines of the four flights, 28, 46 and 39 steps on the lower three, and handrails and ramps on the last two. The ten treads at the top, widths, material colours and railing design are estimates. The rises fit the coarse ground model and are approximate. The 28 steps are mapped as paving stones and the other flights as concrete.",
+    "how": "OpenStreetMap records the lines of the four flights, 28, 46 and 39 steps on the lower three, and handrails and ramps on the last two. The ten treads at the top, widths, material colours and railing design are estimates. The rises fit the coarse ground model and are approximate. The 28 steps are mapped as paving stones and the other flights as concrete. The [flight in the rock](commons-163495004) shows a narrow concrete ramp on the left looking uphill, with a rail to the right. A [second view](commons-105412866) shows two horizontal bars.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {"basis": "guess", "sources": ["openstreetmap"]},
       "heights": {"basis": "guess", "sources": ["os-terrain-50", "openstreetmap"]},
       "details": {
         "basis": "guess",
-        "sources": ["openstreetmap"],
-        "note": "The projecting edges of the treads, ramp widths, post spacing and fittings are estimates."
+        "sources": ["openstreetmap", "wikimedia-commons"],
+        "note": "Rail fittings, lengths of the landings, the position of individual rocks and rise per step are estimates. The ground is too coarse to give the exact gradient."
       }
-    }
+    },
+    "photos": ["commons-163495004", "commons-105412866"]
   },
   "model": {"file": "approach-steps.scad", "turn": 0}
 }
