@@ -12,9 +12,9 @@
   "laser": {"survey": 2022, "low_tide": 2018, "flights": [2023, 2020]},
   "sentinel": {
     "spring": "S2C_30UUA_20260319_0_L2A",
-    "summer": "S2B_30UUA_20260605_0_L2A",
-    "autumn": "S2C_30UUA_20260915_0_L2A",
-    "winter": "S2B_30UUA_20260304_0_L2A"
+    "summer": "S2B_30UUA_20260406_0_L2A",
+    "autumn": "S2A_29UQR_20250922_0_L2A",
+    "winter": "S2A_29UQR_20230124_0_L2A"
   },
   "guide": [
     "castle",
