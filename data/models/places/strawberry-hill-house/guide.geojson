@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "garden",
+      "geometry": {"type": "Point", "coordinates": [-0.3340916, 51.4379721]},
+      "properties": {
+        "name": "The garden",
+        "group": "Gardens",
+        "osm": "w207444218",
+        "listing": ["NHLE 1000214"],
+        "label_height": 3,
+        "photos": ["commons-166704939", "commons-109082317", "commons-51689230", "commons-133831500"],
+        "how": "The ground and the height of each tree are from the [laser survey](environment-agency-lidar), and the colours from satellite pictures. The flower beds, the tubs of clipped bay and the cafe tables are not drawn. Photographs show [the lawn and the house](commons-166704939).",
+        "description": "Walpole wanted gloom inside his house, but a cheerful garden outside. He planted trees in loose groups round an open lawn, which once had a view of the Thames. Houses have hidden the river since.",
+        "evidence": {
+          "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+          "description": {"basis": "recorded", "sources": ["wikipedia", "architectural-history-site"], "note": "The view of the river and the houses that hide it."},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]}
+        },
+        "view": {"center": [-0.3342535, 51.4380146], "zoom": 17.9, "pitch": 60, "bearing": -35}
+      }
+    }
+  ]
+}
