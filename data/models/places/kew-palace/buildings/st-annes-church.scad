@@ -127,8 +127,8 @@ translate([TURRET[0], TURRET[1], 0]) {
   for (a = [0 : 90 : 270]) rotate(a) translate([0, -1.5, 18.35 - SEA]) {
     material("black-iron") slab(0.02, 0.05) circle(0.68, $fn = 28);
     material("gold-paint") { slab(0.02, 0.07) difference() { circle(0.66, $fn = 28); circle(0.6, $fn = 28); }
-      for (h = [0 : 30 : 330]) slab(0.02, 0.07) rotate(h) translate([-0.03, 0.42]) square([0.06, 0.15]);
-      slab(0.02, 0.08) { rotate(-50) translate([-0.03, 0]) square([0.06, 0.32]); rotate(60) translate([-0.02, 0]) square([0.04, 0.48]); } }
+      for (h = [0 : 30 : 330]) slab(0.02, 0.07) rotate(h) translate([-0.03, 0.42]) square([0.06, 0.15]); }
+    clock_hands() { material("gold-paint") clock_hand(0.32, 0.06, 0.06, out = 0.075); material("gold-paint") clock_hand(0.48, 0.04, 0.06, out = 0.1); }
   }
   translate([0, 0, 22.35 - SEA]) {
     material(COPPER) turned([[1.6, 0], [1.3, 0.14], [1.24, 0.7], [1.1, 1.3], [0.78, 1.85], [0.36, 2.25], [0.14, 2.45], [0.1, 2.7]], 20);
