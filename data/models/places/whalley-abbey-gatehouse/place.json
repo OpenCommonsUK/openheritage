@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [372900, 436200],
+  "extent": [372700, 436000, 373100, 436400],
+  "core": [372700, 436000, 373100, 436400],
+  "sun": {"azimuth": 160, "altitude": 42},
+  "materials": {"walls": "stone", "roof": "slate", "stone": "stained-rubble"},
+  "view": {"center": [-2.41305, 53.82122], "zoom": 18.5, "pitch": 64, "bearing": -34},
+  "laser": {"survey": 2022, "flights": [2018]},
+  "water": "w336295755",
+  "sentinel": {
+    "spring": "S2A_30UWE_20260430_1_L2A",
+    "summer": "S2C_30UWE_20250712_0_L2A",
+    "autumn": "S2A_30UWE_20231110_0_L2A",
+    "winter": "S2C_30UWE_20260128_0_L2A"
+  },
+  "photos": {
+    "left_out": [
+      "commons-104346184",
+      "commons-106437910",
+      "commons-106437955",
+      "commons-106438024",
+      "commons-107880251",
+      "commons-107880262",
+      "commons-107880437",
+      "commons-108293531",
+      "commons-112950386",
+      "commons-11602730",
+      "commons-11602737",
+      "commons-11602742",
+      "commons-11602749",
+      "commons-11602753",
+      "commons-11602781",
+      "commons-126732387",
+      "commons-131878960",
+      "commons-131879182",
+      "commons-131879189",
+      "commons-131879213",
+      "commons-131879236",
+      "commons-131879258",
+      "commons-131879278",
+      "commons-131879305",
+      "commons-131879339",
+      "commons-131879352",
+      "commons-131879631",
+      "commons-131883935",
+      "commons-131888120",
+      "commons-138930606",
+      "commons-138930782",
+      "commons-148491291",
+      "commons-157602469"
+    ]
+  },
+  "guide": ["gatehouse", "viaduct"],
+  "no_tree": [
+    [-2.412504, 53.820995], [-2.413373, 53.821262], [-2.412474, 53.820986], [-2.413723, 53.821378], [-2.41351, 53.821306], [-2.41287, 53.821084],
+    [-2.412337, 53.820951]
+  ]
+}
