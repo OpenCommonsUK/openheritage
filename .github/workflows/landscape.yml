@@ -97,6 +97,11 @@ jobs:
         with:
           path: build/tools
           key: tools-${{ hashFiles('pipeline/scad.py') }}
+      - uses: actions/cache/restore@v6 # shapes that were drawn in earlier runs, each kept by everything it was drawn from
+        with:
+          path: build/shapes
+          key: drawn-none # never saved, so it takes the newest
+          restore-keys: drawn-
       - run: pip install -r requirements-publish.txt
       - uses: actions/download-artifact@v8
         with:

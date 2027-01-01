@@ -18,7 +18,7 @@ from shapely import polygons
 from pipeline import preview, scad, start
 from pipeline.check import Report, check_place
 from pipeline.gltf import read_glb, write_glb
-from pipeline.outline import outline
+from pipeline.outline import outline, outlines
 from pipeline.place import PLACES, Library, Place
 from pipeline.scene import Scene
 from pipeline.shape_guide import OPENSCAD
@@ -414,6 +414,23 @@ def test_the_outline_is_the_shape_from_above(folder):
     assert found["type"] == "Polygon"
     rings = [np.array(place.grid.to_grid(np.array(ring))) for ring in found["coordinates"]]
     assert [polygons(ring).area for ring in rings] == pytest.approx([200, 40], abs=4)
+
+
+def test_every_outline_at_once_is_the_same_as_one_at_a_time():
+    one, all_of_them = Place(PLACES / "merkland-cross"), Place(PLACES / "merkland-cross")
+    outlines(all_of_them)
+    assert all_of_them.outlines
+    assert all_of_them.outlines == {name: outline(one, next(b for b in one.buildings if b.id == name)) for name in all_of_them.outlines}
+
+
+def test_a_mesh_of_triangles_is_read_as_one_with_other_faces_is():
+    """OFF files nearly always have only triangles with a colour, and those are read in a faster way."""
+    corners = "0 0 0\n1 0 0\n1 1 0\n0 1 0"
+    points, colours = scad._triangles(f"OFF 4 2 0\n{corners}\n3 0 1 2 1 0 77\n3 0 2 3 1 0 77\n")
+    others = scad._triangles(f"OFF\n4 1 0\n{corners}\n4 0 1 2 3 1 0 77\n")
+    np.testing.assert_array_equal(points, others[0])
+    np.testing.assert_array_equal(colours, others[1])
+    assert (scad._triangles(f"OFF 4 1 0\n{corners}\n3 0 1 2\n")[1] == scad.UNPAINTED).all()
 
 
 # OpenSCAD 2025.03.25 painted all of this wall with one of the two.

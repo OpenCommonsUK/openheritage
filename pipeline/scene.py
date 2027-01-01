@@ -90,19 +90,21 @@ class Scene:
             mesh.scan(*read_scan(building.shape))
             return
         if building.shape and building.shape.suffix == ".scad":
-            shapes = scad.draw(building.shape, self.place.library, building.parts, wanted, clocks=not turned_out)
-            faces, clocks = shapes.faces(self.place.library), shapes.clocks
-        else:
-            clocks = ()
-            faces = read_glb(building.shape, self.place.library.materials, building.parts, wanted)
-        for points, material, uv, *curve in faces:  # only a hand-made model can be a curve
+            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted, clocks=not turned_out)
+            points, uvs = drawn.points, drawn.uvs(self.place.library)
+            if turned_out:
+                points, uvs = points[:, ::-1], [None if uv is None else uv[::-1] for uv in uvs]
+            mesh.triangles(points, drawn.materials, uvs)
+            for number, clock in enumerate(drawn.clocks, 1):
+                self._clock(building.id, number, clock)
+            return
+        for points, material, uv, *curve in read_glb(building.shape, self.place.library.materials, building.parts, wanted):
+            # only a hand-made model can be a curve
             normals = curve[0] if curve else None
             if turned_out:
                 points, uv = points[::-1], None if uv is None else uv[::-1]
                 normals = None if normals is None else -normals[::-1]
             mesh.face(points, material, uv, normals)
-        for number, clock in enumerate(clocks, 1):
-            self._clock(building.id, number, clock)
 
     def _clock(self, name, number, clock):
         """Each hand of a clock is a feature of its own, which belongs to the building."""
