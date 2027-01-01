@@ -1,11 +1,12 @@
 // Castle of Mey. Metres east and north from 329000,973900 on the British grid.
 // OSM r3958084 spans 36.5 by 35 m with a court about 12 m wide.
+// South-east tower face estimated at 8.9 m from the south view, keeping its west corner by the porch.
 // South photograph commons-66780103 spans about 16 pixels per metre
 // across the castle at 660 px wide. Estimated ridge 15.1 m and tower 18.5 m.
 // West steps down towards the court as in commons-107805916 and 135699645.
 use <openheritage-1.scad>
 
-wall = "pink-stone";
+wall = "dark-stone";
 trim = "brown-sandstone";
 gold = "buff-sandstone";
 base = -2.2;
@@ -34,11 +35,11 @@ module stack(x,y,w,d,h,n) {
 
 // Hall and the two towers on opposite corners.
 house([5,-4.5],[27.8,4.4],11.95,15.1,wall,"slate",overhang=.12,base=base);
-keep(24,-10,33.5,-2.45,18.55,gold);
+keep(24,-10,32.9,-2.45,18.55,gold);
 keep(20.3,-6.8,24.3,-4.1,16.9);
 turret(24.6,-9.8,12.1,19.5,1.27,gold);
-turret(33.05,-9.72,14.4,20,.85,gold);
-turret(33.05,-2.85,14.4,19.9,.85,gold);
+turret(32.45,-9.72,14.4,20,.85,gold);
+turret(32.45,-2.85,14.4,19.9,.85,gold);
 keep(4,4.3,11.7,10.4,14.1);
 keep(3.1,10.3,9.6,15.8,10.5);
 for(y=[4.7,10]) turret(4.22,y,10.1,15.5);
@@ -47,7 +48,7 @@ turret(5.2,-4.34,10.2,15,.88);
 stack(5.55,0,1.18,2.88,16.85,3);
 stack(18.75,0,.92,1.4,18.35,2);
 stack(26,0,3.15,3.65,18.35,4);
-stack(28.6,-4.1,2.25,1.14,18.95,3);
+stack(28.3,-4.1,2.25,1.14,18.95,3);
 
 // Dining room and entrance hall.
 keep(-2.85,-4.5,5,2.8,8.52);
@@ -81,8 +82,8 @@ for(x=[9,12.4,17.4]) {
 }
 light(9,-4.5,.58,.87,1.53);
 light(9,-4.5,3.3,1,2.4);
-for(z=[1.6,4.52,8.05,11.46,14.95]) light(28.8,-10,z,1.02,z==4.52 ? 2.12 : 1.65);
-for(z=[2.5,10.64]) material("dark-timber") box([26.25,-10.045,z],[26.91,-9.98,z+.135]);
+for(z=[1.6,4.52,8.05,11.46,14.95]) light(28.5,-10,z,1.02,z==4.52 ? 2.12 : 1.65);
+for(z=[2.5,10.64]) material("dark-timber") box([26.1,-10.045,z],[26.76,-9.98,z+.135]);
 for(z=[9.58,13.55]) light(21.33,-6.8,z,.61,.94);
 for(x=[.52,2.75]) light(x,-4.5,.6,.87,1.39);
 for(x=[.53,1.63,2.73]) light(x,-4.5,3.38,.88,2.07);
@@ -144,5 +145,5 @@ for(x=[13.72,18.55]) {
     light(x,4.4,8.05,.92,1.72,180);
 }
 for(x=[5.62,6.96]) light(x,15.8,6.64,.85,1.67,180);
-for(p=[[24.6,-11.07,13.7],[33.05,-10.57,16.05],[5.2,-5.22,11.77]])
+for(p=[[24.6,-11.07,13.7],[32.45,-10.57,16.05],[5.2,-5.22,11.77]])
     translate(p) material("blackened-stone") box([-.092,-.03,0],[.092,.05,.79]);

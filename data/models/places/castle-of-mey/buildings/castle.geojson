@@ -16,7 +16,7 @@
       "outline": {
         "basis": "guess",
         "sources": ["openstreetmap", "caithness-inventory", "wikimedia-commons"],
-        "note": "The mapped footprint is simplified. The porch angles, tower junctions and depth of the rear wings are estimates."
+        "note": "The mapped footprint is simplified. The south-east tower is drawn 8.9 m wide by eye from the [south front](commons-66780103). The porch angles, tower junctions and depth of the rear wings are estimates."
       },
       "heights": {
         "basis": "guess",
