@@ -15,6 +15,12 @@ entablature = 21;
 court = 37;
 bow = 7.4;
 
+// The picture of balusters is stretched over the whole of a box, four to each, so a long row is cut into pieces.
+module balusters(x0,x1,y,z,d,h) {
+  n = round((x1-x0)/2);
+  for(i=[0:n-1]) material("balustrade") translate([x0+i*(x1-x0)/n,y,z]) cube([(x1-x0)/n-0.02,d,h]);
+}
+
 module block(m,x,y,z,w,d,h)
   material(m) translate([x-w/2,y,z]) cube([w,d,h]);
 
@@ -154,7 +160,7 @@ module east(w,n,project,centre=false) {
     balcony(w,0.76);
     block(white,0,0,22,w,0.42,1.08);
     block(edge,0,-0.1,24.1,w,0.38,0.22);
-    block("balustrade",0,-0.07,22.95,w,0.28,1.19);
+    balusters(-w/2,w/2,-0.07,22.95,0.28,1.19);
     for(i=[-3:3]) block(white,i*bay,-0.18,22.95,1.5,0.46,1.18);
   }
 }
@@ -247,7 +253,7 @@ for(s=[-1,1]) {
     sash(0,8.4,2,4.2,buff);
     block(buff,0,-1.3,17.1,7.5,1.5,0.8);
     block(edge,0,-1.5,17.8,7.9,1.7,0.35);
-    block("balustrade",0,-1.1,18.15,7.2,0.25,0.9);
+    balusters(-3.6,3.6,-1.1,18.15,0.25,0.9);
   }
   // Iron and glass shelter along the foot of the wall.
   for(i=[0:8]) let(x=s*10.4+s*i*2.95) {
@@ -302,7 +308,7 @@ translate([0,70.2,0]) rotate([0,0,180]) {
         sash(x,7.2,2.05,4,buff);
         sash(x,14,1.5,1.4,buff);
       }
-      for(z=[6,16.9]) block(buff,0,-0.48,z,19.4,0.58,0.48);
+      for(z=[6,16.9]) block("pale-golden-stone",0,-0.48,z,19.4,0.58,0.48);
     }
     for(x=[25,50.4]) translate([s*x,0,0]) {
       block(buff,0,-0.45,-1,7.2,8,19.5);
@@ -311,13 +317,13 @@ translate([0,70.2,0]) rotate([0,0,180]) {
         sash(0,1.58,1.8,3.15,buff);
         for(k=[-1,1]) block(buff,k*1.72,-0.26,0,0.45,0.46,6.12);
       }
-      for(k=[-3,-1.9,1.9,3]) shaft(k,-1.35,6.4,10.3,0.46,buff);
-      for(z=[6,16.6]) block(buff,0,-2.18,z,7.45,2.5,0.74);
+      for(k=[-3,-1.9,1.9,3]) shaft(k,-1.35,6.4,10.3,0.46,"caen-stone");
+      for(z=[6,16.6]) block("pale-golden-stone",0,-2.18,z,7.45,2.5,0.74);
     }
   }
   // Garden attic, carved frieze and the pair of cornices. The proportions
   // follow Commons 152362903, without the temporary event awning.
-  for(z=[6,16.4,20.5]) block(buff,0,-0.56,z,44,0.64,0.53);
+  for(z=[6,16.4,20.5]) block("pale-golden-stone",0,-0.56,z,44,0.64,0.53);
   for(z=[5.62,16.02,20.16]) block(edge,0,-0.33,z,44.2,0.58,0.19);
   for(s=[-1,1]) {
     for(x=[10,14.4,18.8]) {
@@ -335,7 +341,7 @@ translate([0,70.2,0]) rotate([0,0,180]) {
   // The dome stands behind a stone rail, Commons 152362903.
   for(z=[17.1,18.2]) material(buff) translate([0,0,z]) rotate_extrude(angle=180,start=180,$fn=40) translate([bow+0.1,0]) square([0.35,z>18?0.18:0.3]);
   for(i=[-15:15]) rotate([0,0,5.8*i]) block(buff,0,-bow-0.2,17.4,i%5==0?0.8:0.17,0.2,0.85);
-  for(z=[6,16.5]) material(buff) translate([0,0,z]) cylinder(r=bow+0.85,h=0.58,$fn=40);
+  for(z=[6,16.5]) material("pale-golden-stone") translate([0,0,z]) cylinder(r=bow+0.85,h=0.58,$fn=40);
   for(z=[5.76,15.92,16.27,17.08]) material(edge) translate([0,0,z]) cylinder(r=bow+0.55,h=0.19,$fn=40);
   for(z=[6.57,7.39]) material(buff) translate([0,0,z])
     rotate_extrude(angle=180,start=180,$fn=48) translate([bow+0.46,0]) square([0.3,0.17]);
@@ -351,7 +357,7 @@ translate([0,70.2,0]) rotate([0,0,180]) {
     block(edge,0,-0.4,11.53,2.94,0.68,0.25);
     sash(0,1.8,1.5,2.8,buff);
   }
-  for(i=[-90:36:90]) rotate([0,0,i]) shaft(0,-bow-0.1,6.5,10.1,0.58,buff);
+  for(i=[-90:36:90]) rotate([0,0,i]) shaft(0,-bow-0.1,6.5,10.1,0.58,"caen-stone");
 }
 
 // Ballroom and lower ranges along Ambassadors' Court.
@@ -573,7 +579,7 @@ flat(-7.1,7.1,60,70.3,22.2,25.7,26.5,"fblr");
 rooflight(0,65.9,7,1.7,25.7,1.1);
 for(s=[-1,1]) {
   flat(min(s*28,s*54),max(s*28,s*54),60,68.3,16.8,18.4,19.1,"lr");
-  box("balustrade",min(s*28.6,s*46.8),max(s*28.6,s*46.8),68.05,68.3,18.3,19.4);
+  balusters(min(s*28.6,s*46.8),max(s*28.6,s*46.8),68.05,18.3,0.25,1.1);
   box(edge,min(s*28.6,s*46.8),max(s*28.6,s*46.8),67.95,68.4,19.35,19.55);
   flat(s*50.4-3.6,s*50.4+3.6,68,72.6,18.3,18.45,19.5,"blr");
   flat(s*25-3.6,s*25+3.6,70,72.6,17.2,18.45,19.5,"blr");
@@ -644,7 +650,7 @@ for(x=[-87,-79,-71,-65]) rooflight(x,-20.3,1.6,1.6,8.2,0.9);
 box("white-render",-58.1,-56.3,3.5,5.6,9,10.2);
 flat(-93,-54,-27.3,-22.9,6.3,7.4,7.5,"");
 box(buff,-93,-54,-23,-22.5,-1,7);
-box("balustrade",-93,-54,-27.2,-26.95,7.4,8.4);
+balusters(-93,-54,-27.2,7.4,0.25,1);
 box(edge,-93.1,-54,-27.35,-26.8,8.35,8.55);
 box(edge,-93.2,-54,-27.65,-27.1,7.05,7.35);
 for(x=[-92:3.3:-55]) if(abs(x+73.5)>4.5) shaft(x,-26.9,0,6.3,0.42,buff);
