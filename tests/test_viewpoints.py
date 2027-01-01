@@ -66,6 +66,7 @@ def said(folder, feature):
 def test_a_good_one_passes(folder):
     assert said(folder, viewpoint(Place(folder))) == ""
     assert said(folder, viewpoint(Place(folder), height=12)) == ""
+    assert said(folder, viewpoint(Place(folder), to_height=5)) == ""
 
 
 @pytest.mark.parametrize("end", ["from", "to"])
@@ -119,6 +120,12 @@ def test_the_published_files_say_where_it_stands(place, tmp_path):
     assert spot["properties"]["group"] == "Viewpoints" and spot["properties"]["view"]["height"] == 1.6
     assert spot["properties"]["view"]["from"] == spot["geometry"]["coordinates"]
     assert problems(top, "published-place") == [] and problems(spot, "published-feature") == []
+
+
+def test_the_published_files_say_how_high_it_looks_if_it_does(folder):
+    assert "to_height" not in downloads.viewpoint(viewpoint(Place(folder))["properties"]["view"])
+    view = downloads.viewpoint(viewpoint(Place(folder), to_height=5)["properties"]["view"])
+    assert view["to_height"] == 5 and view["height"] == 1.6
 
 
 def test_a_place_without_any_is_published_as_before(folder):

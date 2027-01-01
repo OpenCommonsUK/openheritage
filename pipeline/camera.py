@@ -48,7 +48,12 @@ SENDS = """<style>
     if (shot.view) {
       map.setCenterClampedToGround(true); // an eye before this one may have changed both
       map.setVerticalFieldOfView(usual);
-      map.jumpTo({ ...(shot.view.from ? stand(shot.view) : shot.view), ...still });
+      const to = shot.view.from ? stand(shot.view) : shot.view;
+      if (to.elevation !== undefined) {
+        map.setMaxPitch(179);
+        map.setCenterClampedToGround(false); // it looks up, at a point in the air
+      }
+      map.jumpTo({ ...to, ...still });
     } else if (shot.eye) {
       map.setMaxZoom(26);
       map.setMaxPitch(179);
