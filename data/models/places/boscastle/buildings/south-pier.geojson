@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-pier",
+  "geometry": {"type": "Point", "coordinates": [-4.69832695, 50.69179412]},
+  "properties": {
+    "name": "South harbour pier",
+    "osm": "w1206024484",
+    "ele": 4.8,
+    "group": "Buildings",
+    "description": "The pier curves around the sheltered side of the harbour. A raised stone wall faces the sea.",
+    "how": "The [first photograph](commons-139553129) and [another view](commons-156423099) show the form and materials. The deck level, coping thickness, parapet and submerged masonry are estimates.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+      },
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The deck level, coping thickness, parapet and submerged masonry are estimates."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The deck level, coping thickness, parapet and submerged masonry are estimates."},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-139553129", "commons-156423099", "commons-156424387", "commons-153859236", "commons-16439183"],
+    "view": {"center": [-4.69832695, 50.69179412], "zoom": 18.1, "pitch": 56, "bearing": -25}
+  },
+  "model": {"file": "south-pier.glb", "turn": 0}
+}

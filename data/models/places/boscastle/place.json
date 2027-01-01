@@ -13,5 +13,6 @@
     "summer": "S2B_30UUB_20260625_0_L2A",
     "autumn": "S2B_29UQS_20261020_0_L2A",
     "winter": "S2B_30UUB_20251227_0_L2A"
-  }
+  },
+  "guide": ["south-pier", "north-wall"]
 }

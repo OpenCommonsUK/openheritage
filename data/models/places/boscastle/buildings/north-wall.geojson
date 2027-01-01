@@ -1,0 +1,28 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "north-wall",
+  "geometry": {"type": "Point", "coordinates": [-4.69893307, 50.69223881]},
+  "properties": {
+    "name": "North harbour wall",
+    "osm": "w1206024483",
+    "ele": 3.1,
+    "group": "Buildings",
+    "description": "The shorter wall turns in towards the harbour entrance.",
+    "how": "The [first photograph](commons-162369933) and [another view](commons-114259412) show the form and materials. The exposed height, parapet and underwater foundations are estimated.",
+    "evidence": {
+      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "openstreetmap"],
+        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+      },
+      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The exposed height, parapet and underwater foundations are estimated."},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The exposed height, parapet and underwater foundations are estimated."},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-162369933", "commons-114259412", "commons-16439183"],
+    "view": {"center": [-4.69893307, 50.69223881], "zoom": 18.1, "pitch": 56, "bearing": -25}
+  },
+  "model": {"file": "north-wall.glb", "turn": 0}
+}
