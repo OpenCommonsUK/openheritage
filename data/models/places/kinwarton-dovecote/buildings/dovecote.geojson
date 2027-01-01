@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "dovecote",
+  "geometry": {"type": "Point", "coordinates": [-1.84639991, 52.22424161]},
+  "properties": {
+    "name": "Kinwarton Dovecote",
+    "building": "yes",
+    "wikidata": "Q6414446",
+    "ele": 47.01,
+    "how": "The 2020 laser survey gives the slope of the roof and the height of the lantern. The [entrance](commons-141597723) shows the double curve of the arch, and [the view across the field](commons-14485712) gives its size relative to the drum.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The doorway direction and thickness of its surround are estimates. The dormers follow high points on opposite sides of the roof and [the side view](commons-164783395). The [nesting holes](commons-141597742) are inside and are not modelled."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "start_date": "13XX",
+    "listing": ["NHLE 1365691"],
+    "description": "Two dormers and a louvred lantern rise from the tiled roof of this medieval dovecote. Inside, a rotating ladder gave access to more than 580 nesting holes in seventeen tiers.",
+    "group": "Buildings",
+    "view": {"center": [-1.84642395, 52.22431179], "zoom": 20.18, "bearing": -12, "pitch": 60},
+    "photos": ["commons-14485712", "commons-6116078", "commons-164783395", "commons-141597723", "commons-141597742", "commons-144960897"],
+    "osm": "w516472345"
+  },
+  "model": {"file": "dovecote.scad", "turn": 0}
+}
