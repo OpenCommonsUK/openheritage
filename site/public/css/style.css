@@ -1112,6 +1112,22 @@ dd {
 .snowy .lab.former::after {
   background: repeating-linear-gradient(#6b4e00 0 3px, transparent 3px 6px);
 }
+/* What is selected is pale in every season. A glow isn't enough to read that by on snow, so it has a dark box there. */
+.snowy .lab.sel {
+  color: #fff3a8;
+  text-shadow: none;
+}
+.snowy .lab.sel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3px 0 10px;
+  border-radius: 5px;
+  background: #17212b;
+}
+.snowy .lab.sel .rays svg {
+  filter: none;
+}
 #past {
   position: absolute;
   z-index: 2;
