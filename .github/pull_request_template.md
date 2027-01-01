@@ -12,7 +12,7 @@
 
 ## Built using
 
-<!-- What made this, for the history page. An AI agent fills this in: the program, the model and its version, such as "Claude Code", "Claude Opus" and "5.6". If several models did a real part of it, add a "Model:" and a "Version:" line for each, the one that drew the most first. "Tokens" is the number that all of them used for this, counted as AGENTS.md says. Leave empty what you don't know, and never guess. If a person made it without AI, write "By hand" instead. -->
+<!-- What made this, for the history page. An AI agent fills this in: the program, the model and its version, such as "Claude Code", "Claude Opus" and "5.6". If several models did a real part of it, add a "Model:" and a "Version:" line for each, the one that drew the most first. A model that ran in another program goes under an "Agent:" line of its own. "Tokens" is the number that all of them used for this, counted as AGENTS.md says. Leave empty what you don't know, and never guess. If a person made it without AI, write "By hand" instead. -->
 
 Agent:
 Model:

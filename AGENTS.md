@@ -500,6 +500,7 @@ Then read the description as a stranger would. Take out what only you would unde
 
    - `Agent` is the program that you run in, `Model` is the name of the model without its version, and `Version` is the version alone. Take them from what your program tells you about itself, or ask the person. Never guess: leave a line empty if you don't know.
    - If more than one model did a real part of the work, such as one that drew and another that corrected, give each a `Model:` line with its own `Version:` line under it. Put the one that drew the most first.
+   - A model belongs to the agent above it. If a model ran in another program, such as GPT in Codex on work that you went on with in Claude Code, give that program an `Agent:` line of its own, with its models under it.
    - If a person made it without AI, write `By hand` instead of these lines.
    - `Tokens` is one number for the whole change: **input and output, of every model and helper, without the input that was only read again from a cache**. Those reads are most of the total in long work, and say little about it. What was written to a cache does count. Round it if you like, but write all the digits.
    - Only write a number that your program shows. In Claude Code, the person can type `/usage` and give you what is under "Usage by model": for each model, add up `input`, `output` and `cache write`, and leave out `cache read`. If the work took several sessions, add them together. If you can't see a figure, or it includes other work, leave the line empty. Never estimate it.

@@ -176,6 +176,19 @@ def test_the_total_for_somebodys_earlier_changes_is_used_in_place_of_what_they_s
     assert code["changes_with_models"] == 3
 
 
+def test_a_change_by_two_agents_counts_for_both_with_their_own_models(merge):
+    merge("maker", "villa", body=built(*OPUS, "Agent: Codex", "Model: GPT", "Tokens: 900"))
+    (maker,), _ = listed()
+    assert [model["model"] for model in maker["models"]] == ["Claude Opus", "GPT"]
+    assert (maker["tokens"], maker["changes_with_models"]) == (900, 1)
+    used = json.loads(c.contributors()[0])["agents"]
+    assert [(a["agent"], a["changes"], [(m["model"], len(m["places_added"])) for m in a["models"]]) for a in used] == [
+        ("Claude Code", 1, [("Claude Opus", 1)]),
+        ("Codex", 1, [("GPT", 1)]),
+    ]
+    assert not any("tokens" in agent or "changes_with_several_models" in agent for agent in used)
+
+
 def test_an_agent_with_several_names_is_one_and_a_vague_name_is_none(merge):
     merge("maker", body=built("Agent: Codex"))
     merge("maker", body=built("Agent: OpenAI Codex"))

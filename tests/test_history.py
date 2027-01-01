@@ -222,6 +222,24 @@ def test_the_sentence_is_found(body, said):
         ("By hand.", {"by_hand": True}),
         ("Agent:\nModel:\nVersion:", None),
         ("Words that say nothing", None),
+        (
+            "Agent: Claude Code\nModel: Claude Opus\nVersion: 5.6\nAgent: OpenAI Codex\nModel: GPT\nVersion: 6\nTokens: 90",
+            {
+                "agent": "Claude Code",
+                "models": [{"model": "Claude Opus", "version": "5.6"}],
+                "tokens": 90,
+                "also": [{"agent": "Codex", "models": [{"model": "GPT", "version": "6"}]}],
+            },
+        ),
+        (
+            "Agent: Codex\nModel: GPT\nAgent: codex cli\nModel: C",
+            {"agent": "Codex", "models": [{"model": "GPT"}, {"model": "C"}]},
+        ),
+        (
+            "Agent: Codex\nModel: GPT\nAgent:\nModel: C",
+            {"agent": "Codex", "models": [{"model": "GPT"}], "also": [{"models": [{"model": "C"}]}]},
+        ),
+        ("Agent:\nAgent: Codex\nModel: GPT", {"agent": "Codex", "models": [{"model": "GPT"}]}),
         ("Agent: https://example.org\nModel: <b>Best</b>\nVersion: 1", None),
         ("Model: Claude Opus\nModel: [Buy](https://example.org)\nVersion: 9", {"models": [{"model": "Claude Opus"}]}),
         ("Agent: " + "a" * 61, None),
