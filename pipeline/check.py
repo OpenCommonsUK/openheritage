@@ -7,7 +7,7 @@ from datetime import date
 
 import numpy as np
 from shapely import box as boxes
-from shapely import intersects, polygons, transform, union_all
+from shapely import intersects, make_valid, polygons, transform, union_all
 from shapely.geometry import Point, Polygon, box, shape
 from shapely.validation import explain_validity
 
@@ -859,7 +859,7 @@ def check_twice(place, building, triangles, report):
         if not plan.intersects(whole_box):
             continue
         above = triangles[intersects(bounds, plan)]
-        shared = union_all(polygons(above), grid_size=0.01).intersection(plan).area if len(above) else 0
+        shared = union_all(polygons(above), grid_size=0.01).intersection(make_valid(plan)).area if len(above) else 0
         if shared < 1:
             continue
         if shared / plan.area < TWICE:  # it can still be most of this one

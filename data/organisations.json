@@ -148,6 +148,13 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1186986"}]
     },
     {
+      "id": "cabinet-office",
+      "name": "Cabinet Office",
+      "type": "government",
+      "description": "The department at the centre of the UK Government, which supports the Prime Minister and the Cabinet.",
+      "website": "https://www.gov.uk/government/organisations/cabinet-office"
+    },
+    {
       "id": "cadw",
       "name": "Cadw",
       "type": "government",
@@ -692,6 +699,14 @@
       "identifiers": [{"scheme": "GB-CHC", "id": "1068852"}, {"scheme": "wikidata", "id": "Q1620796"}]
     },
     {
+      "id": "household-cavalry-museum-trust",
+      "name": "Household Cavalry Museum Trust",
+      "type": "charity",
+      "description": "Charity that runs the museum of the Household Cavalry in the stables of Horse Guards, in London.",
+      "website": "https://householdcavalrymuseum.co.uk/",
+      "identifiers": [{"scheme": "GB-CHC", "id": "1108039"}]
+    },
+    {
       "id": "imperial-war-museums",
       "name": "Imperial War Museums",
       "type": "public-body",
@@ -882,6 +897,13 @@
       "type": "company",
       "description": "International company, based in England, that runs theme parks and other visitor attractions.",
       "website": "https://www.merlinentertainments.biz/"
+    },
+    {
+      "id": "ministry-of-defence",
+      "name": "Ministry of Defence",
+      "type": "government",
+      "description": "The UK Government department in charge of the armed forces, and of the land and buildings that they use.",
+      "website": "https://www.gov.uk/government/organisations/ministry-of-defence"
     },
     {
       "id": "monmouthshire-county-council",
@@ -1718,6 +1740,13 @@
       "type": "council",
       "description": "District council for the west of Suffolk, including Bury St Edmunds and Newmarket. It was formed in 2019.",
       "website": "https://www.westsuffolk.gov.uk/"
+    },
+    {
+      "id": "westminster-city-council",
+      "name": "Westminster City Council",
+      "type": "council",
+      "description": "Council for the City of Westminster in central London.",
+      "website": "https://www.westminster.gov.uk/"
     },
     {
       "id": "whittington-castle-preservation-trust",

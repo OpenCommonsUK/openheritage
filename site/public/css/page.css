@@ -1446,6 +1446,13 @@ footer {
   max-width: 46rem;
   margin: 1.25rem 0;
 }
+/* One held upright would be taller than the window at that width, and several of them fit side by side */
+.video.tall {
+  display: inline-block;
+  width: min(100%, 20rem);
+  margin-right: 1rem;
+  vertical-align: top;
+}
 .video video {
   display: block;
   width: 100%;
