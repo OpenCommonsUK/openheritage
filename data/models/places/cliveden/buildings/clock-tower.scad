@@ -77,7 +77,8 @@ module balconies() around() {
 }
 // Each dial sits in a gilded surround, thick with scrolls, garlands and figures, whose outline is all curls.
 module clocks() around() translate([0, -HALF, CLOCK]) scale([1.18, 1, 1.12]) {
-  material("clock-face") translate([0, -0.2, 0]) box([-0.95, 0, -0.95], [0.95, 0.2, 0.95]);
+  material("clock-dial") translate([0, -0.2, 0]) box([-0.95, 0, -0.95], [0.95, 0.2, 0.95]);
+  clock_hands() { material("gold-leaf") clock_hand(0.38, 0.09, 0.1, out = 0.21); material("gold-leaf") clock_hand(0.58, 0.06, 0.14, out = 0.235); }
   material("gold-leaf") {
     difference() {
       slab(0.05, 0.16) hull() { translate([-1.25, -1.4]) square([2.5, 2.8]); translate([-1.45, -1]) square([2.9, 2]); }
