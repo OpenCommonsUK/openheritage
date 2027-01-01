@@ -113,7 +113,9 @@
     "holy-trinity-church",
     "swan-with-two-nicks",
     "bollington-underbridge",
-    "village-farmhouse"
+    "village-farmhouse",
+    "the-hall-over-the-moat",
+    "the-south-front"
   ],
   "walks": [
     {"id": "mini-park-loop", "name": "Mini park loop", "osm": "r19399299"},

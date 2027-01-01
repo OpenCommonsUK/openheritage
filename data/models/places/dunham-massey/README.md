@@ -70,6 +70,13 @@ These are in [guide.geojson](guide.geojson).
 - Dunham Woodhouses (`dunham-woodhouses`)
 - Little Bollington (`little-bollington`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The hall over the moat (`the-hall-over-the-moat`)
+- The south front (`the-south-front`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
