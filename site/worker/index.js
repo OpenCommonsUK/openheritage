@@ -97,7 +97,7 @@ async function respond(request, env) {
     const album = /^\/photos(\.json)?$/.test(rest);
     if (!place || (rest && rest !== '.json' && !album)) return missing(env, url);
     if (rest === '/photos.json') return moved(url, `/place/${slug}.json`, 301); // which has the photos too
-    if (rest === '.json') return json(data.facts(all, place));
+    if (rest === '.json') return json(data.withSurvey(data.facts(all, place), await survey(env, slug)));
     const { place: home, thing } = place.model_in || {}; // it can be drawn in the model of another place
     const there = home && (await current(env, home));
     if (album && (there || place.photos.length <= SHOWN)) return moved(url, `/place/${slug}`, 301); // they are all there
@@ -113,7 +113,10 @@ async function respond(request, env) {
   // The map gets its own files from files.openheritage.uk. `npm run dev` has a bucket of its own, so they come from here.
   if (!env.FILES && /^\/(model|landscape|photo)\/./.test(rest)) return stored(request, env, url.pathname.slice(1));
   if (!rest) return page(request, env, await listsOf(env, slug), slug, latest);
-  if (rest === '.json') return stored(request, env, `${latest.model}/place.json`, HOUR, 'place');
+  if (rest === '.json') {
+    const [about, laser] = await Promise.all([read(env, `${latest.model}/place.json`), survey(env, slug)]);
+    return about ? json(data.withSurvey(about, laser), HOUR) : missing(env, url);
+  }
   const name = rest.slice(1);
   // Where every photo was before it had a model. Now the map shows some, and the page of sources lists them all.
   if (name === 'photos') return moved(url, `/place/${slug}/sources`, 301);
@@ -263,9 +266,9 @@ const inSite = async (env, url, path) => (await env.ASSETS.fetch(new Request(new
 const words = (html) => new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': MINUTES } });
 const xml = (text) =>
   new Response(text, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': MINUTES } });
-const json = (value) =>
+const json = (value, cache = MINUTES) =>
   Response.json(value, {
-    headers: { 'cache-control': MINUTES, 'access-control-allow-origin': '*', link: describedBy(value.$schema) },
+    headers: { 'cache-control': cache, 'access-control-allow-origin': '*', link: describedBy(value.$schema) },
   });
 const schemaOf = (name) =>
   name.endsWith('.geojson') ? 'features' : ['credits.json', 'history.json'].includes(name) ? name.split('.')[0] : null;
@@ -282,6 +285,10 @@ async function current(env, slug) {
 async function read(env, key) {
   return (await env.BUILDS.get(key))?.json();
 }
+
+// What our copy of the laser survey of a place has, if there is one. pipeline/landscape/england.py makes them, and not every time that a
+// place is published, so this is read when somebody asks.
+const survey = (env, slug) => read(env, `place/${slug}/laser/index.json`);
 
 // The map's page, with the name and description of the place, or of one thing or walk in it, already there for search engines and
 // link previews. The map opens whatever is in the address. `all` is what the lists say, or at least what they say of this place. `own` is the

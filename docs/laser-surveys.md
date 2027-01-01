@@ -18,10 +18,10 @@ In England and Wales the count is of places inside a tile, and a tile can have g
 
 ## Take ours first
 
-For places in England, we have cut the best open survey out around each one, so there is nothing to search for and no big download. What there is for a place is in `index.json`:
+For places in England, we have cut the best open survey out around each one, so there is nothing to search for and no big download. The place's own JSON says what there is and where, under `laser_survey`, and so does the `index.json` beside the files:
 
 ```sh
-curl -s https://files.openheritage.uk/place/whitby-abbey/laser/index.json
+curl -s https://openheritage.uk/place/whitby-abbey.json | python3 -c 'import json, sys; print(json.dumps(json.load(sys.stdin).get("laser_survey"), indent=2))'
 curl -fO https://files.openheritage.uk/place/whitby-abbey/laser/surface.tif
 ```
 

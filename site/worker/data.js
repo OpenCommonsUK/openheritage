@@ -36,6 +36,29 @@ export const facts = ({ terms }, place) => ({
   ...terms,
 });
 
+const HEIGHTS = {
+  'ground.tif': 'Heights of the bare ground',
+  'surface.tif': 'Heights of the top of whatever stands on the ground, such as buildings and trees',
+  'fine-ground.tif': 'Heights of the bare ground, closer together',
+  'fine-surface.tif': 'Heights of the top of whatever stands on the ground, closer together',
+};
+// A place's own file with where to get our copy of its laser survey, if we have one: `survey` is the index.json beside that. It goes before the
+// long list of things, so that somebody who only reads the beginning sees it.
+export function withSurvey(facts, survey) {
+  if (!survey) return facts;
+  const at = `${FILES}/place/${survey.place}/laser/`;
+  const { made, crs, box, license, credit } = survey;
+  const files = Object.entries(survey.files).map(([name, { product, ...file }]) => [
+    name,
+    { title: HEIGHTS[name] || `The points that the laser measured in ${file.year}`, url: at + name, ...file, product },
+  ]);
+  const laser_survey = { json_url: `${at}index.json`, made, license, credit, crs, box, files: Object.fromEntries(files) };
+  const { things, ...rest } = facts;
+  const entries = Object.entries(rest);
+  const before = Object.keys(facts).indexOf('things');
+  return Object.fromEntries([...entries.slice(0, before), ['laser_survey', laser_survey], ['things', things], ...entries.slice(before)]);
+}
+
 const nationOf = ({ id, name }) => ({ id, name, ...addresses(`/nation/${id}`) });
 const countiesOf = ({ counties }, nation) =>
   counties
