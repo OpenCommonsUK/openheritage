@@ -79,15 +79,15 @@ corner(21.27,23.19,15.35,135);
 corner(-21.02,-23.36,14.95,-45);
 corner(20.04,-23.32,14.85,45);
 for(p=[[-17.5,22,18.3],[19.9,19,18.4],[-17.4,-23.2,18.1],[16.4,-22.6,17.4],
-       [-20.3,-3,17.35],[20.7,-1.7,17.6],[3.1,19.5,18.65],[-3.4,-22.3,18.3]])
+       [-20.3,-3,17.35],[20.7,-1.7,17.6],[3.59,19.54,18.72],[-3.4,-22.3,18.3]])
   stair(p[0],p[1],p[2]);
 
 // Curtain walls, with the chapel projecting east above the moat.
 material(stone) {
   for(s=[-1,1]) {
-    wall(s*13.4,22.7,10.4,1.9,8.33);
-    wall(s*13.4,23.34,10.4,.64,9.12,8.3);
-    merlons(s*13.4,23.34,10.4,4,9.12);
+    wall(s*13.4,22.28,10.4,1.85,8.85);
+    wall(s*13.4,22.91,10.4,.64,9.62,8.81);
+    merlons(s*13.4,22.91,10.4,4,9.62);
     difference() {
       union() {
         wall(s*11,-21.95,15,2.1,8.15);
@@ -126,7 +126,7 @@ material(stone) {
 }
 for(s=[-1,1]) {
   loop(s*11,-23,5.1,.24,1.3);
-  translate([s*12,23.65,0]) rotate(180) loop(0,0,4,.26,1.65);
+  translate([s*12,23.23,0]) rotate(180) loop(0,0,4,.26,1.65);
 }
 for(s=[-1,1]) translate([s*22.2,s>0?.68:.1,0]) rotate(s*90) {
   material(stone) {
@@ -153,21 +153,35 @@ translate([.22,0,0]) {
     difference() {
       union() {
         wall(.62,21.67,6.27,7.27,15.88);
-        wall(0,23.56,18.3,3.44,15.88);
-        for(s=[-1,1]) wall(s*5,25.15,4.86,5.7,15.88);
+        wall(0,23.38,18.3,3.8,15.88);
+        for(s=[-1,1]) wall(s*5,24.95,4.86,5.3,15.56);
       }
       hole(0,17.65,-.65,3.42,5.22,11,"four-centred");
       hole(0,24.9,5.3,4.36,9.3,1.6,"round");
     }
+    // Two narrow chimney heads on the courtyard side.
+    for(p=[[-6.85,21.98],[-1.88,20.98]]) {
+      wall(p[0],p[1],.72,.87,18.22,15.62);
+      wall(p[0],p[1],.82,.97,18.4,18.16);
+    }
     merlons(.62,18.35,6.27,3,15.87);
-    merlons(0,25,5,2,15.87);
+    // The central parapet stands forward of the recessed panel.
+    wall(0,25.39,5.25,.68,16.15,14.85);
+    merlons(0,25.39,5.25,2,16.15);
     for(s=[-1,1]) {
       wall(8.33*s,24.76,1.35,2.65,15.9);
-      merlons(s*6.2,22,5.6,3,15.87);
+      wall(s*6.2,21.82,5.6,.64,16.1,15.82);
+      merlons(s*6.2,21.82,5.6,3,16.09);
     }
   }
-  for(s=[-1,1]) translate([5*s,28,0]) rotate(180) {
-    gallery(5.55,-.29,15.9,5);
+  for(s=[-1,1]) translate([5*s,27.6,0]) rotate(180) {
+    // The returns separate the tower face at y 27.6 from the
+    // projecting gallery at 28.5 and the lower walk behind it.
+    gallery(5.55,-.39,16.14,5);
+    material(stone) for(t=[-1,1]) {
+      wall(t*2.15,1.21,.56,2.52,16.14,15.5);
+      for(u=[.54,2.05]) wall(t*2.15,u,.56,.81,17.02,16.1);
+    }
     for(t=[-1,1]) translate([t*2.35,-.26,-2.65]) material(stone) cylinder(r=.39,h=19.65,$fn=8);
     for(z=[3.5,7.45,11.5]) loop(0,0,z,.32,1.43);
     for(t=[-1,1]) material(stone) wall(t*2.18,-.075,.51,.34,13.6);
@@ -192,8 +206,8 @@ translate([.22,0,0]) {
   }
   loop(1.75,17.475,8.75,.18,.72);
   for(s=[-1,1]) for(z=[1.6,4.53]) {
-    translate([s*6.17,21.84,z]) material("shadow") slab(.06,.03) arch("segmental",1.3,.93);
-    material(stone) wall(s*6.17,21.78,1.46,.22,z+.06,z-.11);
+    translate([s*6.17,21.48,z]) material("shadow") slab(.06,.03) arch("segmental",1.3,.93);
+    material(stone) wall(s*6.17,21.42,1.46,.22,z+.06,z-.11);
   }
   material("dark-timber") {
     for(x=[-1.5:.25:1.5]) wall(x,25.18,.09,.13,4.6,3.31);
