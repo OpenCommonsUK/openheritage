@@ -23,6 +23,13 @@ These are in [guide.geojson](guide.geojson).
 - Parade ground (`parade-ground`)
 - Memorial garden (`memorial-garden`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the parade ground (`from-the-parade-ground`)
+- From the memorial garden (`from-the-memorial-garden`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

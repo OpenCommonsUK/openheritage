@@ -14,5 +14,5 @@
   "materials": {"walls": "stone", "roof": "roof_tiles"},
   "view": {"center": [-1.84641323, 52.22428051], "zoom": 17.9, "bearing": -12, "pitch": 51},
   "laser": {"survey": 2022, "flights": [2020]},
-  "guide": ["dovecote"]
+  "guide": ["dovecote", "from-the-field"]
 }

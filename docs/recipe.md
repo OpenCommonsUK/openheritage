@@ -126,7 +126,7 @@ Put everything that a visitor would look for in `guide.geojson` or in its buildi
 
 A viewpoint puts the visitor on a spot where people stop to look, as the symbol on an Ordnance Survey map does. It goes in `guide.geojson` with the group `Viewpoints`, after everything else in the guide, and [its `view` says where somebody stands and what they look at](formats.md#inside-the-files).
 
-- **None is a good answer.** Add one only if the view is something people go there for. Three is the most.
+- **None is a good answer.** Add one only if the view is something people go there for. One to three is usual, and a large place can have more if each one is good.
 - **Start from photographs.** If several people took the same view, that is the spot. `photos.csv` often says where they stood. Name the photograph in `photos`, and in `how` say how you found the spot.
 - **It has to be somewhere a visitor can stand**, and say so in the description if it is only open at times, or only at low tide.
 - **What it shows has to be drawn well**, near and far. If the best view is of something that is only a rough block, leave it out.

@@ -5,7 +5,7 @@
   "extent": [245500, 944800, 245900, 945200],
   "core": [245500, 944800, 245900, 945200],
   "view": {"center": [-4.63916335, 58.36627469], "zoom": 19.45, "pitch": 59, "bearing": -110},
-  "guide": ["broch"],
+  "guide": ["broch", "from-the-road", "from-the-river"],
   "sun": {"azimuth": 110, "altitude": 40},
   "materials": {"walls": "stone", "roof": "slate"},
   "sentinel": {

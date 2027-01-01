@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "obelisk",
+  "geometry": {"type": "Point", "coordinates": [-3.22934331, 50.94806079]},
+  "properties": {
+    "name": "Wellington Monument",
+    "building": "yes",
+    "historic": "monument",
+    "wikidata": "Q7981443",
+    "ele": 273.25,
+    "how": "The 2015 Environment Agency point cloud (ST11nw) gives the triangular plan and a cornice 7.6 m above ground. The listing gives 53.34 m overall. The 2020 flight shows a wider, flat-topped enclosure consistent with scaffolding. I followed the [earlier shaft](commons-137349068) and [view along the path](commons-123776054).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar", "historic-england-list"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The [door surround](commons-72852283) gives the proportions of the panelling. The pilaster projection, round openings and carving are approximate. The [cannon](commons-67725356) and temporary fencing are outside this model."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "start_date": "1817",
+    "listing": ["NHLE 1060281"],
+    "description": "Work on this monument to the Duke of Wellington began in 1817. The plan once included a statue of the Duke, but a pointed obelisk now rises from the triangular base.",
+    "group": "Buildings",
+    "view": {"center": [-3.22892128, 50.94835641], "zoom": 17.74, "bearing": 43, "pitch": 60},
+    "photos": ["commons-137349068", "commons-72852283", "commons-123776054", "commons-24831760", "commons-67725356", "commons-9534709"],
+    "osm": "n326719860"
+  },
+  "model": {"file": "obelisk.scad", "turn": 0}
+}

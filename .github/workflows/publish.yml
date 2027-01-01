@@ -28,6 +28,7 @@ on:
         description: Make the ground, trees and photographs of these places again, even if nothing about them has changed. Names with spaces between, or old for every place made by older code
 
 permissions:
+  actions: read # whether another run is waiting to send
   contents: read
   pull-requests: read
 

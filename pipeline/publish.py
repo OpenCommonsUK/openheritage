@@ -287,6 +287,26 @@ def overtaken(slug):
     return bool(newer)
 
 
+def left_to(names):
+    """The address of another run of Publish with one of these jobs still waiting to send, or None.
+
+    Jobs that send take turns, and each does all that is out of date when its turn comes, so only the last has to. If GitHub
+    doesn't say, there is nobody to leave it to.
+    """
+    if not (ours := os.environ.get("GITHUB_RUN_ID")):
+        return None
+    try:
+        for run in history._ask("actions/workflows/publish.yml/runs?branch=main&per_page=100")["workflow_runs"]:
+            if run["status"] == "completed" or str(run["id"]) == ours:
+                continue
+            for job in history._ask(f"actions/runs/{run['id']}/jobs?per_page=100")["jobs"]:
+                if job["name"] in names and job["status"] in ("queued", "pending", "waiting"):
+                    return run["html_url"]
+    except (Problem, OSError, ValueError, KeyError) as error:
+        print(f"Can't tell whether another run is waiting to send. {error!r}", flush=True)
+    return None
+
+
 def _each(bucket, slugs, do, newest=True):
     """Check and build each place, then do something with it. Returns what is current for each, or says which went wrong.
 
@@ -335,6 +355,8 @@ def send_schemas(bucket, newest=True):
 
 def send_list(bucket):
     """Send the lists of places and organisations, with links to the places that have everything the map needs."""
+    began = [("", time.monotonic())]
+    done = lambda what: began.append((what, time.monotonic()))
     latest = _latest(bucket, places())
     shown = {slug for slug, kinds in latest.items() if {"model", *SLOW} <= set(kinds)}
     place_files.forget(bucket, place_list())
@@ -344,17 +366,26 @@ def send_list(bucket):
     bucket.write("plants.json", every_plant(), BRIEFLY)
     bucket.write("renamed.json", renamed(), BRIEFLY)
     bucket.write(things.NAME, things.packed({slug: _things(bucket, slug) for slug in sorted(shown)}), BRIEFLY)
+    done("places")
     photos = _send_photos(bucket)
+    done("photographs")
     list_photos.send_count(bucket, BRIEFLY)
+    done("counting photographs")
     videos = _send_videos(bucket)
+    done("videos")
     _send_contributors(bucket)
+    done("contributors")
     # After the rest, because the first time takes minutes
     if pictures := share.send(bucket, shown, photos, lambda name, body: bucket.write(name, body, HOUR)):
         bucket.write(share.NAME, _json(pictures), BRIEFLY)
+    done("pictures for links")
     pictures = pictures or bucket.read(share.NAME)[0] or {}
     # Last, because these are made from what was sent just now
     lists |= {list_photos.NAME: _json(photos), list_videos.NAME: _json(videos), share.NAME: _json(pictures)}
     print(f"{place_files.send(bucket, lists, BRIEFLY)} files for the pages of places sent", flush=True)
+    done("pages of places")
+    took = [f"{what} {now - before:.0f} s" for (_, before), (what, now) in zip(began, began[1:])]
+    print(f"The lists took {began[-1][1] - began[0][1]:.0f} s: {', '.join(took)}", flush=True)
 
 
 def _things(bucket, slug):

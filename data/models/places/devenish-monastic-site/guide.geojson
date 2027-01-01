@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "the-round-tower-from-the-path",
+      "geometry": {"type": "Point", "coordinates": [-7.6572, 54.3694]},
+      "properties": {
+        "name": "The round tower from the path",
+        "group": "Viewpoints",
+        "description": "The round tower rises above the ruins of two churches on this island in Lough Erne. Check for boats before you go, as there is no bridge.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-7.6572, 54.3694], "to": [-7.65603, 54.37059]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-island",
+      "geometry": {"type": "Point", "coordinates": [-7.6585, 54.3695]},
+      "properties": {
+        "name": "Across the island",
+        "group": "Viewpoints",
+        "description": "The round tower and the ruined priory stand out against the water of the lough.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-7.6585, 54.3695], "to": [-7.656, 54.3705]}
+      }
+    }
+  ]
+}

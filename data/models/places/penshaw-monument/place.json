@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [433400, 554400],
+  "extent": [433300, 554300, 433500, 554500],
+  "core": [433300, 554300, 433500, 554500],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "view": {"center": [-1.48100595, 54.88311466], "zoom": 17.7, "bearing": -28, "pitch": 51},
+  "laser": {"survey": 2022, "flights": [2021, 2017]},
+  "sentinel": {
+    "spring": "S2A_30UWF_20260430_1_L2A",
+    "summer": "S2B_30UWF_20260712_0_L2A",
+    "autumn": "S2B_30UWF_20261109_0_L2A",
+    "winter": "S2B_30UWF_20241219_0_L2A"
+  },
+  "guide": ["temple"]
+}

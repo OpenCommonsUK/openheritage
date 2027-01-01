@@ -749,7 +749,7 @@ def run_map(options):
 
 def run_publish(options):
     from .changed import seconds, shares
-    from .publish import Bucket, publish, publish_slow, send_list, send_schemas, waiting
+    from .publish import Bucket, left_to, publish, publish_slow, send_list, send_schemas, waiting
     from .serve import unpack
     from .shapes import Problem
 
@@ -771,6 +771,11 @@ def run_publish(options):
                 send_list(bucket)
             return 0
         slugs = waiting(bucket, options.places)["models"] if options.late else options.places or waiting(bucket)["models"]
+        if options.late or (options.share and not options.places):
+            # A `lists` job sends only the models of its own places, so it can only take over when there are none to send
+            if other := left_to({"models / send"} if slugs or options.share else {"models / send", "lists"}):
+                print(f"Another run is waiting to send, and it will send everything that is out of date: {other}")
+                return 0
         if options.share and len(groups := shares(slugs)) > 1:
             send_schemas(bucket)  # first, so that nothing links to one that isn't there
             _output(options.share, shares=groups)

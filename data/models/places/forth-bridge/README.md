@@ -22,3 +22,10 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Queensferry north arm, east truss | [queensferry-north-truss](buildings/queensferry-north-truss.geojson) |  |
 | Queensferry south arm, west truss | [queensferry-south-truss](buildings/queensferry-south-truss.geojson) |  |
 | South approach viaduct | [south-viaduct](buildings/south-viaduct.geojson) |  |
+
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From South Queensferry (`from-south-queensferry`)
+- From North Queensferry (`from-north-queensferry`)

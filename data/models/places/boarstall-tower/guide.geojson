@@ -16,6 +16,23 @@
         "evidence": {"position": {"basis": "measured", "sources": ["openstreetmap"]}},
         "view": {"center": [-1.094772, 51.822631], "zoom": 18.8, "pitch": 60, "bearing": -20}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-tower-garden",
+      "geometry": {"type": "Point", "coordinates": [-1.09572, 51.82268]},
+      "properties": {
+        "name": "From the garden",
+        "group": "Viewpoints",
+        "photos": ["commons-172548850"],
+        "description": "The gatehouse is all that is left of a manor house with a moat. It is open only on some days.",
+        "how": "The spot is in the same part of the garden as [the gate to the churchyard](commons-172548850), looking the other way.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.09572, 51.82268], "to": [-1.0956, 51.8234]}
+      }
     }
   ]
 }

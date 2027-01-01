@@ -1,0 +1,366 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.31480581, 51.0608575], [-1.3147985, 51.0608921]]},
+      "properties": {"osm": "w102547835", "barrier": "wall", "height": 0.66, "ele": [38.16], "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.30990731, 51.0597855], [-1.3099877, 51.0598037], [-1.3099504, 51.0598696]]},
+      "properties": {"osm": "w1526869727", "barrier": "hedge", "height": 1.57, "ele": [35.09, 35.14]}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3102828, 51.060261], [-1.3103677, 51.0602355]]},
+      "properties": {"osm": "w1547468381", "barrier": "wall", "height": 1.4, "ele": [35.07], "source:height": "assumed", "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-1.3103914, 51.0603286], [-1.3104685, 51.0602956], [-1.3104867, 51.0602716], [-1.3104907, 51.0602663], [-1.3104615, 51.0602589]]
+      },
+      "properties": {"osm": "w1547468382", "barrier": "hedge", "height": 2.74, "ele": [34.38, 34.43, 34.71, 35.06]}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3102032, 51.0604393], [-1.3102854, 51.0604111]]},
+      "properties": {"osm": "w1547468383", "barrier": "hedge", "height": 2.01, "ele": [36.17]}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.31354491, 51.0619389], [-1.31361459, 51.0619203], [-1.31375541, 51.0617349], [-1.3137861, 51.0616954], [-1.3134871, 51.06162835],
+          [-1.3131881, 51.0615613], [-1.3128914, 51.061762], [-1.31354491, 51.0619389]
+        ]
+      },
+      "properties": {
+        "osm": "w222802308",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [37.03, 37.1, 37.33, 37.23, 36.9, 37.17, 37.09],
+        "source:height": "assumed",
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3158108, 51.0601628], [-1.3158462, 51.0601436], [-1.3158649, 51.060125], [-1.3158813, 51.0600939]]},
+      "properties": {
+        "osm": "w223368045",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [36.82, 36.86, 36.84],
+        "source:height": "assumed",
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3150812, 51.0599383], [-1.3146835, 51.0598422]]},
+      "properties": {"osm": "w223368051", "barrier": "wall", "height": 1.4, "ele": [36.15], "source:height": "assumed", "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.3147985, 51.0608921], [-1.31472665, 51.0608738], [-1.3146548, 51.0608555], [-1.31458295, 51.0608372], [-1.3145111, 51.0608189],
+          [-1.314419, 51.0607709], [-1.3142368, 51.0607353], [-1.31421141, 51.0606925], [-1.31425193, 51.0606077], [-1.31429245, 51.0605229],
+          [-1.31433298, 51.0604381], [-1.3143735, 51.0603533]
+        ]
+      },
+      "properties": {
+        "osm": "w223368054",
+        "barrier": "wall",
+        "height": 1.62,
+        "ele": [38.06, 37.79, 37.41, 36.87, 36.63, 36.84, 37.12, 36.54, 35.63, 35.69, 35.39],
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-1.3145851, 51.0597279], [-1.3142529, 51.0596614], [-1.31424065, 51.05963595], [-1.3142284, 51.0596105]]
+      },
+      "properties": {
+        "osm": "w223368055",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [35.95, 35.5, 34.66],
+        "source:height": "assumed",
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.3158679, 51.0608785], [-1.31601217, 51.06063455], [-1.31615645, 51.0603906], [-1.31630072, 51.06014665], [-1.31644499, 51.0599027],
+          [-1.31613159, 51.05981377], [-1.31581819, 51.05972484], [-1.31550479, 51.0596359], [-1.31519139, 51.05954697], [-1.31487799, 51.05945803],
+          [-1.3145646, 51.0593691], [-1.31404359, 51.0592163], [-1.31402699, 51.0592119], [-1.3139976, 51.0592043], [-1.3138636, 51.0593598]
+        ]
+      },
+      "properties": {
+        "osm": "w223368058",
+        "barrier": "wall",
+        "height": 4.38,
+        "ele": [39.28, 38.92, 38.41, 38.12, 37.44, 36.99, 36.45, 35.96, 35.57, 35.1, 34.89, 35.29, 35.1, 34.54],
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.30997791, 51.0618951], [-1.3099424, 51.0619383], [-1.3098017, 51.0619057], [-1.309521, 51.0618398], [-1.3095084, 51.0618212],
+          [-1.3096336, 51.0616579]
+        ]
+      },
+      "properties": {
+        "osm": "w310737490",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [36.52, 36.54, 36.61, 36.66, 36.7],
+        "source:height": "assumed",
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.3102291, 51.0617268], [-1.3101905, 51.061794], [-1.3101711, 51.0618277], [-1.3100499, 51.0618092], [-1.30997791, 51.0618951],
+          [-1.3095779, 51.061799], [-1.3096817, 51.0616789]
+        ]
+      },
+      "properties": {"osm": "w310737500", "barrier": "wall", "height": 1.39, "ele": [36.63, 36.8, 36.75, 36.2, 36.57, 36.54], "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3100383, 51.062533], [-1.3101228, 51.0623823]]},
+      "properties": {"osm": "w310738386", "barrier": "wall", "height": 0.8, "ele": [37.11], "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.314419, 51.0607709], [-1.31441561, 51.0607834], [-1.3143953, 51.0608217]]},
+      "properties": {"osm": "w314619252", "barrier": "wall", "height": 1.4, "ele": [36.47, 36.29], "source:height": "assumed", "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3148958, 51.0609508], [-1.31494575, 51.06095955], [-1.3149957, 51.0609683]]},
+      "properties": {"osm": "w314635698", "barrier": "wall", "height": 1.4, "ele": [38.03, 38.36], "source:height": "assumed", "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.3149957, 51.0609683], [-1.31521505, 51.0610176], [-1.3154344, 51.0610669], [-1.31551839, 51.0610892], [-1.3156151, 51.061118],
+          [-1.3157118, 51.0611468], [-1.31578985, 51.06101265], [-1.3158679, 51.0608785]
+        ]
+      },
+      "properties": {
+        "osm": "w314635699",
+        "barrier": "wall",
+        "height": 5.37,
+        "ele": [38.8, 39.15, 39.13, 39.14, 39.33, 39.83, 39.51],
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3174102, 51.063549], [-1.3175321, 51.063579]]},
+      "properties": {"osm": "w315937488", "barrier": "wall", "height": 1.4, "ele": [51.03], "source:height": "assumed", "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-1.31185281, 51.0602003], [-1.3115886, 51.0602394], [-1.31125199, 51.0600839], [-1.3112338, 51.060101], [-1.3112156, 51.0601181]]
+      },
+      "properties": {
+        "osm": "w532718314",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [34.4, 34.48, 34.64, 35.0],
+        "source:height": "assumed",
+        "material": "stone",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.31136449, 51.0604499], [-1.3111072, 51.0603649]]},
+      "properties": {"osm": "w532718318", "barrier": "wall", "height": 1.6, "ele": [35.17], "material": "brick", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.31185281, 51.0602003], [-1.3122568, 51.0602578], [-1.31231751, 51.0602664]]},
+      "properties": {"osm": "w532718322", "barrier": "wall", "height": 1.67, "ele": [34.56, 34.82], "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3101311, 51.0592022], [-1.3101767, 51.059005], [-1.3099595, 51.0589822]]},
+      "properties": {"osm": "w532810523", "barrier": "wall", "height": 1.4, "ele": [33.2, 33.19], "source:height": "assumed", "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3100359, 51.0592149], [-1.31007079, 51.0590488]]},
+      "properties": {"osm": "w532810524", "barrier": "wall", "height": 1.4, "ele": [33.2], "source:height": "assumed", "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3098593, 51.0591591], [-1.30991251, 51.0591635], [-1.309942, 51.0590446]]},
+      "properties": {"osm": "w532810525", "barrier": "wall", "height": 3.48, "ele": [33.15, 33.17], "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3099581, 51.058811], [-1.30988381, 51.058795], [-1.3097438, 51.0590085]]},
+      "properties": {"osm": "w532810527", "barrier": "wall", "height": 4.42, "ele": [33.48, 33.36], "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.3107317, 51.0592129], [-1.3107026, 51.05920642], [-1.3106735, 51.05919995], [-1.3106444, 51.05919347], [-1.3106153, 51.059187],
+          [-1.3105737, 51.0592621], [-1.31060387, 51.05926863], [-1.31063405, 51.05927515], [-1.31066423, 51.05928167], [-1.3106944, 51.0592882],
+          [-1.3107317, 51.0592129]
+        ]
+      },
+      "properties": {
+        "osm": "w532810529",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [34.51, 34.52, 34.51, 33.37, 32.6, 33.13, 34.36, 34.57, 34.63, 34.68],
+        "source:height": "assumed",
+        "material": "stone",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3097452, 51.0592887], [-1.3098606, 51.0593041], [-1.3104034, 51.0593767]]},
+      "properties": {"osm": "w532810530", "barrier": "wall", "height": 1.92, "ele": [33.17, 33.63], "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3098606, 51.0593041], [-1.30987359, 51.0592258], [-1.3104852, 51.059289]]},
+      "properties": {"osm": "w532810531", "barrier": "wall", "height": 1.4, "ele": [33.17, 33.23], "source:height": "assumed", "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-1.31039669, 51.0593565], [-1.3104906, 51.0593674], [-1.31050131, 51.0593438], [-1.3106582, 51.0593716], [-1.3104503, 51.0593337],
+          [-1.31046099, 51.0593152]
+        ]
+      },
+      "properties": {
+        "osm": "w532810532",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [33.13, 32.8, 32.75, 32.78, 33.13],
+        "source:height": "assumed",
+        "material": "stone",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3106944, 51.0593548], [-1.31050261, 51.0593169]]},
+      "properties": {"osm": "w532810533", "barrier": "wall", "height": 1.4, "ele": [32.72], "source:height": "assumed", "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-1.3108408, 51.05932], [-1.3108179, 51.0593669], [-1.310795, 51.0594138], [-1.3107708, 51.0594146], [-1.3107521, 51.0594096]]
+      },
+      "properties": {
+        "osm": "w532810534",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [33.26, 32.88, 33.08, 33.16],
+        "source:height": "assumed",
+        "material": "stone",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3107775, 51.059327], [-1.3107641, 51.059359], [-1.31075071, 51.059391], [-1.3107521, 51.0594096]]},
+      "properties": {
+        "osm": "w532810535",
+        "barrier": "wall",
+        "height": 1.4,
+        "ele": [32.58, 32.58, 32.74],
+        "source:height": "assumed",
+        "material": "stone",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3097452, 51.0592887], [-1.3097637, 51.0592157]]},
+      "properties": {"osm": "w532810536", "barrier": "wall", "height": 1.4, "ele": [33.29], "source:height": "assumed", "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3097452, 51.0592887], [-1.30961559, 51.0591314]]},
+      "properties": {"osm": "w532810537", "barrier": "wall", "height": 0.88, "ele": [33.48], "material": "stone", "width": 0.4}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3141413, 51.0630117], [-1.3139247, 51.0629528], [-1.3139069, 51.062981], [-1.3138845, 51.0630137]]},
+      "properties": {
+        "osm": "w837935002",
+        "barrier": "retaining_wall",
+        "height": 1.2,
+        "ele": [37.74, 37.59, 37.9],
+        "source:height": "assumed",
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[-1.31339579, 51.0628843], [-1.3134104, 51.0628637], [-1.313425, 51.0628431], [-1.3135355, 51.06289375], [-1.31364599, 51.0629444]]
+      },
+      "properties": {
+        "osm": "w837935004",
+        "barrier": "retaining_wall",
+        "height": 1.2,
+        "ele": [37.98, 37.44, 37.39, 37.7],
+        "source:height": "assumed",
+        "material": "brick",
+        "width": 0.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "LineString", "coordinates": [[-1.3147827, 51.0609259], [-1.31483925, 51.06093835], [-1.3148958, 51.0609508]]},
+      "properties": {"osm": "w91386901", "barrier": "wall", "height": 4.14, "ele": [38.18, 37.75], "material": "brick", "width": 0.4}
+    }
+  ]
+}

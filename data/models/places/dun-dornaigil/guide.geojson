@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-road",
+      "geometry": {"type": "Point", "coordinates": [-4.6391, 58.3659]},
+      "properties": {
+        "name": "From the road",
+        "group": "Viewpoints",
+        "photos": ["commons-21029593", "commons-149910877"],
+        "description": "One side of this Iron Age tower still stands about seven metres high, and the rest has fallen to a low ring. The slopes of Ben Hope rise behind it.",
+        "how": "The spot is close to where [the broch and its door](commons-21029593) and [the broch in the glen](commons-149910877) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-4.6391, 58.3659], "to": [-4.63916, 58.36627]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-river",
+      "geometry": {"type": "Point", "coordinates": [-4.639504, 58.367006]},
+      "properties": {
+        "name": "From the river",
+        "group": "Viewpoints",
+        "photos": ["commons-129266937"],
+        "description": "From the bank of the river, the broch stands by itself on the floor of the glen.",
+        "how": "This is the spot where [the broch](commons-129266937) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-4.639504, 58.367006], "to": [-4.63916, 58.36627]}
+      }
+    }
+  ]
+}

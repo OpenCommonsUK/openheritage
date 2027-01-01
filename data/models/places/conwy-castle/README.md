@@ -48,4 +48,13 @@ These are in [guide.geojson](guide.geojson).
 
 - Conwy town walls (`town-walls`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The town from the castle (`the-town-from-the-castle`)
+- The castle from the town walls (`the-castle-from-the-town-walls`)
+- The castle over the rooftops (`the-castle-over-the-rooftops`)
+- The castle over the estuary (`the-castle-over-the-estuary`)
+
 Another 1794 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

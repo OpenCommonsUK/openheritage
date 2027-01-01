@@ -18,4 +18,10 @@ These are in [guide.geojson](guide.geojson).
 
 - Church of St James (`church`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the garden (`from-the-tower-garden`)
+
 Another 17 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
