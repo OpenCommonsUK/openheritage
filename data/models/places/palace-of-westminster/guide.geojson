@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-albert-embankment",
+      "geometry": {"type": "Point", "coordinates": [-0.1205, 51.4981]},
+      "properties": {
+        "name": "From the Albert Embankment",
+        "group": "Viewpoints",
+        "photos": ["commons-150464407"],
+        "description": "The whole river front can be seen from the path across the Thames, from the Victoria Tower to the clock tower of Big Ben.",
+        "how": "We chose the spot on the map, to give a view like the one in the photograph of [the palace from across the river](commons-150464407).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.1205, 51.4981], "to": [-0.1246, 51.5002]}
+      }
+    }
+  ]
+}
