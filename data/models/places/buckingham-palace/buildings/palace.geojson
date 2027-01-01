@@ -10,7 +10,7 @@
     "wikidata": "Q42182",
     "building": "palace",
     "ele": 6.25,
-    "how": "The outline follows [OpenStreetMap](openstreetmap) and the roofs follow the [laser survey](environment-agency-lidar). The [forecourt railings](commons-39416501) follow the line mapped on OpenStreetMap. The [east front](commons-47978759) and [corner view](commons-33269382) show the columns and balconies. The [garden front](commons-113624932) shows the bow and the two conservatories. The [listed building entry](https://historicengland.org.uk/listing/the-list/list-entry/1239087) gives the arrangement of the windows.",
+    "how": "The outline follows [OpenStreetMap](openstreetmap) and the roofs follow the [laser survey](environment-agency-lidar). The [forecourt railings](commons-39416501) follow the line mapped on OpenStreetMap. The [Constitution Hill gate](commons-133992827) shows the lamps and gilding. The [north elevation](commons-138046228) and the [Ambassadors’ Entrance](commons-108348602) show the low galleries and their windows. The [east front](commons-47978759) and [corner view](commons-33269382) show the columns and balconies. The [garden front](commons-113624932) shows the bow and the two conservatories. The [listed building entry](https://historicengland.org.uk/listing/the-list/list-entry/1239087) gives the arrangement of the windows.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
@@ -22,7 +22,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons", "historic-england-list"],
-        "note": "The spacing of the columns, depth of the balcony and colours are approximate. Courtyard elevations and the southern ranges are simplified. The forecourt gates and railings are simplified. The palace sculpture and most chimney stacks are omitted."
+        "note": "The spacing of the columns, depth of the balcony and colours are approximate. Courtyard elevations and the southern ranges are simplified. The gate leaves, lamp piers and spacing of the railings are simplified. The pots on the north stacks are estimates. The palace sculpture and most chimney stacks are omitted."
       }
     },
     "group": "Buildings",
