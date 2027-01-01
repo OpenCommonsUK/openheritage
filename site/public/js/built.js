@@ -4,6 +4,7 @@ import { F, json, file } from './frame.js';
 import { numbered } from './numbers.js';
 import { surfaces, repeats } from './paint.js';
 import { holds } from './mesh.js';
+import { clocksOf } from './clocks.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
 import { AGE, WEATHER, ageUniforms } from './weather.js';
@@ -332,6 +333,7 @@ export async function loadBuilt(size) {
     group,
     ids: J.ids,
     info: J.info,
+    clocks: clocksOf(J, attr.position, feature, box),
     box,
     pos,
     feature, // of each corner

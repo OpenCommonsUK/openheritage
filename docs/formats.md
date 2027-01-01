@@ -62,7 +62,7 @@ OpenSCAD files say which version of our library they use in their first line, `u
 | --- | --- |
 | `page.json` | The guide, photographs, credits and position, with dates written in words |
 | `pages.json` | The name, description and [schema.org](https://schema.org) data of each page, which `site/worker/index.js` puts in it. `site/worker/schema-org.js` adds what the list says about the place |
-| `buildings.glb`, `former-buildings.glb` | The models, as glTF |
+| `buildings.glb`, `former-buildings.glb` | The models, as glTF. [Clocks can be set](#clocks) |
 | `scans.glb`, `scan-*.jpg` | [Scans by other people](scans.md), each under its own licence, and the pictures wrapped round them |
 | `place.json`, `credits.json`, `*.geojson` | The [data files](data.md) that anyone can download |
 | `map-model.json`, `map-model.bin` | The models again, as small as they go, for the map. The first has the names, what to say about each building and what the numbers mean. The second has [the triangles](#the-maps-own-copy-of-the-models) |
@@ -82,6 +82,13 @@ It has no header. `map-model.json` says how many `triangles` and `corners` there
 In every list, all the lowest bytes come first, then all the next. This makes long runs of zeros, which gzip squeezes to almost nothing.
 
 `frames` has five numbers for each feature: its middle in metres from `origin`, how many steps of x, y and z there are in a metre, and how many of the pattern. A corner is kept once for all the triangles in one plane that meet there, and again for each side of a sharp edge.
+
+### Clocks
+
+The map turns the hands of clocks to the time in the United Kingdom, once a minute. That is for hands drawn with [`clock_hands()`](openscad.md#clock_hands), and all others stay as they are.
+
+- **In `buildings.glb`** each hand is a node of its own, such as `elizabeth-tower/hour-hand-1`. Its zero point is the middle of the dial, and its `extras` have a `clock` with the `hand` (`hour` or `minute`), the time that it `shows` in the file, and the `axis` that it turns about, which points out of the dial. To move it on, turn it clockwise as seen from in front, which is a negative angle about that axis: 30 degrees an hour for the hour hand, and 6 a minute for the minute hand.
+- **In `map-model.json`**, `clocks` has one entry for each dial: the features that are its `hour` and `minute` hands, the time that the hands are drawn at (`shows`), where its middle is (`at`, in metres from `origin`) and the way to its three o'clock (`three`, east and north). A place with no clock leaves it out.
 
 ## Why shapes are in OpenSCAD
 
