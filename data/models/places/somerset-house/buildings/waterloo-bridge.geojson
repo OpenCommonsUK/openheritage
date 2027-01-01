@@ -19,12 +19,12 @@
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "heights": {
-        "basis": "measured",
+        "basis": "guess",
         "sources": ["environment-agency-lidar", "wikimedia-commons"],
-        "note": "The road near the South Bank, which the survey doesn't reach, is a guess."
+        "note": "Only the road near the South Bank, which the survey doesn't reach"
       },
       "details": {
-        "basis": "photographs",
+        "basis": "guess",
         "sources": ["wikimedia-commons"],
         "note": "The first span and the two nearest the South Bank are taken to curve like the other two. The spacing and depth of the small beams [between the two big ones](commons-181421635) are guesses, and so is the wall on the South Bank. The steps there and the barriers beside the road aren't drawn."
       },
