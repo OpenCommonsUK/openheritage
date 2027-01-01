@@ -4,6 +4,8 @@ use <openheritage-1.scad>
 // Height and mast from Victoria Tower (Wikipedia). Openings from
 // Commons 72310352 and 173044049, each centred on one of three axes.
 SIDE = 20;
+// The western wall lies behind the projecting shafts at the Royal Entrance.
+SETBACK = 0.85;
 ROOF = 74.6;
 TOP = 98.5;
 MAST = 22.3;
@@ -24,11 +26,13 @@ module panel(w,h,m) {
   material(m) slab(0.1,0.31) arch("pointed",w,h,w*0.68);
 }
 
-band(SIDE,-0.8,ROOF+0.8,STONE);
+material(STONE) translate([-SIDE/2+SETBACK,-SIDE/2,-0.8])
+  cube([SIDE-SETBACK,SIDE,ROOF+0.8]);
 band(18,ROOF,0.3,"lead");
-for (z=[1,21,24,36,39,53,56,70,72,74]) band(20.8,z,0.55,TRIM);
+for (z=[1,21,24,36,39,53,56,70,72,74])
+  material(TRIM) translate([-10.4+SETBACK,-10.4,z]) cube([20.8-SETBACK,20.8,0.55]);
 for (a=[0:90:270]) rotate(a) {
-  translate([0,-10,0]) {
+  translate([0,-10+(a==270?SETBACK:0),0]) {
     if (a==270) {
       translate([0,0,-0.3]) panel(11,17,"dark-stone");
       translate([0,-0.35,-0.3]) panel(9.3,15.9,"door");
@@ -58,9 +62,9 @@ for (a=[0:90:270]) rotate(a) {
     crown(2.35,89,7.9);
   }
 }
-material("lead") translate([0.3,-0.3,74.4]) linear_extrude(height=8.95,scale=0.67) square(16,center=true);
+material("lead") translate([0.1,-0.15,74.4]) linear_extrude(height=8.95,scale=0.67) square(16,center=true);
 band(5.5,83.3,1.7,"lead");
-band(5.3,85,3.3,"black-iron");
-crown(1.65,88.3,8.6);
+band(5.3,85,1.9,"black-iron");
+crown(1.65,86.9,10);
 material("white-paint") translate([0,0,TOP-2]) cylinder(r1=0.29,r2=0.14,h=MAST+2,$fn=10);
 material("gold-leaf") translate([0,0,TOP+MAST]) sphere(r=0.4,$fn=8);

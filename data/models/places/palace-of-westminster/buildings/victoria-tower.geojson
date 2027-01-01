@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "victoria-tower",
-  "geometry": {"type": "Point", "coordinates": [-0.1253603, 51.49832587]},
+  "geometry": {"type": "Point", "coordinates": [-0.1253604, 51.49832363]},
   "properties": {
     "name": "Victoria Tower",
     "osm": "w367642689",
@@ -12,11 +12,11 @@
     "how": "The [Royal Entrance](commons-131450750) and [upper windows](commons-72310352) show the arch and stone panels. The [view across the river](commons-173044049) gives the outline of the crown.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
-      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo", "environment-agency-lidar"]},
       "heights": {
         "basis": "measured",
         "sources": ["environment-agency-lidar", "wikipedia"],
-        "note": "The 2012 survey puts the lower roof at about 75 m and its raised centre at 88 m. The [tower and flagstaff](https://en.wikipedia.org/wiki/Victoria_Tower) rise 98.5 and a further 22.3 metres. The heights of the window heads are estimates."
+        "note": "The 2012 survey puts the lower roof at about 75 m and its raised centre at about 87 m. The [tower and flagstaff](https://en.wikipedia.org/wiki/Victoria_Tower) rise 98.5 and a further 22.3 metres. The heights of the window heads are estimates."
       },
       "details": {
         "basis": "photographs",

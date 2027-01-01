@@ -21,12 +21,12 @@
       "heights": {
         "basis": "measured",
         "sources": ["environment-agency-lidar", "wikipedia"],
-        "note": "Roof levels follow the survey. The [91 m Central Tower](https://en.wikipedia.org/wiki/Palace_of_Westminster#Central_Tower) tapers above the last returns. The terrace parapet and minor roof heights are estimates."
+        "note": "Cross-sections of the survey give the flat tops and sloping sides of the chamber roofs. Heights in one-metre rings around the lobby give the lower stages of the octagonal tower. The [91 m Central Tower](https://en.wikipedia.org/wiki/Palace_of_Westminster#Central_Tower) tapers above the last returns. The terrace edge and two awning heights follow the 2012 surface. The parapet and minor roof heights are estimates."
       },
       "details": {
         "basis": "photographs",
         "sources": ["wikimedia-commons"],
-        "note": "Bay widths follow the mapped projections. The carved panels, pinnacles and west entrance are reduced to simple shapes. Some court walls have no windows."
+        "note": "Bay widths follow the mapped projections. The awning stripes, dormers, mullions, carved panels, pinnacles and west entrance are reduced to simple shapes. Some court walls have no windows."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
       "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
