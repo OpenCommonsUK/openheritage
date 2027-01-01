@@ -107,6 +107,57 @@
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["historic-england-list"]}},
         "view": {"center": [-6.36, 49.965], "zoom": 16.2, "pitch": 68, "bearing": 330}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-king-charles-castle",
+      "geometry": {"type": "Point", "coordinates": [-6.34868, 49.96343]},
+      "properties": {
+        "name": "From King Charles's Castle",
+        "group": "Viewpoints",
+        "photos": ["commons-112505073"],
+        "description": "The older fort on the hill looks down on the round tower of Cromwell's Castle and across the channel to Bryher. Its guns could not reach ships close under the hill, which is why the lower castle was built.",
+        "how": "The spot is close to where [the castle from the hill](commons-112505073) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-6.34868, 49.96343], "to": [-6.34976, 49.96216], "height": 3}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-bay",
+      "geometry": {"type": "Point", "coordinates": [-6.34725, 49.961]},
+      "properties": {
+        "name": "Across the bay from the south",
+        "group": "Viewpoints",
+        "photos": ["commons-138293761"],
+        "description": "From the shore path, the tower stands out on its rocks at the edge of the deep channel.",
+        "how": "The spot is close to where [the castle from Frenchman's Point](commons-138293761) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-6.34725, 49.961], "to": [-6.34976, 49.96216]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "view-down-new-grimsby-sound",
+      "geometry": {"type": "Point", "coordinates": [-6.34885, 49.96275]},
+      "properties": {
+        "name": "Down New Grimsby Sound",
+        "group": "Viewpoints",
+        "photos": ["commons-167126345"],
+        "description": "Look south from the slope above the castle, down the sheltered water between Tresco and Bryher where boats lie at anchor.",
+        "how": "The spot is close to where [the harbour from above the castle](commons-167126345) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-6.34885, 49.96275], "to": [-6.3493, 49.956], "height": 3}
+      }
     }
   ]
 }
