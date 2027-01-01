@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-1.78537608, 52.209407]},
+  "properties": {
+    "name": "All Saints, Billesley",
+    "building": "church",
+    "wikidata": "Q4729447",
+    "ele": 85.09,
+    "how": "The 2020 survey shows a long ridge about eight metres above ground, a lower wing to the south and a high point at the west end. The [side view](commons-132722346) shows the round window, the finial and the bell turret. The [porch](commons-9145267) shows the shape of the entrance.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The height of the weather vane, window divisions and depth of the porch are estimates. Trees hide some of the masonry. The [carved stone](commons-157875071) inside is outside this exterior model."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "start_date": "1692",
+    "listing": ["NHLE 1382704"],
+    "description": "Look for the small round window below the finial and the timber bell turret above the roof. The west porch shelters a pointed entrance.",
+    "group": "Buildings",
+    "view": {"center": [-1.78537515, 52.20944691], "zoom": 19.55, "bearing": -4, "pitch": 50},
+    "photos": ["commons-132722346", "commons-9145267", "commons-157875071", "commons-157875039", "commons-157874838"],
+    "osm": "w236479434"
+  },
+  "model": {"file": "church.scad", "turn": 0}
+}
