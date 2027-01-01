@@ -87,7 +87,7 @@ STEPS = {
     "tiles": Step(
         "cut the ground into tiles for the map",
         after=("fetch", "satellite", "country", "laser", "ground"),
-        settings=("water", "sea", "jumps", "ground_photo"),
+        settings=("water", "sea", "jumps", "ground_photo", "extend_ways", "infer_pavements"),
         files=("gardens/*", "rocks.geojson", "buildings/*"),
         code=("gardens", "ground", "rocks", "cliffs", "jumps", "roads", "../outline"),
     ),
@@ -100,7 +100,7 @@ STEPS = {
     "features": Step(
         "write the plants, water, paths, walks and listings",
         after=("fetch", "laser", "trees"),
-        settings=("walks", "water", "water_reach", "water_colour", "without_reeds", "sea", "dry"),
+        settings=("walks", "water", "water_reach", "water_colour", "extend_ways", "without_reeds", "sea", "dry"),
         files=("gardens/*", *DRAWN),
         shared=("plants",),
         code=("gardens", "trees"),

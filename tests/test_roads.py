@@ -71,3 +71,11 @@ def test_pieces_are_packed_as_steps(tmp_path):
     pieces = roads._squares(shapes["asphalt"], BOX, (100, 100))
     x = [sum(ring[0 : i + 1 : 2]) / 100 + 100 for piece in pieces for ring in piece for i in range(0, len(ring), 2)]
     assert min(x) == 0 and max(x) == 400
+
+
+def test_grass_verges_beside_isolated_buildings(tmp_path):
+    street = {"highway": "unclassified"}
+    shapes, _ = town(tmp_path, street, infer_pavements=False)
+    assert shapes["pavement"].is_empty and not shapes["asphalt"].is_empty
+    shapes, _ = town(tmp_path, street | {"sidewalk": "both"}, infer_pavements=False)
+    assert not shapes["pavement"].is_empty

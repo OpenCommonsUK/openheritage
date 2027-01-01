@@ -30,7 +30,11 @@ void main(){ vec3 v=normalize(uEye-vP); float d=distance(uEye,vP), k=.16/(1.+d*.
   float there=mix(.55,.97,smoothstep(.0,1.4,deep)); there=max(there,foam)*(1.-smoothstep(FAR*.5,FAR,length(vP.xy)))*(1.-smoothstep(5000.,11000.,uEye.z))*uWater;
   o=vec4(haze(c,vP),there); }
 #else
-  vec3 deep=uDeep+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93*uWater); }
+  vec3 deep=uDeep+.02*n(vP.xy*.03); vec3 c=mix(deep,sky,clamp(f,0.,.92))+vec3(1.,.95,.85)*s; o=vec4(haze(c,vP),.93*uWater);
+#ifdef RUNOUT
+  o.a*=smoothstep(0.,1.,vAt.x);
+#endif
+}
 #endif`;
 
 function sheet(geometry, defines, uniforms) {
@@ -54,14 +58,16 @@ function sheet(geometry, defines, uniforms) {
 
 // Older landscapes have one `level` for all their water, and newer ones have the height of every point in `z`.
 // `colour` is what a muddy or peaty river looks like where it doesn't reflect the sky.
-function lake({ v, z, i, level, colour }) {
+function lake({ v, z, i, level, colour, reflection }) {
   const g = new THREE.BufferGeometry(),
     p = new Float32Array((v.length / 2) * 3);
   for (let k = 0; k < v.length / 2; k++) p.set([...toFlat(v[k * 2], v[k * 2 + 1]), z ? z[k] : level], k * 3);
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   g.setIndex(i);
   const deep = colour ? [1, 3, 5].map((k) => parseInt(colour.slice(k, k + 2), 16) / 255) : [0.085, 0.135, 0.125];
-  return sheet(g, {}, { uDeep: { value: deep } });
+  // For a river that continues in the tiles, fade the sheet into the painted water at its ends.
+  if (reflection) g.setAttribute('aAt', new THREE.Float32BufferAttribute(reflection, 1));
+  return sheet(g, reflection ? { RUNOUT: 1 } : {}, { uDeep: { value: deep } });
 }
 
 // One flat sheet, which shows wherever the ground is lower. How deep it is there decides its colour and where it breaks.

@@ -15,7 +15,7 @@ from shapely.ops import transform, unary_union
 
 from . import gardens
 from .grids import burn, grown
-from .osm import Osm, metres
+from .osm import Osm, _named, metres
 from .trees import footprints
 
 NEARBY = 250  # metres around the place that can still be clicked
@@ -386,9 +386,29 @@ def _water(job, osm, ground):
         "v": np.round(np.vstack(points) - job.origin, 1).ravel().tolist(),
         "z": np.round(heights, 2).tolist(),
         "i": triangles,
+        **_reflections(job, osm, np.vstack(points)),
         **({"colour": job.settings["water_colour"]} if "water_colour" in job.settings else {}),
         **sea,
     }
+
+
+def _reflections(job, osm, points):
+    """Where a channel continues in the tiles, let the painted water show through over the last two squares."""
+    selected = job.settings.get("extend_ways", [])
+    if not selected:
+        return {}
+    edge = rectangle(*job.extent).boundary
+    ends = [
+        edge.intersection(LineString(osm.line(w["osm"])).buffer(w["width"] / 2))
+        for w in _named(job.settings)
+        if w["osm"] in selected and "width" in w
+    ]
+    if not ends or all(end.is_empty for end in ends):
+        return {}
+    from shapely import distance, points as locations
+
+    away = distance(unary_union(ends), locations(points))
+    return {"reflection": np.round(np.clip(away / (2 * SQUARE), 0, 1), 3).tolist()}
 
 
 def _polygons(shape):
