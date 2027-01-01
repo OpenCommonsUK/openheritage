@@ -23,6 +23,15 @@
     "boarstall-tower": {
       "pull-294": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Sonnet", "version": "5.6"}, {"model": "Claude Opus", "version": "5.6"}]}}
     },
+    "brading-roman-villa": {
+      "pull-559": {
+        "built_using": {
+          "agent": "Claude Code",
+          "models": [{"model": "Claude Opus", "version": "5.6"}],
+          "also": [{"agent": "Codex", "models": [{"model": "GPT", "version": "6"}]}]
+        }
+      }
+    },
     "calke-abbey": {
       "pull-133": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},
       "pull-180": {"built_using": {"agent": "Claude Code", "models": [{"model": "Claude Opus", "version": "5.6"}]}},

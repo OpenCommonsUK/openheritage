@@ -827,7 +827,7 @@ const changes = {
       date: '2026-12-28',
       title: 'Drew the <script>',
       by: 'someone',
-      built_using: { agent: 'Claude <Code>', models: [{ model: 'Claude Sonnet', version: '5.6' }, { model: 'Claude Opus' }], tokens: 1584032 },
+      built_using: { agent: 'Claude <Code>', models: [{ model: 'Claude Sonnet', version: '5.6' }, { model: 'Claude Opus' }], tokens: 1584032, also: [{ agent: 'Codex', models: [{ model: 'GPT', version: '6' }] }] },
       url: 'https://x.example/1',
       pictures: [1, 2, 3].map((n) => ({
         title: `Picture ${n}`,
@@ -848,7 +848,7 @@ test('a place has a page of every change to its model', async () => {
     text,
     /<h2>Drew the &#60;script&#62;<\/h2>[^]*28 December 2026<\/time> · By <a href="https:\/\/github\.com\/someone">/,
   );
-  assert.match(text, / · Built using Claude Sonnet 5\.6 and Claude Opus in Claude &#60;Code&#62;, with 1\.6 million tokens · /);
+  assert.match(text, / · Built using Claude Sonnet 5\.6 and Claude Opus in Claude &#60;Code&#62; and GPT 6 in Codex, with 1\.6 million tokens · /);
   assert.match(text, /<a href="https:\/\/x\.example\/2">Moss &#38; lichen<\/a>/);
   assert.match(text, /2 more pictures/);
   assert.equal(text.match(/<img /g).length, 3);
@@ -878,6 +878,7 @@ const people = {
       picture: 'https://files.example/someone.webp',
       models: [{ model: 'Claude Opus', version: '5.6', changes: 3 }],
       by_hand: 1,
+      changes_with_models: 3,
       tokens: 29730000,
       changes_with_tokens: 1,
     }),
@@ -887,7 +888,7 @@ const people = {
     {
       agent: 'Claude Code',
       people: 1,
-      changes: 3,
+      changes: 5,
       changes_with_several_models: 1,
       changes_with_models: 3,
       tokens: 29730000,
@@ -926,11 +927,12 @@ test('the contributors are listed with their places and changes', async () => {
 
 test('the agents are listed with their models, and changes made by hand', async () => {
   const text = await (await ask('/contributors/agents', { ...listed, 'contributors.json': people })).text();
-  assert.match(text, /claude-code\.svg[^]*<h2>Claude Code<\/h2><p class="muted">3 changes · 1 person · 29\.7 million tokens in 1 change<\/p>/);
+  assert.match(text, /claude-code\.svg[^]*<h2>Claude Code<\/h2><p class="muted">5 changes · 1 person · 29\.7 million tokens in 1 change<\/p>/);
   assert.match(text, /<b>Claude Opus 5\.6<\/b><p class="muted"><a href="\/place\/a" data-no-prefetch>The &#60;a&#62;<\/a><\/p>/);
   assert.match(text, /agents\/other\.svg"[^>]*><div><b>My &#60;Model&#62;<\/b><\/div>/);
   assert.match(text, /by-hand\.svg[^]*<h2>By hand<\/h2><p class="muted">1 change · 1 person<\/p>/);
   assert.match(text, /<dd>3 of 1,201<\/dd>/);
+  assert.match(text, /2 changes don't say which model\. 1 change had more than one model, and counts for each\./);
 });
 
 test('the sitemaps list every page once, at the address it says is its own', async () => {
