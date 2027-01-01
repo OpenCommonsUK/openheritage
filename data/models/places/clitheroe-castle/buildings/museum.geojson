@@ -1,0 +1,57 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "museum",
+  "geometry": {"type": "Point", "coordinates": [-2.39328345, 53.87002567]},
+  "properties": {
+    "name": "Clitheroe Castle Museum",
+    "group": "Buildings",
+    "osm": "w341220392;w1487394512",
+    "wikidata": "Q21084081",
+    "building": "museum",
+    "start_date": "17XX",
+    "ele": 105.85,
+    "description": "The Steward's House, now the museum. It was built in the 18th century for the steward who ran the castle and its lands, in at least three stages, with pointed windows and battlements to look like a castle. From the garden side it is four storeys high, held up by great sloping buttresses. The museum opened here in 2009, with a new glass entrance that joins it to the court house.",
+    "how": "The plan and the [north-west and south-west sides](oxford-archaeology-2008) are measured from drawings made in 2008. The [front](commons-142320352) and its porch are from a photograph, and the garden side from photographs in the same report. The roofs were checked against the laser survey.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "oxford-archaeology-2008"]},
+      "outline": {"basis": "measured", "sources": ["oxford-archaeology-2008"]},
+      "heights": {"basis": "measured", "sources": ["oxford-archaeology-2008", "environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["oxford-archaeology-2008", "wikimedia-commons"],
+        "note": "On the garden side, the heights of the windows are those of the other sides. The colours are matched to one photograph of the front"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["oxford-archaeology-2008"],
+        "note": "The report dates the house to the late 18th century, on the site of an earlier one that is on a plan of 1723"
+      },
+      "description": {"basis": "recorded", "sources": ["wikipedia", "oxford-archaeology-2008"]}
+    },
+    "photos": ["commons-142320352", "commons-127686249"],
+    "view": {"center": [-2.39315043, 53.87019274], "zoom": 20, "pitch": 64, "bearing": 172}
+  },
+  "model": {
+    "file": "museum.scad",
+    "turn": 29.1,
+    "parts": [
+      {"id": "house", "name": "The Steward's House"},
+      {
+        "id": "extension",
+        "name": "Entrance and gallery",
+        "start_date": "2009",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+          "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "details": {
+            "basis": "guess",
+            "sources": ["wikimedia-commons"],
+            "note": "One photograph shows a corner of the front. How it goes on, and the other sides, are guessed"
+          }
+        }
+      }
+    ]
+  }
+}

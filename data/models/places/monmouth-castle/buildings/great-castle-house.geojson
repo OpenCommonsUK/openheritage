@@ -1,0 +1,74 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "great-castle-house",
+  "geometry": {"type": "Point", "coordinates": [-2.71639102, 51.81264189]},
+  "properties": {
+    "name": "Great Castle House",
+    "group": "Buildings",
+    "osm": "w167177377;w172357255",
+    "listing": ["Cadw 2217"],
+    "wikidata": "Q1028045",
+    "building": "yes",
+    "start_date": "1673",
+    "ele": 30.4,
+    "description": "Henry Somerset, who became the first Duke of Beaufort, built this house in 1673 where the castle's great round tower had stood, probably with its stone. The date is in the half circle over the middle window. It later held the assize courts and a girls' school, and since 1852 it has been the headquarters of the Royal Monmouthshire Royal Engineers. The regimental museum is in the west wing. The rest is in military use and isn't open to visitors.",
+    "how": "Walls, roofs and chimneys are measured from the laser survey. The front is drawn from photographs taken [straight on](commons-158037733), of [the west wing](commons-166340715) and of [the east wing](commons-192429968), with the eaves as the scale. [A photograph from the air](commons-138456210) shows the roofs. The wall along Castle Hill is dark rubble, as in [a photograph of its plaque](commons-162997899). The old gun is drawn simply, about where it stands in the photographs. Military vehicles and tubs of flowers are left out, because they move.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["welsh-lidar"],
+        "note": "The tops of the chimneys are right to about half a metre, because the survey has a height only every metre"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "cadw-list"],
+        "note": "The back has plain walls because no open photograph shows it. The size and place of the windows in the east end are guessed from the list, which counts them. So is the place of the western of the two arched doors, which vehicles hide in the photographs. The worn carving over the middle window is simplified. The rest is from photographs"
+      },
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "photos": [
+      "commons-158037733",
+      "commons-192429968",
+      "commons-166340715",
+      "commons-164059033",
+      "commons-121500835",
+      "commons-123966431",
+      "commons-123988045",
+      "commons-162997899",
+      "commons-166334292",
+      "commons-138456210"
+    ],
+    "view": {"center": [-2.716391, 51.812662], "zoom": 19.1, "pitch": 66, "bearing": 18}
+  },
+  "model": {
+    "file": "great-castle-house.scad",
+    "turn": 0,
+    "parts": [
+      {"id": "house", "name": "Great Castle House"},
+      {
+        "id": "west-wing",
+        "name": "West wing",
+        "start_date": "1863~",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["cadw-list"], "note": "The list gives about 1863 for both wings, and also calls them early 20th century"}
+        }
+      },
+      {
+        "id": "east-wing",
+        "name": "East wing",
+        "start_date": "1863~",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["cadw-list"], "note": "The list gives about 1863 for both wings, and also calls them early 20th century"}
+        }
+      },
+      {
+        "id": "back",
+        "name": "Behind the house",
+        "evidence": {"details": {"basis": "guess", "note": "Only the roofs are known, from the survey and one photograph from the air"}}
+      }
+    ]
+  }
+}

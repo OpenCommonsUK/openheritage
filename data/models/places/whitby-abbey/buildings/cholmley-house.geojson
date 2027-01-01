@@ -1,0 +1,67 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "cholmley-house",
+  "geometry": {"type": "Point", "coordinates": [-0.6085246, 54.4877056]},
+  "properties": {
+    "name": "Cholmley House",
+    "osm": "w25749716",
+    "wikidata": "Q5104372",
+    "building": "yes",
+    "tourism": "museum",
+    "ele": 49.6,
+    "group": "Buildings",
+    "listing": ["NHLE 1055872"],
+    "start_date": "1672~",
+    "description": "Sir Hugh Cholmley added this grand wing to his family's house in about 1672, with a formal court in front of it. A great wind wrecked it in about 1775, and it stood without a roof until it became the abbey's visitor centre in 2002. The bronze gladiator in the court is a copy, put there in 2009, of an ancient marble statue, and takes the place of one that Sir Hugh had.",
+    "photos": ["commons-105393648", "commons-173051939", "commons-157304415", "commons-108866703", "commons-56331553", "commons-14465830", "commons-157595085"],
+    "view": {"center": [-0.60848725, 54.48785077], "zoom": 19, "pitch": 62, "bearing": 172},
+    "events": [{"date": "1775~", "what": "damaged", "sources": ["historic-england-list"]}],
+    "how": "The walls, the roof and the levels of the court are from the [laser survey](environment-agency-lidar), and the paths from the [aerial photograph](environment-agency-aerial-photo). The windows, the door and the pediment are measured on a photograph of [the front](commons-105393648). The statue is drawn in simple lumps from photographs of [its back](commons-14465830) and [its side](commons-157595085).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The back, where [the architects' account](https://www.world-architects.com/nl/projects/view/whitby-abbey-visitor-centre) says that a screen of metal, glass and timber hangs in front of the ruined wall. Its bays are made up, and so are the door off the bridge and the glass sides of the bridge's far end. The front, the roof and the court are from photographs and the laser survey"
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": ["historic-england-list", "english-heritage", "world-architects"],
+        "note": "The court, the date of the wing and the statue are from English Heritage's [description](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/description/) and [history](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/history) of the abbey, and the year of the visitor centre from [an account of its architects' work](https://www.world-architects.com/nl/projects/view/whitby-abbey-visitor-centre)"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["historic-england-list"],
+        "note": "The list says only that it is of the time of Charles II. OpenStreetMap has 1669 to 1672. English Heritage gives [about 1672](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/history)"
+      }
+    }
+  },
+  "model": {
+    "file": "cholmley-house.scad",
+    "turn": 188.5,
+    "lies_on_ground": true,
+    "parts": [
+      {"id": "front", "name": "The Cholmleys' front"},
+      {"id": "roof", "name": "Roof", "start_date": "2002", "evidence": {"start_date": {"basis": "recorded", "sources": ["world-architects"]}}},
+      {"id": "back-screen", "name": "Back wall and screen", "evidence": {"details": {"basis": "guess", "note": "No open photograph shows it"}}},
+      {"id": "bridge", "name": "Bridge to the abbey"},
+      {"id": "court", "name": "Cobbled court"},
+      {"id": "court-gate", "name": "Gate piers and railings of the court"},
+      {
+        "id": "gladiator",
+        "name": "Borghese Gladiator",
+        "start_date": "2009",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["english-heritage"]},
+          "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "heights": {"basis": "guess", "note": "Measured on photographs against the plinth"}
+        }
+      },
+      {"id": "paths", "name": "Stone paths to the house"},
+      {"id": "yard-arch", "name": "Archway to the yard"}
+    ]
+  }
+}

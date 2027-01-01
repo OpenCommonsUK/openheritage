@@ -23,6 +23,7 @@ from pathlib import Path
 from threading import Lock
 
 import laspy
+import lazrs
 import numpy as np
 import rasterio
 from rasterio.shutil import copy
@@ -194,13 +195,14 @@ class Files:
                     shutil.copyfileobj(answer, file, 1 << 20)
                 if _full(path):
                     return True
+                missing += 1
             except urllib.error.HTTPError as error:
                 missing += error.code == 404
-                if missing == 3:  # it sometimes says so of a file that is there
-                    path.unlink(missing_ok=True)
-                    return False
             except CUT_OFF:
                 pass
+            if missing == 3:  # it sometimes answers with a 404 or an empty file, and then with the whole one
+                path.unlink(missing_ok=True)
+                return False
             time.sleep(wait)
         path.unlink(missing_ok=True)
         raise Problem(f"{address} would not download")
@@ -339,10 +341,11 @@ def _points(folder, tiles, box, files, made):
     for tile in tiles:
         if tile["product"]["id"] in (NATIONAL, FLIGHTS):
             flights.setdefault((tile["product"]["id"], int(tile["year"]["id"])), []).append(tile)
-    national = [year for product, year in flights if product == NATIONAL]
-    for year in sorted(national):
-        _cloud(folder / f"points-{year}.laz", flights[NATIONAL, year], box, files, made)
-    for year in sorted((y for product, y in flights if product == FLIGHTS and y > max(national, default=0)), reverse=True):
+    national = sorted(year for product, year in flights if product == NATIONAL)
+    covered = sum([_cloud(folder / f"points-{year}.laz", flights[NATIONAL, year], box, files, made) for year in national])
+    after = national[-1] if covered >= COVERED else OLDEST_FINE - 1  # an older one is better than none
+    others = {y for product, y in flights if product == FLIGHTS and y > after and f"points-{y}.laz" not in made}
+    for year in sorted(others, reverse=True):
         path = folder / f"points-{year}.laz"
         if _cloud(path, flights[FLIGHTS, year], box, files, made) >= COVERED:
             return
@@ -351,17 +354,20 @@ def _points(folder, tiles, box, files, made):
 
 
 def _cloud(path, tiles, box, files, made):
-    """Cuts the points in a box out of some files. Returns how much of the middle of the box they cover."""
+    """Cuts the points in a box out of some files. Returns how much of the middle of the box they cover.
+
+    A few of the Agency's files are damaged, and go on as zeros after the first few million points. Those can't be used.
+    """
     middle, seen, count, writer = _middle(box), np.zeros((20, 20), bool), 0, None
     try:
         for tile in tiles:
             for cloud in _unzipped(archive) if (archive := files.get(tile)) else ():
-                with laspy.open(cloud) as reader:
+                with laspy.open(cloud, laz_backend=laspy.LazBackend.LazrsParallel) as reader:  # which sees the damage first
                     if not _overlap(reader.header, box):
                         continue
                     if writer is None:
                         writer = laspy.open(path, "w", header=_header(reader.header))
-                    for chunk in reader.chunk_iterator(4_000_000):
+                    for chunk in _chunks(reader, tile):
                         x, y = np.asarray(chunk.x), np.asarray(chunk.y)
                         mine = (x >= box[0]) & (x < box[2]) & (y > box[1]) & (y <= box[3])
                         if not mine.any():
@@ -382,6 +388,13 @@ def _cloud(path, tiles, box, files, made):
     return float(seen.mean())
 
 
+def _chunks(reader, tile):
+    try:
+        yield from reader.chunk_iterator(4_000_000)
+    except lazrs.LazrsError as error:
+        print(f"  {tile['uri']} is damaged, and is left out: {error}", flush=True)
+
+
 def _header(theirs):
     header = laspy.LasHeader(point_format=theirs.point_format, version=theirs.version)
     header.scales, header.offsets = theirs.scales, theirs.offsets
@@ -399,7 +412,8 @@ def _same(points, header):
     moved = laspy.ScaleAwarePointRecord.zeros(len(points), header=header)
     names = set(moved.point_format.dimension_names) & set(points.point_format.dimension_names)
     for name in names - {"X", "Y", "Z"}:
-        moved[name] = points[name]
+        most = moved.point_format.dimension_by_name(name).max  # older kinds of file count no more than 7 returns
+        moved[name] = np.asarray(points[name]) if most is None else np.minimum(points[name], most)
     moved.x, moved.y, moved.z = np.asarray(points.x), np.asarray(points.y), np.asarray(points.z)
     return moved
 

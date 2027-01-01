@@ -1,0 +1,63 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "abbey-house",
+  "geometry": {"type": "Point", "coordinates": [-0.60853336, 54.48740191]},
+  "properties": {
+    "name": "Abbey House",
+    "osm": "w98746743",
+    "wikidata": "Q111124546",
+    "building": "yes",
+    "tourism": "hostel",
+    "ele": 49.4,
+    "group": "Buildings",
+    "listing": ["NHLE 1055872"],
+    "start_date": "15XX~",
+    "description": "The abbot's lodging probably stood here. After the abbey closed, the Cholmley family made it their home, bought it in 1555, and built on to it with stone from the church next door. A new wing was added about 1880 for holidays, and the house is now a youth hostel.",
+    "photos": ["commons-24899759"],
+    "view": {"center": [-0.60844077, 54.48740085], "zoom": 19.2, "pitch": 60, "bearing": 250},
+    "how": "The plan, the roofs, the dormers and the chimneys are from the [laser survey](environment-agency-lidar). The windows, the brick trim and the stone chimneys of the east side are from a photograph taken [from the abbey's field](commons-24899759).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The windows and doors on the south, west and yard sides, which no open photograph shows. The official list says that they are a mixture of sashes and stone mullions, in no regular order"
+      },
+      "description": {
+        "basis": "recorded",
+        "sources": ["historic-england-list", "english-heritage", "openstreetmap"],
+        "note": "English Heritage says that [a wing was added about 1880](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/history) and that the family kept [what was probably the abbot's lodging](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/description/)"
+      },
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["historic-england-list"],
+        "note": "The list calls it medieval in origin, but mostly of the 16th century. It adds that the house is said to have been of wood in 1570 and rebuilt in stone in 1626, without good evidence"
+      }
+    }
+  },
+  "model": {
+    "file": "abbey-house.scad",
+    "turn": 8.5,
+    "parts": [
+      {"id": "old-range", "name": "Old range"},
+      {
+        "id": "east-block",
+        "name": "East block",
+        "evidence": {
+          "start_date": {
+            "basis": "guess",
+            "note": "It looks Victorian, so it is probably the wing that [English Heritage](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/history) says was added about 1880"
+          }
+        },
+        "start_date": "1880~"
+      },
+      {"id": "north-range", "name": "North range of the east block"},
+      {"id": "conservatory", "name": "Conservatory"},
+      {"id": "west-wing", "name": "Low west wing"},
+      {"id": "yard-wall", "name": "Wall and lean-to beside the yard"}
+    ]
+  }
+}

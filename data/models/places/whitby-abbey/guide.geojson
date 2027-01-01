@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "abbey-pond",
+      "geometry": {"type": "Point", "coordinates": [-0.6058781, 54.4878567]},
+      "properties": {
+        "name": "The abbey pond",
+        "group": "Landscape",
+        "osm": "w25749733",
+        "label_height": 4,
+        "photos": ["commons-35184253", "commons-62806811", "commons-175548434"],
+        "description": "A long pond in the grass south-east of the church, with reeds along its banks. Photographers come here for the view of the east front over the water.",
+        "how": "The outline is from OpenStreetMap, and the level of the water from the [laser survey](environment-agency-lidar). The reeds and long grass stand where [photographs](commons-35184253) show them, but how wide and high they grow is a guess. The map draws ripples on the water, and no reflections.",
+        "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}},
+        "view": {"center": [-0.6058781, 54.4878567], "zoom": 18, "pitch": 68, "bearing": -50}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-cliff",
+      "geometry": {"type": "Point", "coordinates": [-0.6070487, 54.490207]},
+      "properties": {
+        "name": "East Cliff",
+        "group": "Landscape",
+        "label_height": 6,
+        "photos": ["commons-56331602"],
+        "description": "The headland ends in cliffs about 50 metres high, with a shelf of rock at their foot that the tide covers. The first monastery was on this headland in about 657.",
+        "how": "The cliffs and the shelf of rock are the [laser survey](environment-agency-lidar)'s, which was flown when the tide was low. The sea is drawn higher than that, at about the middle of the tide, which is a guess. How the rock was chosen is in the cliff's own notes: its lower third is [shale](yorkshire-coast-geology), and its colour is a guess.",
+        "evidence": {
+          "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+          "description": {"basis": "recorded", "sources": ["english-heritage", "environment-agency-lidar"]}
+        },
+        "view": {"center": [-0.6070463, 54.4902788], "zoom": 17, "pitch": 66, "bearing": 195}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "view-over-the-pond",
+      "geometry": {"type": "Point", "coordinates": [-0.605268, 54.487672]},
+      "properties": {
+        "name": "The abbey over the pond",
+        "group": "Viewpoints",
+        "photos": ["commons-35184253", "commons-62806811", "commons-99254025"],
+        "description": "From the far bank of the pond, the tall east front stands against the sky with the sea behind it. Many photographers stop here.",
+        "how": "The spot was worked out from eleven points on the ruins that [this photograph](commons-35184253) shows.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.605268, 54.487672], "to": [-0.6068214, 54.488263], "height": 2.5}
+      }
+    }
+  ]
+}
