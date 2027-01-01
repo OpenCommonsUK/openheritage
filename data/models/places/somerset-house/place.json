@@ -27,7 +27,8 @@
     "embankment-wall",
     "waterloo-bridge",
     "strand-neighbours",
-    "brettenham-house"
+    "brettenham-house",
+    "from-waterloo-bridge"
   ],
   "without_reeds": ["r28934"],
   "no_tree": [[-0.1169202, 51.510019], [-0.1172212, 51.5100598]]

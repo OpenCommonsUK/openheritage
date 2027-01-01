@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-waterloo-bridge",
+      "geometry": {"type": "Point", "coordinates": [-0.1177, 51.5093]},
+      "properties": {
+        "name": "From Waterloo Bridge",
+        "group": "Viewpoints",
+        "photos": ["commons-148900298"],
+        "description": "The long river front faces south over the Thames. The water came right up to its arches until the Embankment was built.",
+        "how": "The spot is further out on the bridge than where [the building](commons-148900298) was photographed, so that the whole of its front can be seen.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.1177, 51.5093], "to": [-0.1168, 51.5106], "height": 18}
+      }
+    }
+  ]
+}
