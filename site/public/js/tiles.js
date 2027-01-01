@@ -31,11 +31,11 @@ function hire(kind, setup) {
     busy.clear();
   };
   // A tile that has gone out of view before its turn is never made.
-  const ask = (what, signal) =>
+  const ask = (what, signal, now = false) =>
     new Promise((yes, no) => {
       if (signal?.aborted) return no(signal.reason);
       const job = { what, yes, no };
-      waiting.push(job);
+      now ? waiting.unshift(job) : waiting.push(job);
       signal?.addEventListener('abort', () => {
         const i = waiting.indexOf(job);
         if (i < 0) return;
@@ -89,7 +89,7 @@ export const hillTile = (z, x, y, signal) => surveyor.ask({ tile: [z, x, y] }, s
 // Has the hills follow the ground of places close by, each an extent and the address of its heights. The map has to ask for them again.
 export async function joinTerrain(beside) {
   const asked = surveyor,
-    places = await asked.ask({ beside });
+    places = await asked.ask({ beside }, null, true); // before more hills, which would have to be made again
   if (asked === surveyor) addTerrain(places); // or another place has been chosen since
 }
 

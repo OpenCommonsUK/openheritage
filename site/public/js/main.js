@@ -103,7 +103,7 @@ async function words() {
   if (!S.all) credit3D();
   lists();
   if (location.pathname !== HOME) $('detail').before($('load')); // the loading bar is in the part that is hidden
-  follows(false);
+  if (wanted === PLACE) follows(false); // or somebody has gone back since, and this would change the address again
 }
 // Who to thank, and what the map is called, while a place is open.
 function credit3D() {
@@ -254,6 +254,7 @@ async function makeMap() {
     ready: () => measured && !S.all && !S.walking,
     built: () => W?.built,
     still: () => still.matches,
+    room: () => !!standing?.view.inside && (W?.built.roomBox() ?? true),
   });
   // Before anything is drawn, or the map would jump aside for the panel later. A new map takes no padding itself.
   map.jumpTo(camera(D ? opening || linked(D.view) : linked({ ...country(map, pad), back: 0 })));
@@ -365,7 +366,7 @@ async function bring(slug) {
   far();
   $('load').hidden = true;
   ready();
-  window.heritage = { map, W, S, near: NEAR, go, open, stand: (v) => looking.raised(stand(v)), view, D };
+  window.heritage = { map, W, S, near: NEAR, go, open, stand: (v) => looking.raised(stand(v)), room: (v) => showInside(roomOf(v)), view, D };
   loadPlaces() // the others, for when somebody looks further out
     .then(() => beside(slug))
     .catch((e) => console.log(e));
@@ -570,6 +571,7 @@ function enter(id, address = true) {
   if (address && location.pathname !== path) {
     const kept = ['season', 'snow'].map((name) => [name, OPTIONS[name].say()]).filter(([, value]) => value);
     history.pushState(null, '', kept.length ? `${path}?${new URLSearchParams(kept)}` : path);
+    at = spot(); // so that Back is noticed while it loads
   }
   if (slug === PLACE && D && (W || busy)) {
     // it is still there
@@ -792,7 +794,7 @@ function keepView() {
 function outside({ center, zoom, pitch, bearing, elevation: loaded }) {
   const known = lands(),
     { elevation = loaded } = known;
-  if (!W || zoom < 15 || looking.keeps()) return known;
+  if (!W || zoom < 15 || looking.keeps() || standing?.view.inside) return known;
   const [tilt, turn] = [pitch, bearing].map((a) => (a * Math.PI) / 180),
     back = [-Math.sin(turn) * Math.sin(tilt), -Math.cos(turn) * Math.sin(tilt), Math.cos(tilt)], // from the ground to it
     away = screens() / (512 * 2 ** zoom * F.scale),
@@ -1672,6 +1674,7 @@ function open(q, move = true, replace = false) {
       S.pastHere = true;
     }
     mark(null);
+    showInside(roomOf(p.view));
     if (move && isViewpoint(p)) {
       standing = p;
       S.early ||= !measured; // it goes there again once it is known how high that is
@@ -2147,6 +2150,8 @@ function insideButton(p) {
     },
   });
 }
+// The room that a viewpoint is in, if it is in one
+const roomOf = (v) => (v?.inside && D.guide.find((x) => x.id === v.inside)?.inside) || null;
 function showInside(id) {
   if (!W || (S.inside ?? null) === id) return;
   S.inside = id;
