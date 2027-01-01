@@ -49,7 +49,7 @@ material(PLAIN) {
 translate([0, -STEP - 0.05, 10.15]) {
   material("white-paint") rotate([90, 0, 0]) cylinder(r = 0.5, h = 0.08, $fn = 24);
   material("pale-blue-paint") rotate([90, 0, 0]) cylinder(r = 0.42, h = 0.1, $fn = 24);
-  material("bright-gold-paint") { box([-0.02, -0.12, 0], [0.02, -0.1, 0.36]); box([-0.02, -0.12, -0.02], [0.24, -0.1, 0.02]); }
+  clock_hands() { material("bright-gold-paint") clock_hand(0.24, 0.04, 0.04, out = 0.105); material("bright-gold-paint") clock_hand(0.36, 0.04, 0.04, out = 0.13); }
 }
 // Green doors under fanlights, up steps at both ends of a terrace.
 for (x = [-7, 7]) translate([x, 0, FLOOR]) {
