@@ -169,7 +169,12 @@ material(STONE) translate([MIDDLE, GABLE_FRONT, 0]) {
 }
 // The doors stand open under the arch, folded back against its sides.
 material("door") for (side = [-1, 1]) translate([MIDDLE + side * 1.27, GABLE_FRONT, 0]) box([-0.05, 0.2, 0.02], [0.05, 1.6, 2.9]);
-material("clock-face") translate([MIDDLE, GABLE_FRONT - 0.02, 7.95]) slab(0.1) circle(d = 1.35, $fn = 32);
+// A plain white dial with thin black figures
+translate([MIDDLE, GABLE_FRONT - 0.02, 7.95]) {
+  material("white-paint") slab(0.1) circle(d = 1.35, $fn = 32);
+  material("black-iron") for (h = [0 : 30 : 330]) slab(0.02, 0.01) rotate(h) translate([-0.012, 0.5]) square([0.024, 0.1]);
+  clock_hands() { material("black-iron") clock_hand(0.32, 0.05, 0.06, out = 0.015); material("black-iron") clock_hand(0.5, 0.035, 0.08, out = 0.04); }
+}
 
 material("lead") {
   for (x = [STAIRS[0][0], 28 - 3.6]) box([x - 0.05, STAIRS[0][1] - 0.1, COURT_EAVES + 0.15], [x + 3.65, STAIRS[1][1] + 0.05, COURT_EAVES + 0.25]);
