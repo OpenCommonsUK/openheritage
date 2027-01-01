@@ -1,0 +1,33 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "victoria-memorial",
+  "geometry": {"type": "Point", "coordinates": [-0.14058954, 51.50184773]},
+  "properties": {
+    "name": "Victoria Memorial",
+    "osm": "w374945234",
+    "listing": ["NHLE 1273864"],
+    "wikidata": "Q1333411",
+    "building": "yes",
+    "historic": "monument",
+    "start_date": "1911",
+    "ele": 7.65,
+    "how": "The [survey](environment-agency-lidar) gives the stepped base and the taper of the central pier. The [view across the forecourt](commons-6488843) shows the spread of the gilded wings. The sculptural groups are shown in outline only.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The standing figures represent the groups of carvings. Their poses, the wing tips and the mouldings are approximate. The outer sculptures and fountains are omitted."
+      },
+      "start_date": {"basis": "recorded", "sources": ["openstreetmap"]}
+    },
+    "photos": ["commons-6488843"],
+    "view": {"center": [-0.14058954, 51.50184773], "zoom": 19.2, "bearing": -110, "pitch": 65},
+    "description": "A gilded winged figure crowns the Victoria Memorial at the head of the Mall, facing the palace forecourt.",
+    "group": "Monuments"
+  },
+  "model": {"file": "victoria-memorial.scad", "turn": 125}
+}
