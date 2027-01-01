@@ -62,6 +62,7 @@ def bucket(tmp_path, monkeypatch):
     bucket.now = {(slug, kind): "one" for slug in PLACES for kind in KINDS}
     bucket.wrong = {}
     monkeypatch.setattr(p, "BUILD", tmp_path)
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)  # or the tests would ask about the real queue when they run on GitHub
 
     def build(slug):
         (tmp_path / slug).mkdir(exist_ok=True)
@@ -304,6 +305,45 @@ def test_the_last_job_sends_only_what_is_late_and_then_the_lists(bucket, monkeyp
     monkeypatch.setattr("sys.argv", ["pipeline", "publish", "b-place", "--landscape", "--part"])
     assert not command_line.main()
     assert p.waiting(bucket)["models"] == [] and not set(LISTS) & set(bucket.order)
+
+
+def test_only_the_last_of_those_waiting_sends(bucket, monkeypatch):
+    everything(bucket)
+    monkeypatch.setattr(p, "Bucket", lambda: bucket)
+    monkeypatch.setattr(command_line, "places", lambda: PLACES)
+    monkeypatch.setenv("GITHUB_RUN_ID", "1")
+    jobs = {2: [], 3: []}
+
+    def ask(path):
+        if path.startswith("actions/runs/"):
+            return {"jobs": jobs[int(path.split("/")[2])]}
+        states = {1: "in_progress", 2: "pending", 3: "pending", 4: "completed"}
+        return {"workflow_runs": [{"id": run, "status": state, "html_url": f"run {run}"} for run, state in states.items()]}
+
+    def sends(*words):
+        bucket.order.clear()
+        monkeypatch.setattr("sys.argv", ["pipeline", "publish", *words])
+        assert not command_line.main()
+        return "places.geojson" in bucket.order
+
+    monkeypatch.setattr(p.history, "_ask", ask)
+    send, late = ["--share", "out"], ["a-place", "--late"]
+    jobs[2] = [{"name": "models / send", "status": "completed"}, {"name": "a-place / make", "status": "pending"}]
+    assert sends(*send) and sends(*late)
+    jobs[3] = [{"name": "lists", "status": "pending"}]
+    assert sends(*send) and not sends(*late)
+    bucket.now["a-place", "model"] = "two"
+    assert sends(*late)  # the other has different places, so it wouldn't send this one's models
+    jobs[3] = [{"name": "models / send", "status": "queued"}]
+    bucket.now["a-place", "model"] = "three"
+    assert not sends(*send) and not sends(*late) and p.waiting(bucket)["models"] == ["a-place"]
+    assert sends("a-place")  # somebody asked for it by name
+
+    def fail(path):
+        raise Problem("GitHub didn't say")
+
+    monkeypatch.setattr(p.history, "_ask", fail)
+    assert sends(*send) and sends(*late)
 
 
 def test_what_was_merged_since_overtakes_only_the_places_it_changed(tmp_path, monkeypatch):
