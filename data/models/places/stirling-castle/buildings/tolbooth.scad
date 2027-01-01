@@ -97,9 +97,8 @@ module clock() {
         cylinder(r = r + 0.02, h = 0.04, $fn = 40);
         translate([0, 0, -1]) cylinder(r = r, h = 3, $fn = 40);
       }
-      rotate(38) translate([-0.03, -0.1, 0]) cube([0.06, 0.65, 0.06]);
-      rotate(-48) translate([-0.04, -0.1, 0]) cube([0.08, 0.5, 0.06]);
     }
+    rotate([-90, 0, 0]) clock_hands() { material("gold-paint") clock_hand(0.4, 0.08, out = 0.05); material("gold-paint") clock_hand(0.55, 0.06, out = 0.075); }
   }
   material("lead") for (s = [-1, 1]) translate([s * 1.95, -0.1, 0]) {
     cylinder(r = 0.06, h = 20.2, $fn = 8);
