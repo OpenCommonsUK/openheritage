@@ -183,6 +183,23 @@
         "label_height": 14,
         "view": {"center": [-1.48084901, 52.81107801], "zoom": 16.7, "pitch": 60, "bearing": 20}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-south-front-from-the-park",
+      "geometry": {"type": "Point", "coordinates": [-1.457, 52.799]},
+      "properties": {
+        "name": "The south front from the park",
+        "group": "Viewpoints",
+        "photos": ["commons-113089209", "commons-163295010", "commons-164511012"],
+        "description": "The big grey house sits low in a dip in its park, so you come on it suddenly. The National Trust keeps it much as it was found, with rooms left faded and full.",
+        "how": "The spot is close to where [the house from the slope](commons-113089209), [its front steps](commons-163295010) and [the park fence](commons-164511012) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.457, 52.799], "to": [-1.45596, 52.79976]}
+      }
     }
   ]
 }

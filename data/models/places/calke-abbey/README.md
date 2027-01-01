@@ -76,6 +76,12 @@ These are in [guide.geojson](guide.geojson).
 - Limeyards (`limeyards`)
 - Ticknall (`ticknall`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The south front from the park (`the-south-front-from-the-park`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
