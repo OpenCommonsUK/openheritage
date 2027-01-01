@@ -429,6 +429,10 @@ test('a place with no model shows its videos, which load nothing but a picture u
   assert.ok(!('stills' in videos[0]));
   assert.ok(!('videos' in (await (await ask('/search.json?q=mill', files)).json()).results[0]));
   forget();
+  assert.ok(text.includes('<figure class="video">'));
+  const upright = { ...listed, 'videos.json': { 'c-place': [{ ...video, width: 1080, height: 1920 }] } };
+  assert.ok((await (await ask('/place/c-place', upright)).text()).includes('<figure class="video tall">'));
+  forget();
   assert.doesNotMatch(await (await ask('/place/c-place', listed)).text(), /<video/);
 });
 

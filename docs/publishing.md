@@ -76,7 +76,7 @@ The page of such a place can also show videos, under its photographs. [data/vide
 
 To add one, you need write access and [FFmpeg](https://ffmpeg.org/download.html):
 
-1. Get a WebM copy no wider than 1920 pixels, as `<slug>/<id>.webm`. Wikimedia Commons makes one of most videos. Leave its sound in. **Watch all of it**, and see that its licence was really given: many videos there were copied from YouTube, and the page says if somebody checked.
+1. Get a WebM copy no wider than 1920 pixels, as `<slug>/<id>.webm`. Wikimedia Commons makes one of most videos. Leave its sound in. If it is AV1, which most iPhones can't play, make it VP9. **Watch all of it**, and see that its licence was really given: many videos there were copied from YouTube, and the page says if somebody checked. If nobody did, leave it out, and also if it shows pictures that may be somebody else's.
 2. Add its line to `data/videos.csv`. `cover` is the second that shows the place best. Give the place the tag `video` in `data/places.geojson` too.
 3. Commit and push that to your branch, then run `python3 -m pipeline list-videos <folder> <slugs> --send`. It takes the sound out without touching the picture, makes the stills and leaves everything on GitHub, as `list-photos` does.
 4. Commit the list again, and open a pull request.
