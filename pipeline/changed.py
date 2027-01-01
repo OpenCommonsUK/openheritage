@@ -87,6 +87,7 @@ def landscape(slug):
         [_footprint(building) for building in place.buildings],
         [building.shape for building in place.buildings if building.shape and not building.former],
         *([place.ground_photo] if place.ground_photo else []),
+        *([path] if (path := place.folder / "trees.csv").exists() else []),
         walks,
     )
 

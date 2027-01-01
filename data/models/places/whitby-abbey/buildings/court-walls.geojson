@@ -1,0 +1,40 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "court-walls",
+  "geometry": {"type": "Point", "coordinates": [-0.60861518, 54.48812061]},
+  "properties": {
+    "name": "Walls and gate of the Abbey House",
+    "osm": "w845719265;w845719267;w845719268",
+    "barrier": "wall",
+    "ele": 50.3,
+    "group": "Buildings",
+    "listing": ["NHLE 1148375"],
+    "start_date": "16XX~",
+    "description": "These walls close in the old gardens and the way to the Cholmleys' house. The tall gate piers were its main entrance in the late 17th century, and one has a griffin from the family's crest on it. Among the stones of the walls are pieces that were carved in the 12th and 13th centuries.",
+    "photos": ["commons-134465259", "commons-108866703"],
+    "view": {"center": [-0.60870623, 54.48853055], "zoom": 19, "pitch": 64, "bearing": 150},
+    "how": "The lines of the walls and their tops are from the [laser survey](environment-agency-lidar) and the [aerial photograph](environment-agency-aerial-photo), because OpenStreetMap has them a metre or so out. The gate piers and the coping are from a photograph of [the gate](commons-134465259).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The west wall, whose stone and coping are drawn like the north wall's, and the piers of its side gate. The griffin is a rough lump"
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "start_date": {
+        "basis": "recorded",
+        "sources": ["historic-england-list"],
+        "note": "The list dates the gate piers to the late 17th century. It gives no date for the walls"
+      }
+    }
+  },
+  "model": {
+    "file": "court-walls.scad",
+    "turn": 8.5,
+    "parts": [{"id": "north-wall", "name": "North wall"}, {"id": "gate", "name": "Gate piers and gates"}, {"id": "west-wall", "name": "West wall"}]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "railing",
+  "geometry": {"type": "Point", "coordinates": [-2.78137619, 56.68930207]},
+  "properties": {
+    "name": "Railing round the cross slab",
+    "ele": 130.55,
+    "how": "The size of the railing and the place of each post are worked out from six photographs together, such as [this one](commons-168619784), with the slab as the ruler.",
+    "evidence": {
+      "position": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "scottish-lidar"],
+        "note": "5 metres out from the church's west wall, to within about half a metre. OpenStreetMap has it 2 metres nearer"
+      },
+      "outline": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "heights": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-168619784", "commons-157084860"]
+  },
+  "model": {"file": "railing.scad", "turn": -75.4}
+}

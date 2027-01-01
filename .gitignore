@@ -7,6 +7,9 @@ __pycache__/
 node_modules/
 .wrangler/
 
+# Made from the pictures beside them by site/worker/small-pictures.mjs
+site/public/img/places/small/
+
 # Large source files that someone keeps beside the data, such as laser scans
 data/raw/
 

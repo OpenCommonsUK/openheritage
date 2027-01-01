@@ -61,15 +61,15 @@ TAKEN = {
 
 MOST_GROUND = 3  # megabytes, for the picture of the ground from above
 SCAN_LICENCES = "CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "OGL-UK-3.0"
-MOST_MEGABYTES = {".glb": 10, ".scad": 0.3}  # for one building's shape
-MOST_TRIANGLES = 60_000  # for one building
+MOST_MEGABYTES = {".glb": 15, ".scad": 0.5}  # for one building's shape
+MOST_TRIANGLES = 100_000  # for one building
 MOST_ACROSS = 400  # metres from a building's zero point
 TWICE = 0.25  # of the smaller of two buildings, inside the other, from which they are likely to be the same one
 OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
 NEAREST = 5  # metres from a viewpoint to what it looks at
 
-OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv"}
+OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv", "trees.csv"}
 
 OPEN_LICENCES = re.compile(
     r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"

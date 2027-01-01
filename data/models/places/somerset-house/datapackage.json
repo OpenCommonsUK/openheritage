@@ -24,7 +24,8 @@
       "used_for": "Shape of Somerset House, its court and its terrace",
       "accessed": "2026-12-30"
     },
-    {"name": "wikipedia", "used_for": "History of Somerset House and Waterloo Bridge", "accessed": "2026-12-30"}
+    {"name": "wikipedia", "used_for": "History of Somerset House and Waterloo Bridge", "accessed": "2026-12-30"},
+    {"name": "london-public-realm-trees", "used_for": "What kind of tree each one is", "accessed": "2026-12-31"}
   ],
   "resources": [
     {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
@@ -53,6 +54,29 @@
           {"name": "latitude", "type": "number", "description": "Where it was taken"}
         ],
         "primaryKey": ["id"]
+      }
+    },
+    {
+      "name": "trees",
+      "path": "trees.csv",
+      "title": "Trees that somebody has listed one by one",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as london-974859 for the London Tree Map",
+            "constraints": {"required": true}
+          },
+          {"name": "species", "type": "string", "description": "Scientific name, as the list has it", "constraints": {"required": true}},
+          {"name": "name", "type": "string", "description": "Common name, as the list has it"},
+          {"name": "longitude", "type": "number", "constraints": {"required": true}},
+          {"name": "latitude", "type": "number", "constraints": {"required": true}},
+          {"name": "license", "type": "string", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Who looks after the tree", "constraints": {"required": true}}
+        ]
       }
     }
   ]

@@ -1,0 +1,37 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "courtyard-range",
+  "geometry": {"type": "Point", "coordinates": [-2.39324255, 53.87056094]},
+  "properties": {
+    "name": "Former stables",
+    "group": "Buildings",
+    "osm": "w1428165417",
+    "building": "yes",
+    "ele": 110.0,
+    "description": "A long, low range of stables along the west side of the castle yard. An archway runs through it, with a flat stone lintel towards the yard and a round arch towards the fields. The North West Sound Archive later used the buildings round this yard.",
+    "how": "Heights and roof slopes are planes fitted to laser points of 2018, and the plan is from the survey of 2008. The [archway, the green door and the small gable](commons-152436163) are drawn from photographs, and so are [the round arch and the window on the west](commons-126668623) and [the chimney and the stone roof](commons-131761950). No open photograph shows the yard side south of the archway, so that wall is left plain.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar", "oxford-archaeology-2008"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["oxford-archaeology-2008", "environment-agency-lidar"],
+        "note": "The plan was moved about half a metre to fit the laser points"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The roof, the ground and the top of the chimney are measured. Heights of doors, windows and arches are from photographs"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "oxford-archaeology-2008"],
+        "note": "The archway and everything north of it on the yard side follow photographs closely. The doors beside the Court House and the two southern windows on the west follow small views in the report of 2008. The yard side between is plain because no photograph shows it, and it may have windows. How far apart the west windows are is judged by eye"
+      },
+      "description": {"basis": "recorded", "sources": ["oxford-archaeology-2008"]}
+    },
+    "photos": ["commons-152436163", "commons-126668623", "commons-114097119"],
+    "view": {"center": [-2.3932, 53.87062], "zoom": 20, "pitch": 65, "bearing": -65}
+  },
+  "model": {"file": "courtyard-range.scad", "turn": -8.4}
+}

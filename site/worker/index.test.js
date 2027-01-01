@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import worker from './index.js';
+import { prompt as givenToAgents } from './contribute.js';
 import { versioned } from './files.js';
 import { forget, lists } from './list.js';
 import { placeFile } from './place-file.js';
-import { typesOf, withPlace } from './schema-org.js';
+import { typesOf, withCreators, withPlace } from './schema-org.js';
 import { smallMap } from './small-map.js';
 
 // Node has no HTMLRewriter, so this one only lists what would be changed. `npm run dev` shows the real thing.
@@ -326,12 +327,32 @@ test('lists show a small picture of each place that has one, and leave no room f
   assert.doesNotMatch(await (await ask('/nation/wales', files)).text(), /thumbnail/);
   assert.match(text, /href="\/place\/c-place" title="Photo: Sam &#38; Jo, CC BY-SA 2.0"[^>]*><img src="https:\/\/files[^"]+\/commons-1-small.webp"/);
   assert.doesNotMatch(text, /commons-2/); // only the first
-  assert.match(text, /href="\/place\/a-place" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="\/img\/places\/a-place.webp"/);
+  assert.match(text, /href="\/place\/a-place" data-no-prefetch tabindex="-1" aria-hidden="true"><img src="\/img\/places\/small\/a-place.webp"/);
   forget();
   const without = await (await ask('/nation/wales', listed)).text();
   assert.match(without, /<ul class="places">/);
   assert.doesNotMatch(without, /thumbnail/);
   forget();
+});
+
+test('each person of a joint credit is a creator, and the credit stays as it was', async () => {
+  const photo = { title: 'A mill', license: 'CC-BY-SA-2.0', url: 'https://p.example/', width: 960, height: 640 };
+  const creators = ['Jo and Steve Turner', 'Kabelleger / David Gubler', 'Landscapes and Aviation'];
+  const files = { ...listed, 'photos.json': { 'c-place': creators.map((creator, i) => ({ id: `commons-${i}`, ...photo, creator })) } };
+  forget();
+  const text = await (await ask('/place/c-place', files)).text();
+  const both = '"creator":[{"@type":"Person","name":"Jo Turner"},{"@type":"Person","name":"Steve Turner"}]';
+  assert.ok(text.includes(`"creditText":"Jo and Steve Turner",${both},"copyrightNotice":"© Jo and Steve Turner"`));
+  for (const one of creators.slice(1)) assert.ok(text.includes(`"creator":{"@type":"Person","name":"${one}"}`));
+
+  // What the pipeline wrote has one creator for each photo
+  const by = (name) => ({ '@graph': [{ image: [{ creditText: name, creator: { '@type': 'Person', name } }] }] });
+  assert.ok(JSON.stringify(withCreators(by('Jo and Steve Turner'))).includes(both));
+  assert.deepEqual(withCreators(by('Sam')), by('Sam'));
+  const things = { 'the-barn': { name: 'The Barn', description: 'Oak', schema_org: by('Jo and Steve Turner') } };
+  forget();
+  const barn = await ask('/place/a-place/the-barn', { 'place/a-place/latest.json': all, 'place/a-place/model/pages.json': { ...page, things } });
+  assert.ok((await barn.text()).includes(both));
 });
 
 test('a place with no model shows its photos, each with its credit', async () => {
@@ -1090,6 +1111,7 @@ test('a place that is drawn in the model of another opens there, at its own addr
       path,
     );
   assert.match(await (await ask('/places', files)).text(), /On the <a href="\/place\/a-place" data-whole="a-place">/);
+  assert.match(await (await ask('/places', files)).text(), /<img src="\/img\/places\/small\/a-place.webp"/);
 
   // a place that is only part of another says that instead
   forget();
@@ -1192,6 +1214,7 @@ test('the sources have a page of their own', async () => {
   assert.match(text, /The code of this site is open too, under the <a href="[^"]*\/LICENSE">MIT Licence<\/a>/);
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<a href="\/place\/a-place">A Place<\/a>/);
+  assert.match(text, /href="[^"]*\/openheritage\/tree\/main\/data\/models\/places\/a-place".*The files of this model, on GitHub/);
   assert.match(text, /<b>Shapes &#60;3<\/b><span><a href="https:\/\/a.example\/\?b&#38;c">A map<\/a>/);
   assert.match(text, /A barn<\/a><\/td><td>Unknown<\/td><td><a href="https:\/\/creativecommons.org\/licenses\/by-sa\/2.0\/">/);
   assert.match(text, /<div id="photos" data-from="https:\/\/files.openheritage.uk\/place\/a-place\/photo\/thumbs.json\?v=3">/);
@@ -1497,16 +1520,19 @@ test('what is being made is only on GitHub, which the page about contributing li
   assert.equal((await ask('/making.json', listed)).status, 404);
 });
 
-test('the page about contributing gives an agent one link, and the place that was chosen', async () => {
+test('the page about contributing gives an agent the guide, and the page of the place that was chosen', async () => {
   const text = async (path) => (await ask(path, listed)).text();
   const prompt = async (path) => (await text(path)).match(/<code>(.*?)<\/code>/s)[1];
-  const guide = 'https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md';
-  for (const at of ['/contribute', '/contribute?place=b-place', '/contribute?place=a-place'])
-    assert.equal((await prompt(at)).split('https://').length, 2); // only the one link
-  assert.match(await prompt('/contribute'), /^Help me to make my first contribution/);
-  assert.ok((await prompt('/contribute?place=b-place')).includes(`(b-place) to OpenHeritage. Follow the guide at ${guide}`));
-  assert.match(await prompt('/contribute?place=a-place'), /^Help me to improve the 3D model of/);
-  assert.match(await prompt('/contribute?place=bryn+castle'), /^Help me to add Bryn Castle \(b-place\)/); // by its name
+  const guide = 'Follow the guide at https://github.com/OpenCommonsUK/openheritage/blob/main/AGENTS.md';
+  const make = `Help me to make a 3D model of Bryn Castle (https://openheritage.uk/place/b-place) for OpenHeritage. ${guide}`;
+  assert.equal(await prompt('/contribute'), `Help me to make my first contribution to OpenHeritage. ${guide}`);
+  assert.equal(await prompt('/contribute?place=b-place'), make);
+  assert.equal(await prompt('/contribute?place=bryn+castle'), make); // by its name
+  const improve = await prompt('/contribute?place=a-place');
+  assert.match(improve, /^Help me to improve the 3D model of .+ \(https:\/\/openheritage\.uk\/place\/a-place\) in OpenHeritage\. /);
+  assert.ok(improve.endsWith(guide));
+  const bridge = { id: 'tower-bridge', name: 'Tower Bridge', modelled: true, model_in: { place: 'tower-of-london', thing: 'tower-bridge' } };
+  assert.ok(givenToAgents(bridge).includes('/place/tower-bridge, drawn as tower-bridge in tower-of-london) in OpenHeritage.'));
   assert.match(await text('/contribute'), /js\/suggest\.js/);
   assert.match(await text('/contribute?place=nowhere-at-all'), /No places match/);
   assert.doesNotMatch(await text('/contribute?place=%3Cscript%3Ealert(1)'), /<script>alert/);

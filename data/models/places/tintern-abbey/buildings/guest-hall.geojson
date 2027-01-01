@@ -1,0 +1,24 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "guest-hall",
+  "geometry": {"type": "Point", "coordinates": [-2.67829752, 51.69704224]},
+  "properties": {
+    "name": "Guest quarters",
+    "osm": "w967363431",
+    "ele": 11.06,
+    "how": "Every wall was fitted to the [laser survey](welsh-lidar), and its broken top follows the heights that were measured. The low walls are as in [a photograph of the inner court](commons-7444527).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Which gaps were doorways"},
+      "description": {"basis": "recorded", "sources": ["openstreetmap", "cadw-list"]}
+    },
+    "group": "Buildings",
+    "description": "These low walls across the road are what is left of the place where travellers and guests of the abbey stayed. The road that cuts it off from the church was built in 1829.",
+    "photos": ["commons-7444527", "commons-7444443", "commons-72234650"],
+    "view": {"center": [-2.67824202, 51.69703205], "zoom": 18.6, "pitch": 56, "bearing": 75}
+  },
+  "model": {"file": "guest-hall.scad", "turn": -17}
+}

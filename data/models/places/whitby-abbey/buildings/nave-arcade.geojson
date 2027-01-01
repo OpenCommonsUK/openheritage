@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "nave-arcade",
+  "geometry": {"type": "Point", "coordinates": [-0.60722584, 54.48894622]},
+  "properties": {
+    "name": "Rebuilt nave arches",
+    "osm": "w968146961",
+    "historic": "ruins",
+    "ele": 57.25,
+    "group": "Buildings",
+    "start_date": "14XX",
+    "description": "These three arches once stood inside the church, along the side of its nave, most of which fell in 1763. They are in the style of the 15th century. The pieces were put together again here, against the abbey's boundary wall, in the 1920s.",
+    "photos": ["commons-56331602", "commons-62806811", "commons-175548434", "commons-73271928"],
+    "view": {"center": [-0.60723047, 54.48894627], "zoom": 20.4, "pitch": 68, "bearing": 350},
+    "how": "The length, the thickness and the heights are from the [laser survey](environment-agency-lidar). The arches, the thin shafts and the broken top are measured on a photograph taken [from the south-west](commons-56331602).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The back, and how deep each step of the arches is. The photographs show the front only from a distance"
+      },
+      "description": {
+        "basis": "recorded",
+        "note": "English Heritage says that [part of the nave arcade, in 15th-century style](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/description/), was rebuilt here after the collapse of 1763. Historic England's archive has [a proposal of about 1924](https://historicengland.org.uk/images-books/photos/item/MP/WHA0014) for it, and a photograph of [the first stage in March 1925](https://historicengland.org.uk/images-books/photos/item/AL0976/036/01)",
+        "sources": ["english-heritage", "historic-england-archive"]
+      },
+      "start_date": {
+        "basis": "recorded",
+        "note": "From its style, as [English Heritage](https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/description/) says",
+        "sources": ["english-heritage"]
+      }
+    }
+  },
+  "model": {"file": "nave-arcade.scad", "turn": -13, "parts": [{"id": "arches", "name": "Arches"}, {"id": "lane-wall", "name": "Wall by Abbey Lane"}]}
+}

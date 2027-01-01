@@ -1,0 +1,19 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "garden-hedges",
+  "geometry": {"type": "Point", "coordinates": [-2.71683442, 51.81210869]},
+  "properties": {
+    "name": "Hedges, stone and seat of the memorial garden",
+    "ele": 30.1,
+    "how": "Drawn from [a photograph of the garden](commons-158036576), on the rings that the laser survey shows.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "guess", "note": "How far round the hedges go, and where the stone, the posts and the seat stand"},
+      "heights": {"basis": "guess", "note": "The stone, the posts and the seat. The survey has the hedges at about a metre"},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "photos": ["commons-158036576"]
+  },
+  "model": {"file": "garden-hedges.scad", "turn": 0}
+}

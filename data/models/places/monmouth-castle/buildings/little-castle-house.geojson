@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "little-castle-house",
+  "geometry": {"type": "Point", "coordinates": [-2.71713972, 51.81246486]},
+  "properties": {
+    "name": "Little Castle House",
+    "osm": "w167177208;w172357247",
+    "wikidata": "Q1130552",
+    "building": "yes",
+    "ele": 29.94,
+    "how": "The shape and heights come from the laser survey. The white walls, and the windows that show beside the tower, are from [a photograph of the tower](commons-192429950) and [one from the air](commons-138456210). The brick wall that runs to the museum shows in [another](commons-123966431).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "heights": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The low roofs behind it are left as the survey has them, and the front and the north side have no windows, because no open photograph shows them"
+      }
+    },
+    "photos": ["commons-192429950", "commons-138456210"]
+  },
+  "model": {"file": "little-castle-house.scad", "turn": 7.39}
+}

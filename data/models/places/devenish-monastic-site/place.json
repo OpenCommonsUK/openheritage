@@ -10,7 +10,7 @@
   "sentinel": {
     "spring": "S2A_29UNA_20260429_1_L2A",
     "summer": "S2A_29UNA_20260824_0_L2A",
-    "autumn": "S2B_29UNA_20261108_0_L2A",
+    "autumn": "S2B_29UNA_20231022_0_L2A",
     "winter": "S2B_29UNA_20260109_1_L2A"
   },
   "ground_photo": {"box": [622225, 846835, 622455, 847010], "source": "devenish-scan"},

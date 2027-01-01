@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "farmhouse",
+  "geometry": {"type": "Point", "coordinates": [-2.7818747, 56.68936283]},
+  "properties": {
+    "name": "Aberlemno Farmhouse",
+    "osm": "w547165258",
+    "building": "farm",
+    "ele": 131.34,
+    "how": "The plan and the heights are measured from the laser survey. The cream walls, the windows and the chimneys are drawn from [a photograph](commons-168614835).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "outline": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "heights": {"basis": "measured", "sources": ["scottish-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The lower windows and the door are partly hidden, and the back is a guess"}
+    },
+    "photos": ["commons-168614835"]
+  },
+  "model": {"file": "farmhouse.scad", "turn": 20.61}
+}
