@@ -30,7 +30,10 @@
     "visitor-centre",
     "causeway-hotel",
     "causeway-school",
-    "the-nook"
+    "the-nook",
+    "on-the-grand-causeway",
+    "the-grand-causeway-from-above",
+    "back-from-the-organ"
   ],
   "walks": [
     {"id": "blue-trail", "name": "Blue Trail", "osm": "r9749721"},

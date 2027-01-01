@@ -83,6 +83,13 @@ These are in [guide.geojson](guide.geojson).
 - Tower Wharf (`tower-wharf`)
 - The Thames (`river-thames`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- Across the Thames (`across-the-thames`)
+- Over the moat (`over-the-moat`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

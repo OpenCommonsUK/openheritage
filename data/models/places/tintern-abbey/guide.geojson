@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-south",
+      "geometry": {"type": "Point", "coordinates": [-2.67732, 51.69584]},
+      "properties": {
+        "name": "From the south",
+        "group": "Viewpoints",
+        "photos": ["commons-144773641", "commons-28782254"],
+        "description": "The great church has lost its roof, but its walls still stand almost to their full height.",
+        "how": "The spot is close to where [the grounds](commons-144773641) and [the abbey from further away](commons-28782254) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.67732, 51.69584], "to": [-2.677, 51.6968], "height": 2}
+      }
+    }
+  ]
+}

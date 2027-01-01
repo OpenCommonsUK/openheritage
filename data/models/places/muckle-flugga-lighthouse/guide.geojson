@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-tip-of-hermaness",
+      "geometry": {"type": "Point", "coordinates": [-0.88391, 60.8444045]},
+      "properties": {
+        "name": "From the tip of Hermaness",
+        "group": "Viewpoints",
+        "photos": ["commons-141320012"],
+        "description": "The lighthouse stands on a steep rock in the sea, close to the most northern point of Britain. This is the nearest that you can get to it on foot.",
+        "how": "This is the spot where [the lighthouse](commons-141320012) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.88391, 60.8444045], "to": [-0.885701, 60.85509]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-hermaness-hill",
+      "geometry": {"type": "Point", "coordinates": [-0.8932, 60.8412]},
+      "properties": {
+        "name": "From Hermaness",
+        "group": "Viewpoints",
+        "photos": ["commons-13648362"],
+        "description": "From the cliffs of the nature reserve, the row of rocks runs out to sea with the lighthouse on top of one of them.",
+        "how": "We chose the spot on the map, to give a view like the one in the photograph of [the rocks from the hill](commons-13648362).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.8932, 60.8412], "to": [-0.886701, 60.8545], "height": 4}
+      }
+    }
+  ]
+}

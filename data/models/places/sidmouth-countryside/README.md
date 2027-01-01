@@ -57,6 +57,15 @@ These are in [guide.geojson](guide.geojson).
 - High Peak (`high-peak`)
 - Salcombe Regis Thorn (`salcombe-regis-thorn`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- Sidmouth from Salcombe Hill (`sidmouth-from-salcombe-hill`)
+- Across Salcombe Mouth (`across-salcombe-mouth`)
+- Towards Weston Mouth (`towards-weston-mouth`)
+- Sidmouth from Peak Hill (`sidmouth-from-peak-hill`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

@@ -53,6 +53,36 @@
         "photos": ["commons-168535040"],
         "view": {"center": [-2.19101071, 57.34255767], "bearing": 90, "pitch": 60, "zoom": 18}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-upper-terrace",
+      "geometry": {"type": "Point", "coordinates": [-2.193, 57.34285]},
+      "properties": {
+        "name": "From the upper terrace",
+        "group": "Viewpoints",
+        "photos": ["commons-133931594", "commons-133931582", "commons-107096079"],
+        "description": "The Great Garden was made to be seen from above. Its patterns of low box hedges fill the sunken ground below the terrace.",
+        "how": "The spot is close to where [the terrace](commons-133931594), [the lower garden](commons-133931582) and [the walled garden](commons-107096079) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.193, 57.34285], "to": [-2.191, 57.3427], "height": 6}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-south-west-corner",
+      "geometry": {"type": "Point", "coordinates": [-2.193, 57.3422]},
+      "properties": {
+        "name": "From the south-west corner",
+        "group": "Viewpoints",
+        "description": "From the corner of the high ground you can see the patterns of all the beds, and the walls with fruit trees trained along them.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-2.193, 57.3422], "to": [-2.1915, 57.343], "height": 5}
+      }
     }
   ]
 }

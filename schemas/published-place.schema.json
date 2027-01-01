@@ -91,6 +91,46 @@
         "additionalProperties": false
       }
     },
+    "laser_survey": {
+      "type": "object",
+      "description": "Our copy of the best open laser survey (lidar) of the place and what is around it, for measuring and drawing it from. Only given for places in England that have one. docs/laser-surveys.md in the repository has those of the other countries, and how to open the files.",
+      "properties": {
+        "json_url": {"type": "string", "pattern": "^https://files\\.openheritage\\.uk/", "description": "The address of the same facts, beside the files."},
+        "made": {"type": "string", "format": "date", "description": "When we cut it out of the whole survey."},
+        "license": {"$ref": "repository/common.json#/$defs/spdx"},
+        "credit": {"type": "string", "description": "What to write beside anything made from it."},
+        "crs": {"type": "string", "pattern": "^EPSG:[0-9]+$", "description": "The grid that the files and `box` are on. EPSG:27700 is the British National Grid, in metres."},
+        "box": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "The area that was cut out: its west, south, east and north on that grid."
+        },
+        "files": {
+          "type": "object",
+          "description": "The files, by name. Those that end in .tif are GeoTIFFs of heights, and those that end in .laz are clouds of points.",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "title": {"type": "string"},
+              "url": {"type": "string", "pattern": "^https://files\\.openheritage\\.uk/", "description": "Where to download it."},
+              "year": {"type": "integer", "description": "The year that the survey gives it. Heights can be put together from flights of several years before."},
+              "metres": {"type": "number", "description": "How far apart the heights are. Only for heights."},
+              "empty": {"type": "number", "minimum": 0, "maximum": 1, "description": "How much of it has no heights, from 0 to 1. Only for heights."},
+              "points": {"type": "integer", "description": "How many points it has. Only for points."},
+              "bytes": {"type": "integer", "description": "How big the download is."},
+              "product": {"type": "string", "description": "The Environment Agency's id for the survey that it is from."}
+            },
+            "required": ["title", "url", "year", "bytes", "product"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["json_url", "made", "license", "credit", "crs", "box", "files"],
+      "additionalProperties": false
+    },
     "things": {
       "type": "array",
       "description": "Every building, garden and other thing here that has a page of its own, but not its walks and viewpoints.",

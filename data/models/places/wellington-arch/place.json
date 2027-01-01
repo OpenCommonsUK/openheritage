@@ -14,7 +14,7 @@
   "materials": {"walls": "stone", "roof": "lead"},
   "view": {"center": [-0.1506, 51.50258], "zoom": 18.2, "pitch": 66, "bearing": 80},
   "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
-  "guide": ["wellington-arch", "quadriga", "arch-forecourt"],
+  "guide": ["wellington-arch", "quadriga", "arch-forecourt", "from-hyde-park-corner"],
   "photos": {"most": 60},
   "no_tree": [[-0.1512303, 51.5026243]]
 }

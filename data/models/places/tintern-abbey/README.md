@@ -16,4 +16,10 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Infirmary | [infirmary](buildings/infirmary.geojson) |  |
 | Railings along the road | [road-railings](buildings/road-railings.geojson) | [w990911287](https://www.openstreetmap.org/way/990911287) |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the south (`from-the-south`)
+
 Another 74 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

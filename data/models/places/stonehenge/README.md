@@ -43,6 +43,13 @@ These are in [guide.geojson](guide.geojson).
 - Visitor Centre Grounds (`visitor-centre-grounds`)
 - Visitors' Path (`visitors-path`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the north-west (`from-the-north-west`)
+- From the west (`from-the-west`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

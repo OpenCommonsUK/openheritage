@@ -69,6 +69,16 @@ def test_the_answers_are_not_empty(answers):
     assert answers["/organisation/cadw.json"]["body"]["places"] and answers["/sources.json"]["body"]["sources"]
 
 
+def test_a_place_says_where_its_laser_survey_is_whether_or_not_it_has_a_model(answers):
+    for slug in ("clumber-park", "avebury"):
+        body = answers[f"/place/{slug}.json"]["body"]
+        files = body["laser_survey"]["files"]
+        assert files["ground.tif"]["url"] == f"https://files.openheritage.uk/place/{slug}/laser/ground.tif"
+        assert files["points-2020.laz"]["title"] == "The points that the laser measured in 2020"
+        assert list(body).index("laser_survey") == list(body).index("things") - 1
+    assert "laser_survey" not in answers["/place/chirk-castle.json"]["body"]
+
+
 def test_every_schema_is_at_the_address_it_gives_as_its_own(answers):
     served = {f"https://openheritage.uk{path}" for path in answers if path.startswith("/schema/")}
     assert len(served) == len(list(SCHEMAS.glob("*.schema.json")))  # no two have the same address

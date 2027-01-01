@@ -134,7 +134,10 @@
     "woods",
     "lake",
     "cascade",
-    "weir"
+    "weir",
+    "the-chapel-across-the-lake",
+    "down-the-lake-from-the-bridge",
+    "the-long-bridge"
   ],
   "walks": [
     {"id": "history-walk", "name": "History Walk", "osm": "r9978550"},

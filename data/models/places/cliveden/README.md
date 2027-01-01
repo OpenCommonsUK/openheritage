@@ -94,6 +94,13 @@ These are in [guide.geojson](guide.geojson).
 - The Amphitheatre (`amphitheatre`)
 - Cliveden Reach (`cliveden-reach`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The Parterre from the terrace (`the-parterre-from-the-terrace`)
+- The house from the far end of the Parterre (`the-house-from-the-far-end`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

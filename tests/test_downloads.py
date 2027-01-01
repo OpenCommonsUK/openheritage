@@ -40,7 +40,7 @@ def test_a_place_links_to_files_that_exist(files):
 
 
 def test_each_page_has_its_own_data(place, files):
-    listed = {thing["json_url"].rpartition("/")[2]: thing for thing in files["place.json"]["things"]}
+    listed = {thing["json_url"].rpartition("/")[2]: thing for kind in ("things", "viewpoints") for thing in files["place.json"][kind]}
     assert {f"thing/{name}" for name in listed} == {name for name in files if name.startswith("thing/")}
     assert {"chapel.json", "former-clumber-house.json", "lake.json"} <= set(listed)
     whole = {}
@@ -53,9 +53,9 @@ def test_each_page_has_its_own_data(place, files):
         links |= {"model_url": alone["model_url"]} if "model_url" in alone else {}
         assert (alone["id"], alone["geometry"]) == (among["id"], among["geometry"])
         assert alone["properties"] | links == among["properties"]
-        assert [s["name"] for s in alone["sources"]] and {s["name"] for s in alone["sources"]} == set(
-            among["properties"]["sources"]
-        )
+        named = {s["name"] for s in alone["sources"]}
+        assert named == set(among["properties"]["sources"])
+        assert named or alone["properties"].get("group") == "Viewpoints"  # a spot can be chosen on the map
         assert [photo["id"] for photo in alone["photos"]] == among["properties"].get("photos", [])
 
 
