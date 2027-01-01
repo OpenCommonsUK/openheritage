@@ -1,0 +1,34 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "temple",
+  "geometry": {"type": "Point", "coordinates": [-1.48094694, 54.88304952]},
+  "properties": {
+    "name": "Penshaw Monument",
+    "building": "yes",
+    "historic": "monument",
+    "wikidata": "Q7164734",
+    "ele": 137.2,
+    "how": "The 2021 survey puts the walkway about 14.7 m above the paving and the pediments about 17.4 m above it. The [view from above](commons-18177066) confirms the open centre. The [corner view](commons-72222639) shows the taper of the columns.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons", "historic-england-list"],
+        "note": "The [base](commons-153129938) and [underside](commons-82349282) show the courses. Drum joints, capital profiles and the depth of the foundation where the hill falls away are estimates. The hidden stair is omitted."
+      },
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "start_date": "1844",
+    "listing": ["NHLE 1354965"],
+    "description": "Four columns across each end and seven along each side frame an open court. John and Benjamin Green designed the monument in memory of John George Lambton, first Earl of Durham.",
+    "group": "Buildings",
+    "view": {"center": [-1.48105115, 54.88316455], "zoom": 18.43, "bearing": -28, "pitch": 60},
+    "photos": ["commons-72222639", "commons-18177066", "commons-153129938", "commons-82349282", "commons-51349484", "commons-72496339", "commons-62462245"],
+    "osm": "w32144369"
+  },
+  "model": {"file": "temple.scad", "turn": 0}
+}
