@@ -3,7 +3,7 @@ use <openheritage-1.scad>
 // Grid origin 530260, 179500, aligned with the river front. Coordinates
 // from relation 1567699 and its building parts. Ridges from the 2012 DSM.
 // Bay spacing and parapets follow the Lambeth view (Commons 150464407).
-RIVER = 51;
+RIVER = 50; // east wall at the southern end, before the projecting ribs
 SOUTH = -109.5;
 NORTH = 98.5;
 CROSSING = [3.8,-5.4];
@@ -87,6 +87,19 @@ module range_roof(y,length,base,profile,m=ROOF) {
     polygon(concat([[left,base-0.08]],profile,[[right,base-0.08]]));
 }
 
+// East-west sections list northing and height. In the survey the court
+// ranges often have a flat lead centre rather than a single ridge.
+module cross_roof(x,length,base,profile,m=ROOF) {
+  translate([x+length,0,0]) rotate(90) range_roof(0,length,base,profile,m);
+}
+
+module flats(ranges) {
+  for (r=ranges) {
+    block(r[0],r[1],r[2],r[3],r[4]-0.18);
+    block(r[0],r[1],r[2],r[3],r[4],"lead",r[4]-0.2);
+  }
+}
+
 module dormer(x,y,z) {
   translate([x,y,z]) rotate(90) {
     block(-0.7,0,1.4,2.1,1.42,TRIM,0);
@@ -99,38 +112,47 @@ module dormer(x,y,z) {
 
 module river_front() {
   // Lower flanks and the raised library range.
-  for (b=[[SOUTH,-45,12,22,25],[ -36.8,25.8,11,26,29],[34,NORTH,12,22,25]]) {
+  for (b=[[SOUTH,-45,12,20.2,RIVER],[-36.8,25.8,11,24.4,50.4],[34,NORTH,12,20.2,50.6]]) {
     length=b[1]-b[0];
     middle=b[2]==11;
     if (middle) range_roof(b[0],length,19,
-        [[36,19.5],[37,19.5],[45.4,28.2],[51,22.3]]);
+        [[36,19.5],[37,19.5],[45.4,28.2],[b[4],22.7]]);
     else range_roof(b[0],length,18.3,
-        [[36,23.6],[40,23.85],[41,24.25],[42,24.25],[43,23.85],[45.5,23.7],[51,18.4]]);
-    block(50.4,b[0],0.6,length,b[3]-1.4,STONE,17);
-    for (i=[0:b[2]-1]) dormer(49,b[0]+(i+0.5)*length/b[2],middle?25.55:21.55);
-    translate([RIVER,b[0],0]) rotate(90) front(length,b[2],b[3],middle?4:3,true,true);
+        [[36,23.6],[40,23.85],[41,24.25],[42,24.25],[43,23.85],[45.5,23.7],[b[4],19.15]]);
+    block(b[4]-0.6,b[0],0.6,length,b[3]-1.4,STONE,17);
+    for (i=[0:b[2]-1]) dormer(b[4]-1.5,b[0]+(i+0.5)*length/b[2],middle?24.85:20.55);
+    translate([b[4],b[0],0]) rotate(90) front(length,b[2],b[3],middle?4:3,true,true);
   }
   // Projecting mouldings below the principal storey.
-  for (z=[1,7.8,14.2]) block(50.7,SOUTH,1.08,NORTH-SOUTH,z+0.28,TRIM,z);
+  for (z=[1,7.8,14.2]) block(49.8,SOUTH,1.46,NORTH-SOUTH,z+0.28,TRIM,z);
   for (y=[-45,25.8]) {
-    turret(40,y,11,8.2,35);
+    block(40,y,11,8.2,31.65);
+    turret(42,y+1.85,7.7,4.5,35.45);
     translate([51,y,0]) rotate(90) front(8.2,2,27,4,false,true);
   }
+  // The two pavilion courts have different inner ranges. Narrow
+  // ridges run north-south between the four corner towers.
+  range_roof(-130,13,18,[[36,18.1],[39.8,22.1],[41.2,22],[42.6,19.3]]);
+  range_roof(105,15,18,[[36.5,18.2],[39,21.3],[41.7,19]]);
+  flats([[42,-130,5,13,13.65],[42,105,6,4,21.5],[42,98.5,8,6.5,11.8],
+         [36,-117.5,7,8,25.55],[43,-117.5,7,8,22.2],[36,98.5,6,6.5,26.4]]);
+  wing(37,99.5,4,4.5,29.9,31.4);
   for (y=[SOUTH-29,NORTH]) {
-    wing(36,y,6,29,19,23);
-    wing(52.5,y,8.7,29,22,26);
+    range_roof(y+7,15,18.6,[[52.5,19],[55.6,25.9],[56.3,25.9],[61.2,21]]);
+    block(60.8,y+8.6,0.4,11.8,23.65,STONE,18);
     for (v=[y,y+20.4]) {
-      wing(40,v,12,8.6,19,23);
-      turret(50,v,12,8.6,33);
-      translate([62,v,0]) rotate(90) front(8.6,2,25,3,false,true);
+      // The centre of each tower roof stands above its outer walks.
+      block(50,v,11.65,8.6,28.6);
+      turret(51.5,v+1.55,8.6,5.5,32.75);
+      translate([61.65,v,0]) rotate(90) front(8.6,2,25,3,false,true);
     }
-    translate([61.2,y+8.6,0]) rotate(90) front(11.8,3,25,3,true,true);
-    for (s=[0,1]) translate([50+s*12,y+s*29,0]) rotate(180*s) front(12,2,25,3,false);
+    translate([61.2,y+8.6,0]) rotate(90) front(11.8,3,24,3,true,true);
+    for (s=[0,1]) translate([50+s*11.65,y+s*29,0]) rotate(180*s) front(11.65,2,25,3,false);
   }
   // The wall steps out at the end pavilions. The central promenade
   // ends at x=61.5 in the 2012 surface, with a clear strip by the parapet.
-  block(50.8,SOUTH,10.7,NORTH-SOUTH,0.83,"worn-flagstone",-4.9);
-  for (r=[[SOUTH,NORTH,61.5,38],[-138.5,SOUTH,63.9,5],[NORTH,127.5,63.9,5]]) {
+  block(49.7,SOUTH,11.8,NORTH-SOUTH,0.83,"worn-flagstone",-4.9);
+  for (r=[[SOUTH,NORTH,61.5,38],[-138.5,SOUTH,62.15,5],[NORTH,127.5,62.45,5]]) {
     length=r[1]-r[0];
     block(r[2]-0.73,r[0],0.73,length,1.94,"balustrade",0.76);
     block(r[2]-1.9,r[0],1.9,length,0.86,"stone",-5);
@@ -192,47 +214,78 @@ module courts() {
   // Chambers, cross passages and the two wings facing the bridge and gardens.
   range_roof(-123,76,18.9,[[-4,20.2],[-3,20.3],[1.3,25.45],[5.7,25.45],[11,19.1],[12,19.1]]);
   block(1.3,-122,4.4,74,25.55,"lead",25.4);
-  // Shallow lead roof over the Commons, with lower strips to either side.
+  // Commons and the north approach
   range_roof(37,39,22,[[-4,24.85],[0,24.85],[0.8,26.3],[6.5,26.3],[7.4,24.95],[11,24.95],[12,22.3]],"lead");
-  block(-4,22,16,15,25.25,"lead");
-  block(-12,22,8,17,21,"lead");
-  block(12,22,4,15,25.8,"lead");
-  wing(0.8,-47,6.2,69,23,28);
-  range_roof(81,53,17,[[-8.8,18.8],[-3.4,23.65],[-0.5,23.65],[5,19.2],[6.2,17.1]]);
-  wing(-4,119,55,8.6,19,23);
-  wing(-15,-138,67,8.6,19,23);
-  wing(-15,-130,27,8,19,24);
+  flats([[-4,23,15.5,14,24.88],[-12,23,8,15.5,20.95],[-11.3,23.6,3.8,9,27.75],[11.5,28,5,7,24.9],
+         [11,34.8,5.8,6,27.15],[-4,75,15,10.3,25.95],[7.7,66,3.8,10,26.55]]);
+  range_roof(-47,70,23,[[0.4,23.9],[3.75,28.05],[7.2,23.85]]);
+  range_roof(81,43,17,[[-8.8,18.8],[-3.4,23.65],[-0.5,23.65],[5,19.2],[6.2,17.1]]);
+  range_roof(124,10,17,[[-8.8,18.8],[-4.8,23.1],[-3.4,23.1],[2,18.4]]);
+  cross_roof(-4,54,18,[[119,18.2],[123.1,23.25],[127.5,18.35]]);
+  cross_roof(-15,65,17,[[ -138,17.6],[-133.65,23.15],[-129.8,17.8]]);
+  flats([[-15,-133.2,25.6,10.6,23.2],[-16,-122.6,12,13,13.12],[36,-134,14,4.6,22.05]]);
+  wing(10,-127.6,3.25,4.8,30.4,32.4);
   translate([50,127.6,0]) rotate(180) front(54,10,21);
   translate([-15,-138,0]) front(65,11,21);
   translate([-8.8,134,0]) rotate(-90) front(52,9,21);
-  for (b=[[-9,74,45,11,20.5,22.3],
-          [15,28,26,5,24,27],[-8,-47,24,13,19,25],[14,-43,27,5,24,27],
-          [11,-10.5,31,11,17.2,28.2],[11,-93,26,11,11.5,13],[18,-93,19,6,24,26],[27,-87,9,49,20,20.45],
-          [28,32,8,45,20.25,20.85],[26,-38,11,33,12.7,13.3],[26,-5,11,33,9.7,10.3],[11,-37,4,65,9.1,9.8],
-          [12,-87,4,40,11.55,12.1],[12,37,5,39,12.6,13.2],[-9,40,6,36,12.55,13.25],
-          [-31,74,23,7.3,18.5,21],[-30,44,9,31,16,20],
-          [-15,22,8,17,8,12],[-10,-11,11,34,8,12]])
-    wing(b[0],b[1],b[2],b[3],b[4],b[5]);
-  lantern(3.8,81,45);
-  lantern(-4,-40.5,46);
-  lantern(-5,31,39);
+  // Crossings and galleries east of the two chambers.
+  cross_roof(-8,44,18.7,[[74.5,19.2],[78,21.55],[82,21.45],[84.3,19.1]]);
+  cross_roof(12,28.8,22.9,[[27.8,23.2],[30.4,26.85],[33.5,23.1]]);
+  cross_roof(-5,46,22.6,[[-44,23.1],[-41.5,26.75],[-38.4,23]]);
+  cross_roof(10,18,16.9,[[-11.6,17.2],[-9,17.5],[-5.15,27.9],[-2.8,23.6],[-1.9,17.2]]);
+  flats([[15,-15.8,13,5.6,15.92],[26,-33.5,10,16,13.25],[25.5,3,4,9,9.23],
+         [29.5,8.5,6.5,19.5,9.97],[25,19.5,4.5,8.5,9.9],[11,-33,3.5,60.8,9.15],
+         [10,-32.8,4,17.2,9.82],[14,-32.8,11.6,1.2,9.4],[14,3.4,11.6,4.8,9.6],
+         [29.5,2,6.5,6.5,8.65],[13.7,3.4,0.8,18.1,10.36],
+         [13,-38.3,23,4.95,19.96],[6.8,-38.6,3,4,23.7],[10,-38,3,4,16.9],
+         [7,-50.5,8,6.2,22.13],[15,-51,12,5.5,10.5],
+         [11,-93,6,6,12.15],[12,-87,2.4,38,11.93],[12,41,5,33,13.04],
+         [28,33,8,5,23.7],[28,38,8,7.5,20.6],[28,45.5,8,29.5,20.07],
+         [29.5,55,4.7,8,21.76],[25,33,3.5,5,23.69],[27,-87,9,43,20.23]]);
+  cross_roof(17,19,21.2,[[-92.9,22.1],[-90.9,26.05],[-88.5,26],[-86.5,23.2]]);
+  // The river-side crossing and its lantern project above the adjacent ranges.
+  range_roof(-17.5,17.8,22.8,[[27.6,23],[30,23.8],[34,27.3],[38,25],[41.5,26.3]]);
+  cross_roof(27.5,17.8,23,[[-10.5,24.5],[-8,28.45],[-3,28.5],[0.3,25]]);
+  flats([[35.8,-16.5,5,20.6,26.05],[34.8,15.4,6,4.8,26.45]]);
+  lantern(38.1,-5.7,44);
+  // West of the Commons, the passage meets Westminster Hall obliquely.
+  translate([-31,79.4,0]) rotate(-4.2)
+    cross_roof(0,23,18,[[-4.5,18.8],[-3,20],[0,23.35],[3.05,19.5]]);
+  flats([[-30,45,9,31,13.7],[-28.8,46.6,5,8,20.25],[-28,54.6,5,8,20.25],
+         [-27,63,5,12,16.65],[-9.5,41,5.5,31,13],[-8.75,21.5,3.25,2,8.45],
+         [-7.6,-10,8.5,33,8.95],[-6.6,36,2.6,7,21.5]]);
+  // The walks themselves are in the separate survey of r15475567.
+  flats([[-35,35.35,21,2.15,13.08],[-35,37.5,5.7,6.8,13.05],
+         [-29.3,37.5,13.3,2.7,9.32]]);
+  wing(-24,64,3.7,11,16.6,20.4);
+  translate([3.8,80.8,0]) scale([0.78,0.78,1]) lantern(0,0,39);
+  lantern(-4,-40.5,43);
+  lantern(-5,31,34);
 }
 
 module west() {
   range_roof(-117,106,19.25,[[-35,19.6],[-32,23.45],[-29.3,19.75],[-25.5,19.65]]);
   translate([-35,-11,0]) rotate(-90) front(106,20,21);
-  for (b=[[-26,-111,7,18,14.2,15],[-26,-44,20,8,17.4,18.1],[-26,-74,7,25,15.5,17.1],[-19,-93,12,17,13,15],[-26,-36,20,12,19.55,20.15],
-          [-26,-93,7,17,19,20.5],[-35,-117,32,7,12.5,14],[-8,-93,4,46,11.55,12.05],
-          [-26,-24,5,12,18,23]]) wing(b[0],b[1],b[2],b[3],b[4],b[5]);
-  turret(-39.5,-69,10,9.6,26);
-  translate([-39.5,-59.4,0]) rotate(-90) front(9.6,2,19);
+  flats([[-28,-110.5,3.7,16.5,14.65],[-28,-93.5,10,17,20.14],
+         [-18,-93.5,8.7,7.4,14.72],[-18,-86.1,8.7,4.1,9.92],[-18,-82,8.7,5.5,14.71],[-9.3,-93.5,2.4,17,13.55],
+         [-28,-75,9.5,18.5,17.06],[-26,-56.5,7.5,6.5,16.5],
+         [-26,-41.6,20,8.6,12.65],[-18,-40.2,5,4,14.24],[-22,-41,4,5,13.28],[-28,-33.5,22,9.35,20.24],
+         [-29,-117,10,6.5,21.84],[-19,-117,4,6.5,17.84],[-7.5,-93,3.5,45,11.92],
+         [-26.5,-24.5,5.5,7,23.79],[-26,-17.5,2.6,3.8,17.45]]);
+  cross_roof(-27,21,17,[[-50,17.4],[-46,23.35],[-41.4,17.5]]);
+  wing(-26,-38.5,5.2,6,19.35,22.65);
+  turret(-36.5,-68.5,8.7,8.4,27.65);
+  translate([-36.5,-60.1,0]) rotate(-90) front(8.4,2,19);
   // St Stephen's Hall and porch, crossing the south end of Westminster Hall.
-  wing(-67,-10.7,59,14.2,20,27.15);
-  for (y=[-10,3]) translate([-66,y,0]) pin(23,11,1.56);
-  translate([-67,3.5,0]) rotate(-90) front(14.2,3,22);
-  translate([-67,-3.6,0]) rotate(-90)
+  // The ridge falls south by 3.8 m along the 59 m length.
+  translate([-67,-1.2,0]) rotate(-3.7)
+    cross_roof(0,60.5,20.4,[[-6.3,22.4],[-4.8,21.1],[0,27.2],[4.2,21.9],[5.9,22.1]]);
+  flats([[-51,-9,4,11.3,26.05],[-67,-9.6,3,4,27.6],[-67,3,4,4.2,30.9]]);
+  for (y=[-8,5]) translate([-66,y,0]) pin(25,11,1.56);
+  translate([-67,5.5,0]) rotate(-90) front(14.2,3,22);
+  translate([-67,-1.6,0]) rotate(-90)
     material("door") slab(0.1,0.88) arch("pointed",6.4,10,3);
-  translate([-64,-10.7,0]) front(26,5,21);
+  translate([-64,-7.65,0]) rotate(-3.7) front(26,5,21);
 }
 
 river_front();

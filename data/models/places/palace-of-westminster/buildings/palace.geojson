@@ -15,13 +15,13 @@
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
       "outline": {
         "basis": "measured",
-        "sources": ["openstreetmap", "environment-agency-aerial-photo"],
-        "note": "The smaller court projections and the width of the terrace are approximate."
+        "sources": ["openstreetmap", "environment-agency-aerial-photo", "environment-agency-lidar"],
+        "note": "The ridges in the 2012 laser surface give the angles of St Stephen’s Hall and the north passage. Smaller court projections and the width of the terrace are approximate."
       },
       "heights": {
         "basis": "measured",
         "sources": ["environment-agency-lidar", "wikipedia"],
-        "note": "Cross-sections of the survey give the flat tops and sloping sides of the chamber roofs. Heights in one-metre rings around the lobby give the lower stages of the octagonal tower. The [91 m Central Tower](https://en.wikipedia.org/wiki/Palace_of_Westminster#Central_Tower) tapers above the last returns. The terrace edge and two awning heights follow the 2012 surface. The parapet and minor roof heights are estimates."
+        "note": "Cross-sections of the survey give the flat tops and sloping sides of the chamber roofs, cross passages and river pavilions. Heights in one-metre rings around the lobby give the lower stages of the octagonal tower. The [91 m Central Tower](https://en.wikipedia.org/wiki/Palace_of_Westminster#Central_Tower) tapers above the last returns. The terrace edge and two awning heights follow the 2012 surface. The parapet and minor roof heights are estimates."
       },
       "details": {
         "basis": "photographs",
