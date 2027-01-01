@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [460000, 86300],
+  "extent": [459920, 86160, 460120, 86360],
+  "core": [459920, 86160, 460120, 86360],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "laser": {"survey": 2022, "flights": [2021]},
+  "sentinel": {
+    "spring": "S2A_30UXB_20260527_1_L2A",
+    "summer": "S2B_30UXB_20260729_0_L2A",
+    "autumn": "S2B_30UXB_20261017_0_L2A",
+    "winter": "S2C_30UXB_20260105_0_L2A"
+  },
+  "view": {"center": [-1.15301894, 50.67297752], "zoom": 17.85, "bearing": -68, "pitch": 55},
+  "guide": ["museum"]
+}

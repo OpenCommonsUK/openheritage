@@ -1,0 +1,32 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "museum",
+  "geometry": {"type": "Point", "coordinates": [-1.15283451, 50.67300315]},
+  "properties": {
+    "name": "Visitor centre and museum",
+    "building": "museum",
+    "ele": 28.25,
+    "how": "The [entrance view](commons-12281441) gives the arrangement of the wings, the glazing and the round projection. The locations recorded for [two](commons-35949282) [mosaics](commons-28721830) give an approximate centre only. The available laser tile ends east of the main hall.",
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "note": "The recorded positions of two photographs inside the museum are the only guide to the centre. The orientation and base level are provisional."
+      },
+      "outline": {"basis": "guess", "note": "The entrance photograph gives relative widths. Depth and the back walls are unverified."},
+      "heights": {"basis": "guess", "note": "Estimated from the size of the entrance doors. The local laser tile stops short of the building."},
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The rear, depth, roof pitches and scale are estimates. The Roman remains and mosaics inside are outside this model."
+      },
+      "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+    },
+    "description": "The timber-clad museum has a circular brick projection between two sloping roofs. A low glazed link connects the entrance wing to the main hall.",
+    "group": "Buildings",
+    "view": {"center": [-1.15307571, 50.67296893], "zoom": 18.93, "bearing": -90, "pitch": 69},
+    "photos": ["commons-12281441", "commons-74996525", "commons-35949282", "commons-28721830"],
+    "tourism": "museum"
+  },
+  "model": {"file": "museum.scad", "turn": 0}
+}
