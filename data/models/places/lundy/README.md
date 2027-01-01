@@ -25,4 +25,6 @@ These are in [guide.geojson](guide.geojson).
 - Earthquake (`earthquake`)
 - Jenny’s Cove (`jennys-cove`)
 
+Rocks and cliffs drawn more finely than the ground, in [rocks.geojson](rocks.geojson): granite-cliffs.
+
 Another 59 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
