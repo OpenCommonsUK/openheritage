@@ -1,0 +1,29 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "south-light",
+  "geometry": {"type": "Point", "coordinates": [-4.65582017, 51.16204973]},
+  "properties": {
+    "name": "South Lighthouse",
+    "group": "Buildings",
+    "osm": "w179991275;w1026250372;w1026250373",
+    "listing": ["NHLE 1326625"],
+    "wikidata": "Q15618804",
+    "start_date": "1897",
+    "description": "The South Light looks out from the cliffs near the landing place. Its tower stands between the engine house and the higher accommodation block.",
+    "how": "The [2024 view](commons-170504870) and [earlier photograph](commons-126672963) show the lattice glazing, railings and roof lights. Roof heights and tower diameter come from the [survey](environment-agency-lidar). The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326625) describes the passage.",
+    "photos": ["commons-170504870", "commons-126672963"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "fittings": {"basis": "guess", "note": "Details of the ventilator, window spacing and parapets are estimates."},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "ele": 46.54,
+    "view": {"center": [-4.65586406, 51.16206673], "zoom": 17.9, "pitch": 58, "bearing": -55}
+  },
+  "model": {"file": "south-light.scad", "turn": -35}
+}

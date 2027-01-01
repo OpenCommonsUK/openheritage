@@ -1,0 +1,105 @@
+use <openheritage-1.scad>
+
+// The 2024 Environment Agency points put the tower at SS 13193 44282.
+// x follows the covered way towards the house. The masonry tapers about
+// 45 mm per metre in radius. Gallery, lantern and vane heights are laser returns.
+// Profiles between them, window levels and framing follow the south and north views.
+STONE = "granite-courses";
+TRIM = "pale-granite";
+IRON = "black-iron";
+GALLERY = 22.85;
+RIDGE = 8.76;
+EAVES = 5.77;
+function radius(z) = 3.33 - 0.044 * z;
+module ring(r, thick, z, h, n = 40) {
+  translate([0, 0, z]) difference() {
+    cylinder(r = r, h = h, $fn = n);
+    translate([0, 0, -0.02]) cylinder(r = r - thick, h = h + 0.04, $fn = n);
+  }
+}
+
+part("tower") {
+  openings() {
+    material(STONE) turned([[3.78,-0.8], [3.78,1.9], [3.91,2.03], [3.91,2.27], [3.48,2.48],
+      [3.48,3.62], [3.62,3.65], [3.62,3.81], [3.16,4.02], [radius(21),21],
+      [2.6,21.06], [2.6,21.24], [2.51,21.28], [2.65,21.69], [2.9,21.99],
+      [3.12,22.14], [3.12,22.32], [3.31,22.4], [3.31,22.62], [3.23,22.66], [3.23,GALLERY]], 48);
+    for (w = [[-76,4.28], [4,6.78], [-76,9.02], [144,10.93], [-125,13.94], [144,16.76]])
+      rotate(w[0]) translate([0,-radius(w[1]),w[1]])
+        opening("flat", 0.69, 1.03, depth = 0.35, fill = "window-glass", sides = STONE, sill = TRIM);
+  }
+  // The hood and sill of the high west opening stand out further than the string.
+  material(STONE) {
+    turned([[2.7,15.49], [2.87,15.61], [2.9,15.8], [2.64,15.88]],48);
+    rotate(146) translate([0,1.27,15.57]) cylinder(h = 0.19, r = 2.08, $fn = 32);
+    rotate(-124) translate([0,-2.8,13.73]) cube([2.32,0.37,0.18],center = true);
+  }
+  material("white-paint") turned([[2.22,22.8], [2.22,24.02], [2.28,24.05], [2.28,24.17]],24);
+  material("glass") translate([0,0,24.13]) cylinder(r = 2.14,h = 2.98,$fn = 20);
+  material(IRON) {
+    translate([0,0,24]) cylinder(r = 0.15,h = 1.88,$fn = 8);
+    translate([0,0,25.5]) cylinder(r = 0.37,h = 0.6,$fn = 12);
+    for (a = [0:18:359]) rotate(a) {
+      translate([2.14,0,24]) cylinder(r = 0.052,h = 3.18,$fn = 6);
+      translate([3.13,0,22.8]) cylinder(r = 0.039,h = 1.13,$fn = 6);
+    }
+    for (z = [23.2,23.54,23.88]) ring(3.16,0.055,z,0.05);
+    for (z = [25.08,26.04,27]) ring(2.18,0.1,z,0.05,20);
+    ring(2.33,0.32,27.04,0.14,20);
+  }
+  material("green-lead") turned([[2.32,27.14],[0.45,28.62],[0.28,28.72],[0.28,29.18]],20);
+  material("dark-verdigris") for (a = [0:18:359]) rotate(a)
+    translate([2.31,0,27.18]) rotate([0,-51.6,0]) cylinder(h = 2.38,r = 0.038,$fn = 5);
+  material("gold-paint") {
+    translate([0,0,29.37]) sphere(r = 0.34,$fn = 16);
+    translate([0,0,29.5]) cylinder(h = 0.86,r = 0.052,$fn = 8);
+    rotate(-18) slab(0.04) polygon([[-1,30.2],[-0.62,30.33],[-0.62,30.24],[0.36,30.24],[0.4,30.4],
+      [0.97,30.4],[0.86,30.19],[0.97,29.98],[0.4,29.98],[0.36,30.15],[-0.62,30.15],[-0.62,30.06]]);
+  }
+}
+
+// Remains of the lower lantern. The annexe is open at the top.
+part("lower-light") translate([-3.56,0,0]) {
+  material(STONE) {
+    ring(2.02,0.4,-0.6,1.55,24);
+    for (s = [-1,1]) translate([0,s*1.82,1]) cube([1.55,0.38,2.75],center = true);
+  }
+  material(IRON) for (a = [115:13:245]) rotate(a) translate([1.86,0,0.93]) cylinder(h = 1.36,r = 0.045,$fn = 6);
+  material("lead") ring(1.97,0.18,2.24,0.12,24);
+}
+
+module lights(n) mullioned_window(n * 0.61,1.21,lights = n,transoms = [0.62],stone = TRIM,glass = "window-glass",sill = TRIM);
+part("house") {
+  openings() {
+    union() {
+      house([6.88,-4.05],[21.12,4.05],EAVES+0.32,RIDGE,STONE,"slate",hip = 3.62,overhang = 0.15);
+      house([6.86,-4.68],[12.75,4.68],EAVES,RIDGE,STONE,"slate",overhang = 0.15);
+      material(STONE) box([6.9,-4.62,4.7],[10.88,4.62,5.79]);
+    }
+    for (s = [-1,1], bay = [[9.88,4.68,3],[14.4,4.05,3],[18.83,4.05,2]], z = [1.1,4.05])
+      translate([bay[0],s*bay[1],z]) rotate(s > 0 ? 180 : 0) lights(bay[2]);
+    translate([6.86,0,4.17]) rotate(-90) lights(2);
+  }
+  material(TRIM) {
+    for (s = [-1,1]) {
+      translate([7.05,4.45*s,2.56]) cube([0.45,0.45,6.46],center = true);
+      for (x = [7.55:0.84:20.66]) translate([x,s*(x < 12.75 ? 4.69 : 4.06),x < 12.75 ? 5.55 : 5.87])
+        cube([0.13,0.39,0.23],center = true);
+    }
+    box([6.77,-4.76,3.56],[12.86,4.76,3.76]);
+    box([12.6,-4.14,3.56],[21.2,4.14,3.76]);
+    translate([6.88,0,0]) rotate(-90) slab(0.18,0.12) difference() {
+      arch("round",6.94,8.15);
+      translate([0,-0.1]) arch("round",6.42,7.94);
+      translate([-4,-1]) square([8,4.74]);
+    }
+  }
+  translate([16.12,0,7.15]) chimney_stack([1.53,1.12],4.02,stone = STONE,trim = TRIM,pots = 3,pot_height = 0.19);
+  openings() {
+    house([2.52,-1.99],[7.2,1.99],2.67,3.62,STONE,"lead",overhang = 0.06);
+    for (s = [-1,1]) translate([5.2,s*1.99,0]) rotate(s > 0 ? 180 : 0) {
+      translate([0,0,0.2]) opening("flat",1.46,2.12,fill = "door",sides = TRIM);
+      for (x = [-1.16,1.16]) translate([x,0,1.04]) sash_window(0.49,1.15,panes = [2,2],sides = TRIM);
+    }
+  }
+}

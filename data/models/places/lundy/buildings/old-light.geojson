@@ -1,0 +1,47 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "old-light",
+  "geometry": {"type": "Point", "coordinates": [-4.67337237, 51.16720205]},
+  "properties": {
+    "name": "Old Light",
+    "group": "Buildings",
+    "osm": "w34185231",
+    "listing": ["NHLE 1326646", "NHLE 1016039"],
+    "wikidata": "Q17536768",
+    "start_date": "1819",
+    "architect": "Daniel Asher Alexander",
+    "description": "Lundy’s first lighthouse stands on Beacon Hill. Fog often hid its lantern, so a second light was added at the foot of the tower in 1829. The North and South Lights took over in 1897.",
+    "how": "Circles fitted to the [laser points](environment-agency-lidar) give the taper of the shaft. The [south side](commons-170505134) shows the gallery and the porch, the [north side](commons-165699201) the projecting bay of the keeper’s house. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1326646) describes the covered passage.",
+    "photos": ["commons-170505134", "commons-165699201", "commons-11123597", "commons-124908631", "commons-168412595", "commons-170891361", "commons-119899299"],
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "fittings": {"basis": "guess", "note": "The sizes and spacing of the small windows, ironwork and remains of the lower lantern are estimates."},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "ele": 143.05,
+    "view": {"center": [-4.67331626, 51.16722132], "zoom": 17.8, "pitch": 62, "bearing": -12}
+  },
+  "model": {
+    "file": "old-light.scad",
+    "turn": 34,
+    "parts": [
+      {"id": "tower", "name": "Tower and lantern"},
+      {"id": "house", "name": "Keeper’s house and covered way"},
+      {
+        "id": "lower-light",
+        "name": "Lower lantern room",
+        "start_date": "1829",
+        "evidence": {
+          "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+          "outline": {"basis": "guess", "note": "The curve of the roofless annexe is estimated from the south view."}
+        }
+      }
+    ]
+  }
+}

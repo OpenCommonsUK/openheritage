@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [213700, 145600],
+  "extent": [212300, 142900, 215100, 148500],
+  "core": [213000, 143400, 214600, 144600],
+  "sea": 0.0,
+  "laser": {"survey": 2022, "flights": [2024]},
+  "sentinel": {
+    "spring": "S2B_30UUB_20250518_0_L2A",
+    "summer": "S2B_30UUB_20260625_0_L2A",
+    "autumn": "S2A_30UUB_20261017_0_L2A",
+    "winter": "S2A_30UUB_20230124_0_L2A"
+  },
+  "view": {"center": [-4.6696, 51.1713], "zoom": 13.38, "pitch": 59, "bearing": -27},
+  "materials": {"stone": "granite-rubble", "walls": "granite", "roof": "slate"},
+  "sun": {"azimuth": 218, "altitude": 40},
+  "guide": [
+    "rat-island",
+    "south-light",
+    "st-helens",
+    "old-light",
+    "acklands-moor",
+    "quarterwall",
+    "quarry-beach",
+    "earthquake",
+    "jennys-cove",
+    "tibbetts",
+    "north-light"
+  ]
+}
