@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [528400, 179800],
+  "extent": [528200, 179600, 528600, 180000],
+  "core": [528200, 179600, 528600, 180000],
+  "sentinel": {
+    "spring": "S2C_30UXC_20260525_0_L2A",
+    "summer": "S2B_30UXC_20240719_0_L2A",
+    "autumn": "S2A_30UXC_20261031_0_L2A",
+    "winter": "S2C_30UXC_20260105_1_L2A"
+  },
+  "sun": {"azimuth": 240, "altitude": 40},
+  "materials": {"walls": "stone", "roof": "lead"},
+  "view": {"center": [-0.1506, 51.50258], "zoom": 18.2, "pitch": 66, "bearing": 80},
+  "laser": {"survey": 2022, "fine": 2012, "flights": [2020, 2018]},
+  "guide": ["wellington-arch", "quadriga", "arch-forecourt"],
+  "photos": {"most": 60},
+  "no_tree": [[-0.1512303, 51.5026243]]
+}

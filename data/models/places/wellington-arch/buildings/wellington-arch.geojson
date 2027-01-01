@@ -1,0 +1,77 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "wellington-arch",
+  "geometry": {"type": "Point", "coordinates": [-0.1508012, 51.50254244]},
+  "properties": {
+    "name": "Wellington Arch",
+    "group": "Buildings",
+    "osm": "w24923117",
+    "listing": ["NHLE 1278092"],
+    "wikidata": "Q526804",
+    "building": "monument",
+    "historic": "monument",
+    "architect": "Decimus Burton",
+    "start_date": "1825/1827",
+    "ele": 14.2,
+    "description": "A great stone gateway, designed by Decimus Burton as an outer entrance to Buckingham Palace. It first stood a little to the north-west, facing the Hyde Park Screen. In the 1880s it was taken down and built again here, at the top of Constitution Hill, to ease the traffic. Pairs of fluted Corinthian columns carry a porch on each side, and the green iron gates have the royal arms in the middle of a great wheel of leaves. It has been a police station and a park keeper's home, and the south side is now an air shaft for the road tunnel below. You can go in, and up to the galleries over the columns.",
+    "how": "The position, the turn and the main heights are fitted to the laser survey's points of 2018 and 2020. The columns, the arch and the layers above them are measured on [the east side](commons-51038734), seen square on, and scaled to fit the survey. The porches and the north end follow [a photograph from the north-west](commons-138047840), the south end [one from the south-west](commons-50168113), and the ceiling [a view up into the vault](commons-63751571). The gates are drawn from [the south leaf](commons-175206165), with their leaves and flowers made simpler.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The cornice, the end walls and the top storey are measured. How deep the porches are, under the cornice, is from photographs. OpenStreetMap has the arch about 1.4 m further south-west"
+      },
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"],
+        "note": "The ground, the foot of the columns, the cornice and everything above it are measured. The heights between them are from photographs"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "english-heritage-description"],
+        "note": "The fronts, the ends and the gates are from photographs. The exact places of the windows and doors inside the passage, the number of rows in the vault, and the railings on the east side where they turn out of sight are guesses. The badges, the capitals and the carved panels are simpler than the real ones, and the lions' heads along the cornice are left out"
+      },
+      "start_date": {"basis": "recorded", "sources": ["english-heritage-history"], "others": [{"value": "1826/1830", "sources": ["wikipedia"]}]},
+      "architect": {"basis": "recorded", "sources": ["english-heritage-description", "wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["english-heritage-description", "english-heritage-history"]}
+    },
+    "events": [
+      {
+        "date": "1883/1885~",
+        "what": "moved",
+        "note": "Taken down and built again a short way to the south-east",
+        "sources": ["english-heritage-history"]
+      },
+      {
+        "date": "1960/1962",
+        "what": "altered",
+        "note": "The south side became an air shaft for the new road tunnel",
+        "sources": ["english-heritage-history"]
+      },
+      {
+        "date": "1999/2001",
+        "what": "restored",
+        "note": "Repaired by English Heritage and opened to visitors",
+        "sources": ["english-heritage-history"]
+      }
+    ],
+    "photos": [
+      "commons-51038734",
+      "commons-138047840",
+      "commons-50168113",
+      "commons-26334185",
+      "commons-63751571",
+      "commons-175206165",
+      "commons-137554975",
+      "commons-62730136"
+    ],
+    "view": {"center": [-0.15037, 51.50266], "zoom": 18.95, "pitch": 70, "bearing": 66}
+  },
+  "model": {
+    "file": "wellington-arch.scad",
+    "turn": -2.5,
+    "parts": [{"id": "arch", "name": "Arch"}, {"id": "gates", "name": "Gates"}, {"id": "surroundings", "name": "Lamps and railings"}]
+  }
+}
