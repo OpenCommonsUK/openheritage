@@ -1,0 +1,75 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "castle",
+  "geometry": {"type": "Point", "coordinates": [-2.71698317, 51.81234156]},
+  "properties": {
+    "name": "Monmouth Castle",
+    "group": "Buildings",
+    "osm": "w167782318;w178895590",
+    "listing": ["Cadw 2216"],
+    "wikidata": "Q525635",
+    "building": "yes",
+    "historic": "castle",
+    "ele": 28.65,
+    "description": "What is left of a Norman castle above the River Monnow: three broken corners of the Great Tower, and the walls of the hall that was built against it in the 13th century. Henry V was born at the castle in 1386 or 1387. Parliament ordered it to be pulled down after the Civil War, but the hall went on as a courtroom until the 1720s. The ruins are free to visit in daylight.",
+    "how": "The plan and the broken tops of the walls come from the laser survey. The openings were placed by working out where the photographers stood for [the tower's south side](commons-192429950), [its east side](commons-158033688), [the inside of the hall](commons-71553257) and [the side by the car park](commons-123966542). [A photograph from the air](commons-138456210) shows the river side, which trees hide from the ground.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["welsh-lidar"]},
+      "outline": {"basis": "measured", "sources": ["welsh-lidar", "openstreetmap"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["welsh-lidar"],
+        "note": "The tops of the walls. The survey has a height only every metre, so the small steps in the broken edges are made up"
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons", "cadw-list"],
+        "note": "The river side is plain, because only [a photograph from the air](commons-138456210) and [one from across the river](commons-103387054) show it, and both are from far off. The bollards, the bin and the flagpole are placed by eye. The rest is from photographs"
+      },
+      "start_date": {"basis": "recorded", "sources": ["cadw-list"]}
+    },
+    "start_date": "1067/1071",
+    "events": [{"date": "1647", "what": "damaged", "sources": ["cadw-list"]}],
+    "photos": [
+      "commons-192429950",
+      "commons-158033688",
+      "commons-71553257",
+      "commons-123966542",
+      "commons-138456210",
+      "commons-164059072",
+      "commons-121520838",
+      "commons-103387054",
+      "commons-158037091",
+      "commons-71553129",
+      "commons-123966431",
+      "commons-71553365"
+    ],
+    "view": {"center": [-2.71695, 51.81234], "zoom": 19.3, "pitch": 50, "bearing": -22}
+  },
+  "model": {
+    "file": "castle.scad",
+    "turn": 0,
+    "parts": [
+      {
+        "id": "great-tower",
+        "name": "Great Tower",
+        "start_date": "11XX",
+        "evidence": {
+          "start_date": {
+            "basis": "recorded",
+            "sources": ["cadw-castle-page"],
+            "others": [{"value": "/1150", "sources": ["cadw-list"]}],
+            "note": "The upper walls and the large pointed openings are from the 14th century"
+          }
+        }
+      },
+      {"id": "hall", "name": "Hall", "start_date": "1270~", "evidence": {"start_date": {"basis": "recorded", "sources": ["cadw-list"]}}},
+      {
+        "id": "surroundings",
+        "name": "Around the ruins",
+        "evidence": {"details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "Where the bollards, the bin, the flagpole and the fence stand"}}
+      }
+    ]
+  }
+}
