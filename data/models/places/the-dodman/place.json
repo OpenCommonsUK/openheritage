@@ -5,7 +5,7 @@
   "extent": [199200, 38400, 201000, 40200],
   "core": [199700, 38900, 200500, 39700],
   "laser": {"survey": 2022},
-  "sea": -2.5,
+  "sea": -0.3,
   "guide": ["dodman-cross"],
   "sentinel": {
     "spring": "S2B_30UUA_20260526_0_L2A",

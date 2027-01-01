@@ -30,7 +30,7 @@
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-106333573", "commons-13722360"],
-    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.9, "pitch": 73, "bearing": -132}
+    "view": {"center": [-4.80315883, 50.21993423], "zoom": 20.55, "pitch": 69, "bearing": -132}
   },
   "model": {"file": "dodman-cross.glb", "turn": 132}
 }
