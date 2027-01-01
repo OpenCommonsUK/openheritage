@@ -32,8 +32,8 @@ openings() {
 }
 translate([-0.22,1.09,3.28]) chimney_stack([0.87,0.81],1.94,stone = W,trim = T,cap = "slab",bands = [1.41],pots = 1,pot_height = 0.92);
 translate([0,0.63,0]) rotate(30) {
-  material("rubble") rotate_extrude(angle = 352,$fn = 72) translate([YARD-0.45,-1.2]) square([0.45,2.22]);
-  material("lichened-coping") rotate_extrude(angle = 352,$fn = 72) translate([YARD-0.49,1]) square([0.54,0.1]);
+  material("granite-rubble") rotate_extrude(angle = 352,$fn = 72) translate([YARD-0.45,-1.2]) square([0.45,2.22]);
+  material("pale-granite") rotate_extrude(angle = 352,$fn = 72) translate([YARD-0.49,1]) square([0.54,0.1]);
 }
 
 // The pale projecting lintels are distinct from the narrow window frames.
@@ -47,9 +47,6 @@ for (w = [[2.2,-2.89,90],[3.66,3.47,90],[-2.97,3.42,-90],[-2.67,-2.63,-90],[-2.6
   translate([w[0],w[1],0.87]) rotate(w[2]) surround();
 stand(PLAN[2],PLAN[3]) translate([0.84,0,0.87]) surround();
 translate([0,0.63,0]) rotate(30) {
-  for (i = [0:115]) rotate(1.7+i*3.02)
-    material(i%3 == 1 ? "lichened-stone" : "pale-granite")
-      translate([YARD-0.2,0,1.04]) rough_stone([0.57,0.57,0.2+0.1*cos(i*41)],i+219);
   material("timber") rotate(-4) {
     for (y = [-0.62,0.62]) translate([9.65,y,0.26]) cube([0.16,0.16,2.12],center = true);
     for (z = [0.31,0.66,1]) translate([9.65,0,z]) cube([0.088,1.36,0.076],center = true);

@@ -11,8 +11,16 @@
     "wikidata": "Q15618802",
     "start_date": "1897",
     "description": "One of the two lights built in 1897 to replace the Old Light. A passage leads up the slope from the tower to the accommodation block.",
-    "how": "The [steps down the headland](commons-128795411) give a view over the roofs. The [view from the sea](commons-141638611) shows the lattice and the glazed end of the engine house. Heights come from [laser points](environment-agency-lidar), with the layout checked against the [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1277976).",
-    "photos": ["commons-141638611", "commons-128795411", "commons-158896106"],
+    "how": "The [steps down the headland](commons-128795411) give a view over the roofs. The [view from the path](commons-170505508) shows the green doors and the low wall on the slope. The [view from the sea](commons-141638611) shows the lattice and the glazed end of the engine house. Heights come from [laser points](environment-agency-lidar), with the layout checked against the [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1277976).",
+    "photos": [
+      "commons-141638611",
+      "commons-128795411",
+      "commons-158896106",
+      "commons-170505508",
+      "commons-170505608",
+      "commons-126673232",
+      "commons-149325444"
+    ],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},
@@ -20,7 +28,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The window positions, guardrail, equipment over the glazed end and details of the passage are estimated."
+        "note": "The positions of windows and doors, low wall, guardrail, equipment over the glazed end and details of the passage are estimated."
       },
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},

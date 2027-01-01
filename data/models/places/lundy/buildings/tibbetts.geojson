@@ -11,8 +11,8 @@
     "wikidata": "Q26398877",
     "start_date": "1909",
     "description": "The Admiralty built this low granite lookout in 1909. It is now private holiday accommodation.",
-    "how": "The flat roof, chimney and curve of the wall show in the [laser survey](environment-agency-lidar). The [southern end](commons-126673181) and [east front](commons-21921027) show the parapet and sashes. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1104918) describes the other windows.",
-    "photos": ["commons-126673181", "commons-128861695", "commons-21921027"],
+    "how": "The flat roof, chimney and curve of the wall show in the [laser survey](environment-agency-lidar). The [southern end](commons-126673181) and [east front](commons-21921027) show the parapet and sashes. The [enclosure](commons-53506899) has a low, nearly level coping. The [list entry](https://historicengland.org.uk/listing/the-list/list-entry/1104918) describes the other windows.",
+    "photos": ["commons-126673181", "commons-128861695", "commons-21921027", "commons-53506899", "commons-49784257"],
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "openstreetmap"]},

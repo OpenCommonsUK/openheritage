@@ -73,7 +73,7 @@ station(-1.07,2.7,1.11,6.8,4.11);
 openings() {
   station(-5.97,6.35,5.54,14.61,4.07);
   for (s = [-1,1],y = [8.23,11.68]) translate([s > 0 ? 5.54 : -5.97,y,1.17]) rotate(90*s) sash();
-  translate([-3.66,6.35,0.2]) opening("flat",1.01,2.18,fill = "teal-paint",sides = T);
+  translate([3.33,6.35,0.2]) opening("flat",1.88,2.32,fill = "teal-paint",sides = T);
 }
 material(W) translate([-1.21,14.48,-2.6]) cylinder(h = 6.7,r = 2.37,$fn = 20);
 station(-3.46,14.06,1.47,21.04,5.44,-3.16);
@@ -104,4 +104,19 @@ translate([-1,18.39,6.55]) rotate([36,0,0]) {
 material("teal-paint") {
   box([5.5,6.33,-0.52],[5.58,14.64,0.46]);
   box([-5.99,6.36,-0.52],[-5.91,14.64,0.46]);
+}
+
+// The green doors and rough retaining wall are seen on the approach in
+// commons-170505508 and commons-170505608. The door widths are estimates.
+material("teal-paint") {
+  box([0.04,-26.18,2.82],[1.4,-26.09,5.63]);
+  box([-0.51,-26.44,5.6],[2,-24.62,5.79]);
+  box([3.01,-24.34,2.78],[4.15,-24.26,5.55]);
+  box([2.87,-24.59,5.5],[4.32,-24.2,5.64]);
+  box([5.69,-24.29,2.69],[5.75,-10.56,3.22]);
+  box([1.7,6.31,-0.1],[5.55,6.38,0.34]);
+}
+material("granite-rubble") {
+  box([6.89,-21.93,1.21],[7.34,-10.1,3.69]);
+  box([3.5,-10.56,0.87],[7.33,-10.1,3.69]);
 }
