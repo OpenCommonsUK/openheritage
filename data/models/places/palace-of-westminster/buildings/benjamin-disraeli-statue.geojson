@@ -5,6 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-0.12731059, 51.50064411]},
   "properties": {
     "name": "Statue of Benjamin Disraeli",
+    "artist_name": "Mario Raggi",
     "osm": "n347144611",
     "historic": "memorial",
     "ele": 5.26,
@@ -18,12 +19,13 @@
         "note": "The height of the figure is an estimate. The laser survey saw the top of the plinth."
       },
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
-      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "group": "Statues in Parliament Square",
     "description": "Disraeli wears the robes of the Order of the Garter, and the plinth calls him by his title, Earl of Beaconsfield. Mario Raggi made the statue, which was unveiled in 1883.",
     "photos": ["commons-101307954", "commons-14051002", "commons-141276741"],
-    "view": {"center": [-0.12731059, 51.50064411], "zoom": 20.6, "pitch": 72, "bearing": 270},
+    "view": {"center": [-0.12731059, 51.50064411], "zoom": 20.35, "pitch": 72, "bearing": 270},
     "listing": ["NHLE 1226370"]
   },
   "model": {"file": "benjamin-disraeli-statue.glb", "turn": 90}

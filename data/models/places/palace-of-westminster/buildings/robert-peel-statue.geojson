@@ -5,6 +5,7 @@
   "geometry": {"type": "Point", "coordinates": [-0.12729882, 51.50049194]},
   "properties": {
     "name": "Statue of Robert Peel",
+    "artist_name": "Matthew Noble",
     "osm": "n347144620",
     "wikidata": "Q19277831",
     "historic": "memorial",
@@ -19,12 +20,13 @@
         "note": "The height of the figure is an estimate. The laser survey saw the top of the plinth."
       },
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The face and the folds of the clothes are simple, and not a close likeness"},
-      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]},
+      "artist_name": {"basis": "recorded", "sources": ["wikipedia"]}
     },
     "group": "Statues in Parliament Square",
     "description": "Sir Robert Peel founded the Metropolitan Police in 1829, and police officers were called bobbies after him. This statue from the 1870s is by Matthew Noble.",
     "photos": ["commons-137321903", "commons-73214045", "commons-137949065"],
-    "view": {"center": [-0.12729882, 51.50049194], "zoom": 20.6, "pitch": 72, "bearing": 270},
+    "view": {"center": [-0.12729882, 51.50049194], "zoom": 20.35, "pitch": 72, "bearing": 270},
     "listing": ["NHLE 1265874"]
   },
   "model": {"file": "robert-peel-statue.glb", "turn": 90}
