@@ -20,10 +20,14 @@
       "details": {"basis": "photographs", "sources": ["wikimedia-commons"]},
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
       "fittings": {"basis": "guess", "note": "Details of the ventilator, window spacing and parapets are estimates."},
+      "viewpoint": {
+        "basis": "guess",
+        "note": "Both photographers looked over the engine house roof. Their positions are estimated from the cliff heights and the alignment of the lantern and the roof lights."
+      },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "ele": 46.54,
-    "view": {"center": [-4.65586406, 51.16206673], "zoom": 17.9, "pitch": 58, "bearing": -55}
+    "view": {"center": [-4.65586406, 51.16206673], "zoom": 17.9, "pitch": 58, "bearing": -85}
   },
   "model": {"file": "south-light.scad", "turn": -35}
 }
