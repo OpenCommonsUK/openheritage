@@ -246,6 +246,40 @@
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}},
         "view": {"center": [-0.6932295, 51.5567869], "zoom": 15.8, "pitch": 66, "bearing": 60}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-parterre-from-the-terrace",
+      "geometry": {"type": "Point", "coordinates": [-0.68836, 51.55793]},
+      "properties": {
+        "name": "The Parterre from the terrace",
+        "group": "Viewpoints",
+        "photos": ["commons-12045592", "commons-108250758"],
+        "description": "The terrace behind the house looks straight down the Parterre, a long lawn with clipped beds on each side. The woods above the Thames close the view.",
+        "how": "The spot is close to where [the Parterre](commons-12045592) and [people walking on its lawn](commons-108250758) were photographed. The camera is at the height of somebody on the terrace.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.68836, 51.55793], "to": [-0.6887, 51.5556], "height": 9}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-house-from-the-far-end",
+      "geometry": {"type": "Point", "coordinates": [-0.68903, 51.5557]},
+      "properties": {
+        "name": "The house from the far end of the Parterre",
+        "group": "Viewpoints",
+        "photos": ["commons-109924531"],
+        "description": "From the far end of the Parterre, the whole south front of the house stands above its long terrace.",
+        "how": "The spot is close to where [the house behind the statue](commons-109924531) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.68903, 51.5557], "to": [-0.6882, 51.5583]}
+      }
     }
   ]
 }
