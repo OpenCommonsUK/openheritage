@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-1.48071931, 54.88297149], [-1.48069048, 54.8831143], [-1.48117817, 54.88314702], [-1.481207, 54.8830042], [-1.48071931, 54.88297149]]]
+      },
+      "properties": {
+        "osm": "w32144369",
+        "building:part": "yes",
+        "ele": 135.7,
+        "height": 1.53,
+        "roof:shape": "flat",
+        "building:material": "brick",
+        "windows": "yes",
+        "roof:material": "lead"
+      }
+    }
+  ]
+}
