@@ -30,7 +30,7 @@
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-160768076", "commons-13002574", "commons-160767776", "commons-62440090"],
-    "view": {"center": [-5.23310538, 50.30502054], "zoom": 19.65, "pitch": 64, "bearing": 17}
+    "view": {"center": [-5.23310538, 50.30502054], "zoom": 19.1, "pitch": 60, "bearing": 12}
   },
   "model": {"file": "towanroath.glb", "turn": -5}
 }
