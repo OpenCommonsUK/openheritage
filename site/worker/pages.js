@@ -1,5 +1,5 @@
 // The pages of words: the front page, search, a nation, a county, an organisation, the tags, a place with no 3D model yet, and the map of them all.
-import { licence } from '../public/js/credits.js';
+import { licence, referred } from '../public/js/credits.js';
 import { onMapOf } from '../public/js/guide.js';
 import { tagId, tagName } from '../public/js/tags.js';
 import { versioned } from './files.js';
@@ -504,7 +504,7 @@ export function group(all, bar, url, kind, id, shown) {
     tag: `${many(every.length)} tagged “${tagName(it.name)}”, with what each one is, where, and who looks after it.`,
   }[kind];
   const elsewhere = [
-    it.website && `${icon(id) || siteIcon('website')}${link(it.website, host(it.website))}`,
+    it.website && `${icon(id) || siteIcon('website')}${link(referred(it.website), host(it.website))}`,
     ...(it.identifiers || [])
       .filter(({ scheme }) => scheme.startsWith('GB-')) // the charity and company registers
       .map(({ scheme, url }) => {
@@ -589,7 +589,7 @@ const host = (url) => new URL(url).hostname.replace(/^www\./, '');
 // A place's page on an official website, with the icon of the organisation whose site it is. site/public/js/main.js does the same on the map.
 const website = (url, organisations) => {
   const whose = organisations.find((o) => host(o.website) === host(url));
-  return `${whose ? icon(whose.id) : ''}${link(url, host(url))}`;
+  return `${whose ? icon(whose.id) : ''}${link(referred(url), host(url))}`;
 };
 
 // Photos of a place, the first one the largest. site/public/js/photos.js opens them larger, and without it they are links to the whole photo.
