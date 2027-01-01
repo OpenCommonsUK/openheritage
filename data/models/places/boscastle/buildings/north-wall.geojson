@@ -9,16 +9,24 @@
     "ele": 3.1,
     "group": "Buildings",
     "description": "The shorter wall turns in towards the harbour entrance.",
-    "how": "The [first photograph](commons-162369933) and [another view](commons-114259412) show the form and materials. The exposed height, parapet and underwater foundations are estimated.",
+    "how": "The [first photograph](commons-162369933) and [another view](commons-114259412) show the form and materials. The quay is near 3 m and the curved parapet near 5 m above sea level. Coping depth and the foot of the wall below water are estimated.",
     "evidence": {
-      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {
-        "basis": "measured",
+        "basis": "guess",
         "sources": ["environment-agency-lidar", "openstreetmap"],
-        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
       },
-      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The exposed height, parapet and underwater foundations are estimated."},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The exposed height, parapet and underwater foundations are estimated."},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal heights follow the 2019 and 2024 laser returns. Profiles between the returns are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The quay is near 3 m and the curved parapet near 5 m above sea level. Coping depth and the foot of the wall below water are estimated."
+      },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-162369933", "commons-114259412", "commons-16439183"],

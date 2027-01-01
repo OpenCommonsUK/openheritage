@@ -9,16 +9,24 @@
     "ele": 4.8,
     "group": "Buildings",
     "description": "The pier curves around the sheltered side of the harbour. A raised stone wall faces the sea.",
-    "how": "The [first photograph](commons-139553129) and [another view](commons-156423099) show the form and materials. The deck level, coping thickness, parapet and submerged masonry are estimates.",
+    "how": "The [first photograph](commons-139553129) and [another view](commons-156423099) show the form and materials. The crest curves along the outer edge at about 7.2 m above sea level. The rounded end, coping and submerged masonry are estimated.",
     "evidence": {
-      "position": {"basis": "recorded", "sources": ["openstreetmap"]},
+      "position": {"basis": "recorded", "sources": ["environment-agency-lidar", "openstreetmap"]},
       "outline": {
-        "basis": "measured",
+        "basis": "guess",
         "sources": ["environment-agency-lidar", "openstreetmap"],
-        "note": "The outline was fitted to the mapped feature and the one-metre surface returns. Edges are approximate."
+        "note": "The mapped location and laser returns indicate the outline. Edges between returns are estimates."
       },
-      "heights": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The deck level, coping thickness, parapet and submerged masonry are estimates."},
-      "details": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The deck level, coping thickness, parapet and submerged masonry are estimates."},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar"],
+        "note": "The principal heights follow the 2019 and 2024 laser returns. Profiles between the returns are estimated."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The crest curves along the outer edge at about 7.2 m above sea level. The rounded end, coping and submerged masonry are estimated."
+      },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-139553129", "commons-156423099", "commons-156424387", "commons-153859236", "commons-16439183"],
