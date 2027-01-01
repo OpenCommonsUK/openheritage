@@ -9,7 +9,7 @@
     "wikidata": "Q41225",
     "building": "yes",
     "ele": 3.85,
-    "how": "The [clock and belfry](commons-3668596) give the proportions. The [restored faces](commons-175194815) show the blue hands and gold trim. The hands are set to an illustrative time.",
+    "how": "The [clock and belfry](commons-3668596) give the proportions. The [restored faces](commons-175194815) show the blue hands and gold trim. The hands show the time now.",
     "evidence": {
       "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
       "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo"]},

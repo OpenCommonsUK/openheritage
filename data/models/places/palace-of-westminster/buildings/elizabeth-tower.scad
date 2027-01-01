@@ -46,9 +46,10 @@ module clock() {
     if (n!=0) for (k=[1:abs(n)])
       stroke(i<4 ? (k-(n+1)/2)*0.16 : offset+sign(n)*(0.18+k*0.15),2.95,0.072,0.58);
   }
-  for (hand=[[305,1.96,0.19],[60,2.95,0.12]])
-    rotate([0,hand[0],0]) material(BLUE)
-      translate([-hand[2]/2,-0.31,-0.44]) cube([hand[2],0.1,hand[1]+0.44]);
+  clock_hands() {
+    material(BLUE) clock_hand(1.96,0.19,0.44,out=0.21,thick=0.1);
+    material(BLUE) clock_hand(2.95,0.12,0.44,out=0.24,thick=0.1);
+  }
   disc(0.23,0.35,GOLD);
 }
 

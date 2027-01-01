@@ -90,11 +90,13 @@ class Scene:
             mesh.scan(*read_scan(building.shape))
             return
         if building.shape and building.shape.suffix == ".scad":
-            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted)
+            drawn = scad.draw(building.shape, self.place.library, building.parts, wanted, clocks=not turned_out)
             points, uvs = drawn.points, drawn.uvs(self.place.library)
             if turned_out:
                 points, uvs = points[:, ::-1], [None if uv is None else uv[::-1] for uv in uvs]
             mesh.triangles(points, drawn.materials, uvs)
+            for number, clock in enumerate(drawn.clocks, 1):
+                self._clock(building.id, number, clock)
             return
         for points, material, uv, *curve in read_glb(building.shape, self.place.library.materials, building.parts, wanted):
             # only a hand-made model can be a curve
@@ -103,6 +105,23 @@ class Scene:
                 points, uv = points[::-1], None if uv is None else uv[::-1]
                 normals = None if normals is None else -normals[::-1]
             mesh.face(points, material, uv, normals)
+
+    def _clock(self, name, number, clock):
+        """Each hand of a clock is a feature of its own, which belongs to the building."""
+        mesh, hands = self.mesh, {hand: f"{name}/{hand}-hand-{number}" for hand in clock.hands}
+        for hand, shapes in clock.hands.items():
+            mesh.feature(hands[hand])
+            for face in shapes.faces(self.place.library):
+                mesh.face(*face)
+        hour, minute = clock.time
+        mesh.clocks.append(
+            {
+                **hands,
+                "shows": f"{hour:02.0f}:{minute:02.0f}",
+                "at": (mesh.turn @ clock.middle + mesh.offset).round(3).tolist(),
+                "three": (mesh.turn @ clock.across)[:2].round(5).tolist(),
+            }
+        )
 
     def barriers(self):
         """Runs that share an OpenStreetMap id, or a name, become one feature.

@@ -141,6 +141,8 @@ def write_map_model(folder, scene):
     }
     if scene.mesh.normals:  # the map works out how a smooth surface faces, so it only needs to know which features have one
         model["rounded"] = sorted({scene.mesh.features[triangle] for triangle in scene.mesh.normals})
+    if scene.mesh.clocks:
+        model["clocks"] = scene.mesh.clocks
     if scene.mesh.pictures:  # materials with a number after those in `mats`
         model["pictures"] = [f"scan-{i}{PICTURES[kind_of(picture)]}" for i, picture in enumerate(scene.mesh.pictures)]
     names, triangles = folder / "map-model.json", folder / "map-model.bin"

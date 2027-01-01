@@ -1,0 +1,10 @@
+{
+  "asset": {"version": "2.0", "extras": {"format": 1}},
+  "materials": [
+    {
+      "name": "clock-dial",
+      "pbrMetallicRoughness": {"baseColorFactor": [0.8434, 0.8122, 0.7227, 1], "metallicFactor": 0, "roughnessFactor": 0.9},
+      "extras": {"description": "Blue clock dial with gilt numerals on a stone ground, for hands that turn", "paint": "clockdial"}
+    }
+  ]
+}

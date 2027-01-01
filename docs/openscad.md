@@ -390,6 +390,20 @@ A square pinnacle standing on 0: a shaft, a little cap and a spirelet.
 
 A square bar between two points in the air, each [x, y, z].
 
+## Clocks
+
+### clock_hands
+
+`clock_hands(time = [10, 10])`
+
+The hands of a clock, which the map turns to the time in the United Kingdom. Move it to the middle of the dial. Draw the hour hand first and then the minute hand, both as they are at twelve, with `clock_hand()` or any other shapes: z is up, x is towards three o'clock and minus y comes out of the dial. Give each its own `material()`, and keep both clear of the dial, so that they can turn. `time` is what they show in pictures and downloads, as [hour, minute], and has to be the same for every clock of a building. For a clock that has stopped in life, draw the hands without this.
+
+### clock_hand
+
+`clock_hand(length, width = 0.06, tail = 0.1, tip, out = 0.02, thick = 0.02)`
+
+One plain hand for `clock_hands()`, pointing at twelve. `length` is from the middle to its tip, `tail` is how far it goes past the middle, and `tip` is how wide it is at the end. Its back is `out` in front of zero, and it is `thick`.
+
 ## Materials
 
 | Name | What it is |
@@ -408,6 +422,7 @@ A square bar between two points in the air, each [x, y, z].
 | `basalt-blocks` | Dark grey basalt in squared blocks with pale joints, as in St Edward's Church on Sanday |
 | `basalt-rubble` | Rough basalt of all sizes, dark grey and pinkish brown, in wide joints of pale lime mortar |
 | `black-boards` | Upright boards stained black, for walls |
+| `black-clock-dial` | Black clock dial with a white ring for the hours, for hands that turn |
 | `black-clock-face` | Black clock dial with a white ring for the hours and gilt hands |
 | `black-iron` | Black painted iron, for railings |
 | `blackened-stone` | Sandstone blocks that soot and weather have turned nearly black |
@@ -446,6 +461,7 @@ A square bar between two points in the air, each [x, y, z].
 | `clay-tile` | Red clay roof tiles |
 | `climbing-leaves` | Small fresh green leaves, one over the other, as of ivy or a climbing rose on a wall |
 | `clipped-top` | The sunny top of a broad clipped hedge, with brown patches where it was cut hard |
+| `clock-dial` | Blue clock dial with gilt numerals on a stone ground, for hands that turn |
 | `clock-face` | Blue clock dial with gilt numerals on a stone ground |
 | `cobbles` | Small rounded cobbles, grey and brown, as in a stable yard |
 | `concrete` | Plain concrete |

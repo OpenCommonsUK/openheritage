@@ -40,6 +40,7 @@ class Mesh:
         self.normals = {}  # for the triangles of a rounded shape, the way its surface faces at each corner
         self.pictures = []  # the photographs wrapped round scans. Their triangles have the material numbers after all the others
         self.ids = []
+        self.clocks = []  # the dials whose hands the map turns, and which features those are
         self.blocks = None  # the blocks of a joined building, see `hidden`
         self.block = 0
         self.door = None  # the material of a door that the next long wall with windows gets
