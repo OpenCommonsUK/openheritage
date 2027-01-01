@@ -630,6 +630,9 @@ const films = ({ id, videos }, files) =>
     })
     .join('\n');
 
+// The same for the panel of the map.
+export const videosOnMap = (place, files = '') => (place.videos.length ? `<h2>Videos</h2>\n${films(place, files)}` : '');
+
 // A small map of where a place is, which site/public/js/place-map.js draws. Without it there is nothing to see. It has the same
 // attributes as on the other OpenCommons sites, which opencommons.uk/standards describes. A position that is only approximate has no
 // pin, and is seen from further out.
