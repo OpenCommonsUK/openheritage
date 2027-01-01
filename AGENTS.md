@@ -153,6 +153,12 @@ pip install -r requirements-landscape.txt     # only to make a whole place
 python3 -m pipeline                 # lists the commands
 ```
 
+Any name will do for the branch, and if your program picks its own, keep that. If the choice is yours, we suggest:
+
+- **A new place:** its slug, such as `kinwarton-dovecote`
+- **A better model of a place:** `improve-` and its slug, such as `improve-kinwarton-dovecote`
+- **Anything else:** a few words on what it is for, such as `fix-map-zoom`
+
 | Command | What it does |
 | --- | --- |
 | `python3 -m pipeline basic <place>` | Makes a place with everything that needs no drawing: its area, ground, trees and ordinary buildings |
