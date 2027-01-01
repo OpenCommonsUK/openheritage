@@ -1003,6 +1003,9 @@ let box; // that they are in
 const OUT = 12.4; // the zoom from which the names in a place show, and the other places don't
 // Where a name can go to keep clear of the others: how many pixels up, and how far along the name its line is.
 const SPOTS = [0, 24, 48, 72, 96].flatMap((up) => [0.5, 0.12, 0.88].map((along) => [up, along]));
+// A place close by is often at the top of the map, where the buttons are, so its name can also go under it.
+const BELOW = -1;
+const NEAR_SPOTS = [...SPOTS, ...[0.5, 0.12, 0.88].map((along) => [BELOW, along])];
 const pin = { z0: 0, z1: 30, p: 0, uv: null }; // where a photograph was taken
 function names() {
   const add = (n, o) => {
@@ -1107,26 +1110,31 @@ function place() {
         l.h = l.n.offsetHeight;
       }
       // The words, and the line from them down to the spot.
-      const boxes = ([up, along], gap = 0) => [
-          [s[0] - l.w * along - gap, s[1] - l.h - up + 5 - gap, s[0] + l.w * (1 - along) + gap, s[1] - up - 13 + gap],
-          [s[0] - 2, s[1] - up, s[0] + 2, s[1]],
-        ],
-        inside = (b) => b[0][0] > x0 && b[0][2] < w && b[0][1] > 0,
+      const boxes = ([up, along], gap = 0) => {
+          const y = up === BELOW ? s[1] + l.h : s[1] - up; // where the words' own box ends
+          const [a, b] = up === BELOW ? [13, 5] : [5, 13]; // the empty part of it above and below them
+          return [
+            [s[0] - l.w * along - gap, y - l.h + a - gap, s[0] + l.w * (1 - along) + gap, y - b + gap],
+            up === BELOW ? [s[0] - 2, s[1], s[0] + 2, s[1] + 12] : [s[0] - 2, s[1] - up, s[0] + 2, s[1]],
+          ];
+        },
+        inside = (b) => b[0][0] > x0 && b[0][2] < w && b[0][1] > 0 && (!l.near || b[0][3] < y1),
         free = (b) => !used.some((u) => b.some((c) => c[0] < u[2] && c[2] > u[0] && c[1] < u[3] && c[3] > u[1]));
       // A name that has moved stays there until there is plenty of room in the usual spot, so that it doesn't jump about.
       let spot =
         l.on && l.spot && !free(boxes(SPOTS[0], 8)) && free(boxes(l.spot))
           ? l.spot
-          : (l === pin ? SPOTS.slice(0, 1) : SPOTS).find((n) => (inside(boxes(n)) || l === pin) && free(boxes(n)));
+          : (l === pin ? SPOTS.slice(0, 1) : l.near ? NEAR_SPOTS : SPOTS).find((n) => (inside(boxes(n)) || l === pin) && free(boxes(n)));
       if (!spot && sel) spot = SPOTS[0];
       on = !!spot;
       if (on) {
         const [up, along] = spot;
         used.push(...boxes(spot));
-        l.n.style.transform = `translate(${(s[0] - l.w * along).toFixed(1)}px,${(s[1] - l.h - up).toFixed(1)}px)`;
+        l.n.style.transform = `translate(${(s[0] - l.w * along).toFixed(1)}px,${(up === BELOW ? s[1] : s[1] - l.h - up).toFixed(1)}px)`;
         if (spot !== l.spot) {
           l.spot = spot;
-          l.n.style.setProperty('--up', `${up}px`);
+          l.n.classList.toggle('under', up === BELOW);
+          l.n.style.setProperty('--up', `${up === BELOW ? 0 : up}px`);
           l.n.style.setProperty('--along', `${along * 100}%`);
         }
       }
