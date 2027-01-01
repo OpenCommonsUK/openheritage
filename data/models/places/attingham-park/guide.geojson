@@ -468,6 +468,53 @@
         "label_height": 2,
         "view": {"center": [-2.68054048, 52.67833358], "zoom": 19.3, "pitch": 62, "bearing": 5}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-front-of-the-house",
+      "geometry": {"type": "Point", "coordinates": [-2.66745, 52.6838]},
+      "properties": {
+        "name": "The front of the house",
+        "group": "Viewpoints",
+        "photos": ["commons-106664084", "commons-196865155"],
+        "description": "The tall columns of the front look out over the park, with a low wing and a pavilion on each side.",
+        "how": "We chose the spot on the map, to give a view like the one in the photographs of [the house from the park](commons-106664084) and [its entrance front](commons-196865155).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.66745, 52.6838], "to": [-2.66712, 52.68493]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-bridge-over-the-tern",
+      "geometry": {"type": "Point", "coordinates": [-2.663573, 52.679]},
+      "properties": {
+        "name": "The bridge over the Tern",
+        "group": "Viewpoints",
+        "photos": ["commons-105345119"],
+        "description": "The old road to Shrewsbury crosses the River Tern here on a stone bridge, at the edge of the park.",
+        "how": "The spot is close to where [the bridge from the river](commons-105345119) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.663573, 52.679], "to": [-2.66334, 52.67967]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-house-across-the-park",
+      "geometry": {"type": "Point", "coordinates": [-2.66475, 52.6836]},
+      "properties": {
+        "name": "The house across the park",
+        "group": "Viewpoints",
+        "description": "The drive crosses the River Tern and comes out into the open park, with the house on its rise ahead. Humphry Repton planned these views in 1797.",
+        "how": "We chose the spot on the map, after trying several. We have no photograph that was taken from it.",
+        "evidence": {"position": {"basis": "guess", "note": "Chosen on the map, where a path or open ground gives a clear view."}},
+        "view": {"from": [-2.66475, 52.6836], "to": [-2.66712, 52.68493]}
+      }
     }
   ]
 }
