@@ -90,8 +90,10 @@ class Scene:
             mesh.scan(*read_scan(building.shape))
             return
         if building.shape and building.shape.suffix == ".scad":
-            faces = scad.draw(building.shape, self.place.library, building.parts, wanted).faces(self.place.library)
+            shapes = scad.draw(building.shape, self.place.library, building.parts, wanted, clocks=not turned_out)
+            faces, clocks = shapes.faces(self.place.library), shapes.clocks
         else:
+            clocks = ()
             faces = read_glb(building.shape, self.place.library.materials, building.parts, wanted)
         for points, material, uv, *curve in faces:  # only a hand-made model can be a curve
             normals = curve[0] if curve else None
@@ -99,6 +101,25 @@ class Scene:
                 points, uv = points[::-1], None if uv is None else uv[::-1]
                 normals = None if normals is None else -normals[::-1]
             mesh.face(points, material, uv, normals)
+        for number, clock in enumerate(clocks, 1):
+            self._clock(building.id, number, clock)
+
+    def _clock(self, name, number, clock):
+        """Each hand of a clock is a feature of its own, which belongs to the building."""
+        mesh, hands = self.mesh, {hand: f"{name}/{hand}-hand-{number}" for hand in clock.hands}
+        for hand, shapes in clock.hands.items():
+            mesh.feature(hands[hand])
+            for face in shapes.faces(self.place.library):
+                mesh.face(*face)
+        hour, minute = clock.time
+        mesh.clocks.append(
+            {
+                **hands,
+                "shows": f"{hour:02.0f}:{minute:02.0f}",
+                "at": (mesh.turn @ clock.middle + mesh.offset).round(3).tolist(),
+                "three": (mesh.turn @ clock.across)[:2].round(5).tolist(),
+            }
+        )
 
     def barriers(self):
         """Runs that share an OpenStreetMap id, or a name, become one feature.

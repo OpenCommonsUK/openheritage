@@ -78,6 +78,8 @@ SHAPES = {
     "bar": 'material("iron") bar([0, 0, 1], [2, 1, 3], 0.1);',
     "part": 'part("nave") material("stone") cube(1);',
     "material": 'material("stone") cube(1);',
+    "clock_hands": 'material("stone") box([-1, 0, -1], [1, 1, 1]); clock_hands([3, 0]) { material("gold-paint") clock_hand(0.4, 0.08); material("gold-paint") clock_hand(0.7, 0.05, out = 0.05); }',
+    "clock_hand": 'material("gold-paint") clock_hand(0.7, 0.05, tip = 0.02);',
 }
 
 

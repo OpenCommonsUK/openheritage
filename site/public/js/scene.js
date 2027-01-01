@@ -4,6 +4,7 @@ import { F, toFlat, lngLatToFlat, json } from './frame.js';
 import { elevFlat } from './terrain.js';
 import { U, GLSL } from './light.js';
 import { loadBuilt, castShadows, dropShadows } from './built.js';
+import { runClocks } from './clocks.js';
 import { loadPlants } from './plants.js';
 import { loadGrass } from './grass.js';
 import { loadRocks } from './rocks.js';
@@ -20,6 +21,7 @@ let renderer,
   rocks,
   cliffs,
   grass,
+  stopClocks,
   last = '',
   shadowSize = 2048,
   rehearsed; // called after everything has been drawn once
@@ -33,6 +35,7 @@ export async function loadScene(opt, place, step) {
   step();
   built = await loadBuilt(opt.texture);
   scene.add(built.group);
+  stopClocks = runClocks(built, () => map.triggerRepaint());
   step();
   if (place.rocks?.includes('cliff')) {
     cliffs = await loadCliffs();
@@ -63,6 +66,7 @@ export async function loadScene(opt, place, step) {
 // Takes everything out again, and frees what it used of the graphics card, so that another place can come.
 export function unloadScene() {
   view.ready = false;
+  stopClocks?.();
   dropShadows();
   grass?.drop();
   for (const group of [...scene.children]) {
@@ -74,7 +78,7 @@ export function unloadScene() {
       if (mesh.isInstancedMesh) mesh.dispose();
     });
   }
-  built = plants = rocks = cliffs = grass = rehearsed = null;
+  built = plants = rocks = cliffs = grass = rehearsed = stopClocks = null;
   last = '';
   fade(1);
 }
