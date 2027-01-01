@@ -8,6 +8,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 
 - **Don't trust an outline on OpenStreetMap until the survey agrees.** Conwy's towers were up to 8 metres out, and a memorial at Attingham Park 9. A picture of the building alone can't show it, so run `compare` as soon as the walls are drawn.
 - **The brightness of the laser survey is often sharper than any map.** Gravel, tarmac, flower beds and boulders all stand out from grass. The parterre at Dunham Massey was traced from it, and the boulders at Cromwell's Castle were found in it. Shading the heights as if the sun were low shows old banks and walls in the same way.
+- **Look in `barriers.geojson` for pieces of a ruin.** OpenStreetMap has each pier and low wall of Whitby Abbey as a wall of its own, 42 in all, and they came out as a grey ring round the church. Give all their ids to the building that draws them, in `osm`.
+- **Read gravestones from their shadows.** In the photograph from straight above, each stone in the churchyard at Whitby has a thin dark shadow. A program found 454 headstones and 66 tombs by it, and the length of the shadow gave the height. Leave out the paths, where people cast the same shadow.
 - **Thin things are measured too low, or missed.** `basic` made garden walls 1.1 metres high at Dunham Massey, and the laser points say 1.7 to 2.9. Tall thin chimneys weren't in the survey at all. For a wall or chimney that people see, read the points themselves or count bricks in a photograph.
 - **Fit a cone to a round tower that tapers.** At Horsey Windpump, `start` and `survey` made an unusable block of the tower. A circle fitted to the laser points at several heights gave its middle, its width and its slope to within 5 cm.
 - **On a raised terrace, the survey's "ground" can be the ground below it.** It was 4 to 6 metres too low round the house at Cliveden. Look at all the points there, not only those it calls ground.
@@ -56,6 +58,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Compare inland cliffs with a photograph of their skyline, not only from above.** The Environment Agency's heights had cut up to 25 metres off the Pinnacles at Cheddar Gorge, taking thin rock for trees, and the cliffs came out as smooth ramps. [`"cliffs"` in `laser`](landscape.md#draw-rocks-and-cliffs) puts them back from the laser points. The points of an older winter flight filled the gaps in the newest one.
 - **Draw layers of rock more faintly than you think they are.** Cheddar Gorge, Sidmouth and Fair Isle came out striped from top to bottom, but in photographs from as far away the beds hardly show. Clefts, stains and patches of plants do. Compare with a photograph from the same distance, not a close one.
 - **Put a viewpoint on a cliff's edge a few metres back, with a `height` of 4 or 5.** The rock is drawn more finely than the ground that the height is counted from, so at 1.6 metres it filled half the picture at Cheddar Gorge. `screenshots` shows it.
+- **The survey takes ruined walls for trees.** At Whitby Abbey, `basic` planted tall trees all over the church. Most go when the ruin is drawn and `landscape` runs again. Mark the rest on the photograph from straight above, and put those that are walls, gateposts or vehicles in `no_tree`.
 - **After you change `levels` in `place.json`, delete `build/downloads/<slug>/laser` and run `landscape` again.** Until then the ground keeps its old heights, and nothing says so.
 - **After you change `extent`, move the place's downloads out of `build/downloads/<slug>` and run `landscape` again**, or it goes on with those of the old area. This was needed at Horsey Windpump.
 
@@ -68,6 +71,7 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Without a laser survey, make a drawn rock stand over the national map's ground everywhere.** That map has flat shelves up to 19 metres high on rocks about 100 metres across, and at Muckle Flugga they showed as grey slabs through the model. Read `ground` in `build/work/<slug>/laser.npz` under each point of the rock, and lift the point above it.
 - **Keep the shapes in `rocks.geojson` few and large.** Each one slows the `ground` step. Canna's shore began as 208 and was cut to 33.
 - **Set [`sheer_coast`](landscape.md#what-a-place-needs) where no laser survey covers a coast of cliffs.** Fair Isle's cliffs came out as grassy slopes into the sea.
+- **End a cliff in `rocks.geojson` about 50 metres inside the edge of the area.** At Whitby the rock went up to the edge, and stood there as a torn dark sheet. Only the edge pictures from `around` showed it.
 - **Leave `crags` off an island that is farmed.** At Fair Isle it greyed the fields and painted out the gravel airstrip. Shapes in `rocks.geojson` drew the cliffs without doing that.
 - **Draw a big wild rock as a `.glb` that a program made, not in OpenSCAD.** Muckle Flugga began as a few thousand flat triangles with coloured slices, and looked like folded paper. A solid field (height inside the coast, with leaning beds and joints pushed in and out), marching cubes and thinning gave ten times the detail in 1.5 MB. Cut the triangles along the edge of each patch of grass or white, and keep the stone's colours close together, or it looks like camouflage.
 - **Give a sea stack broken tops.** Fair Isle's first stacks were smooth domes, which from the sea looked like saucers.
@@ -86,6 +90,7 @@ Give a reader only pictures that were made after your last change. After about t
 
 ## Commands
 
+- **`landscape` can stop at `country` on a computer with 8 GB of memory.** It reads 200 satellite squares at once. Calling the same functions in `country.py` for a dozen squares at a time, and painting in a process of its own, gave the picture with less than that.
 - **Name the place when you run `build`.** Without one, it builds them all.
 - **Pictures of the map are slow.** `beside` and `screenshots` first build the place, then take 30 seconds to 2 minutes for each picture where there is no graphics card. Name the buildings that you changed, and run it in the background.
 - **Run two or three of these at most at the same time.** Each opens a browser that can take 1 to 2 GB. If you stop one early, see whether its browser is still running, and stop that too, but never the person's own.
