@@ -223,8 +223,22 @@ a.btn:hover {
 }
 #every section,
 #lists section,
+#videos,
 #nearby {
   padding: 20px 22px 6px;
+}
+#videos figure + figure {
+  margin-top: 16px;
+}
+#videos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #000;
+}
+#videos figcaption {
+  padding: 4px 0 0;
 }
 h2 {
   font-size: 1.25rem;
@@ -1330,6 +1344,7 @@ dd {
   }
   #every section,
   #lists section,
+  #videos,
   #nearby,
   #detail .in {
     padding-left: 18px;

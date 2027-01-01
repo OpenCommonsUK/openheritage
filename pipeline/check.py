@@ -213,7 +213,7 @@ def check_list_photos(package, report):
 
 
 def check_list_videos(package, report):
-    """The videos of places that have no model yet, in data/videos.csv."""
+    """The videos of places, in data/videos.csv."""
     fields = next(r["schema"]["fields"] for r in package["resources"] if r["path"] == VIDEOS.name)
     check_table(VIDEOS, fields, ("place", "id"), report)
     for line, row in enumerate(rows(VIDEOS), 2):
