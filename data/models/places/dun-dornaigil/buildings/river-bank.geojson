@@ -1,0 +1,30 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "river-bank",
+  "geometry": {"type": "Point", "coordinates": [-4.63933038, 58.36637296]},
+  "properties": {
+    "name": "Stones on the river bank",
+    "natural": "stone",
+    "ele": 12.0,
+    "description": "Pale stones break through the turf below the broch. Darker stones lie close to the river.",
+    "how": "The [bank below the wall](commons-9286174) shows pale faces among the grass. The [view across the river](commons-129266937) shows darker stones on the lower bank. The model suggests their distribution without identifying individual stones.",
+    "photos": ["commons-9286174", "commons-129266937", "commons-13033509"],
+    "evidence": {
+      "position": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The positions are illustrative, grouped along the slope and the waterline."},
+      "outline": {"basis": "guess", "sources": ["wikimedia-commons"], "note": "The outlines are irregular slabs of different sizes."},
+      "heights": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The exposed heights are estimated from photographs. Each stone extends into the modelled slope."
+      },
+      "details": {
+        "basis": "guess",
+        "sources": ["wikimedia-commons"],
+        "note": "The colours and weathering vary to suggest wet stone and lichen. The rock type is unknown."
+      }
+    },
+    "view": {"center": [-4.63933038, 58.36637296], "zoom": 19.45, "pitch": 64, "bearing": 152}
+  },
+  "model": {"file": "river-bank.scad", "turn": 0}
+}
