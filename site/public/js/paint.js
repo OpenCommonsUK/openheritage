@@ -2007,6 +2007,31 @@ const P = {
     (g, n) => tuft(g, n, ['#5d7536', '#6f8840', '#83994f', '#4c622b', '#94a35f'], 0.12),
   ],
   drygrass: ['bay', 0, (g, n) => tuft(g, n, ['#a5a05f', '#b9ad78', '#8f8c50', '#7b8545', '#c9bf8e'], 0.7)],
+  // Small round clumps of stonecrop, green with rust-red patches
+  sedum: [
+    3,
+    3,
+    (g, n) => {
+      g.fillStyle = '#5c5a36';
+      g.fillRect(0, 0, n, n);
+      for (let i = 0; i < 90; i++) {
+        const x = rnd() * n,
+          y = rnd() * n,
+          red = rnd() < 0.45;
+        for (let k = 0; k < 90; k++) {
+          const a = rnd() * 6.3,
+            r = Math.sqrt(rnd()) * n * 0.09;
+          g.fillStyle = shade(
+            (red ? ['#7d4a33', '#8c5a3e', '#6f4a32'] : ['#62703a', '#748046', '#545f31'])[(rnd() * 3) | 0],
+            0.8 + rnd() * 0.35,
+          );
+          g.beginPath();
+          g.arc((x + Math.cos(a) * r + n) % n, (y + Math.sin(a) * r + n) % n, 2 + rnd() * 4, 0, 6.3);
+          g.fill();
+        }
+      }
+    },
+  ],
   roughturf: [
     1.5,
     1.5,
