@@ -18,7 +18,8 @@ for (a = [0 : 90 : 270]) rotate([0, 0, a]) {
   material("shadow") for (x = [-0.45, 0, 0.45]) translate([x, -1.27, 4.3]) rotate([-2.6, 0, 0]) slab(0.3, 0.04) translate([-0.11, 0]) square([0.22, 1.7]);
   translate([0, -0.815, 8.25]) {
     material("white-paint") slab(0.05, 0.02) circle(0.56, $fn = 24);
-    material("black-iron") slab(0.05, 0.04) { difference() { circle(0.6, $fn = 24); circle(0.54, $fn = 24); } for (h = [0 : 11]) rotate(h * 30) translate([-0.03, 0.36]) square([0.06, 0.15]); rotate(-60) translate([-0.03, 0]) square([0.06, 0.3]); translate([-0.025, 0]) square([0.05, 0.44]); }
+    material("black-iron") slab(0.05, 0.04) { difference() { circle(0.6, $fn = 24); circle(0.54, $fn = 24); } for (h = [0 : 11]) rotate(h * 30) translate([-0.03, 0.36]) square([0.06, 0.15]); }
+    clock_hands() { material("black-iron") clock_hand(0.3, 0.06, 0.06, out = 0.045); material("black-iron") clock_hand(0.44, 0.05, 0.06, out = 0.07); }
   }
 }
 // Railings round it
