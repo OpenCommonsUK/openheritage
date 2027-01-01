@@ -1,0 +1,36 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "church",
+  "geometry": {"type": "Point", "coordinates": [-2.47464885, 53.75099292]},
+  "properties": {
+    "name": "Holy Trinity Church",
+    "group": "Buildings",
+    "osm": "w879311493",
+    "listing": ["NHLE 1223094"],
+    "wikidata": "Q15224699",
+    "building": "church",
+    "amenity": "place_of_worship",
+    "architect": "Edmund Sharpe",
+    "start_date": "1837/1846",
+    "ele": 126.61,
+    "description": "The largest church by Edmund Sharpe of Lancaster, built for his cousin, the vicar of Blackburn. It was opened in 1846, but money ran short: the tower wasn’t finished until 1853, and its spire was never built. Each transept is lit by three very tall windows. Inside is a flat ceiling of 80 panels painted with coats of arms, mostly of families who helped to pay for it. Chad Varah was vicar here in the 1940s, before he founded the Samaritans. The church closed for worship in 1981 and belongs to the Churches Conservation Trust. At the start of 2027 it is shut for repairs.",
+    "how": "The plan, roofs and tower are measured from the laser survey. Windows, doors, buttresses and mouldings were measured in photographs of the [south side](commons-168533937), the [west front](commons-168534231) and [the whole church from the canal](commons-110165281), after working out from the survey where each photographer stood. No open photograph shows the north side or the east end, so those are a guess: they repeat the south side and its transept, without the door. Tracery and carving are simplified.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "details": {
+        "basis": "guess",
+        "note": "Everything on the north side and the east end, except that the [list entry](historic-england-list) says that both transepts and the choir have three very tall windows. The south side and the west front are from photographs, where trees hide the lower windows of the aisle in part",
+        "sources": ["wikimedia-commons", "historic-england-list"]
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"], "others": [{"value": "1837/1849", "sources": ["historic-england-list"]}]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "events": [{"date": "1853", "what": "extended", "note": "The tower was finished, without its spire", "sources": ["wikipedia"]}],
+    "view": {"center": [-2.47458548, 53.75112487], "zoom": 18.9, "pitch": 66, "bearing": -12},
+    "photos": ["commons-168533937", "commons-168534231", "commons-110165281", "commons-3497343", "commons-110165022"]
+  },
+  "model": {"file": "church.scad", "turn": 42.12}
+}

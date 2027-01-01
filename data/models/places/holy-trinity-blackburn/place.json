@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [368800, 428400],
+  "extent": [368600, 428200, 369000, 428600],
+  "core": [368600, 428200, 369000, 428600],
+  "sun": {"azimuth": 200, "altitude": 42},
+  "materials": {"walls": "brick", "roof": "slate"},
+  "view": {"center": [-2.47458642, 53.75111217], "zoom": 18.3, "pitch": 64, "bearing": -12},
+  "laser": {"survey": 2022, "flights": [2018]},
+  "sentinel": {
+    "spring": "S2A_30UWE_20260430_1_L2A",
+    "summer": "S2A_30UWE_20260709_2_L2A",
+    "autumn": "S2A_30UWE_20231110_0_L2A",
+    "winter": "S2C_30UWE_20260128_0_L2A"
+  },
+  "guide": ["church"]
+}

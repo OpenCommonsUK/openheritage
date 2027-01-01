@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "larkhill-flats",
+  "geometry": {"type": "Point", "coordinates": [-2.47566677, 53.75199557]},
+  "properties": {
+    "name": "Bowland House",
+    "osm": "w1341104195",
+    "building": "apartments",
+    "ele": 128.09,
+    "how": "The two halves and the room on the roof are measured from the laser survey. The fronts are from photographs of [2008](commons-151125961) and [2019](commons-143186265), which show the south and the east. The other two sides repeat them, and are a guess.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "The north and west sides", "sources": ["wikimedia-commons"]}
+    },
+    "building:levels": 14,
+    "photos": ["commons-110165281", "commons-151125961", "commons-143186265"]
+  },
+  "model": {"file": "larkhill-flats.scad", "turn": 82.64}
+}
