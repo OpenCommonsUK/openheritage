@@ -64,9 +64,8 @@ module tower() {
     material("gold-paint") translate([0, -0.12, 9.35]) {
       rotate([90, 0, 0]) difference() { cylinder(r = 0.85, h = 0.03, $fn = 32); material("gold-paint") translate([0, 0, -1]) cylinder(r = 0.8, h = 3, $fn = 32); }
       for (i = [0 : 11]) rotate([0, i * 30, 0]) box([-0.035, -0.03, 0.5], [0.035, 0, 0.74]);
-      rotate([0, 62, 0]) box([-0.03, -0.05, -0.1], [0.03, 0, 0.45]);
-      rotate([0, 118, 0]) box([-0.025, -0.05, -0.12], [0.025, 0, 0.68]);
     }
+    translate([0, -0.12, 9.35]) clock_hands() { material("gold-paint") clock_hand(0.45, out = 0.035); material("gold-paint") clock_hand(0.68, 0.05, 0.12, out = 0.06); }
   }
   // Stone at the corners.
   material("stone") for (at = [[TOWER[0][0], TOWER[0][1]], [TOWER[1][0], TOWER[0][1]], [TOWER[1][0], TOWER[1][1]]], i = [0 : 24]) let (w = i % 2 == 0 ? 0.5 : 0.32, z = i * 0.72) if (z < 17.4) translate([at[0], at[1], z]) box([-0.04 - (at[0] > -14 ? w : 0), -0.04 - (at[1] > 0 ? w : 0), 0], [0.04 + (at[0] > -14 ? 0 : w), 0.04 + (at[1] > 0 ? 0 : w), 0.5]);
