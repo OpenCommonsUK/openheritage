@@ -39,3 +39,14 @@ def test_fades_without_covering_sea_or_adjacent_grass():
     assert result[0, 0, 50] == pytest.approx(190, abs=0.1)
     assert np.all(result[:, 200] == 190)
     assert np.all(result[:, :, 56:] == 190)
+
+
+def test_only_the_selected_river_mouth_fades():
+    from pipeline.landscape.features import _reflections
+
+    job = SimpleNamespace(settings={"water": [{"osm": "w2", "width": 16}]}, extent=(0, 0, 100, 100))
+    osm = SimpleNamespace(line=lambda name: [(50, 50), (50, 500)])
+    points = np.array([[42, 100], [58, 100], [50, 85], [50, 50], [0, 100]])
+    assert _reflections(job, osm, points) == {}
+    job.settings["extend_ways"] = ["w2"]
+    assert _reflections(job, osm, points)["reflection"] == [0, 0, 0.5, 1, 1]
