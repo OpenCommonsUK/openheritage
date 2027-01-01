@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "elizabeth-tower",
+  "geometry": {"type": "Point", "coordinates": [-0.12456805, 51.50070181]},
+  "properties": {
+    "name": "Elizabeth Tower",
+    "osm": "w123557148",
+    "wikidata": "Q41225",
+    "building": "yes",
+    "ele": 3.85,
+    "how": "The [clock and belfry](commons-3668596) give the proportions. The [restored faces](commons-175194815) show the blue hands and gold trim. The hands are set to an illustrative time.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["openstreetmap", "environment-agency-aerial-photo"]},
+      "heights": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "wikipedia"],
+        "note": "The newer survey includes scaffolding, so the roof follows the 2012 returns. The [96 m height and dial width](https://en.wikipedia.org/wiki/Big_Ben) set the scale. The levels of the cornices are estimates from photographs."
+      },
+      "details": {
+        "basis": "photographs",
+        "sources": ["wikimedia-commons"],
+        "note": "The depths of the mouldings and the sizes of individual pinnacles are estimates."
+      },
+      "description": {"basis": "recorded", "sources": ["historic-england-list", "wikipedia"]}
+    },
+    "group": "Buildings",
+    "description": "Big Ben is the great bell inside Elizabeth Tower. Four clock faces nearly seven metres across look out over Westminster.",
+    "photos": ["commons-3668596", "commons-175194815", "commons-47976490", "commons-45611550"],
+    "view": {"center": [-0.12457674, 51.5007013], "zoom": 18.35, "pitch": 55, "bearing": 125},
+    "listing": ["NHLE 1226284"]
+  },
+  "model": {"file": "elizabeth-tower.scad", "turn": -4.9}
+}
