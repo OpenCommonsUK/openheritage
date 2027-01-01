@@ -25,7 +25,9 @@
         "sources": ["wikimedia-commons"],
         "note": "The spacing of the battlements, openings and corbels is approximate. The interior walls are simplified and the rooms, stairs and carvings are omitted."
       },
-      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The licence to fortify the castle dates from 1385. Building followed."}
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The licence to fortify the castle dates from 1385. Building followed."},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "historic": {"basis": "recorded", "sources": ["historic-england-list"]}
     },
     "group": "Buildings",
     "listing": ["NHLE 1044134"],

@@ -15,6 +15,7 @@
     "winter": "S2B_30UYB_20251231_0_L2A"
   },
   "water": ["r9290955"],
+  "water_reach": 2.5,
   "without_reeds": ["r9290955"],
   "guide": ["castle"]
 }

@@ -7,7 +7,7 @@ stone="weathered-sandstone";
 module wall(x,y,w,d,h,b=-2.6) {
   translate([x-w/2,y-d/2,b]) cube([w,d,h-b]);
 }
-module battlements(x,y,w,n,h) {
+module merlons(x,y,w,n,h) {
   for(i=[0:n-1]) wall(x+w*((i+.5)/n-.5),y,w/n*.62,.64,h+.88,h-.04);
 }
 
@@ -29,11 +29,11 @@ module loop(x,y,z,w=.32,h=1.35) {
 }
 module crown(w,d,h,n) {
   for(s=[-1,1]) {
-    battlements(0,s*(d/2-.32),w,n,h);
-    rotate(90) battlements(0,s*(w/2-.32),d,n,h);
+    merlons(0,s*(d/2-.32),w,n,h);
+    rotate(90) merlons(0,s*(w/2-.32),d,n,h);
   }
 }
-module stair(x,y,h,r=1.42) {
+module stair(x,y,h,r=1.32) {
   translate([x,y,0]) material(stone) {
     translate([0,0,-2.5]) cylinder(h=h+2.5,r=r,$fn=12);
     translate([0,0,h-.95]) cylinder(h=.13,r=r+.1,$fn=12);
@@ -45,6 +45,8 @@ module corner(x,y,h,a) {
     material(stone) {
       difference() {
         translate([0,0,-2.6]) cylinder(r=4.48,h=h+2.6);
+        // Keep the walk a little below the sill of the battlements.
+        translate([0,0,h-.09]) cylinder(r=3.88,h=1);
         if(x<0 && y<0) translate([0,0,4]) cylinder(r=2.15,h=h,$fn=8);
       }
       translate([0,0,h-1]) cylinder(r=4.65,h=.22);
@@ -69,27 +71,37 @@ for(p=[[-17.5,22,18.3],[19.9,19,18.4],[-17.4,-23.2,18.1],[16.4,-22.6,17.4],
 // Curtain walls, with the chapel projecting east above the moat.
 material(stone) {
   for(s=[-1,1]) {
-    wall(s*13.4,22.7,10.4,1.9,8.94);
-    battlements(s*13.4,23.34,10.4,4,8.94);
+    wall(s*13.4,22.7,10.4,1.9,8.33);
+    wall(s*13.4,23.34,10.4,.64,9.12,8.3);
+    merlons(s*13.4,23.34,10.4,4,9.12);
     difference() {
-      wall(s*11,-21.95,15,2.1,8.73);
+      union() {
+        wall(s*11,-21.95,15,2.1,8.15);
+        wall(s*11,-22.68,15,.64,8.86,8.12);
+      }
       for(u=[8.5,9.12]) hole(u*s,-23.15,2.9,.45,2.05,2.65);
     }
-    battlements(s*11,-22.68,15,6,8.73);
+    merlons(s*11,-22.68,15,6,8.86);
   }
   translate([-20,0,0]) rotate(-1) {
     difference() {
-      wall(0,0,1.9,43,8.65);
+      union() {
+        wall(0,0,1.9,43,8.45);
+        wall(-.63,0,.64,43,8.78,8);
+      }
       rotate(-90) for(u=[-12,9,13]) hole(u,-.96,4.65,.42,1.43,2.3);
     }
-    rotate(-90) for(s=[-1,1]) battlements(s*11.5,-.63,16,6,8.65);
+    rotate(-90) for(s=[-1,1]) merlons(s*11.5,-.63,16,6,8.78);
   }
   difference() {
-    wall(19.72,-10,1.85,23,8.65);
+    union() {
+      wall(19.72,-10,1.85,23,8.38);
+      wall(20.3,-10,.64,23,8.75,8);
+    }
     translate([20.65,-9,0]) rotate(90)
       for(u=[-.34,.34]) hole(u,0,4.35,.49,2.1,2.2);
   }
-  rotate(90) battlements(-12,-20.3,17,7,8.65);
+  rotate(90) merlons(-12,-20.3,17,7,8.75);
   for(y=[4.9,15.1]) wall(21.4,y,4.6,1.3,8.72);
   wall(20,17.5,2,5,8.74);
   difference() {
@@ -104,9 +116,9 @@ for(s=[-1,1]) {
 }
 for(s=[-1,1]) translate([s*22.2,s>0?.68:.1,0]) rotate(s*90) {
   material(stone) {
-    wall(0,0,6.9,6.1,14.85);
+    wall(0,0,6.9,6.1,14.75);
     wall(0,0,7.07,6.25,13.85,13.63);
-    crown(6.9,6.1,14.85,3);
+    crown(6.9,6.1,14.75,3);
   }
   for(z=[2,6,10.4]) loop(0,-3.05,z,.36,1.42);
   rotate(180) for(z=[4,9]) loop(-1,-3.05,z,.45,1.65);
@@ -119,25 +131,25 @@ module gallery(w,y,h,n) {
     wall(0,y,w+.12,1.05,h-.98,h-1.16);
     for(i=[0:n]) for(k=[0:2])
       wall((w-.44)*(i/n-.5),y+.45-k*.14,.38+k*.045,.52+k*.25,h-1.35,h-2.65+k*.39);
-    battlements(0,y-.16,w,n-1,h);
+    merlons(0,y-.16,w,n-1,h);
   }
 }
 translate([.22,0,0]) {
   material(stone) {
     difference() {
       union() {
-        wall(0,21.59,6.6,7.43,15.88);
-        wall(0,23.36,18.3,3.04,15.88);
+        wall(.62,21.67,6.27,7.27,15.88);
+        wall(0,23.56,18.3,3.44,15.88);
         for(s=[-1,1]) wall(s*5,25.15,4.86,5.7,15.88);
       }
       hole(0,17.65,-.65,3.42,5.22,11,"four-centred");
       hole(0,24.9,5.3,4.36,9.3,1.6,"round");
     }
-    battlements(0,18.2,6.6,3,15.87);
-    battlements(0,25,5,2,15.87);
+    merlons(.62,18.35,6.27,3,15.87);
+    merlons(0,25,5,2,15.87);
     for(s=[-1,1]) {
       wall(8.33*s,24.76,1.35,2.65,15.9);
-      battlements(s*6.2,22,5.6,3,15.87);
+      merlons(s*6.2,22,5.6,3,15.87);
     }
   }
   for(s=[-1,1]) translate([5*s,28,0]) rotate(180) {
@@ -146,23 +158,23 @@ translate([.22,0,0]) {
     for(z=[3.5,7.45,11.5]) loop(0,0,z,.32,1.43);
     for(t=[-1,1]) material(stone) wall(t*2.18,-.075,.51,.34,13.6);
   }
-  translate([0,24.9,0]) rotate(180) for(z=[6,8.7,11.4]) loop(0,0,z,.36,1.7);
-  for(z=[5.3,10.3]) for(x=[-1.9,1.1]) loop(x,17.875,z,.43,1.8);
+  translate([0,24.75,0]) rotate(180) for(z=[6,8.7,11.4]) loop(0,0,z,.36,1.7);
+  for(z=[5.3,10.3]) for(x=[-1.9,1.1]) loop(x,18.035,z,.43,1.8);
   material("dark-timber") {
-    for(x=[-1.5:.25:1.5]) wall(x,25.25,.09,.13,4.6,3.31);
-    for(z=[3.6:.3:4.5]) wall(0,25.25,3.4,.15,z+.08,z);
+    for(x=[-1.5:.25:1.5]) wall(x,25.18,.09,.13,4.6,3.31);
+    for(z=[3.6:.3:4.5]) wall(0,25.18,3.4,.15,z+.08,z);
   }
 }
 translate([-.35,-24.45,0]) {
   material(stone) {
     difference() {
-      wall(0,0,8.25,6.65,14.8);
+      wall(0,0,8.25,6.65,14.74);
       hole(0,-3.4,-.5,2.06,3.6,7.2,"four-centred");
     }
     for(t=[-1,1]) wall(1.75*t,-3.4,.57,.45,13);
-    battlements(0,3,8.2,4,14.8);
+    merlons(0,3,8.2,4,14.67);
   }
-  gallery(8.67,-3.57,14.8,7);
+  gallery(8.67,-3.57,14.67,7);
   for(z=[5.2,9.7]) loop(0,-3.33,z,.48,1.65);
   rotate(180) for(z=[4,9.4]) loop(-1,-3.33,z,.51,1.7);
 }
@@ -176,10 +188,13 @@ material("warm-rubble") {
       translate([5.6,4]) arch("round",1.1,1.8);
     }
   wall(-1.9,-17,.75,8,2.4);
+  wall(10.2,-17,.69,8,.64);
+  wall(11.45,-12.63,2.85,.94,.98);
   wall(-15.6,6.9,7.2,1.15,5.65);
-  wall(-15.6,1,7.2,.95,3.9);
+  wall(-15.6,1,7.2,.95,5.57);
   wall(-12.2,10.4,1,10.2,.81);
   wall(-12.4,-7.3,1.36,9.9,1.16);
+  wall(-12.4,-10.9,1.4,3.3,3.15);
   wall(-15,-8,.85,8,.95);
   ruined_wall([-11.5,-2.4],[-11.5,5],1.35,
     [[0,1.1],[.6,3.8],[1.3,7.8],[3.1,8.65],[4.3,8.2],[5.3,6.3],[6,3.5],[7.4,1.2]])
