@@ -18,6 +18,12 @@ These are in [guide.geojson](guide.geojson).
 
 - Forecourt (`forecourt`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From Hampstead Heath (`from-hampstead-heath`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.
