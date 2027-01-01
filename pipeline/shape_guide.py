@@ -45,7 +45,7 @@ Its building file says `"model": {"file": "lodge.scad", "turn": 12, "parts": [{"
 - **Make solid shapes that overlap a little.** OpenSCAD joins them and removes what is hidden inside.
 - **Start walls half a metre below zero**, so that no gap shows on sloping ground.
 - **Look for a shape here before you draw your own.** Windows, gables, dormers, porches, cornices, columns, railings and chimneys are all here, with settings for the usual kinds. Give them the sizes and materials that your photographs show, and write a module only for what is really unlike them.
-- **Keep curves simple.** 12 to 24 sides are plenty for a column. The most is 60,000 triangles for a building.
+- **Keep curves simple.** 12 to 24 sides are plenty for a column. The most is 100,000 triangles for a building, but that is for the largest and most ornate, and is no reason to be wasteful. Every triangle makes the map slower to load and to draw, so use them where people will see the difference. Most buildings need far fewer.
 - Text, `import()` and `surface()` don't work, because files can't read anything but this library.
 
 ## Parts
