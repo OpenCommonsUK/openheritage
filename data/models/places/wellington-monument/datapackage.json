@@ -1,0 +1,122 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "format": 2,
+  "name": "wellington-monument",
+  "title": "Wellington Monument",
+  "licenses": [{"name": "ODbL-1.0", "title": "Open Database License 1.0", "path": "https://opendatacommons.org/licenses/odbl/1-0/"}],
+  "sources": [
+    {
+      "name": "openstreetmap",
+      "title": "OpenStreetMap",
+      "path": "https://www.openstreetmap.org/copyright",
+      "publisher": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "credit": "© OpenStreetMap contributors",
+      "used_for": "Outlines and names of buildings",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "wikimedia-commons",
+      "title": "Wikimedia Commons photographs",
+      "path": "https://commons.wikimedia.org",
+      "publisher": "The photographers named in photos.csv",
+      "license": "LicenseRef-per-photo",
+      "credit": "Each photo is credited to its photographer.",
+      "used_for": "Photographs, and what buildings look like",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "sentinel-2",
+      "title": "Sentinel-2 L2A",
+      "path": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "publisher": "European Union, Copernicus programme",
+      "license": "LicenseRef-Copernicus",
+      "credit": "Contains modified Copernicus Sentinel data",
+      "on_map": "Copernicus",
+      "used_for": "Ground colour, and how it changes over the year",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "esa-worldcover",
+      "title": "ESA WorldCover 2021 Sentinel-2 composite",
+      "path": "https://esa-worldcover.org/en/data-access",
+      "publisher": "ESA WorldCover project",
+      "license": "CC-BY-4.0",
+      "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Colours adjusted.",
+      "used_for": "Picture of the whole country",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "copernicus-dem",
+      "title": "Copernicus DEM GLO-90",
+      "path": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "publisher": "European Union, ESA and Airbus",
+      "license": "LicenseRef-Copernicus",
+      "credit": "Produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
+      "on_map": "Copernicus",
+      "used_for": "Hills of the whole country",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "environment-agency-lidar",
+      "title": "LIDAR Composite and National LIDAR Programme, surface, terrain, intensity and point clouds, 2013 to 2022",
+      "path": "https://environment.data.gov.uk/survey",
+      "publisher": "Environment Agency",
+      "license": "OGL-UK-3.0",
+      "credit": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "on_map": "Environment Agency",
+      "used_for": "Shape of the ground, and heights of trees and buildings",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "historic-england-list",
+      "title": "National Heritage List for England",
+      "path": "https://historicengland.org.uk/listing/the-list/",
+      "publisher": "Historic England",
+      "license": "OGL-UK-3.0",
+      "credit": "© Historic England 2027. Contains Ordnance Survey data © Crown copyright and database right 2027. The Historic England GIS data contained in this material was obtained in January 2027. The most publicly available up to date Historic England GIS data can be obtained from HistoricEngland.org.uk.",
+      "used_for": "Listed buildings",
+      "accessed": "2027-01-01"
+    },
+    {
+      "name": "national-forest-inventory",
+      "title": "National Forest Inventory Great Britain",
+      "path": "https://data-forestry.opendata.arcgis.com/",
+      "publisher": "Forestry Commission / Forest Research",
+      "license": "OGL-UK-3.0",
+      "credit": "© Forestry Commission copyright. Contains Ordnance Survey data © Crown copyright and database right 2027.",
+      "used_for": "Which woods are broadleaved, conifer or mixed",
+      "accessed": "2027-01-01"
+    }
+  ],
+  "resources": [
+    {"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"},
+    {
+      "name": "photos",
+      "path": "photos.csv",
+      "title": "Photographs",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Where it is from and its id there, such as commons-13926973 for a page on Wikimedia Commons",
+            "constraints": {"required": true}
+          },
+          {"name": "title", "type": "string", "description": "What it shows", "constraints": {"required": true}},
+          {"name": "creator", "type": "string", "description": "Who took or made it, as they asked to be credited", "constraints": {"required": true}},
+          {"name": "year", "type": "integer", "description": "When it was taken or made"},
+          {"name": "license", "type": "string", "description": "SPDX licence id", "constraints": {"required": true}},
+          {"name": "source", "type": "string", "description": "Its page", "constraints": {"required": true}},
+          {"name": "width", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "height", "type": "integer", "description": "Pixels", "constraints": {"required": true}},
+          {"name": "longitude", "type": "number", "description": "Where it was taken"},
+          {"name": "latitude", "type": "number", "description": "Where it was taken"}
+        ],
+        "primaryKey": ["id"]
+      }
+    }
+  ]
+}
