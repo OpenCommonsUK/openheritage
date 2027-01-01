@@ -31,7 +31,8 @@
       "accessed": "2027-01-01",
       "publisher": "UK government",
       "license": "facts-only"
-    }
+    },
+    {"name": "os-openmap-local", "used_for": "Outlines of buildings that aren't on OpenStreetMap", "accessed": "2027-01-01"}
   ],
   "resources": [{"name": "readme", "path": "README.md", "title": "What is here", "format": "md", "mediatype": "text/markdown"}]
 }
