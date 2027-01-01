@@ -191,8 +191,8 @@ part("clock-tower") translate([CLOCK[0], CLOCK[1], 0]) {
     material("cream-paint") {
       for (i = [0 : 11]) rotate(i * 30) for (x = i % 3 == 0 ? [-0.09, 0, 0.09] : [-0.1, -0.035, 0.035, 0.1]) box([x - 0.022, 0.46, 0.04], [x + 0.022, 0.68, 0.07]);
       for (i = [0 : 59]) rotate(i * 6) box([-0.014, 0.735, 0.04], [0.014, 0.775, 0.07]);
-      rotate(-158) box([-0.035, -0.12, 0.09], [0.035, 0.4, 0.11]); rotate(99) box([-0.03, -0.25, 0.11], [0.03, 0.66, 0.13]);
     }
+    rotate([-90, 0, 0]) clock_hands() { material("cream-paint") clock_hand(0.4, 0.07, 0.12, out = 0.09); material("cream-paint") clock_hand(0.66, 0.06, 0.25, out = 0.11); }
   }
   material("white-paint") { translate([0, 0, 20.6]) cylinder(r1 = 0.12, r2 = 0.07, h = 11, $fn = 8); translate([0, 0, 31.6]) cylinder(r = 0.2, h = 0.12, $fn = 10); }
 }
