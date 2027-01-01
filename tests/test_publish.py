@@ -62,6 +62,7 @@ def bucket(tmp_path, monkeypatch):
     bucket.now = {(slug, kind): "one" for slug in PLACES for kind in KINDS}
     bucket.wrong = {}
     monkeypatch.setattr(p, "BUILD", tmp_path)
+    monkeypatch.delenv("GITHUB_RUN_ID", raising=False)  # or the tests would ask about the real queue when they run on GitHub
 
     def build(slug):
         (tmp_path / slug).mkdir(exist_ok=True)
