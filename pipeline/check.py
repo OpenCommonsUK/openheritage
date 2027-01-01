@@ -69,7 +69,7 @@ OUTSIDE = 2  # metres that part of a garden can be over its edge
 MOST_UP = 180  # metres above its ground
 NEAREST = 5  # metres from a viewpoint to what it looks at
 
-OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv"}
+OTHER_FILES = {"README.md", "LESSONS.md", "ground.webp", "photos.csv", "wildlife.csv", "trees.csv"}
 
 OPEN_LICENCES = re.compile(
     r"ODbL-1\.0|OGL-UK-[123]\.0|CC0-1\.0|CC-BY(-SA)?-[1234]\.\d|PDDL-1\.0"

@@ -30,6 +30,9 @@ What went wrong, or took too long, while places were being made, and what to do 
 - **Choose `sun` in `place.json` early**, because it changes how every colour looks.
 - **Look at the opening view in a small window and a large one.** The same `view` puts the camera further back in a taller window. At Town Walls Tower in Shrewsbury, one near street level showed the whole tower in `cover`'s window and cut off its top in that of `screenshots`, and a tree hid it in others. One from higher up, with a `pitch` of 63, was right in both.
 - **Low hedges need dark sides and light tops.** In one light green, the box at Pitmedden could not be told from the grass from above. With `hedge` for the sides and a thin layer of `clipped-top` over them, the patterns can be read from far away.
+- **A flat carved stone can be made from two photographs of each face.** At Aberlemno, photographs taken from different places were squared up to the stone's known size and laid over each other. Light and dark that both agree on is carving, and the rest is shadow. That was enough for knotwork, but the worn battle scene came out as noise until its figures were traced by hand.
+- **Give the raised parts of shallow carving a slightly lighter material than the rest.** Carving a few millimetres deep can't be seen on a side that is always in the shade.
+- **Fit several photographs together to place small things.** With the stone as the ruler, six photographs gave the camera positions, and from them each post of its railing and its distance from the church, to about half a metre. The laser survey had missed the stone, and OpenStreetMap had it 2 metres out.
 
 ## Ground, trees and water
 
