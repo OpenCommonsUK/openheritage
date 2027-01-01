@@ -3,7 +3,9 @@
 // stair heads 18-19 m. Plan checked against EA vertical photograph, 2009.
 use <openheritage-1.scad>
 $fn=40;
-stone="weathered-sandstone";
+// Darker dressed courses, with stronger staining on exposed caps and at the moat.
+stone="darkened-stone";
+stained="blackened-stone";
 module wall(x,y,w,d,h,b=-2.6) {
   translate([x-w/2,y-d/2,b]) cube([w,d,h-b]);
 }
@@ -18,7 +20,7 @@ module hole(x,y,z,w,h,d,kind="pointed") {
 module loop(x,y,z,w=.32,h=1.35) {
   translate([x,y-.025,z]) {
     material("shadow") slab(.04,.04) arch("pointed",w,h);
-    material("buff-sandstone") {
+    material("damp-ragstone") {
       wall(0,0,w+.2,.19,.09,-.04);
       slab(.05,.07) difference() {
         translate([0,-.08]) arch("pointed",w+.16,h+.18);
@@ -49,10 +51,12 @@ module corner(x,y,h,a) {
         translate([0,0,h-.09]) cylinder(r=3.88,h=1);
         if(x<0 && y<0) translate([0,0,4]) cylinder(r=2.15,h=h,$fn=8);
       }
+    }
+    material(stained) {
       translate([0,0,h-1]) cylinder(r=4.65,h=.22);
       for(t=[0:30:330]) rotate(t) rotate_extrude(angle=19) translate([3.93,h-.01]) square([.57,.92]);
     }
-    material("damp-ragstone") translate([0,0,-2.7]) cylinder(r1=4.83,r2=4.53,h=2);
+    material("sooty-stone") translate([0,0,-2.7]) cylinder(r1=4.83,r2=4.53,h=2);
     for(t=[-48,34]) rotate(a+t) {
       for(z=[2.6,6.6,11.3]) loop(0,-4.5,z,.38,1.42);
       loop(0,-4.5,.1,.15,.78);
@@ -126,7 +130,7 @@ for(s=[-1,1]) translate([s*22.2,s>0?.68:.1,0]) rotate(s*90) {
 
 // Corbelled galleries over both gates.
 module gallery(w,y,h,n) {
-  material(stone) {
+  material(stained) {
     wall(0,y,w,.98,h,h-1.38);
     wall(0,y,w+.12,1.05,h-.98,h-1.16);
     for(i=[0:n]) for(k=[0:2])
@@ -186,7 +190,7 @@ translate([-.35,-24.45,0]) {
 }
 
 // Surviving partitions. The hall and kitchen lie along the south curtain.
-material("warm-rubble") {
+material("dark-rubble") {
   ruined_wall([-19,-13.6],[5,-13.6],1.45,
     [[0,8.4],[2,8.8],[5,7.8],[6,8.1],[7,9],[8,6.1],[9,6.4],[11,4.5],
      [12,5],[14,4.9],[16,5.3],[17,4.1],[18,4.6],[21,3.8],[22,2],[24,.6]]) {
@@ -228,8 +232,14 @@ material(stone) {
     [[0,.5],[.6,3.62],[1.8,4.9],[3.2,5.33],[4.7,5.05],[5.4,4.35],[6.7,1.75]],-2.6);
   wall(2.34,44.7,1.35,5.4,.15);
 }
-module deck(x,y,len,z,rails) {
-  translate([x,y,z]) material("silvered-timber") {
+// Endpoints are relative to the gate passage at x = 0.22. The two rail traces
+// in the 2018 and 2020 flights converge towards the door in plan.
+module crossing(x1,y1,x2,y2,z) {
+  translate([x1,y1,z]) rotate(-atan2(x2-x1,y2-y1)) children();
+}
+module deck(x,y,x2,y2,z,rails) {
+  len=norm([x2-x,y2-y]);
+  crossing(x,y,x2,y2,z) material("silvered-timber") {
     wall(0,len/2,2.32,len,0,-.24);
     if(rails) for(k=[1:floor(len/.23)]) wall(0,k*.23,2.3,.014,.006,-.03);
     for(s=[-1,1]) {
@@ -239,10 +249,10 @@ module deck(x,y,len,z,rails) {
   }
 }
 material("worn-flagstone") {
-  wall(.21,20,3.62,11.9,-.15,-1.8);
+  wall(.22,20,3.62,11.9,-.15,-1.8);
   wall(-.35,-24.3,2.38,7.88,-.28,-2.8);
-  wall(-.48,57.4,2.45,8.8,-.42,-.57);
+  crossing(-.33,53.42,-.64,61.55,0) wall(0,4.07,2.45,8.15,-.42,-.57);
 }
-deck(.2,25.9,18,-.21,false);
-deck(.18,43.8,9.8,-.34,true);
-deck(-1.28,61.35,30.9,-.47,true);
+deck(.22,25.9,.04,43.9,-.21,false);
+deck(.04,43.8,-.33,53.6,-.34,true);
+deck(-.64,61.35,-1.32,92.25,-.47,true);

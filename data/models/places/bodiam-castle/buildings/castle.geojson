@@ -11,10 +11,14 @@
     "historic": "castle",
     "start_date": "1385~",
     "ele": 8.9,
-    "how": "The [laser survey](environment-agency-lidar) gives the heights above the courtyard. The [aerial photograph](environment-agency-aerial-photo) shows the ruined ranges. Photographs show the [gatehouse](commons-90397974), [postern](commons-137760379) and [courtyard](commons-137760716).",
+    "how": "The [laser survey](environment-agency-lidar) gives the heights above the courtyard. The [aerial photograph](environment-agency-aerial-photo) shows the ruined ranges. Photographs show the [gatehouse](commons-90397974), [postern](commons-137760379) and [courtyard](commons-137760716). The darker stone and the band at the waterline follow the [north front](commons-90397974) and [south front](commons-90397975).",
     "evidence": {
       "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
-      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"]},
+      "outline": {
+        "basis": "measured",
+        "sources": ["environment-agency-lidar", "environment-agency-aerial-photo"],
+        "note": "The bridge follows the laser returns along the deck and the aerial view. The line across the island and through the barbican is interpolated."
+      },
       "heights": {
         "basis": "guess",
         "sources": ["environment-agency-lidar"],
@@ -23,7 +27,7 @@
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The spacing of the battlements, openings and corbels is approximate. The interior walls are simplified and the rooms, stairs and carvings are omitted."
+        "note": "The spacing of the battlements, openings and corbels is approximate. The interior walls are simplified and the rooms, stairs and carvings are omitted. The pattern of damp and discolouration is illustrative."
       },
       "start_date": {"basis": "recorded", "sources": ["historic-england-list"], "note": "The licence to fortify the castle dates from 1385. Building followed."},
       "description": {"basis": "recorded", "sources": ["historic-england-list"]},
@@ -41,7 +45,8 @@
       "commons-138189532",
       "commons-137760053",
       "commons-137760387",
-      "commons-72073666"
+      "commons-72073666",
+      "commons-90397975"
     ]
   },
   "model": {"file": "castle.scad", "turn": 0}
