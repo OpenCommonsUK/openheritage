@@ -50,3 +50,15 @@ def test_only_the_selected_river_mouth_fades():
     assert _reflections(job, osm, points) == {}
     job.settings["extend_ways"] = ["w2"]
     assert _reflections(job, osm, points)["reflection"] == [0, 0, 0.5, 1, 1]
+
+
+def test_a_narrow_stream_is_painted_once_across_the_whole_slope(monkeypatch):
+    monkeypatch.setattr(tiles, "to_mercator", lambda grid, xy: xy)
+    job = SimpleNamespace(settings={"extend_ways": [{"stream": "w1", "width": 1.5}]}, extent=(0, 0, 100, 100), grid=None)
+    osm = SimpleNamespace(ways=["w1"], tags={"w1": {"waterway": "stream"}}, line=lambda name: [(50, 20), (50, 500)])
+    assert not tiles._continuations(job, osm)
+    (stream,) = tiles._continuations(job, osm, streams=True)
+    assert stream[0].bounds == (49.25, 19.25, 50.75, 400)
+    job.settings["water"] = [{"osm": "w1", "width": 1.5}]
+    with pytest.raises(Problem, match="leave it out"):
+        tiles._continuations(job, osm, streams=True)

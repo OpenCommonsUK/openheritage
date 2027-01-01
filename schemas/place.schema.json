@@ -209,7 +209,20 @@
     },
     "extend_ways": {
       "type": "array",
-      "items": {"type": "string", "pattern": "^w[1-9][0-9]*$"},
+      "items": {
+        "oneOf": [
+          {"type": "string", "pattern": "^w[1-9][0-9]*$"},
+          {
+            "type": "object",
+            "properties": {
+              "stream": {"type": "string", "pattern": "^w[1-9][0-9]*$"},
+              "width": {"type": "number", "exclusiveMinimum": 0}
+            },
+            "required": ["stream", "width"],
+            "additionalProperties": false
+          }
+        ]
+      },
       "minItems": 1,
       "uniqueItems": true,
       "description": "OpenStreetMap roads and channels to follow into the satellite picture where they cross the edge of the place."

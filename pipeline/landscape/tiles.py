@@ -199,7 +199,7 @@ def likeness(wanted, picture, land):
 RUNOUT = 300  # metres for a road or river to fade into the satellite picture beyond the detailed ground
 
 
-def _continuations(job, osm):
+def _continuations(job, osm, streams=False):
     """Selected mapped lines in the surroundings. Paint onto the tiles, without moving the ground or the water."""
     wanted = job.settings.get("extend_ways", [])
     if not wanted:
@@ -207,14 +207,22 @@ def _continuations(job, osm):
     beyond = grown(job.extent, RUNOUT)
     edge = rectangle(*job.extent).boundary
     shapes = []
-    for name in wanted:
+    for item in wanted:
+        if isinstance(item, dict) != streams:
+            continue
+        name = item["stream"] if streams else item
         if name not in osm.ways:
             raise Problem(f"extend_ways: {name} isn't in the downloaded map")
         tags = osm.tags[name]
         line = LineString(osm.line(name))
         if not line.intersects(edge):
             raise Problem(f"extend_ways: {name} doesn't meet the edge of the place")
-        if tags.get("highway") in roads.ROADS and not tags.get("tunnel"):
+        if streams:
+            if tags.get("waterway") != "stream" or any(w["osm"] == name for w in _named(job.settings)):
+                raise Problem(f"extend_ways: choose a stream for {name} and leave it out of water")
+            shape = line.buffer(item["width"] / 2).intersection(rectangle(*beyond))
+            tone = LAKE
+        elif tags.get("highway") in roads.ROADS and not tags.get("tunnel"):
             surface = roads._made_of(tags, "asphalt")
             if surface not in roads.HARD:
                 raise Problem(f"extend_ways: {name} has no hard road surface")
@@ -250,6 +258,7 @@ class Cutter:
     def __init__(self, job, osm, painted, sea):
         self.grid, self.extent, self.core = job.grid, job.extent, job.core
         self.continuations = _continuations(job, osm)
+        self.streams = _continuations(job, osm, streams=True)
         self.around, self.painted = grown(job.extent, AROUND), painted
         self.ground, self.fine_ground = (np.load(job.work / f"{n}-ground.npy", mmap_mode="r") for n in ("whole", "core"))
         self.above, self.fine_above = (
@@ -318,6 +327,9 @@ class Cutter:
             bare = 0.85 * sample([self.rock], (box := grown(self.extent, cliffs.JOIN)), cliffs.SIZE, east_of, north_of)[0]
             bare *= 1 - inside
             picture = _over(picture, self.stone, box, cliffs.SIZE, 1, east_of, north_of, metres, land * bare)
+        # A steep burn too narrow for the height grid follows the ground, under any road drawn over it.
+        if zoom >= 11 and self.streams:
+            picture = _continue(picture, self.streams, west, north, span, east_of, north_of, self.extent, land)
         if under:  # a little more light on the woodland floor
             dark = (1 - picture.mean(0) / 255 / 0.3).clip(0, 1) * 0.085 * 255
             picture = picture + dark * np.array([1.05, 1.0, 0.72], "f4")[:, None, None]
