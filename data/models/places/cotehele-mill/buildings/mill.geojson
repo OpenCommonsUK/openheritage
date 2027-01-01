@@ -9,7 +9,7 @@
     "ele": 7.1,
     "group": "Buildings",
     "description": "An overshot wheel stands against the long back wall. A wooden channel crosses the path to bring it water. The main roof steps down at the end of the range.",
-    "how": "The [first photograph](commons-137770790) and [another view](commons-14375623) show the form and materials. The rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey.",
+    "how": "The [first photograph](commons-137770790) and [another view](commons-14375623) show the form and materials. The [front view](commons-14375722) shows a millstone either side of the doorway. Their sizes and tilt are estimates. The millstones, rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey.",
     "evidence": {
       "position": {"basis": "recorded", "sources": ["openstreetmap"]},
       "outline": {
@@ -20,17 +20,17 @@
       "heights": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey."
+        "note": "The millstones, rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey."
       },
       "details": {
         "basis": "guess",
         "sources": ["wikimedia-commons"],
-        "note": "The rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey."
+        "note": "The millstones, rear wheel, feed trough, support and railing dimensions are estimated. The two roof sections follow cross sections through the laser survey."
       },
       "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
     },
     "photos": ["commons-137770790", "commons-14375623", "commons-14375722", "commons-139472361", "commons-114664817"],
-    "view": {"center": [-4.23354957, 50.49195123], "zoom": 20, "pitch": 56, "bearing": -25}
+    "view": {"center": [-4.23354957, 50.49195123], "zoom": 20.12, "pitch": 58, "bearing": -27}
   },
   "model": {"file": "mill.glb", "turn": 39}
 }
