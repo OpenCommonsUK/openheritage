@@ -22,6 +22,8 @@ What went wrong, or took too long, while places were being made, and what to do 
 
 ## Photographs and colours
 
+- **Check the materials in a downloaded model before using it.** A model of the Palace of Westminster labelled CC BY 4.0 used a texture called `Google_Earth_Snapshot1`. Its licence gave no assurance about that image, so the palace was drawn from the open survey and photographs instead.
+
 - **Look at the dates before you choose a colour.** The roofs of the cast houses at Blaenavon are pink in photographs up to 2021 and bright red in one from 2024. Cowane's Hospital in Stirling went from white to ochre. Draw the newest, and say which year it is.
 - **Expect some photographs to have the wrong position.** At Sidmouth, a dozen of 70 were 10 to 150 metres out. If `beside` shows a tree or a wall, that is usually why. Use [`stood`](recipe.md#4-draw-one-thing-at-a-time), then correct `photos.csv`.
 - **`beside` looks at the middle of the building from the ground.** So it can't match a photograph from the air, or one of a single corner of something large. Draw a terrace or a courtyard in a file of its own, or it moves the middle.
