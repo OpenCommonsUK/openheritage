@@ -34,7 +34,7 @@ const TYPES = {
 const NOT_A_CHURCH_NOW = ['ruin', 'church turned barn', 'church with a new job', 'holiday let'];
 // Countryside, which is no landmark or building unless something there is old enough to have a date or be in an official list
 const COUNTRYSIDE = new Set(
-  'cave|cliffs|coast|farmland|heath or moorland|hill or mountain|island|nature|river or lake|valley|viewpoint|waterfall or gorge|woodland'.split('|'),
+  'cave|cliffs|coast|farmland|heath or moorland|hill or mountain|island|lake|nature|river|valley|viewpoint|waterfall or gorge|woodland'.split('|'),
 );
 export function typesOf(place) {
   const tags = place.tags || [];

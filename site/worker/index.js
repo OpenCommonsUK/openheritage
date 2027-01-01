@@ -162,6 +162,7 @@ async function listed(request, env, url) {
       headers: { location: `/places${url.search ? `${url.search}&` : '?'}`, 'cache-control': MINUTES },
     });
   if (/^\/[^/].*\/$/.test(path)) return moved(url, path.replace(/\/+$/, ''), 301);
+  if (path === '/tag/river-or-lake') return moved(url, '/tags', 301); // two tags since January 2027, "river" and "lake"
   if (/^\/sitemap(-[a-z0-9-]+)?\.xml$/.test(path)) return sitemap(env, url);
   const [, county, inCounty] = path.match(/^\/nation\/([a-z0-9-]+\/[a-z0-9-]+)(\.json)?$/) || [];
   const [, kind, id, ending] = county
