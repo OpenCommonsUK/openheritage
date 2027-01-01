@@ -1214,6 +1214,7 @@ test('the sources have a page of their own', async () => {
   assert.match(text, /The code of this site is open too, under the <a href="[^"]*\/LICENSE">MIT Licence<\/a>/);
   assert.match(text, /<nav>the bar<\/nav>/);
   assert.match(text, /<a href="\/place\/a-place">A Place<\/a>/);
+  assert.match(text, /href="[^"]*\/openheritage\/tree\/main\/data\/models\/places\/a-place".*The files of this model, on GitHub/);
   assert.match(text, /<b>Shapes &#60;3<\/b><span><a href="https:\/\/a.example\/\?b&#38;c">A map<\/a>/);
   assert.match(text, /A barn<\/a><\/td><td>Unknown<\/td><td><a href="https:\/\/creativecommons.org\/licenses\/by-sa\/2.0\/">/);
   assert.match(text, /<div id="photos" data-from="https:\/\/files.openheritage.uk\/place\/a-place\/photo\/thumbs.json\?v=3">/);
