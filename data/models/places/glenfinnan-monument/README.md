@@ -57,6 +57,13 @@ These are in [guide.geojson](guide.geojson).
 - Birch and pine woods (`woods`)
 - Glenfinnan House lawn (`glenfinnan-house-lawn`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The viaduct (`the-viaduct`)
+- The monument and the loch (`the-monument-and-the-loch`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

@@ -16,4 +16,11 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | St Molaise's House | [st-molaises-house](buildings/st-molaises-house.geojson) | [w1558306321](https://www.openstreetmap.org/way/1558306321) |
 | Teampull Mór | [teampull-mor](buildings/teampull-mor.geojson) | [w198277513](https://www.openstreetmap.org/way/198277513), [w297371574](https://www.openstreetmap.org/way/297371574), [w297371575](https://www.openstreetmap.org/way/297371575), [w297371576](https://www.openstreetmap.org/way/297371576) |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The round tower from the path (`the-round-tower-from-the-path`)
+- Across the island (`across-the-island`)
+
 Another 1 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

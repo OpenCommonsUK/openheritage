@@ -1,0 +1,43 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "jane-austen-statue",
+  "geometry": {"type": "Point", "coordinates": [-1.31422811, 51.05983142]},
+  "properties": {
+    "name": "Jane Austen",
+    "group": "Buildings",
+    "osm": "n14139634987",
+    "wikidata": "Q141246819",
+    "historic": "memorial",
+    "memorial": "statue",
+    "start_date": "2025-10-16",
+    "architect": "Martin Jennings",
+    "ele": 35.25,
+    "description": "Jane Austen, in her cap and ringlets, rests a hand on her small round writing table. Martin Jennings made this bronze for the 250th anniversary of her birth. She is buried in the cathedral.",
+    "how": "The novelist and her table are modelled by a program from photographs of [the front](commons-198616543) and [a little to one side](commons-194010001). No laser survey is new enough to show them, so the place on the lawn is worked out from the path, the tree and the house in [a wider photograph](commons-194010000).",
+    "evidence": {
+      "position": {
+        "basis": "guess",
+        "note": "About 7 metres west of the point on OpenStreetMap, give or take 3 metres, because [a photograph](commons-194010000) shows the gravel path only about 4 metres behind her",
+        "sources": ["openstreetmap", "wikimedia-commons", "environment-agency-lidar"]
+      },
+      "outline": {"basis": "guess", "note": "The stone and the paving round it are scaled from photographs", "sources": ["wikimedia-commons"]},
+      "heights": {
+        "basis": "guess",
+        "note": "She is said to be close to life size, about 1.7 metres, and the rest is in proportion to that",
+        "sources": ["visit-winchester", "wikimedia-commons"]
+      },
+      "details": {
+        "basis": "guess",
+        "note": "Her back, which no photograph that we have shows, and which way she faces, which is east to within about 15 degrees. The bronze is the nearest blue grey that we have, and darker than hers in the sun",
+        "sources": ["wikimedia-commons"]
+      },
+      "start_date": {"basis": "recorded", "sources": ["wikipedia"]},
+      "architect": {"basis": "recorded", "sources": ["wikipedia"]},
+      "description": {"basis": "recorded", "sources": ["wikipedia", "visit-winchester"]}
+    },
+    "photos": ["commons-198616543", "commons-194010001", "commons-194010000"],
+    "view": {"center": [-1.3142281, 51.0598314], "zoom": 21.3, "pitch": 74, "bearing": -95}
+  },
+  "model": {"file": "jane-austen-statue.glb", "turn": 92}
+}

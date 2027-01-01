@@ -1,0 +1,35 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "county-war-memorial",
+  "geometry": {"type": "Point", "coordinates": [-1.31477636, 51.06102806]},
+  "properties": {
+    "name": "Hampshire, Isle of Wight and Winchester War Memorial",
+    "group": "Buildings",
+    "osm": "n2927404748",
+    "listing": ["NHLE 1445852"],
+    "historic": "memorial",
+    "memorial": "war_memorial",
+    "start_date": "1921-10-31",
+    "architect": "Herbert Baker",
+    "ele": 37.3,
+    "description": "A tall wheel cross of Portland stone for the dead of two world wars, designed by Sir Herbert Baker. A wreath of roses and lilies, for England and France, fills the corners of the cross. The shield of the city of Winchester, and those of the county, the island and the Hampshire Regiment, are carved round the foot of the shaft.",
+    "how": "The stages, the two blocks with bronze wreaths, the bench and the steps are from the laser surveys of 2015 and 2021. The laser missed the cross, so it is scaled from the drum below it in photographs from [the east](commons-147494408) and [the west](commons-147494404).",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar", "wikimedia-commons"]},
+      "heights": {
+        "basis": "guess",
+        "note": "The cross and its shaft, whose top is about 7.7 metres above the forecourt, are scaled from [a photograph](commons-147494408). The stages below are measured",
+        "sources": ["environment-agency-lidar", "wikimedia-commons"]
+      },
+      "details": {"basis": "photographs", "sources": ["wikimedia-commons"], "note": "The words are left out, and the shields, leaves and flowers are simplified"},
+      "start_date": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "architect": {"basis": "recorded", "sources": ["historic-england-list"]},
+      "description": {"basis": "recorded", "sources": ["historic-england-list"]}
+    },
+    "photos": ["commons-147494408", "commons-147494404", "commons-147494405", "commons-175648692", "commons-123163646"],
+    "view": {"center": [-1.3147764, 51.0610281], "zoom": 20.6, "pitch": 70, "bearing": -60}
+  },
+  "model": {"file": "county-war-memorial.scad", "turn": -17.25, "holds_ground": true}
+}

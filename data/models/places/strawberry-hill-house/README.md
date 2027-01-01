@@ -21,4 +21,10 @@ These are in [guide.geojson](guide.geojson).
 
 - The garden (`garden`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the garden (`from-the-garden`)
+
 Another 286 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

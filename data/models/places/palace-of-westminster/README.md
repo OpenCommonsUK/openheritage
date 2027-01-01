@@ -36,4 +36,10 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | Westminster Hall | [westminster-hall](buildings/westminster-hall.geojson) | [w367642704](https://www.openstreetmap.org/way/367642704), [w367642724](https://www.openstreetmap.org/way/367642724), [NHLE 1226284](https://historicengland.org.uk/listing/the-list/list-entry/1226284), [Q114004148](https://www.wikidata.org/wiki/Q114004148) |
 | Weston Tower | [weston-tower](buildings/weston-tower.geojson) | [w979748251](https://www.openstreetmap.org/way/979748251) |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- From the Albert Embankment (`from-the-albert-embankment`)
+
 Another 250 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-beach",
+      "geometry": {"type": "Point", "coordinates": [-3.0063, 51.2481]},
+      "properties": {
+        "name": "From the beach",
+        "group": "Viewpoints",
+        "photos": ["commons-9966404", "commons-183541392"],
+        "description": "The lighthouse stands on the beach on nine wooden legs. Take care, as the tide comes in fast and the mud is soft.",
+        "how": "The spot is close to where [the lighthouse from the sands](commons-9966404) and [the lighthouse](commons-183541392) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.0063, 51.2481], "to": [-3.00578, 51.24843]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-dunes",
+      "geometry": {"type": "Point", "coordinates": [-3.0049, 51.248]},
+      "properties": {
+        "name": "From the dunes",
+        "group": "Viewpoints",
+        "photos": ["commons-72982870"],
+        "description": "From the foot of the dunes the lighthouse has nothing behind it but the sea and the sky.",
+        "how": "The spot is close to where [the lighthouse at high water](commons-72982870) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.0049, 51.248], "to": [-3.00578, 51.24843]}
+      }
+    }
+  ]
+}

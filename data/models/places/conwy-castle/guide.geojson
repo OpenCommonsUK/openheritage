@@ -23,6 +23,74 @@
         },
         "view": {"center": [-3.8313, 53.2803], "zoom": 17.3, "pitch": 60, "bearing": 30}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-town-from-the-castle",
+      "geometry": {"type": "Point", "coordinates": [-3.826222, 53.279817]},
+      "properties": {
+        "name": "The town from the castle",
+        "group": "Viewpoints",
+        "photos": ["commons-72937573", "commons-121336409"],
+        "description": "From the top of the castle's south-west tower you look over the roofs of the town, with its walls climbing the hill behind. You need a ticket for the castle.",
+        "how": "The spot is on the tower where [the castle's inside](commons-72937573) was photographed, but we look the other way, over the town. The camera is above the top of the tower.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.826222, 53.279817], "to": [-3.8295, 53.2815], "height": 30}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-castle-from-the-town-walls",
+      "geometry": {"type": "Point", "coordinates": [-3.8332, 53.28025]},
+      "properties": {
+        "name": "The castle from the town walls",
+        "group": "Viewpoints",
+        "photos": ["commons-177044115", "commons-126435318"],
+        "description": "The highest part of the town walls looks over the roofs to the castle and the estuary. The walk along the walls is free.",
+        "how": "The spot is close to where [the castle above the roofs](commons-177044115) and [the walls running down the hill](commons-126435318) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.8332, 53.28025], "to": [-3.8256, 53.2801], "height": 14}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-castle-over-the-rooftops",
+      "geometry": {"type": "Point", "coordinates": [-3.830602, 53.281924]},
+      "properties": {
+        "name": "The castle over the rooftops",
+        "group": "Viewpoints",
+        "photos": ["commons-177044233"],
+        "description": "The castle's eight towers stand in a row above the town's chimneys, seen from the walk along the north-west wall.",
+        "how": "This is the spot where [the castle from the north-west wall](commons-177044233) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.830602, 53.281924], "to": [-3.8256, 53.2801], "height": 13}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "the-castle-over-the-estuary",
+      "geometry": {"type": "Point", "coordinates": [-3.8213, 53.282]},
+      "properties": {
+        "name": "The castle over the estuary",
+        "group": "Viewpoints",
+        "photos": ["commons-14444131"],
+        "description": "The castle stands on its rock at the edge of the estuary, where the bridges come over to the town.",
+        "how": "The spot is further out along the estuary than where [the castle from the road bridge](commons-14444131) was photographed, so that the whole castle fits in the picture.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.8213, 53.282], "to": [-3.8254, 53.2802], "height": 10}
+      }
     }
   ]
 }

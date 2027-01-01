@@ -85,7 +85,10 @@
     "hotel-front-garden",
     "longner-lodge",
     "longner-drive",
-    "longner-lodge-garden"
+    "longner-lodge-garden",
+    "the-front-of-the-house",
+    "the-bridge-over-the-tern",
+    "the-house-across-the-park"
   ],
   "planting": [
     {"osm": ["w52502460"], "within": 3, "plant": "cedar", "taller_than": 8},

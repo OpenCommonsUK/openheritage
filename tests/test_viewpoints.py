@@ -121,8 +121,9 @@ def test_the_published_files_say_where_it_stands(place, tmp_path):
     assert problems(top, "published-place") == [] and problems(spot, "published-feature") == []
 
 
-def test_a_place_without_any_is_published_as_before(clumber_park):
-    assert "viewpoints" not in downloads.about(clumber_park)
+def test_a_place_without_any_is_published_as_before(folder):
+    (folder / "place.json").write_text(json.dumps(json.loads((folder / "place.json").read_text()) | {"guide": ["sundial"]}))
+    assert "viewpoints" not in downloads.about(Place(folder))
 
 
 def test_it_is_not_a_part_of_the_place(place):

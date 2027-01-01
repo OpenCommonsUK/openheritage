@@ -10,4 +10,10 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | --- | --- | --- |
 | Bembridge Windmill | [windmill](buildings/windmill.geojson) | [NHLE 1034383](https://historicengland.org.uk/listing/the-list/list-entry/1034383), [Q4885081](https://www.wikidata.org/wiki/Q4885081) |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- Across the field (`across-the-field`)
+
 Another 3 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).

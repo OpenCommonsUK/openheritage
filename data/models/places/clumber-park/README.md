@@ -54,6 +54,14 @@ These are in [guide.geojson](guide.geojson).
 - Woods and heath (`woods`)
 - Clumber Lake (`lake`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The chapel across the lake (`the-chapel-across-the-lake`)
+- Down the lake from the bridge (`down-the-lake-from-the-bridge`)
+- Clumber Bridge from the water's edge (`the-long-bridge`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

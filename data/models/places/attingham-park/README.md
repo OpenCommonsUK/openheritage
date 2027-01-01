@@ -58,6 +58,14 @@ These are in [guide.geojson](guide.geojson).
 - Bothy yard (`bothy-yard`)
 - St Eata's churchyard (`churchyard`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The front of the house (`the-front-of-the-house`)
+- The bridge over the Tern (`the-bridge-over-the-tern`)
+- The house across the park (`the-house-across-the-park`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

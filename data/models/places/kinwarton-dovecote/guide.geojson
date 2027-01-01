@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "from-the-field",
+      "geometry": {"type": "Point", "coordinates": [-1.84683, 52.22395]},
+      "properties": {
+        "name": "From the field",
+        "group": "Viewpoints",
+        "photos": ["commons-144417372", "commons-141597667"],
+        "description": "The round dovecote stands by itself in a field. Its walls are a metre thick and hold more than 500 nests.",
+        "how": "The spot is close to where [the dovecote with cows](commons-144417372) and [the dovecote](commons-141597667) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-1.84683, 52.22395], "to": [-1.84641, 52.22428]}
+      }
+    }
+  ]
+}

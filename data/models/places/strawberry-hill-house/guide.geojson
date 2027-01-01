@@ -22,6 +22,23 @@
         },
         "view": {"center": [-0.3342535, 51.4380146], "zoom": 17.9, "pitch": 60, "bearing": -35}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-garden",
+      "geometry": {"type": "Point", "coordinates": [-0.3339, 51.438]},
+      "properties": {
+        "name": "From the garden",
+        "group": "Viewpoints",
+        "photos": ["commons-121853641", "commons-133831525"],
+        "description": "Horace Walpole turned a small house into a white castle from 1749. From the lawn you see its round tower, battlements and pointed windows.",
+        "how": "The spot is close to where [the house](commons-121853641) and [the house from the grounds](commons-133831525) were photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.3339, 51.438], "to": [-0.33475, 51.43825]}
+      }
     }
   ]
 }

@@ -111,6 +111,23 @@
         },
         "view": {"center": [-0.28929602, 51.48432821], "zoom": 16.9, "pitch": 58, "bearing": 40}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "across-the-lawn",
+      "geometry": {"type": "Point", "coordinates": [-0.2945, 51.4832]},
+      "properties": {
+        "name": "Across the lawn",
+        "group": "Viewpoints",
+        "photos": ["commons-71674323"],
+        "description": "The palace is small for a royal home. It was built for a merchant in 1631, and its red brick is set off by curved gables.",
+        "how": "The spot is close to where [the front of the palace](commons-71674323) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-0.2945, 51.4832], "to": [-0.29504, 51.48383]}
+      }
     }
   ]
 }

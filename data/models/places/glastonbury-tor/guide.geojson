@@ -113,6 +113,40 @@
         "evidence": {"position": {"basis": "recorded", "sources": ["openstreetmap"]}, "description": {"basis": "recorded", "sources": ["wikipedia"]}},
         "view": {"center": [-2.6855933, 51.1509042], "zoom": 18, "pitch": 60, "bearing": 215}
       }
+    },
+    {
+      "type": "Feature",
+      "id": "the-town-and-the-levels",
+      "geometry": {"type": "Point", "coordinates": [-2.6992, 51.1445]},
+      "properties": {
+        "name": "The town and the Levels",
+        "group": "Viewpoints",
+        "photos": ["commons-115582342"],
+        "description": "The top of the Tor looks over the town and the flat Somerset Levels, which were once marsh and water.",
+        "how": "The spot is beside the tower, a short way from where [the view down the steps](commons-115582342) was photographed. We turned to face the town.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.6992, 51.1445], "to": [-2.716, 51.1465]}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-from-the-tower",
+      "geometry": {"type": "Point", "coordinates": [-2.698849, 51.144662]},
+      "properties": {
+        "name": "North from the tower",
+        "group": "Viewpoints",
+        "photos": ["commons-115582494"],
+        "description": "The fields north of the Tor run on towards the Mendip Hills.",
+        "how": "This is the spot where [the view north](commons-115582494) was photographed.",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-2.698849, 51.144662], "to": [-2.6975, 51.15]}
+      }
     }
   ]
 }

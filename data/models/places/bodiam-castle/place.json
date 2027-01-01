@@ -17,5 +17,5 @@
   "water": ["r9290955"],
   "water_reach": 2.5,
   "without_reeds": ["r9290955"],
-  "guide": ["castle"]
+  "guide": ["castle", "across-the-moat", "the-north-west-corner"]
 }

@@ -47,6 +47,13 @@ These are in [guide.geojson](guide.geojson).
 - The plantation (`plantation`)
 - Breiti Stack (`breiti-stack`)
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- Sheep Rock from Vaasetter (`sheep-rock-from-vaasetter`)
+- North Haven and Bu Ness (`north-haven-and-buness`)
+
 ## Laid out in detail
 
 Every bed, path and plant in these gardens has been drawn by hand.

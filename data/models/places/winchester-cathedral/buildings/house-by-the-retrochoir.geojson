@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "format": 2,
+  "id": "house-by-the-retrochoir",
+  "geometry": {"type": "Point", "coordinates": [-1.31311486, 51.06069797]},
+  "properties": {
+    "name": "House by the retrochoir",
+    "osm": "w532718327",
+    "building": "house",
+    "ele": 36.0,
+    "how": "The walls and roofs are fitted to the laser points. The [brick, tiles and dormers](commons-174974415) are from a photograph taken by drone.",
+    "evidence": {
+      "position": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "outline": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "heights": {"basis": "measured", "sources": ["environment-agency-lidar"]},
+      "details": {"basis": "guess", "note": "Where each window and chimney is"}
+    },
+    "photos": ["commons-174974415"]
+  },
+  "model": {"file": "house-by-the-retrochoir.scad", "turn": -17.25}
+}
