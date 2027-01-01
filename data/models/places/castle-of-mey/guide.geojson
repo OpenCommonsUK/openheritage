@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "format": 3,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "the-front-of-the-castle",
+      "geometry": {"type": "Point", "coordinates": [-3.22445, 58.6461]},
+      "properties": {
+        "name": "The front of the castle",
+        "group": "Viewpoints",
+        "photos": ["commons-88919488", "commons-144385132", "commons-154145179"],
+        "description": "The Queen Mother bought this small castle in 1952 and repaired it. Little turrets stand at its corners.",
+        "how": "We chose the spot on the map, to give a view like the one in the photographs of [the front](commons-88919488), [the castle and its drive](commons-144385132) and [the towers](commons-154145179).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.22445, 58.6461], "to": [-3.2249, 58.6471], "height": 2}
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "from-the-west",
+      "geometry": {"type": "Point", "coordinates": [-3.2264, 58.64705]},
+      "properties": {
+        "name": "From the west",
+        "group": "Viewpoints",
+        "photos": ["commons-161124523", "commons-144385199"],
+        "description": "From the fields on the west side, the castle stands alone above the Pentland Firth.",
+        "how": "We chose the spot on the map, to give a view like the one in the photographs of [the castle](commons-161124523) and [the castle and its wall](commons-144385199).",
+        "evidence": {
+          "position": {"basis": "photographs", "sources": ["wikimedia-commons"]},
+          "description": {"basis": "photographs", "sources": ["wikimedia-commons"]}
+        },
+        "view": {"from": [-3.2264, 58.64705], "to": [-3.2251, 58.6471]}
+      }
+    }
+  ]
+}

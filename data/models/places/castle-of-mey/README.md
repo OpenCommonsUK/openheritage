@@ -10,4 +10,11 @@ This page is written by `python3 -m pipeline tidy`. Edit the files it lists inst
 | --- | --- | --- |
 | Castle of Mey | [castle](buildings/castle.geojson) | [r3958084](https://www.openstreetmap.org/relation/3958084), HES LB1797, [Q1049589](https://www.wikidata.org/wiki/Q1049589) |
 
+## Viewpoints
+
+These are in [guide.geojson](guide.geojson).
+
+- The front of the castle (`the-front-of-the-castle`)
+- From the west (`from-the-west`)
+
 Another 12 buildings are drawn from the laser survey in [buildings.geojson](buildings.geojson).
