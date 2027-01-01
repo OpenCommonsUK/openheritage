@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "crs": "EPSG:27700",
+  "origin": [462400, 86100],
+  "extent": [462320, 86000, 462520, 86200],
+  "core": [462320, 86000, 462520, 86200],
+  "sun": {"azimuth": 218, "altitude": 40},
+  "laser": {"survey": 2022, "flights": [2021]},
+  "sentinel": {
+    "spring": "S2A_30UXB_20260527_1_L2A",
+    "summer": "S2B_30UXB_20260729_0_L2A",
+    "autumn": "S2B_30UXB_20261017_0_L2A",
+    "winter": "S2C_30UXB_20260105_0_L2A"
+  },
+  "view": {"center": [-1.11812809, 50.67103721], "zoom": 16.91, "bearing": 28, "pitch": 49},
+  "guide": ["gate"]
+}
