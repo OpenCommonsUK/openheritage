@@ -28,7 +28,7 @@ module plinth(high, stone = "portland-stone", wide = 1.5, long = 3) material(sto
 }
 // [where, height of the ground, the way he faces, height of the stone, size]. He faces north with 180
 module statue(at, turned, high, size, stone = "portland-stone") translate(at) rotate([0, 0, turned]) { plinth(high, stone); translate([0, 0, high - 0.02]) scale(size) rider(); }
-part("roberts") statue([0, 0, 0], -77.5, 3, 0.95);
-part("wolseley") statue([-10.9, 47.8, -0.05], -77.5, 3, 0.95);
-part("haig") statue([78.2, -27, 0.55], 174, 3.8, 1.25);
-part("cambridge") statue([51.8, 77.2, 0.25], 10, 3.9, 1.2, "pale-granite");
+part("roberts") statue([-33, -25, 0], -77.5, 3, 0.95);
+part("wolseley") statue([-43.9, 22.8, -0.05], -77.5, 3, 0.95);
+part("haig") statue([45.2, -52, 0.55], 174, 3.8, 1.25);
+part("cambridge") statue([18.8, 52.2, 0.25], 10, 3.9, 1.2, "pale-granite");

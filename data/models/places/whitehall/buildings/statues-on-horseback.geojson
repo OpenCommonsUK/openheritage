@@ -2,7 +2,7 @@
   "type": "Feature",
   "format": 2,
   "id": "statues-on-horseback",
-  "geometry": {"type": "Point", "coordinates": [-0.12736122, 51.50453877]},
+  "geometry": {"type": "Point", "coordinates": [-0.1268768, 51.50475585]},
   "properties": {
     "name": "Statues on horseback",
     "group": "Buildings",
